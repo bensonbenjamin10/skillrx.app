@@ -12,6 +12,8 @@ export interface LinePlace {
   part?: string;
   cell?: number;
   range?: [number, number];
+  /** A case's reveal: it shares its step's part with the step's prompt, so only the reveal's own text takes it. */
+  reveal?: true;
 }
 
 export interface TimedSentence extends LinePlace {
@@ -29,9 +31,29 @@ export interface Track {
   path: string;
   duration: number;
   sentences: TimedSentence[];
-  /** Where a quick check is asked (ms in this file): the app pauses there and shows the check (spoken checks are P5). */
-  checks: { at: number; block: string }[];
+  /** Where the voice holds for the doctor (ms in this file), in order: see {@link Hold}. */
+  holds: Hold[];
 }
+
+/**
+ * Where the voice waits for the doctor's turn (contracts `RevealMark`, PR 194 review H2). `check`: a quick check is
+ * asked here; the player pauses and shows it (spoken checks are P5). `reveal`: a case's "what happened next" starts
+ * here; it is never said before the doctor's turn: its question answered (`question`), or play pressed to go on. No
+ * time update and no ±15 s crosses an open reveal. `end`: where the held sentence ends (a check's is its `at`).
+ */
+export interface Hold {
+  kind: 'check' | 'reveal';
+  at: number;
+  end: number;
+  block: string;
+  question?: string;
+}
+
+/** One name for a hold in the note: its section and time. */
+export const holdKey = (track: Track, h: Hold): string => `${track.id}@${h.at}`;
+
+/** Where the player waits at a hold: a millisecond before it, so the line stays on the sentence before (never the reveal). */
+export const holdPoint = (h: Hold): number => Math.max(0, h.at - 1);
 
 /** Where the player is: which track, and how far into it (ms). */
 export interface Cursor {
@@ -64,32 +86,37 @@ export function tracksOf(m: ListenManifest, voice: ListenVoice): Track[] {
     const duration = s.durationMs[voice];
     if (!s.ready[voice] || !file || duration === undefined) continue;
     const sentences: TimedSentence[] = [];
+    const holds: Hold[] = [];
     for (const x of s.sentences) {
       const at = x.at[voice];
       if (!at) continue;
-      sentences.push({ id: x.id, block: x.block, ...(x.part ? { part: x.part } : {}), ...(x.cell === undefined ? {} : { cell: x.cell }), ...(x.range ? { range: [x.range[0], x.range[1]] } : {}), start: at[0], end: at[1] });
+      const reveal = x.reveals !== undefined || x.reveal === true;
+      sentences.push({ id: x.id, block: x.block, ...(x.part ? { part: x.part } : {}), ...(x.cell === undefined ? {} : { cell: x.cell }), ...(x.range ? { range: [x.range[0], x.range[1]] } : {}), ...(reveal ? { reveal: true as const } : {}), start: at[0], end: at[1] });
+      if (reveal) holds.push({ kind: 'reveal', at: at[0], end: at[1], block: x.block, ...(x.reveals ? { question: x.reveals } : {}) });
     }
     sentences.sort((a, b) => a.start - b.start);
-    const checks = s.cues.flatMap((c) => (c.kind === 'check' && c.at[voice] !== undefined ? [{ at: c.at[voice]!, block: c.block }] : [])).sort((a, b) => a.at - b.at);
-    out.push({ id: s.id, title: s.title, path: file.path, duration, sentences, checks });
+    for (const c of s.cues) if (c.kind === 'check' && c.at[voice] !== undefined) holds.push({ kind: 'check', at: c.at[voice]!, end: c.at[voice]!, block: c.block, question: c.questionId });
+    // A check and the reveal it guards may share a time: the check comes first.
+    holds.sort((a, b) => a.at - b.at || (a.kind === b.kind ? 0 : a.kind === 'check' ? -1 : 1));
+    out.push({ id: s.id, title: s.title, path: file.path, duration, sentences, holds });
   }
   return out;
 }
 
 /**
- * The track to start from: the section the doctor has in view (the door, E: "Listen starts from the section in
- * view"). `ids` is the note's blocks in order at the doctor's depth; a section starts at its heading's block (the
- * opening at the first block). The last track starting at or before `inView`; past every track's start, the first.
+ * Where Listen starts (the door, E: "Listen starts from the section in view"; PR 194 review U2, L1): at the first
+ * sentence of `inView` (the first block whose top is in the reading area) or the first one after it, in the first
+ * recorded section that has one. Never before `inView`: a section the doctor scrolled past is not replayed, and a section
+ * in view that is not recorded yet passes on to the next recorded one. `ids` is the note's blocks in order at the
+ * doctor's depth. Null: nothing is recorded from here to the note's end.
  */
-export function startTrack(tracks: readonly Track[], ids: readonly string[], inView: string | null): number {
-  if (tracks.length === 0) return -1;
-  const at = inView ? ids.indexOf(inView) : 0;
-  let pick = 0;
-  tracks.forEach((t, i) => {
-    const from = t.id === '' ? 0 : ids.indexOf(t.id);
-    if (from >= 0 && from <= Math.max(0, at)) pick = i;
-  });
-  return pick;
+export function startAt(tracks: readonly Track[], ids: readonly string[], inView: string | null): Cursor | null {
+  const from = Math.max(0, inView ? ids.indexOf(inView) : 0);
+  for (let track = 0; track < tracks.length; track++) {
+    const s = tracks[track]!.sentences.find((x) => ids.indexOf(x.block) >= from);
+    if (s) return { track, ms: s.start };
+  }
+  return null;
 }
 
 /** The sentence being said at `ms`: the last one started by then (a pause between two keeps the one just said). */
@@ -146,10 +173,29 @@ export function leftLabel(ms: number, rate: number): string {
   return `${Math.max(ms > 0 ? 1 : 0, min)} min left`;
 }
 
-/** The first check passed between two times of one track (`from` exclusive, `to` inclusive): where the player stops. */
-export function checkCrossed(t: Track, from: number, to: number): { at: number; block: string } | null {
-  if (to <= from) return null;
-  return t.checks.find((k) => k.at > from && k.at <= to) ?? null;
+/** The first hold at or after `from` in a track that is still open (`open` says which are). */
+export function nextHold(t: Track, from: number, open: (h: Hold) => boolean): Hold | null {
+  return t.holds.find((h) => h.at >= from && open(h)) ?? null;
+}
+
+/**
+ * The first open reveal from the cursor up to `to` (inclusive both ends), across section ends: where a forward skip
+ * stops, so +15 s never lands in what happened next before the doctor's turn.
+ */
+export function revealAhead(tracks: readonly Track[], c: Cursor, to: Cursor, open: (t: Track, h: Hold) => boolean): Cursor | null {
+  for (let i = c.track; i <= to.track && i < tracks.length; i++) {
+    const t = tracks[i]!;
+    const lo = i === c.track ? c.ms : 0;
+    const hi = i === to.track ? to.ms : t.duration;
+    const h = t.holds.find((x) => x.kind === 'reveal' && x.at >= lo && holdPoint(x) <= hi && open(t, x));
+    if (h) return { track: i, ms: holdPoint(h) };
+  }
+  return null;
+}
+
+/** An open hold the cursor has landed on or inside (a skip or a load mid-file): the player waits at its start. */
+export function holdAt(t: Track, ms: number, open: (h: Hold) => boolean): Hold | null {
+  return t.holds.find((h) => open(h) && holdPoint(h) <= ms && ms < Math.max(h.end, h.at + 1)) ?? null;
 }
 
 /** The speeds the menu offers (board ListenStates2, "Voice and speed"). */

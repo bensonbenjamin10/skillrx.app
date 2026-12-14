@@ -12,14 +12,17 @@ const WORDS: Partial<Record<ListenPhase, { line: string; retry: boolean }>> = {
   failed: { line: 'The voice didn’t load.', retry: true },
 };
 
+/** Nothing recorded from the section in view to the note's end (H3's phrase, on screen: an earlier part is recorded). */
+const REST = { line: 'This part isn’t recorded yet. The note itself still reads on screen.', retry: true };
+
 /**
- * What Listen says when it cannot play (board ListenStates2): getting ready, not recorded yet, offline, or a file that
+ * What Listen says when it cannot play (board ListenStates2): getting ready (only once it takes a moment: the caller waits), not recorded yet, offline, or a file that
  * did not load; Try again where it may help, and ✕ to put Listen away. It stands where the player would.
  */
-export function ListenNotice({ phase, onRetry, onClose }: { phase: ListenPhase; onRetry: () => void; onClose: () => void }) {
+export function ListenNotice({ phase, rest, onRetry, onClose }: { phase: ListenPhase; rest: boolean; onRetry: () => void; onClose: () => void }) {
   const t = useReaderTheme();
   const { layoutClass, contentWidth } = useReaderLayout();
-  const words = WORDS[phase];
+  const words = phase === 'notReady' && rest ? REST : WORDS[phase];
   if (!words) return null;
   const wide = layoutClass !== 'phone';
   return (

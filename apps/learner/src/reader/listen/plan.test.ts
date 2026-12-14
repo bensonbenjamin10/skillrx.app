@@ -1,7 +1,7 @@
 import type { ListenManifest } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { lineIn } from './line';
-import { checkCrossed, doneShare, leftLabel, leftMs, pickVoice, sentenceAt, skip, startTrack, tracksOf, type Track } from './plan';
+import { doneShare, holdAt, leftLabel, leftMs, nextHold, pickVoice, revealAhead, sentenceAt, skip, startAt, tracksOf, type Track } from './plan';
 
 const section = (id: string, ready: boolean, dur: number, sentences: [string, string, number, number, [number, number]?][], checks: [string, number][] = []): ListenManifest['sections'][number] => ({
   id,
@@ -44,22 +44,24 @@ describe('voices and tracks', () => {
   it('passes over a section not recorded yet, and keeps times, ranges and checks', () => {
     expect(tracks.map((t) => t.id)).toEqual(['', 'h2']);
     expect(tracks[0]!.sentences[1]).toMatchObject({ id: 'b0:2', block: 'b0', range: [21, 40], start: 4500, end: 9000 });
-    expect(tracks[1]!.checks).toEqual([{ at: 19_500, block: 'q1' }]);
+    expect(tracks[1]!.holds).toEqual([{ kind: 'check', at: 19_500, end: 19_500, block: 'q1', question: 'q1' }]);
   });
 });
 
-describe('the door: start from the section in view', () => {
+describe('the door: start from the block in view (review U2, L1)', () => {
   const ids = ['b0', 'h1', 'x1', 'h2', 'p1', 'q1'];
-  it('starts at the section holding the block in view', () => {
-    expect(startTrack(tracks, ids, 'p1')).toBe(1);
-    expect(startTrack(tracks, ids, 'b0')).toBe(0);
+  it('starts at the first sentence of the block in view, never at its section’s start', () => {
+    expect(startAt(tracks, ids, 'p1')).toEqual({ track: 1, ms: 2500 });
+    expect(startAt(tracks, ids, 'h2')).toEqual({ track: 1, ms: 0 });
+    expect(startAt(tracks, ids, 'b0')).toEqual({ track: 0, ms: 0 });
   });
-  it('starts at the last recorded section before it when that section is not recorded yet', () => {
-    expect(startTrack(tracks, ids, 'x1')).toBe(0);
+  it('passes on to the next recorded section when the one in view is not recorded yet, never back', () => {
+    expect(startAt(tracks, ids, 'x1')).toEqual({ track: 1, ms: 0 });
   });
-  it('starts at the start with nothing in view, and says so when there is nothing to play', () => {
-    expect(startTrack(tracks, ids, null)).toBe(0);
-    expect(startTrack([], ids, 'p1')).toBe(-1);
+  it('starts at the start with nothing in view, and says so when nothing is recorded from here on', () => {
+    expect(startAt(tracks, ids, null)).toEqual({ track: 0, ms: 0 });
+    expect(startAt(tracks, ids, 'q1')).toBeNull();
+    expect(startAt([], ids, 'p1')).toBeNull();
   });
 });
 
@@ -77,6 +79,10 @@ describe('the reading line', () => {
     expect(lineIn({ block: 'b', range: [3, 9] }, { block: 'b' })).toEqual([3, 9]);
     expect(lineIn({ block: 'b', range: [3, 9] }, { block: 'b', part: 'r1' })).toBeNull();
     expect(lineIn({ block: 'b' }, { block: 'b', part: 'r1', cell: 2 })).toBe('all');
+    // A case's reveal shares its step's part with the prompt: only the reveal's own runs take it (review L8).
+    expect(lineIn({ block: 'c', part: 's1', reveal: true }, { block: 'c', part: 's1' })).toBeNull();
+    expect(lineIn({ block: 'c', part: 's1', reveal: true }, { block: 'c', part: 's1' }, true)).toBe('all');
+    expect(lineIn({ block: 'c', part: 's1' }, { block: 'c', part: 's1' }, true)).toBeNull();
     expect(lineIn({ block: 'b', part: 'r1' }, { block: 'b', part: 'r1', cell: 0 })).toBe('all');
     expect(lineIn({ block: 'b', part: 'r1' }, { block: 'b', part: 'r2', cell: 0 })).toBeNull();
     expect(lineIn({ block: 'b', part: 'r1', cell: 1, range: [0, 4] }, { block: 'b', part: 'r1', cell: 1 })).toEqual([0, 4]);
@@ -99,9 +105,9 @@ describe('±15 s across section ends', () => {
   });
   it('handles one long jump over a short section', () => {
     const short: Track[] = [
-      { id: 'a', title: 'a', path: 'a', duration: 10_000, sentences: [], checks: [] },
-      { id: 'b', title: 'b', path: 'b', duration: 4000, sentences: [], checks: [] },
-      { id: 'c', title: 'c', path: 'c', duration: 30_000, sentences: [], checks: [] },
+      { id: 'a', title: 'a', path: 'a', duration: 10_000, sentences: [], holds: [] },
+      { id: 'b', title: 'b', path: 'b', duration: 4000, sentences: [], holds: [] },
+      { id: 'c', title: 'c', path: 'c', duration: 30_000, sentences: [], holds: [] },
     ];
     expect(skip(short, { track: 0, ms: 9000 }, 15_000)).toEqual({ track: 2, ms: 10_000 });
     expect(skip(short, { track: 2, ms: 2000 }, -15_000)).toEqual({ track: 0, ms: 1000 });
@@ -119,11 +125,41 @@ describe('time left and the bar’s line', () => {
   });
 });
 
-describe('checks', () => {
-  it('stops once at a check the player passed between two ticks', () => {
-    const t = tracks[1]!;
-    expect(checkCrossed(t, 19_000, 19_600)).toEqual({ at: 19_500, block: 'q1' });
-    expect(checkCrossed(t, 19_500, 19_900)).toBeNull();
-    expect(checkCrossed(t, 19_600, 19_000)).toBeNull();
+describe('holds: checks, and case reveals before the doctor’s turn (review H2)', () => {
+  const C = manifest([
+    {
+      ...section('c', true, 30_000, [['c:1', 'c', 0, 5000], ['c#s1:1', 'c', 6000, 9000], ['c#s1:2', 'c', 10_000, 14_000], ['c#s2:2', 'c', 20_000, 25_000]]),
+      sentences: [
+        { id: 'c:1', block: 'c', at: { standard: [0, 5000] } },
+        { id: 'c#s1:1', block: 'c', part: 's1', at: { standard: [6000, 9000] } },
+        { id: 'c#s1:2', block: 'c', part: 's1', reveals: 'q1', at: { standard: [10_000, 14_000] } },
+        { id: 'c#s2:2', block: 'c', part: 's2', reveal: true, at: { standard: [20_000, 25_000] } },
+      ],
+      cues: [{ kind: 'check', block: 'q1', questionId: 'q1', keys: { '1': 'A' }, at: { standard: 9500 } }],
+    },
+  ]);
+  const [t] = tracksOf(C, 'standard') as [Track];
+  const open = () => true;
+  it('carries a check, a reveal that waits for its question, and a reveal that waits for a tap', () => {
+    expect(t.holds).toEqual([
+      { kind: 'check', at: 9500, end: 9500, block: 'q1', question: 'q1' },
+      { kind: 'reveal', at: 10_000, end: 14_000, block: 'c', question: 'q1' },
+      { kind: 'reveal', at: 20_000, end: 25_000, block: 'c' },
+    ]);
+    expect(t.sentences.find((x) => x.id === 'c#s1:2')).toMatchObject({ part: 's1', reveal: true });
+  });
+  it('finds the next open hold, and skips those let go', () => {
+    expect(nextHold(t, 9600, open)?.at).toBe(10_000);
+    expect(nextHold(t, 9600, (h) => h.at !== 10_000)?.at).toBe(20_000);
+  });
+  it('stops a forward skip at an open reveal, a moment before it, across section ends too', () => {
+    expect(revealAhead([t], { track: 0, ms: 2000 }, { track: 0, ms: 17_000 }, open)).toEqual({ track: 0, ms: 9999 });
+    expect(revealAhead([t], { track: 0, ms: 9999 }, { track: 0, ms: 24_999 }, open)).toEqual({ track: 0, ms: 9999 });
+    expect(revealAhead([t], { track: 0, ms: 2000 }, { track: 0, ms: 9000 }, open)).toBeNull();
+  });
+  it('lands at the reveal’s start when a skip back lands inside an open one', () => {
+    expect(holdAt(t, 12_000, open)?.at).toBe(10_000);
+    expect(holdAt(t, 15_000, open)).toBeNull();
+    expect(holdAt(t, 12_000, () => false)).toBeNull();
   });
 });

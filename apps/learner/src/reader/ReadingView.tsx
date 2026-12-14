@@ -160,7 +160,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const listen = useListenInReader({ slug, blocks, ids, current, readable: m.readable, online, scrollTo, moved, ask: rx.asking.onAsk });
+  const answered = useCallback((q: string) => answers[answerKey('note', q)]?.status === 'done', [answers]);
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, readable: m.readable, online, scrollTo, moved, ask: rx.asking.onAsk, answered, covered: !!rx.foot });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;

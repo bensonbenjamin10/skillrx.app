@@ -16,8 +16,8 @@ export type LineHit = [number, number] | 'all' | null;
  * (a composed item: a table row with its headers, "Section 2. …") tints its whole part, or its whole block when it has
  * no part (every part of it: a row's cells, a list's items).
  */
-export function lineIn(line: LinePlace | null, a: PartAnchor | undefined): LineHit {
-  if (!line || !a || line.block !== a.block) return null;
+export function lineIn(line: LinePlace | null, a: PartAnchor | undefined, reveal = false): LineHit {
+  if (!line || !a || line.block !== a.block || !!line.reveal !== reveal) return null;
   if (line.part === undefined) return line.range && a.part === undefined && a.cell === undefined ? line.range : line.range ? null : 'all';
   if (line.part !== a.part) return null;
   if (line.cell === undefined) return line.range && a.cell === undefined ? line.range : line.range ? null : 'all';
@@ -49,11 +49,14 @@ export const listenLine = {
   },
 };
 
-/** This part's share of the reading line; a part the line is not in does not draw again when it moves. */
-export function useListenLine(a: PartAnchor | undefined): LineHit {
+/**
+ * This part's share of the reading line; a part the line is not in does not draw again when it moves. `reveal`: the
+ * part is a case's reveal (`LinePlace.reveal`).
+ */
+export function useListenLine(a: PartAnchor | undefined, reveal = false): LineHit {
   const k = useSyncExternalStore(
     listenLine.subscribe,
-    () => key(lineIn(current, a)),
+    () => key(lineIn(current, a, reveal)),
     () => '',
   );
   return unkey(k);

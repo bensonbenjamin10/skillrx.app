@@ -13,6 +13,8 @@ export function createAudioPlayer(events: AudioEvents): AudioPlayer {
   player.audioMixingMode = 'doNotMix';
   let seekTo: number | null = null;
   let wanted = false;
+  /** The latest load: a load overtaken by the next one reports nothing. */
+  let gen = 0;
   const subs = [
     player.addListener('timeUpdate', (p) => events.time(p.currentTime)),
     player.addListener('playToEnd', () => events.ended()),
@@ -26,12 +28,18 @@ export function createAudioPlayer(events: AudioEvents): AudioPlayer {
     }),
   ];
   return {
-    load(url, startSec, rate) {
-      wanted = true;
+    load(url, startSec, rate, autoplay) {
+      wanted = autoplay;
       seekTo = startSec;
       player.playbackRate = rate;
-      player.replace({ uri: url });
+      const mine = ++gen;
+      // Loaded off the main thread (review L10: the sync replace warns on iOS and can stall the note's scroll).
+      player.replaceAsync({ uri: url }).catch(() => {
+        if (mine === gen) events.failed();
+      });
     },
+    // The apps let sound start without a tap.
+    prime() {},
     play() {
       wanted = true;
       player.play();

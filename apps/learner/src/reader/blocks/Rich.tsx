@@ -22,8 +22,10 @@ import { PlayLinkSpan } from './PlayLinkSpan';
  * `anchor`: these runs are a part of the note Ask Rx can be asked about; they are then held in one element of their
  * own, apart from `children` (a page ref is not the note's text). Where Rx marked words of the part, its runs are cut
  * there and the marked ones drawn as Rx's mark (`RxMarked`); words the doctor has kept are drawn on their yellow.
+ * `line`: where Listen's reading line finds these runs when they are not a part Ask Rx can cut (a case's later steps and
+ * reveals, review L8); `lineReveal` for a reveal's runs.
  */
-export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spans: readonly Span[]; style?: StyleProp<TextStyle>; spanStyle?: StyleProp<TextStyle>; serif?: boolean; anchor?: PartAnchor; children?: React.ReactNode }) {
+export function Rich({ spans, style, spanStyle, serif, anchor, line, lineReveal, children }: { spans: readonly Span[]; style?: StyleProp<TextStyle>; spanStyle?: StyleProp<TextStyle>; serif?: boolean; anchor?: PartAnchor; line?: PartAnchor; lineReveal?: boolean; children?: React.ReactNode }) {
   const t = useReaderTheme();
   const part = useAnchorProps(anchor, anchor ? spans.map((s) => s.text).join('') : '');
   const marks = usePartMarks(anchor);
@@ -46,26 +48,33 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const lined = useMarkLines(pieces);
   // The block a concept link opened the note at: its words carry the link's tint for a moment.
   const lit = useLitText();
-  // The reading line (Listen): the sentence being said, tinted behind its words; a whole part where it has no range.
-  const heard = useListenLine(anchor);
-  const heardCut = Array.isArray(heard) && pieces === null && !found ? cutFound(spans, [heard]) : null;
-  const tinted =
-    heardCut?.map((p, i) => (p.found ? <Text key={i} style={{ backgroundColor: t.listenLine }}>{p.spans.map(run)}</Text> : p.spans.map((s, j) => run(s, `${i}.${j}`)))) ?? null;
+  // The reading line (Listen): the sentence being said, tinted behind its words, inside any marks, kept or found words
+  // that already cut the runs (review U7); a whole part where it has no range.
+  const heard = useListenLine(line ?? anchor, lineReveal);
+  let off = 0;
+  const draw = (ss: readonly Span[], key: string) => {
+    const from = off;
+    off += ss.reduce((n, s) => n + s.text.length, 0);
+    if (!Array.isArray(heard) || heard[1] <= from || heard[0] >= off) return ss.map((s, j) => run(s, `${key}.${j}`));
+    return cutFound(ss, [[Math.max(0, heard[0] - from), Math.min(off, heard[1]) - from]]).map((p, i) =>
+      p.found ? <Text key={`${key}h${i}`} style={{ backgroundColor: t.listenLine }}>{p.spans.map((s, j) => run(s, `${key}h${i}.${j}`))}</Text> : p.spans.map((s, j) => run(s, `${key}c${i}.${j}`)),
+    );
+  };
   const drawn =
-    tinted ?? (pieces === null
+    pieces === null
       ? found
-        ? found.map((p, i) => (p.found ? <Text key={i} style={{ backgroundColor: t.keptWash }}>{p.spans.map(run)}</Text> : p.spans.map((s, j) => run(s, `${i}.${j}`))))
-        : spans.map(run)
+        ? found.map((p, i) => (p.found ? <Text key={i} style={{ backgroundColor: t.keptWash }}>{draw(p.spans, `${i}`)}</Text> : draw(p.spans, `${i}`)))
+        : draw(spans, 'r')
       : pieces.map((p, i) =>
           p.marks.length > 0 ? (
-            <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text} kept={p.kept}>{p.spans.map(run)}</RxMarked>
+            <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text} kept={p.kept}>{draw(p.spans, `${i}`)}</RxMarked>
           ) : p.kept ? (
-            <Text key={i} style={{ backgroundColor: t.keptWash }}>{p.spans.map(run)}</Text>
+            <Text key={i} style={{ backgroundColor: t.keptWash }}>{draw(p.spans, `${i}`)}</Text>
           ) : (
-            p.spans.map((s, j) => run(s, `${i}.${j}`))
+            draw(p.spans, `${i}`)
           ),
-        ));
-  const runs = heard && !tinted ? <Text style={{ backgroundColor: t.listenLine }}>{drawn}</Text> : drawn;
+        );
+  const runs = heard === 'all' ? <Text style={{ backgroundColor: t.listenLine }}>{drawn}</Text> : drawn;
   const words = lit ? <Animated.Text style={{ backgroundColor: lit }}>{runs}</Animated.Text> : runs;
   return (
     <Text style={style} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>

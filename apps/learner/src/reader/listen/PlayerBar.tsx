@@ -1,17 +1,24 @@
 import { font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { useReaderLayout } from '@skillrx/ui';
-import { useState, useSyncExternalStore } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useSyncExternalStore, type ComponentRef } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
+import { ChevronIcon } from './ChevronIcon';
+import { LISTEN_CHROME } from './chrome';
 import type { ListenEngine, ListenState } from './engine';
+import { KeyHints } from './KeyHints';
 import { MicIcon } from './MicIcon';
 import { leftLabel, speedLabel } from './plan';
 import { PlayPauseIcon } from './PlayPauseIcon';
 import { SpeedMenu } from './SpeedMenu';
 
+const WEB = Platform.OS === 'web';
+
 interface Props {
   engine: ListenEngine;
   state: ListenState;
+  /** The speed menu over the speed chip (Esc and a tap elsewhere close it). */
+  menu: { open: boolean; toggle: () => void; close: () => void };
   onToggle: () => void;
   onSkip: (dir: -1 | 1) => void;
   onStop: () => void;
@@ -20,30 +27,46 @@ interface Props {
   onRate: (r: number) => void;
 }
 
+/** What a screen reader hears when the voice waits at a hold (review L7). */
+const HELD = { check: 'Paused for a quick check. Answer it, or press play to go on.', reveal: 'Paused before what happened next. Answer the question, or press play to hear it.' } as const;
+
 /**
  * The player (boards ListenPhone2, ListenPortrait2, ListenTablet2, ListenWeb2): the line of how far through the note,
  * then speed · −15 s · play/pause · +15 s · time left · Ask · Stop listening. On tablet and web one row at the foot of
- * the reading column; on a phone two rows across the foot of the screen. The time runs here only: the note does not
- * draw again as it does.
+ * the reading column, with the web's key row under it; on a phone two rows across the foot of the screen. The time runs
+ * here only: the note does not draw again as it does. Its slot keeps the width of "Paused · N min left", so pausing
+ * never wraps or moves the row (review U6).
  */
-export function PlayerBar({ engine, state, onToggle, onSkip, onStop, onAsk, onRate }: Props) {
+export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate }: Props) {
   const t = useReaderTheme();
   const { layoutClass, contentWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
   useSyncExternalStore(engine.subscribeClock, engine.clockKey, engine.clockKey);
   const clock = engine.clock();
-  const [menu, setMenu] = useState(false);
   const playing = state.phase === 'playing' || state.phase === 'loading';
   const left = leftLabel(clock.left, state.rate);
   const time = state.phase === 'paused' ? `Paused · ${left}` : left;
   const edge = { borderColor: t.floatPressed };
   const label = [styles.label, { color: t.onFloat }];
+  const speedRef = useRef<ComponentRef<typeof View>>(null);
+  const { open, close } = menu;
+  // The web: a tap anywhere but the speed chip and its menu closes the menu.
+  useEffect(() => {
+    if (!open || !WEB || typeof document === 'undefined') return;
+    const onDown = (e: Event) => {
+      const box = speedRef.current as unknown as HTMLElement | null;
+      if (box && !box.contains(e.target as Node)) close();
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [open, close]);
 
   const speed = (
-    <View>
-      {menu ? <SpeedMenu rate={state.rate} onPick={(r) => (onRate(r), setMenu(false))} /> : null}
-      <Pressable accessibilityRole="button" accessibilityLabel={`Speed, ${state.rate} times`} accessibilityState={{ expanded: menu }} onPress={() => setMenu((o) => !o)} style={[styles.outlined, edge]}>
-        <Text style={label}>{`${speedLabel(state.rate)} ⌄`}</Text>
+    <View ref={speedRef}>
+      {open ? <SpeedMenu rate={state.rate} onPick={(r) => (onRate(r), close())} /> : null}
+      <Pressable accessibilityRole="button" accessibilityLabel={`Speed, ${state.rate} times`} accessibilityState={{ expanded: open }} onPress={menu.toggle} style={[styles.outlined, styles.chip, edge]}>
+        <Text style={label}>{speedLabel(state.rate)}</Text>
+        <ChevronIcon color={t.onFloat} />
       </Pressable>
     </View>
   );
@@ -61,7 +84,7 @@ export function PlayerBar({ engine, state, onToggle, onSkip, onStop, onAsk, onRa
     </View>
   );
   const ask = onAsk ? (
-    <Pressable accessibilityRole="button" accessibilityLabel="Ask Rx about this line" onPress={onAsk} style={[styles.outlined, styles.ask, edge]}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Ask Rx about this line" onPress={onAsk} style={[styles.outlined, styles.chip, edge]}>
       <MicIcon color={t.onFloat} />
       <Text style={label}>Ask</Text>
     </Pressable>
@@ -72,19 +95,29 @@ export function PlayerBar({ engine, state, onToggle, onSkip, onStop, onAsk, onRa
     </Pressable>
   );
   const timeText = (
-    <Text accessibilityLiveRegion="none" style={[styles.time, { color: t.onFloat }]}>
-      {time}
+    <View style={styles.timeSlot}>
+      {/* The slot's width: the paused words at today's minutes, never drawn. */}
+      <Text numberOfLines={1} style={[styles.time, styles.ghost]} accessibilityElementsHidden importantForAccessibility="no">{`Paused · ${left}`}</Text>
+      <Text numberOfLines={1} accessibilityLiveRegion="none" style={[styles.time, styles.timeNow, { color: t.onFloat }]}>
+        {time}
+      </Text>
+    </View>
+  );
+  const held = (
+    <Text accessibilityLiveRegion="polite" style={styles.unseen}>
+      {state.held ? HELD[state.held.kind] : ''}
     </Text>
   );
   const line = (
-    <View style={[styles.track, { backgroundColor: t.floatLit }]}>
-      <View style={[styles.track, { width: `${Math.round(clock.share * 100)}%`, backgroundColor: t.tealLine }]} />
+    <View style={[LISTEN_CHROME.line, { backgroundColor: t.floatLit }]}>
+      <View style={[LISTEN_CHROME.line, { width: `${Math.round(clock.share * 100)}%`, backgroundColor: t.tealLine }]} />
     </View>
   );
 
   if (phone)
     return (
       <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.phone, { backgroundColor: t.float }]}>
+        {held}
         {line}
         <View style={styles.row}>
           {speed}
@@ -102,7 +135,8 @@ export function PlayerBar({ engine, state, onToggle, onSkip, onStop, onAsk, onRa
     );
   return (
     <View style={styles.wideSlot}>
-      <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.wide, { width: contentWidth, backgroundColor: t.float, shadowColor: t.floatShadow }]}>
+      <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.wide, LISTEN_CHROME.shadow, { width: contentWidth, backgroundColor: t.float, shadowColor: t.floatShadow }]}>
+        {held}
         {line}
         <View style={styles.row}>
           {speed}
@@ -113,6 +147,11 @@ export function PlayerBar({ engine, state, onToggle, onSkip, onStop, onAsk, onRa
           {stop}
         </View>
       </View>
+      {WEB ? (
+        <View style={{ width: contentWidth }}>
+          <KeyHints ask={!!onAsk} />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -120,15 +159,18 @@ export function PlayerBar({ engine, state, onToggle, onSkip, onStop, onAsk, onRa
 const styles = StyleSheet.create({
   phone: { paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.lg, gap: space.md, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
   wideSlot: { alignItems: 'center', paddingBottom: space.lg },
-  wide: { padding: space.md, gap: space.md, borderRadius: radius.xl, shadowOpacity: 1, shadowRadius: 20, shadowOffset: { width: 0, height: 6 }, elevation: 10 },
+  wide: { padding: space.md, gap: space.md, borderRadius: radius.xl },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  flex: { flex: 1 },
+  flex: { flex: 1, minWidth: 0 },
   transport: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   outlined: { minHeight: touchTarget, paddingHorizontal: space.md, borderWidth: 1, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
-  ask: { flexDirection: 'row', gap: space.sm },
+  chip: { flexDirection: 'row', gap: space.sm },
   skip: { minWidth: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  play: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  play: { width: LISTEN_CHROME.play, height: LISTEN_CHROME.play, borderRadius: LISTEN_CHROME.play / 2, alignItems: 'center', justifyContent: 'center' },
   label: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, fontVariant: ['tabular-nums'] },
+  timeSlot: { flexShrink: 0 },
   time: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, fontVariant: ['tabular-nums'] },
-  track: { height: 3, borderRadius: 2 },
+  ghost: { opacity: 0 },
+  timeNow: { position: 'absolute', left: 0, top: 0 },
+  unseen: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0 },
 });

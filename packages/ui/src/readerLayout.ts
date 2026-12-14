@@ -41,7 +41,8 @@ export interface ReaderLayout extends Layout {
   contentsDrawer: boolean;
   /**
    * The top bar's title and progress line: they follow the column, but never run under the bar's buttons (close on
-   * the left; Aa, and Contents where there is one, on the right).
+   * the left; Listen, Contents where there is one, and Aa on the right; board ReaderBarSizes: the column stops 12 short
+   * of them).
    */
   barLeft: number;
   barWidth: number;
@@ -62,7 +63,8 @@ export const READER_BAR = { pad: 20, button: 44, gap: 12 } as const;
 function readerBar(width: number, columnLeft: number, contentWidth: number, contents: boolean): { barLeft: number; barWidth: number } {
   const { pad, button, gap } = READER_BAR;
   const leftEdge = pad + button + gap;
-  const rightEdge = width - pad - button - gap - (contents ? button + gap : 0);
+  // Aa and Listen always; Contents where there is one (R1-161 review U1).
+  const rightEdge = width - pad - (button + gap) * (contents ? 3 : 2);
   const barLeft = Math.max(columnLeft, leftEdge);
   return { barLeft, barWidth: Math.max(0, Math.min(columnLeft + contentWidth, rightEdge) - barLeft) };
 }

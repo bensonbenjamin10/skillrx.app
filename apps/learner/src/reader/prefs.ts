@@ -76,3 +76,32 @@ export async function saveListHidden(hidden: boolean): Promise<void> {
     // A preference that cannot be kept still applies for this visit.
   }
 }
+
+const SPEED_KEY = 'skillrx.listen.speed.v1';
+const SPEEDS: readonly number[] = [0.75, 1, 1.25, 1.5, 2];
+let speed: number | null = null;
+
+/**
+ * Listen's speed (board ListenStates2, "Voice and speed"): a device preference like the theme, kept here with the reader's
+ * other preferences and by the same means (review L11), not in a store of its own. Any other value reads as 1×.
+ */
+export async function loadSpeedPref(): Promise<number> {
+  if (speed !== null) return speed;
+  try {
+    const n = Number(Platform.OS === 'web' ? (globalThis.localStorage?.getItem(SPEED_KEY) ?? null) : await SecureStore.getItemAsync(SPEED_KEY));
+    speed = SPEEDS.includes(n) ? n : 1;
+  } catch {
+    speed = 1;
+  }
+  return speed;
+}
+
+export async function saveSpeedPref(rate: number): Promise<void> {
+  speed = rate;
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(SPEED_KEY, String(rate));
+    else await SecureStore.setItemAsync(SPEED_KEY, String(rate));
+  } catch {
+    // A speed that cannot be kept still applies for this visit.
+  }
+}

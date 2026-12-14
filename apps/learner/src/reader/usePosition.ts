@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
+import { blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 
@@ -214,14 +214,20 @@ export function usePosition(
     [blockIds, current, flush, savable],
   );
 
-  /** Scrolls to a block (a section in the list, "Show me the pearl"): the doctor moving, so the restore stops. */
-  const scrollTo = useCallback((id: string) => {
+  /**
+   * Scrolls to a block (a section in the list, "Show me the pearl"): the doctor moving, so the restore stops.
+   * `animated: false` steps there (Listen's line with reduced motion).
+   */
+  const scrollTo = useCallback((id: string, animated = true) => {
     const top = blockTop(blockIds, heights.current, id);
     if (top === undefined || base.current === null) return;
     moved.current = true;
     anchor.current = null;
-    scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
+    scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated });
   }, [blockIds]);
+
+  /** The first block whose top is in the reading area now (Listen's door). */
+  const firstInView = useCallback(() => firstBlockInView(blockIds, heights.current, base.current ?? 0, y.current, view.current) ?? null, [blockIds]);
 
   /**
    * Scrolls so a point `contentY` below the top of the note's content (one of Rx's marks, measured on screen) sits a
@@ -293,5 +299,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

@@ -13,8 +13,11 @@ interface Props {
   progress: number;
   onClose: () => void;
   onTheme: () => void;
-  /** Listen (boards Listen*, D-50): lit while listening, when the time slot reads "Listening". Absent: no button. */
-  listen?: { on: boolean; onPress: () => void };
+  /**
+   * Listen (boards Listen*, D-50): lit while listening, when the time slot reads "Listening" ("Paused" while Ask Rx, a
+   * call or a check holds the voice). Absent: no button.
+   */
+  listen?: { on: boolean; paused: boolean; onPress: () => void };
 }
 
 /**
@@ -33,8 +36,10 @@ const TIME_SLOT = 76;
  * The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"), one bar on every size: close, the topic's title
  * over the progress line, the note's time left, and Aa. On tablet and web the title and bar span the reading column
  * (from the layout seam), with the time at the column's right edge, and one Contents button beside Aa. The slot always holds the note's time; free
- * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading. Listen sits just
- * before Aa: it starts from the section in view, and while listening it is lit and the time slot reads "Listening".
+ * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading. Board ReaderBarSizes:
+ * the buttons run Listen · Contents · Aa, and the title column stops 12 short of them (the layout seam keeps room for
+ * all three); on the phone the time moves to the end of the progress line, so the title keeps the whole first line.
+ * Listen starts from the block in view; while listening it is lit and the slot reads "Listening" (or "Paused").
  */
 export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, listen }: Props) {
   const t = useReaderTheme();
@@ -46,6 +51,12 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, l
   // The title follows the note's column, and moves with it when a panel opens or closes (the reader's one movement).
   const left = useReaderMoved(barLeft);
   const width = useReaderMoved(barWidth);
+  const slot = listen?.on ? (
+    <Text numberOfLines={1} style={[styles.meta, styles.listening, { color: t.tealText }]}>{listen.paused ? 'Paused' : 'Listening'}</Text>
+  ) : (
+    <Text numberOfLines={1} style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
+  );
+  const track = <View style={[styles.track, phone ? styles.flex : null, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>;
   const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left, width };
   return (
     <View
@@ -58,15 +69,25 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, l
       <Animated.View style={[styles.where, column]}>
         <View style={styles.line}>
           <Text numberOfLines={1} style={[styles.title, { color: t.secondary }]}>{title}</Text>
-          {listen?.on ? (
-            <Text style={[styles.meta, styles.listening, { color: t.tealText }]}>Listening</Text>
-          ) : (
-            <Text style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
-          )}
+          {phone ? null : slot}
         </View>
-        <View style={[styles.track, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>
+        {phone ? (
+          <View style={styles.progressLine}>
+            {track}
+            {slot}
+          </View>
+        ) : (
+          track
+        )}
       </Animated.View>
       {phone ? null : <View style={styles.flex} />}
+      {listen ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={listen.on ? 'Stop listening' : 'Listen from this section'} {...(WEB ? { 'aria-pressed': listen.on } : { accessibilityState: { selected: listen.on } })} onPress={listen.onPress} style={styles.icon}>
+          <View style={[styles.lit, listen.on ? { backgroundColor: t.tealTint } : null]}>
+            <HeadphonesIcon color={listen.on ? t.tealText : t.ink} />
+          </View>
+        </Pressable>
+      ) : null}
       {contents ? (
         <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" {...contentsState(contents)} onPress={contents.open} style={styles.icon}>
           <View style={[styles.lit, contents.kind === 'toggle' && contents.expanded ? { backgroundColor: t.tealTint } : null]}>
@@ -75,13 +96,6 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, l
                 <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
               ))}
             </View>
-          </View>
-        </Pressable>
-      ) : null}
-      {listen ? (
-        <Pressable accessibilityRole="button" accessibilityLabel={listen.on ? 'Stop listening' : 'Listen from this section'} {...(WEB ? { 'aria-pressed': listen.on } : { accessibilityState: { selected: listen.on } })} onPress={listen.onPress} style={styles.icon}>
-          <View style={[styles.lit, listen.on ? { backgroundColor: t.tealTint } : null]}>
-            <HeadphonesIcon color={listen.on ? t.tealText : t.ink} />
           </View>
         </Pressable>
       ) : null}
@@ -101,6 +115,8 @@ const styles = StyleSheet.create({
   aa: { fontFamily: font.heading, fontSize: type.body.size },
   where: { flex: 1, gap: 6 },
   line: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  // The phone's second line (board ReaderBarSizes): the progress line, then the time at its end; the title keeps line one.
+  progressLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   flex: { flex: 1 },
   meta: { width: TIME_SLOT, textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
