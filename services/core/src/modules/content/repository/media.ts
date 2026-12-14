@@ -14,6 +14,8 @@ export interface MediaLibrary {
   markReady(id: string, now: Date): Promise<void>;
   /** A video its host failed to prepare (a Stream cut whose encode failed): `processing` → `unavailable`. */
   markUnavailable(id: string, now: Date): Promise<void>;
+  /** A cut that failed to encode, cut again: `unavailable` on `failedRef` → `processing` on `ref`. False when it had already moved on. */
+  recut(id: string, failedRef: string, ref: string, now: Date): Promise<boolean>;
   /** Newest first. */
   list(limit: number): Promise<MediaRecord[]>;
   /** The ready pictures among these files (by sha256), with the size, licence and credit they were imported with. */

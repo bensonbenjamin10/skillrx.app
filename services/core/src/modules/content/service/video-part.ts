@@ -21,10 +21,13 @@ export function partProblems(body: ImportVideoBody, part: ImportVideoPart, sourc
   const slack = source.provider === 'youtube' ? 0 : STREAM_PART_SLACK_SECONDS;
   if (Math.abs(body.durationSec - length) > slack) out.push({ path: 'durationSec', message: `the part runs ${length} s (from ${part.from} s to ${part.to} s)` });
   const s = source.provenance;
-  if (body.source.licence !== s.licence || body.source.origin !== s.origin || body.source.credit !== s.credit)
-    out.push({ path: 'source', message: `a part keeps its lecture's source: origin ${s.origin}, licence ${s.licence}, credit "${s.credit}"` });
+  const b = body.source;
+  if (b.licence !== s.licence || b.origin !== s.origin || b.credit !== s.credit || b.agreement !== s.agreement || b.author !== s.author)
+    out.push({ path: 'source', message: `a part keeps its lecture's source: origin ${s.origin}, licence ${s.licence}${s.agreement ? ` (agreement ${s.agreement})` : ''}, author ${s.author ? `"${s.author}"` : 'none'}, credit "${s.credit}"` });
   return out;
 }
 
 /** The name a Stream cut carries on the host, so a retry after a lost reply finds it instead of cutting again. */
 export const clipName = (id: string, sha256: string): string => `skillrx:${id}:${sha256.slice(0, 16)}`;
+/** The name of a cut made again after `failedRef` failed to encode: its own name, so a retry adopts this cut, not the failed one. */
+export const recutName = (id: string, sha256: string, failedRef: string): string => `${clipName(id, sha256)}:after-${failedRef.slice(0, 8)}`;

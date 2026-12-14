@@ -1,5 +1,0 @@
-ALTER TABLE "content"."media" ADD COLUMN "part_of" text;--> statement-breakpoint
-ALTER TABLE "content"."media" ADD COLUMN "part_from" integer;--> statement-breakpoint
-ALTER TABLE "content"."media" ADD COLUMN "part_to" integer;--> statement-breakpoint
-ALTER TABLE "content"."media" ADD COLUMN "source_duration_sec" integer;--> statement-breakpoint
-ALTER TABLE "content"."media" ADD CONSTRAINT "media_part_ck" CHECK (("content"."media"."part_of" is null and "content"."media"."part_from" is null and "content"."media"."part_to" is null and "content"."media"."source_duration_sec" is null) or ("content"."media"."kind" = 'video' and "content"."media"."part_of" is not null and "content"."media"."part_from" >= 0 and "content"."media"."part_to" > "content"."media"."part_from" and "content"."media"."part_to" <= "content"."media"."source_duration_sec"));

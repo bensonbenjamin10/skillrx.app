@@ -10,7 +10,7 @@ import { TOPICS, type Topics } from '../repository/topics';
 import { OBJECT_STORE, type ObjectStore } from './media-ports';
 import { toAdminMedia } from './media.service';
 import { validationFailed } from './issues';
-import { clipName, partProblems } from './video-part';
+import { clipName, partProblems, recutName } from './video-part';
 import { VIDEO_HOSTS, type VideoHost, VideoHostFailure, type VideoHosts } from './video-ports';
 
 /** The host's length and ours may differ by rounding; past this they are two different videos. */
@@ -100,21 +100,22 @@ export class VideoService {
   private async importPart(id: string, body: ImportVideoBody, part: ImportVideoPart, actor: Actor, now: Date): Promise<AdminMedia> {
     const store = this.store;
     if (!store) throw new AppError('DEPENDENCY_UNAVAILABLE', 'Media storage is not set up on this server (STORAGE_S3_*); transcripts are kept there.');
-    const source = await this.library.byId(part.of);
-    const problems = partProblems(body, part, source);
-    if (problems.length) throw validationFailed(problems);
-    const src = source!;
     const transcript = Buffer.from(body.transcript, 'utf8');
     const transcriptSha = createHash('sha256').update(transcript).digest('hex');
     const sha256 = createHash('sha256').update(videoPartManifest(body.provider, body.durationSec, transcriptSha, part)).digest('hex');
 
+    // A retry is answered before anything else is checked: the entry it made stands, whatever the lecture is now.
     const byId = await this.library.byId(id);
-    if (byId) {
-      if (byId.sha256 === sha256) return toAdminMedia(await this.refreshed(byId, now));
-      throw new AppError('CONFLICT', `"${id}" already holds another video or transcript. A media id never changes; import this one under a new id.`);
+    if (byId && byId.sha256 !== sha256) throw new AppError('CONFLICT', `"${id}" already holds another video or transcript. A media id never changes; import this one under a new id.`);
+    if (byId && !(byId.status === 'unavailable' && byId.provider !== 'youtube')) return toAdminMedia(await this.refreshed(byId, now));
+    if (!byId) {
+      const bySha = await this.library.bySha(sha256);
+      if (bySha) throw new AppError('CONFLICT', `This part and transcript are already in the library as "${bySha.id}"; pin that one.`);
     }
-    const bySha = await this.library.bySha(sha256);
-    if (bySha) throw new AppError('CONFLICT', `This part and transcript are already in the library as "${bySha.id}"; pin that one.`);
+    const source = await this.library.byId(part.of);
+    const problems = partProblems(body, part, source);
+    if (problems.length) throw validationFailed(problems);
+    const src = source!;
     const host = this.host(src.provider!);
     await this.storeTranscript(store, id, sha256, transcript);
 
@@ -122,11 +123,20 @@ export class VideoService {
     let cut = false;
     if (src.provider !== 'youtube') {
       if (!host.clip) throw new AppError('DEPENDENCY_UNAVAILABLE', `${src.provider} cannot cut a part on this server.`);
-      const name = clipName(id, sha256);
+      // An entry whose cut failed to encode is cut again, under a name of its own (so its retry adopts the new cut).
+      const name = byId ? recutName(id, sha256, byId.providerRef!) : clipName(id, sha256);
       const found = host.findClip ? await this.ask(() => host.findClip!(name), { id, provider: src.provider }) : null;
       ref = found ?? (await this.ask(() => host.clip!(src.providerRef!, { from: part.from, to: part.to }, name), { id, provider: src.provider })).ref;
       cut = !found;
-      log.info('MEDIA_VIDEO_CLIPPED', found ? 'a part found its earlier cut on the host' : 'a part was cut on the host', { id, of: part.of, from: part.from, to: part.to, ref, adopted: !!found });
+      log.info('MEDIA_VIDEO_CLIPPED', found ? 'a part found its earlier cut on the host' : 'a part was cut on the host', { id, of: part.of, from: part.from, to: part.to, ref, adopted: !!found, again: !!byId });
+    }
+    if (byId) {
+      if (!(await this.library.recut(id, byId.providerRef!, ref, now))) {
+        const after = await this.library.byId(id);
+        if (cut && after?.providerRef !== ref) await this.removeCut(host, ref, id);
+        return toAdminMedia(after!);
+      }
+      return toAdminMedia((await this.library.byId(id))!);
     }
     const record: Omit<MediaRecord, 'createdAt' | 'updatedAt'> = {
       id,
@@ -147,7 +157,8 @@ export class VideoService {
     };
     if (!(await this.library.create(record, actor, now))) {
       const raced = await this.library.byId(id);
-      if (cut && raced?.providerRef !== ref) await this.removeCut(host, ref, id);
+      // Our cut goes unless the winner holds it (a cut we adopted by name included: the winner made its own or holds this one).
+      if (src.provider !== 'youtube' && raced?.providerRef !== ref) await this.removeCut(host, ref, id);
       if (raced?.sha256 === sha256) return toAdminMedia(raced);
       throw new AppError('CONFLICT', `"${id}" or this part was taken while importing; list the library and pin the entry there.`);
     }
@@ -160,7 +171,8 @@ export class VideoService {
    * is ready and measures the length we hold (within 2 s); unavailable when the host gave up. Whatever else: as it is.
    */
   async check(id: string, now = new Date()): Promise<AdminMedia> {
-    const v = await this.video(id);
+    const v = await this.library.byId(id);
+    if (!v || v.kind !== 'video') throw new AppError('NOT_FOUND', `No video "${id}".`);
     return toAdminMedia(await this.refreshed(v, now, true));
   }
 

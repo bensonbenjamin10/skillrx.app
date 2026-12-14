@@ -248,7 +248,7 @@ export const media = content.table(
     check('media_video_ck', sql`${t.kind} <> 'video' or (${t.provider} in ('youtube', 'cloudflare-stream', 'vimeo') and ${t.providerRef} is not null and ${t.title} is not null and ${t.durationSec} > 0)`),
     check(
       'media_part_ck',
-      sql`(${t.partOf} is null and ${t.partFrom} is null and ${t.partTo} is null and ${t.sourceDurationSec} is null) or (${t.kind} = 'video' and ${t.partOf} is not null and ${t.partFrom} >= 0 and ${t.partTo} > ${t.partFrom} and ${t.partTo} <= ${t.sourceDurationSec})`,
+      sql`(${t.partOf} is null and ${t.partFrom} is null and ${t.partTo} is null and ${t.sourceDurationSec} is null) or (${t.kind} = 'video' and ${t.partOf} is not null and ${t.partFrom} is not null and ${t.partTo} is not null and ${t.sourceDurationSec} is not null and ${t.partFrom} >= 0 and ${t.partTo} > ${t.partFrom} and ${t.partTo} <= ${t.sourceDurationSec})`,
     ),
   ],
 );

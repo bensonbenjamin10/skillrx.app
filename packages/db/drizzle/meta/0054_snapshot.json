@@ -1,5 +1,5 @@
 {
-  "id": "98612bc8-6169-4d2e-8263-b2c7b9f84f72",
+  "id": "c9f7155d-a15b-47fa-b698-ce9dbf5bee5d",
   "prevId": "e05b4cbf-66f8-4470-8965-f1644ab0d8c8",
   "version": "7",
   "dialect": "postgresql",
@@ -2026,7 +2026,7 @@
         },
         "media_part_ck": {
           "name": "media_part_ck",
-          "value": "(\"content\".\"media\".\"part_of\" is null and \"content\".\"media\".\"part_from\" is null and \"content\".\"media\".\"part_to\" is null and \"content\".\"media\".\"source_duration_sec\" is null) or (\"content\".\"media\".\"kind\" = 'video' and \"content\".\"media\".\"part_of\" is not null and \"content\".\"media\".\"part_from\" >= 0 and \"content\".\"media\".\"part_to\" > \"content\".\"media\".\"part_from\" and \"content\".\"media\".\"part_to\" <= \"content\".\"media\".\"source_duration_sec\")"
+          "value": "(\"content\".\"media\".\"part_of\" is null and \"content\".\"media\".\"part_from\" is null and \"content\".\"media\".\"part_to\" is null and \"content\".\"media\".\"source_duration_sec\" is null) or (\"content\".\"media\".\"kind\" = 'video' and \"content\".\"media\".\"part_of\" is not null and \"content\".\"media\".\"part_from\" is not null and \"content\".\"media\".\"part_to\" is not null and \"content\".\"media\".\"source_duration_sec\" is not null and \"content\".\"media\".\"part_from\" >= 0 and \"content\".\"media\".\"part_to\" > \"content\".\"media\".\"part_from\" and \"content\".\"media\".\"part_to\" <= \"content\".\"media\".\"source_duration_sec\")"
         }
       },
       "isRLSEnabled": false

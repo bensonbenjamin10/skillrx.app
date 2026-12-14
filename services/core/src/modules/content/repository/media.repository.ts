@@ -64,6 +64,15 @@ export class DrizzleMedia implements MediaLibrary {
     await this.handle.db.update(media).set({ status: 'ready', updatedAt: now }).where(and(eq(media.id, id), eq(media.status, 'processing')));
   }
 
+  async recut(id: string, failedRef: string, ref: string, now: Date): Promise<boolean> {
+    const done = await this.handle.db
+      .update(media)
+      .set({ providerRef: ref, status: 'processing', updatedAt: now })
+      .where(and(eq(media.id, id), eq(media.status, 'unavailable'), eq(media.providerRef, failedRef)))
+      .returning({ id: media.id });
+    return done.length > 0;
+  }
+
   async markUnavailable(id: string, now: Date): Promise<void> {
     await this.handle.db.update(media).set({ status: 'unavailable', updatedAt: now }).where(and(eq(media.id, id), eq(media.status, 'processing')));
   }

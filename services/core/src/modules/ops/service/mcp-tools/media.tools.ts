@@ -149,7 +149,7 @@ const checkVideo = writeTool({
   input: z.object({ id: MediaId }),
   async prepare({ api }, { id }): Promise<PreparedChange> {
     const was = await callJson<AdminMedia>(api, { method: 'GET', path: `${M}/${seg(id)}` });
-    if (was.kind !== 'video') throw new ToolRefusal('MCP_VIDEO_NOT_WHOLE', `"${id}" is a picture, not a video.`);
+    if (was.kind !== 'video') throw new ToolRefusal('MCP_MEDIA_NOT_VIDEO', `"${id}" is a picture, not a video.`);
     return {
       headline: `Check ${id} with ${was.provider}`,
       facts: [

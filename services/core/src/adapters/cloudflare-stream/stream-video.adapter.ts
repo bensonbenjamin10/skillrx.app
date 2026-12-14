@@ -73,17 +73,25 @@ export class StreamVideoHost implements VideoHost {
   }
 
   async findClip(name: string): Promise<string | null> {
-    const q = new URLSearchParams({ search: name });
+    // `video_name` is Stream's exact match on meta.name (not `search`, a slow partial match that large libraries may refuse).
+    const q = new URLSearchParams({ video_name: name });
     const body = (await hostJson(this.fetchImpl, `${API}/${this.cfg.accountId}/stream?${q.toString()}`, { headers: { authorization: `Bearer ${this.cfg.apiToken}` } })) as StreamList;
-    // `search` matches part of a name: keep only this exact name, newest first.
+    // Keep only this exact name, newest first.
     const hits = (body.result ?? []).filter((v) => v.meta?.name === name && v.uid && VIDEO_REF['cloudflare-stream'].test(v.uid));
     hits.sort((a, b) => (b.created ?? '').localeCompare(a.created ?? ''));
     return hits[0]?.uid ?? null;
   }
 
+  /** Stream's DELETE answers 200 with no JSON body promised: only the status is read. */
   async remove(ref: string): Promise<void> {
     this.check(ref);
-    await hostJson(this.fetchImpl, `${API}/${this.cfg.accountId}/stream/${ref}`, { method: 'DELETE', headers: { authorization: `Bearer ${this.cfg.apiToken}` } });
+    let res: Response;
+    try {
+      res = await this.fetchImpl(`${API}/${this.cfg.accountId}/stream/${ref}`, { method: 'DELETE', headers: { authorization: `Bearer ${this.cfg.apiToken}` }, signal: AbortSignal.timeout(10_000) });
+    } catch {
+      throw new VideoHostFailure('VIDEO_HOST_UNAVAILABLE', 'the video host could not be reached');
+    }
+    if (!res.ok && res.status !== 404) throw new VideoHostFailure('VIDEO_HOST_UNAVAILABLE', `the video host answered ${res.status}`);
   }
 
   async playback(ref: string, range: { start?: number; end?: number }, now: Date): Promise<VideoPlayback> {

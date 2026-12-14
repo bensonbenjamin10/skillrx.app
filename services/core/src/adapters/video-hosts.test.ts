@@ -107,7 +107,7 @@ describe('StreamVideoHost', () => {
     ] };
     const g = fake(reply(200, list));
     expect(await new StreamVideoHost(cfg, g as unknown as typeof fetch).findClip('skillrx:mr-clip:0123')).toBe(clipUid);
-    expect((g.mock.calls[0] as unknown as [string])[0]).toBe('https://api.cloudflare.com/client/v4/accounts/acc/stream?search=skillrx%3Amr-clip%3A0123');
+    expect((g.mock.calls[0] as unknown as [string])[0]).toBe('https://api.cloudflare.com/client/v4/accounts/acc/stream?video_name=skillrx%3Amr-clip%3A0123');
     expect(await new StreamVideoHost(cfg, fake(reply(200, { result: [] })) as unknown as typeof fetch).findClip('x')).toBeNull();
   });
   it('refuses a clip answer without a video id', async () => {
