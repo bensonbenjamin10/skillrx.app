@@ -11,7 +11,8 @@ import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
 import { linkPieces } from '../concepts/linkPieces';
 import { useLitText } from '../concepts/litText';
 import { useReaderTheme } from '../theme';
-import { useFindWords } from './findWords';
+import { useListenLine } from '../listen/line';
+import { cutFound, useFindWords } from './findWords';
 import { PlayLinkSpan } from './PlayLinkSpan';
 
 /**
@@ -45,8 +46,13 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const lined = useMarkLines(pieces);
   // The block a concept link opened the note at: its words carry the link's tint for a moment.
   const lit = useLitText();
-  const runs =
-    pieces === null
+  // The reading line (Listen): the sentence being said, tinted behind its words; a whole part where it has no range.
+  const heard = useListenLine(anchor);
+  const heardCut = Array.isArray(heard) && pieces === null && !found ? cutFound(spans, [heard]) : null;
+  const tinted =
+    heardCut?.map((p, i) => (p.found ? <Text key={i} style={{ backgroundColor: t.listenLine }}>{p.spans.map(run)}</Text> : p.spans.map((s, j) => run(s, `${i}.${j}`)))) ?? null;
+  const drawn =
+    tinted ?? (pieces === null
       ? found
         ? found.map((p, i) => (p.found ? <Text key={i} style={{ backgroundColor: t.keptWash }}>{p.spans.map(run)}</Text> : p.spans.map((s, j) => run(s, `${i}.${j}`))))
         : spans.map(run)
@@ -58,7 +64,8 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
           ) : (
             p.spans.map((s, j) => run(s, `${i}.${j}`))
           ),
-        );
+        ));
+  const runs = heard && !tinted ? <Text style={{ backgroundColor: t.listenLine }}>{drawn}</Text> : drawn;
   const words = lit ? <Animated.Text style={{ backgroundColor: lit }}>{runs}</Animated.Text> : runs;
   return (
     <Text style={style} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>

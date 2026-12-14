@@ -1,6 +1,7 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
 import { READER_BAR, useReaderContents, useReaderLayout, useReaderMoved, type ReaderContentsValue } from '@skillrx/ui';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { HeadphonesIcon } from './listen/HeadphonesIcon';
 import { useReaderTheme } from './theme';
 
 const WEB = Platform.OS === 'web';
@@ -12,6 +13,8 @@ interface Props {
   progress: number;
   onClose: () => void;
   onTheme: () => void;
+  /** Listen (boards Listen*, D-50): lit while listening, when the time slot reads "Listening". Absent: no button. */
+  listen?: { on: boolean; onPress: () => void };
 }
 
 /**
@@ -30,9 +33,10 @@ const TIME_SLOT = 76;
  * The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"), one bar on every size: close, the topic's title
  * over the progress line, the note's time left, and Aa. On tablet and web the title and bar span the reading column
  * (from the layout seam), with the time at the column's right edge, and one Contents button beside Aa. The slot always holds the note's time; free
- * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading.
+ * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading. Listen sits just
+ * before Aa: it starts from the section in view, and while listening it is lit and the time slot reads "Listening".
  */
-export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }: Props) {
+export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, listen }: Props) {
   const t = useReaderTheme();
   const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
@@ -54,7 +58,11 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
       <Animated.View style={[styles.where, column]}>
         <View style={styles.line}>
           <Text numberOfLines={1} style={[styles.title, { color: t.secondary }]}>{title}</Text>
-          <Text style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
+          {listen?.on ? (
+            <Text style={[styles.meta, styles.listening, { color: t.tealText }]}>Listening</Text>
+          ) : (
+            <Text style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
+          )}
         </View>
         <View style={[styles.track, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>
       </Animated.View>
@@ -67,6 +75,13 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
                 <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
               ))}
             </View>
+          </View>
+        </Pressable>
+      ) : null}
+      {listen ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={listen.on ? 'Stop listening' : 'Listen from this section'} {...(WEB ? { 'aria-pressed': listen.on } : { accessibilityState: { selected: listen.on } })} onPress={listen.onPress} style={styles.icon}>
+          <View style={[styles.lit, listen.on ? { backgroundColor: t.tealTint } : null]}>
+            <HeadphonesIcon color={listen.on ? t.tealText : t.ink} />
           </View>
         </Pressable>
       ) : null}
@@ -89,6 +104,7 @@ const styles = StyleSheet.create({
   title: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   flex: { flex: 1 },
   meta: { width: TIME_SLOT, textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  listening: { fontFamily: font.uiSemibold },
   track: { height: 3, borderRadius: 2 },
   // Lit while the list is showing beside the note: a 36 disc inside the 44 target.
   lit: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },

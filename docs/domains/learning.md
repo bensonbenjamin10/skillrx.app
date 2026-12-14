@@ -814,6 +814,14 @@ doctor has scrolled; then saves it (debounced, and at once on close, tab hidden 
 on the device until the server answers; and shows the server's verdict and the explanation. "Still confused?" is
 offered once `misses` on a question reaches two.
 
+**Listen in the reader** (R1-161, app part 1 of R1-25; boards Listen*, D-50; `apps/learner/src/reader/listen/`). The
+reader bar's Listen starts from the section in view, reading content's manifest (`GET /v1/topics/:slug/listen`) and
+playing each recorded section's file in turn to the note's end; the sentence being said is tinted and the page follows
+it until the doctor scrolls away ("Back to the reading line"). At a quick check the voice pauses and the check is
+answered on screen as ever (spoken answers are P5). Nothing new is recorded in learning yet: listening counts through
+the reading beat until billing's listen beat (P4), the voice stops at the meter's block stop, and the listen place
+(resume) comes with P5. Ask on the player opens Ask Rx on the sentence just read, with its `RxAnchor`.
+
 **A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
 phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
 stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's
