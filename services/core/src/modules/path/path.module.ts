@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AiModule } from '../ai';
 import { ContentModule } from '../content';
 import { CurriculumModule } from '../curriculum';
 import { LearningModule } from '../learning';
@@ -10,6 +11,8 @@ import { PublicPreviewController } from './http/public-preview.controller';
 import { SwitchController } from './http/switch.controller';
 import { TodayController } from './http/today.controller';
 import { WeeksController } from './http/weeks.controller';
+import { PLAN_SAYS } from './repository/plan-says';
+import { DrizzlePlanSays } from './repository/plan-says.repository';
 import { PLAN_SETTINGS } from './repository/plan-settings';
 import { DrizzlePlanSettings } from './repository/plan-settings.repository';
 import { GOAL_HISTORY, PROFILES, REMINDER_AUDIENCE, REMINDERS } from './repository/profiles';
@@ -28,6 +31,7 @@ import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
 import { WeeksPreviewService } from './service/weeks-preview.service';
+import { WeeksSayService } from './service/weeks-say.service';
 import { WeeksService } from './service/weeks.service';
 import { PathEraser } from './repository/eraser.repository';
 
@@ -45,12 +49,13 @@ export class PathCoreModule {}
 
 /**
  * Owns the doctor's goal, the daily reminder, the plan and Today. Reads the catalogue through curriculum's service,
- * the live topic map through content's, and finished topics through learning's.
+ * the live topic map through content's, and finished topics through learning's. Plan with Rx reads what a doctor
+ * typed through the ai context's AiService (ADR-0018).
  */
 @Module({
-  imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
+  imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule, AiModule],
   controllers: [ProfileController, TodayController, SwitchController, LibraryController, LibraryBookController, PathPlanController, WeeksController, PublicPreviewController],
-  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, LibraryBookService, PathPlanService, WeeksService, WeeksPreviewService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
+  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, LibraryBookService, PathPlanService, WeeksService, WeeksPreviewService, WeeksSayService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }, { provide: PLAN_SAYS, useClass: DrizzlePlanSays }],
   // Engagement's reminder reads Today and the reminder audience (R1-13).
   exports: [PathCoreModule, TodayService],
 })

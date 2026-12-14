@@ -80,6 +80,7 @@ const TABLES: Record<string, Entry> = {
 
   'path.profiles': erased('goal, exam date, reminder time and place', (d) => ({ doctor_id: d.id, segment: 'resident', daily_minutes: 30, timezone: 'Asia/Kolkata', reminder_time: '07:30' })),
   'path.plan_settings': erased('the days they set and what they asked to read first', (d) => ({ doctor_id: d.id, days: j([{ date: '2026-12-18', minutes: 0 }]), version: 1 })),
+  'path.plan_says': erased('how many typed requests Rx read for them on their latest reading day', (d) => ({ doctor_id: d.id, day: '2026-12-14', count: 3 })),
   'path.goal_changes': erased('the history of their goal', (d) => ({ doctor_id: d.id, from: j({ examId: 'neet-pg' }), to: j({ examId: 'ini-cet' }), topics_finished: 2 })),
 
   'learning.positions': erased('where they stopped reading', (d) => ({ doctor_id: d.id, ...topic, block_id: 'b1', at: NOW })),

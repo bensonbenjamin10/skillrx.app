@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { PreviewWeeksBody, WeeksPreviewResponse } from '@skillrx/contracts';
+import type { DailyMinutes, PreviewWeeksBody, WeeksPreviewResponse } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { firstMockAhead } from '../domain/preview';
 import { NOT_FINISHED } from '../domain/switch';
-import { previewOf } from '../domain/weeks-preview';
+import { previewOf, type PreviewWorld } from '../domain/weeks-preview';
 import { LaidPlanService } from './laid-plan.service';
 
 /**
@@ -17,7 +17,11 @@ import { LaidPlanService } from './laid-plan.service';
 export class WeeksPreviewService {
   constructor(@Inject(LaidPlanService) private readonly plans: LaidPlanService) {}
 
-  async preview(doctorId: string, body: PreviewWeeksBody, now = new Date()): Promise<WeeksPreviewResponse> {
+  /**
+   * The doctor's plan as it stands, and the way to lay it over other settings (what `previewOf` reads), with the
+   * path's order of the notes. Refuses a setup that is not finished.
+   */
+  async world(doctorId: string, now = new Date()): Promise<{ world: PreviewWorld; order: ReadonlyMap<string, number>; dailyMinutes: DailyMinutes }> {
     const mine = await this.plans.saved(doctorId, now);
     if (!mine) throw new AppError('VALIDATION_FAILED', NOT_FINISHED);
     const { goal, when } = mine;
@@ -25,11 +29,17 @@ export class WeeksPreviewService {
     const { kept, topics } = laid.weeks;
     // Both plans are laid at the limit that holds for the doctor now, so they differ only by the proposal.
     const lay = (s: typeof kept) => this.plans.over(laid, goal, when, s, context.limit);
+    return {
+      world: { kept, context, topics, before: lay(kept), lay, firstMock: firstMockAhead(when.start, when.today, goal.targetDate), exam: { name: goal.exam.name, date: goal.targetDate } },
+      order: new Map(laid.plan.queue.map((t, n) => [t.slug, n] as const)),
+      dailyMinutes: goal.dailyMinutes,
+    };
+  }
+
+  async preview(doctorId: string, body: PreviewWeeksBody, now = new Date()): Promise<WeeksPreviewResponse> {
+    const { world } = await this.world(doctorId, now);
     const step = body.step ?? 'final';
-    const outcome = previewOf(
-      { settings: body.settings, step, days: body.days ?? null, occasion: body.occasion ?? null },
-      { kept, context, topics, before: lay(kept), lay, firstMock: firstMockAhead(when.start, when.today, goal.targetDate), exam: { name: goal.exam.name, date: goal.targetDate } },
-    );
+    const outcome = previewOf({ settings: body.settings, step, days: body.days ?? null, occasion: body.occasion ?? null }, world);
     if (!outcome.ok) {
       log.info('WEEKS_PREVIEW_REFUSED', 'a preview of a change to a doctor’s weeks was refused', { code: outcome.code });
       throw new AppError(outcome.code, outcome.message);
