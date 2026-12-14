@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { audit, bookParts, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
+import { audit, bookParts, books, bookSections, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
 import type { TopicDocument, TopicDocumentV1 } from '@skillrx/contracts';
 import { and, asc, count, desc, eq, gt, inArray, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
@@ -8,7 +8,7 @@ import { DB } from '../../../platform/database.module';
 import type { BookRecord, ChapterRecord } from '../domain/model';
 import { summaryOf, type VersionSummary } from '../domain/version-summary';
 import { writeAudit } from './audit.repository';
-import type { AuditRecord, Catalogue, TocTopic } from './catalogue';
+import type { AuditRecord, BookParts, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
 
 /** One instance at a time stores the summaries of old versions. */
@@ -113,7 +113,13 @@ export class DrizzleCatalogue implements Catalogue {
   async toc(bookSlug: string) {
     const book = await this.book(bookSlug);
     if (!book) return null;
-    const chs = await this.handle.db.select(chapterCols).from(chapters).where(eq(chapters.bookId, book.id)).orderBy(asc(chapters.number));
+    const chs = await this.handle.db
+      .select({ ...chapterCols, partNumber: bookParts.number, sectionNumber: bookSections.number })
+      .from(chapters)
+      .leftJoin(bookParts, eq(bookParts.id, chapters.partId))
+      .leftJoin(bookSections, eq(bookSections.id, chapters.sectionId))
+      .where(eq(chapters.bookId, book.id))
+      .orderBy(asc(chapters.number));
     // Each live note's summary (title, depth, sections, checks) is read from its own columns, never from the document.
     const rows = await this.handle.db
       .select({ id: topics.id, versionId: topicVersions.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta: topicVersions.meta, outline: topicVersions.outline, checks: topicVersions.checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
@@ -151,9 +157,24 @@ export class DrizzleCatalogue implements Catalogue {
       const s = summary(r);
       const list = byChapter.get(r.chapterId) ?? [];
       if (!list.length) byChapter.set(r.chapterId, list);
-      list.push({ slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null });
+      list.push({ slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null, aliases: s.meta.aliases ?? [] });
     }
     return { book, chapters: chs.map((c) => ({ ...c, topics: byChapter.get(c.id) ?? [] })) };
+  }
+
+  async parts(bookId: string): Promise<BookParts> {
+    const rows = await this.handle.db
+      .select({ number: bookParts.number, title: bookParts.title, section: bookSections.number, sectionTitle: bookSections.title })
+      .from(bookParts)
+      .leftJoin(bookSections, eq(bookSections.partId, bookParts.id))
+      .where(eq(bookParts.bookId, bookId))
+      .orderBy(asc(bookParts.number), asc(bookSections.number));
+    const parts: BookParts = [];
+    for (const r of rows) {
+      const part = parts[parts.length - 1]?.number === r.number ? parts[parts.length - 1]! : parts[parts.push({ number: r.number, title: r.title, sections: [] }) - 1]!;
+      if (r.section !== null && r.sectionTitle !== null) part.sections.push({ number: r.section, title: r.sectionTitle });
+    }
+    return parts;
   }
 
   /**

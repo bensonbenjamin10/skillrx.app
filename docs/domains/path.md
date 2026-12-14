@@ -718,10 +718,11 @@ and the check count on the version row at publish, and window the list in the ap
 Actor: a doctor with the whole of Harrison's in front of them (20 parts, 492 chapters, 500 notes in time) who wants
 to open a part, see every chapter in it, and find one chapter fast by name, abbreviation, number or page.
 
-**Part a (contracts only, nothing served yet).** The screens are written against these; the routes join `routes` and
-are served with part b, and until then the old `/v1/library` pair is the Library.
+Four reads, in `routes.path` (`libraryHome`, `libraryPart`, `libraryContents`, `libraryStates`), served by
+`LibraryBookController` and `LibraryBookService`; the rules are pure, in `domain/library-book.ts`. The old
+`/v1/library` pair is unchanged and stays until the new screens replace the old ones.
 
-| Route (part b) | Answer | What it is |
+| Route | Answer | What it is |
 | --- | --- | --- |
 | `GET /v1/library/subjects/:subject/home` | `LibraryHome` | The parts in book order with their counts; Continue; Today's topic and its part; "Where you stand"; `contentsHash` |
 | `GET /v1/library/subjects/:subject/parts/:number` | `LibraryPart` | One part: its sections, every chapter with or without notes, the notes as rows; a chapter with no note names the nearest note |
@@ -733,6 +734,19 @@ strings). `:number` is digits only (`5`, never `05`), so one part has one addres
 that sit in no part (a book whose contents were never imported); where parts are listed it comes last, and only when
 some chapter sits in no part. Each answer is null until onboarding is finished, as `/v1/library` is. Shapes:
 `packages/contracts/src/library-book.ts`.
+
+NOT_FOUND (404) is the answer for: a subject that is no specialty; a part the book does not have (0 when every
+chapter sits in a part, a number past the last); a part number that is not plain digits (`05`, `five`, `1.5`); and,
+on the three routes other than Home, a subject with nothing published.
+
+**One read of the book for each request.** The service asks content once for the whole book (`TopicMapService.liveBook`:
+the book `liveMap` would choose, with its parts, sections and every chapter; six queries), derives the planner's
+map from that same read (`tocOfBook`, the chapters that have notes) and hands it to `LaidPlanService.lay`, so "today",
+every minute and every plan week are the ones Today and the Path answer; then asks learning for the doctor's shelf in
+this book. The number of queries does not grow with the book (a whole Home is about a dozen, none made twice).
+`contents` reads nothing of the doctor's once the subject is known. A chapter with no last page stored is answered
+as ending where the next begins, so `pages.to` is null only for the book's last chapter in every book, imported or
+typed in by hand.
 
 The book is the one with live notes, as in the Library today: a subject whose book has contents but no note
 published yet answers `book: null` on Home (with `elsewhere`), and its other three routes are NOT_FOUND.
@@ -766,7 +780,8 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
 ### Find (`findInLibrary`, `packages/contracts/src/library-find.ts`, pure)
 
 One rule, run by the app over the contents it holds (so Find answers as a doctor types, with no request, and works
-offline) and by the admin tool on the server (part b), so the two always agree. There is no server Find route.
+offline) and by the admin tool `try_library_find` on the server (`ops.md`), which reads the same contents route and
+calls the same function, so the two always agree. There is no server Find route.
 
 What is typed and what the book prints are folded the same way (`foldForFind`, `library-fold.ts`): lower case; accents
 removed; apostrophes deleted, so "alzheimers" is "Alzheimer’s"; every other dash, punctuation mark and symbol a space;
@@ -800,10 +815,31 @@ c difficile, guillain barre, 310, 13, 3, p 2300, a one-page chapter, part 5, AKI
 part 5 first, its notes ahead), mening, fungal, a book with no parts, a book with no notes, 500 notes with 12 other
 names each.
 
-Known limits, for part b and the screens: `page 9000` (past the book) answers the last chapter, as the open-ended
-last chapter must; an alias equal to the printed chapter name turns "In Ch 130 · …" into "Also called …" (the
-document cannot know the chapter's name, so part b's import warns of it); no note may carry `aliases` on an
-environment until this build is deployed there (an older server refuses the key).
+Known limits: `page 9000` (past the book) answers the last chapter, as the open-ended last chapter must. An alias
+equal to the printed chapter name would turn "In Ch 130 · …" into "Also called …"; the document cannot know the
+chapter's name, so content refuses it when the note is checked or imported (`content.md`, rule 10). No note may carry
+`aliases` on an environment until this build is deployed there (an older server refuses the key).
+
+### At full size (`test/library-book-scale.integration.test.ts`)
+
+The whole of Harrison's 21e with 500 live notes (one real 44 KB note and 499 copies of its row, each with twelve other
+names), read by a doctor with 200 notes finished and 60 part-read, on a local Postgres 16 (14 Dec 2026; median and
+95th percentile of 15 reads in process, and the size of the answer before compression):
+
+| Read | p50 | p95 | Size |
+| --- | --- | --- | --- |
+| Home | 145 ms | 187 ms | 10 KB |
+| Part 5 (117 chapters) | 138 ms | 164 ms | 140 KB |
+| Contents | 39 ms | 43 ms | 289 KB |
+| States | 140 ms | 162 ms | 53 KB |
+| Today (unchanged, for comparison) | 30 ms | 36 ms | 24 KB |
+| Path plan (unchanged, for comparison) | 148 ms | 174 ms | 79 KB |
+
+About 100 ms of Home, a part, the states and the Path plan is ONE query: the doctor's shelf opens the document of
+every note they have touched (260 here) to count its blocks and read its checks' answers (`Topics.noteFacts`). Read
+from stored columns the same facts take under 5 ms (measured). That is the next row (LEDGER R1-96); it is not needed
+while a subject has a handful of notes. The contents are large only because every note here has twelve other names;
+the app fetches them once for each `contentsHash`.
 
 ## The Path (R1-37, `domain/path-plan.ts`, pure)
 

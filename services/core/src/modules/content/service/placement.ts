@@ -1,4 +1,4 @@
-import type { TopicDocument } from '@skillrx/contracts';
+import { foldForFind, type TopicDocument } from '@skillrx/contracts';
 import type { Issue } from '../../../platform/errors';
 import type { DraftWrite, Placement } from '../domain/lifecycle';
 import type { Catalogue } from '../repository/catalogue';
@@ -9,7 +9,8 @@ export type Resolved = { ok: true; placement: Placement; draft: DraftWrite } | {
 /**
  * Finds where a document goes (its book and chapter must exist: PUT them first) and builds the draft to write, with
  * provenance captured now: the book (title, edition, short label) and chapter title as they are at import, the pages,
- * the drafting model.
+ * the drafting model. Two rules only content can check, since it knows the chapter: the pages sit inside the
+ * chapter's, and no other name of the note (`topic.aliases`) is the chapter's printed name again.
  */
 export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument): Promise<Resolved> {
   const found = await catalogue.chapter(doc.topic.book, doc.topic.chapter);
@@ -23,6 +24,11 @@ export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument):
   const p = doc.source.pages;
   if (p.from < chapter.pageFrom || (chapter.pageTo !== null && (p.to ?? p.from) > chapter.pageTo))
     return { ok: false, issues: [{ path: 'source.pages', message: `pages ${p.from}–${p.to ?? p.from} are outside chapter ${chapter.number} (pages ${chapter.pageFrom}–${chapter.pageTo ?? '…'})` }] };
+  // Find reads the printed chapter name already and lists the note under it ("In Ch 130 · Infectious Arthritis").
+  // The same words as another name would turn that line into "Also called …", which is not what the book says.
+  const printed = foldForFind(chapter.title);
+  const again = (doc.topic.aliases ?? []).flatMap((alias, n) => (foldForFind(alias) === printed ? [{ path: `topic.aliases.${n}`, message: `"${alias}" is the printed name of chapter ${chapter.number}; Find reads it already, so leave it out` }] : []));
+  if (again.length) return { ok: false, issues: again };
   return {
     ok: true,
     placement: { chapterId: chapter.id, sortOrder: doc.topic.order },
