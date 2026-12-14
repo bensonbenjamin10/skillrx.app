@@ -37,14 +37,23 @@ export interface Look {
 export const lookOf = (m: { style?: HighlightStyle; colour?: HighlightColour }): Look => ({ style: m.style ?? 'highlight', colour: m.colour ?? 'yellow' });
 const sameLook = (a: Look, b: Look) => a.style === b.style && a.colour === b.colour;
 
-/** A mark of one call, ready to judge: its place, Rx's line, the app's id for it (if any) and its look. */
+/**
+ * A mark of one call, ready to judge: its place, Rx's line, the app's id for it (if any), the look a new highlight
+ * takes, and `names`: the look the mark itself named (null: none, or a mark of Rx's). Only a named look restyles a
+ * highlight she has (review M1: an older app, or "Keep them" on her red underline, never turns it yellow).
+ */
 export interface MarkIn {
   n: number;
   place: Place;
   label: string | null;
   id: string | null;
   look: Look;
+  names: Partial<Look> | null;
 }
+
+/** What a doctor's mark names of a look; null when it names none, and always for Rx's marks. */
+export const namedLook = (origin: 'doctor' | 'rx', m: { style?: HighlightStyle; colour?: HighlightColour }): Partial<Look> | null =>
+  origin === 'rx' || (!m.style && !m.colour) ? null : { ...(m.style ? { style: m.style } : {}), ...(m.colour ? { colour: m.colour } : {}) };
 
 /** What content says of a place in the live note. */
 export type PlaceNow = { ok: true; print: string | null } | { ok: false };
@@ -55,8 +64,9 @@ export interface MarkOutcome {
   id: string | null;
   already: boolean;
   reason: HighlightDrop | null;
-  /** An `already` highlight this call restyled, and its look before: the call's Undo puts it back. */
+  /** An `already` highlight this call restyled: its look before and the look it was given. The call's Undo puts `was` back only where the row still has `to` (review M2). */
   was?: Look;
+  to?: Look;
 }
 
 export const placeOf = (a: RxAnchor): Place => ({ block: a.block, part: a.part ?? null, cell: a.cell ?? null, range: a.range ?? null });
@@ -94,9 +104,9 @@ export const labelOf = (origin: KeepHighlightsBody['origin'], label: string | un
  */
 export function bodyKey(b: KeepHighlightsBody): string {
   const marks = [...b.marks].sort((x, y) => x.n - y.n).map((m) => {
-    const look = lookOf(m);
     // A mark without an id or a look hashes as before R1-24a, so a call queued by an older app still matches its record.
-    const extra = m.id || m.style || m.colour ? [m.id ?? null, look.style, look.colour] : [];
+    // A look named outright is another call than none (it restyles; none does not).
+    const extra = m.id || m.style || m.colour ? [m.id ?? null, m.style ?? null, m.colour ?? null] : [];
     return [m.n, placeKey(placeOf(m.anchor)), labelOf(b.origin, m.label), ...extra];
   });
   return JSON.stringify([b.topic, b.version, b.origin.by, b.origin.by === 'rx' ? b.origin.turn : null, marks]);
@@ -123,8 +133,8 @@ export type Judged =
 /**
  * What becomes of each mark, in the order sent.
  * - A place the note does not have is dropped (`place`).
- * - A place the doctor has highlighted, and that still fits, is `already`: nothing is added. In another style or
- *   colour, that highlight is restyled (R1-24a).
+ * - A place the doctor has highlighted, and that still fits, is `already`: nothing is added. A doctor's mark that
+ *   names another style or colour restyles it (R1-24a); a mark that names none leaves its look.
  * - A highlight there that no longer fits (other words at the same range since a republish) is replaced: it was not
  *   drawn, and left in place it would let nothing new be made there.
  * - A second mark of the call on the same place is the first one's highlight.
@@ -140,9 +150,14 @@ export function judge(marks: readonly MarkIn[], now: readonly PlaceNow[], existi
     if (!at || !at.ok) return { n: m.n, reason: 'place' };
     const key = placeKey(m.place);
     const first = mine.get(key);
+    // The first mark of the call on a place decides its look (review L4).
     if (first !== undefined) return { n: m.n, sameAs: first };
     const prior = there.get(key);
-    if (prior && fitsNow(prior, at)) return sameLook(prior, m.look) ? { n: m.n, already: prior.id } : { n: m.n, already: prior.id, restyle: { to: m.look, was: { style: prior.style, colour: prior.colour } } };
+    if (prior && fitsNow(prior, at)) {
+      const was: Look = { style: prior.style, colour: prior.colour };
+      const to: Look = { ...was, ...m.names };
+      return sameLook(was, to) ? { n: m.n, already: prior.id } : { n: m.n, already: prior.id, restyle: { to, was } };
+    }
     if (m.id && taken.has(m.id)) return { n: m.n, reason: 'idTaken' };
     // A replaced one that did not fit was not counted, so the new one takes room as any other.
     if (left <= 0) return { n: m.n, reason: 'limit' };
@@ -163,6 +178,6 @@ export function outcomeOf(judged: readonly Judged[], ids: ReadonlyMap<number, st
     const id = 'already' in j ? j.already : 'sameAs' in j ? idOf.get(j.sameAs) : ids.get(j.n);
     if (!id) return { n: j.n, id: null, already: false, reason: 'idTaken' };
     idOf.set(j.n, id);
-    return { n: j.n, id, already: !('add' in j), reason: null, ...('restyle' in j && j.restyle ? { was: j.restyle.was } : {}) };
+    return { n: j.n, id, already: !('add' in j), reason: null, ...('restyle' in j && j.restyle ? { was: j.restyle.was, to: j.restyle.to } : {}) };
   });
 }

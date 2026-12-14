@@ -1,12 +1,12 @@
 import { KeepHighlightsBody } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { anchorOf, bodyKey, fitsNow, judge, labelOf, outcomeOf, type Place, placeKey, placeOf, type PlaceNow, type StoredHighlight, type Look } from './highlights';
+import { anchorOf, bodyKey, fitsNow, judge, labelOf, outcomeOf, type Place, placeKey, placeOf, type PlaceNow, type StoredHighlight, type Look, namedLook } from './highlights';
 
 const place = (block: string, part: string | null = null, range: [number, number] | null = null, cell: number | null = null): Place => ({ block, part, cell, range });
 const here = (print: string | null = null): PlaceNow => ({ ok: true, print });
 const stored = (id: string, p: Place, print: string | null = null): StoredHighlight => ({ ...p, id, doctorId: 'd', batchId: 'b0', n: 1, topicSlug: 't', topicVersion: 1, print, origin: 'doctor', askId: null, label: null, style: 'highlight', colour: 'yellow', createdAt: new Date(0) });
 const YELLOW: Look = { style: 'highlight', colour: 'yellow' };
-const mark = (n: number, p: Place, label: string | null = null, look: Look = YELLOW, id: string | null = null) => ({ n, place: p, label, id, look });
+const mark = (n: number, p: Place, label: string | null = null, look: Look = YELLOW, id: string | null = null, names: Partial<Look> | null = look === YELLOW ? null : look) => ({ n, place: p, label, id, look, names });
 
 describe('a place', () => {
   it('goes to an anchor and back, with nothing set that the note does not name', () => {
@@ -78,7 +78,15 @@ describe('word marks drawn with the pen (R1-24a)', () => {
   it('a mark in another look on a place she has restyles it, and the outcome keeps the old look for the Undo', () => {
     const j = judge([mark(1, a, null, red)], [here('v1:aa')], [stored('h-a', a, 'v1:aa')], 300);
     expect(j).toEqual([{ n: 1, already: 'h-a', restyle: { to: red, was: YELLOW } }]);
-    expect(outcomeOf(j, new Map())).toEqual([{ n: 1, id: 'h-a', already: true, reason: null, was: YELLOW }]);
+    expect(outcomeOf(j, new Map())).toEqual([{ n: 1, id: 'h-a', already: true, reason: null, was: YELLOW, to: red }]);
+  });
+  it('a mark that names no look, or only a colour, keeps the rest of the look she gave it (review M1)', () => {
+    const redLine = { ...stored('h-a', a, 'v1:aa'), ...red };
+    expect(judge([mark(1, a, null, YELLOW, null, null)], [here('v1:aa')], [redLine], 300)).toEqual([{ n: 1, already: 'h-a' }]);
+    expect(judge([mark(1, a, null, YELLOW, null, { colour: 'blue' })], [here('v1:aa')], [redLine], 300)).toEqual([{ n: 1, already: 'h-a', restyle: { to: { style: 'underline', colour: 'blue' }, was: red } }]);
+    expect(namedLook('rx', { style: 'circle' })).toBeNull();
+    expect(namedLook('doctor', {})).toBeNull();
+    expect(namedLook('doctor', { colour: 'ink' })).toEqual({ colour: 'ink' });
   });
   it("the app's id is kept with a new mark; an id that names another highlight is dropped", () => {
     expect(judge([mark(1, a, null, red, 'app-1')], [here('v1:aa')], [], 300, new Set())).toEqual([{ n: 1, add: { n: 1, place: a, print: 'v1:aa', label: null, replaces: null, id: 'app-1', look: red } }]);

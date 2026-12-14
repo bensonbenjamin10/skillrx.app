@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { highlightBatches, highlights } from '@skillrx/db/schema/learning';
-import { and, asc, eq, inArray, isNull, lt, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, lt, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import { judge, type MarkOutcome, outcomeOf, type StoredHighlight } from '../domain/highlights';
+import { judge, type Look, type MarkOutcome, outcomeOf, type StoredHighlight } from '../domain/highlights';
 import type { Highlights, KeepResult, NewBatch, StoredBatch } from './highlights';
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -118,21 +118,46 @@ export class DrizzleHighlights implements Highlights {
     });
   }
 
-  undo(batchId: string, doctorId: string, now: Date): Promise<number> {
+  undo(batchId: string, doctorId: string, now: Date): Promise<{ removed: number; restored: number }> {
     return this.locked(doctorId, now, async (tx) => {
       const [prior] = await tx.select().from(highlightBatches).where(eq(highlightBatches.id, batchId)).limit(1);
       if (!prior) {
         await tx.insert(highlightBatches).values({ id: batchId, doctorId, createdAt: now, undoneAt: now }).onConflictDoNothing({ target: highlightBatches.id });
-        return 0;
+        return { removed: 0, restored: 0 };
       }
-      if (prior.doctorId !== doctorId) return 0;
+      if (prior.doctorId !== doctorId) return { removed: 0, restored: 0 };
       const gone = await tx.delete(highlights).where(and(eq(highlights.doctorId, doctorId), eq(highlights.batchId, batchId))).returning({ id: highlights.id });
-      // Those it restyled take their old look back (once: an undone call is not undone again).
+      // Those it restyled take their old look back (once: an undone call is not undone again), only where the row
+      // still has the look this call gave it: a later call's restyle is never overwritten (review M2).
+      let restored = 0;
       if (!prior.undoneAt)
-        for (const o of (prior.outcome as MarkOutcome[] | null) ?? []) if (o.was && o.id) await tx.update(highlights).set(o.was).where(and(eq(highlights.id, o.id), eq(highlights.doctorId, doctorId)));
+        for (const o of (prior.outcome as MarkOutcome[] | null) ?? [])
+          if (o.was && o.to && o.id) {
+            const back = await tx
+              .update(highlights)
+              .set(o.was)
+              .where(and(eq(highlights.id, o.id), eq(highlights.doctorId, doctorId), eq(highlights.style, o.to.style), eq(highlights.colour, o.to.colour)))
+              .returning({ id: highlights.id });
+            restored += back.length;
+            // A later call restyled it since: this call's look is taken out of that call's chain, so undoing the later
+            // one goes back to what was there before both (review M2).
+            if (!back.length) await this.splice(tx, doctorId, batchId, o.id, o.to, o.was);
+          }
       if (!prior.undoneAt) await tx.update(highlightBatches).set({ undoneAt: now }).where(eq(highlightBatches.id, batchId));
-      return gone.length;
+      return { removed: gone.length, restored };
     });
+  }
+
+  /** The calls of the doctor's still standing that restyled `id` from `to`: they now restyled it from `was`. */
+  private async splice(tx: Tx, doctorId: string, undone: string, id: string, to: Look, was: Look): Promise<void> {
+    const later = await tx
+      .select({ id: highlightBatches.id, outcome: highlightBatches.outcome })
+      .from(highlightBatches)
+      .where(and(eq(highlightBatches.doctorId, doctorId), isNull(highlightBatches.undoneAt), ne(highlightBatches.id, undone), sql`${highlightBatches.outcome} @> ${JSON.stringify([{ id }])}::jsonb`));
+    for (const b of later) {
+      const outcome = (b.outcome as MarkOutcome[]).map((o) => (o.id === id && o.was && o.was.style === to.style && o.was.colour === to.colour ? { ...o, was } : o));
+      await tx.update(highlightBatches).set({ outcome }).where(eq(highlightBatches.id, b.id));
+    }
   }
 
   /** Under the lock too: a keep that found this highlight "already there" never answers with one that has just gone. */

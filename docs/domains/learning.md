@@ -583,10 +583,18 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   highlight (every row before R1-24a; an older app draws every mark that way). A mark may carry the app's own `id`
   (a uuid), so a gesture queued offline (an eraser sweep, R1-24b) can name it before the reply; an id that already
   names another highlight (another place, or another doctor's) drops that mark with `idTaken`, and nothing is
-  written under it. A mark in another style or colour on a place she already has restyles that highlight
-  (`already: true, restyled: true`); the call's Undo puts the old look back (stored in the call's outcome as `was`)
-  and removes nothing. A mark with no id or look hashes as before, so a call queued by an older app still matches its
-  record. A pen mark answered `noteChanged` stays free ink in the app.
+  written under it. A doctor's mark that names another style or colour on a place she already has restyles that
+  highlight (`already: true, restyled: true`); a mark that names none (an older app, today's highlighter) and every
+  mark of Rx's leave its look, so "Keep them" never turns her red underline yellow. The first mark of a call on a
+  place decides. The call's Undo removes nothing and puts the old look back (`restored` in its reply, so the app
+  redraws), only where the row still has the look this call gave it; if a later call restyled it since, this call
+  is taken out of that call's chain, so undoing the later one goes back to the look before both. A mark with no id or
+  look hashes as before, so a call queued by an older app still matches its record. Ids: any case, answered in lower
+  case, never the nil uuid; the reply's id is the one to use (a place she has answers with its highlight's id, not
+  the id sent), and the app rewrites queued gestures that named the sent id; after `idTaken` it sends the mark again
+  with a new mark id and a new batch id. A pen mark answered `noteChanged` stays free ink in the app. Still 60 calls a
+  minute (20 marks a call): the weighted cost of the Pen plan (v2.1, N-M6) comes with ink's sync (R1-24b, part 5),
+  and the pen app's offline flush waits for it.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

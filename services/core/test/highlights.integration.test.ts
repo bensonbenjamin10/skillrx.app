@@ -356,8 +356,20 @@ describe('Highlights: the limits', () => {
     // The same place in another look restyles it; the call's Undo puts the underline back and removes nothing.
     const again = await service.keep(me, call2, body([{ n: 1, anchor: WORDS, style: 'circle', colour: 'blue' }]), at);
     expect(again.kept).toEqual([{ n: 1, already: true, restyled: true, highlight: expect.objectContaining({ id: mine, style: 'circle', colour: 'blue' }) }]);
-    expect(await service.undo(me, call2, at)).toEqual({ removed: 0 });
+    expect(await service.undo(me, call2, at)).toEqual({ removed: 0, restored: 1 });
     expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ id: mine, style: 'underline', colour: 'red' })]);
+    // A mark that names no look (an older app, or "Keep them" from Rx) leaves her red underline as it is (review M1),
+    // and answers with her highlight's id, not the id it sent (review M4: the app rewrites what it queued).
+    const plain = await service.keep(me, randomUUID(), body([{ n: 1, anchor: WORDS, id: randomUUID() }]), at);
+    expect(plain.kept).toEqual([{ n: 1, already: true, highlight: expect.objectContaining({ id: mine, style: 'underline', colour: 'red' }) }]);
+    // Undo out of order (review M2): blue, then ink; undoing blue leaves ink, then undoing ink goes back to red, the look before both.
+    const [blue, ink] = [randomUUID(), randomUUID()];
+    await service.keep(me, blue, body([{ n: 1, anchor: WORDS, colour: 'blue' }]), at);
+    await service.keep(me, ink, body([{ n: 1, anchor: WORDS, colour: 'ink' }]), at);
+    expect(await service.undo(me, blue, at)).toEqual({ removed: 0 });
+    expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ style: 'underline', colour: 'ink' })]);
+    expect(await service.undo(me, ink, at)).toEqual({ removed: 0, restored: 1 });
+    expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ style: 'underline', colour: 'red' })]);
     // Her id, sent by another doctor, or by her for another place: dropped, nothing written under it.
     expect((await service.keep(them, randomUUID(), body([{ n: 1, anchor: WORDS, id: mine }]), at)).dropped).toEqual([{ n: 1, reason: 'idTaken' }]);
     expect((await service.keep(me, randomUUID(), body([{ n: 1, anchor: ROW, id: mine }]), at)).dropped).toEqual([{ n: 1, reason: 'idTaken' }]);

@@ -55,9 +55,9 @@ export interface Highlights {
   /**
    * Undo of a call: its highlights go, those it restyled take their old look back, and the call is marked undone, for good (an undone call's record is never
    * purged). An id never seen is recorded as undone, so the call writes nothing when it arrives. Another doctor's id:
-   * nothing happens. Returns how many highlights went.
+   * nothing happens. Returns how many highlights went, and how many took their old look back.
    */
-  undo(batchId: string, doctorId: string, now: Date): Promise<number>;
+  undo(batchId: string, doctorId: string, now: Date): Promise<{ removed: number; restored: number }>;
   /** Removes one highlight of the doctor's; how many went (0 or 1). */
   remove(id: string, doctorId: string, now: Date): Promise<number>;
 }

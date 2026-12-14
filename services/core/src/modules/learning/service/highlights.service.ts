@@ -4,7 +4,7 @@ import { HIGHLIGHTS_PER_TOPIC_MAX, type Highlight, type HighlightsRemovedRespons
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { PlaceReadService } from '../../content';
-import { bodyKey, fitsNow, highlightView, labelOf, lookOf, type MarkOutcome, placeOf, type StoredHighlight } from '../domain/highlights';
+import { bodyKey, fitsNow, highlightView, labelOf, lookOf, type MarkOutcome, namedLook, placeOf, type StoredHighlight } from '../domain/highlights';
 import { RateWindow } from '../domain/rate-window';
 import { HIGHLIGHTS, type Highlights, type StoredBatch } from '../repository/highlights';
 import { RX_ASKS, type RxAsks } from '../repository/rx-asks';
@@ -47,7 +47,7 @@ export class HighlightsService {
     if (prior) return this.again(prior, doctorId, bodyHash);
     this.guard(doctorId, now);
     if (body.origin.by === 'rx') await this.ownAsk(doctorId, body.origin.turn, body.topic);
-    const marks = body.marks.map((m) => ({ n: m.n, place: placeOf(m.anchor), label: labelOf(body.origin, m.label), id: m.id ?? null, look: lookOf(m) }));
+    const marks = body.marks.map((m) => ({ n: m.n, place: placeOf(m.anchor), label: labelOf(body.origin, m.label), id: m.id ?? null, look: lookOf(m), names: namedLook(body.origin.by, m) }));
     const live = await this.notes.places(
       body.topic,
       marks.map((m) => m.place),
@@ -93,9 +93,9 @@ export class HighlightsService {
    */
   async undo(doctorId: string, batchId: string, now = new Date()): Promise<HighlightsRemovedResponse> {
     if (!(await this.highlights.batch(batchId))) this.guard(doctorId, now);
-    const removed = await this.highlights.undo(batchId, doctorId, now);
-    log.info('HIGHLIGHTS_UNDONE', 'a keep was undone', { removed });
-    return { removed };
+    const { removed, restored } = await this.highlights.undo(batchId, doctorId, now);
+    log.info('HIGHLIGHTS_UNDONE', 'a keep was undone', { removed, restored });
+    return { removed, ...(restored ? { restored } : {}) };
   }
 
   async remove(doctorId: string, id: string, now = new Date()): Promise<HighlightsRemovedResponse> {

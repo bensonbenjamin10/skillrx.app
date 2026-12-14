@@ -36,13 +36,25 @@ export type HighlightColour = z.infer<typeof HighlightColour>;
  * became of it. `label`: Rx's line for the mark; kept only with `origin: rx` (trimmed; an empty one is not kept).
  * `id` (R1-24a): the app's own id for the highlight it makes, so a gesture queued offline (an eraser sweep) can name
  * it before the reply comes; without one the server makes it. `style` and `colour`: left out, a yellow highlight. A
- * mark on a place she already has, in another style or colour, restyles that highlight (`restyled` in the reply).
+ * mark of the doctor's that names another style or colour, on a place she already has, restyles that highlight
+ * (`restyled` in the reply); a mark that names none, and every mark of Rx's, leaves its look. Two marks of one call
+ * on one place: the first decides.
+ *
+ * For the app: the reply's highlight id is the one to use. It is not always the id sent: a place she already has
+ * answers with that highlight's id (also for a second mark of the call on the same place). Rewrite any queued gesture
+ * that named the sent id. After `idTaken`, send that mark again with a new mark id and a new batch id.
  */
+/** The app's id for a mark: any case, answered in lower case; never the nil uuid (an app bug, review L3). */
+const AppMarkId = z
+  .uuid()
+  .refine((id) => !/^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(id), { message: 'the nil uuid is not an id' })
+  .transform((id) => id.toLowerCase());
+
 export const HighlightMark = z.strictObject({
   n: z.number().int().min(1).max(99),
   anchor: RxAnchor,
   label: z.string().max(200).optional(),
-  id: z.uuid().optional(),
+  id: AppMarkId.optional(),
   style: HighlightStyle.optional(),
   colour: HighlightColour.optional(),
 });
@@ -103,7 +115,8 @@ export type KeepHighlightsResponse = z.infer<typeof KeepHighlightsResponse>;
 export const HighlightsResponse = z.object({ topic: Slug, version: z.number().int(), highlights: z.array(Highlight), limit: z.number().int() });
 export type HighlightsResponse = z.infer<typeof HighlightsResponse>;
 
-export const HighlightsRemovedResponse = z.object({ removed: z.number().int().nonnegative() });
+/** `restored` (R1-24a): highlights an undone call had restyled that took their old look back; the app redraws them. */
+export const HighlightsRemovedResponse = z.object({ removed: z.number().int().nonnegative(), restored: z.number().int().positive().optional() });
 export type HighlightsRemovedResponse = z.infer<typeof HighlightsRemovedResponse>;
 
 const SlugOnly = z.object({ slug: Slug }).strict();
