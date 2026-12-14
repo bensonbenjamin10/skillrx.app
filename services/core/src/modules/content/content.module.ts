@@ -42,6 +42,9 @@ import { SavedReadService } from './service/saved-read.service';
 import { SEARCH_READS } from './repository/search-reads';
 import { DrizzleSearchReads } from './repository/search-reads.repository';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
+import { ConceptsService } from './service/concepts.service';
+import { CONCEPTS } from './repository/concepts';
+import { DrizzleConcepts } from './repository/concepts.repository';
 
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
 @Module({
@@ -66,6 +69,8 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     GroundingReadService,
     SavedReadService,
     PlaceReadService,
+    ConceptsService,
+    { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },

@@ -1,8 +1,10 @@
 import { sql } from 'drizzle-orm';
-import { type AnyPgColumn, boolean, check, customType, foreignKey, index, integer, jsonb, pgSchema, smallint, text, timestamp, unique, uniqueIndex, uuid, vector, type PgTableExtraConfigValue } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, check, customType, foreignKey, index, integer, jsonb, smallint, text, timestamp, unique, uniqueIndex, uuid, vector, type PgTableExtraConfigValue } from 'drizzle-orm/pg-core';
 
-/** The content context owns this schema. No other context reads these tables (CLAUDE.md §2). */
-export const content = pgSchema('content');
+import { content } from './content-namespace';
+
+export { content };
+export { conceptHomes, conceptLinks, conceptQuestions } from './content-concepts';
 
 /**
  * A licensed reference book, the source of notes (never the reading). `specialty_id` is the curriculum catalogue's

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminTopicDetail, type AuditList, pictureAssets, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused, videoPins } from '@skillrx/contracts';
+import { type AdminTopicDetail, conceptSpans, type AuditList, pictureAssets, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused, videoPins } from '@skillrx/contracts';
 import type { z } from 'zod';
 import { issuesOf } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
@@ -8,6 +8,7 @@ import { DirectoryService } from '../../identity';
 import { blockIdChanges, keptIdIssues, publishMediaIssues, removedIdIssues } from '../domain/document';
 import { decidePublish, decideWithdraw, type PublishCheck } from '../domain/lifecycle';
 import { draftOf, lastPublishedOf } from '../domain/model';
+import { ConceptTaken, takenIssues } from '../domain/concepts';
 import { CATALOGUE, type Catalogue } from '../repository/catalogue';
 import { MEDIA, type MediaLibrary } from '../repository/media';
 import { TOPICS, type Actor, type Topics } from '../repository/topics';
@@ -16,6 +17,7 @@ import { validationFailed } from './issues';
 import { resolveDocument } from './placement';
 import { DOCUMENT_SCHEMA, type DocumentSchema } from './rules';
 import { SearchIndexer } from './search-indexer.service';
+import { ConceptsService } from './concepts.service';
 import { toDetail, toSummary } from './wire';
 
 /** Admin: the doctor's sign-off that publishes a draft (D-19), withdrawal, and the views around them. */
@@ -28,6 +30,7 @@ export class PublishingService {
     @Inject(DOCUMENT_SCHEMA) private readonly schema: DocumentSchema,
     @Inject(MEDIA) private readonly media: MediaLibrary,
     @Inject(SearchIndexer) private readonly indexer: SearchIndexer,
+    @Inject(ConceptsService) private readonly concepts: ConceptsService,
   ) {}
 
   async list() {
@@ -49,12 +52,21 @@ export class PublishingService {
   async publish(slug: string, body: PublishBody, actor: Actor, now = new Date()): Promise<AdminTopicDetail> {
     const reviewer = await this.directory.publicName(actor.doctorId);
     if (!reviewer) throw validationFailed([{ path: 'reviewer', message: 'the trust line names you: set your name (PATCH /v1/me) before signing off' }]);
-    const check = await this.check(slug, body);
+    const checked = await this.check(slug, body);
+    const check = checked?.check ?? null;
     const sign = { contentHash: body.contentHash, note: body.note, signerId: actor.doctorId, reviewer, acceptedRemoved: body.acceptRemovedBlockIds ?? [] };
-    const res = await this.topics.mutate(slug, (s) => decidePublish(s, slug, sign, check), actor, now);
+    const res = await this.topics.mutate(slug, (s) => decidePublish(s, slug, sign, check), actor, now).catch((e: unknown) => {
+      // Another note was signed off with one of these concepts after the early check: the slug's key refused this one.
+      if (!(e instanceof ConceptTaken) || !checked) throw e;
+      log.warn('CONTENT_CONCEPT_TAKEN', `topic ${slug}`, { concepts: e.taken.map((t) => t.slug) });
+      throw validationFailed(takenIssues(checked.doc, e.taken));
+    });
     if (!res.ok) throw new AppError(res.refusal.code, res.refusal.message);
     if (res.changed) {
       log.info('CONTENT_PUBLISHED', `topic ${slug}`, { reviewer, signerId: actor.doctorId });
+      const declared = checked?.doc.concepts?.length ?? 0;
+      const links = checked?.concepts ?? 0;
+      if (declared || links) log.info('CONTENT_CONCEPTS_WRITTEN', `topic ${slug}`, { declared, links });
       // Its passages went into the index with the publish; their vectors come with the next tick, started now.
       this.indexer.nudge();
     }
@@ -79,7 +91,7 @@ export class PublishingService {
    * state is left to the decision under the lock (a retry, a changed draft, no draft), so this returns null there.
    * The decision refuses if the published version compared against here is no longer the newest one.
    */
-  private async check(slug: string, body: PublishBody): Promise<PublishCheck | null> {
+  private async check(slug: string, body: PublishBody): Promise<{ check: PublishCheck; doc: TopicDocument; concepts: number } | null> {
     const s = await this.topics.find(slug);
     const d = draftOf(s);
     if (!d || d.contentHash !== body.contentHash) return null;
@@ -109,7 +121,13 @@ export class PublishingService {
       ...removedIdIssues(blockIdChanges(parsed.data, published).removed, body.acceptRemovedBlockIds),
     ];
     if (issues.length) throw validationFailed(issues);
-    return { placement: r.placement, baseVersionId: base?.id ?? null };
+    // A concept has one live home: refused here early; the write under the lock refuses it again if one lands meanwhile.
+    const concepts = await this.concepts.check(parsed.data);
+    if (concepts.taken.length) {
+      log.warn('CONTENT_CONCEPT_TAKEN', `topic ${slug}`, { concepts: concepts.taken.map((t) => t.slug) });
+      throw validationFailed(takenIssues(parsed.data, concepts.taken));
+    }
+    return { check: { placement: r.placement, baseVersionId: base?.id ?? null }, doc: parsed.data, concepts: conceptSpans(parsed.data).length };
   }
 
   /**
