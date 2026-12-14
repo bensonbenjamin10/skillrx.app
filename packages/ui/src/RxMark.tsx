@@ -1,6 +1,7 @@
 import { color, font } from '@skillrx/tokens';
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
+import { useReducedMotion } from './useReducedMotion';
 
 export interface RxMarkProps {
   /** 24: inline beside a line Rx says. 28: beside Rx's answer in a conversation. 32: the brand mark and Ask Rx's header. */
@@ -30,14 +31,7 @@ export function RxMark({ size = 24, hidden, state = 'idle', tint = color.teal, o
   const letters = LETTERS[size];
   const reading = state === 'reading' && !hidden;
   const turn = useRef(new Animated.Value(0)).current;
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    let live = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((on) => live && setStill(on));
-    return () => {
-      live = false;
-    };
-  }, []);
+  const still = useReducedMotion();
   useEffect(() => {
     if (!reading || still) return;
     const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: TURN_MS, easing: Easing.linear, useNativeDriver: Platform.OS !== 'web' }));

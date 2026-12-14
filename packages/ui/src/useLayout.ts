@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
-import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
+import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
+import { readerLayoutFor, type ReaderLayout } from './readerLayout';
 import { besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
@@ -21,6 +22,15 @@ export function useCarded(kind: ContentKind = 'feed', aside = false): boolean {
 export function useButtonRowStacks(): boolean {
   const { width } = useWindowDimensions();
   return buttonRowStacksAt(width);
+}
+
+/**
+ * A value that changes whenever the window is resized or turned, and at no other time: for telling a change inside the
+ * window (a panel opening) from the window itself changing. It says nothing of the window's size; the layouts do.
+ */
+export function useWindowShape(): string {
+  const { width, height } = useWindowDimensions();
+  return `${width}x${height}`;
 }
 
 /** Whether the reader's side panel is open, and whether it is Ask Rx's (wider): set by `ReaderScreen` for everything inside it. */
