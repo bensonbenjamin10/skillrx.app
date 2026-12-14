@@ -13,7 +13,7 @@ import { SAVE_COPY, savedSection, type SaveTarget } from '../saved/model';
 import { SaveSheet } from '../saved/SaveSheet';
 import { useSavedList } from '../saved/useSavedList';
 import { useSaveSheet } from '../saved/useSaveSheet';
-import { scopeFrom, type SearchPick, type SearchRow } from './model';
+import { rxWords, scopeFrom, type SearchPick, type SearchRow } from './model';
 import { RecentList } from './RecentList';
 import { ScopeChips } from './ScopeChips';
 import { SearchBody } from './SearchBody';
@@ -53,16 +53,40 @@ export function SearchScreen() {
   const recent = useRecent();
   const { search, words, more, retry } = useSearch(query, scope);
   // Rx reads the words of the results on screen: the last search that answered (a new one starts a new thread).
-  const shown = useRef('');
-  if (search.state === 'ready') shown.current = words;
-  const rx = useSearchRx(words.length < 2 ? '' : shown.current);
+  const [answered, setAnswered] = useState('');
+  const now = rxWords(search, answered);
+  if (now !== answered) setAnswered(now);
+  const rx = useSearchRx(now);
   const asking = rx.layer === 'open';
   const followUp = useRef<ComponentRef<typeof Pressable>>(null);
   const toSource: Parameters<typeof SearchRxCard>[0]['onSource'] = (src) => router.push({ pathname: '/topic/[slug]', params: { slug: src.topic.slug, at: src.block } });
   // The layer closed beside the results: the keyboard goes back to the row that opened it (rule 21).
+  // Only a close made with the keys hands the keyboard back to the row (its ring would mark a tap, design S1).
+  const byKeys = useRef(false);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const keys = () => (byKeys.current = true);
+    const touch = () => (byKeys.current = false);
+    document.addEventListener('keydown', keys, true);
+    document.addEventListener('pointerdown', touch, true);
+    return () => {
+      document.removeEventListener('keydown', keys, true);
+      document.removeEventListener('pointerdown', touch, true);
+    };
+  }, []);
+  const toFollowUp = () => {
+    const row = followUp.current as unknown as HTMLElement | null;
+    if (byKeys.current) return void setTimeout(() => row?.focus?.(), 0);
+    if (Platform.OS !== 'web' || !row) return;
+    // A tap closed it: the sheet hands focus back to the row as it goes, with no ring wanted; it is let go of.
+    const drop = (e: FocusEvent) => e.target === row && row.blur();
+    document.addEventListener('focusin', drop);
+    setTimeout(() => document.removeEventListener('focusin', drop), 1000);
+    if (document.activeElement === row) row.blur();
+  };
   const closeRx = () => {
     rx.close();
-    setTimeout(() => (followUp.current as unknown as { focus?: () => void } | null)?.focus?.(), 0);
+    toFollowUp();
   };
   // The words stay out of the URL and the title (the contract's rule: they never sit in logs or history).
   usePageTitle('Search');
@@ -171,7 +195,7 @@ export function SearchScreen() {
             asking ? (
               // Rx beside the results, the pane's full height, its field at the foot (design P3).
               <View style={styles.rxPane}>
-                <SearchAskRx frame="pane" rx={rx} online={online} onSource={toSource} onClosed={closeRx} />
+                <SearchAskRx frame="pane" rx={rx} online={online} onSource={toSource} onClosed={toFollowUp} />
               </View>
             ) : !start && chosen ? (
               <View style={styles.pane}>{opener(chosen)}</View>
@@ -213,7 +237,7 @@ export function SearchScreen() {
             }}
             onScope={setScope}
             card={<SearchRxCard rx={rx} online={online} onSource={toSource} />}
-            last={canFollowUp(rx.thread) ? <FollowUpRow ref={followUp} lit={asking && two} onPress={rx.open} /> : null}
+            last={canFollowUp(rx.thread) ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} /> : null}
           />
         )}
       </AppScreen>
@@ -223,8 +247,8 @@ export function SearchScreen() {
         </Sheet>
       )}
       {two ? null : (
-        <SearchAskRxSheet rx={rx}>
-          <SearchAskRx frame="sheet" rx={rx} online={online} onSource={toSource} />
+        <SearchAskRxSheet rx={rx} onClosed={toFollowUp}>
+          <SearchAskRx frame="sheet" rx={rx} online={online} onSource={toSource} onClosed={toFollowUp} />
         </SearchAskRxSheet>
       )}
       <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} />

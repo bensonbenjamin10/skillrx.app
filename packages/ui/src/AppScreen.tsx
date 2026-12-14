@@ -155,9 +155,14 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
             <ScrollView ref={scrollRef} style={styles.fill} contentContainerStyle={styles.pane} refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={onScroll ? 16 : undefined}>
               {children}
             </ScrollView>
-            <ScrollView style={styles.fill} contentContainerStyle={[styles.pane, asideFills ? styles.grow : null]}>
-              {aside}
-            </ScrollView>
+            {asideFills ? (
+              // A pane that fills holds its own foot (Ask Rx's field) and scrolls inside itself.
+              <View style={[styles.fill, styles.pane]}>{aside}</View>
+            ) : (
+              <ScrollView style={styles.fill} contentContainerStyle={styles.pane}>
+                {aside}
+              </ScrollView>
+            )}
           </View>
         </View>
       </View>
@@ -254,6 +259,5 @@ const styles = StyleSheet.create({
   panes: { flex: 1, flexDirection: 'row', gap: space.xxl },
   beside: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   pane: { paddingBottom: PAGE_END },
-  grow: { flexGrow: 1 },
   bar: { backgroundColor: color.surface, borderTopWidth: 1, borderTopColor: color.border },
 });
