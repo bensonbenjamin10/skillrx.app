@@ -1,16 +1,19 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { RowChevron, useAppLayout } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { PREVIEW_ID } from '../NotePreview';
 import { StateMark } from '../StateMark';
 import type { FindRow } from './findView';
 import { Marked } from './Marked';
+
+const web = Platform.OS === 'web';
 
 /**
  * One of Find's rows (boards LibFind*): a note (its mark, its title or the alias or chapter name that matched, one
  * line, High yield), a chapter with no note yet (a dashed ring, "no note yet"), or a section (its number in teal).
  * Parts are drawn as Home's part rows by the card.
  */
-export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'part' }>; onPress: () => void }) {
+export function FindRowView({ row, lit, onPress }: { row: Exclude<FindRow, { kind: 'part' }>; lit?: boolean; onPress: () => void }) {
   // A phone's meta line is the short one, so it never wraps (design pass M1).
   const phone = useAppLayout().layoutClass === 'phone';
   if (row.kind === 'section')
@@ -40,7 +43,10 @@ export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'p
       accessibilityRole="button"
       accessibilityLabel={`${row.title}.${row.also ? ` ${row.also.text}.` : ''} ${row.line.replace(/ · /g, ', ')}${row.highYield ? ', high yield' : ''}.`}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      accessibilityHint={lit ? 'Chosen. Press again to open the note' : undefined}
+      {...(web && lit ? { 'aria-controls': PREVIEW_ID } : null)}
+      {...(web && lit ? { 'aria-current': 'true' as const } : null)}
+      style={({ pressed }) => [styles.row, lit && styles.lit, pressed && styles.pressed]}
     >
       <StateMark state={row.state} />
       <View style={styles.words}>
@@ -63,6 +69,9 @@ export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'p
 const styles = StyleSheet.create({
   row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: space.sm, paddingHorizontal: space.lg },
   pressed: { opacity: 0.7 },
+  // Previewed beside the results (board LibFindWeb): a teal wash and a teal rule at its left edge.
+  // The rule takes 3 of the row's padding, so the words do not move when it is lit.
+  lit: { backgroundColor: color.tealTint, borderLeftWidth: 3, borderLeftColor: color.teal, borderRadius: radius.md, paddingLeft: space.lg - 3 },
   words: { flex: 1, gap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   quiet: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
