@@ -15,16 +15,19 @@ export const SECTION_NOTES_PER_TOPIC_MAX = 200;
 /**
  * Create, edit, delete or restore. `step`: 1 to create; an edit sends the step it knows + 1 (409 CONFLICT when the
  * server has that step or a higher one with another body: reload the note and show hers). The same step and body again
- * is the same call. `deleted: true` deletes (text not needed); the toast's Undo sends the text again with the next step.
- * Deleted text is cleared 30 days after the delete. `version`: the note version on screen, kept with the heading's
- * words so a section changed since shows the note as "from an earlier version".
+ * is the same call. `deleted: true` deletes (text not needed); the toast's Undo sends the text again with the next step
+ * (past the note's limit only within 10 minutes of the delete). A note deleted 30 days ago is gone, words and all (an
+ * Undo after that makes it again, as a new note). `version`: the note version on screen, kept with the heading's words
+ * so a section changed since shows the note as "from an earlier version".
  */
 /** Plain text: line breaks and tabs are fine; no other control character (Postgres cannot store a NUL at all). */
 const NOTE_TEXT = /^(?:[^\p{Cc}]|[\n\t])*$/u;
+/** A note's step (stored as a Postgres integer). Line breaks sent as CRLF or CR are read as LF. */
+const Step = z.number().int().min(1).max(2_147_483_647);
 
 export const SectionNoteBody = z.union([
-  z.strictObject({ topic: Slug, version: z.number().int().min(1), section: z.union([ContentId, z.literal('')]), text: z.string().trim().min(1).max(SECTION_NOTE_TEXT_MAX).regex(NOTE_TEXT, 'a note is plain text'), step: z.number().int().min(1) }),
-  z.strictObject({ step: z.number().int().min(2), deleted: z.literal(true) }),
+  z.strictObject({ topic: Slug, version: z.number().int().min(1), section: z.union([ContentId, z.literal('')]), text: z.string().transform((t) => t.replace(/\r\n?/g, '\n')).pipe(z.string().trim().min(1).max(SECTION_NOTE_TEXT_MAX).regex(NOTE_TEXT, 'a note is plain text')), step: Step }),
+  z.strictObject({ step: Step.min(2), deleted: z.literal(true) }),
 ]);
 export type SectionNoteBody = z.infer<typeof SectionNoteBody>;
 

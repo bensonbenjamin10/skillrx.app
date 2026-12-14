@@ -8,7 +8,7 @@ import { learning } from './learning-namespace';
  * `topic_version` and `heading_print` (content's `b1:` print of the heading, null for '') are where it was written,
  * so a section changed since shows the note as from an earlier version. `step` orders the sends of the note (create 1,
  * then one more per edit, delete or restore); `body_hash` is the last send's body, so the same send again is answered
- * from the row. `text`: null once a deleted note has stood deleted 30 days. Rows are kept while the account lives.
+ * from the row. A note deleted 30 days ago is deleted for good (the notes clock, hourly).
  */
 export const sectionNotes = learning.table(
   'section_notes',
@@ -17,7 +17,7 @@ export const sectionNotes = learning.table(
     doctorId: uuid('doctor_id').notNull(),
     topicSlug: text('topic_slug').notNull(),
     section: text('section').notNull(),
-    text: text('text'),
+    text: text('text').notNull(),
     topicVersion: integer('topic_version').notNull(),
     headingPrint: text('heading_print'),
     step: integer('step').notNull(),
@@ -30,6 +30,7 @@ export const sectionNotes = learning.table(
     primaryKey({ columns: [t.doctorId, t.id] }),
     index('section_notes_note_idx').on(t.doctorId, t.topicSlug),
     check('section_notes_step_ck', sql`${t.step} >= 1`),
-    check('section_notes_text_ck', sql`${t.text} is null or char_length(${t.text}) between 1 and 2000`),
+    check('section_notes_text_ck', sql`char_length(${t.text}) between 1 and 2000`),
+    index('section_notes_deleted_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
   ],
 );

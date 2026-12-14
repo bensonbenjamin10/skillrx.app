@@ -47,6 +47,7 @@ import { SectionNotesController } from './http/section-notes.controller';
 import { SECTION_NOTES } from './repository/section-notes';
 import { DrizzleSectionNotes } from './repository/section-notes.repository';
 import { SectionNotesService } from './service/section-notes.service';
+import { SectionNotesScheduler } from './service/section-notes.scheduler';
 import { SavedLabelsController } from './http/saved-labels.controller';
 import { SavedController } from './http/saved.controller';
 import { SearchController } from './http/search.controller';
@@ -88,6 +89,7 @@ import { LearningEraser } from './repository/eraser.repository';
     HighlightsService,
     InkService,
     SectionNotesService,
+    SectionNotesScheduler,
     { provide: CARDS, useClass: DrizzleCards },
     { provide: CARD_REPORTS, useClass: DrizzleCardReports },
     { provide: ATTEMPTS, useClass: DrizzleAttempts },

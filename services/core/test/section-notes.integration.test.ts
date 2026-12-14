@@ -5,6 +5,7 @@ import { routes, SECTION_NOTES_PER_TOPIC_MAX, TERMS_VERSION } from '@skillrx/con
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { SectionNotesService } from '../src/modules/learning/service/section-notes.service';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -116,6 +117,11 @@ describe('Typed notes (R1-24c): a doctor writes a note on a section, edits it, d
     expect((await put(randomUUID(), note('h-what', 'Too new.', 1, 9))).json.error.issues[0].path).toBe('version');
     expect(code(await put(randomUUID(), note('h-what', 'bell\u0007', 1)))).toBe('VALIDATION_FAILED');
     expect(code(await put(randomUUID(), note('h-what', 'x'.repeat(2001), 1)))).toBe('VALIDATION_FAILED');
+    expect(code(await put(randomUUID(), note('h-what', 'x', 2 ** 31)))).toBe('VALIDATION_FAILED');
+    // Line breaks sent as CRLF are kept as LF.
+    const crlf = randomUUID();
+    expect((await put(crlf, note('h-what', 'one\r\ntwo', 1))).json.note.text).toBe('one\ntwo');
+    await sql`delete from learning.section_notes where id = ${crlf}`;
   });
 
   it('6. the heading’s words change in a later version: her note there no longer fits (from an earlier version); the others do', async () => {
@@ -137,15 +143,31 @@ describe('Typed notes (R1-24c): a doctor writes a note on a section, edits it, d
     await sql`insert into learning.section_notes (id, doctor_id, topic_slug, section, text, topic_version, step, body_hash) values (${randomUUID()}, ${asha.id}, ${slug}, '', 'filler', 1, 1, 'scaffold')`;
     expect((await put(b, note('h-what', 'Definition first.', 3, 2))).json.deleted).toBe(false);
     expect((await list()).json.notes).toHaveLength(SECTION_NOTES_PER_TOPIC_MAX + 1);
-    await sql`delete from learning.section_notes where body_hash = 'scaffold' and doctor_id = ${asha.id}`;
+    // Long after its delete, a restore counts as a new note does (5c review M2).
+    await put(b, { step: 4, deleted: true });
+    await sql`update learning.section_notes set deleted_at = now() - interval '11 minutes' where id = ${b}`;
+    await put(randomUUID(), note('', 'Fills the room again.', 1, 2));
+    expect(code(await put(b, note('h-what', 'Definition first.', 5, 2)))).toBe('NOTES_LIMIT');
+    await sql`delete from learning.section_notes where doctor_id = ${asha.id} and (body_hash = 'scaffold' or text = 'Fills the room again.')`;
+    await put(b, note('h-what', 'Definition first.', 5, 2));
   });
 
-  it('8. a deleted note keeps its words 30 days, then they are cleared; an Undo after that sends them again', async () => {
+  it('8. a note deleted 30 days ago goes for good at the notes clock; an Undo after that makes it again as a new note', async () => {
     await put(c, { step: 2, deleted: true });
     // Scaffolding: the delete moved 31 days back.
     await sql`update learning.section_notes set deleted_at = now() - interval '31 days' where id = ${c}`;
-    await put(a, note('h-more', 'Ask about the whole cycle, today.', 6, 2));
-    expect((await sql`select text from learning.section_notes where id = ${c}`)[0]!.text).toBeNull();
-    expect((await put(c, note('', 'Read before the ward round.', 3, 2))).json.note.text).toBe('Read before the ward round.');
+    expect(await app.get(SectionNotesService).purge(new Date())).toBeGreaterThanOrEqual(1);
+    expect((await sql`select count(*)::int as n from learning.section_notes where id = ${c}`)[0]!.n).toBe(0);
+    expect((await put(c, note('', 'Read before the ward round.', 3, 2))).json.note).toMatchObject({ text: 'Read before the ward round.', step: 3 });
+  });
+
+  it('9. past 200 deleted notes on a note, the oldest deleted go for good', async () => {
+    // Scaffolding: 200 deleted notes written straight in, a day old; deleted below.
+    await sql`insert into learning.section_notes (id, doctor_id, topic_slug, section, text, topic_version, step, body_hash, deleted_at)
+      select gen_random_uuid(), ${asha.id}, ${slug}, '', 'old', 1, 2, 'scaffold', now() - interval '1 day' + n * interval '1 second' from generate_series(1, 200) n`;
+    await put(c, { step: 4, deleted: true });
+    expect((await sql`select count(*)::int as n from learning.section_notes where doctor_id = ${asha.id} and deleted_at is not null`)[0]!.n).toBe(200);
+    expect((await sql`select count(*)::int as n from learning.section_notes where id = ${c}`)[0]!.n).toBe(1);
+    await sql`delete from learning.section_notes where body_hash = 'scaffold' and doctor_id = ${asha.id}`;
   });
 });

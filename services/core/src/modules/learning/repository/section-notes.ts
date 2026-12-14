@@ -15,8 +15,11 @@ export interface NoteSend {
   now: Date;
 }
 
-/** `done`: the row as it stands after the send (or before it, for `same`); `limit`: a new note past the note's limit. */
-export type NoteSendResult = { kind: 'done'; note: StoredNote } | { kind: 'conflict' } | { kind: 'notFound' } | { kind: 'limit' };
+/**
+ * `done`: the row as it stands after the send (`wrote`: false for a send it already had); `limit`: a new note, or a
+ * restore long after its delete, past the note's limit.
+ */
+export type NoteSendResult = { kind: 'done'; note: StoredNote; wrote: 'create' | 'edit' | 'delete' | 'restore' | null } | { kind: 'conflict' } | { kind: 'notFound' } | { kind: 'limit' };
 
 /**
  * Port: a doctor's typed notes on a note's sections (R1-24c). Implemented by section-notes.repository.ts. Every write
@@ -30,4 +33,6 @@ export interface SectionNotes {
   /** The note by its id, if she has one. */
   byId(doctorId: string, id: string): Promise<StoredNote | null>;
   send(s: NoteSend): Promise<NoteSendResult>;
+  /** Deletes for good every doctor's notes deleted before `before`. Returns how many went. */
+  purge(before: Date): Promise<number>;
 }

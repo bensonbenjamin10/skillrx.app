@@ -34,6 +34,7 @@ export async function buildTestApp(
     WEBSITE_API_KEY: [], // the website's demo is off unless a test sets a key
     ASK_DEMO_PER_DAY: 500,
     ASK_DEMO_PURGE_ENABLED: false, // tests call AskDemoService.purge(now) themselves
+    NOTES_PURGE_ENABLED: false, // tests call SectionNotesService.purge(now) themselves
     WAITLIST_ENABLED: false, // the website's waitlist is off unless a test turns it on
     WAITLIST_PER_DAY: 1000,
     WAITLIST_PURGE_ENABLED: false, // tests call WaitlistService.purge(now) themselves

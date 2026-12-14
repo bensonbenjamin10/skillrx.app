@@ -619,15 +619,19 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   step it holds, or a lower one, with the body it holds is answered from the row; with another body, or another note
   under the same id, `CONFLICT` (reload and show hers). A delete of a note she does not have is 404; a note never live
   404; a version never published or a section the version lacks 400 (`version`, `section`). A new note past 200 is
-  `NOTES_LIMIT`; an edit or a restore never is (an Undo is never refused, so a note can hold a few past 200). Deleted
-  text is cleared 30 days after the delete, at her next send (the row stays, so a late Undo with its text restores it).
+  `NOTES_LIMIT`; an edit never is, nor a restore within 10 minutes of its delete (the toast's Undo); a restore later
+  than that counts as a new note. A second delete keeps the first delete's time. The notes clock
+  (`SectionNotesScheduler`, hourly, `NOTES_PURGE_ENABLED`, on by default) deletes notes that have stood deleted 30
+  days, words and all; an Undo after that makes the note again as a new one. Past 200 deleted notes on one note, the
+  oldest deleted go at the next delete. Line breaks sent as CRLF are kept as LF; `step` is at most 2^31-1.
   Under the doctor's lock `NOTES_LOCK` (2403); the account eraser takes it after `INK_LOCK` and deletes the table. Rate:
   ink's weighted rate, a send costing as one ink change, a send already held never charged. `GET …/ink/summary`
   counts them. Logs: `LEARNING_NOTE_SAVED` (kind and length only, never the words), `LEARNING_NOTE_CONFLICT`,
-  `LEARNING_NOTES_LIMIT`, `LEARNING_NOTES_RATE_LIMITED`. Content gives the sections and heading prints
+  `LEARNING_NOTES_LIMIT`, `LEARNING_NOTES_RATE_LIMITED`, `LEARNING_NOTES_PURGED` (a count), `LEARNING_NOTES_PURGE_FAILED`. Content gives the sections and heading prints
   (`PlaceReadService.noteSections`); no note text crosses. Rx reading them when she asks is not built. Tests:
   `domain/section-notes.test.ts`, `test/section-notes.integration.test.ts` (narrative: write, edit, conflict, delete
-  and Undo, refusals, a heading changed, the limit, the 30-day clear).
+  and Undo, refusals, a heading changed, the limit and a late restore, the 30-day clock, the deleted cap),
+  `service/section-notes.scheduler.test.ts`. A send refused for its note or section is not charged to the rate.
 - **Ink, served (R1-24b part 4; ADR-0026).** Tables `learning.ink_changes` (one per change: app id with the doctor in
   the key, note, version, body hash, frame, first-arrival outcome, `applied`, `step`), `ink_strokes` (one per stroke:
   block, section, block before, version and block print written on, tool, colour, size, space, points as bytes,

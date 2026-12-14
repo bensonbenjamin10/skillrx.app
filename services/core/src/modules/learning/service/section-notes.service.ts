@@ -5,7 +5,7 @@ import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { PlaceReadService } from '../../content';
 import { INK_COST } from '../domain/ink';
-import { decideNote, type LiveSections, noteBodyKey, noteFits, noteView, orderNotes } from '../domain/section-notes';
+import { decideNote, type LiveSections, NOTE_DELETED_KEPT_DAYS, noteBodyKey, noteFits, noteView, orderNotes } from '../domain/section-notes';
 import { TokenBucket } from '../domain/token-bucket';
 import { SECTION_NOTES, type SectionNotes } from '../repository/section-notes';
 
@@ -34,6 +34,13 @@ export class SectionNotesService {
     return { topic: slug, liveVersion: live.version, notes: rows.map((n) => noteView(n, noteFits(n, live.sections))), limit: SECTION_NOTES_PER_TOPIC_MAX };
   }
 
+  /** The notes clock: notes deleted 30 days ago go for good, words and all (every doctor's). */
+  async purge(now: Date): Promise<number> {
+    const gone = await this.notes.purge(new Date(now.getTime() - NOTE_DELETED_KEPT_DAYS * 86_400_000));
+    if (gone) log.info('LEARNING_NOTES_PURGED', 'deleted typed notes past 30 days went for good', { gone });
+    return gone;
+  }
+
   /** How many notes she has on the note (My marks). */
   count(doctorId: string, slug: string): Promise<number> {
     return this.notes.count(doctorId, slug);
@@ -46,8 +53,9 @@ export class SectionNotesService {
     const first = decideNote(held, body, bodyHash);
     if (first === 'notFound') throw new AppError('NOT_FOUND', 'That note is not there any more.');
     if (first === 'conflict') throw this.conflict();
-    if (first !== 'same') this.guard(doctorId, now);
+    // A send that would be refused for its note or section costs nothing (5c review L3).
     const headingPrint = 'deleted' in body ? null : await this.heading(body);
+    if (first !== 'same') this.guard(doctorId, now);
     const r = await this.notes.send({ doctorId, id, body, bodyHash, headingPrint, max: SECTION_NOTES_PER_TOPIC_MAX, now });
     if (r.kind === 'notFound') throw new AppError('NOT_FOUND', 'That note is not there any more.');
     if (r.kind === 'conflict') throw this.conflict();
@@ -56,7 +64,7 @@ export class SectionNotesService {
       throw new AppError('NOTES_LIMIT', `A note holds ${SECTION_NOTES_PER_TOPIC_MAX} of your notes. Delete one to add another.`);
     }
     const note = r.note;
-    if (first !== 'same') log.info('LEARNING_NOTE_SAVED', 'a typed note was saved', { kind: 'deleted' in body ? 'delete' : held ? (held.deletedAt ? 'restore' : 'edit') : 'create', chars: note.text?.length ?? 0 });
+    if (r.wrote) log.info('LEARNING_NOTE_SAVED', 'a typed note was saved', { kind: r.wrote, chars: note.text.length });
     const live = await this.live(note.topicSlug);
     return { note: noteView(note, noteFits(note, live?.sections ?? null)), deleted: note.deletedAt !== null };
   }

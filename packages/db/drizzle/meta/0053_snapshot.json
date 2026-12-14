@@ -1,5 +1,5 @@
 {
-  "id": "417042b3-e5db-48f0-a0a1-102e9f86cb3c",
+  "id": "e05b4cbf-66f8-4470-8965-f1644ab0d8c8",
   "prevId": "ad5be97f-c05f-4d28-8f8f-e19feb42ce07",
   "version": "7",
   "dialect": "postgresql",
@@ -5302,7 +5302,7 @@
           "name": "text",
           "type": "text",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "topic_version": {
           "name": "topic_version",
@@ -5370,6 +5370,22 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "section_notes_deleted_idx": {
+          "name": "section_notes_deleted_idx",
+          "columns": [
+            {
+              "expression": "deleted_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"learning\".\"section_notes\".\"deleted_at\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -5391,7 +5407,7 @@
         },
         "section_notes_text_ck": {
           "name": "section_notes_text_ck",
-          "value": "\"learning\".\"section_notes\".\"text\" is null or char_length(\"learning\".\"section_notes\".\"text\") between 1 and 2000"
+          "value": "char_length(\"learning\".\"section_notes\".\"text\") between 1 and 2000"
         }
       },
       "isRLSEnabled": false

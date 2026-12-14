@@ -1,11 +1,11 @@
 import type { SectionNote, SectionNoteBody } from '@skillrx/contracts';
 
-/** A typed note as stored (R1-24c). `text` null: cleared, 30 days after a delete. */
+/** A typed note as stored (R1-24c). */
 export interface StoredNote {
   id: string;
   topicSlug: string;
   section: string;
-  text: string | null;
+  text: string;
   topicVersion: number;
   headingPrint: string | null;
   step: number;
@@ -15,8 +15,12 @@ export interface StoredNote {
   deletedAt: Date | null;
 }
 
-/** How long a deleted note keeps its text for the toast's Undo (and a late restore). */
-export const NOTE_TEXT_KEPT_DAYS = 30;
+/** How long a deleted note is kept for an Undo; then the notes clock deletes it, words and all. */
+export const NOTE_DELETED_KEPT_DAYS = 30;
+/** A restore past the note's limit is taken only this soon after its delete (the toast's Undo; 5c review M2). */
+export const NOTE_UNDO_GRACE_MS = 10 * 60_000;
+/** Deleted notes kept on one note for one doctor; past it, the oldest deleted go for good (5c review M2). */
+export const NOTES_DELETED_PER_TOPIC_MAX = 200;
 
 /** The body that names a send: everything but `step`. A delete is one body whatever it deleted. */
 export const noteBodyKey = (b: SectionNoteBody): string => ('deleted' in b ? JSON.stringify(['deleted']) : JSON.stringify([b.topic, b.version, b.section, b.text]));
@@ -52,7 +56,7 @@ export function orderNotes<T extends Pick<StoredNote, 'section' | 'createdAt' | 
 export const noteView = (n: StoredNote, fits: boolean): SectionNote => ({
   id: n.id,
   section: n.section,
-  text: n.text ?? '',
+  text: n.text,
   step: n.step,
   version: n.topicVersion,
   fits,
