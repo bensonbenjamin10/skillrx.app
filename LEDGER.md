@@ -246,7 +246,7 @@ Open pull requests:
 | 171 | Pen, server part 5a (R1-24b): ink sync, compaction, weighted rate for highlights | draft, CI green | Fix review H1, M1, M2, L1 (`design/reviews/pen/pr-5a-fixes.md`), merge main, squash merge |
 | 169 | Concept links in the Medicine pilot notes (R1-20, content) | reviewed, CI green | Merge (the thread's merge was refused by auto mode); then Benson's yes to import and publish the 7 notes |
 | 98 | Harrison's 21e infective endocarditis, tuning chapter 1 (content) | draft | Concept spans for the IE notes go into this branch before it merges |
-| 172 | LEDGER: five rows done | draft | Superseded by this foot's PR; close it |
+| 172 | LEDGER: five rows done | draft | Superseded by PR 174 (the same five flips); close it |
 
 Next items per stream, in order:
 
