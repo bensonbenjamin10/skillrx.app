@@ -68,6 +68,11 @@ export class ProgressService {
     return this.progress.completions(doctorId);
   }
 
+  /** Whether the doctor has finished a note yet (platform/first-note.ts: identity's Me asks, for ad measurement's lede). */
+  firstNoteDone(doctorId: string): Promise<boolean> {
+    return this.progress.anyCompletion(doctorId);
+  }
+
   /** Dates in `tz`, from `from` to `to` inclusive, on which the doctor read, answered or finished something. */
   activeDates(doctorId: string, tz: string, from: string, to: string): Promise<string[]> {
     return this.progress.activeDates(doctorId, tz, from, to);

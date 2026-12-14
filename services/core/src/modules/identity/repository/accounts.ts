@@ -1,3 +1,4 @@
+import type { AdChange } from '../domain/ad-measurement';
 import type { CheckCounts, SendCounts } from '../domain/policy';
 
 export interface DoctorRow {
@@ -6,6 +7,8 @@ export interface DoctorRow {
   displayName: string | null;
   credentials: string | null;
   termsVersion: string | null;
+  /** Ad measurement: the account's choice now (ADR-0023). */
+  adMeasurement: boolean;
 }
 
 export type Reservation = { ok: true; id: string } | { ok: false; refusal: string };
@@ -26,8 +29,17 @@ export type CheckOutcomeRow = 'approved' | 'expired';
 
 /** Port: doctors and the code-send log. Implemented by accounts.repository.ts. */
 export interface Accounts {
-  /** The doctor with this phone, created if new, with the accepted terms recorded either way. */
-  signIn(phone: string, termsVersion: string, now: Date): Promise<DoctorRow & { isNew: boolean }>;
+  /**
+   * The doctor with this phone, created if new, with the accepted terms recorded either way. Ad measurement, in the
+   * same transaction: a new account starts with `ad.ifNew` and its row; an account that exists is turned off, with
+   * the `ad.turnOff` row, only if that is given and the account is on. The answer carries the value after that.
+   */
+  signIn(phone: string, termsVersion: string, now: Date, ad: { ifNew: AdChange; turnOff: AdChange | null }): Promise<DoctorRow & { isNew: boolean }>;
+  /**
+   * Sets the account's ad measurement choice and, only when the value changed, adds the row. The doctor after it
+   * and whether anything changed, or null if there is no such doctor.
+   */
+  setAdMeasurement(id: string, change: AdChange): Promise<{ doctor: DoctorRow; changed: boolean } | null>;
   findById(id: string): Promise<DoctorRow | null>;
   findByPhone(phoneE164: string): Promise<DoctorRow | null>;
   /** Sets what the doctor asked to be called; null if there is no such doctor. */
