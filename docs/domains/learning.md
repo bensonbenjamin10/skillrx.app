@@ -934,8 +934,10 @@ most one `label` or `clip` part, and it points into the open note. It becomes th
 (`Show.media`); an answer with no marks and one such part still offers "Show me". The app asks the dispatcher first
 (`dispatcher.check`): a label or a video that is not in the note the doctor has is said in words instead
 (`partInWords`), and is no step. **A label:** Rx lights it on the note's own picture through `image.showLabel` (a teal
-pin with a halo and an "Rx" tag; its legend row tinted), at once beside the note, at "Show me" on a phone; the strip
-names it ("Label 2, Horizontal fissure"); the step is a `reader.open` at the label. "Test me" does not hide a lit
+pin inside a 2 px white line and two crisp rings, with an "Rx" tag, `blocks/media/LitPin.tsx`; its legend row tinted),
+at once beside the note, at "Show me" on a phone; the strip names it ("Label 2, Horizontal fissure"); the step is a
+`reader.open` at the label. The zoom viewer draws the same lit pin (R1-76), so the label is not lost on a doctor who
+has zoomed in. "Test me" does not hide a lit
 label, and does not count it as named. Done, Stop, a new question or closing Ask Rx un-lights it. **A video part:** on a phone the answer carries the
 part as a card under its first line (the poster, the chip "Plays 0:42 to 1:30", the part drawn on a bar, the title,
 "Chapter 2 · 0:42 to 1:30 of 6:12", "Whole video") and it plays in the sheet with its own play grant; beside the note
@@ -951,9 +953,18 @@ new question stops a card that is playing. Rx never starts a video by itself: th
 "Let Rx move the screen" on, its step at a video only brings it into view; a step the doctor takes plays it. Stop,
 Done or closing Ask Rx stops the video. On a phone a grant that fails shows "The video won’t load right now. Here is
 the answer in words." and "Try again"; offline uses the video's own words. A show that only plays a video has no
-"Marks go when you finish." line. **Not built:** "More" under an answer (it waits for a board of the open menu), "Keep them". **Known:** going back a
-step from the video leaves it playing; the zoom viewer does not show the lit label; a show is not laid out again when
-the window changes from wide to narrow; a lit legend row can sit under the strip on a short tablet on its side.
+"Marks go when you finish." line. **Steps and the video (R1-76):** a step away from the video (Back to a mark) stops
+it, and the marks and the lit label stay; a step onto a part that is already playing only brings it into view, it is
+not started again from its beginning; a walk that starts at a mark while the doctor's part plays leaves it playing.
+**When the frame changes under a show** between a sheet and beside the note (a window resized, a split view): a walk
+goes on, and its step is brought into view again once the note is laid out at its new width (400 ms; a part of a
+video is not started again for that); what was only drawn or playing beside the note ends when a sheet takes the
+panel's place, and the answer in the sheet offers "Show me" again. A tablet turned between the panel and the docked
+card keeps the same column, so nothing is taken again. When Ask Rx beside the note closes on the web, the keyboard
+goes to the part of the note at the top of the view (`focusNoteIfLost`), so Tab goes on from the reading. In the zoom
+Rx's tag keeps inside the picture as in the note: above the pin near the picture's lower edge or the room's. **Not built:** "More" under an answer (it waits for a board of the open menu).
+**Known:** a lit legend row can sit under the strip on a short tablet on its side; while a part plays, its row in the
+answer still draws a play triangle and a tap starts it again (pause is not offered there).
 
 **Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
 `reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected
