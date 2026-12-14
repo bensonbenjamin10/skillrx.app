@@ -3,7 +3,7 @@ import type { CheckoutResponse, CheckoutStatusResponse, Entitlement, Entitlement
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { DirectoryService } from '../../identity';
-import { accountPlan } from '../domain/account-plan';
+import { planViewOf } from './account-plan.service';
 import { ENTITLEMENTS, type Applied, type Entitlements, type RecordedEvent, type StoredCheckout, type WebGrant } from '../repository/entitlements';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { PAYMENTS, type GatewayPayment, type PaymentsPort } from './payments';
@@ -34,8 +34,14 @@ export class CheckoutService {
   ) {}
 
   async entitlement(doctorId: string, now = new Date()): Promise<EntitlementResponse> {
-    const [entitlement, pending] = await Promise.all([this.current(doctorId, now), this.store.hasPending(doctorId, new Date(now.getTime() - PENDING_MS))]);
-    return { entitlement, pending: pending && !entitlement.active };
+    const [entitlement, pending, plan] = await Promise.all([
+      this.current(doctorId, now),
+      this.store.hasPending(doctorId, new Date(now.getTime() - PENDING_MS)),
+      planViewOf(this.store, this.config, doctorId, now),
+    ]);
+    // Me's "Your plan" row (R1-180) reads the delete screen's own answer: name, who bills it, renewal, paid until.
+    const yourPlan = plan ? { ...plan, paidUntil: plan.paidUntil.toISOString() } : null;
+    return { entitlement, pending: pending && !entitlement.active, yourPlan };
   }
 
   async start(doctorId: string, planId: string, now = new Date()): Promise<CheckoutResponse> {
@@ -174,20 +180,8 @@ export class CheckoutService {
 
   private async current(doctorId: string, now: Date): Promise<Entitlement> {
     const e = await this.store.active(doctorId, now);
-    if (!e) return { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false, store: null, paidUntil: null };
+    if (!e) return { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false };
     const name = this.config.plans.find((p) => p.id === e.plan)?.name ?? null;
-    // The store and the paid-ahead end, read the way the delete screen reads them (one rule for both screens).
-    const ahead = accountPlan(await this.store.paidAhead(doctorId, now), now);
-    return {
-      active: true,
-      plan: e.plan,
-      planName: name,
-      periodEnd: e.periodEnd.toISOString(),
-      source: e.source,
-      willRenew: e.willRenew,
-      // Only when both reads name the same kind of plan; otherwise the open plan's own facts stand.
-      store: e.source === 'store' && ahead?.source === 'store' ? ahead.store : null,
-      paidUntil: (ahead?.source === e.source ? ahead.paidUntil : e.periodEnd).toISOString(),
-    };
+    return { active: true, plan: e.plan, planName: name, periodEnd: e.periodEnd.toISOString(), source: e.source, willRenew: e.willRenew };
   }
 }

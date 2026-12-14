@@ -21,6 +21,7 @@ function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = tr
     markCheckout: async () => (calls.push('mark'), 'updated' as const),
     hasPending: async () => false,
     active: async () => null,
+    paidAhead: async () => [],
   } as unknown as Entitlements;
   const gateway = {
     verifyPayment: () => true,
@@ -100,5 +101,21 @@ describe('an account that is gone (account deletion, review M1)', () => {
     // A second payment of a paid order that the gateway captured is a second charge, for anybody (PR 71 review L1).
     expect(await logged(true, 'already_other')).toMatchObject([{ code: 'PAYMENT_SECOND_CAPTURE', orderId: 'order_1' }]);
     expect(await logged(true, 'already')).toEqual([]);
+  });
+});
+
+describe("Me's \"Your plan\" row (R1-180)", () => {
+  it('is the delete screen\'s answer: a web plan waiting behind a cancelled store plan is named, paid to its own end', async () => {
+    const now = new Date('2027-01-01T00:00:00Z');
+    const day = (d: number) => new Date(now.getTime() + d * 86_400_000);
+    const plans = [
+      { plan: 'monthly', source: 'store', store: 'app_store', status: 'cancelled', willRenew: false, periodStart: day(-10), periodEnd: day(20) },
+      { plan: 'yearly', source: 'web', store: null, status: 'active', willRenew: false, periodStart: day(20), periodEnd: day(385) },
+    ];
+    const store = { hasPending: async () => false, active: async () => ({ plan: 'monthly', periodEnd: day(20), source: 'store', willRenew: false }), paidAhead: async () => plans } as unknown as Entitlements;
+    const s = new CheckoutService(store, billingConfig(undefined), null, { exists: async () => true, closing: async () => false });
+    const r = await s.entitlement(DOCTOR, now);
+    expect(r.entitlement).toMatchObject({ active: true, source: 'store', willRenew: false });
+    expect(r.yourPlan).toEqual({ name: 'Yearly', source: 'web', store: null, willRenew: false, paidUntil: day(385).toISOString() });
   });
 });
