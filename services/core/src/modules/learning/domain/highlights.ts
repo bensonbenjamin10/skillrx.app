@@ -135,13 +135,13 @@ export type Judged =
  * - A place the note does not have is dropped (`place`).
  * - A place the doctor has highlighted, and that still fits, is `already`: nothing is added. A doctor's mark that
  *   names another style or colour restyles it (R1-24a); a mark that names none leaves its look.
- * - A highlight there that no longer fits (other words at the same range since a republish) is replaced: it was not
- *   drawn, and left in place it would let nothing new be made there.
+ * - A highlight there that no longer fits (other words at the same range since a republish), or that her eraser hid
+ *   (`hidden`, Pen part 5b), is replaced: it was not drawn, and left in place it would let nothing new be made there.
  * - A second mark of the call on the same place is the first one's highlight.
  * - An app id that names another highlight (`taken`: ids already used, by anyone) is dropped (`idTaken`).
  * - Past `room` (what the note's limit leaves), the rest are dropped (`limit`), never the whole call.
  */
-export function judge(marks: readonly MarkIn[], now: readonly PlaceNow[], existing: readonly StoredHighlight[], room: number, taken: ReadonlySet<string> = new Set()): Judged[] {
+export function judge(marks: readonly MarkIn[], now: readonly PlaceNow[], existing: readonly StoredHighlight[], room: number, taken: ReadonlySet<string> = new Set(), hidden: ReadonlySet<string> = new Set()): Judged[] {
   const there = new Map(existing.map((h) => [placeKey(h), h]));
   const mine = new Map<string, number>();
   let left = room;
@@ -153,7 +153,7 @@ export function judge(marks: readonly MarkIn[], now: readonly PlaceNow[], existi
     // The first mark of the call on a place decides its look (review L4).
     if (first !== undefined) return { n: m.n, sameAs: first };
     const prior = there.get(key);
-    if (prior && fitsNow(prior, at)) {
+    if (prior && !hidden.has(prior.id) && fitsNow(prior, at)) {
       const was: Look = { style: prior.style, colour: prior.colour };
       const to: Look = { ...was, ...m.names };
       return sameLook(was, to) ? { n: m.n, already: prior.id } : { n: m.n, already: prior.id, restyle: { to, was } };

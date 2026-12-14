@@ -637,8 +637,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   A change that would pass the 3,000 stored strokes (counting only the strokes it will keep) first clears the points
   of her erased strokes there, those erased longest ago first, never a stroke whose drawing stands undone (an Undo of
   that erase answers `gone`), and only what is left over drops with `limit`. Change records stay while the account lives.
-  Hiding word marks with the eraser (part 5b) is not applied yet: hide items are stored but the highlights list does
-  not read them, so the pen app does not ship before part 5b.
+  **Hiding word marks** (part 5b): a highlight named by a `hide` item of an applied change on its note is hidden. It
+  is left out of the highlights list and of a keep sent again (as one removed since), it holds no room under the 300,
+  and a mark on its place replaces it (as a highlight that no longer fits is replaced). Undo of the sweep brings it
+  back as it was, even past the 300 (an Undo is never refused); the next keep then finds no room. Read inside the
+  highlight lock from ink's own tables (`highlights.repository.ts`, `hiddenByInk`). Test:
+  `test/ink-hide.integration.test.ts` (narrative: hide, Undo, Redo, a call sent again, marking again, a full note).
   Logs carry counts only (`LEARNING_INK_CHANGED`, `_CONFLICT`, `_RATE_LIMITED`). Only `InkService` reads ink (held by
   `service/ink.service.test.ts`). Tests: `domain/ink.test.ts`, `domain/token-bucket.test.ts`,
   `test/ink.integration.test.ts` (narrative, order-free erase, Undo first, republish and Keep here, withdrawn note,
@@ -662,7 +666,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   otherwise). The marks are not compared with the answer's marks: the record is the doctor's own data. Rx's line
   for a mark (`label`) is kept only with `origin: rx`, trimmed; an empty one is not kept.
 - **Limits.** 300 highlights in one note for one doctor (`HIGHLIGHTS_PER_TOPIC_MAX`), 20 marks a call. Never an
-  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights that
+  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights her
+  eraser hid are not counted (Pen part 5b). Highlights that
   no longer fit are not counted (they are not drawn, and there is no screen yet to remove them from): content is
   asked which those are only when the write finds the note near its limit. Rate: ink's weighted bucket, each mark kept
   and each removal costing as one ink change (100; 30,000 a minute, burst 300,000; Pen plan N-M6), so the pen's
