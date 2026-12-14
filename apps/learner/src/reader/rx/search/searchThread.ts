@@ -1,4 +1,4 @@
-import type { RxAnswer, RxSource } from '@skillrx/contracts';
+import { SEARCH_QUERY_MIN, type RxAnswer, type RxSource } from '@skillrx/contracts';
 import { answered, headerLine, pending, SAYS, type ComposerState, type Thread, type Turn, type TurnView } from '../conversation';
 
 /**
@@ -25,14 +25,17 @@ export function searchViewOf(t: Turn): SearchView {
   return a.state === 'notInNote' ? 'notInNote' : 'answer';
 }
 
-/** The composer: off while Rx reads, after a failed turn (holding its question) and when the day is used or she is offline. */
+/**
+ * The composer: off while Rx reads, after a failed turn (holding its question), when the day is used or she is
+ * offline, and on a thread with nothing to follow up (a new search's, until its short answer comes).
+ */
 export function searchComposerOf(c: SearchThread, online: boolean): ComposerState {
   const last = c.turns[c.turns.length - 1];
   const view = last ? searchViewOf(last) : null;
   const kept = view === 'busy' || view === 'limit';
   return {
     value: kept ? last!.question : c.draft,
-    disabled: !online || kept || view === 'reading' || c.spent,
+    disabled: !online || kept || view === 'reading' || c.spent || !canFollowUp(c),
     placeholder: 'Ask a follow-up…',
   };
 }
@@ -52,14 +55,16 @@ export function searchSpoken(c: SearchThread, now: number): string {
 }
 
 /** The short answer's slot in Search's results (board AskSearchTap, steps 1 to 5). */
-export type SearchRowState = 'ask' | 'reading' | 'answer' | 'notInNote' | 'failed' | 'spent';
+export type SearchRowState = 'none' | 'ask' | 'reading' | 'answer' | 'notInNote' | 'failed' | 'spent';
 
 /**
  * What the slot shows. `left`: answers left today (`GET /v1/rx/today`), null until known (the row is offered: the
  * server says if the day is used). The day used: a line in place of the row, unless the short answer already came.
+ * Words too short to search: nothing.
  */
 export function rowOf(c: SearchThread, left: number | null): SearchRowState {
   const first = c.turns[0];
+  if (c.query.trim().length < SEARCH_QUERY_MIN) return 'none';
   if (!first) return left === 0 || c.spent ? 'spent' : 'ask';
   const view = searchViewOf(first);
   if (view === 'reading' || view === 'answer' || view === 'notInNote') return view;
@@ -102,10 +107,10 @@ export function cardText(a: RxAnswer): string {
 
 /** Her searched words in `text`, as `[from, to)` ranges in order, for the yellow marks (words shorter than 2 are left out). */
 export function wordMarks(text: string, query: string): Array<[number, number]> {
-  const words = [...new Set(query.toLowerCase().split(/\s+/).filter((w) => w.length >= 2))];
-  const lower = text.toLowerCase();
+  const words = [...new Set(query.split(/\s+/).filter((w) => w.length >= 2))];
   const hits: Array<[number, number]> = [];
-  for (const w of words) for (let at = lower.indexOf(w); at >= 0; at = lower.indexOf(w, at + w.length)) hits.push([at, at + w.length]);
+  // Matched in the text itself, whatever the case, so a letter that changes length when lower-cased moves no mark.
+  for (const w of words) for (const m of text.matchAll(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu'))) hits.push([m.index, m.index + m[0].length]);
   hits.sort((x, y) => x[0] - y[0] || y[1] - x[1]);
   const out: Array<[number, number]> = [];
   for (const h of hits) {

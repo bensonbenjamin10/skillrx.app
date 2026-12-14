@@ -1,14 +1,18 @@
 import type { RxSource } from '@skillrx/contracts';
 import { color, font, radius, readerTheme, space, type } from '@skillrx/tokens';
-import { RxMark, Skeleton } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { announceProps, RxMark, Skeleton } from '@skillrx/ui';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Marked } from '../../../library/book/Marked';
 import { ReaderThemeContext } from '../../theme';
 import { RxSourceChip } from '../RxSourceChip';
-import { cardText, SEARCH_RX, wordMarks } from './searchThread';
+import { cardText, SEARCH_RX, searchSpoken, wordMarks } from './searchThread';
 import type { SearchRx } from './useSearchRx';
 
 const SOURCES_THEME = readerTheme.white;
+const WEB = Platform.OS === 'web';
+/** Read, not seen: it takes no room and no pointer. */
+const UNSEEN = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0, pointerEvents: 'none' } as const;
 
 /**
  * The short answer's slot in Search's results (board AskSearchTap, D-76): the row "Ask Rx about “…”", which Rx answers
@@ -17,6 +21,32 @@ const SOURCES_THEME = readerTheme.white;
  * Searching is never limited. The card's words are the first turn of Ask Rx, word for word.
  */
 export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: boolean; onSource: (s: RxSource) => void }) {
+  // What a screen reader is told as the slot moves on after her tap (reading, the answer's lead, why there is none),
+  // and where the keyboard waits: on the slot, as the row she pressed gives way to the card.
+  const first = rx.thread.turns[0];
+  const said = first ? searchSpoken({ ...rx.thread, turns: [first] }, first.startedAt) : '';
+  const slot = useRef<ComponentRef<typeof View>>(null);
+  // Only after her tap on this search: opening Search or coming back to it says nothing.
+  const [tappedFor, setTappedFor] = useState<string | null>(null);
+  const tapped = tappedFor === rx.thread.query;
+  useEffect(() => {
+    if (tapped && !WEB && said) AccessibilityInfo.announceForAccessibility(said);
+  }, [said, tapped]);
+  if (rx.row === 'none') return null;
+  const press = () => {
+    rx.start();
+    setTappedFor(rx.thread.query);
+    if (WEB) setTimeout(() => (slot.current as unknown as { focus?: () => void } | null)?.focus?.(), 0);
+  };
+  return (
+    <View ref={slot} tabIndex={WEB ? -1 : undefined} style={WEB ? styles.noRing : null}>
+      {WEB ? <Text style={UNSEEN} {...announceProps('status', true)}>{tapped ? said : ''}</Text> : null}
+      <SlotBody rx={rx} online={online} onSource={onSource} onPress={press} />
+    </View>
+  );
+}
+
+function SlotBody({ rx, online, onSource, onPress }: { rx: SearchRx; online: boolean; onSource: (s: RxSource) => void; onPress: () => void }) {
   const first = rx.thread.turns[0]?.ask;
   if (rx.row === 'spent') return <Text style={styles.line}>{SEARCH_RX.spent}</Text>;
   if (rx.row === 'ask' || rx.row === 'failed')
@@ -25,9 +55,9 @@ export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: b
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={SEARCH_RX.ask(rx.thread.query)}
-          accessibilityHint={online ? 'Rx sums up what your notes say, and names each section it used.' : 'Rx needs the network.'}
+          accessibilityHint={!online ? 'Rx needs the network.' : rx.row === 'failed' ? SEARCH_RX.failed : 'Rx sums up what your notes say, and names each section it used.'}
           disabled={!online}
-          onPress={rx.start}
+          onPress={onPress}
           style={({ pressed }) => [styles.card, styles.row, pressed && styles.pressed, !online && styles.off]}
         >
           <RxMark size={28} state="idle" tint={color.teal} onTint={color.onAccent} />
@@ -38,7 +68,11 @@ export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: b
             <View style={styles.corner} />
           </View>
         </Pressable>
-        {rx.row === 'failed' ? <Text style={styles.line}>{SEARCH_RX.failed}</Text> : null}
+        {rx.row === 'failed' ? (
+          <Text style={styles.line} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {SEARCH_RX.failed}
+          </Text>
+        ) : null}
       </View>
     );
   if (rx.row === 'reading')
@@ -47,7 +81,9 @@ export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: b
         <RxMark size={28} state="reading" tint={color.teal} onTint={color.onAccent} />
         <View style={styles.words}>
           <Text style={styles.reading}>{SEARCH_RX.reading}</Text>
-          <Skeleton label={SEARCH_RX.reading} bones={[{ h: 10, w: '90%', r: 5 }, { h: 10, w: '60%', r: 5 }]} gap={space.sm} />
+          <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Skeleton label={SEARCH_RX.reading} bones={[{ h: 10, w: '90%', r: 5 }, { h: 10, w: '60%', r: 5 }]} gap={space.sm} />
+          </View>
         </View>
       </View>
     );
@@ -74,6 +110,7 @@ export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: b
 }
 
 const styles = StyleSheet.create({
+  noRing: { outlineStyle: 'none' } as object,
   slot: { gap: space.sm },
   card: { borderRadius: radius.lg, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md },

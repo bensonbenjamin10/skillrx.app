@@ -45,6 +45,10 @@ describe('the short answer’s slot (board AskSearchTap)', () => {
     expect(rowOf(thread([]), 4)).toBe('ask');
     expect(rowOf(thread([]), 0)).toBe('spent');
   });
+  it('shows nothing for words too short to search', () => {
+    expect(rowOf({ ...searchThread('a'), turns: [] }, 5)).toBe('none');
+    expect(rowOf(searchThread(''), 0)).toBe('none');
+  });
   it('reads, then shows the answer in the row’s place', () => {
     expect(rowOf(thread([turn({ ask: null })]), 3)).toBe('reading');
     expect(rowOf(thread([turn()]), 0)).toBe('answer');
@@ -81,6 +85,9 @@ describe('the thread', () => {
     expect(searchComposerOf(thread([turn(), turn({ askId: 'a2', ask: null })]), true).disabled).toBe(true);
     expect(searchComposerOf(thread([turn(), turn({ askId: 'a2', question: 'Biopsy first?', ask: null, failure: 'busy' })]), true)).toEqual({ value: 'Biopsy first?', disabled: true, placeholder: 'Ask a follow-up…' });
     expect(searchComposerOf(thread([turn()]), false).disabled).toBe(true);
+    // A new search's thread has nothing to follow up: the field is off, so Send never lights for nothing.
+    expect(searchComposerOf(thread([], 'what about MAS'), true).disabled).toBe(true);
+    expect(searchComposerOf(thread([turn({ ask: null, failure: 'busy' })]), true).disabled).toBe(true);
   });
   it('the header reads her notes, plural, and a section once known', () => {
     expect(searchHeaderLine(thread([turn()]), 0)).toBe('Answers only from your notes');
@@ -115,5 +122,8 @@ describe('what the slot and the layer draw', () => {
     ]);
     expect(wordMarks('high ferritin', 'Ferr ferritin a')).toEqual([[5, 13]]);
     expect(wordMarks('anything', '')).toEqual([]);
+    // A letter that changes length when lower-cased moves no later mark.
+    expect(wordMarks('İ ferritin', 'ferritin')).toEqual([[2, 10]]);
+    expect(wordMarks('a (b) c', '(b)')).toEqual([[2, 5]]);
   });
 });

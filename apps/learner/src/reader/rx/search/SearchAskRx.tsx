@@ -1,7 +1,7 @@
 import type { RxSource } from '@skillrx/contracts';
 import { font, radius, readerTheme, type } from '@skillrx/tokens';
 import { Button, StatusStrip, useSheetLayout } from '@skillrx/ui';
-import { useEffect, useRef, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ReaderThemeContext, readerQuietButtons } from '../../theme';
 import { AskNext } from '../AskNext';
@@ -28,10 +28,16 @@ export interface SearchAskRxProps {
   frame: 'sheet' | 'pane';
   rx: SearchRx;
   online: boolean;
-  /** A chip: that note opens at that section in the ordinary reader; Back returns here with the thread as it was. */
+  /**
+   * Opens that note at that section in the ordinary reader. A sheet steps aside first, and comes back, scrolled where
+   * it was, when she returns to Search (`rx.source`); the pane stays.
+   */
   onSource: (s: RxSource) => void;
-  /** ✕ (and Esc in the field): the sheet closes, or the pane shows the preview again. The thread is kept (rule 19). */
-  onClose: () => void;
+  /**
+   * After ✕ (and Esc in the field) has closed the layer (`rx.close`: a follow-up still being read is stopped): on the
+   * web Search puts the keyboard on its follow-up row. The thread is kept (rule 19).
+   */
+  onClosed?: () => void;
 }
 
 /**
@@ -40,7 +46,7 @@ export interface SearchAskRxProps {
  * search"), and under it Stop while Rx reads, or Rx's two "Ask next" questions and the composer. No quote, no
  * openers, no marks, no checks. It decides nothing: the server answers and counts.
  */
-export function SearchAskRx({ frame, rx, online, onSource, onClose }: SearchAskRxProps) {
+export function SearchAskRx({ frame, rx, online, onSource, onClosed }: SearchAskRxProps) {
   const gutter = useSheetLayout().gutter;
   const c = rx.thread;
   const last = c.turns[c.turns.length - 1];
@@ -50,6 +56,15 @@ export function SearchAskRx({ frame, rx, online, onSource, onClose }: SearchAskR
   const answer = last && searchViewOf(last) === 'answer' ? last.ask!.answer : null;
   const sheet = frame === 'sheet';
   const edge = { borderColor: T.sheetBorder };
+  const close = () => {
+    rx.close();
+    onClosed?.();
+  };
+  // Opening says nothing a screen reader has already heard: the last answer is spoken only once the thread moves on.
+  const spoken = searchSpoken(c, now);
+  const [heard] = useState(spoken);
+  // Opened again (after a close, a chip, a turn of the tablet): where she left it.
+  const restored = useRef(false);
 
   // A new turn, and then its answer, are brought to the top of the thread: the question first, never its end (rule 18).
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -68,20 +83,32 @@ export function SearchAskRx({ frame, rx, online, onSource, onClose }: SearchAskR
     <ReaderThemeContext.Provider value={T}>
       <KeyboardAvoidingView nativeID={sheet ? undefined : SEARCH_RX_ID} behavior={WEB || sheet ? undefined : 'padding'} style={[styles.fills, sheet ? null : [styles.pane, edge]]}>
         <View style={sheet ? styles.headSheet : [styles.head, edge]}>
-          <RxHeader line={searchHeaderLine(c, now)} spoken={searchSpoken(c, now)} reading={reading} onClose={onClose} />
+          <RxHeader line={searchHeaderLine(c, now)} spoken={spoken === heard ? '' : spoken} reading={reading} onClose={close} />
         </View>
-        <ScrollView ref={scroller} style={styles.fills} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, sheet ? null : styles.bodyPane]}>
+        <ScrollView
+          ref={scroller}
+          style={styles.fills}
+          keyboardShouldPersistTaps="handled"
+          scrollEventThrottle={32}
+          onScroll={(e) => (rx.scrollY.current = e.nativeEvent.contentOffset.y)}
+          onContentSizeChange={() => {
+            if (restored.current) return;
+            restored.current = true;
+            if (rx.scrollY.current > 0) scroller.current?.scrollTo({ y: rx.scrollY.current, animated: false });
+          }}
+          contentContainerStyle={[styles.body, sheet ? null : styles.bodyPane]}>
+          {c.turns.map((turn, i) => (
+            <View key={turn.askId} style={sheet ? null : styles.measure} onLayout={turn === last ? (e) => (lastTop.current = e.nativeEvent.layout.y) : undefined}>
+              <SearchRxTurn turn={turn} view={searchViewOf(turn)} first={i === 0} last={turn === last} now={now} onSource={(s) => rx.source(s, sheet, onSource)} onRetry={rx.retry} onReport={() => rx.report(turn.askId)} />
+            </View>
+          ))}
+          {/* Under the turns, just above the field it switches off (board AskSearchStates). */}
           {online ? null : (
             <View style={styles.offline}>
               <StatusStrip text="You’re offline. What you typed is kept." colors={{ tint: T.amberTint, dot: T.amber, text: T.amberText }} />
               <Text style={[styles.quiet, { color: T.muted }]}>Rx needs the network.</Text>
             </View>
           )}
-          {c.turns.map((turn, i) => (
-            <View key={turn.askId} style={sheet ? null : styles.measure} onLayout={turn === last ? (e) => (lastTop.current = e.nativeEvent.layout.y) : undefined}>
-              <SearchRxTurn turn={turn} view={searchViewOf(turn)} first={i === 0} last={turn === last} now={now} onSource={onSource} onRetry={rx.retry} onReport={() => rx.report(turn.askId)} />
-            </View>
-          ))}
         </ScrollView>
         <View style={[styles.foot, edge, sheet ? { marginHorizontal: -gutter, paddingHorizontal: gutter } : styles.footPane]}>
           {reading ? (
@@ -89,7 +116,7 @@ export function SearchAskRx({ frame, rx, online, onSource, onClose }: SearchAskR
           ) : (
             <>
               {answer && answer.askNext.length > 0 ? <AskNext questions={answer.askNext} disabled={composer.disabled} onAsk={rx.ask} /> : null}
-              <RxComposer state={composer} autoFocus={WEB && !sheet} onChange={rx.setDraft} onSend={() => rx.ask(composer.value)} onEscape={onClose} />
+              <RxComposer state={composer} autoFocus={WEB && !sheet} onChange={rx.setDraft} onSend={() => rx.ask(composer.value)} onEscape={close} />
             </>
           )}
         </View>
