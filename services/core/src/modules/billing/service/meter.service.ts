@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { MAX_BEAT_SECONDS, type Meter, type MeterBeatBody, type TopicMeter } from '@skillrx/contracts';
+import { type Meter, type MeterBeatBody, type TopicMeter } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { READING_PLACES, type ReadingPlaces } from '../../../platform/reading';
@@ -7,7 +7,7 @@ import { AnswerKeyService } from '../../content';
 import { DoctorZoneService, TasterService } from '../../path';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { dayAt, nextDay } from '../domain/day';
-import { clampBeat, crossedLimit, remaining, stateOf, stopIndex, warnIn, type Usage } from '../domain/meter';
+import { countCharge, crossedLimit, remaining, stateOf, stopIndex, warnIn, type Usage } from '../domain/meter';
 import type { ListenStop } from '../domain/meter';
 import type { BlockAt, Charge, StoredDay, StoredStop } from '../domain/model';
 import type { BeatOutcome } from '../repository/meter';
@@ -75,12 +75,13 @@ export class MeterService {
   }
 
   /**
-   * The reading time a position save or a new answer brings in a metered topic (R1-08 review H1): the time since the
-   * doctor's counting cursor, up to a beat's worth, so a reader whose beats never arrive still reaches the limit.
-   * Shares the beats' cursor and lock, so nothing is counted twice. Returns the day after it.
+   * The reading time a position save or a new answer brings in a metered topic (R1-08 review H1): within a session, the
+   * time since the doctor's counting cursor, up to a beat's worth, so a reader whose beats never arrive still reaches
+   * the limit; at a session start nothing (R1-181: it only marks where the session began, `countCharge`). Shares the
+   * beats' cursor and lock, so nothing is counted twice. Returns the day after it.
    */
   async chargeProgress(doctorId: string, topicSlug: string, stopAt: BlockAt, now: Date): Promise<StoredDay> {
-    const outcome = await this.charge(doctorId, { topicSlug, claimedSeconds: MAX_BEAT_SECONDS, stopAt, beat: null }, now);
+    const outcome = await this.charge(doctorId, { topicSlug, claimedSeconds: null, stopAt, beat: null }, now);
     if (outcome.kind !== 'recorded') throw new AppError('INTERNAL', 'A progress charge has no beat id to replay.');
     return outcome.day;
   }
@@ -109,9 +110,9 @@ export class MeterService {
       (last) => ({ window: nextDay(now, zone, meter.dayStartsAtHour, last), freeSeconds: meter.freeMinutesPerDay * 60 }),
       (day) => {
         const before = { allowanceSeconds: day.allowanceSeconds, usedSeconds: day.usedSeconds };
-        if (remaining(before) === 0) return { counted: 0, cursor: day.lastBeatAt ?? now, stop: false };
-        // A day's first charge counts from no earlier than the day's start (L3).
-        const c = clampBeat(charge.claimedSeconds, day.lastBeatAt ?? day.startsAt, now);
+        if (remaining(before) === 0) return { counted: 0, cursor: day.lastBeatAt ?? day.startsAt, stop: false };
+        // Nothing before the day's start (L3) or before the session's start (R1-181) is counted.
+        const c = countCharge(charge.claimedSeconds, day.lastBeatAt, day.startsAt, now);
         const counted = Math.min(c.counted, remaining(before));
         crossed = crossedLimit(before, { ...before, usedSeconds: before.usedSeconds + counted });
         return { counted, cursor: new Date(c.cursor.getTime() - (c.counted - counted) * 1000), stop: crossed };

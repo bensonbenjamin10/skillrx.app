@@ -10,7 +10,7 @@ export interface StoredDay {
   endsAt: Date;
   usedSeconds: number;
   allowanceSeconds: number;
-  /** The counting cursor: the end of the reading time counted so far (domain/meter.ts `clampBeat`). */
+  /** The counting cursor: the end of the reading time counted so far, or where the session began (domain/meter.ts `countCharge`). */
   lastBeatAt: Date | null;
 }
 
@@ -33,7 +33,8 @@ export interface BlockAt {
  */
 export interface Charge {
   topicSlug: string;
-  claimedSeconds: number;
+  /** A beat's seconds; null for a position save or an answer, which claims no duration (domain/meter.ts `countCharge`). */
+  claimedSeconds: number | null;
   /** Where free time ends in this topic if this charge uses up the day (capped: domain/meter.ts `stopIndex`). */
   stopAt: BlockAt;
   /** The reader's beat, kept once per id; null for a charge made by a position save or an answer (not stored). */

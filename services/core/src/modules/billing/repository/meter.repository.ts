@@ -85,22 +85,24 @@ export class DrizzleMeterStore implements MeterStore {
           topicSlug: charge.topicSlug,
           blockId: beat.blockId,
           mode: beat.mode,
-          claimedSeconds: charge.claimedSeconds,
+          claimedSeconds: charge.claimedSeconds ?? 0,
           countedSeconds: d.counted,
           countedFrom: d.counted > 0 ? new Date(d.cursor.getTime() - d.counted * 1000) : null,
           receivedAt: now,
         });
-      if (d.counted > 0)
+      // The cursor moves whenever it moves forward, also when nothing counted: a session's first save marks its start (R1-181).
+      const moved = d.cursor > (running.lastBeatAt ?? running.startsAt);
+      if (d.counted > 0 || moved)
         await tx
           .update(meterDays)
-          .set({ usedSeconds: sql`${meterDays.usedSeconds} + ${d.counted}`, lastBeatAt: d.cursor })
+          .set({ usedSeconds: sql`${meterDays.usedSeconds} + ${d.counted}`, lastBeatAt: sql`greatest(${meterDays.lastBeatAt}, ${d.cursor.toISOString()}::timestamptz)` })
           .where(eq(meterDays.id, running.id));
       if (d.stop)
         await tx
           .insert(meterStops)
           .values({ dayId: running.id, topicSlug: charge.topicSlug, doctorId, blockId: charge.stopAt.blockId, blockIndex: charge.stopAt.blockIndex })
           .onConflictDoNothing();
-      return { kind: 'recorded', day: { ...running, usedSeconds: running.usedSeconds + d.counted, lastBeatAt: d.counted > 0 ? d.cursor : running.lastBeatAt } };
+      return { kind: 'recorded', day: { ...running, usedSeconds: running.usedSeconds + d.counted, lastBeatAt: moved ? d.cursor : running.lastBeatAt } };
     });
   }
 
