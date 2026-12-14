@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'check_concepts', 'rebuild_concepts', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -163,6 +163,16 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(retry.structuredContent.view.title).toMatch(/Retry refused passages for every note/);
     const noTopic = await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' });
     expect([noTopic.isError, noTopic.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    // Concept links (R1-20c): the rows of live notes against their documents; a rewrite refuses a note that is not live
+    // before proposing anything, and its Done card shows the rows it wrote (review M2).
+    const rows = await tool(conn.access, 'check_concepts');
+    expect([rows.isError ?? false, rows.structuredContent.view.facts.map((f: Json) => f.label)]).toEqual([false, expect.arrayContaining(['Live notes', 'Concepts taught', 'Links'])]);
+    const notLive = await tool(conn.access, 'rebuild_concepts', { topic: 'no-such-live-topic' });
+    expect([notLive.isError, notLive.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    const rewrite = await tool(conn.access, 'rebuild_concepts', {});
+    expect(rewrite.structuredContent.view.title).toBe('Write the concept links of every live note again');
+    const rewritten = (await tool(conn.access, 'confirm_change', { confirmationId: rewrite.structuredContent.view.confirmationId })).structuredContent.view;
+    expect([rewritten.title, rewritten.after?.facts?.[0]?.label]).toEqual(['Done', 'Live notes']);
     // Reported answers of Rx, read through the admin route with its limit as a query value.
     expect((await tool(conn.access, 'list_rx_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported Rx answers');
     // Trying search and Rx as the admin: the doctor's own routes. No AI key in tests, so search says words only and Rx does not answer.

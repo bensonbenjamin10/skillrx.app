@@ -82,15 +82,19 @@ export type ConceptPlace = z.infer<typeof ConceptPlace>;
 
 /** GET /v1/concepts/:slug/places?from=<topic>: "Also in". Never its home note (that is "Taught in"). */
 export const ConceptPlaces = z.object({
-  /** Other sections of `from` that link it. */
+  /** The sections of `from` that link it, one per section at her depth, in reading order (the app leaves out the one it opened from). */
   inThisNote: z.array(ConceptPlace.omit({ topic: true, title: true })),
-  /** One per note. */
+  /** One per note (its first link), her book and her depth, in book order; never `from`, never its home. */
   otherNotes: z.array(ConceptPlace).max(20),
   otherNotesTotal: z.number().int().min(0),
 });
 export type ConceptPlaces = z.infer<typeof ConceptPlaces>;
 
-/** GET /v1/topics/:slug/backlinks: links in other notes to concepts this note teaches, one per (note, section). */
+/**
+ * GET /v1/topics/:slug/backlinks: links in other live notes of her book, at her depth, to concepts this note teaches,
+ * one per (note, section), in book order. `line` is the words around the link (its paragraph, item or step, cut; in a table, its row read across, cells joined
+ * with " · ", the linked cell kept whole).
+ */
 export const Backlinks = z.object({
   places: z.array(ConceptPlace.extend({ line: z.string() })).max(20),
   /** "This note comes up in N other places". */
@@ -103,10 +107,48 @@ export const ConceptCardMade = z.object({ cardId: z.uuid(), created: z.boolean()
 export type ConceptCardMade = z.infer<typeof ConceptCardMade>;
 
 const ConceptParams = z.object({ slug: Slug }).strict();
+/** `from`: the note the peek was opened in (left out: `inThisNote` is empty). */
+export const ConceptPlacesQuery = z.object({ from: Slug.optional() }).strict();
+export type ConceptPlacesQuery = z.infer<typeof ConceptPlacesQuery>;
+
+/** POST /v1/admin/content/concepts/rebuild: the concept rows of one live note, or of all, written again from their documents. */
+export const ConceptRebuildBody = z.object({ topic: Slug.optional() }).strict();
+export type ConceptRebuildBody = z.infer<typeof ConceptRebuildBody>;
+export const ConceptRebuildResponse = z.object({
+  notes: z.number().int().min(0),
+  homes: z.number().int().min(0),
+  links: z.number().int().min(0),
+  questions: z.number().int().min(0),
+  /** Live notes whose rows could not be written (another live note teaches one of their concepts); their old rows stay. */
+  refused: z.array(z.object({ topic: Slug, slugs: z.array(Slug) })),
+  /** Live notes whose rebuild failed for another reason (its typed code); their old rows stay and the others go on. */
+  failed: z.array(z.object({ topic: Slug, code: z.string() })),
+});
+export type ConceptRebuildResponse = z.infer<typeof ConceptRebuildResponse>;
+
+/** GET /v1/admin/content/concepts: the concept rows of live notes (the connector's `check_concepts`). */
+export const ConceptRowsQuery = z.object({ topic: Slug.optional() }).strict();
+export type ConceptRowsQuery = z.infer<typeof ConceptRowsQuery>;
+export const ConceptRowsStatus = z.object({
+  liveNotes: z.number().int().min(0),
+  /** Live notes whose signed document declares at least one concept. */
+  teaching: z.number().int().min(0),
+  homes: z.number().int().min(0),
+  links: z.number().int().min(0),
+  questions: z.number().int().min(0),
+  /** Live notes whose rows teach fewer concepts than their document declares (refused or never written), by slug. */
+  behind: z.array(z.object({ topic: Slug, declared: z.number().int().min(0), homes: z.number().int().min(0) })),
+});
+export type ConceptRowsStatus = z.infer<typeof ConceptRowsStatus>;
 const CardIdParams = z.object({ id: z.uuid() }).strict();
 
-/** Her concept cards (R1-20b). Recall is free: neither route asks the meter. Places and backlinks come with R1-20c. */
+/** Her concept cards (R1-20b; recall is free: neither asks the meter), "Also in" and the note's backlinks (R1-20c). */
 export const conceptRoutes = {
+  places: route({ method: 'GET', path: '/v1/concepts/:slug/places', params: ConceptParams, response: ConceptPlaces, auth: true }),
+  backlinks: route({ method: 'GET', path: '/v1/topics/:slug/backlinks', params: ConceptParams, response: Backlinks, auth: true }),
+  rebuild: route({ method: 'POST', path: '/v1/admin/content/concepts/rebuild', body: ConceptRebuildBody, response: ConceptRebuildResponse, admin: true }),
+  /** Query: `ConceptRowsQuery`; NOT_FOUND for a named note that is not live. */
+  rows: route({ method: 'GET', path: '/v1/admin/content/concepts', response: ConceptRowsStatus, admin: true }),
   /** Save as card: once per doctor and concept; again answers the same card with `created: false`. */
   saveCard: route({ method: 'POST', path: '/v1/cards/concepts/:slug', params: ConceptParams, response: ConceptCardMade, auth: true }),
   /**
