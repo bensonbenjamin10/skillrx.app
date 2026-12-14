@@ -27,7 +27,8 @@ export function PartRow({ number, title, counts, show, tag, onPress }: { number:
         <Text style={styles.title} numberOfLines={2}>{title}</Text>
         <Text style={styles.line}>
           {line}
-          {tagText ? <Text style={styles.tag}>{` · ${tagText}`}</Text> : null}
+          {/* The dot keeps to the tag, so a wrapped line never ends in it (design pass L4). */}
+          {tagText ? <Text style={styles.tag}>{` ·\u00a0${tagText}`}</Text> : null}
         </Text>
         {bar !== null ? (
           <View style={styles.track}>
@@ -49,6 +50,6 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   tag: { fontFamily: font.uiSemibold, color: color.tealText },
-  track: { marginTop: 6, height: 4, borderRadius: 2, backgroundColor: color.frame, width: '85%', overflow: 'hidden' },
+  track: { marginTop: 6, height: 4, borderRadius: 2, backgroundColor: color.frame, width: '85%', maxWidth: 240, overflow: 'hidden' },
   fill: { height: 4, borderRadius: 2, backgroundColor: color.teal },
 });

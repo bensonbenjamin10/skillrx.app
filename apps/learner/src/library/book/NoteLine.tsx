@@ -1,10 +1,10 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { RowChevron } from '@skillrx/ui';
+import { RowChevron, useAppLayout } from '@skillrx/ui';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { PREVIEW_ID } from '../NotePreview';
 import { StateMark } from '../StateMark';
-import { noteLabel, noteMeta } from './show';
+import { noteLabel, noteMetaRuns } from './show';
 
 const web = Platform.OS === 'web';
 
@@ -18,6 +18,8 @@ export const NOTE_ROW = 80;
  */
 export function NoteLine({ note, hideHighYield, onPress, selected }: { note: LibraryNoteRow; hideHighYield: boolean; onPress: () => void; selected?: boolean }) {
   const tag = note.highYield && !hideHighYield;
+  const phone = useAppLayout().layoutClass === 'phone';
+  const meta = noteMetaRuns(note, tag && phone);
   // Beside the pane (two columns) a row chooses what the pane shows; the chosen row pressed again opens the note.
   const picks = selected !== undefined;
   const hint = !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
@@ -39,7 +41,9 @@ export function NoteLine({ note, hideHighYield, onPress, selected }: { note: Lib
         </Text>
         <View style={styles.metaRow}>
           <Text style={styles.meta} numberOfLines={1}>
-            {noteMeta(note)}
+            {meta.ch}
+            {meta.word ? <Text style={meta.word === 'Read' ? null : styles.word}>{` · ${meta.word}`}</Text> : null}
+            {meta.rest ? ` · ${meta.rest}` : null}
           </Text>
           {tag ? (
             <View style={styles.tag}>
@@ -63,6 +67,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   meta: { flexShrink: 1, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  word: { fontFamily: font.uiSemibold, color: color.tealText },
   tag: { paddingHorizontal: 6, paddingVertical: 1, borderRadius: radius.xs, backgroundColor: color.frame },
   tagText: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });

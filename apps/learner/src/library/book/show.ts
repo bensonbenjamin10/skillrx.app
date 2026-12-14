@@ -79,17 +79,32 @@ export function showLabel(s: Show): string {
 export function emptySections(numbers: number[], s: Show): string {
   const none = s.pick === 'read' ? 'none read' : s.pick === 'toRead' ? 'none to read' : 'no high yield';
   if (numbers.length === 1) return `Section ${numbers[0]} · ${none}`;
-  const list = numbers.length === 2 ? `${numbers[0]} and ${numbers[1]}` : `${numbers.slice(0, -1).join(', ')} and ${numbers[numbers.length - 1]}`;
+  const last = numbers[numbers.length - 1];
+  // Four or more in a row read as a range (design pass L6); up to three stay listed.
+  const first = numbers[0] ?? 0;
+  const run = numbers.length >= 4 && numbers.every((n, i) => n === first + i);
+  const list = run ? `${first} to ${last}` : numbers.length === 2 ? `${numbers[0]} and ${last}` : `${numbers.slice(0, -1).join(', ')} and ${last}`;
   return `Sections ${list} · ${none}`;
 }
 
-/** A note row's meta line (rule 1: ONE line, "Ch 128 · 11 min · 4 checks", the state's word first when it has one). */
-export function noteMeta(n: LibraryNoteRow): string {
+/**
+ * A note row's meta line in its three runs (rule 1: ONE line, "Ch 128 · 11 min · 4 checks", the state's word first when
+ * it has one; "Today" and "Continue" are drawn teal). `short`: a phone row beside its High yield tag drops "left", so the
+ * line never ends in an ellipsis (design pass F2).
+ */
+export function noteMetaRuns(n: LibraryNoteRow, short = false): { ch: string; word: 'Today' | 'Continue' | 'Read' | null; rest: string } {
   const ch = `Ch ${n.chapter.number}`;
-  if (n.state === 'read') return n.checksAnswered > 0 ? `${ch} · Read · ${n.checksRight} of ${n.checksAnswered} right` : `${ch} · Read`;
-  if (n.state === 'today') return `${ch} · Today · ${n.minutesLeft ?? n.minutes} min${n.minutesLeft ? ' left' : ''}`;
-  if (n.state === 'continue') return `${ch} · Continue · ${n.minutesLeft ?? n.minutes} min left`;
-  return n.checks > 0 ? `${ch} · ${n.minutes} min · ${plural(n.checks, 'check')}` : `${ch} · ${n.minutes} min`;
+  const left = short ? '' : ' left';
+  if (n.state === 'read') return { ch, word: 'Read', rest: n.checksAnswered > 0 ? `${n.checksRight} of ${n.checksAnswered} right` : '' };
+  if (n.state === 'today') return { ch, word: 'Today', rest: `${n.minutesLeft ?? n.minutes} min${n.minutesLeft ? left : ''}` };
+  if (n.state === 'continue') return { ch, word: 'Continue', rest: `${n.minutesLeft ?? n.minutes} min${left}` };
+  return { ch, word: null, rest: n.checks > 0 ? `${n.minutes} min · ${plural(n.checks, 'check')}` : `${n.minutes} min` };
+}
+
+/** The meta line as one string (what a screen reader hears, and the tests). */
+export function noteMeta(n: LibraryNoteRow, short = false): string {
+  const r = noteMetaRuns(n, short);
+  return [r.ch, r.word, r.rest].filter(Boolean).join(' · ');
 }
 
 /** What a screen reader hears for a note row: its title, the meta line said as words, and High yield when tagged. */

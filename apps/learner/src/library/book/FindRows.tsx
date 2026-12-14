@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { RowChevron } from '@skillrx/ui';
+import { RowChevron, useAppLayout } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { StateMark } from '../StateMark';
 import type { FindRow } from './findView';
@@ -11,6 +11,8 @@ import { Marked } from './Marked';
  * Parts are drawn as Home's part rows by the card.
  */
 export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'part' }>; onPress: () => void }) {
+  // A phone's meta line is the short one, so it never wraps (design pass M1).
+  const phone = useAppLayout().layoutClass === 'phone';
   if (row.kind === 'section')
     return (
       <Pressable accessibilityRole="button" accessibilityLabel={`Section ${row.number}, ${row.title}. ${row.line.replace(/ · /g, ', ')}.`} onPress={onPress} style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
@@ -28,7 +30,7 @@ export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'p
         <View style={styles.dashed} />
         <View style={styles.words}>
           <Marked text={row.title} marks={row.marks} style={styles.quiet} numberOfLines={2} />
-          <Text style={styles.line}>{row.line}</Text>
+          <Text style={styles.line}>{phone ? row.short : row.line}</Text>
         </View>
         <RowChevron />
       </Pressable>
@@ -45,7 +47,7 @@ export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'p
         <Marked text={row.title} marks={row.marks} style={styles.title} numberOfLines={2} />
         {row.also ? <Marked text={row.also.text} marks={row.also.marks} style={styles.also} numberOfLines={1} /> : null}
         <View style={styles.metaRow}>
-          <Text style={styles.line}>{row.line}</Text>
+          <Text style={styles.line}>{phone ? row.short : row.line}</Text>
           {row.highYield ? (
             <View style={styles.tag}>
               <Text style={styles.tagText}>High yield</Text>

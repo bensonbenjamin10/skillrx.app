@@ -1,12 +1,15 @@
 import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-/** "‹ Library" at the top of a part's page (boards LibPart*), in every state, so a part that failed is never a dead end. */
-export function BackToLibrary({ onPress }: { onPress: () => void }) {
+/**
+ * "‹ Library" at the top of a part's page (boards LibPart*), in every state, so a part that failed is never a dead end.
+ * "‹ All parts" in the compact head on two panes, where the part's own row says so too.
+ */
+export function BackToLibrary({ onPress, allParts }: { onPress: () => void; allParts?: boolean }) {
   return (
-    <Pressable accessibilityRole="link" accessibilityLabel="Back to the Library" onPress={onPress} style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="link" accessibilityLabel={allParts ? 'All parts' : 'Back to the Library'} onPress={onPress} style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
       <View style={styles.caret} />
-      <Text style={styles.text}>Library</Text>
+      <Text style={styles.text}>{allParts ? 'All parts' : 'Library'}</Text>
     </Pressable>
   );
 }

@@ -1,7 +1,7 @@
 import type { LibraryCounts, LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { partItems, runLine } from './part';
-import { homeEyebrow, noteMeta, partLine, SHOW_ALL } from './show';
+import { emptySections, homeEyebrow, noteMeta, partLine, SHOW_ALL } from './show';
 
 const counts = (o: Partial<LibraryCounts> = {}): LibraryCounts => ({ notes: 3, read: 1, highYield: 2, highYieldRead: 0, chapters: 6, chaptersWithNotes: 3, ...o });
 const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): LibraryNoteRow => ({
@@ -78,5 +78,13 @@ describe('the words', () => {
     expect(noteMeta(note('a', 122))).toBe('Ch 122 · 10 min · 4 checks');
     expect(noteMeta(note('a', 130, { state: 'continue', minutesLeft: 6 }))).toBe('Ch 130 · Continue · 6 min left');
     expect(noteMeta(note('a', 128, { state: 'today', minutes: 12 }))).toBe('Ch 128 · Today · 12 min');
+    // Beside the High yield tag on a phone, "left" is dropped rather than cut (design pass F2).
+    expect(noteMeta(note('a', 138, { state: 'continue', minutesLeft: 7 }), true)).toBe('Ch 138 · Continue · 7 min');
+  });
+
+  it('reads four or more empty sections in a row as a range, three or fewer as a list', () => {
+    expect(emptySections([14, 15, 16, 17, 18, 19, 20], { pick: 'read', hy: false })).toBe('Sections 14 to 20 · none read');
+    expect(emptySections([3, 4, 5], { pick: 'read', hy: false })).toBe('Sections 3, 4 and 5 · none read');
+    expect(emptySections([3, 5, 6, 7], { pick: 'read', hy: false })).toBe('Sections 3, 5, 6 and 7 · none read');
   });
 });

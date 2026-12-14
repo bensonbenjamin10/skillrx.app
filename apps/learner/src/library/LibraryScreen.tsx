@@ -74,7 +74,8 @@ export function LibraryScreen() {
     <LibraryHead
       strip={strip}
       onRefresh={refresh}
-      line={two && home ? `${home.book!.shortLabel} · ${home.own ? `your ${home.subject.name} textbook` : home.subject.name}` : null}
+      // The book's line under "Library" wherever there is room for it: upright tablets too (design pass L2).
+      line={layout.layoutClass !== 'phone' && home ? `${home.book!.shortLabel} · ${home.own ? `your ${home.subject.name} textbook` : home.subject.name}` : null}
       meanwhile={subject && toOwn ? { name: home?.subject.name ?? subject.name, onBack: toOwn } : null}
     />
   );

@@ -50,7 +50,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const layout = useAppLayout();
   const two = layout.columns === 2;
   const placeKey = `${subject?.id ?? 'own'}:${number}`;
-  const jumper = usePartJump(filtered(show), two, placeKey);
+  const jumper = usePartJump(filtered(show), placeKey);
   const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
   const online = useOnline();
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
@@ -168,8 +168,12 @@ export function PartScreen({ wide }: { wide: boolean }) {
       }
     : undefined;
   const pane = part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
+  // The list's column: the whole column on one, the left pane on two, whose top in the apps is under the page's head.
+  const column = two ? (layout.contentWidth - space.xxl) / 2 : layout.contentWidth;
+  const columnTop = two && !web ? layout.top + headH + space.xl : 0;
+  const compact = part && jumper.compact && !finding ? <CompactHead title={partTitle(part)} show={show} count={countOf(part.counts, show)} onBack={back} onFind={openFind} onSections={() => void openSections(compactTools)} onClear={() => setShow({ pick: 'all', hy: false })} sections={sections} anchor={compactTools} two={two} /> : null;
   // The apps hold the head of the section under the top over the list (the web's heads stick by themselves).
-  const held = !web && part && !searching && jumper.stuck !== null ? <HeldSection items={items} number={jumper.stuck} two={two} top={two ? layout.top + headH + space.xl : jumper.under} /> : null;
+  const held = !web && part && !searching && jumper.stuck !== null ? <HeldSection items={items} number={jumper.stuck} two={two} top={columnTop + (compact ? jumper.under : 0)} /> : null;
   return (
     <>
       <AppScreen
@@ -190,16 +194,18 @@ export function PartScreen({ wide }: { wide: boolean }) {
         scrollRef={jumper.scroll as never}
         onScroll={jumper.onScroll}
         overlay={
-          part && !two && jumper.compact && !finding ? (
+          held || compact ? (
             <>
               {held}
-              <View style={[styles.overlay, { paddingHorizontal: layout.gutter }]}>
-                <View style={{ width: layout.contentWidth }}>
-                  <CompactHead title={partTitle(part)} show={show} count={countOf(part.counts, show)} onBack={back} onFind={openFind} onSections={() => void openSections(compactTools)} onClear={() => setShow({ pick: 'all', hy: false })} sections={sections} anchor={compactTools} />
+              {compact ? (
+                <View style={[styles.overlay, { top: columnTop, paddingHorizontal: layout.gutter }, two ? null : styles.cover]}>
+                  <View style={{ width: layout.contentWidth }}>
+                    <View style={{ width: column }}>{compact}</View>
+                  </View>
                 </View>
-              </View>
+              ) : null}
             </>
-          ) : two ? held ?? undefined : undefined
+          ) : undefined
         }
       >
         <View style={styles.page}>
@@ -254,5 +260,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   find: { gap: space.md },
   all: { alignSelf: 'flex-start' },
-  overlay: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', backgroundColor: color.frame },
+  overlay: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  // One column: the gutters beside the head are covered too. Two: the pane beside it stays in view.
+  cover: { backgroundColor: color.frame },
 });

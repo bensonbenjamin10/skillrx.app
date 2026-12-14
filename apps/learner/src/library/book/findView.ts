@@ -7,8 +7,8 @@ import { findMarks, type FoundRow, type LibraryContents, type LibraryFound, type
  */
 type Marks = Array<[number, number]>;
 export type FindRow =
-  | { kind: 'note'; key: string; slug: string; title: string; marks: Marks; also: { text: string; marks: Marks } | null; line: string; state: NoteState; highYield: boolean; part: number; chapter: number }
-  | { kind: 'chapter'; key: string; number: number; title: string; marks: Marks; line: string; part: number }
+  | { kind: 'note'; key: string; slug: string; title: string; marks: Marks; also: { text: string; marks: Marks } | null; line: string; short: string; state: NoteState; highYield: boolean; part: number; chapter: number }
+  | { kind: 'chapter'; key: string; number: number; title: string; marks: Marks; line: string; short: string; part: number }
   | { kind: 'section'; key: string; part: number; number: number; title: string; marks: Marks; line: string }
   | { kind: 'part'; key: string; number: number };
 
@@ -40,15 +40,21 @@ function noteRow(c: LibraryContents, r: Extract<FoundRow, { kind: 'note' }>, que
   const ch = c.chapters.find((x) => x.number === r.chapter)!;
   const s = st(r.slug);
   const time = s.state === 'read' ? 'Read' : s.minutesLeft !== null ? `${s.minutesLeft} min left` : s.minutes !== null ? `${s.minutes} min` : null;
-  const line = [withPart && r.part > 0 ? `Part ${r.part}` : null, `Ch ${r.chapter}`, withPages ? pages(ch.pages) : null, time].filter(Boolean).join(' · ');
+  const where = [withPart && r.part > 0 ? `Part ${r.part}` : null, `Ch ${r.chapter}`, withPages ? pages(ch.pages) : null];
+  const line = [...where, time].filter(Boolean).join(' · ');
+  // A phone keeps one meta line (design pass M1): a page result drops its time.
+  const short = withPages ? where.filter(Boolean).join(' · ') : line;
   const also = r.also !== null ? { text: `Also called ${r.also}`, marks: findMarks(r.also, query).map(([a, b]) => [a + 12, b + 12] as [number, number]) } : r.inChapter ? { text: `In Ch ${r.chapter} · ${ch.title}`, marks: findMarks(ch.title, query).map(([a, b]) => [a + `In Ch ${r.chapter} · `.length, b + `In Ch ${r.chapter} · `.length] as [number, number]) } : null;
-  return { kind: 'note', key: `n-${r.slug}`, slug: r.slug, title: note.title, marks: r.also || r.inChapter ? [] : findMarks(note.title, query), also, line, state: s.state, highYield: note.highYield, part: r.part, chapter: r.chapter };
+  return { kind: 'note', key: `n-${r.slug}`, slug: r.slug, title: note.title, marks: r.also || r.inChapter ? [] : findMarks(note.title, query), also, line, short, state: s.state, highYield: note.highYield, part: r.part, chapter: r.chapter };
 }
 
 function chapterRow(c: LibraryContents, r: Extract<FoundRow, { kind: 'chapter' }>, query: string, withPart: boolean): FindRow {
   const ch = c.chapters.find((x) => x.number === r.chapter)!;
-  const line = [withPart && r.part > 0 ? `Part ${r.part}` : null, `Ch ${r.chapter}`, pages(ch.pages), 'no note yet'].filter(Boolean).join(' · ');
-  return { kind: 'chapter', key: `c-${r.chapter}`, number: r.chapter, title: ch.title, marks: findMarks(ch.title, query), line, part: r.part };
+  const part = withPart && r.part > 0 ? `Part ${r.part}` : null;
+  const line = [part, `Ch ${r.chapter}`, pages(ch.pages), 'no note yet'].filter(Boolean).join(' · ');
+  // On a phone the pages stay in the chapter's card (design pass M1).
+  const short = [part, `Ch ${r.chapter}`, 'no note yet'].filter(Boolean).join(' · ');
+  return { kind: 'chapter', key: `c-${r.chapter}`, number: r.chapter, title: ch.title, marks: findMarks(ch.title, query), line, short, part: r.part };
 }
 
 function sectionRow(c: LibraryContents, part: number, number: number, query: string): FindRow {

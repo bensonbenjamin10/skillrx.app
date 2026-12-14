@@ -52,7 +52,8 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
     return none ? (
       <StatePanel announce="status" title={none.title} body={none.body} actions={[{ label: none.action, onPress: retry }]} />
     ) : (
-      <StatePanel title="Couldn’t load this part" body="Something went wrong, on our side or with the connection. Your place in each note is safe." actions={[{ label: 'Try again', onPress: retry }]} />
+      // LibStates: the server's reference when it sent one, and "Try again" as the quieter button (design pass M4).
+      <StatePanel title="Couldn’t load this part" body={`Something went wrong, on our side or with the connection. Your place in each note is safe.${load.failure.kind === 'other' && load.failure.ref ? ` (Ref ${load.failure.ref})` : ''}`} actions={[{ label: 'Try again', onPress: retry, kind: 'secondary' }]} />
     );
   }
   const part = load.data;
@@ -66,7 +67,7 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
       {two ? null : <PartHead part={part} onToday={onToday} />}
       {part.counts.notes > 0 ? <ShowChips show={show} onShow={setShow} counts={wide ? part.counts : undefined} /> : null}
       {part.counts.notes === 0 ? (
-        <StatePanel level={2} announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />
+        <StatePanel level={2} fill announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />
       ) : empty ? (
         <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
       ) : null}

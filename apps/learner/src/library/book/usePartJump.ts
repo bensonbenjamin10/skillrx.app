@@ -20,9 +20,9 @@ const places = new Map<string, number>();
  * section's head at the top, under the compact head. Every platform scrolls its own scroller to the head's measured
  * place; nothing outside the list moves. The section at the top is kept per part (`place`) for this run of the app.
  */
-export function usePartJump(filteredHead: boolean, two: boolean, place: string) {
-  // On two columns there is no compact head: a section's head goes to the top of its column.
-  const under = two ? 0 : filteredHead ? COMPACT_HEAD_FILTERED : COMPACT_HEAD;
+export function usePartJump(filteredHead: boolean, place: string) {
+  // One column and two hold the same compact head over the list (design pass F1): a section's head goes under it.
+  const under = filteredHead ? COMPACT_HEAD_FILTERED : COMPACT_HEAD;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const heads = useRef(new Map<number, Node>());
   /** Each head's top in the scroller's content, measured when the list's layout changes. */
