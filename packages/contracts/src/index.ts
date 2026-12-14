@@ -12,6 +12,7 @@ export * from './book-map';
 export * from './path-plan';
 export * from './path-weeks';
 export * from './path-weeks-preview';
+export * from './path-weeks-say';
 export * from './content';
 export * from './book-contents';
 export * from './book-contents-import';

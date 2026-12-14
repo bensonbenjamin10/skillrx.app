@@ -105,6 +105,11 @@ export const WeeksOptions = z.object({
   parts: z.array(z.object({ title: z.string(), unread: z.number().int().positive() })),
   /** The unread topics in the path's order (at most 600), for "Find a topic or a subject". */
   topics: z.array(z.object({ slug: Slug, title: z.string(), part: z.string().nullable() })),
+  /**
+   * What she could type, with this doctor's own dates and a subject of her own book ("Nights Tue 15 to Thu 17 Dec"),
+   * for the chips under "For example": a tap fills the composer. At most 3; none when no day can be set.
+   */
+  examples: z.array(z.string()).max(3),
 });
 export type WeeksOptions = z.infer<typeof WeeksOptions>;
 
