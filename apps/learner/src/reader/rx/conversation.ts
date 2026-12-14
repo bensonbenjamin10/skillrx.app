@@ -19,18 +19,22 @@ export interface Turn {
   startedAt: number;
 }
 
-export interface Conversation {
+/** What any conversation with Rx keeps: the reader's about a selected line, and Search's about her searched words (`search/`). */
+export interface Thread {
+  turns: Turn[];
+  draft: string;
+  /** The server said that the day's answers are used (`left` 0). */
+  spent: boolean;
+}
+
+export interface Conversation extends Thread {
   picked: Picked;
   /** The opening questions; null while they are on their way. */
   openers: string[] | null;
   /** A question of the note that teaches the selected line ("Check me on this"); null: none to offer. */
   check: { questionId: string; block: string | null } | null;
-  turns: Turn[];
   /** The checks opened in this conversation, among the turns (`checks.ts`). */
   checks: Check[];
-  draft: string;
-  /** The server said, as the conversation opened, that the day's answers are used (`left` 0). */
-  spent: boolean;
 }
 
 export type TurnView = 'reading' | 'answer' | 'changed' | 'notInNote' | Failure;
@@ -62,17 +66,17 @@ const failed = (t: Turn | undefined): boolean => !!t && (!!t.failure || (t.ask?.
  * A new turn at the end. A turn that failed is replaced by it: "Try again" is a new ask, not a second bubble. What the
  * doctor had half typed stays in the composer unless it is what was asked (a tapped suggestion does not eat it).
  */
-export function withTurn(c: Conversation, t: Turn): Conversation {
+export function withTurn<C extends Thread>(c: C, t: Turn): C {
   const last = c.turns[c.turns.length - 1];
   return { ...c, draft: c.draft.trim() === t.question ? '' : c.draft, turns: [...(failed(last) ? c.turns.slice(0, -1) : c.turns), t] };
 }
 
-export function settled(c: Conversation, askId: string, patch: Partial<Pick<Turn, 'ask' | 'failure'>>): Conversation {
+export function settled<C extends Thread>(c: C, askId: string, patch: Partial<Pick<Turn, 'ask' | 'failure'>>): C {
   return { ...c, turns: c.turns.map((t) => (t.askId === askId ? { ...t, ...patch } : t)) };
 }
 
 /** Stop: the turn goes and its question is back in the composer, to change or ask again (words half typed are kept instead). */
-export function stopped(c: Conversation, askId: string): Conversation {
+export function stopped<C extends Thread>(c: C, askId: string): C {
   const t = c.turns.find((x) => x.askId === askId);
   return t ? { ...c, draft: c.draft.trim() ? c.draft : t.question, turns: c.turns.filter((x) => x !== t) } : c;
 }
@@ -105,14 +109,14 @@ export const ticked = (sections: number, elapsedMs: number): number => Math.max(
 /**
  * The header's second line: what Rx is doing now, in words (never by motion alone). `marks`: how many marks of the last
  * answer are in the note, where the answer covers or sits under the note (a phone, a tablet held upright): the line
- * then says so, and that a number can be tapped.
+ * then says so, and that a number can be tapped. `notes`: asked of all her notes (from Search), not of one.
  */
-export function headerLine(c: Conversation, now: number, marks = 0): string {
+export function headerLine(c: Pick<Thread, 'turns'>, now: number, marks = 0, notes = false): string {
   const last = c.turns[c.turns.length - 1];
   if (!pending(last)) return marks > 0 ? `${marks} ${marks === 1 ? 'mark' : 'marks'} in your note · tap a number` : 'Answers only from your notes';
   const reading = last!.ask?.reading ?? [];
   const at = reading[ticked(reading.length, now - last!.startedAt)];
-  return at ? `Reading: ${at.section}` : 'Reading your note…';
+  return at ? `Reading: ${at.section}` : notes ? 'Reading your notes…' : 'Reading your note…';
 }
 
 /** The words of each way a turn ends without an answer (boards Rx2States). */

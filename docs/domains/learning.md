@@ -798,6 +798,23 @@ changed". The frame is the layout seam's (`readerLayoutFor(...).rx`): sheet, 440
 no count and decides no limit: the field goes off when the server's `left` is 0 as a conversation opens, and
 `RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
 
+**Ask Rx opened from Search** (R1-83; D-76, option A; boards AskSearchOpen*, AskSearchAnswer*, AskSearchTap,
+AskSearchStates; `apps/learner/src/reader/rx/search/*`, placed in Search by `src/search`). Rx sums up a search only
+when she taps the row "Ask Rx about “…”" in the short answer's slot: that tap is an ordinary ask with no `topic`
+(`POST /v1/rx/ask`, counted as one of the day's 30 when it answers), and its answer is drawn in the slot, her words
+marked, with its sections as chips and "Only from your notes. Tap a section to open it.". If it could not answer the
+row stays, with "Rx couldn’t sum this up just now. Tap to try again."; with `left` 0 from `GET /v1/rx/today` (or the
+server's `RX_DAILY_LIMIT`) the row gives way to the day-used line. Searching is never limited. "Ask Rx a follow-up"
+opens the same Ask Rx layer the reader uses, over Search (the app's light surface): a phone's high sheet; an upright
+tablet's sheet held 96 from the top and as tall as the thread; on a tablet on its side and the web, Search's second
+pane in place of the preview. Its first turn is the short answer, word for word, under "From your search" (the same
+`askId`, so the first follow-up names it as `parentId`). With no note there is nothing to light: no numbers, Show
+me, Check me or Keep; sources are grouped by note, "From <note>" over that note's chips; the reading list names each
+section's note. Every answer that does not arrive reads as busy (an `unavailable` ask, a lost parent, a failed
+search); the reader's "the note was updated" lines never show here. A new search is a new thread (`useSearchRx`
+stops an ask still being read, so it does not count); closing the layer, a result, a note visited from a chip and a
+resize keep it; leaving Search drops it. Pure rules in `searchThread.ts` (15 tests).
+
 **Show me** (R1-48; ADR-0009 section 6a; boards Rx2ShowPhone, Rx2ShowPortrait, Rx2ShowTablet; `reader/rx/showMe.ts`,
 `useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
 answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and
