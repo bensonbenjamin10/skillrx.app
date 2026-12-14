@@ -16,18 +16,21 @@ interface Props {
   /** What a screen reader hears when it can be tapped ("Show mark 2 in the note"). */
   label?: string;
   nodeRef?: Ref<ViewNode>;
-  /** Not in a line of text (on a ring): it sits where it is put, with no nudge onto the words' line. */
+  /** Not in a line of text (on a ring, beside the note): it sits where it is put, with no nudge onto the words' line. */
   still?: boolean;
+  /** 16 across: a number in the note's mark lane. */
+  small?: boolean;
 }
 
 /**
  * The number of one of Rx's marks: the same number sits in the answer and on the line of the note the words came from
- * (boards Rx2AnswerPhone, Rx2ShowPhone). In a line of text it comes first, with a space after it, so the words run on
- * and wrap under it. 18 across, with a 44-pt touch target where it can be tapped.
+ * (boards Rx2AnswerPhone, Rx2ShowPhone). In a line of an answer it comes first, with a space after it, so the words run
+ * on and wrap under it; in the note it stands beside the words (`RxLaneNumbers`). 18 across, with a 44-pt touch target
+ * where it can be tapped.
  */
-export function RxNumber({ n, hollow, onPress, label, nodeRef, still }: Props) {
+export function RxNumber({ n, hollow, onPress, label, nodeRef, still, small }: Props) {
   const t = useReaderTheme();
-  const dot = [styles.dot, still ? null : IN_LINE, hollow ? { backgroundColor: t.page, borderWidth: 1.5, borderColor: t.teal } : { backgroundColor: t.teal }];
+  const dot = [styles.dot, small ? styles.small : null, still ? null : IN_LINE, hollow ? { backgroundColor: t.page, borderWidth: 1.5, borderColor: t.teal } : { backgroundColor: t.teal }];
   const number = <Text style={[styles.n, { color: hollow ? t.tealText : t.onAccent }]}>{n}</Text>;
   if (!onPress)
     return (
@@ -36,7 +39,7 @@ export function RxNumber({ n, hollow, onPress, label, nodeRef, still }: Props) {
       </View>
     );
   return (
-    <Pressable ref={nodeRef} accessibilityRole="button" accessibilityLabel={label ?? `Show mark ${n} in the note`} hitSlop={13} onPress={onPress} style={({ pressed }) => [dot, pressed && styles.pressed]}>
+    <Pressable ref={nodeRef} accessibilityRole="button" accessibilityLabel={label ?? `Show mark ${n} in the note`} hitSlop={small ? 14 : 13} onPress={onPress} style={({ pressed }) => [dot, pressed && styles.pressed]}>
       {number}
     </Pressable>
   );
@@ -44,6 +47,7 @@ export function RxNumber({ n, hollow, onPress, label, nodeRef, still }: Props) {
 
 const styles = StyleSheet.create({
   dot: { width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  small: { width: 16, height: 16, borderRadius: 8 },
   n: { fontFamily: font.headingBold, fontSize: type.small.size, lineHeight: 14 },
   pressed: { opacity: 0.7 },
 });

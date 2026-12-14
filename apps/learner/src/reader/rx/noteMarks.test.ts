@@ -1,7 +1,7 @@
 import type { Span } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import type { OverlayMark } from '../../actions/surface';
-import { cutSpans, isWhole, markKey, marksOn, ringsOn, splitMarks, tableRings } from './noteMarks';
+import { cutSpans, isWhole, markKey, marksOn, markWords, ringsOn, splitMarks, startsOf, tableRings } from './noteMarks';
 
 const mark = (n: number, anchor: OverlayMark['anchor']): OverlayMark => ({ id: `e${n}`, anchor, n, label: `Mark ${n}` });
 const spans: Span[] = [{ text: 'Fever spikes, ' }, { text: 'salmon rash', bold: true }, { text: ' and high ferritin.' }];
@@ -104,6 +104,13 @@ describe('cutSpans: a part’s runs, cut where the marks are', () => {
     expect(words(cutSpans(spans, [m(2, null)]))).toEqual(['[2]{2}Fever spikes, salmon rash and high ferritin.']);
   });
 
+  it('begins a mark at its first word: a space it opens on is a piece of its own, with no number', () => {
+    // "Fever spikes, salmon rash and high ferritin.": 13 is the space before "salmon".
+    expect(words(cutSpans(spans, [m(1, [13, 25])]))).toEqual(['Fever spikes,', '{1} ', '[1]{1}salmon rash', ' and high ferritin.']);
+    // A mark that is only spaces still has its step.
+    expect(words(cutSpans(spans, [m(1, [13, 14])]))).toEqual(['Fever spikes,', '[1]{1} ', 'salmon rash and high ferritin.']);
+  });
+
   it('two marks in one part, in the order of their words', () => {
     expect(words(cutSpans(spans, [m(2, [30, 43]), m(1, [0, 5])]))).toEqual(['[1]{1}Fever', ' spikes, salmon rash and ', '[2]{2}high ferritin', '.']);
   });
@@ -145,5 +152,22 @@ describe('tableRings: a table’s own ring and its rows’ rings', () => {
     const out = tableRings([r(3)], new Map([['gone', [r(1, 'gone')]], ['r2', [r(2, 'r2')]]]), ['r1', 'r2']);
     expect(out.table.map((m) => m.n)).toEqual([1, 3]);
     expect([...out.rows.keys()]).toEqual(['r2']);
+  });
+});
+
+describe('startsOf: where each mark begins, for the apps to find its line', () => {
+  const m = (n: number, range: [number, number] | null) => ({ n, key: `k${n}`, on: true, range });
+
+  it('counts to the mark’s first word, past a space its range opens on', () => {
+    const pieces = cutSpans([{ text: 'Fever spikes, ' }, { text: 'salmon rash', bold: true }, { text: ' and high ferritin.' }], [m(1, [13, 25]), m(2, [30, 43])]);
+    expect(startsOf(pieces)).toEqual([
+      { n: 1, key: 'k1', at: 14, words: 'salmon rash' },
+      { n: 2, key: 'k2', at: 30, words: 'high ferritin' },
+    ]);
+  });
+
+  it('reads a long mark by its first words', () => {
+    expect(markWords('  Exclude infection and lymphoma (nodes, LDH, imaging, a biopsy if anything is enlarged)')).toBe('Exclude infection and lymphoma (nodes, LDH, ima…');
+    expect(markWords('salmon   rash')).toBe('salmon rash');
   });
 });
