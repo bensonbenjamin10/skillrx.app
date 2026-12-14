@@ -18,7 +18,8 @@ import { RecentList } from './RecentList';
 import { ScopeChips } from './ScopeChips';
 import { SearchBody } from './SearchBody';
 import { SearchOpen } from './SearchOpen';
-import { takeWords } from './handoff';
+import { takeHanded } from './handoff';
+import { useAskOnArrival } from './useAskOnArrival';
 import { canFollowUp, SearchAskRx, SearchAskRxSheet, SearchRxCard, useSearchRx } from '../reader/rx/search';
 import { FollowUpRow } from './FollowUpRow';
 import { useRecent } from './useRecent';
@@ -41,7 +42,8 @@ const openAt = (row: SearchRow) => router.push({ pathname: '/topic/[slug]', para
 export function SearchScreen() {
   const params = useLocalSearchParams<{ scope?: string }>();
   const scope = scopeFrom(params.scope);
-  const [query, setQuery] = useState(takeWords);
+  const [handed] = useState(takeHanded);
+  const [query, setQuery] = useState(handed.words);
   const [focused, setFocused] = useState(false);
   const [opened, setOpened] = useState<SearchRow | null>(null);
   const [pick, setPick] = useState<string | null>(null);
@@ -57,6 +59,7 @@ export function SearchScreen() {
   const now = rxWords(search, answered);
   if (now !== answered) setAnswered(now);
   const rx = useSearchRx(now);
+  useAskOnArrival(rx, handed, query, search);
   const asking = rx.layer === 'open';
   const followUp = useRef<ComponentRef<typeof Pressable>>(null);
   const toSource: Parameters<typeof SearchRxCard>[0]['onSource'] = (src) => router.push({ pathname: '/topic/[slug]', params: { slug: src.topic.slug, at: src.block } });

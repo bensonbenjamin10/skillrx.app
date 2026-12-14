@@ -94,6 +94,10 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
           handWords(query.trim());
           router.push({ pathname: '/search', params: { scope: 'notes' } });
         }}
+        onAskRx={() => {
+          handWords(query.trim(), true);
+          router.push('/search');
+        }}
       />
       <ChapterSheet
         part={card?.part ?? 0}
