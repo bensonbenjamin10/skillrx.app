@@ -8,7 +8,7 @@ interface Props {
   failure: LoadFailure | null;
   onRetry: () => void;
   /** Loaded, but nothing is published for the doctor's subject yet. */
-  coming?: Library;
+  coming?: Pick<Library, 'subject' | 'elsewhere'>;
   /** Opens the subject that has notes meanwhile. */
   onElsewhere?: () => void;
 }

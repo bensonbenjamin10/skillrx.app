@@ -1,0 +1,141 @@
+import { findMarks, type FoundRow, type LibraryContents, type LibraryFound, type LibraryStates, type NoteState } from '@skillrx/contracts';
+
+/**
+ * Find's results as the screen lists them (boards LibFindPhone, LibFindTablet, LibFindMore, LibStates; rules 5 and
+ * 11): the server's one rule (`findInLibrary`) gives the order; this names each row and groups it. Results only list:
+ * nothing opens while a doctor types.
+ */
+type Marks = Array<[number, number]>;
+export type FindRow =
+  | { kind: 'note'; key: string; slug: string; title: string; marks: Marks; also: { text: string; marks: Marks } | null; line: string; short: string; state: NoteState; highYield: boolean; part: number; chapter: number }
+  | { kind: 'chapter'; key: string; number: number; title: string; marks: Marks; line: string; short: string; part: number }
+  | { kind: 'section'; key: string; part: number; number: number; title: string; marks: Marks; line: string }
+  | { kind: 'part'; key: string; number: number };
+
+export type FindBlock =
+  | { kind: 'head'; key: string; text: string }
+  | { kind: 'eyebrow'; key: string; text: string }
+  | { kind: 'row'; key: string; row: FindRow }
+  | { kind: 'more'; key: string; text: string; open: string };
+
+export type StateOf = (slug: string) => { state: NoteState; minutes: number | null; minutesLeft: number | null; checksAnswered: number; checksRight: number };
+
+/** Each group shows three rows until "Show all" (LibFindMore). */
+export const FIND_EACH = 3;
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const pages = (p: { from: number; to: number | null }) => (p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
+
+/** The doctor's state in each note, from the states read when Find opened; a note they do not hold reads as new. */
+export function statesOf(states: LibraryStates | null): StateOf {
+  const by = new Map((states?.notes ?? []).map((n) => [n.slug, n] as const));
+  return (slug) => {
+    const s = by.get(slug);
+    return s ? { state: s.state, minutes: s.minutes, minutesLeft: s.minutesLeft, checksAnswered: s.checksAnswered, checksRight: s.checksRight } : { state: 'new', minutes: null, minutesLeft: null, checksAnswered: 0, checksRight: 0 };
+  };
+}
+
+function noteRow(c: LibraryContents, r: Extract<FoundRow, { kind: 'note' }>, query: string, st: StateOf, withPart: boolean, withPages: boolean): FindRow {
+  const note = c.notes.find((n) => n.slug === r.slug)!;
+  const ch = c.chapters.find((x) => x.number === r.chapter)!;
+  const s = st(r.slug);
+  const time = s.state === 'read' ? 'Read' : s.minutesLeft !== null ? `${s.minutesLeft} min left` : s.minutes !== null ? `${s.minutes} min` : null;
+  const where = [withPart && r.part > 0 ? `Part ${r.part}` : null, `Ch ${r.chapter}`, withPages ? pages(ch.pages) : null];
+  const line = [...where, time].filter(Boolean).join(' · ');
+  // A phone keeps one meta line (design pass M1): a page result drops its time.
+  const short = withPages ? where.filter(Boolean).join(' · ') : line;
+  const also = r.also !== null ? { text: `Also called ${r.also}`, marks: findMarks(r.also, query).map(([a, b]) => [a + 12, b + 12] as [number, number]) } : r.inChapter ? { text: `In Ch ${r.chapter} · ${ch.title}`, marks: findMarks(ch.title, query).map(([a, b]) => [a + `In Ch ${r.chapter} · `.length, b + `In Ch ${r.chapter} · `.length] as [number, number]) } : null;
+  return { kind: 'note', key: `n-${r.slug}`, slug: r.slug, title: note.title, marks: r.also || r.inChapter ? [] : findMarks(note.title, query), also, line, short, state: s.state, highYield: note.highYield, part: r.part, chapter: r.chapter };
+}
+
+function chapterRow(c: LibraryContents, r: Extract<FoundRow, { kind: 'chapter' }>, query: string, withPart: boolean): FindRow {
+  const ch = c.chapters.find((x) => x.number === r.chapter)!;
+  const part = withPart && r.part > 0 ? `Part ${r.part}` : null;
+  const line = [part, `Ch ${r.chapter}`, pages(ch.pages), 'no note yet'].filter(Boolean).join(' · ');
+  // On a phone the pages stay in the chapter's card (design pass M1).
+  const short = [part, `Ch ${r.chapter}`, 'no note yet'].filter(Boolean).join(' · ');
+  return { kind: 'chapter', key: `c-${r.chapter}`, number: r.chapter, title: ch.title, marks: findMarks(ch.title, query), line, short, part: r.part };
+}
+
+function sectionRow(c: LibraryContents, part: number, number: number, query: string): FindRow {
+  const p = c.parts.find((x) => x.number === part)!;
+  const s = p.sections.find((x) => x.number === number)!;
+  const notes = c.notes.filter((n) => {
+    const ch = c.chapters.find((x) => x.number === n.chapter);
+    return ch?.part === part && ch.section === number;
+  }).length;
+  const line = `Part ${part} · Section ${number} · Ch ${s.from}–${s.to} · ${plural(notes, 'note')}`;
+  return { kind: 'section', key: `s-${part}-${number}`, part, number, title: s.title, marks: findMarks(s.title, query), line };
+}
+
+/**
+ * The blocks of Find's card. `open` names the groups the doctor opened ("sections", "part-5", "others"). Words that
+ * reach more than one part, past a handful of rows, group by part, three each; otherwise one list ("In the contents").
+ */
+export function findBlocks(c: LibraryContents, found: LibraryFound, query: string, st: StateOf, open: ReadonlySet<string>, inPart: number | null): FindBlock[] {
+  const out: FindBlock[] = [];
+  const row = (r: FindRow): FindBlock => ({ kind: 'row', key: r.key, row: r });
+  const rowOf = (r: FoundRow, withPart: boolean, withPages = false) => (r.kind === 'note' ? noteRow(c, r, query, st, withPart, withPages) : chapterRow(c, r, query, withPart));
+  const withPart = inPart === null;
+
+  if (found.kind === 'part') {
+    const n = found.parts[0];
+    if (n === undefined) return out;
+    // Inside that very part only its Sections are worth a row.
+    if (n !== inPart) out.push({ kind: 'head', key: 'h-part', text: 'Part' }, row({ kind: 'part', key: `p-${n}`, number: n }));
+    const secs = found.sections;
+    if (secs.length) out.push({ kind: 'head', key: 'h-secs', text: `Sections in Part ${n} · ${secs.length}` }, { kind: 'more', key: 'open-part', text: 'Open Sections', open: `part-open-${n}` });
+    return out;
+  }
+  if (found.kind === 'page') {
+    if (!found.rows.length) return out;
+    out.push({ kind: 'head', key: 'h-page', text: `Page ${found.page} is in` });
+    for (const r of found.rows) out.push(row(rowOf(r, withPart, true)));
+    return out;
+  }
+  for (const n of found.parts) out.push(row({ kind: 'part', key: `p-${n}`, number: n }));
+  if (found.sections.length) {
+    const all = open.has('sections');
+    out.push({ kind: 'head', key: 'h-secs', text: `Sections · ${found.sections.length}` });
+    for (const s of all ? found.sections : found.sections.slice(0, 2)) out.push(row(sectionRow(c, s.part, s.number, query)));
+    if (!all && found.sections.length > 2) out.push({ kind: 'more', key: 'more-secs', text: `Show all ${found.sections.length} sections`, open: 'sections' });
+  }
+  const rows = found.rows;
+  if (!rows.length) return out;
+  const parts = [...new Set(rows.map((r) => r.part))];
+  const grouped = found.kind === 'words' && parts.length > 1 && rows.length > 6;
+  if (!grouped) {
+    const cap = found.kind === 'number' && !open.has('rows') ? 10 : rows.length;
+    out.push({ kind: 'head', key: 'h-rows', text: `In the contents · ${rows.length}` });
+    for (const r of rows.slice(0, cap)) out.push(row(rowOf(r, withPart)));
+    if (cap < rows.length) out.push({ kind: 'more', key: 'more-rows', text: `Show all ${rows.length}`, open: 'rows' });
+    return out;
+  }
+  out.push({ kind: 'head', key: 'h-rows', text: `Notes and chapters · ${rows.length}` });
+  const group = (p: number) => {
+    const mine = rows.filter((r) => r.part === p);
+    const title = c.parts.find((x) => x.number === p)?.title;
+    out.push({ kind: 'eyebrow', key: `e-${p}`, text: `${p > 0 ? `Part ${p}${title ? ` · ${title}` : ''}` : 'Other chapters'} · ${mine.length}`.toUpperCase() });
+    const all = open.has(`part-${p}`);
+    for (const r of all ? mine : mine.slice(0, FIND_EACH)) out.push(row(rowOf(r, false)));
+    if (!all && mine.length > FIND_EACH) out.push({ kind: 'more', key: `more-${p}`, text: `Show all ${mine.length} in ${p > 0 ? `Part ${p}` : 'other chapters'}`, open: `part-${p}` });
+  };
+  group(parts[0]!);
+  const rest = parts.slice(1);
+  if (open.has('others')) rest.forEach(group);
+  else {
+    const more = rows.filter((r) => r.part !== parts[0]).length;
+    out.push({ kind: 'eyebrow', key: 'e-others', text: `${more} more in ${plural(rest.length, 'other part')}`.toUpperCase() }, { kind: 'more', key: 'more-others', text: 'Show them', open: 'others' });
+  }
+  return out;
+}
+
+/** The chapter's card from Find: the same card a part opens, built from the contents and the doctor's states. */
+export function chapterOf(c: LibraryContents, number: number, st: StateOf) {
+  const ch = c.chapters.find((x) => x.number === number);
+  if (!ch) return null;
+  const n = ch.nearest ? c.notes.find((x) => x.slug === ch.nearest) : undefined;
+  const nch = n ? c.chapters.find((x) => x.number === n.chapter) : undefined;
+  const nearest = n && nch ? { slug: n.slug, title: n.title, chapter: n.chapter, part: nch.part, minutes: st(n.slug).minutes ?? 0 } : null;
+  return { part: ch.part, chapter: { number: ch.number, title: ch.title, pages: ch.pages, section: ch.section, notes: [], nearest } };
+}

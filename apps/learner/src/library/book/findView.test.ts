@@ -1,0 +1,50 @@
+import { findInLibrary } from '@skillrx/contracts';
+import { describe, expect, it } from 'vitest';
+import { contents21e } from '@skillrx/contracts/fixtures/library-21e';
+import { chapterOf, findBlocks, statesOf, type FindBlock } from './findView';
+
+const st = statesOf({ notes: [{ slug: 'acute-kidney-injury', state: 'continue', minutes: 12, minutesLeft: 7, checksAnswered: 0, checksRight: 0 }] });
+const blocks = (q: string, open: string[] = [], part: number | null = null) => findBlocks(contents21e, findInLibrary(contents21e, q, part === null ? {} : { part }), q, st, new Set(open), part);
+const text = (b: FindBlock[]) =>
+  b.map((x) => (x.kind === 'row' ? (x.row.kind === 'part' ? `part ${x.row.number}` : `${x.row.kind}: ${'title' in x.row ? x.row.title : ''} | ${'line' in x.row ? x.row.line : ''}${x.row.kind === 'note' && x.row.also ? ` | ${x.row.also.text}` : ''}`) : `${x.kind}: ${x.text}`));
+
+describe('Find’s results', () => {
+  it('finds a note by its alias, with the doctor’s minutes left', () => {
+    expect(text(blocks('AKI'))).toEqual(['head: In the contents · 1', 'note: Acute kidney injury | Part 9 · Ch 310 · 7 min left | Also called AKI']);
+    const b = blocks('AKI')[1];
+    expect(b?.kind === 'row' && b.row.kind === 'note' && b.row.also?.marks).toEqual([[12, 15]]);
+  });
+  it('says the page that holds a chapter', () => {
+    const t = text(blocks('p 2300'));
+    expect(t[0]).toBe('head: Page 2300 is in');
+    expect(t[1]).toMatch(/Ch 310 · pp /);
+  });
+  it('gives a part, then its sections', () => {
+    expect(text(blocks('part 5'))).toEqual(['head: Part', 'part 5', 'head: Sections in Part 5 · 19', 'more: Open Sections']);
+  });
+  it('lists a chapter with no note as itself', () => {
+    const t = text(blocks('139'));
+    expect(t[1]).toMatch(/^chapter: .* \| Part 5 · Ch 139 · pp \d+–\d+ · no note yet$/);
+  });
+  it('keeps a number’s list to ten until Show all', () => {
+    const t = text(blocks('1'));
+    expect(t.filter((x) => !x.startsWith('head') && !x.startsWith('more')).length).toBe(10);
+    expect(t[t.length - 1]).toMatch(/^more: Show all \d+$/);
+    expect(text(blocks('1', ['rows'])).some((x) => x.startsWith('more'))).toBe(false);
+  });
+  it('groups a common word by part, three each', () => {
+    const t = text(blocks('infection'));
+    expect(t).toContain('head: Notes and chapters · ' + findInLibrary(contents21e, 'infection').rows.length);
+    expect(t.some((x) => /^eyebrow: PART 5 · INFECTIOUS DISEASES · \d+$/.test(x))).toBe(true);
+    expect(t.some((x) => /^eyebrow: \d+ MORE IN \d+ OTHER PARTS?$/.test(x))).toBe(true);
+  });
+  it('drops the part from a row inside one part', () => {
+    const t = text(blocks('meningitis', [], 5));
+    expect(t.every((x) => !x.includes('Part 5 · Ch'))).toBe(true);
+  });
+  it('builds a chapter’s card with its nearest note', () => {
+    const c = chapterOf(contents21e, 139, st);
+    expect(c?.part).toBe(5);
+    expect(c?.chapter.nearest?.slug).toBe('acute-meningitis');
+  });
+});
