@@ -27,14 +27,14 @@ export const taughtIn = (p: ConceptPeek): string => (p.home.section ? `${p.home.
 
 /**
  * The card's second button and the line under the buttons, by the order of the boards: the home in this note is always
- * reachable ("Go to section"); a note not in her book has no second button; offline, a note not on this device cannot open;
+ * reachable ("Go to section"), unless today's free reading cut this note before it (`pastCut`); a note not in her book has no second button; offline, a note not on this device cannot open;
  * past today's free reading it "Opens tomorrow" with a way to the plans. `caption` is the phone sheet's line ("You'll
  * come back to this spot." when nothing stops her); the wide card shows only a caption that explains a stop.
  */
 export type SecondButton = { kind: 'go' | 'open' } | { kind: 'tomorrow' } | { kind: 'offline' } | { kind: 'none' };
 
-export function secondButton(p: ConceptPeek, s: ConceptStanding, online: boolean): SecondButton {
-  if (p.here) return { kind: 'go' };
+export function secondButton(p: ConceptPeek, s: ConceptStanding, online: boolean, pastCut = false): SecondButton {
+  if (p.here) return pastCut ? { kind: 'tomorrow' } : { kind: 'go' };
   if (!s.homeInYourBook) return { kind: 'none' };
   if (!s.opensNow) return { kind: 'tomorrow' };
   if (!online) return { kind: 'offline' };

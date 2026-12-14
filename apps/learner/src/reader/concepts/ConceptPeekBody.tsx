@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from '../blocks/Rich';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import type { ConceptPeek, ConceptStanding } from '@skillrx/contracts';
+import { PeekWords } from './PeekWords';
 import { captionOf, recordLine, secondLabel, taughtIn, type SecondButton } from './peek';
 
 export interface PeekActions {
@@ -34,6 +35,7 @@ export function ConceptPeekBody({ peek, standing, button, wide, actions }: { pee
         <Text accessibilityRole="header" aria-level={2} style={[styles.name, { color: t.ink }]}>{peek.name}</Text>
         <CloseButton onPress={actions.onClose} accessibilityLabel="Close" inset={0} color={t.secondary} />
       </View>
+      <PeekWords gap={12}>
       {record ? (
         <View style={styles.record}>
           {record.look === 'missed' ? <View style={[styles.dot, { backgroundColor: t.amber }]} /> : record.look === 'right' ? <Text style={[styles.tick, { color: t.secondary }]}>✓</Text> : null}
@@ -44,6 +46,7 @@ export function ConceptPeekBody({ peek, standing, button, wide, actions }: { pee
       <Text style={[styles.taught, { color: t.muted }]}>
         Taught in <Text style={[styles.place, { color: t.ink }]}>{taughtIn(peek)}</Text>
       </Text>
+      </PeekWords>
       <View style={styles.buttons}>
         {save ? <Button variant="secondary" size="md" label={save.saved ? 'In your cards ✓' : 'Save as card'} busy={save.busy} disabled={save.saved} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
         {second ? <Button variant="primary" size="md" label={second} disabled={button.kind === 'tomorrow' || button.kind === 'offline'} onPress={actions.onSecond} colors={readerButtons(t)} style={styles.half} /> : null}

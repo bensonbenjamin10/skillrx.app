@@ -7,6 +7,7 @@ import { RxMarked } from '../rx/RxMarked';
 import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
 import { useMarkLines } from '../rx/useMarkLines';
 import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
+import { linkPieces } from '../concepts/linkPieces';
 import { useReaderTheme } from '../theme';
 import { useFindWords } from './findWords';
 import { PlayLinkSpan } from './PlayLinkSpan';
@@ -24,10 +25,13 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const part = useAnchorProps(anchor, anchor ? spans.map((s) => s.text).join('') : '');
   const marks = usePartMarks(anchor);
   const kept = usePartKept(anchor);
+  // Runs are drawn in order; a mark or kept words can cut a link, and only its first piece is named and its last dotted.
+  const links = linkPieces(spans);
   const run = (s: Span, key: string | number) => {
+    const piece = links.next(s.text);
     if (s.play) return <PlayLinkSpan key={key} text={s.text} link={s.play} style={[spanStyle as object]} />;
     const look = [spanStyle, s.bold && { fontFamily: serif ? font.noteSemibold : font.uiSemibold }, s.italic && { fontStyle: 'italic' as const }];
-    return s.concept ? <ConceptLinkSpan key={key} text={s.text} slug={s.concept} style={look} /> : <Text key={key} style={look}>{s.text}</Text>;
+    return s.concept ? <ConceptLinkSpan key={key} text={s.text} slug={s.concept} style={look} piece={piece} /> : <Text key={key} style={look}>{s.text}</Text>;
   };
   const pieces = marks.length === 0 && kept.length === 0 ? null : cutSpans(spans, marks, kept);
   // Searched words (Search's pane only): drawn where no mark cuts the runs.

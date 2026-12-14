@@ -233,6 +233,9 @@ export function usePosition(
     scrollRef.current?.scrollTo({ y: Math.max(0, contentY - markLine(view.current)), animated: true });
   }, []);
 
+  /** How far the note is scrolled now (a link's "Back to where you were" returns to it). */
+  const scrollY = useCallback(() => y.current, []);
+
   /** Moves the note by `dy` points, as the doctor would (a peek's sheet keeps its term in sight above it). */
   const scrollBy = useCallback((dy: number) => {
     moved.current = true;
@@ -276,5 +279,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, scrollBy, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, scrollBy, scrollY, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

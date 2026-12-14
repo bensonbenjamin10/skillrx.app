@@ -37,6 +37,11 @@ describe('the second button', () => {
     expect(secondLabel(b)).toBe('Go to section');
     expect(captionOf(b)).toEqual({ text: COMES_BACK, stop: false });
   });
+  it('opens tomorrow when the section is past where today’s free reading cut this note', () => {
+    const b = secondButton(peek({ here: true }), s(), true, true);
+    expect(secondLabel(b)).toBe('Opens tomorrow');
+    expect(captionOf(b).text).toBe('Free reading is used for today.');
+  });
   it('opens the home note', () => {
     const b = secondButton(peek(), s(), true);
     expect(secondLabel(b)).toBe('Open in note');

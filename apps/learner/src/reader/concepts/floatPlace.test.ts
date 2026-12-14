@@ -33,4 +33,19 @@ describe('floatPlace', () => {
     const p = floatPlace({ x: 100, y: 100, width: 50, height: 28 }, { width: 380, height: 800 }, 300);
     expect(p.left).toBe(EDGE);
   });
+
+  it('takes the side with more room on a short window, and scrolls inside it (1366 x 657)', () => {
+    const short = { width: 1366, height: 657 };
+    const low = floatPlace({ x: 600, y: 400, width: 120, height: 28 }, short, 520);
+    expect(low.above).toBe(true);
+    expect(low.maxHeight).toBe(400 - 2 - 8 - EDGE);
+    const high = floatPlace({ x: 600, y: 200, width: 120, height: 28 }, short, 520);
+    expect(high.above).toBe(false);
+    expect(high.maxHeight).toBe(657 - EDGE - (200 + 28 + 2 + 8));
+  });
+
+  it('leaves room to spare when the card fits', () => {
+    const p = floatPlace({ x: 500, y: 280, width: 230, height: 28 }, win, 400);
+    expect(p.maxHeight).toBeGreaterThanOrEqual(400);
+  });
 });
