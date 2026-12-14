@@ -49,7 +49,7 @@ export class AuthController {
     logForwarded(this.logForwarded, 'verify', req);
     const b = parseBody(r.verifySignIn.body, body);
     const web = this.web.wants(req);
-    const session = await this.signIn.verify(b.phone, b.code, b.termsVersion, req.ip);
+    const session = await this.signIn.verify(b.phone, b.code, b.termsVersion, req.ip, new Date(), b.adMeasurement);
     if (web) this.web.set(reply, session.refreshToken!);
     return r.verifySignIn.response.parse(session);
   }

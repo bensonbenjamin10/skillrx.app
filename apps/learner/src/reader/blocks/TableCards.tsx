@@ -6,6 +6,7 @@ import type { RingMark } from '../rx/noteMarks';
 import { ringOfCard } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
 import { useReaderTheme } from '../theme';
+import { useBoxPad } from './useBoxPad';
 import { Rich } from './Rich';
 import { tableRowLabel } from './tableLabel';
 
@@ -28,13 +29,14 @@ export function TableCards({ block, rings }: { block: TableBlock; rings: Readonl
   const t = useReaderTheme();
   const ring = ringOfCard(styles.card.paddingVertical, type.body.line * useFontScale());
   const [, ...heads] = block.columns;
+  const pad = useBoxPad(styles.card.borderWidth);
   return (
     <View style={styles.list}>
       {block.rows.map((r) => {
         const [name, ...cells] = r.cells;
         const label = tableRowLabel(block.columns, r.cells);
         return (
-          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, pad === undefined ? null : { paddingHorizontal: pad }, { borderColor: t.border, backgroundColor: t.surface }]}>
             <View style={styles.body} {...UNREAD}>
               <Rich spans={name ?? []} anchor={{ block: block.id, part: r.id, cell: 0 }} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (

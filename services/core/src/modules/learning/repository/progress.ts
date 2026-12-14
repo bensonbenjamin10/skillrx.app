@@ -10,6 +10,8 @@ export interface Progress {
   complete(doctorId: string, c: StoredCompletion): Promise<{ completion: StoredCompletion; inserted: boolean }>;
   /** Every topic the doctor finished, oldest first. */
   completions(doctorId: string): Promise<StoredCompletion[]>;
+  /** Whether the doctor has finished any topic. */
+  anyCompletion(doctorId: string): Promise<boolean>;
   /**
    * The reading days (they turn at 4 am in time zone `tz`) from `from` to `to` (inclusive, YYYY-MM-DD) on which the
    * doctor answered a question, moved their place in a note, or finished a topic.

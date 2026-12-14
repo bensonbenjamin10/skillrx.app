@@ -71,6 +71,7 @@ const TABLES: Record<string, Entry> = {
   'identity.refresh_tokens': identity('sign-ins: deleted when the request is made'),
   'identity.code_sends': identity('by phone number: deleted with the account'),
   'identity.code_checks': identity('by phone number: deleted with the account'),
+  'identity.ad_measurement_changes': identity('her ad measurement choices: deleted with the account (cascade, ADR-0023)'),
   'identity.erasures': kept(
     'the request to delete the account and when it was done: the record that it was asked for and carried out',
     'doctor_id request_id requested_at requested_by admin_id due_on erase_after state erasing_since finished_at',

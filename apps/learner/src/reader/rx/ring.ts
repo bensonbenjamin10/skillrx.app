@@ -76,15 +76,18 @@ export function ringOfRow({ y, height, last, runsOn, pad, nameLine }: { y: numbe
  * The ring of a block whose own view fills the note's column, drawn round that view (`BlockView`): where its first
  * line is follows each view's own padding (`Callout`, `ListView`, `CaseView`, `AlgorithmView`, `QuestionCard`,
  * `LessonCard`). Null: the block is words when marked whole (a paragraph, a heading), or it draws its own ring (a
- * table, a picture, a video). `scale`: the doctor's text size (line heights follow it).
+ * table, a picture, a video). `scale`: the doctor's text size (line heights follow it). `atMargin`: on a phone a
+ * pearl or a mnemonic runs from margin to margin on its rule, so it takes the 3 px ring of a block with an edge and
+ * Rx's number stays clear of the screen's edge (design pass on R1-78); a list is words and keeps its 6 px.
  */
-export function ringOfBlock(blockType: string, scale: number): RingShape | null {
+export function ringOfBlock(blockType: string, scale: number, atMargin = false): RingShape | null {
   const mid = (line: number) => (line * scale) / 2;
   switch (blockType) {
     case 'list':
+      return ringAround({ gap: TEXT, radius: 14 });
     case 'pearl':
     case 'mnemonic':
-      return ringAround({ gap: TEXT, radius: 14 });
+      return atMargin ? ringAround({ gap: EDGED, radius: 14 - (TEXT - EDGED) }) : ringAround({ gap: TEXT, radius: 14 });
     case 'trap':
     case 'india':
       return ringOfBox(radius.md, 11 + mid(type.caption.line));
