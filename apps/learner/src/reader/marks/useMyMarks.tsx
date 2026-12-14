@@ -61,14 +61,16 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
   const { all, list } = mine;
   const notes = useSectionNotes(note.slug, note.version);
   const rows = useMemo(() => withNotes(markRows(all, blocks, sections, every), notes.all, blocks, sections, note.title), [all, blocks, sections, every, notes.all, note.title]);
-  // The list is as ready as the later of its two listings: a failure or a republish in either is the list's.
-  const both = [mine.status, notes.status];
-  const status = both.includes('stale') ? 'stale' : both.includes('failed') ? 'failed' : both.includes('loading') ? 'loading' : 'ready';
+  // The list is the highlights' listing; a republish seen by either is the list's. Her typed notes that could not be
+  // listed are said over the field, with their own Try again, and the highlights still show.
+  const status: HighlightsStatus = mine.status === 'stale' || notes.status === 'stale' ? 'stale' : mine.status;
   const places = useMemo(() => placeNotes(notes.all, blocks, sections), [notes.all, blocks, sections]);
   const inView = sectionInView(sections, note.at, note.title);
-  const field = useNoteField(notes, inView.section);
   const [isOpen, setOpen] = useState(false);
   const [lit, setLit] = useState<{ id: string; keys: boolean } | null>(null);
+  // A note just saved is lit once, and scrolled to, as an Undo's is.
+  const litSaved = useCallback((id: string) => setLit({ id, keys: false }), []);
+  const field = useNoteField(notes, inView.section, litSaved);
   const [toast, setToast] = useState<NoteToastLine | null>(null);
   const now = useRef({ online, rows, isOpen, client, list, onOpen });
   now.current = { online, rows, isOpen, client, list, onOpen };

@@ -97,4 +97,43 @@ export const nextStep = (note: Pick<SectionNote, 'step'>): number => note.step +
 
 /** Said under the field when a note was not saved. */
 export const NOTE_LIMIT_LINE = `This note holds ${SECTION_NOTES_PER_TOPIC_MAX} of your notes. Delete one to add another.`;
-export const NOTE_FAILED_LINE = 'Couldn’t save your note. Try again';
+export const NOTE_FAILED_LINE = 'Couldn’t save your note. Try again.';
+/** Said under the field when the server refused her words as they are (VALIDATION_FAILED): trying again will not help. */
+export const NOTE_INVALID_LINE = 'This note can’t be saved as written.';
+/** Said over the field when her typed notes could not be listed (the highlights may still be). */
+export const NOTES_FAILED_LINE = 'Couldn’t load your typed notes.';
+
+/** Her words as the server takes them (contract `NOTE_TEXT`): no control character but a line break or a tab. Pure. */
+export const plainNote = (text: string): string => text.replace(/\r\n?/g, '\n').replace(/[^\P{Cc}\n\t]/gu, '');
+
+/**
+ * The list with `note` in it: in its own place when the list has it, else at `at` (where a deleted note stood, so an
+ * Undo puts it back where it was, in the server's order), else at the end (a new note is the newest). Pure.
+ */
+export function placeNote(all: readonly SectionNote[], note: SectionNote, at?: number): SectionNote[] {
+  const i = all.findIndex((x) => x.id === note.id);
+  if (i >= 0) return all.map((x, n) => (n === i ? note : x));
+  const to = at === undefined ? all.length : Math.max(0, Math.min(at, all.length));
+  return [...all.slice(0, to), note, ...all.slice(to)];
+}
+
+/** One send of a new note: the id it goes by, and the words and section it was for. */
+export interface NoteAttempt {
+  id: string;
+  text: string;
+  section: string;
+}
+
+/**
+ * The attempt a send goes as: the one held while her words and the section are unchanged, so a send whose answer was
+ * lost and is sent again is the same call to the server (the same id, step and body), never a second note. Pure.
+ */
+export const attemptFor = (held: NoteAttempt | null, text: string, section: string, newId: () => string): NoteAttempt =>
+  held && held.text === text && held.section === section ? held : { id: newId(), text, section };
+
+/**
+ * The send that undoes a delete: her words on the version and section she wrote them on, with the next step. The
+ * server finds the heading there (not in the version on screen, which may lack the section or have new words for it),
+ * so the note is back exactly as it was deleted, "from an earlier version" included. Pure.
+ */
+export const restoreBody = (topic: string, d: SectionNote) => ({ topic, version: d.version, section: d.section, text: d.text, step: nextStep(d) });

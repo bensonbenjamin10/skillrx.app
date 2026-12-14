@@ -2,7 +2,7 @@ import type { Block, Highlight, SectionNote } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { bodyLine, markRows, spokenRow } from '../marks/markRows';
 import { sectionsOf } from '../model';
-import { EARLIER, isNoteKey, nextStep, NOTE_LIMIT_LINE, noteKey, noteRow, placeNotes, sectionInView, withNotes } from './noteRows';
+import { attemptFor, EARLIER, isNoteKey, nextStep, NOTE_FAILED_LINE, NOTE_LIMIT_LINE, noteKey, noteRow, placeNote, placeNotes, plainNote, restoreBody, sectionInView, withNotes } from './noteRows';
 
 const t = (text: string) => [{ text }];
 const BLOCKS = [
@@ -95,5 +95,39 @@ describe('the field', () => {
   it('sends the next step, and says the limit shortly', () => {
     expect(nextStep({ step: 4 })).toBe(5);
     expect(NOTE_LIMIT_LINE).toBe('This note holds 200 of your notes. Delete one to add another.');
+  });
+});
+
+describe('the field and Undo (review H1, M2, L8, U2, U4)', () => {
+  it('Undo sends the version and section the note was written on, not the version on screen', () => {
+    const d = note('h-work', { version: 2, step: 4, fits: false, text: 'Written under the old heading.' });
+    expect(restoreBody('fuo', d)).toEqual({ topic: 'fuo', version: 2, section: 'h-work', text: 'Written under the old heading.', step: 5 });
+  });
+
+  it('puts a note back where it stood, replaces one the list has, and adds a new one last', () => {
+    const [a, b, c] = [note('h-work'), note('h-work'), note('h-work')];
+    expect(placeNote([a, c], b, 1).map((n) => n.id)).toEqual([a.id, b.id, c.id]);
+    expect(placeNote([a, c], b, 9).map((n) => n.id)).toEqual([a.id, c.id, b.id]);
+    expect(placeNote([a, c], b).map((n) => n.id)).toEqual([a.id, c.id, b.id]);
+    const edited = { ...a, step: 2 };
+    expect(placeNote([a, c], edited, 1)).toEqual([edited, c]);
+  });
+
+  it('keeps one id while her words and the section are unchanged, and a new one when either changes', () => {
+    let n = 0;
+    const make = () => `id${++n}`;
+    const first = attemptFor(null, 'Raw milk', 'h-work', make);
+    expect(attemptFor(first, 'Raw milk', 'h-work', make)).toBe(first);
+    expect(attemptFor(first, 'Raw milk, goats', 'h-work', make).id).toBe('id2');
+    expect(attemptFor(first, 'Raw milk', 'h-blind', make).id).toBe('id3');
+  });
+
+  it('sends her words as the server takes them: line breaks and tabs, no other control character', () => {
+    expect(plainNote('one\r\ntwo\rthree\tfour\u0007\u0000\u001b[1m')).toBe('one\ntwo\nthree\tfour[1m');
+    expect(plainNote('Ask about raw milk 🐐')).toBe('Ask about raw milk 🐐');
+  });
+
+  it('says a failed send with a full stop', () => {
+    expect(NOTE_FAILED_LINE).toBe('Couldn’t save your note. Try again.');
   });
 });

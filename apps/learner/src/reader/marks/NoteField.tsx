@@ -3,6 +3,7 @@ import { font, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 import type { NoteFieldState } from '../notes/useNoteField';
+import { NOTE_LIMIT_LINE, NOTES_FAILED_LINE } from '../notes/noteRows';
 import { useReaderTheme } from '../theme';
 
 const WEB = Platform.OS === 'web';
@@ -20,7 +21,8 @@ interface Props {
  * The typed-note field at the foot of My marks (boards PenMarksPhone, PenMarksPortrait, PenMarksTablet; R1-158): "Note
  * on <section in view>…" with a round send at its right, grey while the field is empty. Enter sends on the web
  * (Shift+Enter is a new line); in the apps the field takes several lines and the round button sends. A send that was
- * not kept leaves her words in the field with the reason under it.
+ * not kept leaves her words in the field with the reason under it. Until her notes are listed the field waits (a note
+ * saved then would show nowhere); when they could not be listed, a line over it says so, with Try again.
  */
 export function NoteField({ field, on }: Props) {
   const t = useReaderTheme();
@@ -28,10 +30,20 @@ export function NoteField({ field, on }: Props) {
   // The web's field does not size itself to its words, so an unseen copy of them, as wide as the field, is measured.
   const [words, setWords] = useState(0);
   const height = WEB ? { height: Math.max(FIELD.min, Math.min(FIELD.max, words)) } : null;
-  const ready = !field.sending && field.value.trim().length > 0;
+  const ready = field.open && !field.sending && field.value.trim().length > 0;
   const label = `Note on ${on}`;
   return (
     <View style={styles.wrap}>
+      {field.listFailed ? (
+        <View style={styles.failed}>
+          <Text accessibilityLiveRegion="polite" style={[styles.line, styles.failedLine, { color: t.muted }]}>
+            {NOTES_FAILED_LINE}
+          </Text>
+          <Pressable accessibilityRole="button" onPress={field.onRetryList} hitSlop={12} style={({ pressed }) => pressed && styles.pressed}>
+            <Text style={[styles.line, styles.retry, { color: t.tealText }]}>Try again</Text>
+          </Pressable>
+        </View>
+      ) : null}
       <View style={styles.row}>
         <View style={styles.fieldBox}>
           {WEB ? (
@@ -46,12 +58,15 @@ export function NoteField({ field, on }: Props) {
             placeholderTextColor={t.muted}
             value={field.value}
             onChangeText={field.onChange}
+            editable={field.open}
+            aria-disabled={!field.open}
             maxLength={SECTION_NOTE_TEXT_MAX}
             multiline
             rows={1}
             onKeyPress={(e) => {
-              const k = e.nativeEvent as unknown as { key: string; shiftKey?: boolean; isComposing?: boolean };
-              if (WEB && k.key === 'Enter' && !k.shiftKey && !k.isComposing) {
+              const k = e.nativeEvent as unknown as { key: string; shiftKey?: boolean; isComposing?: boolean; keyCode?: number };
+              // 229: a key an input method is still composing with (Safari says so before isComposing).
+              if (WEB && k.key === 'Enter' && !k.shiftKey && !k.isComposing && k.keyCode !== 229) {
                 (e as unknown as { preventDefault?: () => void }).preventDefault?.();
                 field.onSend();
               }
@@ -73,7 +88,7 @@ export function NoteField({ field, on }: Props) {
         </Pressable>
       </View>
       {field.line ? (
-        <Text accessibilityLiveRegion="polite" role="alert" style={[styles.line, { color: t.amberText }]}>
+        <Text accessibilityLiveRegion="polite" style={[styles.line, { color: field.line === NOTE_LIMIT_LINE ? t.muted : t.amberText }]}>
           {field.line}
         </Text>
       ) : null}
@@ -92,5 +107,8 @@ const styles = StyleSheet.create({
   send: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   arrow: { fontFamily: font.uiSemibold, fontSize: type.title.size, lineHeight: 24 },
   line: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
+  failed: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
+  failedLine: { flexShrink: 1 },
+  retry: { fontFamily: font.uiSemibold },
   pressed: { opacity: 0.85 },
 });
