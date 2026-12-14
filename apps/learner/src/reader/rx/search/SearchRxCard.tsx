@@ -20,9 +20,9 @@ const UNSEEN = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', 
  * If Rx could not answer, the row stays with a line under it; with the day's answers used, a line in place of the row.
  * Searching is never limited. The card's words are the first turn of Ask Rx, word for word. `announce`: Rx was asked
  * for this search before Search opened ("Ask Rx about …" in the Library's Find), so the slot speaks and takes the
- * keyboard as if she had tapped its row.
+ * keyboard as if she had tapped its row, once: `onAnnounced` tells Search it is spent.
  */
-export function SearchRxCard({ rx, online, onSource, announce = false }: { rx: SearchRx; online: boolean; onSource: (s: RxSource) => void; announce?: boolean }) {
+export function SearchRxCard({ rx, online, onSource, announce = false, onAnnounced }: { rx: SearchRx; online: boolean; onSource: (s: RxSource) => void; announce?: boolean; onAnnounced?: () => void }) {
   // What a screen reader is told as the slot moves on after her tap (reading, the answer's lead, why there is none),
   // and where the keyboard waits: on the slot, as the row she pressed gives way to the card.
   const first = rx.thread.turns[0];
@@ -39,7 +39,8 @@ export function SearchRxCard({ rx, online, onSource, announce = false }: { rx: S
     if (!announce || !query) return;
     setTappedFor(query);
     if (WEB) setTimeout(() => (slot.current as unknown as { focus?: () => void } | null)?.focus?.(), 0);
-  }, [announce, query]);
+    onAnnounced?.();
+  }, [announce, query, onAnnounced]);
   if (rx.row === 'none') return null;
   const press = () => {
     rx.start();
