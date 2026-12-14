@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ConceptPeek, ConceptStanding } from '@skillrx/contracts';
-import { captionOf, COMES_BACK, linkLook, NEW_STANDING, recordLine, secondButton, secondLabel, taughtIn } from './peek';
+import { captionOf, COMES_BACK, keyLine, linkLook, NEW_STANDING, recordLine, secondButton, secondLabel, taughtIn } from './peek';
 
 const peek = (over: Partial<ConceptPeek> = {}): ConceptPeek => ({
   slug: 'culture-negative-ie',
@@ -67,4 +67,14 @@ describe('the second button', () => {
 describe('taught in', () => {
   it('names the note and its section', () => expect(taughtIn(peek())).toBe('Infective endocarditis › India vs the textbook'));
   it('names the note alone when the home has no section above it', () => expect(taughtIn(peek({ home: { ...peek().home, section: null } }))).toBe('Infective endocarditis'));
+});
+
+describe('key line', () => {
+  it('offers O only for a button that can be used', () => {
+    expect(keyLine({ kind: 'open' })).toBe('Tab next link · Enter open · Esc close · O open in note');
+    expect(keyLine({ kind: 'go' })).toBe('Tab next link · Enter open · Esc close · O go to section');
+    expect(keyLine({ kind: 'tomorrow' })).toBe('Tab next link · Enter open · Esc close');
+    expect(keyLine({ kind: 'open' }, true)).toBe('Tab next link · Enter open · Esc close · B save as card · O open in note');
+    expect(keyLine({ kind: 'none' }, true)).toBe('Tab next link · Enter open · Esc close · B save as card');
+  });
 });

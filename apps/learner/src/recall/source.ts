@@ -74,9 +74,12 @@ function wordsOf(b: Block): Span[] {
  * teaching block; `blockFor`, the same rule "Open in note" opens at), its kind and section, page and words. Null when
  * the note no longer has it (the card shows its own faces then, and Open in note opens at the saved place).
  */
-export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source'>): SourceView | null {
+export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source' | 'concept'>): SourceView | null {
   const ids = topic.blocks.map((b) => b.id);
-  const id = blockFor(topic, card.source.id, ids);
+  // A concept's card (R1-20b) names the concept's slug as its source, which may equal a written card's id: its block is
+  // the one the concept is taught in, asked first.
+  const home = card.concept ? topic.concepts?.find((c) => c.slug === card.concept && c.home.topic === topic.topic.slug)?.home.block : undefined;
+  const id = card.concept ? (home && ids.includes(home) ? home : null) : blockFor(topic, card.source.id, ids);
   const at = id ? ids.indexOf(id) : -1;
   const b = topic.blocks[at];
   if (!b) return null;

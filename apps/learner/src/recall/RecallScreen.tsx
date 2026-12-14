@@ -29,11 +29,13 @@ import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
 import { useRx } from './useRx';
 import { useSessionRx } from './useSessionRx';
+import { CONCEPT_AT } from '../reader/model';
 
 /** Back to Today from wherever recall was opened (Today, or the limit sheet over a note). */
 const toToday = () => router.dismissTo('/today');
 /** The note at the block the card came from. Recall stays under it, so back returns to this card as it was left. */
-const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.source.id } });
+/** A concept's card opens where its concept is taught (its source id is the concept's slug, which may equal another id). */
+const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.concept ? `${CONCEPT_AT}${c.concept}` : c.source.id } });
 /** A block Rx says to re-read after recall (board RecallDone2). */
 const openBlock = (r: { topicSlug: string; blockId: string }) => router.push({ pathname: '/topic/[slug]', params: { slug: r.topicSlug, at: r.blockId } });
 /**

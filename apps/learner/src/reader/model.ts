@@ -98,12 +98,21 @@ export function newAttemptId(): string {
 export const askingBlock = (blocks: readonly Block[], qid: string): string | undefined =>
   blocks.find((b) => (b.type === 'question' && b.questionId === qid) || (b.type === 'case' && b.steps.some((s) => s.questionId === qid)))?.id;
 
+/** How a concept's card names its place to open at (`blockFor`): a slug can equal a block's, card's or question's id. */
+export const CONCEPT_AT = 'concept:';
+
 /**
  * The block to open a note at for a recall card's source (R1-07 "Open in note"): a block card's own block; a written
  * card's source block; for a question, the first block that teaches it (where a wrong pick is sent back to), else where
  * the note asks it. Null when none of those is among `shown` (another depth, a later version): the saved place then.
  */
 export function blockFor(topic: TopicRead, sourceId: string, shown: readonly string[]): string | null {
+  // A concept's card (R1-20b) opens at `concept:<slug>`: where the concept is taught in this note, and nothing else.
+  if (sourceId.startsWith(CONCEPT_AT)) {
+    const slug = sourceId.slice(CONCEPT_AT.length);
+    const home = topic.concepts?.find((c) => c.slug === slug && c.home.topic === topic.topic.slug)?.home.block;
+    return home && shown.includes(home) ? home : null;
+  }
   const q = topic.questions.find((x) => x.id === sourceId);
   const candidates = [
     sourceId,
