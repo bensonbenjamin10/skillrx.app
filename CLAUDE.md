@@ -23,6 +23,20 @@ follow it or change it with an ADR. Silent exceptions are how Project Y rotted.*
 
 If you skipped a step, go back. Context is cheap; drift is expensive.
 
+### Standing rule: every record lives outside project memory (Benson, 14 Dec 2026)
+
+Set after a handoff sent a new workspace to project-memory notes it could not open and to a private design canvas.
+Every head, thread, agent and person working on SkillRx follows it. The same text sits at the top of the Drive setup
+files (00 START HERE, both seat handbooks, both seat logs, the content takeover prompt and the Handoff Template).
+
+1. **Records are files, not memory.** Project memory is private to one project. Every handoff, status, decision and
+   spec note must also exist as a real file: in this repo (`LEDGER.md`, `docs/handoff/`) and in the shared folder as
+   `skillrx/notes/<name>.md`, written in the same turn as the memory note.
+2. **Canvas links carry a sharing reminder.** Design canvases are private until Benson changes their sharing. Every
+   canvas link handed to anyone must come with a reminder that Benson has to set its sharing.
+3. **Check handoffs from outside.** Before any move to a new workspace, check from outside the project that every
+   file, repo path and link in the handoff prompt actually opens.
+
 ---
 
 ## 1. The spine comes first
