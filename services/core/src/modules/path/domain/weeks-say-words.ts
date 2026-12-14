@@ -20,15 +20,16 @@ export function askLine(missing: 'days' | 'minutes', occasion: WeeksOccasion | n
 }
 
 /**
- * "A new exam date changes your whole goal, so it goes through Your goal. I've opened it with June 2027. Pick the
- * day there." (the board). With no month said, the first sentence alone; the stage and the daily time have their
- * own (not on the board).
+ * "A new exam date changes your whole goal, so it goes through Your goal. Choose June 2027 there." The board ends
+ * "I've opened it with June 2027. Pick the day there.", which comes back when Your goal can open with the month
+ * chosen (it cannot yet; the design thread's wording until then, 14 Dec 2026; the month and year still go on the
+ * wire). With no month said, the first sentence alone; the stage and the daily time have their own (not on the board).
  */
 export function goalLine(field: 'exam' | 'stage' | 'daily', month: number | null, year: number | null): string {
   if (field === 'stage') return 'Your stage is part of your goal, so it changes in Your goal.';
   if (field === 'daily') return 'Your daily time is part of your goal, so it changes in Your goal. Here I can make single days shorter, longer or off.';
   const lead = 'A new exam date changes your whole goal, so it goes through Your goal.';
-  return month === null || year === null ? lead : `${lead} I’ve opened it with ${MONTHS[month - 1]} ${year}. Pick the day there.`;
+  return month === null || year === null ? lead : `${lead} Choose ${MONTHS[month - 1]} ${year} there.`;
 }
 
 /** The year of a month she named without one: the next such month after today. */

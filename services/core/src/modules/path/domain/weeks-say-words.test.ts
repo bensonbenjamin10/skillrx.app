@@ -14,7 +14,7 @@ describe('Rx’s lines when she types (board PlanStates)', () => {
   });
 
   it('that is her goal, not her weeks', () => {
-    expect(goalLine('exam', 6, 2027)).toBe('A new exam date changes your whole goal, so it goes through Your goal. I’ve opened it with June 2027. Pick the day there.');
+    expect(goalLine('exam', 6, 2027)).toBe('A new exam date changes your whole goal, so it goes through Your goal. Choose June 2027 there.');
     expect(goalLine('exam', null, null)).toBe('A new exam date changes your whole goal, so it goes through Your goal.');
     expect(goalLine('stage', null, null)).toBe('Your stage is part of your goal, so it changes in Your goal.');
     expect(goalLine('daily', null, null)).toMatch(/^Your daily time is part of your goal/);

@@ -659,6 +659,10 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
     2026 and passed them, with two changed at its word ("Your daily time is part of your goal…", as the app names
     it everywhere; "Pick from the choices, or type again tomorrow.", since she sees choices, not questions). Its
     readings, not Benson's.
+  - The exam date's line does not yet end as its board does. The board says "I've opened it with June 2027. Pick the
+    day there.", but Your goal cannot yet open with a month chosen, so until it can the line ends "Choose June 2027
+    there." (the design thread's wording, 14 Dec 2026, not Benson's). The month and year still go on the wire; the
+    board's words come back when the app uses them.
   - A repeating wish ("weekends") is read four weeks ahead, not to the exam.
   - The minute's limit is per process: with several replicas a doctor could pass it by as many times. The day's
     count is the bound that holds.

@@ -166,7 +166,7 @@ describe('a resident types what is coming up, Rx reads it into a proposal, and s
   });
 
   it('her goal, a thing Rx cannot do, and a model that does not answer are each an answer with its line', async () => {
-    expect(await say('My exam moved to June', { kind: 'goal', goal: 'exam', month: 6, year: null })).toMatchObject({ kind: 'goal', field: 'exam', month: 6, line: expect.stringMatching(/^A new exam date changes your whole goal, so it goes through Your goal\. I’ve opened it with June 20\d\d\. Pick the day there\.$/) });
+    expect(await say('My exam moved to June', { kind: 'goal', goal: 'exam', month: 6, year: null })).toMatchObject({ kind: 'goal', field: 'exam', month: 6, line: expect.stringMatching(/^A new exam date changes your whole goal, so it goes through Your goal\. Choose June 20\d\d there\.$/) });
     const cannot = await say('Only kidney until my posting ends', { kind: 'cannot', cannot: 'oneSubject', firstKey: 'p3' });
     expect(cannot).toMatchObject({ kind: 'cannot', reason: 'oneSubject', line: 'I can’t make a plan of one subject yet. I can put kidney first, give you days off, or shorten busy days.' });
     expect(cannot.offers).toEqual([{ label: 'Kidney first', settings: { days: [{ from: day(1), to: day(1), minutes: 0 }], first: { kind: 'part', title: 'Kidney' } }, occasion: null }]);

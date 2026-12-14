@@ -24,7 +24,7 @@ const otherPhone = `+91981${run.slice(1)}`;
 const book = `recall-book-${run}`;
 const slug = `recall-topic-${run}`;
 const second = `recall-next-${run}`;
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8'), (k, v) => (k === 'segments' && typeof v[0] === 'string' ? undefined : v)) as Json; // every block for every depth: this doctor is a resident (cards at a depth: depth-rule.integration.test.ts)
 const A = '/v1/admin/content';
 const L = `/v1/learning/topics/${slug}`;
 
