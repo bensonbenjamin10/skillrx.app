@@ -9,7 +9,7 @@ import { type MediaSource, noDerivatives, SIMULATED_CREDIT, type VideoProvider }
  * Hosts an image may be imported from by url: open-licence sources with stable file urls. Anything else (a licensed
  * book's figure, our own drawing) comes in as bytes, under the licence the admin states.
  */
-export const IMPORT_HOSTS = ['upload.wikimedia.org', 'commons.wikimedia.org', 'pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'cdn.ncbi.nlm.nih.gov', 'europepmc.org'] as const;
+export const IMPORT_HOSTS = ['upload.wikimedia.org', 'commons.wikimedia.org', 'pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'cdn.ncbi.nlm.nih.gov', 'europepmc.org', 'pmc-oa-opendata.s3.amazonaws.com'] as const;
 
 export const importHostAllowed = (host: string): boolean => (IMPORT_HOSTS as readonly string[]).includes(host.toLowerCase());
 

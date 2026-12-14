@@ -91,7 +91,7 @@ export function previewOf(n: LibraryNote, part: string | null): { kicker: string
 }
 
 /** No notes are published for the doctor's subject yet (board "No notes in your subject yet"). */
-export function comingCopy(l: Library): { title: string; body: string; action: string | null } {
+export function comingCopy(l: Pick<Library, 'subject' | 'elsewhere'>): { title: string; body: string; action: string | null } {
   const meanwhile = l.elsewhere ? ` ${l.elsewhere.name} notes are open to you meanwhile.` : '';
   return {
     title: 'Your notes are on the way',
@@ -99,3 +99,6 @@ export function comingCopy(l: Library): { title: string; body: string; action: s
     action: l.elsewhere ? `Open ${l.elsewhere.name}` : null,
   };
 }
+
+/** The book's chapter as printed, in the preview and the reader's first screen (rule 3): "From the book: Ch 128 · Infective Endocarditis · pp 1022–1033". */
+export const bookLine = (n: LibraryNote): string => `From the book: Ch ${n.chapter.number} · ${n.chapter.title} · ${pages(n.chapter.pages)}`;
