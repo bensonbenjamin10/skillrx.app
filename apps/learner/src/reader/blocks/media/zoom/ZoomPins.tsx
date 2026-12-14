@@ -33,6 +33,8 @@ const GUTTER = 8;
  * The label Rx is showing is lit here too, so an answer that points at it is not lost on a doctor who has zoomed in.
  */
 export function ZoomPins({ pins, view, fit, area, named, lit }: Props) {
+  // Rx's tag keeps inside the picture, as in the note: the lower of the picture's own edge and the room's.
+  const floor = Math.min(area.height, pointOnScreen({ x: 0.5, y: 1 }, view, fit, area).y);
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       {pins.map((p, i) => {
@@ -53,7 +55,7 @@ export function ZoomPins({ pins, view, fit, area, named, lit }: Props) {
           >
             <View style={styles.hit}>
               {on ? (
-                <LitPin n={i + 1} tag={{ above: at.y > area.height - HIT * 2, left: flip }} />
+                <LitPin n={i + 1} tag={{ above: at.y > floor - HIT * 2, left: flip }} />
               ) : (
                 <View style={styles.dot}>
                   <Text style={styles.n}>{i + 1}</Text>

@@ -955,11 +955,14 @@ Done or closing Ask Rx stops the video. On a phone a grant that fails shows "The
 the answer in words." and "Try again"; offline uses the video's own words. A show that only plays a video has no
 "Marks go when you finish." line. **Steps and the video (R1-76):** a step away from the video (Back to a mark) stops
 it, and the marks and the lit label stay; a step onto a part that is already playing only brings it into view, it is
-not started again from its beginning. **When the frame changes under a show** (a tablet is turned, a window resized):
-a walk goes on, and its step is brought into view again once the note is laid out at its new width (a part of a video
-is not started again for that); what was only drawn or playing beside the note ends when a sheet takes the panel's
-place, and the answer in the sheet offers "Show me" again. When Ask Rx beside the note closes on the web, the keyboard
-goes to the note (`focusNoteIfLost`). **Not built:** "More" under an answer (it waits for a board of the open menu).
+not started again from its beginning; a walk that starts at a mark while the doctor's part plays leaves it playing.
+**When the frame changes under a show** between a sheet and beside the note (a window resized, a split view): a walk
+goes on, and its step is brought into view again once the note is laid out at its new width (400 ms; a part of a
+video is not started again for that); what was only drawn or playing beside the note ends when a sheet takes the
+panel's place, and the answer in the sheet offers "Show me" again. A tablet turned between the panel and the docked
+card keeps the same column, so nothing is taken again. When Ask Rx beside the note closes on the web, the keyboard
+goes to the part of the note at the top of the view (`focusNoteIfLost`), so Tab goes on from the reading. In the zoom
+Rx's tag keeps inside the picture as in the note: above the pin near the picture's lower edge or the room's. **Not built:** "More" under an answer (it waits for a board of the open menu).
 **Known:** a lit legend row can sit under the strip on a short tablet on its side; while a part plays, its row in the
 answer still draws a play triangle and a tap starts it again (pause is not offered there).
 

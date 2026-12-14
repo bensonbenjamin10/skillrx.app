@@ -156,19 +156,22 @@ export function focusIfLost(id: string): void {
 
 /**
  * The keyboard's place when what had it over the note has gone (a line whose action was taken from the keyboard, the
- * save sheet): the note, so Tab goes on from the reading and the scroll keys still work. The note takes the keyboard
- * only for that: it is no stop for a click once the keyboard has moved on. Does nothing while the keyboard is on something.
+ * save sheet, Ask Rx beside the note): the part of the note at the top of the view, so Tab goes on from the reading
+ * (from the note's start it would take the page back to its top) and the scroll keys still work. That part takes the
+ * keyboard only for this: it is no stop for a click once the keyboard has moved on. Does nothing while the keyboard is
+ * on something.
  */
 export function focusNoteIfLost(): void {
   const at = document.activeElement;
   const note = document.querySelector<HTMLElement>(NOTE);
   if (!note || (at && at !== document.body)) return;
-  if (!note.hasAttribute('tabindex')) {
-    note.setAttribute('tabindex', '-1');
-    note.style.outline = 'none';
-    note.addEventListener('blur', () => note.removeAttribute('tabindex'), { once: true });
+  const place = Array.from(note.querySelectorAll<HTMLElement>(PART)).find((e) => e.getBoundingClientRect().top >= 0) ?? note;
+  if (!place.hasAttribute('tabindex')) {
+    place.setAttribute('tabindex', '-1');
+    place.style.outline = 'none';
+    place.addEventListener('blur', () => place.removeAttribute('tabindex'), { once: true });
   }
-  note.focus({ preventScroll: true });
+  place.focus({ preventScroll: true });
 }
 
 /** What has the keyboard now, and a way to give it back later if it is still on the page and the keyboard is nowhere. */

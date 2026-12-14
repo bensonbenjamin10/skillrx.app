@@ -43,6 +43,8 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside, playing 
   isPlaying.current = playing;
   /** The turn whose video part Rx has started in the note, until the show ends. */
   const [played, setPlayed] = useState<string | null>(null);
+  /** Whether the step before this one was the video or label step. */
+  const wasOn = useRef(false);
   /** Counts every step taken, so the same step asked for again is shown again. */
   const [stepped, setStepped] = useState(0);
   const turns = useRef<readonly Turn[]>([]);
@@ -130,7 +132,10 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside, playing 
       const s = reveal(turnId);
       if (!s) return false;
       // A new walk is a new teaching: the dispatcher counts Rx's own steps from here, as the strip does.
-      if (s.step === null) dispatcher.teach(turnId);
+      if (s.step === null) {
+        dispatcher.teach(turnId);
+        wasOn.current = false;
+      }
       step((w) => at(w, n));
       return true;
     },
@@ -142,6 +147,7 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside, playing 
   // step is brought into view again, and a part of a video is not started again for that.
   const again = useRef(false);
   const was = useRef(beside);
+  const relaid = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     if (was.current === beside) return;
     was.current = beside;
@@ -152,12 +158,14 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside, playing 
       return;
     }
     // After the note has been laid out at its new width: a step taken sooner would go to where the words were.
-    setTimeout(() => {
+    clearTimeout(relaid.current);
+    relaid.current = setTimeout(() => {
       if (cur.current === null || cur.current.step === null) return;
       again.current = true;
       setStepped((n) => n + 1);
     }, RELAID_MS);
   }, [beside, stop]);
+  useEffect(() => () => clearTimeout(relaid.current), []);
 
   // The step Rx is on is brought into view, after the note has drawn it lit: by Rx itself when Rx took the step. A
   // step the dispatcher refuses moves nothing, so Rx stops stepping by itself there instead of walking on unseen.
@@ -165,7 +173,10 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside, playing 
     const s = cur.current;
     const view = again.current;
     again.current = false;
-    if (s && s.step !== null && !onMedia(s)) unplay();
+    // Only a step away from the video stops it. A walk that starts at a mark while the doctor's part plays leaves it playing.
+    const on = !!s && onMedia(s);
+    if (wasOn.current && s && s.step !== null && !on) unplay();
+    wasOn.current = on;
     const clip = s && onMedia(s) && s.media?.kind === 'clip' ? s.media : null;
     const action = s ? stepAction(s, view || (!!clip && plays.current.length > 0 && isPlaying.current(clip.block))) : null;
     if (!s || !action) return;
