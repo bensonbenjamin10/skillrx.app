@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
+import { AdMeasurementRow } from '../me/ad/AdMeasurementRow';
 import { DELETION_WINDOW_DAYS, meRowDetail } from '../me/deletion/words';
 import { MenuRow } from './MenuRow';
 import { ShortcutsRow } from './ShortcutsRow';
@@ -62,6 +63,8 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
               <View style={styles.rule} />
             </>
           ) : null}
+          {/* After Reminder (and the web's shortcuts), before Delete my account (D-70, rule 12). */}
+          <AdMeasurementRow onOpen={onClose} />
           {/* Opens a screen that says what happens first; it does nothing by itself, so it is ink, not red (D-55). */}
           <MenuRow
             label="Delete my account"
