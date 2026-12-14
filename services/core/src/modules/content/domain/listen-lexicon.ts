@@ -17,6 +17,8 @@ export interface LexiconEntry {
 }
 
 export interface Lexicon {
+  /** Raised by one with every edit: a live note's stored script is rebuilt when it rises (never when it falls). */
+  version: number;
   entries: readonly LexiconEntry[];
 }
 
@@ -37,6 +39,8 @@ export function lexiconIssues(x: unknown): string[] {
   const entries = (x as { entries?: unknown } | null)?.entries;
   if (!Array.isArray(entries)) return ['the lexicon has no `entries` list'];
   const out: string[] = [];
+  const version = (x as { version?: unknown }).version;
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 1 || version > 32000) out.push('the lexicon needs a whole-number `version` from 1');
   const seen = new Set<string>();
   entries.forEach((e: Partial<LexiconEntry> | null, i) => {
     const at = `entry ${i + 1}`;

@@ -67,6 +67,10 @@ An invalid action is dropped and logged `RX_ACTION_DROPPED` with its code, never
 
 ### 3. Permissions: Rx can only do what the doctor could, and visibly
 
+> **Superseded in part by [ADR-0028](ADR-0028-listen-audio-is-recorded-at-publish-behind-a-voice-port.md)** (14 Dec 2026):
+> the doctor's spoken answer to a `check.run` prompt also records an attempt (`source: "voice"`, R1-25 P5). Rx still
+> never answers for the doctor. The rest of this section stands.
+
 - **Subset, not superset.** An Rx action passes the same checks as the doctor's tap, plus: it targets the note the
   doctor has open or one they may open (the meter applies as always; Rx cannot open a note past the limit); it is a
   view, prompt or ask action, or a mark action as an overlay (below).

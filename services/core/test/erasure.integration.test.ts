@@ -147,6 +147,13 @@ const TABLES: Record<string, Entry> = {
   'content.concept_homes': stays('none', 'where each concept is taught: the live note that declares it (ADR-0025)', 'slug topic_id version_id book_id block_id section name definition created_at'),
   'content.concept_links': stays('none', 'where live notes link a concept', 'id topic_id version_id book_id slug block_id part section_id section line seq segments topic_segments created_at'),
   'content.concept_questions': stays('none', 'the questions of live notes that name a concept', 'topic_id version_id slug question_id correct'),
+  'content.listen_scripts': stays('none', "Listen's script of a published version (R1-25 P2a): what the voice says, built from the note", 'version_id topic_id rules_version recording_version lexicon_version lexicon_hash script chars failed_code failures voice_key keys built_at'),
+  'content.listen_recordings': stays(
+    'none',
+    "Listen's recorded audio of notes, one row per file (R1-25 P2a): the note's words and their times; nothing about a doctor",
+    'key kind voice voice_key input input_chars status priority attempts next_try_at claimed_until lease_token last_error last_error_item object_key bytes duration_ms timings chars_billed recorded_at created_at',
+  ),
+  'content.listen_spend': stays('none', "Listen's record of characters billed by a voice, one row per vendor call (R1-25 P2a): the daily budget; nothing about a doctor", 'id voice key chunk_key chars at'),
 };
 
 let app: NestFastifyApplication;

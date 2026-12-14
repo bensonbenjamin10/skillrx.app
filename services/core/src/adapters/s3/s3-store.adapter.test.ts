@@ -30,6 +30,16 @@ describe('S3Store', () => {
     expect(await s.get('media/b/original')).toBeNull();
   });
 
+  it('DELETEs a signed key; a 404 is already gone; a 403 is REJECTED', async () => {
+    const seen: Array<{ url: string; init: RequestInit }> = [];
+    const answer = (n: number) => (async (u: URL, init: RequestInit) => (seen.push({ url: String(u), init }), new Response(null, { status: n }))) as unknown as typeof fetch;
+    await new S3Store(cfg, answer(204), () => new Date('2026-12-12T00:00:00Z')).delete('listen/abc.mp3');
+    expect([seen[0]!.url, seen[0]!.init.method]).toEqual(['https://media-abc.t3.storageapi.dev/listen/abc.mp3', 'DELETE']);
+    expect((seen[0]!.init.headers as Record<string, string>).authorization).toMatch(/^AWS4-HMAC-SHA256 Credential=AK\/20261212\/auto\/s3\/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=[0-9a-f]{64}$/);
+    await expect(new S3Store(cfg, answer(404)).delete('k')).resolves.toBeUndefined();
+    await expect(new S3Store(cfg, answer(403)).delete('k')).rejects.toMatchObject({ code: 'STORAGE_REJECTED' });
+  });
+
   it('a 403 is REJECTED; a 503 and a network error are UNAVAILABLE', async () => {
     const status = (n: number) => (async () => new Response('x', { status: n })) as unknown as typeof fetch;
     await expect(new S3Store(cfg, status(403)).put('k', new Uint8Array(), 'image/png')).rejects.toMatchObject({ code: 'STORAGE_REJECTED' });

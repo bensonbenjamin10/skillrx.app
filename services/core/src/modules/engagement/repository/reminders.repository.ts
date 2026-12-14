@@ -5,12 +5,13 @@ import { and, eq, inArray, lt, ne, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { Settlement } from '../domain/outcome';
 import { type ClaimItem, pairKey, type ReminderLog } from './reminders';
+import { LOCKS } from '../../../platform/locks';
 
 /**
  * Advisory lock key: (namespace, key). Namespaces in use elsewhere: identity 1001–1004 and 1401 (the deletion tick),
  * billing 1101–1102, content 1201, learning 2101, 2201, 2301.
  */
-const TICK_LOCK = [1301, 1] as const;
+const TICK_LOCK = [LOCKS.engagementRemindersTick, 1] as const;
 /** Doctor ids per `handled` query: well under Postgres's 65,535 bind parameters whatever the audience. */
 export const HANDLED_CHUNK = 5000;
 /**

@@ -367,8 +367,9 @@ through content's exported service (R1-23 part 3).
 
 Listen reads a published note aloud, section by section, from audio recorded at publish; the reading line follows the
 sentence being said (server plan and its review: project files `skillrx/design/reviews/listen/server-plan.md`, its
-"v2 (after the review)" section wins, and `server-plan-review.md`). Built in parts P1 to P7 (plan §v2.9). **Built so
-far: P1, the script, pure.** No table, no voice, no recording and no route for doctors yet.
+"v2 (after the review)" section wins, and `server-plan-review.md`; decision: ADR-0028). Built in parts P1 to P7 (plan
+§v2.9). **Built so far: P1, the script, pure; P2a, the recorder and the manifest with the local dev voice.** No vendor
+voice yet (Google is P2b, a teacher's voice P3), so outside `APP_ENV=local` every voice is `unavailable`.
 
 - **One builder** (`domain/listen-script.ts`, `listen-blocks.ts`, `listen-sentences.ts`, `listen-lexicon.ts`): the
   app never builds a script; it will get the result in the manifest. `buildListenScript(doc, { hash, videoHost })`
@@ -390,7 +391,7 @@ far: P1, the script, pure.** No table, no voice, no recording and no route for d
   algorithm branch, "Mnemonic: …", "Label 1: …", a picture's line, a trap's title, a case's later steps and reveals)
   carry no range and sit at their part (row, node, label, step) or at the block; the app tints the whole part. Tested
   on every sentence of the five pilots.
-- **What each block says** (plan §1.4 with v2 L1, L2, L10; ADR-0008 §7 is amended by the coming ADR, P2a). Heading 1:
+- **What each block says** (plan §1.4 with v2 L1, L2, L10; ADR-0008 §7 is amended by ADR-0028). Heading 1:
   "Section N. <title>." (N as the reader numbers sections); heading 2: as written; text: sentence by sentence; pearl:
   "Pearl." then the content; trap: "Where people go wrong." (left out when the title already starts so), the title,
   the content; India: "India versus the textbook." (left out when the section's heading already says "India vs the
@@ -419,7 +420,9 @@ far: P1, the script, pure.** No table, no voice, no recording and no route for d
   "2 to 3" (a chain such as "1-2-3" or a date is left as written); units and signs (°C, mg/dL, mg/kg/day, mmol/L,
   ×10⁹/L, ≥, <, +, "->" and "→" "leads to"); "e.g." and "E.g." "for example"; acronyms a voice would read as a word, spelled
   ("F U O", "A K I"). Only the spoken text changes: `text` and `range` keep the note's own words. A file with an
-  issue (two entries for one word, a bad pattern) refuses to load.
+  issue (two entries for one word, a bad pattern, no whole-number `version`) refuses to load. Every edit raises the
+  file's `version` by one (a unit test pins its hash to the version): live notes' stored scripts are rebuilt only when
+  it rises.
 - **Questions and phrases.** Each question a check asks has its own small script: `stem` ("<stem> Option A, <text>.
   Option B, …", the letters on screen), `confirm.<key>` ("B, colonoscopy?") and `wrong.<key>` for each wrong option
   ("The answer is C, <text>." then the first sentence of why that pick felt right, else of why the answer is right).
@@ -439,7 +442,110 @@ far: P1, the script, pure.** No table, no voice, no recording and no route for d
   `NOT_FOUND` when the note is not live. Connector tool `listen_script`.
 - **Contract.** `packages/contracts/src/listen.ts`: `ListenItem`, the admin response, and `ListenManifest` (plan
   §3.3 as changed by v2.5: per-section `ready`, voice states `ready · partial · recording · none · unavailable`,
-  optional check clips with `keys`, ranges only on verbatim sentences). The manifest route comes with P2a.
+  optional check clips with `keys`, ranges only on verbatim sentences), `listenFilePath`, `ListenStatus` and the record
+  body.
+
+### Recording (R1-25 P2a, ADR-0028)
+
+- **Tables** (`packages/db/src/schema/content-listen.ts`, migration 0055; no doctor data, erasure fate `none`).
+  `content.listen_scripts`: one row per published version the recorder has seen: `script` (the `ListenScript` plus the
+  segments served), `chars`, its build stamp `rules_version`, `recording_version`, `lexicon_version` (plus
+  `lexicon_hash`), `built_at`; when the pure build threw, `script` null with
+  `failed_code` and `failures` (after 3 the version waits for `record_listen`); `voice_key` and `keys`: the Standard
+  voice its files were queued under and their recording keys. `content.listen_recordings`: one row per recording key
+  (sha256 of `['listen-recording', kind, content hash, voice key]`): `kind` (`section · question · phrases`), `voice`,
+  `voice_key`, `input` (the sentences or segments to say, so a retry needs no rebuild), `input_chars`, `status`
+  (`pending · recording · ready · failed`; checks: ready has its object, bytes, duration and timings; recording has its
+  lease), `priority` (0 a republished note's new files, 1 a note signed off in the last hour, 2 backfill), `attempts`,
+  `next_try_at`, `claimed_until` and `lease_token`, `last_error` (a typed code only) and `last_error_item`,
+  `object_key` (`listen/<key>/<lease token>.mp3`: the file of the claim that finished), `bytes`, `duration_ms`,
+  `timings` (sentence or segment id → [startMs, endMs]), `chars_billed`, `recorded_at`. Content-addressed: one row
+  serves every version, variant and note that says the same words. `content.listen_spend`: append-only, one row per
+  billed vendor call (`voice`, the recording `key`, the `chunk_key` it wrote, `chars`, `at`); the budget sums it, and
+  rows past 35 days are pruned by the sweep.
+- **The publish path is not touched** beyond `this.recorder.nudge()` after the commit (beside the indexer's); `nudge`
+  is synchronous and never throws. The recorder is the only writer of `listen_scripts`, so a publish never fails
+  because of Listen (tested with the recordings table refusing every insert: the note goes live, and its files come once
+  the fault is gone). The manifest is 404 for the seconds between a publish and the first tick.
+- **`ListenRecorder`** (in process, `LISTEN_RECORDER_ENABLED`, on by default; every minute, first after 15 s, and on a
+  nudge; one tick at a time per process). Each tick: (1) builds the script of up to 5 live versions without one, newest
+  sign-off first, then those whose script was built under an older stamp (rules, recording or lexicon version, compared
+  in that order: never rebuilt by a replica running older code; three tries each, the stale script serving meanwhile;
+  only the sections whose spoken words changed get new keys, at backfill priority), and in one short transaction under lock `(1203, 2)` writes it and its files' rows (`on conflict` a
+  key keeps its row, the lower priority wins; a version new to Listen gives its failed rows one more try, v2 L3; a file
+  over `LISTEN_MAX_SECTION_CHARS`, 20,000, is failed at once, `LISTEN_SECTION_TOO_LONG`); one note that cannot be built
+  or written is logged and passed over; (2) queues live scripts built with no voice, under another voice key, or with a
+  planned file that has no row, in the voice bound now (up to 20); (3) on the 1st of the month (UTC), under lock
+  `(1203, 2)`, sweeps rows that no topic's live version, latest version with queued files (so a live version not yet
+  scripted keeps its predecessor's) or, withdrawn, last published one uses, made over a day ago and not under a lease,
+  and deletes their files (`ObjectStore.delete`), with the chunks of spend over a day old that no newer call shares
+  (left by rows that failed or lost their lease); (4) records rows one at a time until nothing is claimable or 4 minutes have passed.
+- **Claim and lease (v2 H2).** One row (priority, then age: phrases, sections in note order, questions) is claimed in a
+  short transaction under `pg_advisory_xact_lock(1203, 1)`: `status = 'recording'`, a 10-minute lease and a fresh
+  token, `attempts + 1`; `pending` rows whose `next_try_at` has come and `recording` rows whose lease has lapsed are
+  claimable, with `for update skip locked`; a lapsed lease on a row already tried 8 times is failed instead
+  (`LISTEN_LEASE_EXPIRED`), so a row that kills its process is not re-billed for ever. Before claiming, today's billed
+  characters (UTC, from `listen_spend`: every call, whatever became of its row) plus the estimates of rows under a lease
+  plus this row's must stay within the voice's budget (`LISTEN_DAILY_CHARS_STANDARD`, 1,000,000), else the tick stops
+  (`LISTEN_BUDGET_REACHED`, once a day). The voice and the bucket are called outside any transaction, under an 8-minute
+  cap per row; the finish (and any failure) is written only `where status = 'recording' and lease_token = <ours>`, so a
+  result that comes back after its lease was reclaimed is dropped (`LISTEN_LEASE_LOST`). Each claim writes its own
+  file, `listen/<key>/<lease token>.mp3`, after re-checking its lease, and deletes it when the finish loses, so a late
+  writer never overwrites the file whose sizes and times the row holds; a finish that replaces an earlier file deletes
+  it. Tested on Postgres: two recorders never hold one file; a crashed recorder's row is recorded
+  once by another after the lease, and its late finish writes nothing.
+- **Recording a row.** The sentences are cut into the voice's calls at sentence boundaries (`chunkSentences`, the
+  voice's `maxChunk` characters and UTF-8 bytes), each told the words before and after it; each call's MP3 and marks
+  are kept in the bucket (`listen/chunks/<hash>.mp3` and `.json`), and its billed characters written to `listen_spend`
+  as the call returns, so a retry after a later call fails pays only for
+  what is missing, and deleted once the file is whole. The calls are joined frame by frame (`domain/mp3.ts`: every
+  frame measured by its own header, MPEG-1/2/2.5, Layers I–III, ID3v2, Xing/Info/VBRI, ID3v1 and APE left out; 576
+  samples a frame for MPEG-2 Layer III, 1152 for MPEG-1; chunks of different formats refused, `LISTEN_MP3_MIXED`), and
+  each call's marks shift by the exact length of the calls before it. Every sentence must have a mark
+  (`LISTEN_MARKS_MISSING`). Failures: `VOICE_UNAVAILABLE`, `VOICE_RATE_LIMITED`, `STORAGE_*`, `LISTEN_MP3_INVALID` and
+  anything unexpected go back to pending after 1, 2, 4 … 60 minutes, and fail after 8 attempts; `VOICE_TEXT_REFUSED`
+  (with the sentence the vendor named), `LISTEN_MP3_MIXED`, `LISTEN_MARKS_MISSING` and `LISTEN_SECTION_TOO_LONG` fail
+  at once; `VOICE_REJECTED` (key, quota, billing) gives the row back untouched and pauses the voice for an hour.
+- **Voices** (`service/voice-ports.ts`, `VOICES`; bound in `adapters/voice.provider.ts`). P2a binds only the **dev
+  voice** (`adapters/dev/dev-voice.adapter.ts`, `DEV_VOICE=true` with `APP_ENV=local`; `env.ts` refuses it elsewhere):
+  silent MPEG-2 Layer III frames, 24 kHz, 32 kbps, about 60 ms a character, marks back to back. Its key names its
+  process, so after a restart (the in-memory bucket is lost) every note is recorded again instead of serving files that
+  are gone. Two local processes on one database (`pnpm dev` and a script) therefore have two keys and re-queue each
+  other's notes on every tick: free and harmless, but noisy; run one recorder per local database
+  (`LISTEN_RECORDER_ENABLED=false` on the other). With no bucket (`OBJECT_STORE` unbound) no voice is used. A voice-key
+  change (P2b tuning the Google voice or its rate) hides every note's audio until it is recorded again: P2b pins the key
+  before the first paid run (review L1).
+- **Manifest.** `GET /v1/topics/:slug/listen` (any signed-in doctor; `ListenService`, `domain/listen-manifest.ts`):
+  the doctor's depth (`DOCTOR_STUDY` → `depthIn` over the segments the note serves) picks each section's variant.
+  Per section: `ready.standard`, and only when ready its `audio` (`listenFilePath(key)`, bytes), `durationMs` and each
+  sentence's `at`; a section with nothing to say is ready with no file. Cues: a check or media cue's `at` is where the
+  sentence before it ends; a check's `clip` (the question file with its segment times) only when that file is recorded,
+  so a missing one never blocks the voice. The voice is `ready` (phrases and every section), `partial` (phrases and at
+  least one section), `recording`, or `unavailable` (no voice bound); the teacher's is `unavailable` until P3.
+  `scriptVersion` is `v<version>.r<rules>.<lexicon hash, 12>`. 404 when the note is not live or its script not built.
+- **Audio files.** `GET /media/listen/<key>.mp3?p=<media pass>` (`http/listen-files.controller.ts`): 401 without a
+  good pass, 404 for a file that is not recorded, else a 302 (`cache-control: private, no-store`). In P2a it points,
+  locally only, at the in-memory bucket's byte route for the row's own file, `GET /media/listen-local/<key>/<lease
+  token>.mp3?p=` (`audio/mpeg`, 404 outside
+  `APP_ENV=local`); elsewhere it answers 503 `DEPENDENCY_UNAVAILABLE` until P2b adds the signed bucket URL. Both paths
+  are static, so they never reach the pictures' `/media/:sha256/:file` (tested).
+- **Admin.** `GET /v1/admin/content/listen/status?topic=` (`ListenStatus`): the Standard voice (bound, its key, today's
+  characters against the budget, paused until) and, per live note, its script (`built · waiting · failed` with its
+  code), characters, the voice key it was queued under and its files `ready · recording · pending · failed · stale`
+  (a lapsed lease; a planned file with no row counts as pending) with the last error codes. `spentToday` is the spend
+  record's sum. `POST /v1/admin/content/topics/:slug/listen/record` `{ voice?, failedOnly? }`:
+  `failedOnly` (default) puts failed and lapsed rows back to pending (attempts 0) and lets a failed script build again;
+  `failedOnly: false` re-records every file of the note (each section unplayable until its file is recorded; paid
+  again). 503 `DEPENDENCY_UNAVAILABLE` when the voice is not bound, 404 when the note is not live. Connector tools
+  `listen_status` and `record_listen` (`ops.md`).
+- **Log codes.** `LISTEN_SCRIPT_BUILT`, `LISTEN_SCRIPT_FAILED`, `LISTEN_SCRIPT_WRITE_FAILED`, `LISTEN_RECORDED`,
+  `LISTEN_RECORD_RETRY`, `LISTEN_RECORD_FAILED`, `LISTEN_LEASE_LOST`, `LISTEN_VOICE_PAUSED`, `LISTEN_BUDGET_REACHED`,
+  `LISTEN_SWEEP_DONE`, `LISTEN_SWEEP_DELETE_FAILED`, `LISTEN_TICK_FAILED`, `LISTEN_RECORD_ASKED`. Row codes:
+  `LISTEN_SECTION_TOO_LONG`, `LISTEN_MP3_MIXED`, `LISTEN_MP3_INVALID`, `LISTEN_MARKS_MISSING`, `LISTEN_LEASE_EXPIRED`, `LISTEN_RECORD_ERROR`
+  and the voice's and store's typed codes.
+- **Open (P2b).** The Google adapter and its real fixtures (H1 joined from two real chunks), the query presign of the
+  bucket (`signedGetUrl`) and the 302 to it, the staging bucket's Range and egress check, the bucket's CORS (an owner
+  action), `check:vendors` for `texttospeech.googleapis.com`, and `.env.example` for the Google keys.
 
 ## The import format (authoring spec)
 

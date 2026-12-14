@@ -9,10 +9,11 @@ import { log } from '../../../platform/log';
 import { passagesOf, sectionIds } from '../domain/passages';
 import type { Tx } from './audit.repository';
 import { EMBED_FAILURES_MAX, type IndexStatus, type SearchIndex, type Unembedded, type UnindexedVersion } from './search-index';
+import { LOCKS } from '../../../platform/locks';
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 /** The indexer's tick lock: one replica embeds at a time, so a passage is never paid for, or failed, twice. */
-const TICK_LOCK = [1201, 1] as const;
+const TICK_LOCK = [LOCKS.contentSearchTick, 1] as const;
 /** As reminders' lock (ADR-0006): the lock's own connection idles while the tick calls the vendor, a few minutes at most. */
 const LOCK_IDLE_TIMEOUT = '300s';
 /** Not a block id (those start and end with a letter or digit) and not the opening (''): matches no saved section. */

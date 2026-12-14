@@ -4,12 +4,13 @@ import { rxAsks, rxOpeners } from '@skillrx/db/schema/learning';
 import { and, count, desc, eq, gt, inArray, isNotNull, lt, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { AskState, DayBudget, NewAsk, OpenersKey, Reserved, RxAsks, StoredAsk } from './rx-asks';
+import { LOCKS } from '../../../platform/locks';
 
 type Row = typeof rxAsks.$inferSelect;
 const toAsk = (r: Row): StoredAsk => ({ ...r, state: r.state as AskState, reading: r.reading as StoredAsk['reading'], reply: r.reply as StoredAsk['reply'] });
 
 /** Advisory lock namespace for one doctor's asks to Rx (the daily limit). */
-export const ASK_LOCK = 2201;
+export const ASK_LOCK = LOCKS.learningAsks;
 
 type Reader = Pick<DbHandle['db'], 'select'>;
 

@@ -10,8 +10,8 @@ import { route } from './route';
  * script (what is said, sentence by sentence) is built on the server only, by content's pure builder: the app never
  * builds one, it gets the result in the manifest below.
  *
- * P1 (this file's first use): the script's items and the admin's read of a note's script. The manifest is declared now so
- * the recorder (P2a) and the app build against one shape; no doctor route serves it yet.
+ * P1: the script's items and the admin's read of a note's script. P2a (ADR-0028): the manifest a doctor reads, the files'
+ * paths, and the admin's status and re-record of a note's recordings.
  */
 
 /** A range of characters (UTF-16 units) in a part's stored text, spans joined: the same count as an `RxAnchor` range. */
@@ -218,7 +218,71 @@ export const ListenManifest = z.object({
 });
 export type ListenManifest = z.infer<typeof ListenManifest>;
 
+/**
+ * Where a recording is fetched: `/media/listen/<key>.mp3?p=<media pass>` (the pass of `GET /v1/media/pass`, as pictures).
+ * Outside /v1 because it is a file. The key is the recording's content hash, so a stored pack stays valid.
+ */
+export const listenFilePath = (key: string): string => `/media/listen/${key}.mp3`;
+
+/** Admin: one voice on this server: bound or not, and today's characters against its daily budget (UTC day). */
+export const ListenVoiceStatus = z.object({
+  voice: ListenVoice,
+  bound: z.boolean(),
+  /** What the voice's recordings are keyed by (vendor, voice, model, settings); null when not bound. */
+  key: z.string().nullable(),
+  spentToday: z.number().int().nonnegative(),
+  budget: z.number().int().nonnegative(),
+  /** Set while the voice is paused after the vendor refused our key or quota (an hour). */
+  pausedUntil: z.iso.datetime().nullable(),
+});
+
+/** Admin: one live note's recordings in the Standard voice. */
+export const ListenNoteStatus = z.object({
+  slug: Slug,
+  title: z.string(),
+  version: z.number().int().positive(),
+  /** `waiting`: the recorder has not built its script yet (within a minute of publish); `failed`: the build threw. */
+  script: z.enum(['built', 'waiting', 'failed']),
+  scriptError: z.string().nullable(),
+  chars: z.number().int().nonnegative(),
+  /** The voice key its recordings were queued under; null: not queued (no voice bound when it was built). */
+  queuedFor: z.string().nullable(),
+  ready: z.number().int().nonnegative(),
+  recording: z.number().int().nonnegative(),
+  pending: z.number().int().nonnegative(),
+  failed: z.number().int().nonnegative(),
+  /** Rows still `recording` whose lease has run out (a crash or a deploy): claimed again by the next tick. */
+  stale: z.number().int().nonnegative(),
+  /** Typed codes of the last errors, with how many rows carry each. */
+  errors: z.array(z.object({ code: z.string(), rows: z.number().int().positive() })),
+});
+export type ListenNoteStatus = z.infer<typeof ListenNoteStatus>;
+
+export const ListenStatus = z.object({ voices: z.array(ListenVoiceStatus), notes: z.array(ListenNoteStatus) });
+export type ListenStatus = z.infer<typeof ListenStatus>;
+/** `?topic=` narrows the notes to one live note. */
+export const ListenStatusQuery = z.strictObject({ topic: Slug.optional() });
+
+/**
+ * Admin: record a note again. `failedOnly` (the default): its failed rows, and rows whose lease ran out, go back to
+ * pending; a script that failed to build is tried again. `failedOnly: false`: every row of the note is recorded again
+ * (paid again). Refused DEPENDENCY_UNAVAILABLE when the voice is not bound on this server.
+ */
+export const ListenRecordBody = z.strictObject({ voice: ListenVoice.default('standard'), failedOnly: z.boolean().default(true) });
+export type ListenRecordBody = z.infer<typeof ListenRecordBody>;
+export const ListenRecordResponse = z.object({ reset: z.number().int().nonnegative(), status: ListenStatus });
+export type ListenRecordResponse = z.infer<typeof ListenRecordResponse>;
+
 export const listenRoutes = {
   /** Admin: what Listen will say for a live note (connector `listen_script`). 404 when the note is not live. */
   script: route({ method: 'GET', path: '/v1/admin/content/topics/:slug/listen-script', params: ListenScriptParams, query: ListenScriptQuery, response: ListenScriptResponse, admin: true }),
+  /**
+   * The signed-in doctor's manifest of a live note at their depth (P2a). 404 when the note is not live or its script is
+   * not built yet (the seconds after a publish). Any signed-in doctor: the meter counts listening time, not this read.
+   */
+  manifest: route({ method: 'GET', path: '/v1/topics/:slug/listen', params: ListenScriptParams, response: ListenManifest, auth: true }),
+  /** Admin: recordings per live note and voice (connector `listen_status`). */
+  status: route({ method: 'GET', path: '/v1/admin/content/listen/status', query: ListenStatusQuery, response: ListenStatus, admin: true }),
+  /** Admin: record a note's failed rows again, or all of them (connector `record_listen`). */
+  record: route({ method: 'POST', path: '/v1/admin/content/topics/:slug/listen/record', params: ListenScriptParams, body: ListenRecordBody, response: ListenRecordResponse, admin: true }),
 } as const;

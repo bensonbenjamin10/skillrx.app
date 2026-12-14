@@ -27,6 +27,8 @@ export interface ObjectStore {
   put(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
   /** The object, or null when there is none. */
   get(key: string): Promise<StoredObject | null>;
+  /** Deletes the object; deleting one that is not there is not an error. Listen's sweep and retired voices use it. */
+  delete(key: string): Promise<void>;
 }
 
 /** The image library: reads a picture's size and makes WebP sizes of it. */

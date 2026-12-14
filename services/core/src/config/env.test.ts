@@ -69,6 +69,14 @@ describe('loadEnv', () => {
     expect(paymentsFor(loadEnv({ ...base, DEV_CHECKOUT: 'true' }))?.constructor.name).toBe('DevPaymentsAdapter');
     expect(() => loadEnv({ ...base, APP_ENV: 'staging', ...twilio, DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
   });
+  it('Listen: the recorder is on by default; the dev voice binds only locally and is refused elsewhere', async () => {
+    const { voicesFor } = await import('../adapters/voice.provider');
+    const env = loadEnv(base);
+    expect([env.LISTEN_RECORDER_ENABLED, env.LISTEN_DAILY_CHARS_STANDARD, env.LISTEN_MAX_SECTION_CHARS, env.DEV_VOICE]).toEqual([true, 1_000_000, 20_000, false]);
+    expect(voicesFor(env)).toEqual({ standard: null, teacher: null });
+    expect(voicesFor(loadEnv({ ...base, DEV_VOICE: 'true' })).standard?.constructor.name).toBe('DevVoice');
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging', ...twilio, DEV_VOICE: 'true' })).toThrow(/DEV_VOICE/);
+  });
   it('refuses Razorpay test keys in production; staging may use them', () => {
     const prod = { ...base, ...twilio, APP_ENV: 'production' };
     expect(() => loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' })).toThrow(/test keys are not allowed in production/);

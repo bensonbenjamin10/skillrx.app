@@ -8,9 +8,10 @@ import { type Dropped, INK_STROKES_STORED_MAX, type InkState, type StoredChange,
 import type { Ink, InkNote, InkSend, InkSendResult } from './ink';
 import { HIGHLIGHT_LOCK } from './highlights.repository';
 import { makeInkRoom, sweepInk, type Tx } from './ink-compaction.repository';
+import { LOCKS } from '../../../platform/locks';
 
 /** Advisory lock namespace for one doctor's ink (taken after HIGHLIGHT_LOCK when both are needed). */
-export const INK_LOCK = 2402;
+export const INK_LOCK = LOCKS.learningInk;
 
 const { doctorId: _doctor, points: _points, ...headColumns } = getTableColumns(inkStrokes);
 type HeadRow = Omit<typeof inkStrokes.$inferSelect, 'doctorId' | 'points'> & { cleared: boolean };

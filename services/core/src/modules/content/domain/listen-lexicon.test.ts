@@ -48,17 +48,18 @@ describe('Listen: the pronunciation lexicon', () => {
 
   it('refuses a broken lexicon, so it never reaches a voice', () => {
     expect(lexiconIssues({})).toEqual(['the lexicon has no `entries` list']);
-    expect(lexiconIssues({ entries: [{ write: 'a', pattern: 'b', say: 'c' }, { write: 'x', say: '' }, { pattern: '(', say: 'y' }, { write: 'x', say: 'z' }] })).toEqual([
+    expect(lexiconIssues({ version: 1, entries: [{ write: 'a', pattern: 'b', say: 'c' }, { write: 'x', say: '' }, { pattern: '(', say: 'y' }, { write: 'x', say: 'z' }] })).toEqual([
       'entry 1 needs exactly one of "write" and "pattern"',
       'entry 2 says nothing',
       'entry 3: the pattern is not a valid regular expression',
       'entry 4: "x" is listed twice',
     ]);
-    expect(() => compileLexicon({ entries: [{ say: 'nothing to replace' }] })).toThrow(/listen lexicon/);
+    expect(lexiconIssues({ entries: [] })).toEqual(['the lexicon needs a whole-number `version` from 1']);
+    expect(() => compileLexicon({ version: 1, entries: [{ say: 'nothing to replace' }] })).toThrow(/listen lexicon/);
   });
 
   it('applies entries in their order', () => {
-    const lex = compileLexicon({ entries: [{ write: 'ab', say: 'first' }, { write: 'a', say: 'second' }] });
+    const lex = compileLexicon({ version: 1, entries: [{ write: 'ab', say: 'first' }, { write: 'a', say: 'second' }] });
     expect(speak('ab a', lex)).toBe('first second');
   });
 });

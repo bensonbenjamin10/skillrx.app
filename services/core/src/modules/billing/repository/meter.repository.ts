@@ -5,11 +5,12 @@ import { and, desc, eq, gt, lte, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { BeatDecision, Charge, DayOpening, StoredDay, StoredStop } from '../domain/model';
 import type { BeatOutcome, MeterStore } from './meter';
+import { LOCKS } from '../../../platform/locks';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Conn = Db | Tx;
 /** Advisory-lock namespace for a doctor's meter (identity uses 1001–1003). The eraser takes it too. */
-export const METER_LOCK = 1101;
+export const METER_LOCK = LOCKS.billingMeter;
 
 const allowanceOf = (c: Conn, dayId: string) =>
   c.select({ total: sql<number>`coalesce(sum(${meterCredits.seconds}), 0)::int` }).from(meterCredits).where(eq(meterCredits.dayId, dayId));
