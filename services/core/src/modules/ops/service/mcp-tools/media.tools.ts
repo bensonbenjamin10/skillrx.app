@@ -9,6 +9,8 @@ const MediaId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/, 'a media i
 /** The licence as the list shows it, flagged when Benson must record the rights holder's permission. */
 const licenceCell = (licence: string): string => (needsPermission(licence) ? `${licence} (needs permission)` : licence);
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/** The most entries whose pins the summary states in words; past it, a long list would crowd the text. */
+const PINS_IN_WORDS = 25;
 /** What a note copies to pin it, in words: a picture's sha256, width and height; a video's id and sha256. */
 const pin = (m: AdminMedia): string => (m.kind === 'image' ? `${m.id} sha256 ${m.sha256} width ${m.width} height ${m.height}` : `${m.id} (${m.kind}) sha256 ${m.sha256}`);
 /** A picture's size, or a video's host and length. */
@@ -26,7 +28,7 @@ const listMedia = readTool({
   async run({ api }, { kind, id }) {
     const all = (await callJson<{ media: AdminMedia[] }>(api, { method: 'GET', path: M })).media.filter((m) => (!kind || m.kind === kind) && (!id || m.id === id));
     return {
-      summary: `${all.length} item${all.length === 1 ? '' : 's'} in the media library.${all.length ? ` Pins: ${all.map(pin).join('; ')}.` : ''}`,
+      summary: `${all.length} item${all.length === 1 ? '' : 's'} in the media library.${all.length === 0 ? '' : all.length <= PINS_IN_WORDS ? ` Pins: ${all.map(pin).join('; ')}.` : ` Ask with an id (or a kind, if it narrows the list to ${PINS_IN_WORDS} or fewer) to have the pins stated here.`}`,
       view: {
         kind: 'card',
         title: 'Media library',
