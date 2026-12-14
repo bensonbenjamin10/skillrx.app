@@ -16,12 +16,16 @@ export interface MediaCue {
   durationSec: number;
 }
 
-/** The note's video and lesson cues, once each, in the manifest's order (any voice: the script is the same). */
-export function mediaCues(m: ListenManifest | null): MediaCue[] {
+/**
+ * The note's video and lesson cues, once each, in the manifest's order (any voice: the script is the same). `played`:
+ * only the sections with these ids (the tracks recorded in the voice playing), so a cue in a section the voice skipped
+ * is never "passed" (review L2).
+ */
+export function mediaCues(m: ListenManifest | null, played?: readonly string[]): MediaCue[] {
   if (!m) return [];
   const seen = new Set<string>();
   const out: MediaCue[] = [];
-  for (const s of m.sections)
+  for (const s of m.sections.filter((x) => !played || played.includes(x.id)))
     for (const c of s.cues)
       if (c.kind === 'media' && !seen.has(c.block)) {
         seen.add(c.block);
@@ -54,8 +58,11 @@ export function lengthLabel(kind: 'video' | 'lesson', sec: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-/** What the end card lists: what still waits and is still in the note (one gone from it has no place to open). */
-export const endList = (items: readonly WatchLaterItem[]): WatchLaterItem[] => items.filter((i) => i.state === 'waiting' && !i.gone);
+/**
+ * What the end card lists: what still waits and is still in the note as loaded (one gone from it, or only in a newer
+ * version, has no place here to open; review L3).
+ */
+export const endList = (items: readonly WatchLaterItem[], ids: readonly string[]): WatchLaterItem[] => items.filter((i) => i.state === 'waiting' && !i.gone && ids.includes(i.blockId));
 
 /** Rx's line once the add is through; at the limit, why nothing was added. */
 export const ADDED_LINE = 'Added to Watch later.';

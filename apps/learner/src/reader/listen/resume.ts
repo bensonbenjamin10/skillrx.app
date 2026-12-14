@@ -40,3 +40,15 @@ export function isNoteEnd(m: ListenManifest | null, voice: ListenVoice | null, p
   const said = last.sentences.filter((s) => s.at[voice]);
   return said[said.length - 1]?.id === place.sentenceId;
 }
+
+/**
+ * Where the note opens for Today's "Resume listening" (UX U1): the stored sentence's block (a sentence id begins with
+ * its block's), else its section's heading; with no place, or one not in this note, its first block (the voice starts
+ * at the top, review M2). The first frame is then what she is about to hear, never her reading place gliding back.
+ */
+export function listenOpenAt(place: { sectionId: string; sentenceId: string | null } | null, ids: readonly string[]): string | null {
+  const block = place?.sentenceId?.split(/[#@:]/)[0];
+  if (block && ids.includes(block)) return block;
+  if (place?.sectionId && ids.includes(place.sectionId)) return place.sectionId;
+  return ids[0] ?? null;
+}

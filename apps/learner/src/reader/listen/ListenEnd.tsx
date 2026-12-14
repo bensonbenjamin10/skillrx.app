@@ -50,7 +50,7 @@ export function ListenEnd({ ending, onToday, onPrimary, onClose, finish, finishe
             </View>
           ) : (
             <View style={styles.words}>
-              <RxSays line={limitLine(ending.section)} tone="light" />
+              <RxSays line={limitLine(ending.word)} tone="light" />
             </View>
           )}
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.close}>

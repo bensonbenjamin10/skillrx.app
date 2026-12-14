@@ -282,17 +282,32 @@ lengths); no depth check, as for Saved.
 
 **The app (R1-163, Listen app part 3).** Listen adds each video and lesson the reading line goes past, forward
 (`reader/listen/media.ts` `passedMedia`: the line leaving the block, a +15 s skip over it, or the note's end; never a
-move back or the first line), once a visit (an Undo is never added back by passing again), with a fresh add id. Once
-the server answers the item `waiting`, the player's Rx line says "Added to Watch later." with Undo (`POST …/undo`) for
-the toast's time, and Rx says the recorded `watchLater` phrase between the note's sentences. A failed add is let go
-(nothing is claimed); `WATCH_LATER_LIMIT` puts "Your Watch later is full." in the line instead. A video whose sound
-stands alone (`playable`) is added the same way for now: its "Play its sound (1 min) | Skip" needs a player for the
-video's own sound (Stream or Vimeo) that the app does not have, and silence adds it under ADR-0028. The end card ("That's
-the note") reads `GET …/watch-later` after the adds still on their way, and lists what waits and is still in the note
-(title · length: "1:08", "6 min"); a tap scrolls to its place. My marks' "Watch later" heading, a list across notes, and
-any Watch later on Today or Saved wait for boards (none draws one yet). Today's "Resume listening" (`path.md`) opens the
-note with `?listen=1`, and Listen starts at the note state's `listening` place at once (one tap; a refused autoplay waits
-for play). The place's `at` is never shown as a date (a listen-made place can carry the epoch).
+move back or the first line), once its line has been said when the voice holds at a check just after it, or when she
+stops with its line said to the end (`watchFlow.ts` `dueAtStop`; a lesson before a check is added at the check, UX U2).
+Only cues in the sections the voice plays count (a jump over an unrecorded section adds nothing in it, review L2). Each
+is acted on once a visit (an Undo is never added back by passing again), with a fresh add id. Only an answer with
+`added: true` shows "Added to Watch later." (ADR-0028's caption) with Undo in the player's Rx line (an add that changed
+nothing says nothing, H1); the caption's time runs only while it shows and the voice plays, so it waits behind a check's
+verdict and stays while paused (U2, L4). Rx says the recorded `watchLater` phrase at the next sentence's start and the
+voice goes back to that start, so no sentence is cut (M3, U3). A failed add (no connection, time-out, 5xx) is sent again
+with the same id at the next line, at a stop and at the end (M1); `WATCH_LATER_LIMIT` puts "Your Watch later is full."
+in the line instead; a failed Undo says "Couldn't undo. Try again." with Undo again (M4). A video whose sound stands
+alone (`playable`) is added the same way for now: its "Play its sound (1 min) | Skip" needs a player for the video's own
+sound (Stream or Vimeo) that the app does not have, and silence adds it under ADR-0028. The end card ("That's the note")
+reads `GET …/watch-later` once every add and Undo on its way is through (L1), and lists what waits and is still in the
+note as loaded (L3; title · length: "1:08", "6 min"); a tap scrolls to its place. My marks' "Watch later" heading, a
+list across notes, and any Watch later on Today or Saved wait for boards (none draws one yet). Today's "Resume
+listening" (`path.md`) opens the note with `?listen=1` at the stored listen block (`resume.ts` `listenOpenAt`, as a
+recall card's `?at=`; UX U1), and Listen starts there at once (one tap; a refused autoplay waits for play). With no
+stored place it opens at the top and starts there; the start is used up either way (M2). The place's `at` is never
+shown as a date (a listen-made place can carry the epoch).
+
+**The limit's words (design pass of PRs 194/198, ruling 1, L1).** Rx's limit line and the meter pill name the block,
+not the section: "paragraph" for prose, the block's own word otherwise ("list", "table", "case", "box"), "section" only
+when the block is its section's last, or while listening under the server's `section` rule (`meter/stopWord.ts`). The
+pill reads the approved R1-08 wording with that word, "5 min of free reading left · you'll finish this paragraph", from
+the block on the reading line, or the one the voice says while listening. "enough to finish this section" came from the
+copy pass of PR 32 and is gone.
 
 ## Cards and recall (R1-07, canon 07 part 7)
 

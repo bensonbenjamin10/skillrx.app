@@ -17,11 +17,11 @@ interface Props {
 export function ListeningCard({ line, onResume, onDismiss }: Props) {
   return (
     <View style={styles.card}>
-      <Pressable accessibilityRole="button" accessibilityLabel={line.label} onPress={onResume} style={styles.main}>
+      <Pressable accessibilityRole="button" accessibilityLabel={line.label} accessibilityHint="Opens the note and plays from there" onPress={onResume} style={styles.main}>
         <HeadphonesIcon color={color.tealText} />
         <View style={styles.words}>
           <Text style={styles.title}>Resume listening</Text>
-          <Text numberOfLines={1} style={styles.sub}>{line.sub}</Text>
+          <Text numberOfLines={2} style={styles.sub}>{line.sub}</Text>
         </View>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Not now" onPress={onDismiss} style={styles.close}>

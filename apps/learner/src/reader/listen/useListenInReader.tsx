@@ -14,6 +14,7 @@ import { useListenedTime } from './useListenedTime';
 import { useListenMeter, type ListenMeterLink } from './useListenMeter';
 import { useListenPlace } from './useListenPlace';
 import { useWatchLater } from './useWatchLater';
+import { stopWord } from '../../meter/stopWord';
 import { useSpokenCheck } from './useSpokenCheck';
 import { pickedLine } from './askLine';
 import { BackToLinePill } from './BackToLinePill';
@@ -101,22 +102,28 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
       // At the meter's stop the voice stops there, says so, and Listen ends on its limit card.
       if (late.current.meter?.onLine(s)) return;
       if (s) late.current.place?.moved(s.block);
-      // Part 3 (R1-163): a video or lesson the line goes past is added to Watch later.
-      if (s) late.current.watch?.line(s.block);
+      // Part 3 (R1-163): a video or lesson the line goes past (or said when she stops) is added to Watch later.
+      late.current.watch?.line(s);
       if (!s || s.block === lastBlock.current) return void (lastBlock.current = s?.block ?? null);
       lastBlock.current = s.block;
       if (follow.current) goTo(s.block);
     },
     [goTo],
   );
-  const onHold = useCallback((block: string) => goTo(block), [goTo]);
+  const onHold = useCallback(
+    (block: string) => {
+      late.current.watch?.held(block);
+      goTo(block);
+    },
+    [goTo],
+  );
   const answered = useCallback((q: string) => checks.answerOf(q)?.status === 'done', [checks]);
   const onEnd = useCallback(() => late.current.end?.(), []);
   const { engine, sayer, state, setRate } = useListen(slug, version, { onLine, onHold, answered, onEnd });
   const [ending, setEnding] = useState<ListenEnding | null>(null);
   const { openPlans, reachedLimit, quiet } = meter;
-  const listenStop = meter.meter?.listenStop ?? null;
-  const atLimit = useCallback(() => setEnding({ kind: 'limit', section: listenStop === 'section' }), [listenStop]);
+  // The limit card names the block she heard last (design pass ruling 1).
+  const atLimit = useCallback((heard: string | null) => setEnding({ kind: 'limit', word: stopWord(blocks, heard) }), [blocks]);
   const metered = useListenMeter(engine, sayer, state, ids, meter, atLimit);
   // In the last free minutes the place is saved at every block, so the server's reach keeps up (review M5).
   const meterNow = useRef(meter.meter);
@@ -126,7 +133,10 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const check = useSpokenCheck(engine, sayer, state, checks);
   const talking = useSyncExternalStore(sayer.subscribe, sayer.speaking, sayer.speaking);
   const listened = useListenedTime(slug, state.phase === 'playing');
-  const watch = useWatchLater(slug, engine, sayer, ids);
+  const on = state.phase !== 'off';
+  const live = state.phase === 'playing' || state.phase === 'paused';
+  const blocked = check.active || !!(check.line ?? metered.line);
+  const watch = useWatchLater(slug, engine, sayer, ids, { shown: live && !blocked, playing: state.phase === 'playing' });
   late.current = {
     meter: metered,
     place,
@@ -159,26 +169,27 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     return () => clearTimeout(timer);
   }, [loading]);
 
-  const on = state.phase !== 'off';
-  const live = state.phase === 'playing' || state.phase === 'paused';
-  const start = (from?: { sectionId: string; sentenceId: string | null }) => {
+  const start = (from?: { sectionId: string; sentenceId: string | null }, at?: string | null) => {
     sayer.prime();
     setFollowing(true);
     setEnding(null);
     place.dismiss();
     watch.reset();
-    const inView = firstInView();
+    const inView = at === undefined ? firstInView() : at;
     // Listening from the note's top starts the minutes listened again (U6).
     if (!from && (inView === null || inView === ids[0])) listened.reset();
     engine.start(ids, inView, from);
   };
-  // From Today's line: Listen starts at the stored place once the note is here (a refused autoplay waits for play).
+  // From Today's line: Listen starts at once, at the stored place, or with none at the note's top (a refused autoplay
+  // waits for play). The start is used up either way, so a later reload never starts the voice unasked (review M2).
   const auto = useRef(listenNow);
   useEffect(() => {
-    if (!auto.current || !LISTEN_ON || !stored) return;
+    if (!auto.current) return;
     auto.current = false;
     router.setParams({ listen: undefined });
-    start({ sectionId: stored.sectionId, sentenceId: stored.sentenceId });
+    if (!LISTEN_ON) return;
+    if (stored) start({ sectionId: stored.sectionId, sentenceId: stored.sentenceId });
+    else start(undefined, ids[0] ?? null);
   });
   const stop = () => {
     sayer.cut();

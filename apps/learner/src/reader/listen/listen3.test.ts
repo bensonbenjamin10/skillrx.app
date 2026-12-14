@@ -43,8 +43,9 @@ describe('Listen copy (L1, U7, U9)', () => {
     expect(endLine({ kind: 'end', minutes: 11, right: 3, checks: 4 })).toBe('11 minutes listened · 3 of 4 checks right');
   });
   it('says where the voice stopped, by the rule', () => {
-    expect(limitLine(true)).toBe('That’s today’s free reading. The voice stopped at the end of this section.');
-    expect(limitLine(false)).toContain('end of this paragraph.');
+    expect(limitLine('section')).toBe('That’s today’s free reading. The voice stopped at the end of this section.');
+    expect(limitLine('paragraph')).toContain('end of this paragraph.');
+    expect(limitLine('table')).toContain('end of this table.');
   });
   it('gives the verdict with its takeaway', () => {
     expect(verdictLine(true, 'B', 'Stop, wait, re-culture, re-examine. Then decide.')).toBe('Right. Stop, wait, re-culture, re-examine.');

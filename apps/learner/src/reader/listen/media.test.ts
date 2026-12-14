@@ -20,6 +20,9 @@ describe('media cues', () => {
       { block: 'les', media: 'lesson', durationSec: 68 },
     ]);
     expect(mediaCues(null)).toEqual([]);
+    // L2: only the sections the voice plays; a cue in one it skips is never passed.
+    const two = { sections: [{ id: 'a', cues: [cue('vid', 'video')] }, { id: 'b', cues: [cue('les', 'lesson')] }] } as unknown as ListenManifest;
+    expect(mediaCues(two, ['b']).map((c) => c.block)).toEqual(['les']);
   });
 });
 
@@ -53,6 +56,8 @@ describe('the end card', () => {
   it('lists what waits and is still in the note', () => {
     const item = (blockId: string, x: Partial<WatchLaterItem>): WatchLaterItem => ({ blockId, kind: 'video', title: blockId, durationSec: 68, source: 'listen', state: 'waiting', gone: false, version: 1, addedAt: '2026-12-14T08:00:00.000Z', watchedAt: null, ...x });
     const list = [item('a', {}), item('b', { state: 'watched' }), item('c', { gone: true }), item('d', { kind: 'lesson' })];
-    expect(endList(list).map((i) => i.blockId)).toEqual(['a', 'd']);
+    expect(endList(list, ['a', 'b', 'c', 'd']).map((i) => i.blockId)).toEqual(['a', 'd']);
+    // L3: an item only in a newer version of the note has no place here to open.
+    expect(endList(list, ['d']).map((i) => i.blockId)).toEqual(['d']);
   });
 });

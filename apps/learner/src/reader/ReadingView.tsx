@@ -35,6 +35,8 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useListenInReader } from './listen/useListenInReader';
+import { LISTEN_ON } from './listen/flag';
+import { listenOpenAt } from './listen/resume';
 import { useHeldPage } from './listen/useHeldPage';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
@@ -82,9 +84,9 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const online = useOnline();
   const offline = readerBanner(online, waiting);
   useWhenBackOnline(retryAll, waiting > 0);
-  const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : null));
-  // Opened at a recall card: the doctor's own place (the later of where they were and the furthest they reached) is
-  // not moved back by reading around the card; saving starts only past it.
+  // Opened at a recall card, or at the listen place from Today's "Resume listening" (UX U1): the doctor's own place (the
+  // later of where they were and the furthest they reached) is not moved back by reading around it; saving starts past it.
+  const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : listenNow && LISTEN_ON ? listenOpenAt(state.listening, ids) : null));
   const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
   const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
@@ -242,7 +244,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
-      strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} offline={offline} contentWidth={layout.contentWidth} />}
+      strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: myMarks.count, onOpen: () => { close(); myMarks.open(); } }} />}
