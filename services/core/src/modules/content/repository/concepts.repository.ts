@@ -1,0 +1,94 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { Span, TopicDocument } from '@skillrx/contracts';
+import type { DbHandle } from '@skillrx/db';
+import { chapters, conceptHomes, conceptLinks, conceptQuestions, topics, topicVersions } from '@skillrx/db/schema/content';
+import { and, countDistinct, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import { conceptRows, ConceptTaken } from '../domain/concepts';
+import type { Tx } from './audit.repository';
+import type { Concepts, LiveHome } from './concepts';
+
+type Q = DbHandle['db'] | Tx;
+/** From the version's stored summary when it has one (a few bytes), not the whole document. */
+const title = sql<string>`coalesce(${topicVersions.meta}->>'title', ${topicVersions.document}->'topic'->>'title')`;
+
+/** Live homes of `slugs`: every read joins the topic's live version, so a row can never outlive its note. */
+const homesOf = (q: Q, slugs: string[]) =>
+  q
+    .select({ slug: conceptHomes.slug, topic: topics.slug, title, blockId: conceptHomes.blockId, section: conceptHomes.section, name: conceptHomes.name, definition: conceptHomes.definition })
+    .from(conceptHomes)
+    .innerJoin(topics, and(eq(topics.id, conceptHomes.topicId), eq(topics.liveVersionId, conceptHomes.versionId)))
+    .innerJoin(topicVersions, eq(topicVersions.id, conceptHomes.versionId))
+    .where(inArray(conceptHomes.slug, slugs));
+
+/**
+ * Makes the version's concept rows the topic's, inside the publish transaction (ADR-0025): what it teaches, where it
+ * links concepts, which questions name one. A concept another live note already teaches is not taken over: the whole
+ * sign-off is refused (`ConceptTaken`), and two sign-offs at once cannot both win, because the slug is the key.
+ */
+export async function writeConcepts(tx: Tx, topicId: string, versionId: string, chapterId: string, doc: TopicDocument): Promise<void> {
+  const [ch] = await tx.select({ bookId: chapters.bookId }).from(chapters).where(eq(chapters.id, chapterId)).limit(1);
+  if (!ch) throw new Error('content: writing the concepts of a topic whose chapter does not exist');
+  const bookId = ch.bookId;
+  const rows = conceptRows(doc);
+  // Every sign-off takes the slugs' keys in one order, so two of them never wait on each other in a circle.
+  rows.homes.sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+  const declared = rows.homes.map((h) => h.slug);
+  await tx.delete(conceptLinks).where(eq(conceptLinks.topicId, topicId));
+  await tx.delete(conceptQuestions).where(eq(conceptQuestions.topicId, topicId));
+  await tx.delete(conceptHomes).where(declared.length ? and(eq(conceptHomes.topicId, topicId), notInArray(conceptHomes.slug, declared)) : eq(conceptHomes.topicId, topicId));
+  if (rows.homes.length) {
+    const won = await tx
+      .insert(conceptHomes)
+      .values(rows.homes.map((h) => ({ ...h, topicId, versionId, bookId })))
+      .onConflictDoUpdate({
+        target: conceptHomes.slug,
+        set: { versionId, bookId, blockId: sql`excluded.block_id`, section: sql`excluded.section`, name: sql`excluded.name`, definition: sql`excluded.definition` },
+        // Only this topic's own row is updated; another's is left, and so not returned.
+        setWhere: eq(conceptHomes.topicId, topicId),
+      })
+      .returning({ slug: conceptHomes.slug });
+    const lost = declared.filter((s) => !won.some((w) => w.slug === s));
+    if (lost.length) throw new ConceptTaken((await homesOf(tx, lost)).map(({ slug, topic, title: t }) => ({ slug, topic, title: t })));
+  }
+  for (let i = 0; i < rows.links.length; i += 500)
+    await tx.insert(conceptLinks).values(rows.links.slice(i, i + 500).map((l) => ({ ...l, topicId, versionId, bookId, topicSegments: doc.topic.segments.map((s) => s.segment) })));
+  if (rows.questions.length) await tx.insert(conceptQuestions).values(rows.questions.map((q) => ({ ...q, topicId, versionId })));
+}
+
+/** A withdrawn note teaches and links nothing: its rows go in the withdraw's transaction. */
+export async function dropConcepts(tx: Tx, topicId: string): Promise<void> {
+  await tx.delete(conceptLinks).where(eq(conceptLinks.topicId, topicId));
+  await tx.delete(conceptQuestions).where(eq(conceptQuestions.topicId, topicId));
+  await tx.delete(conceptHomes).where(eq(conceptHomes.topicId, topicId));
+}
+
+@Injectable()
+export class DrizzleConcepts implements Concepts {
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  async homes(slugs: string[]): Promise<LiveHome[]> {
+    if (!slugs.length) return [];
+    return (await homesOf(this.handle.db, slugs)).map((r) => ({ ...r, definition: r.definition as Span[] }));
+  }
+
+  async declaredBy(topic: string): Promise<string[]> {
+    const rows = await this.handle.db
+      .select({ slug: conceptHomes.slug })
+      .from(conceptHomes)
+      .innerJoin(topics, and(eq(topics.id, conceptHomes.topicId), eq(topics.liveVersionId, conceptHomes.versionId)))
+      .where(eq(topics.slug, topic));
+    return rows.map((r) => r.slug).sort();
+  }
+
+  async linkedBy(slugs: string[], except: string): Promise<Map<string, number>> {
+    if (!slugs.length) return new Map();
+    const rows = await this.handle.db
+      .select({ slug: conceptLinks.slug, notes: countDistinct(conceptLinks.topicId) })
+      .from(conceptLinks)
+      .innerJoin(topics, and(eq(topics.id, conceptLinks.topicId), eq(topics.liveVersionId, conceptLinks.versionId)))
+      .where(and(inArray(conceptLinks.slug, slugs), ne(topics.slug, except)))
+      .groupBy(conceptLinks.slug);
+    return new Map(rows.map((r) => [r.slug, Number(r.notes)]));
+  }
+}

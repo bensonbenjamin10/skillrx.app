@@ -2,7 +2,7 @@ import { type AdminTopicDetail, type BookList, type Me, mediaNotLiveYet, type St
 import { z } from 'zod';
 import { ApiCallError, type ApiCaller, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, ToolRefusal, writeTool } from '../mcp-tool-types';
-import { changeLine, getDraft, heldMedia, listTopics, Slug, STATE_WORDS } from './shared';
+import { changeLine, conceptFacts, conceptWarnings, getDraft, heldMedia, listTopics, Slug, STATE_WORDS } from './shared';
 
 const A = '/v1/admin/content';
 const Document = z.record(z.string(), z.unknown()).describe('The whole topic document (the JSON file in content/<specialty>/<slug>.json).');
@@ -21,6 +21,7 @@ const draftFacts = (s: NonNullable<ValidateResponse['summary']>) => [
   { label: 'Content hash', value: s.contentHash },
   { label: 'Contents', value: `${s.blocks} blocks · ${s.questions} questions · ${s.cards} cards` },
   { label: 'Against live', value: changeLine(s.changes) },
+  ...conceptFacts(s.concepts),
 ];
 
 const upsertBook = writeTool({
@@ -175,6 +176,9 @@ const publish = writeTool({
     const media = mediaNotLiveYet(d.draft.document.blocks, held);
     if (media.length)
       throw new ToolRefusal('MCP_MEDIA_NOT_READY', `This draft cannot be signed off yet: ${media.map((m) => m.message).join('; ')}.`);
+    const taken = d.concepts?.taken ?? [];
+    if (taken.length)
+      throw new ToolRefusal('MCP_CONCEPT_TAKEN', `This draft teaches concepts another live note already teaches: ${taken.map((t) => `"${t.slug}" (${t.title})`).join(', ')}. A concept has one home note: take the declaration out of one of them.`);
     if (!me.publicName) throw new ToolRefusal('MCP_NO_REVIEWER_NAME', 'The trust line names you, and your account has no name yet. Set your name in the SkillRx app first.');
     const removed = d.changes.removed;
     const accepted = [...(input.acceptRemovedBlockIds ?? [])].sort();
@@ -189,9 +193,10 @@ const publish = writeTool({
         { label: 'Version', value: `v${d.draft.version}`, before: d.topic.live ? `v${d.topic.live.version} (live now)` : undefined },
         { label: 'Review note', value: input.note },
         { label: 'Against live', value: changeLine(d.changes) },
+        ...conceptFacts(d.concepts ? { ...d.concepts, noLongerDeclared: [] } : undefined),
       ],
       impact: 'Learners will see this: it becomes the live note for every doctor, at once.',
-      warnings: removed.length ? [`${removed.length} block(s) are removed; learners’ marks on them are orphaned.`] : [],
+      warnings: [...(removed.length ? [`${removed.length} block(s) are removed; learners’ marks on them are orphaned.`] : []), ...conceptWarnings(d.concepts)],
       undo: 'Withdraw it (learners then see nothing), or sign off a corrected version.',
       steps: [{ method: 'POST', path: `${A}/topics/${seg(input.slug)}/publish`, body, label: `Publish ${input.slug} v${d.draft.version}` }],
       after: { tool: 'get_topic_live', args: { slug: input.slug } },

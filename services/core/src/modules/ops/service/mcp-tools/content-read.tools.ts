@@ -2,7 +2,7 @@ import { type AuditEntry, type BookList, type CardReportList, mediaNotLiveYet, t
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, readTool } from '../mcp-tool-types';
-import { capped, changeLine, getDraft, heldMedia, listTopics, outline, shortHash, Slug, STATE_WORDS, when } from './shared';
+import { capped, changeLine, conceptFacts, getDraft, heldMedia, listTopics, outline, shortHash, Slug, STATE_WORDS, when } from './shared';
 
 const listBooks = readTool({
   name: 'list_books',
@@ -87,15 +87,24 @@ const getTopicDraft = readTool({
           { label: 'Updated', value: when(d.draft.updatedAt) },
           { label: 'Contents', value: `${doc.blocks.length} blocks · ${doc.questions.length} questions · ${doc.cards.length} cards` },
           { label: 'Against live', value: changeLine(d.changes) },
+          ...conceptFacts(d.concepts),
           ...(media.length ? [{ label: 'Cannot be signed off yet', value: `${media.length} media block(s) or slot(s): ${media.map((m) => m.message).join('; ')}` }] : []),
           { label: 'Source', value: `${d.topic.book} ch. ${doc.topic.chapter}, pp. ${doc.source.pages.from}${doc.source.pages.to ? `–${doc.source.pages.to}` : ''}; drafted by ${doc.drafting.model}` },
         ],
         table: { columns: ['Outline', 'Block'], rows: outline(doc) },
       },
-      data: { topic: d.topic, draft: { version: d.draft.version, contentHash: d.draft.contentHash, updatedAt: d.draft.updatedAt }, changes: d.changes, ...(includeDocument ? { document: capped(doc) } : {}) },
+      data: { topic: d.topic, draft: { version: d.draft.version, contentHash: d.draft.contentHash, updatedAt: d.draft.updatedAt }, changes: d.changes, concepts: d.concepts, ...(includeDocument ? { document: capped(doc) } : {}) },
     };
   },
 });
+
+/** The live note's concepts as card facts: what it teaches, and what it links that is taught elsewhere. */
+const liveConcepts = (t: TopicRead): Array<{ label: string; value: string }> => {
+  const cs = t.concepts ?? [];
+  const here = cs.filter((c) => c.here).map((c) => c.slug);
+  const there = cs.filter((c) => !c.here).map((c) => `${c.slug} (${c.home.title})`);
+  return [...(here.length ? [{ label: 'Teaches (concepts)', value: here.join(', ') }] : []), ...(there.length ? [{ label: 'Links concepts taught in', value: there.join(', ') }] : [])];
+};
 
 const getTopicLive = readTool({
   name: 'get_topic_live',
@@ -120,9 +129,10 @@ const getTopicLive = readTool({
           { label: 'Source', value: `${tr.book.title} ${tr.book.edition}, ch. ${tr.chapter.number} ${tr.chapter.title}, pp. ${tr.pages.from}${tr.pages.to ? `–${tr.pages.to}` : ''}` },
           { label: 'Guidelines', value: tr.guidelines.join('; ') || '—' },
           { label: 'Contents', value: `${t.blocks.length} blocks · ${t.questions.length} questions · ${t.cards.length} cards · ${t.warmup.length} warm-up` },
+          ...liveConcepts(t),
         ],
       },
-      data: { topic: t.topic, version: t.version, trust: tr, counts: { blocks: t.blocks.length, questions: t.questions.length, cards: t.cards.length } },
+      data: { topic: t.topic, version: t.version, trust: tr, counts: { blocks: t.blocks.length, questions: t.questions.length, cards: t.cards.length }, concepts: t.concepts ?? [] },
     };
   },
 });
@@ -154,6 +164,7 @@ const validateTopic = readTool({
           { label: 'Content hash', value: s.contentHash },
           { label: 'Contents', value: `${s.blocks} blocks · ${s.questions} questions · ${s.cards} cards` },
           { label: 'Against live', value: changeLine(s.changes) },
+          ...conceptFacts(s.concepts),
         ],
       },
       data: v,

@@ -139,6 +139,9 @@ const TABLES: Record<string, Entry> = {
     'the search index of the notes',
     'id topic_id version_id book_id kind anchor_id part seq block_type title section section_id text page_from page_to segments topic_segments text_hash tsv embedding embed_model embedded_at embed_failures created_at',
   ),
+  'content.concept_homes': stays('none', 'where each concept is taught: the live note that declares it (ADR-0025)', 'slug topic_id version_id book_id block_id section name definition created_at'),
+  'content.concept_links': stays('none', 'where live notes link a concept', 'id topic_id version_id book_id slug block_id part section_id section line seq segments topic_segments created_at'),
+  'content.concept_questions': stays('none', 'the questions of live notes that name a concept', 'topic_id version_id slug question_id'),
 };
 
 let app: NestFastifyApplication;
