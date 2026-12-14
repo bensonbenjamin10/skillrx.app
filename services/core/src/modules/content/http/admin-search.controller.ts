@@ -4,21 +4,33 @@ import { parseBody } from '../../../platform/contract';
 import { AdminGuard, CurrentDoctor } from '../../identity';
 import { SearchIndexService } from '../service/search-index.service';
 import { SearchProbeService } from '../service/search-probe.service';
+import { ConceptPlacesService } from '../service/concept-places.service';
 
 const r = routes.search;
 
-/** Admin: the search index (ADR-0014). The connector's `check_search_index`, `reindex_search` and `probe_search`. */
+/**
+ * Admin: the search index (ADR-0014; the connector's `check_search_index`, `reindex_search` and `probe_search`), and the
+ * concept rows written again from the live documents (R1-20c; `rebuild_concepts`): both are derived from signed notes.
+ */
 @Controller()
 @UseGuards(AdminGuard)
 export class AdminSearchController {
   constructor(
     @Inject(SearchIndexService) private readonly search: SearchIndexService,
     @Inject(SearchProbeService) private readonly probes: SearchProbeService,
+    @Inject(ConceptPlacesService) private readonly concepts: ConceptPlacesService,
   ) {}
 
   @Get(r.indexStatus.path)
   async status(@Query() query: unknown) {
     return r.indexStatus.response.parse(await this.search.status(parseBody(SearchIndexQuery, query ?? {}).topic));
+  }
+
+  @Post(routes.concepts.rebuild.path)
+  @HttpCode(200)
+  async rebuildConcepts(@Body() body: unknown) {
+    const c = routes.concepts.rebuild;
+    return c.response.parse(await this.concepts.rebuild(parseBody(c.body, body ?? {}).topic));
   }
 
   @Post(r.reindex.path)

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { ConceptCardMade, RecallCard, RecallToday, TERMS_VERSION, TopicLearningState, TopicRead } from '@skillrx/contracts';
+import { Backlinks, ConceptCardMade, ConceptPlaces, RecallCard, RecallToday, TERMS_VERSION, TopicLearningState, TopicRead } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -22,6 +22,9 @@ const note = (k: string) => `cl-${k}-${run}`;
 /** Concept slugs are one per database (the home's key), so each run has its own. */
 const X = `cx-${run}`;
 const Y = `cy-${run}`;
+const Z = `cz-${run}`;
+/** A second book, of another subject (the other doctor's). */
+const obgBook = `concept-obg-${run}`;
 const A = '/v1/admin/content';
 
 /** The fixture note under another slug; `teach` declares concepts on its definition block. */
@@ -96,6 +99,8 @@ beforeAll(async () => {
   await call('PATCH', '/v1/me', { displayName: 'Concept Admin' });
   await call('PUT', `${A}/books/${book}`, { title: 'Concept Textbook', edition: '1e', shortLabel: 'CL1', specialtyId: 'general-medicine' });
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Concepts', pages: { from: 1, to: 50 } });
+  await call('PUT', `${A}/books/${obgBook}`, { title: 'Concept Obstetrics', edition: '1e', shortLabel: 'CL2', specialtyId: 'obgyn' });
+  await call('PUT', `${A}/books/${obgBook}/chapters/1`, { title: 'Concepts too', pages: { from: 1, to: 50 } });
   doctor = await signIn(`+91947${run.slice(1)}`);
   doctorId = (await call('GET', '/v1/me', undefined, doctor)).json.id as string;
   other = await signIn(`+91946${run.slice(1)}`);
@@ -106,7 +111,7 @@ afterAll(async () => {
   await sql?.end();
 });
 
-describe('concept links: a note teaches a concept, others link it, and the link follows its home (R1-20a, R1-20b)', () => {
+describe('concept links: a note teaches a concept, others link it, and the link follows its home (R1-20a, R1-20b, R1-20c)', () => {
   it('1. a note signed off declaring a concept is its home; its read offers "Go to section"', async () => {
     await publish(doc(note('a'), undefined, [{ slug: X, definition: 'First words.' }]));
     const a = await read(note('a'));
@@ -172,7 +177,7 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     const [row] = await sql`select topic_slug, source_kind, source_id, priority, front, back, block_type, due_on > current_date - 2 as later from learning.cards where id = ${made.cardId}`;
     expect(row).toEqual({ topic_slug: note('a'), source_kind: 'concept', source_id: X, priority: 3, front: [{ text: `Name of ${X}` }], back: [{ text: 'First words.' }], block_type: null, later: true });
     expect((await state(note('b'))).concepts?.[0]?.carded).toBe(true);
-    expect((await saveCard(`cz-${run}`)).json.error.code).toBe('NOT_FOUND');
+    expect((await saveCard(`cnone-${run}`)).json.error.code).toBe('NOT_FOUND');
 
     // Another doctor's card reads as none; a card the server made from her answer is not hers to undo.
     expect((await undoCard(made.cardId, other)).status).toBe(404);
@@ -261,5 +266,72 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     expect((await saveCard()).json).toEqual({ cardId, created: false });
     expect((await state(note('b'))).concepts?.[0]).toMatchObject({ slug: X, carded: true });
     expect((await recallToday()).cards.find((c: Json) => c.id === cardId)).toMatchObject({ topicSlug: note('c'), back: [{ text: 'Other words.' }], concept: X });
+  });
+
+  it('10. "Also in" and the backlinks: her book, her depth, one row per note or section, never the home (R1-20c)', async () => {
+    const span = (text: string) => [{ text: 'See ' }, { text, concept: Z }, { text: '.' }];
+    const second = (d: Json) => d.blocks.splice(d.blocks.findIndex((b: Json) => b.id === 'b-cycle'), 0, { type: 'heading', id: 'h-two', level: 1, text: '2 · Second' });
+    const inMnemonic = (d: Json) => (d.blocks.find((b: Json) => b.id === 'b-mnemonic').expansion = span('the pg concept'));
+    await publish(doc(note('h'), undefined, [{ slug: Z, definition: 'Zed words.' }]));
+    // P links it in two sections; Q only in a block for pg doctors; O and O2 in the other subject's book.
+    await publish(doc(note('p'), (d) => {
+      second(d);
+      d.blocks.find((b: Json) => b.id === 'b-definition').content = span('one');
+      d.blocks.find((b: Json) => b.id === 'b-cycle').content = span('two');
+    }));
+    await publish(doc(note('q'), inMnemonic));
+    await publish(doc(note('o'), (d) => {
+      d.topic.book = obgBook;
+      d.blocks.find((b: Json) => b.id === 'b-cycle').content = span('obg');
+    }));
+    await publish(doc(note('o2'), (d) => {
+      d.topic.book = obgBook;
+      inMnemonic(d);
+    }));
+    const places = async (q: string, tok = doctor) => {
+      const r = await call('GET', `/v1/concepts/${Z}/places${q}`, undefined, tok);
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+      return ConceptPlaces.parse(r.json);
+    };
+    const backlinks = async (topic: string, tok = doctor) => {
+      const r = await call('GET', `/v1/topics/${topic}/backlinks`, undefined, tok);
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+      return Backlinks.parse(r.json);
+    };
+    const S1 = '1 · What a fixture is';
+    // Her book (general medicine), every depth (no segment chosen): P's two sections, and Q.
+    const fromP = await places(`?from=${note('p')}`);
+    expect(fromP.inThisNote).toEqual([{ section: S1, block: 'b-definition', part: null }, { section: '2 · Second', block: 'b-cycle', part: null }]);
+    expect(fromP.otherNotes).toEqual([{ topic: note('q'), title: `Note ${note('q')}`, section: S1, block: 'b-mnemonic', part: null }]);
+    expect(fromP.otherNotesTotal).toBe(1);
+    const all = await places('');
+    expect(all.inThisNote).toEqual([]);
+    expect(all.otherNotes.map((p) => p.topic).sort()).toEqual([note('p'), note('q')].sort());
+    expect((await places(`?from=${note('h')}`)).otherNotesTotal).toBe(2);
+    const back = await backlinks(note('h'));
+    expect(back.total).toBe(3);
+    expect(back.places).toEqual(expect.arrayContaining([expect.objectContaining({ topic: note('p'), section: '2 · Second', block: 'b-cycle', line: 'See two.' })]));
+    // The other doctor learns obstetrics as a resident: only O; O2's link is in a block for pg doctors.
+    expect((await places('', other)).otherNotes.map((p) => p.topic)).toEqual([note('o')]);
+    expect(await backlinks(note('h'), other)).toEqual({ places: [expect.objectContaining({ topic: note('o'), line: 'See obg.' })], total: 1 });
+    expect((await backlinks(note('p'))).total).toBe(0);
+    expect((await call('GET', `/v1/concepts/cnone-${run}/places`, undefined, doctor)).status).toBe(404);
+    expect((await call('GET', `/v1/concepts/${Z}/places?from=Not%20a%20slug`, undefined, doctor)).status).toBe(400);
+    expect((await call('GET', `/v1/concepts/${Z}/places`, undefined, '')).status).toBe(401);
+  });
+
+  it('11. the rows can be written again from the live documents, by an admin only (R1-20c, review M1)', async () => {
+    await sql`update content.concept_links set line = 'stale' where topic_id = (select id from content.topics where slug = ${note('p')})`;
+    const one = await call('POST', `${A}/concepts/rebuild`, { topic: note('p') });
+    expect(one.status, JSON.stringify(one.json)).toBe(200);
+    expect(one.json).toEqual({ notes: 1, homes: 0, links: 2, questions: 0, refused: [] });
+    expect((await sql`select line from content.concept_links l join content.topics t on t.id = l.topic_id where t.slug = ${note('p')} order by seq`).map((r) => r.line)).toEqual(['See one.', 'See two.']);
+    const every = await call('POST', `${A}/concepts/rebuild`, {});
+    expect(every.status).toBe(200);
+    expect(every.json.notes).toBeGreaterThanOrEqual(6);
+    expect(every.json.refused).toEqual([]);
+    expect(await sql`select count(*)::int as n from content.concept_homes where slug = ${Z}`).toEqual([{ n: 1 }]);
+    expect((await call('POST', `${A}/concepts/rebuild`, { topic: note('a') })).status).toBe(404);
+    expect((await call('POST', `${A}/concepts/rebuild`, {}, doctor)).status).toBe(403);
   });
 });

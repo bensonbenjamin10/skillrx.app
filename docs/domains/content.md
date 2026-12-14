@@ -138,6 +138,8 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 
 | Route | Who | Does |
 | --- | --- | --- |
+| `GET /v1/concepts/:slug/places?from=` | doctor | "Also in" on a concept's peek (R1-20c): `inThisNote`, the sections of `from` that link it (one per section, at her depth, in reading order; the app leaves out the one it opened from), and `otherNotes`, one row per other live note of her book that links it at her depth (its first link; never `from`, never its home), in book order, at most 20, with `otherNotesTotal`. A concept with no live home is `NOT_FOUND`. A failed read logs `CONTENT_CONCEPT_PLACES_FAILED`. |
+| `GET /v1/topics/:slug/backlinks` | doctor | The note's backlinks (R1-20c): links in other live notes of her book, at her depth, to the concepts this note teaches, one row per (note, section) with `line` (the words of the paragraph, table cell, list item or step around the link, at most 160 characters), in book order, at most 20, with `total`. A note that teaches nothing, or is not live, has none. A failed read logs `CONTENT_BACKLINKS_FAILED`. |
 | `GET /v1/topics/:slug` | doctor | The live version: topic (title, high-yield, segments with minutes), version number and date, trust line, warm-up ids, blocks, questions, cards, and `concepts` (the concepts it links or declares that have a live home; see "Concepts"). Never a draft: never published, withdrawn and unknown are all `NOT_FOUND`. |
 | `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
 | `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version, `sections`: the note's level-1 headings, `checks`: its number of question blocks, `reviewedBy` and `reviewedAt` from the live version's sign-off, `liveSince`: the topic's first sign-off since it was last withdrawn, which a revision does not move, so the planner knows how long a note has been there to read), each chapter with its `part`. Empty chapters left out. |
@@ -525,7 +527,11 @@ with how many other live notes link it ("Concepts given up"): their links turn t
 connector shows all of this on `validate_topic`, `get_topic_draft` and the `publish_topic` card, which refuses a taken
 concept before the card is made (`MCP_CONCEPT_TAKEN`); `get_topic_live` shows what the live note teaches and the
 concepts it links that are taught elsewhere. The rows are derived once, at sign-off: a change to how they are derived
-needs a rebuild from the live documents, which R1-20c adds before spans go into live notes (review M1).
+needs the rows written again from the live documents: `POST /v1/admin/content/concepts/rebuild` `{topic?}` (admin;
+the connector's `rebuild_concepts`, confirmed on its card) rewrites one live note's rows or every live note's, each
+under the topic's row lock as a sign-off takes it, and answers `{ notes, homes, links, questions, refused }`; a note
+whose concept another live note teaches keeps its old rows and is listed (`CONTENT_CONCEPT_TAKEN`). Logged
+`CONTENT_CONCEPTS_REBUILT`.
 
 The rows are written from the signed document inside the publish transaction (`CONTENT_CONCEPTS_WRITTEN`), replaced
 at the next sign-off and deleted at withdrawal, so a withdrawn home's concept reads as plain text everywhere. The note

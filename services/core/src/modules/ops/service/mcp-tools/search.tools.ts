@@ -96,4 +96,25 @@ const listRxReports = readTool({
   },
 });
 
-export const SEARCH_TOOLS: AdminTool[] = [checkIndex, listRxReports, reindex];
+const rebuildConcepts = writeTool({
+  name: 'rebuild_concepts',
+  title: 'Write the concept links of a note or all notes again',
+  description:
+    'For one live note (by its slug) or every live note: writes its concepts, links and the questions naming them again from the signed document, as a sign-off would. Needed only after SkillRx changes how links are read from a note (an engineer says when). Nothing a doctor signed changes; a note whose concept another live note teaches keeps its old rows and is listed.',
+  capability: 'content.write',
+  tier: 'draft',
+  input: z.object({ topic: Slug.optional() }),
+  async prepare(_ctx, input): Promise<PreparedChange> {
+    const what = input.topic ? `“${input.topic}”` : 'every live note';
+    return {
+      headline: `Write the concept links of ${what} again`,
+      facts: [{ label: 'Notes', value: input.topic ?? 'all live notes' }],
+      impact: 'Each note is rewritten in its own short step, as a sign-off would write it. Doctors see the same links, or the corrected ones.',
+      warnings: [],
+      undo: 'Nothing to undo: the rows always follow the signed documents.',
+      steps: [{ method: 'POST', path: '/v1/admin/content/concepts/rebuild', body: input.topic ? { topic: input.topic } : {}, label: 'Write the concept links again' }],
+    };
+  },
+});
+
+export const SEARCH_TOOLS: AdminTool[] = [checkIndex, listRxReports, reindex, rebuildConcepts];

@@ -44,13 +44,15 @@ import { DrizzleSearchReads } from './repository/search-reads.repository';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 import { ConceptsService } from './service/concepts.service';
 import { ConceptReadService } from './service/concept-read.service';
+import { ConceptPlacesService } from './service/concept-places.service';
+import { ConceptsController } from './http/concepts.controller';
 import { CONCEPTS } from './repository/concepts';
 import { DrizzleConcepts } from './repository/concepts.repository';
 
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
 @Module({
   imports: [CurriculumModule, AiModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController],
+  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -71,6 +73,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     SavedReadService,
     PlaceReadService,
     ConceptsService,
+    ConceptPlacesService,
     ConceptReadService,
     { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
