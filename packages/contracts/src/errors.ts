@@ -39,6 +39,8 @@ export const ErrorCode = z.enum([
   'SAVED_LIMIT',
   /** The doctor already has the most typed notes on this note (SECTION_NOTES_PER_TOPIC_MAX). They delete one to add another. */
   'NOTES_LIMIT',
+  /** The doctor already has the most videos and lessons waiting in Watch later (WATCH_LATER_MAX). She removes or watches one to add another. */
+  'WATCH_LATER_LIMIT',
   /**
    * A recall card that is held back and cannot be rated: its topic is not live (withdrawn), the doctor suspended it, or a
    * corrected answer key retired it. The app drops the card from the session and moves on.

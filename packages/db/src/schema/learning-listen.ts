@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, integer, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { check, index, integer, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import { learning } from './learning-namespace';
 
 /**
@@ -26,5 +26,46 @@ export const listenPlaces = learning.table(
   (t) => [
     primaryKey({ name: 'listen_places_pk', columns: [t.doctorId, t.topicSlug] }),
     check('listen_places_voice_ck', sql`${t.voice} in ('standard', 'teacher')`),
+  ],
+);
+
+/**
+ * Watch later (R1-25 P6; server plan §7): the videos and active lessons a doctor means to come back to, one row per
+ * doctor, note and block. `kind`, `media_ref` (a video's library id, a lesson's block id), `title` and `duration_sec`
+ * are the live note's when it was last added, kept so an item a republish dropped still reads as itself. `add_id` is the
+ * app's id of the add that last put it in her list (a send again of that add is the same call; its Undo names it):
+ * `prior_state` and `prior_at` are what that add replaced (null: there was no item), so an Undo puts it back. `state`:
+ * `waiting` (in her list), `watched`, `removed`, or `undone` (its add undone, or an Undo that came before its add).
+ * `state_at` is when it last changed. `topic_slug` is content's slug, carried without a foreign key: contexts never
+ * join each other's tables.
+ */
+export const watchLater = learning.table(
+  'watch_later',
+  {
+    doctorId: uuid('doctor_id').notNull(),
+    topicSlug: text('topic_slug').notNull(),
+    blockId: text('block_id').notNull(),
+    addId: uuid('add_id').notNull(),
+    kind: text('kind').notNull(),
+    mediaRef: text('media_ref').notNull(),
+    title: text('title').notNull(),
+    durationSec: integer('duration_sec').notNull(),
+    topicVersion: integer('topic_version').notNull(),
+    source: text('source').notNull(),
+    state: text('state').notNull(),
+    priorState: text('prior_state'),
+    priorAt: timestamp('prior_at', { withTimezone: true }),
+    addedAt: timestamp('added_at', { withTimezone: true }).notNull(),
+    stateAt: timestamp('state_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'watch_later_pk', columns: [t.doctorId, t.topicSlug, t.blockId] }),
+    uniqueIndex('watch_later_add_uq').on(t.addId),
+    index('watch_later_waiting_idx').on(t.doctorId).where(sql`${t.state} = 'waiting'`),
+    check('watch_later_kind_ck', sql`${t.kind} in ('video', 'lesson')`),
+    check('watch_later_source_ck', sql`${t.source} in ('listen', 'tap')`),
+    check('watch_later_state_ck', sql`${t.state} in ('waiting', 'watched', 'removed', 'undone')`),
+    check('watch_later_prior_ck', sql`${t.priorState} is null or ${t.priorState} in ('watched', 'removed', 'undone')`),
+    check('watch_later_duration_ck', sql`${t.durationSec} >= 0`),
   ],
 );

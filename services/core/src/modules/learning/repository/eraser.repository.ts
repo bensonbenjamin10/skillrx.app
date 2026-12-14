@@ -23,6 +23,7 @@ import {
   savedLabels,
   sectionNotes,
   listenPlaces,
+  watchLater,
 } from '@skillrx/db/schema/learning';
 import { eq, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
@@ -33,6 +34,7 @@ import { INK_LOCK } from './ink.repository';
 import { NOTES_LOCK } from './section-notes.repository';
 import { ASK_LOCK } from './rx-asks.repository';
 import { SAVED_LOCK } from './saved.repository';
+import { WATCH_LATER_LOCK } from './watch-later.repository';
 
 /**
  * Account deletion (platform/erasure.ts): everything the doctor did while learning. Places, lesson runs, answers and
@@ -40,15 +42,15 @@ import { SAVED_LOCK } from './saved.repository';
  * Rx's answers and their reports of an answer; the cards they reported (the reason is their own words); what they
  * saved and their labels (items first: an item points at its label); their highlights and the calls that kept them;
  * their handwriting (R1-24b): strokes, the changes that made and erased them, and the note counters; their typed notes
- * (R1-24c); where they stopped listening (R1-25 P5).
+ * (R1-24c); where they stopped listening (R1-25 P5); their Watch later (R1-25 P6).
  * Learning keeps nothing about a doctor who is gone; `rx_openers` holds no doctor, nor does
  * `rx_demo_counts` (the website demo's visitors have no account).
  *
- * Under learning's six per-doctor locks, always in this order, so that a save, a report, an ask or a highlight from
+ * Under learning's seven per-doctor locks, always in this order, so that a save, a report, an ask or a highlight from
  * a phone whose token still has minutes to live waits for the erasure and cannot deadlock with it (PR 72 review, L3). What such a
  * write then adds is removed by the deletion's second pass.
  */
-const LOCKS = [REPORT_LOCK, ASK_LOCK, SAVED_LOCK, HIGHLIGHT_LOCK, INK_LOCK, NOTES_LOCK] as const;
+const LOCKS = [REPORT_LOCK, ASK_LOCK, SAVED_LOCK, HIGHLIGHT_LOCK, INK_LOCK, NOTES_LOCK, WATCH_LATER_LOCK] as const;
 const TABLES = [
   recallAnswers,
   recallChecks,
@@ -72,6 +74,7 @@ const TABLES = [
   inkRevs,
   sectionNotes,
   listenPlaces,
+  watchLater,
 ] as const;
 
 @Injectable()

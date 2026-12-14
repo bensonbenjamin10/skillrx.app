@@ -914,6 +914,12 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   question) and `savedFacts(asks)` for the list (one query worked out in the database, as `noteFacts`: for each note
   that is live and signed off, whether the section's heading or the question is still there and its words now; a
   note that is not live is left out). Titles and stems only: no note text crosses this seam, and never a draft.
+- Learning's Watch later (R1-25 P6) reads through `WatchMediaReadService` (content's index): `mediaAt(slug, blockId)`
+  for an add (`found` with the block's kind, `video` or `lesson`, its library ref (a video's media id, a lesson's block
+  id), title and length in seconds (a video part's own length, a lesson's minutes) and the live version; `none` when the
+  topic is not live, `absent` when the live note has no such block, `notMedia` when it is neither) and
+  `liveMedia(slug)` for her list (every video and lesson of the live note in reading order; null when not live).
+  Titles only, never a draft, no depth (`domain/watch-media.ts`, pure).
 - Learning's cards (R1-07) read a live topic's title, blocks, questions and written cards through
   `CardMaterialService.material(slug)` (content's index; null when the topic is not live), never content's tables
   (with `{ segment }` it is the note as that doctor's reader shows it: only the blocks of her depth and the written

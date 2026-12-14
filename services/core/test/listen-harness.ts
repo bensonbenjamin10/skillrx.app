@@ -69,7 +69,7 @@ export const tick = (minutes = 1, r = recorder) => r.tick(new Date((clock += min
 /** Moves the recorder's clock on and gives the new time (for a second recorder's tick). */
 export const later = (ms = LISTEN_TICK_MS) => new Date((clock += ms));
 
-export const call = async (method: 'GET' | 'POST' | 'PUT' | 'PATCH', path: string, body?: unknown, token = admin, on = app) => {
+export const call = async (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown, token = admin, on = app) => {
   const res = await on
     .getHttpAdapter()
     .getInstance()
