@@ -10,12 +10,13 @@ describe('ImportVideoBody', () => {
     expect(ImportVideoBody.safeParse(body).success).toBe(true);
     expect(ImportVideoBody.safeParse({ ...body, provider: 'cloudflare-stream', ref: 'f'.repeat(32), source: own }).success).toBe(true);
     expect(ImportVideoBody.safeParse({ ...body, provider: 'vimeo', ref: '123456789', source: { ...own, origin: 'partner' } }).success).toBe(true);
+    // Whose recording a hosted video is, and its licence, is the content head's to state (ADR-0024).
+    expect(ImportVideoBody.safeParse({ ...body, provider: 'cloudflare-stream', ref: 'f'.repeat(32), source: { ...own, origin: 'open-licence', licence: 'cc-by-4.0' } }).success).toBe(true);
   });
   it('refuses a wrong id for the host, a licence that does not match the host, no captions or no transcript', () => {
     expect(ImportVideoBody.safeParse({ ...body, ref: 'https://youtu.be/abcdefghijk' }).success).toBe(false);
     expect(ImportVideoBody.safeParse({ ...body, provider: 'vimeo', ref: '123456789' }).success).toBe(false);
     expect(ImportVideoBody.safeParse({ ...body, source: own }).success).toBe(false);
-    expect(ImportVideoBody.safeParse({ ...body, provider: 'cloudflare-stream', ref: 'f'.repeat(32), source: { ...own, origin: 'open-licence', licence: 'cc-by-4.0' } }).success).toBe(false);
     expect(ImportVideoBody.safeParse({ ...body, captions: false }).success).toBe(false);
     expect(ImportVideoBody.safeParse({ ...body, transcript: '   ' }).success).toBe(false);
   });

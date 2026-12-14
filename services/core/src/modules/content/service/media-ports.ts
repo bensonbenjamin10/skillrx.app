@@ -57,7 +57,7 @@ export class ImageUnreadable extends Error {
   }
 }
 
-/** Fetches an open-licence original over https. The service decides which hosts are allowed. */
+/** Fetches an original over https from a public address. The service says what a url must look like; the adapter guards where it leads. */
 export const REMOTE_FILES = Symbol('REMOTE_FILES');
 
 export class RemoteFileFailure extends Error {
@@ -71,6 +71,9 @@ export class RemoteFileFailure extends Error {
 }
 
 export interface RemoteFiles {
-  /** The body of `url`, at most `maxBytes`; redirects are followed only to a host `allowHost` accepts. */
-  fetch(url: URL, opts: { maxBytes: number; allowHost: (host: string) => boolean }): Promise<Uint8Array>;
+  /**
+   * The body of `url`, at most `maxBytes`. `refuse` is asked for the url and for each redirect's: a reason stops the
+   * fetch there (REMOTE_REFUSED with that reason). The adapter connects only to public addresses.
+   */
+  fetch(url: URL, opts: { maxBytes: number; refuse: (url: URL) => string | null }): Promise<Uint8Array>;
 }

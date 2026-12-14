@@ -5,8 +5,8 @@ the schema is `packages/contracts/src/content-media.ts`, the rules `content-medi
 note from day one, not an attachment: a picture sits where it teaches.
 
 **Today:** a draft may hold media blocks and slots, and `content:validate` and import check them. Pictures go into
-the media library first: `import_image` on the admin connector (an open-licence url) or `PUT /v1/admin/media/images/:id`
-(a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (the confirmed import's result and `list_media`
+the media library first: `import_image` on the admin connector (the picture file's public https url, from any site; state the licence as the source states it) or `PUT /v1/admin/media/images/:id`
+(a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` and its recorded `source` (in `list_media`'s data) into the block's `source` (the confirmed import's result and `list_media`
 both state them in words; `list_media` with an `id` shows that one entry). Sign-off refuses a picture the library does not hold at that exact size or that the block credits differently from
 the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b,
 video since R1-31; active lessons are our own steps in the note, ADR-0012, and join with their reader view). A video block's `video` pin is the `{id, sha256}` that `list_media` gives; sign-off
@@ -44,8 +44,13 @@ needs nothing gets nothing.
 SkillRx sources pictures the way Medico's notes and mock papers already do (Drive: "SOP — PG notes correction to
 print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first; removal is the last resort.
 
+0. **You decide which picture goes in (Benson, 14 Dec 2026; ADR-0024).** `import_image` fetches the picture file
+   from any public https address and never refuses on licence. Give `source.licence` as the source states it. A
+   licence on our list is recorded by name; any other ("CC BY 2.0", "All rights reserved", "not stated") is recorded
+   as `agreement` / `LEGAL-PENDING` with those words in `stated`, shown as "needs clearance". Add every picture to the
+   image register; the legal team clears from there. The order below is still the order to look in.
 1. **Real images, open licence:** Wikimedia Commons, PMC open access (including its bucket
-   `pmc-oa-opendata.s3.amazonaws.com`), Europe PMC (`import_image` fetches from these by url). Licences: `cc-by` and `cc-by-sa` (3.0, 4.0; with attribution), `cc0`, `public-domain`; and, as Medico does,
+   `pmc-oa-opendata.s3.amazonaws.com`), Europe PMC. Licences: `cc-by` and `cc-by-sa` (3.0, 4.0; with attribution), `cc0`, `public-domain`; and, as Medico does,
    non-commercial and no-derivatives (`cc-by-nc`, `-nc-sa`, `-nd`, `-nc-nd`, 3.0 and 4.0): Benson obtains the
    permission for each, and the library lists them as "needs permission" (ADR-0011). A no-derivatives picture is shown
    as it is: never cropped, redrawn or generated from (labels drawn over it in the reader are fine).
@@ -60,9 +65,10 @@ print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first;
    in code if needed. `origin: "generated"`, `licence: "own"`, and a credit that says so: "Simulated teaching image,
    SkillRx". Never a patient's picture, never an unclothed child; if a correct one cannot be made, do not use it.
    A correct-looking image of this kind that already exists may stay. A drawn or generated picture reaches the library
-   as bytes, `PUT /v1/admin/media/images/:id` with `data` (base64, up to 8 MB); `import_image` on the connector only
-   fetches urls from the open-licence hosts (ADR-0010).
-5. **Video:** our own recordings (Cloudflare Stream or Vimeo, `origin: "own"`) or a good public YouTube video
+   as bytes, `PUT /v1/admin/media/images/:id` with `data` (base64, up to 8 MB); `import_image` on the connector
+   takes a url only (ADR-0010).
+5. **Video:** a recording on our own host (Cloudflare Stream or Vimeo; state whose it is and its licence, as for a
+   picture) or a good public YouTube video
    (`origin: "youtube"`, `licence: "youtube-embed"`; played in YouTube's player, never downloaded or rehosted). Every
    video needs English captions and our own reviewed transcript in the library before it can go live. Add it with
    `import_video` on the connector (or `PUT /v1/admin/media/videos/:id`): the host's id, the exact length in seconds,
@@ -100,7 +106,7 @@ picture is redone, up to three rounds. Pictures that came from an image model ar
   and compute its sha256 there (`crypto.subtle.digest`); after `import_image` the library's sha256 must be the same.
 
 **Traps found so far:** CC BY 2.0 and 2.5 are not in our licence list (most BMC and Cardiovascular Ultrasound echo
-clips on Commons are 2.0); pictures under 640 px on the long side and originals over 8 MB are refused; a burned-in
+clips on Commons are 2.0): state them as they are and they go in as "needs clearance"; pictures under 640 px on the long side and originals over 8 MB are refused; a burned-in
 arrow on a labelled picture gives the self-test away (label the other structures); check headers and corners of
 ECGs and scans for names and ids; reject pictures with distracting skin markings, jewellery or faces; prefer a sign
 shown on brown skin when there is a choice. CC BY-SA pictures: resizing and re-encoding is a format shift, not an

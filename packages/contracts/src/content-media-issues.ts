@@ -193,6 +193,8 @@ export interface HeldPicture {
   width: number;
   height: number;
   licence: string;
+  /** The agreement reference it was imported under (`LEGAL-PENDING` while the legal team has not cleared it). */
+  agreement?: string | undefined;
   credit: string;
   /** Bytes of the size a tablet loads (the largest stored size no wider than 1280). */
   tabletBytes: number;
@@ -205,6 +207,7 @@ export interface HeldVideo {
   status: 'ready' | 'processing' | 'unavailable';
   durationSec: number;
   licence: string;
+  agreement?: string | undefined;
   credit: string;
 }
 
@@ -231,8 +234,17 @@ export interface MediaCheckBlock {
   asset?: PictureAsset;
   video?: { id: string; sha256: string };
   durationSec?: number;
-  source?: { licence: string; credit: string };
+  source?: { licence: string; agreement?: string | undefined; credit: string };
 }
+
+/**
+ * A block may not name another agreement than its library entry: above all, a picture the library holds as
+ * `LEGAL-PENDING` (ADR-0024) cannot be credited in a note under a cleared reference.
+ */
+const agreementDiffers = (s: { agreement?: string | undefined }, h: { licence: string; agreement?: string | undefined }): boolean =>
+  h.licence === 'agreement' && h.agreement !== undefined && s.agreement !== h.agreement;
+const agreementLine = (id: string, what: string, s: { agreement?: string | undefined }, h: { agreement?: string | undefined }): string =>
+  `"${id}" credits the ${what} under agreement ${s.agreement ?? '(none)'}; it was imported under ${h.agreement}`;
 
 /**
  * A pinned video must be in our library under the same id, ready on its host, as long as the block says (within
@@ -248,6 +260,7 @@ function videoHeldIssues(b: MediaCheckBlock, h: HeldVideo | undefined): string[]
   if (b.durationSec !== undefined && Math.abs(b.durationSec - h.durationSec) > VIDEO_LENGTH_SLACK_SECONDS)
     out.push(`"${b.id}" says the video runs ${b.durationSec} s; the library measured ${h.durationSec} s`);
   if (b.source && b.source.licence !== h.licence) out.push(`"${b.id}" credits the video under ${b.source.licence}; it was imported under ${h.licence}`);
+  else if (b.source && agreementDiffers(b.source, h)) out.push(agreementLine(b.id, 'video', b.source, h));
   if (b.source && b.source.credit !== h.credit) out.push(`"${b.id}" credits the video as "${b.source.credit}"; the credit it was imported with is "${h.credit}"`);
   return out;
 }
@@ -290,6 +303,7 @@ export function mediaNotLiveYet(
         return;
       }
       if (b.source && b.source.licence !== h.licence) add(`"${b.id}" credits the picture under ${b.source.licence}; it was imported under ${h.licence}`);
+      else if (b.source && agreementDiffers(b.source, h)) add(agreementLine(b.id, 'picture', b.source, h));
       if (b.source && b.source.credit !== h.credit) add(`"${b.id}" credits the picture as "${b.source.credit}"; the credit it was imported with is "${h.credit}"`);
       weighed.set(a.sha256, h.tabletBytes);
     }
