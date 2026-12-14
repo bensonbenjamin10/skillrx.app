@@ -29,9 +29,9 @@ export const UNDER_BAR = 8;
  * foot); under the term when it fits there, otherwise above it (board LinkStates, "Tablet and web, near the bottom").
  * When it fits on neither side (a short window) it takes the side with more room and scrolls inside it; when that room
  * is under `least` (its head, a few lines and its buttons) it becomes the sheet. `height`: the card's own, once measured
- * (0 before).
+ * (0 before). `side`: above (true) or under, when already chosen for this opening.
  */
-export function floatPlace(at: TermRect, win: { width: number; height: number; top?: number }, height: number, least = 0): FloatPlace {
+export function floatPlace(at: TermRect, win: { width: number; height: number; top?: number }, height: number, least = 0, side?: boolean): FloatPlace {
   const width = Math.min(CARD_WIDTH, win.width - 2 * EDGE);
   const centre = at.x + at.width / 2;
   const left = Math.max(EDGE, Math.min(win.width - EDGE - width, centre - width / 2));
@@ -42,7 +42,8 @@ export function floatPlace(at: TermRect, win: { width: number; height: number; t
   const ceiling = win.top !== undefined ? win.top + UNDER_BAR : EDGE;
   const roomUnder = win.height - EDGE - under;
   const roomAbove = at.y - GAP - POINTER - ceiling;
-  const above = height > roomUnder && (height <= roomAbove || roomAbove > roomUnder);
+  // `side`: the side it took when first measured for this opening, kept as it grows ("Also in" arriving), never a jump.
+  const above = side ?? (height > roomUnder && (height <= roomAbove || roomAbove > roomUnder));
   const room = Math.max(0, above ? roomAbove : roomUnder);
   const sheet = height > room && room < least;
   return above ? { left, bottom, pointerX, above, maxHeight: room, sheet } : { left, top: under, pointerX, above, maxHeight: room, sheet };

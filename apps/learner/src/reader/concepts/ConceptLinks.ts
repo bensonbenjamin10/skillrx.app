@@ -10,8 +10,11 @@ import type { TermRect } from './termRect';
  */
 export interface ConceptLinks {
   look: (slug: string) => LinkLook | null;
-  /** `key`: this link's own place (the same concept can be linked in two sections); `el`: the term, for the keys' way back (web). */
-  open: (slug: string, at: TermRect | null, key: string, el?: unknown) => void;
+  /**
+   * `key`: this link's own place (the same concept can be linked in two sections); `el`: the term, for the keys' way back
+   * (web); `block`: the note's block the term is in, so "Also in this note" leaves out the section she is reading.
+   */
+  open: (slug: string, at: TermRect | null, key: string, el?: unknown, block?: string | null) => void;
   /** The link whose peek is up: only it is tinted. */
   openKey: string | null;
   lit: string | null;
@@ -19,3 +22,5 @@ export interface ConceptLinks {
 
 export const ConceptLinksContext = createContext<ConceptLinks | null>(null);
 export const useConceptLinks = (): ConceptLinks | null => useContext(ConceptLinksContext);
+/** The note's block a run of text is drawn in (`LitBlock` gives it): a link says where it was opened from. */
+export const TermBlockContext = createContext<string | null>(null);

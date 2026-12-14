@@ -168,6 +168,8 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | `GET /v1/topics/:topic/videos/:id/poster` | doctor | `{id, poster}` for the note before anyone plays: the same access rule, not a play (no grant spent, nothing logged as watched), its own 300 per doctor per 10 minutes. `poster` is null while the host prepares the video or cannot answer; the note shows the video on black. |
 | `GET /media/:sha256/:width.webp?p=<pass>` | doctor (by pass) | A stored size of a ready picture, for signed-in doctors only (Benson, 12 Dec). A picture tag cannot send the bearer token, so the pass rides in the url; no pass or a bad or expired one is 401, checked before the file is looked up so it never says whether a picture exists. `Cache-Control: private, max-age=31536000, immutable` (the path is the file's hash, so its bytes never change; `private` keeps it to the device). Outside `/v1`: a file, not a JSON call; `picturePath()` in contracts builds it and `pickImageWidth()` picks the size. Unknown hash or size: 404. |
 
+In the app (R1-86): the peek sends `from` (the note it is open in; the typed client takes a route's declared `query` last) and draws "Also in this note" (leaving out the section it was opened from) and "Also in N other notes" (other notes are left out offline and once the day's free reading is used); the end of a note draws the backlinks as "This note comes up in N other places", hidden offline, when there are none, or once the day's free reading is used. Neither shows an error in the peek; the end of the note offers Try again.
+
 ### Pictures at sign-off (R1-28)
 
 Sign-off runs `mediaNotLiveYet` with the library's answer for the draft's pins: a picture must be held ready at the
