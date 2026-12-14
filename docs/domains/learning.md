@@ -997,7 +997,9 @@ way is not sent, and the card stays open for a second tap; more than 30 practice
 by the server (429) and the app keeps such a pick as waiting (as for any question, older than this item); the row
 arrives with the opening questions, so the sheet grows by one row when there is a check; options carry their
 letters, as everywhere a question is asked; Space picks an option on the web as Enter does (R1-77, `spaceKey` in
-`packages/ui`: every question, the label chips, a plan, a reminder's switch row);
+`packages/ui`: every question, the label chips, a plan, a reminder's switch row; only on the control itself, so a link
+inside an option keeps its own keys), and on the web a sheet or the Aa menu opens with the keyboard on its first real
+control, since the tap-outside target is a plain click area there and not a button;
 `check.run` dispatched with Ask Rx closed is recorded as done and opens nothing (only Ask Rx dispatches it today).
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):

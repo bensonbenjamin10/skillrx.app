@@ -63,10 +63,11 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
         behavior={Platform.OS === 'web' ? undefined : 'padding'}
         style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : top ? styles.top : styles.center]}
       >
-        {/* A tap outside closes. On the web the scrim is a plain click target, not a button: a button there is the first
-            thing the keyboard lands on as the sheet opens, and Enter would close it. Esc or the ✕ closes from the keys. */}
+        {/* A tap outside closes. On the web the scrim is a plain click target, not a button: a button there took the
+            keyboard as the sheet opened, with nothing to show where it was, and a screen reader met "close" twice. Now
+            the sheet opens on its first real control (the ✕ where it draws one). Esc or the ✕ closes from the keys. */}
         {Platform.OS === 'web' ? (
-          <View {...WEB_CLICK(onClose)} style={StyleSheet.absoluteFill} />
+          <View {...WEB_CLICK(onClose)} style={[StyleSheet.absoluteFill, styles.scrim]} />
         ) : (
           <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
         )}
@@ -96,6 +97,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  scrim: { cursor: 'pointer' },
   bottom: { justifyContent: 'flex-end', alignItems: 'center' },
   center: { justifyContent: 'center', alignItems: 'center', padding: space.xxl },
   top: { justifyContent: 'flex-start', alignItems: 'center', paddingTop: SHEET_STEPS_TOP, paddingBottom: space.xxxl },

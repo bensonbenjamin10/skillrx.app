@@ -1,18 +1,25 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const os = vi.hoisted(() => ({ OS: 'web' }));
 vi.mock('react-native', () => ({ Platform: os }));
 
 import { spaceKey } from './spaceKey';
 
-type Keys = { onKeyDown?: (e: { key: string; repeat?: boolean; preventDefault: () => void }) => void };
-const press = (props: object, key: string, repeat = false) => {
+type KeyEvent = { key: string; repeat?: boolean; target?: unknown; currentTarget?: unknown; preventDefault: () => void };
+type Keys = { onKeyDown?: (e: KeyEvent) => void };
+const ROW = { id: 'row' };
+/** A key on the control itself, or on `target` when a child inside it had the focus. */
+const press = (props: object, key: string, repeat = false, target: unknown = ROW) => {
   const preventDefault = vi.fn();
-  (props as Keys).onKeyDown?.({ key, repeat, preventDefault });
+  (props as Keys).onKeyDown?.({ key, repeat, target, currentTarget: ROW, preventDefault });
   return preventDefault;
 };
 
 describe('spaceKey', () => {
+  afterEach(() => {
+    os.OS = 'web';
+  });
+
   it('presses on Space and keeps the page from scrolling', () => {
     const onPress = vi.fn();
     const stopped = press(spaceKey(onPress), ' ');
@@ -33,6 +40,13 @@ describe('spaceKey', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('leaves Space on a child inside the control to that child', () => {
+    const onPress = vi.fn();
+    const stopped = press(spaceKey(onPress), ' ', false, { id: 'a link in the option' });
+    expect(onPress).not.toHaveBeenCalled();
+    expect(stopped).not.toHaveBeenCalled();
+  });
+
   it('does nothing for a control that is off, so Space scrolls as usual', () => {
     expect(spaceKey(null)).toEqual({});
     expect(spaceKey(undefined)).toEqual({});
@@ -41,6 +55,5 @@ describe('spaceKey', () => {
   it('does nothing on the apps', () => {
     os.OS = 'ios';
     expect(spaceKey(() => undefined)).toEqual({});
-    os.OS = 'web';
   });
 });
