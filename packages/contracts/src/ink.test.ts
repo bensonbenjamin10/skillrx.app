@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds } from './ink-codec';
-import { InkChangeBody, InkChangeResponse, InkFrame, InkResponse, InkSyncBody, NewInkStroke } from './ink';
+import { InkChangeBody, InkChangeResponse, InkFrame, InkFrameEntry, InkResponse, InkSyncBody, NewInkStroke } from './ink';
 import { SectionNoteBody } from './section-notes';
 
 const PX = inkBounds('px', 600);
@@ -107,6 +107,13 @@ describe('the ink change', () => {
     expect(InkFrame.safeParse({ ...frame, textScale: 1.155 }).success).toBe(false);
     expect(InkFrame.safeParse({ ...frame, platform: 'web' }).success).toBe(false);
     expect(InkFrame.safeParse({ ...frame, width: 600.5 }).success).toBe(false);
+  });
+  it('a wide block’s drawn width rides on the frame, only for blocks the change adds to; the list drops a frame field it does not know', () => {
+    const wide = { ...frame, blockWidths: { 'b-definition': 1240 } };
+    expect(InkChangeBody.safeParse({ topic: 'fuo', version: 3, step: 1, frame: wide, add: [stroke(1)] }).success).toBe(true);
+    expect(InkChangeBody.safeParse({ topic: 'fuo', version: 3, step: 1, frame: { ...frame, blockWidths: { 'b-other': 1240 } }, add: [stroke(1)] }).success).toBe(false);
+    expect(InkFrame.safeParse({ ...frame, blockWidths: { 'b-definition': 12.5 } }).success).toBe(false);
+    expect(InkFrameEntry.parse({ ...wide, id: id(9), later: 1 })).toEqual({ ...wide, id: id(9) });
   });
   it('a stroke names a block, a tool, a colour and a space; its points are base64url (their meaning is judged by the server)', () => {
     expect(NewInkStroke.safeParse(stroke(1)).success).toBe(true);

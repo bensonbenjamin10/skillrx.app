@@ -13,6 +13,9 @@ describe('a token bucket', () => {
     expect(b.take('d', 300_000, 630_000)).toBe(true);
     expect(b.take('d', 300_000, 1_000_000_000)).toBe(true);
     expect(b.take('d', 1, 1_000_000_000)).toBe(false);
+    // A clock that steps back neither refills nor drains.
+    expect(b.take('d', 1, 5)).toBe(false);
+    expect(b.take('d', 500, 1_000_001_000)).toBe(true);
   });
   it('keeps each key apart, and forgets full keys first when it holds too many', () => {
     const b = new TokenBucket(60, 10, 2);

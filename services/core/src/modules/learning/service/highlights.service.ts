@@ -5,12 +5,16 @@ import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { PlaceReadService } from '../../content';
 import { bodyKey, fitsNow, highlightView, labelOf, lookOf, type MarkOutcome, namedLook, placeOf, type StoredHighlight } from '../domain/highlights';
-import { RateWindow } from '../domain/rate-window';
+import { INK_COST } from '../domain/ink';
+import { TokenBucket } from '../domain/token-bucket';
 import { HIGHLIGHTS, type Highlights, type StoredBatch } from '../repository/highlights';
 import { RX_ASKS, type RxAsks } from '../repository/rx-asks';
 
-/** How many keeps and removals one doctor may send in a minute (a guard against a runaway app, not a product limit). */
-export const HIGHLIGHT_WRITES_PER_MINUTE = 60;
+/**
+ * The guard on keeps and removals: ink's weighted rate (Pen plan v2.1 N-M6), one mark or one removal costing as one
+ * change, so the pen's queued word marks flush at the pace its strokes do. A guard against a runaway app, not a product limit.
+ */
+export const HIGHLIGHT_MARK_COST = INK_COST.change;
 
 const gone = () => new AppError('NOT_FOUND', 'This topic is not available.');
 const clash = () => new AppError('CONFLICT', 'Those marks were already sent differently. Try again.');
@@ -23,7 +27,7 @@ const clash = () => new AppError('CONFLICT', 'Those marks were already sent diff
  */
 @Injectable()
 export class HighlightsService {
-  private readonly writes = new RateWindow(HIGHLIGHT_WRITES_PER_MINUTE, 60_000);
+  private readonly writes = new TokenBucket(INK_COST.perMinute, INK_COST.burst);
 
   constructor(
     @Inject(HIGHLIGHTS) private readonly highlights: Highlights,
@@ -45,7 +49,7 @@ export class HighlightsService {
     // limit, an ask since purged).
     const prior = await this.highlights.batch(batchId);
     if (prior) return this.again(prior, doctorId, bodyHash);
-    this.guard(doctorId, now);
+    this.guard(doctorId, now, body.marks.length);
     if (body.origin.by === 'rx') await this.ownAsk(doctorId, body.origin.turn, body.topic);
     const marks = body.marks.map((m) => ({ n: m.n, place: placeOf(m.anchor), label: labelOf(body.origin, m.label), id: m.id ?? null, look: lookOf(m), names: namedLook(body.origin.by, m) }));
     const live = await this.notes.places(
@@ -138,8 +142,8 @@ export class HighlightsService {
     return clash();
   }
 
-  private guard(doctorId: string, now: Date): void {
-    if (this.writes.take(doctorId, now.getTime())) return;
+  private guard(doctorId: string, now: Date, marks = 1): void {
+    if (this.writes.take(doctorId, HIGHLIGHT_MARK_COST * marks, now.getTime())) return;
     log.warn('HIGHLIGHTS_RATE_LIMITED', 'too many highlight changes in a minute');
     throw new AppError('RATE_LIMITED', 'That is a lot of changes in a minute. Wait a moment and try again.', undefined, { retryAfterSeconds: 60 });
   }

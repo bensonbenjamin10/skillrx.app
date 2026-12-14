@@ -14,7 +14,7 @@ import { ConceptPeekBody } from './ConceptPeekBody';
 import { ConceptPeekFloat } from './ConceptPeekFloat';
 import { ConceptPeekSheet } from './ConceptPeekSheet';
 import { focusBlock, focusQuietly } from './focusPlace';
-import { linkLook, NEW_STANDING, secondButton } from './peek';
+import { linkLookFor, NEW_STANDING, secondButton } from './peek';
 import { ReturnPill } from './ReturnPill';
 import type { TermRect } from './termRect';
 import type { NoteToasts } from '../noteToasts';
@@ -124,7 +124,7 @@ export function useConceptPeek({ topic, state, pos, meter, ids, sections, select
 
   // Where she was when she tapped the term, before a phone's note moved it up for the sheet.
   const tappedAt = useRef<Place>({ y: 0, block: null, term: null });
-  const look = useCallback((slug: string) => (peeks.has(slug) ? linkLook(standing.get(slug)) : null), [peeks, standing]);
+  const look = useCallback((slug: string) => linkLookFor(peeks.get(slug), standing.get(slug)), [peeks, standing]);
   const openPeek = useCallback(
     (slug: string, at: TermRect | null, key: string, el?: unknown, block?: string | null) => {
       term.current = el ?? null;

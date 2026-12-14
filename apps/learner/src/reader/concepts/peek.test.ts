@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ConceptPeek, ConceptStanding } from '@skillrx/contracts';
-import { captionOf, COMES_BACK, keyLine, linkLook, NEW_STANDING, recordLine, secondButton, secondLabel, taughtIn } from './peek';
+import { captionOf, COMES_BACK, keyLine, linkLook, linkLookFor, NEW_STANDING, recordLine, secondButton, secondLabel, taughtIn } from './peek';
 
 const peek = (over: Partial<ConceptPeek> = {}): ConceptPeek => ({
   slug: 'culture-negative-ie',
@@ -18,6 +18,15 @@ describe('the link', () => {
     expect(linkLook(s({ missed: 1, right: 3 }))).toBe('link');
     expect(linkLook(s({ missed: 2 }))).toBe('missed');
   });
+  it('is plain text when the note read does not list it (no live home)', () => expect(linkLookFor(undefined, s({ missed: 3 }))).toBeNull());
+  it('is plain text while its home is outside her book (D-77), missed or not', () => {
+    expect(linkLookFor(peek(), s({ homeInYourBook: false }))).toBeNull();
+    expect(linkLookFor(peek(), s({ homeInYourBook: false, missed: 4 }))).toBeNull();
+  });
+  it('is a link again once its home is back in her book', () => expect(linkLookFor(peek(), s({ missed: 2 }))).toBe('missed'));
+  it('stays a link where its home is this note', () => expect(linkLookFor(peek({ here: true }), s({ homeInYourBook: false }))).toBe('link'));
+  it('is plain text for a home in another note when her standing could not be read', () => expect(linkLookFor(peek(), undefined)).toBeNull());
+  it('stays a link, as new, for its home in this note with no standing', () => expect(linkLookFor(peek({ here: true }), undefined)).toBe('link'));
 });
 
 describe('the record line', () => {
