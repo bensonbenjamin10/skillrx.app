@@ -89,7 +89,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         alt={block.alt}
         caption={block.caption}
         credit={block.source.credit}
-        labels={{ pins: block.labels, shown }}
+        labels={{ pins: block.labels, shown, lit }}
       />
     </View>
   );

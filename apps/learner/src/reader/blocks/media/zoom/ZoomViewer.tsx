@@ -22,7 +22,7 @@ interface Props {
   caption?: readonly Span[];
   credit: string;
   /** A labelled picture's pins, and which names the note has shown (in Test me, only those revealed). */
-  labels?: { pins: readonly ZoomPin[]; shown: (id: string) => boolean };
+  labels?: { pins: readonly ZoomPin[]; shown: (id: string) => boolean; lit?: string | null };
 }
 
 const HINT = Platform.OS === 'web' && hasFinePointer() ? 'Scroll or + / − to zoom · drag to look around · Esc closes' : 'Pinch or + to zoom · drag to look around';
@@ -65,6 +65,7 @@ export function ZoomViewer({ open, onClose, asset, title, alt, caption, credit, 
           }}
           pins={labels?.pins}
           named={named}
+          lit={labels?.lit}
         />
         <View style={[styles.foot, { paddingBottom: 24 + insets.bottom, paddingLeft: 16 + insets.left, paddingRight: 16 + insets.right }]}>
           <ZoomControls scale={view.scale} onZoomOut={keys.zoomOut} onZoomIn={keys.zoomIn} onFit={keys.fit} />

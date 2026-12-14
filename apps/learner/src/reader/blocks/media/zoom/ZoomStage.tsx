@@ -19,6 +19,8 @@ interface Props {
   onArea: (area: Size) => void;
   pins?: readonly ZoomPin[];
   named: (id: string) => boolean;
+  /** The label Rx is showing. */
+  lit?: string | null;
 }
 
 /** Zoom is for detail: it loads the largest stored size (1920 wide, or the original when smaller). */
@@ -28,7 +30,7 @@ const ZOOM_CSS_WIDTH = 1920;
  * The picture's area between the bar and the controls (board "Picture zoom"): the picture fitted whole at 100%, moved
  * and scaled by the doctor's hands, its pins on top, everything outside the area clipped so no control covers a pin.
  */
-export function ZoomStage({ asset, alt, pass, passFailed, onPassFailed, view, setView, onArea, pins, named }: Props) {
+export function ZoomStage({ asset, alt, pass, passFailed, onPassFailed, view, setView, onArea, pins, named, lit }: Props) {
   const ref = useRef<ComponentRef<typeof View>>(null);
   const [area, setArea] = useState<Size>({ width: 0, height: 0 });
   // Each layer fails on its own: a missing largest size leaves the screen's size in place.
@@ -78,7 +80,7 @@ export function ZoomStage({ asset, alt, pass, passFailed, onPassFailed, view, se
           )}
         </View>
       )}
-      {pins && !failed ? <ZoomPins pins={pins} view={view} fit={fit} area={area} named={named} /> : null}
+      {pins && !failed ? <ZoomPins pins={pins} view={view} fit={fit} area={area} named={named} lit={lit} /> : null}
     </View>
   );
 }

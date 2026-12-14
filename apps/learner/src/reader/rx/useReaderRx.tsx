@@ -10,9 +10,9 @@ import { ASK_RX_ID, AskRx } from './AskRx';
 import { KeepFloat } from './KeepFloat';
 import type { KeptMarks } from './kept';
 import { AskRxSheet } from './AskRxSheet';
-import { clearSelection, focusIn, watchEscape, watchWheel } from './domSelection';
+import { clearSelection, focusIn, focusNoteIfLost, watchEscape, watchWheel } from './domSelection';
 import { RxBackBar, type Aside } from './RxBackBar';
-import { CARD } from '../blocks/media/video/nowPlaying';
+import { CARD, noteVideo } from '../blocks/media/video/nowPlaying';
 import { RxNoteContext } from './RxNote';
 import { RxShowFoot } from './RxShowFoot';
 import { RxStripWide } from './RxStripWide';
@@ -78,7 +78,8 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   // A phone's sheet steps aside while the doctor looks at a section an answer came from: its name, until they go back.
   const [aside, setAside] = useState<Aside | null>(null);
   const { dispatcher } = actions;
-  const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
+  const playingNow = useCallback((block: string) => actions.playing.stateOf(noteVideo(block)) === 'playing', [actions.playing]);
+  const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet', playing: playingNow });
   const { show } = sm;
   const keep = useKeep({ slug, version, show, online, list: highlights, kept, freed, toasts, onMarks });
   const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData, open: rx.convo?.checks ?? NONE, onStart: sm.stop });
@@ -148,6 +149,8 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   // The web: Esc closes Ask Rx beside the note while the keyboard is in it (the sheet closes itself).
   const beside = WEB && !!asking && frame !== 'sheet' && !covered;
   useEffect(() => (beside ? watchEscape(ASK_RX_ID, close) : undefined), [beside, close]);
+  // When the panel leaves the page it takes the keyboard's place with it: the note takes the keyboard, so Tab and the scroll keys go on.
+  useEffect(() => (beside ? () => void setTimeout(focusNoteIfLost, 0) : undefined), [beside]);
 
   // "Aside" is the sheet's: beside the note the conversation is in view. Android's Back brings the answer back.
   useEffect(() => {
