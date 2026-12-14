@@ -1,7 +1,8 @@
-import type { LibraryHome, SearchNoteHit } from '@skillrx/contracts';
+import { SEARCH_QUERY_MIN, type LibraryHome, type SearchNoteHit } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Skeleton } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { AskRxRow } from './AskRxRow';
 import { FindRowView } from './FindRows';
 import type { FindBlock, FindRow } from './findView';
 import { Marked } from './Marked';
@@ -27,14 +28,16 @@ interface Props {
   onHit: (hit: SearchNoteHit) => void;
   /** "See all ›": Search, in Notes, with these words. */
   onSeeAll: () => void;
+  /** "Ask Rx about …": Search, with these words, and Rx asked there. */
+  onAskRx: () => void;
 }
 
 /**
  * Find's card (boards LibFindPhone, LibFindTablet, LibFindMore, LibStates): what the contents hold, then the first
  * hits inside the notes with "See all ›" (Search, in Notes). Nothing found in the contents says so, and the notes still
- * answer. "Ask Rx about …" joins once Benson chooses how Rx answers a search (design ask-rx-from-search).
+ * answer. Last, "Ask Rx about …" (D-76), wherever the notes can be searched.
  */
-export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, parts, onRow, lit = null, onMore, onHit, onSeeAll }: Props) {
+export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, parts, onRow, lit = null, onMore, onHit, onSeeAll, onAskRx }: Props) {
   const q = query.trim();
   if (short) return null;
   return (
@@ -69,6 +72,7 @@ export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, 
         })
       )}
       <Notes notes={notes} onHit={onHit} onSeeAll={onSeeAll} />
+      {notes.state === 'offline' || q.length < SEARCH_QUERY_MIN ? null : <AskRxRow words={q} onPress={onAskRx} />}
     </View>
   );
 }
