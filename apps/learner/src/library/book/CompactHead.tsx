@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BackToLibrary } from './BackToLibrary';
 import { PartTools } from './PartTools';
 import { filtered, showLabel, type Show } from './show';
+import { COMPACT_HEAD, COMPACT_HEAD_FILTERED } from './usePartJump';
 
 /**
  * The part's head once its own head has scrolled away (boards LibPartFilteredPhone, rule 6): one line with "‹ Library",
@@ -12,7 +13,8 @@ import { filtered, showLabel, type Show } from './show';
  */
 export function CompactHead({ title, show, count, onBack, onFind, onSections, onClear, sections, anchor }: { title: string; show: Show; count: number; onBack: () => void; onFind: () => void; onSections: () => void; onClear: () => void; sections: boolean; anchor: RefObject<ComponentRef<typeof View> | null> }) {
   return (
-    <View style={styles.bar}>
+    // Exactly as tall as the room a held section head leaves for it, so no row shows between them.
+    <View style={[styles.bar, { minHeight: filtered(show) ? COMPACT_HEAD_FILTERED : COMPACT_HEAD }]}>
       <View style={styles.row}>
         <BackToLibrary onPress={onBack} />
         <Text style={styles.title} numberOfLines={1}>{title}</Text>

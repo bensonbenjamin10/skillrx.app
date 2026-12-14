@@ -41,19 +41,32 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
     const t = setTimeout(() => setAll(true), 0);
     return () => clearTimeout(t);
   }, [all]);
+  // Each section in its own block, so its head is held only while its own rows pass (the web's sticky heads).
   const out: ReactNode[] = [];
+  let block: ReactNode[] = out;
+  let blockKey: string | null = null;
+  const close = () => {
+    if (blockKey !== null) out.push(<View key={`block-${blockKey}`}>{block}</View>);
+    block = out;
+    blockKey = null;
+  };
   let card: ReactNode[] = [];
   const shown = all ? items : items.slice(0, FIRST);
   for (const [i, item] of shown.entries()) {
     const cut = i === shown.length - 1 && item.kind !== 'section' && item.kind !== 'empty' ? { ...item, place: 'last' as const } : item;
-    if (item.kind === 'section') out.push(<SectionHead key={item.key} ref={headRef?.(item.number)} stick={stick} number={item.number} title={item.title} line={item.line} />);
-    else if (item.kind === 'empty')
+    if (item.kind === 'section') {
+      close();
+      blockKey = item.key;
+      block = [];
+      block.push(<SectionHead key={item.key} ref={headRef?.(item.number)} stick={stick} number={item.number} title={item.title} line={item.line} />);
+    } else if (item.kind === 'empty') {
+      close();
       out.push(
         <Text key={item.key} style={styles.empty}>
           {item.text}
         </Text>,
       );
-    else {
+    } else {
       const gap = card.length > 0 && (item.kind === 'run' || item.kind === 'chapter') ? <View key={`${item.key}-gap`} style={styles.gap} /> : null;
       if (gap) card.push(gap);
       if (item.kind === 'note') card.push(<NoteLine key={item.key} note={item.note} hideHighYield={highYield} onPress={() => onNote(item.note)} selected={selected === undefined ? undefined : selected === item.note.slug} />);
@@ -65,7 +78,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
         );
       else card.push(<RunRow key={item.key} from={item.from} to={item.to} chapters={item.chapters} open={opened.has(item.from)} onToggle={() => onRun(item.from)} onChapter={onChapter} />);
       if (cut.kind !== 'section' && cut.kind !== 'empty' && (cut.place === 'last' || cut.place === 'only')) {
-        out.push(
+        block.push(
           <View key={`card-${item.key}`} style={styles.card}>
             {card}
           </View>,
@@ -74,6 +87,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
       }
     }
   }
+  close();
   return <View onLayout={onLayout}>{out}</View>;
 }
 
