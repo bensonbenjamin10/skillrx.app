@@ -26,7 +26,7 @@ type Focusable = { matches?: (selector: string) => boolean };
 
 /**
  * One section on the list's rail (board ReaderLayout, rule 4): its mark, its title in one weight (wrapped, never
- * cut), and under it "Read", "You are here" or its minutes, with a missed check in amber. The row she is in stands on
+ * cut), and under it one line: "Read", "You are here" or its minutes, with a missed check in amber. The row she is in stands on
  * the teal tint; a row under the pointer on the bar's ground; a row the keyboard is on takes a teal ring.
  */
 export function SectionRow({ section, state, misses, rail, onGo, onTop }: Props) {
@@ -58,15 +58,13 @@ export function SectionRow({ section, state, misses, rail, onGo, onTop }: Props)
       <View style={styles.words}>
         <Text style={[styles.title, { color: t.secondary }]}>{section.title}</Text>
         {meta || misses ? (
-          <Text style={[styles.meta, { color: t.muted }]}>
-            {meta}
-            {misses ? (
-              <>
-                {meta ? ' · ' : ''}
-                <Text style={[styles.miss, { color: t.amberText }]}>{missed(misses)}</Text>
-              </>
-            ) : null}
-          </Text>
+          // Always one line, and the amber count is never broken: where the state and the count do not fit together
+          // (a 220 list, "You are here"), the state wraps out of sight and the count stands alone. The row's name
+          // still says both. (The space after the dot is a no-break one: a plain space at a text's end is dropped.)
+          <View style={styles.under}>
+            {misses ? <Text numberOfLines={1} style={[styles.meta, styles.miss, { color: t.amberText }]}>{missed(misses)}</Text> : null}
+            {meta ? <Text numberOfLines={1} style={[styles.meta, { color: t.muted }]}>{misses ? `${meta} ·\u00A0` : meta}</Text> : null}
+          </View>
         ) : null}
       </View>
     </Pressable>
@@ -84,6 +82,8 @@ const styles = StyleSheet.create({
   toMark: { top: 0, height: PAD.v + type.label.line / 2 },
   words: { flex: 1, gap: 2 },
   title: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  // Laid from the right end backwards and wrapped: the count is the first on the line, the state before it only if it fits.
+  under: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'flex-end', height: type.small.line, overflow: 'hidden' },
   meta: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
   miss: { fontFamily: font.uiSemibold },
 });

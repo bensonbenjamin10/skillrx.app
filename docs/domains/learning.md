@@ -744,8 +744,11 @@ the panel leaves; wanted later: it keeps its columns and scrolls sideways in a n
 a short rail: one solid teal dot where the doctor is, an outlined tick on a section she has read, a ring
 (`reader.ring`, 3:1 on the page) on one ahead. Under each title, in the small text: "Read", "You are here" or the
 section's minutes, and in amber "1 check missed" for a quick check she answered wrongly there (`sectionMisses`).
-Every title has one weight and wraps, so no row changes height as she reads on; the row she is in stands on the teal
-tint and is kept in view when the list scrolls; a row the keyboard is on takes a teal ring. No wall stands between
+Every title has one weight and wraps, and the line under it is always one line, so no row changes height as she
+reads on: where the state and the amber count do not fit together (a 220 list, "You are here"), the count stands
+alone (the dot and the tint say where she is; the row's spoken name still says both). The row she is in stands on
+the teal tint and is kept in view, as she reads on and whenever the list is laid out again (it comes back, the drawer
+opens, Sources opens); a row the keyboard is on takes a teal ring. "My marks" shows no number when there are none. No wall stands between
 the list and the note. The rows scroll; at the foot, pinned, are "My marks" with its count and "Sources" with its
 count. Sources opens in place (its chevron turns down; a second tap closes it): who reviewed the note and when, the
 book with its chapter, then each guideline. Open, it takes at most half the list's height and scrolls inside itself,

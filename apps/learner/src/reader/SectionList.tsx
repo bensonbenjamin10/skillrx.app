@@ -1,7 +1,7 @@
 import type { TopicRead } from '@skillrx/contracts';
 import { font, touchTarget, type } from '@skillrx/tokens';
 import { RowChevron, useReaderLayout } from '@skillrx/ui';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Section } from './model';
 import { SectionRow } from './SectionRow';
@@ -30,7 +30,7 @@ const PAD = 8;
  * "In this note" (board ReaderLayout, rule 4; Decision Log D-50): the note's sections on a short rail, beside the
  * column on tablet and web and in the Contents drawer. One solid dot says where the doctor is; a section she has read
  * takes an outlined tick, one ahead a ring. Under each title: "Read", "You are here" or its minutes, and in amber a
- * check she missed there. Every title has one weight, so no row changes height as she reads on. The rows scroll; My
+ * check she missed there. Every title has one weight and the line under it is one line, so no row changes height as she reads on. The rows scroll; My
  * marks and Sources stay at the foot, and Sources holds the trust line (who reviewed the note, the book, guidelines).
  */
 export function SectionList({ sections, current, misses, trust, onGo, door }: Props) {
@@ -41,16 +41,20 @@ export function SectionList({ sections, current, misses, trust, onGo, door }: Pr
   const [height, setHeight] = useState(0);
   const p = trustParts(trust);
   const sources = [p.book, ...trust.guidelines];
-  // The row she is in is kept in view as she reads on (a long note's list scrolls).
+  // The row she is in is kept in view: as she reads on, and whenever the list is laid out again (it comes back beside
+  // the note, the drawer opens, Sources takes room from the rows).
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const tops = useRef<number[]>([]);
   const view = useRef({ height: 0, y: 0 });
-  useEffect(() => {
-    const top = tops.current[current];
+  const at = useRef(current);
+  at.current = current;
+  const keep = useCallback((): void => {
+    const top = tops.current[at.current];
     const { height, y } = view.current;
     if (top === undefined || height === 0 || (top >= y && top + 80 <= y + height)) return;
     scroll.current?.scrollTo({ y: Math.max(0, top - height / 3), animated: false });
-  }, [current]);
+  }, []);
+  useEffect(keep, [current, keep]);
   return (
     <View style={styles.fill} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
       <ScrollView
@@ -58,7 +62,10 @@ export function SectionList({ sections, current, misses, trust, onGo, door }: Pr
         contentContainerStyle={styles.list}
         scrollEventThrottle={64}
         onScroll={(e) => void (view.current.y = e.nativeEvent.contentOffset.y)}
-        onLayout={(e) => void (view.current.height = e.nativeEvent.layout.height)}
+        onLayout={(e) => {
+          view.current.height = e.nativeEvent.layout.height;
+          keep();
+        }}
       >
         {/* In the drawer (a tablet held upright) its own title, "Contents", says it. */}
         {drawer ? null : <Text style={[styles.head, { color: t.muted }]}>In this note</Text>}
@@ -70,15 +77,18 @@ export function SectionList({ sections, current, misses, trust, onGo, door }: Pr
             misses={misses[i] ?? 0}
             rail={sections.length === 1 ? 'only' : i === 0 ? 'first' : i === sections.length - 1 ? 'last' : 'middle'}
             onGo={onGo}
-            onTop={(y) => void (tops.current[i] = y)}
+            onTop={(y) => {
+              tops.current[i] = y;
+              if (i === at.current) keep();
+            }}
           />
         ))}
       </ScrollView>
       <View style={[styles.foot, { borderTopColor: t.track }]}>
         {door ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={`My marks, ${door.count}`} onPress={door.onOpen} style={({ pressed }) => [styles.door, pressed && styles.pressed]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={door.count ? `My marks, ${door.count}` : 'My marks'} onPress={door.onOpen} style={({ pressed }) => [styles.door, pressed && styles.pressed]}>
             <Text style={[styles.doorText, { color: t.secondary }]}>My marks</Text>
-            <Text style={[styles.count, { color: t.muted }]}>{door.count}</Text>
+            {door.count ? <Text style={[styles.count, { color: t.muted }]}>{door.count}</Text> : null}
             <RowChevron />
           </Pressable>
         ) : null}
@@ -91,8 +101,8 @@ export function SectionList({ sections, current, misses, trust, onGo, door }: Pr
           // At most half the list's height, scrolling inside itself beyond that: My marks never leaves view.
           <ScrollView style={{ maxHeight: height / 2 }} contentContainerStyle={styles.sources} accessibilityLabel="About this note">
             <Text style={[styles.meta, { color: t.muted }]}>{`${p.reviewer} · ${p.reviewed}`}</Text>
-            {sources.map((s) => (
-              <Text key={s} style={[styles.meta, { color: t.muted }]}>{s}</Text>
+            {sources.map((s, i) => (
+              <Text key={i} style={[styles.meta, { color: t.muted }]}>{s}</Text>
             ))}
           </ScrollView>
         ) : null}

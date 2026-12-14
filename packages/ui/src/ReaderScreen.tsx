@@ -156,8 +156,9 @@ function ReaderFrame({ children, background, header, strip, sections, listHidden
             </SideSlot>
           </View>
         </View>
-        {drawer ? (
-          <ContentsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink} anchor={anchor} side={panel && panelWidth > 0 ? 'left' : 'right'}>
+        {/* Kept while the button's kind changes under an open drawer (a window widened): it closes and hands the keyboard back. */}
+        {sections ? (
+          <ContentsDrawer open={drawer && drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink} anchor={anchor} side={panel && panelWidth > 0 ? 'left' : 'right'}>
             {list}
           </ContentsDrawer>
         ) : null}
