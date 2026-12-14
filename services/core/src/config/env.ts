@@ -144,6 +144,12 @@ const Env = z.object({
    */
   ASK_DEMO_PURGE_ENABLED: flagOn,
   /**
+   * Typed notes' clock (R1-24c): on, this process deletes notes that have stood deleted 30 days, each hour, so their
+   * words go as the contract promises even when she never writes again. On by default and meant to stay on; tests
+   * turn it off and call the purge themselves.
+   */
+  NOTES_PURGE_ENABLED: flagOn,
+  /**
    * The website's "Tell me when it opens" list (engagement, ADR-0022). Off by default: on, the site's server may add a
    * visitor's number to a specialty's list. Needs WAITLIST_KEY and WEBSITE_API_KEY. Turn on only once Benson has
    * answered on the ADR and the privacy policy says what the list keeps.

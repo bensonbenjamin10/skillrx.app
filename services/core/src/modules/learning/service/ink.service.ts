@@ -6,6 +6,7 @@ import { log } from '../../../platform/log';
 import { INK_PRINT_SCHEME, PlaceReadService } from '../../content';
 import { type BlocksAt, changeBodyKey, INK_COST, inkChangeCost, inkFits, judgeChange, shownInk } from '../domain/ink';
 import { TokenBucket } from '../domain/token-bucket';
+import { SECTION_NOTES, type SectionNotes } from '../repository/section-notes';
 import { INK, type Ink } from '../repository/ink';
 
 const gone = () => new AppError('NOT_FOUND', 'This topic is not available.');
@@ -41,6 +42,7 @@ export class InkService {
   constructor(
     @Inject(INK) private readonly ink: Ink,
     @Inject(PlaceReadService) private readonly notes: PlaceReadService,
+    @Inject(SECTION_NOTES) private readonly typed: SectionNotes,
   ) {}
 
   /**
@@ -76,7 +78,7 @@ export class InkService {
     return { etag, body };
   }
 
-  /** For "My marks": per block with ink, the strokes that show and how many are dimmed. Typed notes come with part 6. */
+  /** For "My marks": per block with ink, the strokes that show and how many are dimmed, and her typed notes counted (R1-24c). */
   async summary(doctorId: string, slug: string): Promise<InkSummaryResponse> {
     const rev = await this.ink.rev(doctorId, slug);
     const { shown, fits } = await this.view(doctorId, slug);
@@ -87,7 +89,7 @@ export class InkService {
       if (!fits[i]) b.dimmed += 1;
       blocks.set(s.block, b);
     });
-    return { topic: slug, rev, blocks: [...blocks.values()], notes: 0 };
+    return { topic: slug, rev, blocks: [...blocks.values()], notes: await this.typed.count(doctorId, slug) };
   }
 
   /**
