@@ -27,6 +27,14 @@ export interface ReadingVerdict {
  */
 export interface ReadingGate {
   record(doctorId: string, step: ReadingStep, now?: Date): Promise<ReadingVerdict>;
+  /**
+   * Would each step be let through now, by the same rule as `record` (the taster, a plan, free time left, or no
+   * further than where free time ran out or the furthest block reached)? Charges nothing and records nothing: a
+   * concept's peek says "Opens tomorrow" when its home's block would not open (R1-20b).
+   */
+  opens(doctorId: string, steps: readonly ReadingStep[], now?: Date): Promise<boolean[]>;
+  /** True when every step opens now whatever the place (a plan, or free time left today): `opens` need not be asked. */
+  openEverywhere(doctorId: string, now?: Date): Promise<boolean>;
 }
 export const READING_GATE = Symbol('READING_GATE');
 

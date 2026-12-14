@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { ContentId, ReadRichText, RichText, Slug } from './content-blocks';
+import { route } from './route';
 
 /**
  * Concept links (R1-20, ADR-0025: a concept is declared by the note that teaches it). The home note declares each
  * concept it teaches in `concepts`; any note links one by a span's `concept` slug; a question names what it tests in
  * `concepts`. The rows behind the routes are written from the signed document when it goes live (content context).
- * The whole contract is here so the app can build against it; the routes come with their rows (R1-20b, R1-20c).
+ * The whole contract is here so the app can build against it; each route comes with its server code (R1-20b, R1-20c).
  */
 
 /** A definition is read whole in the peek, never cut: on a 390 phone this is about four lines (design, 14 Dec). */
@@ -100,6 +101,20 @@ export type Backlinks = z.infer<typeof Backlinks>;
 /** POST /v1/cards/concepts/:slug (Save as card): 200 again with `created: false`; NOT_FOUND when it has no live home. */
 export const ConceptCardMade = z.object({ cardId: z.uuid(), created: z.boolean() });
 export type ConceptCardMade = z.infer<typeof ConceptCardMade>;
+
+const ConceptParams = z.object({ slug: Slug }).strict();
+const CardIdParams = z.object({ id: z.uuid() }).strict();
+
+/** Her concept cards (R1-20b). Recall is free: neither route asks the meter. Places and backlinks come with R1-20c. */
+export const conceptRoutes = {
+  /** Save as card: once per doctor and concept; again answers the same card with `created: false`. */
+  saveCard: route({ method: 'POST', path: '/v1/cards/concepts/:slug', params: ConceptParams, response: ConceptCardMade, auth: true }),
+  /**
+   * Undo a Save: 204, no body. Only a concept card she saved that was never rated, reported, checked or put in a
+   * recall session; else 409 CONFLICT (the app offers "Set aside"). Another doctor's card or none: NOT_FOUND.
+   */
+  undoCard: route({ method: 'DELETE', path: '/v1/cards/:id', params: CardIdParams, response: z.null(), auth: true }),
+} as const;
 
 // ---- Admin: what a document does with concepts (validate, the draft, the live version) ----
 

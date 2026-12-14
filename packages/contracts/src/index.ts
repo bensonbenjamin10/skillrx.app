@@ -63,6 +63,7 @@ import { highlightRoutes } from './highlights';
 import { accountRoutes } from './account';
 import { adMeasurementRoutes } from './ad-measurement';
 import { publicSiteRoutes } from './public-site';
+import { conceptRoutes } from './concepts';
 
 /** Every /v1 route, by context. services/core's routes test asserts each is served; the client maps over this. */
-export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes } as const;
+export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes } as const;

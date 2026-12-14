@@ -1,9 +1,11 @@
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION, TopicRead } from '@skillrx/contracts';
+import { ConceptCardMade, RecallCard, RecallToday, TERMS_VERSION, TopicLearningState, TopicRead } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { ConceptsService } from '../src/modules/content/service/concepts.service';
 import { buildTestApp } from '../src/test-app';
 
@@ -39,10 +41,15 @@ const linksX = (d: Json) => {
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
 let admin = '';
+/** A doctor learning this book's subject (the pilot's), and one learning another. */
+let doctor = '';
+let doctorId = '';
+let other = '';
 
 const call = async (method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body: unknown, tok = admin) => {
   const res = await app.getHttpAdapter().getInstance().inject({ method, url: path, payload: body as object | undefined, headers: tok ? { authorization: `Bearer ${tok}` } : {} });
-  return { status: res.statusCode, json: res.json() as Json };
+  // A 204 has no body.
+  return { status: res.statusCode, json: (res.body ? res.json() : null) as Json };
 };
 const signIn = async (phone: string) => {
   await call('POST', '/v1/auth/start', { phone }, '');
@@ -64,6 +71,19 @@ const read = async (slug: string) => {
   expect(r.status, JSON.stringify(r.json)).toBe(200);
   return TopicRead.parse(r.json);
 };
+/** Her state in a note, checked against its contract. */
+const state = async (slug: string, tok = doctor) => {
+  const r = await call('GET', `/v1/learning/topics/${slug}/state`, undefined, tok);
+  expect(r.status, JSON.stringify(r.json)).toBe(200);
+  return TopicLearningState.parse(r.json);
+};
+const saveCard = (slug = X, tok = doctor) => call('POST', `/v1/cards/concepts/${slug}`, undefined, tok);
+const undoCard = (id: string, tok = doctor) => call('DELETE', `/v1/cards/${id}`, undefined, tok);
+const recallToday = async () => {
+  const r = await call('GET', '/v1/recall/today', undefined, doctor);
+  expect(r.status, JSON.stringify(r.json)).toBe(200);
+  return r.json;
+};
 const homeOf = async (slug: string) => (await sql`select t.slug from content.concept_homes h join content.topics t on t.id = h.topic_id where h.slug = ${slug}`)[0]?.slug ?? null;
 
 beforeAll(async () => {
@@ -76,13 +96,17 @@ beforeAll(async () => {
   await call('PATCH', '/v1/me', { displayName: 'Concept Admin' });
   await call('PUT', `${A}/books/${book}`, { title: 'Concept Textbook', edition: '1e', shortLabel: 'CL1', specialtyId: 'general-medicine' });
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Concepts', pages: { from: 1, to: 50 } });
+  doctor = await signIn(`+91947${run.slice(1)}`);
+  doctorId = (await call('GET', '/v1/me', undefined, doctor)).json.id as string;
+  other = await signIn(`+91946${run.slice(1)}`);
+  expect((await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, other)).status).toBe(200);
 });
 afterAll(async () => {
   await app?.close();
   await sql?.end();
 });
 
-describe('concept links: a note teaches a concept, others link it, and the link follows its home (R1-20a)', () => {
+describe('concept links: a note teaches a concept, others link it, and the link follows its home (R1-20a, R1-20b)', () => {
   it('1. a note signed off declaring a concept is its home; its read offers "Go to section"', async () => {
     await publish(doc(note('a'), undefined, [{ slug: X, definition: 'First words.' }]));
     const a = await read(note('a'));
@@ -108,6 +132,73 @@ describe('concept links: a note teaches a concept, others link it, and the link 
       d.blocks.find((x: Json) => x.id === 'b-cycle').content.push({ text: ' and more', concept: Y });
     }));
     expect(c.json.summary.concepts.notYetDefined).toEqual(['sample-concept', Y]);
+  });
+
+  it('4. two wrong counted answers to questions naming it count on every note that links or teaches it (R1-20b)', async () => {
+    // B signed off again with its other question naming X too (still one link).
+    await publish(doc(note('b'), (d) => {
+      linksX(d);
+      d.questions.find((q: Json) => q.id === 'q-definition').concepts = [X];
+    }));
+    const ask = async (questionId: string, phase: 'warmup' | 'note', chosen: string) => {
+      const r = await call('POST', `/v1/learning/topics/${note('b')}/attempts`, { attemptId: randomUUID(), questionId, phase, chosen, confidence: 'sure' }, doctor);
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+    };
+    const row = { slug: X, missed: 0, right: 0, carded: false, homeInYourBook: true, opensNow: true };
+    expect((await state(note('b'))).concepts).toEqual([row]);
+    await ask('q-order', 'warmup', 'A');
+    expect((await state(note('b'))).concepts).toEqual([{ ...row, right: 1 }]);
+    // The note's counted answer counts over the warm-up's.
+    await ask('q-order', 'note', 'B');
+    await ask('q-definition', 'note', 'A');
+    expect((await state(note('b'))).concepts).toEqual([{ ...row, missed: 2 }]);
+    // On its home note too; the fixture's "sample-concept" has no home and no row.
+    expect((await state(note('a'))).concepts).toEqual([{ ...row, missed: 2 }]);
+    // Another doctor: nothing answered, and she learns another subject, so its home is not in her book.
+    expect((await state(note('a'), other)).concepts).toEqual([{ ...row, homeInYourBook: false }]);
+    // At today's limit (free time used up, written directly): its home's block, never reached, opens tomorrow.
+    const [day] = await sql`select id, used_seconds from billing.meter_days where doctor_id = ${doctorId} and ends_at > now() order by starts_at desc limit 1`;
+    await sql`update billing.meter_days set used_seconds = 100000 where id = ${day!.id}`;
+    expect((await state(note('b'))).concepts).toEqual([{ ...row, missed: 2, opensNow: false }]);
+    await sql`update billing.meter_days set used_seconds = ${day!.used_seconds} where id = ${day!.id}`;
+  });
+
+  it('5. Save as card makes one card per concept, kept with its home; Undo deletes it only while unused (R1-20b)', async () => {
+    const first = await saveCard();
+    expect(first.status, JSON.stringify(first.json)).toBe(200);
+    const made = ConceptCardMade.parse(first.json);
+    expect(made.created).toBe(true);
+    expect((await saveCard()).json).toEqual({ cardId: made.cardId, created: false });
+    const [row] = await sql`select topic_slug, source_kind, source_id, priority, front, back, block_type, due_on > current_date - 2 as later from learning.cards where id = ${made.cardId}`;
+    expect(row).toEqual({ topic_slug: note('a'), source_kind: 'concept', source_id: X, priority: 3, front: [{ text: `Name of ${X}` }], back: [{ text: 'First words.' }], block_type: null, later: true });
+    expect((await state(note('b'))).concepts?.[0]?.carded).toBe(true);
+    expect((await saveCard(`cz-${run}`)).json.error.code).toBe('NOT_FOUND');
+
+    // Another doctor's card reads as none; a card the server made from her answer is not hers to undo.
+    expect((await undoCard(made.cardId, other)).status).toBe(404);
+    const [fromAnswer] = await sql`select id from learning.cards where doctor_id = ${doctorId} and source_kind = 'question' limit 1`;
+    expect((await undoCard(fromAnswer!.id)).json.error.code).toBe('CONFLICT');
+    const undone = await undoCard(made.cardId);
+    expect(undone.status).toBe(204);
+    expect(undone.json).toBeNull();
+    expect((await undoCard(made.cardId)).status).toBe(404);
+    expect((await state(note('b'))).concepts?.[0]?.carded).toBe(false);
+
+    // Saved again, and due today: recall asks it as a card of its home note.
+    const again = ConceptCardMade.parse((await saveCard()).json);
+    expect(again).toEqual({ cardId: expect.not.stringMatching(made.cardId), created: true });
+    await sql`update learning.cards set due_on = due_on - 2 where id = ${again.cardId}`;
+    const today = await recallToday();
+    expect(today.cards.find((c: Json) => c.id === again.cardId)).toEqual(
+      expect.objectContaining({ topicSlug: note('a'), source: { kind: 'card', id: X }, concept: X, front: [{ text: `Name of ${X}` }], back: [{ text: 'First words.' }], blockType: null, origin: 'note' }),
+    );
+    // 9. An older build parses the same session as sent: no new kind, and the field it does not know is dropped.
+    expect(RecallToday.parse(today).cards.length).toBeGreaterThan(0);
+    const previous = RecallToday.extend({ cards: z.array(RecallCard.omit({ concept: true })) }).parse(today);
+    expect(previous.cards.find((c) => c.id === again.cardId)).toMatchObject({ source: { kind: 'card', id: X } });
+    expect(previous.cards.find((c) => c.id === again.cardId)).not.toHaveProperty('concept');
+    // In a session it stays: Undo is refused, the app offers Set aside.
+    expect((await undoCard(again.cardId)).json.error.code).toBe('CONFLICT');
   });
 
   it('6. a second home is refused: at validate and sign-off, and under the lock when two sign-offs race', async () => {
@@ -157,8 +248,18 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     expect((await read(note('b'))).concepts).toEqual([]);
     expect(await homeOf(X)).toBeNull();
     expect(await sql`select count(*)::int as n from content.concept_links l join content.topics t on t.id = l.topic_id where t.slug = ${note('a')}`).toEqual([{ n: 0 }]);
+    // Her card is held back with its home; her state lists no concept; it cannot be saved.
+    const cardId = (await sql`select id from learning.cards where doctor_id = ${doctorId} and source_kind = 'concept'`)[0]!.id as string;
+    expect((await recallToday()).cards.map((c: Json) => c.id)).not.toContain(cardId);
+    expect((await state(note('b'))).concepts).toBeUndefined();
+    expect((await saveCard()).json.error.code).toBe('NOT_FOUND');
     // C was refused while A taught X; now it can be signed off, and B's link leads there.
     await publish(doc(note('c'), undefined, [{ slug: X, definition: 'Other words.' }]));
     expect((await read(note('b'))).concepts).toEqual([expect.objectContaining({ slug: X, definition: [{ text: 'Other words.' }], home: expect.objectContaining({ topic: note('c') }) })]);
+    // Her card stays with its old home, held back, so the peek offers Save again; saved, it follows the new home.
+    expect((await state(note('b'))).concepts?.[0]).toMatchObject({ slug: X, carded: false, missed: 2 });
+    expect((await saveCard()).json).toEqual({ cardId, created: false });
+    expect((await state(note('b'))).concepts?.[0]).toMatchObject({ slug: X, carded: true });
+    expect((await recallToday()).cards.find((c: Json) => c.id === cardId)).toMatchObject({ topicSlug: note('c'), back: [{ text: 'Other words.' }], concept: X });
   });
 });

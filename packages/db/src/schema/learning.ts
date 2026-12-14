@@ -127,9 +127,10 @@ export const completions = learning.table(
 );
 
 /**
- * A doctor's recall card (R1-07, canon 07 part 7). Made by the server, never by the app: from a finished topic's
- * pearls, mnemonics, traps and the cards written into its note (`source_kind` 'block' or 'card'), and at once from a
- * counted answer that was wrong or a guess ('question'). One card per (doctor, topic, source): making it again changes
+ * A doctor's recall card (R1-07, canon 07 part 7). Made by the server: from a finished topic's pearls, mnemonics,
+ * traps and the cards written into its note (`source_kind` 'block' or 'card'), and at once from a counted answer that
+ * was wrong or a guess ('question'); or saved by the doctor from a concept's peek ('concept': `source_id` the concept's
+ * slug, `topic_slug` its home note; R1-20b). One card per (doctor, topic, source): making it again changes
  * nothing, except that a stronger reason (a confident miss after a guess) raises its `priority` (0 strongest:
  * sureWrong, missed, guessed, note). `front` and `back` are pinned rich text as made from `topic_version`; the service
  * re-derives them from the live note while the source is still in it. `step` indexes the interval ladder (1, 3, 7, 16,
@@ -174,8 +175,10 @@ export const cards = learning.table(
   },
   (t) => [
     uniqueIndex('cards_source_uq').on(t.doctorId, t.topicSlug, t.sourceKind, t.sourceId),
+    // A concept card is one per doctor and concept, whichever note is its home (R1-20b).
+    uniqueIndex('cards_concept_uq').on(t.doctorId, t.sourceId).where(sql`${t.sourceKind} = 'concept'`),
     index('cards_due_idx').on(t.doctorId, t.dueOn),
-    check('cards_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question')`),
+    check('cards_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question', 'concept')`),
     check('cards_priority_ck', sql`${t.priority} between 0 and 3`),
     check('cards_step_ck', sql`${t.step} between 0 and 4`),
     check('cards_picked_ck', sql`${t.picked} in ('A', 'B', 'C', 'D', 'E')`),
@@ -254,7 +257,7 @@ export const cardReports = learning.table(
     uniqueIndex('card_reports_card_version_uq').on(t.doctorId, t.cardId, t.topicVersion),
     index('card_reports_doctor_time_idx').on(t.doctorId, t.createdAt),
     index('card_reports_topic_idx').on(t.topicSlug, t.topicVersion, t.sourceId),
-    check('card_reports_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question')`),
+    check('card_reports_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question', 'concept')`),
     check('card_reports_shown_ck', sql`${t.shown} in ('live', 'pinned')`),
     check('card_reports_reason_ck', sql`char_length(${t.reason}) <= 500`),
   ],

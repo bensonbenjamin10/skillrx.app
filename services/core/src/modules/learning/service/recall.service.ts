@@ -209,7 +209,9 @@ export class RecallService {
   private wire(c: StoredCard, m: CardMaterial): RecallCard {
     const v = cardView(m, c);
     const face = v.kind === 'show' ? v.face : { front: c.front, back: c.back, blockType: null, youPicked: null };
-    return { id: c.id, topicSlug: c.topicSlug, topicTitle: m.title, origin: ORIGINS[c.priority]!, source: { kind: c.sourceKind, id: c.sourceId }, ...face, gotItInDays: gotItInDays(c.step) };
+    // A concept card goes on the wire as a card of its home note plus `concept`: an older build knows no new kind (R1-20b).
+    const source = c.sourceKind === 'concept' ? { source: { kind: 'card' as const, id: c.sourceId }, concept: c.sourceId } : { source: { kind: c.sourceKind, id: c.sourceId } };
+    return { id: c.id, topicSlug: c.topicSlug, topicTitle: m.title, origin: ORIGINS[c.priority]!, ...source, ...face, gotItInDays: gotItInDays(c.step) };
   }
 
   private async liveSlugs(doctorId: string): Promise<string[]> {
