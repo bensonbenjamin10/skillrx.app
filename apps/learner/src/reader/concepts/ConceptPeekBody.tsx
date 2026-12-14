@@ -1,11 +1,13 @@
 import { font, type } from '@skillrx/tokens';
 import { Button, CloseButton } from '@skillrx/ui';
+import { useContext } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from '../blocks/Rich';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import type { ConceptPeek, ConceptStanding } from '@skillrx/contracts';
+import { PeekRoomContext } from './peekRoom';
 import { PeekWords } from './PeekWords';
-import { captionOf, recordLine, secondLabel, taughtIn, type SecondButton } from './peek';
+import { captionOf, keyLine, recordLine, secondLabel, taughtIn, type SecondButton } from './peek';
 
 export interface PeekActions {
   onClose: () => void;
@@ -22,12 +24,13 @@ export interface PeekActions {
  * it is there offline); where it is taught; then Save as card beside the second button. Under the buttons the phone says
  * "You'll come back to this spot."; a line that explains a stop (limit, not in her book, offline) shows at every size.
  */
-export function ConceptPeekBody({ peek, standing, button, wide, actions }: { peek: ConceptPeek; standing: ConceptStanding; button: SecondButton; wide: boolean; actions: PeekActions }) {
+export function ConceptPeekBody({ peek, standing, button, wide, keys = false, actions }: { peek: ConceptPeek; standing: ConceptStanding; button: SecondButton; wide: boolean; keys?: boolean; actions: PeekActions }) {
   const t = useReaderTheme();
   const record = recordLine(standing);
   const second = secondLabel(button);
   const caption = captionOf(button);
   const { save } = actions;
+  const room = useContext(PeekRoomContext);
   return (
     <View style={styles.body}>
       <View style={styles.head}>
@@ -43,7 +46,7 @@ export function ConceptPeekBody({ peek, standing, button, wide, actions }: { pee
         </View>
       ) : null}
       <Rich spans={peek.definition} serif style={[styles.definition, { color: t.body }]} />
-      <Text style={[styles.taught, { color: t.muted }]}>
+      <Text style={[styles.taught, { color: t.muted }]} onLayout={room ? (e) => room.onTail(e.nativeEvent.layout.y) : undefined}>
         Taught in <Text style={[styles.place, { color: t.ink }]}>{taughtIn(peek)}</Text>
       </Text>
       </PeekWords>
@@ -53,6 +56,7 @@ export function ConceptPeekBody({ peek, standing, button, wide, actions }: { pee
       </View>
       {caption.stop || !wide ? <Text style={[styles.caption, { color: t.muted }]}>{caption.text}</Text> : null}
       {button.kind === 'tomorrow' ? <Button variant="link" label="See plans" onPress={actions.onPlans} colors={readerButtons(t)} /> : null}
+      {keys ? <Text style={[styles.keys, { color: t.muted }]}>{keyLine(button)}</Text> : null}
     </View>
   );
 }
@@ -76,5 +80,6 @@ const styles = StyleSheet.create({
   place: { fontFamily: font.uiSemibold },
   buttons: { flexDirection: 'row', gap: 12, marginTop: 4 },
   half: { flex: 1 },
+  keys: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
   caption: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, textAlign: 'center' },
 });
