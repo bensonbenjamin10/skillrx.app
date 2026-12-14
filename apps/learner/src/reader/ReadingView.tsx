@@ -130,7 +130,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const { keepInView } = pos;
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
-  const videoLinks = useVideoLinkState(scrollTo);
+  const videoLinks = useVideoLinkState(pos.showPlayer);
   const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, showWhole: pos.showWhole, video: videoLinks });
   // "Check me" in Ask Rx: the note's own questions, answered by the same route as in the note.
   const checks = useMemo<CheckData>(

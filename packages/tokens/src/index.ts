@@ -154,6 +154,23 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
 };
 
 /** The four dots a doctor's own label can wear (board SavedLabelsPhone; contracts' `SavedLabelColour`). Dots, never text. */
+/**
+ * A video's own stage (boards "Reader with media: video", ClipStates): it sits on black in every reading theme, so
+ * these are the boards' colours, not the theme's. The poster, its play buttons and badges, and the player's box.
+ */
+export const stage = {
+  black: '#000000', // the player's box and the poster under its picture
+  onStage: '#FFFFFF', // words and marks on the poster
+  playFace: 'rgba(255,255,255,0.92)', // our play button
+  youtube: '#E62117', // YouTube's own play button (its brand, as the board draws it)
+  ink: '#0F1B2D', // the play mark and "Try again" on a white face
+  plate: 'rgba(15,27,45,0.85)', // a note over the poster ("Plays when you're online")
+  chip: 'rgba(15,27,45,0.78)', // "Rx · 0:12 to 0:40" over the picture
+  badge: 'rgba(0,0,0,0.75)', // the length in the corner
+  track: 'rgba(255,255,255,0.25)', // the foot's track under Rx's stretch
+  stretch: '#5FD0BE', // Rx's stretch of the video
+} as const;
+
 export const savedLabelDot = { purple: '#7A4CC2', amber: '#B45309', blue: '#2F5FD0', teal: '#0B7A6B' } as const;
 
 /**
