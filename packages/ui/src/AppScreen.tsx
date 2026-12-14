@@ -1,6 +1,6 @@
 import { color, space } from '@skillrx/tokens';
-import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { Keyboard, Platform, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { Keyboard, Platform, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppNav } from './layout';
 import { PageFocus } from './pageFocus';
@@ -31,6 +31,10 @@ export interface AppScreenProps {
    * one passes `null` while it is closed, so opening it never mounts the page again.
    */
   panel?: ReactNode;
+  /** The scroller that holds `children` (a page that jumps to a place in its list: the Library's sections). */
+  scrollRef?: RefObject<ComponentRef<typeof ScrollView> | null>;
+  /** That scroller's scrolling, every frame or so (a head that turns compact past a line, never sized from it). */
+  onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }
 
 const web = Platform.OS === 'web';
@@ -81,7 +85,7 @@ function useKeyboardUp(): boolean {
  * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
  * opened) lands inside the scroller, so the keys that scroll keep working.
  */
-export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay, panel }: AppScreenProps) {
+export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll }: AppScreenProps) {
   const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
   // The web page beside an open panel keeps its left edge and its island where they were (board PlanWebIsland).
   const beside = useBesidePanel();
@@ -114,7 +118,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
         <View style={[styles.fill, styles.page, styles.headed, { width: l.contentWidth }]}>
           {header}
           <View style={styles.panes}>
-            <ScrollView style={styles.fill} contentContainerStyle={styles.pane} refreshControl={refresh}>
+            <ScrollView ref={scrollRef} style={styles.fill} contentContainerStyle={styles.pane} refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={onScroll ? 16 : undefined}>
               {children}
             </ScrollView>
             <ScrollView style={styles.fill} contentContainerStyle={styles.pane}>
@@ -125,6 +129,9 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
       </View>
     ) : (
       <ScrollView
+        ref={scrollRef}
+        onScroll={onScroll}
+        scrollEventThrottle={onScroll ? 16 : undefined}
         // The held island's room is out of view to the browser: what it scrolls to, and a page of Page Down, stop above it.
         style={[styles.fill, under ? ({ scrollPaddingBottom: under } as object) : null]}
         contentContainerStyle={inScroll ? [styles.footUp, styles.apart, { paddingTop: top }] : [styles.scroll, pad]}

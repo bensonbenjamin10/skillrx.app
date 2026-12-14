@@ -1,22 +1,19 @@
-import type { Library, LibraryNote } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { RowChevron } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { StateMark } from './StateMark';
-import { continueLine } from './view';
 
 /**
  * Continue reading (boards Library*): the unfinished note the doctor read in last, with the minutes left from their
- * saved place and where it sits in the book. One tap opens it there.
+ * saved place and where it sits in the book (`line`). One tap opens it there.
  */
-export function ContinueCard({ note, library, onPress }: { note: LibraryNote; library: Library; onPress: () => void }) {
-  const line = continueLine(note, library);
+export function ContinueCard({ title, line, onPress }: { title: string; line: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Continue reading ${note.title}. ${line.replace(/ · /g, ', ')}.`} onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={`Continue reading ${title}. ${line.replace(/ · /g, ', ')}.`} onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
       <StateMark state="continue" />
       <View style={styles.words}>
         <Text style={styles.kicker}>Continue reading</Text>
-        <Text style={styles.title}>{note.title}</Text>
+        <Text style={styles.title}>{title}</Text>
         <Text style={styles.line}>{line}</Text>
       </View>
       <RowChevron />
