@@ -62,7 +62,7 @@ export function SayPart({ flow: f, say, examples, draft, onMoved, onQuestions, o
       mark
       step={null}
       onClose={onClose}
-      footer={<SayFooter text={say.text} onText={say.setText} onSend={() => say.send(draft)} sending={say.say.state === 'sending'} onQuestions={questions} />}
+      footer={<SayFooter changing={!!draft || (say.say.state === 'idle' && !!say.lastLine)} text={say.text} onText={say.setText} onSend={() => say.send(draft)} sending={say.say.state === 'sending'} onQuestions={questions} />}
     >
       <SayStep
         say={say.say}
@@ -79,6 +79,8 @@ export function SayPart({ flow: f, say, examples, draft, onMoved, onQuestions, o
           }
         }}
         onGoal={onGoal}
+        lastLine={say.lastLine}
+        onStop={say.clear}
       />
     </PlanFrame>
   );

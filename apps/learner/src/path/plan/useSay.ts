@@ -51,5 +51,5 @@ export function useSay() {
     clear();
     setText(lastSent.current);
   }, [clear]);
-  return { text, setText, say: s, send, clear, again };
+  return { text, setText, say: s, send, clear, again, lastLine: lastSent.current || null };
 }
