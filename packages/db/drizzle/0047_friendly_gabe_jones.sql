@@ -1,0 +1,1 @@
+ALTER TABLE "learning"."cards" ADD COLUMN "block_type" text;

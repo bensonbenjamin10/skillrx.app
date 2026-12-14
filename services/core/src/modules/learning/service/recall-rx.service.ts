@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { AiService } from '../../ai';
-import { CardMaterialService } from '../../content';
 import { type CardFace, type CardMaterial, cardView, shownFaces } from '../domain/cards';
 import type { StoredCard } from '../domain/model';
 import {
@@ -27,6 +26,7 @@ import {
 } from '../domain/rx';
 import { CARDS, type Cards } from '../repository/cards';
 import { RECALL_RX, type RecallRx, type StoredCheck } from '../repository/recall-rx';
+import { CardNotesService } from './card-notes.service';
 
 /** If Rx is slow or down, the answer just shows. The app gives up at 7.5 s; the server 2 s sooner, for the reads before the model call and the round trip (device test 12 Dec: a cold first check took 3.5 s). */
 export const CHECK_TIMEOUT_MS = 5500;
@@ -68,7 +68,7 @@ export class RecallRxService {
   constructor(
     @Inject(CARDS) private readonly cards: Cards,
     @Inject(RECALL_RX) private readonly rx: RecallRx,
-    @Inject(CardMaterialService) private readonly material: CardMaterialService,
+    @Inject(CardNotesService) private readonly notes: CardNotesService,
     @Inject(AiService) private readonly ai: AiService,
   ) {}
 
@@ -159,9 +159,10 @@ export class RecallRxService {
     const slips: Slip[] = [];
     const ids: string[] = [];
     const reread: RecallSessionRxResponse['reread'] = [];
+    const note = this.notes.reader(doctorId);
     for (const card of await this.cards.byIds(doctorId, [...slipped])) {
       if (card.suspendedAt || card.retiredAt) continue;
-      const m = await this.material.material(card.topicSlug);
+      const m = await note(card.topicSlug);
       const v = m && cardView(m, card);
       if (!m || !v || v.kind !== 'show') continue;
       ids.push(card.id);
@@ -215,7 +216,7 @@ export class RecallRxService {
   private async askable(doctorId: string, cardId: string): Promise<Askable> {
     const [card] = await this.cards.byIds(doctorId, [cardId]);
     if (!card) throw new AppError('NOT_FOUND', 'That card was not found.');
-    const m = card.suspendedAt || card.retiredAt ? null : await this.material.material(card.topicSlug);
+    const m = card.suspendedAt || card.retiredAt ? null : await this.notes.reader(doctorId)(card.topicSlug);
     const v = m ? cardView(m, card) : null;
     if (!m || !v || v.kind !== 'show') throw new AppError('CARD_HELD_BACK', 'That card is held back: its topic is not live, it is suspended, or it was retired.');
     return { card, m, face: v.face, pinned: shownFaces(m, card) === 'pinned' };
@@ -233,7 +234,7 @@ export class RecallRxService {
       throw new AppError('CONFLICT', 'That check id was already used.');
     }
     const [card] = await this.cards.byIds(doctorId, [cardId]);
-    const m = card ? await this.material.material(card.topicSlug) : null;
+    const m = card ? await this.notes.reader(doctorId)(card.topicSlug) : null;
     return this.wire(prior, card && m && shownFaces(m, card) === 'live' ? (sourcePassage(m, card)?.page ?? null) : null);
   }
 

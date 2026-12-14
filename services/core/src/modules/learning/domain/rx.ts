@@ -68,14 +68,18 @@ export interface SourcePassage {
   page: string | null;
 }
 
-/** The block a card teaches from: the block itself, a written card's source block, or the first block a question teaches. */
+/**
+ * The block a card teaches from: the block itself, a written card's source block, or the first block a question
+ * teaches that is in the note as given. The note is the doctor's own reading of it (R1-103), so a question that
+ * teaches a block kept for another depth first is read from the next block her reader shows, never from none.
+ */
 export function sourcePassage(m: CardMaterial, card: { sourceKind: 'block' | 'card' | 'question'; sourceId: string }): SourcePassage | null {
   const id =
     card.sourceKind === 'block'
       ? card.sourceId
       : card.sourceKind === 'card'
         ? m.cards.find((c) => c.id === card.sourceId)?.sourceBlockId
-        : m.questions.find((q) => q.id === card.sourceId)?.teaches[0];
+        : m.questions.find((q) => q.id === card.sourceId)?.teaches.find((t) => m.blocks.some((x) => x.id === t));
   const b = id ? m.blocks.find((x) => x.id === id) : undefined;
   const text = b ? blockText(b) : '';
   return b && text ? { blockId: b.id, text, page: pageLabel(b.page) } : null;
