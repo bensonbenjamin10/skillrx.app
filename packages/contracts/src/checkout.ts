@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AccountPlan } from './account';
 import { route } from './route';
 
 /**
@@ -33,6 +34,12 @@ export const EntitlementResponse = z.object({
   entitlement: Entitlement,
   /** A web payment the gateway reported as still in progress (a UPI payment waiting for the bank), not yet granted. */
   pending: z.boolean(),
+  /**
+   * The doctor's plan for Me's "Your plan" row (R1-180, D-83), the same answer as the delete screen's `plan`: one rule
+   * for which plan is shown when a doctor holds more than one (domain/account-plan.ts). Null with no plan. The server
+   * always sends it; optional in the type only so older builds still type-check.
+   */
+  yourPlan: AccountPlan.nullable().optional(),
 });
 export type EntitlementResponse = z.infer<typeof EntitlementResponse>;
 

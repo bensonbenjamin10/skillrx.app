@@ -131,6 +131,19 @@ describe('checkAll', () => {
   it('returns nothing for a clean file', () => {
     expect(checkAll([{ path: 'packages/contracts/src/a.ts', text: "import { z } from 'zod';\n" }])).toEqual([]);
   });
+  it('leaves drizzle\'s generated journal out of the size budget (ADR-0029), but not a source file of the same length', () => {
+    const long = Array.from({ length: 450 }, () => '').join('\n');
+    const journal = JSON.stringify({ entries: [] }) + long;
+    expect(checkAll([{ path: 'packages/db/drizzle/meta/_journal.json', text: journal }]).filter((v) => v.rule === 'size')).toEqual([]);
+    expect(checkAll([{ path: 'packages/contracts/src/a.ts', text: long }]).map((v) => v.rule)).toContain('size');
+  });
+  it('the exemption is that one path and the size rule only (review L6)', () => {
+    const long = JSON.stringify({ entries: [] }) + Array.from({ length: 450 }, () => '').join('\n');
+    // Another JSON beside it, or a journal elsewhere, is still held to the budget.
+    for (const path of ['packages/db/drizzle/meta/notes.json', 'packages/other/drizzle/meta/_journal.json'])
+      expect(checkAll([{ path, text: long }]).map((v) => v.rule), path).toContain('size');
+    expect(fileSize({ path: 'packages/db/drizzle/meta/_journal.json', text: long })).toEqual([]);
+  });
 });
 
 describe('review round 1 holes', () => {

@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import type { Allowance, ReadingAllowance, ReadingGate, ReadingStep, ReadingVerdict } from '../../../platform/reading';
-import { mayRecordAt, remaining, stopIndex } from '../domain/meter';
+import { mayRecordAt, mayRecordAtListen, remaining, sectionEnds, stopIndex } from '../domain/meter';
 import { MeterService } from './meter.service';
 
 /**
@@ -23,13 +23,18 @@ export class ReadingAccessService implements ReadingGate, ReadingAllowance {
     const indexOf = (id: string | null) => (id === null ? -1 : step.blockIds.indexOf(id));
     const at = indexOf(step.atBlockId);
     const furthest = indexOf(step.furthestBlockId);
+    // A listen-place save (R1-25 P4 rule, saved by P5) is let through by the listen rule; reading never inherits it,
+    // because the stop kept is always the block rule's (review L1) and only a listen save extends it to its section.
+    const ends = step.mode === 'listen' ? sectionEnds(step.blockIds, step.sectionIds ?? []) : null;
+    const rule = this.meter.listenStop;
     const stopAt = stopIndex(at, furthest);
     const day = await this.meter.chargeProgress(doctorId, step.topicSlug, { blockId: step.blockIds[stopAt]!, blockIndex: stopAt }, now);
     if (remaining(day) > 0) return { metered: true };
     const stop = await this.meter.stopIn(day, step.topicSlug);
     // A stop block a later version dropped keeps the place it had.
     const stopHere = stop ? (indexOf(stop.blockId) >= 0 ? indexOf(stop.blockId) : stop.blockIndex) : null;
-    if (mayRecordAt(at, stopHere, furthest >= 0 ? furthest : null)) return { metered: true };
+    const reached = furthest >= 0 ? furthest : null;
+    if (ends ? mayRecordAtListen(rule, at, stopHere, reached, ends) : mayRecordAt(at, stopHere, reached)) return { metered: true };
     log.info('METER_LIMIT', 'refused progress past the block where free reading ran out');
     throw new AppError('METER_LIMIT', "Today's free reading is used up. Your place is saved.");
   }

@@ -78,10 +78,48 @@ export const meterBeats = billing.table(
     claimedSeconds: integer('claimed_seconds').notNull(),
     countedSeconds: integer('counted_seconds').notNull(),
     receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+    /** `read` (the reader) or `listen` (Listen playing, R1-25 P4): both count by the same clock. */
+    mode: text('mode').notNull().default('read'),
+    /**
+     * Where the counted time began (`counted_from` + `counted_seconds` is the cursor after it), so an offline listening
+     * span never counts minutes a beat already counted (R1-25 P4 review M1). Null when the beat counted nothing, and
+     * for beats kept before this column.
+     */
+    countedFrom: timestamp('counted_from', { withTimezone: true }),
   },
   (t) => [
     index('meter_beats_day_idx').on(t.dayId),
+    index('meter_beats_doctor_counted_idx').on(t.doctorId, t.countedFrom),
     check('meter_beats_seconds_ck', sql`${t.countedSeconds} >= 0 and ${t.countedSeconds} <= ${t.claimedSeconds}`),
+    check('meter_beats_mode_ck', sql`${t.mode} in ('read', 'listen')`),
+  ],
+);
+
+/**
+ * Listening done offline and sent later (R1-25 P4), by the app's span id, so a span sent again is counted once. Charged
+ * to the reading day that holds `started_at` (on the server's clock). `seconds` is the span as accepted (cut to the
+ * time that had passed), `counted_seconds` what it counted after overlaps with the doctor's other spans and the day's
+ * allowance. Spans of the taster or of a doctor with a plan are not kept.
+ */
+export const meterListenSpans = billing.table(
+  'meter_listen_spans',
+  {
+    id: uuid('id').primaryKey(),
+    doctorId: uuid('doctor_id').notNull(),
+    dayId: uuid('day_id')
+      .notNull()
+      .references(() => meterDays.id),
+    topicSlug: text('topic_slug').notNull(),
+    blockId: text('block_id').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    seconds: integer('seconds').notNull(),
+    countedSeconds: integer('counted_seconds').notNull(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('meter_listen_spans_doctor_start_idx').on(t.doctorId, t.startedAt),
+    index('meter_listen_spans_day_idx').on(t.dayId),
+    check('meter_listen_spans_seconds_ck', sql`${t.seconds} > 0 and ${t.seconds} <= 900 and ${t.countedSeconds} >= 0 and ${t.countedSeconds} <= ${t.seconds}`),
   ],
 );
 
