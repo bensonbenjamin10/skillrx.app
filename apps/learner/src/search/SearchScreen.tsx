@@ -3,7 +3,7 @@ import { color, font, radius, readerTheme, space, type } from '@skillrx/tokens';
 import { AppScreen, BackButton, Sheet, Toast, useAppLayout } from '@skillrx/ui';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { FindField } from '../library/book/FindField';
 import { CREAM } from '../library/saved/savedNav';
 import { useSavedRemove } from '../library/saved/useSavedRemove';
@@ -19,6 +19,8 @@ import { ScopeChips } from './ScopeChips';
 import { SearchBody } from './SearchBody';
 import { SearchOpen } from './SearchOpen';
 import { takeWords } from './handoff';
+import { canFollowUp, SearchAskRx, SearchAskRxSheet, SearchRxCard, useSearchRx } from '../reader/rx/search';
+import { FollowUpRow } from './FollowUpRow';
 import { useRecent } from './useRecent';
 import { useResultKeys } from './useResultKeys';
 import { useSearch } from './useSearch';
@@ -33,7 +35,8 @@ const openAt = (row: SearchRow) => router.push({ pathname: '/topic/[slug]', para
  * Search (boards SearchStartPhone, SearchResultsPhone/Portrait/Tablet/Web, SearchAskStates): her words in every note
  * she can read, in All, Notes, Questions or Saved. The words and the chip are the page's URL (/search?scope=notes; the words are kept out of it).
  * A note result opens the section beside the results on two columns, over them on an upright tablet, and the note
- * itself on a phone. Rx's short answer and "Ask Rx a follow-up" wait for Benson's choice (design ask-rx-from-search).
+ * itself on a phone. Rx sums up a search only when she taps (D-76): the card above the results, "Ask Rx a follow-up"
+ * as the last row, the layer in a sheet or in the second pane (the main build's reader/rx/search).
  */
 export function SearchScreen() {
   const params = useLocalSearchParams<{ scope?: string }>();
@@ -49,6 +52,18 @@ export function SearchScreen() {
   const online = useOnline();
   const recent = useRecent();
   const { search, words, more, retry } = useSearch(query, scope);
+  // Rx reads the words of the results on screen: the last search that answered (a new one starts a new thread).
+  const shown = useRef('');
+  if (search.state === 'ready') shown.current = words;
+  const rx = useSearchRx(words.length < 2 ? '' : shown.current);
+  const asking = rx.layer === 'open';
+  const followUp = useRef<ComponentRef<typeof Pressable>>(null);
+  const toSource: Parameters<typeof SearchRxCard>[0]['onSource'] = (src) => router.push({ pathname: '/topic/[slug]', params: { slug: src.topic.slug, at: src.block } });
+  // The layer closed beside the results: the keyboard goes back to the row that opened it (rule 21).
+  const closeRx = () => {
+    rx.close();
+    setTimeout(() => (followUp.current as unknown as { focus?: () => void } | null)?.focus?.(), 0);
+  };
   // The words stay out of the URL and the title (the contract's rule: they never sit in logs or history).
   usePageTitle('Search');
   // Opened with no words: the field is ready for them (board SearchStartPhone).
@@ -77,8 +92,11 @@ export function SearchScreen() {
   const open = (row: SearchRow) => {
     recent.add(words);
     if (row.kind === 'question' || phone) return openAt(row);
-    if (two) setPick(row.key);
-    else setOpened(row);
+    if (two) {
+      // A result tapped beside Rx's pane puts the preview back; the thread is kept.
+      rx.close();
+      setPick(row.key);
+    } else setOpened(row);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
   useResultKeys(
@@ -86,15 +104,18 @@ export function SearchScreen() {
     lit,
     picked?.key ?? null,
     {
-      onMove: setPick,
+      onMove: (k) => {
+        if (asking) rx.close();
+        setPick(k);
+      },
       onEnter: (k) => {
         const row = rows.find((r) => r.key === k);
         if (row && two && row.kind === 'note') openAt(row);
         else if (row) open(row);
       },
-      onBack: leave,
+      onBack: () => (asking ? closeRx() : leave()),
     },
-    !!opened || sheet.view !== null,
+    !!opened || sheet.view !== null || (!two && asking),
   );
   const save = (target: SaveTarget) => {
     // One modal at a time: the opened result's sheet goes before the save sheet comes.
@@ -119,6 +140,7 @@ export function SearchScreen() {
     <>
       <AppScreen
         nav={() => null}
+        asideFills={asking && two}
         header={
           <View style={styles.head}>
             <View style={styles.fieldRow}>
@@ -131,7 +153,7 @@ export function SearchScreen() {
                   active={focused}
                   onFocus={() => setFocused(true)}
                   onBlur={() => setFocused(false)}
-                  onCancel={leave}
+                  onCancel={() => (asking && two ? closeRx() : leave())}
                   onSubmit={() => words.length >= 2 && recent.add(words)}
                   placeholder="Search your notes"
                   label="Search your notes"
@@ -141,12 +163,17 @@ export function SearchScreen() {
                 />
               </View>
             </View>
-            <ScopeChips scope={scope} onPick={setScope} hints={web && two && !start} />
+            <ScopeChips scope={scope} onPick={setScope} hints={web && two && !start ? (asking ? 'rx' : 'results') : null} />
           </View>
         }
         aside={
           two ? (
-            !start && chosen ? (
+            asking ? (
+              // Rx beside the results, the pane's full height, its field at the foot (design P3).
+              <View style={styles.rxPane}>
+                <SearchAskRx frame="pane" rx={rx} online={online} onSource={toSource} onClosed={closeRx} />
+              </View>
+            ) : !start && chosen ? (
               <View style={styles.pane}>{opener(chosen)}</View>
             ) : !start && rows.length ? (
               // Only questions listed: nothing opens beside them (design M3).
@@ -185,6 +212,8 @@ export function SearchScreen() {
               field.current?.focus();
             }}
             onScope={setScope}
+            card={<SearchRxCard rx={rx} online={online} onSource={toSource} />}
+            last={canFollowUp(rx.thread) ? <FollowUpRow ref={followUp} lit={asking && two} onPress={rx.open} /> : null}
           />
         )}
       </AppScreen>
@@ -192,6 +221,11 @@ export function SearchScreen() {
         <Sheet open={!!opened} onClose={() => setOpened(null)} colors={CREAM} accessibilityLabel={opened?.title ?? undefined} closeLabel="Close the result">
           {opened ? opener(opened) : null}
         </Sheet>
+      )}
+      {two ? null : (
+        <SearchAskRxSheet rx={rx}>
+          <SearchAskRx frame="sheet" rx={rx} online={online} onSource={toSource} />
+        </SearchAskRxSheet>
       )}
       <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} />
     </>
@@ -205,5 +239,6 @@ const styles = StyleSheet.create({
   start: { gap: space.lg },
   strip: { padding: space.md, borderRadius: radius.md, backgroundColor: color.amberTint, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.amberText },
   quiet: { paddingTop: space.xxl, textAlign: 'center', fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
+  rxPane: { flex: 1, minHeight: 0 },
   pane: { flexShrink: 1, minHeight: 0, backgroundColor: readerTheme.paper.page, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.xxl },
 });

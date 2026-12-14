@@ -1,15 +1,16 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { spaceKey } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SearchRxKeys } from '../reader/rx/search';
 import { SCOPE_LABEL, SEARCH_SCOPES, type SearchPick } from './model';
 
 const Key = ({ k }: { k: string }) => <Text style={styles.key}>{k}</Text>;
 
 /**
  * All · Notes · Questions · Saved (boards SearchStartPhone, SearchResults*): one is picked, drawn dark. `hints`: the
- * web's key line at the row's right end, "↑ ↓ move · Enter open · Esc back" (design pass reading 5).
+ * web's key line at the row's right end, "↑ ↓ move · Enter open · Esc back" (design pass reading 5), or Ask Rx's own.
  */
-export function ScopeChips({ scope, onPick, hints }: { scope: SearchPick; onPick: (s: SearchPick) => void; hints?: boolean }) {
+export function ScopeChips({ scope, onPick, hints = null }: { scope: SearchPick; onPick: (s: SearchPick) => void; hints?: 'results' | 'rx' | null }) {
   return (
     <View style={styles.line}>
       <View accessibilityRole="radiogroup" accessibilityLabel="Search in" style={styles.row}>
@@ -31,7 +32,10 @@ export function ScopeChips({ scope, onPick, hints }: { scope: SearchPick; onPick
         );
       })}
       </View>
-      {hints ? (
+      {hints === 'rx' ? (
+        // While Rx is beside the results: "Enter send · Esc close Ask Rx" in the same place (design P2, rule 21).
+        <SearchRxKeys />
+      ) : hints ? (
         <View style={styles.hints} aria-hidden>
           <Key k="↑" />
           <Key k="↓" />
