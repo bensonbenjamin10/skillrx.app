@@ -21,17 +21,19 @@ interface Props {
   onAnswer: (chosen: OptionKey, confidence: Confidence) => void;
   onRetry: () => void;
   onExplain: () => void;
+  /** Its answer was shown while listening (Show answer): closed for answering in this visit, nothing recorded (review M2). */
+  locked?: boolean;
 }
 
 /**
  * A quick check inside the note (boards "Taster", "Reader, tablet"): pick an option, say Sure or Guessing, and the
  * server's verdict colours the options and opens the explanation.
  */
-export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup = false, onAnswer, onRetry, onExplain }: Props) {
+export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup = false, onAnswer, onRetry, onExplain, locked = false }: Props) {
   const t = useReaderTheme();
   const [picked, setPicked] = useState<OptionKey | null>(null);
   const done = answer?.status === 'done';
-  const open = !answer;
+  const open = !answer && !locked;
   // On a phone the card runs from margin to margin and its words stay on the note's line (board ReaderLayout, rule 1).
   const pad = useBoxPad(styles.card.borderWidth);
   return (
@@ -43,6 +45,7 @@ export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup
       <QuestionStem spans={q.stem} />
       <ChoiceList options={q.options} stateOf={(k) => optionState(k, answer, picked, q.correct)} onPick={open ? setPicked : undefined} />
       {open && picked ? <ConfidenceButtons onAnswer={(c) => onAnswer(picked, c)} /> : null}
+      {locked && !answer ? <Text style={[styles.note, { color: t.muted }]}>{`Answer shown while listening: ${q.correct}.`}</Text> : null}
       {answer?.status === 'sending' ? <Text style={[styles.note, { color: t.muted }]}>Checking your answer…</Text> : null}
       {answer?.status === 'failed' ? <SendProblem onRetry={onRetry} gone={answer.gone} /> : null}
       {done ? (

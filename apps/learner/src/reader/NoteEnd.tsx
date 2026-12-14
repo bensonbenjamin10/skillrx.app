@@ -3,7 +3,7 @@ import { Button, useReaderLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { readerButtons, useReaderTheme } from './theme';
 import { NoteBacklinks } from './concepts/NoteBacklinks';
-import type { FinishState } from './useFinish';
+import { finishFailedLine, type FinishState } from './useFinish';
 
 /**
  * The end of the note: Finish tells Rx the topic is done (then the first win, or Today). A failed send says so and
@@ -20,11 +20,7 @@ export function NoteEnd({ finish, finishedBefore, onFinish, note }: { finish: Fi
       <NoteBacklinks topic={note.slug} title={note.title} closed={note.closed} />
       <View style={[styles.end, { borderTopColor: t.border, marginLeft: -lane }]}>
         <Text style={[styles.text, { color: t.muted, paddingLeft: lane }]}>
-          {failed
-            ? finish.offline
-              ? "Couldn’t reach SkillRx to mark this topic done. Check your connection and try again. Nothing you’ve done is lost."
-              : "Couldn’t mark this topic done. Your place and answers are saved."
-            : "That’s the note. Your place and answers are saved on every device you use."}
+          {failed ? finishFailedLine(finish.offline) : 'That’s the note. Your place and answers are saved on every device you use.'}
         </Text>
         <Button
           label={failed ? 'Try again' : finishedBefore ? 'Back to Today' : 'Finish topic'}
