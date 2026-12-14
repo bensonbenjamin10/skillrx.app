@@ -27,6 +27,9 @@ describe('Rx’s lines when she types (board PlanStates)', () => {
     expect(cannotLine('oneSubject', W, null)).toBe('I can’t make a plan of one subject yet. I can put a subject first, give you days off, or shorten busy days.');
     expect(cannotLine('other', W, null)).toBe('I can’t change that yet. I can put a topic or subject first, give you days off, or shorten busy days.');
     expect(cannotLine('outsideWindow', W, null)).toBe('I can only change days from tomorrow to Sun 14 Mar.');
+    // Tomorrow alone, and no day left before the exam (review L3).
+    expect(cannotLine('outsideWindow', { ...W, to: W.from }, null)).toBe('I can only change tomorrow now.');
+    expect(cannotLine('outsideWindow', { ...W, to: W.today }, null)).toBe('There is no day left to change before your exam.');
     expect(cannotLine('tooMany', W, null)).toMatch(/more separate days/);
     expect(firstOffer('Neurology')).toBe('Neurology first');
     expect([inSentence('Neurology'), inSentence('GI and liver'), inSentence('HIV medicine'), inSentence('Infectious diseases')]).toEqual(['neurology', 'GI and liver', 'HIV medicine', 'infectious diseases']);

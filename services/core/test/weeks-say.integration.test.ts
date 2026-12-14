@@ -19,7 +19,7 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+91941${run.slice(1)}`;
-const phones = { meera: `+91942${run.slice(1)}`, asha: `+91943${run.slice(1)}`, fresh: `+91944${run.slice(1)}` };
+const phones = { meera: `+91942${run.slice(1)}`, asha: `+91943${run.slice(1)}`, fresh: `+91944${run.slice(1)}`, noor: `+91945${run.slice(1)}` };
 // An Obstetrics book, so other suites' fixtures in the same database stay out of its map.
 const book = `say-book-${run}`;
 const A = '/v1/admin/content';
@@ -94,7 +94,7 @@ beforeAll(async () => {
   await call('PUT', `${A}/books/${book}`, { title: 'Obstetrics fixture book', edition: '1e', shortLabel: 'OB1', specialtyId: 'obgyn' }, admin);
   for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [128, 'Endocarditis', 'Heart'], [310, 'Acute kidney injury', 'Kidney'], [405, 'Diabetes mellitus', null]] as const)
     expect((await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from: n * 7, to: n * 8 + 100 }, part }, admin)).status).toBe(200);
-  for (const who of ['meera', 'asha']) {
+  for (const who of ['meera', 'asha', 'noor']) {
     await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, token[who]);
     expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true, timezone: 'Asia/Kolkata' }, token[who])).status).toBe(200);
   }
@@ -213,6 +213,27 @@ describe('what the model answers is checked, and the day has a limit', () => {
     await sql`update path.plan_says set day = ${day(-1)} where doctor_id = ${id.fresh!}`;
     expect(await say('Off tomorrow', { days: [{ from: day(1), to: day(1), minutes: 'off' }] }, {}, 'fresh')).toMatchObject({ kind: 'preview' });
     expect(await count('fresh')).toEqual({ day: T, count: 1 });
+    // A day earlier than the one kept (she flew west, so her reading day is yesterday's again) is counted on the day
+    // kept: she is not told her requests are used, and the count does not start again (review M2).
+    await sql`update path.plan_says set day = ${day(1)}, count = 3 where doctor_id = ${id.fresh!}`;
+    expect(await say('Off tomorrow', { days: [{ from: day(1), to: day(1), minutes: 'off' }] }, {}, 'fresh')).toMatchObject({ kind: 'preview' });
+    expect(await count('fresh')).toEqual({ day: day(1), count: 4 });
+    await sql`update path.plan_says set count = ${WEEKS_SAY_PER_DAY} where doctor_id = ${id.fresh!}`;
+    expect((await call('POST', `${W}/say`, { text: 'Off tomorrow' }, token.fresh)).json.said).toMatchObject({ kind: 'busy', today: true });
+    expect(await count('fresh')).toEqual({ day: day(1), count: WEEKS_SAY_PER_DAY });
+  });
+
+  it('a proposal that waits on a subscription is still the plan she is changing (review M1)', async () => {
+    // Free reading holds 30 min a day: 45 needs a subscription, and the answer carries the proposal.
+    const long = await say('45 minutes on the day after tomorrow', { days: [{ from: day(2), to: day(2), minutes: '45' }] }, {}, 'noor');
+    expect(long).toMatchObject({ kind: 'preview', settings: { days: [{ from: day(2), to: day(2), minutes: 45 }] }, preview: { changed: false, reason: 'needsSubscription' } });
+    // "Also the day after off": the app sends what is on screen; Rx adds to it and the answer says again what it needs.
+    const more = await say('Also the day after off', { days: [{ from: day(3), to: day(3), minutes: 'off' }] }, { draft: long.settings, turns: ['45 minutes on the day after tomorrow'] }, 'noor');
+    expect(asked.at(-1)!.prompt).toContain(`The plan as it stands: ${day(2)}: 45 min.`);
+    expect(more).toMatchObject({ kind: 'preview', settings: { days: [{ from: day(2), to: day(2), minutes: 45 }, { from: day(3), to: day(3), minutes: 0 }] }, preview: { changed: false, reason: 'needsSubscription' } });
+    // The server alone decides: Apply of it is refused, and nothing was written.
+    expect((await call('PUT', W, { settings: more.settings, version: more.preview.version }, token.noor)).status).toBe(402);
+    expect(await weeks('noor')).toMatchObject({ version: 0, settings: { days: [], first: null } });
   });
 
   it('with no model on this deployment nothing is counted', async () => {

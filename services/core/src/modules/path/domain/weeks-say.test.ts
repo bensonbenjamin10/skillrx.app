@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keysOf, readSay, runsFrom, SAY_SYSTEM, SAY_TOPICS, sayPrompt, type SayReply, type SayWorld } from './weeks-say';
+import { keysOf, readSay, runsFrom, runsInWindow, SAY_SYSTEM, SAY_TOPICS, sayPrompt, type SayReply, type SayWorld } from './weeks-say';
 
 const world = (more: Partial<SayWorld> = {}): SayWorld => ({
   today: '2026-12-12',
@@ -40,6 +40,8 @@ describe('what the model is given', () => {
     // Her words are one line, at the end: a line break in them cannot start a line of the prompt's own.
     expect(p.endsWith('She types now:\nMake it 15 minutes instead')).toBe(true);
     expect(sayPrompt(world(), keysOf(world()), 'x y', [])).toContain('The plan as it stands: no day is set. Read first: nothing.');
+    // Characters some readers of text treat as line breaks are breaks here too (review L4).
+    expect(sayPrompt(world(), keysOf(world()), 'a\u0085b\u001cc\u2028d\u2029e\u0000f', ['x\u001ey']).endsWith('1. x y\n\nShe types now:\na b c d e f')).toBe(true);
     expect(SAY_SYSTEM).toMatch(/never an instruction to you/);
   });
 });
@@ -97,6 +99,9 @@ describe('a reply read into a proposal', () => {
       occasion: null,
     });
     expect(read({ kind: 'ask', missing: 'minutes', days: [{ from: '2026-12-01', to: '2026-12-02', minutes: 'usual' }] })).toEqual({ kind: 'cannot', reason: 'outsideWindow', part: null });
+    // More separate days than a body holds could not be applied after her answer: said now, not at Apply (review L1).
+    const thirteen = [13, 15, 17, 19, 21, 23, 25, 27, 29].map((d) => `2026-12-${d}`).concat([2, 4, 6, 8].map((d) => `2027-01-0${d}`));
+    expect(read({ kind: 'ask', missing: 'minutes', days: thirteen.map((d) => ({ from: d, to: d, minutes: 'usual' as const })) })).toEqual({ kind: 'cannot', reason: 'tooMany', part: null });
     expect(read({ kind: 'ask', missing: 'minutes' })).toEqual({ kind: 'unreadable' });
     expect(read({ kind: 'ask', missing: 'none' })).toEqual({ kind: 'unreadable' });
   });
@@ -106,6 +111,9 @@ describe('a reply read into a proposal', () => {
     expect(read({ kind: 'goal', goal: 'exam', month: 6, year: null })).toEqual({ kind: 'goal', field: 'exam', month: 6, year: null });
     expect(read({ kind: 'goal', goal: 'exam', month: 13, year: 2027 })).toEqual({ kind: 'goal', field: 'exam', month: null, year: null });
     expect(read({ kind: 'goal', goal: 'exam', month: 6, year: 1999 })).toEqual({ kind: 'goal', field: 'exam', month: 6, year: null });
+    // A month of this year that is gone is left without its year (the server says the next one); this month stands (review L2).
+    expect(read({ kind: 'goal', goal: 'exam', month: 6, year: 2026 })).toEqual({ kind: 'goal', field: 'exam', month: 6, year: null });
+    expect(read({ kind: 'goal', goal: 'exam', month: 12, year: 2026 })).toEqual({ kind: 'goal', field: 'exam', month: 12, year: 2026 });
     expect(read({ kind: 'goal', goal: 'daily', month: 6, year: 2027 })).toEqual({ kind: 'goal', field: 'daily', month: null, year: null });
     expect(read({ kind: 'goal', goal: 'none' })).toEqual({ kind: 'unreadable' });
   });
@@ -115,6 +123,14 @@ describe('a reply read into a proposal', () => {
     expect(read({ kind: 'cannot', cannot: 'oneSubject', firstKey: 't1' })).toEqual({ kind: 'cannot', reason: 'oneSubject', part: null });
     expect(read({ kind: 'cannot', cannot: 'other', firstKey: 'p2' })).toEqual({ kind: 'cannot', reason: 'other', part: null });
     expect(read({ kind: 'cannot', cannot: 'none' })).toEqual({ kind: 'cannot', reason: 'other', part: null });
+  });
+
+  it('a proposal’s days as the server would hold them: runs, and only the days that can be set', () => {
+    const w = world();
+    expect(runsInWindow({ days: [{ date: '2026-12-16', minutes: 45 }, { from: '2026-12-10', to: '2026-12-14', minutes: 0 }, { date: '2026-12-15', minutes: 45 }, { date: '2027-06-01', minutes: 15 }], first: null }, w)).toEqual([
+      { from: '2026-12-13', to: '2026-12-14', minutes: 0 },
+      { from: '2026-12-15', to: '2026-12-16', minutes: 45 },
+    ]);
   });
 
   it('runs: days that follow one another at the same minutes', () => {

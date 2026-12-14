@@ -55,7 +55,11 @@ export const WeeksSaid = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('goal'), field: z.enum(['exam', 'stage', 'daily']), line: z.string(), month: z.number().int().min(1).max(12).nullable(), year: z.number().int().nullable() }),
   /** Not something Your weeks can hold. `line` says what Rx can do instead; `offers` are those it can show at once ("Neurology first"). */
   z.object({ kind: z.literal('cannot'), reason: z.enum(['oneSubject', 'outsideWindow', 'tooMany', 'other']), line: z.string(), offers: z.array(WeeksSayChoice).max(3) }),
-  /** Too many requests this minute, or the day's `WEEKS_SAY_PER_DAY` are used (`today`). `note`: "Your plan hasn't changed." */
+  /**
+   * Too many requests this minute, or the day's `WEEKS_SAY_PER_DAY` are used (`today`). `note`: "Your plan hasn't
+   * changed." `retryAfterSeconds` is the soonest another try is worth making; with `today` the line says when
+   * ("try again tomorrow": her reading day turns at 4 am) and the app shows no countdown.
+   */
   z.object({ kind: z.literal('busy'), today: z.boolean(), line: z.string(), note: z.string(), retryAfterSeconds: z.number().int().positive() }),
   /** Rx did not answer, or what it answered could not be read. What she typed stays in the app. */
   z.object({ kind: z.literal('unavailable'), line: z.string() }),

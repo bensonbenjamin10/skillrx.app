@@ -16,9 +16,10 @@ export class DrizzlePlanSays implements PlanSays {
       .values({ doctorId, day, count: 1 })
       .onConflictDoUpdate({
         target: planSays.doctorId,
-        set: { day, count: sql`case when ${planSays.day} = ${day}::date then ${planSays.count} + 1 else 1 end` },
-        // An earlier day's row (a clock that stepped back) is left alone and refused: the count never runs twice over a day.
-        setWhere: sql`${planSays.day} < ${day}::date or (${planSays.day} = ${day}::date and ${planSays.count} < ${max})`,
+        // A day earlier than the one kept (she flew west, or a clock stepped back) is counted on the day kept: the
+        // count never starts again inside a day, and she is never told the day's requests are used when they are not.
+        set: { day: sql`greatest(${planSays.day}, ${day}::date)`, count: sql`case when ${planSays.day} >= ${day}::date then ${planSays.count} + 1 else 1 end` },
+        setWhere: sql`${planSays.day} < ${day}::date or ${planSays.count} < ${max}`,
       })
       .returning({ count: planSays.count });
     return rows.length > 0;

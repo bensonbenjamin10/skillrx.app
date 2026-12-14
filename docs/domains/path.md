@@ -622,6 +622,8 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
   reason and the time only; `AI_CALL` holds no prompt).
 - **The plan it changes** is the settings kept, or the proposal on screen (`draft`) while that proposal could
   still be applied; a draft that no longer can (a date gone by, a topic read) is read as no draft, never refused.
+  A draft that waits on a subscription is still what she sees, so it stays the plan to change: "also Friday off"
+  adds to it, and the answer says again that it needs a subscription (`PUT` refuses it with 402 until she has one).
   The model answers only the days that change; `usual` puts a day back to her everyday time.
 - **A change is judged as the preview judges it** (`previewOf`, so as a write would): the days she named are "those
   days" of the line, and `occasion` (`nights`, `posting`, `leave`, `exam`) goes back with any later preview. A day
@@ -630,7 +632,8 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
   `cannot` with the write's own sentence.
 - **Limits.** `WEEKS_SAY_PER_DAY` (20) requests a doctor a reading day, counted in `path.plan_says` by one
   statement (two requests at once cannot both take the last one; it holds across replicas), and 6 a minute in the
-  process. Over either the answer is `busy` with its line and "Your plan hasn’t changed."; the guided questions
+  process. A reading day earlier than the one kept (she flew west, or a clock stepped back) is counted on the day
+  kept: the count never starts again inside a day, and she is never told her requests are used when they are not. Over either the answer is `busy` with its line and "Your plan hasn’t changed."; the guided questions
   still work. A request refused by the minute's limit is not counted against the day. With no model configured
   the answer is `unavailable` and nothing is counted. A model that fails or runs out of its 8 seconds **is**
   counted: the call was made.
@@ -649,7 +652,8 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
 - KNOWN LIMITS:
   - Words not on a board (the boards settle "Which nights?", the exam date's line and the one-subject line): "How
     long on those days?" and its variants, the goal lines for the stage and the everyday time and for an exam with
-    no month, `cannot` for `other`, `outsideWindow` and `tooMany`, and the day's-limit line. They go to the design
+    no month, `cannot` for `other`, `outsideWindow` (with "I can only change tomorrow now." and "There is no day
+    left to change before your exam.") and `tooMany`, and the day's-limit line. They go to the design
     thread with the composer's design pass.
   - A repeating wish ("weekends") is read four weeks ahead, not to the exam.
   - The minute's limit is per process: with several replicas a doctor could pass it by as many times. The day's
@@ -657,6 +661,13 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
   - `turns` are her own earlier lines only; Rx's questions between them are not sent back, so an answer to "Which
     nights?" is typed as a whole request or given by a chip.
   - Speech is not here: the app sends text. Voice is a later slice (R1 slice 6).
+  - "I can put neurology first" lowers the first letter of a subject's title; a title that opens with a person's
+    name ("Parkinson's disease") would be lowered too. Subjects are the book's parts, none of which does.
+  - `retryAfterSeconds` for the day's limit is an hour, not the time to 4 am: the line says "try again tomorrow"
+    and the app shows no countdown.
+  - Her plan is laid before the limits are looked at, so a busy answer still costs a reading of the plan (no more
+    than a preview costs); the model is what the limits guard.
+  - `options.examples` is read as none by an app that reaches a server from before it (`.default([])`).
 
 ## The taster (spine step 8)
 

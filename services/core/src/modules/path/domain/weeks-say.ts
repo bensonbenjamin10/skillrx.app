@@ -85,8 +85,8 @@ export function keysOf(w: Pick<SayWorld, 'parts' | 'topics'>): SayKeyed[] {
 
 const sameFirst = (a: WeeksFirst, b: WeeksFirst): boolean => (a.kind === 'topic' ? b.kind === 'topic' && a.slug === b.slug : b.kind === 'part' && a.title === b.title);
 const day = (iso: string): string => `${iso} ${WEEKDAYS[weekday(iso)]}`;
-/** One line of text, so nothing she typed can start a line of the prompt's own. */
-const oneLine = (s: string): string => s.replace(/\s+/g, ' ').trim();
+/** One line of text, so nothing she typed can start a line of the prompt's own (control characters count as breaks: some readers of text treat them so). */
+const oneLine = (s: string): string => s.replace(/[\s\p{Cc}\p{Zl}\p{Zp}]+/gu, ' ').trim();
 
 /** What the model is given: the calendar, the plan as it stands, what may be read first, and her words. */
 export function sayPrompt(w: SayWorld, keys: readonly SayKeyed[], text: string, turns: readonly string[]): string {
@@ -147,6 +147,13 @@ function byDate(runs: readonly WeeksRun[]): Map<string, WeekMinutes> {
   return out;
 }
 
+/** A proposal's days as the server would hold them: runs in date order, only the days that can be set. */
+export function runsInWindow(body: WeeksSettingsBody, w: Pick<SayWorld, 'from' | 'to'>): WeeksRun[] {
+  const days = new Map<string, WeekMinutes>();
+  for (const d of body.days) for (const date of inWindow('date' in d ? { from: d.date, to: d.date } : d, w).dates) days.set(date, d.minutes);
+  return runsFrom(days);
+}
+
 /** Minutes by date as runs, in date order. */
 export function runsFrom(days: ReadonlyMap<string, WeekMinutes>): WeeksRun[] {
   const runs: WeeksRun[] = [];
@@ -180,7 +187,9 @@ export function readSay(reply: SayReply, w: SayWorld, keys: readonly SayKeyed[])
     if (reply.goal === 'none') return { kind: 'unreadable' };
     const month = reply.goal === 'exam' && reply.month !== null && reply.month >= 1 && reply.month <= 12 ? reply.month : null;
     const thisYear = Number(w.today.slice(0, 4));
-    const year = month !== null && reply.year !== null && reply.year >= thisYear && reply.year <= thisYear + 6 ? reply.year : null;
+    // A month of this year that is gone is not when her exam is: the year is left for the server to say (the next such month).
+    const gone = reply.year === thisYear && month !== null && month < Number(w.today.slice(5, 7));
+    const year = month !== null && reply.year !== null && reply.year >= thisYear && reply.year <= thisYear + 6 && !gone ? reply.year : null;
     return { kind: 'goal', field: reply.goal, month, year };
   }
   if (reply.kind === 'cannot') return { kind: 'cannot', reason: reply.cannot === 'oneSubject' ? 'oneSubject' : 'other', part: reply.cannot === 'oneSubject' && keyed?.first.kind === 'part' ? keyed : null };
@@ -188,6 +197,8 @@ export function readSay(reply: SayReply, w: SayWorld, keys: readonly SayKeyed[])
     if (reply.missing === 'minutes') {
       const dates = [...new Set(reply.days.flatMap((s) => inWindow(s, w).dates))].sort();
       if (!dates.length) return reply.days.length ? { kind: 'cannot', reason: 'outsideWindow', part: null } : { kind: 'unreadable' };
+      // Whatever she answers, those days are set beside the ones that stand: more runs than a body holds cannot be applied.
+      if (!bodyWith(w, new Map(dates.map((d) => [d, 0 as WeekMinutes])), w.baseline.first)) return { kind: 'cannot', reason: 'tooMany', part: null };
       return { kind: 'ask', missing: 'minutes', dates, days: runsFrom(new Map(dates.map((d) => [d, 0 as WeekMinutes]))), occasion };
     }
     if (reply.missing !== 'days') return { kind: 'unreadable' };

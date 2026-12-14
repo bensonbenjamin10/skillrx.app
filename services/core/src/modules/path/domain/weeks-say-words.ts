@@ -37,8 +37,11 @@ export const yearOf = (month: number, today: string): number => Number(today.sli
 const CAN = 'give you days off, or shorten busy days';
 
 /** "I can't make a plan of one subject yet. I can put neurology first, give you days off, or shorten busy days." (the board). */
-export function cannotLine(reason: 'oneSubject' | 'outsideWindow' | 'tooMany' | 'other', w: { today: string; to: string }, part: string | null): string {
+export function cannotLine(reason: 'oneSubject' | 'outsideWindow' | 'tooMany' | 'other', w: { today: string; from: string; to: string }, part: string | null): string {
   if (reason === 'oneSubject') return `I can’t make a plan of one subject yet. I can put ${part ? inSentence(part) : 'a subject'} first, ${CAN}.`;
+  // No day left before the exam, or tomorrow alone (not on the board).
+  if (reason === 'outsideWindow' && w.to < w.from) return 'There is no day left to change before your exam.';
+  if (reason === 'outsideWindow' && w.to === w.from) return 'I can only change tomorrow now.';
   if (reason === 'outsideWindow') return `I can only change days from tomorrow to ${dayFar(w.to, w.today)}.`;
   if (reason === 'tooMany') return 'That’s more separate days than I can set at once. Try a shorter stretch.';
   return `I can’t change that yet. I can put a topic or subject first, ${CAN}.`;

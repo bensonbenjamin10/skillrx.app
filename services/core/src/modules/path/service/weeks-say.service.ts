@@ -7,7 +7,7 @@ import { MinuteWindow } from '../domain/minute-window';
 import { settingsOf } from '../domain/weeks';
 import { previewOf, type PreviewWorld } from '../domain/weeks-preview';
 import { daysLabel, runsOfDates } from '../domain/weeks-preview-words';
-import { keysOf, readSay, SAY_SYSTEM, sayPrompt, type SayRead, type SayWorld } from '../domain/weeks-say';
+import { keysOf, readSay, runsInWindow, SAY_SYSTEM, sayPrompt, type SayRead, type SayWorld } from '../domain/weeks-say';
 import { askLine, BUSY_NOTE, busyLine, cannotLine, firstOffer, goalLine, UNAVAILABLE_LINE, yearOf } from '../domain/weeks-say-words';
 import { optionsOf } from '../domain/weeks-view';
 import { PLAN_SAYS, type PlanSays } from '../repository/plan-says';
@@ -56,7 +56,7 @@ export class WeeksSayService {
 
     const inOrder = [...world.topics].sort((a, b) => (order.get(a.slug) ?? 0) - (order.get(b.slug) ?? 0));
     const options = optionsOf({ context: c, dailyMinutes, freeMinutesPerDay: c.freeMinutesPerDay, firstMock: world.firstMock, topics: inOrder, tasterSlug: this.taster.slug() });
-    const w: SayWorld = { today: c.today, from: options.from, to: options.to, exam: world.exam, firstMock: world.firstMock, dailyMinutes: c.dailyMinutes, baseline: this.baseline(body.draft, world), parts: options.parts, topics: options.topics };
+    const w: SayWorld = { today: c.today, from: options.from, to: options.to, exam: world.exam, firstMock: world.firstMock, dailyMinutes: c.dailyMinutes, baseline: this.baseline(body.draft, world, options), parts: options.parts, topics: options.topics };
     const keys = keysOf(w);
     const reply = await this.ai.structured({ purpose: 'plan.rx', system: SAY_SYSTEM, prompt: sayPrompt(w, keys, body.text, body.turns ?? []), schema: SayReplySchema, maxOutputTokens: SAY_MAX_OUTPUT_TOKENS, timeoutMs: SAY_TIMEOUT_MS, effort: 'low' });
     if (!reply.ok) return done(UNAVAILABLE, { code: reply.code });
@@ -64,12 +64,17 @@ export class WeeksSayService {
     return done(this.answer(read, world, w), { read: read.kind, latencyMs: reply.latencyMs, ...('reason' in read ? { reason: read.reason } : {}), ...('missing' in read ? { missing: read.missing } : {}), ...('field' in read ? { field: read.field } : {}) });
   }
 
-  /** The plan to change: the proposal on screen while it could still be applied, else the settings kept. */
-  private baseline(draft: Body['draft'], world: PreviewWorld): WeeksSettings {
+  /**
+   * The plan to change: the proposal on screen while it could still be applied, else the settings kept. A proposal
+   * that waits on a subscription is still what she sees, so "also Friday off" adds to it and the answer says again
+   * that it needs one.
+   */
+  private baseline(draft: Body['draft'], world: PreviewWorld, window: { from: string; to: string }): WeeksSettings {
     const kept = settingsOf(world.kept, world.context);
     if (!draft) return kept;
     const seen = previewOf({ settings: draft, step: 'final', days: null, occasion: null }, world);
-    return seen.ok && seen.preview.reason !== 'needsSubscription' ? seen.preview.settings : kept;
+    if (!seen.ok) return kept;
+    return seen.preview.reason === 'needsSubscription' ? { days: runsInWindow(draft, window), first: draft.first } : seen.preview.settings;
   }
 
   private answer(read: SayRead, world: PreviewWorld, w: SayWorld): WeeksSaid {
