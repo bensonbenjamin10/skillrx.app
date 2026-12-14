@@ -1,6 +1,6 @@
 import { font, type } from '@skillrx/tokens';
 import { StatusStrip, useReaderLayout } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { backHead, backRowHead, backRowLine } from './alsoIn';
 import { useBacklinks } from './useBacklinks';
@@ -13,6 +13,9 @@ const SKELETON = [
   [70, 74],
 ] as const;
 const LOADING_TITLE = 'This note comes up in other places';
+/** The web: a row is a link, so Enter (and Space) open it; react-native-web does not for a link with no address. */
+const enterKeys = (go: () => void) =>
+  (Platform.OS === 'web' ? { onKeyDown: (e: { key: string; preventDefault: () => void }) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go()) } : {}) as object;
 
 /**
  * "This note comes up in N other places" (boards LinkBackPhone, LinkBackPortrait, LinkBackWeb), over the end of the
@@ -20,7 +23,7 @@ const LOADING_TITLE = 'This note comes up in other places';
  * A row opens that note at its section, with the way back here. Nothing shows when nothing links here, or offline.
  * The list has no line under it: the end of the note's own line closes it.
  */
-export function NoteBacklinks({ topic, title }: { topic: string; title: string }) {
+export function NoteBacklinks({ topic, title, closed }: { topic: string; title: string; closed: boolean }) {
   const t = useReaderTheme();
   const state = useBacklinks(topic);
   const here = useHere(title);
@@ -29,7 +32,8 @@ export function NoteBacklinks({ topic, title }: { topic: string; title: string }
   const edge = { marginLeft: -lane };
   const words = { paddingLeft: lane };
   const head = state.kind === 'ready' ? backHead(state.links) : null;
-  if (state.kind === 'none' || (state.kind === 'ready' && !head)) return null;
+  // Once today's free reading is used another note would open on the limit: the list waits for tomorrow.
+  if (closed || state.kind === 'none' || (state.kind === 'ready' && !head)) return null;
   const heading = <Text accessibilityRole="header" aria-level={2} style={[styles.title, { color: t.ink }]}>{head?.title ?? LOADING_TITLE}</Text>;
   if (state.kind === 'failed') {
     return (
@@ -62,6 +66,7 @@ export function NoteBacklinks({ topic, title }: { topic: string; title: string }
                 accessibilityLabel={`${backRowHead(p)}. ${p.line}`}
                 accessibilityHint="Opens that note at its section"
                 onPress={() => openNoteAt(p, here)}
+                {...enterKeys(() => openNoteAt(p, here))}
                 style={({ pressed }) => [styles.row, styles.link, words, { borderTopColor: t.border }, pressed && { backgroundColor: t.panel }]}
               >
                 <View style={styles.words}>

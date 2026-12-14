@@ -282,7 +282,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
-      {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title }} />}
+      {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} />}
       </View>
       </NoteContexts>
     </ReaderScreen>

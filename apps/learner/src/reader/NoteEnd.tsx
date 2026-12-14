@@ -11,13 +11,13 @@ import type { FinishState } from './useFinish';
  * phone the dividing line and the button run from margin to margin, into the mark lane; only the words start on the
  * note's line (board ReaderLayout, rule 1). Over it, the other notes that link here (`NoteBacklinks`).
  */
-export function NoteEnd({ finish, finishedBefore, onFinish, note }: { finish: FinishState; finishedBefore: boolean; onFinish: () => void; note: { slug: string; title: string } }) {
+export function NoteEnd({ finish, finishedBefore, onFinish, note }: { finish: FinishState; finishedBefore: boolean; onFinish: () => void; note: { slug: string; title: string; closed: boolean } }) {
   const t = useReaderTheme();
   const failed = finish.state === 'failed';
   const lane = useReaderLayout().markLane;
   return (
     <View style={styles.wrap}>
-      <NoteBacklinks topic={note.slug} title={note.title} />
+      <NoteBacklinks topic={note.slug} title={note.title} closed={note.closed} />
       <View style={[styles.end, { borderTopColor: t.border, marginLeft: -lane }]}>
         <Text style={[styles.text, { color: t.muted, paddingLeft: lane }]}>
           {failed

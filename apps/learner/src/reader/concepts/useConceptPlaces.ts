@@ -17,7 +17,9 @@ export function useConceptPlaces(slug: string | null, from: string, online: bool
   useEffect(() => {
     if (!slug || kept.current.has(slug) || !online) return;
     let live = true;
-    setGot({ slug, state: { kind: 'loading' } });
+    setGot({ slug, state: NONE });
+    // The grey chips stand in only when it is slow (design pass on PR 170): a quick answer grows the peek once.
+    const slow = setTimeout(() => setGot((g) => (g?.slug === slug && g.state === NONE ? { slug, state: LOADING } : g)), SLOW_MS);
     client.concepts.places({ slug }, { from }).then(
       (places) => {
         kept.current.set(slug, places);
@@ -27,13 +29,18 @@ export function useConceptPlaces(slug: string | null, from: string, online: bool
     );
     return () => {
       live = false;
+      clearTimeout(slow);
     };
   }, [slug, from, online, client]);
   if (!slug) return NONE;
   const have = kept.current.get(slug);
   if (have) return { kind: 'ready', places: have };
-  return got?.slug === slug ? got.state : online ? LOADING : NONE;
+  // Offline while it was coming: its answer is not waited for, so nothing stands in for it.
+  if (!online) return NONE;
+  return got?.slug === slug ? got.state : NONE;
 }
 
+/** How long "Also in" may take before grey chips hold its place. */
+const SLOW_MS = 300;
 const NONE: PlacesState = { kind: 'none' };
 const LOADING: PlacesState = { kind: 'loading' };

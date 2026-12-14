@@ -94,6 +94,8 @@ export function useConceptPeek({ topic, state, pos, meter, ids, sections, select
   const term = useRef<unknown>(null);
   // The note's pane in the window, measured as a peek opens: a docked card centres on it and the term moves up under its bar.
   const [pane, setPane] = useState<{ x: number; y: number; width: number } | null>(null);
+  // A phone: the room under the term for the sheet.
+  const [sheetRoom, setSheetRoom] = useState<number | undefined>(undefined);
   // The peek last opened, kept while it closes: the sheet or card goes out with its words in it.
   const [last, setLast] = useState(open);
   if (open && open !== last) setLast(open);
@@ -135,7 +137,10 @@ export function useConceptPeek({ topic, state, pos, meter, ids, sections, select
         setPane({ x, y: top, width });
         if (!phone || !at) return;
         const clear = Math.min(top + height * SHEET_FROM, top + height - (online ? SHEET_TALL_ALSO : SHEET_TALL) - at.height - UNDER_BAR);
-        if (at.y > clear) scrollBy(at.y - top - UNDER_BAR);
+        const moved = at.y > clear;
+        if (moved) scrollBy(at.y - top - UNDER_BAR);
+        // The sheet stops short of the term, wherever it now is: what does not fit scrolls inside it.
+        setSheetRoom(top + height - ((moved ? top + UNDER_BAR : at.y) + at.height + UNDER_BAR));
       });
     },
     [phone, scrollBy, scrollY, scrollRef, current, online],
@@ -191,11 +196,16 @@ export function useConceptPeek({ topic, state, pos, meter, ids, sections, select
     else goThere(peek.home);
   }, [peek, goHere, goThere]);
   // "Also in": a chip goes as the second button does, to its section here or its note.
-  const places = useConceptPlaces(open?.slug ?? null, topic.topic.slug, online);
+  const places = useConceptPlaces(shown?.slug ?? null, topic.topic.slug, online);
   const sectionOf = useCallback((block: string) => sectionIndexAt(sections, ids.indexOf(block)), [sections, ids]);
   // A section past today's free reading is not drawn: it has no chip.
   const drawn = useCallback((block: string) => ids.indexOf(block) >= 0 && (meter.readable === null || ids.indexOf(block) <= meter.readable), [ids, meter.readable]);
-  const ready = places.kind === 'ready' ? { ...places.places, inThisNote: places.places.inThisNote.filter((p) => drawn(p.block)) } : null;
+  // Another note is left out offline (it may not be on this device) and once today's free reading is used: it would
+  // open on the limit, and the board says so before the tap, never after.
+  const away = online && meter.readable === null;
+  // Its home note is "Taught in", never repeated here (the server leaves it out; this holds if it ever did not).
+  const others = places.kind === 'ready' ? places.places.otherNotes.filter((n) => n.topic !== peek?.home.topic) : [];
+  const ready = places.kind === 'ready' ? { ...places.places, inThisNote: places.places.inThisNote.filter((p) => drawn(p.block)), otherNotes: away ? others : [], otherNotesTotal: away ? places.places.otherNotesTotal - (places.places.otherNotes.length - others.length) : 0 } : null;
   const groups = ready && shown ? alsoGroups(ready, shown.block, sectionOf, all) : null;
   const chip = useCallback((c: AlsoChip) => (c.place.topic ? goThere({ topic: c.place.topic, block: c.place.block }) : goHere(c.place.block)), [goHere, goThere]);
   const also = places.kind === 'none' || (groups && !groups.length) ? null : <AlsoIn groups={groups} onChip={chip} onMore={() => setAll(true)} />;
@@ -241,7 +251,7 @@ export function useConceptPeek({ topic, state, pos, meter, ids, sections, select
   const toast = <NoteToast line={card.line} onDone={card.done} style={TOAST_GAP} />;
   const body = peek && mine && button ? <ConceptPeekBody peek={peek} standing={mine} button={button} wide={!phone} keys={Platform.OS === 'web' && !phone} also={also} toast={toast} actions={{ onClose: close, onSecond: second, onPlans: plans, save }} /> : null;
   const overlay = phone ? (
-    <ConceptPeekSheet open={!!open && !!body} onClose={close}>{body}</ConceptPeekSheet>
+    <ConceptPeekSheet open={!!open && !!body} maxHeight={sheetRoom} onClose={close}>{body}</ConceptPeekSheet>
   ) : (
     <ConceptPeekFloat open={!!open && !!body} at={shown?.at ?? null} label={peek ? `Concept: ${peek.name}` : 'Concept'} pane={pane} onDock={dock} onClose={close}>{body}</ConceptPeekFloat>
   );
