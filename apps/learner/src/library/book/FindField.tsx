@@ -16,13 +16,17 @@ interface Props {
   /** Enter (or Search on the keyboard) opens the first result. */
   onSubmit: () => void;
   placeholder: string;
+  /** Its name for a screen reader ("Find in Saved"). */
+  label?: string;
+  /** What a screen reader hears it does. */
+  hint?: string;
 }
 
 /**
  * The Library's one search box (rule 5): "Find a chapter, topic or number", a ✕ that clears what was typed, and Cancel
  * while Find is open. Drawn without an icon font: the magnifier is a ring and a handle.
  */
-export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(function FindField({ value, onChange, active, onFocus, onCancel, onSubmit, placeholder }, ref) {
+export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(function FindField({ value, onChange, active, onFocus, onCancel, onSubmit, placeholder, label = 'Find in the Library', hint = 'Finds a part, section, chapter or note as you type' }, ref) {
   return (
     <View style={styles.row}>
       <View style={[styles.box, active && styles.active]}>
@@ -32,8 +36,8 @@ export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(funct
         </View>
         <TextInput
           ref={ref}
-          accessibilityLabel="Find in the Library"
-          accessibilityHint="Finds a part, section, chapter or note as you type"
+          accessibilityLabel={label}
+          accessibilityHint={hint}
           placeholder={placeholder}
           placeholderTextColor={color.muted}
           value={value}
