@@ -128,6 +128,12 @@ export const SearchQuestionHit = z.object({
   excerpt: z.string().max(SEARCH_EXCERPT_MAX + 2),
   matches: z.array(MatchRange),
   matchedBy: MatchedBy,
+  /**
+   * Where she stands on it, by Saved's own rule (`SavedItem.standing`): her latest counted answer, warm-up or in
+   * the note; practice does not move it. The row's "got it wrong". It never says which option was right.
+   * The server always sends it; absent (a server from before this field) reads as not tried.
+   */
+  standing: z.enum(['right', 'wrong', 'notTried']).optional(),
 });
 export type SearchQuestionHit = z.infer<typeof SearchQuestionHit>;
 

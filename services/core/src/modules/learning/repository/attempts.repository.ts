@@ -68,7 +68,8 @@ export class DrizzleAttempts implements Attempts {
     return this.handle.db
       .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, correct: attempts.correct, answeredAt: attempts.answeredAt })
       .from(attempts)
-      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), inArray(attempts.topicSlug, [...topicSlugs])));
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), inArray(attempts.topicSlug, [...topicSlugs])))
+      .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
   }
 
   async hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean> {
