@@ -14,12 +14,13 @@ export const linkLook = (s: ConceptStanding | undefined): LinkLook => (s && s.mi
 /**
  * Whether a concept's words in this note are a link at all (D-77, Benson 14 Dec 2026): a concept with no live home is
  * not in the note read, and one whose home is outside her book reads as plain text too (no underline, no peek, no Save
- * as card) until the note is in her book again. Its home in this note is always a link. No standing yet: a link, as new.
+ * as card) until the note is in her book again. Its home in this note is always a link. With no standing for it (her
+ * state could not be read) a home in another note is plain text: a link that might lead nowhere is worse than none.
  */
 export function linkLookFor(p: ConceptPeek | undefined, s: ConceptStanding | undefined): LinkLook | null {
   if (!p) return null;
-  if (!p.here && s && !s.homeInYourBook) return null;
-  return linkLook(s);
+  if (p.here) return linkLook(s);
+  return s?.homeInYourBook ? linkLook(s) : null;
 }
 
 /**

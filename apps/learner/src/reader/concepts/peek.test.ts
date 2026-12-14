@@ -25,7 +25,8 @@ describe('the link', () => {
   });
   it('is a link again once its home is back in her book', () => expect(linkLookFor(peek(), s({ missed: 2 }))).toBe('missed'));
   it('stays a link where its home is this note', () => expect(linkLookFor(peek({ here: true }), s({ homeInYourBook: false }))).toBe('link'));
-  it('is a link, as new, before her standing arrives', () => expect(linkLookFor(peek(), undefined)).toBe('link'));
+  it('is plain text for a home in another note when her standing could not be read', () => expect(linkLookFor(peek(), undefined)).toBeNull());
+  it('stays a link, as new, for its home in this note with no standing', () => expect(linkLookFor(peek({ here: true }), undefined)).toBe('link'));
 });
 
 describe('the record line', () => {
