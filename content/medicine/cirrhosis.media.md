@@ -63,3 +63,24 @@ step by step teaches better by doing than anything here).
   thresholds unchanged. Note: Baveno VIII refines recompensation (criteria held over 6 months, Child-Pugh A); the note
   correctly attributes the 12-month rule to Baveno VII. Product decision whether to move the note to Baveno VIII.
 - Fixed: q-cir-wilson distractor D (A1AT liver disease in the young is not "with lung disease"; emphysema is adult).
+
+## Baveno VIII update (14 Dec 2026)
+
+Moved from Baveno VII (2022) to Baveno VIII (Berzigotti A et al, Baveno VIII Faculty, J Hepatol 2026, published online
+19 Aug 2026, doi 10.1016/j.jhep.2026.07.030; read from the pre-proof and the WGO and AGA summaries).
+
+- Changed: recompensation (statement 7.4) now needs all criteria held for more than 6 consecutive months (was 12) with
+  Child-Pugh A5/A6, ascites gone on imaging off diuretics, no clinical HE off HE drugs, no recurrent variceal bleed;
+  6-monthly review and HCC surveillance continue (7.13, 7.14); NSBB stopped only if CSPH resolution is confirmed
+  (7.18). In `b-cir-stages`, summary `p-cir-decomp`, and new card `c-cir-recomp`.
+- Changed: CSPH rule-in (1.16) adds spleen stiffness over 55 kPa (100 Hz) and a 75% or higher ANTICIPATE/NICER
+  probability; LSM 25 kPa limited to viral, alcohol and non-obese MASLD; grey zone reassessed at 12 months. Table
+  row `r-bv-rule-in`, `b-cir-hvpg`, summary, `c-cir-csph`.
+- Changed: endoscopy avoidance in NSBB-ineligible patients (1.19) adds spleen stiffness under 40 kPa; platelets
+  150,000 or more. Row `r-bv-20`.
+- Changed: decompensation (3.3) is clinically evident ascites and overt HE grade 2 or more. NSBB not used without CSPH
+  (3.16); EVL for large varices when NSBB cannot be taken (3.19). `b-cir-nsbb`.
+- Unchanged and confirmed: LSM 10/15 kPa (1.3), rule-out 15 kPa with platelets 150,000 (1.15), carvedilol preferred
+  (3.15), no screening scope on an NSBB (3.18).
+- Verify: no Baveno VIII carvedilol dose found in the text read. The 6.25 mg once daily, then twice daily (12.5 mg a
+  day) schedule is kept as Baveno VII gave it (`b-cir-nsbb`, `q-cir-nsbb`, `c-cir-carvedilol`).

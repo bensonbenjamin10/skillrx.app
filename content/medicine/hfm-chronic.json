@@ -1,0 +1,3399 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hfm-chronic",
+    "title": "Chronic heart failure: four pillars, devices and advanced care",
+    "book": "harrisons-21e",
+    "chapter": 258,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "GDMT",
+      "Guideline-directed medical therapy",
+      "HFrEF treatment",
+      "Sacubitril valsartan",
+      "SGLT2 inhibitors in heart failure",
+      "HFpEF treatment",
+      "Cardiac resynchronisation therapy",
+      "ICD in heart failure",
+      "LVAD",
+      "Heart transplant",
+      "Iron deficiency in heart failure",
+      "Vericiguat"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1940,
+      "to": 1953
+    },
+    "guidelines": [
+      "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+      "2023 Focused Update of the 2021 ESC heart failure guidelines",
+      "2022 AHA/ACC/HFSA Guideline for the management of heart failure",
+      "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy",
+      "National List of Essential Medicines 2022 (India)",
+      "ICMR National Heart Failure Registry"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T21:00:00Z"
+  },
+  "warmup": [
+    "q-hfmc-sequence",
+    "q-hfmc-crt"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hfmc-pillars",
+      "level": 1,
+      "text": "HFrEF: the four pillars and how to titrate them",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-pillars-intro",
+      "content": [
+        {
+          "text": "In heart failure with reduced ejection fraction (EF 40% or less), four drug classes each lower death and hospital admission, and their benefits add up: an "
+        },
+        {
+          "text": "ARNI",
+          "bold": true
+        },
+        {
+          "text": " (or an ACE inhibitor or ARB), an "
+        },
+        {
+          "text": "evidence-based beta-blocker",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "mineralocorticoid receptor antagonist (MRA)",
+          "bold": true
+        },
+        {
+          "text": " and an "
+        },
+        {
+          "text": "SGLT2 inhibitor",
+          "bold": true
+        },
+        {
+          "text": ". ESC 2021 and ACC/AHA/HFSA 2022 give all four a class I recommendation. Together they cut all-cause mortality far more than any one of them alone. Loop diuretics relieve congestion but do not change survival, so they are dosed to symptoms, at the lowest dose that keeps the patient dry."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfmc-pillars-table",
+      "caption": "The four pillars: start, target and the trial behind each",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Drug: start, then target",
+        "Key trial",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-arni",
+          "cells": [
+            [
+              {
+                "text": "ARNI"
+              }
+            ],
+            [
+              {
+                "text": "Sacubitril/valsartan 24/26 mg twice daily, then 97/103 mg twice daily"
+              }
+            ],
+            [
+              {
+                "text": "PARADIGM-HF: beat enalapril on CV death and HF admission"
+              }
+            ],
+            [
+              {
+                "text": "Hypotension, potassium, creatinine; angioedema. 36 hours off an ACE inhibitor first."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acei",
+          "cells": [
+            [
+              {
+                "text": "ACE inhibitor (or ARB if intolerant)"
+              }
+            ],
+            [
+              {
+                "text": "Enalapril 2.5 mg twice daily to 10 to 20 mg twice daily; ramipril 2.5 mg daily to 10 mg daily. ARB: candesartan 4 to 32 mg daily, valsartan 40 to 160 mg twice daily"
+              }
+            ],
+            [
+              {
+                "text": "CONSENSUS, SOLVD; CHARM-Alternative for ARB"
+              }
+            ],
+            [
+              {
+                "text": "Cough (switch to ARB), angioedema, potassium, creatinine."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bb",
+          "cells": [
+            [
+              {
+                "text": "Beta-blocker"
+              }
+            ],
+            [
+              {
+                "text": "Bisoprolol 1.25 mg to 10 mg daily; carvedilol 3.125 mg to 25 mg twice daily; metoprolol succinate 12.5 to 25 mg to 200 mg daily"
+              }
+            ],
+            [
+              {
+                "text": "CIBIS-II, COPERNICUS, MERIT-HF"
+              }
+            ],
+            [
+              {
+                "text": "Bradycardia, fatigue, transient worsening. Only these evidence-based agents (nebivolol in the elderly, SENIORS)."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mra",
+          "cells": [
+            [
+              {
+                "text": "MRA"
+              }
+            ],
+            [
+              {
+                "text": "Spironolactone 12.5 to 25 mg to 50 mg daily; eplerenone 25 mg to 50 mg daily"
+              }
+            ],
+            [
+              {
+                "text": "RALES, EMPHASIS-HF"
+              }
+            ],
+            [
+              {
+                "text": "Hyperkalaemia; gynaecomastia with spironolactone (switch to eplerenone)."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sglt2",
+          "cells": [
+            [
+              {
+                "text": "SGLT2 inhibitor"
+              }
+            ],
+            [
+              {
+                "text": "Dapagliflozin 10 mg daily or empagliflozin 10 mg daily; no titration"
+              }
+            ],
+            [
+              {
+                "text": "DAPA-HF, EMPEROR-Reduced"
+              }
+            ],
+            [
+              {
+                "text": "Genital mycotic infection, volume depletion, rare euglycaemic ketoacidosis; small early eGFR dip."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfmc-washout-pearl",
+      "content": [
+        {
+          "text": "Never give sacubitril/valsartan and an ACE inhibitor together. Neprilysin and ACE both break down bradykinin, so blocking both risks "
+        },
+        {
+          "text": "angioedema",
+          "bold": true
+        },
+        {
+          "text": ". Stop the ACE inhibitor and wait "
+        },
+        {
+          "text": "36 hours",
+          "bold": true
+        },
+        {
+          "text": " before the first ARNI dose. An ARB needs no washout."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-order",
+      "content": [
+        {
+          "text": "Older teaching started an ACE inhibitor, pushed it to target, then added a beta-blocker, and so on, over many months. Current guidance is to start "
+        },
+        {
+          "text": "all four early",
+          "bold": true
+        },
+        {
+          "text": ", in any practical order, often within 2 to 4 weeks, because each lowers risk within weeks. "
+        },
+        {
+          "text": "Low doses of four drugs beat a full dose of one.",
+          "bold": true
+        },
+        {
+          "text": " ACC/AHA/HFSA 2022 prefers an "
+        },
+        {
+          "text": "ARNI",
+          "bold": true
+        },
+        {
+          "text": " over an ACE inhibitor (class I) and switches a stable patient on an ACE inhibitor to an ARNI; ESC 2021 uses the ARNI in place of the ACE inhibitor and allows it first line. An SGLT2 inhibitor needs no titration and barely lowers BP, so it is easy to start on day one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-washout",
+      "questionId": "q-hfmc-washout"
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-titrate",
+      "content": [
+        {
+          "text": "Titrate every "
+        },
+        {
+          "text": "2 to 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " (faster in hospital or with close follow-up, as in STRONG-HF): double the dose of one drug at each step. Check "
+        },
+        {
+          "text": "potassium and creatinine 1 to 2 weeks",
+          "bold": true
+        },
+        {
+          "text": " after starting or raising an ACE inhibitor, ARB, ARNI or MRA. Some change is expected and acceptable: a creatinine rise of up to about "
+        },
+        {
+          "text": "50% above baseline",
+          "bold": true
+        },
+        {
+          "text": " (or to about 3 mg/dL, 266 micromol/L) and a potassium up to "
+        },
+        {
+          "text": "5.5 mmol/L",
+          "bold": true
+        },
+        {
+          "text": ". The aim is the trial target dose, or the highest dose the patient tolerates."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfmc-problems",
+      "caption": "Problems during titration, and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-low-bp",
+          "cells": [
+            [
+              {
+                "text": "Low BP without symptoms"
+              }
+            ],
+            [
+              {
+                "text": "Accept it; keep titrating. Many patients run 90 to 100 mmHg systolic on full therapy."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sympt-bp",
+          "cells": [
+            [
+              {
+                "text": "Dizzy or symptomatic low BP"
+              }
+            ],
+            [
+              {
+                "text": "Reduce the diuretic first if the patient is dry; stop other BP-lowering drugs without HF benefit (nitrates, calcium blockers, alpha-blockers); then space doses or reduce the RAS inhibitor."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-k55",
+          "cells": [
+            [
+              {
+                "text": "Potassium 5.5 to 6.0 mmol/L"
+              }
+            ],
+            [
+              {
+                "text": "Halve the MRA or RAS inhibitor dose; stop potassium supplements and salt substitutes; recheck. A potassium binder can keep the drugs going."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-k6",
+          "cells": [
+            [
+              {
+                "text": "Potassium above 6.0 mmol/L"
+              }
+            ],
+            [
+              {
+                "text": "Stop the MRA (and review the RAS inhibitor) and treat the hyperkalaemia."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-creat",
+          "cells": [
+            [
+              {
+                "text": "Creatinine up more than 50%, or above about 3 mg/dL"
+              }
+            ],
+            [
+              {
+                "text": "Halve the RAS inhibitor or MRA dose; look for dehydration, NSAIDs or renal artery stenosis; recheck in 1 to 2 weeks. At 3.5 mg/dL (310 micromol/L) or more, stop the drug and seek specialist advice."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brady",
+          "cells": [
+            [
+              {
+                "text": "Heart rate below 50/min or heart block"
+              }
+            ],
+            [
+              {
+                "text": "Halve the beta-blocker; stop other rate-slowing drugs (digoxin, amiodarone); consider pacing if the block persists."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfmc-titrate-trap",
+      "title": "Where people go wrong: stopping for a number",
+      "content": [
+        {
+          "text": "A systolic BP of 94 mmHg in a patient who feels well, or a creatinine that rises from 1.0 to 1.3 mg/dL, is not a reason to stop a life-saving drug. Stopping is the commonest reason patients end up on too little. "
+        },
+        {
+          "text": "Treat the patient, not the number",
+          "bold": true
+        },
+        {
+          "text": ": reduce the diuretic, remove drugs with no HF benefit, then lower the dose of the disease-modifying drug rather than stopping it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-potassium",
+      "questionId": "q-hfmc-potassium"
+    },
+    {
+      "type": "india",
+      "id": "b-hfmc-india-cost",
+      "content": [
+        {
+          "text": "Cost decides what many Indian patients take. Furosemide, enalapril, ramipril, metoprolol, spironolactone and digoxin are cheap, generic and on the "
+        },
+        {
+          "text": "National List of Essential Medicines",
+          "bold": true
+        },
+        {
+          "text": "; carvedilol and bisoprolol are cheap generics too. "
+        },
+        {
+          "text": "Generic "
+        },
+        {
+          "text": "sacubitril/valsartan",
+          "bold": true
+        },
+        {
+          "text": " and the SGLT2 inhibitors "
+        },
+        {
+          "text": "empagliflozin and dapagliflozin",
+          "bold": true
+        },
+        {
+          "text": " came to the Indian market as patents expired, which has brought their prices down sharply. When money is short, a practical order is: a "
+        },
+        {
+          "text": "beta-blocker, an ACE inhibitor and spironolactone",
+          "bold": true
+        },
+        {
+          "text": " (all very cheap), then an "
+        },
+        {
+          "text": "SGLT2 inhibitor",
+          "bold": true
+        },
+        {
+          "text": ", then the switch to an ARNI. Indian registries show that many patients leave hospital without all of these drugs, and that those who take them live longer."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines 2022 (India)",
+        "ICMR National Heart Failure Registry (Harikrishnan S et al.)",
+        "Harikrishnan S et al. Trivandrum Heart Failure Registry"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-sequence",
+      "questionId": "q-hfmc-sequence"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfmc-addons",
+      "level": 1,
+      "text": "Beyond the four: add-on drugs and iron",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-hfmc-addons-table",
+      "caption": "Add-on drugs in HFrEF: who gets them",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Who gets it",
+        "What it does",
+        "Key point"
+      ],
+      "rows": [
+        {
+          "id": "r-ivabradine",
+          "cells": [
+            [
+              {
+                "text": "Ivabradine"
+              }
+            ],
+            [
+              {
+                "text": "Sinus rhythm, EF 35% or less, resting heart rate 70/min or more despite a maximally tolerated beta-blocker"
+              }
+            ],
+            [
+              {
+                "text": "Slows the sinus node (If channel) without lowering BP; fewer HF admissions (SHIFT)"
+              }
+            ],
+            [
+              {
+                "text": "Useless in atrial fibrillation; causes luminous visual phenomena (phosphenes)."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hisdn",
+          "cells": [
+            [
+              {
+                "text": "Hydralazine with isosorbide dinitrate"
+              }
+            ],
+            [
+              {
+                "text": "Black patients on full therapy (A-HeFT), or anyone who cannot take an ACE inhibitor, ARB or ARNI"
+              }
+            ],
+            [
+              {
+                "text": "Arterial and venous dilation; lowered mortality in A-HeFT"
+              }
+            ],
+            [
+              {
+                "text": "Three times daily dosing; headache; drug-induced lupus with hydralazine."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-digoxin",
+          "cells": [
+            [
+              {
+                "text": "Digoxin"
+              }
+            ],
+            [
+              {
+                "text": "Symptomatic HFrEF in sinus rhythm despite full therapy, or for rate control in AF"
+              }
+            ],
+            [
+              {
+                "text": "Fewer HF admissions, no effect on mortality (DIG)"
+              }
+            ],
+            [
+              {
+                "text": "Keep the level low, about 0.5 to 0.9 ng/mL; toxicity rises with low potassium, kidney failure and amiodarone."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vericiguat",
+          "cells": [
+            [
+              {
+                "text": "Vericiguat"
+              }
+            ],
+            [
+              {
+                "text": "EF below 45% with a recent worsening event despite full therapy"
+              }
+            ],
+            [
+              {
+                "text": "Soluble guanylate cyclase stimulator; modest fall in CV death or HF admission (VICTORIA)"
+              }
+            ],
+            [
+              {
+                "text": "ESC 2021 and ACC/AHA 2022 class IIb. Not with nitrates or PDE5 inhibitors."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-iron",
+      "content": [
+        {
+          "text": "About half of patients with heart failure are "
+        },
+        {
+          "text": "iron deficient",
+          "bold": true
+        },
+        {
+          "text": ", with or without anaemia, and it worsens fatigue and exercise capacity. Check "
+        },
+        {
+          "text": "ferritin and transferrin saturation",
+          "bold": true
+        },
+        {
+          "text": " in every patient. Iron deficiency in heart failure means "
+        },
+        {
+          "text": "ferritin below 100 ng/mL, or ferritin 100 to 299 ng/mL with a TSAT below 20%",
+          "bold": true
+        },
+        {
+          "text": "; the ferritin cut-off is higher than usual because ferritin rises with inflammation. Give "
+        },
+        {
+          "text": "IV iron",
+          "bold": true
+        },
+        {
+          "text": " (ferric carboxymaltose or ferric derisomaltose): it improved symptoms and exercise capacity (FAIR-HF, CONFIRM-HF) and lowered heart failure admissions (AFFIRM-AHF, IRONMAN). The "
+        },
+        {
+          "text": "2023 ESC update",
+          "bold": true
+        },
+        {
+          "text": " made IV iron "
+        },
+        {
+          "text": "class I",
+          "bold": true
+        },
+        {
+          "text": " for symptoms and quality of life, and class IIa to reduce admissions, in symptomatic HFrEF or HFmrEF. "
+        },
+        {
+          "text": "Oral iron",
+          "bold": true
+        },
+        {
+          "text": " does not refill stores in heart failure (IRONOUT-HF)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfmc-iron-pearl",
+      "content": [
+        {
+          "text": "Iron deficiency in HF: "
+        },
+        {
+          "text": "ferritin under 100, or 100 to 299 with TSAT under 20%",
+          "bold": true
+        },
+        {
+          "text": ". Treat it "
+        },
+        {
+          "text": "IV",
+          "bold": true
+        },
+        {
+          "text": ", even if the haemoglobin is normal. Erythropoietin-stimulating agents do not help (RED-HF)."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfmc-avoid",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nsaid",
+          "text": [
+            {
+              "text": "NSAIDs",
+              "bold": true
+            },
+            {
+              "text": " and COX-2 inhibitors: salt retention, kidney injury, hyperkalaemia."
+            }
+          ]
+        },
+        {
+          "id": "i-ccb",
+          "text": [
+            {
+              "text": "Diltiazem and verapamil",
+              "bold": true
+            },
+            {
+              "text": ": negative inotropes in HFrEF. Amlodipine is neutral."
+            }
+          ]
+        },
+        {
+          "id": "i-tzd",
+          "text": [
+            {
+              "text": "Pioglitazone",
+              "bold": true
+            },
+            {
+              "text": " and other glitazones: fluid retention. Saxagliptin was linked to more HF admissions."
+            }
+          ]
+        },
+        {
+          "id": "i-antiarrhythmic",
+          "text": [
+            {
+              "text": "Class I antiarrhythmics",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "dronedarone",
+              "bold": true
+            },
+            {
+              "text": ": more deaths in HFrEF. Amiodarone is the safe choice."
+            }
+          ]
+        },
+        {
+          "id": "i-triple",
+          "text": [
+            {
+              "text": "ACE inhibitor plus ARB plus MRA",
+              "bold": true
+            },
+            {
+              "text": " together: hyperkalaemia and kidney injury."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-iron",
+      "questionId": "q-hfmc-iron"
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-ivabradine",
+      "questionId": "q-hfmc-ivabradine"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfmc-ef",
+      "level": 1,
+      "text": "HFmrEF, HFpEF and the improved EF",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-hfmc-ef-table",
+      "caption": "Treatment by ejection fraction",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "EF",
+        "Drugs with evidence"
+      ],
+      "rows": [
+        {
+          "id": "r-hfref",
+          "cells": [
+            [
+              {
+                "text": "HFrEF"
+              }
+            ],
+            [
+              {
+                "text": "40% or less"
+              }
+            ],
+            [
+              {
+                "text": "All four pillars (class I); add-ons as needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hfmref",
+          "cells": [
+            [
+              {
+                "text": "HFmrEF"
+              }
+            ],
+            [
+              {
+                "text": "41 to 49%"
+              }
+            ],
+            [
+              {
+                "text": "SGLT2 inhibitor (class I, ESC 2023); diuretic for congestion; ARNI, ACE inhibitor or ARB, beta-blocker and MRA may be considered (ESC class IIb)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hfpef",
+          "cells": [
+            [
+              {
+                "text": "HFpEF"
+              }
+            ],
+            [
+              {
+                "text": "50% or more"
+              }
+            ],
+            [
+              {
+                "text": "SGLT2 inhibitor (class I, ESC 2023); diuretic for congestion; treat the causes and comorbidities. MRA or ARNI may be considered (ACC/AHA 2022 class IIb)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hfimpef",
+          "cells": [
+            [
+              {
+                "text": "HF with improved EF"
+              }
+            ],
+            [
+              {
+                "text": "Was 40% or less, now above 40%"
+              }
+            ],
+            [
+              {
+                "text": "Continue the full HFrEF regimen"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-hfpef",
+      "content": [
+        {
+          "text": "For years nothing improved outcomes in "
+        },
+        {
+          "text": "HFpEF",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "SGLT2 inhibitors",
+          "bold": true
+        },
+        {
+          "text": " changed that: empagliflozin (EMPEROR-Preserved) and dapagliflozin (DELIVER) lowered the combined end point of cardiovascular death or HF worsening, mainly by cutting admissions. The "
+        },
+        {
+          "text": "2023 ESC update",
+          "bold": true
+        },
+        {
+          "text": " made them class I for HFmrEF and HFpEF. The rest of HFpEF care is the patient's other diseases: "
+        },
+        {
+          "text": "control BP, rate or rhythm in atrial fibrillation, treat coronary disease, lose weight",
+          "bold": true
+        },
+        {
+          "text": ". In obesity, semaglutide (STEP-HFpEF) and tirzepatide (SUMMIT) improved symptoms and exercise tolerance. The non-steroidal MRA "
+        },
+        {
+          "text": "finerenone",
+          "bold": true
+        },
+        {
+          "text": " lowered worsening HF events in HFmrEF and HFpEF (FINEARTS-HF, 2024), after these guidelines were written."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfmc-sglt2-pearl",
+      "content": [
+        {
+          "text": "The SGLT2 inhibitor is the "
+        },
+        {
+          "text": "one drug class with class I benefit across the whole EF range",
+          "bold": true
+        },
+        {
+          "text": ": HFrEF, HFmrEF and HFpEF, with or without diabetes (ESC 2023; ACC/AHA 2022 rated it IIa in HFpEF)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfmc-improved-trap",
+      "title": "Where people go wrong: stopping drugs when the EF recovers",
+      "content": [
+        {
+          "text": "A patient with dilated cardiomyopathy whose EF rises from 25% to 52% on treatment seems cured. But the heart has recovered "
+        },
+        {
+          "text": "because of",
+          "bold": true
+        },
+        {
+          "text": " the drugs. In TRED-HF, nearly half of patients whose drugs were withdrawn relapsed within 6 months. "
+        },
+        {
+          "text": "HF with improved EF",
+          "bold": true
+        },
+        {
+          "text": " keeps the full regimen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-hfpef",
+      "questionId": "q-hfmc-hfpef"
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-improved",
+      "questionId": "q-hfmc-improved"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfmc-devices",
+      "level": 1,
+      "text": "Devices: ICD and CRT",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-icd",
+      "content": [
+        {
+          "text": "Many deaths in HFrEF are sudden, from ventricular arrhythmia. An "
+        },
+        {
+          "text": "implantable cardioverter-defibrillator (ICD)",
+          "bold": true
+        },
+        {
+          "text": " detects and shocks them. "
+        },
+        {
+          "text": "Secondary prevention",
+          "bold": true
+        },
+        {
+          "text": ": anyone who survived VF or haemodynamically unstable VT with no reversible cause, expected to live more than a year in good function. "
+        },
+        {
+          "text": "Primary prevention",
+          "bold": true
+        },
+        {
+          "text": ": symptomatic HF (NYHA II to III) with "
+        },
+        {
+          "text": "EF 35% or less after at least 3 months of optimal drugs",
+          "bold": true
+        },
+        {
+          "text": ". ESC 2021 gives this class I in ischaemic disease and class IIa in non-ischaemic disease, where DANISH showed less benefit. Do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " implant within "
+        },
+        {
+          "text": "40 days of an MI",
+          "bold": true
+        },
+        {
+          "text": " (no benefit in DINAMIT and IRIS), nor in NYHA IV without a plan for CRT, a VAD or transplant. A wearable defibrillator vest can bridge the waiting period in selected patients."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-crt",
+      "content": [
+        {
+          "text": "A wide QRS, especially "
+        },
+        {
+          "text": "left bundle branch block (LBBB)",
+          "bold": true
+        },
+        {
+          "text": ", makes the left ventricle contract out of step: the septum moves first and the lateral wall late, wasting work. "
+        },
+        {
+          "text": "Cardiac resynchronisation therapy (CRT)",
+          "bold": true
+        },
+        {
+          "text": " paces both ventricles together. A third lead runs through the "
+        },
+        {
+          "text": "coronary sinus",
+          "bold": true
+        },
+        {
+          "text": " to a vein on the lateral wall of the left ventricle. CRT improves symptoms, EF and survival (CARE-HF, COMPANION). It is given as CRT-P (pacemaker) or CRT-D (with a defibrillator). Pacing the conduction system directly (His bundle or left bundle branch area) is a newer alternative when a coronary sinus lead fails."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfmc-crt-table",
+      "caption": "CRT in symptomatic HFrEF with EF 35% or less, in sinus rhythm, on optimal drugs (ESC 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "QRS",
+        "LBBB",
+        "Not LBBB"
+      ],
+      "rows": [
+        {
+          "id": "r-150",
+          "cells": [
+            [
+              {
+                "text": "150 ms or more"
+              }
+            ],
+            [
+              {
+                "text": "Class I: recommended"
+              }
+            ],
+            [
+              {
+                "text": "Class IIa: should be considered"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-130",
+          "cells": [
+            [
+              {
+                "text": "130 to 149 ms"
+              }
+            ],
+            [
+              {
+                "text": "Class IIa: should be considered"
+              }
+            ],
+            [
+              {
+                "text": "Class IIb: may be considered"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-under130",
+          "cells": [
+            [
+              {
+                "text": "Under 130 ms"
+              }
+            ],
+            [
+              {
+                "text": "Class III: not recommended (EchoCRT showed harm)"
+              }
+            ],
+            [
+              {
+                "text": "Class III: not recommended"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hfmc-crt-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b287d27d3e28daed53ead76758d0ff03a33ba6ea7de6596d86efcd223c994837",
+        "width": 700,
+        "height": 352
+      },
+      "alt": "Two frontal chest X-rays side by side. Left: a pacemaker below the left clavicle with two leads, labelled RA lead and RV lead. Right: the same patient after upgrade, with three leads labelled RA lead, RV lead and LV lead.",
+      "caption": "Upgrade from a dual-chamber pacemaker to CRT. Left: right atrial and right ventricular leads only. Right: a third lead, passed through the coronary sinus to a lateral left ventricular vein, lets the device pace both ventricles together.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiographs before and after upgrade from a dual-chamber pacemaker to cardiac resynchronization therapy (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13021445/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Front Cardiovasc Med 2026;13:1700683, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfmc-crt-pearl",
+      "content": [
+        {
+          "text": "CRT needs a "
+        },
+        {
+          "text": "wide QRS",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "LBBB of 150 ms or more",
+          "bold": true
+        },
+        {
+          "text": " responds best. In a narrow QRS (under 130 ms) CRT does not help and may harm. A patient with HFrEF who needs ventricular pacing for "
+        },
+        {
+          "text": "high-degree AV block",
+          "bold": true
+        },
+        {
+          "text": " should get "
+        },
+        {
+          "text": "CRT rather than right ventricular pacing",
+          "bold": true
+        },
+        {
+          "text": ", whatever the NYHA class (ESC 2021 pacing guidelines)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-crt",
+      "questionId": "q-hfmc-crt"
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-other-procedures",
+      "content": [
+        {
+          "text": "Two other procedures help selected patients. "
+        },
+        {
+          "text": "Transcatheter edge-to-edge repair",
+          "bold": true
+        },
+        {
+          "text": " of severe secondary mitral regurgitation lowered admissions and deaths in COAPT, in patients on full drug therapy whose regurgitation was out of proportion to the ventricle. "
+        },
+        {
+          "text": "Catheter ablation of atrial fibrillation",
+          "bold": true
+        },
+        {
+          "text": " lowered death and HF admission in selected HFrEF patients (CASTLE-AF). Coronary bypass in ischaemic cardiomyopathy gave a long-term survival gain in STICH."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-icd",
+      "questionId": "q-hfmc-icd"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfmc-advanced",
+      "level": 1,
+      "text": "Advanced heart failure: LVAD, transplant and palliative care",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-advanced-def",
+      "content": [
+        {
+          "text": "Advanced heart failure",
+          "bold": true
+        },
+        {
+          "text": " (stage D in ACC/AHA terms) is severe, persisting symptoms (NYHA III to IV) with severe cardiac dysfunction, despite optimal drugs and devices: repeated admissions, poor exercise capacity, end-organ damage and intolerance of the very drugs that help. These patients need early referral to an advanced HF centre, while they are still well enough for a transplant or a ventricular assist device. Waiting until the patient is on inotropes and in renal failure closes those doors."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-hfmc-ineedhelp",
+      "mnemonic": "I NEED HELP",
+      "expansion": [
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "notropes needed; "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "YHA III to IV or persistently high natriuretic peptides; "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "nd-organ dysfunction (kidney, liver); "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "F 25% or less; "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "efibrillator shocks, recurrent; "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ospitalisations, more than one in 12 months; "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "dema despite escalating diuretics; "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "ow BP (systolic under 90 mmHg) or high heart rate; "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "rognostic drugs that have to be reduced or stopped. Any one is a trigger to refer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-lvad",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "left ventricular assist device (LVAD)",
+          "bold": true
+        },
+        {
+          "text": " is a pump sewn into the left ventricular apex that drives blood into the ascending aorta. A cable, the "
+        },
+        {
+          "text": "driveline",
+          "bold": true
+        },
+        {
+          "text": ", leaves the skin of the abdomen to an external controller and batteries. It is used as a "
+        },
+        {
+          "text": "bridge to transplant",
+          "bold": true
+        },
+        {
+          "text": ", as a "
+        },
+        {
+          "text": "bridge to decision",
+          "bold": true
+        },
+        {
+          "text": ", or as "
+        },
+        {
+          "text": "destination therapy",
+          "bold": true
+        },
+        {
+          "text": " for patients who cannot have a transplant. Current fully magnetically levitated centrifugal pumps keep most patients alive at 2 years, with fewer pump clots than older designs (MOMENTUM 3). The flow is continuous, so the "
+        },
+        {
+          "text": "pulse may not be felt",
+          "bold": true
+        },
+        {
+          "text": ": BP is measured with a Doppler as a mean pressure. Patients take "
+        },
+        {
+          "text": "warfarin",
+          "bold": true
+        },
+        {
+          "text": " (a vitamin K antagonist); in ARIES-HM3 (2023), leaving out aspirin caused no more clots and less bleeding. The main complications are "
+        },
+        {
+          "text": "driveline infection, stroke, gastrointestinal bleeding",
+          "bold": true
+        },
+        {
+          "text": " (from angiodysplasia and acquired von Willebrand disease), pump thrombosis and "
+        },
+        {
+          "text": "right heart failure",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hfmc-lvad-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "75d734ed0aabf04dca9565eea7521dd6270a027d5d31cbc2dfa6f06841903a61",
+        "width": 800,
+        "height": 800
+      },
+      "alt": "Frontal chest X-ray with sternal wires, a device generator below the left clavicle with a lead, a circular pump over the cardiac apex marked A, a ring-shaped valve prosthesis over the heart marked B, and a cable running down from the pump into the abdomen.",
+      "caption": "An LVAD on a chest X-ray. A: the pump at the left ventricular apex, with its cable (the driveline) running down to exit the abdominal wall. B: the sewing ring of an earlier mitral valve prosthesis. Sternal wires and an ICD are also seen.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiograph after implantation of a left ventricular assist device (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13336782/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: J Surg Case Rep 2026;2026(7):rjag549, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-hfmc-lvad-trap",
+      "title": "Where people go wrong: the pulseless LVAD patient",
+      "content": [
+        {
+          "text": "An LVAD patient collapses in the ward and no pulse is felt. With continuous flow, an absent pulse is normal. Before starting compressions, "
+        },
+        {
+          "text": "listen over the pump for its hum",
+          "bold": true
+        },
+        {
+          "text": ", check the controller alarms and the driveline connection, and look at perfusion (colour, consciousness, Doppler pressure). Chest compressions can dislodge the pump, so they are reserved for the truly unresponsive patient with no pump function or no perfusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-transplant",
+      "content": [
+        {
+          "text": "Heart transplantation",
+          "bold": true
+        },
+        {
+          "text": " remains the best treatment for selected patients with advanced HF: median survival is now "
+        },
+        {
+          "text": "more than 12 years",
+          "bold": true
+        },
+        {
+          "text": ". Main contraindications: "
+        },
+        {
+          "text": "fixed pulmonary hypertension",
+          "bold": true
+        },
+        {
+          "text": " (a high pulmonary vascular resistance that does not fall with vasodilators, as the donor right ventricle will fail), active infection, recent cancer, irreversible kidney or liver failure unless a combined transplant is planned, severe peripheral or cerebrovascular disease, ongoing substance use and poor adherence. After transplant, patients take a "
+        },
+        {
+          "text": "calcineurin inhibitor (tacrolimus), mycophenolate and steroids",
+          "bold": true
+        },
+        {
+          "text": ". Early threats are rejection and infection; the late ones are "
+        },
+        {
+          "text": "cardiac allograft vasculopathy",
+          "bold": true
+        },
+        {
+          "text": " (painless, because the heart is denervated), cancer and kidney injury from the calcineurin inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-lvad",
+      "questionId": "q-hfmc-lvad"
+    },
+    {
+      "type": "india",
+      "id": "b-hfmc-india-advanced",
+      "content": [
+        {
+          "text": "Heart transplantation in India is growing but still small: a few hundred a year, concentrated in a handful of centres, with "
+        },
+        {
+          "text": "Tamil Nadu and Kerala",
+          "bold": true
+        },
+        {
+          "text": " leading through state organ-sharing networks under the national "
+        },
+        {
+          "text": "NOTTO",
+          "bold": true
+        },
+        {
+          "text": " framework. Deceased-donor organ donation rates remain low. "
+        },
+        {
+          "text": "LVADs",
+          "bold": true
+        },
+        {
+          "text": " are available in a few centres, but the device alone costs many times an average family's yearly income, and very few patients can pay for one. For most Indian patients with advanced HF, the realistic plan is "
+        },
+        {
+          "text": "full drug therapy, devices where affordable, and early palliative care",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "National Organ and Tissue Transplant Organisation (NOTTO), Government of India",
+        "Transplant Authority of Tamil Nadu (TRANSTAN)",
+        "Kerala State Organ and Tissue Transplant Organisation (K-SOTTO)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfmc-palliative",
+      "content": [
+        {
+          "text": "When transplant or a VAD is not possible, "
+        },
+        {
+          "text": "palliative care",
+          "bold": true
+        },
+        {
+          "text": " is not giving up. It treats breathlessness (diuretics continue; low-dose opioids help), pain, low mood and fatigue, and it plans ahead: where the patient wants to be cared for, and what to do in a crisis. Discuss "
+        },
+        {
+          "text": "switching off the ICD's shock function",
+          "bold": true
+        },
+        {
+          "text": " before the end of life, so the last hours are not spent being shocked. Continuous home inotropes can be a palliative option for symptom relief."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfmc-q-advanced",
+      "questionId": "q-hfmc-advanced"
+    },
+    {
+      "type": "summary",
+      "id": "b-hfmc-summary",
+      "points": [
+        {
+          "id": "p-pillars",
+          "text": [
+            {
+              "text": "HFrEF: four pillars, ARNI (or ACE inhibitor or ARB), beta-blocker, MRA, SGLT2 inhibitor. All class I; start all four early."
+            }
+          ]
+        },
+        {
+          "id": "p-washout",
+          "text": [
+            {
+              "text": "ARNI never with an ACE inhibitor: 36-hour washout (angioedema)."
+            }
+          ]
+        },
+        {
+          "id": "p-titrate",
+          "text": [
+            {
+              "text": "Titrate every 2 to 4 weeks; check potassium and creatinine at 1 to 2 weeks; accept creatinine up 50% and potassium to 5.5."
+            }
+          ]
+        },
+        {
+          "id": "p-numbers",
+          "text": [
+            {
+              "text": "Do not stop drugs for an asymptomatic low BP or a small creatinine rise; cut the diuretic first."
+            }
+          ]
+        },
+        {
+          "id": "p-addons",
+          "text": [
+            {
+              "text": "Ivabradine: sinus rhythm at 70/min or more on a full beta-blocker. H-ISDN: black patients or RAS inhibitor intolerance. Digoxin: fewer admissions, no mortality effect. Vericiguat: recent worsening, EF under 45%."
+            }
+          ]
+        },
+        {
+          "id": "p-iron",
+          "text": [
+            {
+              "text": "Iron deficiency: ferritin under 100, or 100 to 299 with TSAT under 20%; IV iron (ESC 2023 class I for symptoms)."
+            }
+          ]
+        },
+        {
+          "id": "p-avoid",
+          "text": [
+            {
+              "text": "Avoid NSAIDs, diltiazem and verapamil, glitazones, class I antiarrhythmics and dronedarone."
+            }
+          ]
+        },
+        {
+          "id": "p-ef",
+          "text": [
+            {
+              "text": "HFmrEF and HFpEF: SGLT2 inhibitor class I, diuretics, treat comorbidities. Improved EF: keep every drug."
+            }
+          ]
+        },
+        {
+          "id": "p-icd",
+          "text": [
+            {
+              "text": "ICD: EF 35% or less after 3 months of drugs, NYHA II to III; not within 40 days of MI."
+            }
+          ]
+        },
+        {
+          "id": "p-crt",
+          "text": [
+            {
+              "text": "CRT: EF 35% or less, QRS 130 ms or more; best with LBBB 150 ms or more; never under 130 ms."
+            }
+          ]
+        },
+        {
+          "id": "p-advanced",
+          "text": [
+            {
+              "text": "Advanced HF: refer early (I NEED HELP). LVAD: bridge or destination; Doppler BP; warfarin, aspirin optional (ARIES-HM3). Transplant: median survival over 12 years; fixed pulmonary hypertension bars it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hfmc-washout",
+      "stem": [
+        {
+          "text": "A man with HFrEF on enalapril 10 mg twice daily is to switch to sacubitril/valsartan. When should the first sacubitril/valsartan dose be given?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "With the next enalapril dose, then stop enalapril"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "At least 36 hours after the last enalapril dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "After a 2-week washout"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Immediately, as the drugs act on different enzymes"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A smooth overlap is how most drug switches are done, but ACE and neprilysin both clear bradykinin, so overlapping raises the risk of angioedema."
+            }
+          ],
+          "C": [
+            {
+              "text": "A washout is right, but 2 weeks leaves the patient unprotected for no gain; 36 hours is enough."
+            }
+          ],
+          "D": [
+            {
+              "text": "They do act on different enzymes, and that is exactly the problem: blocking both breakdown routes for bradykinin causes angioedema."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Stop the ACE inhibitor and wait "
+          },
+          {
+            "text": "36 hours",
+            "bold": true
+          },
+          {
+            "text": " before the first ARNI dose, to avoid bradykinin-mediated "
+          },
+          {
+            "text": "angioedema",
+            "bold": true
+          },
+          {
+            "text": ". Switching from an ARB needs no washout."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ACE to ARNI: a day and a half apart."
+            }
+          ],
+          [
+            {
+              "text": "Two bradykinin brakes off together: swollen lips."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Overlap risks angioedema."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: 36 hours."
+            }
+          ],
+          "C": [
+            {
+              "text": "Longer than needed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dangerous."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hfref",
+        "arni"
+      ],
+      "teaches": [
+        "b-hfmc-pillars-table",
+        "b-hfmc-washout-pearl"
+      ]
+    },
+    {
+      "id": "q-hfmc-potassium",
+      "stem": [
+        {
+          "text": "Two weeks after spironolactone 25 mg was added for HFrEF, a patient feels well. Potassium is 5.7 mmol/L and creatinine has risen from 1.1 to 1.3 mg/dL. What is the best step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop spironolactone permanently"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Halve the spironolactone dose, stop potassium supplements and recheck"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Continue the same dose with no change"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop the ACE inhibitor and the spironolactone"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Hyperkalaemia feels like a reason to abandon the drug, but stopping loses a mortality benefit; a potassium of 5.5 to 6.0 calls for a lower dose, not withdrawal."
+            }
+          ],
+          "C": [
+            {
+              "text": "The creatinine rise is acceptable, but a potassium above 5.5 mmol/L needs action."
+            }
+          ],
+          "D": [
+            {
+              "text": "Stopping two disease-modifying drugs for a moderate potassium rise throws away most of the benefit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A potassium of "
+          },
+          {
+            "text": "5.5 to 6.0 mmol/L",
+            "bold": true
+          },
+          {
+            "text": " means "
+          },
+          {
+            "text": "halve",
+            "bold": true
+          },
+          {
+            "text": " the MRA (or RAS inhibitor), remove potassium supplements and salt substitutes, and recheck. Stop the MRA only above 6.0. A creatinine rise of under 50% is acceptable."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "5.5 to 6: halve it. Above 6: stop it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too drastic for 5.7."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Needs action above 5.5."
+            }
+          ],
+          "D": [
+            {
+              "text": "Loses two pillars."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hfref",
+        "titration"
+      ],
+      "teaches": [
+        "b-hfmc-titrate",
+        "b-hfmc-problems"
+      ]
+    },
+    {
+      "id": "q-hfmc-sequence",
+      "stem": [
+        {
+          "text": "A 52-year-old with new HFrEF (EF 28%), BP 112/74 mmHg, heart rate 84/min, potassium 4.4 mmol/L and eGFR 68 has been started on a beta-blocker and an ACE inhibitor at low doses. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Titrate the ACE inhibitor to target over 3 months before adding anything"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Add an MRA and an SGLT2 inhibitor now, then titrate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Add ivabradine"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Add digoxin"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the old sequential approach. Each pillar lowers risk within weeks, and low doses of four drugs beat a full dose of one."
+            }
+          ],
+          "C": [
+            {
+              "text": "Ivabradine is for a resting rate of 70/min or more despite a maximally tolerated beta-blocker; his beta-blocker is still at a low dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Digoxin cuts admissions but not deaths; it comes after the four pillars."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Current guidance starts "
+          },
+          {
+            "text": "all four pillars early",
+            "bold": true
+          },
+          {
+            "text": ": add the "
+          },
+          {
+            "text": "MRA and the SGLT2 inhibitor",
+            "bold": true
+          },
+          {
+            "text": " now, then titrate each drug every 2 to 4 weeks. His potassium and kidney function allow both."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Four at low dose beats one at full dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Old, slow sequence."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not yet indicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a pillar."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hfref",
+        "sequence"
+      ],
+      "teaches": [
+        "b-hfmc-pillars-intro",
+        "b-hfmc-order"
+      ]
+    },
+    {
+      "id": "q-hfmc-iron",
+      "stem": [
+        {
+          "text": "A woman with HFrEF and NYHA III symptoms has Hb 12.4 g/dL, ferritin 180 ng/mL and transferrin saturation 14%. What is the best management?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "No treatment, as she is not anaemic and ferritin is normal"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Oral ferrous sulphate for 3 months"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "IV ferric carboxymaltose or ferric derisomaltose"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Erythropoietin-stimulating agent"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A ferritin of 180 looks normal by usual standards, but in heart failure, 100 to 299 with a TSAT under 20% is iron deficiency, and it matters without anaemia."
+            }
+          ],
+          "B": [
+            {
+              "text": "Oral iron is the first step in most iron deficiency, but in heart failure it does not refill stores or improve exercise capacity (IRONOUT-HF)."
+            }
+          ],
+          "D": [
+            {
+              "text": "Darbepoetin did not improve outcomes in heart failure (RED-HF) and raised thrombotic events."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Ferritin "
+          },
+          {
+            "text": "100 to 299 ng/mL with TSAT under 20%",
+            "bold": true
+          },
+          {
+            "text": " is iron deficiency in HF. "
+          },
+          {
+            "text": "IV iron",
+            "bold": true
+          },
+          {
+            "text": " improves symptoms and quality of life (ESC 2023 class I) and lowers HF admissions (class IIa), even without anaemia."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HF iron: under 100, or under 300 with TSAT under 20. Give it IV."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "She is iron deficient by HF criteria."
+            }
+          ],
+          "B": [
+            {
+              "text": "Oral iron fails in HF."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "No benefit; harm."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2023 Focused Update of the 2021 ESC heart failure guidelines"
+          },
+          {
+            "source": "Kalra PR et al. IRONMAN. Lancet 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hfref",
+        "iron"
+      ],
+      "teaches": [
+        "b-hfmc-iron",
+        "b-hfmc-iron-pearl"
+      ]
+    },
+    {
+      "id": "q-hfmc-ivabradine",
+      "stem": [
+        {
+          "text": "A man with HFrEF (EF 30%) on full doses of all four pillars, including bisoprolol 10 mg, is in sinus rhythm at 78/min with NYHA II symptoms. Which drug adds benefit?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ivabradine"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Diltiazem"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Dronedarone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Increase bisoprolol to 20 mg"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Diltiazem slows the heart rate, which is the aim, but it is a negative inotrope that worsens HFrEF."
+            }
+          ],
+          "C": [
+            {
+              "text": "Dronedarone slows the rate too, but it raised mortality in patients with recent decompensated HFrEF."
+            }
+          ],
+          "D": [
+            {
+              "text": "Pushing the beta-blocker sounds right, but 10 mg is the target dose of bisoprolol; there is no evidence for doubling it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In sinus rhythm with a resting rate of "
+          },
+          {
+            "text": "70/min or more",
+            "bold": true
+          },
+          {
+            "text": " despite a maximally tolerated beta-blocker and EF 35% or less, "
+          },
+          {
+            "text": "ivabradine",
+            "bold": true
+          },
+          {
+            "text": " lowers HF admissions (SHIFT). It does not work in atrial fibrillation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ivabradine: sinus, seventy, on a full beta-blocker."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: SHIFT."
+            }
+          ],
+          "B": [
+            {
+              "text": "Negative inotrope: avoid."
+            }
+          ],
+          "C": [
+            {
+              "text": "Harm in HFrEF."
+            }
+          ],
+          "D": [
+            {
+              "text": "Already at target."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hfref",
+        "ivabradine"
+      ],
+      "teaches": [
+        "b-hfmc-addons-table",
+        "b-hfmc-avoid"
+      ]
+    },
+    {
+      "id": "q-hfmc-hfpef",
+      "stem": [
+        {
+          "text": "A 72-year-old woman with hypertension, obesity and HFpEF (EF 58%) has NYHA II symptoms and mild ankle oedema. Which drug has a class I recommendation from ESC 2023 to reduce HF events?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Sacubitril/valsartan"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Empagliflozin or dapagliflozin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Digoxin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ivabradine"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "An ARNI is a pillar in HFrEF, and PARAGON-HF hinted at benefit at the lower end of HFpEF, but it missed its primary end point; it is at most a IIb option."
+            }
+          ],
+          "C": [
+            {
+              "text": "Digoxin has no role in HFpEF in sinus rhythm."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ivabradine is for HFrEF in sinus rhythm; in HFpEF it showed no benefit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "SGLT2 inhibitors",
+            "bold": true
+          },
+          {
+            "text": " lowered CV death or worsening HF in HFpEF (EMPEROR-Preserved, DELIVER) and are "
+          },
+          {
+            "text": "class I across all EF ranges",
+            "bold": true
+          },
+          {
+            "text": " in the 2023 ESC update. Add a diuretic for her oedema, and treat her BP and weight."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "One class for every EF: the SGLT2 inhibitor."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "At most IIb in HFpEF."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No role."
+            }
+          ],
+          "D": [
+            {
+              "text": "No role."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2023 Focused Update of the 2021 ESC heart failure guidelines"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hfpef",
+        "sglt2"
+      ],
+      "teaches": [
+        "b-hfmc-ef-table",
+        "b-hfmc-hfpef",
+        "b-hfmc-sglt2-pearl"
+      ]
+    },
+    {
+      "id": "q-hfmc-improved",
+      "stem": [
+        {
+          "text": "A 40-year-old man with idiopathic dilated cardiomyopathy had an EF of 24%. After 18 months of full therapy, his EF is 55% and he has no symptoms. He asks to stop his tablets. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop all drugs, as the cardiomyopathy has resolved"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue the full regimen"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop the MRA and SGLT2 inhibitor; keep the beta-blocker"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop the drugs and repeat the echo in 6 months"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A normal EF looks like a cure, but in TRED-HF nearly half relapsed within 6 months of withdrawal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Trimming seems a fair compromise, but there is no evidence that partial withdrawal is safe; the recovery depends on the regimen."
+            }
+          ],
+          "D": [
+            {
+              "text": "Watching and waiting was effectively what TRED-HF tested, and relapse was common."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "HF with improved EF",
+            "bold": true
+          },
+          {
+            "text": ". The ventricle recovered "
+          },
+          {
+            "text": "because of",
+            "bold": true
+          },
+          {
+            "text": " treatment, not instead of it. Continue the full regimen; withdrawal often brings relapse."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Improved is not recovered: keep the drugs."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Relapse risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Unproven."
+            }
+          ],
+          "D": [
+            {
+              "text": "Relapse risk."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          },
+          {
+            "source": "Halliday BP et al. TRED-HF. Lancet 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hfimpef"
+      ],
+      "teaches": [
+        "b-hfmc-ef-table",
+        "b-hfmc-improved-trap"
+      ]
+    },
+    {
+      "id": "q-hfmc-crt",
+      "stem": [
+        {
+          "text": "Which patient on 3 months of optimal drug therapy has the strongest indication for CRT?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "EF 30%, sinus rhythm, LBBB with QRS 162 ms, NYHA II"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "EF 30%, sinus rhythm, narrow QRS 104 ms, NYHA III"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "EF 45%, sinus rhythm, LBBB with QRS 150 ms, NYHA II"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "EF 30%, sinus rhythm, RBBB with QRS 136 ms, NYHA II"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Severe symptoms and a low EF seem to call for every device, but with a QRS under 130 ms CRT does not help and may harm (EchoCRT)."
+            }
+          ],
+          "C": [
+            {
+              "text": "LBBB at 150 ms is the ideal QRS, but the EF of 45% is above the 35% threshold."
+            }
+          ],
+          "D": [
+            {
+              "text": "The QRS is over 130 ms, but non-LBBB morphology at 130 to 149 ms gives only a weak (IIb) indication."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "CRT is "
+          },
+          {
+            "text": "class I",
+            "bold": true
+          },
+          {
+            "text": " with "
+          },
+          {
+            "text": "EF 35% or less, sinus rhythm, LBBB and QRS 150 ms or more",
+            "bold": true
+          },
+          {
+            "text": " on optimal drug therapy. This patient may also need an ICD, so a CRT-D is likely."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CRT: low EF, wide QRS, LBBB is best. Narrow QRS: never."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: class I."
+            }
+          ],
+          "B": [
+            {
+              "text": "QRS under 130 ms: class III."
+            }
+          ],
+          "C": [
+            {
+              "text": "EF too high."
+            }
+          ],
+          "D": [
+            {
+              "text": "Non-LBBB 130 to 149 ms: IIb."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "devices",
+        "crt"
+      ],
+      "teaches": [
+        "b-hfmc-crt",
+        "b-hfmc-crt-table"
+      ]
+    },
+    {
+      "id": "q-hfmc-icd",
+      "stem": [
+        {
+          "text": "A 58-year-old man had an anterior STEMI 3 weeks ago treated with primary PCI. His EF is now 30% and he is on full doses of all four pillars. What is the right plan for an ICD?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Implant a primary prevention ICD now"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Reassess the EF after at least 40 days post-MI (and 3 months of therapy) before deciding"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No ICD ever, as his MI was revascularised"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Implant an ICD only if he has a syncope"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "His EF is low enough, but ICDs implanted within 40 days of an MI did not lower mortality (DINAMIT, IRIS), and the EF often improves with time."
+            }
+          ],
+          "C": [
+            {
+              "text": "Revascularisation does not remove the risk if the EF stays at 35% or less."
+            }
+          ],
+          "D": [
+            {
+              "text": "Syncope would raise concern, but a persistent EF of 35% or less with symptoms is itself the indication."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Primary prevention ICDs are "
+          },
+          {
+            "text": "not implanted in the first 40 days after MI",
+            "bold": true
+          },
+          {
+            "text": "; the EF is reassessed after recovery and at least 3 months of optimal therapy. If it is still "
+          },
+          {
+            "text": "35% or less",
+            "bold": true
+          },
+          {
+            "text": " with NYHA II to III symptoms, implant. A wearable defibrillator can bridge selected patients."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ICD after MI: wait 40 days, re-echo, then decide."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too early: no benefit."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "May still qualify."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not required."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "devices",
+        "icd"
+      ],
+      "teaches": [
+        "b-hfmc-icd"
+      ]
+    },
+    {
+      "id": "q-hfmc-lvad",
+      "stem": [
+        {
+          "text": "A man with an LVAD is found drowsy on the ward. No radial pulse is felt and the automated BP cuff gives no reading. What should you do first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start chest compressions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Listen over the pump for its hum, check the controller alarms and assess perfusion with a Doppler pressure"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give IV adrenaline"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Defibrillate"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "No pulse usually means cardiac arrest, but with continuous flow a pulseless LVAD patient may be well perfused, and compressions can dislodge the pump."
+            }
+          ],
+          "C": [
+            {
+              "text": "Adrenaline treats arrest, but you do not yet know there is one."
+            }
+          ],
+          "D": [
+            {
+              "text": "Many LVAD patients tolerate even ventricular arrhythmias for a while; there is no rhythm yet to shock."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Continuous-flow LVADs often leave "
+          },
+          {
+            "text": "no palpable pulse",
+            "bold": true
+          },
+          {
+            "text": ", and automated cuffs fail. First "
+          },
+          {
+            "text": "listen for the pump hum",
+            "bold": true
+          },
+          {
+            "text": ", check the controller and driveline, and measure a "
+          },
+          {
+            "text": "Doppler mean pressure",
+            "bold": true
+          },
+          {
+            "text": ". His drowsiness also raises stroke, bleeding and pump thrombosis as causes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "LVAD: no pulse is normal. Listen to the pump before you push on the chest."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not first; may dislodge the pump."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not yet indicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "No rhythm to shock yet."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "advanced-hf",
+        "lvad"
+      ],
+      "teaches": [
+        "b-hfmc-lvad",
+        "b-hfmc-lvad-trap"
+      ]
+    },
+    {
+      "id": "q-hfmc-advanced",
+      "stem": [
+        {
+          "text": "Which finding is an absolute bar to heart transplantation alone in a patient with advanced HF?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Age 58"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Pulmonary vascular resistance that stays high despite vasodilator challenge"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Diabetes without end-organ damage"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "An ICD in place"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Age matters, but there is no fixed upper limit at 58; selected older patients are transplanted."
+            }
+          ],
+          "C": [
+            {
+              "text": "Diabetes with no end-organ damage is not a contraindication."
+            }
+          ],
+          "D": [
+            {
+              "text": "Many transplant candidates have an ICD; it is removed at transplant."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "fixed, high pulmonary vascular resistance",
+            "bold": true
+          },
+          {
+            "text": " means the unprepared donor right ventricle will fail against it. If a vasodilator or an LVAD cannot lower it, heart transplant alone is barred; a heart-lung transplant is the only route."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fixed pulmonary hypertension kills the new right ventricle."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not a bar."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a bar."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a bar."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Management"
+          },
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the management of heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "advanced-hf",
+        "transplant"
+      ],
+      "teaches": [
+        "b-hfmc-transplant"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hfmc-pillars",
+      "front": [
+        {
+          "text": "The four pillars of HFrEF therapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ARNI (or ACE inhibitor or ARB), evidence-based beta-blocker, MRA, SGLT2 inhibitor. All class I."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-pillars-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-washout",
+      "front": [
+        {
+          "text": "ACE inhibitor to ARNI: washout?"
+        }
+      ],
+      "back": [
+        {
+          "text": "36 hours, to avoid angioedema. None from an ARB."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-washout-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfmc-bb",
+      "front": [
+        {
+          "text": "The evidence-based beta-blockers in HFrEF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bisoprolol, carvedilol, metoprolol succinate; nebivolol in the elderly."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-pillars-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-limits",
+      "front": [
+        {
+          "text": "Acceptable changes when titrating RAS inhibitors and MRAs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Creatinine up to 50% above baseline (or about 3 mg/dL); potassium up to 5.5 mmol/L."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-titrate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-k",
+      "front": [
+        {
+          "text": "MRA and potassium thresholds?"
+        }
+      ],
+      "back": [
+        {
+          "text": "5.5 to 6.0: halve the dose. Above 6.0: stop."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-problems",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-ivabradine",
+      "front": [
+        {
+          "text": "Ivabradine criteria?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Sinus rhythm, EF 35% or less, resting HR 70/min or more despite a maximally tolerated beta-blocker (SHIFT)."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-addons-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-digoxin",
+      "front": [
+        {
+          "text": "Digoxin in HFrEF: effect on outcome?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fewer HF admissions, no effect on mortality (DIG); keep the level about 0.5 to 0.9 ng/mL."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-addons-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-vericiguat",
+      "front": [
+        {
+          "text": "Vericiguat: who and how?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Soluble guanylate cyclase stimulator for EF below 45% after a recent worsening event (VICTORIA); class IIb; not with nitrates or PDE5 inhibitors."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-addons-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-iron",
+      "front": [
+        {
+          "text": "Iron deficiency definition in HF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ferritin under 100 ng/mL, or 100 to 299 with TSAT under 20%. Treat with IV iron."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-iron-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfmc-avoid",
+      "front": [
+        {
+          "text": "Drugs to avoid in HFrEF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "NSAIDs, diltiazem and verapamil, glitazones, class I antiarrhythmics, dronedarone, ACE inhibitor plus ARB plus MRA."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-avoid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-sglt2",
+      "front": [
+        {
+          "text": "Which drug class is class I across all EF ranges?"
+        }
+      ],
+      "back": [
+        {
+          "text": "SGLT2 inhibitors (empagliflozin, dapagliflozin): HFrEF, HFmrEF, HFpEF (ESC 2023)."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-sglt2-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfmc-hfmref",
+      "front": [
+        {
+          "text": "EF range for HFmrEF?"
+        }
+      ],
+      "back": [
+        {
+          "text": "41 to 49%."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-ef-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-improved",
+      "front": [
+        {
+          "text": "HF with improved EF: stop the drugs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. TRED-HF: nearly half relapsed within 6 months of withdrawal."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-improved-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-icd",
+      "front": [
+        {
+          "text": "Primary prevention ICD criteria?"
+        }
+      ],
+      "back": [
+        {
+          "text": "NYHA II to III, EF 35% or less after 3 months of optimal drugs, survival over 1 year; not within 40 days of MI."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-icd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-crt",
+      "front": [
+        {
+          "text": "Class I CRT indication?"
+        }
+      ],
+      "back": [
+        {
+          "text": "EF 35% or less, sinus rhythm, LBBB with QRS 150 ms or more, on optimal drugs. Not if QRS under 130 ms."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-crt-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-crt-lead",
+      "front": [
+        {
+          "text": "Where does the left ventricular lead of a CRT device go?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Through the coronary sinus into a lateral cardiac vein."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-crt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-av-block",
+      "front": [
+        {
+          "text": "HFrEF patient needing pacing for high-degree AV block?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CRT rather than right ventricular pacing."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-crt-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfmc-ineedhelp",
+      "front": [
+        {
+          "text": "I NEED HELP: what is it for?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Triggers to refer for advanced HF: Inotropes, NYHA III to IV or high NPs, End-organ dysfunction, EF 25% or less, Defibrillator shocks, Hospitalisations, Edema despite diuretics, Low BP, Prognostic drugs stopped."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-ineedhelp",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hfmc-lvad",
+      "front": [
+        {
+          "text": "LVAD complications?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Driveline infection, stroke, GI bleeding (angiodysplasia, acquired von Willebrand), pump thrombosis, right heart failure."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-lvad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-transplant",
+      "front": [
+        {
+          "text": "Late threats after heart transplant?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cardiac allograft vasculopathy (painless), cancer, calcineurin-inhibitor kidney injury."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-transplant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfmc-icd-off",
+      "front": [
+        {
+          "text": "ICD at end of life?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Discuss switching off the shock function so the last hours are not spent being shocked."
+        }
+      ],
+      "sourceBlockId": "b-hfmc-palliative",
+      "kind": "manual"
+    }
+  ]
+}

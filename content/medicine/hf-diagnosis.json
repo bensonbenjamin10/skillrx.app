@@ -1,0 +1,2132 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hf-diagnosis",
+    "title": "Heart failure: symptoms, stages and diagnosis",
+    "book": "harrisons-21e",
+    "chapter": 257,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "NYHA classification",
+      "ACC/AHA heart failure stages",
+      "NT-proBNP",
+      "BNP",
+      "H2FPEF score",
+      "HFA-PEFF score",
+      "Framingham criteria"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1930,
+      "to": 1939
+    },
+    "guidelines": [
+      "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+      "ESC 2023 Focused Update of the 2021 heart failure guidelines",
+      "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure",
+      "Universal Definition and Classification of Heart Failure (HFSA/HFA/JHFS), 2021",
+      "HFA-PEFF diagnostic algorithm, ESC Heart Failure Association consensus, 2019",
+      "Reddy YNV et al. H2FPEF score, Circulation 2018",
+      "Cardiological Society of India position statement on management of heart failure in India, 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T21:00:00Z"
+  },
+  "warmup": [
+    "q-hfd-stage",
+    "q-hfd-obese"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hfd-clinical",
+      "level": 1,
+      "text": "Symptoms and signs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-symptoms",
+      "content": [
+        {
+          "text": "The cardinal symptom is "
+        },
+        {
+          "text": "breathlessness on exertion",
+          "bold": true
+        },
+        {
+          "text": ", which the patient often blames on age or weight. As filling pressure climbs, it comes with less effort, then on lying flat ("
+        },
+        {
+          "text": "orthopnoea",
+          "bold": true
+        },
+        {
+          "text": ": count the pillows), then wakes the patient after an hour or two of sleep ("
+        },
+        {
+          "text": "paroxysmal nocturnal dyspnoea",
+          "bold": true
+        },
+        {
+          "text": "), relieved by sitting up over minutes. Breathlessness on bending forward (bendopnoea) suggests a high filling pressure. Fatigue and weakness reflect low output. Right-sided congestion adds ankle swelling, abdominal fullness, early satiety and right upper quadrant pain from a stretched liver capsule. A nocturnal dry cough can be the only symptom of pulmonary congestion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-signs",
+      "content": [
+        {
+          "text": "At the bedside look for "
+        },
+        {
+          "text": "a raised JVP and a positive hepatojugular reflux",
+          "bold": true
+        },
+        {
+          "text": ", the best signs of a high filling pressure. Then a third heart sound (S3), a displaced and diffuse apex beat (a dilated LV), pitting oedema of the ankles or sacrum (in a patient lying in bed), basal crackles, a pleural effusion (more often on the right), tender hepatomegaly and ascites. In advanced disease: cool, pale peripheries, a narrow pulse pressure, cachexia, pulsus alternans and "
+        },
+        {
+          "text": "Cheyne-Stokes breathing",
+          "bold": true
+        },
+        {
+          "text": ". Functional mitral or tricuspid regurgitation adds a pansystolic murmur."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfd-jvp-pearl",
+      "content": [
+        {
+          "text": "No sign is sensitive, but "
+        },
+        {
+          "text": "a raised JVP and an S3 are the most specific",
+          "bold": true
+        },
+        {
+          "text": ": when present, the filling pressure is high. When the neck cannot be read, the hepatojugular reflux often can."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfd-crackles-trap",
+      "title": "Where people go wrong: a clear chest rules it out",
+      "content": [
+        {
+          "text": "A patient with long-standing heart failure may have a filling pressure of 30 mmHg and a clear chest. "
+        },
+        {
+          "text": "Chronic congestion enlarges the lung lymphatics, which drain the fluid before it reaches the alveoli.",
+          "bold": true
+        },
+        {
+          "text": " Crackles mean acute or severe congestion; their absence means little. Trust the JVP, the peptide and the echo."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-jvp",
+      "questionId": "q-hfd-jvp"
+    },
+    {
+      "type": "table",
+      "id": "b-hfd-framingham",
+      "caption": "Framingham criteria for heart failure: 2 major, or 1 major and 2 minor",
+      "rowHeaders": false,
+      "columns": [
+        "Major",
+        "Minor"
+      ],
+      "rows": [
+        {
+          "id": "r-f1",
+          "cells": [
+            [
+              {
+                "text": "Paroxysmal nocturnal dyspnoea"
+              }
+            ],
+            [
+              {
+                "text": "Bilateral ankle oedema"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f2",
+          "cells": [
+            [
+              {
+                "text": "Distended neck veins"
+              }
+            ],
+            [
+              {
+                "text": "Nocturnal cough"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f3",
+          "cells": [
+            [
+              {
+                "text": "Crackles"
+              }
+            ],
+            [
+              {
+                "text": "Breathlessness on ordinary exertion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f4",
+          "cells": [
+            [
+              {
+                "text": "Cardiomegaly on X-ray"
+              }
+            ],
+            [
+              {
+                "text": "Hepatomegaly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f5",
+          "cells": [
+            [
+              {
+                "text": "Acute pulmonary oedema"
+              }
+            ],
+            [
+              {
+                "text": "Pleural effusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f6",
+          "cells": [
+            [
+              {
+                "text": "S3 gallop"
+              }
+            ],
+            [
+              {
+                "text": "Vital capacity down by a third from its maximum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f7",
+          "cells": [
+            [
+              {
+                "text": "Hepatojugular reflux (or central venous pressure above 16 cm water)"
+              }
+            ],
+            [
+              {
+                "text": "Heart rate 120 per minute or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f8",
+          "cells": [
+            [
+              {
+                "text": "Weight loss of more than 4.5 kg in 5 days on treatment"
+              }
+            ],
+            [
+              {
+                "text": "A minor criterion counts only if nothing else explains it"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-profiles",
+      "content": [
+        {
+          "text": "At the bedside, sort a decompensated patient by two questions: "
+        },
+        {
+          "text": "is there congestion",
+          "bold": true
+        },
+        {
+          "text": " (wet or dry: raised JVP, orthopnoea, oedema, crackles) and "
+        },
+        {
+          "text": "is perfusion adequate",
+          "bold": true
+        },
+        {
+          "text": " (warm or cold: cool limbs, narrow pulse pressure, confusion, falling urine output)? Most admissions are "
+        },
+        {
+          "text": "warm and wet",
+          "bold": true
+        },
+        {
+          "text": ". Cold and wet carries the worst prognosis and points towards cardiogenic shock. The profile guides the first treatment, which the management note covers."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfd-oedema-trap",
+      "title": "Where people go wrong: swollen ankles mean heart failure",
+      "content": [
+        {
+          "text": "Bilateral ankle oedema is common and usually not cardiac. "
+        },
+        {
+          "text": "Without a raised JVP, look elsewhere:",
+          "bold": true
+        },
+        {
+          "text": " amlodipine and other dihydropyridines, low albumin (nephrotic syndrome, cirrhosis, malnutrition), venous insufficiency, hypothyroidism, or long sitting. In India, check albumin and urine protein before blaming the heart."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-crackles",
+      "questionId": "q-hfd-crackles"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfd-stages",
+      "level": 1,
+      "text": "Stages and classes",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-hfd-stages-table",
+      "caption": "ACC/AHA stages of heart failure (2022), matched to the universal definition",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Who",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-sa",
+          "cells": [
+            [
+              {
+                "text": "A: at risk"
+              }
+            ],
+            [
+              {
+                "text": "Risk factors only; no symptoms, structural disease or abnormal biomarkers"
+              }
+            ],
+            [
+              {
+                "text": "Hypertension, diabetes, obesity, atherosclerotic disease, cardiotoxic drugs, a family history of cardiomyopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sb",
+          "cells": [
+            [
+              {
+                "text": "B: pre-heart failure"
+              }
+            ],
+            [
+              {
+                "text": "No symptoms, but structural disease, raised filling pressure, or raised natriuretic peptide or troponin"
+              }
+            ],
+            [
+              {
+                "text": "Asymptomatic LVEF of 35% after an MI; LVH on echo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc",
+          "cells": [
+            [
+              {
+                "text": "C: heart failure"
+              }
+            ],
+            [
+              {
+                "text": "Structural disease with current or past symptoms"
+              }
+            ],
+            [
+              {
+                "text": "Breathless on exertion with HFrEF, now well on treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sd",
+          "cells": [
+            [
+              {
+                "text": "D: advanced heart failure"
+              }
+            ],
+            [
+              {
+                "text": "Marked symptoms at rest or on minimal effort, with repeated admissions despite full therapy"
+              }
+            ],
+            [
+              {
+                "text": "Candidates for transplant, LV assist device or palliative care"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfd-stage-pearl",
+      "content": [
+        {
+          "text": "Stages only move forward.",
+          "bold": true
+        },
+        {
+          "text": " A stage C patient whose symptoms settle on treatment stays stage C. The NYHA class can move both ways and changes with each visit."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfd-nyha",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-n1",
+          "text": [
+            {
+              "text": "NYHA I:",
+              "bold": true
+            },
+            {
+              "text": " no limitation; ordinary activity causes no undue breathlessness or fatigue."
+            }
+          ]
+        },
+        {
+          "id": "i-n2",
+          "text": [
+            {
+              "text": "NYHA II:",
+              "bold": true
+            },
+            {
+              "text": " slight limitation; comfortable at rest, ordinary activity causes symptoms."
+            }
+          ]
+        },
+        {
+          "id": "i-n3",
+          "text": [
+            {
+              "text": "NYHA III:",
+              "bold": true
+            },
+            {
+              "text": " marked limitation; comfortable at rest, less than ordinary activity causes symptoms."
+            }
+          ]
+        },
+        {
+          "id": "i-n4",
+          "text": [
+            {
+              "text": "NYHA IV:",
+              "bold": true
+            },
+            {
+              "text": " symptoms at rest, or with any physical activity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-stage",
+      "questionId": "q-hfd-stage"
+    },
+    {
+      "type": "trap",
+      "id": "b-hfd-nyha-trap",
+      "title": "Where people go wrong: NYHA I means no heart failure",
+      "content": [
+        {
+          "text": "A patient with HFrEF on full treatment who walks without symptoms is NYHA I, and still stage C. "
+        },
+        {
+          "text": "NYHA describes today's symptoms; the stage describes the disease.",
+          "bold": true
+        },
+        {
+          "text": " Symptoms correlate poorly with the EF: a patient with an EF of 20% may be class I, another with HFpEF class III."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-nyha",
+      "questionId": "q-hfd-nyha"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfd-tests",
+      "level": 1,
+      "text": "Confirming it: peptides, ECG, X-ray and echo",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-np",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "natriuretic peptide",
+          "bold": true
+        },
+        {
+          "text": " is the first test when heart failure is suspected and the diagnosis is not clear. Its strength is ruling out: a value below the threshold makes heart failure very unlikely. In a breathless outpatient, the ESC thresholds are "
+        },
+        {
+          "text": "NT-proBNP 125 pg/mL or BNP 35 pg/mL",
+          "bold": true
+        },
+        {
+          "text": "; in acute breathlessness, "
+        },
+        {
+          "text": "NT-proBNP 300 pg/mL or BNP 100 pg/mL",
+          "bold": true
+        },
+        {
+          "text": ". Values above these do not prove heart failure: they send the patient to echo."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfd-np-table",
+      "caption": "Natriuretic peptide thresholds for heart failure",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "NT-proBNP",
+        "BNP",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "id": "r-np-chronic",
+          "cells": [
+            [
+              {
+                "text": "Non-acute, suspected chronic HF"
+              }
+            ],
+            [
+              {
+                "text": "Below 125 pg/mL"
+              }
+            ],
+            [
+              {
+                "text": "Below 35 pg/mL"
+              }
+            ],
+            [
+              {
+                "text": "Rules out (ESC 2021)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-np-acute",
+          "cells": [
+            [
+              {
+                "text": "Acute breathlessness"
+              }
+            ],
+            [
+              {
+                "text": "Below 300 pg/mL"
+              }
+            ],
+            [
+              {
+                "text": "Below 100 pg/mL"
+              }
+            ],
+            [
+              {
+                "text": "Rules out (ESC 2021)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-np-rulein",
+          "cells": [
+            [
+              {
+                "text": "Acute rule-in (NT-proBNP age-adjusted, ICON study)"
+              }
+            ],
+            [
+              {
+                "text": "Above 450 (under 50 years), 900 (50 to 75), 1,800 (over 75) pg/mL"
+              }
+            ],
+            [
+              {
+                "text": "Above 400 pg/mL (older consensus value)"
+              }
+            ],
+            [
+              {
+                "text": "Makes acute HF likely"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfd-np-confounders",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-high",
+          "text": [
+            {
+              "text": "Higher for the same heart:",
+              "bold": true
+            },
+            {
+              "text": " age, AF, kidney disease, pulmonary embolism, pulmonary hypertension, sepsis, ACS, critical illness, and BNP (not NT-proBNP) on sacubitril-valsartan."
+            }
+          ]
+        },
+        {
+          "id": "i-low",
+          "text": [
+            {
+              "text": "Lower for the same heart:",
+              "bold": true
+            },
+            {
+              "text": " obesity, flash pulmonary oedema caught early, constrictive pericarditis, mitral stenosis and HFpEF in some patients."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfd-obesity-trap",
+      "title": "Where people go wrong: a normal peptide in an obese patient",
+      "content": [
+        {
+          "text": "Obesity lowers natriuretic peptides, by as much as half in severe obesity. "
+        },
+        {
+          "text": "A 'normal' NT-proBNP in a patient with a BMI above 35 does not exclude HFpEF.",
+          "bold": true
+        },
+        {
+          "text": " When the story fits, go to echo anyway, and consider a stress test or catheter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-ecg-cxr",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ECG",
+          "bold": true
+        },
+        {
+          "text": " is rarely normal in heart failure: a completely normal ECG makes HFrEF unlikely. It points to a cause (Q waves, LVH, low voltage, LBBB, AF) and to treatment (a wide QRS for resynchronisation). The "
+        },
+        {
+          "text": "chest X-ray",
+          "bold": true
+        },
+        {
+          "text": " cannot rule heart failure out, but it shows other causes of breathlessness and the signs of congestion: an enlarged cardiac silhouette (cardiothoracic ratio above 0.5 on a PA film), upper-lobe blood diversion, "
+        },
+        {
+          "text": "Kerley B lines",
+          "bold": true
+        },
+        {
+          "text": " (short horizontal lines at the lung bases), fluid in the fissures, bat-wing alveolar oedema and pleural effusions."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-obese",
+      "questionId": "q-hfd-obese"
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-echo",
+      "content": [
+        {
+          "text": "Transthoracic echocardiography",
+          "bold": true
+        },
+        {
+          "text": " is the key test once heart failure is suspected. It gives the LVEF (and so the class), LV size, wall thickness and regional wall motion, valve disease, RV function, the pulmonary artery pressure from the tricuspid jet, and the left atrial size. Diastolic function is read from the mitral inflow (E), the tissue Doppler of the annulus (e') and their ratio "
+        },
+        {
+          "text": "E/e'",
+          "bold": true
+        },
+        {
+          "text": ", which estimates filling pressure. Global longitudinal strain detects early systolic dysfunction even when the EF is normal."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfd-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Blood for everyone:",
+              "bold": true
+            },
+            {
+              "text": " blood count, urea, creatinine and electrolytes, liver tests, thyroid function, glucose and HbA1c, lipids, and "
+            },
+            {
+              "text": "iron studies",
+              "bold": true
+            },
+            {
+              "text": ". Iron deficiency in heart failure is a ferritin below 100 ng/mL, or 100 to 299 ng/mL with transferrin saturation below 20%."
+            }
+          ]
+        },
+        {
+          "id": "i-cmr",
+          "text": [
+            {
+              "text": "Cardiac MRI:",
+              "bold": true
+            },
+            {
+              "text": " the reference for volumes and EF; late gadolinium enhancement tells ischaemic scar (subendocardial, in a coronary territory) from myocarditis, sarcoid and amyloid."
+            }
+          ]
+        },
+        {
+          "id": "i-coronary",
+          "text": [
+            {
+              "text": "Coronary assessment:",
+              "bold": true
+            },
+            {
+              "text": " CT coronary angiography or invasive angiography for a new HFrEF with possible coronary disease."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "When needed:",
+              "bold": true
+            },
+            {
+              "text": " right heart catheterisation for unclear filling pressures or before transplant; endomyocardial biopsy for suspected giant-cell myocarditis or infiltration; genetic testing in familial DCM."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hfd-algorithm",
+      "title": "Suspected chronic heart failure: from suspicion to a class (ESC 2021)",
+      "nodes": [
+        {
+          "id": "n-np",
+          "text": "Symptoms or signs, risk factors or an abnormal ECG suggest heart failure. NT-proBNP 125 pg/mL or more, or BNP 35 pg/mL or more?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Heart failure unlikely. Look for another cause of the symptoms; if suspicion stays high or obesity may be lowering the peptide, get an echo."
+            },
+            {
+              "label": "Yes, or no peptide available",
+              "to": "n-echo"
+            }
+          ]
+        },
+        {
+          "id": "n-echo",
+          "text": "Echocardiogram: is there a cardiac abnormality that explains the symptoms?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Heart failure unlikely. Consider other causes; reconsider if symptoms appear only on exercise (stress echo or catheter)."
+            },
+            {
+              "label": "Yes",
+              "to": "n-ef"
+            }
+          ]
+        },
+        {
+          "id": "n-ef",
+          "text": "What is the LVEF?",
+          "branches": [
+            {
+              "label": "40% or less",
+              "outcome": "HFrEF. Find the cause: coronary assessment, CMR, bloods, family history."
+            },
+            {
+              "label": "41 to 49%",
+              "outcome": "HFmrEF. Find the cause as for HFrEF."
+            },
+            {
+              "label": "50% or more",
+              "to": "n-pef"
+            }
+          ]
+        },
+        {
+          "id": "n-pef",
+          "text": "Structural or functional evidence of raised filling pressure (LVH, a large LA, high E/e', raised PA pressure)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "HFpEF. Look for a specific cause: amyloidosis, hypertrophic cardiomyopathy, constriction, valve disease."
+            },
+            {
+              "label": "Unclear",
+              "outcome": "Score it (HFA-PEFF or H2FPEF); if intermediate, diastolic stress echo or invasive haemodynamics."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-iron",
+      "questionId": "q-hfd-iron"
+    },
+    {
+      "type": "heading",
+      "id": "h-hfd-hfpef",
+      "level": 1,
+      "text": "Diagnosing HFpEF and its mimics",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-hfpef-why",
+      "content": [
+        {
+          "text": "HFpEF is the hard diagnosis: the EF is normal, the patient is often obese, older and has lung disease too, and the filling pressure may be normal at rest and high only on exercise. Two scores help. Both are for patients with symptoms and a normal EF; neither is needed when the diagnosis is already obvious."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hfd-h2fpef",
+      "caption": "The H2FPEF score (0 to 9): 0 to 1, HFpEF unlikely; 2 to 5, test further; 6 to 9, HFpEF likely",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "Criterion",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-h-heavy",
+          "cells": [
+            [
+              {
+                "text": "H: Heavy"
+              }
+            ],
+            [
+              {
+                "text": "BMI above 30"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-htn",
+          "cells": [
+            [
+              {
+                "text": "H: Hypertensive"
+              }
+            ],
+            [
+              {
+                "text": "Two or more antihypertensive drugs"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-af",
+          "cells": [
+            [
+              {
+                "text": "F: Fibrillation"
+              }
+            ],
+            [
+              {
+                "text": "Paroxysmal or persistent AF"
+              }
+            ],
+            [
+              {
+                "text": "3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-ph",
+          "cells": [
+            [
+              {
+                "text": "P: Pulmonary hypertension"
+              }
+            ],
+            [
+              {
+                "text": "PA systolic pressure above 35 mmHg on echo"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-elder",
+          "cells": [
+            [
+              {
+                "text": "E: Elder"
+              }
+            ],
+            [
+              {
+                "text": "Age above 60"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h-filling",
+          "cells": [
+            [
+              {
+                "text": "F: Filling pressure"
+              }
+            ],
+            [
+              {
+                "text": "E/e' above 9"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hfd-peff",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-p",
+          "text": [
+            {
+              "text": "P, pre-test assessment:",
+              "bold": true
+            },
+            {
+              "text": " symptoms, a normal EF, a natriuretic peptide, ECG and echo, with other causes excluded."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "E, echo and peptide score:",
+              "bold": true
+            },
+            {
+              "text": " functional (e', E/e', TR velocity, strain), morphological (LA volume, LV mass, wall thickness) and biomarker domains; a major finding scores 2 and a minor 1 per domain. "
+            },
+            {
+              "text": "5 or more is HFpEF; 1 or less makes it unlikely; 2 to 4 needs step F1.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-f1",
+          "text": [
+            {
+              "text": "F1, functional testing:",
+              "bold": true
+            },
+            {
+              "text": " diastolic stress echo (E/e' 15 or more on exercise) or invasive haemodynamics (PCWP 15 mmHg or more at rest, or 25 or more on exercise)."
+            }
+          ]
+        },
+        {
+          "id": "i-f2",
+          "text": [
+            {
+              "text": "F2, final aetiology:",
+              "bold": true
+            },
+            {
+              "text": " find the specific cause."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-h2fpef",
+      "questionId": "q-hfd-h2fpef"
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-amyloid",
+      "content": [
+        {
+          "text": "Some patients labelled HFpEF have a specific disease with its own treatment. "
+        },
+        {
+          "text": "Transthyretin cardiac amyloidosis",
+          "bold": true
+        },
+        {
+          "text": " is the most often missed. Red flags: an older man, thick LV walls with low or normal QRS voltage, bilateral carpal tunnel syndrome or lumbar canal stenosis, a ruptured biceps tendon, AV block, a persistently raised troponin, intolerance of antihypertensives, and "
+        },
+        {
+          "text": "apical sparing of longitudinal strain",
+          "bold": true
+        },
+        {
+          "text": " on echo. The diagnosis is technetium bone scintigraphy (pyrophosphate, DPD or HMDP), with serum free light chains and serum and urine immunofixation to exclude AL amyloid. Other mimics: hypertrophic cardiomyopathy, Fabry disease, constrictive pericarditis, high-output states and primary valve disease."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hfd-strain-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "99732b10588b2784419e1ee0fd170c467a74c0f9b124df03b1f191ab81440544",
+        "width": 1600,
+        "height": 1104
+      },
+      "alt": "A circular bull's-eye map of peak systolic longitudinal strain on a black background: the central apical segments are deep red with values near minus 17 to minus 27 percent, while the outer basal and mid segments are pale pink with values between about minus 3 and minus 16 percent.",
+      "caption": "Relative apical sparing in cardiac amyloidosis: the apex (centre) still shortens well, while the base and mid walls (outer rings) barely move. A 'cherry on top' pattern in a thick-walled heart should prompt bone scintigraphy.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Longitudinal strain bull's-eye map with relative apical sparing in cardiac amyloidosis (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13713216/",
+        "licence": "cc-by-4.0",
+        "credit": "Echo: Cureus 2026;18(9):e117024, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-hfd-amyloid-pearl",
+      "content": [
+        {
+          "text": "Thick walls with low voltage is amyloid until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Hypertension thickens the wall and raises the voltage; amyloid thickens it and lowers the voltage."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hfd-q-amyloid",
+      "questionId": "q-hfd-amyloid"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hfd-lesson",
+      "title": "Breathless at 74: is it heart failure, and which kind?",
+      "minutes": 6,
+      "reason": "Diagnosing heart failure is a sequence: weigh the bedside findings, choose the first test, classify by EF, score the HFpEF probability, then look for a specific cause. Making each call in order teaches it better than reading the steps.",
+      "intro": "Work up one breathless patient from the bedside to a named cause.",
+      "case": [
+        {
+          "text": "A 74-year-old man has been "
+        },
+        {
+          "text": "breathless on one flight of stairs for six months",
+          "bold": true
+        },
+        {
+          "text": ", and his ankles swell by evening. He takes three drugs for blood pressure. BMI 31."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-bedside",
+          "prompt": "Sort his findings: which point towards heart failure, and which point elsewhere?",
+          "hint": "Ask which findings come from a high filling pressure.",
+          "why": [
+            {
+              "text": "A raised JVP, orthopnoea, a displaced apex and a third sound all reflect a heart that fills at high pressure. Oedema from amlodipine and crackles that clear on coughing do not."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-hf",
+              "label": "Points to heart failure"
+            },
+            {
+              "id": "bin-else",
+              "label": "Points elsewhere"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-jvp",
+              "text": "JVP 6 cm above the sternal angle, rising further with abdominal pressure",
+              "bin": "bin-hf",
+              "why": "A raised JVP with a positive hepatojugular reflux is the most specific bedside sign of a high filling pressure."
+            },
+            {
+              "id": "it-orthopnoea",
+              "text": "He sleeps on three pillows and wakes gasping at night",
+              "bin": "bin-hf",
+              "why": "Orthopnoea and PND come from blood shifting into the chest on lying flat."
+            },
+            {
+              "id": "it-s3",
+              "text": "A third heart sound at the apex",
+              "bin": "bin-hf",
+              "why": "An S3 in a 74-year-old means rapid filling into a stiff or overfilled ventricle."
+            },
+            {
+              "id": "it-amlodipine",
+              "text": "Ankle swelling that began when amlodipine was increased",
+              "bin": "bin-else",
+              "why": "Dihydropyridine oedema comes from arteriolar dilatation, not congestion, and diuretics do not help it."
+            },
+            {
+              "id": "it-crackles",
+              "text": "Basal crackles that clear after a few deep coughs",
+              "bin": "bin-else",
+              "why": "Crackles that clear on coughing are from collapsed airways, not lung water."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-first-test",
+          "prompt": "His ECG shows sinus rhythm with LV hypertrophy. What is the first test to confirm or exclude heart failure?",
+          "hint": "Choose the cheap test that rules heart failure out best.",
+          "why": [
+            {
+              "text": "A natriuretic peptide is the first test in suspected chronic heart failure: "
+            },
+            {
+              "text": "NT-proBNP below 125 pg/mL or BNP below 35 pg/mL makes it unlikely",
+              "bold": true
+            },
+            {
+              "text": ". A raised value sends him to echo."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ntprobnp",
+              "text": "NT-proBNP",
+              "right": true
+            },
+            {
+              "id": "op-furosemide",
+              "text": "A one-week trial of furosemide",
+              "why": "A response to a diuretic does not diagnose heart failure; oedema of many causes shrinks on it."
+            },
+            {
+              "id": "op-angio",
+              "text": "Coronary angiography",
+              "why": "Looks for a cause before the syndrome is confirmed; it is not a first test."
+            },
+            {
+              "id": "op-troponin",
+              "text": "High-sensitivity troponin",
+              "why": "Troponin marks injury and prognosis but does not diagnose or exclude heart failure."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-classify",
+          "prompt": "How do you classify him now?",
+          "adds": [
+            {
+              "text": "NT-proBNP 1,100 pg/mL. Echo: "
+            },
+            {
+              "text": "LVEF 58%",
+              "bold": true
+            },
+            {
+              "text": ", LV walls 15 mm, LA volume index 44 mL/m², average E/e' 16, TR velocity 3.1 m/s (PA systolic pressure about 43 mmHg)."
+            }
+          ],
+          "hint": "Look at the EF, then at the evidence of a high filling pressure.",
+          "why": [
+            {
+              "text": "Symptoms, a raised peptide, an LVEF of 50% or more and structural and functional evidence (LVH, a big LA, a high E/e', raised PA pressure) make "
+            },
+            {
+              "text": "HFpEF",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-hfpef",
+              "text": "HFpEF",
+              "right": true
+            },
+            {
+              "id": "op-no-hf",
+              "text": "Not heart failure: the EF is normal",
+              "why": "A normal EF does not exclude heart failure; half of patients have a preserved EF."
+            },
+            {
+              "id": "op-hfmref",
+              "text": "HFmrEF",
+              "why": "HFmrEF needs an LVEF of 41 to 49%; his is 58%."
+            },
+            {
+              "id": "op-impef",
+              "text": "HFimpEF",
+              "why": "HFimpEF needs a previous LVEF of 40% or less; he has none."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-h2fpef",
+          "prompt": "Had his echo been borderline, what would his H2FPEF score have been, and what does it mean?",
+          "hint": "Heavy, Hypertensive, AF, Pulmonary hypertension, Elder, Filling pressure.",
+          "why": [
+            {
+              "text": "A score of 6 to 9 makes HFpEF highly likely; 0 to 1 makes it unlikely; in between, more tests are needed."
+            }
+          ],
+          "answer": [
+            {
+              "text": "6 of 9: high probability.",
+              "bold": true
+            },
+            {
+              "text": " BMI above 30 (2), two or more antihypertensives (1), no AF (0), PA systolic pressure above 35 mmHg (1), age above 60 (1), E/e' above 9 (1)."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-cause",
+          "prompt": "His ECG shows low QRS voltage in the limb leads, and he had carpal tunnel surgery on both hands. What next?",
+          "hint": "Thick walls with low voltage is a mismatch.",
+          "why": [
+            {
+              "text": "Thick walls with low voltage and bilateral carpal tunnel syndrome are "
+            },
+            {
+              "text": "red flags for transthyretin cardiac amyloidosis",
+              "bold": true
+            },
+            {
+              "text": ". Bone scintigraphy shows it, and light-chain tests exclude AL amyloid, which needs different treatment."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-scan",
+              "text": "Technetium bone scintigraphy with serum free light chains and immunofixation",
+              "right": true
+            },
+            {
+              "id": "op-treat",
+              "text": "Treat as hypertensive HFpEF; no further tests",
+              "why": "Low voltage with thick walls is not hypertension; missing amyloid denies him specific treatment."
+            },
+            {
+              "id": "op-ebiopsy",
+              "text": "Endomyocardial biopsy first",
+              "why": "Scintigraphy with a normal light-chain screen diagnoses transthyretin amyloid without a biopsy."
+            },
+            {
+              "id": "op-holter",
+              "text": "A 24-hour Holter and review in a year",
+              "why": "Arrhythmia monitoring does not name the cause of the thick walls."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A 74-year-old man with exertional breathlessness, orthopnoea, a raised JVP and an S3 is likely in heart failure; amlodipine oedema and crackles that clear on coughing are not evidence of it. The first test is a natriuretic peptide: NT-proBNP below 125 pg/mL or BNP below 35 pg/mL makes heart failure unlikely. His NT-proBNP was 1,100 pg/mL. Echo showed LVEF 58%, thick walls, a big left atrium, E/e' 16 and raised PA pressure: HFpEF. His H2FPEF score was 6 of 9 (obesity 2, hypertension on two or more drugs 1, PA systolic pressure above 35 mmHg 1, age above 60 1, E/e' above 9 1), a high probability. Low QRS voltage with thick walls and bilateral carpal tunnel syndrome are red flags for transthyretin amyloidosis: send bone scintigraphy with serum free light chains and immunofixation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hfd-india",
+      "level": 1,
+      "text": "Diagnosis in Indian practice",
+      "minutes": 3
+    },
+    {
+      "type": "india",
+      "id": "b-hfd-india-tests",
+      "content": [
+        {
+          "text": "In much of India, "
+        },
+        {
+          "text": "an echo is easier to get than an NT-proBNP",
+          "bold": true
+        },
+        {
+          "text": ": the peptide costs more than many patients can pay, while a basic echo is widely available in district and private hospitals. When the peptide cannot be paid for, going straight to echo is a sound choice: the echo is needed anyway to classify the heart failure. Handheld and point-of-care ultrasound let a trained physician see a dilated LV, a pericardial effusion or B-lines at the bedside. Anaemia is common in Indian patients and worsens heart failure, so check haemoglobin in every one."
+        }
+      ],
+      "sources": [
+        "Cardiological Society of India position statement on management of heart failure in India, 2018",
+        "Harikrishnan S et al. Trivandrum Heart Failure Registry, Eur J Heart Fail 2015",
+        "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hfd-ccf-trap",
+      "title": "Where people go wrong: treating 'CCF' without an echo",
+      "content": [
+        {
+          "text": "A breathless patient with oedema is often labelled CCF and sent home on furosemide without an echo. "
+        },
+        {
+          "text": "The label names a syndrome, not its cause, and the cause decides the treatment.",
+          "bold": true
+        },
+        {
+          "text": " Tight mitral stenosis needs balloon valvotomy, tuberculous constriction needs pericardiectomy, wet beriberi needs thiamine, and HFrEF needs drugs that save lives; none of these is found without an echo. Severe anaemia and kidney disease also mimic heart failure and are found with two simple blood tests."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hfd-summary",
+      "points": [
+        {
+          "id": "p-symptoms",
+          "text": [
+            {
+              "text": "Exertional breathlessness, orthopnoea, PND and fatigue; ankle oedema without a raised JVP is usually not cardiac."
+            }
+          ]
+        },
+        {
+          "id": "p-signs",
+          "text": [
+            {
+              "text": "A raised JVP (with hepatojugular reflux) and an S3 are the most specific signs; a clear chest does not exclude chronic HF."
+            }
+          ]
+        },
+        {
+          "id": "p-stages",
+          "text": [
+            {
+              "text": "ACC/AHA stages A to D only move forward; NYHA I to IV moves both ways."
+            }
+          ]
+        },
+        {
+          "id": "p-np",
+          "text": [
+            {
+              "text": "Rule out with NT-proBNP below 125 or BNP below 35 pg/mL (non-acute); below 300 or 100 pg/mL (acute)."
+            }
+          ]
+        },
+        {
+          "id": "p-np-confound",
+          "text": [
+            {
+              "text": "Peptides run high with age, AF, CKD and PE; low with obesity."
+            }
+          ]
+        },
+        {
+          "id": "p-echo",
+          "text": [
+            {
+              "text": "Echo classifies by EF and shows the cause; a normal ECG makes HFrEF unlikely."
+            }
+          ]
+        },
+        {
+          "id": "p-iron",
+          "text": [
+            {
+              "text": "Iron deficiency in HF: ferritin below 100, or 100 to 299 with TSAT below 20%."
+            }
+          ]
+        },
+        {
+          "id": "p-hfpef",
+          "text": [
+            {
+              "text": "HFpEF: H2FPEF 6 or more likely, 0 to 1 unlikely; HFA-PEFF 5 or more is HFpEF; intermediate scores need a stress echo or catheter."
+            }
+          ]
+        },
+        {
+          "id": "p-amyloid",
+          "text": [
+            {
+              "text": "Thick walls with low voltage, carpal tunnel and apical sparing: bone scintigraphy and light chains for amyloid."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hfd-pointer",
+      "content": [
+        {
+          "text": "Treatment by EF class, acute decompensation, devices and advanced therapies are covered in the heart failure management note, which follows this chapter."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hfd-jvp",
+      "stem": "A 66-year-old woman is breathless on walking. Which single bedside finding most strongly suggests that heart failure is the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bilateral pitting ankle oedema"
+        },
+        {
+          "key": "B",
+          "text": "Basal crackles"
+        },
+        {
+          "key": "C",
+          "text": "A JVP raised 5 cm above the sternal angle that rises further with abdominal pressure"
+        },
+        {
+          "key": "D",
+          "text": "A resting heart rate of 100 per minute"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Oedema is the sign most people link with heart failure, but it has many other causes and is not specific.",
+          "B": "Crackles sound like lung water, but they come from many lung diseases and are often absent in chronic heart failure.",
+          "D": "Tachycardia is common in heart failure, but anaemia, anxiety, infection and thyroid disease cause it too."
+        },
+        "whyRight": "A raised JVP with a positive hepatojugular reflux shows a **high right-sided filling pressure**, which in a breathless patient is the most specific bedside sign of heart failure, alongside an S3.",
+        "memoryCues": [
+          "Look at the neck before the ankles."
+        ],
+        "allOptions": {
+          "A": "Sensitive-ish, not specific.",
+          "B": "Not specific; often absent.",
+          "C": "Correct.",
+          "D": "Non-specific."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "heart-failure",
+        "signs"
+      ],
+      "teaches": [
+        "b-hfd-signs",
+        "b-hfd-jvp-pearl"
+      ]
+    },
+    {
+      "id": "q-hfd-crackles",
+      "stem": "A 70-year-old man with HFrEF for five years has orthopnoea and a raised JVP. His chest is clear on auscultation. What does the clear chest tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "His filling pressure must be normal"
+        },
+        {
+          "key": "B",
+          "text": "Little: chronic congestion often gives no crackles because the lymphatics drain the fluid"
+        },
+        {
+          "key": "C",
+          "text": "His breathlessness must be from lung disease"
+        },
+        {
+          "key": "D",
+          "text": "He has right heart failure only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Crackles feel like the measure of lung water, so their absence feels reassuring. In chronic heart failure, enlarged lymphatics clear the fluid and the chest stays clear even at high pressures.",
+          "C": "A clear chest pushes the mind to the lungs, but his orthopnoea and raised JVP point firmly to the heart.",
+          "D": "A raised JVP with a clear chest can suggest right-sided disease, but orthopnoea means the left side is congested too."
+        },
+        "whyRight": "In chronic heart failure, the lymphatics enlarge and drain interstitial fluid, so **crackles are often absent despite a high filling pressure**. Trust the JVP, the peptide and the echo.",
+        "memoryCues": [
+          "Chronic HF: a clear chest and a full neck.",
+          "Crackles are for acute, not chronic, congestion."
+        ],
+        "allOptions": {
+          "A": "False reassurance.",
+          "B": "Correct.",
+          "C": "Ignores the JVP and orthopnoea.",
+          "D": "Orthopnoea is left-sided."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          },
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "signs"
+      ],
+      "teaches": [
+        "b-hfd-crackles-trap"
+      ]
+    },
+    {
+      "id": "q-hfd-stage",
+      "stem": "A 52-year-old man had an anterior MI a year ago. Echo shows an LVEF of 35%. He has never had breathlessness, fatigue or oedema. What is his ACC/AHA stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage A"
+        },
+        {
+          "key": "B",
+          "text": "Stage B"
+        },
+        {
+          "key": "C",
+          "text": "Stage C"
+        },
+        {
+          "key": "D",
+          "text": "He does not have a stage, as he has no heart failure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He has risk factors, which feels like stage A. But a low EF is structural disease, which moves him past A.",
+          "C": "A low EF after an MI feels like heart failure. But stage C needs current or past symptoms.",
+          "D": "No symptoms feels like no heart failure, but the staging includes people at risk and with pre-heart failure."
+        },
+        "whyRight": "Structural heart disease (a post-MI LVEF of 35%) **without symptoms is stage B, pre-heart failure**. He still gets treatment to prevent stage C.",
+        "memoryCues": [
+          "A risk, B structure, C symptoms, D advanced.",
+          "Stage B: the heart is sick, the patient feels well."
+        ],
+        "allOptions": {
+          "A": "He has structural disease.",
+          "B": "Correct.",
+          "C": "No symptoms ever.",
+          "D": "Staging covers him."
+        },
+        "references": [
+          {
+            "source": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"
+          },
+          {
+            "source": "Universal Definition and Classification of Heart Failure (HFSA/HFA/JHFS), 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "heart-failure",
+        "staging"
+      ],
+      "teaches": [
+        "b-hfd-stages-table"
+      ]
+    },
+    {
+      "id": "q-hfd-nyha",
+      "stem": "A patient with HFrEF is comfortable at rest but becomes breathless walking from his bed to the bathroom. What is his NYHA class?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Class I"
+        },
+        {
+          "key": "B",
+          "text": "Class II"
+        },
+        {
+          "key": "C",
+          "text": "Class III"
+        },
+        {
+          "key": "D",
+          "text": "Class IV"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He has a diagnosis of HFrEF on treatment, but class I means no symptoms on ordinary activity.",
+          "B": "Walking feels like ordinary activity, which is class II. But a few steps to the bathroom is less than ordinary activity.",
+          "D": "He is very limited, which feels like class IV. But he is comfortable at rest, which class IV is not."
+        },
+        "whyRight": "**Comfortable at rest, symptoms on less than ordinary activity** is NYHA class III. Class IV is symptoms at rest or with any activity.",
+        "memoryCues": [
+          "III: less than ordinary. IV: at rest."
+        ],
+        "allOptions": {
+          "A": "No limitation.",
+          "B": "Ordinary activity.",
+          "C": "Correct.",
+          "D": "Symptoms at rest."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "heart-failure",
+        "nyha"
+      ],
+      "teaches": [
+        "b-hfd-nyha"
+      ]
+    },
+    {
+      "id": "q-hfd-obese",
+      "stem": "A 58-year-old woman with a BMI of 41 and hypertension is breathless on exertion. Her NT-proBNP is 95 pg/mL. What should you conclude?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heart failure is excluded"
+        },
+        {
+          "key": "B",
+          "text": "Heart failure is unlikely, but obesity lowers the peptide, so an echo is still needed if suspicion is high"
+        },
+        {
+          "key": "C",
+          "text": "She has HFpEF"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the NT-proBNP in a year"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A value below 125 pg/mL rules out heart failure in most patients, so this feels final. But obesity lowers natriuretic peptides and can hide HFpEF.",
+          "C": "Obesity and hypertension make HFpEF plausible, but a diagnosis needs objective evidence, not risk factors.",
+          "D": "Waiting a year leaves a possible diagnosis unmade in a symptomatic patient."
+        },
+        "whyRight": "Obesity can halve natriuretic peptide levels. In a symptomatic, severely obese patient with risk factors, **a normal value does not exclude HFpEF**: get an echo, and a stress test or catheter if it is unclear.",
+        "memoryCues": [
+          "Fat hides the peptide."
+        ],
+        "allOptions": {
+          "A": "Obesity makes this unsafe.",
+          "B": "Correct.",
+          "C": "Not yet proved.",
+          "D": "Delays the diagnosis."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "HFA-PEFF diagnostic algorithm, ESC Heart Failure Association consensus, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "natriuretic-peptides"
+      ],
+      "teaches": [
+        "b-hfd-np-confounders",
+        "b-hfd-obesity-trap"
+      ]
+    },
+    {
+      "id": "q-hfd-iron",
+      "stem": "A patient with HFrEF has haemoglobin 12.8 g/dL, ferritin 160 ng/mL and transferrin saturation 15%. How do you interpret his iron status?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal: the ferritin is above 100"
+        },
+        {
+          "key": "B",
+          "text": "Iron deficiency, by heart failure criteria"
+        },
+        {
+          "key": "C",
+          "text": "Anaemia of chronic disease, iron replete"
+        },
+        {
+          "key": "D",
+          "text": "Iron overload"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A ferritin above 100 ng/mL looks replete. But in heart failure a ferritin of 100 to 299 with a TSAT below 20% also counts as iron deficiency.",
+          "C": "Inflammation raises ferritin, which is exactly why the heart failure definition uses TSAT alongside it.",
+          "D": "Nothing here suggests overload: ferritin is modest and TSAT is low."
+        },
+        "whyRight": "In heart failure, iron deficiency is a **ferritin below 100 ng/mL, or 100 to 299 ng/mL with TSAT below 20%**, whether or not the patient is anaemic. His ferritin of 160 with TSAT 15% qualifies.",
+        "memoryCues": [
+          "Under 100, or 100 to 299 with TSAT under 20."
+        ],
+        "allOptions": {
+          "A": "Misses the TSAT rule.",
+          "B": "Correct.",
+          "C": "TSAT shows deficiency.",
+          "D": "No."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "ESC 2023 Focused Update of the 2021 heart failure guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "iron"
+      ],
+      "teaches": [
+        "b-hfd-workup"
+      ]
+    },
+    {
+      "id": "q-hfd-h2fpef",
+      "stem": "A 66-year-old woman with exertional breathlessness has a BMI of 33, takes two antihypertensives, is in sinus rhythm, and has an echo PA systolic pressure of 30 mmHg and an E/e' of 11. LVEF is 60%. What is her H2FPEF score?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "6"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Counting each item as 1 point gives a low total. But obesity scores 2.",
+          "C": "Adding a point for pulmonary hypertension feels natural in heart failure, but her PA pressure of 30 mmHg is not above 35.",
+          "D": "AF scores 3, the most of any item, but she is in sinus rhythm."
+        },
+        "whyRight": "Heavy (BMI above 30) 2, Hypertensive (two or more drugs) 1, AF 0, Pulmonary hypertension (above 35 mmHg) 0, Elder (above 60) 1, Filling pressure (E/e' above 9) 1: **5, intermediate**. She needs further testing, such as a diastolic stress echo.",
+        "memoryCues": [
+          "Heavy 2, Fibrillation 3, the rest 1 each.",
+          "2 to 5 means test further."
+        ],
+        "allOptions": {
+          "A": "Undercounts obesity.",
+          "B": "Correct.",
+          "C": "PA pressure not above 35.",
+          "D": "She has no AF."
+        },
+        "references": [
+          {
+            "source": "Reddy YNV et al. H2FPEF score, Circulation 2018"
+          },
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "heart-failure",
+        "hfpef",
+        "scores"
+      ],
+      "teaches": [
+        "b-hfd-h2fpef"
+      ]
+    },
+    {
+      "id": "q-hfd-amyloid",
+      "stem": "A 78-year-old man with HFpEF has LV walls of 17 mm on echo and low QRS voltage in the limb leads. He had carpal tunnel release in both wrists. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Technetium bone scintigraphy with serum free light chains and immunofixation"
+        },
+        {
+          "key": "B",
+          "text": "Coronary angiography"
+        },
+        {
+          "key": "C",
+          "text": "24-hour ambulatory blood pressure"
+        },
+        {
+          "key": "D",
+          "text": "Exercise stress echo"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Coronary disease is common at his age, but it does not explain thick walls with low voltage.",
+          "C": "Thick walls usually mean hypertension, but hypertension raises the QRS voltage, not lowers it.",
+          "D": "A stress echo helps confirm uncertain HFpEF, but his diagnosis is clear; the question is its cause."
+        },
+        "whyRight": "Thick walls with low voltage and bilateral carpal tunnel syndrome are red flags for **transthyretin cardiac amyloidosis**. Bone scintigraphy shows cardiac uptake, and the light-chain tests exclude AL amyloid.",
+        "memoryCues": [
+          "Thick wall, low voltage: amyloid.",
+          "Scan the bones, check the light chains."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not explain the mismatch.",
+          "C": "Hypertension raises voltage.",
+          "D": "Diagnosis is not in doubt."
+        },
+        "references": [
+          {
+            "source": "ESC 2021 Guidelines for the diagnosis and treatment of acute and chronic heart failure"
+          },
+          {
+            "source": "Harrison's 21e, Heart Failure: Pathophysiology and Diagnosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart-failure",
+        "amyloidosis",
+        "hfpef"
+      ],
+      "teaches": [
+        "b-hfd-amyloid"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hfd-specific-signs",
+      "front": "Most specific bedside signs of heart failure?",
+      "back": "A raised JVP (with a positive hepatojugular reflux) and a third heart sound.",
+      "sourceBlockId": "b-hfd-jvp-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-clear-chest",
+      "front": "Why can chronic HF have a clear chest?",
+      "back": "Enlarged lymphatics drain the interstitial fluid; crackles mean acute or severe congestion.",
+      "sourceBlockId": "b-hfd-crackles-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-framingham",
+      "front": "Framingham criteria: how many for a diagnosis?",
+      "back": "2 major, or 1 major and 2 minor.",
+      "sourceBlockId": "b-hfd-framingham",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-profiles",
+      "front": "Which haemodynamic profile carries the worst prognosis?",
+      "back": "Cold and wet: congested with poor perfusion.",
+      "sourceBlockId": "b-hfd-profiles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-stage-b",
+      "front": "ACC/AHA stage B?",
+      "back": "Pre-heart failure: no symptoms, but structural disease, raised filling pressure, or raised peptide or troponin.",
+      "sourceBlockId": "b-hfd-stages-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-stages-forward",
+      "front": "Can an ACC/AHA stage go backwards?",
+      "back": "No. Stages only move forward; NYHA class moves both ways.",
+      "sourceBlockId": "b-hfd-stage-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-nyha3",
+      "front": "NYHA class III?",
+      "back": "Comfortable at rest; less than ordinary activity causes symptoms.",
+      "sourceBlockId": "b-hfd-nyha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-np-cutoffs",
+      "front": "ESC rule-out natriuretic peptide thresholds?",
+      "back": "Non-acute: NT-proBNP below 125, BNP below 35 pg/mL. Acute: NT-proBNP below 300, BNP below 100 pg/mL.",
+      "sourceBlockId": "b-hfd-np",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-np-low",
+      "front": "What lowers natriuretic peptides for the same heart?",
+      "back": "Obesity (most important), early flash oedema, constriction, mitral stenosis.",
+      "sourceBlockId": "b-hfd-np-confounders",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-iron",
+      "front": "Iron deficiency in heart failure?",
+      "back": "Ferritin below 100 ng/mL, or 100 to 299 ng/mL with TSAT below 20%.",
+      "sourceBlockId": "b-hfd-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-cxr",
+      "front": "Chest X-ray signs of congestion?",
+      "back": "Cardiomegaly (CTR above 0.5), upper-lobe diversion, Kerley B lines, fluid in the fissures, bat-wing oedema, effusions.",
+      "sourceBlockId": "b-hfd-ecg-cxr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-h2fpef",
+      "front": "H2FPEF: which items score more than 1?",
+      "back": "Heavy (BMI above 30) scores 2; AF scores 3. 6 to 9 likely, 0 to 1 unlikely.",
+      "sourceBlockId": "b-hfd-h2fpef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-peff",
+      "front": "HFA-PEFF step E: how is it read?",
+      "back": "5 or more points: HFpEF. 2 to 4: functional testing (stress echo or catheter). 1 or less: unlikely.",
+      "sourceBlockId": "b-hfd-peff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-amyloid",
+      "front": "Red flags for transthyretin cardiac amyloidosis?",
+      "back": "Thick walls with low voltage, bilateral carpal tunnel, lumbar stenosis, AV block, raised troponin, apical sparing on strain.",
+      "sourceBlockId": "b-hfd-amyloid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-india-echo",
+      "front": "Suspected HF in India and NT-proBNP is unaffordable: what then?",
+      "back": "Go straight to echo, which is needed anyway to classify it; check haemoglobin in every patient.",
+      "sourceBlockId": "b-hfd-india-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-ccf",
+      "front": "Why is a CCF label without an echo unsafe?",
+      "back": "It misses treatable causes: mitral stenosis, TB constriction, beriberi, and HFrEF that needs life-saving drugs.",
+      "sourceBlockId": "b-hfd-ccf-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hfd-amyloid-test",
+      "front": "How is transthyretin cardiac amyloid diagnosed without biopsy?",
+      "back": "Technetium bone scintigraphy uptake with normal serum free light chains and immunofixation.",
+      "sourceBlockId": "b-hfd-amyloid",
+      "kind": "manual"
+    }
+  ]
+}

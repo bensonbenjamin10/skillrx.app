@@ -60,3 +60,30 @@ blocks are written: the content head sources and inserts them after the blocks n
   two cards, q-cc-hrs cue and reference, and source.guidelines. The q-cc-hrs vignette still fits both definitions.
 - FIXED: garbled last sentence of b-cc-sbp-trap.
 - pTIPS criteria, endoscopy within 12 h, LSM <20 / platelets >150 to skip EGD: confirmed against Baveno VIII text.
+
+## Baveno VIII update (14 Dec 2026)
+
+Moved from Baveno VII (2022) to Baveno VIII (Berzigotti A et al, Baveno VIII Faculty, J Hepatol 2026, published online
+19 Aug 2026, doi 10.1016/j.jhep.2026.07.030; read from the pre-proof and the WGO and AGA summaries).
+
+- Changed: NSBB in ascites (4.6, 4.7) reduce or stop with SBP below 90 or MAP below 65 mmHg or HRS-AKI, restart once
+  recovered. `b-cc-refractory`.
+- Changed: endoscopy avoidance (1.19) adds spleen stiffness under 40 kPa; platelets 150,000 or more. `b-cc-varices`.
+- Changed: bleed bundle. Vasoactive drug 2 to 5 days or until TIPS, a 24-hour course possible after banding if an NSBB
+  starts (5.7, 5.8); antibiotic duration individualised, third-generation cephalosporin preferred (5.10, 5.11);
+  erythromycin a single 250 mg IV dose 30 to 90 minutes before endoscopy (5.20); GOV2/IGV1 glue or EUS-guided
+  therapy then TIPS planning; covered self-expanding stent preferred over balloon tamponade (5.35). `b-cc-bleed-bundle`,
+  lesson step `st-scope`, `c-cc-scope`.
+- Changed: pre-emptive TIPS (5.31, 5.32) adds HVPG 20 mmHg or more as a criterion, covered stent, ideally within 24 h,
+  late TIPS within 2 weeks (C 10-13) or 1 week (B with active bleeding). `b-cc-ptips-pearl`, `i-ptips`, summary,
+  `q-cc-ptips` whyRight, `c-cc-ptips`.
+- Changed: FFP not routinely recommended as it does not correct coagulopathy (5.23). `b-cc-transfusion-trap`.
+- Changed: secondary prophylaxis, carvedilol preferred over other NSBBs whatever was used before (4.8). `b-cc-secondary`.
+- Unchanged and confirmed: transfusion target 7 to 8 g/dL (5.4), endoscopy within 12 h (5.18), TIPS if bleeding recurs
+  on NSBB plus EVL (4.13).
+- Verify, kept as Baveno VII wording (no Baveno VIII statement found): definition of high-risk varices for primary
+  prophylaxis (medium or large, red signs, small in Child-Pugh C; Baveno VIII 3.19 names large varices only for EVL);
+  propranolol titration to pulse 55-60 and carvedilol 6.25 to 12.5 mg (`b-cc-secondary`); balloon tamponade limit of
+  24 h; ceftriaxone up to 7 days. `b-cc-india-ncph` now cites Baveno VIII (8.12: bleeding care and secondary
+  prophylaxis in vascular liver disease as in cirrhosis) beside Baveno VII; the shunt surgery or Rex bypass line for
+  EHPVO in children was not found in the Baveno VIII text read.
