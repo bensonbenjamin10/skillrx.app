@@ -55,7 +55,9 @@ const publish = async (d: Json) => {
   const published = await call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Reviewed.' }, admin);
   expect(published.status, JSON.stringify(published.json)).toBe(200);
 };
-const rewind = (id: string, s = 30) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id} and last_beat_at is not null`;
+/** The cursor `s` seconds back, and the current day's start with it, so 4 am IST never clips the rewound time (review LOW 1). */
+const rewind = (id: string, s = 30) =>
+  sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${id} and last_beat_at is not null and starts_at <= now() and ends_at > now()`;
 const listenBeat = (who: { token: string }, blockId: string, topicSlug = slug) =>
   call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug, blockId, seconds: 30, mode: 'listen' }, who.token);
 /** Listens `minutes` in 30 s listen beats, each 30 s of real time after the one before. */

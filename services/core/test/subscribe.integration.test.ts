@@ -52,7 +52,7 @@ const put = (blockId: string, token = doctor) => {
   return call('PUT', `${L}/position`, { blockId, at: now, sentAt: now }, token);
 };
 const beat = (blockId: string) => call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug: slug, blockId, seconds: 30 });
-const rewind = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${doctorId} and last_beat_at is not null`;
+const rewind = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${doctorId} and last_beat_at is not null and starts_at <= now() and ends_at > now()`; // the day's start moves back too (review LOW 1)
 /** A gateway webhook, signed like the gateway signs it (HMAC over the exact bytes), or forged. `entity` is the payment's. */
 const paymentHook = async (event: string, entity: Json, eventId = randomUUID(), forge = false, extra: Json = {}) => {
   const raw = JSON.stringify({ entity: 'event', event, payload: { payment: { entity }, ...extra } });
