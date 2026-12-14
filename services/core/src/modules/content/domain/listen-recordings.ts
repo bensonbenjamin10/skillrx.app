@@ -56,16 +56,22 @@ export function plannedRecordings(script: ListenScript, voiceKey: string, hash: 
 
 /**
  * Splits a file's sentences into the voice's calls, at sentence boundaries only, each at most `chars` characters and
- * `bytes` UTF-8 bytes. A single sentence over a limit goes alone (the voice may refuse it: VOICE_TEXT_REFUSED).
+ * `bytes` bytes of the call's input. A sentence's bytes are `bytesOf(spoken)`: by default its UTF-8 bytes and a
+ * separator; a voice whose request wraps each sentence (Google's SSML: escaping and a mark) measures its own. A single
+ * sentence over a limit goes alone (the voice may refuse it: VOICE_TEXT_REFUSED).
  */
-export function chunkSentences<T extends { spoken: string }>(sentences: readonly T[], max: { chars: number; bytes: number }): T[][] {
+export function chunkSentences<T extends { spoken: string }>(
+  sentences: readonly T[],
+  max: { chars: number; bytes: number },
+  bytesOf: (spoken: string) => number = (spoken) => UTF8.encode(spoken).length + 1,
+): T[][] {
   const out: T[][] = [];
   let cur: T[] = [];
   let c = 0;
   let b = 0;
   for (const s of sentences) {
     const sc = s.spoken.length + 1;
-    const sb = UTF8.encode(s.spoken).length + 1;
+    const sb = bytesOf(s.spoken);
     if (cur.length && (c + sc > max.chars || b + sb > max.bytes)) {
       out.push(cur);
       cur = [];

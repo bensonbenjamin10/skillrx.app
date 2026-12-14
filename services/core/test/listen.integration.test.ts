@@ -3,7 +3,8 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { Env } from '../src/config/env';
 import { DevVoice } from '../src/adapters/dev/dev-voice.adapter';
-import type { SynthesisInput, Voice } from '../src/modules/content';
+import { S3Store } from '../src/adapters/s3/s3-store.adapter';
+import { OBJECT_STORE, type SynthesisInput, type Voice } from '../src/modules/content';
 import { readMp3 } from '../src/modules/content/domain/mp3';
 import { TOPICS, type Topics } from '../src/modules/content/repository/topics';
 import { ListenRecorder } from '../src/modules/content/service/listen-recorder.service';
@@ -112,6 +113,40 @@ describe('Listen (R1-25 P2a): a published note is recorded and a doctor’s mani
     expect((await call('GET', `/media/listen/${'0'.repeat(64)}.mp3?p=${encodeURIComponent(pass)}`, undefined, '')).status).toBe(404);
     expect((await call('GET', `/media/listen-local/${'0'.repeat(64)}.mp3?p=${encodeURIComponent(pass)}`, undefined, '')).status).toBe(404);
     expect((await call('GET', `/media/listen-local/${'0'.repeat(64)}/${'0'.repeat(8)}-0000-0000-0000-${'0'.repeat(12)}.mp3?p=${encodeURIComponent(pass)}`, undefined, '')).status).toBe(404);
+  });
+
+  it('outside local, the audio route answers a 302 to a link the bucket signed for an hour; no bucket is 503 (P2b)', async () => {
+    const { m } = await manifest();
+    const path = m!.sections[0]!.audio.standard!.path;
+    const file = (await sql`select object_key from content.listen_recordings where key = ${fileKey(path)}`)[0]!.object_key as string;
+    const pass = (await call('GET', '/v1/media/pass', undefined, doctor)).json.pass as string;
+    const signs = new S3Store({ endpoint: 'https://t3.storageapi.dev', bucket: 'media-test', region: 'auto', accessKeyId: 'AK', secretAccessKey: 'SK', urlStyle: 'virtual-host' });
+    for (const [objects, want] of [[signs, 302], [null, 503]] as const) {
+      // Twilio's names only satisfy staging's boot; no sign-in happens on this app (the pass comes from the local one).
+      const twilio = { TWILIO_ACCOUNT_SID: 'AC0', TWILIO_AUTH_TOKEN: 't', TWILIO_VERIFY_SERVICE_SID: 'VA0' };
+      const staging = await buildTestApp({ DATABASE_URL: url, APP_ENV: 'staging', ...twilio }, [{ token: OBJECT_STORE, value: objects }]);
+      try {
+        expect((await call('GET', path, undefined, '', staging)).status).toBe(401);
+        const to = await call('GET', `${path}?p=${encodeURIComponent(pass)}`, undefined, '', staging);
+        expect(to.status).toBe(want);
+        if (want === 503) {
+          expect(to.json.error.code).toBe('DEPENDENCY_UNAVAILABLE');
+          continue;
+        }
+        expect(to.headers['cache-control']).toBe('private, no-store');
+        const link = new URL(to.headers.location as string);
+        expect(`${link.origin}${link.pathname}`).toBe(`https://media-test.t3.storageapi.dev/${file}`);
+        expect([link.searchParams.get('X-Amz-Expires'), link.searchParams.get('X-Amz-SignedHeaders')]).toEqual(['3600', 'host']);
+        expect(link.searchParams.get('X-Amz-Signature')).toMatch(/^[0-9a-f]{64}$/);
+        // The pass never travels to the bucket, and a file not recorded is still 404 before any link is made.
+        expect(link.searchParams.has('p')).toBe(false);
+        expect((await call('GET', `/media/listen/${'0'.repeat(64)}.mp3?p=${encodeURIComponent(pass)}`, undefined, '', staging)).status).toBe(404);
+        // The local byte route does not exist outside local.
+        expect((await call('GET', `/media/listen-local/${file.slice('listen/'.length)}?p=${encodeURIComponent(pass)}`, undefined, '', staging)).status).toBe(404);
+      } finally {
+        await staging.close();
+      }
+    }
   });
 
   it('a republish re-records only the changed section, first; unchanged sections play at once; a failed file gets one more try', async () => {

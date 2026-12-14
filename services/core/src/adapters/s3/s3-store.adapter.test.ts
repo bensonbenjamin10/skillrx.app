@@ -40,6 +40,25 @@ describe('S3Store', () => {
     await expect(new S3Store(cfg, answer(403)).delete('k')).rejects.toMatchObject({ code: 'STORAGE_REJECTED' });
   });
 
+  it('signs a GET link for a key, by host or by path, without calling the store', async () => {
+    const none = (async () => {
+      throw new Error('a presign makes no call');
+    }) as unknown as typeof fetch;
+    const at = () => new Date('2026-12-14T10:00:00Z');
+    const link = new URL(await new S3Store(cfg, none, at).signedGetUrl('listen/abc/0f.mp3', 3600));
+    expect(`${link.origin}${link.pathname}`).toBe('https://media-abc.t3.storageapi.dev/listen/abc/0f.mp3');
+    expect(Object.fromEntries([...link.searchParams].filter(([k]) => k !== 'X-Amz-Signature'))).toEqual({
+      'X-Amz-Algorithm': 'AWS4-HMAC-SHA256',
+      'X-Amz-Credential': 'AK/20261214/auto/s3/aws4_request',
+      'X-Amz-Date': '20261214T100000Z',
+      'X-Amz-Expires': '3600',
+      'X-Amz-SignedHeaders': 'host',
+    });
+    expect(link.searchParams.get('X-Amz-Signature')).toMatch(/^[0-9a-f]{64}$/);
+    const byPath = new URL(await new S3Store({ ...cfg, urlStyle: 'path' }, none, at).signedGetUrl('listen/abc/0f.mp3', 60));
+    expect(`${byPath.origin}${byPath.pathname}`).toBe('https://t3.storageapi.dev/media-abc/listen/abc/0f.mp3');
+  });
+
   it('a 403 is REJECTED; a 503 and a network error are UNAVAILABLE', async () => {
     const status = (n: number) => (async () => new Response('x', { status: n })) as unknown as typeof fetch;
     await expect(new S3Store(cfg, status(403)).put('k', new Uint8Array(), 'image/png')).rejects.toMatchObject({ code: 'STORAGE_REJECTED' });

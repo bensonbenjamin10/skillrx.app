@@ -124,6 +124,18 @@ const Env = z.object({
   LISTEN_DAILY_CHARS_STANDARD: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).default(1_000_000)),
   /** A section (or question, or phrases) file with more characters than this is not recorded: LISTEN_SECTION_TOO_LONG. */
   LISTEN_MAX_SECTION_CHARS: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(1).default(20_000)),
+  /**
+   * Listen's Standard voice (R1-25 P2b, ADR-0028): Google Cloud Text-to-Speech. The key (restricted to the
+   * Text-to-Speech API; not GEMINI_API_KEY) and the voice together bind it; neither: no Standard voice, the manifest
+   * says `unavailable`. The voice and the pace are part of every recording's key: chosen by ear before the first paid
+   * run, then pinned (changing either records every note again). Chirp voices take no SSML marks and are refused.
+   */
+  GOOGLE_TTS_API_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().optional()),
+  GOOGLE_TTS_VOICE: z.preprocess(
+    (v) => (v === '' ? undefined : v),
+    z.string().regex(/^[a-z]{2,3}-[A-Z]{2}-(Neural2|Wavenet|Standard)-[A-Z]$/, 'GOOGLE_TTS_VOICE is a Neural2, Wavenet or Standard voice, like en-IN-Neural2-A').optional(),
+  ),
+  GOOGLE_TTS_SPEAKING_RATE: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().min(0.25).max(2).default(1)),
   /** The local dev voice: silence in the shape of speech, so Listen works with no vendor. Refused outside APP_ENV=local. */
   DEV_VOICE: flag,
   /**
@@ -213,6 +225,7 @@ function problems(env: Env): string[] {
   if (env.APP_ENV === 'production' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) out.push('RAZORPAY_KEY_ID (test keys are not allowed in production)');
   if (env.DEV_CHECKOUT && env.APP_ENV !== 'local') out.push('DEV_CHECKOUT (allowed only with APP_ENV=local)');
   if (env.DEV_VOICE && env.APP_ENV !== 'local') out.push('DEV_VOICE (allowed only with APP_ENV=local)');
+  if (!!env.GOOGLE_TTS_API_KEY !== !!env.GOOGLE_TTS_VOICE) out.push('GOOGLE_TTS_API_KEY, GOOGLE_TTS_VOICE (set both or neither: the voice is pinned, never defaulted)');
   if (env.ADMIN_MCP_ENABLED && env.APP_ENV !== 'local') {
     if (!env.PUBLIC_API_URL) out.push('PUBLIC_API_URL (required when ADMIN_MCP_ENABLED is on outside local)');
     if (!env.LEARNER_WEB_URL) out.push('LEARNER_WEB_URL (required when ADMIN_MCP_ENABLED is on outside local)');

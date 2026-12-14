@@ -119,6 +119,9 @@ class Bucket implements ObjectStore {
   async delete(key: string) {
     this.objects.delete(key);
   }
+  async signedGetUrl() {
+    return null;
+  }
 }
 
 /** A voice that says each sentence as N silent MPEG-2 frames (24 ms each); `fail` decides per call. */
@@ -192,6 +195,14 @@ describe('ListenRecorder: a published note is recorded section by section', () =
     expect(times.at(-1)![1]).toBe(big.done!.durationMs);
     // Each call after the first in a file is told what was said just before it.
     expect(voice.calls.some((c) => c.previous !== undefined)).toBe(true);
+  });
+
+  it('cuts calls by the voice’s own byte measure when it has one (Google’s escaped SSML and marks)', async () => {
+    const voice = Object.assign(new FakeVoice({ chars: 100_000, bytes: 600 }), { inputBytes: (spoken: string) => spoken.length * 3 + 21 });
+    const { store, rec } = setup({ voice });
+    await rec.tick(T0);
+    for (const c of voice.calls) expect(c.sentences.length === 1 || c.sentences.reduce((n, x) => n + voice.inputBytes(x.spoken), 0) <= 600).toBe(true);
+    expect(voice.calls.length).toBeGreaterThan(store.rows.size);
   });
 
   it('retries a vendor outage with backoff, reusing the chunks already paid for; after 8 tries the row fails', async () => {

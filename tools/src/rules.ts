@@ -74,7 +74,7 @@ const HOST_EXCEPTIONS: Record<string, string[]> = { 'apps/learner/src/checkout/m
  * purchase must run on the device through the store's own billing, so it cannot sit on the server).
  */
 const CLIENT_SDK_ADAPTERS: Record<string, string[]> = { 'apps/learner/src/checkout/store/store.native.ts': ['react-native-purchases'] };
-const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host'];
+const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host', 'texttospeech.googleapis.com'];
 
 const importsOf = (text: string): string[] => {
   const out: string[] = [];

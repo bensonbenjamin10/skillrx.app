@@ -221,7 +221,7 @@ export class ListenRecorder implements OnApplicationBootstrap, OnApplicationShut
     try {
       const said = row.input.sentences;
       if (said.reduce((n, s) => n + s.spoken.length, 0) > this.env.LISTEN_MAX_SECTION_CHARS) throw new Refused('LISTEN_SECTION_TOO_LONG');
-      const chunks = chunkSentences(said, voice.maxChunk);
+      const chunks = chunkSentences(said, voice.maxChunk, voice.inputBytes);
       const parts: Array<Synthesis & { key: string }> = [];
       for (let k = 0; k < chunks.length; k++) {
         const previous = chunks[k - 1]?.at(-1)?.spoken;
