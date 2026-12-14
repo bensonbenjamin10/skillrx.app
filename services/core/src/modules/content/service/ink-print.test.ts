@@ -32,7 +32,7 @@ describe('the ink print of a block (b1)', () => {
       'q-definition-check': 'b1:46fa6a7bb330afdd1fcddd2f9d519633',
       'b-pearl': 'b1:295c680361352e50eec8eeae5c274091',
       'b-trap': 'b1:4fb772854073ae94b8cca96536e7ad37',
-      'b-india': 'b1:b52fc557c124fabb8e221ae609b3d0df',
+      'b-india': 'b1:887728da7a1c1d8c7fcafbc4f4e19484',
       'b-cycle': 'b1:988737e2870332c0f5d0c18b05921581',
       'b-steps': 'b1:422e0dce5f6526f10b1cc69f12e0a26a',
       'b-mnemonic': 'b1:d1a1532046f35f497d8223e74caf27c3',
@@ -49,7 +49,7 @@ describe('the ink print of a block (b1)', () => {
       'q-definition-check': 'b1:46fa6a7bb330afdd1fcddd2f9d519633',
       'b-pearl': 'b1:295c680361352e50eec8eeae5c274091',
       'b-trap': 'b1:4fb772854073ae94b8cca96536e7ad37',
-      'b-india': 'b1:b52fc557c124fabb8e221ae609b3d0df',
+      'b-india': 'b1:887728da7a1c1d8c7fcafbc4f4e19484',
       'b-figure': 'b1:de9da5f4484be147828c36d209ef0233',
       'b-steps': 'b1:422e0dce5f6526f10b1cc69f12e0a26a',
       'b-mnemonic': 'b1:d1a1532046f35f497d8223e74caf27c3',
@@ -93,6 +93,17 @@ describe('the ink print of a block (b1)', () => {
     for (const changed of [{ video: { id: 'v2', sha256: 'b'.repeat(64) } }, { title: 'TEE, retitled' }, { durationSec: 373 }, { chapters: [] }, { chapters: [{ id: 'c1', title: 'The valve', from: 0, to: 40 }] }, { source: { ...source, credit: 'Another' } }])
       expect(print({ ...video, ...changed }), JSON.stringify(changed)).not.toBe(print(video));
     expect(print({ ...video, chapters: undefined, id: 'x' })).toBe(print({ ...video, chapters: [] }));
+  });
+  it('an India box’s sources, a span’s play link (its presence, not its range) and a lesson’s words as text move the print', () => {
+    const india = { type: 'india', id: 'b-i', content: [{ text: 'NFHS-5 says so.' }], sources: ['NFHS-5'] };
+    expect(print({ ...india, sources: ['NFHS-5, 2021'] })).not.toBe(print(india));
+    const play = { block: 'b-v', from: 10, to: 40 };
+    const linked = { ...text, content: [{ text: 'Fever ' }, { text: 'of unknown', bold: true, play }, { text: ' origin' }] };
+    expect(print(linked)).not.toBe(print(text));
+    expect(print({ ...text, content: [{ text: 'Fever ' }, { text: 'of unknown', bold: true, play: { ...play, from: 12 } }, { text: ' origin' }] })).toBe(print(linked));
+    const lesson = { type: 'active-lesson', id: 'b-l', title: 'Sort', minutes: 4, reason: 'r', intro: 'Sort one case.', steps: [], fallback: [{ text: 'In words.' }] };
+    expect(print({ ...lesson, fallback: [{ text: 'In other words.' }] })).not.toBe(print(lesson));
+    expect(print({ ...lesson, reason: 'another', steps: [{ kind: 'reveal' }] })).toBe(print(lesson));
   });
   it('a question block is printed from the question it shows', () => {
     const q = v2.blocks.find((x) => x.type === 'question')!;

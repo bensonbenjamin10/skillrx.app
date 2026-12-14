@@ -65,8 +65,10 @@ describe('the ink points codec', () => {
     expect(read(encodeInkPoints([{ x: -6001, y: 0 }]))).toEqual({ ok: false, why: 'bounds' });
     expect(read(encodeInkPoints([{ x: 0, y: 200001 }]))).toEqual({ ok: false, why: 'bounds' });
     const box = inkBounds('box', 600);
-    expect(decodeInkPoints(encodeInkPoints([{ x: -5000, y: 15000 }]), box).ok).toBe(true);
-    expect(decodeInkPoints(encodeInkPoints([{ x: 15001, y: 0 }]), box)).toEqual({ ok: false, why: 'bounds' });
+    // The frame and a twentieth beyond it: a stroke starting on the caption or legend is out (M3).
+    expect(decodeInkPoints(encodeInkPoints([{ x: -500, y: 10_500 }]), box).ok).toBe(true);
+    expect(decodeInkPoints(encodeInkPoints([{ x: 10_501, y: 0 }]), box)).toEqual({ ok: false, why: 'bounds' });
+    expect(decodeInkPoints(encodeInkPoints([{ x: 0, y: -501 }]), box)).toEqual({ ok: false, why: 'bounds' });
   });
 });
 

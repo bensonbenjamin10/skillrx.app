@@ -99,6 +99,10 @@ const TABLES: Record<string, Entry> = {
   'learning.saved_items': erased('what they saved', (d) => ({ id: randomUUID(), doctor_id: d.id, kind: 'section', topic_slug: topic.topic_slug, anchor_id: 'b1', topic_title: 'Acute kidney injury', title: 'Causes', label_id: d.label, topic_version: 1 })),
   'learning.highlight_batches': erased('the calls that kept their highlights', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, body_hash: 'h', outcome: j([]) })),
   'learning.highlights': erased('their highlights in notes', (d) => ({ id: randomUUID(), doctor_id: d.id, batch_id: randomUUID(), n: 1, topic_slug: topic.topic_slug, topic_version: 1, block: 'b1', origin: 'doctor' })),
+  'learning.ink_changes': erased('the changes they made to their handwriting', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, applied: true, step: 1 })),
+  'learning.ink_strokes': erased('their handwriting', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, block: 'b1', section: '', topic_version: 1, block_print: 'b1:x', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: Buffer.from([1, 0, 0]), point_count: 1, change_id: randomUUID() })),
+  'learning.ink_items': erased('what a change erased, hid or kept', (d) => ({ doctor_id: d.id, change_id: randomUUID(), target_id: randomUUID(), kind: 'erase', topic_slug: topic.topic_slug })),
+  'learning.ink_revs': erased('their handwriting counter on a note', (d) => ({ doctor_id: d.id, topic_slug: topic.topic_slug, rev: 1 })),
   'learning.rx_openers': stays('none', "Rx's suggested questions for a passage, the same for every doctor", 'topic_slug topic_version block_id part segment suggestions created_at'),
   'learning.rx_demo_counts': stays('none', "the website demo's counts for a day (ADR-0021): visitors with no account, under hashes, deleted once the day is over", 'day kind key count'),
 
