@@ -61,3 +61,65 @@ describe('PlaceReadService.places', () => {
     expect((await service([text('Short.')], 4).places('n', range))!.places[0]).toEqual({ ok: false });
   });
 });
+
+describe('the blocks a doctor writes on (ink)', () => {
+  const h1 = b({ type: 'heading', id: 'h1', level: 1, text: 'One' });
+  const v3 = [h1, text('Three words here.'), table];
+  const v2 = [h1, text('Two words here.'), list('Read it')];
+  const all = [
+    { id: 'ver-5', version: 5, status: 'discarded', signOff: null },
+    { id: 'ver-4', version: 4, status: 'draft', signOff: null },
+    { id: 'ver-3', version: 3, status: 'published', signOff: { by: 'd' } },
+    { id: 'ver-2', version: 2, status: 'published', signOff: { by: 'd' } },
+    { id: 'ver-1', version: 1, status: 'published', signOff: null },
+  ];
+  const docs: Record<string, Block[]> = { 'ver-3': v3, 'ver-2': v2, 'ver-1': v2, 'ver-4': v3, 'ver-5': v3 };
+  const read: string[] = [];
+  const ink = (liveVersionId: string | null, versions = all) =>
+    new PlaceReadService({
+      find: async () => ({ topic: { liveVersionId }, versions }),
+      document: async (id: string) => (read.push(id), docs[id] ? { topic: { title: 'N' }, blocks: docs[id], questions: [] } : null),
+    } as unknown as Topics);
+
+  it('gives the live version’s blocks asked for, with their section and the block before; a block it lacks is left out', async () => {
+    read.length = 0;
+    const a = (await ink('ver-3').inkBlocks('n', ['b-t', 'b-k', 'b-gone']))!;
+    expect(read).toEqual(['ver-3']);
+    expect(a.liveVersion).toBe(3);
+    expect(a.at).toEqual({ version: 3, known: true });
+    expect([...a.blocks.keys()]).toEqual(['b-t', 'b-k']);
+    expect(a.blocks.get('b-k')).toMatchObject({ type: 'table', section: 'h1', after: 'b-t' });
+    expect(a.blocks.get('b-t')!.print).toMatch(/^b1:[0-9a-f]{32}$/);
+    expect((await ink('ver-3').inkBlocks('n', ['b-t'], 3))!.blocks.get('b-t')).toEqual(a.blocks.get('b-t'));
+  });
+  it('gives a published version since replaced, read from that version alone, with its own prints', async () => {
+    read.length = 0;
+    const a = (await ink('ver-3').inkBlocks('n', ['b-t', 'b-l', 'b-k'], 2))!;
+    expect(read).toEqual(['ver-2']);
+    expect(a).toMatchObject({ liveVersion: 3, at: { version: 2, known: true } });
+    expect([...a.blocks.keys()]).toEqual(['b-t', 'b-l']);
+    const now = (await ink('ver-3').inkBlocks('n', ['b-t']))!;
+    expect(a.blocks.get('b-t')!.print).not.toBe(now.blocks.get('b-t')!.print);
+  });
+  it('a draft, a discarded draft, a version never signed off or never made is not known, and no document is read for it', async () => {
+    read.length = 0;
+    for (const v of [4, 5, 1, 9]) expect(await ink('ver-3').inkBlocks('n', ['b-t'], v)).toEqual({ liveVersion: 3, at: { version: v, known: false }, blocks: new Map() });
+    expect(read).toEqual([]);
+  });
+  it('a withdrawn note still answers for the version she names (her queued ink is kept); with none named it is null', async () => {
+    const a = (await ink(null).inkBlocks('n', ['b-t'], 3))!;
+    expect(a).toMatchObject({ liveVersion: null, at: { version: 3, known: true } });
+    expect([...a.blocks.keys()]).toEqual(['b-t']);
+    expect(await ink(null).inkBlocks('n', ['b-t'])).toBeNull();
+  });
+  it('with no blocks asked, answers from the versions alone and reads no document (the list’s ETag)', async () => {
+    read.length = 0;
+    expect(await ink('ver-3').inkBlocks('n', [])).toEqual({ liveVersion: 3, at: { version: 3, known: true }, blocks: new Map() });
+    expect(await ink('ver-3').inkBlocks('n', [], 4)).toEqual({ liveVersion: 3, at: { version: 4, known: false }, blocks: new Map() });
+    expect(read).toEqual([]);
+  });
+  it('null for a note never published, or no note', async () => {
+    expect(await ink(null, all.filter((v) => v.status !== 'published' || !v.signOff)).inkBlocks('n', ['b-t'], 4)).toBeNull();
+    expect(await new PlaceReadService({ find: async () => null } as unknown as Topics).inkBlocks('n', ['b-t'], 3)).toBeNull();
+  });
+});

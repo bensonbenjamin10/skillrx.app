@@ -595,6 +595,44 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   with a new mark id and a new batch id. A pen mark answered `noteChanged` stays free ink in the app. Still 60 calls a
   minute (20 marks a call): the weighted cost of the Pen plan (v2.1, N-M6) comes with ink's sync (R1-24b, part 5),
   and the pen app's offline flush waits for it.
+- **Ink and typed notes, contract (R1-24b, R1-24c; Pen plan v2.1; served in parts 4 to 6).** `contracts/src/ink.ts`,
+  `ink-codec.ts`, `section-notes.ts`. A stroke belongs to one block and is added by a change with the app's id; a
+  change adds (with the frame it was written in: column width, text scale, platform, layout version, device), erases,
+  hides word marks or keeps dimmed strokes where the block is now; Undo and Redo send the change again with the next
+  `step` (highest wins), so queued and out-of-order changes settle the same way. Points travel as one strict
+  base64url string per stroke (format byte, zigzag-delta varints, first point absolute, 1 to 2,000 points, bounds
+  checked as read); the server re-encodes what it keeps. `px` ink (text, tables, algorithms) shows in place only at
+  its frame, else as a card beside its section; `box` ink (pictures) scales. A stroke whose block changed since
+  (print differs) reads `fits: false` and is shown dimmed beside it, never over the words. Every change names its
+  note, an Undo too. Replies are read leniently (an older build skips a stroke it cannot draw). Limits per note per doctor:
+  1,500 strokes and 300,000 points that show. Typed notes: plain text per section, 1 to 2,000 characters, 200 a note
+  (`NOTES_LIMIT`). The routes join `routes` only when served (part 4: list, summary, change; part 5: sync, hide).
+- **Ink, served (R1-24b part 4; ADR-0026).** Tables `learning.ink_changes` (one per change: app id with the doctor in
+  the key, note, version, body hash, frame, first-arrival outcome, `applied`, `step`), `ink_strokes` (one per stroke:
+  block, section, block before, version and block print written on, tool, colour, size, space, points as bytes,
+  point count, the change that added it), `ink_items` (erase, hide, keep, each naming the change), `ink_revs` (her
+  counter per note: the list's ETag). Every write takes the doctor's INK lock (after HIGHLIGHT's where both are
+  needed). A change's first arrival is judged once (`domain/ink.ts` `judgeChange`: noteChanged, already, place,
+  space, invalid, limit; erase and hide of ids on another note `notFound`, and of ids not seen yet past 3,000 waiting on
+  the note; keep only her strokes on this note), its
+  outcome stored and answered again on every send; later sends only move `step` and `applied` (the highest step wins;
+  an Undo that arrives first is a record with no body, and the change's own send then writes nothing). What shows is
+  computed order-free (`shownInk`): a stroke whose change is applied and that no applied change erases; anchored to
+  the highest version among where it was written and its applied keeps; `fits` when the live block's print equals the
+  anchor's. The list reads her counter first, then the note's versions (no document) and answers 304 from those alone
+  (If-None-Match by weak comparison, `*` too); otherwise her strokes without points, the erase and keep items naming
+  them and their changes, and then the points of the strokes that show only. Hide items wait for part 5. Changes against a withdrawn note are still accepted for a published version she names; the list is 404
+  while it is withdrawn. `GET …/ink` sends `ETag "<rev>.<liveVersion>.b1"` and `Cache-Control: private, no-cache`
+  (304 on a match); `GET …/ink/summary` counts strokes and dimmed ones per block (typed notes: 0 until part 6). Rate:
+  the contract's weights (100 a change, 10 an id, 1 a point added; 30,000 a minute, burst 300,000), a token bucket per
+  doctor per process charged on a change's first send; 429 carries `retryAfterSeconds: 60`; an Undo or Redo of a held
+  change is never limited. **The pen app does not ship on part 4 alone:** a note fills its 3,000 stored strokes in
+  ordinary writing and erasing until part 5's compaction (which also clears strokes whose adding change has stood
+  undone 30 days, and ids not seen yet after 30 days).
+  Logs carry counts only (`LEARNING_INK_CHANGED`, `_CONFLICT`, `_RATE_LIMITED`). Only `InkService` reads ink (held by
+  `service/ink.service.test.ts`). Tests: `domain/ink.test.ts`, `domain/token-bucket.test.ts`,
+  `test/ink.integration.test.ts` (narrative, order-free erase, Undo first, republish and Keep here, withdrawn note,
+  ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

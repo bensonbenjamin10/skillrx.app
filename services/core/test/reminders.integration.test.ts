@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -185,12 +185,12 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     // Los Angeles: WhatsApp only, on the doctor's own reading day there.
     expect(whatsappsTo(doctors.ben!)).toHaveLength(1);
     expect(await rowOf(doctors.ben!)).toMatchObject({ status: 'sent', push_outcome: null, whatsapp_outcome: 'SENT' });
-    const laDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(at(10).getTime() - 4 * 60 * MIN));
+    const laDay = readingDate(at(10), 'America/Los_Angeles');
     expect((await rowOf(doctors.ben!))!.reading_day).toBe(laDay);
   });
 
   it('3b. a claim that never reached a vendor (the process died) is claimed again once stale; one mid-send is never retried', async () => {
-    const day = new Intl.DateTimeFormat('en-CA', { timeZone: calm }).format(new Date(at(30).getTime() - 6 * 60 * MIN));
+    const day = readingDate(at(30), calm);
     const row = (d: Doc, status: string, claimedAt: Date) =>
       sql`insert into engagement.reminders (doctor_id, reading_day, due_at, claimed_at, status) values (${d.id}, ${day}, ${at(30)}, ${claimedAt}, ${status})`;
     await row(doctors.crash!, 'claimed', at(24)); // six minutes before the tick: stale
