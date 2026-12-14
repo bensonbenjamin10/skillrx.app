@@ -42,9 +42,10 @@ const web = Platform.OS === 'web';
 /** The room under a page's last block. */
 const PAGE_END = 32;
 /**
- * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has there. A
- * pane whose own content can give way shrinks to that (the Library's preview keeps its button in view); any other
- * scrolls by itself.
+ * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has. A pane
+ * whose own content can give way shrinks to that (the Library's preview keeps its button in view); any other scrolls
+ * by itself. `room` is what is left under the pane where it starts, below the page's head, before the page has
+ * scrolled: measured from where it sticks, its foot would start out of view by the head's height, under the island.
  */
 const stuck = (top: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - PAGE_END, overflowY: 'auto' } : null) });
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
@@ -110,6 +111,8 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
   // The held island's height: the room it takes from that pane, and from anything drawn over the page.
   const [strip, setStrip] = useState(0);
   const under = inScroll && l.navPinned ? strip : 0;
+  // How far under the page's top the two panes start: the head and the step under it.
+  const [lead, setLead] = useState(0);
   // Top-aligned at every size (round 2, A38): a centred column jumps whenever its content changes height.
   const scroller =
     two && !web ? (
@@ -155,9 +158,9 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
           {header}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
               two (the web) the whole page scrolls, wheel and keys anywhere, and the pane sticks in view beside it. */}
-          <View style={two ? styles.beside : null}>
+          <View style={two ? styles.beside : null} onLayout={two ? (e) => setLead(e.nativeEvent.layout.y) : undefined}>
             <View style={two ? styles.fill : null}>{children}</View>
-            {two ? <View style={[styles.fill, stuck(top, room - under)]}>{aside}</View> : null}
+            {two ? <View style={[styles.fill, stuck(top, room - under - lead)]}>{aside}</View> : null}
           </View>
         </View>
       </ScrollView>
