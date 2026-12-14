@@ -1,5 +1,5 @@
 import { radius } from '@skillrx/tokens';
-import { READER_PILL, useFontScale, useReaderLayout } from '@skillrx/ui';
+import { READER_PILL, useFontScale, useReaderLayout, useReducedMotion } from '@skillrx/ui';
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentRef } from 'react';
 import { AccessibilityInfo, Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -58,22 +58,13 @@ export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, isSave
   const { markLane } = useReaderLayout();
   const fontScale = useFontScale();
   const [dragging, setDragging] = useState(false);
-  const [still, setStill] = useState(false);
+  const still = useReducedMotion();
   // No pill for a selection scrolled out of sight (under the top bar or past the foot): it would act on unseen words.
   const shown = sel && selectionInSight(sel.at, view, READER_PILL.rest) && !dragging && pickedKey(sel.picked.anchor) !== quiet ? sel : null;
   const up = !!shown;
   const saved = !!shown && isSaved(shown.picked);
   const words = pillWords(slot, fontScale, saved);
   const rise = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    let live = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((on) => live && setStill(on));
-    const changed = AccessibilityInfo.addEventListener('reduceMotionChanged', setStill);
-    return () => {
-      live = false;
-      changed.remove();
-    };
-  }, []);
   // Reduced motion keeps the fade and drops the rise (the transform below).
   useEffect(() => {
     if (!up) return void rise.setValue(0);
