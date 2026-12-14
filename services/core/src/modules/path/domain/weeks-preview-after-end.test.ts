@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NO_WEEKS, type StoredWeeks } from './weeks';
-import { see } from './weeks-preview.fixture';
+import { previewOf } from './weeks-preview';
+import { ask, see, world } from './weeks-preview.fixture';
 
 /** Days set after the last unread topic, and changes with nothing left to read: nothing moves, and Apply keeps them (D-75). */
 describe('a change after the path’s end, or with nothing left to read', () => {
@@ -19,6 +20,9 @@ describe('a change after the path’s end, or with nothing left to read', () => 
     const q2 = see(body, { step: 'minutes', days: [{ from: '2026-12-28', to: '2026-12-31' }] });
     expect(q2.variants![0]).toMatchObject({ minutes: 0, allowed: true, changed: true, line: 'You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free.' });
     expect(see(body, { step: 'first' }).line).toBe('No change to the order. Your 4 days off stay as they are.');
+    // The log can tell this case from any other change with no moves.
+    expect(previewOf(ask(body), world())).toMatchObject({ ok: true, afterEnd: true });
+    expect(previewOf(ask({ days: [{ date: '2026-12-28', minutes: 60 }], first: null }), world())).toMatchObject({ ok: true, afterEnd: false });
   });
 
   it('the day the path ends on is not free: a day off there moves its topics', () => {

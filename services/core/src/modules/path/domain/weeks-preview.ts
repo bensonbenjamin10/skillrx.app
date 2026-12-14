@@ -52,7 +52,8 @@ export interface PreviewWorld {
   exam: { name: string; date: string };
 }
 
-export type PreviewOutcome = { ok: true; preview: WeeksPreview } | { ok: false; code: 'VALIDATION_FAILED' | 'WEEKS_STALE'; message: string };
+/** `afterEnd`: the change is days off that all lie after the last unread topic (kept by Apply, D-75); for the log. */
+export type PreviewOutcome = { ok: true; preview: WeeksPreview; afterEnd: boolean } | { ok: false; code: 'VALIDATION_FAILED' | 'WEEKS_STALE'; message: string };
 
 type Refusal = Extract<PreviewOutcome, { ok: false }>;
 
@@ -278,6 +279,7 @@ export function previewOf(ask: PreviewAsk, w: PreviewWorld): PreviewOutcome {
   const { moves, summary } = movesOf(w, base.kind === 'changed' ? base.shifts : []);
   return {
     ok: true,
+    afterEnd: base.free,
     preview: {
       version: w.kept.version,
       settings: base.settings,

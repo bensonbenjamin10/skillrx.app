@@ -552,13 +552,16 @@ plan may lay today's longer day, as every reading of the plan does; the version 
   one topic for another is not listed). Eight layings of the plan at the most (the reading, the plan as kept, the
   proposal, five choices), each a few milliseconds at 500 topics.
 - **Today's topics never move:** a change speaks from tomorrow on, and no move starts or ends on today.
-- Logged: `WEEKS_PREVIEWED` (step, changed, reason, how many move), `WEEKS_PREVIEW_REFUSED` (the code). Never
+- Logged: `WEEKS_PREVIEWED` (step, changed, reason, how many move, `afterEnd` for days off after the path's end),
+  `WEEKS_PREVIEW_REFUSED` (the code). Never
   the doctor's dates.
 - **Held by tests:** `weeks-preview.test.ts` runs the approved boards' own fixture (48 topics, 22 read, nights on
   Tue 15 to Thu 17 Dec: the finish from Thu 24 to Sat 26 Dec, 19 moves, the board's three rows, weeks of 11 and 9,
   no reading from 15 to 31 Dec ending Sun 10 Jan with 15 min ending Sat 2 Jan, Christmas week already free and
   kept by Apply), what
   is first, free reading, the refusals, a book of 500 topics, and "what the preview says is what Apply keeps";
+  `weeks-preview-after-end.test.ts` holds days set after the path's end and changes with nothing left to read (both
+  on the doctor of `weeks-preview.fixture.ts`);
   `weeks-preview-words.test.ts` holds every sentence case by case; `test/weeks-preview.integration.test.ts` walks
   the route on real Postgres: a preview keeps nothing, Apply of its answer gives the Path it drew (the finish,
   each note's day, each week), the choices under free reading and for a subscriber, the refusals.
@@ -570,6 +573,12 @@ plan may lay today's longer day, as every reading of the plan does; the version 
     laid from then. The version guards the settings, not the reading.
   - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; the app shows the rest on the Path
     after Apply.
+  - Only days **off** after the end have the "already free" sentence. Moving a kept one (Mon 28 to Wed 30) or taking
+    one back is said as any change with no moves ("No new topic starts on those 2 days. No topic moves, and …"),
+    which counts the cleared day among "those days". True, and plain; left so (review of PR 140, L1).
+  - The api-client reads every answer against the contract, so a learner build with this contract against a core
+    still on the older code would fail on an `afterPathEnds` answer. Core and the web app deploy from the same
+    merge; installed builds hold the older, wider contract.
   - `afterWeeks` stops at the last week that holds a topic, as the Path does: days set after it (D-75) are in
     Your weeks, not in a week row.
   - `afterWeeks` goes by each week's count, so a change that moves every week's last topic into the next lists
