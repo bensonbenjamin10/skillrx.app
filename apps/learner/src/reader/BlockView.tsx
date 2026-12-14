@@ -1,6 +1,6 @@
 import type { Block, BlockMark } from '@skillrx/contracts';
 import { useReaderLayout } from '@skillrx/ui';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AlgorithmView } from './blocks/AlgorithmView';
 import { edgeShift, markInBox } from './blocks/boxEdge';
@@ -14,9 +14,13 @@ import { ImageView } from './blocks/media/ImageView';
 import { LabelledImageView } from './blocks/media/LabelledImageView';
 import { VideoView } from './blocks/media/video/VideoView';
 import { Prose } from './blocks/Prose';
+import { EDGE_NUMBER, LANE_NUMBER, markDrop } from './rx/lane';
 import { BLOCK_SPACE } from './rx/ring';
 import { RxBlockRing } from './rx/RxBlockRing';
+import { RxLaneNumbers } from './rx/RxLaneNumbers';
 import { useRingLit } from './rx/select';
+import { RxLaneContext, useLane } from './rx/useLane';
+import type { ViewNode } from './useReaderActions';
 import { TableView } from './blocks/TableView';
 
 interface Props {
@@ -33,7 +37,9 @@ interface Props {
 /**
  * One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here.
  * On a phone a block with an edge runs into the mark lane, margin to margin, and a box that opens with a label line
- * carries its mark in that line (board ReaderLayout, rules 1 and 2; `boxEdge`).
+ * carries its mark in that line (board ReaderLayout, rules 1 and 2; `boxEdge`). The numbers of Rx's marks on the
+ * block's words stand beside it (`useLane`): in the lane, with the reader's own mark under a number that has its place,
+ * or on the left edge of a box that fills the lane.
  */
 export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props) {
   // Rx's number stands where the margin mark is: the mark steps aside while the block's ring is lit.
@@ -41,15 +47,29 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
   const lane = useReaderLayout().markLane;
   const shift = edgeShift(b.type, lane);
   const inBox = markInBox(b.type, lane);
+  const ref = useRef<ViewNode | null>(null);
+  const size = shift ? EDGE_NUMBER : LANE_NUMBER;
+  const rx = useLane(ref, size);
   return (
-    <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.height)}>
-      <MarginMark mark={ringed || inBox ? undefined : mark} />
-      {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
-      <View style={shift ? { marginLeft: -shift } : null}>
-        {render(b, pageRef, question, inBox ? mark : undefined)}
-        <RxBlockRing block={b} />
+    <RxLaneContext.Provider value={rx.lane}>
+      <View
+        ref={ref}
+        collapsable={false}
+        style={styles.block}
+        onLayout={(e) => {
+          onLayout(b.id, e.nativeEvent.layout.height);
+          rx.measure();
+        }}
+      >
+        <MarginMark mark={ringed || inBox ? undefined : mark} drop={shift ? 0 : markDrop(rx.numbers, size)} />
+        {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
+        <View style={shift ? { marginLeft: -shift } : null}>
+          {render(b, pageRef, question, inBox ? mark : undefined)}
+          <RxBlockRing block={b} />
+        </View>
+        <RxLaneNumbers numbers={rx.numbers} edge={shift} />
       </View>
-    </View>
+    </RxLaneContext.Provider>
   );
 }
 

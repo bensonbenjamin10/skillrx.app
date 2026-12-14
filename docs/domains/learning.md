@@ -684,11 +684,22 @@ phone a pearl or a mnemonic on its rule takes the same 3 px ring, so the number 
 screen's edge; a list keeps its 6 px). On a
 tablet and the web nothing changes: there is no lane, the gutter holds the marks, and a box keeps the column's width
 and its own padding. Known: a table with no title line and a quick check keep their mark in the lane, where it meets
-the frame's edge (no note has a marked one today; the design thread has the rule for when one does); Rx's number on
-marked words is still drawn in the line, before the words, not in the lane (rule 2's second half, the next item); the
+the frame's edge (no note has a marked one today; the design thread has the rule for when one does); the
 looks of the boxes (a trap's rule, India's tint) stay as built (the board drew plain cards only to show edges and
 words: design pass); on Android a touch in the 20 to 34 strip of a moved block lands outside the column's own view
 (not checked on a device; pictures have moved the same way since they were built).
+
+**Rx's number stands beside the note** (R1-79; board ReaderLayout rule 2, and the design thread's ruling of 14 Dec
+2026 that makes it one rule at every size; `rx/lane.ts`, `rx/useLane.ts`, `RxMarkStart`, `RxLaneNumbers`). No number
+is drawn inside a line of the note. Where a mark's words begin, the line carries an anchor that takes no room, glued
+to the mark's first word (a range that opens on a space is cut there, `cutSpans`), and the block measures its anchors
+against its own top each time it is laid out. Beside plain text and a list, and beside a box on a tablet and the web,
+the number is 16 across in the mark lane, 21 left of the words, level with the first marked line; where the reader's
+own tick or dot has that place it steps down under the number (`markDrop`). On a phone a box fills the lane, so the
+number is 18 across in 2 px of the page's colour, centred on the box's left edge, as on a ring. Two numbers on one
+line: the second goes under the first. A tap on a number makes it the step Rx shows. Known, not checked on a device:
+in the apps the anchor is a 1 px view on the baseline with a word joiner after it; and on Android the number is
+outside its block's own view, as a margin mark is.
 
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
@@ -717,7 +728,8 @@ no count and decides no limit: the field goes off when the server's `left` is 0 
 **Show me** (R1-48; ADR-0009 section 6a; boards Rx2ShowPhone, Rx2ShowPortrait, Rx2ShowTablet; `reader/rx/showMe.ts`,
 `useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
 answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and
-the mark's number where the mark begins (`RxMarked`, `RxNoteNumber`). Marks may overlap (a quote inside a marked
+the mark's number beside the note, level with the line the mark begins on (`RxMarked`; "Rx's number stands beside
+the note", above). Marks may overlap (a quote inside a marked
 cell): the runs are cut at every edge and each mark keeps its own number and words (`cutSpans`). **Words keep the
 line; whole things get a ring** (R1-56; D-54; boards RxBlockRowPhone, RxBlockTablePhone, RxBlockTablePortrait,
 RxBlockRowTablet, RxBlockListWeb, RxBlockStates; `splitMarks`, `ring.ts`, `RxRing`). A mark on a whole table row, a

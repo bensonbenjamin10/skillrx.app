@@ -104,6 +104,13 @@ describe('cutSpans: a part’s runs, cut where the marks are', () => {
     expect(words(cutSpans(spans, [m(2, null)]))).toEqual(['[2]{2}Fever spikes, salmon rash and high ferritin.']);
   });
 
+  it('begins a mark at its first word: a space it opens on is a piece of its own, with no number', () => {
+    // "Fever spikes, salmon rash and high ferritin.": 13 is the space before "salmon".
+    expect(words(cutSpans(spans, [m(1, [13, 25])]))).toEqual(['Fever spikes,', '{1} ', '[1]{1}salmon rash', ' and high ferritin.']);
+    // A mark that is only spaces still has its step.
+    expect(words(cutSpans(spans, [m(1, [13, 14])]))).toEqual(['Fever spikes,', '[1]{1} ', 'salmon rash and high ferritin.']);
+  });
+
   it('two marks in one part, in the order of their words', () => {
     expect(words(cutSpans(spans, [m(2, [30, 43]), m(1, [0, 5])]))).toEqual(['[1]{1}Fever', ' spikes, salmon rash and ', '[2]{2}high ferritin', '.']);
   });
