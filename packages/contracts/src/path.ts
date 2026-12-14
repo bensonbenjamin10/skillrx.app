@@ -5,6 +5,7 @@ import { libraryBookRoutes } from './library-book';
 import { pathPlanRoutes } from './path-plan';
 import { pathWeeksRoutes } from './path-weeks';
 import { pathWeeksPreviewRoutes } from './path-weeks-preview';
+import { pathWeeksSayRoutes } from './path-weeks-say';
 import { route } from './route';
 
 /** Where a doctor resumes onboarding: the stage step, the goal step, or done (home). */
@@ -252,4 +253,5 @@ export const pathRoutes = {
   ...pathPlanRoutes,
   ...pathWeeksRoutes,
   ...pathWeeksPreviewRoutes,
+  ...pathWeeksSayRoutes,
 } as const;

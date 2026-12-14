@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -176,12 +176,15 @@ describe('an admin connects Claude and runs content work through it', () => {
     // The Library's Find box reads the admin's own Library; this admin has not onboarded, so there is none to look in.
     const find = await tool(conn.access, 'try_library_find', { q: 'pneumonia' });
     expect([find.isError ?? false, find.structuredContent.view.title]).toEqual([false, 'No Library yet']);
+    // Plan with Rx reads the admin's own plan; this admin has none, so nothing is asked of the model or counted.
+    const planned = await tool(conn.access, 'try_plan_with_rx', { text: 'I’m off tomorrow' });
+    expect([planned.isError ?? false, planned.structuredContent.view.title, (await sql`select count(*)::int as n from path.plan_says where doctor_id = ${adminId}`)[0]!.n]).toEqual([false, 'No plan to try this on', 0]);
     const noTopicGiven = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?', block: 'b-1' });
     expect([noTopicGiven.isError, noTopicGiven.structuredContent.view.code]).toEqual([true, 'MCP_BAD_INPUT']);
     // A real ask each time (ADR-0015): never listed as read-only or repeatable, unlike a read.
     const listed = (await mcp(conn.access, 'tools/list')).json.result.tools as Json[];
     const hints = (n: string) => { const a = listed.find((t) => t.name === n)!.annotations; return [a.readOnlyHint, a.idempotentHint]; };
-    expect([hints('try_ask_rx'), hints('try_search')]).toEqual([[false, false], [true, true]]);
+    expect([hints('try_ask_rx'), hints('try_plan_with_rx'), hints('try_search')]).toEqual([[false, false], [false, false], [true, true]]);
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);
@@ -341,11 +344,12 @@ describe('an admin connects Claude and runs content work through it', () => {
       const names = ((await mcp(conn.access, 'tools/list', {}, readOnly)).json.result.tools as Json[]).map((t) => t.name);
       expect(names).toContain('list_topics');
       expect(names).toContain('try_search');
-      expect(names).not.toContain('try_ask_rx'); // spends the admin's own answers: off with writes (ADR-0015)
+      expect(names.filter((n) => n === 'try_ask_rx' || n === 'try_plan_with_rx')).toEqual([]); // each spends the admin's own day's count: off with writes (ADR-0015)
       expect(names.filter((n) => /^(upsert|import|replace|discard|publish|withdraw|set_|confirm)/.test(n))).toEqual([]);
       const refused = await tool(conn.access, 'upsert_book', { slug: book, title: 'X', edition: '1e', shortLabel: 'X', specialtyId: 'general-medicine' }, readOnly);
       expect(refused.isError).toBe(true);
       expect((await tool(conn.access, 'try_ask_rx', { question: 'What is a fixture?' }, readOnly)).isError).toBe(true);
+      expect((await tool(conn.access, 'try_plan_with_rx', { text: 'I’m off tomorrow' }, readOnly)).isError).toBe(true);
       expect((await mcp(conn.access, 'tools/list', {}, off)).status).toBe(404);
       expect((await inject(off, { method: 'GET', url: '/.well-known/oauth-authorization-server' })).statusCode).toBe(404);
       expect((await mcp(conn.access, 'tools/list', {}, demoted)).status).toBe(401);
