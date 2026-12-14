@@ -13,13 +13,14 @@ import { ContentModule } from './modules/content';
 import { EngagementEraser, EngagementModule } from './modules/engagement';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
-import { LearningEraser, LearningModule, ReadingPlaceService } from './modules/learning';
+import { LearningEraser, LearningModule, ProgressService, ReadingPlaceService } from './modules/learning';
 import { MessagingEraser, MessagingModule, PushDevicesService } from './modules/messaging';
 import { OpsEraser, OpsModule } from './modules/ops';
 import { DoctorStudyService, DoctorZoneService, PathEraser, PathModule } from './modules/path';
 import { ACCOUNT_PLAN } from './platform/account-plan';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
+import { FIRST_NOTE } from './platform/first-note';
 import { DOCTOR_ERASERS, type DoctorEraser } from './platform/erasure';
 import { READING_ALLOWANCE, READING_GATE, READING_PLACES } from './platform/reading';
 import { DOCTOR_STUDY } from './platform/study';
@@ -72,8 +73,10 @@ export class AppModule {
         { provide: DOCTOR_ERASERS, useFactory: (...erasers: DoctorEraser[]) => erasers, inject: [...ERASERS] },
         // The delete screen (identity) shows the doctor's plan, which billing keeps (platform/account-plan.ts).
         { provide: ACCOUNT_PLAN, useExisting: AccountPlanService },
+        // Me (identity) says whether the doctor has finished a note yet, which learning keeps (platform/first-note.ts).
+        { provide: FIRST_NOTE, useExisting: ProgressService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
     };
   }
 }

@@ -33,6 +33,11 @@ export class DrizzleProgress implements Progress {
     return { completion: (await this.completion(doctorId, c.topicSlug))!, inserted: inserted.length > 0 };
   }
 
+  async anyCompletion(doctorId: string): Promise<boolean> {
+    const rows = await this.handle.db.select({ slug: completions.topicSlug }).from(completions).where(eq(completions.doctorId, doctorId)).limit(1);
+    return rows.length > 0;
+  }
+
   async completions(doctorId: string): Promise<StoredCompletion[]> {
     const rows = await this.handle.db
       .select()

@@ -200,7 +200,7 @@ export class AccountDeletionService {
   }
 
   /** For a token whose doctor is gone: deleted (there is a request on record), or simply not a session. */
-  private async goneOrEnded(doctorId: string): Promise<AppError> {
+  async goneOrEnded(doctorId: string): Promise<AppError> {
     return (await this.erasures.find(doctorId)) ? new AppError('ACCOUNT_DELETED', GONE) : new AppError('UNAUTHENTICATED', ENDED);
   }
 }
