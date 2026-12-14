@@ -88,19 +88,27 @@ reaches the limit as it saves its place or answers.
   one advisory lock (namespace 1101), so two devices or parallel requests cannot double count. The day's usage never
   passes its allowance.
 - **Only real time at a session start (R1-181).** A session is a run of charges (beats, saves, answers, listen-place
-  saves, offline spans) with no gap longer than `SESSION_GAP_SECONDS` (10 min, `domain/meter.ts`) since the cursor;
-  a reading day's first charge also starts one. At a session start nothing before it is counted: a **beat** counts
-  only its own claimed seconds back from now (at most 60), a **save or answer** (no claimed duration) counts 0; either
-  way the cursor moves to now (`meter_days.last_beat_at` is written even when 0 was counted), so the session's next
-  charge counts from its real start. Before R1-181 a save opened every session with a full 60 s, and a short beat after
-  a pause left up to 57 s for the next save: on a 2-minute free day, listening stopped after about 63 s. Within a
-  session nothing changed, so a pause of 1 to 10 minutes still lets the next charge count up to 60 s of it (at most a
-  minute per pause, as before).
-  **The bypass bound.** A client that never beats and spaces every save and answer more than 10 min apart counts
-  nothing: it records at most one step of progress (a place or an answer) per 10 min, six an hour, for free. Any
-  charge within 10 min of the last counts real time, so the stock reader (it saves its place as the doctor scrolls)
-  reaches the limit through saves alone (unit test). Text is not what the meter guards (the note is served whole for
-  offline reading, above); progress is, and a client spacing it ten minutes apart gains little.
+  saves, offline spans that counted something: a span wholly overlapped by counted time does not move the cursor, so
+  it neither starts nor extends a session) with no gap longer than `SESSION_GAP_SECONDS` (2 min, `domain/meter.ts`)
+  since the cursor; a reading day's first charge also starts one. At a session start nothing before it is counted: a
+  **beat** counts only its own claimed seconds back from now (at most 60), a **save or answer** (no claimed duration)
+  counts 0; either way the cursor moves to now (`meter_days.last_beat_at` is written even when 0 was counted), so the
+  session's next charge counts from its real start. Before R1-181 a save opened every session with a full 60 s, and a
+  short beat after a pause left up to 57 s for the next save: on a 2-minute free day, listening stopped after about
+  63 s. **Why 2 minutes:** a live reader or listener beats every 30 s (reading is active while the note moved in the
+  last two minutes), so any gap over 2 min is a pause, and the first charge after it counts nothing (a listener who
+  pauses five minutes and resumes is not charged for the pause; review M1, which found 10 min still charged up to
+  60 s for every 1 to 10 minute pause). A pause of up to 2 min still lets the next charge count up to 60 s of it.
+  The gap is a server constant, not a setting: Benson can change it, and the bypass bound below moves with it.
+  **The bypass bound.** A client that never beats and spaces every save and answer more than 2 min apart counts
+  nothing: it records at most one step of progress (a place or an answer) per 2 min, thirty an hour, for free. That
+  needs a modified client: the stock reader beats every 30 s and saves its place as the doctor scrolls. Any charge
+  within 2 min of the last counts real time, so a reader with beats blocked still reaches the limit through saves
+  alone (unit test). Text is not what the meter guards (the note is served whole for offline reading, above);
+  progress is, and a client spacing it two minutes apart gains little. The order of a session's first two charges
+  also matters, in the doctor's favour: a save sent just before a session-start beat makes the beat count only the
+  seconds since the save, so a modified client can avoid at most one beat’s claim (60 s) per session start, which
+  is within this bound.
 - **Counted from the day's start.** No charge counts time before the day's `starts_at` (a beat at 4:00:20 counts 20
   s, not a minute; the previous day's cursor is never today's).
 - **Reading days in the doctor's zone, at least 20 h long.** The zone is path's (`DoctorZoneService`, India when the

@@ -295,14 +295,26 @@ describe('a session start counts only real time (R1-181)', () => {
     expect(await used(meter, at(31))).toBe(60 + 3 + 2);
   });
 
-  it('within a session nothing changes: a pause of five minutes still counts a minute, beats every 30 s count 30 s', async () => {
+  it('within a session nothing changes: a save a minute and a half after the last beat counts that time, at most a minute', async () => {
     const { meter, access } = setup();
     await read(meter, 'topic', 0, 2);
     expect(await used(meter, at(2))).toBe(120);
-    await access.record(DOC, step(), at(7)); // five minutes after the last beat: in the session, a minute at most
-    expect(await used(meter, at(7))).toBe(180);
-    await read(meter, 'topic', 7, 1);
-    expect(await used(meter, at(8))).toBe(240);
+    await access.record(DOC, step(), at(3.5)); // 90 s after the last beat: in the session, a minute at most
+    expect(await used(meter, at(3.5))).toBe(180);
+    await read(meter, 'topic', 3.5, 1);
+    expect(await used(meter, at(4.5))).toBe(240);
+  });
+
+  it('listen, pause five minutes, resume: the save on resuming counts nothing, listening then counts again (review M1)', async () => {
+    const { meter, access } = setup();
+    await access.record(DOC, step('b2', 'listen'), sec(0));
+    await beat(meter, 30, sec(30), 'listen');
+    await beat(meter, 30, sec(60), 'listen');
+    expect(await used(meter, sec(60))).toBe(60);
+    await access.record(DOC, step('b3', 'listen'), sec(360)); // resumed five minutes later: the next block's place save
+    expect(await used(meter, sec(360))).toBe(60);
+    await beat(meter, 30, sec(390), 'listen');
+    expect(await used(meter, sec(390))).toBe(90);
   });
 
   it('two devices at a session start never count more than the clock', async () => {
@@ -315,18 +327,19 @@ describe('a session start counts only real time (R1-181)', () => {
     expect(await used(meter, sec(121))).toBe(121);
   });
 
-  it('the day’s start still bounds the first beat (L3), and its first save counts nothing', async () => {
+  it('the day’s start bounds a first beat at a session start (L3): 20 s into the day it counts 20 s, not its claim', async () => {
     const { meter, access } = setup();
-    await access.record(DOC, step(), new Date('2026-12-10T22:30:05Z')); // 4:00:05 am IST
-    expect((await beat(meter, 30, new Date('2026-12-10T22:30:20Z'))).usedSeconds).toBe(15);
+    expect((await beat(meter, 60, new Date('2026-12-10T22:30:20Z'))).usedSeconds).toBe(20); // 4:00:20 am IST
+    await access.record(DOC, step(), new Date('2026-12-10T22:30:25Z')); // the session runs on: a save counts 5 s
+    expect(await used(meter, new Date('2026-12-10T22:30:25Z'))).toBe(25);
   });
 
-  it('a client that blocks beats still reaches the limit by its saves; saves spaced past ten minutes count nothing', async () => {
+  it('a client that blocks beats still reaches the limit by its saves; saves spaced past two minutes count nothing', async () => {
     const { meter, access } = setup();
     for (let i = 0; i <= 15 * 4; i++) await access.record(DOC, step(), sec(i * 15));
     expect(await meter.topicMeter(DOC, 'topic', sec(900))).toMatchObject({ state: 'limit', usedSeconds: 900, stopBlockId: 'b2' });
     const spaced = setup();
-    for (let i = 0; i < 6; i++) await spaced.access.record(DOC, step(), at(60 + i * 11));
-    expect(await used(spaced.meter, at(120))).toBe(0);
+    for (let i = 0; i < 6; i++) await spaced.access.record(DOC, step(), at(60 + i * 2.5));
+    expect(await used(spaced.meter, at(80))).toBe(0);
   });
 });

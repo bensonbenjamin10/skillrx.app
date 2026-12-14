@@ -6,10 +6,12 @@ import { MAX_BEAT_SECONDS, type MeterState } from '@skillrx/contracts';
 
 /**
  * How long the doctor's reading may pause and still be one sitting: no charge (beat, save, answer or listening span)
- * for longer than this since the counting cursor starts a new session (R1-181). Ten minutes covers a long block read
- * without a scroll, a phone call or a coffee; past it, the time is not evidently reading.
+ * for longer than this since the counting cursor starts a new session (R1-181). Two minutes: a live reader or listener
+ * beats every 30 s (reading counts as active while the note moved in the last two minutes), so any longer gap is a
+ * pause, and a pause must not be charged (review M1: a 1–10 minute pause used to cost up to 60 s on the next save).
+ * A server constant; Benson can change it. The cost of a shorter gap is the bypass bound in billing.md.
  */
-export const SESSION_GAP_SECONDS = 10 * 60;
+export const SESSION_GAP_SECONDS = 2 * 60;
 
 /**
  * How much a charge counts (R1-181; R1-08 H1, L3). `claimed` is a beat's seconds, or null for a charge with no claimed

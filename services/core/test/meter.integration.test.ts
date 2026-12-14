@@ -51,8 +51,13 @@ const publish = async (d: Json) => {
   const published = await call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Reviewed.' }, admin);
   expect(published.status, JSON.stringify(published.json)).toBe(200);
 };
-/** The doctor's last beat came `s` seconds ago (the clock is the server's): the next beat may count that much. */
-const rewind = (s: number, id = doctorId) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id} and last_beat_at is not null`;
+/**
+ * The doctor's last beat came `s` seconds ago (the clock is the server's): the next beat may count that much. The
+ * current day's start moves back with it (never forward), so the day's start (L3) never clips the rewound time when
+ * the run falls in the minute after 4 am IST (review LOW 1). Test-only: production code never writes the DB by hand.
+ */
+const rewind = (s: number, id = doctorId) =>
+  sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${id} and last_beat_at is not null and starts_at <= now() and ends_at > now()`;
 const beat = (blockId: string, topicSlug = slug, token = doctor, beatId: string = randomUUID()) =>
   call('POST', '/v1/meter/consume', { beatId, topicSlug, blockId, seconds: 30 }, token);
 /** Reads `minutes` in 30 s beats, each 30 s of real time after the one before. */
@@ -213,7 +218,7 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
 
 describe('the server charges progress itself: blocking the beats does not stop the meter (R1-08 review)', () => {
   /** This doctor's counting cursor is `s` seconds back: the next save or answer may count that much. */
-  const back = (id: string, s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id}`;
+  const back = (id: string, s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${id} and starts_at <= now() and ends_at > now()`;
   const putAs = (token: string, blockId: string) => {
     const now = new Date().toISOString();
     return call('PUT', `${L}/position`, { blockId, at: now, sentAt: now }, token);

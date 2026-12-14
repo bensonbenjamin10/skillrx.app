@@ -10,9 +10,9 @@ const charge = (claimed: number | null, cursor: Date | null, now: Date, dayStart
 describe('counting a charge within a session (as R1-08)', () => {
   it('counts at most 60 s, and at most the real time since the cursor', () => {
     expect(charge(60, t(90), t(100))).toEqual({ counted: 10, cursor: t(100) });
-    expect(charge(60, t(0), t(500)).counted).toBe(60); // a pause of minutes inside a session: a minute at most
+    expect(charge(60, t(0), t(100)).counted).toBe(60); // a pause of 100 s inside a session: a minute at most
     expect(charge(null, t(70), t(100))).toEqual({ counted: 30, cursor: t(100) });
-    expect(charge(null, t(0), t(500))).toEqual({ counted: 60, cursor: t(500) });
+    expect(charge(null, t(0), t(100))).toEqual({ counted: 60, cursor: t(100) });
   });
 
   it('carries fractions, so a 30 s reader counts 30 s a beat over time and a fast client gains nothing', () => {
@@ -52,8 +52,8 @@ describe('counting a charge within a session (as R1-08)', () => {
 describe('counting a charge at a session start (R1-181)', () => {
   const gap = SESSION_GAP_SECONDS;
 
-  it('the session is ten minutes: a cursor exactly the gap ago is still the session, a second more is not', () => {
-    expect(gap).toBe(600);
+  it('the session gap is two minutes: a cursor exactly the gap ago is still the session, a second more is not', () => {
+    expect(gap).toBe(120);
     expect(charge(null, t(0), t(gap)).counted).toBe(60);
     expect(charge(null, t(0), t(gap + 1))).toEqual({ counted: 0, cursor: t(gap + 1) });
   });
@@ -79,6 +79,14 @@ describe('counting a charge at a session start (R1-181)', () => {
     expect(charge(60, t(-30), t(20), t(0))).toEqual({ counted: 20, cursor: t(20) }); // yesterday's cursor is not today's
   });
 
+  it('a pause of five minutes is not charged: the first save after it counts nothing, the next beat its claim', () => {
+    const before = charge(30, t(0), t(30)); // listening
+    expect(before).toEqual({ counted: 30, cursor: t(30) });
+    const save = charge(null, before.cursor, t(330)); // resumed after a five-minute pause: the next block's place save
+    expect(save).toEqual({ counted: 0, cursor: t(330) });
+    expect(charge(30, save.cursor, t(360))).toEqual({ counted: 30, cursor: t(360) });
+  });
+
   it('two devices at a session start never count more than the clock', () => {
     const a = charge(30, t(0), t(1000)); // device A: 30 s
     const b = charge(30, a.cursor, t(1002)); // device B two seconds later: 2 s
@@ -94,7 +102,7 @@ describe('counting a charge at a session start (R1-181)', () => {
       total += c.counted;
       cursor = c.cursor;
     }
-    expect(total).toBe(0); // one free save per ten minutes at most, documented in billing.md
+    expect(total).toBe(0); // one free save per two minutes at most, documented in billing.md
     expect(charge(null, cursor, new Date(cursor!.getTime() + gap * 1000)).counted).toBe(60);
   });
 });

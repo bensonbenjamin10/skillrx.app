@@ -263,7 +263,7 @@ describe('the meter counts only real time at a session start (R1-181, the bug fo
     const id = await idOf(token);
     const used = async () => (await call('GET', '/v1/meter', undefined, token)).json.meter.usedSeconds as number;
     /** The doctor's counting cursor `s` seconds back: as if that much time had passed since the last charge. */
-    const passed = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id}`;
+    const passed = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${id} and starts_at <= now() and ends_at > now()`;
     const { m } = await manifest(token);
     const s = m!.sections[0]!;
     expect((await save(token, { sectionId: s.id, sentenceId: s.sentences[0]!.id })).status).toBe(200);
@@ -278,5 +278,14 @@ describe('the meter counts only real time at a session start (R1-181, the bug fo
     await passed(3);
     expect((await save(token, { sectionId: s.id, sentenceId: s.sentences[1]!.id })).status).toBe(200);
     expect(await used()).toBe(63);
+    // A five-minute pause (a phone call), then play resumes: the place save on resuming counts nothing (review M1),
+    // and the next listen beat counts its 30 s again.
+    await passed(300);
+    expect((await save(token, { sectionId: s.id, sentenceId: s.sentences[0]!.id })).status).toBe(200);
+    expect(await used()).toBe(63);
+    await passed(30);
+    const b = await call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug: slug, blockId: s.sentences[0]!.block, seconds: 30, mode: 'listen' }, token);
+    expect(b.status, JSON.stringify(b.json)).toBe(200);
+    expect(await used()).toBe(93);
   });
 });
