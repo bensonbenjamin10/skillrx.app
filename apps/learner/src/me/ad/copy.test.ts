@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AD_NOTICE_VERSION, AD_NOTICES } from '@skillrx/contracts';
-import { AD_SWITCH, AD_TITLE, footFor, meLede, meRowLine, NEVER_TEXT, NEVER_TITLE, NOTICE_LEDE, OFF_LINE, SHARED_TITLE, sharedItems, switchLine, termsText } from './copy';
+import { AD_SWITCH, AD_TITLE, footText, meLede, meRowLine, NEVER_TEXT, NEVER_TITLE, NOTICE_LEDE, OFF_LINE, SHARED_TITLE, sharedItems, switchLine, termsText } from './copy';
 
 describe('ad measurement words (spec "The words")', () => {
   it('says what each switch line shows, and what a screen reader hears without the state word', () => {
@@ -38,13 +38,12 @@ describe('ad measurement words (spec "The words")', () => {
 describe('ad measurement words are the server notice, word for word', () => {
   // The server hashes these exact lines with her choice: a changed word here needs a new notice version there first.
   const notice = AD_NOTICES[AD_NOTICE_VERSION]!;
-  const foot = (where: 'notice' | 'me') => `${footFor(where)} Privacy policy.`;
 
   it('draws the sign-in surface in its order', () => {
-    expect([termsText(true), termsText(false), AD_TITLE, NOTICE_LEDE, AD_SWITCH, SHARED_TITLE, ...sharedItems('notice'), NEVER_TITLE, NEVER_TEXT, foot('notice')]).toEqual([...notice.text.signIn]);
+    expect([termsText(true), termsText(false), AD_TITLE, NOTICE_LEDE, AD_SWITCH, SHARED_TITLE, ...sharedItems('notice'), NEVER_TITLE, NEVER_TEXT, footText('notice')]).toEqual([...notice.text.signIn]);
   });
 
   it("draws Me's surface in its order", () => {
-    expect([AD_TITLE, meLede(false), meLede(true), AD_SWITCH, SHARED_TITLE, ...sharedItems('me'), NEVER_TITLE, NEVER_TEXT, foot('me')]).toEqual([...notice.text.me]);
+    expect([AD_TITLE, meLede(false), meLede(true), AD_SWITCH, SHARED_TITLE, ...sharedItems('me'), NEVER_TITLE, NEVER_TEXT, footText('me')]).toEqual([...notice.text.me]);
   });
 });

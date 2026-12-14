@@ -27,7 +27,7 @@ export const NEVER_TEXT = 'Your name, which notes you read, your answers or what
 
 const ALSO = 'Meta and Google also use what they get to show our ads to people like you, and for their own purposes. What they already have stays with them.';
 const RIGHTS = 'For your data rights, write to support@medpgbasics.com. Complaints go to our Grievance Officer: see the';
-/** The foot, up to its last link ("Privacy policy."), which the view draws. */
+/** The foot, up to its last link ("Privacy policy."), which the view draws; `footText` is the whole foot as read. */
 export const footFor = (where: 'notice' | 'me'): string =>
   where === 'notice'
     ? `You can change this at any time in the Me tab, under Ad measurement. ${ALSO} ${RIGHTS}`
@@ -67,6 +67,14 @@ export const TOAST_STAYS_OFF = 'Ad measurement stays off for your account.';
  * The terms line under both sign-in steps, in the pieces the view draws between its links ("Terms", "Privacy policy" and
  * the notice's link). Its plain text is the server's notice line word for word (copy.test.ts).
  */
+/** The words around the terms line's two links and the foot's link, as drawn (the link keeps "Privacy policy" whole). */
+export const TERMS_LEAD = 'By continuing you agree to the ';
+export const TERMS_LINK = 'Terms';
+export const TERMS_AND = ' and ';
+export const PRIVACY_LINK = 'Privacy\u00a0policy';
+/** The text a doctor reads, as the server hashes it: a no-break space reads as a space. */
+export const asRead = (s: string): string => s.replace(/\u00a0/g, ' ');
+
 export function termsPieces(allowed: boolean): { after: string; notice: string; end: string } {
   return allowed
     ? { after: ', and to ad measurement: SkillRx tells Meta and Google when you sign up, finish your first note, pay or get a refund. ', notice: 'See what is shared, or turn it off', end: '. Your number is used for sign-in, the reminders you choose and ad measurement.' }
@@ -74,5 +82,6 @@ export function termsPieces(allowed: boolean): { after: string; notice: string; 
 }
 export const termsText = (allowed: boolean): string => {
   const t = termsPieces(allowed);
-  return `By continuing you agree to the Terms and Privacy policy${t.after}${t.notice}${t.end}`;
+  return asRead(`${TERMS_LEAD}${TERMS_LINK}${TERMS_AND}${PRIVACY_LINK}${t.after}${t.notice}${t.end}`);
 };
+export const footText = (where: 'notice' | 'me'): string => asRead(`${footFor(where)} ${PRIVACY_LINK}.`);

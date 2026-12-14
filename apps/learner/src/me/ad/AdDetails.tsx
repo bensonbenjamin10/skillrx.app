@@ -1,7 +1,7 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import { PRIVACY_URL } from '../../sign-in/useTerms';
-import { footFor, NEVER_TEXT, NEVER_TITLE, SHARED_TITLE, sharedItems } from './copy';
+import { footFor, NEVER_TEXT, PRIVACY_LINK, NEVER_TITLE, SHARED_TITLE, sharedItems } from './copy';
 
 /** What is shared, Never shared for ads and the foot: the same under the notice's switch and Me's (boards AdOnNotice*, AdOnMeScreen*). */
 export function AdDetails({ where }: { where: 'notice' | 'me' }) {
@@ -20,7 +20,7 @@ export function AdDetails({ where }: { where: 'notice' | 'me' }) {
       <Text style={[styles.body, styles.never]}>{NEVER_TEXT}</Text>
       <Text style={styles.foot}>
         {footFor(where)}{' '}
-        <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>{'Privacy\u00a0policy'}</Text>.
+        <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>{PRIVACY_LINK}</Text>.
       </Text>
     </View>
   );

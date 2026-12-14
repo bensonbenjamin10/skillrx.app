@@ -1,6 +1,6 @@
 import { color, font, type } from '@skillrx/tokens';
 import { Linking, StyleSheet, Text } from 'react-native';
-import { termsPieces } from '../me/ad/copy';
+import { PRIVACY_LINK, TERMS_AND, TERMS_LEAD, TERMS_LINK, termsPieces } from '../me/ad/copy';
 import { useSignInChoice } from '../me/ad/signInChoice';
 import { PRIVACY_URL } from './useTerms';
 
@@ -20,9 +20,11 @@ export function TermsNote({ termsUrl, lead, onNotice, disabled }: { termsUrl: st
   );
   return (
     <Text style={styles.text}>
-      {lead ? `${lead} ` : ''}By continuing you agree to the{' '}
-      <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(termsUrl)}>Terms</Text> and{' '}
-      <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>{'Privacy\u00a0policy'}</Text>
+      {lead ? `${lead} ` : ''}
+      {TERMS_LEAD}
+      <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(termsUrl)}>{TERMS_LINK}</Text>
+      {TERMS_AND}
+      <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>{PRIVACY_LINK}</Text>
       {words.after}
       {notice}
       {words.end}
