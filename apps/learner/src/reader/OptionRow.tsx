@@ -1,5 +1,6 @@
 import type { OptionKey, Span } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
+import { spaceKey } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { useReaderTheme } from './theme';
@@ -31,6 +32,7 @@ export function OptionRow({ k, text, state, onPress, half }: { k: OptionKey; tex
       aria-checked={checked}
       disabled={answered || !onPress}
       onPress={onPress}
+      {...spaceKey(answered ? null : onPress)}
       style={({ pressed }) => [styles.row, half && styles.half, box, pressed && styles.pressed]}
     >
       <Rich spans={[{ text: `${k}. ` }, ...text]} style={[styles.text, { color: t.ink }, strong && styles.strong]}>

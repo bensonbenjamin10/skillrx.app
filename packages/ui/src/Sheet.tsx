@@ -16,6 +16,9 @@ export interface SheetColors {
 /** Where a sheet of steps keeps its top on tablet and web (boards PlanPortrait, PlanSayPortrait). */
 export const SHEET_STEPS_TOP = 96;
 
+/** A click handler for a View on the web (the apps' View has no such prop). */
+const WEB_CLICK = (onClick: () => void): object => ({ onClick });
+
 const APP_SHEET: SheetColors = { surface: color.surface, scrim: color.scrim, handle: color.control, close: color.textSecondary };
 
 export interface SheetProps {
@@ -60,7 +63,14 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
         behavior={Platform.OS === 'web' ? undefined : 'padding'}
         style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : top ? styles.top : styles.center]}
       >
-        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        {/* A tap outside closes. On the web the scrim is a plain click target, not a button: a button there took the
+            keyboard as the sheet opened, with nothing to show where it was, and a screen reader met "close" twice. Now
+            the sheet opens on its first real control (the ✕ where it draws one). Esc or the ✕ closes from the keys. */}
+        {Platform.OS === 'web' ? (
+          <View {...WEB_CLICK(onClose)} style={[StyleSheet.absoluteFill, styles.scrim]} />
+        ) : (
+          <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        )}
         <View
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel}
@@ -87,6 +97,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  scrim: { cursor: 'pointer' },
   bottom: { justifyContent: 'flex-end', alignItems: 'center' },
   center: { justifyContent: 'center', alignItems: 'center', padding: space.xxl },
   top: { justifyContent: 'flex-start', alignItems: 'center', paddingTop: SHEET_STEPS_TOP, paddingBottom: space.xxxl },

@@ -13,6 +13,8 @@ const CHOICES = [
 
 /** Where My marks waits for the menu to be gone before it opens. */
 const WAITS = Platform.OS === 'ios' || Platform.OS === 'web';
+/** The web's click on a plain View (not in the apps' View props, so typed loosely). */
+const WEB_CLICK = (onClick: () => void): object => ({ onClick });
 
 /**
  * The Aa menu (board "Reader, night"): Paper, White or Night, kept on this device. Until the doctor picks one, the
@@ -40,7 +42,13 @@ export function ThemePicker({ open, pref, onPick, onClose, marks }: { open: bool
   };
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} onDismiss={dismissed}>
-      <Pressable accessibilityLabel="Close the theme menu" onPress={onClose} style={StyleSheet.absoluteFill} />
+      {/* A tap outside closes. On the web this is a plain click target, as the Sheet's scrim is: a button here took the
+          keyboard as the menu opened, and Enter closed it. Now the menu opens on its first theme; Esc closes from the keys. */}
+      {Platform.OS === 'web' ? (
+        <View {...WEB_CLICK(onClose)} style={[StyleSheet.absoluteFill, styles.outside]} />
+      ) : (
+        <Pressable accessibilityLabel="Close the theme menu" onPress={onClose} style={StyleSheet.absoluteFill} />
+      )}
       <View accessibilityViewIsModal accessibilityRole="menu" accessibilityLabel="Reading theme" style={[styles.menu, { top: top + 60, backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
         <Text style={[styles.label, { color: t.muted }]}>Reading theme</Text>
         <View style={styles.row}>
@@ -84,6 +92,7 @@ export function ThemePicker({ open, pref, onPick, onClose, marks }: { open: bool
 }
 
 const styles = StyleSheet.create({
+  outside: { cursor: 'pointer' },
   menu: { position: 'absolute', right: 16, width: 280, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
   label: { fontFamily: font.uiSemibold, fontSize: type.small.size },
   row: { flexDirection: 'row', gap: 6 },
