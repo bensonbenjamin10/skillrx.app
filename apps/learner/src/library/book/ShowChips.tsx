@@ -1,3 +1,4 @@
+import { spaceKey } from '@skillrx/ui';
 import type { LibraryCounts } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -25,8 +26,10 @@ export function ShowChips({ show, onShow, counts }: { show: Show; onShow: (s: Sh
               key={p.pick}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
+              aria-checked={on}
               accessibilityLabel={n ? `${p.label}, ${n[p.count]}` : p.label}
               onPress={() => onShow({ ...show, pick: p.pick })}
+              {...spaceKey(() => onShow({ ...show, pick: p.pick }))}
               style={({ pressed }) => [styles.chip, on && styles.on, pressed && styles.pressed]}
             >
               <Text style={[styles.text, on && styles.onText]}>
@@ -41,8 +44,10 @@ export function ShowChips({ show, onShow, counts }: { show: Show; onShow: (s: Sh
       <Pressable
         accessibilityRole="switch"
         accessibilityState={{ checked: show.hy }}
+        aria-checked={show.hy}
         accessibilityLabel={n ? `High yield, ${n.highYield}` : 'High yield'}
         onPress={() => onShow({ ...show, hy: !show.hy })}
+        {...spaceKey(() => onShow({ ...show, hy: !show.hy }))}
         style={({ pressed }) => [styles.chip, show.hy && styles.hy, pressed && styles.pressed]}
       >
         <Text style={[styles.text, show.hy && styles.hyText]}>

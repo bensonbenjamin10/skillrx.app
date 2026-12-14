@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Switch } from '@skillrx/ui';
+import { spaceKey, Switch } from '@skillrx/ui';
 import { useEffect, useId } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AD_SWITCH, switchLine, type SwitchLine } from './copy';
@@ -28,8 +28,10 @@ export function AdSwitchRow({ where, allowed, line = 'rest', busy, onToggle }: {
         accessibilityHint={spoken}
         accessibilityState={{ checked: allowed, disabled: !!busy }}
         aria-describedby={web ? lineId : undefined}
+        aria-checked={allowed}
         disabled={busy}
         onPress={onToggle}
+        {...spaceKey(busy ? null : onToggle)}
         style={styles.row}
       >
         <View style={styles.text}>
