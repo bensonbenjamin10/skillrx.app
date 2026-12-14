@@ -106,7 +106,7 @@ export interface Piece {
   kept: boolean;
   /** Every mark these words are in, in the order of their numbers. Marks may overlap: a quote inside a marked cell. */
   marks: PartMark[];
-  /** The marks whose number is drawn before these words: the ones that begin here. */
+  /** The marks whose first word is here: each one's number is placed by this piece's line. */
   starts: PartMark[];
 }
 
@@ -114,18 +114,26 @@ export interface Piece {
  * A part's runs cut wherever one of its marks begins or ends (ranges count UTF-16 units of the runs' text joined, as
  * the server counts them). Every character of the part is in exactly one piece, in order, and every mark that holds
  * words of this text is in at least one piece and has its number drawn once, where it begins: the walk has a step for
- * each mark, so each must be there to light. A mark that holds no words of this text is left out. `kept`: the doctor's
- * highlights on this part (`keptOn`); the runs are cut at their edges too.
+ * each mark, so each must be there to light. A mark that holds no words of this text is left out. A mark begins at
+ * its first word: where its range opens on a space, the space is a piece of its own, so the number is placed by the
+ * line the word is on and not by the end of the line above. `kept`: the doctor's highlights on this part (`keptOn`);
+ * the runs are cut at their edges too.
  */
 export function cutSpans(spans: readonly Span[], marks: readonly PartMark[], kept: ReadonlyArray<[number, number] | null> = []): Piece[] {
   const total = spans.reduce((n, s) => n + s.text.length, 0);
   const clamp = (i: number) => Math.max(0, Math.min(total, i));
+  const text = spans.map((s) => s.text).join('');
+  const word = (from: number, to: number) => {
+    const at = from + (text.slice(from, to).match(/^\s+/)?.[0].length ?? 0);
+    return at < to ? at : from;
+  };
   const ranges = marks
     .map((mark) => ({ mark, from: mark.range ? clamp(mark.range[0]) : 0, to: mark.range ? clamp(mark.range[1]) : total }))
     .filter((r) => r.to > r.from)
+    .map((r) => ({ ...r, first: word(r.from, r.to) }))
     .sort((a, b) => a.mark.n - b.mark.n);
   const mine = kept.map((r) => ({ from: r ? clamp(r[0]) : 0, to: r ? clamp(r[1]) : total })).filter((r) => r.to > r.from);
-  const cuts = [...new Set([0, total, ...[...ranges, ...mine].flatMap((r) => [r.from, r.to])])].sort((a, b) => a - b);
+  const cuts = [...new Set([0, total, ...ranges.map((r) => r.first), ...[...ranges, ...mine].flatMap((r) => [r.from, r.to])])].sort((a, b) => a - b);
   const pieces: Piece[] = [];
   for (let i = 0; i + 1 < cuts.length; i++) {
     const from = cuts[i]!;
@@ -139,7 +147,24 @@ export function cutSpans(spans: readonly Span[], marks: readonly PartMark[], kep
       at += s.text.length;
     }
     const held = ranges.filter((r) => r.from <= from && r.to >= to);
-    pieces.push({ spans: cut, text: cut.map((s) => s.text).join(''), kept: mine.some((r) => r.from <= from && r.to >= to), marks: held.map((r) => r.mark), starts: held.filter((r) => r.from === from).map((r) => r.mark) });
+    pieces.push({ spans: cut, text: cut.map((s) => s.text).join(''), kept: mine.some((r) => r.from <= from && r.to >= to), marks: held.map((r) => r.mark), starts: held.filter((r) => r.first === from).map((r) => r.mark) });
   }
   return pieces;
+}
+
+/** What a mark's number is read out with: the words the mark begins with, cut short. */
+export function markWords(text: string): string {
+  const t = text.trim().replace(/\s+/g, ' ');
+  return t.length > 48 ? `${t.slice(0, 47).trimEnd()}…` : t;
+}
+
+/** Each mark that begins in these pieces: the place of its first word, counted from the first piece's first character. */
+export function startsOf(pieces: readonly Piece[]): Array<{ n: number; key: string; at: number; words: string }> {
+  const out: Array<{ n: number; key: string; at: number; words: string }> = [];
+  let at = 0;
+  for (const p of pieces) {
+    for (const m of p.starts) out.push({ n: m.n, key: m.key, at, words: markWords(p.text) });
+    at += p.text.length;
+  }
+  return out;
 }
