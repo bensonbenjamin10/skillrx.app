@@ -32,14 +32,14 @@ export function ConceptPeekBody({ peek, standing, button, wide, actions }: { pee
     <View style={styles.body}>
       <View style={styles.head}>
         <Text style={[styles.kicker, { color: t.muted }]}>Concept</Text>
-        <Text accessibilityRole="header" aria-level={2} style={[styles.name, { color: t.ink }]}>{peek.name}</Text>
+        <Text accessibilityRole="header" aria-level={2} style={[wide ? styles.name : styles.nameSheet, { color: t.ink }]}>{peek.name}</Text>
         <CloseButton onPress={actions.onClose} accessibilityLabel="Close" inset={0} color={t.secondary} />
       </View>
       <PeekWords gap={12}>
       {record ? (
         <View style={styles.record}>
           {record.look === 'missed' ? <View style={[styles.dot, { backgroundColor: t.amber }]} /> : record.look === 'right' ? <Text style={[styles.tick, { color: t.secondary }]}>✓</Text> : null}
-          <Text style={[styles.recordText, { color: record.look === 'missed' ? t.ink : t.secondary }]}>{record.text}</Text>
+          <Text style={record.look === 'missed' ? [styles.recordText, { color: t.ink }] : [styles.recordQuiet, { color: t.secondary }]}>{record.text}</Text>
         </View>
       ) : null}
       <Rich spans={peek.definition} serif style={[styles.definition, { color: t.body }]} />
@@ -63,10 +63,14 @@ const styles = StyleSheet.create({
   head: { minHeight: 44, paddingRight: 48, justifyContent: 'center', gap: 2 },
   kicker: { fontFamily: font.uiMedium, fontSize: type.small.size, lineHeight: type.small.line },
   name: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
+  // The phone's sheet (board LinkPeekPhone): 20, so a name such as "Culture-negative endocarditis" is one line at 390.
+  nameSheet: { fontFamily: font.heading, fontSize: type.headline.size, lineHeight: type.headline.line },
   record: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: -4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   tick: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
+  // Ink semibold is for "Missed in N questions" only; a count of right answers is grey regular.
   recordText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
+  recordQuiet: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   definition: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line - 2 },
   taught: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   place: { fontFamily: font.uiSemibold },

@@ -3,8 +3,15 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { CARD_WIDTH, EDGE, floatPlace, POINTER } from './floatPlace';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ConceptPeekSheet } from './ConceptPeekSheet';
 import { PeekRoomContext } from './peekRoom';
 import type { TermRect } from './termRect';
+
+/** The reader's bar on tablet and web (ReaderTopBar's wide bar): the card keeps clear of it. */
+const BAR = 64;
+/** Lines of the definition the card must show for it to stay a card; with less room it becomes the sheet. */
+const LEAST_WORDS = 84;
 
 /** On the web the card is a dialog by its role (its name is `label`). */
 const DIALOG: object = Platform.OS === 'web' ? { role: 'dialog', 'aria-modal': true } : {};
@@ -17,11 +24,13 @@ const WEB_CLICK = (onClick: () => void): object => ({ onClick });
  * near the window's foot. No scrim: the note stays as it was; a tap outside it, Esc or its ✕ closes it. A modal all
  * the same, so a screen reader and the keys stay in it while it is up. Drawn unseen until its height is known, so it
  * never jumps from under the term to above it; on a short window it takes the side with more room and its words scroll
- * there (`PeekWords`), the name, ✕ and buttons in sight.
+ * there (`PeekWords`), the name, ✕ and buttons in sight; it keeps clear of the reader's bar, and where neither side has
+ * room for a few lines it is the phone's sheet instead.
  * `label` names the dialog ("Concept: Culture-negative endocarditis").
  */
 export function ConceptPeekFloat({ open, at, label, onClose, onDismiss, children }: { open: boolean; at: TermRect | null; label: string; onClose: () => void; onDismiss?: () => void; children: ReactNode }) {
   const t = useReaderTheme();
+  const insets = useSafeAreaInsets();
   const [win, setWin] = useState({ width: 0, height: 0 });
   // This opening's sizes (`at` is new on each): the card as drawn, and its words drawn and whole. The card's own height
   // (as it would be with room for all its words) is known once all three are; until then the card is unseen.
@@ -31,12 +40,18 @@ export function ConceptPeekFloat({ open, at, label, onClose, onDismiss, children
   const known = card.at === at && text.at === at && card.h > 0 && text.whole > 0;
   const rest = known ? card.h - text.drawn : 0;
   const height = known ? rest + text.whole : 0;
-  const place = win.width > 0 ? floatPlace(at ?? { x: win.width / 2, y: win.height / 3, width: 0, height: 0 }, win, height) : null;
+  const place = win.width > 0 ? floatPlace(at ?? { x: win.width / 2, y: win.height / 3, width: 0, height: 0 }, { ...win, top: insets.top + BAR }, height, rest + LEAST_WORDS) : null;
   const words = place?.maxHeight !== undefined && height > place.maxHeight ? Math.max(0, place.maxHeight - rest) : undefined;
   const room = useMemo(
     () => ({ maxHeight: words, onWords: (drawn: number, whole: number) => setText((s) => (s.at === at && s.drawn === drawn && s.whole === whole ? s : { at, drawn, whole })) }),
     [words, at],
   );
+  if (place?.sheet)
+    return (
+      <ConceptPeekSheet open={open} onClose={onClose} onDismiss={onDismiss}>
+        {children}
+      </ConceptPeekSheet>
+    );
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} onDismiss={onDismiss}>
       <View style={styles.fill} onLayout={(e) => setWin({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>

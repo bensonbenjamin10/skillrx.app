@@ -48,4 +48,19 @@ describe('floatPlace', () => {
     const p = floatPlace({ x: 500, y: 280, width: 230, height: 28 }, win, 400);
     expect(p.maxHeight).toBeGreaterThanOrEqual(400);
   });
+
+  it('stays clear of the reader bar on a short window, then takes the other side', () => {
+    const short = { width: 1366, height: 657, top: 64 };
+    const p = floatPlace({ x: 600, y: 348, width: 120, height: 25 }, short, 520);
+    expect(p.above).toBe(true);
+    expect(p.maxHeight).toBe(348 - 2 - 8 - (64 + 8));
+    const q = floatPlace({ x: 600, y: 200, width: 120, height: 25 }, short, 520);
+    expect(q.above).toBe(false);
+  });
+
+  it('becomes the sheet when neither side has room for its least', () => {
+    const tiny = { width: 1024, height: 420, top: 64 };
+    expect(floatPlace({ x: 500, y: 230, width: 120, height: 25 }, tiny, 480, 260).sheet).toBe(true);
+    expect(floatPlace({ x: 500, y: 230, width: 120, height: 25 }, tiny, 120, 260).sheet).toBe(false);
+  });
 });

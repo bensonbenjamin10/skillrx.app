@@ -17,14 +17,21 @@ export interface FloatPlace {
   above: boolean;
   /** The most the card may take on its side; it scrolls inside that. Absent until the card is measured. */
   maxHeight?: number;
+  /** Neither side has room for the card's head, a few lines and its buttons: it becomes the sheet. */
+  sheet?: boolean;
 }
 
+/** What the card keeps clear under the reader's bar (design pass on PR 162, F2). */
+export const UNDER_BAR = 8;
+
 /**
- * Where the card goes: centred on the term and kept inside the window; under the term when it fits there, otherwise
- * above it (board LinkStates, "Tablet and web, near the bottom"). When it fits on neither side (a short window) it takes
- * the side with more room and scrolls inside it. `height`: the card's own, once measured (0 before).
+ * Where the card goes: centred on the term and kept inside the window and clear of the reader's bar (`top`, the bar's
+ * foot); under the term when it fits there, otherwise above it (board LinkStates, "Tablet and web, near the bottom").
+ * When it fits on neither side (a short window) it takes the side with more room and scrolls inside it; when that room
+ * is under `least` (its head, a few lines and its buttons) it becomes the sheet. `height`: the card's own, once measured
+ * (0 before).
  */
-export function floatPlace(at: TermRect, win: { width: number; height: number }, height: number): FloatPlace {
+export function floatPlace(at: TermRect, win: { width: number; height: number; top?: number }, height: number, least = 0): FloatPlace {
   const width = Math.min(CARD_WIDTH, win.width - 2 * EDGE);
   const centre = at.x + at.width / 2;
   const left = Math.max(EDGE, Math.min(win.width - EDGE - width, centre - width / 2));
@@ -32,9 +39,11 @@ export function floatPlace(at: TermRect, win: { width: number; height: number },
   const under = at.y + at.height + GAP + POINTER;
   const bottom = win.height - at.y + GAP + POINTER;
   if (height <= 0) return { left, top: under, pointerX, above: false };
+  const ceiling = win.top !== undefined ? win.top + UNDER_BAR : EDGE;
   const roomUnder = win.height - EDGE - under;
-  const roomAbove = at.y - GAP - POINTER - EDGE;
+  const roomAbove = at.y - GAP - POINTER - ceiling;
   const above = height > roomUnder && (height <= roomAbove || roomAbove > roomUnder);
   const room = Math.max(0, above ? roomAbove : roomUnder);
-  return above ? { left, bottom, pointerX, above, maxHeight: room } : { left, top: under, pointerX, above, maxHeight: room };
+  const sheet = height > room && room < least;
+  return above ? { left, bottom, pointerX, above, maxHeight: room, sheet } : { left, top: under, pointerX, above, maxHeight: room, sheet };
 }

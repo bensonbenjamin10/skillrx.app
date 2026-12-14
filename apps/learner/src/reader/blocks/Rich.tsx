@@ -1,6 +1,6 @@
 import type { Span } from '@skillrx/contracts';
 import { font } from '@skillrx/tokens';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { Animated, Text, type StyleProp, type TextStyle } from 'react-native';
 import type { PartAnchor } from '../rx/anchor';
 import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
@@ -8,6 +8,7 @@ import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
 import { useMarkLines } from '../rx/useMarkLines';
 import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
 import { linkPieces } from '../concepts/linkPieces';
+import { useLitText } from '../concepts/litText';
 import { useReaderTheme } from '../theme';
 import { useFindWords } from './findWords';
 import { PlayLinkSpan } from './PlayLinkSpan';
@@ -38,6 +39,8 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const found = useFindWords(spans);
   // The apps place each mark's number by this text's lines; the runs are its first characters.
   const lined = useMarkLines(pieces);
+  // The block a concept link opened the note at: its words carry the link's tint for a moment.
+  const lit = useLitText();
   const runs =
     pieces === null
       ? found
@@ -52,9 +55,10 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
             p.spans.map((s, j) => run(s, `${i}.${j}`))
           ),
         );
+  const words = lit ? <Animated.Text style={{ backgroundColor: lit }}>{runs}</Animated.Text> : runs;
   return (
     <Text style={style} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>
-      {part ? <Text {...part}>{runs}</Text> : runs}
+      {part ? <Text {...part}>{words}</Text> : words}
       {children}
     </Text>
   );

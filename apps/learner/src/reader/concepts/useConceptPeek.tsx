@@ -25,6 +25,8 @@ export const BACK_DEPTH = 5;
 const LIT_MS = 2000;
 /** A phone's term lower than this share of the note's view would sit under the sheet: it is moved up under the bar. */
 const SHEET_FROM = 0.4;
+/** About how tall the sheet stands with a full definition: on a short phone it covers more than that share. */
+const SHEET_TALL = 440;
 /** Where that term then sits: this far under the top of the note's view. */
 const UNDER_BAR = 16;
 
@@ -104,7 +106,8 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Inp
       const view = scrollRef.current as Measurable | null;
       if (phone && at && view?.measureInWindow)
         view.measureInWindow((_x, top, _w, height) => {
-          if (at.y > top + height * SHEET_FROM) scrollBy(at.y - top - UNDER_BAR);
+          const clear = Math.min(top + height * SHEET_FROM, top + height - SHEET_TALL - at.height - UNDER_BAR);
+          if (at.y > clear) scrollBy(at.y - top - UNDER_BAR);
         });
     },
     [phone, scrollBy, scrollY, scrollRef, current],
