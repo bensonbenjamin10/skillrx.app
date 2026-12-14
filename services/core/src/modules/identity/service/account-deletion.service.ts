@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AccountDeletion, DeletionRequest, RequestDeletionResponse } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { ACCOUNT_PLAN, type AccountPlans } from '../../../platform/account-plan';
-import { DOCTOR_ERASERS, type DoctorEraser } from '../../../platform/erasure';
+import { DOCTOR_ERASERS, PHONE_ERASERS, type DoctorEraser, type PhoneEraser } from '../../../platform/erasure';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { pgCode } from '../../../platform/pg-code';
@@ -50,6 +50,7 @@ export class AccountDeletionService {
     @Inject(DOCTOR_ZONES) private readonly zones: DoctorZones,
     @Inject(ACCOUNT_PLAN) private readonly plans: AccountPlans,
     @Inject(DOCTOR_ERASERS) private readonly erasers: readonly DoctorEraser[],
+    @Inject(PHONE_ERASERS) private readonly phoneErasers: readonly PhoneEraser[],
     @Inject(ENV) env: Pick<Env, 'ACCOUNT_DELETION_WINDOW_DAYS'>,
   ) {
     this.windowDays = env.ACCOUNT_DELETION_WINDOW_DAYS;
@@ -167,6 +168,9 @@ export class AccountDeletionService {
   private async begin(e: Erasure, now: Date): Promise<'begun' | 'held' | 'not_due'> {
     // Read before the row goes: afterwards nobody can say whose plan it was.
     const plan = await this.plans.planOf(e.doctorId, now).catch(() => null);
+    // The number, too, is known only while the row stands: what is kept under it goes first (the website's waitlist,
+    // ADR-0022). A failure throws, so the row stays and the next tick tries both again.
+    if (e.eraseAfter <= now) await this.forgetPhone(e.doctorId);
     const did = await this.erasures.begin(e.doctorId, now, (phone) => this.roles.roleOfPhone(phone) === 'admin');
     if (did === 'held') {
       if (now.getTime() - (this.heldLogged.get(e.doctorId) ?? 0) >= HELD_LOG_EVERY_MS) {
@@ -182,6 +186,20 @@ export class AccountDeletionService {
       log.warn('ERASED_WITH_PLAN', 'an account was deleted with a plan still running', { doctorId: e.doctorId, source: plan.source, store: plan.store, willRenew: plan.willRenew, paidUntil: plan.paidUntil.toISOString() });
     await this.pass(e.doctorId);
     return did;
+  }
+
+  /** Every phone eraser, for the doctor's number while it is still known. Safe to repeat. */
+  private async forgetPhone(doctorId: string): Promise<void> {
+    if (!this.phoneErasers.length) return;
+    const doctor = await this.accounts.findById(doctorId);
+    if (!doctor) return;
+    for (const eraser of this.phoneErasers) {
+      const rows = await eraser.forgetPhone(doctor.phoneE164).catch((err: unknown) => {
+        log.error('ERASURE_PHONE_FAILED', "a context could not forget the doctor's number; the deletion waits for the next tick", { doctorId, context: eraser.context, pg: pgCode(err) });
+        throw err;
+      });
+      if (rows) log.info('ERASURE_PHONE_FORGOTTEN', "a deleted doctor's number was taken off a list", { doctorId, context: eraser.context, rows });
+    }
   }
 
   /** Every context's eraser, each in its own transaction. One that fails is logged and the rest go on. */

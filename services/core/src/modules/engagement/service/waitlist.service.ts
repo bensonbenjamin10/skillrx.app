@@ -8,6 +8,7 @@ import { log } from '../../../platform/log';
 import { CatalogueService } from '../../curriculum';
 import { keepCutoffs, nearlyFull, secondsToNextIndiaDay, WAITLIST_LEAVES_PER_ADDRESS, WAITLIST_PER_ADDRESS } from '../domain/waitlist';
 import { WAITLIST_STORE, type WaitlistStore } from '../repository/waitlist';
+import type { PhoneEraser } from '../../../platform/erasure';
 import { PHONE_SEALER, type PhoneSealer } from './phone-sealer';
 
 /**
@@ -29,7 +30,9 @@ const off = () => new AppError('DEPENDENCY_UNAVAILABLE', 'This list is not open 
  * message, when a specialty opens, is a later item (it needs an approved WhatsApp template).
  */
 @Injectable()
-export class WaitlistService {
+export class WaitlistService implements PhoneEraser {
+  readonly context = 'engagement';
+
   constructor(
     @Inject(WAITLIST_STORE) private readonly store: WaitlistStore,
     @Inject(PHONE_SEALER) private readonly sealer: PhoneSealer | null,
@@ -58,6 +61,15 @@ export class WaitlistService {
    * Deletes counts of days gone by, numbers listed more than about 18 months ago, and numbers whose message went a
    * week ago (the scheduler's tick). Runs whether or not the list is switched on.
    */
+  /**
+   * Account deletion (PHONE_ERASERS): takes a deleted doctor's number off every list, with no cap and whether or not
+   * the list is switched on now. With no sealer the list was never kept, so there is nothing to find.
+   */
+  async forgetPhone(phoneE164: string): Promise<number> {
+    if (!this.sealer) return 0;
+    return this.store.leave(this.sealer.find(phoneE164));
+  }
+
   async purge(now = new Date()): Promise<{ counts: number; rows: number }> {
     const gone = await this.store.purge(indiaToday(now), keepCutoffs(now));
     if (gone.counts || gone.rows) log.info('WAITLIST_PURGED', 'old waitlist counts and rows were deleted', gone);

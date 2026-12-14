@@ -129,8 +129,9 @@ an Indian mobile and ticks one line ("Send me one WhatsApp message when it opens
   nothing kept. Over a share: 429 RATE_LIMITED with `retryAfterSeconds` to the India midnight and `cap` (`visitor`:
   the address's, `shared`: the day's). The log warns at four fifths of the day's joins (`WAITLIST_FILLING`).
 - **Keeping.** An hourly clock (`WAITLIST_PURGE_ENABLED`, on) deletes counts of days gone by, rows listed 548 days
-  ago, and rows whose message went 7 days ago. Account deletion does not touch the list yet: before the route is on it
-  must (ADR-0022, Consequences).
+  ago, and rows whose message went 7 days ago. Account deletion takes the doctor's number off every list as the erasure
+  begins (`WaitlistService.forgetPhone`, bound as `PHONE_ERASERS`; `identity.md`, "Account deletion"), whether or not
+  the list is switched on; a number listed again afterwards is a new request and stays.
 - **Not built yet.** The opening message: when a specialty opens, one WhatsApp message per listed number through
   messaging's port with an approved template, then `notified_at`. Code: `http/waitlist.controller.ts`,
   `service/waitlist.service.ts`, `service/waitlist.scheduler.ts`, `repository/waitlist*.ts`, `domain/waitlist.ts`.

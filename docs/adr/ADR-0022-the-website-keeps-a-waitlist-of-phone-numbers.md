@@ -73,6 +73,7 @@ off): **1. yes, 2. yes, 3. (b) double opt-in.**
 - The privacy policy must name the list (what is kept, why, for how long, how to leave) before the route is on.
 - The website's form needs its own board (phone field, consent line, done state, leave link) and Benson's approval
   before it is built (CLAUDE.md rule 10). Until then the site keeps "Plan Medicine instead".
-- Numbers are not doctors, and the list is not linked to accounts: leaving from the site removes a number. Release
-  condition before the route is on: account deletion also takes the doctor's phone off the list (identity hands the
-  phone to engagement when the erasure begins), so a doctor who deletes everything never gets the opening message.
+- Numbers are not doctors, and the list is not linked to accounts: leaving from the site removes a number. Account
+  deletion also takes the doctor's phone off the list (built 14 Dec 2026: identity hands the phone to engagement
+  through `PHONE_ERASERS` as the erasure begins), so a doctor who deletes everything never gets the opening message. A
+  number listed again after the deletion is a new request and stays.

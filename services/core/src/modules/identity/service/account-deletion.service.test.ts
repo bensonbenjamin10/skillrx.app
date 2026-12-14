@@ -25,7 +25,7 @@ function setup(ids: readonly string[], held: ReadonlySet<string>) {
     withTickLock: async (fn: () => Promise<void>) => (await fn(), true),
   } as unknown as Erasures;
   const plans: AccountPlans = { planOf: async () => null };
-  const svc = new AccountDeletionService(erasures, {} as Accounts, { roleOfPhone: () => 'doctor' } as unknown as RolesService, {} as DoctorZones, plans, [], { ACCOUNT_DELETION_WINDOW_DAYS: 30 });
+  const svc = new AccountDeletionService(erasures, {} as Accounts, { roleOfPhone: () => 'doctor' } as unknown as RolesService, {} as DoctorZones, plans, [], [], { ACCOUNT_DELETION_WINDOW_DAYS: 30 });
   return { svc, begun };
 }
 
