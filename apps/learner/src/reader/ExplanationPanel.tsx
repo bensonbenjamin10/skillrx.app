@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { focusNoteIfLost } from './rx/domSelection';
 import { useReaderTheme } from './theme';
 
 /**
@@ -8,6 +9,8 @@ import { useReaderTheme } from './theme';
  */
 export function ExplanationPanel({ children }: { children: ReactNode }) {
   const t = useReaderTheme();
+  // The web: once the panel has left the page, a keyboard that is nowhere (what opened the panel is gone too) is the note's.
+  useEffect(() => () => void setTimeout(focusNoteIfLost, 0), []);
   return (
     <View style={[styles.fill, { backgroundColor: t.panel }]}>
       <ScrollView contentContainerStyle={styles.content}>

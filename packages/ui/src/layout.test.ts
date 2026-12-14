@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardedFor, chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, READER_PILL, readerPillBottom } from './layout';
+import { cardedFor, chipsPerRowFor, layoutClassFor, layoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -27,98 +27,6 @@ describe('layout seam', () => {
     // One column for sign-in and setup on the web: no jump between steps (A3-05).
     expect(layoutFor(1440, 'chat', true).contentWidth).toBe(layoutFor(1440, 'form', true).contentWidth);
     expect(layoutFor(1194, 'chat', true).contentWidth).toBe(520);
-  });
-});
-
-describe('reader frame', () => {
-  it('phone: the whole width, with a lane for margin marks; no side panels', () => {
-    expect(readerLayoutFor(390)).toMatchObject({ layoutClass: 'phone', gutter: 20, markLane: 14, contentWidth: 336, sectionsWidth: 0, panelWidth: 0 });
-  });
-  it('tablet landscape: sections beside a centred 600 column; an open panel takes the sections\' place (A3-10, B3-01)', () => {
-    expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 600 });
-    // Closed: the column is centred in the room right of the sections, equal margins either side.
-    const closed = readerLayoutFor(1194);
-    expect(closed.columnLeft - 220).toBe(1194 - closed.columnLeft - closed.contentWidth);
-    // Open: the section list collapses to a 48 rail that opens it again (B3-01), the panel is beside the column.
-    expect(closed).toMatchObject({ sectionsRail: 0, sectionsFlyout: 0 });
-    expect(readerLayoutFor(1194, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 48, sectionsFlyout: 220, panelWidth: 330, contentWidth: 600, columnLeft: 48 + 32 + (1194 - 48 - 330 - 64 - 600) / 2 });
-  });
-  it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
-    expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
-    // No room for the list at all: no rail either.
-    expect(readerLayoutFor(960, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0 });
-    // Room for the list, but a rail beside the open panel would squeeze the column under its 600 measure: no rail.
-    expect(readerLayoutFor(1000, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, contentWidth: 600 });
-    expect(readerLayoutFor(1024, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, contentWidth: 600 });
-    // From 1042 the rail fits beside the panel and the column keeps its measure.
-    expect(readerLayoutFor(1042, true)).toMatchObject({ sectionsRail: 48, contentWidth: 600 });
-    expect(readerLayoutFor(1024)).toMatchObject({ sectionsWidth: 220, sectionsRail: 0, contentWidth: 600 });
-    expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
-  });
-  it('Ask Rx opens as the sheet on a phone, a 440 panel on a tablet on its side and the web, a docked card held upright', () => {
-    expect(readerLayoutFor(390, false, 844)).toMatchObject({ rx: 'sheet', rxWidth: 0 });
-    expect(readerLayoutFor(834, false, 1194)).toMatchObject({ rx: 'dock', rxWidth: 640 });
-    expect(readerLayoutFor(620, false, 900)).toMatchObject({ rx: 'dock', rxWidth: 620 - 64 });
-    // On its side: the panel from 1000 wide; narrower, the sheet (the column would be left under 500).
-    expect(readerLayoutFor(960, false, 600)).toMatchObject({ rx: 'sheet' });
-    expect(readerLayoutFor(960, 'rx', 600)).toMatchObject({ panelWidth: 330, contentWidth: 600 });
-    // Open on a tablet: the section list folds to its rail where the column keeps its measure (from 1152 wide).
-    expect(readerLayoutFor(1194, 'rx', 834)).toMatchObject({ rx: 'panel', panelWidth: 440, sectionsWidth: 0, sectionsRail: 48, contentWidth: 600 });
-    expect(readerLayoutFor(1024, 'rx', 768)).toMatchObject({ panelWidth: 440, sectionsWidth: 0, sectionsRail: 0, contentWidth: 1024 - 440 - 64, contentsDrawer: true });
-  });
-  it('web with Ask Rx open: the section list stays from 1360 wide; narrower it folds so the column can be read', () => {
-    expect(readerLayoutFor(1440, 'rx', 900)).toMatchObject({ rx: 'panel', panelWidth: 440, sectionsWidth: 280, contentWidth: 640 });
-    expect(readerLayoutFor(1360, 'rx', 800)).toMatchObject({ sectionsWidth: 280, contentWidth: 560 });
-    expect(readerLayoutFor(1280, 'rx', 800)).toMatchObject({ sectionsWidth: 0, sectionsRail: 48, sectionsFlyout: 280, contentWidth: 680 });
-    expect(readerLayoutFor(1200, 'rx', 800)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, contentWidth: 680, contentsDrawer: true });
-    // The explanation's panel is unchanged.
-    expect(readerLayoutFor(1280, true, 800)).toMatchObject({ sectionsWidth: 280, panelWidth: 380 });
-  });
-  it('web: a 680 column centred right of the sections; an open panel keeps the sections and moves the column left', () => {
-    expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 680, columnLeft: 280 + 40 + (1440 - 280 - 80 - 680) / 2 });
-    expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, sectionsRail: 0, contentWidth: 680, columnLeft: 280 + 40 + 10 });
-  });
-  it('a table may run past the measure into the room between the panels, at most 760 on tablet and 900 on web (A15)', () => {
-    expect(readerLayoutFor(390).wideWidth).toBe(336);
-    expect(readerLayoutFor(834).wideWidth).toBe(760);
-    expect(readerLayoutFor(1194).wideWidth).toBe(760);
-    expect(readerLayoutFor(1194, true).wideWidth).toBe(1194 - 48 - 330 - 64);
-    expect(readerLayoutFor(1440).wideWidth).toBe(900);
-    expect(readerLayoutFor(1440, true).wideWidth).toBe(700);
-    expect(readerLayoutFor(1920).wideWidth).toBe(900);
-  });
-  it('held upright, a tablet keeps the full column: no section list or panel; Contents is a drawer (ADR-0013)', () => {
-    expect(readerLayoutFor(1056, false, 1690)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, panelWidth: 0, contentWidth: 600, contentsDrawer: true });
-    expect(readerLayoutFor(1024, true, 1366)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600, columnLeft: 212, contentsDrawer: true });
-    expect(readerLayoutFor(834, false, 1194)).toMatchObject({ contentWidth: 600, columnLeft: 117, contentsDrawer: true });
-    expect(readerLayoutFor(1194, false, 834)).toMatchObject({ sectionsWidth: 220, panelWidth: 330, contentsDrawer: false });
-    expect(readerLayoutFor(1690, false, 1056)).toMatchObject({ sectionsWidth: 280, panelWidth: 380, contentWidth: 680, contentsDrawer: false });
-    expect(readerLayoutFor(390, false, 844).contentsDrawer).toBe(false);
-  });
-  it('a phone on its side gets no Contents drawer: there is no room for one under 600 tall (review M4)', () => {
-    expect(readerLayoutFor(852, false, 393, false).contentsDrawer).toBe(false);
-    expect(readerLayoutFor(932, false, 430, false).contentsDrawer).toBe(false);
-    // A short browser window is not a phone on its side: it keeps its Contents (review r2 N1).
-    expect(readerLayoutFor(852, false, 393, true).contentsDrawer).toBe(true);
-  });
-  it('the top bar keeps to the column, and ends before the buttons at the window edge (review H2)', () => {
-    // Upright tablets: ✕ on the left, Aa and Contents on the right, each 44 with a 12 gap, 20 from the edge.
-    for (const [w, h] of [[744, 1133], [768, 1024], [820, 1180], [834, 1194]] as const) {
-      const l = readerLayoutFor(w, false, h);
-      expect(l.barLeft).toBeGreaterThanOrEqual(20 + 44 + 12);
-      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 2);
-      expect(l.barWidth).toBeGreaterThan(300);
-    }
-    // Room to spare: the bar is the column itself.
-    expect(readerLayoutFor(1056, false, 1690)).toMatchObject({ barLeft: 228, barWidth: 600 });
-    expect(readerLayoutFor(1440)).toMatchObject({ barLeft: 520, barWidth: 680 });
-    // Phones: unchanged, the column inside the mark lane.
-    expect(readerLayoutFor(390)).toMatchObject({ barLeft: 34, barWidth: 336 });
-  });
-  it('says where the column starts, for the top bar to line up with it (A21)', () => {
-    expect(readerLayoutFor(834).columnLeft).toBe(117);
-    expect(readerLayoutFor(1194).columnLeft).toBe(220 + 32 + 155);
-    expect(readerLayoutFor(1440).columnLeft).toBe(520);
   });
 });
 
@@ -260,25 +168,5 @@ describe('carded', () => {
     expect(cardedFor(layoutFor(834, 'form'))).toBe(true);
     expect(cardedFor(layoutFor(1440, 'form'))).toBe(true);
     expect(cardedFor(layoutFor(1440, 'form', true))).toBe(false);
-  });
-});
-
-describe('the reader’s pill over the foot of the note (board ReaderMeetings; D-63)', () => {
-  it('rests 30 px above the screen’s bottom edge when nothing is docked under the note', () => {
-    expect(readerPillBottom(false, 0)).toBe(30);
-  });
-
-  it('keeps 12 px above the safe area on a phone with a home indicator', () => {
-    expect(readerPillBottom(false, 16)).toBe(14);
-    expect(readerPillBottom(false, 34)).toBe(12);
-  });
-
-  it('stands 12 px above what is docked under the note (Rx’s strip, a docked card), whatever the safe area', () => {
-    expect(readerPillBottom(true, 0)).toBe(12);
-    expect(readerPillBottom(true, 34)).toBe(12);
-  });
-
-  it('keeps room under the note’s last line for the pill at rest and a gap over it', () => {
-    expect(READER_PILL.noteEnd).toBe(READER_PILL.rest + 52 + READER_PILL.overSlot);
   });
 });
