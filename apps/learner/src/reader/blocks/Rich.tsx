@@ -5,6 +5,7 @@ import type { PartAnchor } from '../rx/anchor';
 import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
 import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
+import { useMarkLines } from '../rx/useMarkLines';
 import { useReaderTheme } from '../theme';
 import { PlayLinkSpan } from './PlayLinkSpan';
 
@@ -37,10 +38,13 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
         {s.text}
       </Text>
     );
+  const pieces = marks.length === 0 && kept.length === 0 ? null : cutSpans(spans, marks, kept);
+  // The apps place each mark's number by this text's lines; the runs are its first characters.
+  const lined = useMarkLines(pieces);
   const runs =
-    marks.length === 0 && kept.length === 0
+    pieces === null
       ? spans.map(run)
-      : cutSpans(spans, marks, kept).map((p, i) =>
+      : pieces.map((p, i) =>
           p.marks.length > 0 ? (
             <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text} kept={p.kept}>{p.spans.map(run)}</RxMarked>
           ) : p.kept ? (
@@ -50,7 +54,7 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
           ),
         );
   return (
-    <Text style={style}>
+    <Text style={style} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>
       {part ? <Text {...part}>{runs}</Text> : runs}
       {children}
     </Text>

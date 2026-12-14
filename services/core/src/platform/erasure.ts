@@ -22,3 +22,17 @@ export interface DoctorEraser {
 
 /** `readonly DoctorEraser[]`: one per context that keeps rows by doctor id. */
 export const DOCTOR_ERASERS = Symbol('DOCTOR_ERASERS');
+
+/**
+ * Port: a context forgets what it holds under a doctor's phone number rather than their id (ADR-0022: the website's
+ * "Tell me when it opens" list keeps numbers with no account). Identity calls every one with the doctor's number as the
+ * erasure begins, before the doctor's row (and so the number) is gone. Safe to run again: the tick repeats a begin that
+ * failed. A number listed again after the deletion is a new request and stays. Returns how many rows it deleted.
+ */
+export interface PhoneEraser {
+  readonly context: string;
+  forgetPhone(phoneE164: string): Promise<number>;
+}
+
+/** `readonly PhoneEraser[]`: one per context that keeps rows by phone number. */
+export const PHONE_ERASERS = Symbol('PHONE_ERASERS');

@@ -23,7 +23,7 @@ export async function HomePage({ config, source, now, signedIn = false }: { conf
   const questions = answerable(FAQ, faqFacts(freeMinutes, preview));
   return (
     <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
-      <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
+      <Hero preview={preview} freeMinutes={freeMinutes} links={links} waitlist={config.waitlist} />
       <AskDemo
         note={SAMPLE_NOTE}
         question={SAMPLE_QUESTION}
