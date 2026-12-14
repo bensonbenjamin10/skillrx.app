@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import type { SavedItem, SavedListResponse } from "@skillrx/contracts";
 import { color, font, space, type } from "@skillrx/tokens";
 import { Skeleton, StatePanel } from "@skillrx/ui";
@@ -114,6 +115,7 @@ export function SavedList({
         filter={filter}
         onLabel={onLabel}
         onKind={onKind}
+        onEdit={() => router.push("/library/labels")}
       />
       {empty ? (
         <StatePanel

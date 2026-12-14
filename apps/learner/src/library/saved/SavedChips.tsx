@@ -1,5 +1,6 @@
 import type { SavedItem, SavedLabel } from "@skillrx/contracts";
 import { color, font, savedLabelDot, space, type } from "@skillrx/tokens";
+import { Button } from "@skillrx/ui";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import {
   KIND_PICKS,
@@ -20,12 +21,15 @@ export function SavedChips({
   filter,
   onLabel,
   onKind,
+  onEdit,
 }: {
   items: readonly SavedItem[];
   labels: readonly SavedLabel[];
   filter: SavedFilter;
   onLabel: (id: string | null) => void;
   onKind: (k: SavedKindPick | null) => void;
+  /** "Edit labels" at the head's right (board SavedLibraryPhone): opens Your labels. */
+  onEdit?: () => void;
 }) {
   const chip = (
     key: string,
@@ -61,7 +65,10 @@ export function SavedChips({
   );
   return (
     <View style={styles.root}>
-      <Text style={styles.head}>Your labels</Text>
+      <View style={styles.headRow}>
+        <Text style={styles.head}>Your labels</Text>
+        {onEdit ? <Button variant="link" label="Edit labels" onPress={onEdit} /> : null}
+      </View>
       <View
         accessibilityRole="radiogroup"
         aria-label="Your labels"
@@ -107,6 +114,7 @@ export function SavedChips({
 
 const styles = StyleSheet.create({
   root: { gap: space.sm },
+  headRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   head: {
     fontFamily: font.ui,
     fontSize: type.caption.size,

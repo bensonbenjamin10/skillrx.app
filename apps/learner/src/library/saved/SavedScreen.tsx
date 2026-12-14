@@ -280,7 +280,10 @@ export function SavedScreen() {
 
 const styles = StyleSheet.create({
   page: { gap: space.lg },
+  // Shrinks to the room the sticky pane leaves, so the item's words scroll and its foot stays in view.
   pane: {
+    flexShrink: 1,
+    minHeight: 0,
     backgroundColor: readerTheme.paper.page,
     borderWidth: 1,
     borderColor: color.border,
