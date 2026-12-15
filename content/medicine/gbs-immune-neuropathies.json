@@ -1,0 +1,2091 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gbs-immune-neuropathies",
+    "title": "Guillain-Barré syndrome, CIDP and other immune neuropathies",
+    "book": "harrisons-21e",
+    "chapter": 447,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "GBS",
+      "AIDP",
+      "Acute motor axonal neuropathy",
+      "Miller Fisher syndrome",
+      "CIDP",
+      "Multifocal motor neuropathy",
+      "EGRIS"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3501,
+      "to": 3508
+    },
+    "guidelines": [
+      "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)",
+      "EAN/PNS guideline on CIDP (Van den Bergh et al., Eur J Neurol and J Peripher Nerv Syst 2021)",
+      "EFNS/PNS guideline on multifocal motor neuropathy, 2010 revision",
+      "Leonhard et al., Diagnosis and management of Guillain-Barré syndrome in ten steps, Nat Rev Neurol 2019",
+      "Brighton Collaboration case definition of GBS and Miller Fisher syndrome (Sejvar et al., Vaccine 2011)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-gbs-csf",
+    "q-gbs-steroid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gbs-recognise",
+      "level": 1,
+      "text": "Recognise Guillain-Barré syndrome",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-what",
+      "content": [
+        {
+          "text": "Guillain-Barré syndrome (GBS) is an "
+        },
+        {
+          "text": "acute immune attack on the peripheral nerves and roots",
+          "bold": true
+        },
+        {
+          "text": ". It affects 1 to 2 people per 100,000 a year, at any age, slightly more men. About two-thirds have had an infection in the 4 to 6 weeks before, usually diarrhoea or a respiratory illness. The commonest named trigger is "
+        },
+        {
+          "text": "Campylobacter jejuni",
+          "bold": true
+        },
+        {
+          "text": "; others are cytomegalovirus, Epstein-Barr virus, Mycoplasma pneumoniae, hepatitis E, influenza and Zika."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-mimicry",
+      "content": [
+        {
+          "text": "The mechanism is "
+        },
+        {
+          "text": "molecular mimicry",
+          "bold": true
+        },
+        {
+          "text": ". The lipo-oligosaccharide of some C. jejuni strains looks like the gangliosides GM1 and GD1a on the axon membrane. Antibodies made against the bacterium bind the nerve, fix complement and damage the node of Ranvier. In the demyelinating form the target is the Schwann cell surface and myelin, with macrophages stripping the myelin."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-clinical",
+      "content": [
+        {
+          "text": "The typical patient has "
+        },
+        {
+          "text": "rapidly progressive, fairly symmetric weakness of the legs then the arms, with reduced or absent reflexes",
+          "bold": true
+        },
+        {
+          "text": ". Tingling in the feet and hands often comes first, and back or limb pain is common, sometimes severe. Weakness reaches its worst (the nadir) "
+        },
+        {
+          "text": "within 4 weeks, usually within 2",
+          "bold": true
+        },
+        {
+          "text": ". About half have facial weakness, often both sides. Bulbar weakness and breathing failure follow in the severe end: "
+        },
+        {
+          "text": "about a fifth to a quarter need a ventilator",
+          "bold": true
+        },
+        {
+          "text": ". Autonomic involvement (swinging blood pressure, arrhythmia, ileus, urinary retention) can kill."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gbs-reflex-pearl",
+      "content": [
+        {
+          "text": "Weakness plus falling reflexes over days is GBS until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Up to 1 in 10, mostly the motor-axonal form, keep normal or even brisk reflexes early, so normal reflexes do not exclude it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gbs-variants",
+      "caption": "The GBS spectrum: the forms to know",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "What you see",
+        "Antibody link"
+      ],
+      "rows": [
+        {
+          "id": "r-aidp",
+          "cells": [
+            "Acute inflammatory demyelinating polyradiculoneuropathy (AIDP)",
+            "Classic sensorimotor GBS; demyelinating nerve conduction",
+            "No single antibody"
+          ]
+        },
+        {
+          "id": "r-aman",
+          "cells": [
+            "Acute motor axonal neuropathy (AMAN)",
+            "Pure motor, often after C. jejuni diarrhoea; reflexes may be kept; fast and severe or quick recovery",
+            "GM1, GD1a (IgG)"
+          ]
+        },
+        {
+          "id": "r-amsan",
+          "cells": [
+            "Acute motor and sensory axonal neuropathy (AMSAN)",
+            "Severe motor and sensory loss, slow and incomplete recovery",
+            "GM1, GD1a"
+          ]
+        },
+        {
+          "id": "r-mfs",
+          "cells": [
+            "Miller Fisher syndrome",
+            "Ophthalmoplegia, ataxia, areflexia; little limb weakness",
+            "GQ1b in about 90%"
+          ]
+        },
+        {
+          "id": "r-bbe",
+          "cells": [
+            "Bickerstaff brainstem encephalitis",
+            "Ophthalmoplegia and ataxia with drowsiness and brisk reflexes",
+            "GQ1b"
+          ]
+        },
+        {
+          "id": "r-pcb",
+          "cells": [
+            "Pharyngeal-cervical-brachial",
+            "Swallowing, neck and arm weakness; legs spared",
+            "GT1a, GQ1b"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Other localised forms",
+            "Bilateral facial palsy with tingling; paraparetic GBS",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-trigger",
+      "questionId": "q-gbs-trigger"
+    },
+    {
+      "type": "india",
+      "id": "b-gbs-india-aman",
+      "content": [
+        {
+          "text": "Axonal GBS is common in India",
+          "bold": true
+        },
+        {
+          "text": ": Indian hospital series report AMAN and AMSAN in roughly a third to a half of patients, far more than in Europe, with C. jejuni the leading trigger. In January and February 2025 "
+        },
+        {
+          "text": "Pune saw a GBS cluster of more than 200 cases",
+          "bold": true
+        },
+        {
+          "text": ", traced to C. jejuni in contaminated drinking water. After the ChAdOx1 (Covishield) vaccine, a Kerala series described GBS with marked bilateral facial weakness; the absolute risk was small and did not change vaccine policy. In children under 15, "
+        },
+        {
+          "text": "any acute flaccid paralysis is reported",
+          "bold": true
+        },
+        {
+          "text": " to the polio surveillance network, GBS included."
+        }
+      ],
+      "sources": [
+        "Kalita, Misra et al., GBS subtypes and predictors of outcome from India, J Peripher Nerv Syst 2014",
+        "Sudulagunta et al., GBS: clinical profile and management, GMS Ger Med Sci 2015 (Bengaluru series)",
+        "Maharashtra Directorate of Health Services and NCDC: Pune GBS outbreak investigation, 2025",
+        "Maramattom et al., Ann Neurol 2021 (GBS after ChAdOx1 in Kerala)",
+        "National Polio Surveillance Project: acute flaccid paralysis surveillance guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-mfs",
+      "questionId": "q-gbs-mfs"
+    },
+    {
+      "type": "heading",
+      "id": "h-gbs-diagnose",
+      "level": 1,
+      "text": "Confirm it and rule out the mimics",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-csf",
+      "content": [
+        {
+          "text": "CSF shows albuminocytological dissociation",
+          "bold": true
+        },
+        {
+          "text": ": protein raised, cells normal. The catch is timing. In the first week "
+        },
+        {
+          "text": "the protein is still normal in up to half",
+          "bold": true
+        },
+        {
+          "text": ", so a normal CSF early does not exclude GBS; repeat it or lean on the clinical picture and nerve conduction. Cells are usually under 5 per microlitre. "
+        },
+        {
+          "text": "More than 50 cells per microlitre argues against GBS",
+          "bold": true
+        },
+        {
+          "text": ": think of HIV seroconversion, Lyme disease, CMV polyradiculitis, lymphomatous or carcinomatous meningitis, or poliomyelitis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-ncs",
+      "content": [
+        {
+          "text": "Nerve conduction studies",
+          "bold": true
+        },
+        {
+          "text": " show the subtype and support the diagnosis. AIDP shows prolonged distal latencies, slowed conduction, conduction block, temporal dispersion and late or absent F waves; a normal sural with abnormal median and ulnar sensory responses ("
+        },
+        {
+          "text": "sural sparing",
+          "bold": true
+        },
+        {
+          "text": ") is a typical early sign. AMAN shows small motor responses with normal sensory ones. Studies may be normal in the first days: "
+        },
+        {
+          "text": "repeat them at 3 to 8 weeks",
+          "bold": true
+        },
+        {
+          "text": " if the diagnosis is still open."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-tests",
+      "content": [
+        {
+          "text": "Antiganglioside antibodies help in the variants (GQ1b for Miller Fisher) but a negative test changes nothing; "
+        },
+        {
+          "text": "do not wait for them to treat",
+          "bold": true
+        },
+        {
+          "text": ". MRI of the spine with contrast is not needed in typical cases; it can show "
+        },
+        {
+          "text": "enhancing nerve roots of the cauda equina",
+          "bold": true
+        },
+        {
+          "text": ", which helps when CSF and conduction studies are unhelpful, and it excludes a cord lesion. Ultrasound may show enlarged roots and nerves."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-gbs-roots-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "379705484fa834673ad31637f722bc626ffbf923bffef11b6f0fb710e707991e",
+        "width": 1600,
+        "height": 2002
+      },
+      "alt": "Sagittal contrast-enhanced T1-weighted MRI of the lumbar spine. Three blue arrows point at the nerve roots of the cauda equina behind the vertebral bodies, which appear brighter than the surrounding spinal fluid.",
+      "caption": "Enhancing cauda equina roots (arrows) on contrast MRI in a patient with GBS: inflamed roots take up gadolinium. A supportive sign when CSF and conduction studies are unhelpful; the scan also excludes a cord lesion.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Spinal MRI showing enhancement of the cauda equina nerve roots in Guillain-Barré syndrome (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13502925/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(7):e113362, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-csf",
+      "questionId": "q-gbs-csf"
+    },
+    {
+      "type": "list",
+      "id": "b-gbs-redflags",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rf-asym",
+          "text": [
+            {
+              "text": "Marked, lasting asymmetry",
+              "bold": true
+            },
+            {
+              "text": " of weakness."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-bladder",
+          "text": [
+            {
+              "text": "Bladder or bowel failure at onset",
+              "bold": true
+            },
+            {
+              "text": ", or persistent."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-level",
+          "text": [
+            {
+              "text": "A sensory level",
+              "bold": true
+            },
+            {
+              "text": ": think of the cord."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-resp",
+          "text": [
+            {
+              "text": "Severe breathing failure with little limb weakness."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-sens",
+          "text": [
+            {
+              "text": "Sensory signs with little weakness."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-fever",
+          "text": [
+            {
+              "text": "Fever at onset."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-time",
+          "text": [
+            {
+              "text": "Nadir in under 24 hours, or progression beyond 4 weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-rf-cells",
+          "text": [
+            {
+              "text": "CSF cells above 50 per microlitre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gbs-cells-pearl",
+      "content": [
+        {
+          "text": "Protein up, cells normal: GBS. Protein up and cells up: look for a cause.",
+          "bold": true
+        },
+        {
+          "text": " The cell count is the part of the CSF that changes the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gbs-mimics",
+      "caption": "Acute flaccid weakness: what else it can be",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Mimic",
+        "The clue"
+      ],
+      "rows": [
+        {
+          "id": "r-m-cord",
+          "cells": [
+            "Spinal cord",
+            "Compression, transverse myelitis, anterior spinal artery infarct",
+            "Sensory level, early sphincter loss; reflexes may be absent in spinal shock"
+          ]
+        },
+        {
+          "id": "r-m-ahc",
+          "cells": [
+            "Anterior horn",
+            "Poliomyelitis, other enteroviruses, West Nile virus",
+            "Fever, asymmetric weakness, CSF cells high, sensation normal"
+          ]
+        },
+        {
+          "id": "r-m-nerve",
+          "cells": [
+            "Nerve",
+            "Diphtheria, porphyria, arsenic, vasculitis, critical illness neuropathy",
+            "Palatal palsy first (diphtheria); abdominal pain and psychiatric features (porphyria); Mees lines (arsenic)"
+          ]
+        },
+        {
+          "id": "r-m-nmj",
+          "cells": [
+            "Junction",
+            "Myasthenia gravis, botulism, organophosphate poisoning, krait bite",
+            "Ptosis and fatigability; descending paralysis with dilated pupils; history of exposure"
+          ]
+        },
+        {
+          "id": "r-m-muscle",
+          "cells": [
+            "Muscle",
+            "Hypokalaemic periodic paralysis, myositis, rhabdomyolysis",
+            "Low potassium; high CK; no sensory symptoms"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-cells",
+      "questionId": "q-gbs-cells"
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-brighton",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Brighton criteria",
+          "bold": true
+        },
+        {
+          "text": " grade how certain a GBS diagnosis is, from level 1 (bilateral flaccid weakness, low reflexes, monophasic course, typical CSF and conduction studies) to level 3 (clinical picture only). They were written for vaccine safety studies; in practice they keep a team honest about the evidence."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gbs-krait-trap",
+      "title": "Where people go wrong: the night-time paralysis",
+      "content": [
+        {
+          "text": "A patient in rural India wakes with ptosis, abdominal pain and spreading weakness, with no bite mark. It looks like GBS, but "
+        },
+        {
+          "text": "common krait envenoming",
+          "bold": true
+        },
+        {
+          "text": " gives exactly this, often in someone sleeping on the floor. Krait paralysis is descending, with ptosis and ophthalmoplegia early, and it needs antivenom and ventilation, not IVIg. Ask where the patient slept, and look for hypokalaemia in every acute flaccid weakness."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-mimic",
+      "questionId": "q-gbs-mimic"
+    },
+    {
+      "type": "heading",
+      "id": "h-gbs-treat",
+      "level": 1,
+      "text": "Watch the breathing, treat early, predict the course",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-resp",
+      "content": [
+        {
+          "text": "Every patient with GBS is at risk of breathing failure until the weakness stops progressing. "
+        },
+        {
+          "text": "Measure vital capacity, not oxygen saturation",
+          "bold": true
+        },
+        {
+          "text": ": saturation falls late, when the patient is already exhausted. Use the "
+        },
+        {
+          "text": "20-30-40 rule",
+          "bold": true
+        },
+        {
+          "text": ": vital capacity under 20 mL/kg, maximal inspiratory pressure weaker than -30 cmH2O, or maximal expiratory pressure under 40 cmH2O predict the need for ventilation. A "
+        },
+        {
+          "text": "single-breath count under 20",
+          "bold": true
+        },
+        {
+          "text": " is a bedside screen. Bulbar weakness with aspiration, a weak cough and a fast fall in vital capacity are reasons to intubate electively in the ICU, not in a crash at night."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gbs-egris",
+      "caption": "EGRIS: will this patient need a ventilator within a week?",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Finding",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-e-days",
+          "cells": [
+            "Days from onset of weakness to admission",
+            "More than 7 / 4 to 7 / 3 or fewer",
+            "0 / 1 / 2"
+          ]
+        },
+        {
+          "id": "r-e-face",
+          "cells": [
+            "Facial or bulbar weakness",
+            "Absent / present",
+            "0 / 1"
+          ]
+        },
+        {
+          "id": "r-e-mrc",
+          "cells": [
+            "MRC sum score (0 to 60)",
+            "60-51 / 50-41 / 40-31 / 30-21 / 20 or less",
+            "0 / 1 / 2 / 3 / 4"
+          ]
+        },
+        {
+          "id": "r-e-total",
+          "cells": [
+            "Total 0 to 7",
+            "0 to 2 low risk (about 4%); 3 to 4 intermediate; 5 to 7 high risk (about two-thirds)",
+            "Admit high scores to a monitored bed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-ivig",
+      "content": [
+        {
+          "text": "Treat with "
+        },
+        {
+          "text": "IVIg 0.4 g/kg a day for 5 days (2 g/kg in all)",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "plasma exchange, about 5 exchanges of one plasma volume (200 to 250 mL/kg in total) over 1 to 2 weeks",
+          "bold": true
+        },
+        {
+          "text": ". They work equally well. The EAN/PNS 2023 guideline treats patients who "
+        },
+        {
+          "text": "cannot walk 10 metres unaided",
+          "bold": true
+        },
+        {
+          "text": ", with IVIg started within 2 weeks of the onset of weakness or plasma exchange within 4 weeks. IVIg is easier to give; plasma exchange needs a central line and a centre that does it, and is avoided in haemodynamic instability and sepsis. In those who can still walk, treatment is considered if they are getting worse, and a ventilated or rapidly worsening patient gets it at once."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gbs-steroid-trap",
+      "title": "Where people go wrong: steroids and double doses",
+      "content": [
+        {
+          "text": "Steroids calm most immune diseases, so a weak patient is often given methylprednisolone. In GBS "
+        },
+        {
+          "text": "corticosteroids do not help, and oral steroids may slow recovery",
+          "bold": true
+        },
+        {
+          "text": "; the guideline advises against them. Nor does "
+        },
+        {
+          "text": "a second course of IVIg",
+          "bold": true
+        },
+        {
+          "text": " given early to patients with a poor prognosis help: a randomised trial (SID-GBS) found no gain and more serious side effects. Giving plasma exchange followed straight away by IVIg adds nothing either."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-resp",
+      "questionId": "q-gbs-resp"
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-supportive",
+      "content": [
+        {
+          "text": "Supportive care decides survival: "
+        },
+        {
+          "text": "low molecular weight heparin until the patient walks",
+          "bold": true
+        },
+        {
+          "text": ", cardiac monitoring for arrhythmia and blood-pressure swings, care with drugs that drop blood pressure, swallowing assessment, bowel and bladder care, turning and early physiotherapy. "
+        },
+        {
+          "text": "Pain is common and undertreated",
+          "bold": true
+        },
+        {
+          "text": ": use gabapentin, pregabalin, a tricyclic or carbamazepine, with opioids for short periods. Ventilated patients are often fully awake and frightened; tell them they are expected to recover."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-trf",
+      "content": [
+        {
+          "text": "About 1 in 10 patients improve or stabilise after treatment and then worsen again "
+        },
+        {
+          "text": "within 8 weeks of onset",
+          "bold": true
+        },
+        {
+          "text": ": a "
+        },
+        {
+          "text": "treatment-related fluctuation",
+          "bold": true
+        },
+        {
+          "text": ". It is usually managed by repeating the same treatment. Worsening after 8 weeks, or three or more fluctuations, suggests "
+        },
+        {
+          "text": "acute-onset CIDP",
+          "bold": true
+        },
+        {
+          "text": ", which needs long-term treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-steroid",
+      "questionId": "q-gbs-steroid"
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-prognosis",
+      "content": [
+        {
+          "text": "About 80% walk unaided at 6 months",
+          "bold": true
+        },
+        {
+          "text": ", but many keep fatigue, pain or weakness. Death is 3 to 7% in high-income countries and higher where intensive care is scarce, mostly from autonomic, respiratory and thromboembolic complications. The "
+        },
+        {
+          "text": "modified Erasmus GBS Outcome Score (mEGOS)",
+          "bold": true
+        },
+        {
+          "text": ", built from age, preceding diarrhoea and the MRC sum score at admission or day 7, predicts who will still be unable to walk at 4 weeks, 3 and 6 months. GBS recurs in only 2 to 5%."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gbs-india-cost",
+      "content": [
+        {
+          "text": "A full course of IVIg for a 60 kg adult is "
+        },
+        {
+          "text": "about 120 g, which costs several lakh rupees",
+          "bold": true
+        },
+        {
+          "text": " in India and is beyond most patients who pay themselves. Two cheaper paths exist. "
+        },
+        {
+          "text": "Plasma exchange",
+          "bold": true
+        },
+        {
+          "text": " is equally effective and widely available in teaching hospitals. "
+        },
+        {
+          "text": "Small-volume plasma exchange (SVPE)",
+          "bold": true
+        },
+        {
+          "text": ", which removes smaller amounts of plasma over more sessions with simpler equipment, was shown safe and feasible in Bangladesh, and Indian centres report similar experience; its benefit has not been proved in a large trial. Ask early whether the patient's state scheme or Ayushman Bharat PM-JAY covers the treatment."
+        }
+      ],
+      "sources": [
+        "Islam et al., Small-volume plasma exchange for GBS in resource-poor settings, Pilot Feasibility Stud 2017",
+        "Bihariesingh-Sanchit et al., Therapeutic plasma exchange in low- and lower-middle-income countries, J Glob Health 2025",
+        "Ayushman Bharat PM-JAY health benefit packages"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-trf",
+      "questionId": "q-gbs-trf"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-gbs-lesson",
+      "title": "A young man who cannot climb stairs",
+      "minutes": 6,
+      "reason": "GBS care is a chain of decisions under time pressure: is it GBS, how close is breathing failure, which treatment, and what a relapse means. Making each call on one patient teaches the sequence better than reading it.",
+      "intro": "Take one patient from his first visit to week four, deciding each step.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "24-year-old",
+          "bold": true
+        },
+        {
+          "text": " student had diarrhoea two weeks ago. For "
+        },
+        {
+          "text": "5 days",
+          "bold": true
+        },
+        {
+          "text": " his feet have tingled and his legs have grown weak; today he cannot climb stairs. Knee and ankle jerks are absent. There is no sensory level and he passes urine normally."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-gbs-features",
+          "prompt": "Sort these findings: do they fit GBS, or are they red flags for another diagnosis?",
+          "hint": "Think of the cord and of infection.",
+          "why": [
+            {
+              "text": "Symmetric weakness, lost reflexes and a normal early CSF fit GBS. "
+            },
+            {
+              "text": "A sensory level, early sphincter loss, fever at onset and a high CSF cell count",
+              "bold": true
+            },
+            {
+              "text": " send you looking for something else."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-fit",
+              "label": "Fits GBS"
+            },
+            {
+              "id": "bin-flag",
+              "label": "Red flag"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-sym",
+              "text": "Weakness the same on both sides",
+              "bin": "bin-fit",
+              "why": "Symmetric weakness is the GBS pattern."
+            },
+            {
+              "id": "it-csfnorm",
+              "text": "CSF protein normal on day 5",
+              "bin": "bin-fit",
+              "why": "Protein is normal in up to half in the first week."
+            },
+            {
+              "id": "it-level",
+              "text": "Pinprick lost below the umbilicus",
+              "bin": "bin-flag",
+              "why": "A sensory level points to the spinal cord."
+            },
+            {
+              "id": "it-retention",
+              "text": "Urinary retention from day one",
+              "bin": "bin-flag",
+              "why": "Early sphincter failure suggests a cord lesion."
+            },
+            {
+              "id": "it-cells",
+              "text": "CSF 120 cells per microlitre",
+              "bin": "bin-flag",
+              "why": "Over 50 cells suggests infection or malignancy."
+            },
+            {
+              "id": "it-face",
+              "text": "Weakness of both sides of the face",
+              "bin": "bin-fit",
+              "why": "Facial weakness occurs in about half."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-gbs-risk",
+          "prompt": "He is admitted to the ward. What best tells you whether he is heading for breathing failure?",
+          "adds": [
+            {
+              "text": "Day 5: MRC sum score 38; mild facial weakness; SpO2 98% on air."
+            }
+          ],
+          "hint": "The useful number falls before the saturation does.",
+          "why": [
+            {
+              "text": "Serial vital capacity",
+              "bold": true
+            },
+            {
+              "text": " (with inspiratory and expiratory pressures) tracks the breathing muscles directly. His EGRIS is 1 + 1 + 2 = 4: intermediate risk, so he needs a monitored bed."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-vc",
+              "text": "Vital capacity every few hours, with an EGRIS score",
+              "right": true
+            },
+            {
+              "id": "op-spo2",
+              "text": "Pulse oximetry every hour",
+              "why": "Saturation stays normal until breathing has nearly failed."
+            },
+            {
+              "id": "op-abg",
+              "text": "A daily arterial blood gas",
+              "why": "CO2 rises late; by then the patient is exhausted."
+            },
+            {
+              "id": "op-cxr",
+              "text": "A chest X-ray each morning",
+              "why": "A film shows pneumonia or collapse, not muscle strength."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-gbs-treat",
+          "prompt": "He can no longer walk unaided. His family cannot afford IVIg. What is the best plan?",
+          "adds": [
+            {
+              "text": "Day 6: unable to walk 10 m; vital capacity 28 mL/kg."
+            }
+          ],
+          "hint": "Two treatments are equal; one is not a treatment.",
+          "why": [
+            {
+              "text": "Plasma exchange works as well as IVIg",
+              "bold": true
+            },
+            {
+              "text": " and can be given within 4 weeks of onset. Steroids do not help in GBS."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-pe",
+              "text": "Plasma exchange, about 5 exchanges over 1 to 2 weeks",
+              "right": true
+            },
+            {
+              "id": "op-mp",
+              "text": "IV methylprednisolone 1 g daily for 5 days",
+              "why": "Steroids do not help in GBS and oral steroids may slow recovery."
+            },
+            {
+              "id": "op-wait",
+              "text": "Supportive care only, since he can still breathe",
+              "why": "He cannot walk unaided, so he meets the threshold for treatment."
+            },
+            {
+              "id": "op-ivig-half",
+              "text": "Half-dose IVIg to save money",
+              "why": "Lower doses are not proven; plasma exchange is the full alternative."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-gbs-trf",
+          "prompt": "By day 18 he walks with a frame. On day 26 he is weaker again. What is happening and what do you do?",
+          "adds": [
+            {
+              "text": "Day 26: MRC sum score down from 50 to 42."
+            }
+          ],
+          "why": [
+            {
+              "text": "Worsening within 8 weeks of onset after an initial response is a "
+            },
+            {
+              "text": "treatment-related fluctuation",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "treatment-related fluctuation",
+              "bold": true
+            },
+            {
+              "text": ": repeat the same treatment (another course of plasma exchange). If he worsens again after week 8, or has three fluctuations, think of "
+            },
+            {
+              "text": "acute-onset CIDP",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Symmetric weakness with lost reflexes after diarrhoea fits GBS, and a normal early CSF does not exclude it; a sensory level, early sphincter loss, fever or a high CSF cell count are red flags. Track breathing with serial vital capacity and score EGRIS (here 4, intermediate). A patient who cannot walk unaided is treated with IVIg or plasma exchange, which are equal; steroids do not help. Worsening within 8 weeks after a response is a treatment-related fluctuation, treated by repeating the course; later worsening suggests acute-onset CIDP."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gbs-cidp",
+      "level": 1,
+      "text": "CIDP and the other immune neuropathies",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-cidp",
+      "content": [
+        {
+          "text": "Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP)",
+          "bold": true
+        },
+        {
+          "text": " looks like a slow GBS: weakness of proximal and distal muscles in arms and legs, sensory loss and lost reflexes, but it "
+        },
+        {
+          "text": "progresses or relapses over more than 8 weeks",
+          "bold": true
+        },
+        {
+          "text": ". Typical CIDP is symmetric. The EAN/PNS 2021 guideline names the "
+        },
+        {
+          "text": "variants",
+          "bold": true
+        },
+        {
+          "text": ": distal, multifocal, focal, motor and sensory CIDP. Diagnosis needs demyelinating features on conduction studies in at least two nerves, with supportive evidence when these fall short: raised CSF protein, enlarged or enhancing roots on MRI or ultrasound, a nerve biopsy, or a clear response to treatment."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gbs-cidp-trap",
+      "title": "Where people go wrong: calling every slow neuropathy CIDP",
+      "content": [
+        {
+          "text": "CIDP is over-diagnosed, and many patients get years of IVIg they do not need. The usual errors are "
+        },
+        {
+          "text": "reading mild slowing in an axonal or diabetic neuropathy as demyelination",
+          "bold": true
+        },
+        {
+          "text": ", and treating a raised CSF protein alone as proof (diabetes raises it too). Before calling it CIDP, check for a "
+        },
+        {
+          "text": "paraprotein (anti-MAG IgM, POEMS)",
+          "bold": true
+        },
+        {
+          "text": ", hereditary neuropathy (Charcot-Marie-Tooth) and diabetes, and measure the response to treatment objectively."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gbs-cidp-tx",
+      "caption": "Treating CIDP",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "Use",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-c-ivig",
+          "cells": [
+            "IVIg (or subcutaneous immunoglobulin for maintenance)",
+            "First line, with or after induction 2 g/kg",
+            "Fast; expensive; dose and interval tapered to the lowest that holds"
+          ]
+        },
+        {
+          "id": "r-c-ster",
+          "cells": [
+            "Corticosteroids (oral daily or pulsed)",
+            "First line, equally effective",
+            "Cheap; side effects with long use; avoid in pure motor CIDP, which can worsen"
+          ]
+        },
+        {
+          "id": "r-c-pe",
+          "cells": [
+            "Plasma exchange",
+            "When IVIg and steroids fail or for short-term rescue",
+            "Effect fades within weeks"
+          ]
+        },
+        {
+          "id": "r-c-efg",
+          "cells": [
+            "Efgartigimod (FcRn blocker)",
+            "Approved for CIDP in 2024 after the ADHERE trial",
+            "Reduced relapse in IVIg-responsive patients; costly"
+          ]
+        },
+        {
+          "id": "r-c-ritux",
+          "cells": [
+            "Rituximab",
+            "Autoimmune nodopathy (NF155, CNTN1, Caspr1 antibodies)",
+            "These IgG4 diseases respond poorly to IVIg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-nodo",
+      "content": [
+        {
+          "text": "Autoimmune nodopathies",
+          "bold": true
+        },
+        {
+          "text": " are now separated from CIDP. Antibodies, mostly IgG4, against paranodal proteins (neurofascin-155, contactin-1, Caspr1) or nodal neurofascin give a severe, often sudden sensorimotor neuropathy with tremor and ataxia, and "
+        },
+        {
+          "text": "respond poorly to IVIg but well to rituximab",
+          "bold": true
+        },
+        {
+          "text": ". Test for them when presumed CIDP is severe, sudden or fails IVIg."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-cidp",
+      "questionId": "q-gbs-cidp"
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-mmn",
+      "content": [
+        {
+          "text": "Multifocal motor neuropathy (MMN)",
+          "bold": true
+        },
+        {
+          "text": " is a slowly progressive, "
+        },
+        {
+          "text": "asymmetric, pure motor weakness of the hands and arms",
+          "bold": true
+        },
+        {
+          "text": ", often in the territory of single nerves (a wrist drop, weak finger abduction), with cramps and fasciculations and no sensory loss. It is mistaken for motor neuron disease. Conduction studies show "
+        },
+        {
+          "text": "motor conduction block",
+          "bold": true
+        },
+        {
+          "text": " outside entrapment sites, and about half have "
+        },
+        {
+          "text": "IgM anti-GM1 antibodies",
+          "bold": true
+        },
+        {
+          "text": ". MMN responds to IVIg, and "
+        },
+        {
+          "text": "corticosteroids can make it worse",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gbs-paraprot",
+      "content": [
+        {
+          "text": "Paraproteins cause neuropathies that are not CIDP. "
+        },
+        {
+          "text": "Anti-MAG neuropathy",
+          "bold": true
+        },
+        {
+          "text": " (IgM paraprotein against myelin-associated glycoprotein) gives a slowly progressive distal, mainly sensory neuropathy with ataxia and tremor in older men, with very prolonged distal latencies; rituximab can help. "
+        },
+        {
+          "text": "POEMS syndrome",
+          "bold": true
+        },
+        {
+          "text": " (polyneuropathy, organomegaly, endocrinopathy, M protein, skin changes), with a "
+        },
+        {
+          "text": "lambda",
+          "bold": true
+        },
+        {
+          "text": " light chain and a very high "
+        },
+        {
+          "text": "VEGF",
+          "bold": true
+        },
+        {
+          "text": ", looks like CIDP but does not respond to IVIg; it is treated as a plasma cell disease, with radiotherapy to a single bone lesion or chemotherapy."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gbs-mmn-pearl",
+      "content": [
+        {
+          "text": "Pure motor, asymmetric, hands, conduction block: MMN. Give IVIg, never steroids.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gbs-q-mmn",
+      "questionId": "q-gbs-mmn"
+    },
+    {
+      "type": "india",
+      "id": "b-gbs-india-cidp",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "corticosteroids are the usual first treatment for CIDP",
+          "bold": true
+        },
+        {
+          "text": ", because long-term IVIg is unaffordable for most families; steroids work as well as IVIg in the first months, and azathioprine is often added to spare steroids. Leprosy neuritis must be excluded in a multifocal or thickened-nerve neuropathy in India: feel the ulnar, common peroneal and great auricular nerves and look for skin patches."
+        }
+      ],
+      "sources": [
+        "EAN/PNS guideline on CIDP 2021 (corticosteroids as an equal first-line option)",
+        "National Leprosy Eradication Programme (NLEP) technical and operational guidelines"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-gbs-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": [
+            {
+              "text": "GBS: acute immune polyradiculoneuropathy; two-thirds after an infection, C. jejuni the commonest; nadir within 4 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-forms",
+          "text": [
+            {
+              "text": "AIDP is demyelinating; AMAN is axonal, pure motor, GM1 and GD1a, common in India; Miller Fisher is ophthalmoplegia, ataxia, areflexia with GQ1b."
+            }
+          ]
+        },
+        {
+          "id": "p-csf",
+          "text": [
+            {
+              "text": "CSF protein up with normal cells, but normal in up to half in week one; over 50 cells means look for another cause."
+            }
+          ]
+        },
+        {
+          "id": "p-mimic",
+          "text": [
+            {
+              "text": "Exclude cord, polio, krait bite, botulism, porphyria and hypokalaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-resp",
+          "text": [
+            {
+              "text": "Measure vital capacity, not saturation: 20-30-40 rule; EGRIS predicts ventilation within a week."
+            }
+          ]
+        },
+        {
+          "id": "p-tx",
+          "text": [
+            {
+              "text": "IVIg 2 g/kg over 5 days within 2 weeks, or plasma exchange within 4 weeks, if unable to walk unaided; no steroids, no second IVIg course."
+            }
+          ]
+        },
+        {
+          "id": "p-trf",
+          "text": [
+            {
+              "text": "Worsening within 8 weeks after response: fluctuation, repeat treatment; later or repeated: acute-onset CIDP."
+            }
+          ]
+        },
+        {
+          "id": "p-cidp",
+          "text": [
+            {
+              "text": "CIDP: over 8 weeks; IVIg, steroids or plasma exchange; efgartigimod since 2024; nodopathy needs rituximab."
+            }
+          ]
+        },
+        {
+          "id": "p-mmn",
+          "text": [
+            {
+              "text": "MMN: asymmetric pure motor, conduction block, anti-GM1; IVIg, never steroids."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gbs-trigger",
+      "stem": "A 30-year-old develops rapidly progressive weakness of all four limbs with no sensory loss, two weeks after a bout of bloody diarrhoea. Nerve conduction studies show small motor responses with normal sensory responses. Which organism most likely triggered this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Campylobacter jejuni"
+        },
+        {
+          "key": "B",
+          "text": "Cytomegalovirus"
+        },
+        {
+          "key": "C",
+          "text": "Salmonella typhi"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis A virus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "CMV is the second commonest trigger, but it tends to cause sensory-rich demyelinating GBS, often with facial palsy, after a respiratory illness.",
+          "C": "Typhoid causes diarrhoea and neurological features, but it is not a recognised trigger of axonal GBS.",
+          "D": "Hepatitis E, not A, is the hepatitis virus linked with GBS."
+        },
+        "whyRight": "Bloody diarrhoea followed by pure motor axonal GBS (AMAN) is the classic Campylobacter jejuni story. Its lipo-oligosaccharide mimics GM1 and GD1a on motor axons.",
+        "memoryCues": [
+          "Campylobacter in the gut, GM1 on the axon.",
+          "Diarrhoea then motor-only: AMAN."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Linked with demyelinating, sensory-rich GBS.",
+          "C": "Not a GBS trigger.",
+          "D": "Hepatitis E is the one linked."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 447"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "gbs",
+        "aetiology"
+      ],
+      "teaches": [
+        "b-gbs-what",
+        "b-gbs-mimicry"
+      ]
+    },
+    {
+      "id": "q-gbs-mfs",
+      "stem": "A 40-year-old develops double vision, unsteady gait and lost ankle jerks over four days after a sore throat. Limb power is near normal and he is fully alert. Which antibody is most likely to be present?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anti-GQ1b IgG"
+        },
+        {
+          "key": "B",
+          "text": "Anti-GM1 IgM"
+        },
+        {
+          "key": "C",
+          "text": "Anti-acetylcholine receptor"
+        },
+        {
+          "key": "D",
+          "text": "Anti-MAG IgM"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Anti-GM1 is the ganglioside antibody people remember, but it goes with motor axonal GBS and MMN, not eye-muscle weakness.",
+          "C": "Double vision suggests myasthenia, but ataxia and lost reflexes do not fit it.",
+          "D": "Anti-MAG is linked with a slow, chronic sensory ataxic neuropathy, not a four-day illness."
+        },
+        "whyRight": "Ophthalmoplegia, ataxia and areflexia is Miller Fisher syndrome. GQ1b is rich in the nerves to the eye muscles, and anti-GQ1b IgG is found in about 90%.",
+        "memoryCues": [
+          "Eyes, ataxia, areflexia: Fisher, GQ1b.",
+          "Q for the eye muscles: GQ1b."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "AMAN and MMN.",
+          "C": "Myasthenia gravis.",
+          "D": "Chronic IgM paraproteinaemic neuropathy."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 447"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "gbs",
+        "miller-fisher"
+      ],
+      "teaches": [
+        "b-gbs-variants"
+      ]
+    },
+    {
+      "id": "q-gbs-csf",
+      "stem": "A 35-year-old has had ascending weakness for 3 days and is areflexic. CSF on day 3 shows protein 38 mg/dL and 2 cells per microlitre. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It does not exclude GBS; treat on clinical grounds if he cannot walk"
+        },
+        {
+          "key": "B",
+          "text": "GBS is excluded; look for another cause"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the lumbar puncture before any treatment"
+        },
+        {
+          "key": "D",
+          "text": "The CSF suggests Miller Fisher syndrome"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Albuminocytological dissociation is the textbook finding, so a normal protein feels like it rules GBS out. In the first week it is normal in up to half.",
+          "C": "A repeat tap later can support the diagnosis, but treatment should not wait for it in a non-ambulant patient.",
+          "D": "Miller Fisher has no special CSF pattern; the diagnosis is clinical."
+        },
+        "whyRight": "CSF protein rises over the first one to two weeks. A normal early result is common and does not exclude GBS; a patient who cannot walk is treated on the clinical picture.",
+        "memoryCues": [
+          "Early GBS, normal CSF: still GBS.",
+          "Protein lags; cells are what change the diagnosis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Early CSF is often normal.",
+          "C": "Do not delay treatment.",
+          "D": "No specific CSF pattern."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          },
+          {
+            "source": "Leonhard et al., Diagnosis and management of Guillain-Barré syndrome in ten steps, Nat Rev Neurol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gbs",
+        "csf"
+      ],
+      "teaches": [
+        "b-gbs-csf"
+      ]
+    },
+    {
+      "id": "q-gbs-mimic",
+      "stem": "A 28-year-old has had progressive weakness of both legs for 3 days, with absent knee and ankle jerks. Pinprick sensation is lost below the level of the nipples, and she has urinary retention. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent MRI of the spine"
+        },
+        {
+          "key": "B",
+          "text": "IVIg 0.4 g/kg a day"
+        },
+        {
+          "key": "C",
+          "text": "Nerve conduction studies"
+        },
+        {
+          "key": "D",
+          "text": "Anti-ganglioside antibodies"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Weakness with lost reflexes looks like GBS, and IVIg feels urgent. But a sensory level and early retention point to the cord.",
+          "C": "Conduction studies help confirm GBS, but they will not show a compressive cord lesion.",
+          "D": "Antibodies take days and are not needed to diagnose typical GBS."
+        },
+        "whyRight": "A sensory level and early sphincter failure are red flags for a spinal cord lesion. Acute cord damage can cause flaccid weakness with absent reflexes (spinal shock). Image the cord first.",
+        "memoryCues": [
+          "Sensory level: image the cord.",
+          "Bladder early: not GBS until the cord is clear."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats GBS before excluding the cord.",
+          "C": "Misses the cord.",
+          "D": "Slow and unhelpful here."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          },
+          {
+            "source": "Leonhard et al., Diagnosis and management of Guillain-Barré syndrome in ten steps, Nat Rev Neurol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gbs",
+        "differential"
+      ],
+      "teaches": [
+        "b-gbs-redflags",
+        "b-gbs-mimics"
+      ]
+    },
+    {
+      "id": "q-gbs-cells",
+      "stem": "A 32-year-old has subacute weakness with lost reflexes. CSF shows protein 110 mg/dL and 85 lymphocytes per microlitre. Which test is most important next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HIV serology"
+        },
+        {
+          "key": "B",
+          "text": "Anti-GQ1b antibodies"
+        },
+        {
+          "key": "C",
+          "text": "Serum creatine kinase"
+        },
+        {
+          "key": "D",
+          "text": "Repeat nerve conduction in 3 weeks"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ganglioside antibodies feel like the GBS test, but they do not explain a high cell count.",
+          "C": "CK looks for muscle disease, which does not cause a CSF pleocytosis.",
+          "D": "Repeating studies may help later, but the cell count needs explaining now."
+        },
+        "whyRight": "More than 50 cells argues against GBS. HIV seroconversion can cause a GBS-like polyneuropathy with a pleocytosis; CMV polyradiculitis, Lyme disease and lymphoma are others to exclude.",
+        "memoryCues": [
+          "Cells over 50: HIV, CMV, Lyme, lymphoma.",
+          "GBS keeps the cells quiet."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not explain cells.",
+          "C": "Wrong compartment.",
+          "D": "Delays the key test."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 447"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gbs",
+        "csf"
+      ],
+      "teaches": [
+        "b-gbs-csf",
+        "b-gbs-cells-pearl"
+      ]
+    },
+    {
+      "id": "q-gbs-resp",
+      "stem": "A 45-year-old with GBS on day 4 has a vital capacity of 15 mL/kg, a weak cough and pools saliva. SpO2 is 97% on air and the arterial CO2 is normal. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elective intubation and ventilation in the ICU"
+        },
+        {
+          "key": "B",
+          "text": "Oxygen by face mask and repeat the gas in 6 hours"
+        },
+        {
+          "key": "C",
+          "text": "Non-invasive ventilation (BiPAP)"
+        },
+        {
+          "key": "D",
+          "text": "Continue ward observation since gases are normal"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Normal oxygen and CO2 feel reassuring, but in neuromuscular failure they change late, just before collapse.",
+          "C": "BiPAP helps some breathing failures, but with bulbar weakness and pooled saliva it risks aspiration.",
+          "D": "Normal gases are the trap: the vital capacity already meets the threshold."
+        },
+        "whyRight": "Vital capacity below 20 mL/kg with bulbar weakness and a weak cough are indications for elective intubation. Waiting for hypoxia or hypercapnia means a crash intubation in an exhausted patient.",
+        "memoryCues": [
+          "20-30-40: VC 20, MIP 30, MEP 40.",
+          "Gases change last in nerve and muscle failure."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats the number, not the patient.",
+          "C": "Unsafe with bulbar weakness.",
+          "D": "Late and dangerous."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          },
+          {
+            "source": "Leonhard et al., Diagnosis and management of Guillain-Barré syndrome in ten steps, Nat Rev Neurol 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gbs",
+        "respiratory"
+      ],
+      "teaches": [
+        "b-gbs-resp"
+      ]
+    },
+    {
+      "id": "q-gbs-steroid",
+      "stem": "Which treatment does the EAN/PNS 2023 guideline advise against in Guillain-Barré syndrome?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corticosteroids"
+        },
+        {
+          "key": "B",
+          "text": "Plasma exchange within 4 weeks of onset"
+        },
+        {
+          "key": "C",
+          "text": "IVIg 2 g/kg within 2 weeks of onset"
+        },
+        {
+          "key": "D",
+          "text": "Low molecular weight heparin in a bed-bound patient"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Plasma exchange feels old-fashioned, but it is as effective as IVIg.",
+          "C": "IVIg is first-line.",
+          "D": "Heparin feels risky in a sick patient, but prophylaxis is advised until the patient walks."
+        },
+        "whyRight": "Corticosteroids, oral or intravenous, do not improve GBS outcome, and oral steroids may delay recovery. IVIg and plasma exchange are the proven treatments.",
+        "memoryCues": [
+          "GBS: no steroids. CIDP: steroids work.",
+          "Exchange or immunoglobulin; never prednisolone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Proven, equal to IVIg.",
+          "C": "Proven first-line.",
+          "D": "Recommended prophylaxis."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "gbs",
+        "treatment"
+      ],
+      "teaches": [
+        "b-gbs-steroid-trap",
+        "b-gbs-ivig"
+      ]
+    },
+    {
+      "id": "q-gbs-trf",
+      "stem": "A woman with GBS improved after IVIg and was walking with help by day 16. On day 24 her weakness worsens again. What is the most appropriate management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the immunotherapy (IVIg or plasma exchange)"
+        },
+        {
+          "key": "B",
+          "text": "Start oral prednisolone for CIDP"
+        },
+        {
+          "key": "C",
+          "text": "Supportive care only; this is natural progression"
+        },
+        {
+          "key": "D",
+          "text": "Change the diagnosis to motor neuron disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Relapse sounds like CIDP, but CIDP is considered when worsening comes after 8 weeks, or after three fluctuations.",
+          "C": "Leaving it alone feels safe, but the worsening reflects ongoing immune activity after the effect wore off.",
+          "D": "Motor neuron disease does not cause a relapsing-remitting weakness weeks after a typical GBS."
+        },
+        "whyRight": "Worsening within 8 weeks of onset after an initial response is a treatment-related fluctuation, seen in about 1 in 10. It is managed by repeating the treatment.",
+        "memoryCues": [
+          "Before 8 weeks: fluctuation, repeat.",
+          "After 8 weeks or 3 times: acute-onset CIDP."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too early for CIDP.",
+          "C": "Undertreats.",
+          "D": "Wrong disease."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on Guillain-Barré syndrome (van Doorn et al., Eur J Neurol and J Peripher Nerv Syst 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gbs",
+        "treatment"
+      ],
+      "teaches": [
+        "b-gbs-trf"
+      ]
+    },
+    {
+      "id": "q-gbs-cidp",
+      "stem": "A 50-year-old has weakness of the arms and legs, proximal and distal, with numbness and lost reflexes, progressing steadily for 5 months. Nerve conduction shows demyelinating features in four nerves. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corticosteroids, IVIg or plasma exchange are effective first treatments"
+        },
+        {
+          "key": "B",
+          "text": "Corticosteroids are harmful, as in GBS"
+        },
+        {
+          "key": "C",
+          "text": "A single course of IVIg is curative"
+        },
+        {
+          "key": "D",
+          "text": "Nerve biopsy is required before treatment"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids do not help GBS, so it feels logical that they fail in its chronic cousin. In CIDP they are effective.",
+          "C": "CIDP usually needs maintenance; a single course rarely holds.",
+          "D": "Biopsy is only supportive evidence when the electrodiagnostic criteria are not met."
+        },
+        "whyRight": "Progression over more than 8 weeks with demyelinating conduction makes this CIDP. IVIg, corticosteroids and plasma exchange are all effective; most patients need maintenance.",
+        "memoryCues": [
+          "Acute: no steroids. Chronic: steroids work.",
+          "More than 8 weeks: CIDP."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "True of GBS, not CIDP.",
+          "C": "Maintenance is usual.",
+          "D": "Only supportive."
+        },
+        "references": [
+          {
+            "source": "EAN/PNS guideline on chronic inflammatory demyelinating polyradiculoneuropathy (Van den Bergh et al., Eur J Neurol and J Peripher Nerv Syst 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cidp",
+        "treatment"
+      ],
+      "teaches": [
+        "b-gbs-cidp",
+        "b-gbs-cidp-tx"
+      ]
+    },
+    {
+      "id": "q-gbs-mmn",
+      "stem": "A 38-year-old man has slowly progressive weakness of finger extension on the right and finger abduction on the left over 2 years, with cramps. Sensation is normal. Conduction studies show motor conduction block in the forearm. What is the most appropriate treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IVIg"
+        },
+        {
+          "key": "B",
+          "text": "Oral prednisolone"
+        },
+        {
+          "key": "C",
+          "text": "Riluzole"
+        },
+        {
+          "key": "D",
+          "text": "Plasma exchange"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids help CIDP, and MMN looks like a CIDP cousin. But steroids can worsen MMN.",
+          "C": "Cramps, fasciculations and wasting suggest motor neuron disease, but conduction block points to MMN, which is treatable.",
+          "D": "Plasma exchange helps CIDP; it is ineffective in MMN."
+        },
+        "whyRight": "Asymmetric pure motor weakness in nerve territories with conduction block is multifocal motor neuropathy, often with IgM anti-GM1. IVIg is the treatment; steroids and plasma exchange do not help and steroids may worsen it.",
+        "memoryCues": [
+          "MMN: IVIg only.",
+          "Conduction block saves the patient from an MND label."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "May worsen MMN.",
+          "C": "Motor neuron disease drug.",
+          "D": "Ineffective."
+        },
+        "references": [
+          {
+            "source": "EFNS/PNS guideline on multifocal motor neuropathy, 2010 revision"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 447"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mmn",
+        "treatment"
+      ],
+      "teaches": [
+        "b-gbs-mmn"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gbs-trigger",
+      "front": "Commonest infection before GBS?",
+      "back": "Campylobacter jejuni; others CMV, EBV, Mycoplasma, hepatitis E, influenza, Zika.",
+      "sourceBlockId": "b-gbs-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-mimicry",
+      "front": "How does C. jejuni cause axonal GBS?",
+      "back": "Molecular mimicry: its lipo-oligosaccharide resembles GM1 and GD1a gangliosides on the axon.",
+      "sourceBlockId": "b-gbs-mimicry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-nadir",
+      "front": "How soon does GBS reach its worst?",
+      "back": "Within 4 weeks, usually within 2.",
+      "sourceBlockId": "b-gbs-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-reflex",
+      "front": "Do normal reflexes exclude GBS?",
+      "back": "No: up to 1 in 10, mostly AMAN, keep normal or brisk reflexes early.",
+      "sourceBlockId": "b-gbs-reflex-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-mfs",
+      "front": "Miller Fisher triad and antibody?",
+      "back": "Ophthalmoplegia, ataxia, areflexia; anti-GQ1b in about 90%.",
+      "sourceBlockId": "b-gbs-variants",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-csf",
+      "front": "CSF in GBS?",
+      "back": "Raised protein, cells under 5; protein normal in up to half in week one.",
+      "sourceBlockId": "b-gbs-csf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-cells",
+      "front": "CSF cells above 50 in suspected GBS?",
+      "back": "Argues against GBS: think HIV, CMV, Lyme, lymphoma or carcinoma, polio.",
+      "sourceBlockId": "b-gbs-cells-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-sural",
+      "front": "Sural sparing?",
+      "back": "Normal sural sensory response with abnormal median and ulnar sensory responses: an early sign of demyelinating GBS.",
+      "sourceBlockId": "b-gbs-ncs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-krait",
+      "front": "Mimic of GBS in a rural Indian who wakes paralysed?",
+      "back": "Common krait bite: descending paralysis with ptosis, often painless, no mark.",
+      "sourceBlockId": "b-gbs-krait-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-2030",
+      "front": "The 20-30-40 rule?",
+      "back": "VC under 20 mL/kg, MIP weaker than -30 cmH2O, MEP under 40 cmH2O: likely to need ventilation.",
+      "sourceBlockId": "b-gbs-resp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-egris",
+      "front": "EGRIS items?",
+      "back": "Days from onset to admission, facial or bulbar weakness, MRC sum score; 0 to 7, high score about two-thirds ventilated within a week.",
+      "sourceBlockId": "b-gbs-egris",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-ivig",
+      "front": "IVIg and plasma exchange doses in GBS?",
+      "back": "IVIg 0.4 g/kg a day for 5 days within 2 weeks; plasma exchange 200 to 250 mL/kg over about 5 sessions within 4 weeks.",
+      "sourceBlockId": "b-gbs-ivig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-nosteroid",
+      "front": "Steroids in GBS?",
+      "back": "Not advised: no benefit, oral steroids may delay recovery. No second IVIg course either.",
+      "sourceBlockId": "b-gbs-steroid-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-trf",
+      "front": "Treatment-related fluctuation vs acute-onset CIDP?",
+      "back": "Worsening within 8 weeks after response: repeat treatment. After 8 weeks or 3 or more fluctuations: A-CIDP.",
+      "sourceBlockId": "b-gbs-trf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-cidp",
+      "front": "CIDP time course?",
+      "back": "Progression or relapse over more than 8 weeks.",
+      "sourceBlockId": "b-gbs-cidp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-nodo",
+      "front": "Which CIDP-like disease needs rituximab?",
+      "back": "Autoimmune nodopathy: IgG4 anti-NF155, CNTN1, Caspr1; poor IVIg response.",
+      "sourceBlockId": "b-gbs-nodo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-mmn",
+      "front": "MMN in one line?",
+      "back": "Asymmetric pure motor hand weakness, conduction block, anti-GM1 IgM; IVIg, never steroids.",
+      "sourceBlockId": "b-gbs-mmn-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gbs-poems",
+      "front": "POEMS clue?",
+      "back": "Lambda paraprotein with very high VEGF; a CIDP mimic that ignores IVIg.",
+      "sourceBlockId": "b-gbs-paraprot",
+      "kind": "manual"
+    }
+  ]
+}
