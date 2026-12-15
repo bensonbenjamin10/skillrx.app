@@ -32,3 +32,12 @@ no video, no lesson (the chapter's lesson is in `antithrombotic-doacs-procedures
 11. Restarting after GI bleed about 1 to 2 weeks (observational data, ACC 2020 bleeding pathway).
 12. India block sources: ICMR Standard Treatment Workflows (VTE) and NLEM 2022 listing; confirm enoxaparin and
     heparin are on NLEM 2022.
+
+### Reviewer (15 Dec 2026)
+
+- Fixed: TTR threshold now about 70% (ESC 2024 AF: consider a DOAC if TTR under 70%). Loading statement aligned with
+  CHEST (10 mg start acceptable only in healthy outpatients; large loads add bleeding and necrosis risk).
+- Confirmed: UFH nomogram and targets, protamine dosing, enoxaparin renal dose, fondaparinux dosing and HIT use (ASH
+  2018 HIT lists fondaparinux), overlap rule, mechanical mitral INR 2.5 to 3.5 (ACC/AHA 2020), CYP2C9/VKORC1 (CPIC;
+  genotype dosing not routine), RE-ALIGN, INVICTUS, embryopathy 6 to 12 weeks.
+- Not verified: NLEM 2022 listing of enoxaparin (heparin is listed).

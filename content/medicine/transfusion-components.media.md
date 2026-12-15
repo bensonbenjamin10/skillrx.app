@@ -30,3 +30,23 @@ chapter's one lesson is in `transfusion-reactions`).
 9. India: 1.2 to 1.5 crore units a year; ban on paid donation from 1 Jan 1998 (Supreme Court, Common Cause 1996); NBTC
    position on demanding replacement donors (cite the advisory); e-RaktKosh.
 10. Bombay phenotype: Bhende 1952; "commoner in western India".
+
+## Verify: reviewer findings (15 Dec 2026)
+
+1. Confirmed: AABB 2023 (Carson, JAMA 2023): 7 g/dL hospitalised adults including ICU; 7.5 cardiac surgery; 8 orthopaedic
+   surgery or pre-existing CVD; not for ACS, severe thrombocytopenia in haematology/oncology, chronic transfusion dependence.
+2. **Fixed**: the Cochrane estimate is about 40% fewer patients transfused, not 40% of units.
+3. Confirmed: MINT (Carson, NEJM 2023): RR 1.15 (95% CI 0.99 to 1.34) for death or MI with restrictive.
+4. **Fixed**: platelet thresholds updated to the 2025 AABB and ICTMG guideline (JAMA 2025): prophylaxis below 10 after
+   chemotherapy or allogeneic transplant; suggest against routine prophylaxis after autologous transplant or in stable chronic
+   aplastic anaemia; CVC at a compressible site below 10; LP below 20; IR low-risk 20, high-risk 50; major non-neuraxial
+   surgery 50. Neurosurgery/eye 100 kept from BSH 2017. Table, summary, card, q-trc-plt reference and source list changed.
+5. **Fixed**: FFP storage now "minus 18 °C or colder, usually up to 1 year" (AABB 12 months; longer only at minus 65 °C or
+   below in some standards). Red cells 35 to 42 days and platelet rise 20,000 to 40,000 confirmed (UK Handbook).
+6. Confirmed: fibrinogen 1.5 g/L, 2 g/L postpartum; INR under about 1.8 barely corrected by plasma.
+7. Confirmed: 3-day sample rule (AABB Standards).
+8. Confirmed: NBTC 2017 donor criteria.
+9. Confirmed: paid donation banned from 1 Jan 1998 (Common Cause, 1996). National Blood Policy dated 2002, published 2003,
+   reprinted 2007. **Fixed**: the unverified "NBTC advisory" on replacement donors replaced with the policy's own wording
+   (phase out replacement donation, no coercion; strategies 1.2.1 and 4.1.1).
+10. Confirmed: Bhende et al, Lancet 1952.

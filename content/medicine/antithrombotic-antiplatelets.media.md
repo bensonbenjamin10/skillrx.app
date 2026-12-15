@@ -31,3 +31,11 @@ no video, no lesson (the chapter's lesson is the periprocedural plan in `antithr
 9. GP IIb/IIIa thrombocytopenia timing (hours) and abciximab market withdrawal.
 10. COMPASS: rivaroxaban 2.5 mg twice daily with aspirin.
 11. Elective surgery after DES: 6 months (stable), 12 months (ACS) where possible (ESC 2022 non-cardiac surgery).
+
+### Reviewer (15 Dec 2026)
+
+- Fixed: ticagrelor stop time now 3 to 5 days (ESC 2022 non-cardiac surgery), clopidogrel 5, prasugrel 7 (text,
+  mnemonic, card, summary). Stent thrombosis "fatal in up to half" softened to "often fatal". TIPS-3 "run largely in
+  India" softened to "many Indian participants" (exact Indian share not verified).
+- Confirmed: ESC 2023 ACS aspirin load 150 to 300 mg, DAPT 12 months, AF plus PCI aspirin up to 1 week then OAC plus
+  clopidogrel; prasugrel contraindicated after stroke/TIA; PATCH; COMPASS 2.5 mg twice daily; USPSTF 2022.

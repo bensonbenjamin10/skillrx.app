@@ -49,3 +49,13 @@ as "hyperdensity occlusion of the left transverse sinus (blue arrow)", 20-year-o
 7. India: Budd-Chiari ostial and IVC lesions more common than in the West (APASL 2021); puerperal CVT in India.
 8. CVT guidelines: ESO 2017 and AHA 2024 scientific statement, anticoagulate despite haemorrhagic infarct.
 9. Homocysteine-lowering trials (HOPE-2, VITRO, NORVIT) did not prevent events.
+
+### Reviewer (15 Dec 2026)
+
+- Confirmed: ASH 2023 thrombophilia testing (Middeldorp et al., Blood Adv 2023, PMID 37195076): suggests not testing
+  after surgery-provoked VTE, testing after non-surgical or minor transient factors and hormone- or pregnancy-associated
+  VTE, and testing relatives of high-risk carriers before oestrogen or pregnancy. `b-thr-when` row 4 re-worded to match
+  (no family-history condition; "may favour indefinite anticoagulation, conditional").
+- Confirmed from knowledge: MTHFR advice (ACMG 2013, ASH Choosing Wisely), functional assays off warfarin, CVT
+  anticoagulation despite haemorrhage (ESO 2017), homocysteine-lowering trials negative.
+- Still uncertain: item 2 Indian source is a journal, not a named review; MPN share figures kept vague on purpose.

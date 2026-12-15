@@ -37,3 +37,14 @@ no video, one active lesson (the chapter's only lesson).
 11. Bridging indications per CHEST 2022 (mechanical mitral, older valves, recent stroke, VTE within 3 months,
     severe thrombophilia).
 12. ASRA 2018 LMWH neuraxial intervals (12 h prophylactic, 24 h treatment).
+
+### Reviewer (15 Dec 2026)
+
+- Fixed: andexanet now "where licensed (withdrawn in the US, December 2025)" in the reversal table, summary and card,
+  matching `coag-dic-reversal`. Lytic contraindication: ischaemic stroke within 6 months (3 months in ACC/AHA), matching
+  `stemi` and ESC 2023; card updated. "Kerala STEMI network" removed (not verified). Bridging table caption now "may
+  still be bridged (CHEST 2022)", since CHEST 2022 bridging advice is conditional.
+- Confirmed: Tamil Nadu-STEMI programme (Alexander T et al., JAMA Cardiol 2017); PAUSE schedule (JAMA Intern Med
+  2019; 3,007 patients, major bleeding 1.35 to 1.85%, ATE 0.16 to 0.6%); BRIDGE 0.4 vs 0.3% ATE, 3.2 vs 1.3% bleeding;
+  ESC 2024 / EHRA dose-reduction criteria; ASRA 2018 LMWH intervals (Monday-morning last apixaban dose gives the
+  ASRA 72 hours before a Thursday spinal); tenecteplase half dose at 75 or over (STREAM-2, ESC 2023).

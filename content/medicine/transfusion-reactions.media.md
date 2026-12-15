@@ -38,3 +38,18 @@ licence_code "CC BY" in the PMC OA S3 metadata; 1600 x 1757 px; no face or brand
 10. India: five mandatory tests (Drugs and Cosmetics Rules, Schedule F Part XII-B); NAT not mandatory nationally;
     ID-NAT yield "about 1 in 1,000 to 3,000" seronegative donations (check a specific Indian study, e.g. Asian J Transfus Sci).
 11. Haemovigilance Programme of India run by IPC with NIB (check current owner wording).
+
+## Verify: reviewer findings (15 Dec 2026)
+
+1. Confirmed: TRALI within 6 hours (Vlaar, Transfusion 2019); TACO within 12 hours (ISBT 2018/2019 criteria).
+2. Confirmed: TACO among the leading causes of transfusion-related death (SHOT annual reports; FDA fatality reports).
+3. Kept with "about": 1 mL/kg/hour for at-risk patients (SHOT/BSH practice advice, not a trial result).
+4, 5, 7, 8, 9. Confirmed (BSH 2023 acute reactions guideline; ISBT definitions).
+6. Confirmed: adrenaline 0.5 mg IM in adults; anti-haptoglobin reported mainly in East Asian recipients.
+10. Five mandatory tests confirmed. **Fixed**: NAT yield now "about 1 in 2,000 to 3,000" with named studies (Chigurupati and
+    Murthy, Asian J Transfus Sci 2015: 1 in 2,000, all HBV; Jain et al, ISRN Hematol 2012: 1 in 2,972, all HBV).
+11. **Fixed**: HvPI is run by the National Institute of Biologicals within the Pharmacovigilance Programme of India.
+
+Picture caption check: read the source (PMC13627637). FFP from a donor with anti-HLA class I and II antibodies; echo with no
+raised left atrial pressure; NT-proBNP 45 to 22 pg/mL; tryptase rose; authors could not exclude anaphylaxis-associated
+pulmonary oedema. Caption reworded to say exactly that; sha256 of the S3 file matches.
