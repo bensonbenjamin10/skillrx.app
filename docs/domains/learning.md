@@ -876,25 +876,42 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   card in the section, else its heading. A list judged on another version than the one on screen shows every stroke
   in its section's card, without buttons.
 - **App: writing with the pen (R1-167, iOS and Android, behind `EXPO_PUBLIC_PEN`; saving is R1-168).** Pen or finger
-  is decided per touch from Gesture Handler's pointer type (`reader/ink/pen/input.ts`, pure; `PenArea.native.tsx`, the
-  input adapter, the only file besides the app root's `GestureRoot.native.tsx` that imports Gesture Handler): a pen
-  always writes (with the tools closed, once it moves 2 px, so a pen's tap still presses an option, and its first
-  stroke opens the tools: board PenStates); a finger scrolls, zooms and selects as before, unless the Aa menu's "Draw
-  with a finger" is on (one finger draws once it moves 4 px, two scroll, links wait until Done). A touch the pen takes
-  holds the whole touch: the page does not move and other fingers do nothing until the pen lifts. A hovering pen
-  shows a dot where it will land. The live line is painted by Skia over the reader (`LiveInk.native.tsx`); on lift the
-  stroke is smoothed and simplified (0.5 px), belongs to the block under its first point (else the nearest text block,
-  never a picture from outside its frame), is measured from that block's ink origin (`px`, or `box` shares of a
-  picture's frame), cut into pieces of at most 2,000 points, encoded inside the codec's bounds, and written in a frame
-  from `useInkHere()` (column width, text scale, platform, `INK_LAYOUT`) with the device from the layout seam and
-  `blockWidths` only for a table drawn as a grid. The eraser takes whole strokes over the words, one sweep one change
-  ("3 strokes erased." with Undo). The highlighter draws a see-through yellow stroke (`tool: 'highlighter'`): the apps
-  have no word geometry to make a word mark from a stroke. Undo and Redo step the session's changes (`pen/steps.ts`:
-  the same change again with the next `step`, Undo as `applied: false`). Every change is kept, in the contract's
-  shape, in the note's `PenStore` (`pen/store.ts`), the one place R1-168 sends and queues from; until then strokes
-  live only in the session, drawn with her saved ink (a saved line a local change added is drawn once). The bar
-  (pen, highlighter, eraser, three colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks
-  under the note on a phone, with how it works. The web shows no bar and writes nothing.
+  is decided per pointer by a pure touch machine (`reader/ink/pen/touch.ts`, with `input.ts`), fed by the input
+  adapter (`PenSurface.native.tsx`, which with the app root's `GestureRoot.native.tsx` is the only code that loads
+  Gesture Handler, and only when the build flag is on: with it off neither is bundled). Gesture Handler reports one
+  pointer type per gesture (on Android the first touch's), so a pen that lands beside a resting thumb or palm is known
+  by its hover: a pointer that lands where the stylus hovered a moment ago (48 px, 500 ms) is the pen, and one that
+  lands while the pen is down is a finger. A finger first never decides for the pen. A pen always writes: with the
+  tools open from the moment it lands (a tap is a dot); with them closed it holds the page at once (the page never
+  moves under it) and draws once it moves 2 px (in window px, so a page moving under it is not a stroke), and a tap
+  that never moved is let go so the option or link under it is pressed; its first stroke opens the tools (board
+  PenStates) and a screen reader hears "Pen tools open". A finger scrolls, zooms, presses and selects as before,
+  unless the Aa menu's "Draw with a finger" is on (one finger draws once it moves 4 px, two scroll, links wait until
+  Done; a pen landing on a waiting finger takes over). While something draws, the touch is held: the page does not
+  move and other pointers do nothing until it lifts. With the tools closed a pen cannot select text (selection is a
+  finger's). The pen's surface is the whole of the note's scroll content (`ReaderScreen`'s `surface`: the column, its
+  gutters, the mark lane and the room below the note), so a stroke may start in a margin and goes to the nearest text
+  block. A hovering pen shows a dot where it will land. The live line is painted by one see-through Skia canvas over
+  the reader (`LiveInk.native.tsx`), made when a pen first comes near or the tools open and kept until Done; it stays a
+  few frames after the lift until the block's layer has drawn the stroke. On lift the stroke is smoothed and simplified
+  (0.5 px), belongs to the block under its first point (else the nearest text block, never a picture from outside its
+  frame; the blocks are measured once and those near the stroke afresh, `measure.ts` `originsNear`), is measured from
+  that block's ink origin (`px`, or `box` shares of a picture's frame), cut into pieces of at most 2,000 points,
+  encoded inside the codec's bounds for the width the block is drawn at (`blockWidths[block] ?? width`, as the server
+  checks them; part 1's decode reads them the same way), and written in a frame from `useInkHere()` (column width,
+  text scale, platform, `INK_LAYOUT`) with the device from the layout seam and `blockWidths` only for a table drawn as
+  a grid. A stroke that cannot be placed logs `READER_PEN_NO_BLOCK`, `READER_PEN_NO_FRAME` or
+  `READER_PEN_STROKE_FAILED`. The eraser takes whole strokes over the words, one sweep one change ("3 strokes erased."
+  with Undo; the line goes once another change is made). The highlighter draws a see-through yellow stroke
+  (`tool: 'highlighter'`), not a word mark (a deviation from board PenStates pending Benson's decision, LEDGER
+  R1-167). Undo and Redo step the session's changes (`pen/steps.ts`: the same change again with the next `step`, Undo
+  as `applied: false`). Every change is kept, in the contract's shape, in the note's `PenStore` (`pen/store.ts`), the
+  one place R1-168 sends and queues from; until then strokes live only in the session, drawn with her saved ink (a
+  saved line a local change added is drawn once). The strokes are read where the ink is planned (`usePenLines`) and by
+  the bar (`PenBar`), so a lift redraws the ink and the bar, not the reader. The bar (pen, highlighter, eraser, three
+  colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks under the note on a phone, with
+  how it works, stacked over Listen's player or Rx's bar (never in their place). Done, Android's Back, or turning
+  "Draw with a finger" off closes the tools. The web shows no bar and writes nothing.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
