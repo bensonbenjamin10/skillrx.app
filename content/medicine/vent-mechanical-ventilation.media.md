@@ -60,3 +60,11 @@ None.
 15. India VAP organisms and carbapenem resistance (ICMR AMRSN annual report 2023); ICMR 2019 treatment guidelines'
     advice on de-escalation and 7-day courses for VAP.
 16. MoHFW Standard Treatment Guidelines for snakebite (2017): title and year.
+
+### Reviewer (15 Dec 2026)
+Confirmed against ERS/ATS 2017 NIV (Rochwerg), ATS/ACCP 2017 liberation (Ouellette/Schmidt), ERS 2022 HFNO (Oczkowski),
+FLORALI, Carteaux 2016, PReVENT, OSCILLATE, ARMA, ABC, Esteban 2004, Hernández 2016, TracMan, SCCM PADIS 2018,
+SHEA/IDSA/APIC 2022: items 1–3, 6–14 as stated. Fixed: simple weaning is "more than half" (Boles about 69%; WIND
+about 55%), not "about half". Items 4, 5, 15, 16 kept as named sources/common teaching (ISCCM IJCCM 2020 and MoHFW
+snakebite STG 2017 exist). Consistent with ards-management (ATS 2024, plateau 30, driving pressure 15, HFNO/ROX) and
+copd-management (NIV at pH 7.35 or less, SpO2 88–92%).

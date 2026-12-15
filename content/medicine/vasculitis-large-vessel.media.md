@@ -45,3 +45,14 @@ below 640 px.
 8. India block: Indian pattern Numano IV/V predominance; ITAS2010 reference (Misra R et al. Rheumatology (Oxford)
    2013;52:1795-801): check citation.
 9. ACR 2021 favours TNF inhibitor over tocilizumab for refractory Takayasu.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: EULAR LVV management updated to the 2025 EULAR PMR/LVV recommendations (Rec 4: 40 to 60 mg, taper to 15 to
+20 mg by months 2 to 3, aim to stop by 12 to 18 months; Rec 7: tocilizumab or upadacitinib for refractory, relapsing
+or high steroid-risk GCA, methotrexate alternative; Rec 8: Takayasu DMARD from the start, tocilizumab or TNFi if
+refractory). Source list and question references now cite EULAR 2025. Upadacitinib wording now "US FDA, 2025"
+(approved 29 April 2025, AbbVie release). Confirmed: ACR/EULAR 2022 GCA and TAK items; Numano types; GiACTA (Stone
+NEJM 2017;377:317-28); ACR 2021 (TCZ for new GCA; TNFi over TCZ in refractory TAK; biopsy over 1 cm); ITAS2010
+citation (Misra R et al. Rheumatology 2013;52:1795-801, PubMed 23594468). Item 5 IV methylprednisolone dose not in
+EULAR 2025 summary; kept as "many give".

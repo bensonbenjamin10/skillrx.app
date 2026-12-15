@@ -43,3 +43,16 @@ not used by another note.
 9. India block 2: NTEP TPT 2021 regimens (6H, 3HP, 4R); "about a month" of TPT before a biologic (IRA consensus wording); IRA
    consensus citation; lower TB signal with IL-17 inhibitors.
 10. Lesson: TPT "about 4 weeks" before adalimumab; 12-week review.
+
+### Reviewer check (15 Dec 2026, different agent)
+
+- Confirmed: 1-3 (Sieper 2009 IBP 4 of 5; Rudwaleit 2009 entry and arms and feature list; Schober, chest expansion,
+  occiput-wall); 4-5 as rounded figures; 6 (Ramiro, Ann Rheum Dis 2023: ASDAS 2.1, two NSAIDs over 4 weeks, CRP/MRI/X-ray,
+  TNFi/IL-17i/JAKi, 12 weeks, ASDAS fall 1.1, tapering, no long-term steroids, csDMARDs peripheral only); 7.
+- Fixed 8: India block rewritten on Aggarwal R, Malaviya AN, Clin Rheumatol 2009;28:1199-1205 (mean onset about 24,
+  about a fifth juvenile onset, two-thirds peripheral arthritis mostly knees and ankles, about 9-year delay). "More hip
+  disease" removed: not in that source. Vague IRA source removed.
+- Fixed 9: NTEP PMTPT 2021 FAQ: 6H and 3HP are the TPT regimens; 4R is only for contacts of INH-resistant TB, so removed
+  (block and card). The "IRA consensus" citation could not be found; replaced by Malaviya AN et al., Indian J Rheumatol
+  2018;13:233-239 (biologic started one month after chemoprophylaxis began; also usual ACR/BSR practice).
+- 10 consistent with 9 and 6.

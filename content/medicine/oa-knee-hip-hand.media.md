@@ -46,3 +46,16 @@ Licences checked in each article's S3 .json (`license_code` "CC BY"). Sizes 1600
 9. HERO trial (Kingsbury, Ann Intern Med 2018); GAIT (Clegg, NEJM 2006).
 10. EMA 2014 restriction of diacerein (diarrhoea, liver). Steroid-containing unlabelled joint powders in India: find a source or soften.
 11. OA synovial fluid "fewer than 2000 white cells per microlitre".
+
+### Reviewer check (15 Dec 2026, different agent)
+
+- Confirmed: 1 (Messier 2005); 3 (NICE NG226 and QS87: no scoring tools; age, sex, smoking, obesity, comorbidity not
+  barriers); 4-9; 11. ACR 2019 checked via AFP summary.
+- Fixed 2: Pal CP et al., Indian J Orthop 2016;50:518-522 was a five-site all-India community study of adults over 40
+  using X-ray (KL grade 2-3), 28.7%, not "symptomatic knee OA in north India". COPCORD source made exact (Chopra A et al.,
+  J Assoc Physicians India 2001;49:240-246; OA about 6% of a rural western Indian population).
+- Fixed: ACR 2019 conditionally recommends chondroitin for hand OA and acupuncture (NICE against); TENS strong against.
+  Table, card and summary now say chondroitin is against for knee and hip; acupuncture shown as contested. Yoga is
+  conditional for knee only; tai chi strong for knee and hip.
+- Fixed 10: diacerein EMA 2014 confirmed; steroid powders sourced (Pharmacoepidemiol Drug Saf 2000;9:599-602: about 38%
+  of 120 alternative-medicine samples in India contained corticosteroids).

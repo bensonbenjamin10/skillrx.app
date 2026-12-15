@@ -44,3 +44,13 @@ other note (grepped).
 8. India block: claim that biosimilar rituximab lowered costs and IV cyclophosphamide remains the commonest induction
    in Indian centres is general knowledge, no study cited; reviewer to soften if needed.
 9. q-vca-suspect: PR3-ANCA positivity in endocarditis (reported, usually PR3; falls with treatment).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: CHCC 2012 groups and single-organ/probable-cause categories; ACR/EULAR 2022 GPA items (PR3 +5, nasal +3,
+cartilage +2, nodules/cavity +2, granuloma +2, MPO -1, eosinophils -4); EULAR 2022 AAV (RTX for non-severe, MTX/MMF
+alternatives; maintenance 24 to 48 months; PLEX "may be considered" above 300 micromol/L); KDIGO 2024 (RTX-preferred
+groups, PLEX for creatinine above 3.4 mg/dL, dialysis, DAH with hypoxaemia); PEXIVAS; ADVOCATE (30 mg bd, non-inferior
+26 wk, superior 52 wk); RAVE, RITUXVAS, CYCLOPS, MAINRITSAN; MIRRA mepolizumab 300 mg q4w; MANDARA 2024. Guillevin L
+et al. Medicine (Baltimore) 2005;84:313-22 confirmed (PubMed 16148731). Consistent with gn-rpgn. Items 6 and 8 kept
+as general statements (no number beyond "up to half"). No changes needed.

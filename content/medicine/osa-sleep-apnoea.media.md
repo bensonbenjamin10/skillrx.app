@@ -54,3 +54,10 @@ None.
 13. India: Sharma SK et al., Chest 2006 (Delhi): OSA (AHI 5 or more) about 13.7%, OSAS about 3.6% (4.9% men, 2.1%
     women); INOSA guidelines 2014 (Indian J Med Res 2015) advice on lower suspicion thresholds and Asian BMI cut-offs.
 14. Modafinil and solriamfetol for residual sleepiness on CPAP.
+
+### Reviewer (15 Dec 2026)
+Confirmed: STOP-Bang (Chung 2016), AASM 2017 testing, AASM scoring rule, ICSD-3, AASM 2019 PAP, CMS adherence, SAVE,
+SURMOUNT-OSA (AHI -25.3 and -29.3 vs about -5; FDA December 2024), STAR, 2023 HNS label, SERVE-HF (EF 45% or less),
+ATS 2019 OHS. Fixed: Delhi OSAS prevalence in men 4.9% ("about 5%", was "about 4%"); SURMOUNT-OSA resolution was
+about 42–50%, so "about half still had OSA" (was "most"); hypertension reference renamed to ESC 2024 (not ESC/ESH).
+Uncertain: INOSA advice wording kept general.

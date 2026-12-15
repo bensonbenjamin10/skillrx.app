@@ -45,3 +45,9 @@ Not used by another note (sha256 grep, 15 Dec 2026).
 8. Plasma exchange: no benefit (Miller 1992 sham-controlled trial).
 9. India block: IVIG cost "several lakh rupees a course"; NTEP 2021 TPT wording; the "Indian myositis cohort reports"
    source line is generic: replace with a named Indian cohort study if found.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 5 corrected (table rebuilt): IMACS 2023 (Oldroyd, Nat Rev Rheumatol 2023;19:805-817) scores risk factors. High-risk factors: DM, anti-TIF1g, anti-NXP2, onset over 40, persistent activity, moderate-severe dysphagia, skin necrosis/ulcers. Intermediate: CADM, PM, IMNM, anti-SAE1, anti-HMGCR, anti-Mi2, anti-MDA5, male sex. Low: ASyS, overlap, anti-SRP, Jo-1/non-Jo-1 synthetase, MAAs, Raynaud's, arthritis, ILD. Tiers: high (2+ high) basic+enhanced at diagnosis then BASIC yearly for 3 years; moderate (1 high or 2+ intermediate) basic+enhanced; standard basic. PET-CT/endoscopy conditional in high risk if negative. IBM and juvenile: no routine screening. Old draft wrongly had enhanced yearly, Mi-2/SRP as low, IBM in low tier. Question, card, summary and Mi-2 row fixed.
+- 1, 3, 4, 6, 7, 8 consistent with standard sources; kept. cN1A changed to "a third to two thirds".
+- 9: myositis source replaced with Devarasetti P et al., Mediterr J Rheumatol 2022;33(4):413 (MDA5 24% of DM at NIMS Hyderabad; other Indian cohorts 9 to 17%). IVIG cost wording kept.

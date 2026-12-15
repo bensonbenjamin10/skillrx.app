@@ -69,3 +69,11 @@ the medial and lateral menisci". None of the three files is used by another note
 11. India: NTEP advice on pyrazinamide arthralgia (continue, treat symptoms); availability of HLA-B*58:01 testing in
     Indian laboratories; the statement that asymptomatic hyperuricaemia is often treated with febuxostat in Indian
     practice is a general observation, not a cited study (consider softening).
+
+### Reviewer (15 Dec 2026)
+Confirmed: ACR 2020 items in 3, EULAR 2016 items in 4, ACR/EULAR 2015, CARES/FAST, HLA-B*58:01 (ACR 2020; CPIC:
+avoid allopurinol in carriers), ACR/EULAR 2023 CPPD (sufficient criteria, threshold above 56), EULAR 2011 CPPD.
+No EULAR 2025 gout management update found; EULAR 2016 kept. Fixed: EULAR 2016 does not address asymptomatic
+hyperuricaemia (table cell and India block now attribute "against" to ACR 2020 only); colchicine timing now "within
+12 hours (EULAR)"; CPPD entry/exclusion wording made general. Indian febuxostat-overuse claim softened. Uncertain:
+exact NTEP module title/year for pyrazinamide arthralgia.

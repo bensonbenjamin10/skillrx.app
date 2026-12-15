@@ -38,3 +38,13 @@ No faces or brand names. Neither sha256 is used by another note.
    arthritis; chronic disease treated with sulfasalazine or MTX.
 5. Enteropathic types 1 and 2 (Orchard classification): fewer than 5 vs 5 or more joints.
 6. India: psoriasis prevalence 0.44 to 2.8% (Dogra and Yadav, IJDVL 2010); NCVBDC chikungunya guideline title and year (2016).
+
+### Reviewer check (15 Dec 2026, different agent)
+
+- Confirmed: 1 (rounded); 2 (Taylor 2006: current psoriasis 2, others 1, need 3; q-spap-caspar scores 5); 3 (Gossec,
+  Ann Rheum Dis 2024: csDMARD fast, MTX if skin; bDMARD without order; JAKi after bDMARD or if unsuitable, with risk
+  caveats; apremilast mild disease; IL-23 class not axial; GRAPPA 2021 domains); 4; 5 (Orchard 1998); 6 (Dogra and
+  Yadav, IJDVL 2010: 0.44-2.8%; NVBDCP chikungunya clinical management guideline 2016).
+- Fixed: reactive arthritis pathogenesis (Chlamydia persists in the synovium as non-culturable organisms, so "antigens,
+  not live organisms" was wrong). Removed an unsourced claim that Indian societies advise screening every psoriasis
+  patient (advice kept, attribution dropped). IBD pearl: upadacitinib also treats Crohn disease.

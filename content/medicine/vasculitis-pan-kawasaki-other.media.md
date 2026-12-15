@@ -41,3 +41,12 @@ another note (grepped).
 7. HBV-PAN regimen (short steroid, antiviral, plasma exchange): French Vasculitis Study Group (Guillevin L et al.
    Medicine (Baltimore) 2005;84:313-22, cited in q-vpo-hbv): confirm citation.
 8. India HBV block: "intermediate burden" wording; UIP birth dose.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: low-dose aspirin "until echo at 6 to 8 weeks is normal" changed to "4 to 6 weeks shows no coronary change"
+(AHA 2017; block b-vpo-kd-tx and its card), matching the echo schedule in the same block. Confirmed: AHA 2017 criteria,
+IVIG 2 g/kg within 10 days, IVIG resistance 10 to 20% (fever 36 h after infusion), infant 7-day fever rule; Singh S
+et al. Indian Pediatr 2016;53:119-24 (indianpediatrics.net); EULAR/PRINTO/PRES 2010 IgA vasculitis criteria; ICBD
+2014 points; EULAR 2018 Behcet (apremilast, azathioprine, immunosuppression for venous thrombosis, anticoagulation
+only after excluding PA aneurysm); CHCC 2012 PAN definition; Guillevin 2005 HBV-PAN citation.

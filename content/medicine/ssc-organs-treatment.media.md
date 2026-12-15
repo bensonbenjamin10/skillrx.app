@@ -40,3 +40,12 @@ quotations. No picture placed, no video, 1 active lesson (the chapter's only one
    transplant after about 2 years; preventive ACE inhibitor associated with worse outcomes (observational).
 8. India block: generic availability of nintedanib, bosentan, ambrisentan, tadalafil; rituximab biosimilars; NTEP
    2021 TPT guideline wording on immunosuppressed groups.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 2 corrected: ACR/CHEST 2023: HRCT plus full PFTs at screening; for SSc-ILD, PFTs every 3 to 6 months in the first year, then less often when stable. Progression definition now labelled as the SSc-ILD trial convention (relative FVC 10%, or 5 to 9% with DLCO 15%) and contrasted with the 2022 PPF criteria in `ild-ipf`.
+- 3, 4 confirmed against EULAR 2023 (Ann Rheum Dis 2025;84:29-40): ILD MMF/CYC/RTX, nintedanib alone or with MMF, tocilizumab; skin MTX/MMF/RTX, tocilizumab "may be considered" in early inflammatory dcSSc (added); AHSCT selected early dcSSc.
+- 5 confirmed: DETECT applicability and items (Coghlan, Ann Rheum Dis 2014).
+- 6 confirmed: EULAR 2023 "anticoagulants (warfarin) not recommended" in SSc-PAH (now attributed); initial ERA+PDE5i from AMBITION post hoc; riociguat added to the table.
+- 7 corrected: SRC hypertension threshold now 140/90 or a rise of 30 systolic / 20 diastolic (SRC classification criteria, PMC4826472); other SRC figures consistent with standard sources.
+- 8: IPSSR source removed (not confirmed); Janardana 2019 cohort cited.

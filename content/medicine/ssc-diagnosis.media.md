@@ -49,3 +49,11 @@ skin thickening and finger curling noticeable on the patient's hand." Not used b
    replace with a confirmed Indian source.
 9. MCTD: trigeminal neuropathy as a clue; PAH as leading cause of death.
 10. Scleromyxoedema: monoclonal IgG lambda, IVIG first line.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 1 confirmed: ACR/EULAR 2013 weights, threshold 9 and both exclusions (van den Hoogen, Arthritis Rheum/Ann Rheum Dis 2013).
+- 2, 3, 4, 5, 9, 10 consistent with standard references; kept.
+- 6 corrected: EULAR 2023 update (Del Galdo, Ann Rheum Dis 2025;84:29-40) names dihydropyridine CCB (usually nifedipine) as first line; PDE5i "should also be considered"; IV iloprost after oral therapy fails; bosentan to reduce new DU. Fluoxetine deprioritised with no recommendation; losartan not mentioned. List, summary and card reworded.
+- 7 kept as expert practice ("consider").
+- 8 corrected: "IPSSR" and "IRA ANA guidance" could not be confirmed; replaced with Janardana R et al., Clin Rheumatol 2019 (CMC Vellore, 327 patients: mostly diffuse, anti-Scl-70 75%, anti-centromere about 4%, ILD 88%).
