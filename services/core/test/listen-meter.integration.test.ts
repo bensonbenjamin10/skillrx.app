@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { DAY_START_HOUR, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { dayAt } from '../src/modules/billing/domain/day';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -34,6 +35,8 @@ const pack = JSON.parse(readFileSync(new URL('../../../content/medicine/fever-of
 const A = '/v1/admin/content';
 const L = `/v1/learning/topics/${slug}`;
 const M = '/v1/meter/listened';
+/** An hour into the reading day `daysBack` days ago (India, the doctors' zone), so spans never cross a day start. */
+const intoPastDay = (daysBack: number) => dayAt(new Date(Date.now() - daysBack * 86_400_000), 'Asia/Kolkata', DAY_START_HOUR).startsAt.getTime() + 3600_000;
 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
@@ -157,7 +160,7 @@ describe('a free doctor listens, is warned at five minutes left, stops at a bloc
   });
 
   it("yesterday's offline listening is counted once, on yesterday's own day, capped at its allowance; today is untouched", async () => {
-    const t0 = Date.now() - 26 * 3600_000;
+    const t0 = intoPastDay(1);
     const at = (s: number) => new Date(t0 + s * 1000).toISOString();
     const spans = [span(at(0), 600), span(at(600), 600), span(at(100), 200)];
     const r = await send(doc.asha, spans);
@@ -239,7 +242,7 @@ describe('a free doctor listens, is warned at five minutes left, stops at a bloc
   });
 
   it('a day holds at most 200 spans; more are dropped', async () => {
-    const t0 = Date.now() - 30 * 3600_000;
+    const t0 = intoPastDay(2);
     const batch = (from: number) => Array.from({ length: 50 }, (_, i) => span(new Date(t0 + (from + i) * 2000).toISOString(), 1));
     for (let k = 0; k < 4; k++) expect((await send(doc.busy, batch(k * 50))).json.spans.every((s: Json) => s.outcome === 'counted')).toBe(true);
     const more = await send(doc.busy, batch(200).slice(0, 1));
