@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { ringOfBox } from '../../rx/ring';
 import { RxRing } from '../../rx/RxRing';
 import { useRings } from '../../rx/select';
+import { PictureInk } from '../../ink/PictureInk';
 import { MediaCaption } from './MediaCaption';
 import { PictureFrame } from './PictureFrame';
 import { usePictureWidth } from './usePictureWidth';
@@ -24,7 +25,7 @@ export function ImageView({ block, pageRef }: { block: ImageBlock; pageRef: stri
   const alt = block.longDescription ? `${block.alt}. ${plain(block.longDescription)}` : block.alt;
   return (
     <View style={[styles.figure, { marginLeft: shift }]}>
-      <PictureFrame asset={block.asset} alt={alt} width={width} maxHeight={maxHeight} onZoom={block.zoom ? () => setZoomed(true) : undefined} around={<RxRing marks={rings} shape={ringOfBox(radius.lg)} />} />
+      <PictureFrame asset={block.asset} alt={alt} width={width} maxHeight={maxHeight} onZoom={block.zoom ? () => setZoomed(true) : undefined} around={<><RxRing marks={rings} shape={ringOfBox(radius.lg)} /><PictureInk block={block.id} /></>} />
       <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
       {block.zoom ? (
         <ZoomViewer open={zoomed} onClose={() => setZoomed(false)} asset={block.asset} title={block.alt} alt={alt} caption={block.caption} credit={block.source.credit} />

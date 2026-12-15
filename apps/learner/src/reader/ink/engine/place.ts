@@ -116,3 +116,18 @@ export function fitInk(lines: readonly PlacedLine[], maxWidth: number, maxHeight
     height: h * k,
   };
 }
+
+/**
+ * The canvas that holds a rect's lines, ink in the margins included (a note beside a paragraph runs left of it): its
+ * place from the rect's top left and its size, with the lines moved into it. Neither painter has to draw outside its
+ * own box (Skia's canvas clips there; the web's would not, so both behave the same).
+ */
+export function canvasFor(lines: readonly PlacedLine[], rect: { width: number; height: number }): { left: number; top: number; width: number; height: number; lines: PlacedLine[] } {
+  const e = inkExtent(lines);
+  const left = Math.floor(Math.min(0, e?.minX ?? 0));
+  const top = Math.floor(Math.min(0, e?.minY ?? 0));
+  const right = Math.ceil(Math.max(rect.width, e?.maxX ?? 0));
+  const bottom = Math.ceil(Math.max(rect.height, e?.maxY ?? 0));
+  const moved = left === 0 && top === 0 ? [...lines] : lines.map((l) => ({ line: l.line, width: l.width, points: l.points.map((p) => ({ x: p.x - left, y: p.y - top })) }));
+  return { left, top, width: right - left, height: bottom - top, lines: moved };
+}

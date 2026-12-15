@@ -6,6 +6,9 @@ import { AlgorithmView } from './blocks/AlgorithmView';
 import { edgeShift, markInBox } from './blocks/boxEdge';
 import { Callout } from './blocks/Callout';
 import { LitBlock } from './concepts/LitBlock';
+import { InkCards } from './ink/InkCards';
+import { InkLayer } from './ink/InkLayer';
+import { useBlockInk } from './ink/useBlockInk';
 import { useNotePlaces } from './notes/NotePlaces';
 import { SectionNoteCard } from './notes/SectionNoteCard';
 import { CaseView } from './blocks/CaseView';
@@ -59,6 +62,8 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
   const rx = useLane(ref, size, shift && ring ? ringFoot(ringOfBlock(b.type, scale, true), ring, RING_LINE) : -Infinity);
   // Her typed notes stand at the end of their section, inside the block measured, so the note's positions count them (R1-158).
   const notes = useNotePlaces();
+  // Her handwriting (R1-166): over the words where it was written at this frame, else in a card after them.
+  const ink = useBlockInk(b.id);
   return (
     <RxLaneContext.Provider value={rx.lane}>
       <View
@@ -75,8 +80,10 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
         <View style={shift ? { marginLeft: -shift } : null}>
           <LitBlock id={b.id}>{render(b, pageRef, question, inBox ? mark : undefined)}</LitBlock>
           <RxBlockRing block={b} />
+          {ink ? <InkLayer ink={ink} space="px" /> : null}
         </View>
         <RxLaneNumbers numbers={rx.numbers} edge={shift} />
+        {ink ? <InkCards ink={ink} /> : null}
         <SectionNoteCard notes={notes?.after.get(b.id)} spaced />
       </View>
     </RxLaneContext.Provider>

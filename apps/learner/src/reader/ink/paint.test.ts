@@ -1,0 +1,40 @@
+import { encodeInkPoints } from '@skillrx/contracts';
+import { readerTheme } from '@skillrx/tokens';
+import { describe, expect, it } from 'vitest';
+import { decodeInk, placeLine } from './engine';
+import { inkColour, paintLines } from './paint';
+import { asWritten, writtenOn } from './preview';
+
+const FRAME = { id: '11111111-1111-4111-8111-111111111111', width: 680, textScale: 1, platform: 'ios' as const, layout: 1, device: 'tablet' as const };
+const stroke = (over: Record<string, unknown> = {}) => ({
+  id: '22222222-2222-4222-8222-222222222222', block: 'b-1', section: '', after: null, tool: 'pen' as const, colour: 'blue' as const, size: 25,
+  space: 'px' as const, points: encodeInkPoints([{ x: 0, y: 0 }, { x: 100, y: 0 }]), frame: FRAME.id, version: 1, fits: true, at: '2026-12-15T10:00:00.000Z', ...over,
+});
+
+describe('painting ink in the reading theme', () => {
+  it('takes the pen’s colours from the theme, night included, and the highlighter’s yellow from the kept tab', () => {
+    for (const t of Object.values(readerTheme)) {
+      expect([inkColour(t, 'ink'), inkColour(t, 'red'), inkColour(t, 'blue'), inkColour(t, 'yellow')]).toEqual([t.penInk, t.penRed, t.penBlue, t.keptTab]);
+    }
+  });
+
+  it('gives each line a path, its width and whether it is a highlighter', () => {
+    const { lines } = decodeInk([stroke(), stroke({ id: '33333333-3333-4333-8333-333333333333', tool: 'highlighter', colour: 'yellow' })], [FRAME]);
+    const paint = paintLines(lines.map((l) => placeLine(l, { width: 0, height: 0 })), readerTheme.paper);
+    expect(paint[0]).toEqual({ key: lines[0]!.id, d: 'M0 0L10 0', colour: readerTheme.paper.penBlue, width: 2.5, highlighter: false });
+    expect(paint[1]!.highlighter).toBe(true);
+  });
+});
+
+describe('ink as written', () => {
+  it('says which device it was written on', () => {
+    const { lines } = decodeInk([stroke()], [FRAME]);
+    expect(writtenOn(lines)).toBe('Written on your tablet');
+    expect(writtenOn(decodeInk([stroke()], [{ ...FRAME, device: 'phone' }]).lines)).toBe('Written on your phone');
+  });
+
+  it('puts picture ink on a picture of the width it was written at', () => {
+    const { lines } = decodeInk([stroke({ space: 'box', points: encodeInkPoints([{ x: 10_000, y: 10_000 }]) })], [FRAME]);
+    expect(asWritten(lines)[0]!.points).toEqual([{ x: 680, y: 510 }]);
+  });
+});

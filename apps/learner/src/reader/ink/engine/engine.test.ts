@@ -1,6 +1,6 @@
 import { encodeInkPoints, type InkFrameEntry, type InkStroke } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { INK_WIDTH_SLACK_PX, decodeInk, fitInk, fitsAsWritten, inkExtent, inkPath, placeLine, showAs, simplify, smooth, sortInk, writtenWidth, type InkHere } from './index';
+import { INK_WIDTH_SLACK_PX, canvasFor, decodeInk, fitInk, fitsAsWritten, inkExtent, inkPath, placeLine, showAs, simplify, smooth, sortInk, writtenWidth, type InkHere } from './index';
 
 const FRAME_ID = '11111111-1111-4111-8111-111111111111';
 const frame = (over: Partial<InkFrameEntry> = {}): InkFrameEntry => ({ id: FRAME_ID, width: 680, textScale: 1, platform: 'android', layout: 1, device: 'tablet', ...over });
@@ -118,6 +118,16 @@ describe('placing and fitting ink', () => {
     expect(half.lines[0]!.width).toBeCloseTo(1);
     expect(fitInk(placed, 1000, 2).height).toBeCloseTo(2);
     expect(fitInk([], 100)).toEqual({ lines: [], width: 0, height: 0 });
+  });
+
+  it('grows the canvas to take in ink in the margins, and moves the lines into it', () => {
+    const inside = canvasFor([placeLine(px!, { width: 0, height: 0 })], { width: 600, height: 80 });
+    expect(inside).toMatchObject({ left: 0, top: 0, width: 600, height: 80 });
+    expect(inside.lines[0]!.points).toEqual(px!.points);
+    const margin = { ...px!, points: [{ x: -30, y: -5 }, { x: 10, y: 100 }] };
+    const out = canvasFor([placeLine(margin, { width: 0, height: 0 })], { width: 600, height: 80 });
+    expect(out).toMatchObject({ left: -31, top: -6, width: 631, height: 107 });
+    expect(out.lines[0]!.points[0]).toEqual({ x: 1, y: 1 });
   });
 });
 

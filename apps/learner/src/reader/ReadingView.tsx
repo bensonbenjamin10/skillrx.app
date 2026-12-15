@@ -35,6 +35,7 @@ import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
+import { useNoteInk } from './ink/useNoteInk';
 import { useListenInReader } from './listen/useListenInReader';
 import { LISTEN_ON } from './listen/flag';
 import { listenOpenAt } from './listen/resume';
@@ -144,6 +145,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     [questions, answers, answer, retry],
   );
   const mine = useHighlights(slug, topic.version.number, blocks);
+  const ink = useNoteInk(slug, topic.version.number);
   const { dispatcher } = actions;
   const { current } = pos;
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
@@ -274,7 +276,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
     >
-      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone}>
+      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={ink}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}
