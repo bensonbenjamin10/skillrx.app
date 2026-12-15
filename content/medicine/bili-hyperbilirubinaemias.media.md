@@ -40,3 +40,15 @@ haemolysis against Gilbert, decide, then dose irinotecan years later), closing `
 10. PFIC types and GGT (PFIC 1 and 2 low, PFIC 3 high); BRIC low GGT; PFIC 2 liver cancer risk in childhood.
 11. R ratio cut-offs 5 and 2 (ACG 2017 uses the same).
 12. Courvoisier's sign wording.
+
+## Reviewer check (15 Dec 2026, a different agent from the builder)
+
+- Item 7: irinotecan. FDA label: reduce the single-agent starting dose by at least one level in UGT1A1*28 homozygotes;
+  DPWG: start at 70% of the dose. No CPIC irinotecan guideline was found (CPIC UGT1A1 guideline covers atazanavir,
+  2015, updated); the text cites the label only, which is correct. Atazanavir and indinavir as UGT1A1 inhibitors
+  confirmed.
+- Items 1 to 6, 9 to 11: consistent with Harrison's ch. 338 figures and ACG 2017 (R ratio over 5 hepatocellular,
+  under 2 cholestatic). Kept.
+- Item 8: Farheen S et al, World J Gastroenterol 2006;12(14):2269; Mohanty D et al, Indian J Pediatr 2004;71:525;
+  NCVBDC severe malaria jaundice criterion bilirubin above 3 mg/dL. Kept.
+- Fixed: algorithm node "ceruloplasmin under 40" was ambiguous; now "ceruloplasmin if under 40 years old".

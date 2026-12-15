@@ -1,0 +1,2070 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "calcium-hypercalcaemia",
+    "title": "Hypercalcaemia: approach, causes and emergency treatment",
+    "book": "harrisons-21e",
+    "chapter": 410,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "High calcium",
+      "Hypercalcaemic crisis",
+      "Hypercalcaemia of malignancy",
+      "PTHrP",
+      "Vitamin D toxicity",
+      "Familial hypocalciuric hypercalcaemia",
+      "FHH",
+      "Milk-alkali syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3169,
+      "to": 3190
+    },
+    "guidelines": [
+      "Endocrine Society: treatment of hypercalcemia of malignancy in adults (2023)",
+      "Fifth International Workshop on primary hyperparathyroidism (2022)",
+      "Endocrine Society: vitamin D for disease prevention (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-cah-fhh",
+    "q-cah-emerg"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cah-control",
+      "level": 1,
+      "text": "Calcium, PTH and vitamin D: the control loop",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cah-pools",
+      "content": [
+        {
+          "text": "Normal total serum calcium is about "
+        },
+        {
+          "text": "8.5 to 10.5 mg/dL (2.1 to 2.6 mmol/L)",
+          "bold": true
+        },
+        {
+          "text": ". Only the ionised half (about 1.1 to 1.3 mmol/L) is active; about 40% rides on albumin and about 10% is bound to citrate, phosphate and bicarbonate. A low albumin lowers the total but not the ionised calcium. The bedside correction: "
+        },
+        {
+          "text": "corrected calcium = measured calcium + 0.8 x (4.0 - albumin in g/dL)",
+          "bold": true
+        },
+        {
+          "text": ". The correction is rough. In the ICU, in severe hypoalbuminaemia, in CKD and in acid-base disturbance, measure ionised calcium directly: alkalosis pushes more calcium onto albumin and lowers the ionised fraction."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cah-loop",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "calcium-sensing receptor (CaSR)",
+          "bold": true
+        },
+        {
+          "text": " on the parathyroid chief cell reads ionised calcium minute by minute. A fall releases "
+        },
+        {
+          "text": "PTH",
+          "bold": true
+        },
+        {
+          "text": ", which does three things: frees calcium from bone, makes the distal tubule reabsorb calcium while it dumps phosphate, and switches on renal "
+        },
+        {
+          "text": "1-alpha-hydroxylase",
+          "bold": true
+        },
+        {
+          "text": ", so more calcitriol (1,25-dihydroxyvitamin D) is made. Calcitriol then pulls calcium and phosphate in from the gut. Vitamin D from skin or food is first made into "
+        },
+        {
+          "text": "25-hydroxyvitamin D in the liver",
+          "bold": true
+        },
+        {
+          "text": ", the storage form that tells you vitamin D status; the kidney makes the active hormone. "
+        },
+        {
+          "text": "FGF-23",
+          "bold": true
+        },
+        {
+          "text": " from bone lowers phosphate by urinary loss and suppresses calcitriol."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cah-hormones",
+      "caption": "The hormones that set calcium and phosphate",
+      "rowHeaders": true,
+      "columns": [
+        "Hormone",
+        "Made in",
+        "Serum calcium",
+        "Serum phosphate",
+        "Main actions"
+      ],
+      "rows": [
+        {
+          "id": "r-pth",
+          "cells": [
+            [
+              {
+                "text": "PTH"
+              }
+            ],
+            [
+              {
+                "text": "Parathyroid"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Bone resorption, distal tubular calcium reabsorption, phosphaturia, turns on 1-alpha-hydroxylase"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-calcitriol",
+          "cells": [
+            [
+              {
+                "text": "Calcitriol (1,25(OH)2D)"
+              }
+            ],
+            [
+              {
+                "text": "Kidney (and macrophages in granulomas)"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Gut absorption of calcium and phosphate; feeds back to lower PTH"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fgf23",
+          "cells": [
+            [
+              {
+                "text": "FGF-23"
+              }
+            ],
+            [
+              {
+                "text": "Osteocytes"
+              }
+            ],
+            [
+              {
+                "text": "Little direct effect"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Phosphaturia; suppresses 1-alpha-hydroxylase"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pthrp",
+          "cells": [
+            [
+              {
+                "text": "PTHrP"
+              }
+            ],
+            [
+              {
+                "text": "Tumours (normally breast, placenta, skin)"
+              }
+            ],
+            [
+              {
+                "text": "Up"
+              }
+            ],
+            [
+              {
+                "text": "Down"
+              }
+            ],
+            [
+              {
+                "text": "Acts on the PTH receptor; the cause of humoral hypercalcaemia of malignancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-calcitonin",
+          "cells": [
+            [
+              {
+                "text": "Calcitonin"
+              }
+            ],
+            [
+              {
+                "text": "Thyroid C cells"
+              }
+            ],
+            [
+              {
+                "text": "Slightly down"
+              }
+            ],
+            [
+              {
+                "text": "Little effect"
+              }
+            ],
+            [
+              {
+                "text": "Inhibits osteoclasts; minor in adult humans, useful as a short-acting drug"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cah-albumin-pearl",
+      "content": [
+        {
+          "text": "Before you call a calcium high or low, "
+        },
+        {
+          "text": "correct it for albumin or measure the ionised calcium",
+          "bold": true
+        },
+        {
+          "text": ". A 'low calcium' in a patient with an albumin of 2 g/dL is often normal."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cah-pseudo-trap",
+      "title": "Where people go wrong: a high calcium that is not",
+      "content": [
+        {
+          "text": "A raised total calcium with a normal ionised calcium is "
+        },
+        {
+          "text": "pseudohypercalcaemia",
+          "bold": true
+        },
+        {
+          "text": ". It happens with dehydration or a long tourniquet (more albumin), and in "
+        },
+        {
+          "text": "myeloma or Waldenstrom macroglobulinaemia when the paraprotein binds calcium",
+          "bold": true
+        },
+        {
+          "text": ". Treating the number brings harm with no gain. When the total and the clinical picture disagree, send an ionised calcium."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-albumin",
+      "questionId": "q-cah-albumin"
+    },
+    {
+      "type": "heading",
+      "id": "h-cah-approach",
+      "level": 1,
+      "text": "Hypercalcaemia: symptoms and the PTH-first approach",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cah-symptoms",
+      "content": [
+        {
+          "text": "Symptoms track the level and how fast it rose. "
+        },
+        {
+          "text": "Mild (below 12 mg/dL)",
+          "bold": true
+        },
+        {
+          "text": " is often silent and found on a routine test. "
+        },
+        {
+          "text": "Moderate (12 to 14 mg/dL)",
+          "bold": true
+        },
+        {
+          "text": " brings thirst, polyuria, constipation, nausea and tiredness. "
+        },
+        {
+          "text": "Severe (above 14 mg/dL, 3.5 mmol/L)",
+          "bold": true
+        },
+        {
+          "text": " brings vomiting, dehydration, confusion, drowsiness and coma. Calcium blocks the kidney's response to ADH, so "
+        },
+        {
+          "text": "nephrogenic diabetes insipidus",
+          "bold": true
+        },
+        {
+          "text": " causes polyuria and volume loss, which lowers calcium excretion and drives the level higher: a vicious circle (see lytes-volume-water). Other findings: kidney stones, pancreatitis, peptic ulcer, band keratopathy, and on the ECG a "
+        },
+        {
+          "text": "short QT interval",
+          "bold": true
+        },
+        {
+          "text": ", bradycardia and at very high levels arrhythmia."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-cah-mnemonic",
+      "mnemonic": "Bones, stones, groans, thrones and psychic moans",
+      "expansion": [
+        {
+          "text": "Bones",
+          "bold": true
+        },
+        {
+          "text": ": pain, fractures, osteitis fibrosa. "
+        },
+        {
+          "text": "Stones",
+          "bold": true
+        },
+        {
+          "text": ": kidney stones and nephrocalcinosis. "
+        },
+        {
+          "text": "Groans",
+          "bold": true
+        },
+        {
+          "text": ": abdominal pain, constipation, nausea, pancreatitis, ulcer. "
+        },
+        {
+          "text": "Thrones",
+          "bold": true
+        },
+        {
+          "text": ": polyuria from nephrogenic DI. "
+        },
+        {
+          "text": "Psychic moans",
+          "bold": true
+        },
+        {
+          "text": ": low mood, fatigue, confusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cah-causes",
+      "content": [
+        {
+          "text": "More than 90% of hypercalcaemia is "
+        },
+        {
+          "text": "primary hyperparathyroidism or cancer",
+          "bold": true
+        },
+        {
+          "text": ". The two look different: primary hyperparathyroidism is a well outpatient with a mildly raised calcium for months or years; cancer is an ill inpatient with a calcium that climbed fast, often above 13 mg/dL, and the cancer is usually already obvious. The one test that splits the causes is "
+        },
+        {
+          "text": "intact PTH",
+          "bold": true
+        },
+        {
+          "text": ", drawn with the calcium. A high or inappropriately normal PTH means the parathyroid is driving it; a suppressed PTH means something else is, and the parathyroids are doing their job."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cah-algo",
+      "title": "Raised corrected or ionised calcium: the PTH-first path",
+      "nodes": [
+        {
+          "id": "n-confirm",
+          "text": "Calcium raised on a repeat test, corrected for albumin or ionised. Intact PTH?",
+          "branches": [
+            {
+              "label": "High or inappropriately normal",
+              "to": "n-urine"
+            },
+            {
+              "label": "Suppressed (low)",
+              "to": "n-pthrp"
+            }
+          ]
+        },
+        {
+          "id": "n-urine",
+          "text": "PTH-dependent. Calcium/creatinine clearance ratio on a 24-hour urine, off thiazides; lithium history?",
+          "branches": [
+            {
+              "label": "Ratio below 0.01",
+              "outcome": "Think familial hypocalciuric hypercalcaemia: check family members, CASR gene testing; no surgery."
+            },
+            {
+              "label": "Ratio above 0.02",
+              "outcome": "Primary hyperparathyroidism (or tertiary after long CKD, or lithium). Evaluate for surgery."
+            },
+            {
+              "label": "Between 0.01 and 0.02",
+              "outcome": "Grey zone: replete vitamin D, repeat, and use genetic testing or family studies."
+            }
+          ]
+        },
+        {
+          "id": "n-pthrp",
+          "text": "PTH-independent. PTHrP raised?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Humoral hypercalcaemia of malignancy: look for squamous, renal, bladder, breast or ovarian cancer."
+            },
+            {
+              "label": "No",
+              "to": "n-vitd"
+            }
+          ]
+        },
+        {
+          "id": "n-vitd",
+          "text": "Vitamin D metabolites?",
+          "branches": [
+            {
+              "label": "25(OH)D very high",
+              "outcome": "Vitamin D toxicity: ask about injections, sachets and supplements."
+            },
+            {
+              "label": "1,25(OH)2D high, 25(OH)D normal",
+              "outcome": "Calcitriol excess: sarcoidosis, TB, other granulomas, lymphoma."
+            },
+            {
+              "label": "Neither",
+              "outcome": "Myeloma (serum electrophoresis, free light chains), bone metastases, thyrotoxicosis, milk-alkali, vitamin A, immobilisation, adrenal insufficiency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cah-pattern",
+      "caption": "The laboratory pattern of the common causes",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "PTH",
+        "Phosphate",
+        "PTHrP",
+        "25(OH)D",
+        "1,25(OH)2D"
+      ],
+      "rows": [
+        {
+          "id": "r-phpt",
+          "cells": [
+            [
+              {
+                "text": "Primary hyperparathyroidism"
+              }
+            ],
+            [
+              {
+                "text": "High or high-normal"
+              }
+            ],
+            [
+              {
+                "text": "Low or low-normal"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fhh",
+          "cells": [
+            [
+              {
+                "text": "Familial hypocalciuric hypercalcaemia"
+              }
+            ],
+            [
+              {
+                "text": "Normal or mildly high"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hhm",
+          "cells": [
+            [
+              {
+                "text": "Humoral hypercalcaemia of malignancy"
+              }
+            ],
+            [
+              {
+                "text": "Suppressed"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Low or normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-osteolytic",
+          "cells": [
+            [
+              {
+                "text": "Bone metastases, myeloma"
+              }
+            ],
+            [
+              {
+                "text": "Suppressed"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-granuloma",
+          "cells": [
+            [
+              {
+                "text": "Sarcoidosis, TB, lymphoma"
+              }
+            ],
+            [
+              {
+                "text": "Suppressed"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vitdtox",
+          "cells": [
+            [
+              {
+                "text": "Vitamin D toxicity"
+              }
+            ],
+            [
+              {
+                "text": "Suppressed"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Very high"
+              }
+            ],
+            [
+              {
+                "text": "Normal or high"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-fhh",
+      "questionId": "q-cah-fhh"
+    },
+    {
+      "type": "trap",
+      "id": "b-cah-fhh-trap",
+      "title": "Where people go wrong: operating on FHH",
+      "content": [
+        {
+          "text": "Familial hypocalciuric hypercalcaemia",
+          "bold": true
+        },
+        {
+          "text": " (FHH) is an autosomal dominant loss-of-function variant of the CaSR (type 1; types 2 and 3 involve GNA11 and AP2S1). The set point is reset higher, so calcium is mildly raised for life, PTH is normal or slightly high, and the kidney holds on to calcium: "
+        },
+        {
+          "text": "urinary calcium is low, with a calcium/creatinine clearance ratio below 0.01",
+          "bold": true
+        },
+        {
+          "text": ". It causes no harm and "
+        },
+        {
+          "text": "parathyroidectomy does not cure it",
+          "bold": true
+        },
+        {
+          "text": ". Check the urine before referring anyone for surgery, ask about a relative with 'failed' neck surgery, and stop thiazides first, because they also lower urinary calcium."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-workup",
+      "questionId": "q-cah-workup"
+    },
+    {
+      "type": "heading",
+      "id": "h-cah-emergency",
+      "level": 1,
+      "text": "Severe hypercalcaemia: emergency treatment",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cah-emerg-when",
+      "content": [
+        {
+          "text": "Treat urgently when calcium is "
+        },
+        {
+          "text": "above 14 mg/dL, or at any level with symptoms",
+          "bold": true
+        },
+        {
+          "text": " such as confusion, vomiting or an arrhythmia. Hypercalcaemia of cancer is the usual case. Treatment does four things: restores volume, pushes calcium out in the urine, stops osteoclasts, and treats the cause. Stop everything that adds calcium or holds it in: thiazides, lithium, calcium and vitamin D supplements, and calcium-containing feeds."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cah-emerg-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-saline",
+          "text": [
+            {
+              "text": "Isotonic saline first.",
+              "bold": true
+            },
+            {
+              "text": " Patients are always volume-depleted. Give 0.9% saline, typically 200 to 300 mL/hour after any initial bolus, adjusted to keep urine output at 100 to 150 mL/hour. Watch for overload in heart and kidney failure. Saline alone lowers calcium by about 1 to 2 mg/dL."
+            }
+          ]
+        },
+        {
+          "id": "i-calcitonin",
+          "text": [
+            {
+              "text": "Calcitonin 4 IU/kg",
+              "bold": true
+            },
+            {
+              "text": " SC or IM every 12 hours. It works within 4 to 6 hours but only by 1 to 2 mg/dL, and the effect fades within about 48 hours (tachyphylaxis). A bridge, not a cure."
+            }
+          ]
+        },
+        {
+          "id": "i-zol",
+          "text": [
+            {
+              "text": "Zoledronic acid 4 mg IV over at least 15 minutes",
+              "bold": true
+            },
+            {
+              "text": " (or pamidronate 60 to 90 mg over 2 to 4 hours). Starts at once but takes 2 to 4 days to act, with a nadir at 4 to 7 days and an effect lasting weeks. Check creatinine; reduce or avoid when kidney function is poor."
+            }
+          ]
+        },
+        {
+          "id": "i-dmab",
+          "text": [
+            {
+              "text": "Denosumab 120 mg SC",
+              "bold": true
+            },
+            {
+              "text": " when bisphosphonates fail or kidney function rules them out. It is not cleared by the kidney, but it can cause deep hypocalcaemia later, so watch calcium."
+            }
+          ]
+        },
+        {
+          "id": "i-steroid",
+          "text": [
+            {
+              "text": "Glucocorticoids",
+              "bold": true
+            },
+            {
+              "text": " (prednisolone 40 to 60 mg a day) when calcitriol is the driver: lymphoma, granulomatous disease, vitamin D toxicity."
+            }
+          ]
+        },
+        {
+          "id": "i-dialysis",
+          "text": [
+            {
+              "text": "Haemodialysis with a low-calcium bath",
+              "bold": true
+            },
+            {
+              "text": " for severe hypercalcaemia with kidney failure or heart failure that cannot take saline."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cah-furosemide-trap",
+      "title": "Where people go wrong: furosemide first",
+      "content": [
+        {
+          "text": "An old teaching pairs saline with furosemide from the start. "
+        },
+        {
+          "text": "A loop diuretic before the volume is restored worsens dehydration and raises calcium.",
+          "bold": true
+        },
+        {
+          "text": " Use it only after the patient is volume-replete, and only to manage fluid overload. Thiazides are worse still: they lower urinary calcium."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cah-sequence-pearl",
+      "content": [
+        {
+          "text": "Think of three clocks: "
+        },
+        {
+          "text": "saline acts in hours, calcitonin for the first 48 hours, and the bisphosphonate or denosumab from day 2 to 4 onward",
+          "bold": true
+        },
+        {
+          "text": ". Start all three on day one in severe hypercalcaemia, so one takes over as the last one fades."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cah-lesson",
+      "title": "A calcium of 15.2 in a woman with cancer",
+      "minutes": 5,
+      "reason": "Choosing what to start, what to avoid and what to give when the first-line drug cannot be used teaches the order and timing of treatment by doing, which the list alone does not.",
+      "intro": "Treat one patient from the emergency door to day four.",
+      "case": [
+        {
+          "text": "A 58-year-old woman with known squamous cell carcinoma of the lung is brought in drowsy after a week of vomiting and constipation. Pulse 112, BP 96/60, dry tongue. Corrected calcium 15.2 mg/dL, creatinine 1.9 mg/dL (baseline 0.9), phosphate 2.3 mg/dL."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-start",
+          "prompt": "First hour. Sort each action into start now or do not.",
+          "hint": "Ask of each: does it restore volume, lower calcium soon, or make dehydration worse?",
+          "why": "Saline restores volume and starts calcium excretion; calcitonin lowers calcium within hours; a bisphosphonate given now acts by day 2 to 4. Furosemide before rehydration and any thiazide raise calcium.",
+          "bins": [
+            {
+              "id": "bn-now",
+              "label": "Start now"
+            },
+            {
+              "id": "bn-not",
+              "label": "Do not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-saline",
+              "text": "0.9% saline, aiming for urine output of 100 to 150 mL/hour",
+              "bin": "bn-now",
+              "why": "She is volume-depleted from vomiting and calcium-induced polyuria; saline comes first."
+            },
+            {
+              "id": "it-calcitonin",
+              "text": "Calcitonin 4 IU/kg every 12 hours",
+              "bin": "bn-now",
+              "why": "It lowers calcium within hours while the bisphosphonate takes effect."
+            },
+            {
+              "id": "it-furo",
+              "text": "Furosemide 40 mg IV straight away",
+              "bin": "bn-not",
+              "why": "Before volume is restored a loop diuretic worsens dehydration and raises calcium."
+            },
+            {
+              "id": "it-thiazide",
+              "text": "Continue her hydrochlorothiazide for blood pressure",
+              "bin": "bn-not",
+              "why": "Thiazides cut urinary calcium; stop them, and her BP is low anyway."
+            },
+            {
+              "id": "it-pth",
+              "text": "Send intact PTH and PTHrP with the first bloods",
+              "bin": "bn-now",
+              "why": "The cause guides treatment; draw them before treatment, without waiting for the result."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-mech",
+          "prompt": "Which mechanism is most likely, and what will the tests show?",
+          "adds": [
+            {
+              "text": "Intact PTH is 6 pg/mL (suppressed); 25(OH)D 22 ng/mL."
+            }
+          ],
+          "why": "Squamous cancers of the lung, head and neck and oesophagus secrete PTHrP, which acts on the PTH receptor: bone resorption and phosphaturia, with the parathyroids switched off.",
+          "answer": [
+            {
+              "text": "Humoral hypercalcaemia of malignancy, mediated by PTHrP.",
+              "bold": true
+            },
+            {
+              "text": " Expect a raised PTHrP, suppressed PTH, low-normal phosphate and a low calcitriol."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-bone",
+          "prompt": "Day 1, after 2 litres: creatinine 1.6 mg/dL. Which antiresorptive now?",
+          "hint": "Kidney function decides the drug and the dose.",
+          "why": "Zoledronic acid is effective; with creatinine clearance of about 40 mL/min a reduced dose given slowly is reasonable, or denosumab, which is not cleared by the kidney. Endocrine Society 2023 guidance suggests denosumab or a bisphosphonate.",
+          "options": [
+            {
+              "id": "op-zol",
+              "text": "Zoledronic acid at a renally reduced dose, or denosumab 120 mg SC",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait for calcitonin and saline to work before any other drug",
+              "why": "Calcitonin fades by 48 hours; without an antiresorptive the calcium rebounds."
+            },
+            {
+              "id": "op-steroid",
+              "text": "Prednisolone 60 mg a day",
+              "why": "Steroids help calcitriol-driven hypercalcaemia (lymphoma, granulomas), not PTHrP."
+            },
+            {
+              "id": "op-cinacalcet",
+              "text": "Cinacalcet",
+              "why": "Cinacalcet acts on the parathyroid CaSR; her PTH is already suppressed."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-day4",
+          "prompt": "Day 4: calcium 11.0 mg/dL, alert, eating. What decides how long it stays down?",
+          "hint": "Antiresorptives buy time; something else ends the problem.",
+          "why": "Hypercalcaemia of malignancy recurs unless the tumour is controlled. It often signals advanced disease, so discuss goals of care alongside oncology treatment.",
+          "options": [
+            {
+              "id": "op-tumour",
+              "text": "Control of the cancer, with goals of care discussed",
+              "right": true
+            },
+            {
+              "id": "op-saline",
+              "text": "Continuing IV saline at home",
+              "why": "Saline is a first-day measure, not a long-term one."
+            },
+            {
+              "id": "op-lowca",
+              "text": "A strict low-calcium diet",
+              "why": "Gut calcium is not the driver; bone resorption is, and calcitriol is low."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "In severe hypercalcaemia start isotonic saline to restore volume (urine 100 to 150 mL/hour), calcitonin 4 IU/kg every 12 hours for the first 48 hours, and zoledronic acid (renally adjusted) or denosumab on day one. Do not give furosemide before volume is restored, and stop thiazides. Draw PTH and PTHrP first. Steroids are for calcitriol-driven causes. Cancer-related hypercalcaemia returns unless the tumour is controlled."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-emerg",
+      "questionId": "q-cah-emerg"
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-calcitonin",
+      "questionId": "q-cah-calcitonin"
+    },
+    {
+      "type": "heading",
+      "id": "h-cah-nonpth",
+      "level": 1,
+      "text": "Cancer, vitamin D and other PTH-independent causes",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cah-malig",
+      "content": [
+        {
+          "text": "Hypercalcaemia affects many patients with advanced cancer and often means a poor outlook. Four mechanisms: "
+        },
+        {
+          "text": "humoral (PTHrP), about 80%",
+          "bold": true
+        },
+        {
+          "text": ", from squamous cancers of the lung, head and neck, oesophagus and cervix, and from kidney, bladder, breast and ovarian cancer; "
+        },
+        {
+          "text": "local osteolysis, about 20%",
+          "bold": true
+        },
+        {
+          "text": ", from breast cancer and myeloma; "
+        },
+        {
+          "text": "calcitriol made by the tumour",
+          "bold": true
+        },
+        {
+          "text": ", mainly in lymphomas; and, rarely, "
+        },
+        {
+          "text": "true ectopic PTH",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cah-malig-table",
+      "caption": "Hypercalcaemia of malignancy: four mechanisms",
+      "rowHeaders": true,
+      "columns": [
+        "Mechanism",
+        "Typical tumours",
+        "Clue",
+        "Specific treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-m-hhm",
+          "cells": [
+            [
+              {
+                "text": "Humoral, PTHrP"
+              }
+            ],
+            [
+              {
+                "text": "Squamous (lung, head and neck, oesophagus), renal, bladder, breast, ovary"
+              }
+            ],
+            [
+              {
+                "text": "PTH suppressed, PTHrP high, phosphate low"
+              }
+            ],
+            [
+              {
+                "text": "Treat the tumour; saline, antiresorptive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-lytic",
+          "cells": [
+            [
+              {
+                "text": "Local osteolysis"
+              }
+            ],
+            [
+              {
+                "text": "Breast, myeloma"
+              }
+            ],
+            [
+              {
+                "text": "Bone lesions; myeloma has anaemia, high protein gap, kidney injury"
+              }
+            ],
+            [
+              {
+                "text": "Antiresorptive; myeloma therapy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-calcitriol",
+          "cells": [
+            [
+              {
+                "text": "Calcitriol excess"
+              }
+            ],
+            [
+              {
+                "text": "Hodgkin and non-Hodgkin lymphoma"
+              }
+            ],
+            [
+              {
+                "text": "High 1,25(OH)2D"
+              }
+            ],
+            [
+              {
+                "text": "Glucocorticoids, then treat the lymphoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m-ectopic",
+          "cells": [
+            [
+              {
+                "text": "Ectopic PTH"
+              }
+            ],
+            [
+              {
+                "text": "Rare (ovarian, lung, others)"
+              }
+            ],
+            [
+              {
+                "text": "High PTH with no parathyroid lesion"
+              }
+            ],
+            [
+              {
+                "text": "Treat the tumour"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cah-granuloma",
+      "content": [
+        {
+          "text": "Granulomas make their own calcitriol.",
+          "bold": true
+        },
+        {
+          "text": " Activated macrophages express 1-alpha-hydroxylase that escapes feedback. Sarcoidosis is the classic cause; "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ", histoplasmosis, leprosy and silicone granulomas do it too. The pattern: PTH suppressed, "
+        },
+        {
+          "text": "1,25(OH)2D high with a normal 25(OH)D",
+          "bold": true
+        },
+        {
+          "text": ", often hypercalciuria first. Sunlight and vitamin D supplements make it worse. Treat with glucocorticoids (and the disease); hydroxychloroquine or ketoconazole are alternatives."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-malig",
+      "questionId": "q-cah-malig"
+    },
+    {
+      "type": "text",
+      "id": "b-cah-vitd",
+      "content": [
+        {
+          "text": "Vitamin D toxicity",
+          "bold": true
+        },
+        {
+          "text": " gives a very high 25(OH)D, usually above 150 ng/mL (375 nmol/L). Almost all cases come from "
+        },
+        {
+          "text": "medicinal overdose",
+          "bold": true
+        },
+        {
+          "text": ": repeated injections or sachets, supplements mislabelled or taken in error. Vitamin D is stored in fat, so the hypercalcaemia can last weeks to months. Treat by stopping all vitamin D and calcium, saline, glucocorticoids to cut gut absorption, and a bisphosphonate if needed. A rare inherited form, "
+        },
+        {
+          "text": "CYP24A1 (24-hydroxylase) deficiency",
+          "bold": true
+        },
+        {
+          "text": ", stops calcitriol breakdown and presents as infantile hypercalcaemia or adult kidney stones."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cah-india-vitd",
+      "content": [
+        {
+          "text": "In India, vitamin D toxicity is mostly a side effect of treating deficiency.",
+          "bold": true
+        },
+        {
+          "text": " Intramuscular 600,000 IU injections and weekly 60,000 IU sachets are cheap and widely used, often without a baseline level and sometimes repeated for months. Indian case series describe patients with 25(OH)D above 150 ng/mL, hypercalcaemia and AKI after such courses. Before a second course, check the 25(OH)D; and in an unexplained hypercalcaemia, ask about injections and sachets in so many words."
+        }
+      ],
+      "sources": [
+        "Kaur P, Mishra SK, Mithal A. Vitamin D toxicity from overzealous correction of deficiency. Clin Endocrinol 2015",
+        "Marwaha RK, Goswami R. Vitamin D deficiency and its health consequences in India (2010)"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cah-others",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-milk",
+          "text": [
+            {
+              "text": "Milk-alkali syndrome:",
+              "bold": true
+            },
+            {
+              "text": " large doses of calcium carbonate (for dyspepsia or osteoporosis) with absorbable alkali: hypercalcaemia, metabolic alkalosis and AKI. Stop the calcium; it settles fast."
+            }
+          ]
+        },
+        {
+          "id": "i-drugs",
+          "text": [
+            {
+              "text": "Drugs:",
+              "bold": true
+            },
+            {
+              "text": " thiazides (mild, often unmask hyperparathyroidism), lithium (resets the CaSR set point), vitamin A and retinoids, teriparatide, theophylline toxicity."
+            }
+          ]
+        },
+        {
+          "id": "i-endo",
+          "text": [
+            {
+              "text": "Endocrine:",
+              "bold": true
+            },
+            {
+              "text": " thyrotoxicosis (bone turnover), adrenal insufficiency, phaeochromocytoma."
+            }
+          ]
+        },
+        {
+          "id": "i-immob",
+          "text": [
+            {
+              "text": "Immobilisation:",
+              "bold": true
+            },
+            {
+              "text": " in the young, in Paget disease, or after spinal injury, resorption outpaces formation."
+            }
+          ]
+        },
+        {
+          "id": "i-aki",
+          "text": [
+            {
+              "text": "Recovery after rhabdomyolysis with AKI:",
+              "bold": true
+            },
+            {
+              "text": " calcium deposited in muscle is released."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cah-vitd-trap",
+      "title": "Where people go wrong: the steroid response",
+      "content": [
+        {
+          "text": "A calcium that falls quickly on prednisolone points to "
+        },
+        {
+          "text": "calcitriol-driven",
+          "bold": true
+        },
+        {
+          "text": " hypercalcaemia (granulomas, lymphoma, vitamin D toxicity). It does not fall in primary hyperparathyroidism or PTHrP-mediated disease. Do not start steroids for 'possible sarcoid' before a lymph node or tissue is sampled: they can hide a lymphoma and make TB worse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-granuloma",
+      "questionId": "q-cah-granuloma"
+    },
+    {
+      "type": "question",
+      "id": "b-cah-q-vitd",
+      "questionId": "q-cah-vitd"
+    },
+    {
+      "type": "summary",
+      "id": "b-cah-summary",
+      "points": [
+        {
+          "id": "p-correct",
+          "text": [
+            {
+              "text": "Correct total calcium for albumin (+0.8 mg/dL per 1 g/dL below 4) or measure ionised calcium."
+            }
+          ]
+        },
+        {
+          "id": "p-pth",
+          "text": [
+            {
+              "text": "Over 90% is primary hyperparathyroidism (well outpatient) or cancer (ill inpatient). Intact PTH splits the causes."
+            }
+          ]
+        },
+        {
+          "id": "p-fhh",
+          "text": [
+            {
+              "text": "High-normal PTH with a calcium/creatinine clearance ratio below 0.01: FHH. No surgery."
+            }
+          ]
+        },
+        {
+          "id": "p-severe",
+          "text": [
+            {
+              "text": "Severe is above 14 mg/dL or symptomatic: saline first, calcitonin for 48 hours, zoledronic acid or denosumab from day one."
+            }
+          ]
+        },
+        {
+          "id": "p-furo",
+          "text": [
+            {
+              "text": "No furosemide until volume is restored; stop thiazides, lithium, calcium and vitamin D."
+            }
+          ]
+        },
+        {
+          "id": "p-malig",
+          "text": [
+            {
+              "text": "Cancer: PTHrP in about 80% (squamous, renal, breast), osteolysis in about 20%, calcitriol in lymphoma."
+            }
+          ]
+        },
+        {
+          "id": "p-granuloma",
+          "text": [
+            {
+              "text": "High 1,25(OH)2D with normal 25(OH)D: granulomas (sarcoid, TB) or lymphoma; steroids work."
+            }
+          ]
+        },
+        {
+          "id": "p-vitd",
+          "text": [
+            {
+              "text": "Very high 25(OH)D: vitamin D toxicity, in India usually from injections or sachets."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cah-albumin",
+      "stem": "A 70-year-old man with liver cirrhosis has a total serum calcium of 7.6 mg/dL. Serum albumin is 2.0 g/dL. He has no paraesthesia, and Chvostek and Trousseau signs are negative. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "His calcium is effectively normal; confirm with an ionised calcium"
+        },
+        {
+          "key": "B",
+          "text": "Hypocalcaemia; start IV calcium gluconate"
+        },
+        {
+          "key": "C",
+          "text": "Hypoparathyroidism; check PTH"
+        },
+        {
+          "key": "D",
+          "text": "Vitamin D deficiency; start cholecalciferol 60,000 IU weekly"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A total of 7.6 looks low, but most of the loss is albumin-bound calcium, which does not act.",
+          "C": "Low calcium makes one reach for the parathyroid, but the calcium is not truly low yet.",
+          "D": "Vitamin D deficiency is common, but nothing here shows it and the calcium is not truly low."
+        },
+        "whyRight": "Corrected calcium = 7.6 + 0.8 x (4.0 - 2.0) = 9.2 mg/dL, which is normal. Because the correction is rough in liver disease, an ionised calcium confirms it.",
+        "memoryCues": [
+          "Every 1 g/dL of albumin below 4 adds 0.8 mg/dL.",
+          "Low albumin lowers total, not ionised, calcium."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats a number, not a patient.",
+          "C": "Premature: calcium is not truly low.",
+          "D": "No evidence of deficiency."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "calcium",
+        "albumin"
+      ],
+      "teaches": [
+        "b-cah-pools"
+      ]
+    },
+    {
+      "id": "q-cah-fhh",
+      "stem": "A 32-year-old woman has a calcium of 10.9 mg/dL on three tests over 5 years and no symptoms. PTH is 58 pg/mL (normal 15 to 65). 25(OH)D is 34 ng/mL. A 24-hour urine calcium is 60 mg, and the calcium/creatinine clearance ratio is 0.006. Her mother had neck surgery for a high calcium that did not fall afterwards. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primary hyperparathyroidism"
+        },
+        {
+          "key": "B",
+          "text": "Familial hypocalciuric hypercalcaemia"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin D toxicity"
+        },
+        {
+          "key": "D",
+          "text": "Normocalcaemic hyperparathyroidism"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high calcium with an unsuppressed PTH is the pattern of primary hyperparathyroidism, but the urine calcium is far too low for it.",
+          "C": "Vitamin D toxicity raises calcium, but PTH would be suppressed and 25(OH)D very high.",
+          "D": "The name sounds close, but her calcium is high, not normal."
+        },
+        "whyRight": "Lifelong mild hypercalcaemia, normal PTH, a clearance ratio below 0.01 and a relative whose parathyroidectomy failed: familial hypocalciuric hypercalcaemia, from a loss-of-function CaSR variant. Confirm with CASR testing; no surgery.",
+        "memoryCues": [
+          "FHH: high blood calcium, low urine calcium.",
+          "Ratio below 0.01: think FHH before the knife."
+        ],
+        "allOptions": {
+          "A": "Urine calcium too low.",
+          "B": "Correct.",
+          "C": "PTH would be suppressed.",
+          "D": "Calcium is high, so not normocalcaemic."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          },
+          {
+            "source": "Bilezikian JP et al. Fifth International Workshop on primary hyperparathyroidism. J Bone Miner Res 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calcium",
+        "FHH"
+      ],
+      "teaches": [
+        "b-cah-algo"
+      ]
+    },
+    {
+      "id": "q-cah-workup",
+      "stem": "A 64-year-old man has weight loss and a calcium of 13.8 mg/dL. PTH is 8 pg/mL (suppressed), PTHrP is not raised, 25(OH)D 28 ng/mL and 1,25(OH)2D 92 pg/mL (high). Chest X-ray shows bilateral hilar and mediastinal lymph nodes. Which is the most likely group of causes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Granulomatous disease or lymphoma"
+        },
+        {
+          "key": "B",
+          "text": "Primary hyperparathyroidism"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin D toxicity"
+        },
+        {
+          "key": "D",
+          "text": "Humoral hypercalcaemia of malignancy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Primary hyperparathyroidism also raises calcitriol, but PTH here is suppressed.",
+          "C": "Vitamin D excess comes to mind with high vitamin D, but 25(OH)D is normal; only the active form is high.",
+          "D": "Cancer with weight loss suggests PTHrP, but PTHrP is not raised."
+        },
+        "whyRight": "Suppressed PTH, normal 25(OH)D and a high 1,25(OH)2D mean calcitriol is being made outside the kidney: granulomas (sarcoidosis, TB) or lymphoma. Biopsy a node before giving steroids.",
+        "memoryCues": [
+          "High 1,25 with normal 25: think granuloma or lymphoma.",
+          "Very high 25: think the bottle or the syringe."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "PTH is suppressed.",
+          "C": "25(OH)D is normal.",
+          "D": "PTHrP is normal."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calcium",
+        "granuloma"
+      ],
+      "teaches": [
+        "b-cah-pattern"
+      ]
+    },
+    {
+      "id": "q-cah-emerg",
+      "stem": "A 66-year-old man with myeloma is confused, with a calcium of 15.0 mg/dL and creatinine 1.4 mg/dL. He is clinically dry. In the first hour, which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV 0.9% saline, calcitonin, and an IV bisphosphonate or denosumab"
+        },
+        {
+          "key": "B",
+          "text": "IV furosemide 80 mg, then saline"
+        },
+        {
+          "key": "C",
+          "text": "Oral prednisolone alone"
+        },
+        {
+          "key": "D",
+          "text": "Saline alone, then decide on drugs in 48 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Furosemide was once paired with saline to push calcium out, but before volume is restored it dehydrates him further.",
+          "C": "Steroids help in myeloma and calcitriol-driven disease, but alone they act too slowly for a calcium of 15.",
+          "D": "Saline does help, but by only 1 to 2 mg/dL, and waiting loses the days a bisphosphonate needs to work."
+        },
+        "whyRight": "Severe, symptomatic hypercalcaemia: restore volume with saline, add calcitonin for a fast but short effect, and start an antiresorptive at once so it works by day 2 to 4.",
+        "memoryCues": [
+          "Saline in hours, calcitonin for 48 hours, bisphosphonate from day 2 to 4.",
+          "No furosemide until he is full."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worsens dehydration.",
+          "C": "Too slow alone.",
+          "D": "Loses days."
+        },
+        "references": [
+          {
+            "source": "El-Hajj Fuleihan G et al. Treatment of hypercalcemia of malignancy in adults: Endocrine Society guideline. J Clin Endocrinol Metab 2023"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calcium",
+        "emergency"
+      ],
+      "teaches": [
+        "b-cah-emerg-steps",
+        "b-cah-furosemide-trap"
+      ]
+    },
+    {
+      "id": "q-cah-calcitonin",
+      "stem": "A patient with hypercalcaemia of malignancy has been on calcitonin every 12 hours for 3 days. His calcium fell from 14.6 to 12.9 mg/dL on day 1, but is now back to 14.2 mg/dL. No antiresorptive was given. Why has the calcium risen again?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tachyphylaxis to calcitonin, with no longer-acting drug started"
+        },
+        {
+          "key": "B",
+          "text": "Calcitonin causes rebound PTH secretion"
+        },
+        {
+          "key": "C",
+          "text": "He is now vitamin D toxic"
+        },
+        {
+          "key": "D",
+          "text": "Saline has caused dilutional hypercalcaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A rebound sounds plausible after any drug stops working, but PTH is suppressed in malignancy and calcitonin does not raise it.",
+          "C": "Vitamin D toxicity is a cause of hypercalcaemia, but nothing here adds vitamin D.",
+          "D": "Saline lowers calcium; it does not raise it."
+        },
+        "whyRight": "Calcitonin's effect fades within about 48 hours as its receptors down-regulate. It is a bridge until a bisphosphonate or denosumab takes over, and both should start on day one.",
+        "memoryCues": [
+          "Calcitonin is a 48-hour bridge.",
+          "Start the antiresorptive with the calcitonin, not after it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a known effect.",
+          "C": "No vitamin D source.",
+          "D": "Saline lowers calcium."
+        },
+        "references": [
+          {
+            "source": "El-Hajj Fuleihan G et al. Treatment of hypercalcemia of malignancy in adults: Endocrine Society guideline. J Clin Endocrinol Metab 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "calcium",
+        "calcitonin"
+      ],
+      "teaches": [
+        "b-cah-emerg-steps",
+        "b-cah-sequence-pearl"
+      ]
+    },
+    {
+      "id": "q-cah-malig",
+      "stem": "A 61-year-old smoker has a cough, a calcium of 14.2 mg/dL, phosphate 2.1 mg/dL, suppressed PTH and no bone lesions on a bone scan. Which tumour type and mediator fit best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Squamous cell lung cancer secreting PTHrP"
+        },
+        {
+          "key": "B",
+          "text": "Small cell lung cancer secreting PTHrP"
+        },
+        {
+          "key": "C",
+          "text": "Bone metastases from adenocarcinoma"
+        },
+        {
+          "key": "D",
+          "text": "A parathyroid adenoma"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Small cell is the lung cancer of paraneoplastic syndromes (SIADH, Cushing), but it rarely causes hypercalcaemia.",
+          "C": "Adenocarcinoma spreads to bone, but the bone scan is clear.",
+          "D": "A parathyroid adenoma would give a high PTH, not a suppressed one."
+        },
+        "whyRight": "Hypercalcaemia with a suppressed PTH, a low phosphate and no bone lesions is humoral: PTHrP. Among lung cancers, squamous cell carcinoma is the classic source.",
+        "memoryCues": [
+          "Squamous makes PTHrP; small cell makes ADH and ACTH.",
+          "Low PTH, low phosphate, no bone lesions: PTHrP."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Small cell rarely causes hypercalcaemia.",
+          "C": "Bone scan clear.",
+          "D": "PTH would be high."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "calcium",
+        "malignancy"
+      ],
+      "teaches": [
+        "b-cah-malig",
+        "b-cah-malig-table"
+      ]
+    },
+    {
+      "id": "q-cah-granuloma",
+      "stem": "A 38-year-old man on treatment for pulmonary TB for 6 weeks develops nausea and a calcium of 12.6 mg/dL. He has been taking a calcium and vitamin D tablet and sitting in the sun. PTH is suppressed. What is the most likely mechanism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unregulated calcitriol made by macrophages in granulomas"
+        },
+        {
+          "key": "B",
+          "text": "Isoniazid-induced hypercalcaemia"
+        },
+        {
+          "key": "C",
+          "text": "Primary hyperparathyroidism unmasked by TB"
+        },
+        {
+          "key": "D",
+          "text": "PTHrP secreted by the granulomas"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A new drug is always suspect, but isoniazid does not raise calcium.",
+          "C": "Hyperparathyroidism would give a high PTH, not a suppressed one.",
+          "D": "PTHrP drives cancer-related hypercalcaemia; granulomas use calcitriol."
+        },
+        "whyRight": "Activated macrophages in TB granulomas make calcitriol outside normal feedback. Extra vitamin D and sunlight add substrate. Stop the supplement, hydrate, and give a short course of steroids if needed while TB treatment continues.",
+        "memoryCues": [
+          "Granuloma means 1-alpha-hydroxylase out of control.",
+          "Stop the vitamin D and the sun."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a known effect.",
+          "C": "PTH suppressed.",
+          "D": "Not the granuloma mechanism."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calcium",
+        "tuberculosis"
+      ],
+      "teaches": [
+        "b-cah-granuloma"
+      ]
+    },
+    {
+      "id": "q-cah-vitd",
+      "stem": "A 55-year-old woman with knee pain was given cholecalciferol 600,000 IU intramuscularly every month for 4 months by a local practitioner. She now has polyuria, vomiting, calcium 13.5 mg/dL and creatinine 1.8 mg/dL. Which result is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "25(OH)D above 150 ng/mL with suppressed PTH"
+        },
+        {
+          "key": "B",
+          "text": "Normal 25(OH)D with high PTH"
+        },
+        {
+          "key": "C",
+          "text": "Low 25(OH)D with high 1,25(OH)2D"
+        },
+        {
+          "key": "D",
+          "text": "High PTHrP"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "High PTH is the pattern of primary hyperparathyroidism, which is the commonest outpatient cause, but here the history shouts vitamin D.",
+          "C": "High 1,25 with normal or low 25 is the granuloma pattern, not an overdose.",
+          "D": "PTHrP goes with cancer, not supplements."
+        },
+        "whyRight": "Four injections of 600,000 IU is 2.4 million IU. The storage form, 25(OH)D, rises very high, calcium follows and PTH is switched off. Because vitamin D is stored in fat, the hypercalcaemia may last months.",
+        "memoryCues": [
+          "Toxicity is measured in 25(OH)D, not 1,25.",
+          "Ask about injections and sachets."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "PTH would be suppressed.",
+          "C": "Granuloma pattern.",
+          "D": "Cancer pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 410"
+          },
+          {
+            "source": "Kaur P, Mishra SK, Mithal A. Clin Endocrinol (Oxf) 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "calcium",
+        "vitamin D"
+      ],
+      "teaches": [
+        "b-cah-vitd",
+        "b-cah-india-vitd"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cah-correct",
+      "front": "Albumin correction for calcium?",
+      "back": "Corrected Ca (mg/dL) = measured + 0.8 x (4.0 - albumin g/dL). Measure ionised calcium when it matters.",
+      "sourceBlockId": "b-cah-pools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-pth-actions",
+      "front": "Three actions of PTH?",
+      "back": "Bone resorption; distal tubular calcium reabsorption with phosphaturia; switches on renal 1-alpha-hydroxylase (more calcitriol).",
+      "sourceBlockId": "b-cah-loop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-vitd-status",
+      "front": "Which vitamin D level shows vitamin D status?",
+      "back": "25-hydroxyvitamin D (made in the liver), not 1,25-dihydroxyvitamin D.",
+      "sourceBlockId": "b-cah-loop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-fgf23",
+      "front": "What does FGF-23 do?",
+      "back": "Lowers phosphate by urinary loss and suppresses 1-alpha-hydroxylase (less calcitriol).",
+      "sourceBlockId": "b-cah-hormones",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-pseudo",
+      "front": "Pseudohypercalcaemia: two causes?",
+      "back": "High albumin (dehydration, tourniquet) and calcium-binding paraproteins (myeloma, Waldenstrom). Ionised calcium is normal.",
+      "sourceBlockId": "b-cah-pseudo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-severity",
+      "front": "Severity bands of hypercalcaemia?",
+      "back": "Mild below 12 mg/dL; moderate 12 to 14; severe above 14 mg/dL (3.5 mmol/L).",
+      "sourceBlockId": "b-cah-symptoms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-ecg",
+      "front": "ECG sign of hypercalcaemia?",
+      "back": "Short QT interval.",
+      "sourceBlockId": "b-cah-symptoms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-mnemonic",
+      "front": "Bones, stones, groans, thrones, psychic moans: what is 'thrones'?",
+      "back": "Polyuria from nephrogenic diabetes insipidus (calcium blocks the ADH response).",
+      "sourceBlockId": "b-cah-mnemonic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-two",
+      "front": "Two causes behind more than 90% of hypercalcaemia?",
+      "back": "Primary hyperparathyroidism (well outpatient) and cancer (ill inpatient).",
+      "sourceBlockId": "b-cah-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-fhh",
+      "front": "FHH in one line?",
+      "back": "Loss-of-function CaSR variant: lifelong mild hypercalcaemia, normal PTH, calcium/creatinine clearance ratio below 0.01. No surgery.",
+      "sourceBlockId": "b-cah-fhh-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-calcitonin",
+      "front": "Calcitonin in hypercalcaemia: dose and limit?",
+      "back": "4 IU/kg every 12 hours; works in hours, fades within about 48 hours (tachyphylaxis).",
+      "sourceBlockId": "b-cah-emerg-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-zol",
+      "front": "Zoledronic acid for hypercalcaemia?",
+      "back": "4 mg IV over at least 15 minutes; acts in 2 to 4 days; adjust for kidney function.",
+      "sourceBlockId": "b-cah-emerg-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-dmab",
+      "front": "When denosumab for hypercalcaemia of malignancy?",
+      "back": "Bisphosphonate-refractory or kidney failure; 120 mg SC; watch for later hypocalcaemia.",
+      "sourceBlockId": "b-cah-emerg-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-furo",
+      "front": "Furosemide in hypercalcaemia?",
+      "back": "Only after volume is restored, and only for fluid overload.",
+      "sourceBlockId": "b-cah-furosemide-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-pthrp",
+      "front": "Tumours that make PTHrP?",
+      "back": "Squamous cancers (lung, head and neck, oesophagus, cervix), renal, bladder, breast, ovarian.",
+      "sourceBlockId": "b-cah-malig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-granuloma",
+      "front": "Granulomatous hypercalcaemia pattern?",
+      "back": "PTH suppressed, 1,25(OH)2D high, 25(OH)D normal. Sarcoid, TB, fungi, leprosy.",
+      "sourceBlockId": "b-cah-granuloma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-vitd-tox",
+      "front": "Vitamin D toxicity level?",
+      "back": "25(OH)D usually above 150 ng/mL (375 nmol/L), with suppressed PTH.",
+      "sourceBlockId": "b-cah-vitd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-milk",
+      "front": "Milk-alkali triad?",
+      "back": "Hypercalcaemia, metabolic alkalosis and AKI from calcium carbonate with alkali.",
+      "sourceBlockId": "b-cah-others",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cah-steroid",
+      "front": "Which hypercalcaemias fall on steroids?",
+      "back": "Calcitriol-driven: granulomas, lymphoma, vitamin D toxicity. Not PHPT or PTHrP.",
+      "sourceBlockId": "b-cah-vitd-trap",
+      "kind": "manual"
+    }
+  ]
+}

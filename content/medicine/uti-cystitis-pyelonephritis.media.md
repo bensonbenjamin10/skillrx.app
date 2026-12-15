@@ -47,3 +47,18 @@ Licence: `license_code` "CC BY" in both PMC OA JSON files. 1600 x 1322 and 1600 
    carbapenems in stable patients; carbapenem for sepsis); written generally, not quoted.
 9. Drekonja JAMA 2021 (7 vs 14 days, afebrile men): cited for men; note it was afebrile UTI.
 10. Abscess drainage size "about 3 to 5 cm" varies between sources.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- IDSA 2025 cUTI (checked against published summaries): complicated also covers any UTI with an indwelling
+  catheter, stent or nephrostomy, so `b-u1-define` and `c-u1-define` were changed. Empirical agents with or without
+  sepsis are 3rd/4th-generation cephalosporin, piperacillin-tazobactam or a fluoroquinolone; aminoglycosides are not
+  first choice, so "an aminoglycoside" was removed from the IDSA sentence; carbapenem kept for prior resistant
+  organisms; avoid FQ after FQ exposure within 12 months. Duration 7 days (FQ 5 to 7), longer (10 to 14) with
+  catheters, abscess or obstruction: added to `b-u1-duration`. Oral step-down FQ or TMP-SMX preferred: confirmed.
+- ICMR AMRSN 2023 (item 7): E. coli imipenem susceptibility 62.7%, K. pneumoniae 35.6%; ciprofloxacin and
+  cephalosporin susceptibility under 20%. `b-u1-india-amr` corrected (it said a quarter to a third susceptible, and
+  understated carbapenem resistance).
+- ICMR treatment guidelines (item 8): pyelonephritis lists piperacillin-tazobactam, ertapenem, imipenem, meropenem
+  and amikacin; no ceftriaxone. `q-u1-india` option B and its explanation corrected (it offered ceftriaxone).
+- Confirmed without change: items 4, 5, 6, 9; item 10 (abscess size) still varies by source.

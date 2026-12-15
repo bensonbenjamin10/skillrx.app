@@ -1,0 +1,2605 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "dialysis-haemo-peritoneal",
+    "title": "Dialysis: starting, haemodialysis, access and peritoneal dialysis",
+    "book": "harrisons-21e",
+    "chapter": 312,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Haemodialysis",
+      "Hemodialysis",
+      "Peritoneal dialysis",
+      "CAPD",
+      "Kt/V",
+      "Urea reduction ratio",
+      "AV fistula",
+      "Dialysis disequilibrium syndrome",
+      "PD peritonitis",
+      "PMNDP",
+      "Kidney replacement therapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2320,
+      "to": 2324
+    },
+    "guidelines": [
+      "KDOQI 2015 Clinical Practice Guideline for Hemodialysis Adequacy",
+      "KDOQI 2019 Clinical Practice Guideline for Vascular Access",
+      "ISPD Peritonitis Guideline Recommendations: 2022 Update",
+      "KDIGO 2022 Clinical Practice Guideline on Hepatitis C in CKD",
+      "Pradhan Mantri National Dialysis Programme (PMNDP)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-dial-start",
+    "q-dial-access"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dial-start",
+      "level": 1,
+      "text": "When to start, and which treatment",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dial-options",
+      "content": [
+        {
+          "text": "Kidney failure has four answers, and the patient chooses among them: "
+        },
+        {
+          "text": "a kidney transplant (the best for those who can have one), haemodialysis, peritoneal dialysis, or conservative kidney management",
+          "bold": true
+        },
+        {
+          "text": " without dialysis. The choice is made months ahead, in CKD G4, when the risk of kidney failure in 2 years passes about 40% (see the note ckd-complications, section Preparing for kidney failure). Plan access early, vaccinate against hepatitis B and start the transplant work-up at the same visit."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dial-indications",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-dial-serositis",
+          "text": [
+            {
+              "text": "Uraemic pericarditis or pleuritis",
+              "bold": true
+            },
+            {
+              "text": ": start dialysis now; a pericardial rub on uraemia is a dialysis emergency."
+            }
+          ]
+        },
+        {
+          "id": "i-dial-neuro",
+          "text": [
+            {
+              "text": "Uraemic encephalopathy",
+              "bold": true
+            },
+            {
+              "text": ": confusion, asterixis, myoclonus, seizures."
+            }
+          ]
+        },
+        {
+          "id": "i-dial-volume",
+          "text": [
+            {
+              "text": "Fluid overload or pulmonary oedema",
+              "bold": true
+            },
+            {
+              "text": " that diuretics no longer control."
+            }
+          ]
+        },
+        {
+          "id": "i-dial-k",
+          "text": [
+            {
+              "text": "Hyperkalaemia or metabolic acidosis",
+              "bold": true
+            },
+            {
+              "text": " that drugs cannot hold."
+            }
+          ]
+        },
+        {
+          "id": "i-dial-nutrition",
+          "text": [
+            {
+              "text": "Progressive malnutrition",
+              "bold": true
+            },
+            {
+              "text": ", nausea and vomiting, or weight loss from uraemia."
+            }
+          ]
+        },
+        {
+          "id": "i-dial-bleed",
+          "text": [
+            {
+              "text": "Uraemic bleeding",
+              "bold": true
+            },
+            {
+              "text": " from platelet dysfunction; intractable itch; falling cognition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-ideal",
+      "content": [
+        {
+          "text": "There is no eGFR at which everyone should start. In the IDEAL trial, a planned early start (eGFR 10 to 14) gave no survival or quality-of-life gain over waiting for symptoms or an eGFR of 5 to 7; most of the waiting group still started a few months later. "
+        },
+        {
+          "text": "Start for symptoms and signs, not for a number",
+          "bold": true
+        },
+        {
+          "text": ", and in practice most people start at an eGFR between about 5 and 10."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dial-conservative",
+      "content": [
+        {
+          "text": "Conservative kidney management is a real treatment, not giving up.",
+          "bold": true
+        },
+        {
+          "text": " For the very old and frail with heavy comorbidity, dialysis may add little time and much hospital burden. Symptom care, anaemia, fluid and potassium control, and advance care planning go on; the patient can change their mind."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-start",
+      "questionId": "q-dial-start"
+    },
+    {
+      "type": "india",
+      "id": "b-dial-india-pmndp",
+      "content": [
+        {
+          "text": "The Pradhan Mantri National Dialysis Programme (PMNDP), launched in 2016 under the National Health Mission, gives free haemodialysis to families below the poverty line in district hospitals",
+          "bold": true
+        },
+        {
+          "text": ", mostly through public-private partnership. Peritoneal dialysis was added by programme guidelines in 2019. Ayushman Bharat PM-JAY covers dialysis and transplant packages in empanelled hospitals. Cost and travel still make many Indians stop dialysis in the first year, so the transplant and PD options deserve an early, honest talk."
+        }
+      ],
+      "sources": [
+        "PMNDP, Ministry of Health and Family Welfare, 2016",
+        "PMNDP guidelines for peritoneal dialysis, 2019",
+        "Ayushman Bharat PM-JAY health benefit packages"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-urgent",
+      "questionId": "q-dial-urgent"
+    },
+    {
+      "type": "heading",
+      "id": "h-dial-hd",
+      "level": 1,
+      "text": "Haemodialysis: how it works and how much is enough",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dial-principle",
+      "content": [
+        {
+          "text": "Blood and dialysate run in opposite directions on either side of a semipermeable membrane in the dialyser. "
+        },
+        {
+          "text": "Small solutes such as urea and potassium cross by diffusion; water is removed by ultrafiltration",
+          "bold": true
+        },
+        {
+          "text": " (a pressure gradient), and solutes dragged along with that water are removed by convection. Convection clears larger \"middle molecules\" such as beta-2 microglobulin better than diffusion does. A standard prescription is about 4 hours, three times a week, with blood flow of 300 to 400 mL/min."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dial-modes",
+      "caption": "Ways to give extracorporeal treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Mode",
+        "Main way of clearance",
+        "Where it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-hd",
+          "cells": [
+            [
+              {
+                "text": "Haemodialysis (high-flux)"
+              }
+            ],
+            [
+              {
+                "text": "Diffusion, some convection"
+              }
+            ],
+            [
+              {
+                "text": "The standard thrice-weekly treatment."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hdf",
+          "cells": [
+            [
+              {
+                "text": "Haemodiafiltration"
+              }
+            ],
+            [
+              {
+                "text": "Diffusion plus large-volume convection with replacement fluid"
+              }
+            ],
+            [
+              {
+                "text": "Better middle-molecule removal; high-volume HDF lowered all-cause mortality in the CONVINCE trial (2023)."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-crrt",
+          "cells": [
+            [
+              {
+                "text": "Continuous kidney replacement therapy"
+              }
+            ],
+            [
+              {
+                "text": "Slow convection or diffusion over 24 hours"
+              }
+            ],
+            [
+              {
+                "text": "AKI in shock in the ICU: gentle fluid removal."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sled",
+          "cells": [
+            [
+              {
+                "text": "Sustained low-efficiency dialysis"
+              }
+            ],
+            [
+              {
+                "text": "Slow diffusion over 8 to 12 hours"
+              }
+            ],
+            [
+              {
+                "text": "ICU patients where CRRT is not available: common in Indian ICUs."
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-ktv",
+      "content": [
+        {
+          "text": "Dose is measured by urea clearance. "
+        },
+        {
+          "text": "Kt/V",
+          "bold": true
+        },
+        {
+          "text": " is the dialyser urea clearance (K) times session time (t), divided by the urea distribution volume (V, about total body water). The simpler "
+        },
+        {
+          "text": "urea reduction ratio (URR)",
+          "bold": true
+        },
+        {
+          "text": " is (pre-dialysis urea minus post-dialysis urea) divided by pre-dialysis urea. KDOQI 2015: for thrice-weekly dialysis, "
+        },
+        {
+          "text": "target a single-pool Kt/V of 1.4 per session, with a minimum delivered of 1.2",
+          "bold": true
+        },
+        {
+          "text": "; a URR of 65% corresponds roughly to a Kt/V of 1.2, and 70% to about 1.4. Measure monthly."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dial-ktv-trap",
+      "title": "Where people go wrong: treating a low Kt/V by lengthening only",
+      "content": [
+        {
+          "text": "A falling Kt/V is usually a "
+        },
+        {
+          "text": "delivery problem, not a prescription problem",
+          "bold": true
+        },
+        {
+          "text": ". Before adding time, check for access recirculation or stenosis, low real blood flow, a clotted dialyser, shortened sessions and a post-dialysis sample drawn wrongly (after the pump was slowed and recirculated blood cleared). Then raise blood flow, dialyser size or time."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-ktv",
+      "questionId": "q-dial-ktv"
+    },
+    {
+      "type": "pearl",
+      "id": "b-dial-residual",
+      "content": [
+        {
+          "text": "Protect residual kidney function",
+          "bold": true
+        },
+        {
+          "text": ": even 2 to 3 mL/min of urine clearance improves survival, phosphate, fluid and middle-molecule control. Avoid nephrotoxins and volume depletion on dialysis. Incremental dialysis (twice weekly at first) is an option while residual function holds, with regular checks of urine volume and clearance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-fluid",
+      "content": [
+        {
+          "text": "Dry weight",
+          "bold": true
+        },
+        {
+          "text": " is the lowest post-dialysis weight a patient tolerates without cramps or hypotension, and with no oedema. It is found by careful trial, and lowered gently. Weight gained between sessions should stay under about 2 to 2.5 kg (or under 4% of body weight); the main tool is "
+        },
+        {
+          "text": "salt restriction",
+          "bold": true
+        },
+        {
+          "text": ", because thirst follows salt."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-hdf",
+      "questionId": "q-dial-hdf"
+    },
+    {
+      "type": "heading",
+      "id": "h-dial-access",
+      "level": 1,
+      "text": "Vascular access",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dial-access-plan",
+      "content": [
+        {
+          "text": "KDOQI 2019 moved from \"fistula first\" to "
+        },
+        {
+          "text": "the right access for the right patient at the right time",
+          "bold": true
+        },
+        {
+          "text": ", written into an "
+        },
+        {
+          "text": "ESKD Life-Plan",
+          "bold": true
+        },
+        {
+          "text": " that looks ahead to transplant, PD and future access sites. For most people starting haemodialysis who are expected to live long enough to use it, an "
+        },
+        {
+          "text": "arteriovenous fistula (AVF) is still the access of choice",
+          "bold": true
+        },
+        {
+          "text": ": fewest infections, longest life, fewest interventions. A graft (AVG) suits poor veins. A tunnelled central venous catheter is the bridge, or the last choice."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dial-access-table",
+      "caption": "The three accesses",
+      "rowHeaders": true,
+      "columns": [
+        "Access",
+        "Strengths",
+        "Weak points"
+      ],
+      "rows": [
+        {
+          "id": "r-avf",
+          "cells": [
+            [
+              {
+                "text": "Arteriovenous fistula (radiocephalic at the wrist first, then brachiocephalic, then brachiobasilic)"
+              }
+            ],
+            [
+              {
+                "text": "Lowest infection and thrombosis rates; lasts years"
+              }
+            ],
+            [
+              {
+                "text": "Needs weeks to months to mature; some never mature; steal and high-output failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-avg",
+          "cells": [
+            [
+              {
+                "text": "Arteriovenous graft (synthetic tube)"
+              }
+            ],
+            [
+              {
+                "text": "Usable in 2 to 4 weeks, early-cannulation grafts in days"
+              }
+            ],
+            [
+              {
+                "text": "Stenosis at the venous anastomosis, thrombosis, infection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cvc",
+          "cells": [
+            [
+              {
+                "text": "Tunnelled catheter (right internal jugular first)"
+              }
+            ],
+            [
+              {
+                "text": "Usable at once"
+              }
+            ],
+            [
+              {
+                "text": "Highest bacteraemia and death rates; central vein stenosis; poor flow"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dial-veins",
+      "content": [
+        {
+          "text": "Save the veins of the non-dominant arm from the moment CKD is found",
+          "bold": true
+        },
+        {
+          "text": ": no cannulas, blood draws or PICC lines there, and never a subclavian catheter (it causes central stenosis that ruins every access on that side). Use the back of the dominant hand for blood tests."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-maturation",
+      "content": [
+        {
+          "text": "A fistula is ready when it is easy to feel and cannulate: the teaching "
+        },
+        {
+          "text": "\"rule of sixes\"",
+          "bold": true
+        },
+        {
+          "text": " is flow above 600 mL/min, diameter above 6 mm and depth under 6 mm at about 6 weeks. Examine it at every session: "
+        },
+        {
+          "text": "a continuous thrill and a low-pitched continuous bruit are normal",
+          "bold": true
+        },
+        {
+          "text": "; a pulsatile, hammering fistula with a short systolic bruit suggests outflow stenosis; a swollen arm and dilated chest wall veins suggest central vein stenosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-access",
+      "questionId": "q-dial-access"
+    },
+    {
+      "type": "text",
+      "id": "b-dial-cvc-infection",
+      "content": [
+        {
+          "text": "Catheter-related bacteraemia",
+          "bold": true
+        },
+        {
+          "text": " is common, and *Staphylococcus aureus* is the organism to fear. Fever or rigors at the start of a session in a patient with a catheter is catheter infection until proven otherwise: take blood cultures from the catheter and a peripheral vein, start vancomycin plus gram-negative cover, and remove the catheter for *S. aureus*, *Pseudomonas*, fungi, tunnel infection or persistent fever."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dial-steal-trap",
+      "title": "Where people go wrong: calling a cold, painful hand after a fistula \"normal\"",
+      "content": [
+        {
+          "text": "A cool hand with pain on dialysis, numbness, weakness or ulcers after an access is "
+        },
+        {
+          "text": "haemodialysis access-induced distal ischaemia (steal)",
+          "bold": true
+        },
+        {
+          "text": ", commonest with brachial artery accesses in older diabetics. Mild cases are watched; rest pain, sensory or motor loss or tissue loss need urgent vascular surgery (banding, DRIL, or ligation). Ischaemic monomelic neuropathy (acute pain and weakness of the hand within hours of surgery, with a warm hand and a pulse) needs ligation at once."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-cvc",
+      "questionId": "q-dial-cvc"
+    },
+    {
+      "type": "heading",
+      "id": "h-dial-complications",
+      "level": 1,
+      "text": "Complications of haemodialysis",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-dial-acute-table",
+      "caption": "Problems during a session",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Cause",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-idh",
+          "cells": [
+            [
+              {
+                "text": "Intradialytic hypotension (the commonest)"
+              }
+            ],
+            [
+              {
+                "text": "Ultrafiltration faster than refilling; autonomic neuropathy; cardiac disease; antihypertensives before dialysis"
+              }
+            ],
+            [
+              {
+                "text": "Head down, stop ultrafiltration, small saline bolus. Prevent: less salt, reset dry weight, cooler dialysate, longer or extra sessions, hold antihypertensives before dialysis, midodrine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cramps",
+          "cells": [
+            [
+              {
+                "text": "Muscle cramps"
+              }
+            ],
+            [
+              {
+                "text": "Volume contraction and fast fluid removal"
+              }
+            ],
+            [
+              {
+                "text": "Stop ultrafiltration, saline; review dry weight"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dds",
+          "cells": [
+            [
+              {
+                "text": "Dialysis disequilibrium syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Fast urea removal in a new, very uraemic patient: water moves into the brain"
+              }
+            ],
+            [
+              {
+                "text": "Headache, vomiting, restlessness, seizures. Prevent with a short, gentle first session"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-reaction",
+          "cells": [
+            [
+              {
+                "text": "Dialyser reactions"
+              }
+            ],
+            [
+              {
+                "text": "Type A: anaphylactic, in the first minutes (ethylene oxide; an AN69 membrane with an ACE inhibitor). Type B: milder chest and back pain"
+              }
+            ],
+            [
+              {
+                "text": "Type A: stop at once, do not return the blood, treat anaphylaxis. Type B: carry on"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            [
+              {
+                "text": "Air embolism, haemolysis"
+              }
+            ],
+            [
+              {
+                "text": "Line faults; wrong dialysate temperature or composition"
+              }
+            ],
+            [
+              {
+                "text": "Clamp lines, left lateral head-down position, oxygen; for haemolysis stop and do not return blood"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-dds",
+      "content": [
+        {
+          "text": "Dialysis disequilibrium",
+          "bold": true
+        },
+        {
+          "text": " happens in the first sessions of a patient with a very high urea. Urea falls in the blood faster than in the brain; the brain is left relatively hyperosmolar and draws water in. Prevent it: "
+        },
+        {
+          "text": "first session about 2 hours, low blood flow (about 150 to 200 mL/min), a small dialyser, aiming to lower urea by only about 30 to 40%",
+          "bold": true
+        },
+        {
+          "text": ", then build up over the next days."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-longterm",
+      "content": [
+        {
+          "text": "Over years, "
+        },
+        {
+          "text": "cardiovascular disease is the leading cause of death on dialysis",
+          "bold": true
+        },
+        {
+          "text": ": left ventricular hypertrophy, vascular calcification, arrhythmia and sudden death, more after the long 2-day gap. Infection comes second. Other long-term problems: CKD-mineral bone disease, anaemia, malnutrition and inflammation, "
+        },
+        {
+          "text": "dialysis-related amyloidosis",
+          "bold": true
+        },
+        {
+          "text": " (beta-2 microglobulin deposits causing carpal tunnel syndrome, bone cysts and arthropathy, now rarer with high-flux membranes), acquired cystic kidney disease with a raised renal cell cancer risk, and depression."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-dds",
+      "questionId": "q-dial-dds"
+    },
+    {
+      "type": "pearl",
+      "id": "b-dial-ivh",
+      "content": [
+        {
+          "text": "Look at the timing: "
+        },
+        {
+          "text": "sudden death on dialysis clusters after the long interdialytic gap",
+          "bold": true
+        },
+        {
+          "text": " (Monday or Tuesday), when potassium and fluid are highest. Thrice-weekly schedules should never stretch to two sessions a week without a reason."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dial-india-hcv",
+      "content": [
+        {
+          "text": "Hepatitis C is far commoner in Indian haemodialysis units than in the general population",
+          "bold": true
+        },
+        {
+          "text": ", spread by breaches in unit hygiene. Test every patient for HBsAg, anti-HCV and HIV before the first session and for hepatitis C every 6 months (KDIGO). Vaccinate against hepatitis B with a high-dose schedule (40 micrograms at 0, 1, 2 and 6 months) and check anti-HBs. Dialyse HBsAg-positive patients on a separate machine in a separate area. Direct-acting antivirals now cure hepatitis C on dialysis and before transplant."
+        }
+      ],
+      "sources": [
+        "KDIGO 2022 Clinical Practice Guideline on Hepatitis C in CKD",
+        "Indian Society of Nephrology hemodialysis guidelines",
+        "National Viral Hepatitis Control Programme"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-idh",
+      "questionId": "q-dial-idh"
+    },
+    {
+      "type": "heading",
+      "id": "h-dial-pd",
+      "level": 1,
+      "text": "Peritoneal dialysis",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-dial-pd-principle",
+      "content": [
+        {
+          "text": "In PD the peritoneum is the membrane. Fluid with dextrose (glucose) runs into the abdomen through a soft catheter, dwells, and drains. "
+        },
+        {
+          "text": "Diffusion clears solutes; the glucose gradient pulls water (ultrafiltration)",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "CAPD",
+          "bold": true
+        },
+        {
+          "text": " the patient does about 3 to 5 exchanges of about 2 L a day by hand; in "
+        },
+        {
+          "text": "automated PD (APD)",
+          "bold": true
+        },
+        {
+          "text": " a cycler does the exchanges at night. "
+        },
+        {
+          "text": "Icodextrin",
+          "bold": true
+        },
+        {
+          "text": ", a glucose polymer, keeps pulling water through a long dwell."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dial-pd-compare",
+      "caption": "Choosing PD or haemodialysis",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Peritoneal dialysis",
+        "Haemodialysis"
+      ],
+      "rows": [
+        {
+          "id": "r-pd-where",
+          "cells": [
+            [
+              {
+                "text": "Where"
+              }
+            ],
+            [
+              {
+                "text": "At home; no travel to a unit"
+              }
+            ],
+            [
+              {
+                "text": "In a unit three times a week (home HD is rare in India)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-access",
+          "cells": [
+            [
+              {
+                "text": "Access"
+              }
+            ],
+            [
+              {
+                "text": "Abdominal catheter; no needles"
+              }
+            ],
+            [
+              {
+                "text": "Fistula, graft or catheter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-haem",
+          "cells": [
+            [
+              {
+                "text": "Haemodynamics"
+              }
+            ],
+            [
+              {
+                "text": "Gentle and continuous; residual function lasts longer"
+              }
+            ],
+            [
+              {
+                "text": "Swings in fluid and potassium between sessions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pd-against",
+          "cells": [
+            [
+              {
+                "text": "Against it"
+              }
+            ],
+            [
+              {
+                "text": "Major abdominal adhesions, unrepaired hernias, no one able to do exchanges"
+              }
+            ],
+            [
+              {
+                "text": "No usable access, severe heart failure with hypotension"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dial-peritonitis",
+      "content": [
+        {
+          "text": "PD peritonitis",
+          "bold": true
+        },
+        {
+          "text": " shows as cloudy effluent, abdominal pain and sometimes fever. ISPD 2022: diagnose with two of three: "
+        },
+        {
+          "text": "pain or cloudy fluid; effluent white cells above 100/microlitre (after a dwell of at least 2 hours) with more than 50% neutrophils; a positive culture",
+          "bold": true
+        },
+        {
+          "text": ". Send effluent in blood-culture bottles, then "
+        },
+        {
+          "text": "start intraperitoneal antibiotics at once",
+          "bold": true
+        },
+        {
+          "text": " covering gram-positives (vancomycin or a first-generation cephalosporin) and gram-negatives (a third-generation cephalosporin or an aminoglycoside). Treat for 2 to 3 weeks by organism. ISPD asks units to keep peritonitis to 0.4 episodes or fewer per patient-year."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dial-catheter-trap",
+      "title": "Where people go wrong: keeping the catheter at all costs",
+      "content": [
+        {
+          "text": "Remove the PD catheter for refractory peritonitis",
+          "bold": true
+        },
+        {
+          "text": " (effluent still cloudy after 5 days of the right antibiotics), "
+        },
+        {
+          "text": "fungal peritonitis",
+          "bold": true
+        },
+        {
+          "text": ", relapsing peritonitis, or peritonitis with a tunnel infection. Saving the peritoneum matters more than saving the catheter; the patient goes to haemodialysis for a while. Fungal peritonitis follows antibiotic courses, so give antifungal prophylaxis (nystatin or fluconazole) with every antibiotic course in PD patients."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-pdp",
+      "questionId": "q-dial-pdp"
+    },
+    {
+      "type": "text",
+      "id": "b-dial-pd-other",
+      "content": [
+        {
+          "text": "Other PD problems: exit-site and tunnel infections, catheter drainage failure (constipation, migration, omental wrap), hernias and leaks, "
+        },
+        {
+          "text": "right-sided hydrothorax",
+          "bold": true
+        },
+        {
+          "text": " (pleural fluid with high glucose), weight gain, high glucose and triglycerides from absorbed dextrose, hypokalaemia, protein loss in the effluent, and, after many years, "
+        },
+        {
+          "text": "encapsulating peritoneal sclerosis",
+          "bold": true
+        },
+        {
+          "text": " (a thick cocoon around the bowel causing obstruction). Adequacy target: a weekly Kt/V urea of at least 1.7, judged alongside how the patient feels and their fluid status."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dial-india-pd",
+      "content": [
+        {
+          "text": "PD in India suits people far from a dialysis unit",
+          "bold": true
+        },
+        {
+          "text": ", and PMNDP now funds it. Indian series report more gram-negative, fungal and culture-negative peritonitis than Western registries, so empirical cover and good culture technique matter more. Fluid bags are delivered to the home by suppliers; training a family member as a helper is common practice."
+        }
+      ],
+      "sources": [
+        "PMNDP guidelines for peritoneal dialysis, 2019",
+        "Indian Society of Peritoneal Dialysis",
+        "ISPD Peritonitis Guideline Recommendations: 2022 Update"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dial-icodextrin",
+      "content": [
+        {
+          "text": "Icodextrin breaks down to maltose, which reads as glucose on glucose-dehydrogenase (GDH-PQQ) meters.",
+          "bold": true
+        },
+        {
+          "text": " A patient on icodextrin can show a falsely high finger-prick glucose and be given insulin into real hypoglycaemia; use a glucose-specific method."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dial-q-pd-choice",
+      "questionId": "q-dial-pd-choice"
+    },
+    {
+      "type": "summary",
+      "id": "b-dial-summary",
+      "points": [
+        {
+          "id": "p-dial-options",
+          "text": [
+            {
+              "text": "Four options: transplant, haemodialysis, PD, conservative care. Plan them in CKD G4."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-start",
+          "text": [
+            {
+              "text": "Start dialysis for symptoms (pericarditis, encephalopathy, refractory fluid, potassium or acid, malnutrition), not at a set eGFR (IDEAL)."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-ktv",
+          "text": [
+            {
+              "text": "HD dose: spKt/V target 1.4, minimum 1.2 (URR 65% or more), KDOQI 2015. A low Kt/V is usually a delivery problem."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-access",
+          "text": [
+            {
+              "text": "AVF is the access of choice for most; catheter last. Save the non-dominant arm veins; never a subclavian line."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-acute",
+          "text": [
+            {
+              "text": "Commonest session problem: hypotension. First-session danger: disequilibrium; keep it short and gentle."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-long",
+          "text": [
+            {
+              "text": "Cardiovascular disease kills most dialysis patients; infection is second. Beta-2 microglobulin amyloid: carpal tunnel."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-pd",
+          "text": [
+            {
+              "text": "PD peritonitis: WBC over 100/microlitre, over 50% neutrophils; intraperitoneal antibiotics at once; remove the catheter for fungal or refractory infection."
+            }
+          ]
+        },
+        {
+          "id": "p-dial-india",
+          "text": [
+            {
+              "text": "PMNDP: free HD in district hospitals since 2016, PD since 2019; screen for hepatitis C every 6 months on HD."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dial-start",
+      "stem": [
+        {
+          "text": "A 66-year-old with diabetic CKD G5 feels well, eats normally, has no oedema, potassium 5.0 mmol/L and bicarbonate 20 mmol/L. His eGFR has fallen from 11 to 9 mL/min/1.73 m² over 6 months. His fistula is mature. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start haemodialysis now because eGFR is under 10"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue close follow-up and start dialysis when symptoms or signs appear"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start dialysis only when eGFR falls below 5"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start peritoneal dialysis now; HD can wait"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "An eGFR under 10 sounds like a threshold, but the IDEAL trial found no benefit from starting by number in a well patient."
+            }
+          ],
+          "C": [
+            {
+              "text": "Waiting for a number is the same error the other way: symptoms, not eGFR, decide."
+            }
+          ],
+          "D": [
+            {
+              "text": "PD is a fine modality, but the question is timing, not modality."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In IDEAL, a planned early start gave no survival or quality-of-life benefit. With no symptoms, controlled fluid, potassium and acid, and a ready fistula, he can be followed closely (monthly) and start when uraemic symptoms, fluid overload or uncontrolled biochemistry appear."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Start for symptoms, not a number."
+            }
+          ],
+          [
+            {
+              "text": "IDEAL: early start, no gain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No benefit from starting by eGFR alone."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "There is no lower threshold to wait for either."
+            }
+          ],
+          "D": [
+            {
+              "text": "Timing, not modality, is the issue."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Cooper BA et al. IDEAL trial, NEJM 2010"
+          },
+          {
+            "source": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dialysis",
+        "initiation"
+      ],
+      "teaches": [
+        "b-dial-ideal",
+        "b-dial-indications"
+      ]
+    },
+    {
+      "id": "q-dial-urgent",
+      "stem": [
+        {
+          "text": "A 45-year-old with untreated CKD presents with breathlessness, urea 240 mg/dL and creatinine 11 mg/dL. Potassium is 5.2 mmol/L. On examination there is a scratchy sound over the left sternal edge that changes with posture. What does he need?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Urgent haemodialysis"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "NSAIDs for pericarditis and review in a week"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Echocardiography first, then decide on dialysis next month"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Colchicine and prednisolone"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Pericarditis is usually treated with an NSAID, but in uraemia NSAIDs worsen kidney function and bleeding and do not address the cause."
+            }
+          ],
+          "C": [
+            {
+              "text": "An echo is useful to look for an effusion, but it must not delay dialysis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Colchicine helps idiopathic pericarditis; uraemic pericarditis responds to dialysis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A pericardial rub in a uraemic patient is uraemic pericarditis, an absolute indication for urgent dialysis. Dialyse without heparin, or with minimal heparin, because of the risk of haemorrhagic tamponade; get an echo alongside."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rub plus uraemia: dialyse today."
+            }
+          ],
+          [
+            {
+              "text": "Heparin-free sessions for uraemic pericarditis."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "NSAIDs harm here and miss the cause."
+            }
+          ],
+          "C": [
+            {
+              "text": "Echo must not delay dialysis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not the treatment of uraemic pericarditis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dialysis",
+        "uraemia"
+      ],
+      "teaches": [
+        "b-dial-indications"
+      ]
+    },
+    {
+      "id": "q-dial-ktv",
+      "stem": [
+        {
+          "text": "A man on thrice-weekly haemodialysis has a pre-dialysis urea of 150 mg/dL and a post-dialysis urea of 60 mg/dL. How do you read his dose?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "URR 60%: below the minimum; look for a delivery problem"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "URR 60%: adequate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "URR 40%: severely low"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "URR 150%: excellent"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "60% sounds like a pass mark, but KDOQI's minimum URR is 65% (about spKt/V 1.2)."
+            }
+          ],
+          "C": [
+            {
+              "text": "40% is the post as a fraction of pre (60/150); the URR is the fall, 90/150."
+            }
+          ],
+          "D": [
+            {
+              "text": "The ratio is of the fall to the starting value, not of pre to post."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "URR = (150 minus 60) divided by 150 = 60%. KDOQI 2015 targets spKt/V 1.4 with a minimum of 1.2, roughly URR 70% and 65%. Look for recirculation or access stenosis, a shortened session, low blood flow and sampling errors before changing the prescription."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "URR = fall divided by start."
+            }
+          ],
+          [
+            {
+              "text": "65% is the floor; 70% the aim."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Below the 65% minimum."
+            }
+          ],
+          "C": [
+            {
+              "text": "Arithmetic slip."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong formula."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDOQI 2015 Clinical Practice Guideline for Hemodialysis Adequacy"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dialysis",
+        "adequacy"
+      ],
+      "teaches": [
+        "b-dial-ktv"
+      ]
+    },
+    {
+      "id": "q-dial-hdf",
+      "stem": [
+        {
+          "text": "Which change to a haemodialysis prescription best increases the removal of beta-2 microglobulin?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "High-volume haemodiafiltration"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A higher dialysate potassium"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A lower dialysate temperature"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A smaller low-flux dialyser"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Dialysate potassium changes potassium removal, not middle molecules."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cool dialysate prevents hypotension, not amyloid."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low-flux membranes clear beta-2 microglobulin poorly; this makes it worse."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Beta-2 microglobulin (about 11.8 kDa) is a middle molecule cleared mainly by convection. High-flux membranes and especially haemodiafiltration remove more; high-volume HDF also lowered all-cause mortality in CONVINCE."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Middle molecules need convection."
+            }
+          ],
+          [
+            {
+              "text": "HDF: diffusion plus big convection."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Irrelevant to middle molecules."
+            }
+          ],
+          "C": [
+            {
+              "text": "For hypotension."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lowers clearance."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Blankestijn PJ et al. CONVINCE trial, NEJM 2023"
+          },
+          {
+            "source": "KDOQI 2015 Clinical Practice Guideline for Hemodialysis Adequacy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dialysis",
+        "haemodiafiltration"
+      ],
+      "teaches": [
+        "b-dial-principle",
+        "b-dial-modes"
+      ]
+    },
+    {
+      "id": "q-dial-access",
+      "stem": [
+        {
+          "text": "A 52-year-old right-handed teacher with CKD G4 (eGFR 17, falling) chooses haemodialysis. Her veins look good. Which is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Left radiocephalic fistula now, and no cannulas or blood draws in the left arm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Insert a tunnelled catheter now so it is ready"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Wait until she needs dialysis, then make a fistula"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Place a left arm PICC line for her blood tests"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A catheter is ready at once, but it carries the most infection and central stenosis; it is the bridge, not the plan."
+            }
+          ],
+          "C": [
+            {
+              "text": "A fistula can take months to mature; waiting means starting on a catheter."
+            }
+          ],
+          "D": [
+            {
+              "text": "A PICC in the arm meant for access damages the very veins the fistula needs."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For a patient expected to use HD, create a distal fistula in the non-dominant arm months ahead, and protect that arm's veins. KDOQI 2019 frames this in the ESKD Life-Plan."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Distal, non-dominant, early."
+            }
+          ],
+          [
+            {
+              "text": "Save the veins."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Catheter last."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too late; she will start on a catheter."
+            }
+          ],
+          "D": [
+            {
+              "text": "Destroys access veins."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDOQI 2019 Clinical Practice Guideline for Vascular Access"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dialysis",
+        "access"
+      ],
+      "teaches": [
+        "b-dial-access-plan",
+        "b-dial-access-table",
+        "b-dial-veins"
+      ]
+    },
+    {
+      "id": "q-dial-cvc",
+      "stem": [
+        {
+          "text": "A man on haemodialysis through a tunnelled jugular catheter develops rigors 30 minutes into his session. Temperature 39.2 °C. The exit site looks clean. What is the next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Blood cultures from the catheter and a vein, then IV vancomycin with gram-negative cover"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Paracetamol and finish the session; probably a pyrogen reaction"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Oral amoxicillin-clavulanate and review in 2 days"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Remove the catheter and wait for cultures before any antibiotic"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Pyrogen reactions exist, but rigors early in a session on a catheter are catheter bacteraemia until proven otherwise."
+            }
+          ],
+          "C": [
+            {
+              "text": "Oral treatment is too weak and does not cover MRSA."
+            }
+          ],
+          "D": [
+            {
+              "text": "Removal may be needed, but antibiotics must not wait."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Catheter-related bacteraemia is common and often staphylococcal. Take paired cultures, start vancomycin plus gram-negative cover, and remove the catheter for S. aureus, Pseudomonas, fungi, tunnel infection or persistent fever."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rigors on dialysis with a line: culture and treat."
+            }
+          ],
+          [
+            {
+              "text": "S. aureus: the line comes out."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Dangerous assumption."
+            }
+          ],
+          "C": [
+            {
+              "text": "Inadequate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Delays treatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "IDSA 2009 Clinical Practice Guidelines for Intravascular Catheter-Related Infection"
+          },
+          {
+            "source": "KDOQI 2019 Clinical Practice Guideline for Vascular Access"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dialysis",
+        "infection"
+      ],
+      "teaches": [
+        "b-dial-cvc-infection"
+      ]
+    },
+    {
+      "id": "q-dial-dds",
+      "stem": [
+        {
+          "text": "A 19-year-old with newly found kidney failure (urea 380 mg/dL) has his first haemodialysis for 4 hours at a blood flow of 350 mL/min. At the end he has headache, vomiting and then a seizure. What is the most likely cause?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Dialysis disequilibrium syndrome"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Hypoglycaemia from the dialysate"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Uraemic encephalopathy getting worse"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Type A dialyser reaction"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Hypoglycaemia can cause seizures, but standard dialysate contains glucose and the timing points to fast urea removal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Uraemia was being corrected, not worsening; the brain-blood osmotic gap is the cause."
+            }
+          ],
+          "D": [
+            {
+              "text": "Type A reactions occur in the first minutes and look like anaphylaxis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A long, efficient first session in a very uraemic patient lowered blood urea faster than brain urea, so water moved into the brain. Prevent with a short (about 2 hours), low-flow first session aiming for a 30 to 40% fall in urea."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "First session: short and gentle."
+            }
+          ],
+          [
+            {
+              "text": "Fast urea fall, swollen brain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Unlikely with glucose dialysate."
+            }
+          ],
+          "C": [
+            {
+              "text": "Uraemia was improving."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong timing and picture."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDOQI 2015 Clinical Practice Guideline for Hemodialysis Adequacy"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dialysis",
+        "complications"
+      ],
+      "teaches": [
+        "b-dial-dds",
+        "b-dial-acute-table"
+      ]
+    },
+    {
+      "id": "q-dial-idh",
+      "stem": [
+        {
+          "text": "A 70-year-old diabetic on haemodialysis has symptomatic hypotension in most sessions. Interdialytic weight gain is 4.5 kg on 60 kg. He takes amlodipine every morning. Which single change helps most?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cut dietary salt to reduce weight gain between sessions"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Raise the target dry weight by 3 kg"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Warm the dialysate to 38 °C"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Shorten the session to 3 hours"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A higher dry weight eases hypotension but leaves him fluid-overloaded, with LVH and worse survival."
+            }
+          ],
+          "C": [
+            {
+              "text": "Warm dialysate causes vasodilatation; cooler dialysate is what helps."
+            }
+          ],
+          "D": [
+            {
+              "text": "A shorter session needs faster ultrafiltration and makes it worse."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "His gain (7.5% of body weight) forces a fast ultrafiltration rate. Salt restriction cuts thirst and gain. Also hold the morning amlodipine on dialysis days, consider cool dialysate, longer or extra sessions, and midodrine if needed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Thirst follows salt."
+            }
+          ],
+          [
+            {
+              "text": "Fast ultrafiltration drops the pressure."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Trades hypotension for overload."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong direction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Faster ultrafiltration."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDOQI 2015 Clinical Practice Guideline for Hemodialysis Adequacy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dialysis",
+        "hypotension"
+      ],
+      "teaches": [
+        "b-dial-acute-table",
+        "b-dial-fluid"
+      ]
+    },
+    {
+      "id": "q-dial-pdp",
+      "stem": [
+        {
+          "text": "A woman on CAPD has abdominal pain and cloudy effluent. Effluent white cell count is 850/microlitre with 90% neutrophils. Gram stain shows no organisms. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Intraperitoneal vancomycin plus ceftazidime (or an aminoglycoside) now, culture already sent"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Wait for culture before antibiotics"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Oral ciprofloxacin at home"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Remove the PD catheter today"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Culture guides the later choice, but delay worsens outcome; start empirically."
+            }
+          ],
+          "C": [
+            {
+              "text": "Oral therapy alone is inadequate and misses gram-positives, the commonest cause."
+            }
+          ],
+          "D": [
+            {
+              "text": "Catheter removal is for refractory, fungal or relapsing peritonitis, not every episode."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This meets ISPD 2022 criteria. Give intraperitoneal empirical cover for gram-positives and gram-negatives, add antifungal prophylaxis, and tailor to culture. Remove the catheter if not clearing at 5 days."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cloudy bag: think peritonitis."
+            }
+          ],
+          [
+            {
+              "text": "Over 100 cells, over 50% neutrophils."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Do not wait."
+            }
+          ],
+          "C": [
+            {
+              "text": "Inadequate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Premature."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ISPD Peritonitis Guideline Recommendations: 2022 Update"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "peritoneal-dialysis",
+        "peritonitis"
+      ],
+      "teaches": [
+        "b-dial-peritonitis"
+      ]
+    },
+    {
+      "id": "q-dial-pd-choice",
+      "stem": [
+        {
+          "text": "Which patient is the poorest candidate for peritoneal dialysis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A man who had three laparotomies for adhesive bowel obstruction"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A schoolteacher who lives 80 km from the nearest dialysis unit"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A woman with heart failure who becomes hypotensive on haemodialysis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A young man waiting for a living donor transplant"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Distance is a reason for PD, not against it."
+            }
+          ],
+          "C": [
+            {
+              "text": "Haemodynamic instability on HD is a reason to prefer PD."
+            }
+          ],
+          "D": [
+            {
+              "text": "PD keeps residual function and preserves vessels before transplant; it suits him."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Extensive adhesions limit the peritoneal surface and fluid flow, and raise the risk of leaks and bowel injury. Unrepaired hernias and no capable person to do exchanges are other barriers."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Adhesions close the peritoneum."
+            }
+          ],
+          [
+            {
+              "text": "PD suits the distant, the unstable and the waiting."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Good candidate."
+            }
+          ],
+          "C": [
+            {
+              "text": "Good candidate."
+            }
+          ],
+          "D": [
+            {
+              "text": "Good candidate."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ISPD Peritonitis Guideline Recommendations: 2022 Update"
+          },
+          {
+            "source": "PMNDP guidelines for peritoneal dialysis, 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "peritoneal-dialysis"
+      ],
+      "teaches": [
+        "b-dial-pd-compare",
+        "b-dial-india-pd"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dial-options",
+      "front": [
+        {
+          "text": "Four treatments for kidney failure?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Transplant (best for those eligible), haemodialysis, peritoneal dialysis, conservative kidney management."
+        }
+      ],
+      "sourceBlockId": "b-dial-options",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-indications",
+      "front": [
+        {
+          "text": "Urgent indications for dialysis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Uraemic pericarditis or pleuritis, encephalopathy, refractory fluid overload, hyperkalaemia or acidosis, malnutrition, uraemic bleeding."
+        }
+      ],
+      "sourceBlockId": "b-dial-indications",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-ideal",
+      "front": [
+        {
+          "text": "What did the IDEAL trial show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Planned early dialysis start (eGFR 10 to 14) gave no survival benefit over a symptom-led late start."
+        }
+      ],
+      "sourceBlockId": "b-dial-ideal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-pmndp",
+      "front": [
+        {
+          "text": "What does PMNDP provide?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Free haemodialysis for BPL families in district hospitals (2016, NHM, mostly PPP); PD added in 2019."
+        }
+      ],
+      "sourceBlockId": "b-dial-india-pmndp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-ktv",
+      "front": [
+        {
+          "text": "KDOQI 2015 HD dose targets?"
+        }
+      ],
+      "back": [
+        {
+          "text": "spKt/V target 1.4 per session, minimum delivered 1.2 (thrice weekly); URR about 70% target, 65% minimum."
+        }
+      ],
+      "sourceBlockId": "b-dial-ktv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-urr",
+      "front": [
+        {
+          "text": "Formula for URR?"
+        }
+      ],
+      "back": [
+        {
+          "text": "(Pre-dialysis urea minus post-dialysis urea) divided by pre-dialysis urea."
+        }
+      ],
+      "sourceBlockId": "b-dial-ktv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-dryweight",
+      "front": [
+        {
+          "text": "What is dry weight?"
+        }
+      ],
+      "back": [
+        {
+          "text": "The lowest post-dialysis weight tolerated without symptoms or hypotension, with no oedema."
+        }
+      ],
+      "sourceBlockId": "b-dial-fluid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-hdf",
+      "front": [
+        {
+          "text": "Which mode best clears beta-2 microglobulin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Haemodiafiltration (convection); high-volume HDF lowered mortality in CONVINCE (2023)."
+        }
+      ],
+      "sourceBlockId": "b-dial-modes",
+      "kind": "manual",
+      "sourcePart": "r-hdf"
+    },
+    {
+      "id": "c-dial-rule6",
+      "front": [
+        {
+          "text": "Rule of sixes for fistula maturation?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Flow over 600 mL/min, diameter over 6 mm, depth under 6 mm, at about 6 weeks."
+        }
+      ],
+      "sourceBlockId": "b-dial-maturation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-veins",
+      "front": [
+        {
+          "text": "How do you protect future access?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No cannulas, blood draws or PICC lines in the non-dominant arm; never a subclavian catheter."
+        }
+      ],
+      "sourceBlockId": "b-dial-veins",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-steal",
+      "front": [
+        {
+          "text": "Steal syndrome after an AV access?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cold, painful, numb or weak hand, esp. brachial access in older diabetics; severe cases need banding, DRIL or ligation."
+        }
+      ],
+      "sourceBlockId": "b-dial-steal-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-dds",
+      "front": [
+        {
+          "text": "How to prevent dialysis disequilibrium?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Short first session (about 2 h), low blood flow, small dialyser, aim for 30 to 40% fall in urea."
+        }
+      ],
+      "sourceBlockId": "b-dial-dds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-idh",
+      "front": [
+        {
+          "text": "Commonest complication during HD, and prevention?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hypotension: less salt, reassess dry weight, cool dialysate, longer sessions, hold antihypertensives, midodrine."
+        }
+      ],
+      "sourceBlockId": "b-dial-acute-table",
+      "kind": "manual",
+      "sourcePart": "r-idh"
+    },
+    {
+      "id": "c-dial-amyloid",
+      "front": [
+        {
+          "text": "Dialysis-related amyloidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Beta-2 microglobulin deposits: carpal tunnel syndrome, bone cysts, arthropathy."
+        }
+      ],
+      "sourceBlockId": "b-dial-longterm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-hcv",
+      "front": [
+        {
+          "text": "Hepatitis screening on HD (KDIGO)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "HBsAg, anti-HCV and HIV at start; HCV every 6 months; hepatitis B vaccine 40 micrograms at 0, 1, 2, 6 months."
+        }
+      ],
+      "sourceBlockId": "b-dial-india-hcv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-pdp",
+      "front": [
+        {
+          "text": "ISPD 2022 diagnosis of PD peritonitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Two of: pain or cloudy fluid; effluent WBC over 100/microlitre with over 50% neutrophils; positive culture."
+        }
+      ],
+      "sourceBlockId": "b-dial-peritonitis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-icodextrin",
+      "front": [
+        {
+          "text": "Icodextrin pitfall?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Maltose reads as glucose on GDH-PQQ meters: falsely high glucose, risk of insulin-induced hypoglycaemia."
+        }
+      ],
+      "sourceBlockId": "b-dial-icodextrin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dial-remove",
+      "front": [
+        {
+          "text": "When to remove a PD catheter in peritonitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Refractory (not clearing after 5 days), fungal, relapsing, or with tunnel infection."
+        }
+      ],
+      "sourceBlockId": "b-dial-catheter-trap",
+      "kind": "manual"
+    }
+  ]
+}

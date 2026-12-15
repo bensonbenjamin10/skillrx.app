@@ -40,3 +40,19 @@ None.
 11. Water, rest, shade: Wesseling et al BMJ Glob Health 2020 citation (title and year), and the claim that programmes
     in Central American sugarcane workers reduced kidney injury (Adelante Initiative).
 12. Leptospirosis states list and the NPPCL source name.
+
+## Verified (reviewer, 15 Dec 2026)
+
+- 1–3: AIN share and triad under 10% match standard nephrology teaching (Harrison's 21e ch. 316). Muriithi CJASN 2013:
+  urine eosinophils at 1% threshold in about 31% of biopsy-proven AIN, common in ATN and others. Kept.
+- 4: Steroid evidence is observational only (González Kidney Int 2008; systematic review Kidney Int Rep 2025); the
+  Danish PRAISE RCT (NCT04376216) has not reported. Text changed to "no completed randomised trial". Regimen kept
+  as "a common regimen". No KDIGO or ERA guideline specific to AIN exists; KDIGO AKI 2012 kept as general AKI source.
+- 5: FIXED. ASCO irAE guideline: grade 2 nephritis (creatinine 2–3x baseline) hold ICI, prednisone 0.5–1 mg/kg/day;
+  grade 3–4 1–2 mg/kg/day; discuss resuming after recovery. "0.8 to 1" changed to "0.5 to 1 (1 to 2 if severe)" in
+  `b-tin-ici` text and card. Q4 (creatinine 0.9 to 2.4, grade 2) still correct.
+- 6–8, 12: standard teaching; kept.
+- 9: Tatapudi Kidney Int Rep 2019;4(3):380-389 confirmed: 2,210 adults screened, CKD 18.2% ("about one in five"),
+  CKDu 73% of CKD; 63% under 47 years. Palasa kidney research centre and Uddanam water project inaugurated Dec 2023.
+- 10: Jayatilake BMC Nephrol 2013;14:180 confirmed.
+- 11: FIXED. Wesseling 2020 is in Rev Panam Salud Publica 2020;44:e15, not BMJ Glob Health; citation corrected.

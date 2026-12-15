@@ -58,3 +58,20 @@ Checked: licence_code "CC BY" in the S3 JSON; 750 x 540 px; looked at by eye; no
 12. Polyp guideline: 2022 European joint guideline (Foley KG et al, Eur Radiol 2022) thresholds and the risk factors,
     including "Asian Indian ethnicity", and follow-up schedule (6 months, 1 year, 2 years; growth 2 mm or more).
 13. EPISOD trial (Cotton PB et al, JAMA 2014) wording for post-cholecystectomy pain.
+
+## Reviewer check (15 Dec 2026, a different agent from the builder)
+
+- Confirmed against TG18 (Yokoe 2018 diagnostic/severity criteria; Okamoto 2018 flowchart; Gomi 2018 antimicrobials):
+  items 7 (criteria, grades, CCI/ASA, FOSF and negative predictors, 24 h / 4 to 7 days). Fixed: grade III pressor
+  criterion now "any dose of noradrenaline, or dopamine 5 µg/kg/min or more"; grade III early-surgery bullet now
+  carries CCI 3 or less and ASA 2 or less.
+- Item 12 confirmed against Foley KG et al, Eur Radiol 2022 (10 mm; 6 to 9 mm with risk factor; age over 60, PSC,
+  Asian Indian ethnicity, sessile including focal wall thickening over 4 mm; follow-up 6 months, 1 and 2 years; growth
+  2 mm). Sessile wording aligned.
+- Item 8: softened to "up to a third". Early-surgery pearl: "no readmissions" changed to "fewer readmissions".
+- Gallstone ileus: Rigler's triad is a plain-film sign, best seen on CT; wording fixed.
+- Items 1 to 6, 9, 11, 13: consistent with Harrison and standard sources (Gracie and Ransohoff; Khuroo Gut 1989;30:201;
+  Unisa HPB 2011;13:117; EPISOD JAMA 2014). Kept.
+- Item 10, still uncertain: the NCVBDC 2014 dengue guideline text found does not mention the gallbladder; WHO SEARO 2011
+  added as a reference to `q-bgc-dengue`. Gallbladder wall oedema as a plasma-leak sign is well supported in Indian
+  ultrasound series (e.g. PMC6283506) but its exact guideline wording was not retrieved.

@@ -35,3 +35,12 @@ video, no active lesson (the chapter's one lesson is in `uti-cystitis-pyelonephr
 8. EAU 2025 recommendation of transperineal biopsy to reduce infection.
 9. India blocks: ICMR stewardship (2018) and Indian ASB-in-pregnancy prevalence "roughly 5 to 10%" are general,
    not quoted from a single statement.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- IDSA 2019 ASB (items 1, 3): groups, delirium advice, 4 to 7 days in pregnancy, 20 to 35% pyelonephritis: confirmed.
+  Item 2 corrected: older community women about 10 to 20% (IDSA 2019 range 10.8 to 16%), not "a fifth or more".
+- CAUTI (item 4): 7 days kept, but IDSA 2025 notes catheterised patients were excluded from short-course trials;
+  `i-dur` now says 10 to 14 days if the response is delayed or the catheter stays. Consistent with topic 1.
+- Items 5 to 8 (candiduria, EAU recurrent UTI and prostatitis, transperineal biopsy, ALTAR, MERIT, Hooton): consistent
+  with sources named; not changed. Item 9 remains general.

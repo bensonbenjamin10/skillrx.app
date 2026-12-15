@@ -43,3 +43,19 @@ Licence checked from PMC13685014.1.json: `license_code` "CC BY". 1600 x 2113 px.
 11. Uric acid alkalinisation target pH 6.0 to 6.5; cystine pH about 7.0 or higher and urine 3 L or more.
 12. India stone belt states and the Ganesamoni and Singh 2012 chapter citation (title, book, publisher).
 13. Lumasiran and nedosiran approval for primary hyperoxaluria.
+
+## Verified (reviewer, 15 Dec 2026)
+
+- AUA guidelines updated: Medical Management of Kidney Stones: AUA Guideline (2026), J Urol, released 30 Jul 2026
+  (urine 2.5 L/day and thiazide for recurrent calcium stones with high urine calcium unchanged; allopurinol for
+  recurrent CaOx with high urine uric acid). Surgical Management of Kidney and Ureteral Stones: AUA Guideline (2026),
+  released Nov 2025: MET with alpha-blockers for distal ureteric stones 10 mm or less (about 30 days), drain an
+  obstructed infected kidney by stent or nephrostomy, ultrasound first in pregnancy. FIXED: all citations of the
+  2014/2019 and 2016 AUA guidelines now cite the 2026 versions; "The AUA advises" 24-h urine wording generalised.
+- 3, 4, 6: EAU 2025 pocket guideline confirmed (US primary, NCCT to confirm; pregnancy US, MRI, low-dose CT; MET for
+  distal stones over 5 mm; kidney stones under 10 mm SWL/RIRS, 10–20 mm SWL or endourology, over 20 mm PCNL).
+- 11: FIXED. EAU: uric acid prevention pH 6.2–6.8, dissolution 7.0–7.2; cystine pH 7.5–8.5 and at least 3 L.
+  Table, highlight and card now give 6.2–6.8 (prevent) and 7.0–7.2 (dissolve); cystine "above 7.0 (EAU 7.5 or higher)".
+- Indinavir CT-invisible claim narrowed to indinavir only.
+- 8–10: Borghi 2002 NEJM 346:77-84 (20% vs 38% at 5 years); NOSTONE Dhayat NEJM 2023: no benefit of HCTZ. Kept.
+- 1, 2, 5, 7, 12, 13: standard figures; kept (AUA 2026 cites recurrence 20–67% at 5–10 years, compatible).

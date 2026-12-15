@@ -65,3 +65,20 @@ in the article is only in Figure 2, not used).
 14. "About 1 in 100 gallbladders removed for stones holds an unsuspected cancer" (series range 0.2 to 3%).
 15. Treatment table: T1a simple cholecystectomy; T1b and beyond re-resection of IVb/V and nodes; BILCAP adjuvant
     capecitabine; TOPAZ-1 and KEYNOTE-966; no percutaneous biopsy of a resectable mass (ICMR 2019 consensus wording).
+
+## Reviewer check (15 Dec 2026, a different agent from the builder)
+
+- Item 2 confirmed (ASGE 2019 Buxbaum: high = stone on imaging, bilirubin above 4 with dilated CBD, cholangitis;
+  intermediate = abnormal liver tests, age over 55, dilated CBD).
+- Items 3 and 8 confirmed from the ESGE 2019 full text (Manes, Endoscopy 2019): ERCP without cholangitis only with a
+  stone on imaging, EUS/MRCP otherwise; cholecystectomy within 2 weeks of ERCP; limited sphincterotomy plus large-balloon
+  dilation first line for difficult stones; cholangioscopy lithotripsy; temporary plastic stent; drainage within 12 h
+  for septic shock and 48 to 72 h for moderate. Fixed: "72 hours as the outer limit" now "within 48 to 72 hours".
+- Item 6 fixed: PONCHO (Lancet 2015) primary outcome 17% vs 5%, not "halves"; APEC wording correct.
+- Item 7, 9 confirmed against TG18 (Kiriyama 2018; Gomi 2018).
+- Item 10 fixed: ICMR has a standard treatment workflow "Common bile duct stone" (icmr.gov.in STWs); source renamed.
+- Item 14 fixed: incidental cancer pearl now "roughly 1 in 100 in north Indian series (0.4 to 2%; fewer in the West)",
+  from Indian series reviewed in PMC8329893.
+- Items 11 to 13, 15: consistent with AASLD 2022 PSC (surveillance MRI/MRCP with or without CA 19-9; colonoscopy every
+  1 to 2 years), EASL PBC 2017, elafibranor and seladelpar approvals 2024, Sharma A, JCO 2010, BILCAP, TOPAZ-1,
+  KEYNOTE-966. Kept.

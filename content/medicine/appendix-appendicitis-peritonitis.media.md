@@ -50,3 +50,15 @@ periappendiceal fat stranding.
 10. Runyon's criteria (two of protein > 1 g/dL, glucose < 50 mg/dL, LDH > serum ULN).
 11. Ascitic ADA cut-off about 39 U/L (Riquelme 2006 meta-analysis: 39 to 40 U/L); culture positive "about a third".
 12. INDEX-TB (2016): 6 months for abdominal TB; Cochrane 2016 (Jullien) six versus nine months.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: AIR score items and bands (Andersson 2008; WSES 2020), Alvarado items and bands, WSES 2020 on Alvarado,
+  low-risk discharge, delay up to 24 h, single pre-operative dose, no post-operative antibiotics for uncomplicated
+  disease, 3 to 5 days for complicated, no routine interval appendicectomy, colonoscopy and interval CT over 40 (items
+  1, 2, 5, 6). CODA 1552 adults, 29% at 90 days, 41% with appendicolith (item 3); APPAC 27% at 1 year, 39% at 5 years
+  (item 4); STOP-IT 4 ± 1 days (item 9); Runyon's criteria (item 10); ADA about 39 U/L (item 11); INDEX-TB 6 months
+  for abdominal TB (item 12).
+- SBP cross-reference checked against `cirrhosis-complications`: PMN 250/mm3, third-generation cephalosporin plus
+  albumin. Consistent. No changes needed in this topic.
+- Still approximate: abscess drainage threshold (3 to 4 cm) and culture positivity "about a third" vary by source.
