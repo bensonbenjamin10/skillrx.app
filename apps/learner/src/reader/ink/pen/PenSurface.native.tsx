@@ -1,0 +1,221 @@
+import type { InkPoint } from '@skillrx/contracts';
+import { useEffect, useMemo, useRef, type ComponentRef, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { GestureDetector, GestureStateManager, PointerType, useHoverGesture, useManualGesture, useSimultaneousGestures, type GestureTouchEvent } from 'react-native-gesture-handler';
+import { newAttemptId } from '../../model';
+import { useReaderTheme } from '../../theme';
+import { announce } from '../focus';
+import { inkColour } from '../paint';
+import { useInkHere } from '../useInkHere';
+import { hitLinesOf, strokeChange } from './commit';
+import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
+import { nearHover, type HoverMark, type Pointer } from './input';
+import { measureOrigins, originsNear } from './measure';
+import type { PenTool } from './mode';
+import { eraseChange } from './steps';
+import { TOUCH_IDLE, touchStep, type Touch, type TouchEffect, type TouchEvent } from './touch';
+import type { PenWiring } from './wiring';
+
+/** The stroke being drawn: its points in the surface's px, and the live line it paints (taken off only if still its own). */
+interface Stroke {
+  tool: PenTool;
+  points: InkPoint[];
+  live: readonly InkPoint[] | null;
+  eraser: { lines: HitLine[] | null; hits: Set<string>; from: number } | null;
+}
+
+const EMPTY: ReadonlySet<string> = new Set();
+const reportedOf = (t: PointerType): Pointer => (t === PointerType.STYLUS ? 'stylus' : t === PointerType.TOUCH ? 'touch' : 'other');
+type TouchData = GestureTouchEvent['allTouches'][number];
+const touchOf = (x: TouchData): Touch => ({ id: x.id, at: { x: x.x, y: x.y }, abs: { x: x.absoluteX, y: x.absoluteY } });
+const yes = () => true;
+/** Frames the live line stays after a lift, until the block's own layer has drawn the stroke (L3: no blink). */
+const KEEP_FRAMES = 3;
+const afterFrames = (n: number, run: () => void): void => void requestAnimationFrame(() => (n > 1 ? afterFrames(n - 1, run) : run()));
+
+/**
+ * The pen's input adapter (R1-167, iOS and Android): with `GestureRoot`, the only code that loads Gesture Handler, and
+ * only with the pen on (`PenArea.native.tsx`). It lies over the whole of the note's scroll content (the column, its
+ * margins and the mark lane: H2), and feeds each touch to the touch machine (`touch.ts`), doing what it says: hold the
+ * touch, give it to the page, draw. A hovering pen shows a dot where it will land, and tells a pen that lands next to a
+ * resting finger from the finger (H1).
+ *
+ * With the tools closed the gesture does not cancel the note's own presses when it holds a pen's touch (so a pen's tap on
+ * an option still presses it); once the pen draws, the surface takes the touch from them. With the tools open a pen
+ * never presses. With "Draw with a finger" on, links and options wait until Done (a tap is not a press).
+ */
+export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactNode }) {
+  const here = useInkHere();
+  const t = useReaderTheme();
+  const surface = useRef<ComponentRef<typeof View>>(null);
+  const now = useRef({ pen, here, t });
+  now.current = { pen, here, t };
+  const state = useRef(TOUCH_IDLE);
+  const stroke = useRef<Stroke | null>(null);
+  const hover = useRef<HoverMark | null>(null);
+
+  const origins = useMemo(() => originsNear((ids) => measureOrigins(surface.current, now.current.pen.origins, now.current.pen.blocks)(ids), () => now.current.pen.blocks.map((b) => b.id)), []);
+  useEffect(() => origins.clear(), [origins, pen.blocks, here]);
+
+  const handlers = useMemo(() => {
+    const sweep = (s: Stroke) => {
+      const e = s.eraser;
+      if (!e?.lines) return;
+      let fresh = false;
+      for (let i = Math.max(0, e.from - 1); i < s.points.length; i++) {
+        for (const id of sweepHits(s.points[Math.max(0, i - 1)]!, s.points[i]!, e.lines, ERASER_RADIUS)) {
+          if (e.hits.has(id)) continue;
+          e.hits.add(id);
+          fresh = true;
+        }
+      }
+      e.from = s.points.length;
+      if (fresh) now.current.pen.hiding.set(new Set(e.hits));
+    };
+    const endLive = (s: Stroke) => {
+      const { live } = now.current.pen;
+      if (s.live && live.get().stroke?.points === s.live) live.end();
+    };
+    const draw = (from: Touch) => {
+      const { pen: p, t: theme } = now.current;
+      if (!p.mode.open) {
+        p.act({ kind: 'penTouched' });
+        announce('Pen tools open');
+      }
+      const tool = p.mode.tool;
+      p.live.start(tool, tool === 'highlighter' ? theme.penHighlighter : inkColour(theme, p.mode.colour), [from.abs]);
+      const s: Stroke = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: tool === 'eraser' ? { lines: null, hits: new Set(), from: 0 } : null };
+      stroke.current = s;
+      if (!s.eraser) return;
+      const over = p.over.current;
+      void measureOrigins(surface.current, p.origins, p.blocks)([...over.keys()]).then((rects) => {
+        if (stroke.current !== s || !s.eraser) return;
+        s.eraser.lines = hitLinesOf(over, rects);
+        sweep(s);
+      });
+    };
+    const point = (at: Touch) => {
+      const s = stroke.current;
+      if (!s) return;
+      s.points.push(at.at);
+      now.current.pen.live.add(at.abs);
+      if (s.eraser) sweep(s);
+    };
+    const lift = () => {
+      const s = stroke.current;
+      stroke.current = null;
+      if (!s) return;
+      const p = now.current.pen;
+      if (s.tool === 'eraser') {
+        endLive(s);
+        const hits = [...(s.eraser?.hits ?? [])];
+        if (hits.length) {
+          const id = newAttemptId();
+          p.store.make(eraseChange(id, p.topic, p.version, hits));
+          p.erased(hits.length, id);
+        }
+        p.hiding.set(EMPTY);
+        return;
+      }
+      const drawn = { tool: s.tool, colour: s.tool === 'highlighter' ? ('yellow' as const) : p.mode.colour, points: s.points };
+      const writing = { topic: p.topic, version: p.version, blocks: p.blocks, here: now.current.here, device: p.device, newId: newAttemptId };
+      void strokeChange(drawn, origins.near, writing)
+        .then((c) => c && p.store.make(c))
+        .catch((err: unknown) => console.warn('READER_PEN_STROKE_FAILED', err instanceof Error ? err.name : 'UNKNOWN'))
+        // The live line stays until the block's layer has drawn the stroke, so nothing blinks between the two (L3).
+        .finally(() => afterFrames(KEEP_FRAMES, () => endLive(s)));
+    };
+    const drop = () => {
+      const s = stroke.current;
+      stroke.current = null;
+      if (!s) return;
+      endLive(s);
+      if (s.eraser) now.current.pen.hiding.set(EMPTY);
+    };
+    const apply = (tag: number, f: TouchEffect) => {
+      switch (f.kind) {
+        case 'activate':
+          return GestureStateManager.activate(tag);
+        case 'fail':
+          return GestureStateManager.fail(tag);
+        case 'end':
+          return GestureStateManager.deactivate(tag);
+        case 'draw':
+          return draw(f.from);
+        case 'point':
+          return point(f.at);
+        case 'lift':
+          return lift();
+        case 'drop':
+          return drop();
+      }
+    };
+    const run = (tag: number, e: TouchEvent) => {
+      const r = touchStep(state.current, e, now.current.pen.mode);
+      state.current = r.state;
+      for (const f of r.effects) apply(tag, f);
+    };
+    return {
+      down(e: GestureTouchEvent) {
+        for (const x of e.changedTouches) {
+          const touch = touchOf(x);
+          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, Date.now()) });
+        }
+      },
+      move: (e: GestureTouchEvent) => run(e.handlerTag, { kind: 'move', touches: e.changedTouches.map(touchOf) }),
+      up(e: GestureTouchEvent) {
+        const ids = e.changedTouches.map((x) => x.id);
+        run(e.handlerTag, { kind: 'up', ids, left: e.allTouches.filter((x) => !ids.includes(x.id)).length });
+      },
+      cancel: (e: { handlerTag: number }) => run(e.handlerTag, { kind: 'cancel' }),
+      /** While a stroke is drawn, the surface takes the touch from the press under it (with the tools closed). */
+      holds: () => !!state.current.follow?.drawing,
+    };
+  }, [origins]);
+
+  const open = pen.mode.open;
+  const draw = useManualGesture(
+    useMemo(
+      () => ({
+        runOnJS: true,
+        disableReanimated: true,
+        // With the tools closed a held pen's tap must still press (an option, a link); open, a pen never presses.
+        cancelsJSResponder: open,
+        cancelsTouchesInView: open,
+        onTouchesDown: handlers.down,
+        onTouchesMove: handlers.move,
+        onTouchesUp: handlers.up,
+        onTouchesCancel: handlers.cancel,
+        onFinalize: (e: { canceled: boolean; handlerTag: number }) => void (e.canceled && handlers.cancel(e)),
+      }),
+      [handlers, open],
+    ),
+  );
+  const hovering = useHoverGesture(
+    useMemo(
+      () => ({
+        runOnJS: true,
+        disableReanimated: true,
+        onUpdate: (e: { pointerType: PointerType; absoluteX: number; absoluteY: number }) => {
+          const stylus = e.pointerType === PointerType.STYLUS;
+          const at = { x: e.absoluteX, y: e.absoluteY };
+          if (stylus) hover.current = { at, t: Date.now() };
+          now.current.pen.live.hoverAt(stylus ? at : null);
+        },
+        onFinalize: () => now.current.pen.live.hoverAt(null),
+      }),
+      [],
+    ),
+  );
+  const both = useSimultaneousGestures(draw, hovering);
+  const fingerDraws = pen.mode.open && pen.mode.finger;
+  return (
+    <GestureDetector gesture={both}>
+      <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : undefined} onMoveShouldSetResponderCapture={handlers.holds}>
+        {children}
+      </View>
+    </GestureDetector>
+  );
+}
+
+const styles = StyleSheet.create({ surface: { flexGrow: 1 } });

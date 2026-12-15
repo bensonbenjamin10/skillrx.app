@@ -33,7 +33,7 @@ export interface NoteInkSource {
   origins: Registry<InkOrigin>;
   /** Where focus may go after Delete or Keep it: a block's first ink card, or a section's heading. */
   targets: Registry<unknown>;
-  /** The pen (R1-167, the apps only): `lines` then hold her saved ink and this session's strokes together. */
+  /** The pen (R1-167, the apps only): its strokes join `lines` where the ink is planned (`usePenLines`). */
   pen?: PenWiring;
 }
 

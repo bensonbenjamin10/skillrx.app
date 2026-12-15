@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { InkContext, type NoteInk } from './InkContext';
 import { announce, moveFocusTo } from './focus';
-import { PenArea } from './pen/PenArea';
+import { useEraserSees, usePenLines } from './pen/usePenLines';
 import { EMPTY_PLAN, focusAfterSettle, planInk, type InkSize } from './plan';
 import { SETTLED_WORDS, type InkSettle } from './settle';
 import { useInkHere } from './useInkHere';
@@ -24,8 +24,11 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
       return was && was.width === s.width && was.height === s.height ? m : new Map(m).set(block, s);
     });
   }, []);
-  const { lines, blocks, every, stale, settle: send, origins, targets } = source;
+  const { blocks, every, stale, settle: send, origins, targets, pen } = source;
+  // With the pen, this session's strokes join her saved ink here, so a stroke redraws the ink and not the reader (M2).
+  const lines = usePenLines(source.lines, pen);
   const plan = useMemo(() => (lines ? planInk({ lines, blocks, every, here, sizes, stale }) : EMPTY_PLAN), [lines, blocks, every, here, sizes, stale]);
+  useEraserSees(plan, pen);
   const latest = useRef(plan);
   latest.current = plan;
   const settled = useRef<{ from: string; how: InkSettle } | null>(null);
@@ -54,6 +57,6 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
     return () => clearTimeout(t);
   }, [tick, blocks, targets]);
   const value = useMemo<NoteInk>(() => ({ plan, sizes, measure, settle, origins, targets }), [plan, sizes, measure, settle, origins, targets]);
-  // With the pen (the apps), the note's content is the pen's surface: it is given her ink as planned here.
-  return <InkContext.Provider value={value}>{source.pen ? <PenArea pen={source.pen}>{children}</PenArea> : children}</InkContext.Provider>;
+  // The pen's surface is not here but round the whole of the note's scroll content (`ReaderScreen`'s `surface`, H2).
+  return <InkContext.Provider value={value}>{children}</InkContext.Provider>;
 }

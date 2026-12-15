@@ -1,6 +1,6 @@
-import type { Block, InkSpace } from '@skillrx/contracts';
+import type { Block, InkPoint, InkSpace } from '@skillrx/contracts';
 import type { InkOrigin, Registry } from '../registry';
-import type { MeasureOrigins } from './commit';
+import type { MeasureOrigins, RectsNear } from './commit';
 import type { OriginRect } from './hit';
 
 type Measurable = { measureLayout?: (relativeTo: unknown, ok: (x: number, y: number, width: number, height: number) => void, fail?: () => void) => void };
@@ -27,4 +27,33 @@ export function measureOrigins(surface: unknown, origins: Registry<InkOrigin>, b
           }),
       ),
     ).then((rs) => rs.filter((r): r is OriginRect => r !== null));
+}
+
+/** How far above and below a stroke's first point (px) the blocks it may belong to are looked for. */
+export const NEAR_REACH_PX = 600;
+
+/** The blocks whose rect comes within `reach` px of `p` up or down (a wide table's too, when it does). */
+export function idsNear(rects: readonly OriginRect[], p: InkPoint, reach = NEAR_REACH_PX): string[] {
+  return rects.filter((r) => r.y - reach <= p.y && p.y <= r.y + r.height + reach).map((r) => r.block);
+}
+
+/**
+ * A stroke's blocks, measured lazily (review M2): every origin is measured once, and kept until the surface's layout
+ * changes (`clear`); each stroke then measures afresh only the blocks around its first point, so a table scrolled
+ * sideways or a block that moved is read as it is now. With none near (a margin far below the note), the kept ones.
+ */
+export function originsNear(measure: MeasureOrigins, ids: () => readonly string[]): { near: RectsNear; clear: () => void } {
+  let kept: Promise<OriginRect[]> | null = null;
+  return {
+    near: async (p) => {
+      const all = await (kept ??= measure(ids()));
+      const around = idsNear(all, p);
+      if (!around.length) return all;
+      const fresh = await measure(around);
+      return fresh.length ? fresh : all;
+    },
+    clear: () => {
+      kept = null;
+    },
+  };
 }

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { planInk } from '../plan';
 import { BLOCKS, EVERY, TABLET_HERE } from '../testInk';
-import { hitLinesOf, strokeChange, type MeasureOrigins } from './commit';
+import { hitLinesOf, strokeChange } from './commit';
 import { ERASER_RADIUS, sweepHits, type OriginRect } from './hit';
-import { firstTouch, whileWaiting } from './input';
 import { erasedWords, PEN_START, penMode } from './mode';
 import { eraseChange, shownLines, wire } from './steps';
 import { createPenStore } from './store';
+import { TOUCH_IDLE, touchStep, type TouchEvent, type TouchMode } from './touch';
 
 let n = 0;
 const newId = () => `66666666-6666-4666-8666-${String(++n).padStart(12, '0')}`;
@@ -16,7 +16,16 @@ const RECTS: OriginRect[] = [
   { block: 'b-a', x: 0, y: 50, width: 680, height: 120, own: false, space: 'px' },
   { block: 'b-b', x: 0, y: 180, width: 680, height: 120, own: false, space: 'px' },
 ];
-const measure: MeasureOrigins = async (ids) => RECTS.filter((r) => ids.includes(r.block));
+const rects = async () => RECTS;
+const kinds = (events: TouchEvent[], m: TouchMode) => {
+  let s = TOUCH_IDLE;
+  return events.flatMap((e) => {
+    const r = touchStep(s, e, m);
+    s = r.state;
+    return r.effects.map((f) => f.kind);
+  });
+};
+const pt = (x: number) => ({ id: 1, at: { x, y: 60 }, abs: { x, y: 260 } });
 const writing = { topic: 'fuo', version: 2, blocks: BLOCKS, here: TABLET_HERE, device: 'tablet' as const, newId };
 const plan = (lines: Parameters<typeof planInk>[0]['lines']) => planInk({ lines, blocks: BLOCKS, every: EVERY, here: TABLET_HERE, sizes: new Map(), stale: false });
 
@@ -32,11 +41,10 @@ describe('a doctor writes on the note with her pen', () => {
     let mode = PEN_START;
 
     // 1. Her pen touches the note: it writes, and the tools open by themselves. Her finger still scrolls.
-    expect(firstTouch(mode, 'stylus', 1)).toBe('wait');
-    expect(whileWaiting('stylus', 3, 1)).toBe('draw');
+    expect(kinds([{ kind: 'down', touch: pt(100), reported: 'stylus', near: true }, { kind: 'move', touches: [pt(103)] }], mode)).toEqual(['activate', 'draw', 'point']);
     mode = penMode(mode, { kind: 'penTouched' });
     expect(mode.open).toBe(true);
-    expect(firstTouch(mode, 'touch', 1)).toBe('pass');
+    expect(kinds([{ kind: 'down', touch: pt(100), reported: 'touch', near: false }, { kind: 'move', touches: [pt(200)] }, { kind: 'up', ids: [1], left: 0 }], mode)).toEqual(['fail']);
 
     // 2. She rings words in b-a and underlines two lines of b-b: three strokes, three changes, drawn over the words.
     const strokes = [
@@ -45,7 +53,7 @@ describe('a doctor writes on the note with her pen', () => {
       [{ x: 40, y: 250 }, { x: 300, y: 251 }],
     ];
     for (const points of strokes) {
-      const c = await strokeChange({ tool: 'pen', colour: mode.colour, points }, measure, writing);
+      const c = await strokeChange({ tool: 'pen', colour: mode.colour, points }, rects, writing);
       store.make(c!);
     }
     const drawn = store.get().changes.flatMap((c) => c.lines);
@@ -77,7 +85,7 @@ describe('a doctor writes on the note with her pen', () => {
     // 6. Done: the tools close, and a finger scrolls (a pen still writes, and opens them again).
     mode = penMode(mode, { kind: 'done' });
     expect(mode.open).toBe(false);
-    expect(firstTouch(mode, 'touch', 1)).toBe('pass');
+    expect(kinds([{ kind: 'down', touch: pt(100), reported: 'touch', near: false }, { kind: 'move', touches: [pt(200)] }, { kind: 'up', ids: [1], left: 0 }], mode)).toEqual(['fail']);
     p = plan(shownLines([], store.get())!);
     expect(p.over.size).toBe(0);
   });

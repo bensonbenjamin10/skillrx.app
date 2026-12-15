@@ -18,4 +18,10 @@ export default tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },
+  {
+    // The pen (R1-167, review M7) loads Gesture Handler only when its build flag is on: a `require` behind the inlined
+    // flag, which the bundler drops with the flag off. Only these two modules may be loaded that way.
+    files: ['apps/learner/src/reader/ink/pen/*.native.tsx'],
+    rules: { '@typescript-eslint/no-require-imports': ['error', { allow: ['^react-native-gesture-handler$', '^\\./PenSurface\\.native$'] }] },
+  },
 );

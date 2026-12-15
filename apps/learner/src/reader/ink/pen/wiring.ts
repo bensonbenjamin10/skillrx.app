@@ -1,10 +1,16 @@
 import type { Block } from '@skillrx/contracts';
+import type { InkLine } from '../engine';
+import type { InkOrigin, Registry } from '../registry';
 import type { InkDevice } from './frame';
 import type { PenLive } from './live';
 import type { PenAct, PenMode } from './mode';
-import type { PenStore } from './store';
+import type { PenStore, Signal } from './store';
 
-/** What the pen's surface over the note (`PenArea`) is given by the reader (`useReaderPen`). */
+/**
+ * What the pen's surface (`PenArea`, over the whole of the note's scroll content) and the note's ink (`InkProvider`) are
+ * given by the reader (`useReaderPen`). The strokes and the eraser's sweep live in `store` and `hiding`, outside React
+ * state, so a lift or an eraser hit redraws the ink and not the whole reader (review M2).
+ */
 export interface PenWiring {
   mode: PenMode;
   act: (a: PenAct) => void;
@@ -12,7 +18,7 @@ export interface PenWiring {
   store: PenStore;
   live: PenLive;
   /** Strokes the eraser is passing over now: gone from the page before she lifts (empty: none). */
-  hide: (ids: ReadonlySet<string>) => void;
+  hiding: Signal<ReadonlySet<string>>;
   /** An eraser sweep took `n` strokes away in change `id`: "3 strokes erased." with Undo. */
   erased: (n: number, id: string) => void;
   topic: string;
@@ -20,4 +26,8 @@ export interface PenWiring {
   /** The blocks shown, in order. */
   blocks: readonly Block[];
   device: InkDevice;
+  /** Each block's ink origin (R1-166): where the pen writes from. */
+  origins: Registry<InkOrigin>;
+  /** The lines over the words as the note's ink was last planned (`InkProvider` keeps it): what the eraser meets. */
+  over: { current: ReadonlyMap<string, readonly InkLine[]> };
 }

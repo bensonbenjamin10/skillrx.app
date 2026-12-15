@@ -1,36 +1,46 @@
+import type { InkPoint } from '@skillrx/contracts';
+
 /**
- * Pen or finger (Benson's tablet test, 15 Dec: the pen writes, fingers move the page, never both at once). Pure: the
- * native input adapter (`PenArea.native.tsx`) asks this for every touch sequence, and does what it says.
+ * Pen or finger, one pointer at a time (Benson's tablet test, 15 Dec: the pen writes, fingers move the page, never both
+ * at once). Pure: the touch machine (`touch.ts`) asks this what each new pointer is.
  *
- * - A pen (stylus) always writes. With the tools open it writes from the moment it touches (a tap is a dot); with
- *   them closed it writes once it has moved `PEN_SLOP` px, so a pen's tap on a question's option still presses it, and
- *   its first stroke opens the tools.
- * - A finger scrolls, unless "Draw with a finger" is on: then one finger draws once it has moved `FINGER_SLOP` px, and
- *   a second finger before that gives the touch to the page (two fingers scroll).
- * - Once drawing, the one pointer that draws is followed and every other touch is ignored; the page does not move
- *   while the pen is down (the gesture holds the touch), so she lifts the pen to scroll.
+ * Gesture Handler reports one pointer type per gesture, not per pointer: on Android it is read only from the touch that
+ * started the sequence (`GestureHandler.kt` sets it on `ACTION_DOWN` and hover), and on iOS from any one of the touches
+ * on the glass. So a pen that lands while a thumb or a palm is already down is reported as the finger. Two things tell
+ * the pen apart anyway (review H1):
+ * - a stylus hovers before it touches, and hover events carry the stylus's own type: a pointer that lands where the
+ *   pen was hovering a moment ago is the pen (`nearHover`);
+ * - there is one pen: a pointer that lands while the pen is already down is a finger, whatever is reported.
  */
 export type Pointer = 'stylus' | 'touch' | 'other';
-/** `draw`: take the touch and draw; `wait`: not yet decided; `pass`: the page has it (scroll, links, selection). */
-export type InputVerdict = 'draw' | 'wait' | 'pass';
 
+/** Px a pen moves before its touch is a stroke with the tools closed (a tap still presses an option or a link). */
 export const PEN_SLOP = 2;
+/** Px one finger moves before it draws, with "Draw with a finger" on. */
 export const FINGER_SLOP = 4;
 
-export interface InputMode {
-  open: boolean;
-  finger: boolean;
+/** How near (window px) and how soon (ms) after the pen's last hover a landing pointer counts as the pen. */
+export const HOVER_NEAR_PX = 48;
+export const HOVER_NEAR_MS = 500;
+
+/** Where a stylus last hovered (window px), and when (ms). */
+export interface HoverMark {
+  at: InkPoint;
+  t: number;
 }
 
-/** The first touch of a sequence. */
-export function firstTouch(m: InputMode, pointer: Pointer, touches: number): InputVerdict {
-  if (pointer === 'stylus') return m.open ? 'draw' : 'wait';
-  if (pointer === 'touch' && m.open && m.finger && touches === 1) return 'wait';
-  return 'pass';
+/** A pointer landing at `abs` (window px) at time `now` lands where the pen was just hovering. */
+export function nearHover(hover: HoverMark | null, abs: InkPoint, now: number): boolean {
+  if (!hover || now - hover.t > HOVER_NEAR_MS || now < hover.t - HOVER_NEAR_MS) return false;
+  return Math.hypot(abs.x - hover.at.x, abs.y - hover.at.y) <= HOVER_NEAR_PX;
 }
 
-/** A touch that is waiting: it has moved `moved` px from where it came down, with `touches` on the screen. */
-export function whileWaiting(pointer: Pointer, moved: number, touches: number): InputVerdict {
-  if (pointer !== 'stylus' && touches > 1) return 'pass';
-  return moved >= (pointer === 'stylus' ? PEN_SLOP : FINGER_SLOP) ? 'draw' : 'wait';
+/**
+ * What a new pointer is. `reported`: Gesture Handler's type for the event (see above: right for the first pointer,
+ * repeated for the rest). `stylusDown`: the pen is already on the glass. `near`: it lands where the pen was hovering.
+ */
+export function pointerOf(reported: Pointer, stylusDown: boolean, near: boolean): Pointer {
+  if (stylusDown) return reported === 'other' ? 'other' : 'touch';
+  if (near) return 'stylus';
+  return reported;
 }

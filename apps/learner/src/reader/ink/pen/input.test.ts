@@ -1,34 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { firstTouch, whileWaiting } from './input';
+import { nearHover, pointerOf } from './input';
 import { PEN_START, penHint, penMode } from './mode';
 
-describe('pen or finger', () => {
-  const closed = { open: false, finger: false };
-  const open = { open: true, finger: false };
-  const finger = { open: true, finger: true };
+describe('pen or finger, per pointer (H1)', () => {
+  const hover = { at: { x: 100, y: 100 }, t: 1000 };
 
-  it('a pen always writes: at once with the tools open, after a little movement with them closed (a tap still presses)', () => {
-    expect(firstTouch(open, 'stylus', 1)).toBe('draw');
-    expect(firstTouch(closed, 'stylus', 1)).toBe('wait');
-    expect(whileWaiting('stylus', 1, 1)).toBe('wait');
-    expect(whileWaiting('stylus', 2, 1)).toBe('draw');
+  it('the first pointer is what Gesture Handler reports', () => {
+    expect(pointerOf('stylus', false, false)).toBe('stylus');
+    expect(pointerOf('touch', false, false)).toBe('touch');
+    expect(pointerOf('other', false, false)).toBe('other');
   });
 
-  it('a finger scrolls, unless Draw with a finger is on', () => {
-    expect(firstTouch(closed, 'touch', 1)).toBe('pass');
-    expect(firstTouch(open, 'touch', 1)).toBe('pass');
-    expect(firstTouch(finger, 'touch', 1)).toBe('wait');
-    expect(whileWaiting('touch', 3, 1)).toBe('wait');
-    expect(whileWaiting('touch', 4, 1)).toBe('draw');
+  it('a pointer landing where the pen just hovered is the pen, whatever is reported', () => {
+    expect(nearHover(hover, { x: 120, y: 130 }, 1200)).toBe(true);
+    expect(pointerOf('touch', false, true)).toBe('stylus');
   });
 
-  it('two fingers scroll, even with Draw with a finger on', () => {
-    expect(firstTouch(finger, 'touch', 2)).toBe('pass');
-    expect(whileWaiting('touch', 0, 2)).toBe('pass');
-    expect(whileWaiting('touch', 10, 2)).toBe('pass');
+  it('far from the hover, or long after it, is not', () => {
+    expect(nearHover(hover, { x: 200, y: 100 }, 1100)).toBe(false);
+    expect(nearHover(hover, { x: 100, y: 100 }, 1600)).toBe(false);
+    expect(nearHover(null, { x: 100, y: 100 }, 1000)).toBe(false);
   });
 
-  it('a mouse never writes', () => expect(firstTouch(finger, 'other', 1)).toBe('pass'));
+  it('there is one pen: a pointer landing while it is down is a finger', () => {
+    expect(pointerOf('stylus', true, false)).toBe('touch');
+    expect(pointerOf('touch', true, true)).toBe('touch');
+  });
 });
 
 describe('the tools', () => {

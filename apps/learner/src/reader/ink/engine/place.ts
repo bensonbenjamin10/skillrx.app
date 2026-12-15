@@ -31,7 +31,7 @@ const SCALE_SLACK = 0.005;
  * as a grid (its scroll content's width). Column-bound blocks (text, lists, a callout running into the lane on a phone,
  * a table as row cards) have none: their width follows from the column's.
  */
-export const writtenWidth = (frame: InkFrameEntry, block: string): number => frame.blockWidths?.[block] ?? frame.width;
+export const writtenWidth = (frame: Pick<InkFrameEntry, 'width' | 'blockWidths'>, block: string): number => frame.blockWidths?.[block] ?? frame.width;
 
 /**
  * Whether ink written in `frame` sits over the same words here. `blockWidth`: the block's drawn width now, needed

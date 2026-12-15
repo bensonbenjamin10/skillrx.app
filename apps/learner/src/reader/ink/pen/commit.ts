@@ -1,4 +1,4 @@
-import type { Block } from '@skillrx/contracts';
+import type { Block, InkPoint } from '@skillrx/contracts';
 import { placeLine, writtenWidth, type InkHere, type InkLine } from '../engine';
 import { penFrame, type InkDevice } from './frame';
 import { blockAt, type HitLine, type OriginRect } from './hit';
@@ -7,6 +7,8 @@ import { buildStrokes, type Drawn } from './stroke';
 
 /** Measures the ink origins of these blocks from the pen's surface (those not on screen are left out). */
 export type MeasureOrigins = (blocks: readonly string[]) => Promise<OriginRect[]>;
+/** The ink origins of the blocks around a point of the pen's surface, freshly measured (`measure.ts`, `originsNear`). */
+export type RectsNear = (p: InkPoint) => Promise<readonly OriginRect[]>;
 
 export interface Writing {
   topic: string;
@@ -23,10 +25,10 @@ export interface Writing {
  * point, else the nearest text block; its points are measured from that block's ink origin (`InkOrigin`, the one view
  * saved ink is drawn from), so it shows where it was drawn.
  */
-export async function strokeChange(drawn: Drawn, measure: MeasureOrigins, w: Writing): Promise<LocalChange | null> {
+export async function strokeChange(drawn: Drawn, near: RectsNear, w: Writing): Promise<LocalChange | null> {
   const first = drawn.points[0];
   if (!first) return null;
-  const rect = blockAt(first, await measure(w.blocks.map((b) => b.id)));
+  const rect = blockAt(first, await near(first));
   if (!rect) return warn('READER_PEN_NO_BLOCK');
   const frame = penFrame(w.here, w.device, rect.own ? { block: rect.block, width: rect.width } : undefined);
   if (!frame) return warn('READER_PEN_NO_FRAME');

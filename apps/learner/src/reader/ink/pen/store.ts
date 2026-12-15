@@ -34,3 +34,27 @@ export function createPenStore(): PenStore {
     },
   };
 }
+
+/** One value that changes outside React, read with `useSyncExternalStore` by the one view that needs it (review M2). */
+export interface Signal<T> {
+  get: () => T;
+  set: (next: T) => void;
+  subscribe: (listener: () => void) => () => void;
+}
+
+export function createSignal<T>(first: T): Signal<T> {
+  let value = first;
+  const listeners = new Set<() => void>();
+  return {
+    get: () => value,
+    set: (next) => {
+      if (next === value) return;
+      value = next;
+      for (const l of [...listeners]) l();
+    },
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+  };
+}

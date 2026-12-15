@@ -35,7 +35,7 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useReaderInk } from './ink/useReaderInk';
-import { useReaderPen } from './ink/pen/useReaderPen';
+import { stackFoot, useReaderPen } from './ink/pen/useReaderPen';
 import { noteQuestion } from './noteQuestion';
 import { useListenInReader } from './listen/useListenInReader';
 import { LISTEN_ON } from './listen/flag';
@@ -242,9 +242,10 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
-      foot={pen.foot ?? rx.foot ?? listen.foot}
+      foot={stackFoot(pen.foot, rx.foot ?? listen.foot)}
       pill={<>{picked.pill}{concepts.pill}{listen.pill}{pen.pill}</>}
       cover={cover}
+      surface={pen.surface}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />

@@ -1,4 +1,4 @@
-import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
 import { inkColour } from '../paint';
@@ -31,16 +31,23 @@ const COLOUR_NAMES: Record<PenColour, string> = { ink: 'Ink', red: 'Red', blue: 
  */
 export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compact }: Props) {
   const t = useReaderTheme();
-  const tools = TOOLS.map(({ tool, label }) => {
+  // The tools are one choice of three: a screen reader hears "Pen, selected, 1 of 3" (L7).
+  const toolMap = TOOLS.map(({ tool, label }) => {
     const on = mode.tool === tool;
     return (
-      <Pressable key={tool} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: on }} onPress={() => act({ kind: 'tool', tool })} style={({ pressed }) => [styles.tool, on ? { backgroundColor: t.onFloat } : pressed ? { backgroundColor: t.floatPressed } : null]}>
+      <Pressable key={tool} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: on }} onPress={() => act({ kind: 'tool', tool })} style={({ pressed }) => [styles.tool, on ? { backgroundColor: t.onFloat } : pressed ? { backgroundColor: t.floatPressed } : null]}>
         <PenGlyph kind={tool} colour={on ? t.float : t.onFloat} />
       </Pressable>
     );
   });
+  const tools = (
+    <View accessibilityRole="radiogroup" accessibilityLabel="Tool" style={styles.group}>
+      {toolMap}
+    </View>
+  );
   const colours = PEN_COLOURS.map((c) => {
-    const on = mode.tool === 'pen' && mode.colour === c;
+    // The pen's colour keeps its ring with the highlighter or the eraser in hand (PenStates, L6).
+    const on = mode.colour === c;
     return (
       <Pressable key={c} accessibilityRole="button" accessibilityLabel={COLOUR_NAMES[c]} accessibilityState={{ selected: on }} onPress={() => act({ kind: 'colour', colour: c })} style={styles.swatchHit}>
         <View style={[styles.ring, { borderColor: on ? t.onFloat : 'transparent' }]}>
@@ -92,18 +99,19 @@ export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compac
   );
 }
 
-const SWATCH = 24;
+const SWATCH = space.xxl;
 const styles = StyleSheet.create({
   wide: { flexDirection: 'row', alignItems: 'center', gap: 2, padding: 6, borderRadius: radius.lg, shadowOpacity: 1, shadowRadius: 20, shadowOffset: { width: 0, height: 6 }, elevation: 10 },
-  compact: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 10, gap: 4, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  compact: { paddingHorizontal: space.md, paddingTop: space.sm, paddingBottom: 10, gap: space.xs, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  group: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   grow: { flex: 1 },
   tool: { width: touchTarget, height: touchTarget, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   swatchHit: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   ring: { width: SWATCH + 10, height: SWATCH + 10, borderRadius: radius.pill, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   swatch: { width: SWATCH, height: SWATCH, borderRadius: radius.pill, borderWidth: 3 },
-  rule: { width: 1, height: 24, marginHorizontal: 6 },
-  hint: { flex: 1, opacity: 0.75, marginLeft: 8, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  rule: { width: 1, height: space.xxl, marginHorizontal: 6 },
+  hint: { flex: 1, opacity: 0.75, marginLeft: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   done: { minHeight: touchTarget, paddingHorizontal: 18, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   doneText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   off: { opacity: 0.4 },
