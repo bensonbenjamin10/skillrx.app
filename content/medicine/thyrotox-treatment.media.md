@@ -39,3 +39,16 @@ None.
 10. India block: carbimazole on NLEM 2022 with levothyroxine; BRIT supplies I-131; AERB code reference
     AERB/RF-MED/SC-2; outpatient radioiodine for Graves doses.
 11. Lesson: esmolol or a short-acting beta-blocker in storm with heart failure; contrast and radioiodine avoided acutely.
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed (ATA 2016): storm doses (propranolol 60 to 80 mg 4-hourly; PTU 500 to 1000 mg then 250 mg 4-hourly;
+  methimazole 60 to 80 mg/day; SSKI 5 drops 6-hourly at least 1 h after thionamide; hydrocortisone 300 mg then 100 mg
+  8-hourly); Burch-Wartofsky 45 and 25 to 44; methimazole stopped 2 to 3 days before radioiodine; prednisone 0.3 to
+  0.5 mg/kg from day 1 to 3 over 3 months; SSKI 10 days pre-op; agranulocytosis 0.2 to 0.5%; subclinical groups.
+  EUGOGO 2021 selenium, IVMP 4.5 g plus mycophenolate, under 8 g, DON 2 weeks. Pregnancy points re-checked against
+  ATA 2026 (PTU first trimester, lowest dose, TRAb 3x and 18 to 22 weeks, methimazole up to 20 mg in breastfeeding).
+- Fixed: surgical complications now ATA 2016 wording (permanent hypoparathyroidism under 2%, permanent RLN palsy under
+  1% with a high-volume surgeon); GTT resolution 14 to 18 weeks (was 16 to 20); pregnancy citation ATA 2017 -> 2026.
+- Still uncertain: storm mortality figure (series give about 10 to 30%); NLEM 2022 listing of methimazole.
+  Note: the 2022 ATA/ETA thyroid eye disease consensus places teprotumumab nearer first line in the US; the note follows EUGOGO 2021.

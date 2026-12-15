@@ -58,3 +58,21 @@ type A insulin resistance composite (699 px wide, panels too small).
 13. Asian Indian waist cut-offs 90 cm men, 80 cm women (2009 consensus); check for a 2025 Indian obesity consensus
     that changes them.
 14. HLA: DR3-DQ2 and DR4-DQ8, DQB1*0602 protective; "about half the genetic risk" in HLA.
+
+## Verify: reviewer (15 Dec 2026)
+
+- 1, 3, 4, 7: confirmed (ADA Standards of Care 2026 sections 2 and 15; NP-NCD operational guidelines; MoHFW GDM 2018;
+  ADA/EASD 2021 type 1 consensus: C-peptide below 200 / above 600 pmol/L, 3 years or more after diagnosis).
+- 2: NFHS-5 anaemia in women 15 to 49 is 57.0%: confirmed.
+- 5: teplizumab TN-10 median delay about 2 years, about 2.7 years on extended follow-up; FDA approval age 8 and over: confirmed.
+- 8: ISPAD 2022 GCK fasting 5.4 to 8.3 mmol/L (97 to 150 mg/dL), HbA1c 5.6 to 7.6%: text is within this.
+- 10: IDF type 5 diabetes, April 2025, Bangkok: confirmed.
+- 11: ICMR-INDIAB (Anjana RM et al., Lancet Diabetes Endocrinol 2023;11:474-89): 113,043 participants, 11.4%, 15.3%,
+  28.6%, 39.5%, 35.5%, 101 and 136 million, Goa/Puducherry/Kerala highest: confirmed.
+- 13: FIXED. Added the 2025 Indian consensus (Misra A et al., Revised definition of obesity in Asian Indians living in
+  India, Lancet Diabetes Endocrinol 2025; PMID 39814628): BMI 23 or more is obesity, stage 1 and stage 2 by abdominal
+  adiposity and organ or functional effects. 2009 waist cut-offs (90/80 cm) kept; still uncertain whether the 2025
+  paper restates them exactly.
+- 6, 9, 12, 14: consistent with standard sources (ADA/EASD 2021 type 1 consensus; Mohan V tropical pancreatitis
+  reviews; Anjana RM INSPIRED 2020); not individually re-verified online.
+- Consistency with `diabetic-ketoacidosis`: no conflict (DKA criteria and euglycaemic DKA are only referred to here).

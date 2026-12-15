@@ -44,3 +44,11 @@ what is visible. Reviewer: confirm the tracer from the article text if possible.
 6. Amiodarone (ETA 2018): type 1 thionamide plus perchlorate; type 2 prednisolone about 3 months; mixed both;
    checkpoint inhibitor thyroiditis commoner with anti-PD-1.
 7. Thyrotoxic periodic paralysis: acetazolamide not useful (may worsen); rebound hyperkalaemia with replacement.
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed: Usha Menon 2009 citation (J Indian Med Assoc 2009;107:72-7); Graves 5 to 10 times in women; CAS 3 or
+  more of 7 (EUGOGO 2021); biotin stop at least 2 days; ETA 2018 amiodarone types and treatment; anti-PD-1 thyroiditis
+  commoner than anti-CTLA-4; prednisolone 40 mg tapered for subacute thyroiditis.
+- Fixed: T3 to T4 ratio specified as total T3 to total T4 (ATA 2016, ng/µg). Pregnancy reference updated to ATA 2026.
+- Still uncertain: scan tracer for the Graves scintigram not confirmed from the article text.

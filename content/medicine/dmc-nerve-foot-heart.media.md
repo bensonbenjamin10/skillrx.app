@@ -51,3 +51,20 @@ Figure 1.)
    consensus; check for a later update).
 10. Indian foot series: neuropathic and neuroinfective more than ischaemic; more gram-negative and Pseudomonas.
 11. Diabetic third nerve palsy recovery "about 3 months".
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- Opioids (item 6): ADA 2026 rec 12.22 now says opioids, including tramadol and tapentadol, should not be used for
+  neuropathic pain in diabetes except rarely; table row and summary ("no opioids early") corrected. Gabapentinoids,
+  SNRIs, TCAs and sodium channel blockers are initial treatments; topical capsaicin an option.
+- Lipid Association of India (item 9): the current source is the 2023 consensus on diabetic dyslipidaemia (J Clin
+  Lipidol 2023): high risk under 70, very high risk under 50, extreme risk (ASCVD) under 50 with an optional 30 or
+  lower. Source and india block updated.
+
+Confirmed: 1 (IWGDF 2023 risk table, also ADA 2026 Table 12.1); 2 (IWGDF 2023 PAD thresholds); 3 (IWGDF 2023
+offloading by infection/ischaemia); 4 (IWGDF/IDSA 2023 definitions, grades, durations, Pseudomonas wording, ESR
+over 70); 5 (Armstrong NEJM 2017: 40% recurrence at 1 year, lifetime 19 to 34%); 6 neuropathy screening timing (rec
+12.17); 7 (ADA 2026 section 10: BP, statin intensities, LDL-C under 70 and under 55, natriuretic peptides, no routine
+CAD screening); 11 (recovery over about 3 months). Item 8 (B12 "up to a fifth") is within the published range and
+left. Item 10 rests on Viswanathan 2010 and later Indian series; not re-checked line by line.

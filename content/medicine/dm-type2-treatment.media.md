@@ -45,3 +45,23 @@ insulin section.
     semaglutide (Indian patent ending March 2026) wording.
 13. IDF-DAR 2021 fasting advice: basal insulin reduction 15 to 30%; break the fast below 70 or above 300 mg/dL.
 14. Lesson step 1: sitagliptin placed in "glucose only" (TECOS neutral); acarbose likewise.
+
+## Verify: reviewer (15 Dec 2026)
+
+- 1: FIXED. ADA 2026 recommends a GIP/GLP-1 dual agonist with HF benefit (tirzepatide, SUMMIT) for type 2 diabetes with
+  symptomatic HFpEF; GLP-1 or GIP/GLP-1 for MASLD (Healio, 8 Dec 2025, summary of 2026 Standards). The HF branch of
+  `b-dmt-algorithm` now says tirzepatide or semaglutide for symptomatic HFpEF with obesity. Combination at HbA1c 1.5%
+  above goal and GLP-1 RA before insulin: unchanged.
+- 2: CGM older/high-risk (over 50% TIR, under 1% below 70); LDL below 70 and below 55: confirmed (ADA 2026 sections 6, 10).
+- 3, 4: metformin (FDA label; KDIGO 2022 1 g/day at 30 to 44) and SGLT2i (start to eGFR 20; stop 3 days, ertugliflozin
+  4 days before surgery, FDA 2022): confirmed.
+- 5: SOUL NEJM 2025, FLOW NEJM 2024, SURMOUNT-2 12.8% to 14.7%: confirmed.
+- 6, 7, 8: ADA Section 9 and Section 6 basal start, titration, over-basalisation, glucagon 1 mg / nasal 3 mg: confirmed.
+- 9: DiRECT 46% at 12 months, 86% with 15 kg or more, 825 to 853 kcal for 12 to 20 weeks: confirmed.
+- 10: ADA metabolic surgery BMI 30 (27.5 Asian) considered: confirmed.
+- 12: FIXED. Semaglutide Indian patent expired 20 March 2026 and generics launched (Business Today, 19 and 20 Mar 2026);
+  text now says generics are on sale since then. NP-NCD free drug list wording left general.
+- 13: IDF-DAR 2021: basal reduction 15% to 30%; break fast below 70 or above 300 mg/dL: confirmed.
+- 11, 14: consistent with RSSDI 2022 and TECOS; not re-verified online.
+- Consistency with `diabetic-ketoacidosis`: euglycaemic DKA, ketone checks whatever the glucose, continue basal insulin:
+  consistent.

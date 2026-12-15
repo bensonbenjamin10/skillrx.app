@@ -51,3 +51,24 @@ Sizes: 750 x 1109 and 790 x 753. Licences read from each article's PMC S3 .json:
 8. DKD "a third to two fifths of people with diabetes"; albuminuria after "about 5 to 15 years" in type 1.
 9. "Generic SGLT2 inhibitors widely available in India at low cost" (dapagliflozin and empagliflozin generics).
 10. Metformin "up to a fifth" B12 deficiency is in topic 3; checked for consistency only.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against ADA Standards of Care 2026 section 12 (recs 12.3 to 12.8, 12.14 and adjunctive-therapy text), ADA 2026
+section 11, KDIGO 2022 diabetes in CKD (still current: the KDIGO 2026 update is a public-review draft, not final, per
+kdigo.org/guidelines/diabetes-ckd), AAO PPP/ICO grading, FLOW, FIDELIO/FIGARO.
+
+Fixed:
+- Type 1 eye screening: ADA 2026 rec 12.3 says an initial exam **5 years after onset**, not "within 5 years". Changed
+  in the screening table, summary, card 4 and the question 2 memory cue.
+- DKD frequency: ADA gives CKD in about 20 to 40% of people with diabetes; "a third to two fifths" changed to "a fifth
+  to two fifths".
+- Fenofibrate row: ADA 2026 (text, not a graded recommendation) says it may slow progression, particularly with early
+  retinopathy and dyslipidaemia; wording changed from "established retinopathy, high triglycerides".
+
+Confirmed: 1 (type 2 at diagnosis; 1 to 2 years if none and at goal; pregnancy schedule; GDM needs none; AI with
+referral pathway); 2 (FIELD, ACCORD-Eye, LENS 2024); 3 (ETDRS); 4 (DCCT 76%, UKPDS 25%); 5 (SMART India, Raman,
+Lancet Glob Health 2022); 6 (Rajapurkar 2012, 31%); 7 (ICMR-INDIAB 101 million); aspirin not contraindicated (rec
+12.14); KDIGO 2022 SGLT2i eGFR 20 or more, finerenone eGFR 25 or more with normal K and UACR 30 or more, metformin
+1 g at 30 to 44 and stop below 30, sodium under 2 g, protein 0.8 g/kg; consistent with ckd-staging-progression and
+dm-type2-treatment. Item 9 (generic SGLT2i in India) left as written: generics launched 2025 after patent expiry.

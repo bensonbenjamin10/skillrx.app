@@ -1,0 +1,1516 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hiv-art",
+    "title": "Antiretroviral therapy: starting, choosing and switching",
+    "book": "harrisons-21e",
+    "chapter": 202,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 14
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "ART",
+      "HAART",
+      "Antiretroviral therapy",
+      "TLD regimen",
+      "Dolutegravir",
+      "Immune reconstitution inflammatory syndrome",
+      "IRIS"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1527,
+      "to": 1595
+    },
+    "guidelines": [
+      "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021",
+      "WHO updated recommendations on HIV clinical management, 2025",
+      "NACO National Guidelines for HIV Care and Treatment 2021",
+      "DHHS Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents with HIV",
+      "WHO Guidelines for managing advanced HIV disease and rapid initiation of ART, 2017"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-hiva-tb",
+    "q-hiva-switch"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hiva-start",
+      "level": 1,
+      "text": "When to start: everyone, and fast",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-treatall",
+      "content": [
+        {
+          "text": "Every person with HIV is offered ART, whatever the CD4 count",
+          "bold": true
+        },
+        {
+          "text": " (WHO and NACO 'Treat All', since 2017). The START and TEMPRANO trials showed fewer serious AIDS and non-AIDS events and deaths when ART began at high CD4 counts, and a suppressed patient does not transmit. Offer "
+        },
+        {
+          "text": "rapid initiation",
+          "bold": true
+        },
+        {
+          "text": ": within 7 days of diagnosis, and "
+        },
+        {
+          "text": "on the same day",
+          "bold": true
+        },
+        {
+          "text": " when the patient is ready and nothing in the history or examination calls for a pause."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-before",
+      "content": [
+        {
+          "text": "Before the first dose: confirm the diagnosis (retest), counsel on adherence and what to expect, ask about TB symptoms and headache, check for pregnancy plans and other medicines, and send baseline tests. "
+        },
+        {
+          "text": "Do not hold ART for the CD4 count or other results",
+          "bold": true
+        },
+        {
+          "text": " if the patient is well: the results can be acted on at the next visit."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hiva-timing",
+      "caption": "When ART starts if there is an opportunistic infection",
+      "rowHeaders": true,
+      "columns": [
+        "Infection",
+        "Start ART"
+      ],
+      "rows": [
+        {
+          "id": "r-tb",
+          "cells": [
+            [
+              {
+                "text": "Pulmonary or other non-meningeal TB"
+              }
+            ],
+            [
+              {
+                "text": "Within 2 weeks",
+                "bold": true
+              },
+              {
+                "text": " of starting TB treatment, whatever the CD4 count"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tbm",
+          "cells": [
+            [
+              {
+                "text": "TB meningitis"
+              }
+            ],
+            [
+              {
+                "text": "Delay",
+                "bold": true
+              },
+              {
+                "text": ": at least 4 weeks, and within 8 weeks, after TB treatment starts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-crypto",
+          "cells": [
+            [
+              {
+                "text": "Cryptococcal meningitis"
+              }
+            ],
+            [
+              {
+                "text": "Delay 4 to 6 weeks",
+                "bold": true
+              },
+              {
+                "text": " after antifungal induction starts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pcp",
+          "cells": [
+            [
+              {
+                "text": "PCP, toxoplasmosis and most other OIs"
+              }
+            ],
+            [
+              {
+                "text": "Within 2 weeks of starting treatment for the infection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-crag",
+          "cells": [
+            [
+              {
+                "text": "Positive serum CrAg without meningitis"
+              }
+            ],
+            [
+              {
+                "text": "2 weeks after fluconazole starts"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hiva-mening-trap",
+      "title": "Where people go wrong: same-day ART in a patient with a headache",
+      "content": [
+        {
+          "text": "Ask every patient with advanced disease about "
+        },
+        {
+          "text": "headache, fever and confusion",
+          "bold": true
+        },
+        {
+          "text": " before the first dose. In cryptococcal meningitis, early ART raised deaths (the COAT trial) through IRIS in a closed skull. A headache with a CD4 count under 200 needs a CrAg test and a lumbar puncture first; ART follows weeks later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hiva-q-tb",
+      "questionId": "q-hiva-tb"
+    },
+    {
+      "type": "heading",
+      "id": "h-hiva-regimens",
+      "level": 1,
+      "text": "The drugs and the first-line regimen",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-hiva-classes",
+      "caption": "Antiretroviral classes and their members",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Drugs",
+        "Key point"
+      ],
+      "rows": [
+        {
+          "id": "r-nrti",
+          "cells": [
+            [
+              {
+                "text": "NRTI (the backbone)"
+              }
+            ],
+            [
+              {
+                "text": "Tenofovir (TDF or TAF), lamivudine (3TC), emtricitabine (FTC), abacavir, zidovudine (AZT)"
+              }
+            ],
+            [
+              {
+                "text": "Two NRTIs plus a third drug make a regimen; TDF, TAF, 3TC and FTC also treat hepatitis B"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-insti",
+          "cells": [
+            [
+              {
+                "text": "Integrase inhibitor (INSTI)"
+              }
+            ],
+            [
+              {
+                "text": "Dolutegravir",
+                "bold": true
+              },
+              {
+                "text": ", bictegravir, raltegravir, cabotegravir"
+              }
+            ],
+            [
+              {
+                "text": "High barrier to resistance (dolutegravir, bictegravir); the preferred third drug"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nnrti",
+          "cells": [
+            [
+              {
+                "text": "NNRTI"
+              }
+            ],
+            [
+              {
+                "text": "Efavirenz, nevirapine, rilpivirine, doravirine"
+              }
+            ],
+            [
+              {
+                "text": "Low barrier to resistance: one mutation (K103N) can wipe out efavirenz and nevirapine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pi",
+          "cells": [
+            [
+              {
+                "text": "Protease inhibitor, boosted"
+              }
+            ],
+            [
+              {
+                "text": "Atazanavir/r, darunavir/r, lopinavir/r"
+              }
+            ],
+            [
+              {
+                "text": "High barrier; the usual second-line anchor; many drug interactions through ritonavir"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Others"
+              }
+            ],
+            [
+              {
+                "text": "Maraviroc, enfuvirtide, fostemsavir, ibalizumab, lenacapavir"
+              }
+            ],
+            [
+              {
+                "text": "Salvage therapy for heavily treated patients; lenacapavir also as PrEP"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-tld",
+      "content": [
+        {
+          "text": "WHO and NACO's preferred first-line regimen for adults and adolescents is "
+        },
+        {
+          "text": "TLD: tenofovir disoproxil fumarate 300 mg, lamivudine 300 mg and dolutegravir 50 mg in one tablet once a day",
+          "bold": true
+        },
+        {
+          "text": ". It suppresses the virus faster than efavirenz regimens, has a high barrier to resistance and few side effects. It is preferred for "
+        },
+        {
+          "text": "women of childbearing potential and in pregnancy",
+          "bold": true
+        },
+        {
+          "text": " too: the early signal of neural tube defects with dolutegravir at conception shrank to a very small difference as more pregnancies were counted. Children get dolutegravir-based ART, with dispersible 10 mg dolutegravir tablets for the youngest. TLE (efavirenz 400 mg) is the alternative where dolutegravir cannot be used."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hiva-tld-pearl",
+      "content": [
+        {
+          "text": "One pill, once a day: TDF, 3TC, DTG.",
+          "bold": true
+        },
+        {
+          "text": " In hepatitis B co-infection the TDF plus 3TC in TLD treats both viruses, and "
+        },
+        {
+          "text": "must never be stopped or switched without another HBV-active drug",
+          "bold": true
+        },
+        {
+          "text": ", or the hepatitis flares."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hiva-dtg-points",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rif",
+          "text": [
+            {
+              "text": "Rifampicin",
+              "bold": true
+            },
+            {
+              "text": " halves dolutegravir levels: give "
+            },
+            {
+              "text": "dolutegravir 50 mg twice a day",
+              "bold": true
+            },
+            {
+              "text": " during rifampicin-based TB treatment and for 2 weeks after it ends (add a separate 50 mg tablet to TLD, 12 hours apart)."
+            }
+          ]
+        },
+        {
+          "id": "i-cations",
+          "text": [
+            {
+              "text": "Polyvalent cations",
+              "bold": true
+            },
+            {
+              "text": " (antacids, calcium, iron, zinc, magnesium) bind dolutegravir: take it 2 hours before or 6 hours after them, or together with food for calcium and iron."
+            }
+          ]
+        },
+        {
+          "id": "i-met",
+          "text": [
+            {
+              "text": "Dolutegravir "
+            },
+            {
+              "text": "raises metformin levels",
+              "bold": true
+            },
+            {
+              "text": ": keep metformin at 1,000 mg a day or less and watch glucose."
+            }
+          ]
+        },
+        {
+          "id": "i-creat",
+          "text": [
+            {
+              "text": "Dolutegravir "
+            },
+            {
+              "text": "raises serum creatinine by about 10 to 15%",
+              "bold": true
+            },
+            {
+              "text": " in the first weeks by blocking tubular secretion (OCT2); the true GFR is unchanged."
+            }
+          ]
+        },
+        {
+          "id": "i-weight",
+          "text": [
+            {
+              "text": "Weight gain is commoner with dolutegravir, especially with TAF, and in women. Insomnia and headache occur, and rarely neuropsychiatric effects."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hiva-india",
+      "content": [
+        {
+          "text": "NACO switched its first-line regimen to "
+        },
+        {
+          "text": "TLD for adults and adolescents",
+          "bold": true
+        },
+        {
+          "text": " in its 2021 guidelines, and ART, viral load tests and second- and third-line drugs are "
+        },
+        {
+          "text": "free at NACO ART centres and Link ART centres",
+          "bold": true
+        },
+        {
+          "text": ". Indian generic manufacturers make most of the world's antiretrovirals, which is why a year of TLD now costs far less than it once did. A patient may also collect several months of tablets at a time once stable (multi-month dispensing), and community-based dispensing reduces visits."
+        }
+      ],
+      "sources": [
+        "NACO National Guidelines for HIV Care and Treatment 2021",
+        "National AIDS and STD Control Programme Phase V"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hiva-q-rif",
+      "questionId": "q-hiva-rif"
+    },
+    {
+      "type": "trap",
+      "id": "b-hiva-creat-trap",
+      "title": "Where people go wrong: the creatinine rise on dolutegravir",
+      "content": [
+        {
+          "text": "A creatinine rising from 0.9 to 1.0 mg/dL in the first month on TLD is usually dolutegravir blocking tubular creatinine secretion, not kidney injury. It plateaus and does not progress. A "
+        },
+        {
+          "text": "continuing",
+          "bold": true
+        },
+        {
+          "text": " rise, glycosuria with normal blood glucose, low phosphate or proteinuria points to "
+        },
+        {
+          "text": "tenofovir tubular toxicity",
+          "bold": true
+        },
+        {
+          "text": " instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-alt",
+      "content": [
+        {
+          "text": "When TLD cannot be used: with a "
+        },
+        {
+          "text": "creatinine clearance below 50 mL/min",
+          "bold": true
+        },
+        {
+          "text": " replace tenofovir DF with "
+        },
+        {
+          "text": "abacavir",
+          "bold": true
+        },
+        {
+          "text": " (after an HLA-B*57:01 test where available) or with tenofovir alafenamide; with "
+        },
+        {
+          "text": "severe anaemia",
+          "bold": true
+        },
+        {
+          "text": " avoid zidovudine; if dolutegravir is not tolerated, "
+        },
+        {
+          "text": "efavirenz 400 mg",
+          "bold": true
+        },
+        {
+          "text": " (TLE) is the alternative third drug. Children under 10 years usually take "
+        },
+        {
+          "text": "abacavir, lamivudine and dolutegravir",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hiva-q-hbv",
+      "questionId": "q-hiva-hbv"
+    },
+    {
+      "type": "heading",
+      "id": "h-hiva-failure",
+      "level": 1,
+      "text": "Treatment failure and switching",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-causes",
+      "content": [
+        {
+          "text": "Most failure is "
+        },
+        {
+          "text": "adherence",
+          "bold": true
+        },
+        {
+          "text": ": missed doses, stock-outs, side effects, stigma, alcohol, depression or poverty. The next causes are "
+        },
+        {
+          "text": "drug interactions",
+          "bold": true
+        },
+        {
+          "text": " (rifampicin, antacids, anticonvulsants) and "
+        },
+        {
+          "text": "resistance",
+          "bold": true
+        },
+        {
+          "text": ", transmitted or acquired. A failing NNRTI regimen collects resistance quickly; a failing dolutegravir regimen rarely does, so most patients with a raised load on TLD re-suppress with adherence support alone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hiva-switch",
+      "caption": "What follows confirmed failure in adults (WHO)",
+      "rowHeaders": true,
+      "columns": [
+        "Failing regimen",
+        "Next regimen"
+      ],
+      "rows": [
+        {
+          "id": "r-nnrti-fail",
+          "cells": [
+            [
+              {
+                "text": "NNRTI-based (TLE or an older one)"
+              }
+            ],
+            [
+              {
+                "text": "Dolutegravir plus two NRTIs",
+                "bold": true
+              },
+              {
+                "text": ". Tenofovir and lamivudine can be "
+              },
+              {
+                "text": "reused",
+                "bold": true
+              },
+              {
+                "text": " in the backbone: they worked in trials even with NRTI resistance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dtg-fail",
+          "cells": [
+            [
+              {
+                "text": "Dolutegravir-based (TLD)"
+              }
+            ],
+            [
+              {
+                "text": "Boosted PI (atazanavir/r or darunavir/r) plus zidovudine and lamivudine",
+                "bold": true
+              },
+              {
+                "text": "; a resistance test helps where available"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pi-fail",
+          "cells": [
+            [
+              {
+                "text": "Boosted PI-based second line"
+              }
+            ],
+            [
+              {
+                "text": "Third line chosen by a resistance test: darunavir/r with dolutegravir twice daily and optimised NRTIs (in India, through the State AIDS Clinical Expert Panel)"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hiva-adhere-pearl",
+      "content": [
+        {
+          "text": "Fix adherence before blaming the drugs.",
+          "bold": true
+        },
+        {
+          "text": " Enhanced adherence counselling, pill counts and solving the practical problem behind missed doses re-suppress most patients, and a switch done while adherence is still poor fails too."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-la",
+      "content": [
+        {
+          "text": "For people already suppressed, "
+        },
+        {
+          "text": "long-acting injectable cabotegravir plus rilpivirine",
+          "bold": true
+        },
+        {
+          "text": " given intramuscularly every 1 or 2 months replaces daily pills. It needs reliable clinic visits: missed injections leave a long tail of low drug levels, a set-up for resistance. It is not used in hepatitis B co-infection or with known NNRTI or INSTI resistance."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hiva-q-switch",
+      "questionId": "q-hiva-switch"
+    },
+    {
+      "type": "heading",
+      "id": "h-hiva-toxicity",
+      "level": 1,
+      "text": "Side effects, interactions and IRIS",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-hiva-tox",
+      "caption": "Signature toxicities of antiretrovirals",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-tdf",
+          "cells": [
+            [
+              {
+                "text": "Tenofovir DF"
+              }
+            ],
+            [
+              {
+                "text": "Proximal tubulopathy",
+                "bold": true
+              },
+              {
+                "text": " (Fanconi: glycosuria, phosphaturia, proteinuria), falling GFR, bone loss. Avoid if creatinine clearance is below 50 mL/min; TAF is kinder to kidney and bone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-azt",
+          "cells": [
+            [
+              {
+                "text": "Zidovudine"
+              }
+            ],
+            [
+              {
+                "text": "Anaemia and neutropenia",
+                "bold": true
+              },
+              {
+                "text": " (check Hb before; avoid if below 8 g/dL), myopathy, nail pigmentation, lipoatrophy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-abc",
+          "cells": [
+            [
+              {
+                "text": "Abacavir"
+              }
+            ],
+            [
+              {
+                "text": "Hypersensitivity",
+                "bold": true
+              },
+              {
+                "text": " with fever, rash and GI symptoms in the first 6 weeks; test for "
+              },
+              {
+                "text": "HLA-B*57:01",
+                "bold": true
+              },
+              {
+                "text": " first; never rechallenge"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-efv",
+          "cells": [
+            [
+              {
+                "text": "Efavirenz"
+              }
+            ],
+            [
+              {
+                "text": "Vivid dreams, dizziness, depression",
+                "bold": true
+              },
+              {
+                "text": " in the first weeks; rash; hepatotoxicity; gynaecomastia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nvp",
+          "cells": [
+            [
+              {
+                "text": "Nevirapine"
+              }
+            ],
+            [
+              {
+                "text": "Rash including SJS and hepatotoxicity",
+                "bold": true
+              },
+              {
+                "text": " in the first weeks, worst in women with CD4 above 250"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-atv",
+          "cells": [
+            [
+              {
+                "text": "Atazanavir/r"
+              }
+            ],
+            [
+              {
+                "text": "Unconjugated hyperbilirubinaemia",
+                "bold": true
+              },
+              {
+                "text": " (harmless jaundice), kidney stones; PPIs block its absorption"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lpv",
+          "cells": [
+            [
+              {
+                "text": "Lopinavir/r"
+              }
+            ],
+            [
+              {
+                "text": "Diarrhoea, raised lipids and glucose"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-iris",
+      "content": [
+        {
+          "text": "Immune reconstitution inflammatory syndrome (IRIS)",
+          "bold": true
+        },
+        {
+          "text": " is inflammation that flares as the immune system recovers, usually in the "
+        },
+        {
+          "text": "first 3 months of ART",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Paradoxical IRIS",
+          "bold": true
+        },
+        {
+          "text": " is a known, treated infection getting worse (a TB patient's nodes swell, new effusions appear, fever returns). "
+        },
+        {
+          "text": "Unmasking IRIS",
+          "bold": true
+        },
+        {
+          "text": " is a silent infection declaring itself (TB or cryptococcal meningitis appearing weeks after ART starts). Risk is highest with a "
+        },
+        {
+          "text": "low CD4 count, a high viral load, a big OI burden and ART started early in the course of that OI",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hiva-q-abc",
+      "questionId": "q-hiva-abc"
+    },
+    {
+      "type": "text",
+      "id": "b-hiva-iris-rx",
+      "content": [
+        {
+          "text": "Treat IRIS by "
+        },
+        {
+          "text": "continuing ART",
+          "bold": true
+        },
+        {
+          "text": " and treating the infection; exclude treatment failure, drug resistance (send a TB sample for drug susceptibility) and a new infection first. NSAIDs suit mild IRIS. For moderate to severe TB IRIS, "
+        },
+        {
+          "text": "prednisolone about 1.5 mg/kg a day for 2 weeks, then 0.75 mg/kg a day for 2 weeks",
+          "bold": true
+        },
+        {
+          "text": " shortens illness. Drain a tense abscess or node. Stop ART only for life-threatening IRIS, such as cryptococcal IRIS with raised intracranial pressure."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hiva-iris-trap",
+      "title": "Where people go wrong: calling every fever after ART 'IRIS'",
+      "content": [
+        {
+          "text": "A patient who gets worse weeks after starting ART may have IRIS, but may also have "
+        },
+        {
+          "text": "drug-resistant TB, a new infection, a drug reaction or poor adherence",
+          "bold": true
+        },
+        {
+          "text": ". IRIS is a diagnosis of exclusion, made with a falling viral load and a rising CD4 count. Look for the other causes before giving steroids."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hiva-q-iris",
+      "questionId": "q-hiva-iris"
+    },
+    {
+      "type": "summary",
+      "id": "b-hiva-summary",
+      "points": [
+        {
+          "id": "p-all",
+          "text": [
+            {
+              "text": "Treat all, whatever the CD4; start within 7 days, same day if ready."
+            }
+          ]
+        },
+        {
+          "id": "p-delay",
+          "text": [
+            {
+              "text": "Delay ART only in cryptococcal meningitis (4 to 6 weeks) and TB meningitis (4 to 8 weeks); other TB within 2 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-tld",
+          "text": [
+            {
+              "text": "First line: TLD (TDF 300, 3TC 300, DTG 50) once daily, also in pregnancy and for women who may conceive."
+            }
+          ]
+        },
+        {
+          "id": "p-dtg",
+          "text": [
+            {
+              "text": "Dolutegravir: 50 mg twice daily with rifampicin; away from cations; metformin up to 1,000 mg; creatinine rises 10 to 15% without true GFR fall."
+            }
+          ]
+        },
+        {
+          "id": "p-hbv",
+          "text": [
+            {
+              "text": "HBV co-infection: never drop TDF plus 3TC."
+            }
+          ]
+        },
+        {
+          "id": "p-switch",
+          "text": [
+            {
+              "text": "Failure is mostly adherence. NNRTI failure: DTG plus reused TDF/3TC. DTG failure: boosted PI plus AZT/3TC."
+            }
+          ]
+        },
+        {
+          "id": "p-tox",
+          "text": [
+            {
+              "text": "TDF Fanconi and bone; AZT anaemia; abacavir HLA-B*57:01 hypersensitivity; efavirenz dreams; nevirapine rash and liver; atazanavir jaundice."
+            }
+          ]
+        },
+        {
+          "id": "p-iris",
+          "text": [
+            {
+              "text": "IRIS in the first 3 months: paradoxical or unmasking; continue ART; prednisolone for moderate to severe TB IRIS after excluding resistance."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hiva-tb",
+      "stem": "A 32-year-old man with newly diagnosed HIV (CD4 140) has sputum NAAT-positive, rifampicin-sensitive pulmonary TB. He has no headache or neck stiffness. When should ART start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Within 2 weeks of starting TB treatment"
+        },
+        {
+          "key": "B",
+          "text": "After the 2-month intensive phase"
+        },
+        {
+          "key": "C",
+          "text": "After TB treatment ends"
+        },
+        {
+          "key": "D",
+          "text": "Today, before TB treatment"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting for the intensive phase to end was old practice to avoid IRIS and pill burden, but it costs lives at low CD4 counts.",
+          "C": "Waiting 6 months leaves him exposed to other OIs.",
+          "D": "ART first leaves active TB untreated and raises IRIS risk; TB treatment comes first."
+        },
+        "whyRight": "In non-meningeal TB, ART starts as soon as possible within 2 weeks of TB treatment, whatever the CD4 count. Only TB meningitis waits 4 to 8 weeks.",
+        "memoryCues": [
+          "TB first, ART within 2 weeks; only the meninges wait."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Too late.",
+          "D": "Wrong order."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          },
+          {
+            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hiv",
+        "tb",
+        "art"
+      ],
+      "teaches": [
+        "b-hiva-timing"
+      ]
+    },
+    {
+      "id": "q-hiva-rif",
+      "stem": "A woman on TLD starts rifampicin-based TB treatment. What change does her ART need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None"
+        },
+        {
+          "key": "B",
+          "text": "Add dolutegravir 50 mg so she takes it twice a day, until 2 weeks after rifampicin stops"
+        },
+        {
+          "key": "C",
+          "text": "Switch tenofovir to zidovudine"
+        },
+        {
+          "key": "D",
+          "text": "Replace rifampicin with rifabutin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "TLD is robust, so leaving it alone feels safe, but rifampicin halves dolutegravir levels.",
+          "C": "Tenofovir has no important interaction with rifampicin.",
+          "D": "Rifabutin is the answer with boosted protease inhibitors, not with dolutegravir."
+        },
+        "whyRight": "Rifampicin induces UGT1A1 and CYP3A, lowering dolutegravir; the extra 50 mg dose 12 hours after TLD restores levels. Continue it for 2 weeks after rifampicin stops, as induction wears off slowly.",
+        "memoryCues": [
+          "Rifampicin: double the dolutegravir."
+        ],
+        "allOptions": {
+          "A": "Subtherapeutic DTG.",
+          "B": "Correct.",
+          "C": "Unnecessary.",
+          "D": "For PIs."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          },
+          {
+            "source": "NACO National Guidelines for HIV Care and Treatment 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hiv",
+        "tb",
+        "interactions"
+      ],
+      "teaches": [
+        "b-hiva-dtg-points"
+      ]
+    },
+    {
+      "id": "q-hiva-hbv",
+      "stem": "A man with HIV and hepatitis B is suppressed on TLD. He develops tenofovir-related tubulopathy. Which change is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch to abacavir, lamivudine and dolutegravir"
+        },
+        {
+          "key": "B",
+          "text": "Switch tenofovir DF to tenofovir alafenamide, keeping lamivudine and dolutegravir"
+        },
+        {
+          "key": "C",
+          "text": "Stop all ART until the kidney recovers"
+        },
+        {
+          "key": "D",
+          "text": "Switch to zidovudine, lamivudine and dolutegravir"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Abacavir is the standard tenofovir-sparing swap in HIV alone, but it leaves lamivudine as the only HBV drug, which breeds HBV resistance.",
+          "C": "Stopping ART causes HIV rebound and a hepatitis B flare.",
+          "D": "Zidovudine has no activity against HBV, so lamivudine would be alone."
+        },
+        "whyRight": "In HBV co-infection two HBV-active drugs must stay. TAF treats HBV and HIV with much less tubular toxicity; if the kidneys are severely impaired, entecavir can carry the HBV role.",
+        "memoryCues": [
+          "HBV: keep two HBV drugs, always."
+        ],
+        "allOptions": {
+          "A": "Lamivudine monotherapy for HBV.",
+          "B": "Correct.",
+          "C": "Dangerous.",
+          "D": "Lamivudine monotherapy for HBV."
+        },
+        "references": [
+          {
+            "source": "DHHS Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents with HIV"
+          },
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hiv",
+        "hepatitis b",
+        "art"
+      ],
+      "teaches": [
+        "b-hiva-tld-pearl",
+        "b-hiva-creat-trap"
+      ]
+    },
+    {
+      "id": "q-hiva-switch",
+      "stem": "A man on TLE for 4 years has viral loads of 12,000 and then 18,000 copies/mL, 3 months apart, with adherence counselling and good pill counts between. What does WHO recommend next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue TLE and counsel again"
+        },
+        {
+          "key": "B",
+          "text": "Switch to dolutegravir with tenofovir and lamivudine"
+        },
+        {
+          "key": "C",
+          "text": "Switch to a boosted PI with abacavir and lamivudine"
+        },
+        {
+          "key": "D",
+          "text": "Add dolutegravir to TLE"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Counselling is right for a first high load, but this is confirmed failure on an NNRTI, which collects resistance with time.",
+          "C": "A boosted PI is the second line after dolutegravir failure, not after NNRTI failure.",
+          "D": "Adding one drug to a failing regimen is functional monotherapy with the new drug."
+        },
+        "whyRight": "Confirmed failure on an NNRTI regimen is followed by dolutegravir with two NRTIs, and tenofovir plus lamivudine can be reused: in the NADIA trial they worked despite NRTI resistance.",
+        "memoryCues": [
+          "NNRTI fails: dolutegravir. Dolutegravir fails: boosted PI."
+        ],
+        "allOptions": {
+          "A": "Confirmed failure.",
+          "B": "Correct.",
+          "C": "Wrong sequence.",
+          "D": "Never add one drug."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hiv",
+        "art",
+        "failure"
+      ],
+      "teaches": [
+        "b-hiva-switch",
+        "b-hiva-causes"
+      ]
+    },
+    {
+      "id": "q-hiva-abc",
+      "stem": "Four days after starting abacavir, a man has fever, a rash, vomiting and abdominal pain that worsen after each dose. What is the right course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue and give an antihistamine"
+        },
+        {
+          "key": "B",
+          "text": "Stop abacavir for good and never restart it"
+        },
+        {
+          "key": "C",
+          "text": "Stop it now and rechallenge once symptoms settle"
+        },
+        {
+          "key": "D",
+          "text": "Switch to a lower dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A rash on a new drug is often managed through, but abacavir hypersensitivity is systemic and can kill.",
+          "C": "Rechallenge after this reaction can cause hypotension and death within hours.",
+          "D": "The reaction is immune, not dose-related."
+        },
+        "whyRight": "Abacavir hypersensitivity, linked to HLA-B*57:01, is a multi-system reaction in the first 6 weeks. Stop abacavir permanently; rechallenge can be fatal. Screening for HLA-B*57:01 before the first dose prevents most cases.",
+        "memoryCues": [
+          "Abacavir reaction: stop, never again.",
+          "Test HLA-B*57:01 first."
+        ],
+        "allOptions": {
+          "A": "Dangerous.",
+          "B": "Correct.",
+          "C": "Potentially fatal.",
+          "D": "Wrong mechanism."
+        },
+        "references": [
+          {
+            "source": "DHHS Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents with HIV"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hiv",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-hiva-tox"
+      ]
+    },
+    {
+      "id": "q-hiva-iris",
+      "stem": "A woman with HIV (CD4 45) started TB treatment, then TLD 2 weeks later. Four weeks on, she has new fever and her neck nodes have swollen. Her viral load has fallen sharply. Sputum NAAT shows no rifampicin resistance. What is the most likely diagnosis and step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TB treatment failure: switch to a drug-resistant TB regimen"
+        },
+        {
+          "key": "B",
+          "text": "Paradoxical TB IRIS: continue ART and TB treatment, consider prednisolone"
+        },
+        {
+          "key": "C",
+          "text": "Lymphoma: stop ART and biopsy"
+        },
+        {
+          "key": "D",
+          "text": "Efavirenz toxicity: switch ART"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Worsening on TB treatment suggests resistance, which is why it is checked first, but rifampicin sensitivity and a falling viral load point to IRIS.",
+          "C": "Lymphoma is in the differential if nodes keep growing, but stopping ART is never the first move.",
+          "D": "She is on dolutegravir, not efavirenz, and drug toxicity does not swell nodes."
+        },
+        "whyRight": "Low CD4 count, ART started early in TB treatment and worsening weeks later with a falling viral load is paradoxical TB IRIS. Continue both treatments; prednisolone for 4 weeks helps moderate to severe cases.",
+        "memoryCues": [
+          "IRIS: keep ART going.",
+          "Rule out resistance first."
+        ],
+        "allOptions": {
+          "A": "No evidence of resistance.",
+          "B": "Correct.",
+          "C": "Not first.",
+          "D": "Wrong drug."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring, 2021"
+          },
+          {
+            "source": "Meintjes G et al. Prednisone for paradoxical TB-IRIS, AIDS 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hiv",
+        "iris",
+        "tb"
+      ],
+      "teaches": [
+        "b-hiva-iris",
+        "b-hiva-iris-rx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hiva-treatall",
+      "front": "Who gets ART?",
+      "back": "Everyone with HIV, whatever the CD4 count; rapid start within 7 days, same day if ready.",
+      "sourceBlockId": "b-hiva-treatall",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hiva-tbtiming",
+      "front": "ART timing in non-meningeal TB?",
+      "back": "Within 2 weeks of starting TB treatment, whatever the CD4 count.",
+      "sourceBlockId": "b-hiva-timing",
+      "kind": "manual",
+      "sourcePart": "r-tb"
+    },
+    {
+      "id": "c-hiva-cmtiming",
+      "front": "ART timing in cryptococcal meningitis?",
+      "back": "Delay 4 to 6 weeks after antifungal induction (COAT trial).",
+      "sourceBlockId": "b-hiva-timing",
+      "kind": "manual",
+      "sourcePart": "r-crypto"
+    },
+    {
+      "id": "c-hiva-headache",
+      "front": "Before same-day ART in advanced disease, ask about?",
+      "back": "Headache, fever, confusion: cryptococcal meningitis must be excluded.",
+      "sourceBlockId": "b-hiva-mening-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hiva-tld",
+      "front": "First-line ART (WHO, NACO)?",
+      "back": "TLD: tenofovir DF 300, lamivudine 300, dolutegravir 50, one tablet once daily.",
+      "sourceBlockId": "b-hiva-tld",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hiva-hbv",
+      "front": "HIV-HBV co-infection rule?",
+      "back": "Never stop TDF plus 3TC (or FTC) without another HBV-active drug: hepatitis flares.",
+      "sourceBlockId": "b-hiva-tld-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hiva-rif",
+      "front": "Dolutegravir with rifampicin?",
+      "back": "50 mg twice daily, until 2 weeks after rifampicin stops.",
+      "sourceBlockId": "b-hiva-dtg-points",
+      "kind": "manual",
+      "sourcePart": "i-rif"
+    },
+    {
+      "id": "c-hiva-creat",
+      "front": "Why does creatinine rise on dolutegravir?",
+      "back": "OCT2 blockade of tubular secretion: 10 to 15% rise, true GFR unchanged.",
+      "sourceBlockId": "b-hiva-dtg-points",
+      "kind": "manual",
+      "sourcePart": "i-creat"
+    },
+    {
+      "id": "c-hiva-k103n",
+      "front": "Why do NNRTIs fail easily?",
+      "back": "Low barrier: one mutation (K103N) disables efavirenz and nevirapine.",
+      "sourceBlockId": "b-hiva-classes",
+      "kind": "manual",
+      "sourcePart": "r-nnrti"
+    },
+    {
+      "id": "c-hiva-second",
+      "front": "Second line after TLD failure (WHO)?",
+      "back": "Boosted PI (atazanavir/r or darunavir/r) plus zidovudine and lamivudine.",
+      "sourceBlockId": "b-hiva-switch",
+      "kind": "manual",
+      "sourcePart": "r-dtg-fail"
+    },
+    {
+      "id": "c-hiva-adh",
+      "front": "Commonest cause of virological failure?",
+      "back": "Poor adherence; fix it before switching.",
+      "sourceBlockId": "b-hiva-adhere-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hiva-tdf",
+      "front": "Tenofovir DF kidney toxicity?",
+      "back": "Proximal tubulopathy (Fanconi): glycosuria, phosphaturia, proteinuria; also bone loss.",
+      "sourceBlockId": "b-hiva-tox",
+      "kind": "manual",
+      "sourcePart": "r-tdf"
+    },
+    {
+      "id": "c-hiva-abc",
+      "front": "Test before abacavir?",
+      "back": "HLA-B*57:01: positive means hypersensitivity risk; never rechallenge after a reaction.",
+      "sourceBlockId": "b-hiva-tox",
+      "kind": "manual",
+      "sourcePart": "r-abc"
+    },
+    {
+      "id": "c-hiva-atv",
+      "front": "Harmless jaundice on which antiretroviral?",
+      "back": "Atazanavir: unconjugated hyperbilirubinaemia (UGT1A1 inhibition).",
+      "sourceBlockId": "b-hiva-tox",
+      "kind": "manual",
+      "sourcePart": "r-atv"
+    },
+    {
+      "id": "c-hiva-iris",
+      "front": "Paradoxical vs unmasking IRIS?",
+      "back": "Paradoxical: a treated infection worsens after ART. Unmasking: a hidden infection appears after ART.",
+      "sourceBlockId": "b-hiva-iris",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hiva-iris-rx",
+      "front": "TB IRIS: treatment?",
+      "back": "Continue ART and ATT; prednisolone 1.5 mg/kg/day for 2 weeks, then 0.75 mg/kg/day for 2 weeks, for moderate to severe.",
+      "sourceBlockId": "b-hiva-iris-rx",
+      "kind": "manual"
+    }
+  ]
+}

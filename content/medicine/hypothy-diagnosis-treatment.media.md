@@ -42,3 +42,16 @@ features from precipitants, hydrocortisone with IV levothyroxine, passive rewarm
 9. Lithium hypothyroidism frequency ("a few per cent to a fifth"); TPO antibodies "about 90% or more" in Hashimoto;
    progression about 4% a year with TPO antibodies (Whickham).
 10. Congenital hypothyroidism dose 10 to 15 µg/kg/day.
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed: Unnikrishnan 2013 figures and citation; NIDDCP dates and 30/15 ppm; ICMR CH study (Indian J Pediatr
+  2018;85:935-40, about 1 in 1,130); MoHFW 2014 universal screening; Dhanwal 2013 (13.13%); ATA 2014 myxoedema coma
+  doses (IV T4 200 to 400 µg then 50 to 100 µg; stress-dose hydrocortisone); TRUST (65 and over, no benefit); CH dose
+  10 to 15 µg/kg; Whickham about 4% a year; TPO antibodies in about 90%.
+- Fixed: ATA 2017 pregnancy guideline is superseded by the ATA 2026 guideline (Korevaar, Leung et al, Thyroid 2026).
+  Subclinical hypothyroidism in pregnancy no longer treated by TPO status: confirm on repeat, offer low-dose LT4
+  (25 to 75 µg) if found in the first trimester. TSH 4.0 default upper limit kept (first half of pregnancy). ATA 2026
+  advises case-finding, not universal screening. Dose increase made consistent at 20 to 30% (was 25 to 30% in two places).
+- Still uncertain: exact ATA 2026 TSH cut-off for treating first-trimester subclinical disease (secondary summaries
+  vary; none stated in the note). Myxoedema coma mortality range is series-dependent.

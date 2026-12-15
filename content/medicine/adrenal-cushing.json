@@ -1,0 +1,2255 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "adrenal-cushing",
+    "title": "Cushing syndrome: causes, tests and treatment",
+    "book": "harrisons-21e",
+    "chapter": 386,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Cushing syndrome",
+      "Cushing disease",
+      "Hypercortisolism",
+      "Ectopic ACTH syndrome",
+      "Dexamethasone suppression test",
+      "Iatrogenic Cushing syndrome",
+      "Nelson syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2955,
+      "to": 2975
+    },
+    "guidelines": [
+      "Endocrine Society: The diagnosis of Cushing's syndrome (Nieman et al, JCEM 2008)",
+      "Endocrine Society: Treatment of Cushing's syndrome (Nieman et al, JCEM 2015)",
+      "Pituitary Society consensus on Cushing's disease (Fleseriu et al, Lancet Diabetes Endocrinol 2021)",
+      "ESE/ENSAT guideline on adrenal incidentalomas (Fassnacht et al, Eur J Endocrinol 2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-cs-acth",
+    "q-cs-ocp"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cs-causes",
+      "level": 1,
+      "text": "Cortisol excess: the causes and who to test",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cs-zones",
+      "content": [
+        {
+          "text": "The adrenal cortex has three layers, each with its own job. The outer "
+        },
+        {
+          "text": "zona glomerulosa",
+          "bold": true
+        },
+        {
+          "text": " makes aldosterone under the control of angiotensin II and potassium. The middle "
+        },
+        {
+          "text": "zona fasciculata",
+          "bold": true
+        },
+        {
+          "text": " makes cortisol under ACTH. The inner "
+        },
+        {
+          "text": "zona reticularis",
+          "bold": true
+        },
+        {
+          "text": " makes the adrenal androgens (DHEA and its sulphate), also under ACTH. Cortisol is released in a daily rhythm: highest on waking and "
+        },
+        {
+          "text": "lowest around midnight",
+          "bold": true
+        },
+        {
+          "text": ", and it switches off pituitary ACTH by negative feedback. Cushing syndrome is what happens when tissues are exposed to too much glucocorticoid for too long, from any source."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-cs-gfr",
+      "mnemonic": "GFR: salt, sugar, sex",
+      "expansion": [
+        {
+          "text": "From outside in: zona "
+        },
+        {
+          "text": "G",
+          "bold": true
+        },
+        {
+          "text": "lomerulosa makes the salt hormone (aldosterone), zona "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "asciculata the sugar hormone (cortisol), zona "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "eticularis the sex hormones (androgens). The deeper you go, the sweeter and sexier it gets."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-causes",
+      "caption": "Causes of Cushing syndrome",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Share of endogenous cases",
+        "What sets it apart"
+      ],
+      "rows": [
+        {
+          "id": "r-exo",
+          "cells": [
+            [
+              {
+                "text": "Exogenous glucocorticoid"
+              }
+            ],
+            [
+              {
+                "text": "Not counted: by far the commonest cause overall"
+              }
+            ],
+            [
+              {
+                "text": "Oral, injected, inhaled, topical or intra-articular steroid; ACTH and cortisol both low (except when the drug is hydrocortisone)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cd",
+          "cells": [
+            [
+              {
+                "text": "Cushing disease (pituitary corticotroph adenoma)"
+              }
+            ],
+            [
+              {
+                "text": "About 70%"
+              }
+            ],
+            [
+              {
+                "text": "Usually a microadenoma; women far more than men; gradual onset"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ect",
+          "cells": [
+            [
+              {
+                "text": "Ectopic ACTH"
+              }
+            ],
+            [
+              {
+                "text": "About 10 to 15%"
+              }
+            ],
+            [
+              {
+                "text": "Small cell lung cancer (rapid, severe), bronchial or thymic carcinoid, pancreatic neuroendocrine tumour, medullary thyroid cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ad",
+          "cells": [
+            [
+              {
+                "text": "Adrenal adenoma"
+              }
+            ],
+            [
+              {
+                "text": "About 10 to 15%"
+              }
+            ],
+            [
+              {
+                "text": "ACTH suppressed; one-sided mass; pure glucocorticoid excess"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acc",
+          "cells": [
+            [
+              {
+                "text": "Adrenal carcinoma"
+              }
+            ],
+            [
+              {
+                "text": "Under 5%"
+              }
+            ],
+            [
+              {
+                "text": "Large mass, rapid onset, often with androgen excess (virilisation) as well"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bil",
+          "cells": [
+            [
+              {
+                "text": "Bilateral adrenal hyperplasia"
+              }
+            ],
+            [
+              {
+                "text": "Rare"
+              }
+            ],
+            [
+              {
+                "text": "Macronodular hyperplasia (ARMC5) or micronodular disease (PPNAD in Carney complex, McCune-Albright)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-exo",
+      "content": [
+        {
+          "text": "Before any test, "
+        },
+        {
+          "text": "ask about every steroid",
+          "bold": true
+        },
+        {
+          "text": ": tablets, injections for joint pain, inhalers, nasal sprays, skin creams and \"herbal\" remedies. Exogenous glucocorticoid is the commonest cause of Cushing syndrome, and it is the only one diagnosed by history."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-who",
+      "content": [
+        {
+          "text": "Weight gain, diabetes and hypertension are common; Cushing syndrome is rare. So the guideline tests people whose picture is "
+        },
+        {
+          "text": "unusual for their age",
+          "bold": true
+        },
+        {
+          "text": " or who have the features that best discriminate it: "
+        },
+        {
+          "text": "easy bruising, facial plethora, proximal myopathy and wide (over 1 cm) violaceous striae",
+          "bold": true
+        },
+        {
+          "text": ". Others to test: a young person with osteoporosis or hypertension, a child gaining weight while "
+        },
+        {
+          "text": "height velocity falls",
+          "bold": true
+        },
+        {
+          "text": ", anyone with several progressive features, and anyone with an "
+        },
+        {
+          "text": "adrenal incidentaloma",
+          "bold": true
+        },
+        {
+          "text": ". Patients on "
+        },
+        {
+          "text": "ritonavir or cobicistat",
+          "bold": true
+        },
+        {
+          "text": " who use inhaled or injected fluticasone, budesonide or triamcinolone can become Cushingoid, because these drugs block CYP3A4 and the steroid builds up."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cs-striae-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "60cf4b48cfad468db035582bad2fc36cef1ca237db1fd3282b56cd2533046b42",
+        "width": 1600,
+        "height": 1235
+      },
+      "alt": "The inner aspect of a bent thigh, seen from the side: several broad, wavy, purple-red stripes run across the skin of the upper inner thigh; a hand holds the leg and the foot rests on a tiled floor.",
+      "caption": [
+        {
+          "text": "Wide violaceous striae",
+          "bold": true
+        },
+        {
+          "text": " on the inner thigh in iatrogenic Cushing syndrome after six months of a very potent topical steroid (clobetasol). Purple striae wider than 1 cm are one of the features that best separate Cushing syndrome from simple obesity."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Violaceous striae on the inner thigh after six months of topical clobetasol (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718705/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(9):e117155, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-pseudo",
+      "title": "Where people go wrong: testing everyone who is obese",
+      "content": [
+        {
+          "text": "Obesity, type 2 diabetes and hypertension together do not make Cushing syndrome, and testing all such patients yields mostly false positives. Mild cortisol excess with a blunted rhythm also occurs in "
+        },
+        {
+          "text": "severe depression, alcohol excess, poorly controlled diabetes, severe obesity and PCOS",
+          "bold": true
+        },
+        {
+          "text": " (once called pseudo-Cushing states). Test when the discriminating signs are there, and treat the drinking or the depression before repeating a borderline result."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-ritonavir",
+      "questionId": "q-cs-ritonavir"
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-tests",
+      "level": 1,
+      "text": "Proving that cortisol is in excess",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cs-screen",
+      "content": [
+        {
+          "text": "Once an outside steroid is excluded, use "
+        },
+        {
+          "text": "one or two of three tests",
+          "bold": true
+        },
+        {
+          "text": ", each probing a different part of the abnormal physiology. The "
+        },
+        {
+          "text": "1 mg overnight dexamethasone suppression test",
+          "bold": true
+        },
+        {
+          "text": " checks feedback: 1 mg at 11 pm, cortisol at 8 am; normal people suppress to "
+        },
+        {
+          "text": "1.8 µg/dL (50 nmol/L) or less",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "late-night salivary cortisol",
+          "bold": true
+        },
+        {
+          "text": ", collected at least twice, checks the lost midnight nadir. The "
+        },
+        {
+          "text": "24-hour urine free cortisol",
+          "bold": true
+        },
+        {
+          "text": ", collected at least twice, measures total output; a value more than three to four times the upper limit is strongly suggestive. A normal result on a sensitive test makes Cushing syndrome unlikely; abnormal results need an endocrinologist and usually a second test."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-testtable",
+      "caption": "Screening tests and what fools them",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Abnormal",
+        "False positives",
+        "False negatives"
+      ],
+      "rows": [
+        {
+          "id": "r-dst",
+          "cells": [
+            [
+              {
+                "text": "1 mg overnight dexamethasone suppression"
+              }
+            ],
+            [
+              {
+                "text": "Morning cortisol above 1.8 µg/dL (50 nmol/L)"
+              }
+            ],
+            [
+              {
+                "text": "Oral oestrogen raises binding globulin; rifampicin, phenytoin and carbamazepine speed dexamethasone clearance; missed dose"
+              }
+            ],
+            [
+              {
+                "text": "Drugs that slow clearance (itraconazole, ritonavir, fluoxetine)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sal",
+          "cells": [
+            [
+              {
+                "text": "Late-night salivary cortisol"
+              }
+            ],
+            [
+              {
+                "text": "Above the laboratory's upper limit, twice"
+              }
+            ],
+            [
+              {
+                "text": "Night-shift work, smoking or chewing tobacco, liquorice, blood or steroid cream in the sample"
+              }
+            ],
+            [
+              {
+                "text": "Cyclical disease collected on a quiet day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ufc",
+          "cells": [
+            [
+              {
+                "text": "24-hour urine free cortisol"
+              }
+            ],
+            [
+              {
+                "text": "Above the upper limit, twice"
+              }
+            ],
+            [
+              {
+                "text": "Very high fluid intake, incomplete collection overcounted, alcohol, depression"
+              }
+            ],
+            [
+              {
+                "text": "Kidney disease with eGFR below 60, incomplete collection"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-rif",
+      "content": [
+        {
+          "text": "A patient on "
+        },
+        {
+          "text": "rifampicin",
+          "bold": true
+        },
+        {
+          "text": " will usually fail the dexamethasone test whether or not they have Cushing syndrome: rifampicin induces CYP3A4 and clears the dexamethasone before it can act. Use urine or salivary cortisol instead."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-ocp",
+      "questionId": "q-cs-ocp"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-cyclic",
+      "content": [
+        {
+          "text": "Some patients have "
+        },
+        {
+          "text": "cyclical",
+          "bold": true
+        },
+        {
+          "text": " Cushing syndrome, with weeks of excess between normal spells, so a single normal test in a strongly suspicious patient is repeated during symptoms. At the mild end, an adrenal incidentaloma may make a little cortisol that escapes feedback without any Cushingoid features: "
+        },
+        {
+          "text": "mild autonomous cortisol secretion",
+          "bold": true
+        },
+        {
+          "text": ", which raises the risk of hypertension, diabetes and fractures and is covered with incidentalomas."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-ill",
+      "title": "Where people go wrong: testing in the ICU",
+      "content": [
+        {
+          "text": "Acute illness, surgery, sepsis and starvation all raise cortisol and blunt its rhythm. A high cortisol in a sick inpatient means stress, not Cushing syndrome. "
+        },
+        {
+          "text": "Test when the patient is well",
+          "bold": true
+        },
+        {
+          "text": ", unless the picture is so florid (severe hypokalaemia, rapid onset) that ectopic ACTH needs urgent work-up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-rif",
+      "questionId": "q-cs-rif"
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-source",
+      "level": 1,
+      "text": "Finding the source: ACTH, MRI and sinus sampling",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cs-acth",
+      "content": [
+        {
+          "text": "Once cortisol excess is proven, measure "
+        },
+        {
+          "text": "morning plasma ACTH",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "suppressed ACTH",
+          "bold": true
+        },
+        {
+          "text": " (below about 10 pg/mL, 2 pmol/L) means the adrenal is driving: image the adrenals with CT. A "
+        },
+        {
+          "text": "normal or high ACTH",
+          "bold": true
+        },
+        {
+          "text": " (above about 20 pg/mL) means ACTH-dependent disease: the pituitary or an ectopic tumour. In between, a CRH or desmopressin test helps. A normal ACTH is not reassuring: in the face of high cortisol it is "
+        },
+        {
+          "text": "inappropriately",
+          "bold": true
+        },
+        {
+          "text": " normal."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-pit",
+      "content": [
+        {
+          "text": "For ACTH-dependent disease, "
+        },
+        {
+          "text": "pituitary MRI",
+          "bold": true
+        },
+        {
+          "text": " comes next. Corticotroph adenomas are often tiny, and MRI misses many of them; small non-functioning pituitary lesions are also common in healthy people. An adenoma of "
+        },
+        {
+          "text": "10 mm or more",
+          "bold": true
+        },
+        {
+          "text": " with concordant dynamic tests is usually taken as Cushing disease. When MRI is negative or the lesion is under about 6 mm, "
+        },
+        {
+          "text": "bilateral inferior petrosal sinus sampling (BIPSS)",
+          "bold": true
+        },
+        {
+          "text": " decides: a central-to-peripheral ACTH ratio of "
+        },
+        {
+          "text": "2 or more at baseline, or 3 or more after CRH or desmopressin",
+          "bold": true
+        },
+        {
+          "text": ", points to the pituitary. A low gradient points to an ectopic source, sought with CT of chest and abdomen and with somatostatin-receptor (gallium DOTATATE) PET."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cs-algo",
+      "title": "From proven cortisol excess to the source",
+      "nodes": [
+        {
+          "id": "n-acth",
+          "text": "Cortisol excess is proven. Measure 8 am plasma ACTH.",
+          "branches": [
+            {
+              "label": "Suppressed (below about 10 pg/mL)",
+              "outcome": "ACTH-independent: CT adrenals for adenoma, carcinoma or bilateral hyperplasia."
+            },
+            {
+              "label": "Normal or high",
+              "to": "n-mri"
+            }
+          ]
+        },
+        {
+          "id": "n-mri",
+          "text": "ACTH-dependent. Pituitary MRI.",
+          "branches": [
+            {
+              "label": "Adenoma 10 mm or more, tests concordant",
+              "outcome": "Cushing disease: transsphenoidal surgery."
+            },
+            {
+              "label": "No adenoma, or under about 6 mm",
+              "to": "n-ipss"
+            }
+          ]
+        },
+        {
+          "id": "n-ipss",
+          "text": "Bilateral inferior petrosal sinus sampling with CRH or desmopressin.",
+          "branches": [
+            {
+              "label": "Central to peripheral ratio 3 or more after stimulation",
+              "outcome": "Cushing disease: transsphenoidal surgery."
+            },
+            {
+              "label": "No gradient",
+              "outcome": "Ectopic ACTH: CT chest and abdomen, then somatostatin-receptor PET."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-ectopic",
+      "content": [
+        {
+          "text": "Ectopic ACTH",
+          "bold": true
+        },
+        {
+          "text": " from a small cell lung cancer can produce very high cortisol within weeks. There may be no time for central obesity or striae. Instead the patient has "
+        },
+        {
+          "text": "weight loss, severe proximal weakness, hyperpigmentation, oedema and profound hypokalaemic alkalosis",
+          "bold": true
+        },
+        {
+          "text": ", with hyperglycaemia. Carcinoids grow slowly and can look exactly like Cushing disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-acth",
+      "questionId": "q-cs-acth"
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-hypok",
+      "content": [
+        {
+          "text": "Why does cortisol excess lower potassium? Cortisol binds the mineralocorticoid receptor as well as aldosterone does. The kidney normally protects that receptor with "
+        },
+        {
+          "text": "11β-hydroxysteroid dehydrogenase type 2",
+          "bold": true
+        },
+        {
+          "text": ", which turns cortisol into inactive cortisone. Huge cortisol loads, as in ectopic ACTH, "
+        },
+        {
+          "text": "overwhelm the enzyme",
+          "bold": true
+        },
+        {
+          "text": ", and cortisol acts as a mineralocorticoid."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-incid",
+      "title": "Where people go wrong: believing the MRI",
+      "content": [
+        {
+          "text": "A 4 mm pituitary \"lesion\" in a patient with ACTH-dependent Cushing syndrome may be an incidental finding while a bronchial carcinoid makes the ACTH. Small pituitary incidentalomas are common in healthy people. When the lesion is small or absent, "
+        },
+        {
+          "text": "sinus sampling",
+          "bold": true
+        },
+        {
+          "text": " before surgery avoids operating on the wrong place."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-ectopic",
+      "questionId": "q-cs-ectopic"
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-treat",
+      "level": 1,
+      "text": "Treatment, and life after surgery",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cs-surgery",
+      "content": [
+        {
+          "text": "Treat the cause. "
+        },
+        {
+          "text": "Cushing disease",
+          "bold": true
+        },
+        {
+          "text": ": transsphenoidal removal of the adenoma by an experienced pituitary surgeon is first line; it gives remission in most patients with a microadenoma, but the disease can recur years later, so follow-up is lifelong. "
+        },
+        {
+          "text": "Adrenal adenoma",
+          "bold": true
+        },
+        {
+          "text": ": laparoscopic adrenalectomy cures. "
+        },
+        {
+          "text": "Adrenal carcinoma",
+          "bold": true
+        },
+        {
+          "text": ": open, complete resection, usually followed by mitotane. "
+        },
+        {
+          "text": "Ectopic ACTH",
+          "bold": true
+        },
+        {
+          "text": ": remove the tumour if it can be found and removed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-after",
+      "content": [
+        {
+          "text": "Successful surgery leaves the normal corticotrophs (or the other adrenal) suppressed from months or years of high cortisol. A very low morning cortisol after surgery signals remission and also means "
+        },
+        {
+          "text": "adrenal insufficiency",
+          "bold": true
+        },
+        {
+          "text": ": the patient needs "
+        },
+        {
+          "text": "hydrocortisone replacement and sick-day rules",
+          "bold": true
+        },
+        {
+          "text": " until the axis recovers, which can take from months to over a year. Many feel unwell as cortisol falls even on replacement (glucocorticoid withdrawal: aches, fatigue, low mood), which is expected, not a sign of failure."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-drugs",
+      "caption": "Medical treatment when surgery fails, waits or is impossible",
+      "rowHeaders": true,
+      "columns": [
+        "Drug group",
+        "Examples",
+        "Points to know"
+      ],
+      "rows": [
+        {
+          "id": "r-inhib",
+          "cells": [
+            [
+              {
+                "text": "Steroidogenesis inhibitors (first choice in most)"
+              }
+            ],
+            [
+              {
+                "text": "Ketoconazole, metyrapone, osilodrostat, levoketoconazole"
+              }
+            ],
+            [
+              {
+                "text": "Act fast; monitor cortisol; ketoconazole can injure the liver; metyrapone and osilodrostat raise precursors (hypertension, hypokalaemia, hirsutism)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-etom",
+          "cells": [
+            [
+              {
+                "text": "Intravenous inhibitor"
+              }
+            ],
+            [
+              {
+                "text": "Etomidate infusion"
+              }
+            ],
+            [
+              {
+                "text": "For severe, life-threatening hypercortisolism in the ICU"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mito",
+          "cells": [
+            [
+              {
+                "text": "Adrenolytic"
+              }
+            ],
+            [
+              {
+                "text": "Mitotane"
+              }
+            ],
+            [
+              {
+                "text": "Mainly for adrenal carcinoma; slow; needs blood levels and glucocorticoid replacement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pit",
+          "cells": [
+            [
+              {
+                "text": "Pituitary-directed"
+              }
+            ],
+            [
+              {
+                "text": "Pasireotide, cabergoline"
+              }
+            ],
+            [
+              {
+                "text": "For Cushing disease; pasireotide often causes hyperglycaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gr",
+          "cells": [
+            [
+              {
+                "text": "Glucocorticoid receptor blocker"
+              }
+            ],
+            [
+              {
+                "text": "Mifepristone"
+              }
+            ],
+            [
+              {
+                "text": "Cortisol stays high, so response is judged clinically; hypokalaemia"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-last",
+      "content": [
+        {
+          "text": "When nothing else controls the disease, "
+        },
+        {
+          "text": "bilateral adrenalectomy",
+          "bold": true
+        },
+        {
+          "text": " cures the cortisol excess at once but commits the patient to lifelong glucocorticoid and mineralocorticoid replacement. In Cushing disease the pituitary tumour, freed from cortisol feedback, may then grow and pour out ACTH: "
+        },
+        {
+          "text": "Nelson syndrome",
+          "bold": true
+        },
+        {
+          "text": ", with hyperpigmentation and a growing sellar mass. Pituitary radiotherapy is another second-line option; its effect takes years."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-comorb",
+      "content": [
+        {
+          "text": "Cushing syndrome kills through its complications, so treat them alongside the cause: "
+        },
+        {
+          "text": "hypertension, diabetes, osteoporosis, infection and thrombosis",
+          "bold": true
+        },
+        {
+          "text": ". Venous thromboembolism is several times commoner, particularly around surgery, so "
+        },
+        {
+          "text": "thromboprophylaxis",
+          "bold": true
+        },
+        {
+          "text": " is used peri-operatively. Very high cortisol suppresses immunity; consider prophylaxis against *Pneumocystis* in severe cases. Some features, such as bone loss, muscle weakness and mood change, improve only slowly after cure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-nelson",
+      "questionId": "q-cs-nelson"
+    },
+    {
+      "type": "india",
+      "id": "b-cs-india",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "steroid misuse",
+          "bold": true
+        },
+        {
+          "text": " is the commonest cause of Cushing syndrome seen in clinic. Dexamethasone and betamethasone are sold without prescription and are found in some unlabelled \"herbal\" or ayurvedic powders for joint pain, asthma and weight gain. Potent "
+        },
+        {
+          "text": "topical steroids",
+          "bold": true
+        },
+        {
+          "text": " such as clobetasol, often in fixed-dose cream combinations, are used for months as fairness or itch creams. Both can cause Cushing syndrome and then "
+        },
+        {
+          "text": "adrenal insufficiency when stopped",
+          "bold": true
+        },
+        {
+          "text": ". Ask to see the packet or the powder, and taper rather than stop."
+        }
+      ],
+      "sources": [
+        "IADVL Task Force Against Topical Steroid Abuse (ITATSA)",
+        "CDSCO: topical corticosteroids brought under Schedule H (2018)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-stop",
+      "title": "Where people go wrong: stopping the steroid at once",
+      "content": [
+        {
+          "text": "A patient with iatrogenic Cushing syndrome has a suppressed axis. Stopping the steroid suddenly, or switching a powder for nothing, can precipitate "
+        },
+        {
+          "text": "adrenal crisis",
+          "bold": true
+        },
+        {
+          "text": ". Taper to a physiological dose, then taper slowly or test the morning cortisol before stopping, and give a steroid card with sick-day rules in the meantime."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-postop",
+      "questionId": "q-cs-postop"
+    },
+    {
+      "type": "summary",
+      "id": "b-cs-summary",
+      "points": [
+        {
+          "id": "p-exo",
+          "text": [
+            {
+              "text": "Exogenous steroid is the commonest cause; Cushing disease the commonest endogenous one (about 70%)."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "Test unusual-for-age features: bruising, plethora, proximal myopathy, wide purple striae; and every incidentaloma."
+            }
+          ]
+        },
+        {
+          "id": "p-tests",
+          "text": [
+            {
+              "text": "Screen with 1 mg dexamethasone (8 am cortisol 1.8 µg/dL or less is normal), late-night saliva or 24-hour urine; abnormal needs a second test."
+            }
+          ]
+        },
+        {
+          "id": "p-pitfalls",
+          "text": [
+            {
+              "text": "Oral oestrogen and rifampicin falsely fail the dexamethasone test."
+            }
+          ]
+        },
+        {
+          "id": "p-acth",
+          "text": [
+            {
+              "text": "Low ACTH: CT adrenals. Normal or high ACTH: pituitary MRI, then sinus sampling if MRI is small or negative."
+            }
+          ]
+        },
+        {
+          "id": "p-ectopic",
+          "text": [
+            {
+              "text": "Ectopic ACTH: rapid, weight loss, weakness, pigmentation, severe hypokalaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-tx",
+          "text": [
+            {
+              "text": "Treat the cause surgically; steroidogenesis inhibitors bridge; bilateral adrenalectomy risks Nelson syndrome."
+            }
+          ]
+        },
+        {
+          "id": "p-after",
+          "text": [
+            {
+              "text": "After cure, expect adrenal insufficiency: hydrocortisone and sick-day rules until the axis recovers."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cs-ritonavir",
+      "stem": [
+        {
+          "text": "A 34-year-old man with HIV on a ritonavir-boosted regimen has gained central weight over 4 months, with a round plethoric face and new purple abdominal striae. He uses a fluticasone inhaler for asthma. Morning cortisol and ACTH are both low. What is the most likely cause?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cushing disease"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ectopic ACTH from a lung tumour"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Iatrogenic Cushing syndrome from fluticasone, boosted by ritonavir"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Cortisol-secreting adrenal adenoma"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "He has classic features, and Cushing disease is the commonest endogenous cause."
+            }
+          ],
+          "B": [
+            {
+              "text": "HIV carries a higher cancer risk and the onset is fast."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low ACTH points to the adrenal, and an adenoma is the usual ACTH-independent cause."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Ritonavir blocks CYP3A4, so inhaled fluticasone accumulates and acts systemically. The exogenous steroid suppresses ACTH and, being fluticasone, is not measured as cortisol: "
+          },
+          {
+            "text": "both are low",
+            "bold": true
+          },
+          {
+            "text": ". An adrenal adenoma would give low ACTH with "
+          },
+          {
+            "text": "high",
+            "bold": true
+          },
+          {
+            "text": " cortisol."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low ACTH plus low cortisol in a Cushingoid patient: look for a steroid the assay does not see."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "ACTH would be normal or high, cortisol high."
+            }
+          ],
+          "B": [
+            {
+              "text": "ACTH would be high, often very high."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: exogenous steroid suppresses both."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cortisol would be high, not low."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: The diagnosis of Cushing's syndrome (Nieman et al, JCEM 2008)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "iatrogenic",
+        "drug interaction"
+      ],
+      "teaches": [
+        "b-cs-who",
+        "b-cs-causes"
+      ]
+    },
+    {
+      "id": "q-cs-ocp",
+      "stem": [
+        {
+          "text": "A 27-year-old woman with acne, weight gain and irregular periods has an 8 am cortisol of 4.2 µg/dL after 1 mg dexamethasone the night before. She takes a combined oral contraceptive. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Pituitary MRI"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Two late-night salivary cortisols or two 24-hour urine free cortisols"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Plasma ACTH to find the source"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Repeat the 1 mg test on the pill, and accept the second result"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "An abnormal suppression test feels like proof of Cushing syndrome, so localising seems next."
+            }
+          ],
+          "C": [
+            {
+              "text": "ACTH is the first localising test, so it looks like the next step."
+            }
+          ],
+          "D": [
+            {
+              "text": "Repeating a test sounds careful."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Oestrogen raises cortisol-binding globulin, so total cortisol after dexamethasone is falsely high. Use a test of free cortisol (urine or saliva), or repeat the suppression test "
+          },
+          {
+            "text": "6 weeks after stopping",
+            "bold": true
+          },
+          {
+            "text": " the oestrogen. Localisation comes only after cortisol excess is proven."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Prove the excess first, find the source second."
+            }
+          ],
+          [
+            {
+              "text": "Pill raises the binding protein, so total cortisol lies."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Never image before cortisol excess is proven; pituitary incidentalomas are common."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: free cortisol tests are not affected by binding globulin."
+            }
+          ],
+          "C": [
+            {
+              "text": "ACTH helps only once hypercortisolism is established."
+            }
+          ],
+          "D": [
+            {
+              "text": "The same bias would recur while she takes oestrogen."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: The diagnosis of Cushing's syndrome (Nieman et al, JCEM 2008)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "pitfalls"
+      ],
+      "teaches": [
+        "b-cs-testtable",
+        "b-cs-screen"
+      ]
+    },
+    {
+      "id": "q-cs-rif",
+      "stem": [
+        {
+          "text": "A 45-year-old man on rifampicin-based treatment for pulmonary TB has proximal weakness and bruising. His 8 am cortisol after 1 mg dexamethasone is 6 µg/dL. Which interpretation is right?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cushing syndrome is proven; measure ACTH"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The result is unreliable because rifampicin speeds dexamethasone clearance; use urine or salivary cortisol"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "TB itself suppresses cortisol, so the result is falsely normal"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "He has adrenal insufficiency from adrenal TB"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The value is well above the cut-off and he has a suggestive feature."
+            }
+          ],
+          "C": [
+            {
+              "text": "TB can damage the adrenals, so a TB effect on cortisol seems plausible."
+            }
+          ],
+          "D": [
+            {
+              "text": "Adrenal TB is common in India and he has weakness."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Rifampicin is a strong CYP3A4 inducer. Dexamethasone is cleared before it can suppress ACTH, so the test fails in many people without Cushing syndrome. Measure cortisol in "
+          },
+          {
+            "text": "urine or saliva",
+            "bold": true
+          },
+          {
+            "text": ", which do not depend on dexamethasone."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rifampicin rips through dexamethasone."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not proven: the test is invalid on rifampicin."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "The result is high, not falsely normal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Adrenal insufficiency would give low cortisol; this is high."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: The diagnosis of Cushing's syndrome (Nieman et al, JCEM 2008)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "drug interaction",
+        "India"
+      ],
+      "teaches": [
+        "b-cs-rif",
+        "b-cs-testtable"
+      ]
+    },
+    {
+      "id": "q-cs-acth",
+      "stem": [
+        {
+          "text": "A 39-year-old woman has proven cortisol excess on two urine collections and a failed dexamethasone test. Her 8 am ACTH is below 5 pg/mL. What is the next investigation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Pituitary MRI"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "CT of the adrenal glands"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Inferior petrosal sinus sampling"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "CT of the chest for a carcinoid"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Cushing disease is the commonest endogenous cause, so the pituitary feels like the first place to look."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sinus sampling is the gold standard for localising, so it feels definitive."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ectopic tumours are easy to miss and often in the chest."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "suppressed ACTH",
+            "bold": true
+          },
+          {
+            "text": " means the adrenal is making cortisol autonomously and the pituitary has switched off. Image the "
+          },
+          {
+            "text": "adrenals",
+            "bold": true
+          },
+          {
+            "text": ". Pituitary and ectopic work-ups are for ACTH-dependent disease only."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ACTH low: look down (adrenal). ACTH high: look up (pituitary) or around (ectopic)."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "For ACTH-dependent disease."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Only for ACTH-dependent disease with an equivocal MRI."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ectopic ACTH gives high ACTH."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: The diagnosis of Cushing's syndrome (Nieman et al, JCEM 2008)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "localisation"
+      ],
+      "teaches": [
+        "b-cs-acth",
+        "b-cs-algo"
+      ]
+    },
+    {
+      "id": "q-cs-ectopic",
+      "stem": [
+        {
+          "text": "A 62-year-old smoker has lost 6 kg in 6 weeks, has severe proximal weakness, ankle oedema and darkened skin. Potassium is 2.4 mmol/L with a bicarbonate of 34 mmol/L. Cortisol is very high and ACTH is 310 pg/mL. Why is his potassium low?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Aldosterone from an adrenal adenoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cortisol has saturated renal 11β-hydroxysteroid dehydrogenase type 2 and is acting on the mineralocorticoid receptor"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Vomiting from the tumour"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "ACTH directly stimulates potassium secretion in the collecting duct"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Hypokalaemic alkalosis is the textbook picture of aldosterone excess."
+            }
+          ],
+          "C": [
+            {
+              "text": "Vomiting causes hypokalaemic alkalosis too."
+            }
+          ],
+          "D": [
+            {
+              "text": "ACTH is very high, so a direct ACTH effect seems plausible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "ectopic ACTH",
+            "bold": true
+          },
+          {
+            "text": ", probably from small cell lung cancer. The flood of cortisol overwhelms 11β-HSD2 in the kidney, so cortisol reaches the mineralocorticoid receptor and causes potassium wasting, alkalosis and oedema. Spironolactone or eplerenone helps while cortisol is brought down."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Too much cortisol behaves like aldosterone once the kidney's guard enzyme is swamped."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Possible in theory, but the whole picture is ectopic ACTH."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No vomiting is described; the mechanism is cortisol on the receptor."
+            }
+          ],
+          "D": [
+            {
+              "text": "ACTH acts on the adrenal, not directly on the kidney."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ectopic ACTH",
+        "hypokalaemia"
+      ],
+      "teaches": [
+        "b-cs-hypok",
+        "b-cs-ectopic"
+      ]
+    },
+    {
+      "id": "q-cs-nelson",
+      "stem": [
+        {
+          "text": "Three years after bilateral adrenalectomy for refractory Cushing disease, a 36-year-old woman on hydrocortisone and fludrocortisone notices progressive darkening of her skin and new headaches. What is the most likely explanation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Under-replacement with hydrocortisone causing primary adrenal insufficiency"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Growth of the corticotroph adenoma after loss of cortisol feedback (Nelson syndrome)"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Recurrence of cortisol excess from adrenal rest tissue"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Haemochromatosis from repeated transfusions"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Pigmentation is the classic sign of primary adrenal insufficiency, and she has no adrenals."
+            }
+          ],
+          "C": [
+            {
+              "text": "Remnant adrenal tissue can regrow after adrenalectomy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bronze skin brings haemochromatosis to mind."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After bilateral adrenalectomy the corticotroph tumour is free of cortisol feedback. It can "
+          },
+          {
+            "text": "enlarge",
+            "bold": true
+          },
+          {
+            "text": " (headache, visual field loss) and secrete huge amounts of "
+          },
+          {
+            "text": "ACTH",
+            "bold": true
+          },
+          {
+            "text": ", whose POMC-derived peptides darken the skin. Look with pituitary MRI and plasma ACTH."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nelson: no adrenals, a growing pituitary, a bronzing patient."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Possible in part, but headache plus pigmentation points to a growing tumour."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "That would cause cortisol excess, not pigmentation and headache."
+            }
+          ],
+          "D": [
+            {
+              "text": "No transfusion history; not linked to Cushing disease."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: Treatment of Cushing's syndrome (Nieman et al, JCEM 2015)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Nelson syndrome"
+      ],
+      "teaches": [
+        "b-cs-last"
+      ]
+    },
+    {
+      "id": "q-cs-postop",
+      "stem": [
+        {
+          "text": "Two days after removal of a cortisol-secreting left adrenal adenoma, a 41-year-old woman is nauseated, tired and hypotensive. Her 8 am cortisol, measured before any steroid, is 1 µg/dL. What does this mean and what is needed?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The operation failed; look for a second adenoma"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The remaining adrenal is suppressed: she needs hydrocortisone replacement and sick-day rules until the axis recovers"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "She has developed Addison disease and needs lifelong fludrocortisone alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Laboratory error; cortisol should be normal after removing one gland"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A low cortisol could seem to mean something went wrong."
+            }
+          ],
+          "C": [
+            {
+              "text": "She now has adrenal insufficiency, and fludrocortisone is a well-known replacement."
+            }
+          ],
+          "D": [
+            {
+              "text": "One normal adrenal is usually enough, so a low value looks implausible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Long exposure to tumour cortisol suppressed ACTH and atrophied the other adrenal. A very low post-operative cortisol is the sign of "
+          },
+          {
+            "text": "cure",
+            "bold": true
+          },
+          {
+            "text": ", and also of "
+          },
+          {
+            "text": "adrenal insufficiency",
+            "bold": true
+          },
+          {
+            "text": ": she needs "
+          },
+          {
+            "text": "hydrocortisone",
+            "bold": true
+          },
+          {
+            "text": ", stress-dose cover and a steroid card until the axis recovers, often months later. Mineralocorticoid function is usually preserved because renin drives the glomerulosa."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cured adrenal Cushing means a sleeping other adrenal: replace until it wakes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "An undetectable cortisol shows the tumour is out."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Glucocorticoid is what is missing; aldosterone is usually intact."
+            }
+          ],
+          "D": [
+            {
+              "text": "The opposite: the other gland is expected to be suppressed."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: Treatment of Cushing's syndrome (Nieman et al, JCEM 2015)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of the Adrenal Cortex (ch. 386)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "post-operative",
+        "adrenal insufficiency"
+      ],
+      "teaches": [
+        "b-cs-after"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cs-gfr",
+      "front": [
+        {
+          "text": "Adrenal cortex zones and products, outside in?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Glomerulosa: aldosterone. Fasciculata: cortisol. Reticularis: androgens."
+        }
+      ],
+      "sourceBlockId": "b-cs-gfr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-commonest",
+      "front": [
+        {
+          "text": "Commonest cause of Cushing syndrome overall, and endogenous?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Exogenous glucocorticoid; endogenous: Cushing disease (pituitary, about 70%)."
+        }
+      ],
+      "sourceBlockId": "b-cs-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ritonavir",
+      "front": [
+        {
+          "text": "Why do patients on ritonavir become Cushingoid on inhaled fluticasone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ritonavir inhibits CYP3A4, so fluticasone accumulates and acts systemically."
+        }
+      ],
+      "sourceBlockId": "b-cs-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-discrim",
+      "front": [
+        {
+          "text": "Four features that best discriminate Cushing syndrome?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Easy bruising, facial plethora, proximal myopathy, wide (over 1 cm) violaceous striae."
+        }
+      ],
+      "sourceBlockId": "b-cs-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-pseudo",
+      "front": [
+        {
+          "text": "Causes of mild non-tumour cortisol excess (pseudo-Cushing)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Severe depression, alcohol excess, severe obesity, poorly controlled diabetes, PCOS."
+        }
+      ],
+      "sourceBlockId": "b-cs-pseudo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-dst",
+      "front": [
+        {
+          "text": "1 mg overnight dexamethasone test: dose, timing, normal result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 mg at 11 pm; 8 am cortisol 1.8 µg/dL (50 nmol/L) or less."
+        }
+      ],
+      "sourceBlockId": "b-cs-screen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ocp",
+      "front": [
+        {
+          "text": "Why does the oral contraceptive cause a false-positive dexamethasone test?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oestrogen raises cortisol-binding globulin, so total cortisol is high."
+        }
+      ],
+      "sourceBlockId": "b-cs-testtable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-rif",
+      "front": [
+        {
+          "text": "Why is the dexamethasone test unreliable on rifampicin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CYP3A4 induction clears dexamethasone too fast to suppress ACTH."
+        }
+      ],
+      "sourceBlockId": "b-cs-rif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-acth",
+      "front": [
+        {
+          "text": "Cortisol excess with suppressed ACTH: next test?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CT of the adrenals."
+        }
+      ],
+      "sourceBlockId": "b-cs-acth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ipss",
+      "front": [
+        {
+          "text": "BIPSS ratio that means Cushing disease?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Central to peripheral ACTH 2 or more at baseline, or 3 or more after CRH or desmopressin."
+        }
+      ],
+      "sourceBlockId": "b-cs-pit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ectopic",
+      "front": [
+        {
+          "text": "Clinical clues to ectopic ACTH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Rapid onset, weight loss, severe proximal weakness, pigmentation, oedema, profound hypokalaemic alkalosis."
+        }
+      ],
+      "sourceBlockId": "b-cs-ectopic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-11b",
+      "front": [
+        {
+          "text": "Why does severe cortisol excess cause hypokalaemia?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It saturates renal 11β-HSD2, so cortisol activates the mineralocorticoid receptor."
+        }
+      ],
+      "sourceBlockId": "b-cs-hypok",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-nelson",
+      "front": [
+        {
+          "text": "Nelson syndrome?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Growth of a corticotroph adenoma with very high ACTH and pigmentation after bilateral adrenalectomy for Cushing disease."
+        }
+      ],
+      "sourceBlockId": "b-cs-last",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-postop",
+      "front": [
+        {
+          "text": "Undetectable cortisol after surgery for Cushing syndrome means?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Remission, and adrenal insufficiency: hydrocortisone and sick-day rules until the axis recovers."
+        }
+      ],
+      "sourceBlockId": "b-cs-after",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-vte",
+      "front": [
+        {
+          "text": "Which complication of Cushing syndrome needs peri-operative prophylaxis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Venous thromboembolism."
+        }
+      ],
+      "sourceBlockId": "b-cs-comorb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-taper",
+      "front": [
+        {
+          "text": "Iatrogenic Cushing syndrome: how to stop the steroid?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Taper to a physiological dose, then slowly or after a morning cortisol; steroid card meanwhile."
+        }
+      ],
+      "sourceBlockId": "b-cs-stop",
+      "kind": "manual"
+    }
+  ]
+}
