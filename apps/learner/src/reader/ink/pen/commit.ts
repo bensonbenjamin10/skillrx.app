@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { placeLine, type InkHere, type InkLine } from '../engine';
+import { placeLine, writtenWidth, type InkHere, type InkLine } from '../engine';
 import { penFrame, type InkDevice } from './frame';
 import { blockAt, type HitLine, type OriginRect } from './hit';
 import { addChange, type LocalChange } from './steps';
@@ -30,7 +30,8 @@ export async function strokeChange(drawn: Drawn, measure: MeasureOrigins, w: Wri
   if (!rect) return warn('READER_PEN_NO_BLOCK');
   const frame = penFrame(w.here, w.device, rect.own ? { block: rect.block, width: rect.width } : undefined);
   if (!frame) return warn('READER_PEN_NO_FRAME');
-  const built = buildStrokes(drawn, rect, frame.width, w.newId);
+  // Bounds by the width the block is drawn at (a wide table's own), exactly as the server checks them (M1).
+  const built = buildStrokes(drawn, rect, writtenWidth(frame, rect.block), w.newId);
   return built.length ? addChange(w.newId(), w.topic, w.version, frame, built, w.blocks) : null;
 }
 

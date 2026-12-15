@@ -42,10 +42,14 @@ export function splitPoints(points: readonly InkPoint[], max = INK_POINTS_MAX): 
   return out;
 }
 
-/** Points in the space's whole units (tenths of a px; ten-thousandths of the picture), kept inside the bounds, repeats dropped. */
-export function toUnits(points: readonly InkPoint[], space: InkSpace, frameWidth: number): InkPoint[] {
+/**
+ * Points in the space's whole units (tenths of a px; ten-thousandths of the picture), kept inside the bounds, repeats
+ * dropped. `boundsWidth`: the width the block is drawn at (`writtenWidth`: a wide table's own, else the column's), the
+ * width the server bounds it by.
+ */
+export function toUnits(points: readonly InkPoint[], space: InkSpace, boundsWidth: number): InkPoint[] {
   const unit = space === 'box' ? BOX_UNIT : PX_UNIT;
-  const b = inkBounds(space, frameWidth);
+  const b = inkBounds(space, boundsWidth);
   const out: InkPoint[] = [];
   for (const p of points) {
     const q = { x: Math.min(b.maxX, Math.max(b.minX, Math.round(p.x * unit))), y: Math.min(b.maxY, Math.max(b.minY, Math.round(p.y * unit))) };
@@ -71,18 +75,18 @@ export interface BuiltStroke {
 /**
  * One drawn stroke as strokes to add on its block (`rect`): smoothed and simplified in px, put in the block's space,
  * cut into pieces of at most 2,000 points, each encoded inside its bounds so the server never drops it as `invalid`.
- * A stroke past the change's 20,000 points is cut there (nobody draws that much in one go).
+ * A stroke past the change's 20,000 points is cut there (nobody draws that much in one go). `boundsWidth`: as `toUnits`.
  */
-export function buildStrokes(drawn: Drawn, rect: OriginRect, frameWidth: number, newId: () => string): BuiltStroke[] {
+export function buildStrokes(drawn: Drawn, rect: OriginRect, boundsWidth: number, newId: () => string): BuiltStroke[] {
   if (!drawn.points.length) return [];
   const simple = simplify(smooth(drawn.points, SMOOTH_PASSES), SIMPLIFY_PX);
-  const units = toUnits(toSpace(simple, rect), rect.space, frameWidth).slice(0, INK_CHANGE_POINTS_MAX - INK_CHANGE_POINTS_MAX / INK_POINTS_MAX);
+  const units = toUnits(toSpace(simple, rect), rect.space, boundsWidth).slice(0, INK_CHANGE_POINTS_MAX - INK_CHANGE_POINTS_MAX / INK_POINTS_MAX);
   const unit = rect.space === 'box' ? BOX_UNIT : PX_UNIT;
   const size = sizeIn(rect.space, widthPx(drawn.tool), rect);
   return splitPoints(units)
     .slice(0, INK_CHANGE_ADDS_MAX)
     .map((pts) => ({
-      stroke: { id: newId(), block: rect.block, tool: drawn.tool, colour: drawn.colour, size, space: rect.space, points: encodeInkPoints(pts, inkBounds(rect.space, frameWidth)) },
+      stroke: { id: newId(), block: rect.block, tool: drawn.tool, colour: drawn.colour, size, space: rect.space, points: encodeInkPoints(pts, inkBounds(rect.space, boundsWidth)) },
       points: pts.map((p) => ({ x: p.x / unit, y: p.y / unit })),
       width: size / unit,
     }));

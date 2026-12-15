@@ -1,4 +1,5 @@
 import { decodeInkPoints, inkBounds, type InkFrameEntry, type InkPoint, type InkStroke } from '@skillrx/contracts';
+import { writtenWidth } from './place';
 
 /** `px` numbers are tenths of a px; `box` numbers are ten-thousandths of the picture's drawn width and height (contracts' ink.ts). */
 export const PX_UNIT = 10;
@@ -35,7 +36,8 @@ export function decodeInk(strokes: readonly InkStroke[], frames: readonly InkFra
   let skipped = 0;
   for (const s of strokes) {
     const frame = byId.get(s.frame);
-    const read = frame ? decodeInkPoints(s.points, inkBounds(s.space, frame.width)) : null;
+    // Bounded by the width the block was drawn at (a wide table's own, else the column's), as the server checks them (M1).
+    const read = frame ? decodeInkPoints(s.points, inkBounds(s.space, writtenWidth(frame, s.block))) : null;
     if (!frame || !read?.ok) {
       skipped++;
       continue;

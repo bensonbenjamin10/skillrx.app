@@ -1,6 +1,8 @@
 import { decodeInkPoints, inkBounds, INK_POINTS_MAX, type InkPoint } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { TABLET_HERE } from '../testInk';
+import { decodeInk } from '../engine';
+import { BLOCKS, TABLET_HERE } from '../testInk';
+import { strokeChange } from './commit';
 import { penFrame } from './frame';
 import type { OriginRect } from './hit';
 import { buildStrokes, sizeIn, splitPoints, toSpace, toUnits } from './stroke';
@@ -56,5 +58,30 @@ describe('the frame', () => {
   it('is none on the web, or in a column the contract does not take', () => {
     expect(penFrame({ ...TABLET_HERE, platform: 'web' }, 'tablet')).toBeNull();
     expect(penFrame({ ...TABLET_HERE, columnWidth: 150 }, 'phone')).toBeNull();
+  });
+});
+
+describe('a stroke on a wide table (M1)', () => {
+  it('keeps its far columns: bounded by the table’s own width, as the server bounds it, and reads back the same', async () => {
+    // A phone's 358 px column, a grid 900 px wide: the right columns are past twice the column's width.
+    const grid: OriginRect = { block: 'b-table', x: 0, y: 400, width: 900, height: 200, own: true, space: 'px' };
+    const wave: InkPoint[] = Array.from({ length: 300 }, (_, i) => ({ x: 620 + i, y: 480 + Math.sin(i / 8) * 10 }));
+    const writing = { topic: 'fuo', version: 2, blocks: BLOCKS, here: { ...TABLET_HERE, columnWidth: 358 }, device: 'phone' as const, newId: id };
+    const c = await strokeChange({ tool: 'pen', colour: 'red', points: wave }, async () => [grid], writing);
+    expect(c!.body.frame).toMatchObject({ width: 358, blockWidths: { 'b-table': 900 } });
+    const drawn = c!.lines[0]!.points;
+    expect(Math.max(...drawn.map((p) => p.x))).toBeGreaterThan(900);
+    // What the server would store reads back to the same points (part 1's decode, bounded the same way).
+    const frame = { ...c!.body.frame!, id: 'f' };
+    const s = c!.body.add![0]!;
+    const { lines, skipped } = decodeInk([{ ...s, section: 'h-2', after: 'h-2', frame: 'f', version: 2, fits: true, at: '2026-12-15T10:00:00.000Z' }], [frame]);
+    expect(skipped).toBe(0);
+    expect(lines[0]!.points).toEqual(drawn);
+  });
+
+  it('a column-bound block is still bounded by the column', () => {
+    const b = inkBounds('px', 358);
+    expect(toUnits([{ x: 900, y: 0 }], 'px', 358)).toEqual([{ x: b.maxX, y: 0 }]);
+    expect(toUnits([{ x: 900, y: 0 }], 'px', 900)).toEqual([{ x: 9000, y: 0 }]);
   });
 });
