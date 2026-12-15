@@ -48,3 +48,16 @@ One line per level-1 section: the media it carries, or none and why. No pictures
     teaching programmes.
 16. MOH prevalence 1 to 2% of adults; relapse about a third within a year; NICE CG150 "at least one month" of
     withdrawal.
+
+### Reviewer check (15 Dec 2026)
+
+- 12 fixed: EHF 2022 update (Sacco S et al. J Headache Pain 2022;23:67) itself suggests CGRP mAbs as a first-line
+  option (expert consensus), replacing the 2019 third-line position. The "older preventives first" wording and the
+  unnamed "2024 EHF statements" were removed.
+- 11 confirmed: Charles AC et al. Headache 2024 (AHS position statement update): CGRP-targeting therapies first-line.
+- 13 confirmed: TA numbers as listed; TA906 is episodic only (row now says so); stop rules 50%/30% at 12 weeks.
+- 3 softened: gepants "have not so far been linked to MOH, though data are limited".
+- 15 fixed: galcanezumab got a CDSCO SEC recommendation for import/marketing (17 Jan 2023, Medical Dialogues
+  25 Jan 2023); launch and supply status still uncertain. "Indian Headache Society" replaced by the Headache
+  Subsection of the Indian Academy of Neurology.
+- 1, 2, 4, 5, 6, 8, 9, 10, 14, 16: consistent with NICE CG150, AHS 2021, Orr 2016, MHRA, PREEMPT; no change.

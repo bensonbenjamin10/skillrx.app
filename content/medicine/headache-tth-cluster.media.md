@@ -34,3 +34,10 @@ One line per level-1 section: the media it carries, or none and why. No pictures
    amitriptyline first-line prevention; botulinum toxin not recommended.
 9. India: NLEM 2022 includes medical oxygen, verapamil and lithium; availability of injectable and nasal triptans
    outside cities; dental/ENT misdirection of cluster patients in Indian practice (no Indian source cited).
+
+### Reviewer check (15 Dec 2026)
+
+- India block: prevalence source corrected to Kulkarni GB et al. J Headache Pain 2015;16:67 (prevalence paper).
+- 2, 3 consistent with AHS 2016 cluster guideline (Robbins), EFNS 2006 (verapamil 240 to 960 mg); galcanezumab FDA
+  June 2019 for episodic cluster, not EU. 1, 4 to 8 consistent with ICHD-3 and EFNS 2010; no change.
+- 9 still unverified: NLEM 2022 listing of lithium and medical oxygen not rechecked against the list text.

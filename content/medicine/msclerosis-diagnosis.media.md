@@ -60,3 +60,20 @@ face or a brand; the gel's lane labels are handwritten letters, and the authors 
    needs a named document, or should be removed.
 8. Lesson step 2: optic nerve enhancement with non-enhancing brain lesions treated as DIT; check this is accepted
    under 2024 (a symptomatic enhancing lesion counts since 2017).
+
+### Reviewer check (15 Dec 2026, different agent)
+
+- 1, 8 confirmed and fixed against Montalban et al., Lancet Neurol 2025 (ECTRIMS 2024 McDonald slide deck; Neurology
+  2026 review "Application of the 2024 McDonald criteria"): 4+ regions sufficient in a typical presentation; 2 to 3
+  regions need DIT, CSF (OCB or kFLC index) or CVS by "select six" (or over half when under 10 lesions); single-region
+  route with CVS or a PRL plus DIT or CSF (not taught); RIS needs 2+ regions plus DIT, CSF or CVS (text now says so);
+  over 50, vascular risk or headache: a cord lesion, CSF or CVS strongly advised (added). An enhancing optic nerve
+  lesion fulfilling DIT is used in the Neurology review's worked example. Lesson step 3 reworded: DIT already met, so
+  CSF and antibodies are for "no better explanation".
+- 2 fixed: PPMS list rewritten to 2024 (12 months of progression + DIS, with 2+ cord lesions alone sufficing, + DIT,
+  CSF or CVS); 2017 rule noted as the older one.
+- 3, 5, 6 accepted (Bjornevik HR 32.4; Lublin; NMOSD female predominance up to 9:1, OCB 15 to 30%).
+- 4, 7 fixed: Indian OCB claim reworded per Singhal and Advani, Ann Indian Acad Neurol 2015;18(Suppl 1):S2-S5 (low
+  yield in older series attributed partly to technique; no figure given). Generic IAN source removed; Pandit L et al.,
+  Mult Scler 2015;21(7):845-853 kept.
+- Pseudo-relapse "lasts hours, not days" corrected: it lasts as long as the trigger.

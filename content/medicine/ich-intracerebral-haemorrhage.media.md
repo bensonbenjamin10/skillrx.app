@@ -46,3 +46,25 @@ One line per level-1 section: what media it has, or none and why. 1 picture plac
 9. Anticoagulation restart in AF "about 7 to 8 weeks" (AHA 2022, 2b); RESTART result.
 10. Indian Stroke Association guideline title and the ICMR Standard Treatment Workflow for stroke (year 2019?).
 11. NP-NCD screening of adults over 30 at Ayushman Arogya Mandirs (programme name, NP-NCD from 2023).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed or fixed against sources:
+- 3: AHA/ASA 2022 confirmed (SBP 150 to 220, target 140, range 130 to 150, 2b; below 130 potentially harmful, 3:
+  harm). FIXED: start within 2 hours of ICH *onset* (the note said "of arrival"). IPC from day of diagnosis; low-dose
+  heparin 24 to 48 hours (2b). Factor Xa: andexanet 2a, 4F-PCC 2b.
+- 4: INTERACT3 targets, 121 hospitals, common OR 0.86, within 6 hours confirmed (Ma L, Lancet 2023).
+- 6: ANNEXA-I numbers match NEJM 2024. FIXED: andexanet withdrawn from the US market in December 2025 after an FDA
+  safety communication (thrombosis 14.6% vs 6.9%); note now presents 4F-PCC as the usual choice. India: CDSCO
+  permission to import and market andexanet alfa, January 2024 (AstraZeneca Pharma India). Idarucizumab CDSCO status
+  not confirmed, so removed from the source line.
+- 8: cerebellar 15 mL or more (AHA 2022 class 1; ESO/EANS 2025 weak, over 15 mL); ENRICH 30 to 80 mL, 24 hours,
+  benefit lobar. ESO/EANS 2025 ICH guideline (Steiner, Eur Stroke J 2025) added to sources; it also gives weak
+  support to a care bundle and weak advice against seizure prophylaxis, consistent with the note.
+- 10: the Indian Stroke Association consensus covers acute *ischaemic* stroke only, so removed as a source for ICH;
+  ICMR STW Stroke confirmed as October 2019.
+- 2 (ICMR-INDIAB hypertension 35.5%) and 11 (NP-NCD, Ayushman Arogya Mandir) consistent with Anjana 2023 and MoHFW.
+- Consistent with stroke-acute-treatment, stroke-recognition and af-stroke-prevention (reversal table).
+
+Still uncertain: 1 (exact Indian ICH share, quoted as a range); 9 (7 to 8 week restart is AHA 2022 2b; PRESTIGE-AF
+and other 2025 trials not added).

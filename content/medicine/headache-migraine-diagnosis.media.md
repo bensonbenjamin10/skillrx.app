@@ -45,3 +45,12 @@ names. Not used by any other note (sha256 grep, 15 Dec 2026). The plate itself i
    Headache Pain 16:67; Rao 2015 J Headache Pain 16:94). Check both citations and figures.
 10. "Indian Headache Society, formed under the Indian Academy of Neurology": confirm its status and affiliation.
 11. Imaging yield in typical migraine with normal examination "well under 1 in 100".
+
+### Reviewer check (15 Dec 2026)
+
+- 9 confirmed: Kulkarni GB et al. J Headache Pain 2015;16:67 (PMC4510104): 2,329 adults, migraine 25.2%, TTH 35.1%,
+  probable MOH 1.2%. Rao 2015;16:94 is the burden paper.
+- 10 fixed: there is no separate "Indian Headache Society"; the body is the Headache Subsection of the Indian Academy
+  of Neurology (ianindia.org/headache). Text changed.
+- 2, 3, 4, 5, 6, 7, 8, 11 consistent with ICHD-3 (2018), NICE NG228, GBD 2019 (Steiner 2020), Bárány/IHS 2012
+  (2022 update), UKMEC 2016/WHO MEC 2015; no change.

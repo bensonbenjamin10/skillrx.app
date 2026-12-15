@@ -36,3 +36,13 @@ Harrison's 21e ch. 435 (pp. 3386-3399). No pictures, no video, one active lesson
 9. India block: levodopa-carbidopa and trihexyphenidyl on NLEM 2022; Mucuna trials (Katzenschlager JNNP 2004;75:1672-7;
    Cilia Neurology 2017;89:432-8).
 10. Newman EJ et al., Neurocrit Care 2009 (parkinsonism-hyperpyrexia syndrome review) citation.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: NG71 first-drug, adjunct, amantadine, no-anticholinergic and DBS wording (NG71 not replaced; NICE TA934, 2023,
+covers foslevodopa-foscarbidopa); LEAP and PD MED as stated; MDS EBM 2018 ratings; DBS haemorrhage 1 to 2%, 30%
+challenge, EARLYSTIM; foslevodopa-foscarbidopa EU 2022-23 and FDA Oct 2024; TOLEDO; ondansetron-apomorphine
+contraindication; NLEM 2022 lists levodopa-carbidopa and trihexyphenidyl; Mucuna citations; Newman 2009.
+Fixed: ICD rate "one in seven" to "one in six" (DOMINION 17.1%, 3 places). Avoid-table called risperidone and olanzapine
+"typical"; reworded. Sublingual apomorphine removed from rescue options (Kynmobi discontinued in US and Canada).
+Added tavapadon (D1/D5 partial agonist, FDA approval Sept 2026, not in India).

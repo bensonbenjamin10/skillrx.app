@@ -31,3 +31,13 @@ Harrison's 21e ch. 435 (pp. 3386-3399). No pictures, no video, no active lesson 
    more than doubled 1990-2019": check the exact figure); under-reporting of non-motor symptoms is stated without a
    source.
 7. Freeman R et al., Clin Auton Res 2011;21:69-72 (OH consensus) citation.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: NG71 non-motor recommendations (items 1), Hely 2008 (83% of 20-year survivors), Postuma 2019 (73.5% at
+12 years), SAD-PD, Emre 2004, pimavanserin US 2016, Das 2010, Bharucha 1988 (328/100,000), Freeman 2011; Hoehn and
+Yahr stages.
+Fixed: India GBD 2021 does not report "PD burden more than doubled"; it reports the DALY share of non-communicable
+neurological disorders roughly doubling 1990-2019. Reworded. NG71 palliative wording: "consider referral at any stage",
+not "offer from diagnosis".
+Still open: under-reporting of non-motor symptoms in Indian clinics stated without a source.

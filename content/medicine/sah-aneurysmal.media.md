@@ -45,3 +45,23 @@ One line per level-1 section: what media it has, or none and why. 1 picture plac
    and ADPKD.
 9. India block: PM-JAY package coverage of coiling and clipping; ICMR Standard Treatment Workflow for stroke (year);
    visual xanthochromia reading being the norm in Indian labs.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed or fixed against sources:
+- 2: AHA/ASA 2023: normal high-quality NCCT within 6 hours with no new deficit excludes aSAH (2a); treat the
+  aneurysm as early as feasible, preferably within 24 hours (1); coiling in preference to clipping when both suit
+  (1, A); transfer to high-volume centres (1); BP control and avoidance of hypotension (no number; the note's "about
+  160" is framed as practice, kept).
+- 4: nimodipine 60 mg every 4 hours for 21 days, 30 mg every 2 hours if hypotension, confirmed (label, AHA 2023).
+- 5: prophylactic hypervolaemia 3: harm; antifibrinolytics 3: no benefit (ULTRA); statins, magnesium not
+  recommended; phenytoin to be avoided. FIXED: induced hypertension wording now says AHA 2023 calls it beneficial
+  with euvolaemia while the ESO/EANS/ESMINT guideline (Eur Stroke J, May 2026; there is no 2025 ESO SAH guideline)
+  found evidence too weak; endothelin antagonists named as a class. ESO 2026 added to sources; it also supports
+  nimodipine, coiling and treatment within 24 hours.
+- 6: AHA 2023: mineralocorticoids reasonable for natriuresis and hyponatraemia (2a).
+- 9: ICMR STW Stroke confirmed as October 2019 (it advises LP when CT is negative).
+- No contradiction with ich-intracerebral-haemorrhage or the stroke-* notes.
+
+Still uncertain: 8 (rebleed mortality "about half" is a textbook figure); 9 (PM-JAY package names for coiling and
+clipping not checked package by package).

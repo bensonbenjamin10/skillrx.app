@@ -39,3 +39,17 @@ no video, no active lesson (the chapter's lesson is in `msclerosis-diagnosis`).
 9. Fampridine cautions (seizures, CrCl below 50 mL/min contraindicated in EU label); amantadine and modafinil weak
    (TRIUMPHANT-MS 2021: neither beat placebo).
 10. DMF and lymphopenia-linked PML; siponimod CYP2C9 genotype (contraindicated in *3/*3).
+
+### Reviewer check (15 Dec 2026, different agent)
+
+- 1, 6, 7, 9, 10 confirmed (COPOUSEP; ONTT; ECTRIMS/EAN 2023 vaccination: live 4 weeks, inactivated 2 weeks before;
+  fingolimod 2 months, cladribine 6 months, alemtuzumab 4 months; TRIUMPHANT-MS; siponimod CYP2C9*3/*3).
+- 2: Weinshenker et al., Ann Neurol 1999 (about 42% improved) now cited in the plasma exchange question in place of the
+  AAN 2018 DMT guideline, which does not address plasma exchange.
+- 4, 5 accepted (alemtuzumab monitoring 48 months; NOVA showed 6-weekly dosing keeps efficacy, PML reduction is from
+  observational data). Anti-CD20 "no PML signal" softened to "PML very rare".
+- 8 fixed: rituximab doses now from named Indian cohorts (Mathew T et al., Mult Scler Relat Disord 2020;43:102210:
+  500 mg 6 to 12 monthly; Patil VA et al., Ann Indian Acad Neurol 2021;24(5):732-739: 1 g x 2 every 6 months).
+  Generic IAN and 2015 supplement sources removed. NTEP PMTPT 2021 confirmed: "people initiated on immunosuppressive
+  therapy" are a TPT target group (NTEP PMTPT FAQ). NVHCP 2018 guideline name confirmed. Ivermectin softened to
+  "some clinicians" (practice, unsourced).
