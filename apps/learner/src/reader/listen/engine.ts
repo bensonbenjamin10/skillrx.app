@@ -313,6 +313,8 @@ export function createListenEngine(deps: EngineDeps) {
     /** The manifest playing (its phrases and checks' files), or null; and its recorded sections in the voice. */
     manifest: () => manifest,
     tracks: (): readonly Track[] => tracks,
+    /** Where the voice is: its track and ms into that file (Watch later's phrase and stop rules, R1-163 M3, U2). */
+    at: (): { track: number; ms: number } => ({ ...cursor }),
     /** Where the line is: its section, sentence and voice (for the listen place), or null while nothing is said. */
     place() {
       const t = tracks[cursor.track];
