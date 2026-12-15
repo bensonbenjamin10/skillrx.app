@@ -105,14 +105,16 @@ Watch later).
 - Locally the in-memory bucket is lost on a restart; the dev voice's key names its process, so a new process records
   again instead of serving files it lost.
 
-## Open (Benson)
+## Decided (Benson, 15 Dec 2026: "agreed" to all five recommendations)
 
-1. Stop at the limit: the end of the block (reading's rule, the default) or of the section (E8). One constant (P4).
-2. Which teacher is cloned first, with written consent to a cloned voice for paid use and how to withdraw it (P3).
-3. "Rx" always said "Rex" (recommended), with `content:validate` warning on "Rx" meaning a prescription.
-4. Offline listening for free doctors (recommended: allowed, capped on the server later). Known limit: a free doctor can
-   download every pack, as with offline reading.
-5. Daily budgets as above, raised by env; list prices checked before the first full run.
+1. Stop at the limit: the end of the block playing (reading's rule). One constant (P4).
+2. A teacher's cloned voice for paid listening, one teacher, only with their written consent and a way to withdraw it
+   (P3). **Still open:** which teacher, and the consent itself; until then everyone hears the standard Google voice.
+3. "Rx" is always said "Rex", with `content:validate` warning on "Rx" meaning a prescription.
+4. Offline listening for free doctors: allowed, within their daily minutes (counted from offline spans, P4). Known
+   limit: a free doctor can download every pack, as with offline reading.
+5. Daily budgets: 1M characters for the Google voice, 200k for the cloned voice, raised by env; list prices checked
+   before the first full run.
 
 ## Alternatives considered
 
