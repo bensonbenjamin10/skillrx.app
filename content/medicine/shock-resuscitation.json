@@ -1,0 +1,2010 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "shock-resuscitation",
+    "title": "Shock: fluids, vasopressors, anaphylaxis and bleeding",
+    "book": "harrisons-21e",
+    "chapter": 303,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Fluid responsiveness",
+      "Passive leg raising",
+      "Vasopressors",
+      "Noradrenaline",
+      "Anaphylaxis",
+      "Haemorrhagic shock",
+      "Massive transfusion"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2235,
+      "to": 2240
+    },
+    "guidelines": [
+      "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014",
+      "Surviving Sepsis Campaign: international guidelines for sepsis and septic shock, 2021",
+      "World Allergy Organization Anaphylaxis Guidance, 2020",
+      "ATLS Advanced Trauma Life Support, 10th edition, American College of Surgeons, 2018",
+      "European guideline on management of major bleeding and coagulopathy following trauma, 6th edition, 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-shr-plr",
+    "q-shr-adr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-shr-goals",
+      "level": 1,
+      "text": "The first hour: priorities and targets",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-shr-vip",
+      "content": [
+        {
+          "text": "Resuscitation runs in parallel with the search for the cause. The old mnemonic still works: "
+        },
+        {
+          "text": "VIP, ventilate, infuse, pump",
+          "bold": true
+        },
+        {
+          "text": ". Give oxygen and secure the airway early if the patient is exhausted or obtunded (intubation drugs and positive pressure can collapse a shocked circulation, so prepare fluid and a vasopressor first). Place two large-bore cannulae, take blood for gas, lactate, cross-match and cultures, and put in an arterial line once vasopressors start. A urinary catheter measures the kidney window."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-targets",
+      "content": [
+        {
+          "text": "Targets.",
+          "bold": true
+        },
+        {
+          "text": " Start with a "
+        },
+        {
+          "text": "mean arterial pressure of 65 mmHg",
+          "bold": true
+        },
+        {
+          "text": ". In septic shock a higher target (80 to 85) gave no survival benefit, and in older patients a permissive 60 to 65 was at least as safe. Patients with long-standing hypertension may need more, judged by perfusion. Alongside the pressure, aim for capillary refill under 3 seconds, urine above 0.5 mL/kg/hour, a clearer mind and a falling lactate."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shr-cause-pearl",
+      "content": [
+        {
+          "text": "Resuscitation buys time; only treating the cause cures shock.",
+          "bold": true
+        },
+        {
+          "text": " Source control in sepsis, opening the artery in MI, draining the pericardium, decompressing a pneumothorax, lysing a massive embolus, stopping the bleeding. Name the cause within the first hour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-phases",
+      "content": [
+        {
+          "text": "Think of shock care in four phases (the ROSE model: resuscitation, optimisation, stabilisation, evacuation). "
+        },
+        {
+          "text": "Salvage or resuscitation",
+          "bold": true
+        },
+        {
+          "text": " (minutes): reach a pressure compatible with life. "
+        },
+        {
+          "text": "Optimisation",
+          "bold": true
+        },
+        {
+          "text": " (hours): restore flow and perfusion with fluid and drugs, tested at each step. "
+        },
+        {
+          "text": "Stabilisation",
+          "bold": true
+        },
+        {
+          "text": " (days): keep organs supported, give fluid only to match losses. "
+        },
+        {
+          "text": "De-escalation or evacuation",
+          "bold": true
+        },
+        {
+          "text": ": wean drugs and remove the excess fluid. Fluid that saves life in the first hour harms in the third day."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-map",
+      "questionId": "q-shr-map"
+    },
+    {
+      "type": "heading",
+      "id": "h-shr-fluids",
+      "level": 1,
+      "text": "Fluids: who will respond, and which fluid",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-shr-responsive",
+      "content": [
+        {
+          "text": "A fluid bolus helps only if the heart sits on the steep part of the Frank-Starling curve. "
+        },
+        {
+          "text": "Only about half of unstable ICU patients are fluid responsive",
+          "bold": true
+        },
+        {
+          "text": ", meaning stroke volume or cardiac output rises by "
+        },
+        {
+          "text": "10 to 15%",
+          "bold": true
+        },
+        {
+          "text": " after a bolus (classically 500 mL over 10 to 15 minutes). The rest gain only oedema. So beyond the first resuscitation, test before you give. Static numbers (CVP, wedge) predict response poorly and should not decide a bolus on their own."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-shr-tests",
+      "caption": "Tests of fluid responsiveness",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "How",
+        "Positive",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-plr",
+          "cells": [
+            [
+              {
+                "text": "Passive leg raising",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Move from semi-recumbent 45° to legs up at 45°, trunk flat; about 300 mL returns from the legs"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac output or VTI rises 10% or more within a minute"
+              }
+            ],
+            [
+              {
+                "text": "Must measure flow (echo VTI, pulse contour, ETCO2), not blood pressure; unreliable with raised abdominal pressure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppv",
+          "cells": [
+            [
+              {
+                "text": "Pulse pressure variation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Arterial line, controlled ventilation"
+              }
+            ],
+            [
+              {
+                "text": "Above about 12%"
+              }
+            ],
+            [
+              {
+                "text": "Needs no breathing effort, sinus rhythm, tidal volume 8 mL/kg or more, closed chest"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eeo",
+          "cells": [
+            [
+              {
+                "text": "End-expiratory occlusion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hold ventilator at end-expiration for 15 seconds"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac output rises 5% or more"
+              }
+            ],
+            [
+              {
+                "text": "Ventilated patients who tolerate a 15-second pause"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mini",
+          "cells": [
+            [
+              {
+                "text": "Mini fluid challenge",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "100 to 150 mL over a minute, echo VTI before and after"
+              }
+            ],
+            [
+              {
+                "text": "VTI rises about 10% or more"
+              }
+            ],
+            [
+              {
+                "text": "Needs precise echo measurement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ivc",
+          "cells": [
+            [
+              {
+                "text": "IVC variation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ventilated patient, no breathing effort"
+              }
+            ],
+            [
+              {
+                "text": "Distensibility above about 18%"
+              }
+            ],
+            [
+              {
+                "text": "Weak in spontaneous breathing"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shr-plr-pearl",
+      "content": [
+        {
+          "text": "Passive leg raising is a reversible fluid challenge.",
+          "bold": true
+        },
+        {
+          "text": " It gives the heart about 300 mL and takes it back when the legs come down. It works in spontaneous breathing and arrhythmia, where pulse pressure variation fails, but only if you measure flow."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-shr-cvp-trap",
+      "title": "Where people go wrong: a low CVP means give fluid",
+      "content": [
+        {
+          "text": "A CVP of 4 mmHg tempts a bolus and a CVP of 14 tempts a diuretic. "
+        },
+        {
+          "text": "CVP does not predict fluid responsiveness",
+          "bold": true
+        },
+        {
+          "text": ": patients across the whole range respond or fail to. Judging a leg raise by the blood pressure misleads too, because pressure can stay flat while flow rises. Test with a flow measurement, and stop when the test turns negative or the lungs fill."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-plr",
+      "questionId": "q-shr-plr"
+    },
+    {
+      "type": "text",
+      "id": "b-shr-which",
+      "content": [
+        {
+          "text": "Which fluid.",
+          "bold": true
+        },
+        {
+          "text": " Use crystalloid first, and prefer a "
+        },
+        {
+          "text": "balanced solution",
+          "bold": true
+        },
+        {
+          "text": " (Ringer's lactate, Plasma-Lyte) over 0.9% saline: large volumes of saline cause hyperchloraemic acidosis, and in trials balanced fluids slightly reduced major kidney events. "
+        },
+        {
+          "text": "Albumin",
+          "bold": true
+        },
+        {
+          "text": " is suggested when large volumes of crystalloid are needed in septic shock. "
+        },
+        {
+          "text": "Do not use hydroxyethyl starch",
+          "bold": true
+        },
+        {
+          "text": ": it increased kidney injury and death in sepsis. Gelatins are suggested against too. In sepsis-induced hypoperfusion, the Surviving Sepsis Campaign suggests "
+        },
+        {
+          "text": "at least 30 mL/kg of crystalloid within the first 3 hours",
+          "bold": true
+        },
+        {
+          "text": ", then fluids guided by dynamic tests (details in the sepsis chapter). Blood is the fluid for bleeding."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-overload",
+      "content": [
+        {
+          "text": "Fluid has a price. A positive balance after the first days goes with longer ventilation, kidney injury, gut oedema and more deaths. Watch for rising B-lines on lung ultrasound, worsening oxygenation and a plethoric IVC, and move to de-escalation once the patient is stable."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-fluid",
+      "questionId": "q-shr-fluid"
+    },
+    {
+      "type": "heading",
+      "id": "h-shr-pressors",
+      "level": 1,
+      "text": "Vasopressors and inotropes",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-shr-nor",
+      "content": [
+        {
+          "text": "Noradrenaline is the first-line vasopressor",
+          "bold": true
+        },
+        {
+          "text": " in nearly every shock. It is a strong alpha-1 agonist with modest beta-1 effect: it raises resistance and venous return while keeping cardiac output. In a large trial comparing it with dopamine across all shock, mortality was similar overall but "
+        },
+        {
+          "text": "dopamine caused more arrhythmias and did worse in cardiogenic shock",
+          "bold": true
+        },
+        {
+          "text": ". Start it early, even before fluid resuscitation is complete, when the diastolic pressure is very low or the pressure is life-threatening. It may be started through a good peripheral vein near the elbow for a short time, rather than waiting for a central line."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-shr-drugs",
+      "caption": "Vasoactive drugs: receptors, effects and usual doses",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Receptors",
+        "Main effect",
+        "Usual dose",
+        "Where it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-nor",
+          "cells": [
+            [
+              {
+                "text": "Noradrenaline",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Alpha-1 more than beta-1"
+              }
+            ],
+            [
+              {
+                "text": "Vasoconstriction, small rise in output"
+              }
+            ],
+            [
+              {
+                "text": "0.05 to 0.5 µg/kg/min, higher if needed"
+              }
+            ],
+            [
+              {
+                "text": "First-line in septic, cardiogenic, most shock"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vaso",
+          "cells": [
+            [
+              {
+                "text": "Vasopressin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "V1 on vascular muscle"
+              }
+            ],
+            [
+              {
+                "text": "Vasoconstriction, no beta effect"
+              }
+            ],
+            [
+              {
+                "text": "0.03 U/min, fixed (up to 0.04)"
+              }
+            ],
+            [
+              {
+                "text": "Added when noradrenaline reaches 0.25 to 0.5 µg/kg/min"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adr",
+          "cells": [
+            [
+              {
+                "text": "Adrenaline",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Beta-1, beta-2, alpha-1"
+              }
+            ],
+            [
+              {
+                "text": "Raises output and pressure; raises lactate and heart rate"
+              }
+            ],
+            [
+              {
+                "text": "0.05 to 0.5 µg/kg/min"
+              }
+            ],
+            [
+              {
+                "text": "Second agent; first in anaphylaxis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dobu",
+          "cells": [
+            [
+              {
+                "text": "Dobutamine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Beta-1 more than beta-2"
+              }
+            ],
+            [
+              {
+                "text": "Inotrope, mild vasodilator"
+              }
+            ],
+            [
+              {
+                "text": "2.5 to 20 µg/kg/min"
+              }
+            ],
+            [
+              {
+                "text": "Low output despite adequate MAP and filling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-milr",
+          "cells": [
+            [
+              {
+                "text": "Milrinone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Phosphodiesterase-3 inhibitor"
+              }
+            ],
+            [
+              {
+                "text": "Inotrope and vasodilator; cleared by the kidney"
+              }
+            ],
+            [
+              {
+                "text": "0.125 to 0.75 µg/kg/min"
+              }
+            ],
+            [
+              {
+                "text": "Beta-blocked patients; RV failure with pulmonary hypertension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-phen",
+          "cells": [
+            [
+              {
+                "text": "Phenylephrine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pure alpha-1"
+              }
+            ],
+            [
+              {
+                "text": "Vasoconstriction; may lower output"
+              }
+            ],
+            [
+              {
+                "text": "Titrated infusion"
+              }
+            ],
+            [
+              {
+                "text": "Dynamic LV outflow obstruction, tachyarrhythmia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dopa",
+          "cells": [
+            [
+              {
+                "text": "Dopamine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dose-dependent D1, beta-1, alpha-1"
+              }
+            ],
+            [
+              {
+                "text": "Mixed"
+              }
+            ],
+            [
+              {
+                "text": "5 to 20 µg/kg/min"
+              }
+            ],
+            [
+              {
+                "text": "Not first-line; only selected bradycardic patients"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-second",
+      "content": [
+        {
+          "text": "When noradrenaline is not enough.",
+          "bold": true
+        },
+        {
+          "text": " In septic shock, add "
+        },
+        {
+          "text": "vasopressin",
+          "bold": true
+        },
+        {
+          "text": " rather than raising noradrenaline indefinitely, once noradrenaline reaches 0.25 to 0.5 µg/kg/min; it spares catecholamine dose. "
+        },
+        {
+          "text": "Adrenaline",
+          "bold": true
+        },
+        {
+          "text": " is the alternative second agent. If the heart is failing (low output on echo, persistent hypoperfusion despite adequate pressure and filling), "
+        },
+        {
+          "text": "add dobutamine",
+          "bold": true
+        },
+        {
+          "text": " to noradrenaline or switch to adrenaline. Low-dose "
+        },
+        {
+          "text": "hydrocortisone",
+          "bold": true
+        },
+        {
+          "text": " is suggested in septic shock that needs ongoing noradrenaline (see the sepsis chapter). Think again about a missed cause: tamponade, bleeding, adrenal crisis, pneumothorax."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-shr-dopa-trap",
+      "title": "Where people go wrong: renal-dose dopamine",
+      "content": [
+        {
+          "text": "Low-dose dopamine was once given to protect the kidneys. "
+        },
+        {
+          "text": "It does not prevent kidney injury or dialysis, and it causes arrhythmias.",
+          "bold": true
+        },
+        {
+          "text": " It is not a first-line vasopressor either. The best protection for the kidneys is an adequate perfusion pressure with noradrenaline and treating the cause."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-nor",
+      "questionId": "q-shr-nor"
+    },
+    {
+      "type": "text",
+      "id": "b-shr-cardiogenic",
+      "content": [
+        {
+          "text": "Cardiogenic shock has its own path: early revascularisation in MI, noradrenaline for pressure, an inotrope for output, and mechanical support in selected patients. It is taught in the acute heart failure and STEMI complications notes. In "
+        },
+        {
+          "text": "right ventricular failure",
+          "bold": true
+        },
+        {
+          "text": ", keep the systemic pressure up (the RV perfuses in systole and diastole), avoid overfilling and lower pulmonary pressure where possible."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-second",
+      "questionId": "q-shr-second"
+    },
+    {
+      "type": "heading",
+      "id": "h-shr-anaph",
+      "level": 1,
+      "text": "Anaphylaxis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-shr-anaph-dx",
+      "content": [
+        {
+          "text": "Anaphylaxis is a severe, systemic hypersensitivity reaction, usually rapid in onset, that can kill. The WAO 2020 criteria make it "
+        },
+        {
+          "text": "highly likely",
+          "bold": true
+        },
+        {
+          "text": " in either of two situations. "
+        },
+        {
+          "text": "One:",
+          "bold": true
+        },
+        {
+          "text": " acute illness over minutes to hours with skin or mucosal involvement (hives, itch, flushing, swollen lips or tongue) "
+        },
+        {
+          "text": "plus",
+          "bold": true
+        },
+        {
+          "text": " at least one of breathing difficulty, low blood pressure or end-organ dysfunction (collapse, incontinence), or severe gut symptoms after a non-food allergen. "
+        },
+        {
+          "text": "Two:",
+          "bold": true
+        },
+        {
+          "text": " after exposure to a known or highly probable allergen, acute "
+        },
+        {
+          "text": "hypotension, bronchospasm or laryngeal involvement",
+          "bold": true
+        },
+        {
+          "text": ", even with no skin signs. Skin signs are absent in up to a fifth of cases, often the most severe."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-adrenaline",
+      "content": [
+        {
+          "text": "Adrenaline intramuscularly is the first and life-saving treatment.",
+          "bold": true
+        },
+        {
+          "text": " Give "
+        },
+        {
+          "text": "0.01 mg/kg of the 1 mg/mL (1:1000) solution into the mid-anterolateral thigh",
+          "bold": true
+        },
+        {
+          "text": ", maximum "
+        },
+        {
+          "text": "0.5 mg in an adult",
+          "bold": true
+        },
+        {
+          "text": " (0.3 mg in a child). Repeat every 5 to 15 minutes if needed. Lay the patient flat with the legs raised (left side if pregnant; sitting up only if breathing demands it), and never let them stand or walk: an empty ventricle can arrest. Give high-flow oxygen and, if hypotensive, a rapid crystalloid bolus (5 to 10 mL/kg in the first minutes in an adult). Remove the trigger: stop the infusion, the drug, the antivenom."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-shr-im-pearl",
+      "content": [
+        {
+          "text": "IM, thigh, 1 mg/mL, 0.5 mg.",
+          "bold": true
+        },
+        {
+          "text": " Delay in adrenaline is the commonest feature of fatal anaphylaxis. There is no absolute contraindication to adrenaline in anaphylaxis, including old age and heart disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-refractory",
+      "content": [
+        {
+          "text": "If two or three IM doses fail",
+          "bold": true
+        },
+        {
+          "text": ", start an adrenaline infusion (in a monitored setting, titrated) and call for airway help; add another vasopressor if needed. A patient on a "
+        },
+        {
+          "text": "beta-blocker",
+          "bold": true
+        },
+        {
+          "text": " may resist adrenaline: give "
+        },
+        {
+          "text": "glucagon",
+          "bold": true
+        },
+        {
+          "text": ". Antihistamines relieve itch and hives, and inhaled salbutamol helps wheeze, but "
+        },
+        {
+          "text": "neither treats shock or airway swelling",
+          "bold": true
+        },
+        {
+          "text": ". Steroids act over hours and do not prevent biphasic reactions. Take a serum "
+        },
+        {
+          "text": "tryptase",
+          "bold": true
+        },
+        {
+          "text": " (within about 2 hours of onset, with a baseline later) to support the diagnosis. Observe after the event, longer after a severe reaction; refer to an allergist, and prescribe adrenaline for self-injection with a written plan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-adr",
+      "questionId": "q-shr-adr"
+    },
+    {
+      "type": "india",
+      "id": "b-shr-india-asv",
+      "content": [
+        {
+          "text": "In India, a common place to meet anaphylaxis is "
+        },
+        {
+          "text": "during anti-snake venom (ASV) infusion",
+          "bold": true
+        },
+        {
+          "text": ". The national snakebite guidance advises "
+        },
+        {
+          "text": "no test dose",
+          "bold": true
+        },
+        {
+          "text": " (it does not predict reactions and wastes time) and keeping adrenaline drawn up while ASV runs. At the first sign of a reaction, stop the infusion, give "
+        },
+        {
+          "text": "IM adrenaline 0.5 mg",
+          "bold": true
+        },
+        {
+          "text": " (adult) and treat as anaphylaxis; once settled, ASV is usually restarted more slowly, because the bite still needs it. Adrenaline autoinjectors are not widely sold in India, so patients at risk are often taught to use an ampoule and syringe with a pre-marked dose."
+        }
+      ],
+      "sources": [
+        "MoHFW Standard Treatment Guidelines: Management of Snake Bite, 2017",
+        "National Snakebite Management Protocol, Government of India, 2009",
+        "World Allergy Organization Anaphylaxis Guidance, 2020"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-shr-anaph-trap",
+      "title": "Where people go wrong: no rash, no anaphylaxis",
+      "content": [
+        {
+          "text": "Waiting for hives delays adrenaline. "
+        },
+        {
+          "text": "Hypotension or bronchospasm right after a known trigger is anaphylaxis even with clear skin",
+          "bold": true
+        },
+        {
+          "text": ", and skin signs may appear late or not at all in shock. Equally, a patient who settles after one dose has not been cured: a biphasic reaction can follow hours later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-glucagon",
+      "questionId": "q-shr-glucagon"
+    },
+    {
+      "type": "heading",
+      "id": "h-shr-bleed",
+      "level": 1,
+      "text": "Haemorrhagic shock",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-shr-atls",
+      "caption": "ATLS classes of haemorrhage (adult, about 70 kg)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Class I",
+        "Class II",
+        "Class III",
+        "Class IV"
+      ],
+      "rows": [
+        {
+          "id": "r-loss",
+          "cells": [
+            [
+              {
+                "text": "Blood loss",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Up to 15%"
+              }
+            ],
+            [
+              {
+                "text": "15 to 30%"
+              }
+            ],
+            [
+              {
+                "text": "31 to 40%"
+              }
+            ],
+            [
+              {
+                "text": "Over 40%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hr",
+          "cells": [
+            [
+              {
+                "text": "Heart rate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal or raised"
+              }
+            ],
+            [
+              {
+                "text": "Raised"
+              }
+            ],
+            [
+              {
+                "text": "Raised or falling (ominous)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            [
+              {
+                "text": "Systolic BP",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal or low"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pp",
+          "cells": [
+            [
+              {
+                "text": "Pulse pressure",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Narrowed"
+              }
+            ],
+            [
+              {
+                "text": "Narrowed"
+              }
+            ],
+            [
+              {
+                "text": "Narrowed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gcs",
+          "cells": [
+            [
+              {
+                "text": "Mental state, urine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Reduced"
+              }
+            ],
+            [
+              {
+                "text": "Reduced"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bd",
+          "cells": [
+            [
+              {
+                "text": "Base deficit (mmol/L)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0 to -2"
+              }
+            ],
+            [
+              {
+                "text": "-2 to -6"
+              }
+            ],
+            [
+              {
+                "text": "-6 to -10"
+              }
+            ],
+            [
+              {
+                "text": "Below -10"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            [
+              {
+                "text": "Blood products",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Monitor"
+              }
+            ],
+            [
+              {
+                "text": "Possible"
+              }
+            ],
+            [
+              {
+                "text": "Yes"
+              }
+            ],
+            [
+              {
+                "text": "Massive transfusion protocol"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-damage",
+      "content": [
+        {
+          "text": "Damage control resuscitation",
+          "bold": true
+        },
+        {
+          "text": " has four parts. "
+        },
+        {
+          "text": "Stop the bleeding",
+          "bold": true
+        },
+        {
+          "text": ": direct pressure, tourniquet for a limb, a pelvic binder, then surgery or angioembolisation without delay. "
+        },
+        {
+          "text": "Limit crystalloid",
+          "bold": true
+        },
+        {
+          "text": ": ATLS gives no more than 1 L in an adult before switching to blood; dilution worsens coagulopathy. "
+        },
+        {
+          "text": "Give blood early, in balanced ratios",
+          "bold": true
+        },
+        {
+          "text": ": plasma, platelets and red cells close to 1:1:1, through a massive transfusion protocol. "
+        },
+        {
+          "text": "Accept a lower pressure until the bleeding is controlled",
+          "bold": true
+        },
+        {
+          "text": ": a systolic of 80 to 90 mmHg (MAP 50 to 60) in penetrating and blunt trauma without brain injury."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shr-txa",
+      "content": [
+        {
+          "text": "Tranexamic acid 1 g IV over 10 minutes, then 1 g over 8 hours, within 3 hours of injury.",
+          "bold": true
+        },
+        {
+          "text": " It reduced death from bleeding in trauma (CRASH-2) and postpartum haemorrhage (WOMAN). Given after 3 hours it does not help and may harm. Avoid the "
+        },
+        {
+          "text": "lethal triad",
+          "bold": true
+        },
+        {
+          "text": " of hypothermia, acidosis and coagulopathy: warm all fluids and the patient, correct calcium (citrate in stored blood lowers it; low ionised calcium is the fourth corner), and use viscoelastic tests (TEG, ROTEM) where available."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-shr-bleed-trap",
+      "title": "Where people go wrong: pressors and permissive hypotension in the wrong patient",
+      "content": [
+        {
+          "text": "Vasopressors do not fill an empty tank; in a bleeding patient they "
+        },
+        {
+          "text": "mask the volume loss",
+          "bold": true
+        },
+        {
+          "text": " and squeeze an underfilled circulation. Use blood and control the source. Permissive hypotension has its own limit: "
+        },
+        {
+          "text": "in traumatic brain injury keep the MAP at 80 mmHg or more",
+          "bold": true
+        },
+        {
+          "text": ", because a low pressure starves the injured brain. Older patients and those with chronic hypertension tolerate it poorly too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-class",
+      "questionId": "q-shr-class"
+    },
+    {
+      "type": "question",
+      "id": "b-q-shr-txa",
+      "questionId": "q-shr-txa"
+    },
+    {
+      "type": "summary",
+      "id": "b-shr-summary",
+      "points": [
+        {
+          "id": "p-vip",
+          "text": [
+            {
+              "text": "Ventilate, infuse, pump; name and treat the cause in the first hour."
+            }
+          ]
+        },
+        {
+          "id": "p-map",
+          "text": [
+            {
+              "text": "Initial MAP target 65 mmHg, then judge by perfusion."
+            }
+          ]
+        },
+        {
+          "id": "p-rose",
+          "text": [
+            {
+              "text": "Salvage, optimisation, stabilisation, de-escalation: fluid helps early and harms late."
+            }
+          ]
+        },
+        {
+          "id": "p-resp",
+          "text": [
+            {
+              "text": "Only about half respond to fluid: a 10 to 15% rise in output. Test with leg raising (measure flow), PPV, end-expiratory occlusion."
+            }
+          ]
+        },
+        {
+          "id": "p-fluid",
+          "text": [
+            {
+              "text": "Balanced crystalloid first; albumin for large volumes; never starch."
+            }
+          ]
+        },
+        {
+          "id": "p-nor",
+          "text": [
+            {
+              "text": "Noradrenaline first; add vasopressin at 0.25 to 0.5 µg/kg/min of noradrenaline; dobutamine for a weak heart."
+            }
+          ]
+        },
+        {
+          "id": "p-dopa",
+          "text": [
+            {
+              "text": "No renal-dose dopamine; dopamine causes more arrhythmias."
+            }
+          ]
+        },
+        {
+          "id": "p-anaph",
+          "text": [
+            {
+              "text": "Anaphylaxis: IM adrenaline 0.01 mg/kg of 1 mg/mL into the thigh, maximum 0.5 mg, repeat every 5 to 15 minutes; lie flat."
+            }
+          ]
+        },
+        {
+          "id": "p-glucagon",
+          "text": [
+            {
+              "text": "Refractory on beta-blockers: glucagon; antihistamines and steroids never treat the shock."
+            }
+          ]
+        },
+        {
+          "id": "p-atls",
+          "text": [
+            {
+              "text": "Haemorrhage: base deficit and mental state grade the class; class III and IV need blood."
+            }
+          ]
+        },
+        {
+          "id": "p-dcr",
+          "text": [
+            {
+              "text": "Damage control: stop the bleeding, limit crystalloid, 1:1:1 blood, permissive hypotension except in brain injury, TXA within 3 hours."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-shr-map",
+      "stem": "A 70-year-old man with septic shock has received fluids and started noradrenaline. What is the initial mean arterial pressure target?",
+      "options": [
+        {
+          "key": "A",
+          "text": "65 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "85 mmHg"
+        },
+        {
+          "key": "C",
+          "text": "55 mmHg"
+        },
+        {
+          "key": "D",
+          "text": "A systolic of 120 mmHg"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A higher pressure feels safer for the kidneys, but trials found no survival benefit and more arrhythmias; it may help only selected chronic hypertensives.",
+          "C": "Permissive hypotension below 65 is used in uncontrolled bleeding, not in septic shock.",
+          "D": "Systolic targets are not used for vasopressor titration; MAP drives organ perfusion."
+        },
+        "whyRight": "The Surviving Sepsis Campaign and ESICM recommend an initial MAP of 65 mmHg, then individualised by perfusion. SEPSISPAM (80 to 85 vs 65 to 70) showed no mortality difference.",
+        "memoryCues": [
+          "Start at 65, then look at the patient.",
+          "Permissive hypotension is for bleeding, not sepsis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No survival benefit; more arrhythmia.",
+          "C": "Used only in uncontrolled haemorrhage.",
+          "D": "MAP, not systolic."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for sepsis and septic shock, 2021"
+          },
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "resuscitation"
+      ],
+      "teaches": [
+        "b-shr-targets"
+      ]
+    },
+    {
+      "id": "q-shr-plr",
+      "stem": "A spontaneously breathing patient in atrial fibrillation is hypotensive after 1.5 L of crystalloid. Which test best predicts whether another bolus will raise cardiac output?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Passive leg raising with echo VTI before and after"
+        },
+        {
+          "key": "B",
+          "text": "Pulse pressure variation from the arterial line"
+        },
+        {
+          "key": "C",
+          "text": "Central venous pressure"
+        },
+        {
+          "key": "D",
+          "text": "IVC collapse on sniffing"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pulse pressure variation is a strong test, but it fails with spontaneous breathing and arrhythmia, both present here.",
+          "C": "CVP is easy to read and feels objective, but it does not predict the response to fluid.",
+          "D": "The IVC estimates right atrial pressure, but its collapse in a breathing patient depends on the breath, so it predicts response poorly."
+        },
+        "whyRight": "Leg raising acts as an internal, reversible bolus and works in spontaneous breathing and arrhythmia, provided cardiac output or VTI is measured. A rise of 10% or more predicts a response.",
+        "memoryCues": [
+          "Leg raise: measure flow, not pressure.",
+          "PPV needs a ventilator, no breathing effort and sinus rhythm."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Invalid with spontaneous breaths and AF.",
+          "C": "Poor predictor.",
+          "D": "Weak in spontaneous breathing."
+        },
+        "references": [
+          {
+            "source": "ESICM Task Force consensus on circulatory shock and haemodynamic monitoring, 2014"
+          },
+          {
+            "source": "Monnet X, Marik PE, Teboul JL. Prediction of fluid responsiveness: an update, Ann Intensive Care 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "fluids"
+      ],
+      "teaches": [
+        "b-shr-tests",
+        "b-shr-plr-pearl"
+      ]
+    },
+    {
+      "id": "q-shr-fluid",
+      "stem": "Which fluid should not be used to resuscitate a patient in septic shock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydroxyethyl starch"
+        },
+        {
+          "key": "B",
+          "text": "Ringer's lactate"
+        },
+        {
+          "key": "C",
+          "text": "0.9% saline"
+        },
+        {
+          "key": "D",
+          "text": "Human albumin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ringer's lactate contains lactate, which worries some in a raised-lactate patient, but the lactate is metabolised and does not falsely raise blood lactate in a meaningful way; balanced fluids are preferred.",
+          "C": "Saline is less preferred than balanced crystalloid, but it is not banned; it is still used, for example in hyponatraemia or brain injury.",
+          "D": "Albumin is expensive, but it is suggested when large volumes are needed."
+        },
+        "whyRight": "Starches (HES) increased renal replacement therapy and mortality in septic patients (6S, CHEST) and are strongly recommended against. Balanced crystalloids are first-line; albumin is an add-on for large volumes.",
+        "memoryCues": [
+          "Starch harms the kidney: never in sepsis.",
+          "Balanced first, albumin for big volumes."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Preferred first-line.",
+          "C": "Acceptable, less preferred.",
+          "D": "Suggested for large volumes."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for sepsis and septic shock, 2021"
+          },
+          {
+            "source": "Semler MW et al. SMART trial, N Engl J Med 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "fluids"
+      ],
+      "teaches": [
+        "b-shr-which"
+      ]
+    },
+    {
+      "id": "q-shr-nor",
+      "stem": "A 60-year-old man has septic shock from a liver abscess. After 2.5 L of balanced crystalloid his MAP is 54 mmHg. Which vasopressor should be started?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Noradrenaline"
+        },
+        {
+          "key": "B",
+          "text": "Dopamine"
+        },
+        {
+          "key": "C",
+          "text": "Dobutamine"
+        },
+        {
+          "key": "D",
+          "text": "Phenylephrine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dopamine was widely used and is cheap, but it causes more arrhythmias than noradrenaline and is not recommended first.",
+          "C": "Dobutamine is an inotrope and mild vasodilator; it can drop the pressure further in a vasodilated patient.",
+          "D": "Phenylephrine raises resistance, but it has no beta effect and is kept for special cases such as LV outflow obstruction."
+        },
+        "whyRight": "Noradrenaline is the first-line vasopressor in septic shock (strong recommendation): it restores vascular tone and venous return without the arrhythmias of dopamine.",
+        "memoryCues": [
+          "Shock with low pressure after fluid: noradrenaline.",
+          "Dopamine: more arrhythmias, not first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "More arrhythmias.",
+          "C": "Inotrope, may lower pressure.",
+          "D": "Pure alpha, special cases only."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for sepsis and septic shock, 2021"
+          },
+          {
+            "source": "De Backer D et al. SOAP II, N Engl J Med 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "vasopressors"
+      ],
+      "teaches": [
+        "b-shr-nor"
+      ]
+    },
+    {
+      "id": "q-shr-second",
+      "stem": "In septic shock, MAP is 62 mmHg on noradrenaline 0.4 µg/kg/min. Echo shows a normally contracting heart and a small IVC; leg raising does not raise output. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add vasopressin 0.03 U/min"
+        },
+        {
+          "key": "B",
+          "text": "Add dobutamine"
+        },
+        {
+          "key": "C",
+          "text": "Give another 2 L of crystalloid"
+        },
+        {
+          "key": "D",
+          "text": "Switch noradrenaline to dopamine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dobutamine feels like the next drug on the list, but it is for a failing heart; here contraction is normal.",
+          "C": "A small IVC tempts more fluid, but the leg raise shows he will not respond; fluid will only add oedema.",
+          "D": "Dopamine adds arrhythmia risk without benefit."
+        },
+        "whyRight": "With a normal heart and no fluid responsiveness, the problem is vasoplegia. Adding vasopressin at a fixed 0.03 U/min is suggested once noradrenaline reaches 0.25 to 0.5 µg/kg/min.",
+        "memoryCues": [
+          "Vasoplegia beyond noradrenaline: add vasopressin.",
+          "Dobutamine is for a weak heart."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For low output, not this.",
+          "C": "Not fluid responsive.",
+          "D": "No benefit, more arrhythmia."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for sepsis and septic shock, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "vasopressors"
+      ],
+      "teaches": [
+        "b-shr-second",
+        "b-shr-drugs"
+      ]
+    },
+    {
+      "id": "q-shr-adr",
+      "stem": "A 28-year-old woman develops hives, wheeze and BP 76/40 mmHg minutes after an IV ceftriaxone dose. What is the first drug and route?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline 0.5 mg (0.5 mL of 1 mg/mL) intramuscularly into the thigh"
+        },
+        {
+          "key": "B",
+          "text": "Adrenaline 1 mg (10 mL of 0.1 mg/mL) as an IV bolus"
+        },
+        {
+          "key": "C",
+          "text": "Chlorphenamine 10 mg IV and hydrocortisone 200 mg IV"
+        },
+        {
+          "key": "D",
+          "text": "Adrenaline 0.5 mg subcutaneously into the deltoid"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "IV adrenaline feels faster for a crashing patient, but a 1 mg bolus is the cardiac arrest dose: in a patient with a pulse it causes severe hypertension, arrhythmia and myocardial injury.",
+          "C": "Antihistamine and steroid are the classic 'allergy' pair, but they do not reverse shock or airway swelling and delay the drug that does.",
+          "D": "Subcutaneous injection absorbs slowly and erratically, especially in a vasoconstricted patient."
+        },
+        "whyRight": "IM adrenaline 0.01 mg/kg (adult maximum 0.5 mg) of the 1 mg/mL solution into the anterolateral thigh, repeated every 5 to 15 minutes, is the first treatment for anaphylaxis. Stop the ceftriaxone and lay her flat with the legs raised.",
+        "memoryCues": [
+          "Anaphylaxis: IM, thigh, 1 mg/mL, 0.5 mg.",
+          "1 mg IV is for cardiac arrest, not anaphylaxis with a pulse."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Arrest dose; dangerous with a pulse.",
+          "C": "Adjuncts only; do not treat shock.",
+          "D": "Slow, erratic absorption."
+        },
+        "references": [
+          {
+            "source": "World Allergy Organization Anaphylaxis Guidance, 2020"
+          },
+          {
+            "source": "Resuscitation Council UK: Emergency treatment of anaphylaxis, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "anaphylaxis"
+      ],
+      "teaches": [
+        "b-shr-adrenaline",
+        "b-shr-im-pearl"
+      ]
+    },
+    {
+      "id": "q-shr-glucagon",
+      "stem": "A 64-year-old man on metoprolol has anaphylaxis after a contrast scan. After three IM adrenaline doses, two fluid boluses and an adrenaline infusion, he remains hypotensive with a pulse of 54. Which drug is most likely to help?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Glucagon IV"
+        },
+        {
+          "key": "B",
+          "text": "Hydrocortisone IV"
+        },
+        {
+          "key": "C",
+          "text": "Chlorphenamine IV"
+        },
+        {
+          "key": "D",
+          "text": "Atropine IV only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids feel like the missing drug in anaphylaxis, but they act over hours and do not reverse shock.",
+          "C": "Antihistamines help the skin, not the circulation.",
+          "D": "Atropine may lift the heart rate but does not overcome the beta-blockade that blunts adrenaline."
+        },
+        "whyRight": "Beta-blockers blunt the response to adrenaline. Glucagon raises cAMP through its own receptor, bypassing beta-receptors, and is the suggested rescue in beta-blocked patients with refractory anaphylaxis.",
+        "memoryCues": [
+          "Beta-blocked and resistant to adrenaline: glucagon.",
+          "Steroids and antihistamines never treat the shock."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too slow; not for shock.",
+          "C": "Skin only.",
+          "D": "Does not bypass the beta-blockade."
+        },
+        "references": [
+          {
+            "source": "World Allergy Organization Anaphylaxis Guidance, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "anaphylaxis"
+      ],
+      "teaches": [
+        "b-shr-refractory"
+      ]
+    },
+    {
+      "id": "q-shr-class",
+      "stem": "A 35-year-old man with a femoral shaft fracture has pulse 125/min, BP 100/80 mmHg, breathing 26/min, is anxious and confused, and the base deficit is -8 mmol/L. Which ATLS class of haemorrhage, and what does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Class III; blood products now"
+        },
+        {
+          "key": "B",
+          "text": "Class I; observe"
+        },
+        {
+          "key": "C",
+          "text": "Class II; 2 L of crystalloid and observe"
+        },
+        {
+          "key": "D",
+          "text": "Class IV; vasopressors first"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A systolic of 100 mmHg looks reassuring, but tachycardia, confusion and a base deficit of -8 mean a large loss.",
+          "C": "Class II has a normal mental state and a base deficit of -2 to -6; and 2 L of crystalloid is more than ATLS now advises before blood.",
+          "D": "Class IV has a markedly low pressure and loss over 40%; and vasopressors never replace blood."
+        },
+        "whyRight": "Tachycardia, a narrowed pulse pressure, confusion and a base deficit of -6 to -10 mean class III, 31 to 40% loss. He needs blood products and control of bleeding (splint and traction for the femur).",
+        "memoryCues": [
+          "Confusion plus base deficit -6 to -10: class III, give blood.",
+          "Base deficit tracks the class better than BP."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Underestimates.",
+          "C": "Underestimates; too much crystalloid.",
+          "D": "Overestimates; no pressors first."
+        },
+        "references": [
+          {
+            "source": "ATLS Advanced Trauma Life Support, 10th edition, American College of Surgeons, 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock",
+        "trauma"
+      ],
+      "teaches": [
+        "b-shr-atls"
+      ]
+    },
+    {
+      "id": "q-shr-txa",
+      "stem": "A 40-year-old woman with a pelvic fracture and haemorrhagic shock arrives 1 hour after the crash. Which statement about tranexamic acid is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 g IV over 10 minutes now, then 1 g over 8 hours"
+        },
+        {
+          "key": "B",
+          "text": "Give it only if bleeding continues after 3 hours"
+        },
+        {
+          "key": "C",
+          "text": "It is contraindicated because a pelvic fracture raises clot risk"
+        },
+        {
+          "key": "D",
+          "text": "1 g orally three times a day"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting to see if bleeding continues feels cautious, but benefit is greatest in the first hour and is lost after 3 hours.",
+          "C": "The fear of clots is real, but trauma trials showed no increase in vascular occlusion, and the bleeding kills first.",
+          "D": "Oral tranexamic acid is used for minor bleeding, not for haemorrhagic shock."
+        },
+        "whyRight": "CRASH-2 showed that tranexamic acid given within 3 hours of injury reduces death from bleeding; the earlier the better. The dose is 1 g over 10 minutes then 1 g over 8 hours.",
+        "memoryCues": [
+          "TXA: 1 g now, 1 g over 8 hours, within 3 hours.",
+          "After 3 hours: no benefit."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late; no benefit after 3 hours.",
+          "C": "No excess thrombosis in trials.",
+          "D": "Wrong route and dose."
+        },
+        "references": [
+          {
+            "source": "ATLS Advanced Trauma Life Support, 10th edition, American College of Surgeons, 2018"
+          },
+          {
+            "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th edition, 2023"
+          },
+          {
+            "source": "CRASH-2 collaborators, Lancet 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shock",
+        "trauma"
+      ],
+      "teaches": [
+        "b-shr-txa"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-shr-map",
+      "front": "Initial MAP target in shock?",
+      "back": "65 mmHg, then individualise by perfusion.",
+      "sourceBlockId": "b-shr-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-rose",
+      "front": "The four phases of shock fluid management (ROSE)?",
+      "back": "Resuscitation (salvage), optimisation, stabilisation, evacuation (de-escalation).",
+      "sourceBlockId": "b-shr-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-responsive",
+      "front": "Definition of fluid responsiveness?",
+      "back": "Stroke volume or cardiac output rises 10 to 15% after a fluid bolus.",
+      "sourceBlockId": "b-shr-responsive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-plr",
+      "front": "Positive passive leg raise?",
+      "back": "Cardiac output or VTI rises 10% or more; measure flow, not BP.",
+      "sourceBlockId": "b-shr-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-ppv",
+      "front": "Conditions for pulse pressure variation to be valid?",
+      "back": "Controlled ventilation, no breathing effort, sinus rhythm, tidal volume 8 mL/kg or more, closed chest; positive above about 12%.",
+      "sourceBlockId": "b-shr-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-hes",
+      "front": "Which fluid is contraindicated in sepsis?",
+      "back": "Hydroxyethyl starch: more kidney injury and deaths.",
+      "sourceBlockId": "b-shr-which",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-nor",
+      "front": "First-line vasopressor in shock?",
+      "back": "Noradrenaline.",
+      "sourceBlockId": "b-shr-nor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-vaso",
+      "front": "When and how much vasopressin in septic shock?",
+      "back": "Add 0.03 U/min when noradrenaline reaches 0.25 to 0.5 µg/kg/min.",
+      "sourceBlockId": "b-shr-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-dobu",
+      "front": "When to add dobutamine?",
+      "back": "Low cardiac output with persistent hypoperfusion despite adequate MAP and filling.",
+      "sourceBlockId": "b-shr-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-adr",
+      "front": "Adrenaline dose and route in adult anaphylaxis?",
+      "back": "0.5 mg IM (0.5 mL of 1 mg/mL) into the anterolateral thigh; repeat every 5 to 15 minutes.",
+      "sourceBlockId": "b-shr-adrenaline",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-glucagon",
+      "front": "Anaphylaxis refractory to adrenaline in a patient on a beta-blocker?",
+      "back": "Glucagon IV.",
+      "sourceBlockId": "b-shr-refractory",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-asv",
+      "front": "ASV and test doses?",
+      "back": "No test dose; keep adrenaline ready during the infusion.",
+      "sourceBlockId": "b-shr-india-asv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-class3",
+      "front": "ATLS class III haemorrhage?",
+      "back": "31 to 40% loss: tachycardia, narrowed pulse pressure, falling BP, confusion, base deficit -6 to -10; needs blood.",
+      "sourceBlockId": "b-shr-atls",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-txa",
+      "front": "Tranexamic acid in trauma?",
+      "back": "1 g IV over 10 minutes, then 1 g over 8 hours, within 3 hours of injury.",
+      "sourceBlockId": "b-shr-txa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-tbi",
+      "front": "Permissive hypotension: who is excluded?",
+      "back": "Traumatic brain injury (keep MAP 80 mmHg or more), the elderly and chronic hypertensives.",
+      "sourceBlockId": "b-shr-bleed-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shr-triad",
+      "front": "Lethal triad of trauma, and the fourth corner?",
+      "back": "Hypothermia, acidosis, coagulopathy; low ionised calcium.",
+      "sourceBlockId": "b-shr-txa",
+      "kind": "manual"
+    }
+  ]
+}

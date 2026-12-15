@@ -1,0 +1,2216 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sepsis-management",
+    "title": "Sepsis and septic shock: the first hour and after",
+    "book": "harrisons-21e",
+    "chapter": 304,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Hour-1 bundle",
+      "Surviving Sepsis Campaign",
+      "Septic shock management",
+      "Empirical antibiotics in sepsis",
+      "Vasopressors in septic shock",
+      "Source control"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2241,
+      "to": 2249
+    },
+    "guidelines": [
+      "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026",
+      "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021",
+      "Surviving Sepsis Campaign hour-1 bundle (Levy, Evans, Rhodes 2018)",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019",
+      "ICMR Antimicrobial Resistance Research and Surveillance Network, annual report 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-sem-timing",
+    "q-sem-vaso"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sem-hour1",
+      "level": 1,
+      "text": "The hour-1 bundle",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-sem-bundle",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-lactate",
+          "text": [
+            {
+              "text": "Measure lactate",
+              "bold": true
+            },
+            {
+              "text": "; measure it again within 2 to 4 hours if the first value is above 2 mmol/L."
+            }
+          ]
+        },
+        {
+          "id": "i-cultures",
+          "text": [
+            {
+              "text": "Take blood cultures",
+              "bold": true
+            },
+            {
+              "text": " (two or more sets) before antibiotics, without delaying them."
+            }
+          ]
+        },
+        {
+          "id": "i-abx",
+          "text": [
+            {
+              "text": "Give broad-spectrum antibiotics.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-fluid",
+          "text": [
+            {
+              "text": "Start 30 mL/kg of crystalloid",
+              "bold": true
+            },
+            {
+              "text": " for hypotension or a lactate of 4 mmol/L or more."
+            }
+          ]
+        },
+        {
+          "id": "i-pressor",
+          "text": [
+            {
+              "text": "Start a vasopressor",
+              "bold": true
+            },
+            {
+              "text": " if the patient is still hypotensive during or after the fluid, to keep the MAP at 65 mmHg or more."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-why",
+      "content": [
+        {
+          "text": "The bundle is a set of things to "
+        },
+        {
+          "text": "begin",
+          "bold": true
+        },
+        {
+          "text": " within an hour of recognising sepsis (time zero is triage or the moment sepsis is first noted), not things to finish. Speed matters most for antibiotics in shock: in large registry studies, every hour of delay was linked to higher risk-adjusted mortality. What the bundle no longer contains is "
+        },
+        {
+          "text": "early goal-directed therapy",
+          "bold": true
+        },
+        {
+          "text": " (EGDT, the protocol that chased a central venous pressure of 8 to 12 mmHg and ScvO2 of 70%). Three trials (ProCESS, ARISE and ProMISe, 2014 to 2015) found it no better than good usual care, and Surviving Sepsis advises against using those targets."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sem-timing",
+      "caption": "When to give the first antibiotic (Surviving Sepsis 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Timing"
+      ],
+      "rows": [
+        {
+          "id": "r-t-shock",
+          "cells": [
+            [
+              {
+                "text": "Septic shock, or sepsis that is probable or definite"
+              }
+            ],
+            [
+              {
+                "text": "Immediately, ideally within 1 hour",
+                "bold": true
+              },
+              {
+                "text": " of recognition (strong recommendation)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-possible",
+          "cells": [
+            [
+              {
+                "text": "Possible sepsis without shock"
+              }
+            ],
+            [
+              {
+                "text": "A short, time-limited workup; give antibiotics "
+              },
+              {
+                "text": "within 3 hours",
+                "bold": true
+              },
+              {
+                "text": " if infection is still the concern"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-low",
+          "cells": [
+            [
+              {
+                "text": "Low likelihood of infection, no shock"
+              }
+            ],
+            [
+              {
+                "text": "Hold antibiotics, keep looking for another cause, and reassess"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sem-hour-pearl",
+      "content": [
+        {
+          "text": "In septic shock, antibiotics go in within the hour, after cultures if you can, before them if you cannot.",
+          "bold": true
+        },
+        {
+          "text": " Everything else in the bundle starts in that same hour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-egdt",
+      "questionId": "q-sem-egdt"
+    },
+    {
+      "type": "trap",
+      "id": "b-sem-wait-trap",
+      "title": "Where people go wrong: waiting for the culture or the scan",
+      "content": [
+        {
+          "text": "A shocked patient waits two hours for a CT or for a line before the first antibiotic dose. "
+        },
+        {
+          "text": "Do not let a test delay antibiotics in septic shock.",
+          "bold": true
+        },
+        {
+          "text": " Take cultures if they can be drawn quickly; ICMR advises giving the antibiotic anyway if cultures cannot be taken within 45 minutes. Find the source after the first dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-timing",
+      "questionId": "q-sem-timing"
+    },
+    {
+      "type": "heading",
+      "id": "h-sem-abx",
+      "level": 1,
+      "text": "Cultures and the first antibiotics",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sem-cultures",
+      "content": [
+        {
+          "text": "Take "
+        },
+        {
+          "text": "at least two sets of blood cultures",
+          "bold": true
+        },
+        {
+          "text": " (each an aerobic and an anaerobic bottle) from separate venepunctures, with enough blood in each bottle (the yield depends on volume). If a central line has been in for more than 48 hours, draw one set through it as well. Send cultures from the likely source: sputum or tracheal aspirate, urine, pus, CSF when meningitis is possible. Then give the first dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-choose",
+      "content": [
+        {
+          "text": "The first antibiotic is chosen by the "
+        },
+        {
+          "text": "likely source",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "where the infection was caught",
+          "bold": true
+        },
+        {
+          "text": " (community, hospital, ICU), the "
+        },
+        {
+          "text": "local antibiogram",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "recent antibiotics",
+          "bold": true
+        },
+        {
+          "text": " and known colonisation, and the patient's "
+        },
+        {
+          "text": "immune state",
+          "bold": true
+        },
+        {
+          "text": ". Add MRSA cover (vancomycin or teicoplanin) when the risk is high: known MRSA, skin and line infections, recent hospital stays. Two drugs for Gram-negatives are used in septic shock where multidrug resistance is likely, and stopped once susceptibilities are known. Surviving Sepsis 2026 advises against "
+        },
+        {
+          "text": "routine anaerobic cover",
+          "bold": true
+        },
+        {
+          "text": " in low-risk patients and against "
+        },
+        {
+          "text": "routine empirical antifungals",
+          "bold": true
+        },
+        {
+          "text": "; give an echinocandin only with real Candida risk (long ICU stay, TPN, abdominal surgery with leak, Candida at several sites)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sem-icmr",
+      "caption": "ICMR 2019 empirical treatment for sepsis or septic shock with no clear focus",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Usual adult dose",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-i-carb",
+          "cells": [
+            [
+              {
+                "text": "Meropenem or imipenem-cilastatin"
+              }
+            ],
+            [
+              {
+                "text": "Meropenem 1 g IV 8-hourly; imipenem 500 mg 6-hourly or 1 g 8-hourly"
+              }
+            ],
+            [
+              {
+                "text": "The backbone in septic shock"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i-amik",
+          "cells": [
+            [
+              {
+                "text": "Amikacin"
+              }
+            ],
+            [
+              {
+                "text": "15 mg/kg IV once daily"
+              }
+            ],
+            [
+              {
+                "text": "Added for a second Gram-negative drug in shock"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i-mrsa",
+          "cells": [
+            [
+              {
+                "text": "Vancomycin or teicoplanin"
+              }
+            ],
+            [
+              {
+                "text": "Vancomycin 15 mg/kg IV 8 to 12-hourly; teicoplanin 400 mg 12-hourly for 3 doses, then daily"
+              }
+            ],
+            [
+              {
+                "text": "When MRSA is likely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i-doxy",
+          "cells": [
+            [
+              {
+                "text": "Doxycycline"
+              }
+            ],
+            [
+              {
+                "text": "100 mg IV or oral 12-hourly"
+              }
+            ],
+            [
+              {
+                "text": "When scrub typhus or rickettsial infection is possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i-poly",
+          "cells": [
+            [
+              {
+                "text": "Colistin or polymyxin B"
+              }
+            ],
+            [
+              {
+                "text": "Colistin 9 million units load, then 4.5 million units 12-hourly"
+              }
+            ],
+            [
+              {
+                "text": "When carbapenem-resistant Gram-negatives are likely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i-fung",
+          "cells": [
+            [
+              {
+                "text": "Echinocandin (caspofungin, micafungin, anidulafungin)"
+              }
+            ],
+            [
+              {
+                "text": "Caspofungin 70 mg day 1, then 50 mg daily"
+              }
+            ],
+            [
+              {
+                "text": "Only with risk factors for invasive candidiasis"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sem-india-amr",
+      "content": [
+        {
+          "text": "Indian regimens reach further because resistance is higher.",
+          "bold": true
+        },
+        {
+          "text": " ICMR's 2019 guidance makes a carbapenem the backbone for septic shock with no clear source, adds amikacin and MRSA cover by risk, doxycycline for scrub typhus, and colistin or polymyxin B only where carbapenem resistance is likely. It also warns "
+        },
+        {
+          "text": "against piperacillin-tazobactam in septic shock until bacteraemia with a cephalosporin-resistant (ESBL) organism is excluded",
+          "bold": true
+        },
+        {
+          "text": "; the MERINO trial found higher mortality with piperacillin-tazobactam than meropenem in such bacteraemia. Carbapenems and third-generation cephalosporins are Schedule H1 drugs: each sale must be recorded. Use the hospital antibiogram, and de-escalate as soon as cultures allow, because every unneeded carbapenem day feeds the resistance."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, annual report 2023",
+        "Harris PNA et al. MERINO trial, JAMA 2018",
+        "Drugs and Cosmetics Rules, Schedule H1 (2013)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-dosing",
+      "content": [
+        {
+          "text": "Sepsis changes how drugs behave. Leaky capillaries and fluid expand the volume of distribution, and early on the kidneys may clear drugs faster than usual. So "
+        },
+        {
+          "text": "give the full loading dose whatever the creatinine",
+          "bold": true
+        },
+        {
+          "text": "; adjust only later doses for renal function. For beta-lactams, which kill best when the level stays above the MIC for longer, Surviving Sepsis 2026 "
+        },
+        {
+          "text": "recommends prolonged (extended or continuous) infusion for maintenance doses",
+          "bold": true
+        },
+        {
+          "text": " after a bolus loading dose (strong recommendation); the BLING III trial and its meta-analysis supported this. Give aminoglycosides once daily, and use drug levels for vancomycin and aminoglycosides where available."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-merino",
+      "questionId": "q-sem-merino"
+    },
+    {
+      "type": "pearl",
+      "id": "b-sem-load-pearl",
+      "content": [
+        {
+          "text": "Load in full, maintain by extended infusion, de-escalate daily.",
+          "bold": true
+        },
+        {
+          "text": " A reduced first dose for AKI is a common and avoidable error."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-deesc",
+      "content": [
+        {
+          "text": "Review the antibiotics "
+        },
+        {
+          "text": "every day",
+          "bold": true
+        },
+        {
+          "text": ". Once the organism and its susceptibilities are known, narrow to the simplest effective drug (de-escalation is a strong recommendation in 2026), and stop if infection turns out not to be the cause. Most sepsis needs "
+        },
+        {
+          "text": "7 to 10 days",
+          "bold": true
+        },
+        {
+          "text": " or less; longer for slow responders, undrained foci, Staphylococcus aureus bacteraemia, some fungal infections and immune deficiency. Procalcitonin plus clinical review can help decide when to stop; it should not be used to decide whether to start."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-loading",
+      "questionId": "q-sem-loading"
+    },
+    {
+      "type": "heading",
+      "id": "h-sem-circ",
+      "level": 1,
+      "text": "Fluids, vasopressors and steroids",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sem-fluids",
+      "content": [
+        {
+          "text": "For sepsis with hypotension or a lactate of 4 or more, give "
+        },
+        {
+          "text": "at least 30 mL/kg of crystalloid in the first 3 hours",
+          "bold": true
+        },
+        {
+          "text": " (a conditional recommendation on low-certainty evidence, kept in 2026). After that, "
+        },
+        {
+          "text": "each further bolus is a decision",
+          "bold": true
+        },
+        {
+          "text": ", not a reflex: give more only if the patient is still hypoperfused and likely to respond. Dynamic tests predict response better than static ones: a passive leg raise with a rise in stroke volume or cardiac output, or pulse-pressure variation in a ventilated patient. "
+        },
+        {
+          "text": "Capillary refill time",
+          "bold": true
+        },
+        {
+          "text": " is a useful bedside target (ANDROMEDA-SHOCK). Do not give fluid for a high lactate alone. Once the patient is stable, start "
+        },
+        {
+          "text": "removing the excess fluid",
+          "bold": true
+        },
+        {
+          "text": ": the 2026 guideline adds active de-resuscitation. The physiology of fluid responsiveness is in the shock chapter."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sem-fluidtype",
+      "caption": "Which fluid",
+      "rowHeaders": true,
+      "columns": [
+        "Fluid",
+        "Surviving Sepsis 2026",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-f-bal",
+          "cells": [
+            [
+              {
+                "text": "Balanced crystalloid (Ringer's lactate, Plasma-Lyte)"
+              }
+            ],
+            [
+              {
+                "text": "Suggested over 0.9% saline",
+                "bold": true
+              },
+              {
+                "text": " (conditional)"
+              }
+            ],
+            [
+              {
+                "text": "Less hyperchloraemic acidosis and kidney injury; saline is still used with a brain injury"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-saline",
+          "cells": [
+            [
+              {
+                "text": "0.9% saline"
+              }
+            ],
+            [
+              {
+                "text": "Acceptable crystalloid; second choice"
+              }
+            ],
+            [
+              {
+                "text": "Its chloride load causes acidosis in large volumes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-alb",
+          "cells": [
+            [
+              {
+                "text": "Albumin"
+              }
+            ],
+            [
+              {
+                "text": "Crystalloids alone suggested over adding albumin (2021 had suggested it for large volumes)"
+              }
+            ],
+            [
+              {
+                "text": "Costly; no survival benefit in trials; still considered in cirrhosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-hes",
+          "cells": [
+            [
+              {
+                "text": "Hydroxyethyl starch"
+              }
+            ],
+            [
+              {
+                "text": "Recommended against",
+                "bold": true
+              },
+              {
+                "text": " (strong)"
+              }
+            ],
+            [
+              {
+                "text": "More kidney failure and death (6S, CHEST)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f-gel",
+          "cells": [
+            [
+              {
+                "text": "Gelatin"
+              }
+            ],
+            [
+              {
+                "text": "Suggested against"
+              }
+            ],
+            [
+              {
+                "text": "No benefit; allergic reactions and kidney injury"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-map",
+      "content": [
+        {
+          "text": "Aim for an initial "
+        },
+        {
+          "text": "MAP of 65 mmHg",
+          "bold": true
+        },
+        {
+          "text": " (strong recommendation); higher targets add arrhythmias without saving lives. For patients aged 65 or more, the 2026 guideline suggests an initial range of "
+        },
+        {
+          "text": "60 to 65 mmHg",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Noradrenaline is the first vasopressor",
+          "bold": true
+        },
+        {
+          "text": " (strong, over dopamine and adrenaline). Do not wait for a central line to start it: the 2026 guideline suggests starting it through a good peripheral cannula, as proximal as possible, and moving to a central line if it is needed for long or at high dose. Put in an arterial line when you can. Dopamine is avoided: it caused more arrhythmias than noradrenaline in SOAP II."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-fluid",
+      "questionId": "q-sem-fluid"
+    },
+    {
+      "type": "table",
+      "id": "b-sem-pressors",
+      "caption": "Vasopressors and inotropes in septic shock",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Role",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-p-nor",
+          "cells": [
+            [
+              {
+                "text": "Noradrenaline"
+              }
+            ],
+            [
+              {
+                "text": "First line"
+              }
+            ],
+            [
+              {
+                "text": "Alpha-1 vasoconstrictor with some beta-1; titrate to MAP 65"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-vaso",
+          "cells": [
+            [
+              {
+                "text": "Vasopressin"
+              }
+            ],
+            [
+              {
+                "text": "Second drug, added to noradrenaline"
+              }
+            ],
+            [
+              {
+                "text": "Fixed dose up to 0.03 U/min; SSC 2021 suggested adding it at noradrenaline 0.25 to 0.5 µg/kg/min; spares noradrenaline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-adr",
+          "cells": [
+            [
+              {
+                "text": "Adrenaline"
+              }
+            ],
+            [
+              {
+                "text": "Third drug if MAP stays low"
+              }
+            ],
+            [
+              {
+                "text": "Raises lactate and heart rate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-dob",
+          "cells": [
+            [
+              {
+                "text": "Dobutamine"
+              }
+            ],
+            [
+              {
+                "text": "Inotrope for cardiac dysfunction"
+              }
+            ],
+            [
+              {
+                "text": "Persistent hypoperfusion despite adequate volume and MAP, with a weak heart on echo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-dopa",
+          "cells": [
+            [
+              {
+                "text": "Dopamine"
+              }
+            ],
+            [
+              {
+                "text": "Avoid"
+              }
+            ],
+            [
+              {
+                "text": "Arrhythmias; no kidney protection at low dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p-ang",
+          "cells": [
+            [
+              {
+                "text": "Angiotensin II"
+              }
+            ],
+            [
+              {
+                "text": "Limited role"
+              }
+            ],
+            [
+              {
+                "text": "Costly; not widely available"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-steroids",
+      "content": [
+        {
+          "text": "Corticosteroids help shock resolve faster. Surviving Sepsis 2026 "
+        },
+        {
+          "text": "suggests IV corticosteroids for adults with septic shock",
+          "bold": true
+        },
+        {
+          "text": " (conditional, low certainty); the 2021 version gave them when noradrenaline or adrenaline of 0.25 µg/kg/min or more had been needed for at least 4 hours. The usual drug is "
+        },
+        {
+          "text": "hydrocortisone 200 mg a day",
+          "bold": true
+        },
+        {
+          "text": " (50 mg IV 6-hourly, or as an infusion). In ADRENAL (2018) hydrocortisone shortened shock and ventilation without changing 90-day mortality; in APROCCHSS (2018) hydrocortisone with "
+        },
+        {
+          "text": "fludrocortisone 50 µg",
+          "bold": true
+        },
+        {
+          "text": " daily lowered 90-day mortality. No ACTH stimulation test is needed first. Steroids are not given for sepsis without shock."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sem-lesson",
+      "title": "The first hour of septic shock",
+      "minutes": 6,
+      "reason": "The first hour of sepsis is a run of decisions in order: recognise it, start the bundle, choose the antibiotic, then escalate the circulation. Making each call teaches the sequence better than reading the list.",
+      "intro": "Walk one patient through the first hour, making each call as it comes.",
+      "case": [
+        {
+          "text": "A 58-year-old woman with diabetes comes to the emergency room with "
+        },
+        {
+          "text": "3 days of fever and right flank pain",
+          "bold": true
+        },
+        {
+          "text": ". Pulse 124, BP 84/50 mmHg, respiratory rate 28, she is drowsy. She weighs 60 kg."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-findings",
+          "prompt": "Sort her findings: which ones are organ dysfunction that count towards sepsis?",
+          "hint": "Ask whether the finding is an organ failing, or the body's response to infection.",
+          "why": [
+            {
+              "text": "Sepsis is infection plus organ dysfunction. Drowsiness, low blood pressure, low platelets and a rising creatinine are organs failing. Fever and a high white count are signs of infection and inflammation."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-organ",
+              "label": "Organ dysfunction"
+            },
+            {
+              "id": "bin-infl",
+              "label": "Infection or inflammation only"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-gcs",
+              "text": "GCS 13",
+              "bin": "bin-organ",
+              "why": "Altered consciousness scores on the brain SOFA."
+            },
+            {
+              "id": "it-map",
+              "text": "MAP 61 mmHg",
+              "bin": "bin-organ",
+              "why": "MAP below 70 scores on the circulation SOFA."
+            },
+            {
+              "id": "it-plt",
+              "text": "Platelets 90,000",
+              "bin": "bin-organ",
+              "why": "Platelets below 100,000 score 2 coagulation points."
+            },
+            {
+              "id": "it-creat",
+              "text": "Creatinine 2.1 mg/dL (normal last year)",
+              "bin": "bin-organ",
+              "why": "A rise to 2.0 to 3.4 scores 2 renal points."
+            },
+            {
+              "id": "it-fever",
+              "text": "Temperature 39.2 °C",
+              "bin": "bin-infl",
+              "why": "Fever signals infection; it is not an organ failing."
+            },
+            {
+              "id": "it-wbc",
+              "text": "White cells 18,000",
+              "bin": "bin-infl",
+              "why": "Leucocytosis is a SIRS sign, not organ dysfunction."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-bundle",
+          "prompt": "Put the first-hour actions in a sensible order.",
+          "hint": "Cultures come before antibiotics, but neither waits for imaging.",
+          "why": [
+            {
+              "text": "Lactate and cultures are drawn together with the line, the antibiotic follows at once, fluid runs from the start, and the vasopressor follows if the pressure stays low. The scan for the source comes after the first dose."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-lact",
+              "text": "IV access; lactate and two sets of blood cultures"
+            },
+            {
+              "id": "o-abx",
+              "text": "First antibiotic dose"
+            },
+            {
+              "id": "o-fluid",
+              "text": "Ringer's lactate 1,800 mL (30 mL/kg) over the first hours"
+            },
+            {
+              "id": "o-pressor",
+              "text": "Noradrenaline if MAP stays below 65"
+            },
+            {
+              "id": "o-scan",
+              "text": "Ultrasound of the kidneys for obstruction"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-abx",
+          "prompt": "Her urine shows many pus cells. She had ciprofloxacin twice last year. Which first antibiotic fits Indian guidance best?",
+          "hint": "Think of ESBL organisms in a shocked patient.",
+          "why": [
+            {
+              "text": "A urinary source in septic shock with prior quinolone exposure carries a high chance of an ESBL organism. A carbapenem is the safe first choice; narrow it on the culture."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-mero",
+              "text": "Meropenem 1 g IV, then 8-hourly by extended infusion",
+              "right": true
+            },
+            {
+              "id": "op-pip",
+              "text": "Piperacillin-tazobactam",
+              "why": "ICMR advises against it in septic shock until ESBL bacteraemia is excluded (MERINO)."
+            },
+            {
+              "id": "op-cipro",
+              "text": "Ciprofloxacin",
+              "why": "Recent quinolone use makes resistance likely; never the drug for shock."
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait for the urine culture",
+              "why": "Antibiotics within the hour in septic shock; never wait for a culture."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-vaso",
+          "prompt": "After 30 mL/kg of fluid, her MAP is 62 on noradrenaline 0.3 µg/kg/min. The echo shows a vigorous heart. What next?",
+          "hint": "Her heart is fine; the vessels are the problem.",
+          "why": [
+            {
+              "text": "She has vasoplegia with a good heart. Add "
+            },
+            {
+              "text": "vasopressin",
+              "bold": true
+            },
+            {
+              "text": " at a fixed dose up to 0.03 U/min to spare noradrenaline, and start "
+            },
+            {
+              "text": "hydrocortisone 50 mg 6-hourly",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-vaso",
+              "text": "Add vasopressin and start hydrocortisone",
+              "right": true
+            },
+            {
+              "id": "op-more-fluid",
+              "text": "Another 2 litres of fluid",
+              "why": "Fluid beyond the first resuscitation only if she is still fluid responsive; more fluid alone causes overload."
+            },
+            {
+              "id": "op-dobut",
+              "text": "Add dobutamine",
+              "why": "Dobutamine is for a weak heart; hers is vigorous."
+            },
+            {
+              "id": "op-dopa",
+              "text": "Switch to dopamine",
+              "why": "Dopamine causes more arrhythmias and is not a step up from noradrenaline."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-source",
+          "prompt": "The ultrasound shows a dilated right pelvis with a stone at the ureter. What must happen, and how soon?",
+          "adds": [
+            {
+              "text": "Ultrasound: right hydronephrosis with a 9 mm stone at the pelviureteric junction."
+            }
+          ],
+          "why": [
+            {
+              "text": "An obstructed, infected kidney is pus under pressure; antibiotics alone will not clear it."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Source control: drain the kidney",
+              "bold": true
+            },
+            {
+              "text": " with a percutaneous nephrostomy or a ureteric stent, ideally within 6 hours. The stone is dealt with later, once she is well."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Sepsis is infection plus organ dysfunction: confusion, low MAP, low platelets and a rising creatinine count, while fever and a high white count do not. In the first hour take lactate and two blood culture sets, give the antibiotic, start 30 mL/kg of balanced crystalloid, and start noradrenaline if the MAP stays below 65; image after the first dose. In septic shock with a urinary source and recent quinolone use, start a carbapenem rather than piperacillin-tazobactam. If the MAP stays low on noradrenaline 0.25 to 0.5 µg/kg/min with a good heart, add vasopressin and hydrocortisone. An obstructed infected kidney must be drained, ideally within 6 hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-vaso",
+      "questionId": "q-sem-vaso"
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-steroid",
+      "questionId": "q-sem-steroid"
+    },
+    {
+      "type": "heading",
+      "id": "h-sem-source",
+      "level": 1,
+      "text": "Source control, supportive care and what not to give",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sem-source",
+      "content": [
+        {
+          "text": "Antibiotics cannot sterilise pus under pressure. Look for a source that needs a procedure: an "
+        },
+        {
+          "text": "abscess",
+          "bold": true
+        },
+        {
+          "text": " to drain, "
+        },
+        {
+          "text": "necrotising soft tissue infection",
+          "bold": true
+        },
+        {
+          "text": " to debride, an "
+        },
+        {
+          "text": "obstructed urinary tract or bile duct",
+          "bold": true
+        },
+        {
+          "text": " to decompress (nephrostomy, stent, ERCP), a "
+        },
+        {
+          "text": "perforation",
+          "bold": true
+        },
+        {
+          "text": " to close, an "
+        },
+        {
+          "text": "infected line or device",
+          "bold": true
+        },
+        {
+          "text": " to remove once new access is in place. Surviving Sepsis 2026 suggests source control early, "
+        },
+        {
+          "text": "ideally within 6 hours",
+          "bold": true
+        },
+        {
+          "text": ", using the least invasive method that works. Infected pancreatic necrosis is the exception: a step-up approach that waits for the collection to wall off does better than early surgery."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sem-support",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hb",
+          "text": [
+            {
+              "text": "Transfusion:",
+              "bold": true
+            },
+            {
+              "text": " red cells at a haemoglobin below 7 g/dL in most patients (TRISS)."
+            }
+          ]
+        },
+        {
+          "id": "i-glu",
+          "text": [
+            {
+              "text": "Glucose:",
+              "bold": true
+            },
+            {
+              "text": " start insulin at 180 mg/dL or more; aim for 144 to 180 mg/dL."
+            }
+          ]
+        },
+        {
+          "id": "i-vte",
+          "text": [
+            {
+              "text": "Clots:",
+              "bold": true
+            },
+            {
+              "text": " low-molecular-weight heparin prophylaxis unless contraindicated."
+            }
+          ]
+        },
+        {
+          "id": "i-sup",
+          "text": [
+            {
+              "text": "Stomach:",
+              "bold": true
+            },
+            {
+              "text": " stress-ulcer prophylaxis only with risk factors for bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-vent",
+          "text": [
+            {
+              "text": "Lungs:",
+              "bold": true
+            },
+            {
+              "text": " if ventilated, tidal volume 6 mL/kg of predicted body weight and plateau pressure below 30 cmH2O."
+            }
+          ]
+        },
+        {
+          "id": "i-bicarb",
+          "text": [
+            {
+              "text": "Bicarbonate:",
+              "bold": true
+            },
+            {
+              "text": " not for hypoperfusion acidosis; consider it only for pH 7.2 or below with moderate to severe AKI (BICAR-ICU)."
+            }
+          ]
+        },
+        {
+          "id": "i-feed",
+          "text": [
+            {
+              "text": "Feeding:",
+              "bold": true
+            },
+            {
+              "text": " start enteral feeding early, within 72 hours, if the gut works."
+            }
+          ]
+        },
+        {
+          "id": "i-rrt",
+          "text": [
+            {
+              "text": "Dialysis:",
+              "bold": true
+            },
+            {
+              "text": " for the usual indications, not pre-emptively."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sem-notrec",
+      "caption": "Adjuncts that do not help: what Surviving Sepsis advises against",
+      "rowHeaders": true,
+      "columns": [
+        "Therapy",
+        "What the evidence showed"
+      ],
+      "rows": [
+        {
+          "id": "r-n-vitc",
+          "cells": [
+            [
+              {
+                "text": "IV vitamin C (with or without thiamine and hydrocortisone)"
+              }
+            ],
+            [
+              {
+                "text": "No benefit in VITAMINS and others; LOVIT (2022) found more death or persistent organ failure. Suggested against"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-ivig",
+          "cells": [
+            [
+              {
+                "text": "IV immunoglobulin"
+              }
+            ],
+            [
+              {
+                "text": "No proven benefit in adults. Suggested against"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-purif",
+          "cells": [
+            [
+              {
+                "text": "Blood purification: polymyxin B haemoperfusion, high-dose haemofiltration, plasma exchange"
+              }
+            ],
+            [
+              {
+                "text": "No survival benefit (EUPHRATES for polymyxin B). Suggested against"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-starch",
+          "cells": [
+            [
+              {
+                "text": "Starches"
+              }
+            ],
+            [
+              {
+                "text": "Kidney failure and death. Recommended against"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-egdt",
+          "cells": [
+            [
+              {
+                "text": "EGDT targets (CVP, ScvO2)"
+              }
+            ],
+            [
+              {
+                "text": "No better than usual care (ProCESS, ARISE, ProMISe)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-apc",
+          "cells": [
+            [
+              {
+                "text": "Activated protein C, anti-TNF, anti-endotoxin"
+              }
+            ],
+            [
+              {
+                "text": "Failed; activated protein C withdrawn in 2011"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n-dopa",
+          "cells": [
+            [
+              {
+                "text": "Low-dose dopamine for the kidneys"
+              }
+            ],
+            [
+              {
+                "text": "Does not protect the kidney"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sem-vitc-trap",
+      "title": "Where people go wrong: the vitamin C cocktail",
+      "content": [
+        {
+          "text": "After a 2017 before-and-after study, the \"HAT\" cocktail (hydrocortisone, ascorbic acid, thiamine) spread fast, including in Indian ICUs. "
+        },
+        {
+          "text": "Randomised trials found no benefit, and LOVIT found harm",
+          "bold": true
+        },
+        {
+          "text": " with vitamin C alone. Hydrocortisone in septic shock stands on its own evidence; the vitamins do not. Give thiamine for its own reasons (alcohol use, malnutrition, refeeding), not as sepsis treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-source",
+      "questionId": "q-sem-source"
+    },
+    {
+      "type": "india",
+      "id": "b-sem-india-practice",
+      "content": [
+        {
+          "text": "The core of sepsis care is cheap.",
+          "bold": true
+        },
+        {
+          "text": " Noradrenaline, Ringer's lactate, normal saline and hydrocortisone are on India's National List of Essential Medicines, so a district hospital can give the whole hour-1 bundle; what it most often lacks is an early lactate and a quick culture. Where lactate is not available, capillary refill time is a practical perfusion target. ICMR's antimicrobial stewardship programme asks hospitals for a local antibiogram and daily review of carbapenems and colistin, because the cost of resistance falls on the next patient."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines (NLEM) 2022, Ministry of Health and Family Welfare",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019",
+        "ICMR Antimicrobial Stewardship Program Guidelines 2018"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sem-after",
+      "content": [
+        {
+          "text": "Survival is not the end. After the ICU, many survivors have weakness, poor memory and concentration, anxiety or depression, and a high risk of readmission (the post-sepsis syndrome). The 2026 guideline gives more weight to this: plan "
+        },
+        {
+          "text": "follow-up, rehabilitation and a review of medicines",
+          "bold": true
+        },
+        {
+          "text": " at discharge, and tell the patient and family what to expect."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sem-q-vitc",
+      "questionId": "q-sem-vitc"
+    },
+    {
+      "type": "summary",
+      "id": "b-sem-summary",
+      "points": [
+        {
+          "id": "p-bundle",
+          "text": [
+            {
+              "text": "Hour-1 bundle: lactate (repeat if above 2), blood cultures, broad-spectrum antibiotics, 30 mL/kg crystalloid for hypotension or lactate 4 or more, vasopressor for MAP 65."
+            }
+          ]
+        },
+        {
+          "id": "p-time",
+          "text": [
+            {
+              "text": "Antibiotics within 1 hour in septic shock and probable sepsis; within 3 hours after a quick workup when sepsis is only possible."
+            }
+          ]
+        },
+        {
+          "id": "p-abx",
+          "text": [
+            {
+              "text": "Choose by source, setting, antibiogram and risk; India (ICMR): carbapenem backbone in shock, amikacin, MRSA cover by risk, doxycycline for scrub typhus, polymyxins only for likely CRE; avoid piperacillin-tazobactam in shock until ESBL bacteraemia is excluded."
+            }
+          ]
+        },
+        {
+          "id": "p-dose",
+          "text": [
+            {
+              "text": "Full loading dose regardless of renal function; extended-infusion beta-lactams; de-escalate daily; 7 to 10 days for most."
+            }
+          ]
+        },
+        {
+          "id": "p-fluid",
+          "text": [
+            {
+              "text": "Balanced crystalloid over saline; no starch or gelatin; fluid after the first 30 mL/kg only if responsive; remove excess once stable."
+            }
+          ]
+        },
+        {
+          "id": "p-press",
+          "text": [
+            {
+              "text": "MAP 65 (60 to 65 if 65 or older); noradrenaline first, peripheral start allowed; add vasopressin at 0.25 to 0.5 µg/kg/min; dobutamine for a weak heart; avoid dopamine."
+            }
+          ]
+        },
+        {
+          "id": "p-steroid",
+          "text": [
+            {
+              "text": "Hydrocortisone 200 mg/day in septic shock, with or without fludrocortisone 50 µg; not in sepsis without shock."
+            }
+          ]
+        },
+        {
+          "id": "p-source",
+          "text": [
+            {
+              "text": "Source control ideally within 6 hours by the least invasive means."
+            }
+          ]
+        },
+        {
+          "id": "p-no",
+          "text": [
+            {
+              "text": "Not recommended: vitamin C, IVIG, blood purification, starch, EGDT targets, bicarbonate for hypoperfusion acidosis."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sem-egdt",
+      "stem": "Which part of sepsis care was dropped after the ProCESS, ARISE and ProMISe trials?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Protocol targets of CVP 8 to 12 mmHg and ScvO2 70% (early goal-directed therapy)"
+        },
+        {
+          "key": "B",
+          "text": "Early antibiotics"
+        },
+        {
+          "key": "C",
+          "text": "Measuring lactate"
+        },
+        {
+          "key": "D",
+          "text": "Initial crystalloid resuscitation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The trials changed how resuscitation was steered, and antibiotics were given early in every arm. Early antibiotics remain central.",
+          "C": "Lactate is still measured and repeated; the trials did not test it.",
+          "D": "All arms received crystalloid early; what differed was the protocol that followed."
+        },
+        "whyRight": "The three trials compared EGDT with usual care that already gave early antibiotics and fluid. EGDT did not lower mortality and used more resources, so Surviving Sepsis advises against its CVP and ScvO2 targets.",
+        "memoryCues": [
+          "ProCESS, ARISE, ProMISe: EGDT out, early care in."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Still essential.",
+          "C": "Still measured.",
+          "D": "Still given."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021"
+          },
+          {
+            "source": "Surviving Sepsis Campaign hour-1 bundle (Levy, Evans, Rhodes 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "resuscitation"
+      ],
+      "teaches": [
+        "b-sem-why"
+      ]
+    },
+    {
+      "id": "q-sem-timing",
+      "stem": "A 45-year-old man has fever and a cough but normal blood pressure and lactate 1.4 mmol/L. His chest X-ray is clear, and sepsis is only possible. Per Surviving Sepsis 2026, what is the right approach to antibiotics?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A rapid, time-limited workup, giving antibiotics within 3 hours if infection is still the concern"
+        },
+        {
+          "key": "B",
+          "text": "Antibiotics within 1 hour regardless"
+        },
+        {
+          "key": "C",
+          "text": "No antibiotics until cultures grow an organism"
+        },
+        {
+          "key": "D",
+          "text": "Antibiotics only if procalcitonin is high"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The one-hour rule is famous, but it applies to shock and to probable or definite sepsis.",
+          "C": "Waiting for cultures sounds like good stewardship, but it lets real sepsis progress for days.",
+          "D": "Procalcitonin feels objective, but the guideline advises against using it to decide whether to start."
+        },
+        "whyRight": "For possible sepsis without shock, the guideline allows a short, focused workup and antibiotics within 3 hours if infection still seems likely. This avoids giving broad antibiotics to the many patients who turn out not to be infected, without delaying treatment for those who are.",
+        "memoryCues": [
+          "Shock or probable: 1 hour. Possible, no shock: 3 hours."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For shock or probable sepsis.",
+          "C": "Too long a delay.",
+          "D": "Procalcitonin is not used to start."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-sem-timing"
+      ]
+    },
+    {
+      "id": "q-sem-merino",
+      "stem": "A 66-year-old woman in septic shock has E. coli in two blood cultures, resistant to ceftriaxone (ESBL producer) and susceptible to piperacillin-tazobactam and meropenem. Which drug should she continue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meropenem"
+        },
+        {
+          "key": "B",
+          "text": "Piperacillin-tazobactam"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone at a higher dose"
+        },
+        {
+          "key": "D",
+          "text": "Ciprofloxacin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The lab reports her isolate as susceptible, so it seems a fair carbapenem-sparing choice. But in MERINO, piperacillin-tazobactam had higher mortality than meropenem in this exact infection, and ICMR advises against it in shock.",
+          "C": "A higher dose feels like it might overcome resistance, but ESBL enzymes hydrolyse ceftriaxone whatever the dose.",
+          "D": "Oral options are tempting, but ESBL E. coli is very often quinolone-resistant in India, and she is shocked."
+        },
+        "whyRight": "For bacteraemia with ceftriaxone-resistant E. coli or Klebsiella, a carbapenem is the drug of choice. MERINO found higher 30-day mortality with piperacillin-tazobactam, and ICMR's guidance reflects this for septic shock.",
+        "memoryCues": [
+          "ESBL in the blood: a carbapenem (MERINO)."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Inferior in MERINO.",
+          "C": "ESBL destroys it.",
+          "D": "High resistance; not for shock."
+        },
+        "references": [
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019"
+          },
+          {
+            "source": "Harris PNA et al. MERINO trial, JAMA 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "antibiotics",
+        "india"
+      ],
+      "teaches": [
+        "b-sem-india-amr"
+      ]
+    },
+    {
+      "id": "q-sem-loading",
+      "stem": "A 70 kg man in septic shock has a creatinine of 3.2 mg/dL. Meropenem is chosen. How should the first dose be given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The full 1 g dose now; adjust later doses for kidney function"
+        },
+        {
+          "key": "B",
+          "text": "Half the dose because of the kidney injury"
+        },
+        {
+          "key": "C",
+          "text": "Wait for a creatinine clearance before dosing"
+        },
+        {
+          "key": "D",
+          "text": "Give it as a 3-hour infusion before any bolus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Cutting the dose for AKI feels careful, but the first dose fills an expanded volume of distribution, and an underdosed septic patient is undertreated.",
+          "C": "Calculating clearance seems precise, but creatinine is not steady in AKI, and waiting delays the antibiotic.",
+          "D": "Extended infusion is right for maintenance, but it follows a loading bolus so that the level rises quickly."
+        },
+        "whyRight": "In sepsis the volume of distribution expands, so the first (loading) dose is given in full whatever the kidney function. Later doses are adjusted, and beta-lactam maintenance doses are given by extended infusion.",
+        "memoryCues": [
+          "Load in full, then adjust.",
+          "Bolus first, then extend."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Underdoses.",
+          "C": "Delays.",
+          "D": "Load before extending."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "antibiotics",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-sem-dosing"
+      ]
+    },
+    {
+      "id": "q-sem-fluid",
+      "stem": "A 50-year-old man with septic shock from cholangitis needs initial fluid resuscitation. Which fluid does Surviving Sepsis 2026 suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ringer's lactate or another balanced crystalloid"
+        },
+        {
+          "key": "B",
+          "text": "0.9% saline"
+        },
+        {
+          "key": "C",
+          "text": "Hydroxyethyl starch"
+        },
+        {
+          "key": "D",
+          "text": "4% gelatin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Saline is the fluid most people reach for, but its chloride load causes hyperchloraemic acidosis and more kidney injury in large volumes.",
+          "C": "Starch stays in the vessels longer, which sounds useful, but it caused kidney failure and death in 6S and CHEST.",
+          "D": "Colloids feel like better volume expanders, but gelatin has no benefit and is suggested against."
+        },
+        "whyRight": "Balanced crystalloids are suggested over saline (conditional, moderate certainty) for initial resuscitation. Saline is kept for brain injury. Starch is recommended against.",
+        "memoryCues": [
+          "Balanced first; never starch."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Second choice.",
+          "C": "Harmful.",
+          "D": "Suggested against."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "fluids"
+      ],
+      "teaches": [
+        "b-sem-fluidtype"
+      ]
+    },
+    {
+      "id": "q-sem-vaso",
+      "stem": "A patient in septic shock has a MAP of 60 mmHg on noradrenaline 0.4 µg/kg/min after adequate fluid. Echo shows good left ventricular function. What is the best next drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vasopressin"
+        },
+        {
+          "key": "B",
+          "text": "Dopamine"
+        },
+        {
+          "key": "C",
+          "text": "Dobutamine"
+        },
+        {
+          "key": "D",
+          "text": "Phenylephrine as a replacement for noradrenaline"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dopamine is an old favourite, but it caused more arrhythmias than noradrenaline and is avoided.",
+          "C": "Dobutamine is the add-on many remember, but it is for a failing heart; this heart is vigorous.",
+          "D": "A pure alpha agonist sounds logical for vasoplegia, but it is not a step up from noradrenaline."
+        },
+        "whyRight": "With vasoplegia and a good heart, add vasopressin (up to 0.03 U/min) when noradrenaline reaches 0.25 to 0.5 µg/kg/min. It acts on V1 receptors, which still respond when adrenergic receptors are blunted, and it spares noradrenaline. Hydrocortisone is started at the same point.",
+        "memoryCues": [
+          "Noradrenaline first, vasopressin second.",
+          "Dobutamine for the pump, not the pipes."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Arrhythmias.",
+          "C": "For cardiac dysfunction.",
+          "D": "No advantage."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "vasopressors"
+      ],
+      "teaches": [
+        "b-sem-pressors"
+      ]
+    },
+    {
+      "id": "q-sem-steroid",
+      "stem": "Which statement about corticosteroids in sepsis is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydrocortisone 200 mg a day is suggested in septic shock; it shortens shock"
+        },
+        {
+          "key": "B",
+          "text": "An ACTH stimulation test must be done before starting"
+        },
+        {
+          "key": "C",
+          "text": "Steroids are suggested for all patients with sepsis, with or without shock"
+        },
+        {
+          "key": "D",
+          "text": "Dexamethasone 6 mg daily is the standard choice"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Testing the adrenal axis seems logical, but the result does not change who benefits, and it is not needed.",
+          "C": "If steroids help in shock it seems they would help earlier, but there is no benefit without shock.",
+          "D": "Dexamethasone is the steroid many remember from COVID-19, but it has no mineralocorticoid effect, and hydrocortisone is the drug studied in septic shock."
+        },
+        "whyRight": "Hydrocortisone 200 mg a day (50 mg 6-hourly) is suggested in septic shock. It speeds shock reversal (ADRENAL); with fludrocortisone it lowered mortality in APROCCHSS. No ACTH test is needed, and it is not given for sepsis without shock.",
+        "memoryCues": [
+          "Hydrocortisone 50 mg 6-hourly, shock only."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed.",
+          "C": "Shock only.",
+          "D": "Hydrocortisone is the drug."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "steroids"
+      ],
+      "teaches": [
+        "b-sem-steroids"
+      ]
+    },
+    {
+      "id": "q-sem-source",
+      "stem": "A 55-year-old man with diabetes has septic shock from a gas-forming infection of the thigh, with crepitus and skin necrosis. He has had antibiotics and fluid. What is the most important next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent surgical debridement"
+        },
+        {
+          "key": "B",
+          "text": "Another 24 hours of antibiotics before surgery"
+        },
+        {
+          "key": "C",
+          "text": "Hyperbaric oxygen first"
+        },
+        {
+          "key": "D",
+          "text": "MRI to define the extent before any surgery"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Stabilising first feels safer, but necrotising infection spreads by the hour and antibiotics cannot reach dead tissue.",
+          "C": "Hyperbaric oxygen is linked with gas gangrene in memory, but it is no substitute for surgery and delays it.",
+          "D": "Imaging sounds thorough, but crepitus and necrosis already make the diagnosis; a scan only delays the theatre."
+        },
+        "whyRight": "Necrotising soft tissue infection needs source control by debridement as soon as possible; the guideline suggests source control within 6 hours, and for this infection sooner is better.",
+        "memoryCues": [
+          "Dead tissue needs a knife, not a drug."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delay kills.",
+          "C": "Not a substitute.",
+          "D": "Delays surgery."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "source control"
+      ],
+      "teaches": [
+        "b-sem-source"
+      ]
+    },
+    {
+      "id": "q-sem-vitc",
+      "stem": "An ICU in your hospital wants to add IV vitamin C and thiamine to hydrocortisone for every patient in septic shock. What does the evidence say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Randomised trials showed no benefit, and LOVIT found harm with vitamin C; it is not recommended"
+        },
+        {
+          "key": "B",
+          "text": "It halves mortality, as the first study showed"
+        },
+        {
+          "key": "C",
+          "text": "It is recommended only in India because of nutritional deficiency"
+        },
+        {
+          "key": "D",
+          "text": "It is recommended with polymyxin B haemoperfusion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The first before-and-after report was dramatic, which is why it spread. Randomised trials did not reproduce it.",
+          "C": "Thiamine deficiency is real in some Indian patients, but that is a reason to give thiamine for deficiency, not vitamin C for sepsis.",
+          "D": "Combining unproven adjuncts does not make them proven; haemoperfusion is also suggested against."
+        },
+        "whyRight": "VITAMINS and other randomised trials found no benefit, and LOVIT (2022) found more death or persistent organ failure with IV vitamin C. Surviving Sepsis suggests against it.",
+        "memoryCues": [
+          "Before-and-after is not a trial.",
+          "LOVIT: vitamin C hurt."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not confirmed in trials.",
+          "C": "No India-specific recommendation.",
+          "D": "Neither is recommended."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "adjuncts"
+      ],
+      "teaches": [
+        "b-sem-notrec",
+        "b-sem-vitc-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sem-bundle",
+      "front": "The five parts of the hour-1 bundle?",
+      "back": "Lactate (repeat if above 2), blood cultures before antibiotics, broad-spectrum antibiotics, 30 mL/kg crystalloid for hypotension or lactate 4 or more, vasopressor for MAP 65.",
+      "sourceBlockId": "b-sem-bundle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-egdt",
+      "front": "Fate of early goal-directed therapy?",
+      "back": "ProCESS, ARISE and ProMISe found no benefit over usual care; CVP and ScvO2 targets are not used.",
+      "sourceBlockId": "b-sem-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-timing",
+      "front": "Antibiotic timing, Surviving Sepsis 2026?",
+      "back": "Shock or probable sepsis: within 1 hour. Possible sepsis without shock: rapid workup, within 3 hours.",
+      "sourceBlockId": "b-sem-timing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-45",
+      "front": "ICMR: what if cultures cannot be taken quickly?",
+      "back": "Give the antibiotic anyway if cultures cannot be drawn within 45 minutes.",
+      "sourceBlockId": "b-sem-wait-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-cultures",
+      "front": "Blood cultures in sepsis?",
+      "back": "At least two sets (aerobic and anaerobic), separate sites, before antibiotics; one through any line in for more than 48 hours.",
+      "sourceBlockId": "b-sem-cultures",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-icmr",
+      "front": "ICMR backbone for septic shock with no clear source?",
+      "back": "A carbapenem, with amikacin and MRSA cover by risk, doxycycline for scrub typhus, polymyxins only for likely CRE.",
+      "sourceBlockId": "b-sem-icmr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-merino",
+      "front": "ESBL bacteraemia: piperacillin-tazobactam or meropenem?",
+      "back": "Meropenem: piperacillin-tazobactam had higher mortality in MERINO.",
+      "sourceBlockId": "b-sem-india-amr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-load",
+      "front": "First antibiotic dose in sepsis with AKI?",
+      "back": "Full loading dose; adjust only later doses.",
+      "sourceBlockId": "b-sem-dosing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-extended",
+      "front": "How are beta-lactam maintenance doses given in sepsis?",
+      "back": "Prolonged (extended or continuous) infusion after a loading bolus (SSC 2026, strong).",
+      "sourceBlockId": "b-sem-dosing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-30",
+      "front": "Initial fluid in sepsis with hypotension or lactate 4?",
+      "back": "At least 30 mL/kg crystalloid in the first 3 hours; more only if still hypoperfused and fluid responsive.",
+      "sourceBlockId": "b-sem-fluids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-fluidtype",
+      "front": "Fluid choices in sepsis (SSC 2026)?",
+      "back": "Balanced crystalloid over saline; crystalloid alone over adding albumin; never starch; gelatin suggested against.",
+      "sourceBlockId": "b-sem-fluidtype",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-map",
+      "front": "MAP target in septic shock?",
+      "back": "65 mmHg; 60 to 65 mmHg initially for patients aged 65 or more (2026).",
+      "sourceBlockId": "b-sem-map",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-vaso",
+      "front": "When is vasopressin added?",
+      "back": "When noradrenaline reaches 0.25 to 0.5 µg/kg/min; fixed dose up to 0.03 U/min.",
+      "sourceBlockId": "b-sem-pressors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-steroid",
+      "front": "Steroid regimen in septic shock?",
+      "back": "Hydrocortisone 200 mg a day (50 mg IV 6-hourly), with or without fludrocortisone 50 µg; no ACTH test; not without shock.",
+      "sourceBlockId": "b-sem-steroids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-source",
+      "front": "Source control timing?",
+      "back": "Ideally within 6 hours, by the least invasive effective method; infected pancreatic necrosis waits (step-up).",
+      "sourceBlockId": "b-sem-source",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-support",
+      "front": "Transfusion and glucose thresholds in sepsis?",
+      "back": "Transfuse below Hb 7 g/dL; insulin from glucose 180 mg/dL, target 144 to 180.",
+      "sourceBlockId": "b-sem-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-notrec",
+      "front": "Sepsis adjuncts not recommended?",
+      "back": "Vitamin C, IVIG, blood purification (polymyxin B haemoperfusion), starch, EGDT targets, activated protein C.",
+      "sourceBlockId": "b-sem-notrec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sem-lovit",
+      "front": "What did LOVIT show?",
+      "back": "IV vitamin C in sepsis increased death or persistent organ dysfunction.",
+      "sourceBlockId": "b-sem-vitc-trap",
+      "kind": "manual"
+    }
+  ]
+}

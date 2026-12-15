@@ -1,0 +1,2629 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gn-nephritic",
+    "title": "Glomerular disease: nephritic or nephrotic, PSGN and IgA nephropathy",
+    "book": "harrisons-21e",
+    "chapter": 314,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Nephritic syndrome",
+      "Acute glomerulonephritis",
+      "PSGN",
+      "IgA nephropathy",
+      "Berger disease",
+      "Henoch-Schonlein purpura",
+      "IgA vasculitis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2331,
+      "to": 2349
+    },
+    "guidelines": [
+      "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases",
+      "KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis",
+      "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-gnn-latency",
+    "q-gnn-iga-tx"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gnn-patterns",
+      "level": 1,
+      "text": "Nephritic or nephrotic: what the urine tells you",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-intro",
+      "content": [
+        {
+          "text": "The glomerular filter has three layers: fenestrated endothelium, the glomerular basement membrane (GBM) and the podocytes with their slit diaphragms. Disease fails it in two broad ways. "
+        },
+        {
+          "text": "Inflammation",
+          "bold": true
+        },
+        {
+          "text": " of the capillary tuft (cells proliferating, neutrophils, necrosis, crescents) lets red cells through and cuts filtration: the "
+        },
+        {
+          "text": "nephritic",
+          "bold": true
+        },
+        {
+          "text": " pattern. "
+        },
+        {
+          "text": "Podocyte injury",
+          "bold": true
+        },
+        {
+          "text": " without much inflammation opens the barrier to protein while red cells stay out: the "
+        },
+        {
+          "text": "nephrotic",
+          "bold": true
+        },
+        {
+          "text": " pattern."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnn-compare",
+      "caption": "Nephritic and nephrotic: the two poles",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Nephritic",
+        "Nephrotic"
+      ],
+      "rows": [
+        {
+          "id": "r-onset",
+          "cells": [
+            [
+              {
+                "text": "Onset"
+              }
+            ],
+            [
+              {
+                "text": "Often days to weeks; may be explosive"
+              }
+            ],
+            [
+              {
+                "text": "Usually weeks; oedema creeps up"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-urine",
+          "cells": [
+            [
+              {
+                "text": "Urine"
+              }
+            ],
+            [
+              {
+                "text": "Haematuria with dysmorphic red cells and "
+              },
+              {
+                "text": "red cell casts",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bland or few cells; oval fat bodies and fatty casts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prot",
+          "cells": [
+            [
+              {
+                "text": "Proteinuria"
+              }
+            ],
+            [
+              {
+                "text": "Usually below 3 g a day"
+              }
+            ],
+            [
+              {
+                "text": "Above 3.5 g a day",
+                "bold": true
+              },
+              {
+                "text": " (adults), with serum albumin below 3 g/dL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            [
+              {
+                "text": "Blood pressure and volume"
+              }
+            ],
+            [
+              {
+                "text": "Hypertension and salt and water retention"
+              }
+            ],
+            [
+              {
+                "text": "Often normal early; oedema from low oncotic pressure and primary sodium retention"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gfr",
+          "cells": [
+            [
+              {
+                "text": "Kidney function"
+              }
+            ],
+            [
+              {
+                "text": "Falls, sometimes fast"
+              }
+            ],
+            [
+              {
+                "text": "Often preserved at first"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lesion",
+          "cells": [
+            [
+              {
+                "text": "Typical lesions"
+              }
+            ],
+            [
+              {
+                "text": "PSGN, IgA nephropathy, lupus class III or IV, ANCA and anti-GBM GN"
+              }
+            ],
+            [
+              {
+                "text": "Minimal change, FSGS, membranous, diabetic kidney disease, amyloid"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-sediment",
+      "content": [
+        {
+          "text": "Blood from the glomerulus looks different from blood from the bladder. Red cells squeezed through a damaged GBM and down the tubules come out "
+        },
+        {
+          "text": "dysmorphic",
+          "bold": true
+        },
+        {
+          "text": ": misshapen, with blebs; acanthocytes (rings with knobs) above about 5% of red cells point strongly to the glomerulus. A "
+        },
+        {
+          "text": "red cell cast",
+          "bold": true
+        },
+        {
+          "text": " is red cells trapped in Tamm-Horsfall protein inside a tubule, so it can only form in the nephron: it proves glomerular bleeding. Urological bleeding (stone, tumour, infection) gives uniform round red cells, clots, and no casts. Always look at fresh urine yourself; casts dissolve in a sample left standing."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnn-cast-pearl",
+      "content": [
+        {
+          "text": "A red cell cast means glomerulonephritis until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Clots in the urine point the other way, to the bladder or ureter."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gnn-range-trap",
+      "title": "Where people go wrong: nephrotic-range is not nephrotic syndrome",
+      "content": [
+        {
+          "text": "Proteinuria above 3.5 g a day with a "
+        },
+        {
+          "text": "normal serum albumin and no oedema",
+          "bold": true
+        },
+        {
+          "text": " is nephrotic-range proteinuria, not nephrotic syndrome. It is typical of "
+        },
+        {
+          "text": "secondary (adaptive) FSGS",
+          "bold": true
+        },
+        {
+          "text": " and diabetic kidney disease, where the leak builds slowly. The label matters: nephrotic syndrome with low albumin is the state that brings clots, infections and lipid problems, and in an adult it usually needs a biopsy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-casts",
+      "questionId": "q-gnn-casts"
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-spectrum",
+      "content": [
+        {
+          "text": "Real patients sit along a spectrum: isolated microscopic haematuria, haematuria with modest proteinuria, an acute nephritic illness, "
+        },
+        {
+          "text": "rapidly progressive GN",
+          "bold": true
+        },
+        {
+          "text": " (RPGN: kidney function lost over days to weeks), nephrotic syndrome, and slow chronic kidney disease. One disease can present at several points. IgA nephropathy, lupus nephritis and membranoproliferative patterns may be nephritic, nephrotic or both at once (a "
+        },
+        {
+          "text": "mixed",
+          "bold": true
+        },
+        {
+          "text": " picture)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-range",
+      "questionId": "q-gnn-range"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnn-workup",
+      "level": 1,
+      "text": "The work-up and the kidney biopsy",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-quantify",
+      "content": [
+        {
+          "text": "Measure the protein. A dipstick reads "
+        },
+        {
+          "text": "albumin only",
+          "bold": true
+        },
+        {
+          "text": " and is semi-quantitative, so it misses free light chains. A spot "
+        },
+        {
+          "text": "urine protein-to-creatinine ratio",
+          "bold": true
+        },
+        {
+          "text": " (UPCR) estimates daily protein: 300 mg/g (30 mg/mmol) is roughly 300 mg a day, and above about 3,000 mg/g (300 mg/mmol) is nephrotic range. The albumin-to-creatinine ratio (ACR) is the screening test in diabetes and hypertension. A 24-hour collection is used when a decision turns on the exact number. Check creatinine and eGFR, serum albumin, lipids, and an ultrasound for kidney size (small scarred kidneys argue against biopsy and active treatment)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnn-serology",
+      "caption": "The blood tests that point to the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-c3",
+          "cells": [
+            [
+              {
+                "text": "Low C3, normal C4"
+              }
+            ],
+            [
+              {
+                "text": "PSGN, C3 glomerulopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3c4",
+          "cells": [
+            [
+              {
+                "text": "Low C3 and low C4"
+              }
+            ],
+            [
+              {
+                "text": "Lupus nephritis, cryoglobulinaemia (hepatitis C), immune-complex MPGN"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anca",
+          "cells": [
+            [
+              {
+                "text": "ANCA (MPO or PR3 by ELISA)"
+              }
+            ],
+            [
+              {
+                "text": "Pauci-immune necrotising GN: microscopic polyangiitis, granulomatosis with polyangiitis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gbm",
+          "cells": [
+            [
+              {
+                "text": "Anti-GBM antibody"
+              }
+            ],
+            [
+              {
+                "text": "Anti-GBM disease, with or without lung haemorrhage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ana",
+          "cells": [
+            [
+              {
+                "text": "ANA, anti-dsDNA"
+              }
+            ],
+            [
+              {
+                "text": "Lupus nephritis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pla2r",
+          "cells": [
+            [
+              {
+                "text": "Anti-PLA2R antibody"
+              }
+            ],
+            [
+              {
+                "text": "Primary membranous nephropathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-viral",
+          "cells": [
+            [
+              {
+                "text": "HBsAg, anti-HCV, HIV"
+              }
+            ],
+            [
+              {
+                "text": "Membranous (HBV), MPGN and cryoglobulins (HCV), collapsing FSGS (HIV)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mono",
+          "cells": [
+            [
+              {
+                "text": "Serum free light chains, protein electrophoresis and immunofixation"
+              }
+            ],
+            [
+              {
+                "text": "AL amyloid, monoclonal immunoglobulin deposition, monoclonal gammopathy of renal significance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aso",
+          "cells": [
+            [
+              {
+                "text": "ASO titre, anti-DNase B"
+              }
+            ],
+            [
+              {
+                "text": "Recent streptococcal infection (throat, skin)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gnn-lowcomp",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-psgn",
+          "text": [
+            {
+              "text": "Post-streptococcal and other infection-related GN",
+              "bold": true
+            },
+            {
+              "text": ": C3 low, C4 usually normal."
+            }
+          ]
+        },
+        {
+          "id": "i-sle",
+          "text": [
+            {
+              "text": "Lupus nephritis",
+              "bold": true
+            },
+            {
+              "text": ": C3 and C4 both low in active disease."
+            }
+          ]
+        },
+        {
+          "id": "i-mpgn",
+          "text": [
+            {
+              "text": "MPGN and C3 glomerulopathy",
+              "bold": true
+            },
+            {
+              "text": ": C3 low, often persistently."
+            }
+          ]
+        },
+        {
+          "id": "i-cryo",
+          "text": [
+            {
+              "text": "Cryoglobulinaemic GN",
+              "bold": true
+            },
+            {
+              "text": " (hepatitis C): C4 strikingly low."
+            }
+          ]
+        },
+        {
+          "id": "i-ie",
+          "text": [
+            {
+              "text": "Endocarditis and shunt nephritis",
+              "bold": true
+            },
+            {
+              "text": ": low C3 from immune complexes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnn-lowcomp-pearl",
+      "content": [
+        {
+          "text": "Low complement narrows a nephritis to a short list: "
+        },
+        {
+          "text": "post-infectious, lupus, MPGN or C3 glomerulopathy, cryoglobulins, endocarditis",
+          "bold": true
+        },
+        {
+          "text": ". IgA nephropathy, ANCA GN and anti-GBM disease run with "
+        },
+        {
+          "text": "normal",
+          "bold": true
+        },
+        {
+          "text": " complement."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-biopsy",
+      "content": [
+        {
+          "text": "The kidney biopsy names the disease and its activity and scarring. Send it for "
+        },
+        {
+          "text": "light microscopy, immunofluorescence and electron microscopy",
+          "bold": true
+        },
+        {
+          "text": ": each finds lesions the others miss (minimal change looks normal on light microscopy; only electron microscopy shows its effaced foot processes). Biopsy most adults with nephrotic syndrome, unexplained nephritis, or proteinuria above about 1 g a day. Biopsy "
+        },
+        {
+          "text": "urgently",
+          "bold": true
+        },
+        {
+          "text": " in RPGN. Do not biopsy first in a child with typical nephrotic syndrome (treat for minimal change), in typical PSGN that is recovering, or in long-standing diabetes with retinopathy and a typical course. KDIGO 2021 allows a typical "
+        },
+        {
+          "text": "anti-PLA2R-positive",
+          "bold": true
+        },
+        {
+          "text": " nephrotic adult with normal eGFR to be diagnosed with membranous nephropathy without a biopsy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-lowc",
+      "questionId": "q-gnn-lowc"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-gnn-alg",
+      "title": "Suspected glomerular disease: the first branch",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Urine shows dysmorphic red cells or red cell casts, or proteinuria above about 1 g a day. Is kidney function falling over days to weeks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-rpgn"
+            },
+            {
+              "label": "No",
+              "to": "n-pattern"
+            }
+          ]
+        },
+        {
+          "id": "n-rpgn",
+          "text": "Treat as RPGN: urgent ANCA, anti-GBM, ANA, complement. Lung haemorrhage or creatinine climbing daily?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Emergency: admit, biopsy within days, and start steroids (with plasma exchange if anti-GBM) without waiting for the biopsy if it is delayed."
+            },
+            {
+              "label": "No",
+              "outcome": "Same tests and a biopsy within days; treatment follows the serology and the biopsy."
+            }
+          ]
+        },
+        {
+          "id": "n-pattern",
+          "text": "Which pattern dominates?",
+          "branches": [
+            {
+              "label": "Nephrotic",
+              "to": "n-neph"
+            },
+            {
+              "label": "Nephritic or mixed",
+              "outcome": "Complement, ANA, ASO, viral serology; biopsy unless typical PSGN that is recovering."
+            }
+          ]
+        },
+        {
+          "id": "n-neph",
+          "text": "Child aged 1 to 10 with a typical picture?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as minimal change disease with steroids; biopsy only if steroid-resistant or atypical."
+            },
+            {
+              "label": "No",
+              "outcome": "Anti-PLA2R, viral serology, light chains, glucose; biopsy unless typical PLA2R-positive membranous."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-biopsy",
+      "questionId": "q-gnn-biopsy"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnn-psgn",
+      "level": 1,
+      "text": "Post-streptococcal and infection-related GN",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-psgn",
+      "content": [
+        {
+          "text": "Post-streptococcal GN",
+          "bold": true
+        },
+        {
+          "text": " (PSGN) follows infection with a nephritogenic strain of group A streptococcus after a "
+        },
+        {
+          "text": "latent period",
+          "bold": true
+        },
+        {
+          "text": ": about "
+        },
+        {
+          "text": "1 to 3 weeks after a sore throat",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "3 to 6 weeks after skin infection",
+          "bold": true
+        },
+        {
+          "text": " (impetigo, infected scabies). It is mainly a disease of children aged 5 to 12. The child arrives with "
+        },
+        {
+          "text": "cola-coloured urine, puffy eyelids",
+          "bold": true
+        },
+        {
+          "text": ", oedema, hypertension and reduced urine output. Severe hypertension can cause encephalopathy with seizures, and fluid overload can cause pulmonary oedema."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-psgn-lab",
+      "content": [
+        {
+          "text": "The urine shows dysmorphic red cells and red cell casts, with modest proteinuria. "
+        },
+        {
+          "text": "C3 is low",
+          "bold": true
+        },
+        {
+          "text": " (the alternative pathway is activated) and C4 is usually normal; "
+        },
+        {
+          "text": "C3 returns to normal within about 8 weeks",
+          "bold": true
+        },
+        {
+          "text": ". A raised ASO titre supports throat infection; anti-DNase B is the better marker after skin infection, where ASO often stays low. A biopsy, rarely needed, shows diffuse proliferative GN full of neutrophils, coarse granular C3 and IgG ('starry sky'), and subepithelial "
+        },
+        {
+          "text": "humps",
+          "bold": true
+        },
+        {
+          "text": " on electron microscopy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-psgn-tx",
+      "content": [
+        {
+          "text": "Treatment is supportive: restrict salt and fluid, give a "
+        },
+        {
+          "text": "loop diuretic",
+          "bold": true
+        },
+        {
+          "text": ", and control blood pressure; dialysis is rarely needed for a few days. Give penicillin to clear the streptococcus and to treat household contacts, but antibiotics do not prevent or shorten the nephritis once it has started. Steroids have no role. Children almost all recover fully; microscopic haematuria can linger for a year. Adults, especially older people with diabetes, recover less well."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gnn-latency-trap",
+      "title": "Where people go wrong: the timing of the sore throat",
+      "content": [
+        {
+          "text": "Haematuria "
+        },
+        {
+          "text": "1 to 2 days",
+          "bold": true
+        },
+        {
+          "text": " after a sore throat is not PSGN. That near-simultaneous timing ("
+        },
+        {
+          "text": "synpharyngitic",
+          "bold": true
+        },
+        {
+          "text": " haematuria) is typical of "
+        },
+        {
+          "text": "IgA nephropathy",
+          "bold": true
+        },
+        {
+          "text": ", and complement is normal. PSGN needs a latent period of weeks and comes with low C3. Ask when the throat was sore, not just whether it was."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnn-c3-pearl",
+      "content": [
+        {
+          "text": "C3 still low after 8 weeks is not PSGN that is slow to settle.",
+          "bold": true
+        },
+        {
+          "text": " Biopsy for C3 glomerulopathy, MPGN or lupus."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-latency",
+      "questionId": "q-gnn-latency"
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-irgn",
+      "content": [
+        {
+          "text": "In adults the infection is often "
+        },
+        {
+          "text": "still active",
+          "bold": true
+        },
+        {
+          "text": " when the nephritis appears, so 'infection-related GN' is the better name. "
+        },
+        {
+          "text": "Staphylococcus aureus",
+          "bold": true
+        },
+        {
+          "text": " has overtaken streptococcus as the leading cause, often in older people with diabetes or alcohol use, from skin, bone, lung or endocarditis; some cases show "
+        },
+        {
+          "text": "IgA-dominant",
+          "bold": true
+        },
+        {
+          "text": " deposits that can be mistaken for IgA nephropathy. Infective endocarditis and infected ventriculoatrial shunts cause low-complement GN that settles when the infection is cured. Treat the infection; immunosuppression does harm."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gnn-india-psgn",
+      "content": [
+        {
+          "text": "PSGN is still common in Indian children, and much of it follows "
+        },
+        {
+          "text": "skin infection, pyoderma and infected scabies",
+          "bold": true
+        },
+        {
+          "text": ", more than sore throat, so the latent period is often three weeks or more and anti-DNase B helps more than ASO. Clusters follow the monsoon and crowded living. Treating scabies and skin sores in the family is part of the prevention."
+        }
+      ],
+      "sources": [
+        "Indian Academy of Pediatrics: IAP Textbook of Pediatric Nephrology, acute glomerulonephritis chapter",
+        "Indian studies of acute post-infectious glomerulonephritis in children (Indian Pediatrics)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-c3",
+      "questionId": "q-gnn-c3"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnn-iga",
+      "level": 1,
+      "text": "IgA nephropathy and IgA vasculitis",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-iga",
+      "content": [
+        {
+          "text": "IgA nephropathy",
+          "bold": true
+        },
+        {
+          "text": " (IgAN) is the commonest primary glomerulonephritis in the world, most frequent in East and South Asia, and a leading cause of kidney failure in young adults. The disease runs in four 'hits': too much "
+        },
+        {
+          "text": "galactose-deficient IgA1",
+          "bold": true
+        },
+        {
+          "text": " in the blood, IgG autoantibodies against it, immune complexes that lodge in the mesangium, and complement-driven inflammation and scarring that follow."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-iga-clin",
+      "content": [
+        {
+          "text": "It presents three ways. A young adult has "
+        },
+        {
+          "text": "visible haematuria within a day or two of a sore throat",
+          "bold": true
+        },
+        {
+          "text": " (synpharyngitic), clearing in days and recurring. More often, "
+        },
+        {
+          "text": "microscopic haematuria and proteinuria",
+          "bold": true
+        },
+        {
+          "text": " are found at a check-up, with hypertension. A few present with RPGN, nephrotic syndrome (sometimes minimal change disease with IgA deposits), or AKI from red cell casts blocking tubules during a bout of visible haematuria. Up to about 30 to 40% reach kidney failure within 20 years, and the risk tracks proteinuria."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-iga-dx",
+      "content": [
+        {
+          "text": "Only a biopsy makes the diagnosis",
+          "bold": true
+        },
+        {
+          "text": ": dominant or co-dominant "
+        },
+        {
+          "text": "mesangial IgA",
+          "bold": true
+        },
+        {
+          "text": " on immunofluorescence, usually with C3. Serum IgA is raised in a third to a half of patients but is neither sensitive nor specific; complement is normal. The pathologist scores the "
+        },
+        {
+          "text": "Oxford MEST-C",
+          "bold": true
+        },
+        {
+          "text": " lesions: Mesangial and Endocapillary hypercellularity, Segmental sclerosis, Tubular atrophy and interstitial fibrosis, and Crescents. The "
+        },
+        {
+          "text": "International IgAN Prediction Tool",
+          "bold": true
+        },
+        {
+          "text": " combines MEST-C with eGFR, blood pressure and proteinuria to estimate the risk of a 50% fall in eGFR or kidney failure."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gnn-iga-secondary",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-liver",
+          "text": [
+            {
+              "text": "Chronic liver disease, especially alcohol-related cirrhosis (IgA is not cleared by the liver)"
+            }
+          ]
+        },
+        {
+          "id": "i-gut",
+          "text": [
+            {
+              "text": "Coeliac disease and inflammatory bowel disease"
+            }
+          ]
+        },
+        {
+          "id": "i-infect",
+          "text": [
+            {
+              "text": "HIV and other chronic infections"
+            }
+          ]
+        },
+        {
+          "id": "i-rheum",
+          "text": [
+            {
+              "text": "Ankylosing spondylitis, psoriasis and dermatitis herpetiformis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-iga-dx",
+      "questionId": "q-gnn-iga-dx"
+    },
+    {
+      "type": "table",
+      "id": "b-gnn-iga-tx",
+      "caption": "KDIGO 2025: treat both sides of IgA nephropathy at once",
+      "rowHeaders": true,
+      "columns": [
+        "Goal",
+        "What to use",
+        "Who"
+      ],
+      "rows": [
+        {
+          "id": "r-iga-nephron",
+          "cells": [
+            [
+              {
+                "text": "Protect the remaining nephrons"
+              }
+            ],
+            [
+              {
+                "text": "Maximum tolerated "
+              },
+              {
+                "text": "ACE inhibitor or ARB",
+                "bold": true
+              },
+              {
+                "text": ", or "
+              },
+              {
+                "text": "sparsentan",
+                "bold": true
+              },
+              {
+                "text": " (a dual endothelin and angiotensin receptor antagonist) in place of the ARB; an "
+              },
+              {
+                "text": "SGLT2 inhibitor",
+                "bold": true
+              },
+              {
+                "text": "; blood pressure control, salt restriction, no smoking"
+              }
+            ],
+            [
+              {
+                "text": "Everyone with proteinuria or hypertension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iga-immune",
+          "cells": [
+            [
+              {
+                "text": "Reduce the IgA immune injury"
+              }
+            ],
+            [
+              {
+                "text": "Targeted-release budesonide",
+                "bold": true
+              },
+              {
+                "text": " (Nefecon, 9 months, acts on gut lymphoid tissue); systemic glucocorticoids in selected patients"
+              }
+            ],
+            [
+              {
+                "text": "Proteinuria 0.5 g a day or more and a risk of progression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iga-rpgn",
+          "cells": [
+            [
+              {
+                "text": "Rapidly progressive IgAN with crescents"
+              }
+            ],
+            [
+              {
+                "text": "Steroids with cyclophosphamide, as for ANCA vasculitis"
+              }
+            ],
+            [
+              {
+                "text": "Crescentic IgAN with falling eGFR"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnn-iga-target",
+      "content": [
+        {
+          "text": "The aim in IgA nephropathy is proteinuria below 0.5 g a day, ideally below 0.3 g a day.",
+          "bold": true
+        },
+        {
+          "text": " Proteinuria that stays at 0.5 g a day or more means the disease is still active and risks kidney failure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-iga-steroid",
+      "content": [
+        {
+          "text": "Systemic steroids help but harm. In the "
+        },
+        {
+          "text": "TESTING",
+          "bold": true
+        },
+        {
+          "text": " trial, methylprednisolone reduced the fall in kidney function, but the full dose caused serious infections, some fatal; the reduced-dose arm (0.4 mg/kg a day, tapered over 6 to 9 months, with "
+        },
+        {
+          "text": "Pneumocystis prophylaxis",
+          "bold": true
+        },
+        {
+          "text": ") kept the benefit with fewer infections. Avoid systemic steroids when eGFR is below 30, in diabetes, obesity, latent infection (TB, hepatitis B), active peptic ulcer or uncontrolled psychiatric illness. Newer drugs act on complement (iptacopan) or on B-cell survival signals (APRIL antagonists), and approvals are moving fast."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gnn-iga-trap",
+      "title": "Where people go wrong: immunosuppressing first",
+      "content": [
+        {
+          "text": "A new IgAN with 1 g of proteinuria tempts an early course of steroids. Start with the supportive pillar: "
+        },
+        {
+          "text": "an ACE inhibitor or ARB to the highest dose tolerated, an SGLT2 inhibitor, and blood pressure below 120 systolic where safe",
+          "bold": true
+        },
+        {
+          "text": ". Add disease-modifying therapy if proteinuria stays at 0.5 g a day or more. Visible haematuria after a cold, with normal function and no proteinuria, needs no treatment at all."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-iga-tx",
+      "questionId": "q-gnn-iga-tx"
+    },
+    {
+      "type": "text",
+      "id": "b-gnn-igav",
+      "content": [
+        {
+          "text": "IgA vasculitis",
+          "bold": true
+        },
+        {
+          "text": " (Henoch-Schönlein purpura) is a small-vessel vasculitis with IgA deposits, mostly in children aged 3 to 15 after an upper respiratory infection. The tetrad is "
+        },
+        {
+          "text": "palpable purpura on the legs and buttocks",
+          "bold": true
+        },
+        {
+          "text": ", arthralgia, colicky abdominal pain (with intussusception or gut bleeding), and nephritis. The kidney lesion matches IgAN. Most children recover; adults have more kidney involvement and a worse outlook. Check the urine and blood pressure for "
+        },
+        {
+          "text": "6 months",
+          "bold": true
+        },
+        {
+          "text": " after an episode in a child, because nephritis can appear late."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gnn-india-iga",
+      "content": [
+        {
+          "text": "Indian biopsy series place "
+        },
+        {
+          "text": "IgA nephropathy among the commonest primary glomerular diseases",
+          "bold": true
+        },
+        {
+          "text": " in adults, and patients often present late, with high proteinuria, hypertension and a reduced eGFR. Many are first found at a pre-employment or pre-donation urine test. The TESTING trial of reduced-dose methylprednisolone recruited patients from India. Targeted-release budesonide and sparsentan cost far more than an ARB and an SGLT2 inhibitor (now available as generics in India), and access varies, so the supportive pillar is the base everywhere."
+        }
+      ],
+      "sources": [
+        "TESTING trial (Lv J et al, JAMA 2022), with Indian sites",
+        "Indian kidney biopsy series (Indian Journal of Nephrology)",
+        "KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnn-q-igav",
+      "questionId": "q-gnn-igav"
+    },
+    {
+      "type": "summary",
+      "id": "b-gnn-summary",
+      "points": [
+        {
+          "id": "p-pattern",
+          "text": [
+            {
+              "text": "Nephritic: dysmorphic red cells, red cell casts, hypertension, falling GFR. Nephrotic: proteinuria above 3.5 g a day, albumin below 3 g/dL, oedema, lipids."
+            }
+          ]
+        },
+        {
+          "id": "p-cast",
+          "text": [
+            {
+              "text": "A red cell cast proves glomerular bleeding."
+            }
+          ]
+        },
+        {
+          "id": "p-lowc",
+          "text": [
+            {
+              "text": "Low complement: post-infectious, lupus, MPGN or C3G, cryoglobulins, endocarditis. Normal complement: IgAN, ANCA, anti-GBM."
+            }
+          ]
+        },
+        {
+          "id": "p-biopsy",
+          "text": [
+            {
+              "text": "Biopsy for light, immunofluorescence and electron microscopy; urgently in RPGN; not first in a typical child with nephrotic syndrome."
+            }
+          ]
+        },
+        {
+          "id": "p-psgn",
+          "text": [
+            {
+              "text": "PSGN: 1 to 3 weeks after throat, 3 to 6 after skin; low C3 back by 8 weeks; supportive care."
+            }
+          ]
+        },
+        {
+          "id": "p-iga",
+          "text": [
+            {
+              "text": "IgAN: haematuria a day or two after a sore throat; mesangial IgA on biopsy; normal complement."
+            }
+          ]
+        },
+        {
+          "id": "p-iga-tx",
+          "text": [
+            {
+              "text": "IgAN treatment (KDIGO 2025): RAS blockade or sparsentan plus an SGLT2 inhibitor for all; budesonide or steroids if proteinuria stays at 0.5 g a day or more; target below 0.5, ideally 0.3."
+            }
+          ]
+        },
+        {
+          "id": "p-igav",
+          "text": [
+            {
+              "text": "IgA vasculitis: purpura, joints, belly, kidney; follow a child's urine for 6 months."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gnn-casts",
+      "stem": [
+        {
+          "text": "A 24-year-old man has had smoky urine for 3 days. Urine microscopy shows many red cells, a third of them misshapen with small blebs, and a few cylindrical casts packed with red cells. What do the casts tell you?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The bleeding comes from the glomerulus"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "He has a bladder tumour until proved otherwise"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "He has a urinary tract infection"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "He has a stone in the ureter"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Visible haematuria in an adult does need a urological work-up, so a tumour comes to mind. But a tumour bleeds round red cells and clots, never casts."
+            }
+          ],
+          "C": [
+            {
+              "text": "Infection can cause haematuria, but it brings white cells and white cell casts, not red cell casts."
+            }
+          ],
+          "D": [
+            {
+              "text": "A stone causes haematuria and is common in young men, but the blood is uniform and there are no casts."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A red cell cast forms inside a tubule, so the red cells must have entered the nephron upstream, through the glomerulus. With dysmorphic red cells this is glomerular bleeding: think glomerulonephritis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Casts are made in tubules: cast means kidney."
+            }
+          ],
+          [
+            {
+              "text": "Clots point to the bladder; casts point to the glomerulus."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Tumours do not make casts."
+            }
+          ],
+          "C": [
+            {
+              "text": "Infection gives white cell casts."
+            }
+          ],
+          "D": [
+            {
+              "text": "Stones give round red cells, no casts."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "glomerulonephritis",
+        "urinalysis"
+      ],
+      "teaches": [
+        "b-gnn-sediment"
+      ]
+    },
+    {
+      "id": "q-gnn-range",
+      "stem": [
+        {
+          "text": "A 52-year-old obese man with a BMI of 41 has 4.2 g a day of proteinuria found at an insurance check. He has no oedema. Serum albumin is 3.9 g/dL and eGFR 70. What is the best description?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nephrotic-range proteinuria without nephrotic syndrome"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Nephrotic syndrome"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Acute nephritic syndrome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Rapidly progressive glomerulonephritis"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "4.2 g a day crosses the 3.5 g line, so 'nephrotic' feels right. But nephrotic syndrome also needs low albumin and oedema, which he does not have."
+            }
+          ],
+          "C": [
+            {
+              "text": "Proteinuria is a feature of nephritis too, but there is no haematuria, hypertension or falling function here."
+            }
+          ],
+          "D": [
+            {
+              "text": "RPGN needs kidney function falling over days to weeks; his eGFR is near normal."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Heavy proteinuria with a normal albumin and no oedema is nephrotic-range proteinuria. In obesity it suggests adaptive (secondary) FSGS, which builds slowly and does not need steroids."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Syndrome = protein plus low albumin plus oedema."
+            }
+          ],
+          [
+            {
+              "text": "Normal albumin with heavy protein: think adaptive FSGS."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Albumin is normal and there is no oedema."
+            }
+          ],
+          "C": [
+            {
+              "text": "No haematuria or hypertension."
+            }
+          ],
+          "D": [
+            {
+              "text": "eGFR is stable."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nephrotic syndrome",
+        "FSGS"
+      ],
+      "teaches": [
+        "b-gnn-range-trap",
+        "b-gnn-compare"
+      ]
+    },
+    {
+      "id": "q-gnn-lowc",
+      "stem": [
+        {
+          "text": "Which glomerular disease is expected to have a low serum C3?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lupus nephritis"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "IgA nephropathy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Anti-GBM disease"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Microscopic polyangiitis"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "IgA nephropathy deposits C3 in the mesangium, so it feels like it should consume complement. Serum C3 stays normal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Anti-GBM disease is an antibody attack on the kidney, which sounds complement-heavy, but serum complement is normal."
+            }
+          ],
+          "D": [
+            {
+              "text": "MPA is a severe inflammatory disease, but it is pauci-immune: no immune complexes, normal complement."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Active lupus nephritis consumes complement through the classical pathway, so C3 and C4 both fall. They rise again with treatment, and a falling C3 can herald a flare."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low complement list: post-infectious, lupus, MPGN or C3G, cryo, endocarditis."
+            }
+          ],
+          [
+            {
+              "text": "IgA, ANCA and anti-GBM: complement normal."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: C3 and C4 low."
+            }
+          ],
+          "B": [
+            {
+              "text": "Normal complement."
+            }
+          ],
+          "C": [
+            {
+              "text": "Normal complement."
+            }
+          ],
+          "D": [
+            {
+              "text": "Pauci-immune; normal complement."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "complement",
+        "lupus nephritis"
+      ],
+      "teaches": [
+        "b-gnn-lowcomp"
+      ]
+    },
+    {
+      "id": "q-gnn-biopsy",
+      "stem": [
+        {
+          "text": "Which patient should have a kidney biopsy before any treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A 45-year-old with nephrotic syndrome, negative anti-PLA2R and a normal glucose"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A 4-year-old with typical nephrotic syndrome, normal BP and normal creatinine"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "An 8-year-old with cola urine 2 weeks after a sore throat, low C3, improving on day 5"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A 60-year-old with 20 years of diabetes, retinopathy and slowly rising albuminuria"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Nephrotic syndrome usually means biopsy in adults, so it is tempting here too. But a typical child aged 1 to 10 has minimal change disease and is treated with steroids first."
+            }
+          ],
+          "C": [
+            {
+              "text": "A nephritis with low C3 sounds like it needs a tissue diagnosis, but typical PSGN that is recovering is managed without biopsy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Diabetes can hide another disease, but with retinopathy, a long history and a typical course, diabetic kidney disease is assumed and a biopsy adds little."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "An adult with nephrotic syndrome and no obvious cause needs a biopsy: minimal change, FSGS, PLA2R-negative membranous, amyloid and others are treated differently, and only tissue separates them."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Adult nephrotic: biopsy. Typical child: steroids first."
+            }
+          ],
+          [
+            {
+              "text": "PLA2R-positive and typical: biopsy may be skipped."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Treat as minimal change first."
+            }
+          ],
+          "C": [
+            {
+              "text": "Typical, recovering PSGN."
+            }
+          ],
+          "D": [
+            {
+              "text": "Typical diabetic kidney disease."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "kidney biopsy"
+      ],
+      "teaches": [
+        "b-gnn-biopsy"
+      ]
+    },
+    {
+      "id": "q-gnn-latency",
+      "stem": [
+        {
+          "text": "A 9-year-old boy from a slum in Kolkata has puffy eyes and cola-coloured urine. He had infected scabies sores on his legs. Which interval fits post-streptococcal GN after skin infection?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3 to 6 weeks"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1 to 2 days"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1 to 3 weeks"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "3 to 6 months"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Haematuria a day or two after an infection is real, but that is synpharyngitic haematuria of IgA nephropathy."
+            }
+          ],
+          "C": [
+            {
+              "text": "1 to 3 weeks is the interval after a sore throat; skin infection takes longer."
+            }
+          ],
+          "D": [
+            {
+              "text": "Months is far too long; by then C3 has usually returned to normal."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "PSGN follows a latent period: about 1 to 3 weeks after streptococcal pharyngitis and 3 to 6 weeks after skin infection."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Throat 1 to 3, skin 3 to 6 weeks."
+            }
+          ],
+          [
+            {
+              "text": "Same-week haematuria: IgA, not PSGN."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: skin infection."
+            }
+          ],
+          "B": [
+            {
+              "text": "IgA nephropathy timing."
+            }
+          ],
+          "C": [
+            {
+              "text": "Throat infection timing."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too long."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "PSGN"
+      ],
+      "teaches": [
+        "b-gnn-psgn",
+        "b-gnn-latency-trap"
+      ]
+    },
+    {
+      "id": "q-gnn-c3",
+      "stem": [
+        {
+          "text": "A 10-year-old girl had PSGN diagnosed 12 weeks ago. Her oedema has gone but she still has microscopic haematuria, 1.2 g a day of proteinuria and a C3 that remains low. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Kidney biopsy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Reassure; haematuria can last a year"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A 10-day course of penicillin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start oral prednisolone"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Lingering microscopic haematuria is common after PSGN and needs no action, so reassurance feels kind. But C3 should be normal by 8 weeks; a persistently low C3 means another disease."
+            }
+          ],
+          "C": [
+            {
+              "text": "Penicillin is given in PSGN, so it feels logical, but it treats the streptococcus, not the persistent nephritis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Steroids are a reflex for a GN that will not settle, but they have no place in PSGN and the diagnosis is now in doubt."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "C3 that stays low beyond about 8 weeks, especially with significant proteinuria, points to C3 glomerulopathy, MPGN or lupus. A biopsy is needed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "PSGN C3 is back by 8 weeks."
+            }
+          ],
+          [
+            {
+              "text": "Low C3 at 8 weeks: biopsy."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Persistent low C3 is not reassuring."
+            }
+          ],
+          "C": [
+            {
+              "text": "Does not treat the nephritis."
+            }
+          ],
+          "D": [
+            {
+              "text": "No role without a diagnosis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PSGN",
+        "C3 glomerulopathy"
+      ],
+      "teaches": [
+        "b-gnn-c3-pearl",
+        "b-gnn-psgn-lab"
+      ]
+    },
+    {
+      "id": "q-gnn-iga-dx",
+      "stem": [
+        {
+          "text": "A 22-year-old student has had red urine three times in a year, each starting the day after a sore throat and clearing within days. Between episodes he has microscopic haematuria and 0.8 g a day of protein. Complement is normal. What will make the diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Kidney biopsy showing mesangial IgA"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Raised serum IgA"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Raised ASO titre"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Cystoscopy"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The disease is named for IgA, so a blood IgA level feels diagnostic. It is raised in only some patients and also in others."
+            }
+          ],
+          "C": [
+            {
+              "text": "A sore throat before red urine suggests streptococcus. But the haematuria comes within a day, not weeks, and complement is normal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Visible haematuria in an adult does lead to cystoscopy, but recurrent synpharyngitic bleeding with proteinuria is glomerular."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Synpharyngitic haematuria with proteinuria and normal complement suggests IgA nephropathy. Only a biopsy showing dominant mesangial IgA confirms it, and it also gives MEST-C for prognosis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "IgAN is a biopsy diagnosis."
+            }
+          ],
+          [
+            {
+              "text": "Serum IgA: neither sensitive nor specific."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not diagnostic."
+            }
+          ],
+          "C": [
+            {
+              "text": "Points to PSGN, which does not fit."
+            }
+          ],
+          "D": [
+            {
+              "text": "The bleeding is glomerular."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IgA nephropathy"
+      ],
+      "teaches": [
+        "b-gnn-iga-dx",
+        "b-gnn-iga-clin"
+      ]
+    },
+    {
+      "id": "q-gnn-iga-tx",
+      "stem": [
+        {
+          "text": "A 35-year-old woman with biopsy-proven IgA nephropathy has eGFR 62 and BP 138/86. After 3 months on the maximum dose of telmisartan and an SGLT2 inhibitor, proteinuria is 1.1 g a day. What is the best next step by KDIGO 2025?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Add disease-modifying therapy such as targeted-release budesonide"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue the same treatment; she is on maximal therapy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start full-dose oral prednisolone 1 mg/kg for 6 months"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start cyclophosphamide"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "She is on both supportive drugs at full dose, so it feels like nothing more can be done. But proteinuria of 0.5 g a day or more means continuing risk, and KDIGO 2025 asks for more."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steroids are an IgAN treatment, so a full dose feels decisive. Full-dose steroids caused serious infections in TESTING; reduced dose with prophylaxis is used if steroids are chosen."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cyclophosphamide is for crescentic, rapidly progressive IgAN, not a stable eGFR."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "KDIGO 2025 treats proteinuria of 0.5 g a day or more as active disease. Keep the supportive pillar and add a drug that reduces IgA immune injury, such as targeted-release budesonide; sparsentan can replace the ARB."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Above 0.5 g on full support: add a disease modifier."
+            }
+          ],
+          [
+            {
+              "text": "Target below 0.5, ideally 0.3 g a day."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Leaves active disease untreated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too toxic at full dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "For crescentic RPGN only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IgA nephropathy",
+        "treatment"
+      ],
+      "teaches": [
+        "b-gnn-iga-tx",
+        "b-gnn-iga-target"
+      ]
+    },
+    {
+      "id": "q-gnn-igav",
+      "stem": [
+        {
+          "text": "A 7-year-old boy has a raised purple rash on his buttocks and legs, a swollen ankle and colicky belly pain a week after a cold. Platelets are normal and urine is clear. What follow-up does he need?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Urine and blood pressure checks for 6 months"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "None once the rash fades"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A kidney biopsy now"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oral prednisolone to prevent nephritis"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The rash and pain usually settle in weeks, so it feels finished. But nephritis can appear weeks to months after the rash."
+            }
+          ],
+          "C": [
+            {
+              "text": "Kidney involvement is the main long-term risk, but his urine is clear; a biopsy needs abnormal urine or function."
+            }
+          ],
+          "D": [
+            {
+              "text": "Steroids ease gut and joint pain, so preventing kidney disease sounds plausible, but they do not prevent IgA vasculitis nephritis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "IgA vasculitis nephritis may appear after the skin signs settle. Check the urine and blood pressure regularly for 6 months; act if haematuria with proteinuria appears."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Purpura, joints, belly, kidney."
+            }
+          ],
+          [
+            {
+              "text": "Six months of urine checks."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Nephritis can come late."
+            }
+          ],
+          "C": [
+            {
+              "text": "Urine is normal."
+            }
+          ],
+          "D": [
+            {
+              "text": "Does not prevent nephritis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IgA vasculitis"
+      ],
+      "teaches": [
+        "b-gnn-igav"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gnn-pattern",
+      "front": [
+        {
+          "text": "Nephritic vs nephrotic: the two poles?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Nephritic: dysmorphic red cells, red cell casts, hypertension, falling GFR, protein usually below 3 g. Nephrotic: protein above 3.5 g a day, albumin below 3 g/dL, oedema, lipiduria."
+        }
+      ],
+      "sourceBlockId": "b-gnn-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-cast",
+      "front": [
+        {
+          "text": "What does a red cell cast prove?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Glomerular bleeding: it forms inside a tubule."
+        }
+      ],
+      "sourceBlockId": "b-gnn-cast-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-acanth",
+      "front": [
+        {
+          "text": "Which red cell shape points to glomerular bleeding?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Acanthocytes (rings with knobs), above about 5% of red cells."
+        }
+      ],
+      "sourceBlockId": "b-gnn-sediment",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-range",
+      "front": [
+        {
+          "text": "Nephrotic-range proteinuria with normal albumin suggests?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Adaptive (secondary) FSGS or diabetic kidney disease, not nephrotic syndrome."
+        }
+      ],
+      "sourceBlockId": "b-gnn-range-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-upcr",
+      "front": [
+        {
+          "text": "Spot UPCR above what is nephrotic range?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 3,000 mg/g (300 mg/mmol)."
+        }
+      ],
+      "sourceBlockId": "b-gnn-quantify",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-lowc",
+      "front": [
+        {
+          "text": "Glomerular diseases with low complement?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Post-infectious, lupus, MPGN or C3 glomerulopathy, cryoglobulinaemia, endocarditis or shunt nephritis."
+        }
+      ],
+      "sourceBlockId": "b-gnn-lowcomp-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-c4",
+      "front": [
+        {
+          "text": "Low C3 and very low C4 with GN and hepatitis C?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cryoglobulinaemic GN."
+        }
+      ],
+      "sourceBlockId": "b-gnn-lowcomp",
+      "kind": "manual",
+      "sourcePart": "i-cryo"
+    },
+    {
+      "id": "c-gnn-biopsy",
+      "front": [
+        {
+          "text": "A kidney biopsy is sent for which three studies?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Light microscopy, immunofluorescence and electron microscopy."
+        }
+      ],
+      "sourceBlockId": "b-gnn-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-pla2r-nobx",
+      "front": [
+        {
+          "text": "When may membranous be diagnosed without biopsy (KDIGO 2021)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Typical nephrotic adult, anti-PLA2R positive, normal eGFR, no features of another disease."
+        }
+      ],
+      "sourceBlockId": "b-gnn-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-psgn-latency",
+      "front": [
+        {
+          "text": "PSGN latent periods?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 to 3 weeks after pharyngitis; 3 to 6 weeks after skin infection."
+        }
+      ],
+      "sourceBlockId": "b-gnn-psgn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-psgn-c3",
+      "front": [
+        {
+          "text": "When should C3 normalise after PSGN?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Within about 8 weeks; low beyond that means biopsy for C3G, MPGN or lupus."
+        }
+      ],
+      "sourceBlockId": "b-gnn-c3-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-dnase",
+      "front": [
+        {
+          "text": "Best serology after streptococcal skin infection?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Anti-DNase B (ASO often stays low after skin infection)."
+        }
+      ],
+      "sourceBlockId": "b-gnn-psgn-lab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-staph",
+      "front": [
+        {
+          "text": "Leading cause of infection-related GN in adults now?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Staphylococcus aureus, often during the infection, sometimes IgA-dominant."
+        }
+      ],
+      "sourceBlockId": "b-gnn-irgn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-synph",
+      "front": [
+        {
+          "text": "Haematuria 1 to 2 days after a sore throat?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Synpharyngitic haematuria of IgA nephropathy."
+        }
+      ],
+      "sourceBlockId": "b-gnn-latency-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-mestc",
+      "front": [
+        {
+          "text": "Oxford MEST-C stands for?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mesangial and Endocapillary hypercellularity, Segmental sclerosis, Tubular atrophy/interstitial fibrosis, Crescents."
+        }
+      ],
+      "sourceBlockId": "b-gnn-iga-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-iga-target",
+      "front": [
+        {
+          "text": "KDIGO 2025 proteinuria target in IgAN?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Below 0.5 g a day, ideally below 0.3 g a day."
+        }
+      ],
+      "sourceBlockId": "b-gnn-iga-target",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-iga-pillars",
+      "front": [
+        {
+          "text": "IgAN treatment: the two sides (KDIGO 2025)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Nephron protection (ACEi/ARB or sparsentan, SGLT2 inhibitor) and reducing IgA immune injury (targeted-release budesonide, selected steroids)."
+        }
+      ],
+      "sourceBlockId": "b-gnn-iga-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-testing",
+      "front": [
+        {
+          "text": "Lesson of the TESTING trial?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Methylprednisolone slows IgAN, but full dose caused serious infections; reduced dose with PCP prophylaxis."
+        }
+      ],
+      "sourceBlockId": "b-gnn-iga-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnn-igav",
+      "front": [
+        {
+          "text": "IgA vasculitis tetrad?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Palpable purpura on legs and buttocks, arthralgia, abdominal pain, nephritis."
+        }
+      ],
+      "sourceBlockId": "b-gnn-igav",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# Media plan: sepsis-management (topic 2 of 2: the hour-1 bundle, antibiotics, circulation, source control)
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 0 pictures,
+no video. This topic holds the chapter's one active lesson (`b-sem-lesson`, the first hour of septic shock from a
+urinary source: what counts as organ dysfunction, bundle order, antibiotic choice in India, escalation to vasopressin
+and hydrocortisone, source control), closing the fluids, vasopressors and steroids section.
+
+- `h-sem-hour1`: none. The bundle is a numbered list and the timing a table; a picture would repeat them.
+- `h-sem-abx`: none. Drug choices read best as a table.
+- `h-sem-circ`: none in the note; the active lesson does the work. A passive-leg-raise schematic belongs to the shock
+  chapter (ch. 303).
+- `h-sem-source`: none. A real source-control picture (hydronephrosis on ultrasound, necrotising fasciitis) would be
+  possible but no open-licence image that teaches better than the text was found in the time cap.
+
+## Drafting notes (author, 15 Dec 2026)
+
+- Source: Harrison's 21e, chapter 304 (pages 2241 to 2249). Own words; no block-level pages, figures or quotations.
+- Tuning: 4 sections, 38 blocks, 9 questions (2, 2, 3, 2), 18 cards (4, 5, 5, 4), one lesson of 5 steps, 6 minutes.
+  Warm-up: `q-sem-timing`, `q-sem-vaso`.
+- Consistency with ch. 303 (`shock-resuscitation`, another builder): that note says albumin "is suggested when large
+  volumes are needed" (SSC 2021). SSC 2026 Rec 45 suggests crystalloids alone over supplemental albumin; this note
+  gives the 2026 position and names the 2021 one. The chapter reviewer should align the two. Vasopressin threshold
+  (0.25 to 0.5 µg/kg/min) matches.
+
+## Verify
+
+1. SSC 2026 statements read in the guideline PDF (15 Dec 2026): Rec 10 (30 mL/kg in 3 h, conditional, low), 12
+   (peripheral vasopressor start, conditional), 13 (MAP 65, strong), 14 (60 to 65 for age 65 or more, conditional),
+   16 to 18 (antibiotic timing), 24 (source control ideally within 6 h), 27 (against empirical antifungals), 33
+   (prolonged beta-lactam infusion, strong), 40 (procalcitonin plus clinical evaluation to stop), 43 to 47 (crystalloid
+   first; balanced over saline; crystalloid alone over albumin; against starch, strong; against gelatin).
+2. NOT read in the 2026 text (from secondary summaries or SSC 2021): vasopressin threshold and dose; adrenaline;
+   dobutamine; corticosteroids (2026 "suggest IV corticosteroids for septic shock, conditional, low certainty" from
+   RoundsRx and Critical Care Commute summaries); vitamin C, IVIG, blood purification (2026 suggests against
+   haemoperfusion, high-dose haemofiltration, plasma exchange per summary); transfusion, glucose, VTE, stress ulcer,
+   bicarbonate, ventilation, feeding (all SSC 2021); de-escalation "strong" in 2026 (Epocrates summary); anaerobe
+   advice.
+3. ICMR 2019 Table 3.1 and 3.2 regimens and doses as tabulated, the 45-minute culture rule and the piperacillin-
+   tazobactam warning (read in the ICMR PDF; table columns were garbled in extraction, so preferred vs alternative is
+   not stated in the note).
+4. Schedule H1 covers carbapenems and third-generation cephalosporins.
+5. NLEM 2022 lists noradrenaline, Ringer's lactate, normal saline and hydrocortisone.
+6. "ICMR Antimicrobial Stewardship Program Guidelines 2018" title and year.
+7. Trials named: ProCESS, ARISE, ProMISe; ANDROMEDA-SHOCK; CLOVERS not named; SOAP II; ADRENAL; APROCCHSS
+   (fludrocortisone 50 µg); 6S, CHEST; MERINO; BLING III; VITAMINS; LOVIT 2022; EUPHRATES; TRISS; BICAR-ICU.
+8. Lesson: meropenem chosen over piperacillin-tazobactam for urosepsis in shock with prior quinolone use (ICMR
+   reasoning); check that this reads as intended for the reviewer.
