@@ -594,6 +594,21 @@ voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailab
   `LISTEN_SWEEP_DONE`, `LISTEN_SWEEP_DELETE_FAILED`, `LISTEN_TICK_FAILED`, `LISTEN_RECORD_ASKED`. Row codes:
   `LISTEN_SECTION_TOO_LONG`, `LISTEN_MP3_MIXED`, `LISTEN_MP3_INVALID`, `LISTEN_MARKS_MISSING`, `LISTEN_LEASE_EXPIRED`, `LISTEN_RECORD_ERROR`
   and the voice's and store's typed codes.
+- **The bucket's CORS rule and the seek check (R1-182, ADR-0028 addendum).** With a real bucket bound,
+  `STORAGE_CORS_ENSURE` on (default) and `APP_ENV` not `local`, `BucketCheckService` runs 3 s after boot in the background: it keeps the bucket's
+  CORS configuration as one rule for this environment's https origins in `CORS_ORIGINS` and `LEARNER_WEB_URL`
+  (`GET`, `HEAD`; `Range` in; `Content-Range`, `Accept-Ranges`, `Content-Length`, `Content-Type`, `ETag` out; 3600 s),
+  written only when it differs (GetBucketCors, then PutBucketCors with `Content-MD5`), then GETs bytes 0-1 of the newest
+  ready recording by a presigned link with that origin. Logs `STORAGE_CORS_SET` (with `replaced`, the number of rules
+  it overwrote) / `STORAGE_CORS_OK` / `STORAGE_CORS_SKIPPED` (no https origin) / `STORAGE_CORS_FAILED` (`reason`
+  `STORAGE_CORS_UNSUPPORTED` when the store lacks the calls), `STORAGE_RANGE_OK` (206 and `bytes 0-1/<size>`, with
+  `corsAllowed: true` when an origin was sent) / `STORAGE_RANGE_NO_CORS` (warn: 206 but the origin not echoed) /
+  `STORAGE_RANGE_FAILED` (with the status, or the store's code as `reason`) / `STORAGE_RANGE_SKIPPED` (nothing ready),
+  and `STORAGE_CHECK_FAILED`. Never fails boot; never logs a secret or a link. **Core manages the bucket's whole CORS
+  configuration**, instead of Railway's dashboard setting (the bucket's Settings → Browser access (CORS)) or the CLI:
+  do not set a rule there, because core replaces it at its next start (and `replaced` on `STORAGE_CORS_SET` shows it).
+  The current web player (`new Audio()`, no `crossOrigin`) seeks without CORS; the rule is there for a future
+  `crossOrigin`, fetch or MSE player.
 - **Gates before production (P2b, PR 190 review M2).** No `GOOGLE_TTS_API_KEY` is set in production, and the R1-25
   P2b part does not move to `done`, until owner actions 4 (the staging bucket accepts the query-presigned link and
   answers `Range` with 206) and 5 (a real two-chunk Google answer saved as the fixtures in place of the shaped ones,
@@ -608,9 +623,13 @@ voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailab
   2. Choose the voice and pace by ear on staging (`GOOGLE_TTS_VOICE`, for example `en-IN-Neural2-A`;
      `GOOGLE_TTS_SPEAKING_RATE`, 1), then set the same two in production and leave them: they are the pinned voice key.
   3. The bucket's CORS: allow `GET` and `HEAD` from the learner web origins with the `Range` request header, and expose
-     `Content-Range`, `Accept-Ranges` and `Content-Length`, so the web player can stream and seek.
+     `Content-Range`, `Accept-Ranges` and `Content-Length`, so the web player can stream and seek. **Done by core at
+     each boot since R1-182** (above), not in Railway's dashboard (core replaces a dashboard rule): check the deploy's
+     log for `STORAGE_CORS_SET` or `STORAGE_CORS_OK`, then `STORAGE_RANGE_OK` with `corsAllowed: true`, which is the
+     proof the bucket honours the rule (`STORAGE_RANGE_NO_CORS` means it was written but not honoured).
   4. On staging, with one pilot note recorded: check that the Railway bucket accepts the query-presigned link and
-     answers `Range` with 206, and note its egress price here (plan v2 M6). If either fails, the audio route must stream
+     answers `Range` with 206 (**core checks at each boot since R1-182: `STORAGE_RANGE_OK` in the deploy's log**), and
+     note its egress price here (plan v2 M6). If either fails, the audio route must stream
      through the API for that store (not built); production audio is stated as needing R2 (no egress).
   5. Save one real Google answer (two chunks) as fixtures in place of the shaped ones, once a key exists, and listen to
      section 1 on the web, seeking, with the sentence times on the right blocks (P2b's flow).

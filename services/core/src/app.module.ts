@@ -1,7 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { aiProvider } from './adapters/ai.provider';
 import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
-import { imageToolsProvider, objectStoreProvider, remoteFilesProvider, videoHostsProvider } from './adapters/media.provider';
+import { bucketSetupProvider, imageToolsProvider, objectStoreProvider, remoteFilesProvider, videoHostsProvider } from './adapters/media.provider';
 import { voicesProvider } from './adapters/voice.provider';
 import { pushProvider, whatsappProvider } from './adapters/messaging.provider';
 import { phoneSealerProvider } from './adapters/phone-sealer.provider';
@@ -54,6 +54,7 @@ export class AppModule {
         aiProvider,
         // The media library's bucket, image tools and open-licence fetch (content, ADR-0008 §4).
         objectStoreProvider,
+        bucketSetupProvider,
         imageToolsProvider,
         videoHostsProvider,
         voicesProvider,
@@ -80,7 +81,7 @@ export class AppModule {
         // Me (identity) says whether the doctor has finished a note yet, which learning keeps (platform/first-note.ts).
         { provide: FIRST_NOTE, useExisting: ProgressService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, voicesProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, bucketSetupProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, voicesProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
     };
   }
 }

@@ -1,8 +1,8 @@
 # ADR-0028 — Listen audio is recorded at publish, per section, behind a voice port
 
 - **Status:** Accepted (server thread, 14 Dec 2026, under Benson's standing approval to build what was planned and merge
-  it after a separate review, D-42; the boards it serves are Listen's E1–E10, H1, H4, H5). Two points (the limit stop,
-  and which teacher's voice) are Benson's questions in the plan and are recorded below as open; he may overturn any part.
+  it after a separate review, D-42; the boards it serves are Listen's E1–E10, H1, H4, H5). Benson decided its five open
+  points on 15 Dec 2026 ("Decided" below); only which teacher is cloned, and that teacher's written consent, remain open.
 - **Date:** 2026-12-14
 - **Deciders:** server thread, after a separate review of its plan (project files
   `skillrx/design/reviews/listen/server-plan.md`, v2 wins; review `server-plan-review.md`, go with conditions, every
@@ -105,14 +105,16 @@ Watch later).
 - Locally the in-memory bucket is lost on a restart; the dev voice's key names its process, so a new process records
   again instead of serving files it lost.
 
-## Open (Benson)
+## Decided (Benson, 15 Dec 2026: "agreed" to all five recommendations)
 
-1. Stop at the limit: the end of the block (reading's rule, the default) or of the section (E8). One constant (P4).
-2. Which teacher is cloned first, with written consent to a cloned voice for paid use and how to withdraw it (P3).
-3. "Rx" always said "Rex" (recommended), with `content:validate` warning on "Rx" meaning a prescription.
-4. Offline listening for free doctors (recommended: allowed, capped on the server later). Known limit: a free doctor can
-   download every pack, as with offline reading.
-5. Daily budgets as above, raised by env; list prices checked before the first full run.
+1. Stop at the limit: the end of the block playing (reading's rule). One constant (P4).
+2. A teacher's cloned voice for paid listening, one teacher, only with their written consent and a way to withdraw it
+   (P3). **Still open:** which teacher, and the consent itself; until then everyone hears the standard Google voice.
+3. "Rx" is always said "Rex", with `content:validate` warning on "Rx" meaning a prescription.
+4. Offline listening for free doctors: allowed, within their daily minutes (counted from offline spans, P4). Known
+   limit: a free doctor can download every pack, as with offline reading.
+5. Daily budgets: 1M characters for the Google voice, 200k for the cloned voice, raised by env; list prices checked
+   before the first full run.
 
 ## Alternatives considered
 
@@ -123,3 +125,44 @@ Watch later).
 - **Server speech recognition:** cost, and uploading a doctor's voice, for a five-way choice. Rejected.
 - **An outbox row in the publish transaction:** after-commit plus backfill needs no write in the publish path at all.
 - **Serving the previous version's audio for a changed section:** its anchors no longer match the live note. Rejected.
+
+## Addendum (R1-182, 15 Dec 2026): core keeps the bucket's CORS rule and checks seeking at start
+
+The web player plays MP3s straight from the bucket by presigned link and must seek, so two owner actions of the P2b
+gate (`docs/domains/content.md`, actions 3 and 4) become core's own job. Railway offers the rule two other ways (the
+bucket's **Settings → Browser access (CORS)** in its dashboard, and `aws s3api put-bucket-cors` with the bucket's keys);
+core manages it instead of either, because core already holds read-write keys and knows each environment's origins.
+**Do not set the bucket's CORS in Railway's dashboard:** core replaces any such rule at its next start, and its log
+line counts what it replaced. A future need (say, browser uploads by PUT) goes into `domain/bucket-cors.ts`.
+
+- **Port.** `BucketSetup` (`BUCKET_SETUP`, content's `service/bucket-ports.ts`) beside `ObjectStore`: `ensureCors(rule)`
+  and `rangeProbe(key, origin)`. Only `S3Store` has it (hand-written SigV4, no SDK); the in-memory bucket and no bucket
+  bind null. The check is also off with `APP_ENV=local`, so a developer who copies a deployed bucket's keys into a
+  local `.env` never rewrites that bucket's rule with local origins; it never runs locally or in tests.
+- **The rule** (`domain/bucket-cors.ts`): `AllowedOrigin` = this environment's own `CORS_ORIGINS` and `LEARNER_WEB_URL`,
+  each reduced to its origin, https only, no `*`, deduplicated; `AllowedMethod` GET, HEAD; `AllowedHeader` Range;
+  `ExposeHeader` Content-Range, Accept-Ranges, Content-Length, Content-Type, ETag; `MaxAgeSeconds` 3600. So staging
+  and production each get their own origins with no extra step. With no https origin nothing is written (an empty rule
+  would only remove the bucket's CORS).
+- **Idempotent write.** GetBucketCors (404 `NoSuchCORSConfiguration` is "none"), compared as sets (methods upper-case,
+  header names lower-case); PutBucketCors only when the configuration is not exactly that one rule, with the
+  `Content-MD5` S3 requires on this call (base64 MD5 of the body), signed. **Core owns the bucket's whole CORS
+  configuration:** a rule added by hand or in the dashboard is replaced at the next boot, and `STORAGE_CORS_SET` says
+  how many rules it replaced (`replaced`). A store that does not implement the CORS calls (501, or `NotImplemented`)
+  is `STORAGE_CORS_UNSUPPORTED`, not an outage.
+- **Range probe.** A presigned GET (60 s) of the newest ready Listen recording's file (`ListenStore.latestReadyFile`,
+  content's own repository) with `Range: bytes=0-1` and the first allowed origin as `Origin`. OK is 206 with
+  `Content-Range: bytes 0-1/<size>`; a 200 means the bucket ignored Range, a 403 that it refused the link.
+- **When.** 3 s after boot, in the background, each call bounded at 10 s; never throws and never fails boot. Switch:
+  `STORAGE_CORS_ENSURE` (default true). Logs: `STORAGE_CORS_SET` (with origins and `replaced`), `STORAGE_CORS_OK`,
+  `STORAGE_CORS_SKIPPED`, `STORAGE_CORS_FAILED` (`reason` the store's typed code), `STORAGE_RANGE_OK` (key, status,
+  Content-Range, and `corsAllowed: true` when an origin was sent: the proof the rule is honoured),
+  `STORAGE_RANGE_NO_CORS` (warn: 206, but the origin was not echoed), `STORAGE_RANGE_FAILED` (status or `reason`),
+  `STORAGE_RANGE_SKIPPED`, `STORAGE_CHECK_FAILED`. Never a key secret or a link.
+- **Why CORS at all.** The current player (`new Audio()`, no `crossOrigin`) makes a no-cors media request, which seeks
+  without CORS. The rule is there for a future `crossOrigin`, fetch or MSE player; the probe still proves it.
+- **Found on the way:** the signer encoded an empty query value as `/` (`?cors` signed as `cors=/`), so any bucket
+  subresource call would have been refused. Fixed, and tested against AWS's GET Bucket Lifecycle example.
+
+The P2b gate's action 4 is now read from a staging deploy's logs (`STORAGE_RANGE_OK`) once one pilot note is recorded;
+the egress price is still to be noted by hand.

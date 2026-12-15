@@ -102,6 +102,7 @@ class FakeStore implements ListenStore {
   liveScript = () => Promise.reject(new Error('unused'));
   recordings = () => Promise.reject(new Error('unused'));
   readyFile = () => Promise.reject(new Error('unused'));
+  latestReadyFile = () => Promise.reject(new Error('unused'));
   status = () => Promise.reject(new Error('unused'));
   reset = () => Promise.reject(new Error('unused'));
   sweep = async () => ({ rows: 1, objects: ['listen/old.mp3', 'listen/chunks/gone.mp3'] });

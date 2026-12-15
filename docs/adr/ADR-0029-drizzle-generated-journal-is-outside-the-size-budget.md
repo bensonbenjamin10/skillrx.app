@@ -1,6 +1,6 @@
 # ADR-0029 — Drizzle's generated migration journal is outside the size budget
 
-- **Status:** Proposed (R1-25 P4, 14 Dec 2026). Accepted only when Benson accepts it in words; a merge under D-42 does not accept it
+- **Status:** Accepted (Benson, 15 Dec 2026: "yes"). Proposed 14 Dec 2026 under R1-25 P4
 - **Date:** 2026-12-14
 - **Deciders:** Benson
 

@@ -7,6 +7,7 @@ import { ListenScriptService } from './service/listen-script.service';
 import { ListenRecorder } from './service/listen-recorder.service';
 import { ListenService } from './service/listen.service';
 import { ListenOutlineService } from './service/listen-outline.service';
+import { BucketCheckService } from './service/bucket-check.service';
 import { ListenController } from './http/listen.controller';
 import { ListenFilesController } from './http/listen-files.controller';
 import { LISTEN_STORE } from './repository/listen';
@@ -90,6 +91,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     ListenRecorder,
     ListenService,
     ListenOutlineService,
+    BucketCheckService,
     { provide: LISTEN_STORE, useClass: DrizzleListenStore },
     { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },

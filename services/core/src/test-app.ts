@@ -28,6 +28,7 @@ export async function buildTestApp(
     GEMINI_EMBED_MODEL: 'gemini-embedding-001',
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
+    STORAGE_CORS_ENSURE: false, // no real bucket in tests; BucketCheckService is unit-tested
     SEARCH_INDEXER_ENABLED: false, // tests call SearchIndexer.tick(now) themselves
     LISTEN_RECORDER_ENABLED: false, // tests call ListenRecorder.tick(now) themselves
     LISTEN_DAILY_CHARS_STANDARD: 1_000_000,
