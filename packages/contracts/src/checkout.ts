@@ -36,10 +36,11 @@ export const EntitlementResponse = z.object({
   pending: z.boolean(),
   /**
    * The doctor's plan for Me's "Your plan" row (R1-180, D-83), the same answer as the delete screen's `plan`: one rule
-   * for which plan is shown when a doctor holds more than one (domain/account-plan.ts). Null with no plan. The server
-   * always sends it; optional in the type only so older builds still type-check.
+   * for which plan is shown when a doctor holds more than one (domain/account-plan.ts). Null with no plan. Required
+   * in the type since Me reads it (R1-161), so every producer sets it; a response from a server older than R1-180
+   * parses to null (no plan) instead of failing.
    */
-  yourPlan: AccountPlan.nullable().optional(),
+  yourPlan: AccountPlan.nullable().default(null),
 });
 export type EntitlementResponse = z.infer<typeof EntitlementResponse>;
 
