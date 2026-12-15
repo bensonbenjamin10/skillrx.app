@@ -7,6 +7,7 @@ import { ringOfBox } from '../../../rx/ring';
 import { RxRing } from '../../../rx/RxRing';
 import { useRings, useRxClip } from '../../../rx/select';
 import { useReaderTheme } from '../../../theme';
+import { useMediaDone } from '../../../marks/MediaDone';
 import { PageRef } from '../../PageRef';
 import { CueChip } from './CueChip';
 import { usePictureWidth } from '../usePictureWidth';
@@ -111,6 +112,10 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
     [now, me, halt, clipPlaying],
   );
   useEffect(() => () => now?.forget(me), [now, me]);
+  // Played to its end, it leaves Watch later (R1-165): a part when its end card shows, a whole video of our own when its player ends.
+  const mediaDone = useMediaDone();
+  const whole = useCallback(() => mediaDone?.(block.id), [mediaDone, block.id]);
+  useEffect(() => void (part && clip.ended && mediaDone?.(block.id)), [part, clip.ended, mediaDone, block.id]);
 
   // A play link elsewhere in the note asks for this block by id; only links tapped after the video was drawn count.
   // Its player comes into view only when it is not already, so the link's "Playing" chip stays in sight (review U1).
@@ -171,7 +176,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         ) : (
           <View style={[styles.frame, { width, height }]}>
             {playing && g.grant ? (
-              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} length={length} stretch={stretch} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onTranscript={transcript.toggle} onLeaveRange={() => setLeft(playing)} />
+              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} length={length} stretch={stretch} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onDone={part ? undefined : whole} onTranscript={transcript.toggle} onLeaveRange={() => setLeft(playing)} />
             ) : (
               <VideoPoster
                 width={width}

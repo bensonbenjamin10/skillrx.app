@@ -15,7 +15,7 @@ import { embedFor, type PlayRange } from './videoTime';
  * (R1-159): a YouTube part's range is mapped into the lecture (`hostRange`) and its embed reports its time; a clip of
  * our own reports its time and takes ← → as 5 s.
  */
-export function VideoPlayer({ grant, range, n, width, height, title, length, stretch, onError, onPlaying, onTime, onEnd, onTranscript, onLeaveRange }: PlayerProps) {
+export function VideoPlayer({ grant, range, n, width, height, title, length, stretch, onError, onPlaying, onTime, onEnd, onDone, onTranscript, onLeaveRange }: PlayerProps) {
   const box = { width, height, border: 0, display: 'block', backgroundColor: stage.black } as const;
   const part = grant.part ?? null;
   if (grant.play.kind === 'youtube') {
@@ -24,7 +24,7 @@ export function VideoPlayer({ grant, range, n, width, height, title, length, str
     return <TubeFrame key={n} src={part ? withJsApi(src) : src} track={!!part} stopAt={r.stopAt} title={title} style={box} onTime={onTime} onEnd={onEnd} />;
   }
   return (
-    <StreamPlayer url={grant.play.url} hls={grant.play.kind === 'hls'} poster={grant.poster} range={range} n={n} title={title} style={box} onError={onError} onPlaying={onPlaying} clip={!!part} length={length ?? clipLength(part, grant.durationSec)} stretch={stretch ?? null} onTime={onTime} onEnd={onEnd} onTranscript={onTranscript} onLeaveRange={onLeaveRange} />
+    <StreamPlayer url={grant.play.url} hls={grant.play.kind === 'hls'} poster={grant.poster} range={range} n={n} title={title} style={box} onError={onError} onPlaying={onPlaying} clip={!!part} length={length ?? clipLength(part, grant.durationSec)} stretch={stretch ?? null} onTime={onTime} onEnd={onEnd} onDone={onDone} onTranscript={onTranscript} onLeaveRange={onLeaveRange} />
   );
 }
 
@@ -105,6 +105,7 @@ interface StreamProps {
   stretch: { from: number; to: number } | null;
   onTime?: (sec: number) => void;
   onEnd?: () => void;
+  onDone?: () => void;
   onTranscript?: () => void;
   onLeaveRange?: () => void;
 }
@@ -114,7 +115,7 @@ interface StreamProps {
  * "Chapters"), never the browser's controls or the file's time. HLS plays natively in Safari and recent Chrome; elsewhere
  * it is the error path ("Couldn't load the video · Try again"). The box takes the keys (board ClipWeb's hint row).
  */
-function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPlaying, clip, length, stretch, onTime, onEnd, onTranscript, onLeaveRange }: StreamProps) {
+function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPlaying, clip, length, stretch, onTime, onEnd, onDone, onTranscript, onLeaveRange }: StreamProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const stop = useRef(createRangeStop()).current;
@@ -223,7 +224,7 @@ function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPla
         preload="metadata"
         onClick={() => (shown ? act.onToggle() : poke())}
         onTimeUpdate={onTimeUpdate}
-        onEnded={clip ? onEnd : undefined}
+        onEnded={clip ? onEnd : onDone}
         onPlay={() => (put({ paused: false }), onPlaying?.(true))}
         onPause={() => (put({ paused: true }), onPlaying?.(false))}
         onVolumeChange={() => put({ muted: !!ref.current?.muted })}

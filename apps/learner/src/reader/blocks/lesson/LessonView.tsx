@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
+import { useMediaDone } from '../../marks/MediaDone';
 import { useLessonRuns } from './LessonRuns';
 import { LessonCard } from './LessonCard';
 import { LessonRunner } from './LessonRunner';
@@ -15,6 +16,8 @@ export function LessonView({ block, pageRef }: { block: Lesson; pageRef: string 
   const runs = useLessonRuns();
   const { run, at, finishStep, restart, resume } = useLessonRun(block.id, block.steps);
   const [running, setRunning] = useState(false);
+  // A lesson run to its last step leaves Watch later (R1-165).
+  const mediaDone = useMediaDone();
   const [asText, setAsText] = useState(false);
   // A new step, starting, stopping or finishing changes the card's height: bring its top back into view, so the
   // doctor always meets the step's case and question first, never the middle of the card.
@@ -59,7 +62,9 @@ export function LessonView({ block, pageRef }: { block: Lesson; pageRef: string 
             onStop={() => setRunning(false)}
             onDone={(i, o) => {
               finishStep(i, o);
-              if (i === block.steps.length - 1) setRunning(false);
+              if (i !== block.steps.length - 1) return;
+              setRunning(false);
+              mediaDone?.(block.id);
             }}
           />
         </StepResult.Provider>
