@@ -109,6 +109,9 @@ export function planInk({ lines, blocks, every, here, sizes, stale }: PlanInput)
   return { over, dimmed, removed, cards, inked, ratios: pictureRatios(blocks), stale };
 }
 
+/** The plan the note draws: none of her ink while "Show my ink" is off (R1-170), cards included. */
+export const shownPlan = (input: PlanInput | null, off: boolean): InkPlan => (input && !off ? planInk(input) : EMPTY_PLAN);
+
 /** Picture blocks' height over width, from their assets. */
 export function pictureRatios(blocks: readonly Block[]): Map<string, number> {
   const out = new Map<string, number>();

@@ -97,6 +97,12 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     const sub = BackHandler.addEventListener('hardwareBackPress', () => (act({ kind: 'done' }), true));
     return () => sub.remove();
   }, [mode.open]);
+  // A pen touching the note (or "Draw with a finger") shows her ink again (board PenStates "Ink hidden", R1-170).
+  const inkOff = !!ink?.off;
+  const showInk = ink?.show;
+  useEffect(() => {
+    if (mode.open && inkOff) showInk?.(true);
+  }, [mode.open, inkOff, showInk]);
   const origins = ink?.origins;
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
   const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, settled: saving.settled, hooks });

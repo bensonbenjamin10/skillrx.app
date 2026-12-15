@@ -9,6 +9,7 @@ import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
 import { useMyMarks } from './marks/useMyMarks';
+import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
@@ -173,7 +174,10 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);
   const shown = upTo === null ? blocks : blocks.slice(0, upTo + 1);
   const cut = upTo !== null && upTo < ids.length - 1;
-  const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
+  // Her ink in My marks (R1-170): a row per block she wrote on; the doors count them with her other marks.
+  const inkMarks = useInkMarks(pen.source, blocks, sections, topic.blocks);
+  const marksCount = myMarks.count + (inkMarks?.rows.length ?? 0);
+  const marksDoor = { label: doorLabel(marksCount), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
@@ -222,6 +226,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
 
   return (
     <VideoLinksProvider topic={slug} links={videoLinks}>
+    <InkMarksContext.Provider value={inkMarks}>
     <ReaderScreen
       background={t.page}
       edge={t.bar}
@@ -237,7 +242,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: myMarks.count, onOpen: () => { close(); myMarks.open(); } }} />}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: marksCount, onOpen: () => { close(); myMarks.open(); } }} />}
       listHidden={listHidden} onListHidden={(hidden) => { if (current) keepInView(current); setListHidden(hidden); }}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
@@ -283,6 +288,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       </View>
       </NoteContexts></View>
     </ReaderScreen>
+    </InkMarksContext.Provider>
     </VideoLinksProvider>
   );
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { InkContext, type NoteInk } from './InkContext';
 import { announce, moveFocusTo } from './focus';
 import { useEraserSees, usePenLines } from './pen/usePenLines';
-import { EMPTY_PLAN, focusAfterSettle, planInk, type InkSize } from './plan';
+import { focusAfterSettle, shownPlan, type InkSize } from './plan';
 import { SETTLED_WORDS, type InkSettle } from './settle';
 import { useInkHere } from './useInkHere';
 import type { NoteInkSource } from './useNoteInk';
@@ -27,7 +27,9 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
   const { blocks, every, stale, settle: send, origins, targets, pen } = source;
   // With the pen, this session's strokes join her saved ink here, so a stroke redraws the ink and not the reader (M2).
   const lines = usePenLines(source.lines, pen);
-  const plan = useMemo(() => (lines ? planInk({ lines, blocks, every, here, sizes, stale }) : EMPTY_PLAN), [lines, blocks, every, here, sizes, stale]);
+  // "Show my ink" off (R1-170): none of her ink on the note, cards included; a pen touching the note turns it on again.
+  const off = !!source.off;
+  const plan = useMemo(() => shownPlan(lines ? { lines, blocks, every, here, sizes, stale } : null, off), [lines, off, blocks, every, here, sizes, stale]);
   useEraserSees(plan, pen);
   const latest = useRef(plan);
   latest.current = plan;

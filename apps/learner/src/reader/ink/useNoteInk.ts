@@ -44,6 +44,10 @@ export interface NoteInkSource {
   penSent: Set<string>;
   /** Her highlights that a change waiting on the device hides (an offline lasso Delete): not drawn or listed (review M6). */
   hidden: ReadonlySet<string>;
+  /** "Show my ink" is off (R1-170): the note draws none of her ink; My marks still lists it. */
+  off?: boolean;
+  /** Turns "Show my ink" on or off, her reading place held through it. */
+  show?: (on: boolean) => void;
 }
 
 const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UNKNOWN');

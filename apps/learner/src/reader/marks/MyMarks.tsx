@@ -7,6 +7,8 @@ import type { HighlightsStatus } from '../rx/useHighlights';
 import { readerButtons, useReaderTheme } from '../theme';
 import { countLine, nudge, type MarkRow } from './markRows';
 import { MarkRowView } from './MarkRowView';
+import { ShowMyInk } from './ShowMyInk';
+import { useInkMarksHere } from './useInkMarks';
 
 /** The frame My marks is in: beside the note, a drawer over it, or the sheet. */
 export type MarksFrame = 'panel' | 'drawer' | 'sheet';
@@ -40,17 +42,24 @@ const NO_RING = { outlineStyle: 'none' } as object;
 const REGION = Platform.OS === 'web' ? ({ role: 'region', 'aria-label': 'My marks' } as const) : {};
 const BONES: readonly Bone[] = [{ h: 84, r: 16 }, { h: 64, r: 16 }, { h: 84, r: 16 }];
 const PAD = { panel: 20, drawer: 20, sheet: 0 } as const;
+const WEB = Platform.OS === 'web';
+/** On the web, over the list (board PenWeb2): her ink shows here, and nothing is drawn (contract v2.1 has no web writer). */
+const WEB_INK_LINE = 'On the web you can read your ink, highlight and write notes. Drawing needs the app on a phone or tablet.';
 
 /**
  * My marks (boards PenMarksPhone, PenMarksPortrait, PenMarksTablet; "Keep them" rules 10 to 12): the doctor's marks in
  * the open note, in the note's order, each with Remove. One surface in three frames: beside the note on a tablet on
  * its side and the web, a drawer from the right on a tablet held upright, the sheet on a phone. The toast that answers
  * a Remove stands over the foot of the list, where the doctor is looking. What is not built yet has no row here and no
- * control: handwriting comes with the pen. Typed notes are rows among the marks, and the foot holds the field that
+ * control. Her handwriting is a row per block she wrote on, with "Show my ink" at the foot (R1-170, behind the pen's switch). Typed notes are rows among the marks, and the foot holds the field that
  * writes one (R1-158). What waits in Watch later in this note has its own card under the marks (board PenStates).
  */
-export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, field, watchLater, titleRef }: MyMarksProps) {
+export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, field, watchLater, titleRef }: MyMarksProps) {
   const t = useReaderTheme();
+  // Her ink (R1-170): a row per block she wrote on, among her marks, and "Show my ink" at the foot while she has ink here.
+  const ink = useInkMarksHere();
+  const rows = ink ? ink.merge(marks) : marks;
+  const inkSwitch = ink && (ink.rows.length > 0 || !ink.shown) ? <ShowMyInk on={ink.shown} onChange={ink.show} /> : null;
   const pad = PAD[frame];
   const edge = { borderColor: t.sheetBorder };
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -96,6 +105,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
         onScroll={(e) => void (view.current.y = e.nativeEvent.contentOffset.y)}
         onLayout={(e) => void (view.current.h = e.nativeEvent.layout.height)}
       >
+        {ink && WEB && status === 'ready' ? <Text style={[styles.web, { backgroundColor: t.control, color: t.secondary }]}>{WEB_INK_LINE}</Text> : null}
         {status === 'loading' ? (
           <Skeleton bones={BONES} label="Loading your marks" tint={t.track} gap={12} />
         ) : status === 'failed' ? (
@@ -103,7 +113,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
         ) : status === 'stale' ? (
           said('This note was updated', 'Load the new note to see your marks in it.', { label: 'Reload', onPress: onReload })
         ) : rows.length === 0 ? (
-          said('No marks in this note yet', 'Highlights, typed notes and what you keep from Rx collect here.')
+          said('No marks in this note yet', ink ? 'Highlights, your pen, typed notes and what you keep from Rx collect here.' : 'Highlights, typed notes and what you keep from Rx collect here.')
         ) : (
           rows.map((r) => (
             <View key={r.id} onLayout={(e) => spans.current.set(r.id, { y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
@@ -118,6 +128,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
         <NoteToast line={toast} onDone={onToastDone} style={[styles.toastWide, toast?.kind === 'toast' && t.float === t.sheet ? { backgroundColor: t.control } : null]} />
       </View>
       <View style={[styles.foot, edge, { paddingHorizontal: pad }, frame === 'sheet' ? null : styles.footBeside]}>
+        {inkSwitch}
         {field}
         <Text style={[styles.privacy, { color: t.muted }]}>Only you see your marks. Rx reads them only when you ask.</Text>
       </View>
@@ -152,5 +163,6 @@ const styles = StyleSheet.create({
   toastWide: { alignSelf: 'stretch' },
   foot: { borderTopWidth: 1, paddingTop: 12, gap: 10 },
   footBeside: { paddingBottom: 16 },
+  web: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, borderRadius: radius.md, paddingVertical: 10, paddingHorizontal: 12 },
   privacy: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
 });
