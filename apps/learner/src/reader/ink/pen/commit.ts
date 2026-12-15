@@ -1,0 +1,52 @@
+import type { Block } from '@skillrx/contracts';
+import { placeLine, type InkHere, type InkLine } from '../engine';
+import { penFrame, type InkDevice } from './frame';
+import { blockAt, type HitLine, type OriginRect } from './hit';
+import { addChange, type LocalChange } from './steps';
+import { buildStrokes, type Drawn } from './stroke';
+
+/** Measures the ink origins of these blocks from the pen's surface (those not on screen are left out). */
+export type MeasureOrigins = (blocks: readonly string[]) => Promise<OriginRect[]>;
+
+export interface Writing {
+  topic: string;
+  version: number;
+  /** The blocks shown, in order. */
+  blocks: readonly Block[];
+  here: InkHere;
+  device: InkDevice;
+  newId: () => string;
+}
+
+/**
+ * One lifted stroke as a change (null: nothing to add, with a typed code why). It belongs to the block under its first
+ * point, else the nearest text block; its points are measured from that block's ink origin (`InkOrigin`, the one view
+ * saved ink is drawn from), so it shows where it was drawn.
+ */
+export async function strokeChange(drawn: Drawn, measure: MeasureOrigins, w: Writing): Promise<LocalChange | null> {
+  const first = drawn.points[0];
+  if (!first) return null;
+  const rect = blockAt(first, await measure(w.blocks.map((b) => b.id)));
+  if (!rect) return warn('READER_PEN_NO_BLOCK');
+  const frame = penFrame(w.here, w.device, rect.own ? { block: rect.block, width: rect.width } : undefined);
+  if (!frame) return warn('READER_PEN_NO_FRAME');
+  const built = buildStrokes(drawn, rect, frame.width, w.newId);
+  return built.length ? addChange(w.newId(), w.topic, w.version, frame, built, w.blocks) : null;
+}
+
+function warn(code: string): null {
+  console.warn(code);
+  return null;
+}
+
+/** The lines over the words now (the plan's `over`), placed in the pen surface's px for the eraser. */
+export function hitLinesOf(over: ReadonlyMap<string, readonly InkLine[]>, rects: readonly OriginRect[]): HitLine[] {
+  const out: HitLine[] = [];
+  for (const r of rects) {
+    for (const l of over.get(r.block) ?? []) {
+      const p = placeLine(l, r);
+      out.push({ id: l.id, width: p.width, points: p.points.map((q) => ({ x: q.x + r.x, y: q.y + r.y })) });
+    }
+  }
+  return out;
+}
