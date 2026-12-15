@@ -14,7 +14,6 @@ import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { beginsAtStart, laterOf } from './position';
 import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMisses, sectionsOf, topicMinutes, visibleBlocks } from './model';
-import { QuestionCard } from './QuestionCard';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { ReaderTopBar } from './ReaderTopBar';
 import { NOTE_MARK } from './rx/select';
@@ -35,6 +34,8 @@ import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
+import { useReaderInk } from './ink/useReaderInk';
+import { noteQuestion } from './noteQuestion';
 import { useListenInReader } from './listen/useListenInReader';
 import { LISTEN_ON } from './listen/flag';
 import { listenOpenAt } from './listen/resume';
@@ -90,7 +91,8 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : listenNow && LISTEN_ON ? listenOpenAt(state.listening, ids) : null));
   const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
   const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
-  const cover = useOpeningCover(pos.placed, t.track);
+  const ink = useReaderInk(slug, topic.version.number, blocks, topic.blocks, pos);
+  const cover = useOpeningCover(ink.shown, t.track);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
@@ -192,23 +194,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && !listen.on && explain(qid, qid)), [retry, explain, listen.on]);
   const closeExplanation = useCallback(() => explain(null, explaining), [explain, explaining]);
 
-  const question = (qid: string) => {
-    const q = questions.get(qid);
-    if (!q) return null;
-    const warm = answers[answerKey('warmup', qid)];
-    return (
-      <QuestionCard
-        question={q}
-        answer={answers[answerKey('note', qid)]}
-        backFromWarmup={warm?.status === 'done' && warm.correct === false}
-        seenInWarmup={warm?.status === 'done'}
-        onAnswer={(chosen, c) => answerInNote(qid, chosen, c)}
-        onRetry={() => retryInNote(qid)}
-        onExplain={() => explain(qid, qid)}
-        locked={listen.revealed.has(qid)}
-      />
-    );
-  };
+  const question = noteQuestion({ questions, answers, onAnswer: answerInNote, onRetry: retryInNote, onExplain: (qid) => explain(qid, qid), revealed: listen.revealed });
 
   const explained = explaining ? questions.get(explaining) : undefined;
   const explainedAnswer = explaining ? answers[answerKey('note', explaining)] : undefined;
@@ -274,7 +260,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
     >
-      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone}>
+      <View {...openingHidden(ink.shown)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={ink.source}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}
