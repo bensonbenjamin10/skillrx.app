@@ -1,0 +1,1729 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "haemolysis-microangiopathic-acquired",
+    "title": "Microangiopathic, infective and toxic haemolysis",
+    "book": "harrisons-21e",
+    "chapter": 100,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "TTP",
+      "Thrombotic thrombocytopenic purpura",
+      "Haemolytic uraemic syndrome",
+      "HUS",
+      "MAHA",
+      "Schistocytes",
+      "ADAMTS13",
+      "PLASMIC score",
+      "Blackwater fever",
+      "Post-artesunate delayed haemolysis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 776,
+      "to": 790
+    },
+    "guidelines": [
+      "ISTH guidelines for the diagnosis and treatment of TTP, 2020",
+      "Indian Society of Pediatric Nephrology: HUS in a developing country, consensus guidelines (Bagga et al., 2019)",
+      "WHO Guidelines for malaria, 2024",
+      "MoHFW: Standard Treatment Guidelines, Management of Snake Bite; National Action Plan on Snakebite (NAP-SE), 2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T16:00:00Z"
+  },
+  "warmup": [
+    "q-hma-dic",
+    "q-hma-padh"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hma-maha",
+      "level": 1,
+      "text": "Fragmented red cells: microangiopathic and mechanical haemolysis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hma-maha-def",
+      "content": [
+        {
+          "text": "Red cells can be torn apart by force. In "
+        },
+        {
+          "text": "microangiopathic haemolytic anaemia (MAHA)",
+          "bold": true
+        },
+        {
+          "text": " the force comes from small vessels: fibrin strands or platelet clumps stretch across arterioles and capillaries, and cells forced past them at speed are sliced. The haemolysis is "
+        },
+        {
+          "text": "intravascular and Coombs-negative",
+          "bold": true
+        },
+        {
+          "text": ", and the cut pieces left in the blood are "
+        },
+        {
+          "text": "schistocytes",
+          "bold": true
+        },
+        {
+          "text": " (fragments, helmet cells and small triangles). Abnormal heart valves and devices do the same in larger vessels."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-schisto",
+      "content": [
+        {
+          "text": "Schistocytes are the signature, but a few are seen in many sick patients. A count above about "
+        },
+        {
+          "text": "1% of red cells",
+          "bold": true
+        },
+        {
+          "text": " on a well-made film, read by someone experienced, supports a thrombotic microangiopathy; one or two per field is not enough on its own. Pair the film with the rest of the picture: "
+        },
+        {
+          "text": "low platelets, high LDH, absent haptoglobin and a negative DAT",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hma-schisto-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "da6846d040e461cfaf30a1c12d99d98b487e0fa786824e6a4ecbf456710f03a7",
+        "width": 1600,
+        "height": 961
+      },
+      "alt": "Two circular microscope fields of a Wright-Giemsa stained blood film, side by side and labelled A and B. Most red cells are round with a pale centre; red arrows point to small, irregular cell fragments with straight edges and pointed corners, including helmet-shaped pieces.",
+      "caption": [
+        {
+          "text": "Schistocytes (red arrows) in a microangiopathic haemolytic anaemia: "
+        },
+        {
+          "text": "helmet cells and small fragments with straight cut edges",
+          "bold": true
+        },
+        {
+          "text": " among otherwise normal red cells. Here the cause was disseminated cancer, not TTP; the film names the mechanism, not the disease."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral blood smear showing schistocytes, including helmet cells (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13625601/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Cureus 2026;18(8):e115520, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-hma-causes",
+      "caption": "Causes of fragmentation haemolysis",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-c-ttp",
+          "cells": [
+            "**TTP**",
+            "Very low platelets, neurological signs, normal clotting; ADAMTS13 below 10%"
+          ]
+        },
+        {
+          "id": "r-c-hus",
+          "cells": [
+            "**HUS**",
+            "Acute kidney injury leads; bloody diarrhoea in typical (Shiga toxin) HUS"
+          ]
+        },
+        {
+          "id": "r-c-dic",
+          "cells": [
+            "**DIC**",
+            "Sepsis, obstetric catastrophe or cancer; long PT and aPTT, low fibrinogen, high D-dimer"
+          ]
+        },
+        {
+          "id": "r-c-htn",
+          "cells": [
+            "**Malignant hypertension**",
+            "Very high blood pressure, retinopathy; settles as pressure is brought down"
+          ]
+        },
+        {
+          "id": "r-c-preg",
+          "cells": [
+            "**Pregnancy: HELLP, pre-eclampsia**",
+            "Third trimester or post-partum; raised liver enzymes; delivery treats it"
+          ]
+        },
+        {
+          "id": "r-c-other",
+          "cells": [
+            "**Scleroderma renal crisis, cancer, drugs, transplant**",
+            "Mucin-secreting adenocarcinoma; gemcitabine, mitomycin C, calcineurin inhibitors, quinine"
+          ]
+        },
+        {
+          "id": "r-c-valve",
+          "cells": [
+            "**Heart valves and devices**",
+            "Paravalvular leak of a prosthetic valve, LVAD, severe aortic stenosis; platelets normal"
+          ]
+        },
+        {
+          "id": "r-c-march",
+          "cells": [
+            "**March haemoglobinuria**",
+            "Red urine after long marching, running or drumming; no anaemia, nothing to treat"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hma-dic-trap",
+      "title": "Where people go wrong: calling every MAHA with low platelets TTP",
+      "content": [
+        {
+          "text": "A septic patient has schistocytes and a platelet count of 30,000, and plasma exchange is booked for TTP. "
+        },
+        {
+          "text": "The first test that splits them is the clotting screen: in TTP the PT, aPTT and fibrinogen are normal; in DIC the clotting factors are consumed, so the PT and aPTT are long and fibrinogen falls.",
+          "bold": true
+        },
+        {
+          "text": " Treat the cause of DIC; plasma exchange is not its treatment."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hma-pearl-valve",
+      "content": [
+        {
+          "text": "Haemolysis after a valve replacement means a leak until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " A paravalvular jet shreds cells; look with an echocardiogram (often transoesophageal), give iron and folate, and refer for repair if haemolysis is significant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-dic",
+      "questionId": "q-hma-dic"
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-valve",
+      "questionId": "q-hma-valve"
+    },
+    {
+      "type": "heading",
+      "id": "h-hma-ttp",
+      "level": 1,
+      "text": "TTP and HUS: the microangiopathies that kill",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hma-ttp-mech",
+      "content": [
+        {
+          "text": "Thrombotic thrombocytopenic purpura (TTP)",
+          "bold": true
+        },
+        {
+          "text": " is a lack of "
+        },
+        {
+          "text": "ADAMTS13",
+          "bold": true
+        },
+        {
+          "text": ", the protease that cuts very large von Willebrand factor multimers. Uncut multimers grab platelets, and "
+        },
+        {
+          "text": "platelet-rich microthrombi",
+          "bold": true
+        },
+        {
+          "text": " block small vessels in the brain, heart and kidneys. Most adult TTP is "
+        },
+        {
+          "text": "immune (iTTP)",
+          "bold": true
+        },
+        {
+          "text": ": an autoantibody against ADAMTS13, often in young women, sometimes after pregnancy, HIV, lupus or drugs such as ticlopidine. Congenital TTP (Upshaw-Schulman syndrome) comes from biallelic ADAMTS13 mutations and often first shows in childhood or pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-ttp-clinical",
+      "content": [
+        {
+          "text": "The textbook pentad (fever, neurological signs, renal failure, thrombocytopenia and MAHA) is "
+        },
+        {
+          "text": "present in full in only a minority",
+          "bold": true
+        },
+        {
+          "text": ": waiting for it costs lives. "
+        },
+        {
+          "text": "MAHA with severe thrombocytopenia and no other explanation is enough to suspect TTP and act.",
+          "bold": true
+        },
+        {
+          "text": " Neurological features range from headache and confusion to fits, stroke and coma; the kidney is usually only mildly affected, and troponin is often raised. "
+        },
+        {
+          "text": "ADAMTS13 activity below 10%",
+          "bold": true
+        },
+        {
+          "text": " confirms it, but the result can take days."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hma-plasmic",
+      "caption": "PLASMIC score: one point for each (6 or 7 = high probability of severe ADAMTS13 deficiency)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Point if"
+      ],
+      "rows": [
+        {
+          "id": "r-p-plt",
+          "cells": [
+            "Platelets",
+            "Below 30 × 10⁹/L"
+          ]
+        },
+        {
+          "id": "r-p-haem",
+          "cells": [
+            "Haemolysis",
+            "Reticulocytes above 2.5%, or undetectable haptoglobin, or indirect bilirubin above 2 mg/dL"
+          ]
+        },
+        {
+          "id": "r-p-ca",
+          "cells": [
+            "Active cancer",
+            "None"
+          ]
+        },
+        {
+          "id": "r-p-tx",
+          "cells": [
+            "Organ or stem cell transplant",
+            "None"
+          ]
+        },
+        {
+          "id": "r-p-mcv",
+          "cells": [
+            "MCV",
+            "Below 90 fL"
+          ]
+        },
+        {
+          "id": "r-p-inr",
+          "cells": [
+            "INR",
+            "Below 1.5"
+          ]
+        },
+        {
+          "id": "r-p-cr",
+          "cells": [
+            "Creatinine",
+            "Below 2.0 mg/dL"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-ttp-treat",
+      "content": [
+        {
+          "text": "TTP is an emergency: untreated, most patients die; treated, most live. "
+        },
+        {
+          "text": "Send blood for ADAMTS13 activity, then start daily therapeutic plasma exchange without waiting for the result.",
+          "bold": true
+        },
+        {
+          "text": " Exchange removes the antibody and replaces the enzyme. Add "
+        },
+        {
+          "text": "corticosteroids",
+          "bold": true
+        },
+        {
+          "text": ", and in iTTP "
+        },
+        {
+          "text": "rituximab",
+          "bold": true
+        },
+        {
+          "text": " to suppress the antibody and cut relapses. "
+        },
+        {
+          "text": "Caplacizumab",
+          "bold": true
+        },
+        {
+          "text": ", a nanobody that blocks von Willebrand factor binding to platelets, brings the platelet count up faster and reduces early thrombotic events; it raises bleeding risk. If exchange is delayed, give fresh frozen plasma meanwhile. Congenital TTP needs plasma infusion (or recombinant ADAMTS13 where available), not immunosuppression."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hma-platelet-trap",
+      "title": "Where people go wrong: a platelet transfusion for a platelet count of 8",
+      "content": [
+        {
+          "text": "A young woman with confusion, a platelet count of 8,000 and schistocytes is given platelets before her central line. "
+        },
+        {
+          "text": "In TTP, platelet transfusion adds fuel to the microthrombi and has been linked to sudden deterioration; give platelets only for life-threatening bleeding.",
+          "bold": true
+        },
+        {
+          "text": " A dialysis-type line can be placed with care at that count when the exchange depends on it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-hus",
+      "content": [
+        {
+          "text": "Haemolytic uraemic syndrome (HUS)",
+          "bold": true
+        },
+        {
+          "text": " is a microangiopathy where "
+        },
+        {
+          "text": "acute kidney injury",
+          "bold": true
+        },
+        {
+          "text": " leads. "
+        },
+        {
+          "text": "Typical HUS",
+          "bold": true
+        },
+        {
+          "text": " follows bloody diarrhoea from "
+        },
+        {
+          "text": "Shiga toxin-producing E. coli",
+          "bold": true
+        },
+        {
+          "text": " (O157:H7 and others) or "
+        },
+        {
+          "text": "Shigella dysenteriae type 1",
+          "bold": true
+        },
+        {
+          "text": ", mostly in children under 5: the toxin injures glomerular endothelium. Care is supportive (fluids, blood, dialysis); "
+        },
+        {
+          "text": "antibiotics and antimotility drugs are avoided in STEC diarrhoea",
+          "bold": true
+        },
+        {
+          "text": ", as they may increase toxin release. "
+        },
+        {
+          "text": "Atypical HUS",
+          "bold": true
+        },
+        {
+          "text": " is uncontrolled activation of the alternative complement pathway (mutations in factor H, factor I, CD46 or C3, or antibodies to factor H); ADAMTS13 is above 10%, and complement C5 inhibitors (eculizumab, ravulizumab) are the treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hma-ttp-hus",
+      "caption": "TTP, typical HUS and atypical HUS side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "TTP",
+        "Typical (STEC) HUS",
+        "Atypical HUS"
+      ],
+      "rows": [
+        {
+          "id": "r-th-who",
+          "cells": [
+            "Usual patient",
+            "Adult, often a young woman",
+            "Child under 5",
+            "Any age; often familial or triggered by pregnancy or infection"
+          ]
+        },
+        {
+          "id": "r-th-trigger",
+          "cells": [
+            "Mechanism",
+            "ADAMTS13 below 10% (antibody or mutation)",
+            "Shiga toxin after bloody diarrhoea",
+            "Alternative complement pathway out of control"
+          ]
+        },
+        {
+          "id": "r-th-organ",
+          "cells": [
+            "Dominant organ",
+            "Brain; platelets very low",
+            "Kidney",
+            "Kidney; relapses"
+          ]
+        },
+        {
+          "id": "r-th-tx",
+          "cells": [
+            "Treatment",
+            "Plasma exchange, steroids, rituximab, caplacizumab",
+            "Supportive; dialysis if needed",
+            "C5 inhibitor (eculizumab, ravulizumab)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hma-india-hus",
+      "content": [
+        {
+          "text": "Two Indian patterns differ from Western textbooks. "
+        },
+        {
+          "text": "Shigella dysenteriae type 1",
+          "bold": true
+        },
+        {
+          "text": " caused large outbreaks of diarrhoea-associated HUS in India in the past, alongside STEC. And among Indian children with atypical HUS, "
+        },
+        {
+          "text": "antibodies to complement factor H",
+          "bold": true
+        },
+        {
+          "text": " account for about half of cases in reports from Indian centres, far more than in Europe. The Indian consensus guidelines advise testing for anti-factor H antibody early, and treat it with "
+        },
+        {
+          "text": "plasma exchange plus immunosuppression",
+          "bold": true
+        },
+        {
+          "text": " (steroids with mycophenolate, cyclophosphamide or rituximab), with eculizumab for genetic disease where it can be afforded."
+        }
+      ],
+      "sources": [
+        "Bagga A, et al. HUS in a developing country: consensus guidelines. Pediatr Nephrol 2019;34:1465-1482",
+        "Sinha A, et al. Anti-factor H antibody associated HUS in Indian children. Kidney Int 2014;85:1151-1160"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-adamts",
+      "questionId": "q-hma-adamts"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hma-lesson",
+      "title": "Confusion, purpura and a platelet count of 9,000",
+      "minutes": 5,
+      "reason": "Suspecting TTP and starting plasma exchange is a chain of quick calls made before the confirming test returns. Making each call in order, including the platelet transfusion temptation, teaches it better than reading the list.",
+      "intro": "Walk one patient from the emergency room to the first plasma exchange, making each call.",
+      "case": [
+        {
+          "text": "A 32-year-old woman comes with "
+        },
+        {
+          "text": "two days of headache and new confusion",
+          "bold": true
+        },
+        {
+          "text": ". Bruises on her legs. Haemoglobin 7.1 g/dL, "
+        },
+        {
+          "text": "platelets 9,000/µL",
+          "bold": true
+        },
+        {
+          "text": ", creatinine 1.3 mg/dL, LDH 1,450 U/L, haptoglobin undetectable, PT and aPTT normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-film",
+          "prompt": "Her film and tests come back one by one. Sort each: does it point to a thrombotic microangiopathy, or away from it?",
+          "hint": "TMA means fragments, intravascular destruction and a negative DAT.",
+          "why": [
+            {
+              "text": "Schistocytes, an undetectable haptoglobin and a negative DAT fit "
+            },
+            {
+              "text": "Coombs-negative fragmentation haemolysis",
+              "bold": true
+            },
+            {
+              "text": ". Spherocytes with a positive DAT would mean immune haemolysis, and long clotting times would mean DIC."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-tma",
+              "label": "Points to TMA"
+            },
+            {
+              "id": "bin-away",
+              "label": "Points away"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-schisto",
+              "text": "Schistocytes about 4% of red cells",
+              "bin": "bin-tma",
+              "why": "Above about 1% supports a microangiopathy."
+            },
+            {
+              "id": "it-dat-neg",
+              "text": "Direct antiglobulin test negative",
+              "bin": "bin-tma",
+              "why": "TTP is not antibody against red cells; the DAT is negative."
+            },
+            {
+              "id": "it-retic",
+              "text": "Reticulocytes 6%",
+              "bin": "bin-tma",
+              "why": "The marrow is answering a haemolysis."
+            },
+            {
+              "id": "it-dat-pos",
+              "text": "Spherocytes with a DAT positive for IgG",
+              "bin": "bin-away",
+              "why": "That is warm autoimmune haemolysis (with ITP it would be Evans syndrome)."
+            },
+            {
+              "id": "it-pt-long",
+              "text": "PT 24 seconds, fibrinogen 0.8 g/L",
+              "bin": "bin-away",
+              "why": "Consumed clotting factors mean DIC, not TTP."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-score",
+          "prompt": "Her MCV is 86 fL, INR 1.1, no cancer, no transplant. What is her PLASMIC score, and what does it mean?",
+          "adds": [
+            {
+              "text": "Film: schistocytes about 4%. DAT negative. Reticulocytes 6%."
+            }
+          ],
+          "hint": "One point each: platelets under 30, haemolysis, no cancer, no transplant, MCV under 90, INR under 1.5, creatinine under 2.0.",
+          "why": [
+            {
+              "text": "She scores "
+            },
+            {
+              "text": "7 of 7",
+              "bold": true
+            },
+            {
+              "text": ": a high probability of severe ADAMTS13 deficiency."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-7",
+              "text": "7: high probability of TTP",
+              "right": true
+            },
+            {
+              "id": "op-5",
+              "text": "5: intermediate",
+              "why": "Every item scores here, including no cancer and no transplant."
+            },
+            {
+              "id": "op-3",
+              "text": "3: low",
+              "why": "Her platelets, haemolysis, MCV, INR and creatinine all score."
+            },
+            {
+              "id": "op-na",
+              "text": "Cannot score without ADAMTS13",
+              "why": "The score exists to act before the ADAMTS13 result returns."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-act",
+          "prompt": "The ADAMTS13 result will take four days. What now?",
+          "hint": "What happens to untreated TTP over four days?",
+          "why": [
+            {
+              "text": "Send ADAMTS13 first, then start daily plasma exchange with steroids",
+              "bold": true
+            },
+            {
+              "text": ", and add rituximab (and caplacizumab where available) for immune TTP. Waiting for the result risks death."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-pex",
+              "text": "Send ADAMTS13, then start plasma exchange and steroids today",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait for ADAMTS13 below 10% before exchange",
+              "why": "Untreated TTP can kill within days; the score is high enough to act."
+            },
+            {
+              "id": "op-plt",
+              "text": "Transfuse platelets to above 50,000 first",
+              "why": "Platelets feed the microthrombi; give them only for life-threatening bleeding."
+            },
+            {
+              "id": "op-ecu",
+              "text": "Start eculizumab for atypical HUS",
+              "why": "Her kidneys are only mildly affected and her brain leads; TTP comes first."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-monitor",
+          "prompt": "Which result tells you the exchange is working, and when do you stop daily exchange?",
+          "why": [
+            {
+              "text": "The platelet count is the marker to follow."
+            }
+          ],
+          "answer": [
+            {
+              "text": "The platelet count",
+              "bold": true
+            },
+            {
+              "text": ", with LDH falling. Daily exchange continues until the platelet count is above about "
+            },
+            {
+              "text": "150 × 10⁹/L for two days",
+              "bold": true
+            },
+            {
+              "text": "; then ADAMTS13 activity guides how long immunosuppression goes on, since a low activity in remission predicts relapse."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A young woman with confusion, bruises, a haemoglobin of 7, platelets of 9,000, an undetectable haptoglobin, a negative DAT, schistocytes and normal clotting has a thrombotic microangiopathy, and her PLASMIC score is 7 of 7: TTP is likely. "
+        },
+        {
+          "text": "Send ADAMTS13, then start daily plasma exchange with steroids the same day",
+          "bold": true
+        },
+        {
+          "text": "; add rituximab and, where available, caplacizumab. Do not give platelets unless bleeding threatens life. Follow the platelet count and LDH, and continue daily exchange until the platelets have been above about 150 for two days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-stec",
+      "questionId": "q-hma-stec"
+    },
+    {
+      "type": "heading",
+      "id": "h-hma-infection",
+      "level": 1,
+      "text": "Infections that destroy red cells",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hma-malaria",
+      "content": [
+        {
+          "text": "Malaria",
+          "bold": true
+        },
+        {
+          "text": " is the commonest infectious cause of haemolysis in India. Parasitised cells burst as schizonts mature, and the spleen also removes many unparasitised cells, so the anaemia is often deeper than the parasite count predicts. "
+        },
+        {
+          "text": "Blackwater fever",
+          "bold": true
+        },
+        {
+          "text": " is massive intravascular haemolysis in falciparum malaria with dark urine and acute kidney injury, classically after irregular quinine use and sometimes with G6PD deficiency. Treatment follows the national malaria guidelines (see the malaria notes)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-padh",
+      "content": [
+        {
+          "text": "Post-artesunate delayed haemolysis (PADH)",
+          "bold": true
+        },
+        {
+          "text": " appears "
+        },
+        {
+          "text": "one to three weeks after IV artesunate",
+          "bold": true
+        },
+        {
+          "text": " for severe malaria, mostly in patients with a high parasite count. Artesunate kills the parasite inside the red cell and the spleen 'pits' it out, returning the once-infected cell to the blood; these cells die days later, together. The haemoglobin falls with a high LDH and low haptoglobin, after the patient has gone home well. It is usually self-limiting, sometimes needs transfusion, and is "
+        },
+        {
+          "text": "not a reason to avoid artesunate",
+          "bold": true
+        },
+        {
+          "text": ". Check the haemoglobin around days 7, 14 and 28."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-clostridium",
+      "content": [
+        {
+          "text": "Clostridium perfringens",
+          "bold": true
+        },
+        {
+          "text": " sepsis causes the most violent haemolysis known. Its alpha-toxin, a phospholipase, strips the red cell membrane: plasma turns red, spherocytes appear, the haemoglobin falls within hours, and the haematocrit is much lower than the haemoglobin would suggest. It follows septic abortion, gas gangrene, biliary or bowel cancer and neutropenia. "
+        },
+        {
+          "text": "Massive intravascular haemolysis in a septic patient is Clostridium until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ": give high-dose penicillin with clindamycin and remove the source; mortality is very high. Other infections matter less in India: "
+        },
+        {
+          "text": "Babesia",
+          "bold": true
+        },
+        {
+          "text": " (ticks, splenectomised patients) and "
+        },
+        {
+          "text": "Bartonella bacilliformis",
+          "bold": true
+        },
+        {
+          "text": " (Oroya fever, the Andes)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hma-clostridium-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "611bdada10d4837c67c51ff31d85589f596b0d8e0856670186122da3394ca710",
+        "width": 756,
+        "height": 296
+      },
+      "alt": "Two Giemsa-stained blood film fields at high power, labelled A and B. The background is almost empty of intact red cells: A shows one small, dense round red cell, one pale washed-out red cell outline and a nucleated red cell; B shows scattered pink membrane debris, one pale ghost cell and two short, thick, dark blue rod-shaped bacteria.",
+      "caption": [
+        {
+          "text": "Clostridium perfringens sepsis: "
+        },
+        {
+          "text": "almost no intact red cells remain",
+          "bold": true
+        },
+        {
+          "text": ". A spherocyte, a pale 'ghost' cell emptied of haemoglobin and a nucleated red cell (A); membrane debris with two "
+        },
+        {
+          "text": "boxcar-shaped bacilli",
+          "bold": true
+        },
+        {
+          "text": " in the film itself (B). The patient died within hours of arrival."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral blood smear in Clostridium perfringens sepsis with ghost cells and bacilli (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7703123/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Autops Case Rep 2020;10(3):e2020185, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-hma-pearl-infection",
+      "content": [
+        {
+          "text": "Infection haemolyses in three ways: the organism itself (malaria, Babesia, Clostridium), an antibody it provokes (Mycoplasma, EBV), or an oxidant stress in a G6PD-deficient person.",
+          "bold": true
+        },
+        {
+          "text": " Ask which, because the treatment differs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-padh",
+      "questionId": "q-hma-padh"
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-clostridium",
+      "questionId": "q-hma-clostridium"
+    },
+    {
+      "type": "heading",
+      "id": "h-hma-toxic",
+      "level": 1,
+      "text": "Venoms, chemicals, burns and the spleen",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hma-snake",
+      "content": [
+        {
+          "text": "Viper bites",
+          "bold": true
+        },
+        {
+          "text": " are a major cause of acquired haemolysis in rural India. "
+        },
+        {
+          "text": "Russell's viper",
+          "bold": true
+        },
+        {
+          "text": " venom activates clotting factors and consumes them (venom-induced consumption coagulopathy), and also causes "
+        },
+        {
+          "text": "intravascular haemolysis, thrombotic microangiopathy and acute kidney injury",
+          "bold": true
+        },
+        {
+          "text": ". Bee and hornet swarms, spider bites (Loxosceles) and some sea snakes also haemolyse."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hma-india-snake",
+      "content": [
+        {
+          "text": "India's snakebite guidelines use the "
+        },
+        {
+          "text": "20-minute whole blood clotting test (20WBCT)",
+          "bold": true
+        },
+        {
+          "text": " at the bedside: blood left in a clean, dry glass tube for 20 minutes that has not clotted means a coagulopathy and is an indication for "
+        },
+        {
+          "text": "polyvalent anti-snake venom",
+          "bold": true
+        },
+        {
+          "text": " (raised against the big four: cobra, common krait, Russell's viper and saw-scaled viper). Haemolysis and AKI after a Russell's viper bite need early dialysis where creatinine and urine output fall; ASV does not reverse kidney injury that has already begun. The National Action Plan for Prevention and Control of Snakebite Envenoming (2024) aims to halve snakebite deaths by 2030."
+        }
+      ],
+      "sources": [
+        "MoHFW, Standard Treatment Guidelines: Management of Snake Bite",
+        "National Action Plan for Prevention and Control of Snakebite Envenoming (NAP-SE), MoHFW, 2024"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-chem",
+      "content": [
+        {
+          "text": "Chemicals and physical injury. "
+        },
+        {
+          "text": "Copper",
+          "bold": true
+        },
+        {
+          "text": " damages red cells directly: in "
+        },
+        {
+          "text": "Wilson disease",
+          "bold": true
+        },
+        {
+          "text": ", a Coombs-negative haemolysis with acute liver failure in a young person is a classic first presentation (a low alkaline phosphatase relative to bilirubin is a clue), and "
+        },
+        {
+          "text": "copper sulphate",
+          "bold": true
+        },
+        {
+          "text": " ingestion causes haemolysis, methaemoglobinaemia and kidney failure. "
+        },
+        {
+          "text": "Lead",
+          "bold": true
+        },
+        {
+          "text": " gives anaemia with basophilic stippling. "
+        },
+        {
+          "text": "Arsine gas",
+          "bold": true
+        },
+        {
+          "text": " (in metal smelting) causes severe intravascular haemolysis. Oxidant drugs such as "
+        },
+        {
+          "text": "dapsone",
+          "bold": true
+        },
+        {
+          "text": " haemolyse even with normal G6PD when the dose is high. Extensive "
+        },
+        {
+          "text": "burns",
+          "bold": true
+        },
+        {
+          "text": " damage cells by heat (spherocytes and fragments appear in the first day), and "
+        },
+        {
+          "text": "hypotonic fluid",
+          "bold": true
+        },
+        {
+          "text": ", such as water used to irrigate during prostate surgery, lyses cells by osmosis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hma-wilson-trap",
+      "title": "Where people go wrong: haemolysis and liver failure in a teenager, blamed on hepatitis",
+      "content": [
+        {
+          "text": "A 16-year-old has jaundice, a haemoglobin of 7, a negative DAT and rising INR, and is managed as acute viral hepatitis. "
+        },
+        {
+          "text": "Coombs-negative haemolysis with acute liver failure in a young person is Wilson disease until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " The alkaline phosphatase is often strikingly low and the bilirubin very high. Look for Kayser-Fleischer rings, check ceruloplasmin and urine copper, and refer early to a transplant centre."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hma-spleen",
+      "content": [
+        {
+          "text": "Hypersplenism.",
+          "bold": true
+        },
+        {
+          "text": " A big spleen of any cause (portal hypertension, malaria, kala-azar, haematological cancer) pools and destroys blood cells, giving mild anaemia, thrombocytopenia and leucopenia with a normal or busy marrow. Haemolysis here is usually mild; treat the cause. In advanced liver disease, "
+        },
+        {
+          "text": "spur cell anaemia",
+          "bold": true
+        },
+        {
+          "text": " (acanthocytes from abnormal membrane lipids) causes a brisker haemolysis and signals a poor prognosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-wilson",
+      "questionId": "q-hma-wilson"
+    },
+    {
+      "type": "question",
+      "id": "b-hma-q-snake",
+      "questionId": "q-hma-snake"
+    },
+    {
+      "type": "summary",
+      "id": "b-hma-summary",
+      "points": [
+        {
+          "id": "p-maha",
+          "text": [
+            {
+              "text": "MAHA: Coombs-negative intravascular haemolysis with schistocytes (above about 1%); check platelets and clotting."
+            }
+          ]
+        },
+        {
+          "id": "p-dic",
+          "text": [
+            {
+              "text": "Normal PT, aPTT and fibrinogen point to TTP or HUS; long times and low fibrinogen point to DIC."
+            }
+          ]
+        },
+        {
+          "id": "p-ttp",
+          "text": [
+            {
+              "text": "TTP: ADAMTS13 below 10%; PLASMIC 6 to 7; send ADAMTS13, then plasma exchange, steroids, rituximab, caplacizumab; no platelets unless bleeding threatens life."
+            }
+          ]
+        },
+        {
+          "id": "p-hus",
+          "text": [
+            {
+              "text": "Typical HUS follows STEC or Shigella diarrhoea: supportive care. Atypical HUS is complement: C5 inhibitor; anti-factor H antibody is common in Indian children."
+            }
+          ]
+        },
+        {
+          "id": "p-infect",
+          "text": [
+            {
+              "text": "Malaria, blackwater fever, delayed haemolysis 1 to 3 weeks after artesunate; Clostridium sepsis gives explosive haemolysis."
+            }
+          ]
+        },
+        {
+          "id": "p-toxic",
+          "text": [
+            {
+              "text": "Russell's viper: coagulopathy, haemolysis, TMA, AKI; 20WBCT and ASV. Copper (Wilson disease, copper sulphate), lead, arsine, dapsone, burns, hypotonic fluid."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hma-dic",
+      "stem": "A man with pneumonia and septic shock has schistocytes on his film and a platelet count of 35,000/µL. Which result best separates DIC from TTP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lactate dehydrogenase"
+        },
+        {
+          "key": "B",
+          "text": "Prothrombin time and fibrinogen"
+        },
+        {
+          "key": "C",
+          "text": "Reticulocyte count"
+        },
+        {
+          "key": "D",
+          "text": "Direct antiglobulin test"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "LDH is high in both, because both destroy red cells and injure tissue.",
+          "C": "Reticulocytes rise in any haemolysis with a working marrow, so they cannot tell the two apart.",
+          "D": "The DAT is the first split in haemolysis, but it is negative in both DIC and TTP."
+        },
+        "whyRight": "DIC consumes clotting factors, so the PT and aPTT lengthen and fibrinogen falls, with a high D-dimer. In TTP the microthrombi are platelet-rich and the clotting screen is normal.",
+        "memoryCues": [
+          "Normal clotting with fragments: think TTP. Long clotting with fragments: think DIC."
+        ],
+        "allOptions": {
+          "A": "High in both.",
+          "B": "Correct.",
+          "C": "High in both.",
+          "D": "Negative in both."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "microangiopathy",
+        "dic"
+      ],
+      "teaches": [
+        "b-hma-dic-trap"
+      ]
+    },
+    {
+      "id": "q-hma-valve",
+      "stem": "Eight months after a mechanical mitral valve replacement, a woman has fatigue and dark urine. Haemoglobin 8.9 g/dL, platelets normal, LDH 1,900 U/L, haptoglobin undetectable, DAT negative, a few schistocytes. What is the most useful next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ADAMTS13 activity"
+        },
+        {
+          "key": "B",
+          "text": "Transoesophageal echocardiography"
+        },
+        {
+          "key": "C",
+          "text": "Flow cytometry for PNH"
+        },
+        {
+          "key": "D",
+          "text": "Bone marrow biopsy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Schistocytes and LDH bring TTP to mind, but her platelets are normal and the valve is a far likelier source.",
+          "C": "Dark urine with Coombs-negative intravascular haemolysis does suggest PNH, but a new prosthetic valve explains it first.",
+          "D": "Anaemia invites a marrow test, but the reticulocytes and markers already prove destruction, not failed production."
+        },
+        "whyRight": "Haemolysis after a valve replacement means a paravalvular leak until proved otherwise. Transoesophageal echocardiography shows the leak best; significant haemolysis is an indication for repair, with iron and folate meanwhile.",
+        "memoryCues": [
+          "New valve, new haemolysis: look for the leak."
+        ],
+        "allOptions": {
+          "A": "TTP is unlikely with normal platelets.",
+          "B": "Correct.",
+          "C": "Only if the echo is clear.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "microangiopathy",
+        "valve"
+      ],
+      "teaches": [
+        "b-hma-causes",
+        "b-hma-pearl-valve"
+      ]
+    },
+    {
+      "id": "q-hma-adamts",
+      "stem": "A 28-year-old woman has confusion, platelets of 12,000/µL, schistocytes, an undetectable haptoglobin, a negative DAT and normal clotting. Her PLASMIC score is 7. ADAMTS13 results take three days. What should be done now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for the ADAMTS13 result before plasma exchange"
+        },
+        {
+          "key": "B",
+          "text": "Send ADAMTS13, then start plasma exchange and corticosteroids today"
+        },
+        {
+          "key": "C",
+          "text": "Transfuse platelets, then reassess"
+        },
+        {
+          "key": "D",
+          "text": "Start IV immunoglobulin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Confirming the diagnosis first feels careful, but untreated TTP can kill within days.",
+          "C": "A count of 12,000 feels dangerous, but platelets feed the microthrombi and are kept for life-threatening bleeding.",
+          "D": "IVIg is the reflex for low platelets in ITP, but ITP has no fragments or haemolysis and IVIg does not treat TTP."
+        },
+        "whyRight": "With a high PLASMIC score, TTP is treated on suspicion. Send the ADAMTS13 sample before the first exchange (plasma would raise the level), then start daily plasma exchange and steroids; add rituximab and caplacizumab for immune TTP.",
+        "memoryCues": [
+          "Sample first, then exchange today."
+        ],
+        "allOptions": {
+          "A": "Dangerous delay.",
+          "B": "Correct.",
+          "C": "Avoid unless bleeding threatens life.",
+          "D": "Not a TTP treatment."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ttp",
+        "treatment"
+      ],
+      "teaches": [
+        "b-hma-ttp-treat",
+        "b-hma-plasmic"
+      ]
+    },
+    {
+      "id": "q-hma-stec",
+      "stem": "A 3-year-old has had bloody diarrhoea for four days and is now pale and passing little urine. Platelets 60,000/µL, schistocytes, creatinine 3.2 mg/dL. Stool grows E. coli O157:H7. Which is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start a fluoroquinolone to clear the organism"
+        },
+        {
+          "key": "B",
+          "text": "Start eculizumab now"
+        },
+        {
+          "key": "C",
+          "text": "Supportive care with fluids, transfusion and dialysis if needed; avoid antibiotics and antimotility drugs"
+        },
+        {
+          "key": "D",
+          "text": "Daily plasma exchange"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating the infection feels logical, but antibiotics may increase Shiga toxin release in STEC diarrhoea.",
+          "B": "Eculizumab treats atypical, complement-driven HUS; this is typical HUS with a proven toxin-producing organism.",
+          "D": "Plasma exchange is the treatment of TTP, and it feels right for any microangiopathy, but it has no proven role in typical HUS of children."
+        },
+        "whyRight": "Typical (STEC) HUS is treated with supportive care: careful fluids, red cell transfusion and dialysis when needed. Most children recover kidney function.",
+        "memoryCues": [
+          "Diarrhoea first, kidneys next: support, and keep antibiotics away."
+        ],
+        "allOptions": {
+          "A": "May worsen it.",
+          "B": "For atypical HUS.",
+          "C": "Correct.",
+          "D": "For TTP."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hus"
+      ],
+      "teaches": [
+        "b-hma-hus",
+        "b-hma-ttp-hus"
+      ]
+    },
+    {
+      "id": "q-hma-padh",
+      "stem": "A man treated with IV artesunate for severe falciparum malaria (parasitaemia 12%) went home well on day 6. On day 16 he returns tired, with haemoglobin 7.2 g/dL (8.8 at discharge), a high LDH and an undetectable haptoglobin. His smear has no parasites. The most likely cause is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recrudescent malaria"
+        },
+        {
+          "key": "B",
+          "text": "Post-artesunate delayed haemolysis"
+        },
+        {
+          "key": "C",
+          "text": "Warm autoimmune haemolytic anaemia"
+        },
+        {
+          "key": "D",
+          "text": "Aplastic crisis from parvovirus B19"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A return of haemolysis after malaria suggests the parasite is back, but the smear is clear.",
+          "C": "Delayed haemolysis after a drug suggests an antibody, but PADH is the expected pattern after artesunate in high parasitaemia, and the DAT is usually negative.",
+          "D": "A falling haemoglobin after an illness suggests a marrow pause, but parvovirus lowers reticulocytes and does not raise LDH or remove haptoglobin."
+        },
+        "whyRight": "Once-infected red cells, pitted of their dead parasites by the spleen, return to the blood and are destroyed together one to three weeks after artesunate. It is commonest after high parasitaemia, usually self-limiting, and not a reason to avoid artesunate.",
+        "memoryCues": [
+          "Artesunate saves the cell for a while; the spleen takes it two weeks later."
+        ],
+        "allOptions": {
+          "A": "Smear is negative.",
+          "B": "Correct.",
+          "C": "Less likely here.",
+          "D": "Gives low reticulocytes, not haemolysis markers."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "infection"
+      ],
+      "teaches": [
+        "b-hma-padh"
+      ]
+    },
+    {
+      "id": "q-hma-clostridium",
+      "stem": "A woman is admitted with fever and shock after an unsafe abortion. Within hours her plasma is red, her haemoglobin falls from 11 to 5 g/dL and her film shows many spherocytes. The most likely cause of the haemolysis is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hereditary spherocytosis unmasked by sepsis"
+        },
+        {
+          "key": "B",
+          "text": "Clostridium perfringens alpha-toxin"
+        },
+        {
+          "key": "C",
+          "text": "An acute haemolytic transfusion reaction"
+        },
+        {
+          "key": "D",
+          "text": "Disseminated intravascular coagulation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Spherocytes point to HS, but HS does not cause explosive intravascular haemolysis within hours.",
+          "C": "Red plasma and shock fit an ABO reaction, but she has not been transfused.",
+          "D": "Septic abortion causes DIC, but DIC fragments cells into schistocytes and rarely drops the haemoglobin this fast."
+        },
+        "whyRight": "Clostridium perfringens, typical after septic abortion, releases a phospholipase (alpha-toxin) that destroys red cell membranes, producing massive intravascular haemolysis with spherocytes. Treat with high-dose penicillin and clindamycin and remove the source; mortality is very high.",
+        "memoryCues": [
+          "Septic abortion, red plasma, spherocytes: Clostridium."
+        ],
+        "allOptions": {
+          "A": "Not explosive.",
+          "B": "Correct.",
+          "C": "No transfusion given.",
+          "D": "Gives schistocytes, slower fall."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "infection",
+        "clostridium"
+      ],
+      "teaches": [
+        "b-hma-clostridium"
+      ]
+    },
+    {
+      "id": "q-hma-wilson",
+      "stem": "A 15-year-old girl has jaundice, a haemoglobin of 7.8 g/dL, reticulocytes 9%, a negative DAT, bilirubin 18 mg/dL, INR 2.1 and an alkaline phosphatase of 40 U/L. Which test is most urgent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hepatitis E IgM alone"
+        },
+        {
+          "key": "B",
+          "text": "Serum ceruloplasmin, urine copper and a slit-lamp examination"
+        },
+        {
+          "key": "C",
+          "text": "Osmotic fragility test"
+        },
+        {
+          "key": "D",
+          "text": "G6PD assay"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Jaundice with a high INR in a young person suggests viral hepatitis, which is common, but viral hepatitis does not cause Coombs-negative haemolysis with a very low ALP.",
+          "C": "Haemolysis with jaundice in a teenager brings HS to mind, but HS does not cause liver failure.",
+          "D": "G6PD can cause acute haemolysis with jaundice, but not liver failure with a raised INR."
+        },
+        "whyRight": "Coombs-negative haemolysis with acute liver failure in a young person is Wilson disease until proved otherwise. Free copper released from dying hepatocytes damages red cells. A strikingly low ALP relative to bilirubin is a clue. She needs urgent referral to a liver transplant centre.",
+        "memoryCues": [
+          "Young, haemolysing, liver failing, ALP low: Wilson."
+        ],
+        "allOptions": {
+          "A": "Not enough; misses Wilson.",
+          "B": "Correct.",
+          "C": "Not with liver failure.",
+          "D": "Not with liver failure."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "toxic",
+        "wilson"
+      ],
+      "teaches": [
+        "b-hma-chem",
+        "b-hma-wilson-trap"
+      ]
+    },
+    {
+      "id": "q-hma-snake",
+      "stem": "A farmer in Maharashtra is bitten on the foot at night. Four hours later his blood in a dry glass tube has not clotted at 20 minutes, his urine is dark and his creatinine is rising. What is the first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fresh frozen plasma until the clotting test normalises"
+        },
+        {
+          "key": "B",
+          "text": "Polyvalent anti-snake venom"
+        },
+        {
+          "key": "C",
+          "text": "Plasma exchange for thrombotic microangiopathy"
+        },
+        {
+          "key": "D",
+          "text": "Observe; repeat the clotting test at 6 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Clotting factors seem the missing piece, but without neutralising the venom they are consumed again.",
+          "C": "Haemolysis and AKI suggest a TMA, and exchange is tempting, but the venom must be neutralised first and the evidence for exchange is weak.",
+          "D": "Waiting feels safe, but an unclotted 20WBCT is already an indication for ASV."
+        },
+        "whyRight": "An unclotted 20WBCT means venom-induced consumption coagulopathy, the hallmark of a viper bite such as Russell's viper. Polyvalent ASV is the treatment; dialysis is planned early for the kidney injury, which ASV does not reverse once established.",
+        "memoryCues": [
+          "Blood unclotted at 20 minutes: give ASV."
+        ],
+        "allOptions": {
+          "A": "Consumed again without ASV.",
+          "B": "Correct.",
+          "C": "Not first.",
+          "D": "Already indicated."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 100 Hemolytic Anemias"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxic",
+        "snakebite",
+        "india"
+      ],
+      "teaches": [
+        "b-hma-india-snake"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hma-maha",
+      "front": "What is microangiopathic haemolytic anaemia?",
+      "back": "Coombs-negative intravascular haemolysis from red cells sliced in small vessels, with schistocytes.",
+      "sourceBlockId": "b-hma-maha-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-schisto-cut",
+      "front": "What schistocyte count supports a thrombotic microangiopathy?",
+      "back": "Above about 1% of red cells on a good film, with low platelets and a negative DAT.",
+      "sourceBlockId": "b-hma-schisto",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-dic-clot",
+      "front": "Which clotting results split DIC from TTP?",
+      "back": "DIC: long PT and aPTT, low fibrinogen, high D-dimer. TTP: normal clotting screen.",
+      "sourceBlockId": "b-hma-dic-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-march",
+      "front": "What is march haemoglobinuria?",
+      "back": "Red urine after long marching or running, from cells crushed in the feet; no anaemia, no treatment.",
+      "sourceBlockId": "b-hma-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-valve",
+      "front": "Haemolysis after a prosthetic valve: what to suspect?",
+      "back": "A paravalvular leak; look with transoesophageal echo.",
+      "sourceBlockId": "b-hma-pearl-valve",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-adamts13",
+      "front": "What does ADAMTS13 do, and what level defines TTP?",
+      "back": "Cleaves large von Willebrand factor multimers; activity below 10% in TTP.",
+      "sourceBlockId": "b-hma-ttp-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-plasmic",
+      "front": "PLASMIC score items?",
+      "back": "Platelets under 30, haemolysis, no active cancer, no transplant, MCV under 90, INR under 1.5, creatinine under 2.0; 6 to 7 is high risk.",
+      "sourceBlockId": "b-hma-plasmic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-ttp-tx",
+      "front": "Treatment of immune TTP?",
+      "back": "Daily plasma exchange (after the ADAMTS13 sample), steroids, rituximab, caplacizumab.",
+      "sourceBlockId": "b-hma-ttp-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-ttp-platelets",
+      "front": "Platelet transfusion in TTP?",
+      "back": "Avoid unless bleeding threatens life; it fuels the microthrombi.",
+      "sourceBlockId": "b-hma-platelet-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-hus",
+      "front": "Typical versus atypical HUS: cause and treatment?",
+      "back": "Typical: Shiga toxin after bloody diarrhoea, supportive care, no antibiotics. Atypical: complement dysregulation, C5 inhibitor.",
+      "sourceBlockId": "b-hma-hus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-blackwater",
+      "front": "What is blackwater fever?",
+      "back": "Massive intravascular haemolysis with dark urine and AKI in falciparum malaria.",
+      "sourceBlockId": "b-hma-malaria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-padh",
+      "front": "When does post-artesunate delayed haemolysis occur?",
+      "back": "One to three weeks after IV artesunate, mostly after high parasitaemia; check Hb on days 7, 14 and 28.",
+      "sourceBlockId": "b-hma-padh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-clostridium",
+      "front": "Explosive haemolysis with spherocytes after septic abortion?",
+      "back": "Clostridium perfringens alpha-toxin; penicillin plus clindamycin and source control.",
+      "sourceBlockId": "b-hma-clostridium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-20wbct",
+      "front": "What does an unclotted 20WBCT mean after a snakebite?",
+      "back": "Venom-induced consumption coagulopathy (viper); give polyvalent ASV.",
+      "sourceBlockId": "b-hma-india-snake",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-wilson",
+      "front": "Coombs-negative haemolysis with acute liver failure in a teenager?",
+      "back": "Wilson disease until proved otherwise; low ALP relative to bilirubin is a clue.",
+      "sourceBlockId": "b-hma-wilson-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-copper",
+      "front": "Copper sulphate poisoning: three blood effects?",
+      "back": "Intravascular haemolysis, methaemoglobinaemia and kidney failure.",
+      "sourceBlockId": "b-hma-chem",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hma-spur",
+      "front": "What is spur cell anaemia?",
+      "back": "Haemolysis with acanthocytes in advanced liver disease; a poor-prognosis sign.",
+      "sourceBlockId": "b-hma-spleen",
+      "kind": "manual"
+    }
+  ]
+}
