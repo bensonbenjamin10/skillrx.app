@@ -53,3 +53,25 @@ Considered and not used: sputum larva from Front Med 2026;13:1892861 (lower reso
     day. Anemia Mukt Bharat deworming for women of reproductive age and pregnant women after the first trimester.
 13. Khuroo MS et al., Lancet 1990, title and year of the hepatobiliary and pancreatic ascariasis series.
 14. Capillaria philippinensis: albendazole for 10 days.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question, lesson step and card against WHO 2017 STH preventive chemotherapy guideline, NDD and
+Anemia Mukt Bharat operational guidelines, CDC strongyloidiasis/STH treatment pages and Harrison's 21e ch. 232. No
+factual errors found; no edits.
+
+1. "About 1.5 billion" is WHO's long-standing STH estimate (fact sheet); newer GBD 2021 estimates are lower; kept
+   with "WHO counts".
+2, 4, 5. Loeffler 9-12 days, hookworm blood loss (A. duodenale up to 0.2 mL, N. americanus 0.03 mL) and larva currens
+   up to 5-10 cm/hour match Harrison's and CDC.
+3, 13. Deferring the anthelminthic until the duct is clear follows Khuroo's Kashmir series (Lancet 1990) and later
+   reviews; some centres deworm at once, so the note's "remove or wait, then deworm" is the safer teaching.
+6-7. Confirmed (CDC): ivermectin 200 µg/kg daily 1-2 days; hyperinfection daily until stool/sputum negative 2 weeks;
+   parenteral/rectal ivermectin off-label (veterinary SC formulation); pre-immunosuppression serology or empirical
+   ivermectin (CDC, IDSA transplant guidance).
+8-10. Confirmed: albendazole 3 days for Trichuris, ivermectin combination better; mebendazole 500 mg once;
+   pyrantel 3 days for hookworm; albendazole after first trimester (WHO 2017, AMB); ivermectin not under 15 kg.
+11-12. Confirmed: WHO thresholds 20%/50%; NDD since 2015, 10 Feb and 10 Aug, ages 1-19, 200 mg crushed at 1-2 years,
+   mop-up day; AMB covers WRA and pregnant women (second trimester onward).
+14. Capillaria: albendazole 400 mg/day for 10 days (CDC) confirmed.
+Cross-topic: TPE and Strongyloides-before-steroid statements agree with the filaria and cestode notes.

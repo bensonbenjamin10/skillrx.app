@@ -48,3 +48,24 @@ the same article (scrotal ultrasound, filarial dance sign) was rejected: the fra
 9. India certified free of dracunculiasis by WHO in 2000.
 10. Loa loa: pre-treatment load threshold for DEC or ivermectin (left as "high load, specialist care").
 11. Onchocerciasis: moxidectin as an alternative (FDA approval 2018, age 12 and over).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question, card against WHO GPELF/2017 IDA guideline, NCVBDC (NPELF) MDA and MMDP guidance, CDC
+treatment pages and Harrison's 21e ch. 233.
+
+1. Changed to "more than 340 districts in 20 states and union territories": NCVBDC/PIB figures (339, then about 345 to
+   348 after remapping) vary by year; the 20 states/UTs figure is stable.
+2. Confirmed: India target 2027 (NCVBDC, PIB 2024-25); global 2030 (WHO NTD road map 2021-2030).
+3. IDA year removed from the text ("IDA in a growing number of selected districts"): first Indian IDA rounds were in
+   four districts around 2018-19 (Tripathi et al., AJTMH 2022, PMC9154644); exact launch month not pinned down. WHO
+   2017 IDA guideline (areas without onchocerciasis) confirmed.
+4. Confirmed: DEC 100/200/300 mg by age 2-5/6-14/15+; albendazole 400 mg; ivermectin by height, not under 90 cm or
+   5 years, not in the first week after delivery; exclusions pregnant, under 2, seriously ill (NCVBDC MDA guidance).
+5. Confirmed (CDC): DEC 6 mg/kg single dose or 12 days; doxycycline 200 mg/day 4-6 weeks, not in pregnancy or under 8.
+6. TPE: eosinophils >3,000/µL and IgE >1,000 IU/mL match Harrison's; DEC 6 mg/kg/day for 14-21 days (CDC), 21 days
+   in WHO/Indian practice, so "3 weeks" kept; relapse 12-25% (Harrison's), "about one in five" kept.
+7-9. Confirmed: Brugia foci Kerala/Odisha/east, Mansonia; D. repens mostly Kerala/Karnataka; India dracunculiasis-free
+   certification 2000.
+10-11. Loa threshold left non-numeric (acceptable); moxidectin FDA 2018, age 12+ confirmed.
+Still uncertain: exact current endemic district count. Picture captions match the images described.

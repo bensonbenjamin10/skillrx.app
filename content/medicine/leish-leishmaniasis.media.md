@@ -49,3 +49,17 @@ None.
    (miltefosine 12 weeks by weight) and the L-AmB alternative.
 9. Cutaneous foci: Bikaner (L. tropica), Sutlej valley of Himachal Pradesh (skin-tropic L. donovani), sporadic Kerala.
 10. Simple CL systemic antimony course 20 days (IDSA 2016).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Item 1: confirmed. All endemic blocks reached under 1 per 10,000 in December 2023; three years must be sustained
+  before a dossier goes to WHO; 524 VL cases in 2023 (PMC12364345, 2025 review). Bangladesh was validated in 2023.
+- Item 7, FIXED in `b-lsh-hiv-rx`: WHO 2022 South-East Asia regimen confirmed (L-AmB 5 mg/kg days 1, 3, 5, 7, 9, 11
+  plus miltefosine 100 mg/day for 14 days; East Africa uses 28 days). Secondary prophylaxis was "L-AmB every 2 to 4
+  weeks while CD4 low"; now L-AmB 3 to 5 mg/kg every 3 to 4 weeks until CD4 at least 350/µL or viral load
+  suppressed for 6 months (WHO 2022 via Guideline Central summary).
+- Item 8: PKDL miltefosine 12 weeks (84 days) is the current Indian recommendation (PMC12364345); a 20 mg/kg L-AmB
+  regimen is proposed but not programme policy. Kept.
+- Items 2 to 5, 9, 10: consistent with WHO TRS 949 and IDSA/ASTMH 2016; not changed.
+- Item 6: contraception "3 months after" matches WHO/NCVBDC; the US label says 5 months. Not changed; uncertain.
+- Picture: one Europe PMC search for LD bodies timed out; no picture placed.

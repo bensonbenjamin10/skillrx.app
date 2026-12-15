@@ -46,3 +46,21 @@ agent at discharge), closing `h-amb-liver`.
    in the CDC regimen.
 8. Acanthamoeba keratitis treatment: PHMB or chlorhexidine with propamidine.
 9. Serology: positive in most liver abscess patients; stays positive for years.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed or fixed against sources:
+
+- Items 1, 3, 4, 5, 7, 8, 9: consistent with CDC DPDx amebiasis treatment (tissue agent then paromomycin or a luminal
+  agent; luminal agent alone for carriers), Medical Letter doses and Harrison's; kept as written.
+- Item 2: aspiration indications (no response at 3 to 5 days, left lobe, imminent rupture or thin rim, diagnostic
+  doubt, rupture) match standard texts; the size threshold stays hedged ("often taken as over 5 to 10 cm"). The ICMR STW
+  wording could not be opened; still uncertain.
+- Item 6, FIXED in `b-amb-kerala`, `c-amb-kerala` and summary point `p-ker`: Kerala technical guideline issued 21 July
+  2024, reported as the first in India (ThePrint, 21 Jul 2024). The Kozhikode survivor (July 2024) was 14 years old.
+  MoHFW reply in Parliament: 39 cases and 9 deaths in 2024, 170 cases and 42 deaths in 2025 (Gulf News, Dec 2025).
+  EID 2026;32(9) (wwwnc.cdc.gov/eid/article/32/9/26-0492): of 76 PCR-typed 2025 cases, 67 were Acanthamoeba and 9
+  N. fowleri; non-chlorinated domestic well water was a risk factor; fatality 25.8% overall. The note had framed
+  2025 as Naegleria PAM; it now says most 2025 cases were Acanthamoeba and gives the case and death numbers.
+  The old card wording "Gram-negative meningoencephalitis" (ambiguous) is gone.
+- Picture search for LD bodies/PKDL (leishmaniasis topic) timed out once; not retried.

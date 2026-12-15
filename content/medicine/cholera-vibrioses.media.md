@@ -47,3 +47,31 @@ rice-water stool, graded, given Plan C by weight, then single-dose doxycycline a
 11. V. vulnificus septicaemia mortality about 50%; doxycycline plus ceftazidime (CDC), fluoroquinolone alternative.
 12. ICMR 2019 cholera entry: doxycycline 300 mg single dose first line, azithromycin alternative; confirm.
 13. States with the most reported outbreaks (West Bengal, Odisha, Maharashtra, Karnataka, Gujarat) from IDSP data; confirm.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against WHO 2005 manual, GTFCC antibiotic note, GTFCC surveillance definitions (via CDC page), WHO 2017 OCV
+position paper, WHO/UNICEF/Gavi 4 Feb 2026 statement, CDC and IDSA 2014 SSTI (V. vulnificus). Verify list:
+
+1. Corrected: the GTFCC note is "Interim technical note: use of antibiotics for the treatment and control of cholera",
+   revised October 2022 (posted 2025), not a "2024 update". Indications fixed: admitted with severe dehydration; and
+   regardless of dehydration, high purging (about 1 stool/hour over first 4 h), failure after 4 h, pregnancy, SAM,
+   HIV, age over 60. Doxycycline 300 mg once is first line for adults INCLUDING pregnant women; children under 12
+   doxycycline 2 to 4 mg/kg; alternatives azithromycin 1 g / 20 mg/kg, ciprofloxacin 1 g / 20 mg/kg (max 1 g).
+   Rewrote the abx table, b-cho-abx, q-cho-preg (key now doxycycline), c-cho-preg and summary point.
+2. Confirmed (as 1).
+3. Confirmed: WHO 2005 Plan C timings; ORS 5 mL/kg/h once drinking.
+4. Kept: ORS about 1.5 times stool volume (Harrison/icddr,b practice). Not separately sourced; still uncertain.
+5. Corrected: once an outbreak is declared the suspected case has no age limit (was "aged 2 or more"). Block and card fixed.
+6. Corrected: WHO 2026: two doses protect at least 3 years, one dose at least 6 months; single dose remains the
+   outbreak standard; preventive campaigns resumed Feb 2026. Kolkata 65% over 5 years kept as trial result.
+   b-cho-ocv, q-cho-ocv (key now "at least 3 years"), c-cho-ocv, summary fixed.
+7. Corrected: Hillchol launched Aug 2024 (Bharat Biotech). Odisha source is PLoS Negl Trop Dis 2014;8(2):e2629, not PLoS One.
+8. Confirmed: GTFCC roadmap, 90% fewer deaths by 2030.
+9. Confirmed from knowledge: O139 Madras/Bangladesh 1992; El Tor variants with classical ctxB.
+10. Kept: about 10^8 organisms (volunteer studies vary 10^3 with buffer to 10^11 without); still uncertain.
+11. Confirmed: CDC: doxycycline plus a third-generation cephalosporin (ceftazidime), or a fluoroquinolone; septicaemia
+    mortality over 50%.
+12. Uncertain: ICMR 2019 PDF treatment table could not be read; ICMR statement kept general.
+13. Corrected: IDSP 2011 to 2020 outbreaks led by Karnataka, West Bengal, Maharashtra, Gujarat, Punjab
+    (Muzembo et al. IJERPH 2022); Odisha ranks lower. Source added.

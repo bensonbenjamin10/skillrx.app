@@ -44,3 +44,20 @@ Licence read from the S3 JSON: `license_code` "CC BY". 1064 x 271 px. No faces, 
 9. Posaconazole trough target (ECMM: above about 1 mg/L) left as "needs trough levels".
 10. Isolated renal mucormycosis "reported mainly from India" (Chakrabarti series, Apophysomyces).
 11. Retrobulbar amphotericin (TRAMB) described as weak evidence; no dose given.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question, card and lesson step against ECMM/MSG ERC 2019 (Cornely, Lancet Infect Dis 2019),
+the ICMR CAM advisory (May 2021), COSMIC and the Patel studies. No clinical errors found.
+
+- Items 1 to 5, 7, 9 confirmed: Prakash and Chakrabarti 2019 (about 140 per million, about 80 times high-income
+  rates); about 45,374 CAM cases by July 2021; MoHFW letter of 20 May 2021; COSMIC (diabetes about 78%, steroids
+  about 87%); ECMM 2019 L-AmB 5 to 10 mg/kg/day (10 in CNS), isavuconazole and posaconazole as alternatives,
+  deoxycholate only if nothing else; reversed halo, 10 or more nodules and effusion point to Mucorales.
+- Added: Patel A et al., Clin Microbiol Infect 2020;26:944 (pre-COVID multicentre series) and Patel A et al.,
+  Emerg Infect Dis 2021;27(9) (287 patients; uncontrolled diabetes commonest; appropriate steroid dose in only
+  49/146; 12-week mortality 45.7%), with one sentence in `b-mucor-india`.
+- Item 6: 6 to 16 micrometres is the usual textbook range (some sources up to 25); kept.
+- Item 8: Honavar staging rows match stages 1 to 4 (substages 3a to 3d and 4a to 4d collapsed); kept.
+- Items 10, 11: kept qualitative (renal disease and Apophysomyces from Indian series; TRAMB weak evidence, no dose).
+- Still uncertain: none that changes a key.

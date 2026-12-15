@@ -37,3 +37,25 @@ None.
 8. India January 2025 hMPV statements by ICMR and MoHFW (no unusual rise).
 9. Adenovirus types: PCF 3 and 7; EKC 8, 19 (now 64), 37; recruits 4 and 7; oral vaccine types 4 and 7.
 10. Croup: parainfluenza 1 (and 2); single-dose oral dexamethasone; nebulised adrenaline for stridor at rest.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixes made in the JSON:
+- Seasonal coronaviruses "10 to 15% of colds" changed to "a sizeable share (estimates range from about 10 to 30%)";
+  published estimates vary widely and 10 to 15% understated them.
+- Typo "exactesbation-like" in the RSV question explanation fixed.
+- mRNA-1345 row: "Older adults" extended to "Older adults; younger adults at increased risk" (FDA 2025 extension to
+  18 to 59 at increased risk).
+
+Verify list outcome:
+1. Rhinovirus >160 types, ICAM-1/LDLR/CDHR3, 33 to 35 °C: standard; kept.
+2. MERS about 35% CFR (WHO): "about a third" confirmed.
+3. CDSCO December 2023 CPM + phenylephrine FDC not under 4: confirmed.
+4. Madhya Pradesh (Chhindwara) DEG-contaminated cough syrup child deaths, Sept-Oct 2025: confirmed.
+5. ACIP: 75+ all; 60 to 74 at increased risk (June 2024); extended to 50 to 59 at increased risk (April 2025 vote,
+   adopted 2025). Single dose; FDA GBS label warning January 2025 for Arexvy and Abrysvo. Confirmed.
+6. Abrysvo 32 to 36 weeks; nirsevimab first season and high-risk second season: confirmed. Clesrovimab (FDA June
+   2025, first season only) not added, to keep the row accurate.
+7. See fix above.
+8. ICMR/MoHFW January 2025 hMPV statements (no unusual surge): confirmed.
+9, 10. Adenovirus types and croup management: standard; kept.

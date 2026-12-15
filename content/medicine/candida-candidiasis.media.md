@@ -48,3 +48,17 @@ other note.
 10. WHO fungal priority pathogens list (Oct 2022) critical group: C. auris, C. albicans, A. fumigatus,
     C. neoformans.
 11. Empirical echinocandin in ICU: stop at 4 to 5 days if no response and no evidence (IDSA 2016).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against IDSA 2016 (Pappas), the ECMM/ISHAM/ASM global candidiasis guideline (Lancet Infect Dis 2025;
+25(5):e280, added to `source.guidelines`), CDC C. auris guidance, WHO FPPL 2022 and Indian studies. No clinical
+errors found; doses, step-down, duration, eye and urine rules agree with both guidelines.
+
+- Items 1, 2 confirmed: Chakrabarti, Intensive Care Med 2015 (27 ICUs, 6.51 per 1,000 admissions, C. tropicalis
+  about 42%, 31 species, 30-day mortality about 45%); Rudramurthy, JAC 2017 (C. auris 5.2%; longer ICU stay,
+  respiratory illness, procedures).
+- Item 3, reworded: Chowdhary, Emerg Infect Dis 2013 reported Delhi isolates from 2009 onwards; text now says
+  "reported from Indian hospitals in 2013 (isolates from 2009 onwards)". Clade I South Asian confirmed.
+- Items 4, 5, 7, 8, 9, 10, 11 confirmed. Item 6: both definitions are shown in the text; keep.
+- Still uncertain: none that changes a key.

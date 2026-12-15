@@ -49,3 +49,26 @@ One line per level-1 section: the media it carries, or none and why. 1 picture p
 9. Peramivir 600 mg single IV dose (availability in India doubtful; kept as a table row).
 10. Steroids in influenza pneumonia: IDSA 2018 advises against; WHO 2024 clinical practice guideline wording.
 11. Vaccine effectiveness "about 40 to 60% in a well-matched year".
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question, lesson step and card against IDSA 2018 (Uyeki), CDC/ACIP 2025-26, MoHFW/NCDC
+categorisation, WHO 2024 influenza clinical practice guideline, WHO avian influenza updates 2026. No errors found;
+no edits to the JSON.
+
+Verify list outcome:
+1. Confirmed: B/Yamagata not detected since March 2020; WHO dropped it from 2024-25 NH composition (trivalent).
+2. Confirmed: dairy cattle March 2024; US first death January 2025 (Louisiana, backyard flock). WHO WPRO avian
+   influenza update 16 Oct 2026 and WHO Q1 2026 report (via CIDRAP): sporadic 2026 cases (Cambodia, Bangladesh
+   child death), no sustained human-to-human transmission; overall risk low. Block wording stands.
+3. Block names no years; kept as is.
+4. DAHD 2021 action plan: infected zone 1 km, surveillance zone 10 km. Confirmed.
+5. MoHFW A/B(i)/B(ii)/C wording, including paediatric red flags, matches the NCDC categorisation document.
+6. Southern hemisphere vaccine pre-monsoon for most of India: consistent with NCDC/ICMR seasonality advice; left as is.
+7. Oseltamivir renal doses confirmed (label, CDC).
+8. Baloxavir age 5+, 40/80 mg by weight; CENTERSTONE published NEJM 2025. Confirmed.
+9. Peramivir 600 mg IV single dose confirmed.
+10. IDSA 2018 against adjunctive steroids; WHO 2024 conditional against. Consistent with community-acquired-pneumonia
+    note (ATS 2025 steroids exclude influenza).
+11. CDC: VE 40 to 60% when well matched. Confirmed.
+Consistency: CAP note (oseltamivir in inpatients whatever the duration; S. aureus after influenza) agrees.

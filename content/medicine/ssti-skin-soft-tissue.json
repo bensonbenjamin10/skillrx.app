@@ -1,0 +1,2308 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ssti-skin-soft-tissue",
+    "title": "Skin and soft-tissue infections: cellulitis to necrotising fasciitis",
+    "book": "harrisons-21e",
+    "chapter": 129,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Cellulitis",
+      "Erysipelas",
+      "Skin abscess",
+      "Necrotising fasciitis",
+      "LRINEC score",
+      "Pyomyositis",
+      "Gas gangrene",
+      "Fournier gangrene"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1034,
+      "to": 1039
+    },
+    "guidelines": [
+      "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition 2019",
+      "NCVBDC Guidelines on morbidity management and disability prevention for lymphatic filariasis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-ssti-abscess",
+    "q-ssti-nfsign"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ssti-layers",
+      "level": 1,
+      "text": "Cellulitis, erysipelas and abscess",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-layers",
+      "content": [
+        {
+          "text": "Skin infections are named by "
+        },
+        {
+          "text": "the layer they live in",
+          "bold": true
+        },
+        {
+          "text": ", and the layer predicts the organism. "
+        },
+        {
+          "text": "Impetigo",
+          "bold": true
+        },
+        {
+          "text": " sits in the epidermis: honey-crusted sores in children, from Streptococcus pyogenes or Staphylococcus aureus. "
+        },
+        {
+          "text": "Erysipelas",
+          "bold": true
+        },
+        {
+          "text": " involves the upper dermis and its lymphatics: a bright red, raised, shiny plaque with "
+        },
+        {
+          "text": "a sharp, palpable edge",
+          "bold": true
+        },
+        {
+          "text": ", classically on the leg or face, and nearly always streptococcal. "
+        },
+        {
+          "text": "Cellulitis",
+          "bold": true
+        },
+        {
+          "text": " goes deeper, into the lower dermis and subcutaneous fat: red, warm, swollen and tender, with "
+        },
+        {
+          "text": "an edge that fades into normal skin",
+          "bold": true
+        },
+        {
+          "text": ". Folliculitis, furuncles (boils) and carbuncles start in hair follicles and are staphylococcal. Below these lie the fascia (necrotising fasciitis) and muscle (pyomyositis, myonecrosis)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ssti-layer-table",
+      "caption": "Layer, infection and the usual organism",
+      "rowHeaders": true,
+      "columns": [
+        "Layer",
+        "Infection",
+        "Usual organism",
+        "Clue at the bedside"
+      ],
+      "rows": [
+        {
+          "id": "r-epi",
+          "cells": [
+            [
+              {
+                "text": "Epidermis"
+              }
+            ],
+            [
+              {
+                "text": "Impetigo"
+              }
+            ],
+            [
+              {
+                "text": "S. pyogenes, S. aureus"
+              }
+            ],
+            [
+              {
+                "text": "Honey-coloured crusts; bullous form is staphylococcal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dermis",
+          "cells": [
+            [
+              {
+                "text": "Upper dermis and lymphatics"
+              }
+            ],
+            [
+              {
+                "text": "Erysipelas"
+              }
+            ],
+            [
+              {
+                "text": "S. pyogenes (group A), other beta-haemolytic streptococci"
+              }
+            ],
+            [
+              {
+                "text": "Raised, sharply demarcated edge; fever early"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-subcut",
+          "cells": [
+            [
+              {
+                "text": "Lower dermis and fat"
+              }
+            ],
+            [
+              {
+                "text": "Cellulitis"
+              }
+            ],
+            [
+              {
+                "text": "Beta-haemolytic streptococci more than S. aureus"
+              }
+            ],
+            [
+              {
+                "text": "Edge blends into normal skin; a portal of entry (toe web, ulcer, wound)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-follicle",
+          "cells": [
+            [
+              {
+                "text": "Hair follicle"
+              }
+            ],
+            [
+              {
+                "text": "Furuncle, carbuncle, abscess"
+              }
+            ],
+            [
+              {
+                "text": "S. aureus, including MRSA"
+              }
+            ],
+            [
+              {
+                "text": "Fluctuant, pointing, pus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fascia",
+          "cells": [
+            [
+              {
+                "text": "Fascia"
+              }
+            ],
+            [
+              {
+                "text": "Necrotising fasciitis"
+              }
+            ],
+            [
+              {
+                "text": "Mixed anaerobes and aerobes (type 1); group A streptococcus (type 2)"
+              }
+            ],
+            [
+              {
+                "text": "Pain out of proportion, woody induration, bullae, toxicity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-muscle",
+          "cells": [
+            [
+              {
+                "text": "Muscle"
+              }
+            ],
+            [
+              {
+                "text": "Pyomyositis; gas gangrene"
+              }
+            ],
+            [
+              {
+                "text": "S. aureus; Clostridium perfringens"
+              }
+            ],
+            [
+              {
+                "text": "Deep muscle pain; crepitus and gas in gas gangrene"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-idsa",
+      "content": [
+        {
+          "text": "IDSA 2014 sorts skin infections first by one question: "
+        },
+        {
+          "text": "is there pus?",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Purulent",
+          "bold": true
+        },
+        {
+          "text": " infections (furuncle, carbuncle, abscess) are mostly S. aureus and are treated by "
+        },
+        {
+          "text": "incision and drainage",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Non-purulent",
+          "bold": true
+        },
+        {
+          "text": " infections (cellulitis, erysipelas) are mostly streptococcal and are treated with an antibiotic that covers streptococci. Each is then graded mild, moderate or severe. Mild non-purulent cellulitis takes an oral agent such as cephalexin, cloxacillin or penicillin V (clindamycin in penicillin allergy) for "
+        },
+        {
+          "text": "about 5 days, extended if it has not improved",
+          "bold": true
+        },
+        {
+          "text": ". Moderate (systemic signs) takes intravenous cefazolin, ceftriaxone, penicillin or clindamycin. Severe (failed oral therapy, sepsis, immunosuppression, or signs of a deeper infection) needs "
+        },
+        {
+          "text": "a surgeon to look for necrotising infection",
+          "bold": true
+        },
+        {
+          "text": " and broad cover, such as vancomycin plus piperacillin-tazobactam."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-abscess",
+      "content": [
+        {
+          "text": "A skin abscess is drained, not just treated with antibiotics. "
+        },
+        {
+          "text": "Incision and drainage is the main treatment",
+          "bold": true
+        },
+        {
+          "text": "; send the pus for culture when systemic signs are present. IDSA 2014 adds an antibiotic active against MRSA (co-trimoxazole or doxycycline by mouth; vancomycin, linezolid or daptomycin intravenously) when there is "
+        },
+        {
+          "text": "fever or other systemic signs, extensive surrounding cellulitis, immunosuppression, or failure of drainage",
+          "bold": true
+        },
+        {
+          "text": ". Two large trials after the guideline found that a short course of co-trimoxazole or clindamycin after drainage of an uncomplicated abscess modestly raised the cure rate, so many clinicians now give one, especially for larger abscesses."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ssti-pus-pearl",
+      "content": [
+        {
+          "text": "Pus means staph and a knife; no pus means strep and a beta-lactam.",
+          "bold": true
+        },
+        {
+          "text": " The decision to cover MRSA belongs to purulent infection, not to ordinary cellulitis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-abscess",
+      "questionId": "q-ssti-abscess"
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-workup",
+      "content": [
+        {
+          "text": "Cellulitis is "
+        },
+        {
+          "text": "a clinical diagnosis",
+          "bold": true
+        },
+        {
+          "text": ". Blood cultures are positive in fewer than 5%, so they are kept for severe disease, immunosuppression, malignancy, neutropenia, and animal bites or water exposure. Swabs of intact skin are useless. "
+        },
+        {
+          "text": "Mark the edge with a pen",
+          "bold": true
+        },
+        {
+          "text": ": it shows whether the redness is spreading, and redness may look worse in the first day or two of correct treatment as toxins are released. "
+        },
+        {
+          "text": "Elevate the limb",
+          "bold": true
+        },
+        {
+          "text": ", and treat what let the organism in: toe-web tinea (look between the toes), dry cracked heels, eczema, leg ulcers and lymphoedema."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ssti-pseudo-trap",
+      "title": "Where people go wrong: two red legs called cellulitis",
+      "content": [
+        {
+          "text": "Cellulitis is "
+        },
+        {
+          "text": "almost always one-sided",
+          "bold": true
+        },
+        {
+          "text": ". Bilateral red, warm lower legs are usually "
+        },
+        {
+          "text": "venous stasis dermatitis or lipodermatosclerosis",
+          "bold": true
+        },
+        {
+          "text": ", which itch more than they hurt and come without fever. Other mimics are DVT, gout, contact dermatitis, erythema nodosum and a ruptured Baker cyst. About one in three patients admitted with 'cellulitis' turns out to have something else, and receives antibiotics they did not need."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-recurrent",
+      "content": [
+        {
+          "text": "Recurrent cellulitis",
+          "bold": true
+        },
+        {
+          "text": " follows damaged lymphatics: lymphoedema, previous saphenous vein harvest, mastectomy with axillary clearance, chronic venous disease and obesity. Each attack damages the lymphatics more, so attacks beget attacks. Treat the portal (tinea, ulcers), compress the oedema and manage weight. For "
+        },
+        {
+          "text": "three to four or more attacks a year",
+          "bold": true
+        },
+        {
+          "text": " despite this, IDSA 2014 suggests prophylactic penicillin, either oral penicillin V twice daily or intramuscular benzathine penicillin every 2 to 4 weeks; erythromycin is the alternative."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ssti-india-filaria",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "lymphatic filariasis",
+          "bold": true
+        },
+        {
+          "text": " is a leading cause of recurrent leg cellulitis. Acute attacks in a filarial limb, called "
+        },
+        {
+          "text": "acute dermatolymphangioadenitis (ADLA)",
+          "bold": true
+        },
+        {
+          "text": ", are bacterial infections entering through toe webs and cracks; each attack worsens the lymphoedema. The national programme's "
+        },
+        {
+          "text": "morbidity management and disability prevention (MMDP)",
+          "bold": true
+        },
+        {
+          "text": " package teaches washing and drying the limb daily, treating toe-web fungal infection, elevation and exercise, and footwear; it cuts attacks sharply. India's antimicrobial surveillance also finds "
+        },
+        {
+          "text": "methicillin resistance in a large share of S. aureus isolates",
+          "bold": true
+        },
+        {
+          "text": ", which matters for abscesses, not for routine streptococcal cellulitis."
+        }
+      ],
+      "sources": [
+        "National Center for Vector Borne Diseases Control: Guidelines on MMDP for lymphatic filariasis",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network annual report 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-pseudo",
+      "questionId": "q-ssti-pseudo"
+    },
+    {
+      "type": "heading",
+      "id": "h-ssti-nf",
+      "level": 1,
+      "text": "Necrotising fasciitis",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-nf-types",
+      "content": [
+        {
+          "text": "Necrotising fasciitis spreads along the fascial plane, killing the vessels and nerves that run there, so "
+        },
+        {
+          "text": "the skin is the last layer to show it",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Type 1",
+          "bold": true
+        },
+        {
+          "text": " is polymicrobial: anaerobes (Bacteroides, peptostreptococci) with streptococci and gram-negative rods, after surgery, in diabetes, peripheral vascular disease or with a perineal source. "
+        },
+        {
+          "text": "Fournier gangrene",
+          "bold": true
+        },
+        {
+          "text": " is type 1 of the perineum and scrotum, usually from a urogenital or anorectal source. "
+        },
+        {
+          "text": "Type 2",
+          "bold": true
+        },
+        {
+          "text": " is monomicrobial, usually "
+        },
+        {
+          "text": "group A streptococcus",
+          "bold": true
+        },
+        {
+          "text": " (sometimes with S. aureus), and can strike a healthy young person after minor trauma, a bruise or varicella; it is often accompanied by "
+        },
+        {
+          "text": "streptococcal toxic shock",
+          "bold": true
+        },
+        {
+          "text": ". Vibrio vulnificus (seawater, cirrhosis) and Aeromonas (fresh water) give rapid monomicrobial forms."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-nf-signs",
+      "content": [
+        {
+          "text": "Early on it looks like cellulitis. What sets it apart: "
+        },
+        {
+          "text": "pain out of proportion to what you can see",
+          "bold": true
+        },
+        {
+          "text": ", swelling and tenderness "
+        },
+        {
+          "text": "beyond the red margin",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "hard, wooden induration",
+          "bold": true
+        },
+        {
+          "text": " of the subcutaneous tissue so that muscle groups cannot be felt, violaceous or "
+        },
+        {
+          "text": "haemorrhagic bullae",
+          "bold": true
+        },
+        {
+          "text": ", patches of "
+        },
+        {
+          "text": "numb skin",
+          "bold": true
+        },
+        {
+          "text": " (cutaneous nerves have died), crepitus, grey necrosis, and "
+        },
+        {
+          "text": "systemic toxicity with spread over hours despite antibiotics",
+          "bold": true
+        },
+        {
+          "text": ". Late, the skin becomes dusky and then frankly gangrenous; by then much fascia is dead."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ssti-nf-pearl",
+      "content": [
+        {
+          "text": "Pain out of proportion, swelling beyond the redness, and a patient sicker than the skin explains: call the surgeon now.",
+          "bold": true
+        },
+        {
+          "text": " Necrotising fasciitis is a surgical diagnosis; time to the theatre decides survival."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ssti-nf-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "42b26cef4e807b89180c15fe1048ef3bac645dd8c7b76bb2eeab9c4b9e2db34a",
+        "width": 1600,
+        "height": 1266
+      },
+      "alt": "Four panels. A: the skin of the right flank and hip with a small dusky purple patch inside a much larger pen-drawn outline of induration. B: axial CT of the abdomen with a low-density collection in the right posterolateral abdominal wall, marked by an asterisk. C: an open wound at surgery with cloudy grey fluid pooling over the fascia. D: an endoscopic view of a ureter with a yellow-white crust.",
+      "caption": [
+        {
+          "text": "Necrotising infection of the flank and abdominal wall, here spreading from the kidney. "
+        },
+        {
+          "text": "The pen line marks hard swelling far beyond the small dusky patch",
+          "bold": true
+        },
+        {
+          "text": " (A); the CT shows the deep collection (B); at surgery pus and gas lie along the fascia (C). Panel D shows the urinary source."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Necrotising fasciitis of the abdominal wall: skin, CT and operative findings (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13549588/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo and CT: Medicine (Baltimore) 2026;105(36):e50601, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-ssti-lrinec",
+      "caption": "The LRINEC score (laboratory risk indicator for necrotising fasciitis)",
+      "rowHeaders": true,
+      "columns": [
+        "Variable",
+        "Value",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-crp",
+          "cells": [
+            [
+              {
+                "text": "C-reactive protein"
+              }
+            ],
+            [
+              {
+                "text": "150 mg/L or more"
+              }
+            ],
+            [
+              {
+                "text": "4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-wbc",
+          "cells": [
+            [
+              {
+                "text": "White cell count"
+              }
+            ],
+            [
+              {
+                "text": "15,000 to 25,000/µL: 1; above 25,000/µL: 2"
+              }
+            ],
+            [
+              {
+                "text": "1 or 2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hb",
+          "cells": [
+            [
+              {
+                "text": "Haemoglobin"
+              }
+            ],
+            [
+              {
+                "text": "11 to 13.5 g/dL: 1; below 11 g/dL: 2"
+              }
+            ],
+            [
+              {
+                "text": "1 or 2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-na",
+          "cells": [
+            [
+              {
+                "text": "Sodium"
+              }
+            ],
+            [
+              {
+                "text": "Below 135 mmol/L"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cr",
+          "cells": [
+            [
+              {
+                "text": "Creatinine"
+              }
+            ],
+            [
+              {
+                "text": "Above 1.6 mg/dL (141 µmol/L)"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            [
+              {
+                "text": "Glucose"
+              }
+            ],
+            [
+              {
+                "text": "Above 180 mg/dL (10 mmol/L)"
+              }
+            ],
+            [
+              {
+                "text": "1"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ssti-lrinec-trap",
+      "title": "Where people go wrong: a low LRINEC as reassurance",
+      "content": [
+        {
+          "text": "LRINEC was derived retrospectively; a score of "
+        },
+        {
+          "text": "6 or more",
+          "bold": true
+        },
+        {
+          "text": " raises suspicion and 8 or more makes necrotising fasciitis likely. In later validation studies, "
+        },
+        {
+          "text": "its sensitivity at 6 was only about two in three",
+          "bold": true
+        },
+        {
+          "text": ", so a third of true cases score low, especially early and in type 2 disease. "
+        },
+        {
+          "text": "A low score never rules it out.",
+          "bold": true
+        },
+        {
+          "text": " The same goes for imaging: CT showing gas or fluid along the fascia supports the diagnosis, but "
+        },
+        {
+          "text": "absent gas does not exclude it",
+          "bold": true
+        },
+        {
+          "text": ", and no scan should delay a surgeon's look when the clinical picture is suspicious."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-nfsign",
+      "questionId": "q-ssti-nfsign"
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-finger",
+      "content": [
+        {
+          "text": "When in doubt, "
+        },
+        {
+          "text": "explore",
+          "bold": true
+        },
+        {
+          "text": ". A bedside "
+        },
+        {
+          "text": "finger test",
+          "bold": true
+        },
+        {
+          "text": " under local anaesthetic, a 2 cm incision down to the fascia, is positive when there is no bleeding, grey 'dishwater' fluid, and "
+        },
+        {
+          "text": "the finger slides easily along the plane between fat and fascia",
+          "bold": true
+        },
+        {
+          "text": ". In theatre the fascia is grey and swollen, the planes separate without resistance, and tissue goes for Gram stain and culture."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-lrinec",
+      "questionId": "q-ssti-lrinec"
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-nf-rx",
+      "content": [
+        {
+          "text": "Treatment has three parts. "
+        },
+        {
+          "text": "Surgery",
+          "bold": true
+        },
+        {
+          "text": ": radical debridement of all dead tissue, with a "
+        },
+        {
+          "text": "planned second look within 24 hours",
+          "bold": true
+        },
+        {
+          "text": " and repeated until no necrosis remains; amputation if a limb cannot be saved. "
+        },
+        {
+          "text": "Antibiotics",
+          "bold": true
+        },
+        {
+          "text": ": empirically broad, for example "
+        },
+        {
+          "text": "vancomycin (or linezolid) plus piperacillin-tazobactam or a carbapenem, plus clindamycin",
+          "bold": true
+        },
+        {
+          "text": ". Clindamycin is there to "
+        },
+        {
+          "text": "switch off toxin production",
+          "bold": true
+        },
+        {
+          "text": ": it stops protein synthesis regardless of the bacterial growth phase, where a beta-lactam works poorly against the dense, slow-growing inoculum (the Eagle effect). Once "
+        },
+        {
+          "text": "group A streptococcus",
+          "bold": true
+        },
+        {
+          "text": " is confirmed, narrow to "
+        },
+        {
+          "text": "penicillin plus clindamycin",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Support",
+          "bold": true
+        },
+        {
+          "text": ": resuscitation for septic shock; intravenous immunoglobulin is sometimes added for streptococcal toxic shock, on weak evidence. Hyperbaric oxygen must never delay surgery. Mortality is about 20%, and rises with every hour of delay."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ssti-nf-lesson",
+      "title": "Cellulitis, or something worse?",
+      "minutes": 5,
+      "reason": "Sorting real findings into 'cellulitis' and 'necrotising' boxes, then acting on a low LRINEC, rehearses the judgement the text describes and exposes the false reassurance of a score.",
+      "intro": "One patient with a red leg: sort the findings, read the score, and decide what happens tonight.",
+      "case": [
+        {
+          "text": "58-year-old man with type 2 diabetes, a graze on the shin 3 days ago. Red, swollen left leg; temperature 38.9 °C, pulse 118, BP 96/60."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Which findings fit simple cellulitis, and which should make you think of necrotising fasciitis?",
+          "why": "Each necrotising sign reflects death of the fascia and the nerves and vessels running in it; the cellulitis signs reflect inflammation of the skin alone.",
+          "bins": [
+            {
+              "id": "bin-cell",
+              "label": "Fits cellulitis"
+            },
+            {
+              "id": "bin-nf",
+              "label": "Suggests necrotising fasciitis"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-edge",
+              "text": "Warm, tender redness with an edge fading into normal skin",
+              "bin": "bin-cell",
+              "why": "A spreading erythema with a soft edge is ordinary cellulitis."
+            },
+            {
+              "id": "it-pain",
+              "text": "Pain that needs morphine, far more than the redness suggests",
+              "bin": "bin-nf",
+              "why": "Pain out of proportion is the earliest sign of fascial necrosis."
+            },
+            {
+              "id": "it-woody",
+              "text": "Hard, wooden swelling extending beyond the red margin",
+              "bin": "bin-nf",
+              "why": "Induration beyond the erythema means the process is deeper and wider than the skin shows."
+            },
+            {
+              "id": "it-bullae",
+              "text": "Violet, blood-filled blisters",
+              "bin": "bin-nf",
+              "why": "Haemorrhagic bullae come from thrombosis of the vessels feeding the skin."
+            },
+            {
+              "id": "it-numb",
+              "text": "A patch of skin he cannot feel",
+              "bin": "bin-nf",
+              "why": "Numbness means the cutaneous nerves in the fascia have died."
+            },
+            {
+              "id": "it-tinea",
+              "text": "Cracked, macerated toe webs on the same foot",
+              "bin": "bin-cell",
+              "why": "Toe-web tinea is the usual portal for streptococcal cellulitis."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-lrinec",
+          "prompt": "His LRINEC score is 5. What does it change?",
+          "adds": [
+            {
+              "text": "CRP 180 mg/L, WBC 17,000/µL, sodium 138, creatinine 1.2 mg/dL, glucose 260 mg/dL, haemoglobin 13.8 g/dL."
+            }
+          ],
+          "hint": "How sensitive is LRINEC?",
+          "why": "LRINEC misses about a third of true cases. The clinical signs in step 1 outweigh a score below 6.",
+          "options": [
+            {
+              "id": "op-reassure",
+              "text": "Reassuring: treat as cellulitis and review in the morning",
+              "why": "A score below 6 does not rule out necrotising fasciitis; his pain, bullae and numb skin do not change."
+            },
+            {
+              "id": "op-nothing",
+              "text": "Nothing: the clinical signs already demand a surgeon",
+              "right": true
+            },
+            {
+              "id": "op-ct",
+              "text": "Get a CT first; operate only if it shows gas",
+              "why": "Gas is often absent, especially in streptococcal disease; a scan must not delay exploration."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put tonight's actions in order.",
+          "hint": "Resuscitation and antibiotics run while theatre is arranged.",
+          "why": "Resuscitate and start antibiotics at once, but the definitive step is the debridement, and the second look follows within 24 hours.",
+          "items": [
+            {
+              "id": "o-resus",
+              "text": "Fluids, blood cultures and lactate"
+            },
+            {
+              "id": "o-abx",
+              "text": "Vancomycin, piperacillin-tazobactam and clindamycin"
+            },
+            {
+              "id": "o-theatre",
+              "text": "Emergency exploration and debridement"
+            },
+            {
+              "id": "o-relook",
+              "text": "Planned second look within 24 hours"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-found",
+          "prompt": "In theatre the fascia is grey and the finger slides along it. Mixed organisms grow. What type is this, and why does clindamycin stay?",
+          "why": "Diabetes and a polymicrobial culture make this type 1. Clindamycin adds anaerobic cover and toxin suppression; it is narrowed only once the organisms and the wound allow.",
+          "answer": [
+            {
+              "text": "Type 1 (polymicrobial) necrotising fasciitis in a man with diabetes. Clindamycin covers anaerobes and switches off toxin production; broad cover continues until the debridements are complete and cultures guide narrowing."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Simple cellulitis is warm, tender redness with a soft edge, often from toe-web tinea. Necrotising fasciitis adds pain out of proportion, woody swelling beyond the redness, haemorrhagic bullae, numb skin and toxicity. A LRINEC below 6 does not rule it out, and absent gas on CT does not either: a patient with these signs goes to theatre. Resuscitate, take cultures, give vancomycin, piperacillin-tazobactam and clindamycin, explore and debride, and look again within 24 hours. Diabetes with mixed organisms is type 1; clindamycin covers anaerobes and suppresses toxin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-clinda",
+      "questionId": "q-ssti-clinda"
+    },
+    {
+      "type": "heading",
+      "id": "h-ssti-muscle",
+      "level": 1,
+      "text": "Pyomyositis and gas gangrene",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-pyo",
+      "content": [
+        {
+          "text": "Pyomyositis",
+          "bold": true
+        },
+        {
+          "text": " is pus within a large skeletal muscle, usually from transient bacteraemia seeding muscle damaged by exercise or a blow. "
+        },
+        {
+          "text": "S. aureus causes about 90%",
+          "bold": true
+        },
+        {
+          "text": ". It was called "
+        },
+        {
+          "text": "tropical pyomyositis",
+          "bold": true
+        },
+        {
+          "text": " because it is common in hot countries, but it is now seen worldwide in HIV, diabetes, malignancy and malnutrition. The thigh, gluteal muscles and iliopsoas are typical. It moves in three stages: an "
+        },
+        {
+          "text": "invasive stage",
+          "bold": true
+        },
+        {
+          "text": " of crampy pain and a woody muscle with little fever; a "
+        },
+        {
+          "text": "suppurative stage",
+          "bold": true
+        },
+        {
+          "text": " at about 10 to 21 days, with fever, tenderness and pus on aspiration, when most present; and a "
+        },
+        {
+          "text": "late stage",
+          "bold": true
+        },
+        {
+          "text": " of septic shock and metastatic abscesses."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-pyo-rx",
+      "content": [
+        {
+          "text": "MRI is the best test",
+          "bold": true
+        },
+        {
+          "text": ", showing muscle oedema and a rim-enhancing collection; ultrasound and CT also find it and guide the needle. Treatment is "
+        },
+        {
+          "text": "drainage, by needle or open surgery, plus an anti-staphylococcal antibiotic",
+          "bold": true
+        },
+        {
+          "text": ": cefazolin or cloxacillin, or vancomycin where MRSA is likely, for about 3 to 4 weeks guided by response. An iliopsoas abscess makes the patient hold the hip flexed and limp; it mimics a septic hip or appendicitis. "
+        },
+        {
+          "text": "Secondary psoas abscess",
+          "bold": true
+        },
+        {
+          "text": " comes from the spine (tuberculosis is the classic Indian cause; see the tuberculosis note), the bowel (Crohn disease) or the kidney, so look for the source."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ssti-pyo-ct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e7fef0602c7af1785338b239257a162708bc44b3ad5b78fd6bfd53d8f9e7d6ce",
+        "width": 750,
+        "height": 204
+      },
+      "alt": "Three contrast CT images of the abdomen and pelvis, one axial (A) and two coronal (B, C). Red arrows point to a swollen right psoas muscle containing a low-density collection with enhancing walls and septa, extending down into the iliacus.",
+      "caption": [
+        {
+          "text": "Pyomyositis of the right psoas and iliacus on contrast CT: "
+        },
+        {
+          "text": "a swollen muscle holding a multiloculated, rim-enhancing collection",
+          "bold": true
+        },
+        {
+          "text": " (arrows). A collection like this is drained under image guidance."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Contrast CT: multiloculated abscess in the right psoas and iliacus muscles (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13054438/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(3):e104844, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-pyo",
+      "questionId": "q-ssti-pyo"
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-gasg",
+      "content": [
+        {
+          "text": "Gas gangrene (clostridial myonecrosis)",
+          "bold": true
+        },
+        {
+          "text": " is a fulminant infection of healthy muscle. "
+        },
+        {
+          "text": "Traumatic",
+          "bold": true
+        },
+        {
+          "text": " gas gangrene follows deep, dirty, devitalised wounds: crush injuries, road and farm accidents, gunshot wounds, and "
+        },
+        {
+          "text": "septic abortion",
+          "bold": true
+        },
+        {
+          "text": "; the cause is "
+        },
+        {
+          "text": "Clostridium perfringens",
+          "bold": true
+        },
+        {
+          "text": ", whose "
+        },
+        {
+          "text": "alpha toxin",
+          "bold": true
+        },
+        {
+          "text": " (a phospholipase) destroys cell membranes, lyses red cells and depresses the heart. Within a day or so of injury comes "
+        },
+        {
+          "text": "sudden severe pain",
+          "bold": true
+        },
+        {
+          "text": ", then swelling, tense "
+        },
+        {
+          "text": "bronze or purple skin",
+          "bold": true
+        },
+        {
+          "text": ", haemorrhagic bullae, a thin brown sweet-smelling discharge, and crepitus. Gram stain of the fluid shows "
+        },
+        {
+          "text": "large, boxcar-shaped gram-positive rods with few neutrophils",
+          "bold": true
+        },
+        {
+          "text": ", because the toxin kills them. Shock, haemolysis and renal failure follow."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-septicum",
+      "content": [
+        {
+          "text": "Spontaneous (non-traumatic) gas gangrene",
+          "bold": true
+        },
+        {
+          "text": " is due to "
+        },
+        {
+          "text": "Clostridium septicum",
+          "bold": true
+        },
+        {
+          "text": ", which enters from the bowel. It strikes patients with "
+        },
+        {
+          "text": "colon cancer",
+          "bold": true
+        },
+        {
+          "text": ", neutropenia or other bowel lesions; a patient who survives it needs "
+        },
+        {
+          "text": "colonoscopy",
+          "bold": true
+        },
+        {
+          "text": ". Treatment of any clostridial myonecrosis is "
+        },
+        {
+          "text": "emergency, extensive debridement or amputation",
+          "bold": true
+        },
+        {
+          "text": " with "
+        },
+        {
+          "text": "penicillin plus clindamycin",
+          "bold": true
+        },
+        {
+          "text": "; hyperbaric oxygen is an adjunct only where it does not delay surgery."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ssti-deep-table",
+      "caption": "Deep infections compared",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Necrotising fasciitis",
+        "Pyomyositis",
+        "Clostridial gas gangrene"
+      ],
+      "rows": [
+        {
+          "id": "r-plane",
+          "cells": [
+            [
+              {
+                "text": "Tissue"
+              }
+            ],
+            [
+              {
+                "text": "Fascia and fat"
+              }
+            ],
+            [
+              {
+                "text": "Muscle (abscess)"
+              }
+            ],
+            [
+              {
+                "text": "Muscle (necrosis)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-org",
+          "cells": [
+            [
+              {
+                "text": "Main organism"
+              }
+            ],
+            [
+              {
+                "text": "Mixed (type 1); group A streptococcus (type 2)"
+              }
+            ],
+            [
+              {
+                "text": "S. aureus"
+              }
+            ],
+            [
+              {
+                "text": "C. perfringens; C. septicum when spontaneous"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pace",
+          "cells": [
+            [
+              {
+                "text": "Pace"
+              }
+            ],
+            [
+              {
+                "text": "Hours to days"
+              }
+            ],
+            [
+              {
+                "text": "Days to weeks"
+              }
+            ],
+            [
+              {
+                "text": "Hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            [
+              {
+                "text": "Gas"
+              }
+            ],
+            [
+              {
+                "text": "Type 1 often; type 2 rarely"
+              }
+            ],
+            [
+              {
+                "text": "No"
+              }
+            ],
+            [
+              {
+                "text": "Yes, in muscle"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            [
+              {
+                "text": "Key treatment"
+              }
+            ],
+            [
+              {
+                "text": "Debridement, broad antibiotics with clindamycin"
+              }
+            ],
+            [
+              {
+                "text": "Drainage, anti-staphylococcal antibiotic"
+              }
+            ],
+            [
+              {
+                "text": "Debridement or amputation, penicillin and clindamycin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ssti-india-pyo",
+      "content": [
+        {
+          "text": "Pyomyositis is "
+        },
+        {
+          "text": "common in Indian children and young adults",
+          "bold": true
+        },
+        {
+          "text": ", often in the thigh or iliopsoas after exercise or a fall, and is frequently first called a septic hip, a DVT or a sprain. Indian series describe "
+        },
+        {
+          "text": "Panton-Valentine leukocidin (PVL) positive S. aureus",
+          "bold": true
+        },
+        {
+          "text": ", which forms multiple abscesses, and a rising share of MRSA. "
+        },
+        {
+          "text": "Gas gangrene",
+          "bold": true
+        },
+        {
+          "text": " still follows road and farm crush injuries and "
+        },
+        {
+          "text": "unsafe abortion",
+          "bold": true
+        },
+        {
+          "text": ": every septic abortion with uterine tenderness, haemolysis and shock needs clostridial infection considered and an urgent laparotomy discussed."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition 2019",
+        "Indian case series on tropical pyomyositis in the Indian Journal of Paediatrics and J Assoc Physicians India"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-septicum",
+      "questionId": "q-ssti-septicum"
+    },
+    {
+      "type": "heading",
+      "id": "h-ssti-clues",
+      "level": 1,
+      "text": "Clues to an unusual organism",
+      "minutes": 3
+    },
+    {
+      "type": "table",
+      "id": "b-ssti-clue-table",
+      "caption": "Exposure, organism and what to give",
+      "rowHeaders": true,
+      "columns": [
+        "Exposure",
+        "Organism",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-dog",
+          "cells": [
+            [
+              {
+                "text": "Dog or cat bite"
+              }
+            ],
+            [
+              {
+                "text": "Pasteurella multocida (cat bites most); Capnocytophaga canimorsus (dog, deadly after splenectomy)"
+              }
+            ],
+            [
+              {
+                "text": "Amoxicillin-clavulanate; give pre-emptively for 3 to 5 days after high-risk bites (cat, hand, deep, immunosuppressed, asplenic)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-human",
+          "cells": [
+            [
+              {
+                "text": "Human bite, clenched-fist injury"
+              }
+            ],
+            [
+              {
+                "text": "Eikenella corrodens, streptococci, oral anaerobes"
+              }
+            ],
+            [
+              {
+                "text": "Amoxicillin-clavulanate; explore the knuckle for joint or tendon injury"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sea",
+          "cells": [
+            [
+              {
+                "text": "Seawater, raw shellfish, cirrhosis"
+              }
+            ],
+            [
+              {
+                "text": "Vibrio vulnificus"
+              }
+            ],
+            [
+              {
+                "text": "Doxycycline plus ceftazidime or ceftriaxone; early debridement"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fresh",
+          "cells": [
+            [
+              {
+                "text": "Fresh water, leeches"
+              }
+            ],
+            [
+              {
+                "text": "Aeromonas hydrophila"
+              }
+            ],
+            [
+              {
+                "text": "Fluoroquinolone or third-generation cephalosporin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fish",
+          "cells": [
+            [
+              {
+                "text": "Fish, meat or poultry handlers"
+              }
+            ],
+            [
+              {
+                "text": "Erysipelothrix rhusiopathiae (erysipeloid)"
+              }
+            ],
+            [
+              {
+                "text": "Penicillin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tank",
+          "cells": [
+            [
+              {
+                "text": "Fish tanks, swimming pools"
+              }
+            ],
+            [
+              {
+                "text": "Mycobacterium marinum: nodules along the lymphatics"
+              }
+            ],
+            [
+              {
+                "text": "Clarithromycin with ethambutol for months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neut",
+          "cells": [
+            [
+              {
+                "text": "Neutropenia"
+              }
+            ],
+            [
+              {
+                "text": "Pseudomonas aeruginosa: ecthyma gangrenosum"
+              }
+            ],
+            [
+              {
+                "text": "Antipseudomonal beta-lactam"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ssti-diab",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "diabetes",
+          "bold": true
+        },
+        {
+          "text": ", a foot infection is its own entity: polymicrobial when chronic, graded by IWGDF/IDSA 2023, and often sitting on bone. Its grading and treatment are in the diabetic foot note (dmc-nerve-foot-heart); osteomyelitis under an ulcer is in the osteomyelitis note. Animal bites also need "
+        },
+        {
+          "text": "rabies and tetanus",
+          "bold": true
+        },
+        {
+          "text": " prophylaxis decided at the same visit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ssti-q-bite",
+      "questionId": "q-ssti-bite"
+    },
+    {
+      "type": "summary",
+      "id": "b-ssti-summary",
+      "points": [
+        {
+          "id": "p-layer",
+          "text": [
+            {
+              "text": "Layer predicts organism: erysipelas (sharp edge) and cellulitis are streptococcal; furuncles and abscesses are staphylococcal."
+            }
+          ]
+        },
+        {
+          "id": "p-pus",
+          "text": [
+            {
+              "text": "IDSA 2014: purulent means drain (and cover MRSA if systemic signs); non-purulent means a beta-lactam against streptococci, about 5 days."
+            }
+          ]
+        },
+        {
+          "id": "p-mimic",
+          "text": [
+            {
+              "text": "Bilateral red legs are rarely cellulitis: think venous stasis."
+            }
+          ]
+        },
+        {
+          "id": "p-recur",
+          "text": [
+            {
+              "text": "Recurrent cellulitis: treat tinea and lymphoedema; penicillin prophylaxis for 3 to 4 or more attacks a year."
+            }
+          ]
+        },
+        {
+          "id": "p-nf",
+          "text": [
+            {
+              "text": "Necrotising fasciitis: pain out of proportion, woody swelling beyond the redness, bullae, numb skin, toxicity. Operate; LRINEC and CT cannot rule it out."
+            }
+          ]
+        },
+        {
+          "id": "p-clinda",
+          "text": [
+            {
+              "text": "Clindamycin switches off toxin; group A strep: penicillin plus clindamycin."
+            }
+          ]
+        },
+        {
+          "id": "p-pyo",
+          "text": [
+            {
+              "text": "Pyomyositis: S. aureus, thigh and psoas, MRI, drain plus anti-staphylococcal therapy."
+            }
+          ]
+        },
+        {
+          "id": "p-gas",
+          "text": [
+            {
+              "text": "Gas gangrene: C. perfringens after dirty trauma or septic abortion; C. septicum spontaneously, so look for colon cancer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ssti-abscess",
+      "stem": "A 24-year-old has a 4 cm fluctuant, tender swelling on the thigh with a rim of redness. He is afebrile and well. What is the main treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Incision and drainage"
+        },
+        {
+          "key": "B",
+          "text": "Oral cephalexin for 10 days"
+        },
+        {
+          "key": "C",
+          "text": "Intravenous vancomycin"
+        },
+        {
+          "key": "D",
+          "text": "Warm compresses and review in a week"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Antibiotics feel like the treatment for any infection, but they cannot sterilise a walled-off collection of pus.",
+          "C": "MRSA causes many abscesses, but intravenous therapy is for severe disease; this man is well.",
+          "D": "Warm compresses help a small furuncle point, but a 4 cm fluctuant abscess needs drainage."
+        },
+        "whyRight": "A fluctuant abscess is purulent infection: IDSA 2014 makes incision and drainage the main treatment. An oral anti-MRSA agent is added for systemic signs, extensive cellulitis or immunosuppression, and trials suggest a modest gain from adding one routinely.",
+        "memoryCues": [
+          "Pus means a knife."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not reach the pus.",
+          "C": "For severe purulent infection.",
+          "D": "Too little for a fluctuant abscess."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ssti",
+        "abscess"
+      ],
+      "teaches": [
+        "b-ssti-abscess",
+        "b-ssti-idsa"
+      ]
+    },
+    {
+      "id": "q-ssti-pseudo",
+      "stem": "A 70-year-old woman has red, warm, itchy skin over both shins for three weeks. She has no fever, varicose veins and pitting oedema. The white cell count is normal. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Venous stasis dermatitis"
+        },
+        {
+          "key": "B",
+          "text": "Bilateral cellulitis"
+        },
+        {
+          "key": "C",
+          "text": "Erysipelas"
+        },
+        {
+          "key": "D",
+          "text": "Necrotising fasciitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Red, warm legs look like cellulitis, but cellulitis is almost always one-sided, painful and often febrile.",
+          "C": "Erysipelas is bright red and raised with a sharp edge, unilateral, and comes with fever.",
+          "D": "Necrotising fasciitis is painful and toxic within hours to days, not three weeks of itch."
+        },
+        "whyRight": "Bilateral, itchy, chronic redness with varicose veins and oedema is venous stasis dermatitis, the commonest pseudocellulitis. It needs compression and emollients, not antibiotics.",
+        "memoryCues": [
+          "Two red legs: think veins, not bugs."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Bilateral cellulitis is rare.",
+          "C": "Unilateral, sharp-edged, febrile.",
+          "D": "Acute and toxic."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ssti",
+        "cellulitis",
+        "mimics"
+      ],
+      "teaches": [
+        "b-ssti-pseudo-trap"
+      ]
+    },
+    {
+      "id": "q-ssti-nfsign",
+      "stem": "Which finding most strongly suggests necrotising fasciitis rather than cellulitis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hard swelling and tenderness extending beyond the margin of redness"
+        },
+        {
+          "key": "B",
+          "text": "A temperature of 38.5 °C"
+        },
+        {
+          "key": "C",
+          "text": "A raised, sharply demarcated red edge"
+        },
+        {
+          "key": "D",
+          "text": "Tender inguinal lymph nodes"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fever means systemic infection, but plain cellulitis and erysipelas cause fever too.",
+          "C": "A sharp raised edge is the sign of erysipelas, an upper-dermal infection.",
+          "D": "Lymphangitis and nodes come with streptococcal cellulitis."
+        },
+        "whyRight": "Necrotising fasciitis spreads along the fascia under normal-looking skin, so induration and tenderness reach beyond the erythema. With pain out of proportion, bullae and numbness, it means a surgeon must look.",
+        "memoryCues": [
+          "Swelling beyond the redness: the fascia is ahead of the skin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Non-specific.",
+          "C": "Erysipelas.",
+          "D": "Cellulitis."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ssti",
+        "necrotising fasciitis"
+      ],
+      "teaches": [
+        "b-ssti-nf-signs",
+        "b-ssti-nf-pearl"
+      ]
+    },
+    {
+      "id": "q-ssti-lrinec",
+      "stem": "A patient with suspected necrotising fasciitis of the thigh has pain out of proportion and bullae. Her LRINEC score is 3 and a CT shows no gas. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent surgical exploration"
+        },
+        {
+          "key": "B",
+          "text": "Intravenous cefazolin and review in 12 hours"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the thigh before deciding"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the LRINEC score in 6 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The score and the scan seem reassuring, but neither rules necrotising fasciitis out, and delay raises mortality.",
+          "C": "MRI is sensitive but slow, and still cannot replace a surgeon's look when the signs are there.",
+          "D": "Waiting for a score to rise wastes the hours that decide survival."
+        },
+        "whyRight": "LRINEC misses about a third of cases and gas is often absent, especially in streptococcal type 2 disease. Clinical signs of necrotising infection mean exploration now.",
+        "memoryCues": [
+          "Scores and scans can't rule it out; the surgeon can."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats cellulitis, risks death.",
+          "C": "Delays surgery.",
+          "D": "Delays surgery."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          },
+          {
+            "source": "Fernando SM et al. Necrotizing soft tissue infection: diagnostic accuracy of physical examination, imaging, and LRINEC score. Ann Surg 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ssti",
+        "necrotising fasciitis",
+        "LRINEC"
+      ],
+      "teaches": [
+        "b-ssti-lrinec-trap"
+      ]
+    },
+    {
+      "id": "q-ssti-clinda",
+      "stem": "Group A streptococcus grows from the fascia of a patient with necrotising fasciitis and toxic shock. Why is clindamycin added to penicillin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It suppresses toxin production"
+        },
+        {
+          "key": "B",
+          "text": "It covers penicillin-resistant group A streptococci"
+        },
+        {
+          "key": "C",
+          "text": "It adds anaerobic cover"
+        },
+        {
+          "key": "D",
+          "text": "It penetrates abscess cavities better"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Group A streptococcus has stayed susceptible to penicillin; clindamycin is not added for resistance.",
+          "C": "Anaerobic cover matters in type 1 disease, but this is monomicrobial streptococcal infection.",
+          "D": "Penetration sounds plausible, but debridement, not drug penetration, deals with dead tissue."
+        },
+        "whyRight": "Clindamycin inhibits bacterial protein synthesis whatever the growth phase, so it shuts off toxin and M-protein production in a large, slow-growing inoculum where penicillin is less effective (the Eagle effect).",
+        "memoryCues": [
+          "Clindamycin: switch off the toxin factory."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "GAS remains penicillin-susceptible.",
+          "C": "Relevant to type 1, not here.",
+          "D": "Not the reason."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ssti",
+        "necrotising fasciitis",
+        "clindamycin"
+      ],
+      "teaches": [
+        "b-ssti-nf-rx"
+      ]
+    },
+    {
+      "id": "q-ssti-pyo",
+      "stem": "A 16-year-old from a village in Odisha has had thigh pain for 2 weeks after a football game, now with fever. The thigh is swollen and woody; the hip moves freely. What is the most likely organism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Staphylococcus aureus"
+        },
+        {
+          "key": "B",
+          "text": "Clostridium perfringens"
+        },
+        {
+          "key": "C",
+          "text": "Mycobacterium tuberculosis"
+        },
+        {
+          "key": "D",
+          "text": "Group A streptococcus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A swollen limb with fever suggests gas gangrene to some, but that follows dirty wounds and kills in hours, not weeks.",
+          "C": "TB causes cold abscesses, but in the psoas from the spine, not in a thigh muscle after exercise.",
+          "D": "Group A streptococcus causes myositis rarely and with toxicity in hours."
+        },
+        "whyRight": "Exercise injury, a woody muscle, then fever at about two weeks is the suppurative stage of pyomyositis. S. aureus causes about 90%.",
+        "memoryCues": [
+          "Pyomyositis: think staph, think thigh."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Gas gangrene: hours, after trauma.",
+          "C": "Secondary psoas abscess.",
+          "D": "Rare cause."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ssti",
+        "pyomyositis"
+      ],
+      "teaches": [
+        "b-ssti-pyo"
+      ]
+    },
+    {
+      "id": "q-ssti-septicum",
+      "stem": "A 66-year-old with no injury develops sudden severe pain in the thigh, crepitus and shock. Clostridium septicum grows in the blood. After he survives, what investigation is essential?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colonoscopy"
+        },
+        {
+          "key": "B",
+          "text": "Echocardiography"
+        },
+        {
+          "key": "C",
+          "text": "HIV test"
+        },
+        {
+          "key": "D",
+          "text": "Bone marrow biopsy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bacteraemia often prompts an echo, but C. septicum is not an endocarditis organism; its source is the bowel.",
+          "C": "HIV is worth testing in many infections, but it is not the link with C. septicum.",
+          "D": "Neutropenia does predispose, but a bone marrow biopsy is not the first step without a low count."
+        },
+        "whyRight": "Spontaneous gas gangrene from C. septicum enters through the bowel wall, and colon cancer is the classic association. Colonoscopy is essential.",
+        "memoryCues": [
+          "Septicum: search the colon."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the source.",
+          "C": "Not the association.",
+          "D": "Only if counts are abnormal."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ssti",
+        "gas gangrene"
+      ],
+      "teaches": [
+        "b-ssti-septicum"
+      ]
+    },
+    {
+      "id": "q-ssti-bite",
+      "stem": "A 40-year-old who had a splenectomy is bitten on the hand by a dog. Which organism makes pre-emptive amoxicillin-clavulanate essential?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capnocytophaga canimorsus"
+        },
+        {
+          "key": "B",
+          "text": "Erysipelothrix rhusiopathiae"
+        },
+        {
+          "key": "C",
+          "text": "Vibrio vulnificus"
+        },
+        {
+          "key": "D",
+          "text": "Eikenella corrodens"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Erysipelothrix is an animal organism, but from fish and meat handling, not dog bites.",
+          "C": "Vibrio vulnificus kills patients with cirrhosis after seawater exposure.",
+          "D": "Eikenella is the organism of human bites."
+        },
+        "whyRight": "Capnocytophaga canimorsus from dog saliva can cause fulminant sepsis and gangrene in asplenic patients. A hand bite in an asplenic patient is high-risk: give amoxicillin-clavulanate at once.",
+        "memoryCues": [
+          "Dog bite, no spleen: Capnocytophaga."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Fish handlers.",
+          "C": "Seawater, cirrhosis.",
+          "D": "Human bites."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ssti",
+        "bites"
+      ],
+      "teaches": [
+        "b-ssti-clue-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ssti-erysip",
+      "front": "Erysipelas versus cellulitis at the bedside?",
+      "back": "Erysipelas: upper dermis, raised sharp edge, streptococcal. Cellulitis: deeper, edge fades into normal skin.",
+      "sourceBlockId": "b-ssti-layers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-pus",
+      "front": "IDSA 2014 first split of skin infection?",
+      "back": "Purulent (abscess, furuncle: S. aureus, drain) versus non-purulent (cellulitis: streptococci, beta-lactam).",
+      "sourceBlockId": "b-ssti-idsa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-abscess-abx",
+      "front": "When does a drained abscess need an anti-MRSA antibiotic (IDSA 2014)?",
+      "back": "Systemic signs, extensive cellulitis, immunosuppression or failed drainage.",
+      "sourceBlockId": "b-ssti-abscess",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-pseudo",
+      "front": "Bilateral red, itchy legs without fever?",
+      "back": "Usually venous stasis dermatitis, not cellulitis.",
+      "sourceBlockId": "b-ssti-pseudo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-adla",
+      "front": "Recurrent leg cellulitis in a filarial limb is called?",
+      "back": "Acute dermatolymphangioadenitis (ADLA): prevented by limb hygiene and toe-web care (MMDP).",
+      "sourceBlockId": "b-ssti-india-filaria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-nf-signs",
+      "front": "Signs that separate necrotising fasciitis from cellulitis?",
+      "back": "Pain out of proportion, woody swelling beyond the redness, haemorrhagic bullae, numb skin, toxicity, crepitus.",
+      "sourceBlockId": "b-ssti-nf-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-nf-types",
+      "front": "Type 1 versus type 2 necrotising fasciitis?",
+      "back": "Type 1: polymicrobial, diabetes, surgery, perineum (Fournier). Type 2: group A streptococcus, healthy people after minor trauma.",
+      "sourceBlockId": "b-ssti-nf-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-lrinec",
+      "front": "LRINEC cut-off and its main limit?",
+      "back": "6 or more is suspicious; sensitivity about two in three, so a low score never rules it out.",
+      "sourceBlockId": "b-ssti-lrinec-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-finger",
+      "front": "Positive finger test?",
+      "back": "No bleeding, dishwater fluid, and the finger slides easily along the fascial plane.",
+      "sourceBlockId": "b-ssti-finger",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-clinda",
+      "front": "Why clindamycin in necrotising streptococcal infection?",
+      "back": "It halts toxin synthesis regardless of growth phase (Eagle effect).",
+      "sourceBlockId": "b-ssti-nf-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-pyo",
+      "front": "Pyomyositis: organism and best imaging?",
+      "back": "S. aureus in about 90%; MRI.",
+      "sourceBlockId": "b-ssti-pyo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-psoas",
+      "front": "Secondary psoas abscess: sources to look for?",
+      "back": "Spine (TB), bowel (Crohn disease), kidney.",
+      "sourceBlockId": "b-ssti-pyo-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-perf",
+      "front": "Gram stain of gas gangrene?",
+      "back": "Large boxcar gram-positive rods with few neutrophils (alpha toxin kills them).",
+      "sourceBlockId": "b-ssti-gasg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-septicum",
+      "front": "Spontaneous gas gangrene with C. septicum: what to look for?",
+      "back": "Colon cancer (or neutropenia): colonoscopy.",
+      "sourceBlockId": "b-ssti-septicum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ssti-capno",
+      "front": "Dog bite in an asplenic patient: the feared organism?",
+      "back": "Capnocytophaga canimorsus.",
+      "sourceBlockId": "b-ssti-clue-table",
+      "kind": "manual",
+      "sourcePart": "r-dog"
+    },
+    {
+      "id": "c-ssti-vibrio",
+      "front": "Seawater wound in cirrhosis with bullae and shock?",
+      "back": "Vibrio vulnificus: doxycycline plus a third-generation cephalosporin, and debridement.",
+      "sourceBlockId": "b-ssti-clue-table",
+      "kind": "manual",
+      "sourcePart": "r-sea"
+    }
+  ]
+}

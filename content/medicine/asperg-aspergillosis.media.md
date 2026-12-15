@@ -46,3 +46,27 @@ checked against the article XML (i07 is Figure 7). Not used by any other note.
 9. Posaconazole prophylaxis indications: AML/MDS induction and allogeneic HSCT with GVHD (IDSA 2016).
 10. A. terreus intrinsic resistance to amphotericin B; A. flavus as the leading species in Indian sinus and
     corneal disease.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against ISHAM-AWG 2024 (Agarwal, Eur Respir J 2024;63:2400061, full text read), ESCMID/ERS CPA 2016,
+IDSA 2016 and EORTC/MSGERC 2020.
+
+- Item 1, fixed: the 2024 imaging criterion also accepts fleeting opacities on the chest film; total IgE below 500
+  is accepted when all other criteria are met; high-attenuation mucus is pathognomonic on its own. List, card
+  `c-asp-abpa-two` and the Q on essential criteria (option D explanation) updated.
+- Screening, fixed: ISHAM 2024 screens all newly diagnosed adult asthmatics in tertiary care (children only with
+  difficult asthma), specific IgE preferred over skin test. Old text limited it to difficult asthma.
+- Item 2 confirmed: prednisolone 0.5 mg/kg/day 2 to 4 weeks then taper over about 4 months; itraconazole 400 mg/day
+  for 4 months; combination for recurrent exacerbations (2 or more in 1 to 2 years); response at 8 to 12 weeks with
+  IgE fall of 20% or more; biologics for treatment-dependent ABPA.
+- Item 5, fixed: vague Sehgal line and the unconfirmed "NTEP guidance on post-TB lung disease, 2024" removed (the
+  only NTEP page found is a draft annexure that does not mention CPA). Replaced with Sehgal IS et al., Lancet Infect
+  Dis 2022 (Chandigarh RCT, 164 patients: relapse at 2 years 10% with 12 months vs 38% with 6 months of
+  itraconazole) and Denning DW et al., IJID Regions 2022 (TB-related CPA in India about 1.5 million, 5-year
+  prevalence). One sentence on each added to `b-asp-india-cpa`.
+- Items 3, 4, 6 to 10 confirmed against the named guidelines; isavuconazole is listed as an alternative primary
+  therapy in IDSA 2016.
+- No 2025 ESCMID/ECMM aspergillosis guideline found; the latest European one is ESCMID-ECMM-ERS 2017/2018.
+- Still uncertain: "roughly one in ten" ABPA in Indian asthma clinics (pooled about 13% in 2009 meta-analysis); kept
+  as approximate.
