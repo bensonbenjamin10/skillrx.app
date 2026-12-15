@@ -1,0 +1,1733 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "viralresp-covid19",
+    "title": "COVID-19: severity, treatment and long COVID",
+    "book": "harrisons-21e",
+    "chapter": 199,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "COVID-19",
+      "SARS-CoV-2",
+      "Coronavirus disease",
+      "Long COVID",
+      "Post COVID-19 condition",
+      "Nirmatrelvir-ritonavir",
+      "Paxlovid",
+      "Remdesivir",
+      "Molnupiravir",
+      "COVID-associated mucormycosis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1504,
+      "to": 1514
+    },
+    "guidelines": [
+      "WHO Therapeutics and COVID-19: living guideline (latest version, 2025)",
+      "WHO Clinical management of COVID-19: living guideline",
+      "AIIMS/ICMR National Task Force/JMG: Clinical guidance for management of adult COVID-19 (revised 2023)",
+      "WHO SAGE Roadmap for prioritizing uses of COVID-19 vaccines (2023, updated)",
+      "WHO clinical case definition of post COVID-19 condition (2021)",
+      "IDSA Guidelines on the Treatment and Management of Patients with COVID-19"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T20:30:00Z"
+  },
+  "warmup": [
+    "q-cov-severity",
+    "q-cov-pax"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cov-virus",
+      "level": 1,
+      "text": "The virus and how it spreads",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cov-virus",
+      "content": [
+        {
+          "text": "SARS-CoV-2 is an enveloped, positive-sense RNA "
+        },
+        {
+          "text": "betacoronavirus",
+          "bold": true
+        },
+        {
+          "text": ", a close relative of the 2003 SARS virus. Its "
+        },
+        {
+          "text": "spike protein binds ACE2",
+          "bold": true
+        },
+        {
+          "text": " on cells of the nose, lung, gut, blood vessels and heart, and the host protease "
+        },
+        {
+          "text": "TMPRSS2",
+          "bold": true
+        },
+        {
+          "text": " primes the spike for entry. ACE2 in so many tissues helps explain why COVID-19 is more than a lung illness: clots, myocarditis, kidney injury and loss of smell all follow from it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-variants",
+      "content": [
+        {
+          "text": "The virus keeps changing. Each wave since late 2021 has been an "
+        },
+        {
+          "text": "Omicron",
+          "bold": true
+        },
+        {
+          "text": " lineage, and the strains of 2024 to 2026 descend from Omicron JN.1. Omicron spreads faster, has a "
+        },
+        {
+          "text": "shorter incubation (about 3 days)",
+          "bold": true
+        },
+        {
+          "text": ", and infects the upper airway more than the lung, so for a vaccinated or previously infected person the illness is milder than with the earlier Delta virus. Spike changes also let it escape older vaccines and almost all monoclonal antibodies, which is why vaccines are updated and why those antibodies are no longer used."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-spread",
+      "content": [
+        {
+          "text": "Spread is mainly by "
+        },
+        {
+          "text": "respiratory particles in the air",
+          "bold": true
+        },
+        {
+          "text": ", from large droplets at close range to fine aerosols that hang in poorly ventilated rooms; surfaces matter little. People are most infectious from "
+        },
+        {
+          "text": "1 to 2 days before symptoms to about 5 days after",
+          "bold": true
+        },
+        {
+          "text": ", and people without symptoms also spread it. That is why ventilation, masks in crowded indoor spaces and staying home while ill work, and why fever screening alone misses cases."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cov-spread-pearl",
+      "content": [
+        {
+          "text": "Infectiousness peaks around the day symptoms start",
+          "bold": true
+        },
+        {
+          "text": ", not at the height of illness. Contact tracing therefore looks back two days before the first symptom."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-receptor",
+      "questionId": "q-cov-receptor"
+    },
+    {
+      "type": "heading",
+      "id": "h-cov-clinical",
+      "level": 1,
+      "text": "The illness, its severity and its tests",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cov-clinical",
+      "content": [
+        {
+          "text": "Most infections now cause fever, sore throat, cough, runny nose, fatigue and body ache for a few days. Loss of smell and taste, common with the early strains, is less frequent with Omicron. Severe illness is most likely in "
+        },
+        {
+          "text": "older people, the unvaccinated, the immunocompromised, and people with diabetes, obesity, chronic kidney, heart or lung disease",
+          "bold": true
+        },
+        {
+          "text": ". In those who worsen, the turn usually comes in the "
+        },
+        {
+          "text": "second week (around days 7 to 10)",
+          "bold": true
+        },
+        {
+          "text": ", when an inflammatory phase follows the viral one: breathlessness, falling oxygen saturation and rising CRP, D-dimer, ferritin and LDH, with lymphopenia."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cov-silent-pearl",
+      "content": [
+        {
+          "text": "Patients can be hypoxic without feeling breathless ("
+        },
+        {
+          "text": "silent hypoxia",
+          "bold": true
+        },
+        {
+          "text": "). Check SpO2 with a pulse oximeter, at rest and after a short walk, in anyone at risk; a fall on exertion is an early warning."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cov-severity",
+      "caption": "How severe is it? WHO and India side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "WHO",
+        "India (AIIMS/ICMR clinical guidance)"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "Mild or non-severe",
+            "No sign of severe or critical disease",
+            "Mild: upper respiratory symptoms, no breathlessness or hypoxia"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Moderate",
+            "No separate WHO grade (counted as non-severe)",
+            "Moderate: breathlessness, respiratory rate 24 or more, or SpO2 90 to 93% on room air"
+          ]
+        },
+        {
+          "id": "r-severe",
+          "cells": [
+            "Severe",
+            "SpO2 under 90% on room air, respiratory rate over 30, or signs of severe respiratory distress",
+            "Severe: respiratory rate over 30 or SpO2 under 90% on room air"
+          ]
+        },
+        {
+          "id": "r-critical",
+          "cells": [
+            "Critical",
+            "ARDS, sepsis, septic shock, or a need for ventilation or vasopressors",
+            "Within severe: needs ICU care"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-tests",
+      "content": [
+        {
+          "text": "RT-PCR",
+          "bold": true
+        },
+        {
+          "text": " on a nasal or nasopharyngeal swab is the reference test. A "
+        },
+        {
+          "text": "rapid antigen test",
+          "bold": true
+        },
+        {
+          "text": " is quick and cheap and a positive result in a person with symptoms can be trusted, but it misses infections with a low viral load, so a "
+        },
+        {
+          "text": "negative antigen test in a symptomatic person is followed by RT-PCR",
+          "bold": true
+        },
+        {
+          "text": " or a repeat test after 48 hours. PCR can stay positive for weeks after recovery and does not mean the person is still infectious. Chest imaging and blood tests grade the illness; they do not make the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-ct",
+      "content": [
+        {
+          "text": "On CT, COVID-19 pneumonia shows "
+        },
+        {
+          "text": "bilateral, peripheral ground-glass opacities, worst in the lower lobes",
+          "bold": true
+        },
+        {
+          "text": ", sometimes with crazy paving and, later, consolidation. The pattern is typical but not specific: influenza, other viral pneumonias and drug reactions can look the same."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cov-ct-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "16d886fdffe3fac023299e1980042876b336530cb290e7bf8b4aedba363b6f51",
+        "width": 750,
+        "height": 592
+      },
+      "alt": "Four axial chest CT slices from upper chest to lung bases. Blue circles mark hazy grey patches at the outer edges of both lungs, more in the lower and posterior parts. Small red arrows point to thin lines of septal thickening.",
+      "caption": [
+        {
+          "text": "Bilateral peripheral ground-glass opacities, mostly in the lower lobes",
+          "bold": true
+        },
+        {
+          "text": " (blue circles), with faint interlobular septal thickening (red arrows), in a patient with persistent symptoms after COVID-19."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "COVID-19: bilateral peripheral ground-glass opacities on chest CT (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12510798/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2025;17(9):e91885, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-cov-complications",
+      "caption": "Complications to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Complication",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-vte",
+          "cells": [
+            "Venous thromboembolism",
+            "Sudden breathlessness or a swollen leg; very high D-dimer",
+            "Prophylactic heparin for all admitted patients; CT pulmonary angiogram if suspected"
+          ]
+        },
+        {
+          "id": "r-ards",
+          "cells": [
+            "ARDS",
+            "Rising oxygen need, bilateral infiltrates",
+            "Oxygen, awake proning, high-flow or non-invasive support, lung-protective ventilation"
+          ]
+        },
+        {
+          "id": "r-myo",
+          "cells": [
+            "Myocarditis, arrhythmia",
+            "Chest pain, raised troponin, new ECG changes",
+            "ECG, echocardiogram, cardiology input"
+          ]
+        },
+        {
+          "id": "r-mucor",
+          "cells": [
+            "Mucormycosis",
+            "Facial pain or swelling, black nasal crust, eye swelling, in a diabetic given steroids",
+            "Urgent imaging, liposomal amphotericin B and surgical debridement"
+          ]
+        },
+        {
+          "id": "r-misc",
+          "cells": [
+            "MIS-C (children)",
+            "Fever, rash, red eyes, shock 2 to 6 weeks after infection",
+            "Admit; IVIG and steroids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cov-abx-trap",
+      "title": "Where people go wrong: antibiotics and CT for every case",
+      "content": [
+        {
+          "text": "Bacterial co-infection at admission is "
+        },
+        {
+          "text": "uncommon",
+          "bold": true
+        },
+        {
+          "text": " in COVID-19, so antibiotics are given only for a clear bacterial pneumonia (see the community-acquired pneumonia notes), not to every patient with a positive swab. A routine CT for a mild case adds radiation and cost and changes nothing; it is for diagnostic doubt or a suspected clot."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cov-india-mucor",
+      "content": [
+        {
+          "text": "During the "
+        },
+        {
+          "text": "second wave in April to June 2021",
+          "bold": true
+        },
+        {
+          "text": ", India saw an epidemic of "
+        },
+        {
+          "text": "COVID-associated mucormycosis",
+          "bold": true
+        },
+        {
+          "text": ": tens of thousands of cases, mostly rhino-orbito-cerebral, in people with "
+        },
+        {
+          "text": "uncontrolled diabetes given steroids",
+          "bold": true
+        },
+        {
+          "text": ", often without need or at high doses. Many states made it notifiable. The lessons stand: give steroids only to patients who need oxygen, check and control blood glucose, and look at the nose, eyes and face of every diabetic recovering from COVID."
+        }
+      ],
+      "sources": [
+        "MoHFW and ICMR: Evidence-based advisory on screening, diagnosis and management of mucormycosis in COVID-19 (May 2021)",
+        "Patel A et al. COVID-19-associated mucormycosis, India. Emerg Infect Dis 2021;27(9):2349-59"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-severity",
+      "questionId": "q-cov-severity"
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-rat",
+      "questionId": "q-cov-rat"
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-mucor",
+      "questionId": "q-cov-mucor"
+    },
+    {
+      "type": "heading",
+      "id": "h-cov-treat",
+      "level": 1,
+      "text": "Treatment by severity",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cov-treat-principle",
+      "content": [
+        {
+          "text": "Treatment follows two phases. "
+        },
+        {
+          "text": "Early, the virus is the problem",
+          "bold": true
+        },
+        {
+          "text": ", so antivirals help, but only in people at risk of getting worse, and only if started within the first days. "
+        },
+        {
+          "text": "Later, inflammation is the problem",
+          "bold": true
+        },
+        {
+          "text": ", so steroids and immune modulators help, but only once the patient needs oxygen. Getting the phase wrong harms: steroids given early and in mild disease do no good and may do harm."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cov-treat-table",
+      "caption": "Treatment by severity (WHO living guideline)",
+      "rowHeaders": true,
+      "columns": [
+        "Severity",
+        "Give",
+        "Do not give"
+      ],
+      "rows": [
+        {
+          "id": "r-t-low",
+          "cells": [
+            "Non-severe, low risk",
+            "Symptomatic care: paracetamol, fluids, rest; watch SpO2",
+            "Antivirals, steroids, antibiotics"
+          ]
+        },
+        {
+          "id": "r-t-high",
+          "cells": [
+            "Non-severe, at higher risk of admission (older, immunocompromised, chronic disease, unvaccinated)",
+            "Nirmatrelvir-ritonavir within 5 days of symptoms; if it cannot be used, remdesivir (3 days, within 7 days) or molnupiravir",
+            "Steroids"
+          ]
+        },
+        {
+          "id": "r-t-severe",
+          "cells": [
+            "Severe (needs oxygen)",
+            "Dexamethasone 6 mg daily up to 10 days; add tocilizumab (or sarilumab) or baricitinib; remdesivir may be added; prophylactic heparin; awake proning",
+            "Therapeutic-dose heparin without a proven clot"
+          ]
+        },
+        {
+          "id": "r-t-crit",
+          "cells": [
+            "Critical",
+            "Dexamethasone with tocilizumab or baricitinib; ventilatory support; prophylactic heparin",
+            "Remdesivir once on a ventilator"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cov-not-use",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nu-ivm",
+          "text": [
+            {
+              "text": "Ivermectin and hydroxychloroquine",
+              "bold": true
+            },
+            {
+              "text": ": no benefit in large trials; WHO advises against them."
+            }
+          ]
+        },
+        {
+          "id": "i-nu-plasma",
+          "text": [
+            {
+              "text": "Convalescent plasma, lopinavir-ritonavir, colchicine and fluvoxamine",
+              "bold": true
+            },
+            {
+              "text": ": no benefit on survival."
+            }
+          ]
+        },
+        {
+          "id": "i-nu-mab",
+          "text": [
+            {
+              "text": "The neutralising monoclonal antibodies",
+              "bold": true
+            },
+            {
+              "text": " (casirivimab-imdevimab, sotrovimab): current Omicron strains escape them."
+            }
+          ]
+        },
+        {
+          "id": "i-nu-azi",
+          "text": [
+            {
+              "text": "Azithromycin or doxycycline",
+              "bold": true
+            },
+            {
+              "text": " as a routine: no benefit without a bacterial infection."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-pax",
+      "content": [
+        {
+          "text": "Nirmatrelvir-ritonavir",
+          "bold": true
+        },
+        {
+          "text": " is nirmatrelvir 300 mg with ritonavir 100 mg twice daily for 5 days (150 mg with 100 mg if eGFR is 30 to 60 mL/min). Nirmatrelvir blocks the viral main protease; ritonavir is there only to slow its breakdown by CYP3A, and that is the catch: it "
+        },
+        {
+          "text": "raises the levels of many drugs",
+          "bold": true
+        },
+        {
+          "text": ". Check every prescription against an interaction checker. Hold simvastatin and atorvastatin for the course; tacrolimus, ciclosporin and some antiarrhythmics need specialist advice; and rifampicin, carbamazepine and amiodarone rule it out."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-mol",
+      "content": [
+        {
+          "text": "Molnupiravir",
+          "bold": true
+        },
+        {
+          "text": " makes the virus copy itself with errors until it fails. It is less effective than nirmatrelvir-ritonavir, and because it causes mutations it is "
+        },
+        {
+          "text": "not given in pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", and sexually active patients use contraception during and after the course. "
+        },
+        {
+          "text": "Remdesivir",
+          "bold": true
+        },
+        {
+          "text": " inhibits the viral RNA polymerase and is given intravenously; a 3-day course early in the illness prevents admission in high-risk outpatients."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cov-dexa-pearl",
+      "content": [
+        {
+          "text": "Dexamethasone saves lives only in patients who need oxygen.",
+          "bold": true
+        },
+        {
+          "text": " In RECOVERY it cut deaths most in ventilated patients and gave no benefit, with a trend to harm, in those not on oxygen."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cov-india-treat",
+      "content": [
+        {
+          "text": "India's national clinical guidance (AIIMS, ICMR COVID-19 National Task Force and the Joint Monitoring Group) follows the same logic: "
+        },
+        {
+          "text": "no steroids in mild disease",
+          "bold": true
+        },
+        {
+          "text": ", oxygen to an SpO2 of 92 to 96%, awake proning and prophylactic anticoagulation in moderate disease, and steroids from moderate disease onward. Remdesivir is reserved for moderate to severe disease within 10 days of symptoms, and tocilizumab for severe disease with rising oxygen need. Ivermectin and hydroxychloroquine were removed in 2021, and the task force "
+        },
+        {
+          "text": "chose not to add molnupiravir",
+          "bold": true
+        },
+        {
+          "text": " in 2022 over safety concerns."
+        }
+      ],
+      "sources": [
+        "AIIMS/ICMR National Task Force/JMG (DGHS): Clinical guidance for adult COVID-19 (revised January 2023)",
+        "MoHFW: Clinical management protocol for COVID-19 in adults"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cov-lesson",
+      "title": "One COVID patient, two phases",
+      "minutes": 5,
+      "reason": "The core skill in COVID-19 is matching the drug to the phase. Walking one patient from day 2 to day 9 shows when an antiviral helps, when it is too late, and when steroids start to help.",
+      "intro": "Follow one high-risk patient through the first and second week.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "68-year-old man",
+          "bold": true
+        },
+        {
+          "text": " with type 2 diabetes and hypertension has fever, sore throat and cough for 2 days. A rapid antigen test is positive. SpO2 is 97% on room air, respiratory rate 18. He takes metformin, amlodipine and "
+        },
+        {
+          "text": "atorvastatin 40 mg",
+          "bold": true
+        },
+        {
+          "text": ". eGFR 75 mL/min."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-cov-risk",
+          "prompt": "What do you advise today?",
+          "hint": "He is non-severe, but is he at low risk?",
+          "why": [
+            {
+              "text": "Age over 65 and diabetes put him at "
+            },
+            {
+              "text": "higher risk of admission",
+              "bold": true
+            },
+            {
+              "text": ". Within 5 days of symptoms, "
+            },
+            {
+              "text": "nirmatrelvir-ritonavir",
+              "bold": true
+            },
+            {
+              "text": " is the first choice."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cov-pax",
+              "text": "Nirmatrelvir-ritonavir for 5 days, with home SpO2 checks",
+              "right": true
+            },
+            {
+              "id": "op-cov-dexa",
+              "text": "Oral dexamethasone 6 mg daily to prevent the inflammatory phase",
+              "why": "Steroids help only once oxygen is needed; early steroids may slow viral clearance and raise glucose."
+            },
+            {
+              "id": "op-cov-nothing",
+              "text": "Symptomatic care only, since he is not hypoxic",
+              "why": "Right for a low-risk patient. His age and diabetes make an antiviral worthwhile."
+            },
+            {
+              "id": "op-cov-ivm",
+              "text": "Ivermectin and doxycycline",
+              "why": "Neither helps in COVID-19; WHO advises against ivermectin."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-cov-statin",
+          "prompt": "What about his atorvastatin?",
+          "hint": "Think about what ritonavir does.",
+          "why": [
+            {
+              "text": "Ritonavir blocks CYP3A and raises atorvastatin levels, with a risk of myopathy. "
+            },
+            {
+              "text": "Hold the statin during the course",
+              "bold": true
+            },
+            {
+              "text": " and restart it a few days after."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cov-hold",
+              "text": "Hold it for the 5 days and restart a few days after",
+              "right": true
+            },
+            {
+              "id": "op-cov-cont",
+              "text": "Continue it unchanged",
+              "why": "Ritonavir raises atorvastatin levels several-fold; myopathy is the risk."
+            },
+            {
+              "id": "op-cov-nopax",
+              "text": "Do not give nirmatrelvir-ritonavir because of the statin",
+              "why": "A statin is easily held for 5 days. It is not a reason to deny the antiviral."
+            },
+            {
+              "id": "op-cov-double",
+              "text": "Halve the nirmatrelvir dose",
+              "why": "The dose changes for kidney function, not for this interaction; the statin is what changes."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-cov-day8",
+          "prompt": "Day 8: he is breathless. SpO2 88% on room air, respiratory rate 28, CRP 96 mg/L. What now?",
+          "adds": [
+            {
+              "text": "Chest X-ray: bilateral peripheral shadowing in the lower zones."
+            }
+          ],
+          "hint": "Which phase is he in, and how severe is it?",
+          "why": [
+            {
+              "text": "SpO2 under 90% makes this "
+            },
+            {
+              "text": "severe COVID-19",
+              "bold": true
+            },
+            {
+              "text": " in the inflammatory phase: admit, give oxygen to SpO2 92 to 96%, "
+            },
+            {
+              "text": "dexamethasone 6 mg daily",
+              "bold": true
+            },
+            {
+              "text": ", prophylactic heparin, and watch glucose closely."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cov-severe",
+              "text": "Admit; oxygen, dexamethasone 6 mg daily and prophylactic low molecular weight heparin",
+              "right": true
+            },
+            {
+              "id": "op-cov-repeatpax",
+              "text": "Start a second course of nirmatrelvir-ritonavir",
+              "why": "The antiviral phase is over; a second course does not treat inflammation."
+            },
+            {
+              "id": "op-cov-abx",
+              "text": "Admit and give antibiotics alone",
+              "why": "Bacterial co-infection is uncommon; without a steroid you miss the treatment that saves lives."
+            },
+            {
+              "id": "op-cov-full",
+              "text": "Therapeutic-dose heparin for everyone with a high D-dimer",
+              "why": "Without a proven clot, admitted patients get prophylactic doses; therapeutic dosing raises bleeding."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-cov-day9",
+          "prompt": "Day 9: on 10 L/min oxygen by mask, his need is rising and CRP is now 160 mg/L. What do you add?",
+          "why": [
+            {
+              "text": "A rising oxygen need with high inflammatory markers despite steroids is the indication for a second immune modulator."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Add tocilizumab (a single dose of 8 mg/kg) or baricitinib",
+              "bold": true
+            },
+            {
+              "text": ", alongside dexamethasone. Try awake proning, plan high-flow oxygen, and screen for a superadded infection and blood glucose above target before each extra immunosuppressant."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Non-severe COVID-19 in a patient at higher risk of admission (older, diabetic, immunocompromised, unvaccinated) is treated with nirmatrelvir-ritonavir within 5 days of symptoms, after checking interactions: hold simvastatin or atorvastatin during the course. Steroids are not given in non-severe illness. When SpO2 falls below 90% on room air the illness is severe: admit, oxygen to 92 to 96%, dexamethasone 6 mg daily for up to 10 days, prophylactic heparin. If oxygen needs keep rising with high CRP, add tocilizumab or baricitinib."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-steroid",
+      "questionId": "q-cov-steroid"
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-pax",
+      "questionId": "q-cov-pax"
+    },
+    {
+      "type": "heading",
+      "id": "h-cov-prevent",
+      "level": 1,
+      "text": "Vaccines and long COVID",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cov-vaccines",
+      "content": [
+        {
+          "text": "COVID-19 vaccines "
+        },
+        {
+          "text": "prevent severe disease and death",
+          "bold": true
+        },
+        {
+          "text": " far better than they prevent infection, and their protection against infection wanes within months. mRNA vaccines and protein vaccines are now updated to recent Omicron strains. WHO advises a further dose "
+        },
+        {
+          "text": "6 or 12 months after the last one for the groups at highest risk",
+          "bold": true
+        },
+        {
+          "text": ": older adults, adults with serious chronic disease, the immunocompromised, pregnant women and front-line health workers. Healthy children and younger adults who have completed a primary series need no routine extra doses."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-vacc-safety",
+      "content": [
+        {
+          "text": "Two rare harms are worth knowing. After the "
+        },
+        {
+          "text": "adenovirus-vector vaccines",
+          "bold": true
+        },
+        {
+          "text": " (ChAdOx1, sold in India as Covishield), "
+        },
+        {
+          "text": "vaccine-induced thrombosis with thrombocytopenia",
+          "bold": true
+        },
+        {
+          "text": " (TTS): clots in unusual places such as the cerebral venous sinuses, 4 to 28 days after the dose, with low platelets and antibodies to platelet factor 4. It is treated with IVIG and a non-heparin anticoagulant. After "
+        },
+        {
+          "text": "mRNA vaccines",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "myocarditis",
+          "bold": true
+        },
+        {
+          "text": ", mostly in young men within a few days of the second dose, usually mild."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cov-india-vacc",
+      "content": [
+        {
+          "text": "India's vaccination drive began on "
+        },
+        {
+          "text": "16 January 2021",
+          "bold": true
+        },
+        {
+          "text": " and gave over 220 crore doses through the CoWIN platform, mainly "
+        },
+        {
+          "text": "Covishield",
+          "bold": true
+        },
+        {
+          "text": " (ChAdOx1, made by the Serum Institute) and "
+        },
+        {
+          "text": "Covaxin",
+          "bold": true
+        },
+        {
+          "text": " (an inactivated whole-virus vaccine from Bharat Biotech with ICMR). India also licensed Corbevax (protein subunit), ZyCoV-D (the first DNA vaccine approved for people) and an intranasal vaccine, iNCOVACC. There is now no routine booster campaign; older and high-risk adults follow individual advice."
+        }
+      ],
+      "sources": [
+        "MoHFW: COVID-19 vaccination, operational guidelines and CoWIN dashboard",
+        "ICMR-NIV Pune and Bharat Biotech: Covaxin development"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-long",
+      "content": [
+        {
+          "text": "Long COVID",
+          "bold": true
+        },
+        {
+          "text": " (WHO: post COVID-19 condition) is symptoms that "
+        },
+        {
+          "text": "begin or persist about 3 months after infection, last at least 2 months, and have no other explanation",
+          "bold": true
+        },
+        {
+          "text": ". The commonest are "
+        },
+        {
+          "text": "fatigue with post-exertional malaise",
+          "bold": true
+        },
+        {
+          "text": " (a crash a day or two after effort), breathlessness, poor concentration (\"brain fog\"), palpitations with "
+        },
+        {
+          "text": "postural tachycardia",
+          "bold": true
+        },
+        {
+          "text": ", poor sleep and loss of smell. It is more common after severe illness and in women, but can follow a mild infection. Vaccination lowers the risk."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cov-long-care",
+      "content": [
+        {
+          "text": "Care starts by "
+        },
+        {
+          "text": "excluding what can be treated",
+          "bold": true
+        },
+        {
+          "text": ": pulmonary embolism, myocarditis, anaemia, thyroid disease, diabetes, depression and organising pneumonia after severe disease. Then treat symptoms one by one and help the patient "
+        },
+        {
+          "text": "pace activity",
+          "bold": true
+        },
+        {
+          "text": " within their energy limits, return to work gradually, and manage postural tachycardia with fluids, salt and compression. No antiviral or other drug has yet been shown to cure long COVID."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cov-long-trap",
+      "title": "Where people go wrong: pushing exercise in post-exertional malaise",
+      "content": [
+        {
+          "text": "Graded, steadily increasing exercise sounds like rehabilitation, and helps after many illnesses. In a patient whose symptoms "
+        },
+        {
+          "text": "crash after effort",
+          "bold": true
+        },
+        {
+          "text": ", it can make them worse. "
+        },
+        {
+          "text": "Pace first",
+          "bold": true
+        },
+        {
+          "text": ": stay within the energy envelope and increase only when the crashes stop."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-vacc",
+      "questionId": "q-cov-vacc"
+    },
+    {
+      "type": "question",
+      "id": "b-cov-q-long",
+      "questionId": "q-cov-long"
+    },
+    {
+      "type": "summary",
+      "id": "b-cov-summary",
+      "points": [
+        {
+          "id": "p-cov-entry",
+          "text": [
+            {
+              "text": "Spike binds ACE2, primed by TMPRSS2. Omicron since late 2021: shorter incubation, upper airway, milder in the immune."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-spread",
+          "text": [
+            {
+              "text": "Airborne particles; most infectious from 2 days before to 5 days after symptoms start."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-severe",
+          "text": [
+            {
+              "text": "WHO severe: SpO2 under 90% on room air, RR over 30, or severe distress. India adds moderate: SpO2 90 to 93%, RR 24 or more."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-tests",
+          "text": [
+            {
+              "text": "Positive antigen test in a symptomatic person is enough; a negative one needs RT-PCR or a repeat."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-ct",
+          "text": [
+            {
+              "text": "CT: bilateral, peripheral, lower-lobe ground glass."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-early",
+          "text": [
+            {
+              "text": "Early, high-risk, non-severe: nirmatrelvir-ritonavir within 5 days; check interactions. No steroids."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-late",
+          "text": [
+            {
+              "text": "Needs oxygen: dexamethasone 6 mg up to 10 days, prophylactic heparin; add tocilizumab or baricitinib if worsening."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-no",
+          "text": [
+            {
+              "text": "No ivermectin, hydroxychloroquine, plasma or old monoclonal antibodies."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-mucor",
+          "text": [
+            {
+              "text": "Steroids plus uncontrolled diabetes: mucormycosis (India 2021)."
+            }
+          ]
+        },
+        {
+          "id": "p-cov-long",
+          "text": [
+            {
+              "text": "Long COVID: from about 3 months, lasting 2 months or more; exclude treatable causes; pace, do not push."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cov-receptor",
+      "stem": "SARS-CoV-2 enters cells of the airway, gut and blood vessels. Which host molecule does its spike protein bind?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Angiotensin-converting enzyme 2 (ACE2)"
+        },
+        {
+          "key": "B",
+          "text": "Sialic acid on glycoproteins"
+        },
+        {
+          "key": "C",
+          "text": "ICAM-1"
+        },
+        {
+          "key": "D",
+          "text": "CD4"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sialic acid is the receptor for influenza haemagglutinin, the other big respiratory virus, so it comes to mind first.",
+          "C": "ICAM-1 is the receptor for most rhinoviruses, another cause of colds.",
+          "D": "CD4 is the classic example of a viral receptor, but it is HIV's."
+        },
+        "whyRight": "The SARS-CoV-2 spike binds ACE2, and TMPRSS2 primes it for entry. ACE2 sits in the airway, gut, kidney, heart and blood vessels, which is why the illness reaches beyond the lung.",
+        "memoryCues": [
+          "Corona: spike to ACE2.",
+          "Flu: sialic acid. Cold: ICAM-1. HIV: CD4."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Influenza's receptor.",
+          "C": "Rhinovirus receptor.",
+          "D": "HIV receptor."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 199"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "covid-19",
+        "virology"
+      ],
+      "teaches": [
+        "b-cov-virus"
+      ]
+    },
+    {
+      "id": "q-cov-severity",
+      "stem": "A 55-year-old man is on day 8 of COVID-19. He is breathless, respiratory rate 28 per minute, SpO2 88% on room air. How does WHO grade his illness?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Severe"
+        },
+        {
+          "key": "B",
+          "text": "Non-severe"
+        },
+        {
+          "key": "C",
+          "text": "Critical"
+        },
+        {
+          "key": "D",
+          "text": "Moderate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "His respiratory rate is under 30, which can make the illness feel non-severe. But an SpO2 under 90% on room air is enough on its own.",
+          "C": "He is hypoxic and breathless, which feels critical. Critical means ARDS, sepsis, shock or a need for ventilation.",
+          "D": "Moderate is a grade in India's guidance (SpO2 90 to 93%), not in WHO's, and his SpO2 is below that band anyway."
+        },
+        "whyRight": "WHO calls COVID-19 severe when any one of these is present: SpO2 under 90% on room air, respiratory rate over 30, or signs of severe respiratory distress. His SpO2 of 88% makes it severe, and he needs oxygen and dexamethasone.",
+        "memoryCues": [
+          "Under 90 on air: severe.",
+          "Ventilator, ARDS or shock: critical."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "SpO2 under 90% rules it out.",
+          "C": "Needs ARDS, sepsis, shock or ventilation.",
+          "D": "Not a WHO grade."
+        },
+        "references": [
+          {
+            "source": "WHO Clinical management of COVID-19: living guideline"
+          },
+          {
+            "source": "WHO Therapeutics and COVID-19: living guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "covid-19",
+        "severity"
+      ],
+      "teaches": [
+        "b-cov-severity"
+      ]
+    },
+    {
+      "id": "q-cov-rat",
+      "stem": "A 30-year-old nurse has fever, sore throat and cough since yesterday. Several colleagues on her ward have COVID-19. Her rapid antigen test is negative. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RT-PCR, or a repeat antigen test in 48 hours"
+        },
+        {
+          "key": "B",
+          "text": "She does not have COVID-19 and can work as usual"
+        },
+        {
+          "key": "C",
+          "text": "A chest CT to look for ground glass"
+        },
+        {
+          "key": "D",
+          "text": "Serum antibodies to SARS-CoV-2"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Antigen tests are specific, so a result feels final. But they miss infections with a low viral load, especially on the first day of symptoms.",
+          "C": "CT shows the typical pattern, which feels like a way round a doubtful test. It is often normal in mild illness and is not a diagnostic test.",
+          "D": "Antibodies take one to three weeks to rise and are positive in most vaccinated people, so they cannot diagnose a current infection."
+        },
+        "whyRight": "A positive antigen test in a symptomatic person can be trusted, but a negative one cannot rule COVID-19 out. With symptoms and exposure she needs an RT-PCR, or a repeat antigen test after 48 hours.",
+        "memoryCues": [
+          "Antigen positive: believe it. Antigen negative with symptoms: PCR."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "False reassurance; she may spread it on the ward.",
+          "C": "Not a diagnostic test.",
+          "D": "No role in acute diagnosis."
+        },
+        "references": [
+          {
+            "source": "ICMR advisory on COVID-19 testing strategy"
+          },
+          {
+            "source": "WHO: Diagnostic testing for SARS-CoV-2"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "covid-19",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-cov-tests"
+      ]
+    },
+    {
+      "id": "q-cov-mucor",
+      "stem": "A 52-year-old man with poorly controlled diabetes was discharged two weeks ago after severe COVID-19 treated with high-dose steroids. He now has left facial pain, swelling around the left eye and a black crust in the left nostril. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liposomal amphotericin B and urgent surgical debridement"
+        },
+        {
+          "key": "B",
+          "text": "Voriconazole"
+        },
+        {
+          "key": "C",
+          "text": "Fluconazole and a nasal decongestant"
+        },
+        {
+          "key": "D",
+          "text": "Amoxicillin-clavulanate for bacterial sinusitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Voriconazole is the drug for invasive aspergillosis, the other mould after steroids, so it feels like the right antifungal. Mucorales are resistant to it.",
+          "C": "Fluconazole is the familiar antifungal, but it has no activity against moulds.",
+          "D": "Facial pain after a viral illness suggests bacterial sinusitis, but a black eschar in a steroid-treated diabetic is mucormycosis until proven otherwise."
+        },
+        "whyRight": "This is rhino-orbital mucormycosis, the COVID-associated mucormycosis of India's 2021 second wave. Treatment is liposomal amphotericin B (5 mg/kg/day) with urgent surgical debridement and control of the diabetes; posaconazole or isavuconazole follow as step-down.",
+        "memoryCues": [
+          "Diabetes plus steroids plus black eschar: mucor.",
+          "Mucor needs amphotericin and the surgeon."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Inactive against Mucorales.",
+          "C": "No mould activity.",
+          "D": "Misses a fungal emergency."
+        },
+        "references": [
+          {
+            "source": "MoHFW and ICMR: Advisory on mucormycosis in COVID-19 (2021)"
+          },
+          {
+            "source": "ECMM/MSG-ERC global guideline for mucormycosis, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "covid-19",
+        "india",
+        "complications"
+      ],
+      "teaches": [
+        "b-cov-complications",
+        "b-cov-india-mucor"
+      ]
+    },
+    {
+      "id": "q-cov-steroid",
+      "stem": "A 40-year-old woman has had COVID-19 for 4 days with fever and cough. SpO2 is 97% on room air and she is not breathless. She asks for a steroid to stop it getting worse. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No steroid: it helps only once oxygen is needed"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone 6 mg daily for 10 days"
+        },
+        {
+          "key": "C",
+          "text": "Inhaled budesonide with oral prednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Methylprednisolone pulse for 3 days"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dexamethasone saves lives in COVID-19, so giving it early to prevent decline feels logical. In patients not needing oxygen it gave no benefit and a trend to harm.",
+          "C": "Combining steroids sounds like extra protection, but no steroid is advised in non-severe illness.",
+          "D": "Pulses were used in the second wave, which makes them feel accepted. They added no benefit and fed the mucormycosis epidemic."
+        },
+        "whyRight": "Steroids act on the inflammatory phase and help only patients who need oxygen. In non-severe COVID-19, WHO advises against systemic steroids; she needs symptomatic care and SpO2 checks.",
+        "memoryCues": [
+          "No oxygen, no steroid."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only for severe or critical disease.",
+          "C": "Not advised in non-severe illness.",
+          "D": "No benefit, harm from infection and hyperglycaemia."
+        },
+        "references": [
+          {
+            "source": "WHO Therapeutics and COVID-19: living guideline"
+          },
+          {
+            "source": "RECOVERY Collaborative Group. Dexamethasone in hospitalized patients with COVID-19. N Engl J Med 2021;384:693-704"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "covid-19",
+        "treatment"
+      ],
+      "teaches": [
+        "b-cov-treat-principle",
+        "b-cov-dexa-pearl"
+      ]
+    },
+    {
+      "id": "q-cov-pax",
+      "stem": "A 72-year-old woman with COPD has had COVID-19 for 2 days. SpO2 is 95% on room air. eGFR is 70 mL/min. She takes simvastatin and an inhaler. What is the best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nirmatrelvir-ritonavir for 5 days, holding simvastatin during the course"
+        },
+        {
+          "key": "B",
+          "text": "Symptomatic care only, since she is not hypoxic"
+        },
+        {
+          "key": "C",
+          "text": "Dexamethasone 6 mg daily"
+        },
+        {
+          "key": "D",
+          "text": "Ivermectin for 3 days"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She is not hypoxic, so she feels low risk. Her age and COPD put her at higher risk of admission, and the antiviral works only if started early.",
+          "C": "COPD and an infection make a steroid feel useful, but she does not need oxygen; steroids help only in severe disease.",
+          "D": "Ivermectin was widely used in India in 2021. Large trials showed no benefit, and WHO advises against it."
+        },
+        "whyRight": "Non-severe COVID-19 in an older patient with chronic lung disease, seen within 5 days, is treated with nirmatrelvir-ritonavir. Ritonavir raises simvastatin levels sharply, so the statin is held during the course and restarted a few days later.",
+        "memoryCues": [
+          "High risk, early, mild: nirmatrelvir-ritonavir.",
+          "Ritonavir: check every drug."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses a treatment that prevents admission.",
+          "C": "Not needed without hypoxia.",
+          "D": "No benefit."
+        },
+        "references": [
+          {
+            "source": "WHO Therapeutics and COVID-19: living guideline"
+          },
+          {
+            "source": "IDSA Guidelines on the Treatment and Management of Patients with COVID-19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "covid-19",
+        "treatment",
+        "interactions"
+      ],
+      "teaches": [
+        "b-cov-treat-table",
+        "b-cov-pax"
+      ]
+    },
+    {
+      "id": "q-cov-long",
+      "stem": "A 34-year-old teacher had mild COVID-19 four months ago. She still has fatigue, and after a day of teaching she is bedbound for two days. Examination, blood count, thyroid tests, ECG and chest X-ray are normal. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pace her activity within her energy limits and increase slowly"
+        },
+        {
+          "key": "B",
+          "text": "A graded exercise programme that adds 10% a week regardless of symptoms"
+        },
+        {
+          "key": "C",
+          "text": "A 5-day course of nirmatrelvir-ritonavir"
+        },
+        {
+          "key": "D",
+          "text": "Reassure her that tests are normal and she can resume full activity"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Graded exercise is the usual way back after illness, so it feels like rehabilitation. With post-exertional malaise, pushing through makes the crashes worse.",
+          "C": "An antiviral feels logical if virus persists, but trials in long COVID have not shown benefit.",
+          "D": "Normal tests feel reassuring, but long COVID is a clinical diagnosis; full activity will trigger more crashes."
+        },
+        "whyRight": "She has long COVID with post-exertional malaise: symptoms beyond 3 months, a crash after effort, and treatable causes excluded. Management is pacing within her energy envelope, with a slow increase as the crashes settle, and treatment of each symptom.",
+        "memoryCues": [
+          "Crash after effort: pace, do not push."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Can worsen post-exertional malaise.",
+          "C": "No proven benefit.",
+          "D": "Dismisses a real condition."
+        },
+        "references": [
+          {
+            "source": "WHO: A clinical case definition of post COVID-19 condition by a Delphi consensus (2021)"
+          },
+          {
+            "source": "NICE NG188: Managing the long-term effects of COVID-19"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "covid-19",
+        "long-covid"
+      ],
+      "teaches": [
+        "b-cov-long",
+        "b-cov-long-trap"
+      ]
+    },
+    {
+      "id": "q-cov-vacc",
+      "stem": "A 45-year-old woman develops severe headache and a left-sided weakness 10 days after an adenovirus-vector COVID-19 vaccine. Platelets are 60,000/µL and D-dimer is very high. MRI shows cerebral venous sinus thrombosis. What should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heparin"
+        },
+        {
+          "key": "B",
+          "text": "Intravenous immunoglobulin"
+        },
+        {
+          "key": "C",
+          "text": "A non-heparin anticoagulant such as argatroban or a DOAC"
+        },
+        {
+          "key": "D",
+          "text": "Testing for antibodies to platelet factor 4"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Giving an immune therapy for a clot feels wrong, but IVIG blocks the antibody-driven platelet activation and is a core treatment.",
+          "C": "Anticoagulating a patient with low platelets feels dangerous, but the clot needs treatment, and non-heparin agents are the choice.",
+          "D": "A test does no harm; anti-PF4 ELISA confirms the diagnosis."
+        },
+        "whyRight": "This is vaccine-induced thrombosis with thrombocytopenia (TTS). Antibodies to platelet factor 4 activate platelets, as in heparin-induced thrombocytopenia, so heparin and platelet transfusion are avoided. Treat with IVIG and a non-heparin anticoagulant.",
+        "memoryCues": [
+          "TTS behaves like HIT: no heparin, give IVIG."
+        ],
+        "allOptions": {
+          "A": "Correct: avoid it.",
+          "B": "Core treatment.",
+          "C": "Correct anticoagulant choice.",
+          "D": "Confirms the diagnosis."
+        },
+        "references": [
+          {
+            "source": "WHO: Guidance for clinical case management of thrombosis with thrombocytopenia syndrome following vaccination (2021)"
+          },
+          {
+            "source": "Greinacher A et al. N Engl J Med 2021;384:2092-101"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "covid-19",
+        "vaccines"
+      ],
+      "teaches": [
+        "b-cov-vacc-safety"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cov-ace2",
+      "front": "SARS-CoV-2: receptor and priming protease?",
+      "back": "ACE2; TMPRSS2 primes the spike.",
+      "sourceBlockId": "b-cov-virus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-omicron",
+      "front": "Omicron: incubation and main site?",
+      "back": "About 3 days; upper airway more than lung.",
+      "sourceBlockId": "b-cov-variants",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-infectious",
+      "front": "COVID-19: when is a person most infectious?",
+      "back": "From 1 to 2 days before symptoms to about 5 days after.",
+      "sourceBlockId": "b-cov-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-who-severe",
+      "front": "WHO severe COVID-19?",
+      "back": "SpO2 under 90% on room air, RR over 30, or severe respiratory distress.",
+      "sourceBlockId": "b-cov-severity",
+      "kind": "manual",
+      "sourcePart": "r-severe"
+    },
+    {
+      "id": "c-cov-india-mod",
+      "front": "India: moderate COVID-19?",
+      "back": "Breathlessness, RR 24 or more, or SpO2 90 to 93% on room air.",
+      "sourceBlockId": "b-cov-severity",
+      "kind": "manual",
+      "sourcePart": "r-mod"
+    },
+    {
+      "id": "c-cov-rat",
+      "front": "Negative rapid antigen test with symptoms?",
+      "back": "Confirm with RT-PCR or repeat the antigen test after 48 hours.",
+      "sourceBlockId": "b-cov-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-ct",
+      "front": "COVID-19 pneumonia on CT?",
+      "back": "Bilateral, peripheral, lower-lobe ground-glass opacities.",
+      "sourceBlockId": "b-cov-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-mucor",
+      "front": "COVID-associated mucormycosis: risk factors and treatment?",
+      "back": "Uncontrolled diabetes plus steroids; liposomal amphotericin B and surgical debridement.",
+      "sourceBlockId": "b-cov-india-mucor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-pax-who",
+      "front": "Non-severe COVID-19 at high risk: first choice?",
+      "back": "Nirmatrelvir-ritonavir 300/100 mg twice daily for 5 days, started within 5 days of symptoms.",
+      "sourceBlockId": "b-cov-treat-table",
+      "kind": "manual",
+      "sourcePart": "r-t-high"
+    },
+    {
+      "id": "c-cov-pax-int",
+      "front": "Nirmatrelvir-ritonavir: why the interactions?",
+      "back": "Ritonavir inhibits CYP3A; hold simvastatin or atorvastatin; avoid with rifampicin, carbamazepine, amiodarone.",
+      "sourceBlockId": "b-cov-pax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-mol",
+      "front": "Molnupiravir: key restriction?",
+      "back": "Not in pregnancy (mutagenic); contraception during and after the course.",
+      "sourceBlockId": "b-cov-mol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-dexa",
+      "front": "Who benefits from dexamethasone in COVID-19?",
+      "back": "Only patients who need oxygen (6 mg daily up to 10 days); add tocilizumab or baricitinib if they keep worsening.",
+      "sourceBlockId": "b-cov-dexa-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-nouse",
+      "front": "COVID-19 drugs WHO advises against?",
+      "back": "Ivermectin, hydroxychloroquine, convalescent plasma, lopinavir-ritonavir, old monoclonal antibodies.",
+      "sourceBlockId": "b-cov-not-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-booster",
+      "front": "Who gets a further COVID-19 vaccine dose (WHO)?",
+      "back": "Highest-risk groups, 6 or 12 months after the last dose: older adults, chronic disease, immunocompromised, pregnant, health workers.",
+      "sourceBlockId": "b-cov-vaccines",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-tts",
+      "front": "TTS after vector vaccine: treatment?",
+      "back": "IVIG and a non-heparin anticoagulant; avoid heparin and platelets.",
+      "sourceBlockId": "b-cov-vacc-safety",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-long-def",
+      "front": "Long COVID (WHO definition)?",
+      "back": "Symptoms about 3 months after infection, lasting at least 2 months, with no other explanation.",
+      "sourceBlockId": "b-cov-long",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cov-pem",
+      "front": "Long COVID with post-exertional malaise: approach?",
+      "back": "Exclude treatable causes; pace within energy limits; no graded exercise push.",
+      "sourceBlockId": "b-cov-long-trap",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "viralresp-common-viruses",
+    "title": "Common respiratory viruses: rhinovirus, RSV, hMPV, adenovirus, parainfluenza",
+    "book": "harrisons-21e",
+    "chapter": 199,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Common cold",
+      "Rhinovirus",
+      "RSV",
+      "Respiratory syncytial virus",
+      "hMPV",
+      "Human metapneumovirus",
+      "Adenovirus",
+      "Parainfluenza",
+      "Croup",
+      "RSV vaccine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1504,
+      "to": 1514
+    },
+    "guidelines": [
+      "CDC/ACIP recommendations for RSV vaccines in adults, 2024 and 2025",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022",
+      "WHO position paper on RSV immunisation, 2025",
+      "ATS/IDSA Community-acquired Pneumonia Guideline 2019"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T11:00:00Z"
+  },
+  "warmup": [
+    "q-vr-map",
+    "q-vr-croup"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vr-map",
+      "level": 1,
+      "text": "Which virus, which syndrome",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vr-intro",
+      "content": [
+        {
+          "text": "Most acute respiratory infections are viral, and most are self-limited. Several families do the work: "
+        },
+        {
+          "text": "rhinoviruses",
+          "bold": true
+        },
+        {
+          "text": " and the four seasonal "
+        },
+        {
+          "text": "coronaviruses",
+          "bold": true
+        },
+        {
+          "text": " cause colds; "
+        },
+        {
+          "text": "respiratory syncytial virus (RSV)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "human metapneumovirus (hMPV)",
+          "bold": true
+        },
+        {
+          "text": " cause bronchiolitis in infants and pneumonia in older adults; "
+        },
+        {
+          "text": "parainfluenza viruses",
+          "bold": true
+        },
+        {
+          "text": " cause croup; "
+        },
+        {
+          "text": "adenoviruses",
+          "bold": true
+        },
+        {
+          "text": " cause pharyngitis, conjunctivitis and occasionally severe pneumonia. Influenza and SARS-CoV-2 have their own notes. Each virus has a favourite syndrome, but every one of them can cause any of the syndromes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vr-table",
+      "caption": "The respiratory viruses and their signature syndromes",
+      "rowHeaders": true,
+      "columns": [
+        "Virus",
+        "Type",
+        "Signature syndrome",
+        "Who gets it badly"
+      ],
+      "rows": [
+        {
+          "id": "r-rhino",
+          "cells": [
+            "Rhinovirus",
+            "Picornavirus, RNA, more than 160 types",
+            "Common cold; asthma and COPD attacks",
+            "Asthma, COPD, infants, transplant recipients"
+          ]
+        },
+        {
+          "id": "r-hcov",
+          "cells": [
+            "Seasonal coronaviruses (229E, OC43, NL63, HKU1)",
+            "Coronavirus, RNA",
+            "Colds in winter",
+            "Frail elderly"
+          ]
+        },
+        {
+          "id": "r-rsv",
+          "cells": [
+            "RSV",
+            "Pneumovirus, RNA",
+            "Bronchiolitis in infants; pneumonia and wheeze in older adults",
+            "Infants under 6 months, premature babies, adults 60 and over, heart and lung disease, transplant"
+          ]
+        },
+        {
+          "id": "r-hmpv",
+          "cells": [
+            "Human metapneumovirus",
+            "Pneumovirus, RNA",
+            "Like RSV, a little later in the season",
+            "The same groups as RSV"
+          ]
+        },
+        {
+          "id": "r-piv",
+          "cells": [
+            "Parainfluenza 1 to 4",
+            "Paramyxovirus, RNA",
+            "Croup (types 1 and 2); bronchiolitis and pneumonia (type 3)",
+            "Infants; transplant recipients"
+          ]
+        },
+        {
+          "id": "r-adeno",
+          "cells": [
+            "Adenovirus",
+            "Adenovirus, double-stranded DNA, non-enveloped",
+            "Pharyngoconjunctival fever, keratoconjunctivitis, pneumonia",
+            "Recruits in crowded camps; stem cell and solid organ transplant"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vr-map-pearl",
+      "content": [
+        {
+          "text": "Croup is parainfluenza, bronchiolitis is RSV, a cold is rhinovirus, and a red eye with sore throat and fever is adenovirus.",
+          "bold": true
+        },
+        {
+          "text": " That one line answers most exam questions on this chapter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-diagnosis",
+      "content": [
+        {
+          "text": "For most outpatients a test changes nothing. A "
+        },
+        {
+          "text": "multiplex PCR panel",
+          "bold": true
+        },
+        {
+          "text": " on a nasopharyngeal swab helps when it will change care: in admitted patients, the immunocompromised, outbreaks in wards or hostels, and when stopping antibiotics is the question. Two cautions. PCR finds "
+        },
+        {
+          "text": "viral RNA for weeks",
+          "bold": true
+        },
+        {
+          "text": " and finds rhinovirus in many people without symptoms, so a positive result is not always the cause. And a viral result does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " rule out a bacterial pneumonia on top; procalcitonin and the film still matter (see the community-acquired pneumonia notes)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-map",
+      "questionId": "q-vr-map"
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-pcr",
+      "questionId": "q-vr-pcr"
+    },
+    {
+      "type": "heading",
+      "id": "h-vr-cold",
+      "level": 1,
+      "text": "Rhinovirus and the common cold",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vr-rhino",
+      "content": [
+        {
+          "text": "Rhinoviruses are small non-enveloped RNA picornaviruses of species A, B and C, with more than 160 types, which is why a person has two to four colds a year and why no vaccine exists. Most bind "
+        },
+        {
+          "text": "ICAM-1",
+          "bold": true
+        },
+        {
+          "text": " on nasal epithelium. They grow best at "
+        },
+        {
+          "text": "33 to 35 °C",
+          "bold": true
+        },
+        {
+          "text": ", the temperature of the nose, which keeps them in the upper airway. They spread mainly by "
+        },
+        {
+          "text": "hand contact and self-inoculation",
+          "bold": true
+        },
+        {
+          "text": " of the nose or eyes, and by aerosols. After 1 to 2 days come sore or scratchy throat, then sneezing, rhinorrhoea and nasal obstruction for about a week; fever is slight or absent in adults. The damage is from the host's inflammatory response, not from destruction of the lining."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-rhino-lower",
+      "content": [
+        {
+          "text": "Rhinovirus is not only a cold. It is the commonest trigger of "
+        },
+        {
+          "text": "asthma and COPD exacerbations",
+          "bold": true
+        },
+        {
+          "text": ", causes bronchiolitis and wheeze in young children, and causes pneumonia in the elderly and the immunocompromised. Rhinovirus C is linked to severe childhood asthma attacks."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-hcov",
+      "content": [
+        {
+          "text": "The four seasonal human coronaviruses (229E, NL63, OC43, HKU1) cause 10 to 15% of colds, mostly in winter, and give only short-lived immunity. Two animal coronaviruses caused severe outbreaks before SARS-CoV-2: "
+        },
+        {
+          "text": "SARS-CoV",
+          "bold": true
+        },
+        {
+          "text": " (2002 to 2003, from bats through civets) and "
+        },
+        {
+          "text": "MERS-CoV",
+          "bold": true
+        },
+        {
+          "text": " (from 2012, from dromedary camels in the Arabian Peninsula, with about a third of reported cases fatal). Ask about travel to the Gulf and camel contact in severe pneumonia within 14 days of return."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vr-antibiotic-trap",
+      "title": "Where people go wrong: antibiotics for a cold",
+      "content": [
+        {
+          "text": "Green or yellow nasal discharge is part of a normal cold and does not mean bacterial sinusitis. "
+        },
+        {
+          "text": "Antibiotics do not shorten a cold or prevent its complications",
+          "bold": true
+        },
+        {
+          "text": ", and they cause side effects and resistance. Think of bacterial sinusitis only with symptoms for more than 10 days without improvement, severe onset with high fever and facial pain, or worsening after initial improvement."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vr-cold-care",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-c-sympt",
+          "text": [
+            {
+              "text": "Symptomatic care",
+              "bold": true
+            },
+            {
+              "text": ": fluids, paracetamol or ibuprofen for pain and fever, saline nasal spray."
+            }
+          ]
+        },
+        {
+          "id": "i-c-decong",
+          "text": [
+            {
+              "text": "A first-generation antihistamine with a decongestant gives adults modest relief of rhinorrhoea and sneezing; topical decongestants for no more than 3 days, to avoid rebound congestion."
+            }
+          ]
+        },
+        {
+          "id": "i-c-child",
+          "text": [
+            {
+              "text": "No over-the-counter cough and cold combinations in young children",
+              "bold": true
+            },
+            {
+              "text": ": no benefit, and harm from overdose."
+            }
+          ]
+        },
+        {
+          "id": "i-c-hand",
+          "text": [
+            {
+              "text": "Hand washing is the best prevention; alcohol rubs are less reliable against non-enveloped viruses such as rhinovirus and adenovirus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vr-india-cold",
+      "content": [
+        {
+          "text": "In India most antibiotics for upper respiratory infections are given without need, and that drives resistance. The ICMR antimicrobial guideline advises "
+        },
+        {
+          "text": "no antibiotic for the common cold, acute bronchitis or most sore throats",
+          "bold": true
+        },
+        {
+          "text": ". In December 2023 the drug regulator (CDSCO) ordered a label warning that the fixed-dose combination of "
+        },
+        {
+          "text": "chlorpheniramine with phenylephrine must not be given to children under 4",
+          "bold": true
+        },
+        {
+          "text": ". In 2025, children in Madhya Pradesh died of kidney failure after a cough syrup contaminated with "
+        },
+        {
+          "text": "diethylene glycol",
+          "bold": true
+        },
+        {
+          "text": ", a reminder that cough syrups in small children carry risk and little benefit."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022",
+        "CDSCO order on chlorpheniramine maleate + phenylephrine FDC labelling, December 2023",
+        "National Action Plan on Antimicrobial Resistance (NAP-AMR) 2.0, 2025"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-cold",
+      "questionId": "q-vr-cold"
+    },
+    {
+      "type": "heading",
+      "id": "h-vr-rsv",
+      "level": 1,
+      "text": "RSV and human metapneumovirus",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vr-rsv",
+      "content": [
+        {
+          "text": "RSV",
+          "bold": true
+        },
+        {
+          "text": " is an enveloped RNA virus. Its "
+        },
+        {
+          "text": "F (fusion) protein",
+          "bold": true
+        },
+        {
+          "text": " fuses the virus with the cell and makes the neighbouring cells merge into syncytia, which gives the virus its name; the prefusion form of F is the target of the new vaccines and antibodies. RSV causes winter or monsoon epidemics, infects almost every child by age 2, and "
+        },
+        {
+          "text": "reinfects throughout life",
+          "bold": true
+        },
+        {
+          "text": " because immunity is short. In infants it causes "
+        },
+        {
+          "text": "bronchiolitis",
+          "bold": true
+        },
+        {
+          "text": ": coryza, then cough, wheeze, crackles, fast breathing, poor feeding and sometimes apnoea. It is the leading cause of infant hospitalisation for respiratory illness worldwide."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-rsv-adult",
+      "content": [
+        {
+          "text": "In adults RSV usually causes a cold, but in "
+        },
+        {
+          "text": "people 60 and over and those with heart failure, COPD, asthma or diabetes",
+          "bold": true
+        },
+        {
+          "text": " it causes pneumonia, wheeze and decompensated heart failure, with a burden of admissions and deaths close to that of influenza. Fever is often lower than in influenza, and wheeze and sputum more prominent. In stem cell transplant recipients RSV spreads to the lower airway with high mortality."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vr-rsv-pearl",
+      "content": [
+        {
+          "text": "RSV in an older adult looks like "
+        },
+        {
+          "text": "an exacerbation of their heart or lung disease",
+          "bold": true
+        },
+        {
+          "text": ", not like a viral illness. Without a PCR it is missed, and in the winter it is one of the commonest causes of an admission for \"COPD\" or \"heart failure\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-rsv-treat",
+      "content": [
+        {
+          "text": "Treatment of RSV is "
+        },
+        {
+          "text": "supportive",
+          "bold": true
+        },
+        {
+          "text": ": oxygen, fluids and bronchodilators only if they help. There is no antiviral of proven value for most patients; aerosolised or oral ribavirin is used in some stem cell transplant recipients. In infant bronchiolitis, steroids, routine bronchodilators and antibiotics do not help."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vr-rsv-prevent",
+      "caption": "RSV prevention",
+      "rowHeaders": true,
+      "columns": [
+        "Product",
+        "Type",
+        "Who",
+        "Timing"
+      ],
+      "rows": [
+        {
+          "id": "r-arexvy",
+          "cells": [
+            "RSVPreF3 (Arexvy)",
+            "Adjuvanted prefusion F protein vaccine",
+            "Older adults; adults at increased risk",
+            "One dose; no booster so far"
+          ]
+        },
+        {
+          "id": "r-abrysvo",
+          "cells": [
+            "RSVpreF (Abrysvo)",
+            "Bivalent prefusion F protein vaccine",
+            "Older adults; and pregnant women to protect the baby",
+            "One dose; in pregnancy at 32 to 36 weeks"
+          ]
+        },
+        {
+          "id": "r-mresvia",
+          "cells": [
+            "mRNA-1345 (mResvia)",
+            "mRNA vaccine for prefusion F",
+            "Older adults",
+            "One dose"
+          ]
+        },
+        {
+          "id": "r-nirse",
+          "cells": [
+            "Nirsevimab",
+            "Long-acting monoclonal antibody against prefusion F",
+            "Infants in their first RSV season, and high-risk children in the second",
+            "One injection before or during the season"
+          ]
+        },
+        {
+          "id": "r-pali",
+          "cells": [
+            "Palivizumab",
+            "Monoclonal antibody, monthly",
+            "High-risk infants (prematurity, heart and lung disease)",
+            "Monthly through the season; being replaced by long-acting antibodies"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-rsv-acip",
+      "content": [
+        {
+          "text": "In the United States ACIP advises "
+        },
+        {
+          "text": "one dose of an RSV vaccine for all adults 75 and over, and for adults 50 to 74 at increased risk",
+          "bold": true
+        },
+        {
+          "text": " (chronic heart, lung or kidney disease, diabetes with complications, immunosuppression, nursing home residence). Protection lasts at least two seasons. Give it ideally in late summer or early autumn. A small excess of "
+        },
+        {
+          "text": "Guillain-Barré syndrome",
+          "bold": true
+        },
+        {
+          "text": " was seen after the protein vaccines, and labels now warn of it; the benefit outweighs the risk in those advised to have it."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vr-india-rsv",
+      "content": [
+        {
+          "text": "In India RSV peaks in the monsoon and winter months, and Indian surveillance studies show RSV and hMPV are among the commonest viruses in children admitted with pneumonia. Adult RSV vaccines and nirsevimab are "
+        },
+        {
+          "text": "not part of any national programme",
+          "bold": true
+        },
+        {
+          "text": "; use is by individual advice for high-risk older adults. In January 2025, cases of hMPV in infants in Bengaluru and other cities caused public alarm after reports from China; "
+        },
+        {
+          "text": "ICMR and the Health Ministry said hMPV had long been circulating in India and there was no unusual rise",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "ICMR-VRDLN and IDSP respiratory virus surveillance",
+        "Ministry of Health and Family Welfare press statements on hMPV, January 2025",
+        "ICMR multicentre studies of RSV in Indian children"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-hmpv",
+      "content": [
+        {
+          "text": "Human metapneumovirus",
+          "bold": true
+        },
+        {
+          "text": ", a cousin of RSV, was first described in 2001 but had circulated for decades. It causes the same range of illness: colds, bronchiolitis and pneumonia in young children, and pneumonia and exacerbations in older adults and the immunocompromised. It peaks in late winter and spring, a little after RSV. There is "
+        },
+        {
+          "text": "no specific antiviral and no vaccine yet",
+          "bold": true
+        },
+        {
+          "text": "; care is supportive."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-rsv",
+      "questionId": "q-vr-rsv"
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-rsvvacc",
+      "questionId": "q-vr-rsvvacc"
+    },
+    {
+      "type": "heading",
+      "id": "h-vr-adeno",
+      "level": 1,
+      "text": "Adenovirus and parainfluenza",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vr-adeno",
+      "content": [
+        {
+          "text": "Adenoviruses are "
+        },
+        {
+          "text": "non-enveloped double-stranded DNA viruses",
+          "bold": true
+        },
+        {
+          "text": " with more than 100 types. Being non-enveloped they survive on surfaces and in water, and resist some disinfectants, so they cause outbreaks in hostels, camps, swimming pools and eye clinics. After infection they can stay latent in lymphoid tissue and reactivate in the immunocompromised."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vr-adeno-table",
+      "caption": "Adenovirus syndromes",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Clue",
+        "Usual types"
+      ],
+      "rows": [
+        {
+          "id": "r-pcf",
+          "cells": [
+            "Pharyngoconjunctival fever",
+            "Fever, sore throat and follicular conjunctivitis in children; outbreaks from swimming pools",
+            "3, 7"
+          ]
+        },
+        {
+          "id": "r-ekc",
+          "cells": [
+            "Epidemic keratoconjunctivitis",
+            "Painful red eye, preauricular node, corneal opacities; spread in eye clinics on hands and instruments",
+            "8, 19, 37"
+          ]
+        },
+        {
+          "id": "r-ard",
+          "cells": [
+            "Acute respiratory disease of recruits",
+            "Fever, pharyngitis, pneumonia in crowded training camps",
+            "4, 7"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Severe pneumonia",
+            "Can be fatal even in healthy adults",
+            "7, 14, 55"
+          ]
+        },
+        {
+          "id": "r-gi",
+          "cells": [
+            "Gastroenteritis in children",
+            "Watery diarrhoea",
+            "40, 41"
+          ]
+        },
+        {
+          "id": "r-hc",
+          "cells": [
+            "Haemorrhagic cystitis",
+            "Haematuria in children and transplant recipients",
+            "11"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vr-adeno-trap",
+      "title": "Where people go wrong: exudative tonsillitis",
+      "content": [
+        {
+          "text": "Fever with exudate on the tonsils and tender neck nodes looks bacterial. "
+        },
+        {
+          "text": "Adenovirus causes exudative pharyngitis",
+          "bold": true
+        },
+        {
+          "text": " too, and the clue is "
+        },
+        {
+          "text": "conjunctivitis alongside",
+          "bold": true
+        },
+        {
+          "text": ". Use a clinical score (Centor or McIsaac) and a strep test before giving an antibiotic."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-adeno-severe",
+      "content": [
+        {
+          "text": "In stem cell and solid organ transplant recipients, adenovirus causes pneumonia, hepatitis, colitis, haemorrhagic cystitis and disseminated disease with high mortality. Treatment is reducing immunosuppression and "
+        },
+        {
+          "text": "cidofovir",
+          "bold": true
+        },
+        {
+          "text": " (watch the kidneys: it is nephrotoxic, given with probenecid and hydration). A live oral vaccine against types 4 and 7 is used only for military recruits in the United States."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vr-piv",
+      "content": [
+        {
+          "text": "Parainfluenza viruses",
+          "bold": true
+        },
+        {
+          "text": " types 1 and 2 cause "
+        },
+        {
+          "text": "croup",
+          "bold": true
+        },
+        {
+          "text": " (laryngotracheobronchitis) in children aged 6 months to 3 years: barking cough, hoarseness and inspiratory stridor, worse at night. A single dose of oral "
+        },
+        {
+          "text": "dexamethasone",
+          "bold": true
+        },
+        {
+          "text": " and, if stridor is present at rest, nebulised adrenaline are the treatment. Type 3 causes bronchiolitis and pneumonia in infants and severe lower airway disease in transplant recipients. In adults parainfluenza causes colds and hoarseness."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-adeno",
+      "questionId": "q-vr-adeno"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vr-other-pearl",
+      "content": [
+        {
+          "text": "Two more to know: "
+        },
+        {
+          "text": "enterovirus D68",
+          "bold": true
+        },
+        {
+          "text": " causes outbreaks of severe wheeze in children and is linked to acute flaccid myelitis; "
+        },
+        {
+          "text": "human bocavirus",
+          "bold": true
+        },
+        {
+          "text": " is often found with other viruses in young children and its role as a cause is less certain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vr-q-croup",
+      "questionId": "q-vr-croup"
+    },
+    {
+      "type": "summary",
+      "id": "b-vr-summary",
+      "points": [
+        {
+          "id": "p-map",
+          "text": [
+            {
+              "text": "Croup: parainfluenza. Bronchiolitis: RSV (and hMPV). Cold: rhinovirus. Red eye, sore throat, fever: adenovirus."
+            }
+          ]
+        },
+        {
+          "id": "p-pcr",
+          "text": [
+            {
+              "text": "Multiplex PCR only when it changes care; a positive viral PCR neither proves cause nor excludes bacterial pneumonia."
+            }
+          ]
+        },
+        {
+          "id": "p-rhino",
+          "text": [
+            {
+              "text": "Rhinovirus: ICAM-1, 33 to 35 °C, hand-to-nose spread; triggers asthma and COPD attacks; no antibiotics, no vaccine."
+            }
+          ]
+        },
+        {
+          "id": "p-mers",
+          "text": [
+            {
+              "text": "MERS-CoV: camels, Arabian Peninsula, about a third fatal."
+            }
+          ]
+        },
+        {
+          "id": "p-rsv",
+          "text": [
+            {
+              "text": "RSV: prefusion F protein; reinfects for life; in older adults mimics a COPD or heart failure exacerbation. Supportive care."
+            }
+          ]
+        },
+        {
+          "id": "p-rsvvacc",
+          "text": [
+            {
+              "text": "Adult RSV vaccine: one dose for 75 and over, and 50 to 74 at increased risk (ACIP); maternal vaccine at 32 to 36 weeks; nirsevimab for infants."
+            }
+          ]
+        },
+        {
+          "id": "p-adeno",
+          "text": [
+            {
+              "text": "Adenovirus: DNA, non-enveloped, survives on surfaces; types 3 and 7 pharyngoconjunctival fever, 8, 19 and 37 keratoconjunctivitis; cidofovir in transplant."
+            }
+          ]
+        },
+        {
+          "id": "p-croup",
+          "text": [
+            {
+              "text": "Croup: parainfluenza 1 and 2; oral dexamethasone, nebulised adrenaline for stridor at rest."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vr-map",
+      "stem": "A 7-year-old boy has fever of 39 °C, sore throat and red, watery eyes for 3 days. Three classmates who swim in the same pool have the same illness. Which virus is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adenovirus"
+        },
+        {
+          "key": "B",
+          "text": "Rhinovirus"
+        },
+        {
+          "key": "C",
+          "text": "Respiratory syncytial virus"
+        },
+        {
+          "key": "D",
+          "text": "Parainfluenza virus type 1"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rhinovirus is the commonest respiratory virus, so it is the default guess. It causes a cold with little fever and no conjunctivitis.",
+          "C": "RSV is the big childhood respiratory virus, but it causes bronchiolitis in infants, not fever with conjunctivitis in a school child.",
+          "D": "Parainfluenza is a childhood virus, but its signature is croup with a barking cough."
+        },
+        "whyRight": "Fever, pharyngitis and conjunctivitis in a cluster linked to a swimming pool is pharyngoconjunctival fever, caused by adenovirus (often types 3 and 7).",
+        "memoryCues": [
+          "Red eye plus sore throat plus fever: adenovirus.",
+          "Pool outbreak: pharyngoconjunctival fever."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cold without conjunctivitis.",
+          "C": "Infant bronchiolitis.",
+          "D": "Croup."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 199"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "respiratory viruses",
+        "adenovirus"
+      ],
+      "teaches": [
+        "b-vr-table"
+      ]
+    },
+    {
+      "id": "q-vr-cold",
+      "stem": "A 28-year-old has had a cold for 4 days with thick yellow nasal discharge, mild sore throat and no fever. He asks for an antibiotic. What is the right advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Symptomatic care; antibiotics will not help"
+        },
+        {
+          "key": "B",
+          "text": "Amoxicillin for 5 days, since the discharge is purulent"
+        },
+        {
+          "key": "C",
+          "text": "Azithromycin for 3 days to prevent sinusitis"
+        },
+        {
+          "key": "D",
+          "text": "A throat swab culture before deciding"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Coloured discharge feels like a sign of bacteria. It is part of a normal viral cold.",
+          "C": "Prevention sounds sensible, but antibiotics do not prevent the complications of a cold.",
+          "D": "Testing seems careful, but a throat culture does not apply to a cold with mild sore throat."
+        },
+        "whyRight": "This is an uncomplicated cold on day 4. Purulent discharge is expected. Antibiotics neither shorten the illness nor prevent sinusitis; suspect bacterial sinusitis only after 10 days without improvement, with severe onset, or with worsening after improvement.",
+        "memoryCues": [
+          "Colour is not bacteria.",
+          "Ten days, severe, or double-worsening: then think sinusitis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not indicated.",
+          "C": "Not indicated; adds resistance.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022"
+          },
+          {
+            "source": "IDSA Clinical Practice Guideline for Acute Bacterial Rhinosinusitis, 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "common cold",
+        "antibiotic stewardship"
+      ],
+      "teaches": [
+        "b-vr-antibiotic-trap"
+      ]
+    },
+    {
+      "id": "q-vr-rsv",
+      "stem": "A 74-year-old man with COPD is admitted in December with worsening breathlessness, wheeze and sputum. Temperature 37.8 °C. A multiplex PCR is positive for RSV only. What is the right treatment for the RSV?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supportive care with oxygen and bronchodilators"
+        },
+        {
+          "key": "B",
+          "text": "Oral ribavirin for 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Oseltamivir for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Palivizumab infusion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ribavirin is the drug linked to RSV in textbooks. It is reserved for selected stem cell transplant recipients and has no proven role here.",
+          "C": "Oseltamivir is the familiar respiratory antiviral, but it acts only on influenza neuraminidase.",
+          "D": "Palivizumab is an RSV antibody, but it prevents disease in high-risk infants; it does not treat adults."
+        },
+        "whyRight": "RSV in an older adult with COPD causes exactesbation-like illness. Treatment is supportive: oxygen, bronchodilators and treatment of the COPD exacerbation itself. No antiviral is of proven value outside selected transplant recipients.",
+        "memoryCues": [
+          "RSV in adults: support, not antivirals.",
+          "Palivizumab prevents, in infants."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For selected stem cell transplant recipients only.",
+          "C": "Influenza only.",
+          "D": "Infant prophylaxis, not treatment."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 199"
+          },
+          {
+            "source": "GOLD 2025 report"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "RSV",
+        "older adults"
+      ],
+      "teaches": [
+        "b-vr-rsv-adult",
+        "b-vr-rsv-treat"
+      ]
+    },
+    {
+      "id": "q-vr-rsvvacc",
+      "stem": "A healthy 68-year-old woman with no chronic illness asks whether she needs an RSV vaccine. By current ACIP advice, what is the answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not yet: one dose is advised from age 75, or earlier only with a risk condition"
+        },
+        {
+          "key": "B",
+          "text": "Yes, one dose every year before winter"
+        },
+        {
+          "key": "C",
+          "text": "Yes, two doses a month apart"
+        },
+        {
+          "key": "D",
+          "text": "No: RSV vaccines are only for pregnant women"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Yearly dosing is how influenza vaccine works, so it feels natural. RSV vaccine is a single dose with no booster advised so far.",
+          "C": "A two-dose primary course is common for many vaccines, but RSV vaccines are given once.",
+          "D": "Maternal RSV vaccine is well known, but older adults are the other main target."
+        },
+        "whyRight": "ACIP advises a single RSV vaccine dose for all adults 75 and over and for those 50 to 74 at increased risk. A healthy 68-year-old has no risk condition, so she is not in the advised group yet.",
+        "memoryCues": [
+          "RSV vaccine: once, at 75, or earlier if at risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not annual.",
+          "C": "Single dose.",
+          "D": "Older adults are a main target."
+        },
+        "references": [
+          {
+            "source": "CDC/ACIP recommendations for RSV vaccines in adults, 2024 and 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "RSV",
+        "vaccination"
+      ],
+      "teaches": [
+        "b-vr-rsv-acip"
+      ]
+    },
+    {
+      "id": "q-vr-adeno",
+      "stem": "A 45-year-old man six weeks after an allogeneic stem cell transplant has haematuria, fever and rising creatinine. Urine and blood PCR show a high adenovirus load. Besides reducing immunosuppression, which drug is used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cidofovir"
+        },
+        {
+          "key": "B",
+          "text": "Ganciclovir"
+        },
+        {
+          "key": "C",
+          "text": "Oseltamivir"
+        },
+        {
+          "key": "D",
+          "text": "Aciclovir"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ganciclovir is the drug for CMV after transplant, the commonest viral problem in this setting. It has little activity against adenovirus.",
+          "C": "Oseltamivir is for influenza only.",
+          "D": "Aciclovir works on herpes simplex and varicella, not adenovirus."
+        },
+        "whyRight": "Disseminated adenovirus with haemorrhagic cystitis in a stem cell transplant recipient is treated by reducing immunosuppression and with cidofovir, given with probenecid and hydration because it is nephrotoxic.",
+        "memoryCues": [
+          "Adenovirus in transplant: cidofovir (protect the kidney)."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For CMV.",
+          "C": "For influenza.",
+          "D": "For HSV and VZV."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 199"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adenovirus",
+        "transplant"
+      ],
+      "teaches": [
+        "b-vr-adeno-severe"
+      ]
+    },
+    {
+      "id": "q-vr-croup",
+      "stem": "A 2-year-old has a barking cough, hoarse voice and stridor at rest that began at night after 2 days of a cold. Which virus is the usual cause, and what is the first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parainfluenza virus; oral dexamethasone and nebulised adrenaline"
+        },
+        {
+          "key": "B",
+          "text": "RSV; nebulised salbutamol"
+        },
+        {
+          "key": "C",
+          "text": "Adenovirus; oral amoxicillin"
+        },
+        {
+          "key": "D",
+          "text": "Rhinovirus; no treatment needed"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "RSV is the commonest infant respiratory virus, but it causes bronchiolitis with wheeze, not stridor.",
+          "C": "Adenovirus causes pharyngitis and conjunctivitis; croup is not its pattern and antibiotics do not treat it.",
+          "D": "Rhinovirus can cause croup occasionally, but stridor at rest always needs treatment."
+        },
+        "whyRight": "Croup is most often caused by parainfluenza types 1 and 2. A single dose of oral dexamethasone helps all grades; nebulised adrenaline is added for stridor at rest.",
+        "memoryCues": [
+          "Bark and stridor: parainfluenza.",
+          "Croup: steroid for all, adrenaline for stridor at rest."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Bronchiolitis, and salbutamol does not help croup.",
+          "C": "Wrong virus, wrong drug.",
+          "D": "Stridor at rest must be treated."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 199"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parainfluenza",
+        "croup"
+      ],
+      "teaches": [
+        "b-vr-piv"
+      ]
+    },
+    {
+      "id": "q-vr-pcr",
+      "stem": "A 60-year-old admitted with fever and right lower-lobe consolidation has a multiplex PCR positive for rhinovirus. Procalcitonin is high. What should be done with his antibiotics?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue them: the viral result does not exclude bacterial pneumonia"
+        },
+        {
+          "key": "B",
+          "text": "Stop them: the pneumonia is viral"
+        },
+        {
+          "key": "C",
+          "text": "Switch to an antiviral"
+        },
+        {
+          "key": "D",
+          "text": "Stop them and repeat the PCR in 48 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A named virus feels like an answer, and stopping antibiotics is good stewardship. But rhinovirus is often found incidentally, and lobar consolidation with high procalcitonin points to bacteria.",
+          "C": "There is no antiviral for rhinovirus.",
+          "D": "Repeating the PCR adds nothing; it may stay positive for weeks."
+        },
+        "whyRight": "A positive viral PCR neither proves the virus is the cause nor rules out bacterial co-infection. Lobar consolidation and high procalcitonin call for continuing antibiotics.",
+        "memoryCues": [
+          "Virus found is not bacteria excluded.",
+          "Rhinovirus PCR can be a bystander."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risky: bacterial pneumonia likely.",
+          "C": "No rhinovirus antiviral.",
+          "D": "PCR stays positive; not helpful."
+        },
+        "references": [
+          {
+            "source": "ATS/IDSA Community-acquired Pneumonia Guideline 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnosis",
+        "stewardship"
+      ],
+      "teaches": [
+        "b-vr-diagnosis"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vr-croup",
+      "front": "Croup: commonest virus?",
+      "back": "Parainfluenza types 1 and 2.",
+      "sourceBlockId": "b-vr-table",
+      "kind": "manual",
+      "sourcePart": "r-piv"
+    },
+    {
+      "id": "c-vr-bronchiolitis",
+      "front": "Bronchiolitis in infants: commonest virus?",
+      "back": "RSV (then hMPV, rhinovirus).",
+      "sourceBlockId": "b-vr-table",
+      "kind": "manual",
+      "sourcePart": "r-rsv"
+    },
+    {
+      "id": "c-vr-pcr",
+      "front": "Does a positive viral PCR rule out bacterial pneumonia?",
+      "back": "No. It may be a bystander and co-infection is common.",
+      "sourceBlockId": "b-vr-diagnosis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-rhino-receptor",
+      "front": "Rhinovirus: receptor and best growth temperature?",
+      "back": "ICAM-1 (most types); 33 to 35 °C, the nose.",
+      "sourceBlockId": "b-vr-rhino",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-rhino-spread",
+      "front": "Main route of rhinovirus spread?",
+      "back": "Hand contact and self-inoculation of nose or eyes; also aerosols.",
+      "sourceBlockId": "b-vr-rhino",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-mers",
+      "front": "MERS-CoV: reservoir and case fatality?",
+      "back": "Dromedary camels; about a third of reported cases fatal.",
+      "sourceBlockId": "b-vr-hcov",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-sinusitis",
+      "front": "When to think bacterial sinusitis after a cold?",
+      "back": "Over 10 days without improvement, severe onset with high fever, or worsening after improvement.",
+      "sourceBlockId": "b-vr-antibiotic-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-cpm-pe",
+      "front": "India: CDSCO warning on chlorpheniramine with phenylephrine?",
+      "back": "Not for children under 4 (December 2023).",
+      "sourceBlockId": "b-vr-india-cold",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-rsv-f",
+      "front": "RSV: target of new vaccines and antibodies?",
+      "back": "The prefusion F (fusion) protein.",
+      "sourceBlockId": "b-vr-rsv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-rsv-adult",
+      "front": "RSV in an older adult usually looks like?",
+      "back": "An exacerbation of COPD or heart failure, often with wheeze.",
+      "sourceBlockId": "b-vr-rsv-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-rsv-acip",
+      "front": "Adult RSV vaccine: who (ACIP)?",
+      "back": "One dose for all 75 and over, and 50 to 74 at increased risk.",
+      "sourceBlockId": "b-vr-rsv-acip",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-nirse",
+      "front": "Protecting an infant from RSV: two options?",
+      "back": "Nirsevimab, one injection of a long-acting antibody in the first season; or the maternal RSVpreF vaccine at 32 to 36 weeks.",
+      "sourceBlockId": "b-vr-rsv-prevent",
+      "kind": "manual",
+      "sourcePart": "r-nirse"
+    },
+    {
+      "id": "c-vr-hmpv",
+      "front": "hMPV: treatment and vaccine?",
+      "back": "Supportive only; no antiviral, no vaccine.",
+      "sourceBlockId": "b-vr-hmpv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-pcf",
+      "front": "Pharyngoconjunctival fever: virus and types?",
+      "back": "Adenovirus, types 3 and 7; swimming pool outbreaks.",
+      "sourceBlockId": "b-vr-adeno-table",
+      "kind": "manual",
+      "sourcePart": "r-pcf"
+    },
+    {
+      "id": "c-vr-ekc",
+      "front": "Epidemic keratoconjunctivitis: types?",
+      "back": "Adenovirus 8, 19, 37; spread in eye clinics.",
+      "sourceBlockId": "b-vr-adeno-table",
+      "kind": "manual",
+      "sourcePart": "r-ekc"
+    },
+    {
+      "id": "c-vr-cidofovir",
+      "front": "Severe adenovirus in transplant: drug and its main toxicity?",
+      "back": "Cidofovir; nephrotoxicity (give probenecid and hydration).",
+      "sourceBlockId": "b-vr-adeno-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vr-croup-tx",
+      "front": "Croup treatment?",
+      "back": "Oral dexamethasone for all; nebulised adrenaline for stridor at rest.",
+      "sourceBlockId": "b-vr-piv",
+      "kind": "manual"
+    }
+  ]
+}

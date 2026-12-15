@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "asperg-aspergillosis",
+    "title": "Aspergillosis: ABPA, chronic and invasive",
+    "book": "harrisons-21e",
+    "chapter": 217,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "ABPA",
+      "Allergic bronchopulmonary aspergillosis",
+      "Aspergilloma",
+      "Chronic pulmonary aspergillosis",
+      "Invasive pulmonary aspergillosis",
+      "Fungal ball"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1676,
+      "to": 1679
+    },
+    "guidelines": [
+      "ISHAM-AWG revised ABPA guidelines, Eur Respir J 2024",
+      "ESCMID/ERS chronic pulmonary aspergillosis guideline, Eur Respir J 2016",
+      "IDSA practice guidelines for aspergillosis, Clin Infect Dis 2016",
+      "EORTC/MSGERC definitions of invasive fungal disease, Clin Infect Dis 2020"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-asp-abpa-criteria",
+    "q-asp-ia-drug"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-asp-spectrum",
+      "level": 1,
+      "text": "One mould, three kinds of disease",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-asp-organism",
+      "content": [
+        {
+          "text": "Aspergillus is a mould with narrow, septate hyphae that branch at acute angles. Everyone inhales its small conidia every day. "
+        },
+        {
+          "text": "A. fumigatus",
+          "bold": true
+        },
+        {
+          "text": " causes most disease; "
+        },
+        {
+          "text": "A. flavus",
+          "bold": true
+        },
+        {
+          "text": " is unusually common in India, in sinusitis, fungal keratitis and invasive disease, and A. niger, A. terreus (resistant to amphotericin) and others follow. What the mould does depends on the host, not on the mould."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-asp-spectrum",
+      "caption": "The spectrum of aspergillosis follows the host",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "Host",
+        "What happens"
+      ],
+      "rows": [
+        {
+          "id": "r-allergic",
+          "cells": [
+            "Allergic: ABPA, severe asthma with fungal sensitisation, allergic fungal rhinosinusitis",
+            "Asthma, cystic fibrosis, atopy; immunity normal or overactive",
+            "Hypersensitivity to Aspergillus growing in mucus, with no tissue invasion"
+          ]
+        },
+        {
+          "id": "r-chronic",
+          "cells": [
+            "Chronic: aspergilloma, chronic pulmonary aspergillosis (CPA)",
+            "Normal or slightly weak immunity with damaged lung: old TB cavities, COPD, sarcoidosis",
+            "Slow growth in and around a cavity over months to years"
+          ]
+        },
+        {
+          "id": "r-invasive",
+          "cells": [
+            "Invasive aspergillosis",
+            "Profound immunosuppression: neutropenia, stem cell transplant, high-dose steroids, ICU patients with influenza or COVID-19",
+            "Hyphae invade tissue and vessels; death in weeks without treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-asp-host-pearl",
+      "content": [
+        {
+          "text": "Ask about the host before the mould.",
+          "bold": true
+        },
+        {
+          "text": " The same Aspergillus causes an allergy in an asthmatic, a fungus ball in an old TB cavity and a lethal pneumonia in a neutropenic patient. The host tells you which disease to look for and which test to send."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-asp-ct-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "eb8b27d98e3cc33dc10257ff0a71b4736138c24ac51dcee8ba61ebeb03f7a8c9",
+        "width": 1600,
+        "height": 1101
+      },
+      "alt": "Six chest images: CT with small nodules in both lungs (A); CT with thickened airways and tree-in-bud change (B); coronal CT with a ball inside a thick-walled left upper lobe cavity (C); CT with branching plugs in the right upper lobe bronchi (D); coronal CT and a chest X-ray with upper-zone fibrosis and cavities (E, F).",
+      "caption": "The spectrum on CT: nodules with halos in angioinvasive disease (A), airway-invasive disease (B), a fungal ball with an air crescent in a cavity (C), branching mucus plugs in ABPA (D), and upper-zone fibrosis and cavities in chronic fibrosing aspergillosis (E, F).",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT spectrum of pulmonary aspergillosis: halo nodules, airway invasion, aspergilloma, ABPA plugs, chronic fibrosing disease (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13687686/",
+        "licence": "cc-by-4.0",
+        "credit": "Images: Cureus 2026;18(9):e116685, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-spectrum",
+      "questionId": "q-asp-spectrum"
+    },
+    {
+      "type": "heading",
+      "id": "h-asp-abpa",
+      "level": 1,
+      "text": "ABPA: the asthmatic's aspergillosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-asp-abpa-what",
+      "content": [
+        {
+          "text": "Allergic bronchopulmonary aspergillosis (ABPA)",
+          "bold": true
+        },
+        {
+          "text": " is an immune reaction to A. fumigatus growing in the mucus of the airways. It occurs in asthma and cystic fibrosis, and sometimes in bronchiectasis or COPD. A Th2 response drives very high IgE, eosinophils and thick, plugging mucus, which damages the bronchi and causes "
+        },
+        {
+          "text": "central bronchiectasis",
+          "bold": true
+        },
+        {
+          "text": ". The patient has asthma that is hard to control, coughs up brown mucus plugs, and has fleeting opacities on the chest film. Untreated, it ends in fibrosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asp-abpa-criteria",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ISHAM working group criteria (2024)",
+          "bold": true
+        },
+        {
+          "text": " make the diagnosis in a person with asthma, cystic fibrosis or another predisposing condition, or a compatible picture:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-asp-abpa-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-essential",
+          "text": [
+            {
+              "text": "Both essential:",
+              "bold": true
+            },
+            {
+              "text": " A. fumigatus-specific IgE of 0.35 kUA/L or more, "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " total serum IgE of 500 IU/mL or more."
+            }
+          ]
+        },
+        {
+          "id": "i-two",
+          "text": [
+            {
+              "text": "Plus at least two of:",
+              "bold": true
+            },
+            {
+              "text": " A. fumigatus-specific IgG (or precipitins) raised; blood eosinophils of 500 per microlitre or more (an earlier count is accepted, as steroids lower it); and CT findings of ABPA (bronchiectasis, mucus plugging, or high-attenuation mucus)."
+            }
+          ]
+        },
+        {
+          "id": "i-ham",
+          "text": [
+            {
+              "text": "High-attenuation mucus",
+              "bold": true
+            },
+            {
+              "text": " (mucus denser than the paraspinal muscle on CT) is close to pathognomonic and marks more severe, relapsing disease."
+            }
+          ]
+        },
+        {
+          "id": "i-screen",
+          "text": [
+            {
+              "text": "Screen every asthmatic",
+              "bold": true
+            },
+            {
+              "text": " who is difficult to control, or has an abnormal film, with A. fumigatus-specific IgE; the older skin prick test is an alternative screen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-asp-abpa-tb-trap",
+      "title": "Where people go wrong: calling it TB",
+      "content": [
+        {
+          "text": "In India, an asthmatic with cough, sputum and "
+        },
+        {
+          "text": "fleeting upper-zone opacities",
+          "bold": true
+        },
+        {
+          "text": " is often treated for smear-negative TB, sometimes more than once. ABPA opacities shift from film to film, the sputum may be brown with plugs, and eosinophils and IgE are high. "
+        },
+        {
+          "text": "Test the sputum for TB and send A. fumigatus-specific IgE and total IgE",
+          "bold": true
+        },
+        {
+          "text": " before starting anti-TB treatment on a film alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-abpa-criteria",
+      "questionId": "q-asp-abpa-criteria"
+    },
+    {
+      "type": "text",
+      "id": "b-asp-abpa-rx",
+      "content": [
+        {
+          "text": "Treatment aims to settle the allergy and prevent fibrosis.",
+          "bold": true
+        },
+        {
+          "text": " Acute ABPA is treated with "
+        },
+        {
+          "text": "oral prednisolone",
+          "bold": true
+        },
+        {
+          "text": " (a medium dose, about 0.5 mg/kg/day, tapered over about four months) "
+        },
+        {
+          "text": "or itraconazole",
+          "bold": true
+        },
+        {
+          "text": " (200 mg twice a day for about four months), which lowers the fungal load. The two are combined for repeated exacerbations. Response is judged at about 8 weeks: fewer symptoms, clearing of the film and a "
+        },
+        {
+          "text": "fall in total IgE of 20% or more",
+          "bold": true
+        },
+        {
+          "text": ". A later rise in IgE with worse symptoms or new opacities is an exacerbation. Biologics (omalizumab, mepolizumab, benralizumab, dupilumab) are used when steroids cannot be stopped."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-asp-ige-pearl",
+      "content": [
+        {
+          "text": "Total IgE is the marker you follow",
+          "bold": true
+        },
+        {
+          "text": " in ABPA. Note the value at diagnosis, check it every 6 to 8 weeks on treatment, and record the new baseline in remission: a rise warns of an exacerbation."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-asp-india-abpa",
+      "content": [
+        {
+          "text": "India has one of the highest burdens of ABPA in the world.",
+          "bold": true
+        },
+        {
+          "text": " Work from PGIMER Chandigarh, which led the ISHAM working group, found ABPA in roughly one in ten asthmatics attending specialist chest clinics, and estimates put Indian adults with asthma-related ABPA in the hundreds of thousands. Many are first treated for TB. Itraconazole is cheap and widely available in India, which makes it a practical first choice when steroids are a worry, such as in diabetes."
+        }
+      ],
+      "sources": [
+        "Agarwal R et al. Revised ISHAM-AWG clinical practice guidelines for ABPA, Eur Respir J 2024",
+        "Agarwal R et al. ABPA prevalence in asthma: meta-analysis, Int J Tuberc Lung Dis 2009"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-abpa-tb",
+      "questionId": "q-asp-abpa-tb"
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-abpa-rx",
+      "questionId": "q-asp-abpa-rx"
+    },
+    {
+      "type": "heading",
+      "id": "h-asp-cpa",
+      "level": 1,
+      "text": "Chronic pulmonary aspergillosis and the fungus ball",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-asp-cpa-what",
+      "content": [
+        {
+          "text": "Chronic pulmonary aspergillosis (CPA)",
+          "bold": true
+        },
+        {
+          "text": " is slow, destructive infection of the lung in people whose immunity is normal or only slightly weak but whose lung is already damaged. In India the commonest soil for it is "
+        },
+        {
+          "text": "a cavity left by treated TB",
+          "bold": true
+        },
+        {
+          "text": "; COPD, sarcoidosis, old pneumothorax and non-tuberculous mycobacteria are others. Symptoms build over months: cough, weight loss, tiredness, breathlessness and "
+        },
+        {
+          "text": "haemoptysis",
+          "bold": true
+        },
+        {
+          "text": ", which can be massive."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-asp-cpa-forms",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-simple",
+          "text": [
+            {
+              "text": "Simple aspergilloma:",
+              "bold": true
+            },
+            {
+              "text": " a single fungal ball in one cavity, stable for months, with few symptoms."
+            }
+          ]
+        },
+        {
+          "id": "i-ccpa",
+          "text": [
+            {
+              "text": "Chronic cavitary pulmonary aspergillosis:",
+              "bold": true
+            },
+            {
+              "text": " one or more cavities, with or without a ball, thick walls and surrounding change that grow over months; the commonest form."
+            }
+          ]
+        },
+        {
+          "id": "i-fibrosing",
+          "text": [
+            {
+              "text": "Chronic fibrosing pulmonary aspergillosis:",
+              "bold": true
+            },
+            {
+              "text": " untreated CCPA ending in fibrosis of a lobe or more."
+            }
+          ]
+        },
+        {
+          "id": "i-nodule",
+          "text": [
+            {
+              "text": "Aspergillus nodule:",
+              "bold": true
+            },
+            {
+              "text": " one or more nodules that look like cancer until resected."
+            }
+          ]
+        },
+        {
+          "id": "i-saia",
+          "text": [
+            {
+              "text": "Subacute invasive aspergillosis:",
+              "bold": true
+            },
+            {
+              "text": " in mild immunosuppression (diabetes, steroids, malnutrition); like CCPA but progresses over 1 to 3 months and is treated as invasive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asp-cpa-dx",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ESCMID/ERS 2016 guideline",
+          "bold": true
+        },
+        {
+          "text": " asks for three things: "
+        },
+        {
+          "text": "at least 3 months",
+          "bold": true
+        },
+        {
+          "text": " of symptoms or radiological progression; a typical picture on CT (cavities, a fungal ball, pleural thickening, nodules); and evidence of Aspergillus, best an "
+        },
+        {
+          "text": "Aspergillus-specific IgG",
+          "bold": true
+        },
+        {
+          "text": " in serum, which is raised in over 90%. Culture of sputum or a fungal PCR supports it. Other causes, above all active TB and non-tuberculous mycobacteria, must be excluded, and the two can coexist. A fungal ball inside a cavity is separated from the wall by a rim of air, the "
+        },
+        {
+          "text": "air crescent",
+          "bold": true
+        },
+        {
+          "text": ", and it moves when the patient turns."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asp-cpa-rx",
+      "content": [
+        {
+          "text": "Simple aspergilloma",
+          "bold": true
+        },
+        {
+          "text": " needs no antifungal if it is quiet; it is removed by surgery when it bleeds and the patient is fit. "
+        },
+        {
+          "text": "CCPA",
+          "bold": true
+        },
+        {
+          "text": " is treated with an "
+        },
+        {
+          "text": "oral azole for at least 6 months",
+          "bold": true
+        },
+        {
+          "text": ": itraconazole or voriconazole, with drug levels, judged by symptoms, weight, CT and falling IgG. Many need longer, and relapse after stopping is common. "
+        },
+        {
+          "text": "Haemoptysis",
+          "bold": true
+        },
+        {
+          "text": " is managed with tranexamic acid, "
+        },
+        {
+          "text": "bronchial artery embolisation",
+          "bold": true
+        },
+        {
+          "text": " for significant bleeding, and resection for localised disease. Antifungals alone do not stop bleeding from a fungal ball."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-cpa-test",
+      "questionId": "q-asp-cpa-test"
+    },
+    {
+      "type": "india",
+      "id": "b-asp-india-cpa",
+      "content": [
+        {
+          "text": "India has a large pool of people with "
+        },
+        {
+          "text": "post-TB lung damage",
+          "bold": true
+        },
+        {
+          "text": ", and CPA among them is under-recognised. Indian series find CPA in a substantial share of patients with residual cavities after TB, many of whom are labelled as relapse or treatment failure and given anti-TB drugs again. "
+        },
+        {
+          "text": "Send Aspergillus IgG and a NAAT for TB",
+          "bold": true
+        },
+        {
+          "text": " in a patient with a persistent cavity and symptoms after completing TB treatment."
+        }
+      ],
+      "sources": [
+        "Sehgal IS et al. Chronic pulmonary aspergillosis after TB in India, studies 2019 to 2022",
+        "ESCMID/ERS CPA guideline, Eur Respir J 2016",
+        "NTEP guidance on post-TB lung disease, 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-haemoptysis",
+      "questionId": "q-asp-haemoptysis"
+    },
+    {
+      "type": "heading",
+      "id": "h-asp-invasive",
+      "level": 1,
+      "text": "Invasive aspergillosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-asp-ia-host",
+      "content": [
+        {
+          "text": "Invasive aspergillosis (IA)",
+          "bold": true
+        },
+        {
+          "text": " is the mould infection of the severely immunosuppressed: prolonged "
+        },
+        {
+          "text": "neutropenia",
+          "bold": true
+        },
+        {
+          "text": " in acute leukaemia, allogeneic stem cell transplant (worst with graft-versus-host disease), high-dose steroids, and solid organ transplant. It is now seen in the ICU too: after severe influenza (IAPA), in COVID-19 (CAPA), and in COPD on steroids and liver failure. The lung is the usual site; sinuses, brain and skin follow. Fever on antibiotics, pleuritic pain and haemoptysis in a neutropenic patient are the warning."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asp-ia-ct",
+      "content": [
+        {
+          "text": "CT the chest early",
+          "bold": true
+        },
+        {
+          "text": ", because the plain film lags. The "
+        },
+        {
+          "text": "halo sign",
+          "bold": true
+        },
+        {
+          "text": ", a nodule with a rim of ground glass (bleeding around an infarct), is an early finding in neutropenia. The "
+        },
+        {
+          "text": "air crescent sign",
+          "bold": true
+        },
+        {
+          "text": " appears later, often as neutrophils recover and the dead centre separates. In non-neutropenic and ICU patients the picture is less specific: consolidation, tree-in-bud and airway thickening."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asp-ia-gm",
+      "content": [
+        {
+          "text": "Galactomannan",
+          "bold": true
+        },
+        {
+          "text": ", a cell-wall antigen, is the key biomarker. It is measured in serum and in bronchoalveolar lavage, where it is more sensitive. The EORTC/MSGERC 2020 definitions count a serum index of 1.0 or more, a lavage index of 1.0 or more, or serum 0.7 with lavage 0.8. The serum test is most sensitive in neutropenia and least in non-neutropenic patients and those on mould-active prophylaxis. "
+        },
+        {
+          "text": "Beta-D-glucan",
+          "bold": true
+        },
+        {
+          "text": " is positive in many fungi and not specific. Aspergillus PCR supports the diagnosis. Proven disease needs hyphae in tissue with a positive culture."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asp-ia-rx",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "IDSA 2016 guideline",
+          "bold": true
+        },
+        {
+          "text": " recommends "
+        },
+        {
+          "text": "voriconazole",
+          "bold": true
+        },
+        {
+          "text": " as first-line therapy: 6 mg/kg IV every 12 hours for two doses, then 4 mg/kg every 12 hours, or orally 200 to 300 mg twice a day once stable. "
+        },
+        {
+          "text": "Isavuconazole",
+          "bold": true
+        },
+        {
+          "text": " is an equal alternative with fewer side effects, and "
+        },
+        {
+          "text": "liposomal amphotericin B",
+          "bold": true
+        },
+        {
+          "text": " (3 to 5 mg/kg/day) is the alternative where azoles cannot be used. Treat for "
+        },
+        {
+          "text": "at least 6 to 12 weeks",
+          "bold": true
+        },
+        {
+          "text": " and until the lesions resolve and immunosuppression lifts. Reduce immunosuppression where possible and give growth factor support in neutropenia. Echinocandins are for salvage or combination, not first line."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-gm",
+      "questionId": "q-asp-gm"
+    },
+    {
+      "type": "text",
+      "id": "b-asp-vori",
+      "content": [
+        {
+          "text": "Voriconazole needs watching.",
+          "bold": true
+        },
+        {
+          "text": " Measure the trough (aim about 1 to 5.5 mg/L): metabolism by CYP2C19 varies widely. Side effects: transient "
+        },
+        {
+          "text": "visual disturbance",
+          "bold": true
+        },
+        {
+          "text": " (common), hallucinations, liver injury, photosensitivity and skin cancer with long use, and periostitis from fluoride. It strongly inhibits CYP3A4, so "
+        },
+        {
+          "text": "tacrolimus, ciclosporin and sirolimus doses must fall",
+          "bold": true
+        },
+        {
+          "text": " and some drugs cannot be given with it. The IV form contains a cyclodextrin vehicle that builds up in renal failure."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-asp-prophylaxis-trap",
+      "title": "Where people go wrong: assuming every mould is Aspergillus",
+      "content": [
+        {
+          "text": "Voriconazole cures invasive aspergillosis but "
+        },
+        {
+          "text": "not mucormycosis",
+          "bold": true
+        },
+        {
+          "text": ", and a patient on voriconazole or posaconazole prophylaxis who develops a new mould pneumonia may have Mucorales. A "
+        },
+        {
+          "text": "negative galactomannan with a reversed halo",
+          "bold": true
+        },
+        {
+          "text": " in that setting calls for biopsy and amphotericin, not more voriconazole. "
+        },
+        {
+          "text": "Posaconazole prophylaxis",
+          "bold": true
+        },
+        {
+          "text": " is recommended during induction for AML or MDS and in stem cell transplant patients with graft-versus-host disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-ia-drug",
+      "questionId": "q-asp-ia-drug"
+    },
+    {
+      "type": "question",
+      "id": "b-q-asp-vori-ae",
+      "questionId": "q-asp-vori-ae"
+    },
+    {
+      "type": "summary",
+      "id": "b-asp-summary",
+      "points": [
+        {
+          "id": "p-host",
+          "text": [
+            {
+              "text": "The host decides the disease: allergic, chronic or invasive."
+            }
+          ]
+        },
+        {
+          "id": "p-abpa",
+          "text": [
+            {
+              "text": "ABPA (ISHAM 2024): asthma or CF, A. fumigatus IgE 0.35 or more and total IgE 500 or more, plus two of IgG, eosinophils 500 or more, typical CT."
+            }
+          ]
+        },
+        {
+          "id": "p-abpa-rx",
+          "text": [
+            {
+              "text": "ABPA: prednisolone or itraconazole for about 4 months; follow total IgE; in India, do not call it TB."
+            }
+          ]
+        },
+        {
+          "id": "p-cpa",
+          "text": [
+            {
+              "text": "CPA (ESCMID/ERS 2016): 3 months, cavity on CT, Aspergillus IgG; often in old TB cavities."
+            }
+          ]
+        },
+        {
+          "id": "p-cpa-rx",
+          "text": [
+            {
+              "text": "CCPA: oral azole for at least 6 months; haemoptysis needs embolisation or surgery."
+            }
+          ]
+        },
+        {
+          "id": "p-ia",
+          "text": [
+            {
+              "text": "IA: halo sign early, air crescent late; galactomannan in serum and BAL."
+            }
+          ]
+        },
+        {
+          "id": "p-ia-rx",
+          "text": [
+            {
+              "text": "IA (IDSA 2016): voriconazole first line, isavuconazole equal; TDM and interactions."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-asp-spectrum",
+      "stem": "A 50-year-old man completed TB treatment 4 years ago. He now has recurrent small haemoptysis. CT shows a round mass inside an old right upper lobe cavity with a rim of air around it, unchanged for a year. Which form of aspergillosis is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Simple aspergilloma"
+        },
+        {
+          "key": "B",
+          "text": "Invasive aspergillosis"
+        },
+        {
+          "key": "C",
+          "text": "Allergic bronchopulmonary aspergillosis"
+        },
+        {
+          "key": "D",
+          "text": "Aspergillus tracheobronchitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "An air crescent is also described in invasive aspergillosis, so the sign alone can mislead. Here the host is not immunosuppressed and the lesion has been stable for a year.",
+          "C": "Aspergillus in the lung of a patient with a cough brings ABPA to mind, but ABPA is an allergy in asthma with plugs and bronchiectasis, not a ball in a cavity.",
+          "D": "Tracheobronchitis is airway invasion in transplant patients, not a ball in an old cavity."
+        },
+        "whyRight": "A single fungal ball in a pre-existing cavity, stable over months in an immunocompetent host, is a simple aspergilloma. Old TB cavities are the commonest site in India.",
+        "memoryCues": [
+          "Old cavity + ball + air crescent + stable = aspergilloma."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong host and tempo.",
+          "C": "Allergic, not a ball.",
+          "D": "Wrong host."
+        },
+        "references": [
+          {
+            "source": "ESCMID/ERS chronic pulmonary aspergillosis guideline, Eur Respir J 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aspergillosis",
+        "aspergilloma"
+      ],
+      "teaches": [
+        "b-asp-spectrum",
+        "b-asp-organism"
+      ]
+    },
+    {
+      "id": "q-asp-abpa-criteria",
+      "stem": "Under the ISHAM-AWG 2024 criteria, which two findings are essential for ABPA in an asthmatic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A. fumigatus-specific IgE 0.35 kUA/L or more and total IgE 500 IU/mL or more"
+        },
+        {
+          "key": "B",
+          "text": "Blood eosinophils 500 per microlitre or more and central bronchiectasis"
+        },
+        {
+          "key": "C",
+          "text": "Positive sputum culture for Aspergillus and Aspergillus precipitins"
+        },
+        {
+          "key": "D",
+          "text": "High-attenuation mucus and a positive skin prick test"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Eosinophilia and bronchiectasis are classic ABPA, so they feel essential. In the 2024 criteria they are supporting findings, two of which are needed with the essential IgE tests.",
+          "C": "A positive culture feels like proof of a fungal disease, but Aspergillus is often grown from sputum without ABPA, and culture is not a criterion.",
+          "D": "High-attenuation mucus is nearly pathognomonic, but it counts as imaging support; the essential pair is the two IgE tests."
+        },
+        "whyRight": "The two essential criteria are sensitisation to A. fumigatus (specific IgE 0.35 kUA/L or more) and total IgE of 500 IU/mL or more. Two of raised specific IgG, eosinophils of 500 or more, and typical CT complete the diagnosis.",
+        "memoryCues": [
+          "ABPA: two IgEs essential, then two of three (IgG, eos, CT)."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Supporting.",
+          "C": "Not criteria.",
+          "D": "Imaging support and an old screen."
+        },
+        "references": [
+          {
+            "source": "ISHAM-AWG revised ABPA guidelines, Eur Respir J 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aspergillosis",
+        "ABPA"
+      ],
+      "teaches": [
+        "b-asp-abpa-list"
+      ]
+    },
+    {
+      "id": "q-asp-abpa-tb",
+      "stem": "A 28-year-old woman with asthma since childhood has had two courses of anti-TB treatment for \"smear-negative TB\" on the basis of shifting upper-zone opacities. Sputum NAAT was negative both times. She coughs up brownish plugs. What should be sent next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A. fumigatus-specific IgE and total serum IgE"
+        },
+        {
+          "key": "B",
+          "text": "A third course of anti-TB treatment with added levofloxacin"
+        },
+        {
+          "key": "C",
+          "text": "Interferon-gamma release assay"
+        },
+        {
+          "key": "D",
+          "text": "Sputum for fungal culture alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Two failed courses can look like drug-resistant TB, but repeated negative NAATs with asthma and plugs point elsewhere, and empirical fluoroquinolones breed TB resistance.",
+          "C": "An IGRA feels like a TB test, but it shows infection, not disease, and many Indian adults are positive.",
+          "D": "Culture feels direct, but Aspergillus in sputum is common and does not make the diagnosis; ABPA is a diagnosis of immunology and CT."
+        },
+        "whyRight": "Asthma, brown plugs and fleeting opacities with negative TB tests suggest ABPA. The screen and first criteria are A. fumigatus-specific IgE and total IgE; then IgG, eosinophils and CT.",
+        "memoryCues": [
+          "Asthma + fleeting shadows + negative NAAT: think ABPA, send IgE."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Harmful.",
+          "C": "Does not help.",
+          "D": "Not diagnostic."
+        },
+        "references": [
+          {
+            "source": "ISHAM-AWG revised ABPA guidelines, Eur Respir J 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aspergillosis",
+        "ABPA",
+        "India"
+      ],
+      "teaches": [
+        "b-asp-abpa-tb-trap",
+        "b-asp-abpa-what"
+      ]
+    },
+    {
+      "id": "q-asp-abpa-rx",
+      "stem": "A patient starts treatment for acute ABPA. Total IgE at diagnosis is 4,200 IU/mL. At 8 weeks, which finding best shows a response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total IgE has fallen by 20% or more with better symptoms and a clearing film"
+        },
+        {
+          "key": "B",
+          "text": "Total IgE has fallen below 500 IU/mL"
+        },
+        {
+          "key": "C",
+          "text": "A. fumigatus-specific IgE has become negative"
+        },
+        {
+          "key": "D",
+          "text": "Sputum no longer grows Aspergillus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "500 is the diagnostic cut-off, so it feels like the target. IgE rarely returns to normal; the response is a fall of 20% or more from baseline.",
+          "C": "Sensitisation persists for life; specific IgE does not become negative with treatment.",
+          "D": "Sputum culture is unreliable both ways and is not used to judge response."
+        },
+        "whyRight": "Response at 6 to 8 weeks is judged by clinical improvement, radiological clearing and a fall in total IgE of 20% or more. The IgE at remission becomes the new baseline.",
+        "memoryCues": [
+          "ABPA response = IgE down 20%."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unrealistic target.",
+          "C": "Stays positive.",
+          "D": "Not used."
+        },
+        "references": [
+          {
+            "source": "ISHAM-AWG revised ABPA guidelines, Eur Respir J 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aspergillosis",
+        "ABPA",
+        "treatment"
+      ],
+      "teaches": [
+        "b-asp-abpa-rx"
+      ]
+    },
+    {
+      "id": "q-asp-cpa-test",
+      "stem": "A 55-year-old man treated for TB 6 years ago has 5 months of cough, weight loss and a thick-walled upper lobe cavity that has enlarged. Sputum NAAT is negative. Which test best supports chronic pulmonary aspergillosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum Aspergillus-specific IgG"
+        },
+        {
+          "key": "B",
+          "text": "Serum galactomannan"
+        },
+        {
+          "key": "C",
+          "text": "Total serum IgE"
+        },
+        {
+          "key": "D",
+          "text": "Serum beta-D-glucan"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Galactomannan is the Aspergillus test doctors know best, but it is a marker of invasive disease in neutropenia and is usually negative in CPA.",
+          "C": "Total IgE is the marker of ABPA, an allergic disease, not of chronic infection in a cavity.",
+          "D": "Beta-D-glucan is a broad fungal marker and is neither sensitive nor specific for CPA."
+        },
+        "whyRight": "Aspergillus-specific IgG is raised in over 90% of CPA and is the key test in the ESCMID/ERS 2016 criteria, with 3 months of disease and a typical CT.",
+        "memoryCues": [
+          "CPA = IgG. ABPA = IgE. Invasive = galactomannan."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Invasive disease.",
+          "C": "ABPA.",
+          "D": "Non-specific."
+        },
+        "references": [
+          {
+            "source": "ESCMID/ERS chronic pulmonary aspergillosis guideline, Eur Respir J 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aspergillosis",
+        "CPA"
+      ],
+      "teaches": [
+        "b-asp-cpa-dx"
+      ]
+    },
+    {
+      "id": "q-asp-haemoptysis",
+      "stem": "A man with a known simple aspergilloma in an old TB cavity has two episodes of haemoptysis of about 200 mL in a day. He is stable after resuscitation. What is the most appropriate next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bronchial artery embolisation, then consider resection"
+        },
+        {
+          "key": "B",
+          "text": "Start oral itraconazole and review in 4 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Restart anti-TB treatment"
+        },
+        {
+          "key": "D",
+          "text": "Inhaled amphotericin B"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "An antifungal treats the fungus, so it feels right, but azoles do not stop bleeding from a fungal ball.",
+          "C": "The old TB is the reason for the cavity, but the bleeding is from the aspergilloma; restarting TB drugs without proof does harm.",
+          "D": "Inhaled amphotericin sounds targeted, but it has no role in stopping significant haemoptysis."
+        },
+        "whyRight": "Significant haemoptysis from an aspergilloma is controlled by bronchial artery embolisation, with surgical resection for localised disease in a fit patient.",
+        "memoryCues": [
+          "Bleeding ball: embolise, then cut."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not stop bleeding.",
+          "C": "Wrong disease.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "ESCMID/ERS chronic pulmonary aspergillosis guideline, Eur Respir J 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aspergillosis",
+        "aspergilloma",
+        "haemoptysis"
+      ],
+      "teaches": [
+        "b-asp-cpa-rx"
+      ]
+    },
+    {
+      "id": "q-asp-gm",
+      "stem": "A neutropenic patient with AML has fever on day 12 despite broad-spectrum antibiotics. CT shows two nodules with a rim of ground glass. Which test best supports invasive aspergillosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Galactomannan in serum and bronchoalveolar lavage"
+        },
+        {
+          "key": "B",
+          "text": "Aspergillus-specific IgG"
+        },
+        {
+          "key": "C",
+          "text": "Blood culture for fungi"
+        },
+        {
+          "key": "D",
+          "text": "Total IgE"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "IgG is the test for chronic pulmonary aspergillosis. A profoundly neutropenic patient makes little antibody, and the timescale is days.",
+          "C": "Blood culture finds Candida, so it feels like the fungal test, but Aspergillus almost never grows in blood.",
+          "D": "IgE is an allergy marker used in ABPA."
+        },
+        "whyRight": "Nodules with a halo in neutropenia suggest invasive aspergillosis. Galactomannan in serum, and more sensitively in lavage, is the supporting mycological test.",
+        "memoryCues": [
+          "Halo in neutropenia: send galactomannan, serum and BAL."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Chronic disease.",
+          "C": "Almost never positive.",
+          "D": "ABPA."
+        },
+        "references": [
+          {
+            "source": "IDSA practice guidelines for aspergillosis, Clin Infect Dis 2016"
+          },
+          {
+            "source": "EORTC/MSGERC definitions of invasive fungal disease, Clin Infect Dis 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aspergillosis",
+        "invasive",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-asp-ia-gm",
+        "b-asp-ia-ct"
+      ]
+    },
+    {
+      "id": "q-asp-ia-drug",
+      "stem": "Probable invasive pulmonary aspergillosis is diagnosed in a stem cell transplant recipient. What is the first-line treatment under IDSA 2016?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Voriconazole"
+        },
+        {
+          "key": "B",
+          "text": "Fluconazole"
+        },
+        {
+          "key": "C",
+          "text": "Caspofungin"
+        },
+        {
+          "key": "D",
+          "text": "Amphotericin B deoxycholate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fluconazole is the azole most used in practice, but it has no activity against moulds.",
+          "C": "Echinocandins are active against Aspergillus, but they are reserved for salvage or combination, not first line.",
+          "D": "Amphotericin was the old standard, but deoxycholate is more toxic and was less effective than voriconazole in the trial that set the standard."
+        },
+        "whyRight": "Voriconazole is first line for invasive aspergillosis; isavuconazole is an equal alternative and liposomal amphotericin is used when azoles cannot be.",
+        "memoryCues": [
+          "Aspergillus: vori first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No mould activity.",
+          "C": "Salvage.",
+          "D": "More toxic, less effective."
+        },
+        "references": [
+          {
+            "source": "IDSA practice guidelines for aspergillosis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aspergillosis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-asp-ia-rx"
+      ]
+    },
+    {
+      "id": "q-asp-vori-ae",
+      "stem": "A renal transplant patient on tacrolimus is started on voriconazole for invasive aspergillosis. What is the most important adjustment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduce the tacrolimus dose and monitor its level"
+        },
+        {
+          "key": "B",
+          "text": "Double the tacrolimus dose"
+        },
+        {
+          "key": "C",
+          "text": "Stop tacrolimus for the length of treatment"
+        },
+        {
+          "key": "D",
+          "text": "No change; the two do not interact"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Azoles and rifampicin both interact with tacrolimus, and rifampicin lowers its level; voriconazole does the opposite.",
+          "C": "Stopping all immunosuppression risks rejection; the aim is a lower, monitored dose.",
+          "D": "The interaction is easy to forget, but voriconazole strongly inhibits CYP3A4 and raises tacrolimus levels."
+        },
+        "whyRight": "Voriconazole inhibits CYP3A4 and raises tacrolimus, ciclosporin and sirolimus levels. Reduce the dose (often to about a third for tacrolimus) and follow levels closely.",
+        "memoryCues": [
+          "Vori raises the calcineurin inhibitor: cut and check."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Opposite direction.",
+          "C": "Rejection risk.",
+          "D": "They interact strongly."
+        },
+        "references": [
+          {
+            "source": "IDSA practice guidelines for aspergillosis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aspergillosis",
+        "voriconazole",
+        "interactions"
+      ],
+      "teaches": [
+        "b-asp-vori"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-asp-flavus",
+      "front": "Which Aspergillus species is unusually common in India?",
+      "back": "A. flavus: sinusitis, keratitis and invasive disease.",
+      "sourceBlockId": "b-asp-organism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-terreus",
+      "front": "Which Aspergillus species is resistant to amphotericin B?",
+      "back": "A. terreus.",
+      "sourceBlockId": "b-asp-organism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-spectrum",
+      "front": "Three kinds of aspergillosis, by host?",
+      "back": "Allergic (asthma, CF), chronic (damaged lung, mild immune defect), invasive (profound immunosuppression).",
+      "sourceBlockId": "b-asp-spectrum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-abpa-essential",
+      "front": "ABPA (ISHAM 2024): the two essential tests?",
+      "back": "A. fumigatus-specific IgE 0.35 kUA/L or more and total IgE 500 IU/mL or more.",
+      "sourceBlockId": "b-asp-abpa-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-abpa-two",
+      "front": "ABPA: the \"two of three\" supporting criteria?",
+      "back": "Raised A. fumigatus IgG, eosinophils 500/microlitre or more, CT of ABPA.",
+      "sourceBlockId": "b-asp-abpa-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-abpa-rx",
+      "front": "Acute ABPA: the two treatment options?",
+      "back": "Oral prednisolone (about 0.5 mg/kg/day, tapered over about 4 months) or itraconazole 200 mg twice daily for about 4 months.",
+      "sourceBlockId": "b-asp-abpa-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-abpa-response",
+      "front": "ABPA response at 8 weeks?",
+      "back": "Better symptoms and film, and total IgE down 20% or more.",
+      "sourceBlockId": "b-asp-abpa-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-abpa-tb",
+      "front": "Asthmatic with fleeting opacities and negative NAAT, labelled TB: think?",
+      "back": "ABPA; send A. fumigatus IgE and total IgE.",
+      "sourceBlockId": "b-asp-abpa-tb-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-cpa-def",
+      "front": "CPA criteria (ESCMID/ERS 2016)?",
+      "back": "3 months or more of disease, typical CT (cavity, ball, nodules), Aspergillus IgG or other evidence, other causes excluded.",
+      "sourceBlockId": "b-asp-cpa-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-cpa-ig",
+      "front": "CPA, ABPA, invasive: the marker for each?",
+      "back": "IgG, IgE, galactomannan.",
+      "sourceBlockId": "b-asp-cpa-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-ccpa-rx",
+      "front": "CCPA treatment?",
+      "back": "Oral itraconazole or voriconazole for at least 6 months, with levels.",
+      "sourceBlockId": "b-asp-cpa-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-haemoptysis",
+      "front": "Haemoptysis from an aspergilloma?",
+      "back": "Tranexamic acid, bronchial artery embolisation, then resection if fit.",
+      "sourceBlockId": "b-asp-cpa-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-halo",
+      "front": "Halo sign vs air crescent in invasive aspergillosis?",
+      "back": "Halo: early, neutropenic. Air crescent: late, with neutrophil recovery.",
+      "sourceBlockId": "b-asp-ia-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-gm-cut",
+      "front": "EORTC/MSGERC 2020 galactomannan thresholds?",
+      "back": "Serum 1.0 or more, BAL 1.0 or more, or serum 0.7 with BAL 0.8.",
+      "sourceBlockId": "b-asp-ia-gm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-ia-rx",
+      "front": "First line for invasive aspergillosis (IDSA 2016)?",
+      "back": "Voriconazole; isavuconazole equal; L-AmB alternative; 6 to 12 weeks at least.",
+      "sourceBlockId": "b-asp-ia-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-vori-level",
+      "front": "Voriconazole trough target?",
+      "back": "About 1 to 5.5 mg/L.",
+      "sourceBlockId": "b-asp-vori",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asp-pospro",
+      "front": "Who gets posaconazole prophylaxis?",
+      "back": "AML or MDS in induction, and stem cell transplant with graft-versus-host disease.",
+      "sourceBlockId": "b-asp-prophylaxis-trap",
+      "kind": "manual"
+    }
+  ]
+}

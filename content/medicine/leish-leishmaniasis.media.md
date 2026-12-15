@@ -1,0 +1,51 @@
+# Media plan: leish-leishmaniasis (topic 1 of 1, ch. 226: Leishmaniasis)
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture placed,
+no video. This topic holds the chapter's one active lesson (`b-lsh-lesson`: one Bihar patient from rK39 at the PHC to
+single-dose liposomal amphotericin B, the HIV test, and PKDL three years later), closing `h-lsh-treat`.
+
+Europe PMC search returned 503/500 errors and timeouts for most of the picture window on 15 Dec 2026; the pictures
+below were wanted but not found in the 20-minute cap. Next pass.
+
+- `h-lsh-parasite`: wanted, after `b-lsh-ldbody`: Leishman-Donovan bodies (amastigotes with nucleus and kinetoplast)
+  in macrophages in a Giemsa-stained splenic or bone marrow aspirate (micrograph). Teaches the kinetoplast that
+  separates them from Histoplasma.
+- `h-lsh-vl`: none. Splenomegaly photographs would show the abdomen of a real patient and add little to the text;
+  the test table teaches better.
+- `h-lsh-treat`: wanted, after `b-lsh-pkdl`: macular or polymorphic PKDL around the mouth and chin (clinical photo,
+  face cropped so the person is not identifiable). Teaches the perioral start and hypopigmentation versus vitiligo.
+- `h-lsh-cl`: wanted, after `b-lsh-cl-clinical`: a cutaneous leishmaniasis ulcer with a raised indurated edge on a
+  limb (clinical photo). Teaches the "volcano" edge and where to sample.
+
+## Pictures to import
+
+None.
+
+## Drafting notes (builder, 15 Dec 2026)
+
+- Source: Harrison's 21e, chapter 226 (Leishmaniasis); `source.pages` is the whole chapter, 1740 to 1746. No
+  block-level pages, figure numbers or quotations. Guidelines cited by name only.
+- One topic (7 pages). Consistent with malaria.json, which names kala-azar and rK39 as the eastern-India
+  differential of a big spleen.
+- Tuning: 4 sections, 41 blocks, 8 questions (1, 2, 3, 2 per section), 17 cards (5, 4, 5, 3), 0 pictures, 1 lesson.
+
+## Verify
+
+1. Elimination definition (under 1 per 10,000 per year at block level) and the claim that every endemic block reached
+   it by 2023; current annual case numbers ("well under a thousand"). NCVBDC reports.
+2. Indoor residual spraying with alpha-cypermethrin, twice a year, replacing DDT (from about 2015 to 2016).
+3. rK39 sensitivity over 90% in India; splenic aspirate over 90%; marrow about 60% to 85%; node about 50% to 65%.
+4. Splenic aspiration contraindications: platelets below about 40,000/µL, PT prolonged by more than about 5 s,
+   spleen under 3 cm, pregnancy, jaundice.
+5. Regimen table: L-AmB 10 mg/kg single dose (cure over 95%); combinations (miltefosine plus paromomycin 10 days;
+   L-AmB 5 mg/kg plus miltefosine 7 days or paromomycin 10 days); AmB deoxycholate 1 mg/kg daily or alternate days
+   for 15 to 20 doses; miltefosine 28 days; paromomycin 15 mg/kg (11 mg/kg base) for 21 days; SSG 20 mg Sb/kg for
+   30 days and its abandonment in Bihar.
+6. Miltefosine contraception "during and for 3 months after" (some PKDL documents say 5 months); eye toxicity
+   reported with long PKDL courses in India.
+7. WHO 2022 HIV-VL South Asia regimen: L-AmB 5 mg/kg days 1, 3, 5, 7, 9, 11 plus miltefosine 100 mg/day for 14 days;
+   secondary prophylaxis interval.
+8. PKDL in about 5% to 15% of treated Indian VL, typically 2 to 3 years later; current NCVBDC PKDL regimen
+   (miltefosine 12 weeks by weight) and the L-AmB alternative.
+9. Cutaneous foci: Bikaner (L. tropica), Sutlej valley of Himachal Pradesh (skin-tropic L. donovani), sporadic Kerala.
+10. Simple CL systemic antimony course 20 days (IDSA 2016).
