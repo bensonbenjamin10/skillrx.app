@@ -1,5 +1,5 @@
 import type { WatchLaterItem } from '@skillrx/contracts';
-import { font, space, touchTarget, type } from '@skillrx/tokens';
+import { font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { lengthLabel } from './media';
@@ -8,17 +8,20 @@ interface Props {
   items: readonly WatchLaterItem[];
   /** Opens the item's place in the note. */
   onOpen: (block: string) => void;
+  /** In My marks: a card of its own under the marks (board PenStates, "My marks, nothing yet"); else the end card's rule above. */
+  card?: boolean;
 }
 
 /**
  * "Watch later" on Listen's end card (board ListenStates2 "End of the note"; R1-163): what waits in this note, title
  * and length ("Finding a vegetation on echo · 1:08"), each opening its place in the note. Nothing waits: nothing shows.
+ * The same list stands in My marks as its own card (board PenStates; design pass W1), so it can be found again.
  */
-export function WatchLaterList({ items, onOpen }: Props) {
+export function WatchLaterList({ items, onOpen, card = false }: Props) {
   const t = useReaderTheme();
   if (!items.length) return null;
   return (
-    <View style={[styles.box, { borderTopColor: t.border }]}>
+    <View style={card ? [styles.card, { backgroundColor: t.sheet, borderColor: t.sheetBorder }] : [styles.box, { borderTopColor: t.border }]}>
       <Text accessibilityRole="header" style={[styles.head, { color: t.muted }]}>Watch later</Text>
       {items.map((i) => {
         const words = `${i.title} · ${lengthLabel(i.kind, i.durationSec)}`;
@@ -35,6 +38,7 @@ export function WatchLaterList({ items, onOpen }: Props) {
 
 const styles = StyleSheet.create({
   box: { borderTopWidth: 1, paddingTop: space.md },
+  card: { borderWidth: 1, borderRadius: radius.card, paddingTop: space.md, paddingBottom: space.xs, paddingHorizontal: space.md },
   head: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: touchTarget },
   mark: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },

@@ -29,6 +29,8 @@ export interface MyMarksProps {
   onClose: () => void;
   /** The typed-note field ("Note on …", R1-158), above the privacy line. */
   field?: ReactNode;
+  /** Watch later in this note (design pass W1): its own card under the marks, only when something waits. */
+  watchLater?: ReactNode;
   /** The title, for whoever moves a screen reader to it as My marks opens (the drawer). */
   titleRef?: RefObject<ComponentRef<typeof Text> | null>;
 }
@@ -44,10 +46,10 @@ const PAD = { panel: 20, drawer: 20, sheet: 0 } as const;
  * the open note, in the note's order, each with Remove. One surface in three frames: beside the note on a tablet on
  * its side and the web, a drawer from the right on a tablet held upright, the sheet on a phone. The toast that answers
  * a Remove stands over the foot of the list, where the doctor is looking. What is not built yet has no row here and no
- * control: handwriting and "Watch later" come with the pen and the player. Typed notes are rows among the marks, and the
- * foot holds the field that writes one (R1-158).
+ * control: handwriting comes with the pen. Typed notes are rows among the marks, and the foot holds the field that
+ * writes one (R1-158). What waits in Watch later in this note has its own card under the marks (board PenStates).
  */
-export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, field, titleRef }: MyMarksProps) {
+export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, field, watchLater, titleRef }: MyMarksProps) {
   const t = useReaderTheme();
   const pad = PAD[frame];
   const edge = { borderColor: t.sheetBorder };
@@ -109,6 +111,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
             </View>
           ))
         )}
+        {status === 'loading' ? null : watchLater}
       </ScrollView>
       <View pointerEvents="box-none" style={[styles.toast, { paddingHorizontal: pad }]}>
         {/* At night the toast's surface is the rows' own: here it is one step lighter, so it reads as over them. */}
