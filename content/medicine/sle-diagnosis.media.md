@@ -1,0 +1,32 @@
+# Media plan: lupus, who gets it, the autoantibodies and the 2019 criteria (topic 1 of 3)
+
+Harrison's 21e, chapter 356, Systemic Lupus Erythematosus; `source.pages` is the whole chapter, 2736 to 2748. No
+block-level pages, figure numbers or quotations. 0 pictures placed, no video, no active lesson (the chapter's one
+lesson is in `sle-organs`).
+
+- `h-sld-why`: none. Pathogenesis is a chain of steps; a schematic would repeat the text. Drug-induced lupus is a table.
+- `h-sld-antibodies`: none placed. A HEp-2 homogeneous and speckled ANA pattern panel would teach the pattern names;
+  searched (Europe PMC, CC BY) and found only charts, not pattern images. Wanted later: HEp-2 IIF panel, homogeneous
+  vs speckled (kind: micrograph).
+- `h-sld-features`: none placed. A malar rash sparing the nasolabial folds and a discoid scalp plaque would teach
+  best, but open-licence photos show identifiable faces; wanted later as a Decode-style redraw or a cropped photo
+  without a face.
+- `h-sld-criteria`: none. The criteria are a table; a picture adds nothing.
+
+## Pictures to import
+
+None.
+
+## Verify
+
+1. EULAR/ACR 2019 weights and thresholds (fever above 38.3 °C; leucopenia below 4,000; platelets below 100,000;
+   proteinuria above 0.5 g/24 h; joint item definition) and the validation figures 96.1% sensitivity, 93.4% specificity.
+2. Antibody frequencies in the table (ANA about 98%, anti-dsDNA about 70%, anti-Sm 25 to 30%, anti-Ro about 30%,
+   anti-La about 10%, anti-RNP about 30%, anti-ribosomal P about 15%, antiphospholipid 30 to 40%, anti-histone up to
+   70%): Harrison's-style round figures, check against the chapter's table.
+3. Congenital heart block risk with anti-Ro: about 2% first pregnancy, 15 to 20% after an affected child.
+4. Discoid lupus alone progressing to SLE "about 1 in 20" (literature ranges 5 to 10%).
+5. INSPIRE block: started 2019, multicentre; claims kept qualitative (mucocutaneous, haematological and kidney disease
+   common; early deaths from infection and active disease; anti-Sm and nephritis more common than in white European
+   cohorts). Check the INSPIRE mortality paper's citation and adjust the second source line.
+6. Drug-induced SCLE triggers (hydrochlorothiazide, terbinafine, PPIs).

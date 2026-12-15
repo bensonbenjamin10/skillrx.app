@@ -1,0 +1,1491 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ra-treatment",
+    "title": "Rheumatoid arthritis: treat to target with methotrexate and conventional DMARDs",
+    "book": "harrisons-21e",
+    "chapter": 358,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "RA treatment",
+      "Treat to target",
+      "Methotrexate in RA",
+      "csDMARD",
+      "DAS28",
+      "Triple DMARD therapy",
+      "EULAR 2022 RA recommendations",
+      "ACR 2021 RA guideline",
+      "Leflunomide",
+      "Hydroxychloroquine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2751,
+      "to": 2765
+    },
+    "guidelines": [
+      "EULAR recommendations for the management of rheumatoid arthritis: 2022 update (Ann Rheum Dis 2023)",
+      "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)",
+      "2022 ACR/EULAR updated Boolean remission definition (Studenic et al., Ann Rheum Dis 2023)",
+      "Indian Rheumatology Association consensus statement on the management of adults with RA, Indian J Rheumatol 2008"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-rat-mtx-dose",
+    "q-rat-escalate"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rat-goals",
+      "level": 1,
+      "text": "The goal: early, to a target, measured",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-rat-window",
+      "content": [
+        {
+          "text": "Joint damage in RA is fastest in the first two years, and patients who start a DMARD within about "
+        },
+        {
+          "text": "three months of symptom onset",
+          "bold": true
+        },
+        {
+          "text": " do better for years afterwards: the "
+        },
+        {
+          "text": "window of opportunity",
+          "bold": true
+        },
+        {
+          "text": ". EULAR 2022 opens with the rule that a DMARD starts "
+        },
+        {
+          "text": "as soon as the diagnosis is made",
+          "bold": true
+        },
+        {
+          "text": ". NSAIDs ease pain and stiffness but do not change the disease; they are an add-on, never the treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rat-t2t",
+      "content": [
+        {
+          "text": "Treat to target",
+          "bold": true
+        },
+        {
+          "text": " means choosing a measurable goal, measuring it at every visit, and changing treatment until it is met. The target is "
+        },
+        {
+          "text": "sustained remission",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "low disease activity",
+          "bold": true
+        },
+        {
+          "text": " where remission is not realistic (long-standing disease, damage, comorbidity). EULAR asks for review every 1 to 3 months while disease is active, a change of treatment if there is "
+        },
+        {
+          "text": "no improvement by 3 months",
+          "bold": true
+        },
+        {
+          "text": ", and a change if the target is "
+        },
+        {
+          "text": "not reached by 6 months",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rat-scores",
+      "caption": "Disease activity scores: the thresholds to know",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Remission",
+        "Low",
+        "Moderate",
+        "High"
+      ],
+      "rows": [
+        {
+          "id": "r-das",
+          "cells": [
+            "DAS28 (28 joints, ESR or CRP, patient global)",
+            "Under 2.6",
+            "2.6 to 3.2",
+            "Over 3.2 to 5.1",
+            "Over 5.1"
+          ]
+        },
+        {
+          "id": "r-cdai",
+          "cells": [
+            "CDAI (joints and two globals, no lab)",
+            "2.8 or less",
+            "Over 2.8 to 10",
+            "Over 10 to 22",
+            "Over 22"
+          ]
+        },
+        {
+          "id": "r-sdai",
+          "cells": [
+            "SDAI (CDAI plus CRP in mg/dL)",
+            "3.3 or less",
+            "Over 3.3 to 11",
+            "Over 11 to 26",
+            "Over 26"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rat-boolean-pearl",
+      "content": [
+        {
+          "text": "The strictest remission is the ACR/EULAR "
+        },
+        {
+          "text": "Boolean",
+          "bold": true
+        },
+        {
+          "text": " definition: tender joints, swollen joints and CRP (mg/dL) each "
+        },
+        {
+          "text": "1 or less",
+          "bold": true
+        },
+        {
+          "text": ", and the patient global "
+        },
+        {
+          "text": "2 or less",
+          "bold": true
+        },
+        {
+          "text": " on a 0 to 10 scale (raised from 1 in the 2022 update). DAS28 under 2.6 can still leave several swollen joints, which is why trials and EULAR prefer Boolean or SDAI and CDAI remission."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-window",
+      "questionId": "q-rat-window"
+    },
+    {
+      "type": "heading",
+      "id": "h-rat-mtx",
+      "level": 1,
+      "text": "Methotrexate: the anchor drug",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rat-mtx-why",
+      "content": [
+        {
+          "text": "Methotrexate is the first DMARD for almost everyone with RA",
+          "bold": true
+        },
+        {
+          "text": " (EULAR 2022, ACR 2021). It works alone in a good share of patients, it makes every biologic work better and last longer when combined, it is cheap, and decades of data show its safety. Its effect builds over 6 to 12 weeks. At the low weekly doses used in RA it acts mainly through adenosine release rather than as a folate antagonist."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rat-mtx-use",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-dose",
+          "text": [
+            {
+              "text": "Dose:",
+              "bold": true
+            },
+            {
+              "text": " start at 10 to 15 mg "
+            },
+            {
+              "text": "once a week",
+              "bold": true
+            },
+            {
+              "text": ", and raise by 5 mg every 2 to 4 weeks to "
+            },
+            {
+              "text": "20 to 25 mg a week",
+              "bold": true
+            },
+            {
+              "text": " (ACR: reach at least 15 mg a week within 4 to 6 weeks)."
+            }
+          ]
+        },
+        {
+          "id": "i-route",
+          "text": [
+            {
+              "text": "Route:",
+              "bold": true
+            },
+            {
+              "text": " oral to start; switch to "
+            },
+            {
+              "text": "subcutaneous",
+              "bold": true
+            },
+            {
+              "text": " if the response or tolerance is poor, before adding or changing drugs (better absorbed above about 15 mg)."
+            }
+          ]
+        },
+        {
+          "id": "i-folate",
+          "text": [
+            {
+              "text": "Folic acid",
+              "bold": true
+            },
+            {
+              "text": " at least 5 mg a week, on a day other than the methotrexate day, cuts mouth ulcers, nausea and liver enzyme rises."
+            }
+          ]
+        },
+        {
+          "id": "i-baseline",
+          "text": [
+            {
+              "text": "Before starting:",
+              "bold": true
+            },
+            {
+              "text": " blood count, liver enzymes, albumin, creatinine, hepatitis B and C serology (HIV where indicated), a chest X-ray, and a pregnancy test where relevant."
+            }
+          ]
+        },
+        {
+          "id": "i-monitor",
+          "text": [
+            {
+              "text": "Monitoring:",
+              "bold": true
+            },
+            {
+              "text": " blood count, ALT and creatinine every 2 to 4 weeks while the dose rises, then every 8 to 12 weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-avoid",
+          "text": [
+            {
+              "text": "Avoid or stop:",
+              "bold": true
+            },
+            {
+              "text": " pregnancy and its planning (stop 1 to 3 months before conception), eGFR under 30, active liver disease, heavy alcohol use, and "
+            },
+            {
+              "text": "trimethoprim",
+              "bold": true
+            },
+            {
+              "text": " (with or without sulfamethoxazole)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rat-daily-trap",
+      "title": "Where people go wrong: weekly becomes daily",
+      "content": [
+        {
+          "text": "The commonest fatal methotrexate error is "
+        },
+        {
+          "text": "taking the weekly dose every day",
+          "bold": true
+        },
+        {
+          "text": ", from a misread label, a chemist's dispensing or a confused patient. Within days come mouth ulcers, pancytopenia, sepsis and renal failure. Write the "
+        },
+        {
+          "text": "day of the week",
+          "bold": true
+        },
+        {
+          "text": " on the prescription, give one strength of tablet, and teach the patient. Treat toxicity with "
+        },
+        {
+          "text": "folinic acid (leucovorin)",
+          "bold": true
+        },
+        {
+          "text": ", not folic acid, along with supportive care; high-dose leucovorin and, in renal failure, glucarpidase are the rescue."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-mtx-dose",
+      "questionId": "q-rat-mtx-dose"
+    },
+    {
+      "type": "table",
+      "id": "b-rat-mtx-tox",
+      "caption": "Methotrexate side effects and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Effect",
+        "How it shows",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-gi",
+          "cells": [
+            "Nausea, mouth ulcers",
+            "Common, the day after the dose",
+            "Folic acid; split the dose or switch to subcutaneous"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Transaminase rise",
+            "ALT above normal on monitoring",
+            "Under 3 times normal: lower the dose and recheck; over 3 times: stop and recheck; limit alcohol"
+          ]
+        },
+        {
+          "id": "r-marrow",
+          "cells": [
+            "Cytopenias",
+            "Falling white cells or platelets",
+            "Hold; look for renal impairment, interacting drugs or dosing errors"
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            "Pneumonitis",
+            "Acute fever, dry cough, breathlessness, ground-glass on CT",
+            "Stop permanently; exclude infection; steroids"
+          ]
+        },
+        {
+          "id": "r-teratogen",
+          "cells": [
+            "Teratogenicity and miscarriage",
+            "Any pregnancy on the drug",
+            "Reliable contraception; stop 1 to 3 months before trying to conceive"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rat-india-mtx",
+      "content": [
+        {
+          "text": "Methotrexate, hydroxychloroquine, sulfasalazine and leflunomide are on "
+        },
+        {
+          "text": "India's National List of Essential Medicines",
+          "bold": true
+        },
+        {
+          "text": " and cost a few hundred rupees a month together. Methotrexate is sold in strengths of 2.5, 7.5, 10 and 15 mg; mixed strengths at home multiply dosing errors. Indian centres have reported deaths from daily methotrexate, mostly from dispensing or reading errors. "
+        },
+        {
+          "text": "Hepatitis B",
+          "bold": true
+        },
+        {
+          "text": " is common enough in India that serology before methotrexate is not optional."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines 2022, Ministry of Health and Family Welfare, Government of India",
+        "Indian Rheumatology Association consensus statement on the management of adults with RA, Indian J Rheumatol 2008"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-mtx-tmp",
+      "questionId": "q-rat-mtx-tmp"
+    },
+    {
+      "type": "heading",
+      "id": "h-rat-others",
+      "level": 1,
+      "text": "Other conventional DMARDs and glucocorticoids",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-rat-csdmards",
+      "caption": "The other conventional synthetic DMARDs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch for",
+        "Pregnancy"
+      ],
+      "rows": [
+        {
+          "id": "r-lef",
+          "cells": [
+            "Leflunomide",
+            "10 to 20 mg daily",
+            "Diarrhoea, hypertension, liver toxicity, weight loss; very long half-life",
+            "Teratogenic: cholestyramine washout before conception"
+          ]
+        },
+        {
+          "id": "r-ssz",
+          "cells": [
+            "Sulfasalazine",
+            "Build up to 2 to 3 g daily",
+            "Rash, nausea, neutropenia (early months), haemolysis in G6PD deficiency, reversible low sperm count, orange urine",
+            "Compatible, with folic acid"
+          ]
+        },
+        {
+          "id": "r-hcq",
+          "cells": [
+            "Hydroxychloroquine",
+            "200 to 400 mg daily, at most 5 mg/kg of real weight",
+            "Retinopathy: baseline eye check, then yearly after 5 years; QT prolongation",
+            "Compatible; continue"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rat-cs-choice",
+      "content": [
+        {
+          "text": "When methotrexate cannot be used, EULAR names "
+        },
+        {
+          "text": "leflunomide or sulfasalazine",
+          "bold": true
+        },
+        {
+          "text": " as the first alternative. Hydroxychloroquine alone is too weak for moderate or high activity, but ACR 2021 prefers it for "
+        },
+        {
+          "text": "low",
+          "bold": true
+        },
+        {
+          "text": " disease activity, and it adds to combinations. "
+        },
+        {
+          "text": "Triple therapy",
+          "bold": true
+        },
+        {
+          "text": " (methotrexate, sulfasalazine and hydroxychloroquine) matched methotrexate with etanercept in trials such as RACAT and TEAR, at a fraction of the cost."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rat-steroids",
+      "content": [
+        {
+          "text": "Glucocorticoids",
+          "bold": true
+        },
+        {
+          "text": " work within days and slow erosions, so EULAR advises a "
+        },
+        {
+          "text": "short course as a bridge",
+          "bold": true
+        },
+        {
+          "text": " when a csDMARD is started or changed, by mouth, as an intramuscular depot or into a joint, "
+        },
+        {
+          "text": "tapered and stopped as fast as is clinically feasible",
+          "bold": true
+        },
+        {
+          "text": ". ACR 2021 is more cautious: it conditionally prefers starting a csDMARD without a steroid bridge, and strongly advises "
+        },
+        {
+          "text": "against long-term glucocorticoids",
+          "bold": true
+        },
+        {
+          "text": " (3 months or more). Over years, even 5 to 10 mg of prednisolone a day brings osteoporosis, cataract, diabetes, infection and cardiovascular events."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-hcq",
+      "questionId": "q-rat-hcq"
+    },
+    {
+      "type": "trap",
+      "id": "b-rat-steroid-trap",
+      "title": "Where people go wrong: the steroid that became the treatment",
+      "content": [
+        {
+          "text": "A patient who feels well on prednisolone 7.5 mg a day for a year is "
+        },
+        {
+          "text": "not in remission on treatment",
+          "bold": true
+        },
+        {
+          "text": "; the steroid is hiding active disease. If the steroid cannot be tapered below about 5 mg, the DMARD is failing and must be escalated. Give calcium, vitamin D and bone protection to anyone on prolonged steroids, and "
+        },
+        {
+          "text": "never stop a long course abruptly",
+          "bold": true
+        },
+        {
+          "text": " (adrenal suppression)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-lef",
+      "questionId": "q-rat-lef"
+    },
+    {
+      "type": "heading",
+      "id": "h-rat-escalate",
+      "level": 1,
+      "text": "When methotrexate is not enough",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rat-eular-phases",
+      "content": [
+        {
+          "text": "EULAR 2022 works in phases. "
+        },
+        {
+          "text": "Phase I:",
+          "bold": true
+        },
+        {
+          "text": " methotrexate (with a short steroid bridge). If the target is not reached by 6 months, "
+        },
+        {
+          "text": "check for poor prognostic factors",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Phase II:",
+          "bold": true
+        },
+        {
+          "text": " without them, change or add another csDMARD; with them, "
+        },
+        {
+          "text": "add a biologic DMARD",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "JAK inhibitor only after weighing the risk factors",
+          "bold": true
+        },
+        {
+          "text": " for cardiovascular events, cancer and thrombosis. "
+        },
+        {
+          "text": "Phase III:",
+          "bold": true
+        },
+        {
+          "text": " if one biologic or JAK inhibitor fails, switch to another, with the same or a different mode of action."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rat-poor",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pp-activity",
+          "text": [
+            {
+              "text": "Moderate or high disease activity persisting despite csDMARDs."
+            }
+          ]
+        },
+        {
+          "id": "i-pp-apr",
+          "text": [
+            {
+              "text": "High CRP or ESR."
+            }
+          ]
+        },
+        {
+          "id": "i-pp-sjc",
+          "text": [
+            {
+              "text": "A high swollen joint count."
+            }
+          ]
+        },
+        {
+          "id": "i-pp-sero",
+          "text": [
+            {
+              "text": "RF or ACPA, especially at "
+            },
+            {
+              "text": "high titre",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-pp-erosions",
+          "text": [
+            {
+              "text": "Early erosions",
+              "bold": true
+            },
+            {
+              "text": " on imaging."
+            }
+          ]
+        },
+        {
+          "id": "i-pp-fail",
+          "text": [
+            {
+              "text": "Failure of "
+            },
+            {
+              "text": "two or more csDMARDs",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rat-algorithm",
+      "title": "Treating RA to target: the EULAR 2022 path",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "RA diagnosed. Start methotrexate (leflunomide or sulfasalazine if contraindicated), with a short glucocorticoid bridge. Improved by 3 months and at target by 6 months?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue. Once in sustained remission and off steroids, consider careful tapering."
+            },
+            {
+              "label": "No",
+              "to": "n-poor"
+            }
+          ]
+        },
+        {
+          "id": "n-poor",
+          "text": "Poor prognostic factors present (high activity, high CRP, many swollen joints, high-titre RF or ACPA, early erosions, two csDMARDs failed)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Change or add another csDMARD (for example triple therapy), with a short steroid bridge; reassess at 3 and 6 months."
+            },
+            {
+              "label": "Yes",
+              "to": "n-bdmard"
+            }
+          ]
+        },
+        {
+          "id": "n-bdmard",
+          "text": "Add a bDMARD (TNF, IL-6R, abatacept or, in selected cases, rituximab) to methotrexate. Consider a JAK inhibitor only if the patient has no risk factors for cardiovascular events, cancer or thrombosis, or no suitable alternative. At target by 6 months?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Continue; taper the b/tsDMARD only in sustained remission."
+            },
+            {
+              "label": "No",
+              "outcome": "Switch to another bDMARD or tsDMARD, same or different mode of action; check adherence and the diagnosis first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-escalate",
+      "questionId": "q-rat-escalate"
+    },
+    {
+      "type": "text",
+      "id": "b-rat-acr-diff",
+      "content": [
+        {
+          "text": "ACR 2021 differs in a few places.",
+          "bold": true
+        },
+        {
+          "text": " For a patient not at target on methotrexate, it conditionally prefers "
+        },
+        {
+          "text": "adding a biologic or JAK inhibitor over switching to triple therapy",
+          "bold": true
+        },
+        {
+          "text": ". It prefers methotrexate over leflunomide and over biologic monotherapy at the start. For a patient with heart failure (NYHA III or IV) it prefers a "
+        },
+        {
+          "text": "non-TNF",
+          "bold": true
+        },
+        {
+          "text": " biologic or JAK inhibitor over a TNF inhibitor, and for a previous lymphoproliferative disease, "
+        },
+        {
+          "text": "rituximab",
+          "bold": true
+        },
+        {
+          "text": ". Both guidelines agree that methotrexate can be used in "
+        },
+        {
+          "text": "mild, stable lung disease",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rat-taper",
+      "content": [
+        {
+          "text": "Once a patient has been in "
+        },
+        {
+          "text": "sustained remission",
+          "bold": true
+        },
+        {
+          "text": " for at least 6 to 12 months and is "
+        },
+        {
+          "text": "off glucocorticoids",
+          "bold": true
+        },
+        {
+          "text": ", EULAR suggests tapering the biologic or JAK inhibitor first (lower dose or longer interval), then the csDMARD. Stopping everything outright brings back the disease in most patients. ACR 2021 prefers continuing at the same dose, and dose reduction over stopping."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rat-india-triple",
+      "content": [
+        {
+          "text": "In India most patients pay for their own drugs, so "
+        },
+        {
+          "text": "triple csDMARD therapy",
+          "bold": true
+        },
+        {
+          "text": " is the usual next step after methotrexate, and biologics are kept for those who fail it or who have poor prognostic factors and can afford them. The Indian Rheumatology Association's consensus endorses methotrexate first and early combination csDMARDs. Government schemes such as "
+        },
+        {
+          "text": "CGHS",
+          "bold": true
+        },
+        {
+          "text": " and many state schemes reimburse some biologics; generic tofacitinib and biosimilars have lowered the cost of the next step."
+        }
+      ],
+      "sources": [
+        "Indian Rheumatology Association consensus statement on the management of adults with RA, Indian J Rheumatol 2008",
+        "EULAR recommendations for the management of rheumatoid arthritis: 2022 update (Ann Rheum Dis 2023)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rat-q-taper",
+      "questionId": "q-rat-taper"
+    },
+    {
+      "type": "summary",
+      "id": "b-rat-summary",
+      "points": [
+        {
+          "id": "p-early",
+          "text": [
+            {
+              "text": "Start a DMARD as soon as RA is diagnosed; the first 3 months are a window of opportunity."
+            }
+          ]
+        },
+        {
+          "id": "p-t2t",
+          "text": [
+            {
+              "text": "Target sustained remission (DAS28 under 2.6, CDAI 2.8 or less, SDAI 3.3 or less, Boolean); improve by 3 months, reach it by 6, review every 1 to 3 months."
+            }
+          ]
+        },
+        {
+          "id": "p-mtx",
+          "text": [
+            {
+              "text": "Methotrexate first: once weekly, up to 20 to 25 mg, folic acid at least 5 mg a week, subcutaneous if needed; no trimethoprim; stop 1 to 3 months before conception."
+            }
+          ]
+        },
+        {
+          "id": "p-tox",
+          "text": [
+            {
+              "text": "Daily dosing is the fatal error; rescue with folinic acid (leucovorin)."
+            }
+          ]
+        },
+        {
+          "id": "p-alt",
+          "text": [
+            {
+              "text": "If methotrexate is contraindicated: leflunomide or sulfasalazine. HCQ for mild disease or combinations; triple therapy is the low-cost escalation."
+            }
+          ]
+        },
+        {
+          "id": "p-steroid",
+          "text": [
+            {
+              "text": "Steroids as a short bridge, tapered fast; never long-term."
+            }
+          ]
+        },
+        {
+          "id": "p-escalate",
+          "text": [
+            {
+              "text": "Not at target with poor prognostic factors: add a biologic; a JAK inhibitor only after weighing risks."
+            }
+          ]
+        },
+        {
+          "id": "p-taper",
+          "text": [
+            {
+              "text": "Taper only in sustained remission off steroids, the b/tsDMARD first."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rat-window",
+      "stem": "A 42-year-old teacher has had RA for 4 months. On methotrexate 20 mg a week for 3 months her DAS28-CRP has fallen from 6.1 to 3.6. What does treat to target say should happen now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adjust treatment, because she is not yet in remission or low disease activity"
+        },
+        {
+          "key": "B",
+          "text": "Continue unchanged; she has improved by more than 1.2"
+        },
+        {
+          "key": "C",
+          "text": "Add prednisolone 10 mg daily long term"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the score in 12 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She has improved, and improvement by 3 months is the first test; but the target is remission or low activity, and 3.6 is still moderate.",
+          "C": "Steroids act fast and would lower the score, which feels like reaching the target; long-term steroids are advised against and would only hide active disease.",
+          "D": "A yearly check feels reasonable for a chronic disease, but active RA needs review every 1 to 3 months."
+        },
+        "whyRight": "A DAS28 of 3.6 is moderate activity. She has improved, so the drug is working in part, but the target of remission (under 2.6) or low activity (3.2 or less) has not been reached. Treatment should be optimised (for example subcutaneous methotrexate or adding a drug), aiming for the target by 6 months.",
+        "memoryCues": [
+          "Treat to target: measure, then act.",
+          "DAS28: 2.6 remission, 3.2 low, 5.1 high."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Improved but not at target.",
+          "C": "Long-term steroids are advised against.",
+          "D": "Far too long."
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations for the management of rheumatoid arthritis: 2022 update (Ann Rheum Dis 2023)"
+          },
+          {
+            "source": "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "treat to target"
+      ],
+      "teaches": [
+        "b-rat-t2t",
+        "b-rat-scores"
+      ]
+    },
+    {
+      "id": "q-rat-mtx-dose",
+      "stem": "Which instruction for a patient starting methotrexate for RA is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take 15 mg once a week on the same day, with folic acid on a different day"
+        },
+        {
+          "key": "B",
+          "text": "Take 2.5 mg every day so the level stays steady"
+        },
+        {
+          "key": "C",
+          "text": "Take folinic acid daily to prevent side effects"
+        },
+        {
+          "key": "D",
+          "text": "Stop methotrexate whenever a course of co-trimoxazole is needed, then restart it the same week"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Daily dosing feels natural because most tablets are taken daily; for methotrexate it is the commonest fatal error.",
+          "C": "Folinic acid sounds like a stronger folic acid, but it is the antidote for toxicity and can blunt the drug's effect if given routinely.",
+          "D": "Pausing around the antibiotic sounds safe, but trimethoprim keeps interfering for days and is best avoided altogether; another antibiotic should be chosen."
+        },
+        "whyRight": "Methotrexate in RA is taken once a week. Folic acid, at least 5 mg a week on another day, lowers mouth ulcers, nausea and liver enzyme rises without loss of effect.",
+        "memoryCues": [
+          "Methotrexate: one day a week, write the day.",
+          "Folic for prevention, folinic for rescue."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Potentially fatal.",
+          "C": "Folinic acid is for rescue.",
+          "D": "Avoid trimethoprim instead."
+        },
+        "references": [
+          {
+            "source": "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)"
+          },
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rheumatoid arthritis",
+        "methotrexate"
+      ],
+      "teaches": [
+        "b-rat-mtx-use"
+      ]
+    },
+    {
+      "id": "q-rat-mtx-tmp",
+      "stem": "A 70-year-old woman on methotrexate 15 mg weekly for RA was given co-trimoxazole for a urinary infection 10 days ago. She now has mouth ulcers and a fever. Her white count is 1.2 × 10⁹/L and platelets 40 × 10⁹/L. What is the key specific treatment besides stopping methotrexate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Folinic acid (leucovorin)"
+        },
+        {
+          "key": "B",
+          "text": "Folic acid 5 mg daily"
+        },
+        {
+          "key": "C",
+          "text": "Granulocyte colony-stimulating factor alone"
+        },
+        {
+          "key": "D",
+          "text": "Increase the co-trimoxazole dose to treat the fever"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Folic acid prevents methotrexate side effects, so more of it seems logical; it is not the rescue, because it needs the enzyme methotrexate blocks to become active.",
+          "C": "G-CSF can help neutropenia, which feels like a direct fix, but it does not reverse the drug's effect; folinic acid does.",
+          "D": "Fever with neutropenia does need antibiotics, but trimethoprim caused this; it must be stopped, and broad-spectrum antibiotics given instead."
+        },
+        "whyRight": "Trimethoprim adds to methotrexate's antifolate effect and lowers its renal clearance, causing marrow suppression. Folinic acid bypasses the blocked enzyme (dihydrofolate reductase) and rescues the cells, alongside stopping both drugs, broad-spectrum antibiotics for febrile neutropenia and support.",
+        "memoryCues": [
+          "Trimethoprim plus methotrexate: marrow failure.",
+          "Folinic rescues; folic prevents."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a rescue.",
+          "C": "Supportive only.",
+          "D": "Stop trimethoprim."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "methotrexate",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-rat-daily-trap",
+        "b-rat-mtx-use"
+      ]
+    },
+    {
+      "id": "q-rat-hcq",
+      "stem": "A patient has taken hydroxychloroquine 400 mg daily for RA for 6 years. What monitoring does this drug specifically need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yearly retinal screening (visual fields and OCT)"
+        },
+        {
+          "key": "B",
+          "text": "Monthly liver enzymes"
+        },
+        {
+          "key": "C",
+          "text": "Yearly pulmonary function tests"
+        },
+        {
+          "key": "D",
+          "text": "Monthly urine for haematuria"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Most DMARDs need liver tests, so this feels like routine DMARD monitoring; hydroxychloroquine rarely harms the liver.",
+          "C": "Lung testing comes to mind because methotrexate can cause pneumonitis, but that belongs to methotrexate, not hydroxychloroquine.",
+          "D": "Haematuria monitoring belongs to cyclophosphamide, another immune drug."
+        },
+        "whyRight": "Hydroxychloroquine retinopathy depends on dose and duration. Keep the dose at 5 mg/kg of real body weight or less, check the eyes at baseline, and screen yearly from 5 years of use (earlier with kidney disease, tamoxifen or high doses).",
+        "memoryCues": [
+          "Hydroxychloroquine: watch the eye, not the liver."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed for HCQ.",
+          "C": "Methotrexate concern.",
+          "D": "Cyclophosphamide concern."
+        },
+        "references": [
+          {
+            "source": "American Academy of Ophthalmology: recommendations on screening for chloroquine and hydroxychloroquine retinopathy, 2016"
+          },
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rheumatoid arthritis",
+        "hydroxychloroquine"
+      ],
+      "teaches": [
+        "b-rat-csdmards"
+      ]
+    },
+    {
+      "id": "q-rat-lef",
+      "stem": "A 30-year-old woman on leflunomide for RA finds she is 5 weeks pregnant. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop leflunomide and start a cholestyramine washout"
+        },
+        {
+          "key": "B",
+          "text": "Continue leflunomide; it is safe in pregnancy"
+        },
+        {
+          "key": "C",
+          "text": "Switch to methotrexate"
+        },
+        {
+          "key": "D",
+          "text": "Stop leflunomide only; it clears within a few days"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Some DMARDs (hydroxychloroquine, sulfasalazine) are safe in pregnancy, which can make all of them seem so; leflunomide is teratogenic in animals.",
+          "C": "Methotrexate is the anchor drug, so switching to it feels like a step up; it is even more clearly teratogenic and causes miscarriage.",
+          "D": "Most drugs are gone within days of stopping, but leflunomide's active metabolite circulates for up to two years because of enterohepatic recycling."
+        },
+        "whyRight": "Leflunomide's metabolite stays for months to years. Stop the drug and wash it out with cholestyramine 8 g three times a day for 11 days, check that levels are undetectable, and refer for counselling. Reported outcomes after early washout have been reassuring.",
+        "memoryCues": [
+          "Leflunomide lingers: wash it out with cholestyramine."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not safe.",
+          "C": "Teratogenic.",
+          "D": "Long half-life."
+        },
+        "references": [
+          {
+            "source": "2020 ACR guideline for the management of reproductive health in rheumatic and musculoskeletal diseases"
+          },
+          {
+            "source": "Harrison's 21e, Rheumatoid Arthritis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "leflunomide",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-rat-csdmards"
+      ]
+    },
+    {
+      "id": "q-rat-escalate",
+      "stem": "A 48-year-old man with RA has taken methotrexate 25 mg weekly subcutaneously for 6 months. His CDAI is 26, anti-CCP is over 10 times the upper limit, and new erosions are seen on foot X-rays. He is a non-smoker with no cardiovascular risk factors. According to EULAR 2022, what is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add a biologic DMARD to methotrexate"
+        },
+        {
+          "key": "B",
+          "text": "Switch methotrexate to leflunomide"
+        },
+        {
+          "key": "C",
+          "text": "Add hydroxychloroquine and review in a year"
+        },
+        {
+          "key": "D",
+          "text": "Stop methotrexate and start a biologic alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Changing to another csDMARD is the EULAR step when poor prognostic factors are absent; he has three of them.",
+          "C": "Adding a cheap csDMARD is common practice in India, but a year is far too long to wait, and his poor prognostic factors call for a bDMARD.",
+          "D": "A biologic is right, but it works better and lasts longer with methotrexate in combination."
+        },
+        "whyRight": "He is not at target after 6 months and has poor prognostic factors: high activity, high-titre ACPA and early erosions. EULAR 2022 then advises adding a bDMARD to methotrexate. A JAK inhibitor could be considered as he has no risk factors, but the biologic is the default.",
+        "memoryCues": [
+          "Not at target plus poor prognosis: add a biologic to methotrexate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For absent poor prognostic factors.",
+          "C": "Too slow, too weak.",
+          "D": "Keep methotrexate."
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations for the management of rheumatoid arthritis: 2022 update (Ann Rheum Dis 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "escalation"
+      ],
+      "teaches": [
+        "b-rat-eular-phases",
+        "b-rat-poor"
+      ]
+    },
+    {
+      "id": "q-rat-taper",
+      "stem": "A woman with RA has been in Boolean remission for 14 months on methotrexate and adalimumab. She stopped prednisolone a year ago. She asks to cut down her medicines. What does EULAR 2022 suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consider tapering the adalimumab, for example by spacing the injections"
+        },
+        {
+          "key": "B",
+          "text": "Stop both drugs now"
+        },
+        {
+          "key": "C",
+          "text": "Stop methotrexate first and continue adalimumab at full dose"
+        },
+        {
+          "key": "D",
+          "text": "Do not reduce anything; RA treatment is never tapered"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Long remission feels like cure, but stopping everything brings the disease back in most patients.",
+          "C": "Methotrexate is the older drug, so it may seem the one to drop first; EULAR tapers the b/tsDMARD first because methotrexate keeps the biologic working and costs less.",
+          "D": "Continuing is ACR 2021's preference, which is why this feels safe; EULAR allows careful tapering in sustained remission off steroids."
+        },
+        "whyRight": "In sustained remission with glucocorticoids already stopped, EULAR 2022 suggests tapering the b/tsDMARD (lower dose or longer interval), with close monitoring and a return to full dose if she flares.",
+        "memoryCues": [
+          "Taper in this order: steroid, then biologic, then csDMARD."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Flares likely.",
+          "C": "Wrong order.",
+          "D": "Tapering is allowed."
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations for the management of rheumatoid arthritis: 2022 update (Ann Rheum Dis 2023)"
+          },
+          {
+            "source": "2021 American College of Rheumatology guideline for the treatment of rheumatoid arthritis (Fraenkel et al.)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rheumatoid arthritis",
+        "tapering"
+      ],
+      "teaches": [
+        "b-rat-taper"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rat-window",
+      "front": "What is the window of opportunity in RA?",
+      "back": "Starting a DMARD within about 3 months of symptom onset gives better long-term outcomes.",
+      "sourceBlockId": "b-rat-window",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-t2t",
+      "front": "EULAR treat-to-target timing?",
+      "back": "Review every 1 to 3 months; change if no improvement by 3 months or target not reached by 6 months.",
+      "sourceBlockId": "b-rat-t2t",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-das",
+      "front": "DAS28 thresholds?",
+      "back": "Remission under 2.6; low 3.2 or less; high over 5.1.",
+      "sourceBlockId": "b-rat-scores",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-boolean",
+      "front": "ACR/EULAR Boolean 2.0 remission?",
+      "back": "Tender joints, swollen joints, CRP (mg/dL) each 1 or less; patient global 2 or less (0 to 10).",
+      "sourceBlockId": "b-rat-boolean-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-mtx-dose",
+      "front": "Methotrexate target dose in RA?",
+      "back": "Once weekly, 20 to 25 mg; at least 15 mg within 4 to 6 weeks (ACR).",
+      "sourceBlockId": "b-rat-mtx-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-folate",
+      "front": "Folic acid with methotrexate?",
+      "back": "At least 5 mg a week, on a different day.",
+      "sourceBlockId": "b-rat-mtx-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-mtx-preg",
+      "front": "When to stop methotrexate before conception?",
+      "back": "1 to 3 months before trying to conceive.",
+      "sourceBlockId": "b-rat-mtx-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-rescue",
+      "front": "Antidote for methotrexate toxicity?",
+      "back": "Folinic acid (leucovorin); glucarpidase in renal failure.",
+      "sourceBlockId": "b-rat-daily-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-pneumonitis",
+      "front": "Methotrexate pneumonitis: action?",
+      "back": "Stop permanently, exclude infection, give steroids.",
+      "sourceBlockId": "b-rat-mtx-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-lef",
+      "front": "Leflunomide in pregnancy?",
+      "back": "Teratogenic; long half-life; cholestyramine 8 g three times daily for 11 days.",
+      "sourceBlockId": "b-rat-csdmards",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-hcq",
+      "front": "Hydroxychloroquine dose cap and eye screening?",
+      "back": "At most 5 mg/kg real weight; baseline exam, yearly after 5 years.",
+      "sourceBlockId": "b-rat-csdmards",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-ssz",
+      "front": "Sulfasalazine cautions?",
+      "back": "G6PD haemolysis, early neutropenia, reversible oligospermia; safe in pregnancy with folate.",
+      "sourceBlockId": "b-rat-csdmards",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-steroid",
+      "front": "Glucocorticoids in RA per EULAR 2022?",
+      "back": "Short bridge when starting or changing csDMARDs; taper and stop as fast as feasible.",
+      "sourceBlockId": "b-rat-steroids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-poor",
+      "front": "Poor prognostic factors in RA?",
+      "back": "High activity despite csDMARD, high CRP, many swollen joints, high-titre RF or ACPA, early erosions, two csDMARDs failed.",
+      "sourceBlockId": "b-rat-poor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-phase2",
+      "front": "EULAR 2022 step after methotrexate failure with poor prognostic factors?",
+      "back": "Add a bDMARD; JAK inhibitor only after weighing CV, cancer and thrombosis risks.",
+      "sourceBlockId": "b-rat-eular-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-acr-hf",
+      "front": "ACR 2021: RA with NYHA III or IV heart failure?",
+      "back": "Prefer a non-TNF biologic or JAK inhibitor over a TNF inhibitor.",
+      "sourceBlockId": "b-rat-acr-diff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rat-taper",
+      "front": "Tapering order in sustained remission?",
+      "back": "Steroids off first, then the b/tsDMARD, then the csDMARD.",
+      "sourceBlockId": "b-rat-taper",
+      "kind": "manual"
+    }
+  ]
+}

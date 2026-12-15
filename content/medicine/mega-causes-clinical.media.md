@@ -50,3 +50,14 @@ Macrocytic Anemia Uncovering Pernicious Anemia and Early-Stage Gastric Adenocarc
 8. Copper deficiency myelopathy mimicking SACD (after bariatric surgery, zinc excess).
 9. MCV "above about 115 fL" nearly always megaloblastic or MDS; alcohol rarely past 110.
 10. BSG 2019 cited in `q-mcc-pa` references (gastric precancerous conditions, MAPS II era): check the citation.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- FIXED `b-mcc-pathways`: removed the claim that the MMA pathway explains myelin damage; the mechanism is unsettled
+  and methionine synthase failure (SAM depletion; nitrous oxide model) is the leading explanation.
+- 6 FIXED: Goraya JS, Kaur S, J Pediatr Neurosci 2016 full title "Infantile tremor syndrome: a review and critical
+  appraisal of its etiology" (page range dropped to fit the 120-character source limit). Refsum 2001 and Yajnik 2008
+  citations confirmed.
+- 10 FIXED: `q-mcc-pa` reference renamed to Banks M et al., BSG guidelines on patients at risk of gastric
+  adenocarcinoma, Gut 2019;68:1545-75 (it is not MAPS II, which is ESGE).
+- 4, 5 (CNNS 31% of adolescents), 8, 9 confirmed. 1, 2, 3, 7 standard textbook ranges; no change.

@@ -40,3 +40,15 @@ notes saying the same thing.
 8. Desidustat DCGI approval 2022; PMNDP launched 2016 for BPL families.
 9. Androgen deprivation lowering Hb "about 1 to 2 g/dL" (question) and the male-female gap "about 1 to 1.5 g/dL"
    (table).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- KDIGO 2026: checked against `ckd-complications` (`b-ckdc-esa`, `q-ckdc-esa`): ESA start about 8.5 to 10 g/dL,
+  never to keep Hb at 11.5 or above, iron first; `q-idh-ckd-esa` (ferritin 340, TSAT 31%) is outside the KDIGO 2026
+  off-dialysis iron criteria, so the ESA key stands. No contradiction.
+- 1 confirmed (Harrison maturation factors; under 2 hypoproliferative, over 2.5 to 3 haemolysis or loss).
+- 3 confirmed (sTfR/log ferritin under 1 inflammation, over 2 iron deficiency).
+- 4 confirmed (ASCO/ASH 2019: chemotherapy-associated anaemia, non-curative intent, Hb under 10; not for anaemia of
+  cancer without chemotherapy).
+- 8 confirmed (desidustat DCGI 2022; PMNDP 2016).
+- 2, 5, 7, 9: textbook-level approximations; no change.

@@ -46,3 +46,12 @@ Not used by another note (grep of content/medicine for the sha256, 15 Dec 2026).
    "around a thousand-fold" (some sources say 1,000 to 2,000-fold); vaccination at least two weeks before.
 10. India blocks: Indian AIHA and PNH cohort patterns are written qualitatively; complement inhibitor availability in
     India as stated.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: warm AIHA prednisolone 1 mg/kg, rituximab first line in severe disease, thromboprophylaxis (BSH 2017;
+  Jäger et al., Blood Rev 2020 consensus); CAD treatments incl. sutimlimab (FDA 2022) and rituximab-bendamustine; PCH;
+  ceftriaxone and piperacillin; DHTR window; PNH C5 inhibitors, pegcetacoplan, iptacopan (FDA 2023, monotherapy),
+  danicopan add-on; FLAER panel; eculizumab is CDSCO-approved in India for PNH and aHUS (AstraZeneca, biospectrumindia).
+- Fixed: DAT-negative AIHA "a few per cent" changed to "about 5 to 10%" (Jäger 2020 consensus).
+- Uncertain: Indian cohort patterns remain qualitative.

@@ -67,3 +67,19 @@ Anemia With Koilonychia and Endoscopically Detected Duodenal Ascariasis in an El
 13. Platelets "sometimes above 600 x 10^9/L" in iron deficiency.
 14. ESC 2023 focused update named in sources for IV iron in HFrEF; the threshold (ferritin under 100, or 100 to 299
     with saturation under 20%) is not stated in the note.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 3 confirmed: WHO 2024 Hb cut-offs (men under 13, non-pregnant women under 12; pregnancy under 11, second trimester
+  under 10.5; severe under 8, under 7 in pregnancy).
+- 4 FIXED: BSG 2021 (Snook, Gut 2021;70:2030-51, read via PMC8515119): coeliac serology and urinalysis for all;
+  pre-menopausal women investigated if 50 or over, no longer menstruating, red-flag symptoms, strong family history,
+  or IDA out of proportion to menses or recurrent (wording in `b-ida-gi-trap` updated). BSG finds insufficient grounds
+  for FIT triage; FOBT wording kept. One tablet daily, alternate days if not tolerated, 3 months after Hb normal;
+  adequate response 20 g/L by 4 weeks (consistent with "1 to 2 g/dL in 3 to 4 weeks").
+- 5 confirmed: NFHS-5 57.0 / 67.1 / 52.2 / 25.0%.
+- 6 confirmed: AMB 2018 under POSHAN Abhiyaan, 6 x 6 x 6, and every dose in `b-ida-amb-doses` (WRA group in the
+  original is 20 to 24 years; the note does not state an age, so no change).
+- 8, 9, 10, 11 confirmed. 10 refined: FCM hypophosphataemia given as "about half or more (58% in the pooled data the
+  BSG cites)".
+- Still uncertain, kept general: 7 (thalassaemia trait 3 to 4%), 12 (exact MoHFW/FOGSI document titles), 13.

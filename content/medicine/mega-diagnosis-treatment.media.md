@@ -41,3 +41,17 @@ One line per level-1 section: the media it carries, or none and why. No pictures
 10. India injectables: cyanocobalamin and methylcobalamin commonly stocked, hydroxocobalamin less so; NLEM 2022 entry
     for vitamin B12 (which form it lists).
 11. RCOG Green-top 68 (2016): 5 mg folic acid for women on antiepileptic drugs.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- BSH 2024: no BSH 2024 B12 guideline found; BSH 2014 plus NICE NG239 kept.
+- 2 FIXED: NICE NG239 thresholds confirmed (total under 180 ng/L, 180 to 350 indeterminate; active under 25 pmol/L,
+  25 to 70 indeterminate). NG239 1.5.3 offers lifelong IM B12 when autoimmune gastritis is the cause, so the oral
+  row of `b-mdt-b12-doses`, `b-mdt-oral` and `q-mdt-oral` now present high-dose tablets as a fallback when injections
+  are not possible (Cochrane 2018 evidence kept). NG239 1.4.1 tests anti-IF only when autoimmune gastritis is
+  suspected; `b-mdt-cause-text` now attributes "test everyone" to BSH 2014 and adds the NICE position.
+- 7 FIXED: BSG 2019 (Banks, Gut 2019;68:1545-75, PMC6709778) suggests baseline endoscopy with biopsies in pernicious
+  anaemia from age 50, and 3-yearly surveillance for extensive atrophy or intestinal metaplasia; the "every 3 to 5
+  years" claim and card `c-mdt-gastro` corrected; source renamed (not MAPS II).
+- `q-mdt-ntd`: stem drug changed from valproate to lamotrigine (valproate is avoided in women who may conceive).
+- 1, 3, 5, 6, 8, 9, 11 confirmed. Still uncertain: 4 (myeloma false-low), 10 (NLEM 2022 B12 form; no claim made).

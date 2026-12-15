@@ -56,3 +56,13 @@ Neither file is used by another note (grep of content/medicine for both sha256 v
     target of halving deaths by 2030; ASV does not reverse established AKI.
 12. Wilson disease: low ALP relative to bilirubin as a clue (ALP:bilirubin ratio below 4 in published criteria).
 13. Spur cell anaemia in advanced liver disease as a poor-prognosis sign.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: ICSH schistocyte threshold about 1%; PLASMIC items and cut-offs; ISTH 2020 TTP guidance (TPE plus
+  steroids, rituximab and caplacizumab conditional); recombinant ADAMTS13 (FDA 2023); KDIGO 2017 aHUS (C5 inhibitors);
+  Bagga 2019 Pediatr Nephrol 34:1465 and Sinha 2014 Kidney Int 85:1151; PADH 1 to 3 weeks (WHO note 2013); NAP-SE 2024
+  goal; Wilson ALP:bilirubin ratio; Clostridium penicillin plus clindamycin.
+- Fixed: PADH follow-up changed to "weekly for four weeks" to match `malaria-severe` (WHO advises follow-up over 4
+  weeks).
+- Uncertain: stopping daily exchange at platelets above 150 for two days is practice-based (wording varies by centre).

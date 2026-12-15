@@ -53,3 +53,14 @@ Neither file is used by another note (grep of content/medicine for both sha256 v
 10. Mitapivat approval wording (adults with PK deficiency; FDA 2022, EMA 2022) and the post-splenectomy reticulocyte
     rise in PK deficiency.
 11. B12 deficiency trap: "MCV often above 110 fL" and schistocytes in pseudo-TMA.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: HS inheritance, ankyrin, MCHC, EMA as preferred confirmatory test, splenectomy after about 6 years with
+  vaccines at least 2 weeks before, partial splenectomy (BSH HS guideline 2011, Bolton-Maggs et al.); stomatocytosis
+  thrombosis risk; G6PD trigger list and repeat testing after haemolysis; NCVBDC primaquine regimens and WHO 0.75 mg/kg
+  weekly for 8 weeks (consistent with `malaria-diagnosis-treatment`); NSCAEM 2023 screening to age 40; mitapivat (FDA
+  and EMA 2022, adults).
+- Fixed: folic acid is advised for moderate and severe HS (BSH), not every patient; "15 to 20 days" survival removed
+  (varies); reticulocytosis also after replacing iron, B12 or folate; primaquine infant cut-off stated (India: under
+  1 year, as in the malaria notes).
