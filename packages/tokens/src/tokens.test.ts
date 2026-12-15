@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { color, readerTheme, siteColor } from './index';
+import { PEN_HIGHLIGHTER_OPACITY, color, readerTheme, siteColor } from './index';
 
 // WCAG relative luminance contrast, to keep text tokens AA on the surfaces they sit on.
 const lum = (hex: string) => {
@@ -10,6 +10,21 @@ const lum = (hex: string) => {
 const contrast = (a: string, b: string) => {
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
   return (x! + 0.05) / (y! + 0.05);
+};
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** `fg` at `alpha` over `bg`, as a hex colour. */
+const over = (fg: string, alpha: number, bg: string) =>
+  `#${rgb(fg).map((c, i) => Math.round(alpha * c + (1 - alpha) * rgb(bg)[i]!).toString(16).padStart(2, '0')).join('')}`;
+/** Hue in degrees and HSL saturation (0 to 1). */
+const hueSat = (hex: string) => {
+  const [r, g, b] = rgb(hex).map((c) => c / 255) as [number, number, number];
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  const l = (max + min) / 2;
+  const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  const hue = d === 0 ? 0 : max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  return { hue: (hue + 360) % 360, sat };
 };
 
 describe('tokens', () => {
@@ -44,6 +59,17 @@ describe('reader themes', () => {
   // Her handwriting reads on the page and on a card (R1-166): each pen colour 3:1 or more, as a mark that carries meaning.
   it.each(Object.entries(readerTheme))('%s: the pen’s colours are 3:1 on the page, a card and a trap’s box', (_name, t) => {
     for (const pen of [t.penInk, t.penRed, t.penBlue]) for (const bg of [t.page, t.surface, t.amberTint]) expect(contrast(pen, bg)).toBeGreaterThanOrEqual(3);
+  });
+
+  // The highlighter (R1-166, L5): over the page it reads as a highlighter's yellow, not an olive smear, and the words
+  // under it still read (4.5:1). Judged on the colour it makes over the page at its opacity.
+  it.each(Object.entries(readerTheme))('%s: the highlighter is a yellow wash the words read through', (_name, t) => {
+    const wash = over(t.penHighlighter, PEN_HIGHLIGHTER_OPACITY, t.page);
+    const { hue, sat } = hueSat(wash);
+    expect(hue).toBeGreaterThanOrEqual(40);
+    expect(hue).toBeLessThanOrEqual(55);
+    expect(sat).toBeGreaterThanOrEqual(0.6);
+    expect(contrast(t.body, wash)).toBeGreaterThanOrEqual(4.5);
   });
 
   // The doctor's tab on a kept whole thing is told from the page by its edge, not by its yellow (Decision Log D-59).

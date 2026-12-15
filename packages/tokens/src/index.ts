@@ -102,9 +102,14 @@ const paper = {
   penInk: '#0F1B2D',
   penRed: '#C2410C',
   penBlue: '#1D4ED8',
+  // The highlighter's yellow, drawn at PEN_HIGHLIGHTER_OPACITY over the words (a saturated yellow wash, never olive at night).
+  penHighlighter: '#FFD54A',
   scrim: 'rgba(15,27,45,0.32)',
   meter: '#EEF0F3', // the neutral meter pill in the last free minutes (never amber)
 } as const;
+
+/** How see-through a highlighter stroke is: the words under it still read (tested with `penHighlighter` per theme). */
+export const PEN_HIGHLIGHTER_OPACITY = 0.4;
 
 export type ReaderTheme = { readonly [K in keyof typeof paper]: string };
 export type ReaderThemeName = 'paper' | 'white' | 'night';
@@ -156,6 +161,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     penInk: '#EDE8DF',
     penRed: '#F2875E',
     penBlue: '#8DB0FF',
+    penHighlighter: '#F5B800',
     scrim: 'rgba(0,0,0,0.5)',
     meter: '#2E2C29',
     linkLit: '#4A4237',
