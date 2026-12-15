@@ -24,8 +24,8 @@ RIG for category II in advanced HIV, and the two-dose booster without RIG for a 
 - Source: Harrison's 21e, chapter 208 (Rabies and Other Rhabdovirus Infections); `source.pages` is the whole chapter,
   1617 to 1622. No block-level pages, figure numbers or quotations.
 - One topic (6 pages). Cross-references in `b-rab-others` to enceph-viral-hsv and enceph-autoimmune-aes.
-- Consistency flag for the content head: `enceph-viral-hsv` calls the Updated Thai Red Cross schedule "days 0, 3 and
-  7"; that is WHO's 1-week IPC regimen. Updated TRC is days 0, 3, 7 and 28 (this note). Not edited here.
+- Consistency flag resolved: `enceph-viral-hsv` now gives Updated Thai Red Cross as days 0, 3, 7 and 28, matching
+  this note (checked by reviewer, 15 Dec 2026).
 - Tuning: 4 sections, 35 blocks, 6 questions (1, 2, 1, 2 per section), 16 cards (5, 4, 5, 2), 1 picture, 1 lesson.
 
 ## Verify
@@ -41,3 +41,18 @@ RIG for category II in advanced HIV, and the two-dose booster without RIG for a 
 6. Nerve-tissue vaccine ban in India, 2004.
 7. Furious about 80%, paralytic about 20%; furious death within about a week of neurological signs.
 8. Chandipura outbreaks: Andhra Pradesh 2003; Gujarat 2024 (WHO Disease Outbreak News, August 2024).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: monoclonal antibodies were called "an Indian development" (Rabishield was co-developed with MassBiologics,
+UMass, and first licensed in India); reworded. Paralytic course "death often after 2 weeks or more" softened to
+"survival usually longer than in the encephalitic form" (median survival is closer to 1 to 2 weeks).
+
+Verify list outcome:
+1, 2. Consistent with WHO TRS 1012 and NAPRE (launched World Rabies Day, 28 Sep 2021); accepted.
+3. NCDC 2019 guideline PDF unreachable here (TLS failure on rabiesfreeindia.mohfw.gov.in); IM Essen 5 doses,
+   ID UTRC (0, 3, 7, 28) and PrEP 0, 7, 21/28 match secondary summaries. Still to confirm against the PDF.
+4. Confirmed WHO 2018 points as written (cat II RIG in immunocompromised; wound-only infiltration; no skin test;
+   RIG up to day 7; re-exposure days 0 and 3 or 4-site ID day 0).
+5. Rabishield approved in India 2016 (launched 2017, SII with UMass MassBiologics); Twinrab (Zydus) 2019. Doses left out.
+6-8. Accepted (NTV production stopped 2004; ~80/20 split; Chandipura AP 2003, Gujarat 2024).

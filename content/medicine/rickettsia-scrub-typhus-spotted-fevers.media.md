@@ -26,8 +26,9 @@ in `h-ric-treat`.
   No block-level pages, figure numbers or quotations.
 - One topic (10 pages), India focus on scrub typhus as briefed. Cross-references in `b-ric-india-aes` to
   enceph-autoimmune-aes and fever-of-unknown-origin.
-- Consistency flag for the content head: `enceph-autoimmune-aes` cites INTREST as "NEJM 2023"; the trial was
-  published in 2025 (this note says 2025). Not edited here (another chapter's file).
+- Consistency flag (corrected by reviewer): INTREST was published in 2023 (N Engl J Med 2023;388(9):792-803,
+  PMID 36856615), not 2025. This note now says 2023. `enceph-autoimmune-aes` has "NEJM 2023" in source.guidelines
+  but "2025" in its text and sources (b-aes block 26, points, card 13): content head to correct that file.
 - Tuning: 4 sections, 35 blocks, 6 questions (0, 2, 2, 2 per section), 17 cards (4, 5, 4, 4), 1 picture, 1 lesson.
 
 ## Verify
@@ -43,3 +44,19 @@ in `h-ric-treat`.
 6. Weil-Felix: OX-K scrub typhus; OX-19 and OX-2 spotted fever and typhus groups; negative in rickettsialpox and Q fever.
 7. AES guidance (MoHFW/NCVBDC) on empirical doxycycline or azithromycin in endemic districts.
 8. ISCCM tropical fever guideline citation (Indian J Crit Care Med 2014); a newer ISCCM version may exist.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: INTREST year 2025 -> 2023 throughout (5 places), citation completed, "aged 15 or more" added (trial enrolled
+>=15 y); lesson option wording "lowered death and complications" -> "lowered the composite" (28-day mortality was
+similar); Gorakhpur AES source author corrected Jain HK -> Mittal M et al., EID 2017;23(8):1414-6.
+
+Verify list outcome:
+1. Confirmed (Europe PMC abstract, PMID 36856615): 794 mITT patients, 7-day IV courses, composite 33% vs 47%
+   (doxycycline) vs 48% (azithromycin); adverse events and 28-day mortality similar. Year is 2023.
+2. Kept vague on purpose; not checked further.
+3. Confirmed: Taylor AJ et al., PLoS NTD 2015 (PMC4537241): median untreated 6.0%, treated 1.4%.
+4. ICMR 2015 (Rahi M, IJMR 2015;141(4):417-22) doses consistent with standard practice; not re-read in full.
+5, 6. Standard textbook figures; accepted.
+7. AES empirical doxycycline/azithromycin wording consistent with enceph-autoimmune-aes.
+8. ISCCM 2014 is the latest version found.

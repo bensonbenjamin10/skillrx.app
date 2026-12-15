@@ -49,3 +49,24 @@ lettering on a sheet and a partly covered face).
 8. Doubling time 12 to 14 days; optimal temperature 27 to 30 degrees Celsius.
 9. Bacterial index ranges per Ridley-Jopling class in the table (approximate by design).
 10. ASHA incentives for case detection and completion under NLEP; SPARSH campaign from 30 January; Nikusth portal name.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- PB/MB table and decision node: the NLEP row gave the old Indian rule (one nerve trunk allowed in PB; MB needs more
+  than one). From 1 April 2025 the NLEP uses the WHO definitions (PB 1 to 5 lesions, no nerve, smear negative; MB
+  more than 5 lesions, one or more nerves, or smear positive) with three-drug MDT for both (DGHS NLEP page;
+  MoHFW D.O. letter, Jan 2024, implemented 1 Apr 2025). Row rewritten; "(NLEP: more than one nerve trunk)" removed.
+
+Verify list, outcome:
+1. Confirmed in substance: WHO WER 2024 (2023 data) about 1.83 lakh new cases, India about 1.08 lakh (~59%), child
+   share ~5 to 6%.
+2. Confirmed: national elimination December 2005.
+3. Confirmed: NSP 2023 to 2027 aims to interrupt transmission by 2027.
+4. Confirmed: Lepers Act repealed 2016; Personal Laws (Amendment) Act 2019.
+5. Fixed (see above).
+6, 7, 8. Confirmed (WHO 2018; Ridley scale; standard microbiology).
+9. Approximate by design; acceptable.
+10. Confirmed: SPARSH from 30 January (launched 2017), Nikusth (2016; Nikusth 2.0 2023), LCDC with ASHA and male
+    volunteer (DGHS NLEP page). ASHA incentive amounts not stated, left generic.
+Still uncertain: none of substance.

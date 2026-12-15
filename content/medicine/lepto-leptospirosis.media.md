@@ -42,3 +42,27 @@ One line per level-1 section: the media it carries, or none and why. 1 picture p
 8. Daily dialysis lowering mortality (Andrade et al., 2007); ECMO as rescue.
 9. Kerala mass doxycycline prophylaxis for flood relief and MGNREGA workers.
 10. Real-time PCR target lipL32.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- Programme name: NCDC calls it the Programme for Prevention and Control of Leptospirosis (PPCL), not "National
+  Programme ... (NPPCL)"; corrected in guidelines, sources and text. Scope updated to 181 districts in 12 states and
+  2 UTs (NCDC PPCL page).
+- Prophylaxis efficacy: "may reduce severe disease" replaced; Cochrane 2009 (Brett-Major and Lipnick) found weak,
+  inconsistent evidence, so the text now says so.
+
+Verify list, outcome:
+1. Endemic states confirmed (PPCL initial states: Gujarat, Kerala, Tamil Nadu, Maharashtra, Karnataka, A and N);
+   Andaman haemorrhagic fever, Mumbai 2005 and Kerala 2018 outbreaks: accepted.
+2. Confirmed: ICMR-RMRC Port Blair, national reference lab and WHO collaborating centre.
+3. Fixed (PPCL).
+4. Accepted ranges (WHO 2003: incubation 2 to 30 days; SPHS mortality over 50% in published series).
+5. Accepted with the stated caveat that cut-offs vary.
+6. Confirmed: modified Faine's (2012) score 25 or more for presumptive diagnosis.
+7. Confirmed: NCDC 2015 doses (doxycycline 100 mg twice daily 7 days; benzylpenicillin 1.5 MU 6-hourly or
+   ceftriaxone 1 g daily, 7 days; prophylaxis doxycycline 200 mg weekly).
+8. Confirmed: Andrade et al., CJASN 2007, daily dialysis lowered mortality.
+9. Accepted: Kerala doxycycline drives for flood-relief and MGNREGA workers.
+10. Confirmed: lipL32 is the usual real-time PCR target.
+Still uncertain: none of substance.

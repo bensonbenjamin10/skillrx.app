@@ -45,3 +45,25 @@ and what a successful titre fall looks like), in `h-syp-serology`.
    live births (WHO 2021 global guidance).
 10. "About a third" of untreated people develop tertiary disease (Oslo study figure); incubation 10 to 90 days.
 11. Late latent missed-dose rules were left out on purpose; add only if verified (CDC 2021 gives intervals by pregnancy status).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: `b-syp-followup` said neurosyphilis "must be excluded with a lumbar puncture before re-treatment"; CDC 2021
+recommends CSF only with neurological findings or no new sexual exposure (otherwise reinfection), so reworded.
+`b-syp-lp` said LP for anyone whose titre fails to fall; CDC 2021 says CSF "can be considered" there; reworded.
+
+Verify list outcome (CDC 2021 pages p-and-s-syphilis.htm and latent-syphilis.htm read directly):
+1. Confirmed: CDC early latent = past 12 months (incl. sustained >2-week fourfold rise); WHO 2016 uses 2 years.
+2. Confirmed in CDC 2021 neurosyphilis/ocular section (no CSF needed for isolated ocular findings with exam done).
+3. Confirmed windows (3 months plus symptom duration, 6 months plus, 1 year).
+4. Confirmed: P&S follow-up 6 and 12 months, fourfold fall within 12 months (10-20% do not achieve it); latent
+   6, 12, 24 months; failure = fourfold rise persisting >2 weeks.
+5. Confirmed (CDC 2021 congenital: 50,000 U/kg IV q12h days 1-7, then q8h, total 10 days).
+6. Accepted as worded (general).
+7. Confirmed from NACO technical specification of STI colour-coded kits (2023): Kit 3 white = benzathine penicillin
+   2.4 MU + azithromycin 1 g; Kit 4 blue = doxycycline 100 mg x 30 (15 days BID) + azithromycin 1 g.
+8, 9. WHO 2021 EMTCT validation targets (>=95% coverage; <=50/100,000 live births) confirmed from memory of the
+   guidance; dual test wording general.
+10. Accepted (Oslo study ~one third tertiary; incubation 10-90 days, mean ~3 weeks per CDC).
+11. Left out, as planned.
+No 2025 CDC change to these regimens found; CDC 2024 laboratory recommendations allow both screening orders.

@@ -42,3 +42,25 @@ None.
 11. MIP vaccine use for contacts in selected districts; BCG revaccination of contacts not advised.
 12. Global strategy 2021 to 2030 targets (120 countries with zero autochthonous cases; 90% fall in new G2D cases).
 13. Reconstructive surgery timing (nerve quiet at least 6 months to a year).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- India block: NLEP three-drug PB regimen confirmed from 1 April 2025 (MoHFW D.O. letter Jan 2024; DGHS NLEP page);
+  text now says it came with the WHO PB/MB definitions. SDR-PEP: DGHS NLEP timeline gives 2017 for NLEP
+  introduction, so "2016 pilot ... from 2019" replaced with "LPEP pilot in Dadra and Nagar Haveli; NLEP introduced
+  it in 2017" (pilot year removed, not verified).
+- SDR-PEP table: "or 20 to 29 kg" removed from the 6 to 9 year row (WHO 2018 table is by age).
+- ENL frequency: "many BL" softened to "some BL" (ENL ~50% LL, ~5 to 10% BL).
+- Guideline title corrected to WHO "Leprosy/Hansen disease: management of reactions and prevention of disabilities,
+  technical guidance, 2020" (was an invented title; changed in guidelines and sources).
+
+Verify list, outcome:
+1. Confirmed 1 April 2025. 2, 3. Confirmed (WHO 2018). 4. Relapse under 1% a year and the 3-year rule: accepted
+   rule of thumb. 5. Confirmed (approximate). 6. Confirmed (WHO 12-week schedule; longer in MB). 7. Confirmed
+   (clofazimine 100 mg three times daily, max 12 months; thalidomide 100 to 400 mg). 8. Confirmed (WHO grading,
+   eye grade 1 not used). 9. Confirmed Rs 12,000 (DGHS NLEP page). 10. Doses and COLEP 57% confirmed; India dates
+   fixed as above. 11. MIP in selected districts: accepted, not re-sourced. 12. Confirmed (WHO 2021 to 2030
+   strategy). 13. Accepted (NLEP RCS eligibility: no reaction or neuritis for at least 6 months).
+Consistency: matches leprosy-diagnosis (classification now identical) and neuropathy-leprosy-vasculitic.
+Still uncertain: exact year of the Dadra and Nagar Haveli LPEP pilot (removed from text).

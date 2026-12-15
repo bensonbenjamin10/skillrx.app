@@ -56,3 +56,19 @@ None.
 - 10: tirzepatide India March 2025, semaglutide 2.4 mg June 2025, semaglutide patent expiry and generics March 2026 (Business Today, 19 to 20 Mar 2026): confirmed.
 - 11: ASMBS/IFSO 2022 (35; 30 to 34.9 with metabolic disease; Asians 25 and 27.5) and DSS-II 2.5 units: confirmed.
 - 12, 13: approximate; kept as "about".
+
+
+<!-- Reviewer notes recovered from a stray file at repo root -->
+
+## Reviewer verification (15 Dec 2026)
+
+- 1, 2: Indian consensus 2009 (Misra, JAPI) BMI 23/25, waist 90/80, drug threshold 27 or 25 with comorbidity; WHO 2004 action points 23 and 27.5: confirmed.
+- 3: Misra A et al, "Revised definition of obesity in Asian Indians living in India", Lancet Diabetes Endocrinol 2025 (PMID 39814628). Stage 1: BMI 23 or more, no effect on function; stage 2: BMI 23 or more plus abdominal adiposity (waist or waist-to-height ratio) plus impaired function or related disease. Fixed: abdominal adiposity added to stage 2; removed the unverified "stage 2 is the one that calls for active treatment"; guideline title corrected.
+- 4: Lancet Commission (Rubino, Lancet Diabetes Endocrinol 2025): confirmed.
+- 5, 6: ICMR-INDIAB-17 (28.6%, 39.5%, 113,043) and NFHS-5 (24.0% women, 22.9% men): confirmed.
+- 7: STEP 1, SCALE, SURMOUNT-1, SURMOUNT-5, SELECT (17,604; HR 0.80; mean 39.8 months), STEP 1 extension: confirmed. Fixed: semaglutide is not approved for sleep apnoea; only tirzepatide (SURMOUNT-OSA).
+- 8: DiRECT 46% at 12 months confirmed; diet was 825 to 853 kcal for 3 to 5 months, fixed from "800 kcal for 12 weeks".
+- 9: semaglutide 2 months before pregnancy; tirzepatide barrier method 4 weeks after start and each escalation: confirmed.
+- 10: tirzepatide India March 2025, semaglutide 2.4 mg June 2025, semaglutide patent expiry and generics March 2026 (Business Today, 19 to 20 Mar 2026): confirmed.
+- 11: ASMBS/IFSO 2022 (35; 30 to 34.9 with metabolic disease; Asians 25 and 27.5) and DSS-II 2.5 units: confirmed.
+- 12, 13: approximate; kept as "about".
