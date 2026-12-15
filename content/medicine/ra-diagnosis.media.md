@@ -44,3 +44,8 @@ Licences checked in each article's S3 .json (`license_code` "CC BY"). Sizes 777x
 7. India blocks: chikungunya arthritis meeting the 2010 criteria in some patients (Chopra et al. and Indian cohorts);
    NCVBDC chikungunya clinical management guideline title; IRA 2008 consensus statement citation (Indian J Rheumatol 2008).
 8. q-rad-smoking: "moderate alcohol linked to slightly lower RA risk" (distractor explanation); Klareskog 2006 citation.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: 2010 ACR/EULAR table, thresholds, excluded joints and erosion rule (Aletaha 2010); Malaviya, Rheumatol Int 1993 (0.75%); Chopra, J Rheumatol 2001 (Bhigwan COPCORD); Klareskog, Arthritis Rheum 2006; IRA consensus, Indian J Rheumatol 2008; RF/anti-CCP figures; effusion glucose under 30 mg/dL; ADI over 3 mm; ACR/AAHKS 2022 continue methotrexate.
+- Fixed: CV advice source. The EULAR 2022 CVD paper (Drosos, Ann Rheum Dis 2022) covers other RMDs, not RA; the 1.5 multiplier and 5-yearly assessment come from the 2015/16 inflammatory joint disorders update (Agca, Ann Rheum Dis 2017). Guideline entry changed.

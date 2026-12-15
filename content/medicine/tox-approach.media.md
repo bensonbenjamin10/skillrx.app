@@ -56,3 +56,24 @@ None for this topic.
     forensic medicine texts; check the wording is not stated more strongly than the law requires.
 14. EXTRIP positions for metformin (lactate above 20 mmol/L with pH under 7.0 or shock) and lithium.
 15. Lipid emulsion dose for local anaesthetic systemic toxicity (about 1.5 mL/kg bolus of 20%).
+
+## Verify: reviewer's record (15 Dec 2026)
+
+Confirmed as written: charcoal 50 g / 1 g/kg with the benefit best inside 1 hour (AACT/EAPCCT 2005); gastric lavage
+not routine, at most within 60 minutes of a life-threatening ingestion (AACT/EAPCCT 2013); whole bowel irrigation
+1.5 to 2 L/h adult, 500 mL/h small child, and its indications (AACT/EAPCCT 2015); multiple-dose charcoal agents and
+25 to 50 g every 2 to 4 hours; urine pH 7.5 to 8.5 with potassium replaced (AACT/EAPCCT 2004); bicarbonate 1 to
+2 mEq/kg with the 100 ms and 160 ms QRS thresholds; naloxone 0.04 to 0.4 mg and 30 to 90 minutes; pyridoxine 1 g per
+gram of isoniazid; methylene blue 1 to 2 mg/kg; lipid emulsion 1.5 mL/kg for local anaesthetic toxicity; osmolar gap
+normally under 10 with the mg/dL formula as written; National Poisons Information Centre, AIIMS, toll-free
+1800-116-117, 24 hours (aiims.edu NPIC page, read 15 Dec 2026); Mental Healthcare Act 2017 section 115 as written.
+
+Fixed:
+- Metformin row of the dialysis table said lactate above 20 mmol/L **with** pH under 7.0 or shock. EXTRIP (Clin
+  Toxicol 2015, PMID 25860205) lists lactate above 20 mmol/L, pH 7.0 or below, shock and failure of supportive care
+  as separate 1D indications. Reworded to "any one of".
+- The cyanide question described bright red **arterial** blood, which is normal. Changed to venous blood, matching
+  the explanation's arterialised venous blood.
+
+Still uncertain: the medico-legal wording (police intimation and sample sealing) is stated as practice, not as a
+statutory duty, which is the safe side; no single national source states it, so it is left as general practice.

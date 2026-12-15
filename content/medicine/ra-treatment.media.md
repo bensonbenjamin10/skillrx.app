@@ -34,3 +34,9 @@ Harrison's 21e ch. 358, pages 2751-2765. No pictures. No active lesson (the chap
 8. India: methotrexate, HCQ, sulfasalazine and leflunomide all on NLEM 2022 (check leflunomide's listing); tablet
    strengths sold in India (2.5, 7.5, 10, 15 mg); "deaths from daily methotrexate reported by Indian centres" (stated
    generally, no single study named); CGHS reimbursement of some biologics (stated generally).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: DAS28, CDAI, SDAI thresholds; Boolean 2.0 (PtGA 2 or less, Studenic 2023); EULAR 2022 phases, timing, steroid wording, tapering; ACR 2021 items (15 mg in 4 to 6 weeks, no bridge preferred, strong against long-term steroids, add b/tsDMARD over triple, non-TNF in NYHA III/IV, rituximab after lymphoproliferative disease, methotrexate in mild stable lung disease, continue over dose reduction); ACR 2020 reproductive (stop methotrexate 1 to 3 months); leflunomide washout; AAO 2016 HCQ; RACAT, TEAR.
+- Fixed: NLEM 2022 lists methotrexate, hydroxychloroquine and sulfasalazine but not leflunomide (checked in the NLEM 2022 PDF, section 2.4); text corrected. Tablet strengths generalised ("2.5 to 15 mg"). "Both guidelines agree" on methotrexate in lung disease changed to ACR 2021 only (EULAR 2022 has no such item). Glucarpidase limited to toxic levels with renal failure.
+- Still general, not individually sourced: Indian reports of deaths from daily methotrexate; CGHS reimbursement of some biologics.

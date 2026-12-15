@@ -29,3 +29,15 @@ None.
    contraception with aPL (no oestrogen, no DMPA).
 6. EULAR 2019 APS table; TRAPS trial; 2023 ACR/EULAR APS criteria (3 points each in clinical and laboratory domains).
 7. CAPS mortality "a third or more"; CD19 CAR-T "since 2021".
+
+### Reviewer check (15 Dec 2026)
+
+- 1 corrected: EULAR 2023 pulses are 125 to 1,000 mg a day for 1 to 3 days (250 was the 2019 figure). HCQ 5 mg/kg
+  real body weight, GC 5 mg or less, and biologics at the same step are confirmed.
+- 2 confirmed (DORIS, LLDAS).
+- 3 corrected: AAO 2016 calls for a baseline exam in the first year, with fields and SD-OCT only if it is abnormal,
+  then yearly fields and SD-OCT after 5 years. Risk is under 1% at 5 years and under 2% at 10 years. Wider 24-2 or 30-2
+  fields are confirmed for Asian patients. Note, card and summary fixed.
+- 4: Schedule H1 by MoHFW G.S.R. 219(E), 26 March 2020; DGFT export ban 25 March 2020. The source line now names both.
+- 5, 6, 7 kept (ACR 2020 reproductive; EULAR 2019 APS; 2023 ACR/EULAR APS criteria need 3 or more points in each
+  domain; TRAPS).

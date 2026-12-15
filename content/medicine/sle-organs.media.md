@@ -34,3 +34,16 @@ shows a face or a brand name. Neither file is used by another note (sha256 grep,
 5. Obinutuzumab US approval date (October 2025, REGENCY), kept equal to `gn-rpgn`.
 6. Lesson: co-trimoxazole prophylaxis wording on high-dose steroids (EULAR 2023 says consider).
 7. Transverse myelitis: aquaporin-4 testing advice.
+
+### Reviewer check (15 Dec 2026)
+
+- 1, 2 consistent with KDIGO 2024 (IV MP 0.25 to 0.5 g for 1 to 3 days; reduced-dose taper; maintenance under 5 mg;
+  MPAA at least 36 months; response within 6 to 12 months). Kept.
+- 3, 4 kept (Manzi 1997: over 50 times in women aged 35 to 44).
+- 5 confirmed: FDA approved obinutuzumab for lupus nephritis on 19/20 October 2025 (Roche release). Same as `gn-rpgn`.
+- 6 kept as "considered". 7 kept (EULAR NPSLE advice).
+- Changed: "infection causes as many deaths as the disease" became "with active disease, one of the two leading
+  causes", and the India block puts active disease before infection, to match INSPIRE mortality data (PMID 37018148).
+- `gn-rpgn` checked: classes, biopsy threshold, induction options, Euro-Lupus dose, obinutuzumab date and
+  hydroxychloroquine-for-all agree. (`gn-rpgn` lists an active sediment as a biopsy trigger on its own; here it is
+  "especially with". The two do not conflict.)

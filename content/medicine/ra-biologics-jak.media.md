@@ -52,3 +52,9 @@ is not used by another note.
     apart.
 11. ACR/AAHKS 2022 perioperative: continue csDMARDs; biologics timed to end of cycle; JAK inhibitors held 3 days; restart
     about 14 days; usual daily steroid dose rather than stress dose.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: ORAL Surveillance (Ytterberg, NEJM 2022; 4,362 patients; MACE HR 1.33, cancer HR 1.48); FDA Sept 2021 (after one or more TNF blockers); EMA PRAC Oct 2022, binding EC decision 2023 (65 or older, long-time smokers, CV or cancer risk: only if no suitable alternative; caution in VTE risk; lower dose); EULAR 2022 JAK wording; NTEP 2021 TPT (anti-TNF among groups tested and treated; 6H, 3HP); TB consistency with tuberculosis, tb-diagnosis, tb-treatment-prevention (anti-TNF screening, TPT regimens) checked, no contradiction; ACR 2021 HBV (anti-HBc on rituximab: prophylaxis); ACR 2022 vaccines (RZV 18 or older, live vaccines 4 weeks before); ACR 2020 pregnancy and 6-month live-vaccine rule; ACR/AAHKS 2022 (JAK 3 days, restart about 14 days); NOR-SWITCH; Zydus adalimumab biosimilar 2014; Jani, Int J Rheum Dis 2016.
+- Fixed: EMA row dated "2022 to 2023" (PRAC 2022, EC decision 2023).
+- Uncertain: CDSCO issued a revised similar-biologics guideline in 2025 (draft status unclear); the note cites the 2016 version only.

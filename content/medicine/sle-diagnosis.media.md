@@ -30,3 +30,17 @@ None.
    common; early deaths from infection and active disease; anti-Sm and nephritis more common than in white European
    cohorts). Check the INSPIRE mortality paper's citation and adjust the second source line.
 6. Drug-induced SCLE triggers (hydrochlorothiazide, terbinafine, PPIs).
+
+### Reviewer check (15 Dec 2026)
+
+- 1 confirmed: all EULAR/ACR 2019 weights, thresholds and the joint definition match Aringer et al., Ann Rheum Dis 2019
+  (96.1% sensitivity, 93.4% specificity). Fixed `q-sld-ana-again`: the rash, ulcers and leucopenia scored 9, not over
+  10 (ulcers share the rash's domain). Leucopenia is now a platelet count of 60,000/µL (6 + 4 = 10).
+- 2 adjusted: anti-RNP now 30 to 40%, anti-ribosomal P 15 to 20% (usual published ranges); others kept.
+- 3 confirmed (about 2%, recurrence 15 to 20%). The placenta timing is now "second trimester", with heart block usually
+  appearing between 18 and 24 weeks, in place of "from 16 weeks".
+- 4 changed to "about 5 to 10%".
+- 5 corrected. INSPIRE mortality (Rheumatology (Oxford) 2023, PMID 37018148; 2,072 patients): 47% of deaths came in
+  the first 6 months, mostly from active disease, with infection next. The text said infection first. Design paper
+  citation confirmed: Rheumatol Int 2021;41(5):887-894.
+- 6 kept (standard triggers).

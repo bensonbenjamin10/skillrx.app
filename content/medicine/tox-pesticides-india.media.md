@@ -75,3 +75,35 @@ and Frontal-Occipital Ischemia - A Case Report", Case Rep Radiol 2026.
     Check the wording stays on the safe side.
 14. The claim that restricting the most toxic pesticides reduced suicide mortality in Sri Lanka (Gunnell, Knipe and
     colleagues) and the implication drawn for India.
+
+## Verify: reviewer's record (15 Dec 2026)
+
+Confirmed as written: atropine 1.8 to 3 mg doubled every 5 minutes to a clear chest, dry axillae, heart rate above 80
+and systolic above 80 mmHg, then 10 to 20% of the loading dose per hour (WHO guidance and the Eddleston
+atropinisation protocol); pralidoxime 30 mg/kg over 20 to 30 minutes then about 8 mg/kg/h (WHO), with the Sri Lankan
+randomised trial showing no benefit and a trend to harm (Eddleston, PLoS Med 2009, PMID 19564902), the Indian
+high-dose trial suggesting benefit (Pawar, Lancet 2006) and Cochrane finding the evidence insufficient; intermediate
+syndrome at 24 to 96 hours and delayed polyneuropathy at 2 to 3 weeks; succinylcholine, morphine, phenothiazines and
+aminophylline avoided, and atropine not withheld while oxygen is arranged; aluminium phosphide mechanism, garlic or
+decaying fish odour, silver nitrate paper test, case fatality of roughly a third to two thirds, and the unproven
+treatments all stated as unproven; paraquat uptake through the polyamine transporter, the 88 to 90% oxygen
+threshold, fibrosis at days 5 to 14, urine sodium dithionite test, charcoal or Fuller's earth early; methanol latent
+period 12 to 24 hours, fomepizole 15 mg/kg then 10 mg/kg 12-hourly, ethanol 100 to 150 mg/dL, folinic acid 50 mg
+every 4 to 6 hours, dialysis indications; oleander hyperkalaemia as the best predictor of death, Fab fragments
+(Eddleston, Lancet 2000) effective, the 2008 multiple-dose charcoal trial negative against the positive 2003
+single-centre trial, so the note says the evidence conflicts; the calcium wording left on the safe side; the Sri
+Lankan restriction evidence.
+
+Fixed:
+- Paraquat India block was out of date. It said paraquat is restricted and that Kerala "has moved to prohibit its
+  sale". The central government banned paraquat dichloride outright by order S.O. 5234(E) of 22 September 2026
+  (final order after draft S.O. 3800(E) of 10 July 2026), cancelling all registrations under section 9 of the
+  Insecticides Act 1968. Rewritten, with the point that stock already in circulation still poisons people, and the
+  source replaced with that order.
+- Aluminium phosphide regulation was imprecise and carried an unverifiable claim that reported cases have fallen.
+  The 3 g tablet tube packs (10 and 20 tablets) are banned completely, and the other formulations are restricted to
+  government agencies and licensed pest control operators under approved expert supervision. Reworded to that, and
+  the "cases have fallen" claim removed.
+
+Still uncertain: whether a phase-out period applies to paraquat stock already in the distribution chain; the Gazette
+order does not say, so the note claims nothing about it.

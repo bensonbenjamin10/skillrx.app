@@ -57,3 +57,27 @@ None for this topic.
     substance used after alcohol, and the statement about pharmaceutical opioids and poppy husk. No figures are
     quoted in the note; check none is needed.
 15. Flumazenil cautions (tricyclic co-ingestion, long-term benzodiazepine use, seizure disorder).
+
+## Verify: reviewer's record (15 Dec 2026)
+
+Confirmed as written: 150 mg/kg or 12 g treatment threshold and the more cautious 75 mg/kg; the UK single
+100 mg/L (660 micromol/L) at 4 hours line since the MHRA drug safety update of September 2012, against the 150 mg/L
+line used in the US, Australia and most Indian units; the SNAP regimen (100 mg/kg over 2 h then 200 mg/kg over 10 h,
+300 mg/kg in 12 h, fewer vomiting and anaphylactoid reactions; Bateman, Lancet 2014;383:697-704); the 21-hour
+three-bag total of 300 mg/kg and the oral 140 then 70 mg/kg 17-dose regimen; stopping criteria (paracetamol
+undetectable, ALT normal or falling, INR under about 1.3); King's College criteria as written, with a rising lactate
+kept as a warning rather than a numbered criterion; the 8-hour claim; charcoal at 1 to 2 hours not precluding NAC;
+the four phase timings; the enzyme-inducer and malnutrition risk factors; naloxone 0.04 to 0.4 mg, 30 to 90 minutes,
+infusion at about two-thirds of the waking dose per hour, observation 4 to 6 hours; tramadol seizures and serotonin
+syndrome with little respiratory depression; flumazenil cautions; opioids second commonest substance after alcohol
+(Magnitude of Substance Use in India, NDDTC AIIMS for MoSJE, 2019), with no figure quoted.
+
+Fixed:
+- India block said timed paracetamol levels "are not available in most hospitals". No source supports "most";
+  softened to unavailable in many hospitals, especially outside large centres.
+- The vague source "Indian hospital protocols for paracetamol poisoning" was replaced with the National List of
+  Essential Medicines 2022, where acetylcysteine (sachet 200 mg, injection 200 mg/mL) is listed as an antidote at
+  primary, secondary and tertiary care, which is the real support for "cheap and widely stocked".
+
+Still uncertain: that most Indian units plot on the 150 mg/L line is practice, not guideline; it is left as a
+statement about practice with no figure attached.
