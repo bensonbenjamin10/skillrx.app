@@ -5,6 +5,7 @@ import { GestureDetector, GestureStateManager, PointerType, useHoverGesture, use
 import { newAttemptId } from '../../model';
 import { useReaderTheme } from '../../theme';
 import { announce } from '../focus';
+import { LassoTextsContext } from '../lasso/texts';
 import { inkColour } from '../paint';
 import { useInkHere } from '../useInkHere';
 import { hitLinesOf, strokeChange } from './commit';
@@ -83,6 +84,13 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
         announce('Pen tools open');
       }
       const tool = p.mode.tool;
+      if (tool === 'lasso') {
+        // A new loop lets go of the last; the loop is drawn as it goes, in the reader's ink (R1-169).
+        p.lasso?.letGo();
+        p.live.start('lasso', theme.ink, [from.abs]);
+        stroke.current = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: null };
+        return;
+      }
       // A full note takes no stroke: none is drawn, and the note-full line says why (R1-168, review L6).
       if (tool !== 'eraser' && p.store.full?.()) return;
       p.live.start(tool, tool === 'highlighter' ? theme.penHighlighter : inkColour(theme, p.mode.colour), [from.abs]);
@@ -108,6 +116,11 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       stroke.current = null;
       if (!s) return;
       const p = now.current.pen;
+      if (s.tool === 'lasso') {
+        endLive(s);
+        p.lasso?.closed(s.points, surface.current);
+        return;
+      }
       if (s.tool === 'eraser') {
         endLive(s);
         const hits = [...(s.eraser?.hits ?? [])];
@@ -214,7 +227,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   return (
     <GestureDetector gesture={both}>
       <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : undefined} onMoveShouldSetResponderCapture={handlers.holds}>
-        {children}
+        <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
+        {pen.lasso?.overlay}
       </View>
     </GestureDetector>
   );

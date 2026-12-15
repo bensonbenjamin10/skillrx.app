@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Rea
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../../NoteToast';
 import { EMPTY_PLAN } from '../plan';
+import { createRegistry, type InkOrigin } from '../registry';
+import { useLasso, type LassoHooks } from '../lasso/useLasso';
 import { usePenSaving } from '../save/usePenSaving';
 import { PEN_ON } from '../flag';
 import type { NoteInkSource } from '../useNoteInk';
@@ -25,6 +27,8 @@ interface Args {
   ink: NoteInkSource | null;
   /** The reader's line over the foot of the note: "3 strokes erased." with Undo. */
   say: (line: NoteToastLine | null) => void;
+  /** Ask Rx, the note's selection and her highlights, for the lasso's pill (R1-169). Absent: the lasso acts on ink only. */
+  lasso?: LassoHooks;
 }
 
 /** What the reader places: her ink with the pen's strokes, the bar (over the column, or docked under it on a phone), the live line, the pen's surface, and the Aa menu's row. */
@@ -41,6 +45,7 @@ export interface ReaderPen {
 }
 
 const EMPTY: ReadonlySet<string> = new Set();
+const NO_ORIGINS = createRegistry<InkOrigin>();
 const noop = () => {};
 
 /**
@@ -51,7 +56,7 @@ const noop = () => {};
  * does not redraw the reader (M2): the reader redraws only when the tools change. Saving them is part 3 (R1-168,
  * `save/usePenSaving`): the store's changes go to the ink queue. The apps only: the web writes nothing.
  */
-function useReaderPenOn({ slug, version, blocks, ink, say }: Args): ReaderPen {
+function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args): ReaderPen {
   const [mode, act] = useReducer(penMode, PEN_START);
   const [raw] = useState(createPenStore);
   // Saving (R1-168): every change goes to the ink queue; the store the pen uses adds no stroke while the note is full.
@@ -77,13 +82,14 @@ function useReaderPenOn({ slug, version, blocks, ink, say }: Args): ReaderPen {
       }),
     [store, say],
   );
-  const erased = useCallback(
-    (n: number, id: string) => {
+  const undoable = useCallback(
+    (text: string, id: string) => {
       toastFor.current = id;
-      say({ kind: 'toast', text: erasedWords(n), action: { label: 'Undo', onPress: () => (store.get().done[store.get().done.length - 1] === id ? store.undo() : say(null)) } });
+      say({ kind: 'toast', text, action: { label: 'Undo', onPress: () => (store.get().done[store.get().done.length - 1] === id ? store.undo() : say(null)) } });
     },
     [say, store],
   );
+  const erased = useCallback((n: number, id: string) => undoable(erasedWords(n), id), [undoable]);
   // Android's Back puts the pen away first (UX exit guards); the note is left with the next Back.
   useEffect(() => {
     if (!mode.open) return;
@@ -91,9 +97,11 @@ function useReaderPenOn({ slug, version, blocks, ink, say }: Args): ReaderPen {
     return () => sub.remove();
   }, [mode.open]);
   const origins = ink?.origins;
+  // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
+  const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, hooks });
   const wiring = useMemo<PenWiring | null>(
-    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over } : null),
-    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over],
+    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, lasso: lasso.wiring } : null),
+    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, lasso.wiring],
   );
   const source = useMemo(() => (ink && wiring ? { ...ink, pen: wiring } : ink), [ink, wiring]);
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
@@ -109,11 +117,16 @@ function useReaderPenOn({ slug, version, blocks, ink, say }: Args): ReaderPen {
   const surface = useCallback((content: ReactNode) => (wiring ? <PenArea pen={wiring}>{content}</PenArea> : content), [wiring]);
   return {
     source,
-    pill: top && !phone ? (
-      <View pointerEvents="box-none" style={styles.top}>
-        <View pointerEvents="box-none" style={{ width: layout.contentWidth }}>{top}</View>
-      </View>
-    ) : null,
+    pill: (
+      <>
+        {lasso.pill}
+        {top && !phone ? (
+          <View pointerEvents="box-none" style={styles.top}>
+            <View pointerEvents="box-none" style={{ width: layout.contentWidth }}>{top}</View>
+          </View>
+        ) : null}
+      </>
+    ),
     foot: top && phone ? top : null,
     overlay: <LiveInk live={live} mode={mode} />,
     surface,

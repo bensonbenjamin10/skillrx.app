@@ -166,7 +166,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say });
+  const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say, lasso: { ask: rx.asking.onAsk, selection: selection.store, all: mine.all, list: mine.list } });
   const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left, listenNow: listenNow === 'play' });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
   // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).

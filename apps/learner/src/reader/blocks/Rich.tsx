@@ -7,6 +7,7 @@ import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
 import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
 import { useMarkLines } from '../rx/useMarkLines';
+import { useLassoText } from '../ink/lasso/useLassoText';
 import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
 import { linkPieces } from '../concepts/linkPieces';
 import { useLitText } from '../concepts/litText';
@@ -27,7 +28,8 @@ import { PlayLinkSpan } from './PlayLinkSpan';
  */
 export function Rich({ spans, style, spanStyle, serif, anchor, line, lineReveal, children }: { spans: readonly Span[]; style?: StyleProp<TextStyle>; spanStyle?: StyleProp<TextStyle>; serif?: boolean; anchor?: PartAnchor; line?: PartAnchor; lineReveal?: boolean; children?: React.ReactNode }) {
   const t = useReaderTheme();
-  const part = useAnchorProps(anchor, anchor ? spans.map((s) => s.text).join('') : '');
+  const text = anchor ? spans.map((s) => s.text).join('') : '';
+  const part = useAnchorProps(anchor, text);
   const marks = usePartMarks(anchor);
   const kept = usePartKept(anchor);
   // Runs are drawn in order; a mark or kept words can cut a link, and only its first piece is named and its last dotted.
@@ -45,7 +47,8 @@ export function Rich({ spans, style, spanStyle, serif, anchor, line, lineReveal,
   // Searched words (Search's pane only): drawn where no mark cuts the runs.
   const found = useFindWords(spans);
   // The apps place each mark's number by this text's lines; the runs are its first characters.
-  const lined = useMarkLines(pieces);
+  // With the pen's lasso round the note (the apps, the pen on), the same lines tell it where the words are (R1-169).
+  const lined = useLassoText(anchor, text, useMarkLines(pieces));
   // The block a concept link opened the note at: its words carry the link's tint for a moment.
   const lit = useLitText();
   // The reading line (Listen): the sentence being said, tinted behind its words, inside any marks, kept or found words

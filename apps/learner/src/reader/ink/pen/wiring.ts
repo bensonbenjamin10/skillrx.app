@@ -1,5 +1,6 @@
 import type { Block } from '@skillrx/contracts';
 import type { InkLine } from '../engine';
+import type { LassoWiring } from '../lasso/useLasso';
 import type { InkOrigin, Registry } from '../registry';
 import type { InkDevice } from './frame';
 import type { PenLive } from './live';
@@ -32,4 +33,6 @@ export interface PenWiring {
   origins: Registry<InkOrigin>;
   /** The lines over the words as the note's ink was last planned (`InkProvider` keeps it): what the eraser meets. */
   over: { current: ReadonlyMap<string, readonly InkLine[]> };
+  /** The lasso (R1-169): what a loop caught, its pill and its drawing. Absent: no lasso. */
+  lasso?: LassoWiring;
 }

@@ -1,4 +1,5 @@
-import { Canvas, Circle, Path } from '@shopify/react-native-skia';
+import { Canvas, Circle, DashPathEffect, Path } from '@shopify/react-native-skia';
+import { LOOP_DASH, LOOP_WIDTH } from '../lasso/look';
 import { useEffect, useReducer, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
@@ -46,7 +47,7 @@ export function LiveInk({ live, mode }: { live: PenLive; mode: PenMode }) {
   const pts = stroke ? stroke.points.slice(0, stroke.n).map(shift) : [];
   const tip = pts[pts.length - 1];
   const dot = hover ? shift(hover) : null;
-  const dotColour = mode.tool === 'highlighter' ? t.penHighlighter : mode.tool === 'eraser' ? t.muted : inkColour(t, mode.colour);
+  const dotColour = mode.tool === 'highlighter' ? t.penHighlighter : mode.tool === 'eraser' ? t.muted : mode.tool === 'lasso' ? t.ink : inkColour(t, mode.colour);
   return (
     <View
       ref={ref}
@@ -57,7 +58,11 @@ export function LiveInk({ live, mode }: { live: PenLive; mode: PenMode }) {
       {/* No canvas over the reader until a pen is near or the tools are open; then one, kept. */}
       {mode.open || near.current ? (
       <Canvas style={styles.canvas} opaque={false} android={{ surfaceType: 'TextureView' }} pointerEvents="none">
-        {stroke && stroke.tool !== 'eraser' && pts.length ? (
+        {stroke?.tool === 'lasso' && pts.length ? (
+          <Path path={inkPath(pts)} style="stroke" color={stroke.colour} strokeWidth={LOOP_WIDTH} strokeCap="round" strokeJoin="round">
+            <DashPathEffect intervals={LOOP_DASH} />
+          </Path>
+        ) : stroke && stroke.tool !== 'eraser' && stroke.tool !== 'lasso' && pts.length ? (
           <Path path={inkPath(pts)} style="stroke" color={stroke.colour} strokeWidth={widthPx(stroke.tool)} strokeCap="round" strokeJoin="round" opacity={stroke.tool === 'highlighter' ? HIGHLIGHTER_OPACITY : 1} />
         ) : null}
         {stroke?.tool === 'eraser' && tip ? <Circle cx={tip.x} cy={tip.y} r={ERASER_RADIUS} style="stroke" strokeWidth={1.5} color={t.muted} /> : null}

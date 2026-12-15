@@ -20,18 +20,19 @@ const TOOLS: readonly { tool: PenTool; label: string }[] = [
   { tool: 'pen', label: 'Pen' },
   { tool: 'highlighter', label: 'Highlighter' },
   { tool: 'eraser', label: 'Eraser' },
+  { tool: 'lasso', label: 'Lasso' },
 ];
 const COLOUR_NAMES: Record<PenColour, string> = { ink: 'Ink', red: 'Red', blue: 'Blue' };
 
 /**
- * The pen's bar (boards PenTablet, PenPortrait, PenPhone, PenStates): pen, highlighter and eraser; the pen's three
+ * The pen's bar (boards PenTablet, PenPortrait, PenPhone, PenStates): pen, highlighter, eraser and lasso; the pen's three
  * colours; Undo and Redo; Done. On a tablet one row over the top of the column; on a phone docked under the note,
  * with how it works ("A pen writes, a finger scrolls"). The pen's side button and eraser end never reach the app, so
- * every tool is here. The lasso on the boards comes with part 4 (R1-169).
+ * every tool is here. The lasso (R1-169) circles ink or marks to act on (boards PenLasso*).
  */
 export function PenToolbar({ mode, act, canUndo, canRedo, onUndo, onRedo, compact }: Props) {
   const t = useReaderTheme();
-  // The tools are one choice of three: a screen reader hears "Pen, selected, 1 of 3" (L7).
+  // The tools are one choice of four: a screen reader hears "Pen, selected, 1 of 4" (L7).
   const toolMap = TOOLS.map(({ tool, label }) => {
     const on = mode.tool === tool;
     return (

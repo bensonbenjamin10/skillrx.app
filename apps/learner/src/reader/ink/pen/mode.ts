@@ -2,10 +2,9 @@ import type { HighlightColour } from '@skillrx/contracts';
 
 /**
  * The pen's tools and how they open and close (boards PenTablet, PenPhone, PenPortrait, PenStates). Pure: the reader
- * holds one `PenMode` and changes it with `penMode`. The lasso on the boards is part 4 (R1-169): it is not drawn until
- * it does something.
+ * holds one `PenMode` and changes it with `penMode`. The lasso (R1-169, boards PenLasso*) circles ink or marks to act on.
  */
-export type PenTool = 'pen' | 'highlighter' | 'eraser';
+export type PenTool = 'pen' | 'highlighter' | 'eraser' | 'lasso';
 /** The pen's three colours (tokens `penInk`, `penRed`, `penBlue`); the highlighter is always yellow (`penHighlighter`). */
 export type PenColour = Extract<HighlightColour, 'ink' | 'red' | 'blue'>;
 export const PEN_COLOURS: readonly PenColour[] = ['ink', 'red', 'blue'];
@@ -37,18 +36,21 @@ export function penMode(m: PenMode, a: PenAct): PenMode {
     case 'penTouched':
       return m.open ? m : { ...m, open: true };
     case 'finger':
-      return a.on ? { ...m, open: true, finger: true } : { ...m, open: false, finger: false };
+      return a.on ? { ...m, open: true, finger: true } : { ...m, open: false, finger: false, tool: putAway(m.tool) };
     case 'tool':
       return { ...m, tool: a.tool };
     case 'colour':
       return { ...m, colour: a.colour, tool: 'pen' };
     case 'done':
-      return { ...m, open: false, finger: false };
+      return { ...m, open: false, finger: false, tool: putAway(m.tool) };
   }
 }
 
+/** The lasso is put down with the tools: the next pen touch writes (PenStates, "The first time a pen touches the note"). */
+const putAway = (tool: PenTool): PenTool => (tool === 'lasso' ? 'pen' : tool);
+
 /** What the phone's bar says about how it works (PenStates, PenPhone). */
-export const penHint = (m: Pick<PenMode, 'finger'>): string => (m.finger ? 'One finger draws, two scroll' : 'A pen writes, a finger scrolls');
+export const penHint = (m: Pick<PenMode, 'finger'> & { tool?: PenTool }): string => (m.tool === 'lasso' ? 'Circle ink or marks to act on' : m.finger ? 'One finger draws, two scroll' : 'A pen writes, a finger scrolls');
 
 /** What one eraser sweep says (PenStates, "Eraser: whole strokes"), with Undo. */
 export const erasedWords = (n: number): string => (n === 1 ? '1 stroke erased.' : `${n} strokes erased.`);

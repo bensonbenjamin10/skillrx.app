@@ -1,6 +1,6 @@
 import { InkPainter } from '../InkPainter';
 
-export type GlyphKind = 'pen' | 'highlighter' | 'eraser' | 'undo' | 'redo';
+export type GlyphKind = 'pen' | 'highlighter' | 'eraser' | 'lasso' | 'undo' | 'redo';
 
 /** Line drawings in a 20 px box (boards PenTablet, PenPhone): drawn by the ink painter, as the app has no icon font. */
 const GLYPHS: Record<GlyphKind, readonly (readonly [string, number])[]> = {
@@ -16,6 +16,10 @@ const GLYPHS: Record<GlyphKind, readonly (readonly [string, number])[]> = {
     ['M8 15.5L4.2 11.7Q3.4 10.9 4.2 10.1L10.6 3.7Q11.4 2.9 12.2 3.7L16 7.5Q16.8 8.3 16 9.1L9.6 15.5Z', 1.6],
     ['M7.2 7.1L12.6 12.5', 1.6],
     ['M5 17.5H15', 1.6],
+  ],
+  lasso: [
+    ['M10 3.5C5.6 3.5 3 5.8 3 8.5C3 11.2 5.6 13.2 10 13.2C14.4 13.2 17 11.2 17 8.5C17 5.8 14.4 3.5 10 3.5Z', 1.6],
+    ['M7.4 12.8Q6.2 15 7.8 16Q9.2 16.9 8.2 18.5', 1.6],
   ],
   undo: [
     ['M7.5 4.5L4 8L7.5 11.5', 1.7],

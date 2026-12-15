@@ -3,7 +3,7 @@ import type { InkTool } from './stroke';
 
 /** The stroke under the pen now, in window px, and where a hovering pen will land: what `LiveInk` paints. */
 export interface LiveState {
-  stroke: { tool: InkTool | 'eraser'; colour: string; points: readonly InkPoint[]; n: number } | null;
+  stroke: { tool: InkTool | 'eraser' | 'lasso'; colour: string; points: readonly InkPoint[]; n: number } | null;
   hover: InkPoint | null;
 }
 
@@ -13,7 +13,7 @@ export interface LiveState {
  */
 export interface PenLive {
   get: () => LiveState;
-  start: (tool: InkTool | 'eraser', colour: string, points: readonly InkPoint[]) => void;
+  start: (tool: InkTool | 'eraser' | 'lasso', colour: string, points: readonly InkPoint[]) => void;
   add: (p: InkPoint) => void;
   end: () => void;
   hoverAt: (p: InkPoint | null) => void;
