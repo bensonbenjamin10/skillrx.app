@@ -1,0 +1,2468 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sarcoid-diagnosis",
+    "title": "Sarcoidosis: presentation, chest stages and making the diagnosis",
+    "book": "harrisons-21e",
+    "chapter": 367,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Sarcoid",
+      "Scadding stages",
+      "Lofgren syndrome",
+      "Heerfordt syndrome",
+      "Uveoparotid fever",
+      "Bilateral hilar lymphadenopathy",
+      "Non-caseating granuloma",
+      "Serum ACE",
+      "TB or sarcoidosis",
+      "Lupus pernio",
+      "BAL CD4 CD8 ratio"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2829,
+      "to": 2836
+    },
+    "guidelines": [
+      "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020",
+      "ERS clinical practice guidelines on treatment of sarcoidosis, 2021",
+      "WASOG organ assessment instrument, 2014",
+      "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update",
+      "NTEP Training Modules 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-sxd-lofgren",
+    "q-sxd-ace"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sxd-what",
+      "level": 1,
+      "text": "What sarcoidosis is and how it shows itself",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-what",
+      "content": [
+        {
+          "text": "Sarcoidosis is a multisystem disease of "
+        },
+        {
+          "text": "non-caseating (non-necrotising) epithelioid granulomas",
+          "bold": true
+        },
+        {
+          "text": " with no cause found. Some antigen, probably more than one and never proven, is presented to CD4 T cells in a genetically prone host; Th1 and Th17 cells drive macrophages to cluster into tight granulomas with multinucleate giant cells. Candidate triggers include mycobacterial and propionibacterial antigens, and dusts such as silica and the World Trade Center dust. HLA genes shape both risk and course. Most granulomas resolve on their own; a minority scar, and the scar, not the granuloma, causes permanent harm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-who",
+      "content": [
+        {
+          "text": "It affects adults of any age, with a peak between 20 and 50 years and a second peak in women over 50. Rates are highest in Scandinavians and African Americans, and African Americans have more chronic, multi-organ disease. "
+        },
+        {
+          "text": "The lungs or intrathoracic nodes are involved in over 90%",
+          "bold": true
+        },
+        {
+          "text": ", so the chest is where most diagnoses start. A third to a half of patients have no symptoms and are found on a chest X-ray taken for another reason. The rest have cough, breathlessness, chest discomfort, fatigue, fever or weight loss, or a complaint from another organ: red eyes, a rash, a facial palsy, a raised calcium or a heart block."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sxd-organs",
+      "caption": "Where sarcoidosis goes, roughly how often, and the clue",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "How often",
+        "What gives it away"
+      ],
+      "rows": [
+        {
+          "id": "r-lung",
+          "cells": [
+            [
+              {
+                "text": "Lungs and intrathoracic nodes"
+              }
+            ],
+            [
+              {
+                "text": "Over 90%"
+              }
+            ],
+            [
+              {
+                "text": "Bilateral hilar nodes; perilymphatic nodules on CT; crackles scant or absent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            [
+              {
+                "text": "Skin"
+              }
+            ],
+            [
+              {
+                "text": "About 25%"
+              }
+            ],
+            [
+              {
+                "text": "Erythema nodosum (non-specific); lupus pernio, papules, plaques and lesions in old scars or tattoos (specific)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            [
+              {
+                "text": "Eye"
+              }
+            ],
+            [
+              {
+                "text": "About 25%"
+              }
+            ],
+            [
+              {
+                "text": "Anterior uveitis most often; posterior uveitis, lacrimal gland swelling, dry eyes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            [
+              {
+                "text": "Liver and spleen"
+              }
+            ],
+            [
+              {
+                "text": "Granulomas common on biopsy, symptoms rare"
+              }
+            ],
+            [
+              {
+                "text": "Raised ALP; hepatosplenomegaly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart"
+              }
+            ],
+            [
+              {
+                "text": "About 5% clinically, more on imaging"
+              }
+            ],
+            [
+              {
+                "text": "Heart block, ventricular tachycardia, sudden death, heart failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nerve",
+          "cells": [
+            [
+              {
+                "text": "Nervous system"
+              }
+            ],
+            [
+              {
+                "text": "About 5 to 10%"
+              }
+            ],
+            [
+              {
+                "text": "Facial palsy, aseptic meningitis, hypothalamic and pituitary disease, cord lesions"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-calcium",
+          "cells": [
+            [
+              {
+                "text": "Calcium"
+              }
+            ],
+            [
+              {
+                "text": "Hypercalciuria more often than hypercalcaemia"
+              }
+            ],
+            [
+              {
+                "text": "Stones and nephrocalcinosis; calcitriol made by granuloma macrophages"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-syndromes",
+      "content": [
+        {
+          "text": "Two acute syndromes are worth knowing by name. "
+        },
+        {
+          "text": "Löfgren syndrome",
+          "bold": true
+        },
+        {
+          "text": " is bilateral hilar lymphadenopathy with erythema nodosum and ankle periarthritis, often with fever; some patients, more often men, have the ankle swelling without the rash. It is common in Scandinavians, carries HLA-DRB1*03, and "
+        },
+        {
+          "text": "settles on its own in most patients within two years",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Heerfordt syndrome",
+          "bold": true
+        },
+        {
+          "text": " (uveoparotid fever) is fever with parotid swelling, anterior uveitis and a facial nerve palsy."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sxd-syndrome-pearl",
+      "content": [
+        {
+          "text": "Löfgren and Heerfordt are so typical that "
+        },
+        {
+          "text": "the ATS 2020 guideline accepts them without a biopsy",
+          "bold": true
+        },
+        {
+          "text": ", provided the picture is complete and nothing points elsewhere."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-lofgren",
+      "questionId": "q-sxd-lofgren"
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-skin",
+      "content": [
+        {
+          "text": "The skin is the easiest organ to biopsy, so look for it. "
+        },
+        {
+          "text": "Erythema nodosum is a reaction, not a granuloma",
+          "bold": true
+        },
+        {
+          "text": ": its biopsy shows panniculitis and does not prove sarcoidosis. Specific lesions do: "
+        },
+        {
+          "text": "lupus pernio",
+          "bold": true
+        },
+        {
+          "text": " (violaceous, indurated plaques on the nose, cheeks and ears, which go with chronic disease, bone cysts and sinus involvement), red-brown papules around the eyes and nostrils, plaques, and new swelling in old scars or tattoos. Any of these can give a granuloma with a 3 mm punch."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sxd-en-trap",
+      "title": "Where people go wrong: biopsying erythema nodosum",
+      "content": [
+        {
+          "text": "Erythema nodosum is the commonest skin sign in acute sarcoidosis, so it feels like the obvious place for a punch biopsy. "
+        },
+        {
+          "text": "It shows septal panniculitis, never the granuloma",
+          "bold": true
+        },
+        {
+          "text": ", and it also appears with TB, streptococcal infection, drugs and inflammatory bowel disease. Biopsy a papule, plaque, scar or lupus pernio instead, or skip the biopsy if the Löfgren picture is complete."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-skin",
+      "questionId": "q-sxd-skin"
+    },
+    {
+      "type": "heading",
+      "id": "h-sxd-chest",
+      "level": 1,
+      "text": "The chest: X-ray stages, CT and lung function",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-scadding-intro",
+      "content": [
+        {
+          "text": "The chest X-ray is graded by the "
+        },
+        {
+          "text": "Scadding stages",
+          "bold": true
+        },
+        {
+          "text": ", set out in 1961 and still used. A stage is not a sequence a patient must pass through: it is a snapshot that predicts the chance of spontaneous remission, which falls as the lungs become involved and then scarred."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sxd-scadding",
+      "caption": "Scadding stages of the chest X-ray",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Film",
+        "Spontaneous remission, roughly"
+      ],
+      "rows": [
+        {
+          "id": "r-s0",
+          "cells": [
+            [
+              {
+                "text": "0"
+              }
+            ],
+            [
+              {
+                "text": "Normal (disease elsewhere)"
+              }
+            ],
+            [
+              {
+                "text": "Not applicable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "I"
+              }
+            ],
+            [
+              {
+                "text": "Bilateral hilar lymphadenopathy only"
+              }
+            ],
+            [
+              {
+                "text": "60 to 90%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "II"
+              }
+            ],
+            [
+              {
+                "text": "Hilar nodes plus lung infiltrates"
+              }
+            ],
+            [
+              {
+                "text": "40 to 70%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "III"
+              }
+            ],
+            [
+              {
+                "text": "Lung infiltrates without hilar nodes"
+              }
+            ],
+            [
+              {
+                "text": "10 to 20%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "IV"
+              }
+            ],
+            [
+              {
+                "text": "Fibrosis: upper-lobe volume loss, hila pulled up, bullae"
+              }
+            ],
+            [
+              {
+                "text": "None; the scar is permanent"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sxd-bhl-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d1832ba9ea411cfa68f707fffdbbb1de16c016233c2b002a0283e25a77c28306",
+        "width": 661,
+        "height": 463
+      },
+      "alt": "Frontal chest X-ray: both hila are enlarged and lobulated (large black arrows) with clear lung fields; a small dense calcified nodule sits in the left mid zone (small arrow).",
+      "caption": "Scadding stage I: bilateral hilar lymphadenopathy with clear lungs, in a young woman with Löfgren syndrome. The small arrow marks an incidental calcified nodule.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray with bilateral hilar lymphadenopathy in Löfgren syndrome (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12521635/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Clin Case Rep 2025;13(10):e71185, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sxd-scadding-mn",
+      "mnemonic": "Nodes, Both, Lungs, Scar",
+      "expansion": [
+        {
+          "text": "Stage I nodes only; stage II both nodes and lungs; stage III lungs only; stage IV scar. Remission falls with each step."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-ct",
+      "content": [
+        {
+          "text": "On CT the pattern is "
+        },
+        {
+          "text": "perilymphatic",
+          "bold": true
+        },
+        {
+          "text": ": small nodules along the bronchovascular bundles, the fissures (a beaded fissure) and the interlobular septa, with an upper and mid-zone predominance. Clusters of small nodules can coalesce into a larger nodule ringed by satellites (the galaxy sign). Nodes are "
+        },
+        {
+          "text": "symmetrical",
+          "bold": true
+        },
+        {
+          "text": ", hilar and right paratracheal, with homogeneous density, and may calcify late, sometimes in an eggshell pattern. Fibrotic disease pulls the hila upward, distorts the bronchi in the upper lobes and leaves cavities where an aspergilloma can grow. The patterns of other interstitial lung diseases are compared in the note on the approach to interstitial lung disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-pft",
+      "content": [
+        {
+          "text": "Lung function is most often "
+        },
+        {
+          "text": "restrictive with a low DLCO",
+          "bold": true
+        },
+        {
+          "text": ", but it can be normal in stage I, and about a fifth of patients have airflow obstruction from granulomas in the airway wall. Crackles are scant or absent even when the film is busy: a striking film with a quiet chest is a clue. The six-minute walk and DLCO help to track disease; a DLCO that falls out of step with the FVC should prompt a search for pulmonary hypertension."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-stage",
+      "questionId": "q-sxd-stage"
+    },
+    {
+      "type": "pearl",
+      "id": "b-sxd-film-pearl",
+      "content": [
+        {
+          "text": "Symmetrical",
+          "bold": true
+        },
+        {
+          "text": " hilar nodes with "
+        },
+        {
+          "text": "clear or perilymphatic",
+          "bold": true
+        },
+        {
+          "text": " lungs in a well person is sarcoidosis until proven otherwise; an "
+        },
+        {
+          "text": "asymmetric",
+          "bold": true
+        },
+        {
+          "text": " node, a necrotic centre or a sick patient points away from it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-ct",
+      "questionId": "q-sxd-ct"
+    },
+    {
+      "type": "heading",
+      "id": "h-sxd-confirm",
+      "level": 1,
+      "text": "Confirming it: the ATS 2020 approach",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-criteria",
+      "content": [
+        {
+          "text": "There is no single test for sarcoidosis. The ATS 2020 guideline rests the diagnosis on "
+        },
+        {
+          "text": "three things together",
+          "bold": true
+        },
+        {
+          "text": ": a compatible clinical and radiological picture, "
+        },
+        {
+          "text": "non-necrotising granulomas in tissue",
+          "bold": true
+        },
+        {
+          "text": ", and the "
+        },
+        {
+          "text": "exclusion of other causes of granulomas",
+          "bold": true
+        },
+        {
+          "text": ". Every diagnosis is a judgement of probability, and it can change: a patient called sarcoid who later grows TB was never sarcoid."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sxd-no-biopsy",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nb-lofgren",
+          "text": [
+            {
+              "text": "Löfgren syndrome",
+              "bold": true
+            },
+            {
+              "text": " with the full picture."
+            }
+          ]
+        },
+        {
+          "id": "i-nb-heerfordt",
+          "text": [
+            {
+              "text": "Heerfordt syndrome",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-nb-asymp",
+          "text": [
+            {
+              "text": "Asymptomatic bilateral hilar lymphadenopathy",
+              "bold": true
+            },
+            {
+              "text": " with a normal examination and blood count: ATS 2020 suggests not sampling the nodes, but following the patient closely."
+            }
+          ]
+        },
+        {
+          "id": "i-nb-pet",
+          "text": [
+            {
+              "text": "Lupus pernio",
+              "bold": true
+            },
+            {
+              "text": " or a typical panda and lambda pattern on gallium scan, an older sign."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-biopsy",
+      "content": [
+        {
+          "text": "Everyone else needs tissue, taken from "
+        },
+        {
+          "text": "the most accessible involved organ",
+          "bold": true
+        },
+        {
+          "text": ": a skin lesion, a palpable node, a lacrimal gland or conjunctival nodule first. For mediastinal and hilar nodes, ATS 2020 suggests "
+        },
+        {
+          "text": "EBUS-guided transbronchial needle aspiration as the first sampling procedure",
+          "bold": true
+        },
+        {
+          "text": ", ahead of mediastinoscopy; the yield is high in stages I and II. Transbronchial lung biopsy or cryobiopsy adds yield when the lungs are involved. Every sample goes for histology, AFB stain, mycobacterial culture and NAAT, and fungal stains."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sxd-granuloma-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "4b61f8306cd300191249654c90c0603d85ed2db28d407433884929e3e1bcfab8",
+        "width": 1064,
+        "height": 832
+      },
+      "alt": "Lung biopsy, H and E, low power with a 1 mm scale bar: several pink, well-formed nodules (asterisks) lie along a central airway and vessels in otherwise open alveolar lung. A high-power inset shows one nodule made of pale epithelioid cells with no central necrosis.",
+      "caption": "Well-formed non-caseating granulomas (asterisks) clustered along the bronchovascular bundles: the perilymphatic distribution that the CT shows. The inset shows epithelioid cells with no necrosis.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Lung biopsy with non-caseating granulomas along bronchovascular bundles (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504228/",
+        "licence": "cc-by-4.0",
+        "credit": "Histology: Respirol Case Rep 2026;14(8):e70736, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-bal",
+      "content": [
+        {
+          "text": "Bronchoalveolar lavage supports but does not prove the diagnosis. A "
+        },
+        {
+          "text": "lymphocytosis above 15%",
+          "bold": true
+        },
+        {
+          "text": " fits, and a "
+        },
+        {
+          "text": "CD4:CD8 ratio above 3.5",
+          "bold": true
+        },
+        {
+          "text": " is quite specific, though only about half of patients reach it. Lavage earns its place by excluding infection: mycobacteria, fungi and malignant cells."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sxd-ace-trap",
+      "title": "Where people go wrong: serum ACE",
+      "content": [
+        {
+          "text": "Serum ACE is made by the granuloma, so it feels like a diagnostic test. It is raised in only about 60% of patients, it is raised in TB, leprosy, histoplasmosis, silicosis, hyperthyroidism and diabetes, it varies with the ACE gene, and an ACE inhibitor drives it to near zero. "
+        },
+        {
+          "text": "ATS 2020 advises against using serum ACE to diagnose or to exclude sarcoidosis.",
+          "bold": true
+        },
+        {
+          "text": " A normal ACE does not exclude it, and a high ACE does not prove it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-baseline",
+      "content": [
+        {
+          "text": "Once the diagnosis is made, ATS 2020 asks for a "
+        },
+        {
+          "text": "baseline screen of the organs that can be silently involved",
+          "bold": true
+        },
+        {
+          "text": ": an "
+        },
+        {
+          "text": "ECG for everyone",
+          "bold": true
+        },
+        {
+          "text": " (with further cardiac tests if it, or the history, raises concern), an "
+        },
+        {
+          "text": "eye examination",
+          "bold": true
+        },
+        {
+          "text": " by an ophthalmologist, "
+        },
+        {
+          "text": "serum calcium",
+          "bold": true
+        },
+        {
+          "text": ", creatinine, liver enzymes including ALP, and a blood count. Check both 25-hydroxy and 1,25-dihydroxy vitamin D before giving vitamin D, which can tip a patient into hypercalcaemia. Lung function with DLCO sets the baseline for follow-up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-ace",
+      "questionId": "q-sxd-ace"
+    },
+    {
+      "type": "pearl",
+      "id": "b-sxd-baseline-pearl",
+      "content": [
+        {
+          "text": "Every newly diagnosed patient gets "
+        },
+        {
+          "text": "an ECG, an eye check and a calcium",
+          "bold": true
+        },
+        {
+          "text": ", even when they feel well: heart block, uveitis and hypercalcaemia are silent until they do damage."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sxd-algorithm",
+      "title": "Suspected sarcoidosis: the path to a diagnosis",
+      "nodes": [
+        {
+          "id": "n-syn",
+          "text": "Is the picture a complete Löfgren or Heerfordt syndrome, or asymptomatic bilateral hilar nodes with a normal examination?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Diagnose clinically with no biopsy; screen the organs (ECG, eyes, calcium, creatinine, ALP) and follow up. Sample if the course turns atypical."
+            },
+            {
+              "label": "No",
+              "to": "n-site"
+            }
+          ]
+        },
+        {
+          "id": "n-site",
+          "text": "Is there an easy organ to biopsy: a specific skin lesion, a palpable node, a lacrimal or conjunctival lesion?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-result"
+            },
+            {
+              "label": "No",
+              "to": "n-ebus"
+            }
+          ]
+        },
+        {
+          "id": "n-ebus",
+          "text": "EBUS-TBNA of mediastinal or hilar nodes (add lung biopsy or BAL if the lungs are involved). Send histology, AFB, NAAT, culture and fungal stains.",
+          "branches": [
+            {
+              "label": "Done",
+              "to": "n-result"
+            }
+          ]
+        },
+        {
+          "id": "n-result",
+          "text": "Non-necrotising granulomas, with mycobacterial and fungal tests negative?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Sarcoidosis, once other causes are excluded (drugs, berylliosis, CVID, lymphoma). Screen the organs."
+            },
+            {
+              "label": "Necrosis, AFB or NAAT positive",
+              "outcome": "Treat as tuberculosis, or as the infection found."
+            },
+            {
+              "label": "No granulomas",
+              "outcome": "Look again: sample another site, consider lymphoma or other causes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-ebus",
+      "questionId": "q-sxd-ebus"
+    },
+    {
+      "type": "heading",
+      "id": "h-sxd-tb",
+      "level": 1,
+      "text": "Tuberculosis or sarcoidosis: the Indian differential",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sxd-tb-why",
+      "content": [
+        {
+          "text": "In India the hardest question is not \"is this sarcoidosis?\" but "
+        },
+        {
+          "text": "\"is this tuberculosis?\"",
+          "bold": true
+        },
+        {
+          "text": ". Both make granulomas, both enlarge the mediastinal nodes, both cause fever, weight loss and uveitis, and both raise ACE. The stakes run both ways: steroids given for sarcoidosis can let TB spread, and months of empirical antituberculous treatment delay the diagnosis of sarcoidosis while the patient takes drugs they do not need."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sxd-tb-table",
+      "caption": "Telling tuberculosis from sarcoidosis",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Tuberculosis",
+        "Sarcoidosis"
+      ],
+      "rows": [
+        {
+          "id": "r-tb-nodes",
+          "cells": [
+            [
+              {
+                "text": "Nodes on CT"
+              }
+            ],
+            [
+              {
+                "text": "Often asymmetric or unilateral; necrotic with low-density centre and rim enhancement"
+              }
+            ],
+            [
+              {
+                "text": "Symmetrical hilar and paratracheal; homogeneous; may calcify late"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-lung",
+          "cells": [
+            [
+              {
+                "text": "Lung on CT"
+              }
+            ],
+            [
+              {
+                "text": "Tree-in-bud, cavities, consolidation; miliary nodules at random"
+              }
+            ],
+            [
+              {
+                "text": "Perilymphatic nodules, upper and mid zones"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-histo",
+          "cells": [
+            [
+              {
+                "text": "Granuloma"
+              }
+            ],
+            [
+              {
+                "text": "Caseating (necrotising), may be confluent"
+              }
+            ],
+            [
+              {
+                "text": "Non-caseating, tight, discrete"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-micro",
+          "cells": [
+            [
+              {
+                "text": "Microbiology"
+              }
+            ],
+            [
+              {
+                "text": "AFB, NAAT or culture positive in many"
+              }
+            ],
+            [
+              {
+                "text": "All negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-tst",
+          "cells": [
+            [
+              {
+                "text": "Tuberculin skin test"
+              }
+            ],
+            [
+              {
+                "text": "Usually positive"
+              }
+            ],
+            [
+              {
+                "text": "Often negative (anergy), even in people with past TB infection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-bal",
+          "cells": [
+            [
+              {
+                "text": "BAL"
+              }
+            ],
+            [
+              {
+                "text": "Neutrophils or lymphocytes; CD4:CD8 not raised"
+              }
+            ],
+            [
+              {
+                "text": "Lymphocytes, CD4:CD8 often above 3.5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-ca",
+          "cells": [
+            [
+              {
+                "text": "Calcium"
+              }
+            ],
+            [
+              {
+                "text": "Rarely raised"
+              }
+            ],
+            [
+              {
+                "text": "Hypercalciuria or hypercalcaemia in a minority"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tb-course",
+          "cells": [
+            [
+              {
+                "text": "Patient"
+              }
+            ],
+            [
+              {
+                "text": "Often ill, febrile, losing weight"
+              }
+            ],
+            [
+              {
+                "text": "Often well for the size of the film"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sxd-tb-pearl",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "negative tuberculin test in an Indian adult",
+          "bold": true
+        },
+        {
+          "text": " with big hilar nodes is itself a clue to sarcoidosis, because most Indian adults with nodes from TB react; "
+        },
+        {
+          "text": "necrosis on CT or histology points to TB",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sxd-india",
+      "content": [
+        {
+          "text": "Sarcoidosis is no longer thought rare in India; series from Chandigarh, Delhi and other centres describe it as a common cause of granulomatous lymph nodes, often first labelled and treated as TB. Indian practice: "
+        },
+        {
+          "text": "send every node aspirate and biopsy for Xpert or Truenat and mycobacterial culture",
+          "bold": true
+        },
+        {
+          "text": " as well as histology, because a negative smear alone does not exclude TB. Indian work has shown that EBUS-TBNA gives tissue in most patients with suspected sarcoidosis, and a meta-analysis by Indian authors found mycobacterial DNA in a proportion of sarcoid samples, which keeps the link debated. Before starting steroids, "
+        },
+        {
+          "text": "exclude active TB",
+          "bold": true
+        },
+        {
+          "text": "; IGRA and TST are weak in sarcoidosis because of anergy, so the exclusion rests on imaging, sputum or aspirate NAAT and culture."
+        }
+      ],
+      "sources": [
+        "Gupta D et al. Mycobacteria in sarcoidosis: a meta-analysis. Eur Respir J 2007",
+        "Gupta D et al. EBUS-TBNA vs conventional TBNA in the diagnosis of sarcoidosis. Chest 2014",
+        "NTEP Training Modules 2021",
+        "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sxd-att-trap",
+      "title": "Where people go wrong: the ATT trial",
+      "content": [
+        {
+          "text": "A febrile patient with mediastinal nodes and a non-diagnostic sample is often started on antituberculous treatment \"to see\". "
+        },
+        {
+          "text": "A therapeutic trial of ATT is not a diagnostic test",
+          "bold": true
+        },
+        {
+          "text": ": sarcoidosis often improves on its own, so a response proves little, and the patient carries six months of hepatotoxic drugs and a TB label. Get tissue, test it for TB properly, and treat what the tissue shows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sxd-q-tbsx",
+      "questionId": "q-sxd-tbsx"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sxd-lesson",
+      "title": "Nodes in the chest: TB or sarcoid?",
+      "minutes": 6,
+      "reason": "The TB or sarcoid call in India is a chain of decisions: read the film, choose the sample, read the result, then screen before steroids. Making each call in order teaches it better than the table alone.",
+      "intro": "Walk one Indian patient with hilar nodes from the first film to a safe diagnosis.",
+      "case": [
+        {
+          "text": "A 40-year-old schoolteacher from Pune has a dry cough and tiredness for 3 months. She has lost 1 kg. A chest X-ray shows "
+        },
+        {
+          "text": "bilateral hilar lymphadenopathy",
+          "bold": true
+        },
+        {
+          "text": ". A local doctor has suggested starting TB treatment."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-features",
+          "prompt": "Sort these findings by which disease they favour.",
+          "hint": "Think of what necrosis, symmetry and anergy each point to.",
+          "why": [
+            {
+              "text": "Necrosis, asymmetry, tree-in-bud and a strong tuberculin reaction favour TB. Symmetrical solid nodes, perilymphatic nodules, a negative tuberculin test and a high CD4:CD8 ratio favour sarcoidosis."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-tb",
+              "label": "Favours TB"
+            },
+            {
+              "id": "bin-sx",
+              "label": "Favours sarcoidosis"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-necrosis",
+              "text": "Low-density node centres with rim enhancement",
+              "bin": "bin-tb",
+              "why": "Necrotic nodes are the most useful CT sign of TB."
+            },
+            {
+              "id": "it-symm",
+              "text": "Symmetrical, homogeneous hilar and paratracheal nodes",
+              "bin": "bin-sx",
+              "why": "Symmetry and solid nodes are typical of sarcoidosis."
+            },
+            {
+              "id": "it-peri",
+              "text": "Small nodules along the fissures and bronchovascular bundles",
+              "bin": "bin-sx",
+              "why": "A perilymphatic pattern fits sarcoid granulomas along lymphatics."
+            },
+            {
+              "id": "it-tib",
+              "text": "Tree-in-bud nodules in one upper lobe",
+              "bin": "bin-tb",
+              "why": "Tree-in-bud means endobronchial spread of infection."
+            },
+            {
+              "id": "it-tst",
+              "text": "Tuberculin test 0 mm",
+              "bin": "bin-sx",
+              "why": "Anergy is common in sarcoidosis; most Indian adults with TB react."
+            },
+            {
+              "id": "it-cd4",
+              "text": "BAL CD4:CD8 ratio of 5",
+              "bin": "bin-sx",
+              "why": "A ratio above 3.5 is quite specific for sarcoidosis."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sample",
+          "prompt": "Her CT shows symmetrical solid nodes and perilymphatic nodules. No skin, eye or superficial node lesions. What next?",
+          "adds": [
+            {
+              "text": "CT: symmetrical hilar and subcarinal nodes, no necrosis; upper-zone perilymphatic nodules. Tuberculin 0 mm."
+            }
+          ],
+          "hint": "She has symptoms, so tissue is needed. Which route is least invasive?",
+          "why": [
+            {
+              "text": "She is not Löfgren and has symptoms, so she needs tissue. ATS 2020 suggests "
+            },
+            {
+              "text": "EBUS-TBNA",
+              "bold": true
+            },
+            {
+              "text": " first, with the aspirate sent for histology, Xpert and culture."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ebus",
+              "text": "EBUS-TBNA of the nodes, with histology, Xpert and liquid culture",
+              "right": true
+            },
+            {
+              "id": "op-att",
+              "text": "Start ATT for 2 months and repeat the film",
+              "why": "A response proves little and delays the diagnosis; get tissue first."
+            },
+            {
+              "id": "op-ace",
+              "text": "Serum ACE; diagnose sarcoidosis if it is high",
+              "why": "ACE neither proves nor excludes sarcoidosis."
+            },
+            {
+              "id": "op-med",
+              "text": "Mediastinoscopy",
+              "why": "It works, but EBUS gives a similar yield with less harm and is suggested first."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-read",
+          "prompt": "Read the result. What is the diagnosis?",
+          "adds": [
+            {
+              "text": "EBUS-TBNA: tight non-necrotising epithelioid granulomas with giant cells. AFB smear negative, Xpert MTB not detected; culture pending."
+            }
+          ],
+          "hint": "Three things make the diagnosis: picture, tissue, and exclusion.",
+          "why": [
+            {
+              "text": "A compatible picture with non-necrotising granulomas and negative mycobacterial tests makes sarcoidosis likely. The culture still matters: a positive culture at 6 weeks would change the diagnosis."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-sx",
+              "text": "Sarcoidosis, provisionally, pending the culture",
+              "right": true
+            },
+            {
+              "id": "op-tb",
+              "text": "TB, because granulomas in India mean TB",
+              "why": "Granulomas without necrosis and with negative Xpert do not mean TB; that reflex is what leads to needless ATT."
+            },
+            {
+              "id": "op-lym",
+              "text": "Lymphoma",
+              "why": "Lymphoma can carry a granulomatous reaction, but the aspirate showed no malignant cells; sample again only if the course is atypical."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-before",
+          "prompt": "Her cough is worsening and her FVC is falling, so treatment is planned. Put the steps before the first steroid dose in order.",
+          "hint": "Make sure of the diagnosis, then screen for silent organ damage, then treat.",
+          "why": [
+            {
+              "text": "Confirm the diagnosis is safe (no TB on culture or imaging), screen the heart, eyes and calcium, then start the steroid at a modest dose with a plan to taper."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-tb",
+              "text": "Make sure TB is excluded: Xpert negative, culture followed, no necrosis on CT"
+            },
+            {
+              "id": "o-screen",
+              "text": "ECG, eye examination, serum calcium, creatinine and ALP"
+            },
+            {
+              "id": "o-start",
+              "text": "Start prednisolone at a modest dose with a tapering plan"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "In India, hilar nodes raise both TB and sarcoidosis. Necrotic, asymmetric nodes, tree-in-bud and a strong tuberculin reaction favour TB; symmetrical solid nodes, perilymphatic nodules, anergy and a high CD4:CD8 favour sarcoidosis. Unless the picture is a complete Löfgren syndrome, get tissue, by EBUS-TBNA first, and send it for histology, Xpert and culture. Non-necrotising granulomas with negative mycobacterial tests make sarcoidosis likely, pending culture. Before steroids, make sure TB is excluded and screen the heart, eyes and calcium. Never use an ATT trial as a diagnostic test."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-sxd-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": [
+            {
+              "text": "Sarcoidosis: non-caseating granulomas, cause unknown; lungs or chest nodes in over 90%; a third to a half found on a routine film."
+            }
+          ]
+        },
+        {
+          "id": "p-syn",
+          "text": [
+            {
+              "text": "Löfgren (erythema nodosum, ankle periarthritis, bilateral hilar nodes, fever) remits in most within two years and needs no biopsy; nor does Heerfordt (fever, parotids, uveitis, facial palsy)."
+            }
+          ]
+        },
+        {
+          "id": "p-stage",
+          "text": [
+            {
+              "text": "Scadding: I nodes (remission 60 to 90%), II nodes and lungs (40 to 70%), III lungs (10 to 20%), IV fibrosis (none)."
+            }
+          ]
+        },
+        {
+          "id": "p-ct",
+          "text": [
+            {
+              "text": "CT: perilymphatic, upper and mid-zone nodules; symmetrical solid nodes; quiet chest for a busy film."
+            }
+          ]
+        },
+        {
+          "id": "p-ats",
+          "text": [
+            {
+              "text": "ATS 2020: picture plus non-necrotising granulomas plus exclusion of other causes. EBUS-TBNA first for chest nodes; do not use ACE to diagnose or exclude."
+            }
+          ]
+        },
+        {
+          "id": "p-screen",
+          "text": [
+            {
+              "text": "Screen every patient: ECG, eye examination, calcium, creatinine, ALP, blood count; check both vitamin D forms before giving vitamin D."
+            }
+          ]
+        },
+        {
+          "id": "p-tb",
+          "text": [
+            {
+              "text": "TB or sarcoid: necrosis, asymmetry, tree-in-bud and a strong tuberculin reaction favour TB; send every sample for Xpert and culture. No ATT trial as a test."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sxd-lofgren",
+      "stem": [
+        {
+          "text": "A 32-year-old woman has painful red nodules on both shins, swollen ankles and fever for 10 days. Her chest X-ray shows symmetrical bilateral hilar lymphadenopathy with clear lungs. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Reassure, treat the pain with an NSAID and review with a repeat chest X-ray"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "EBUS-guided needle aspiration of the hilar nodes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Prednisolone 40 mg a day for 6 months"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Start four-drug antituberculous treatment"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Hilar nodes usually mean tissue, and EBUS is the right tool when tissue is needed. Here the full Löfgren triad makes the diagnosis with high confidence, so a biopsy adds risk without changing care."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fever and swollen joints feel like active disease that needs steroid. Löfgren syndrome remits on its own; steroids are reserved for severe or persistent symptoms and may raise relapse."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hilar nodes and fever in India make TB the reflex. But symmetrical nodes with erythema nodosum and ankle periarthritis in a well young woman is Löfgren syndrome, and TB nodes are usually asymmetric and necrotic."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is Löfgren syndrome: erythema nodosum, ankle periarthritis, fever and bilateral hilar nodes. It is diagnosed clinically and remits in most patients within two years. Treat symptoms with an NSAID, follow the chest film, and look again if the course is atypical."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Löfgren: rash on the shins, swollen ankles, nodes in the chest, and it goes away."
+            }
+          ],
+          [
+            {
+              "text": "A complete Löfgren picture needs no biopsy."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: symptomatic care and follow-up."
+            }
+          ],
+          "B": [
+            {
+              "text": "Tissue is not needed when the syndrome is complete."
+            }
+          ],
+          "C": [
+            {
+              "text": "Steroid only for severe or persistent symptoms."
+            }
+          ],
+          "D": [
+            {
+              "text": "No feature here favours TB; empirical ATT is not a diagnostic test."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 367"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sarcoidosis",
+        "lofgren"
+      ],
+      "teaches": [
+        "b-sxd-syndromes"
+      ]
+    },
+    {
+      "id": "q-sxd-skin",
+      "stem": [
+        {
+          "text": "A 45-year-old man with hilar nodes on his film has three findings on the skin. Which one is the best biopsy site to show a sarcoid granuloma?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tender red nodules on the shins"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A new firm swelling in a 10-year-old appendicectomy scar"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Generalised itch without a rash"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Brown flat patches on the trunk since childhood"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Shin nodules are the commonest sarcoid skin sign, but they are erythema nodosum, a reactive panniculitis with no granuloma."
+            }
+          ],
+          "C": [
+            {
+              "text": "Itch is common in many systemic diseases, but there is nothing to biopsy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lifelong patches predate the illness and are most likely birthmarks."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Sarcoid granulomas like old scars and tattoos. A new swelling in a scar is a specific lesion, and a punch biopsy is likely to show non-caseating granulomas."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Scar, tattoo, lupus pernio, papule: biopsy these. Erythema nodosum: do not."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Erythema nodosum: panniculitis only."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: scar sarcoid is a specific lesion."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a lesion."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unrelated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sarcoidosis",
+        "skin"
+      ],
+      "teaches": [
+        "b-sxd-skin"
+      ]
+    },
+    {
+      "id": "q-sxd-stage",
+      "stem": [
+        {
+          "text": "A 38-year-old man has a chest X-ray showing bilateral hilar lymphadenopathy with reticulonodular shadowing in both mid zones. Biopsy confirms sarcoidosis. What is his Scadding stage and its rough chance of spontaneous remission?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stage I, 60 to 90%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stage II, 40 to 70%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stage III, 10 to 20%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stage IV, none"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The hilar nodes catch the eye first, and nodes alone are stage I. But the lungs are shadowed too, which moves him to stage II."
+            }
+          ],
+          "C": [
+            {
+              "text": "Infiltrates make the lungs the story, but stage III has lung disease without nodes, and he still has nodes."
+            }
+          ],
+          "D": [
+            {
+              "text": "Reticular shadowing can look like scarring, but stage IV means fibrosis with volume loss and distortion, not shadowing with nodes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Nodes plus lung infiltrates is stage II. About 40 to 70% remit on their own, which is why many stage II patients without symptoms are watched rather than treated."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nodes, Both, Lungs, Scar: I, II, III, IV."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Nodes only."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: nodes and lungs."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lungs without nodes."
+            }
+          ],
+          "D": [
+            {
+              "text": "Fibrosis."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 367"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sarcoidosis",
+        "imaging"
+      ],
+      "teaches": [
+        "b-sxd-scadding"
+      ]
+    },
+    {
+      "id": "q-sxd-ct",
+      "stem": [
+        {
+          "text": "Which CT pattern best fits pulmonary sarcoidosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Small nodules along the bronchovascular bundles and fissures in the upper zones, with symmetrical hilar nodes"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Random miliary nodules evenly through both lungs"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Basal subpleural honeycombing with traction bronchiectasis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Centrilobular ground-glass nodules sparing the subpleural lung, with mosaic attenuation"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Miliary nodules are small and many, like sarcoid nodules, but they are scattered at random, not along lymphatics; think miliary TB."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fibrosis happens in sarcoid, but it is upper-lobe and perihilar, not basal honeycombing, which is UIP."
+            }
+          ],
+          "D": [
+            {
+              "text": "Centrilobular nodules with air trapping also come from an inhaled antigen, but that is hypersensitivity pneumonitis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Sarcoid granulomas sit along lymphatics, so the nodules line the bronchovascular bundles, fissures and septa, mostly in the upper and mid zones, with symmetrical hilar nodes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Sarcoid follows the lymph: perilymphatic, upper zone, symmetrical nodes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: perilymphatic, upper zone."
+            }
+          ],
+          "B": [
+            {
+              "text": "Random: miliary TB or metastases."
+            }
+          ],
+          "C": [
+            {
+              "text": "UIP: IPF."
+            }
+          ],
+          "D": [
+            {
+              "text": "HP."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 367"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sarcoidosis",
+        "imaging"
+      ],
+      "teaches": [
+        "b-sxd-ct"
+      ]
+    },
+    {
+      "id": "q-sxd-ace",
+      "stem": [
+        {
+          "text": "A 41-year-old woman has symmetrical hilar and paratracheal nodes and a dry cough. Her serum ACE is 3 times the upper limit of normal. What does the ACE result add?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It confirms sarcoidosis; no biopsy is needed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Little: a high ACE neither proves sarcoidosis nor excludes TB, lymphoma or other causes, so tissue is still needed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It shows she needs steroid treatment now"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It excludes tuberculosis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A high level of a granuloma product sounds like proof, but ACE is raised in TB, silicosis, histoplasmosis and other diseases, and is normal in many patients with sarcoidosis."
+            }
+          ],
+          "C": [
+            {
+              "text": "A high level sounds like active disease. Treatment is decided by symptoms and organ threat, not by an ACE value."
+            }
+          ],
+          "D": [
+            {
+              "text": "ACE is linked to sarcoidosis, but TB granulomas can raise it too."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ATS 2020 advises against using serum ACE for diagnosis. She has symptoms and no Löfgren picture, so she needs tissue, best by EBUS-TBNA, with mycobacterial tests on the sample."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ACE: neither proves nor excludes."
+            }
+          ],
+          [
+            {
+              "text": "Symptoms plus nodes plus no Löfgren means tissue."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: ACE is not diagnostic."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Treatment follows symptoms and organ threat."
+            }
+          ],
+          "D": [
+            {
+              "text": "TB raises ACE too."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sarcoidosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-sxd-ace-trap"
+      ]
+    },
+    {
+      "id": "q-sxd-ebus",
+      "stem": [
+        {
+          "text": "A 52-year-old man has a 4-month dry cough, symmetrical hilar and subcarinal nodes and no skin, eye or palpable node lesions. Which procedure does ATS 2020 suggest first to obtain tissue?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Mediastinoscopy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "EBUS-guided transbronchial needle aspiration of the nodes"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Surgical lung biopsy by VATS"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Liver biopsy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Mediastinoscopy was the gold standard for nodes and still gives large samples, but it needs general anaesthesia and a neck incision, and EBUS gives similar yield with less harm."
+            }
+          ],
+          "C": [
+            {
+              "text": "Surgical biopsy gives the most tissue, but it is rarely needed when nodes can be reached by bronchoscope."
+            }
+          ],
+          "D": [
+            {
+              "text": "Liver granulomas are common in sarcoid, but they are non-specific and the liver is not involved clinically here."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With no easier site, the enlarged mediastinal nodes are the target, and ATS 2020 suggests EBUS-TBNA as the first procedure, ahead of mediastinoscopy. Send the aspirate for mycobacterial tests too."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nodes in the chest: EBUS first."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Second line."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rarely needed."
+            }
+          ],
+          "D": [
+            {
+              "text": "Non-specific, and not involved."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sarcoidosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-sxd-biopsy"
+      ]
+    },
+    {
+      "id": "q-sxd-tbsx",
+      "stem": [
+        {
+          "text": "A 35-year-old Indian woman has fever for 6 weeks and weight loss of 5 kg. CT shows enlarged right paratracheal nodes with low-density centres and rim enhancement, and a few nodules with tree-in-bud in the right upper lobe. Tuberculin test 18 mm. Which diagnosis fits best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Sarcoidosis, stage II"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Tuberculous lymphadenitis with pulmonary TB"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Löfgren syndrome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Hypersensitivity pneumonitis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Mediastinal nodes and lung nodules happen in both diseases. But necrotic, rim-enhancing, one-sided nodes, tree-in-bud and a strongly positive tuberculin test all point to TB."
+            }
+          ],
+          "C": [
+            {
+              "text": "Fever and nodes fit Löfgren, but it has symmetrical nodes, erythema nodosum and ankle arthritis, and the patient is not losing weight."
+            }
+          ],
+          "D": [
+            {
+              "text": "HP also gives lung nodules, but they are centrilobular ground-glass nodules without big necrotic nodes."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Necrotic nodes with rim enhancement, asymmetry, tree-in-bud and a strong tuberculin reaction point to tuberculosis. Confirm with EBUS-TBNA for Xpert and culture before treating."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Necrosis means TB until proven otherwise."
+            }
+          ],
+          [
+            {
+              "text": "Sarcoid nodes are symmetrical and solid."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The CT features point away from it."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong syndrome."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong pattern."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NTEP Training Modules 2021"
+          },
+          {
+            "source": "ATS clinical practice guideline: diagnosis and detection of sarcoidosis, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sarcoidosis",
+        "tuberculosis",
+        "india"
+      ],
+      "teaches": [
+        "b-sxd-tb-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sxd-def",
+      "front": [
+        {
+          "text": "Three things the ATS 2020 diagnosis of sarcoidosis rests on?"
+        }
+      ],
+      "back": [
+        {
+          "text": "A compatible clinical and radiological picture, non-necrotising granulomas in tissue, and exclusion of other causes of granulomas."
+        }
+      ],
+      "sourceBlockId": "b-sxd-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-lofgren",
+      "front": [
+        {
+          "text": "Löfgren syndrome?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bilateral hilar lymphadenopathy, erythema nodosum and ankle periarthritis, often with fever. HLA-DRB1*03; remits in most within two years; no biopsy needed."
+        }
+      ],
+      "sourceBlockId": "b-sxd-syndromes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-heerfordt",
+      "front": [
+        {
+          "text": "Heerfordt syndrome?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Uveoparotid fever: fever, parotid swelling, anterior uveitis and facial nerve palsy."
+        }
+      ],
+      "sourceBlockId": "b-sxd-syndromes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-en",
+      "front": [
+        {
+          "text": "Why not biopsy erythema nodosum in suspected sarcoidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It is a reactive septal panniculitis with no granuloma. Biopsy a papule, plaque, scar lesion or lupus pernio instead."
+        }
+      ],
+      "sourceBlockId": "b-sxd-en-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-pernio",
+      "front": [
+        {
+          "text": "Lupus pernio goes with what?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Chronic sarcoidosis, with bone cysts and sinus and upper airway involvement."
+        }
+      ],
+      "sourceBlockId": "b-sxd-skin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-s1",
+      "front": [
+        {
+          "text": "Scadding stage I and its remission rate?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bilateral hilar lymphadenopathy only; about 60 to 90% remit."
+        }
+      ],
+      "sourceBlockId": "b-sxd-scadding",
+      "kind": "manual",
+      "sourcePart": "r-s1"
+    },
+    {
+      "id": "c-sxd-s2",
+      "front": [
+        {
+          "text": "Scadding stage II and its remission rate?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hilar nodes plus lung infiltrates; about 40 to 70% remit."
+        }
+      ],
+      "sourceBlockId": "b-sxd-scadding",
+      "kind": "manual",
+      "sourcePart": "r-s2"
+    },
+    {
+      "id": "c-sxd-s4",
+      "front": [
+        {
+          "text": "Scadding stage IV?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fibrosis: upper-lobe volume loss, hila pulled up, bullae. No remission."
+        }
+      ],
+      "sourceBlockId": "b-sxd-scadding",
+      "kind": "manual",
+      "sourcePart": "r-s4"
+    },
+    {
+      "id": "c-sxd-ct",
+      "front": [
+        {
+          "text": "CT pattern of pulmonary sarcoidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Perilymphatic nodules (bronchovascular bundles, fissures, septa), upper and mid zones, with symmetrical solid hilar and paratracheal nodes."
+        }
+      ],
+      "sourceBlockId": "b-sxd-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-pft",
+      "front": [
+        {
+          "text": "Usual lung function pattern in sarcoidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Restrictive with a low DLCO; about a fifth have airflow obstruction."
+        }
+      ],
+      "sourceBlockId": "b-sxd-pft",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-nobiopsy",
+      "front": [
+        {
+          "text": "When does ATS 2020 accept sarcoidosis without a biopsy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Complete Löfgren syndrome, Heerfordt syndrome, and asymptomatic bilateral hilar nodes (followed closely)."
+        }
+      ],
+      "sourceBlockId": "b-sxd-no-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-ebus",
+      "front": [
+        {
+          "text": "First procedure for tissue from chest nodes in suspected sarcoidosis (ATS 2020)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "EBUS-guided transbronchial needle aspiration, ahead of mediastinoscopy."
+        }
+      ],
+      "sourceBlockId": "b-sxd-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-ace",
+      "front": [
+        {
+          "text": "Serum ACE in diagnosing sarcoidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ATS 2020 advises against using it to diagnose or exclude: raised in only about 60%, and in TB, silicosis and others."
+        }
+      ],
+      "sourceBlockId": "b-sxd-ace-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-screen",
+      "front": [
+        {
+          "text": "Baseline organ screen for every new sarcoidosis patient?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ECG, eye examination, serum calcium, creatinine, ALP and blood count; both vitamin D forms before giving vitamin D."
+        }
+      ],
+      "sourceBlockId": "b-sxd-baseline",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-tb-nodes",
+      "front": [
+        {
+          "text": "CT node features that favour TB over sarcoidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Asymmetric or one-sided nodes with low-density necrotic centres and rim enhancement."
+        }
+      ],
+      "sourceBlockId": "b-sxd-tb-table",
+      "kind": "manual",
+      "sourcePart": "r-tb-nodes"
+    },
+    {
+      "id": "c-sxd-tst",
+      "front": [
+        {
+          "text": "Tuberculin test in sarcoidosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Often negative from anergy, even after past TB infection; a negative test in an Indian adult with big nodes is a clue to sarcoidosis."
+        }
+      ],
+      "sourceBlockId": "b-sxd-tb-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sxd-att",
+      "front": [
+        {
+          "text": "Is an empirical ATT trial a valid test for TB versus sarcoid?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: sarcoidosis often improves on its own. Get tissue and test it with Xpert and culture."
+        }
+      ],
+      "sourceBlockId": "b-sxd-att-trap",
+      "kind": "manual"
+    }
+  ]
+}

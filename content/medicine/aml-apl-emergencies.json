@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "aml-apl-emergencies",
+    "title": "Acute promyelocytic leukaemia and the emergencies of AML",
+    "book": "harrisons-21e",
+    "chapter": 104,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "APL",
+      "Differentiation syndrome",
+      "ATRA and arsenic trioxide",
+      "Leukostasis",
+      "Tumour lysis syndrome",
+      "Febrile neutropenia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 809,
+      "to": 817
+    },
+    "guidelines": [
+      "ELN updated recommendations on management of acute promyelocytic leukemia (Sanz et al, Blood 2019)",
+      "NCCN Guidelines: Acute Myeloid Leukemia (APL section), 2025",
+      "ELN 2022 recommendations for diagnosis and management of AML in adults",
+      "Cairo-Bishop definition of tumour lysis syndrome (Br J Haematol 2004) and international TLS guidelines",
+      "IDSA guideline on antimicrobials in neutropenic patients with cancer, 2010; ASCO/IDSA update 2018",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019 (updated 2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:30:00Z"
+  },
+  "warmup": [
+    "q-apl-atra",
+    "q-apl-tls"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-apl-recognise",
+      "level": 1,
+      "text": "Recognise APL in the first hour",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-apl-what",
+      "content": [
+        {
+          "text": "Acute promyelocytic leukaemia is the AML subtype driven by "
+        },
+        {
+          "text": "t(15;17) and the PML::RARA fusion",
+          "bold": true
+        },
+        {
+          "text": ". The fusion blocks maturation at the promyelocyte stage, and the granule-laden promyelocytes release procoagulant and fibrinolytic material. The result is a bleeding disorder out of proportion to the platelet count: DIC with strong fibrinolysis. APL is about 10% of AML, affects younger adults, and is now the most curable acute leukaemia of adults, with cure in over 90% of those who survive the first weeks."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-apl-smear",
+      "content": [
+        {
+          "text": "The smear and the coagulation screen raise the alarm. Look for "
+        },
+        {
+          "text": "hypergranular promyelocytes with bilobed nuclei, many Auer rods, and faggot cells",
+          "bold": true
+        },
+        {
+          "text": " (cells packed with bundles of Auer rods). The microgranular variant has few visible granules, folded nuclei and a high white count, and is easy to miss. The coagulation picture is low fibrinogen, raised D-dimer, prolonged PT and a low platelet count. Flow shows CD33 and CD13 positive, CD34 and HLA-DR usually negative. Confirm with PML::RARA by PCR or FISH, but treat before the result."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-apl-smear-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "454a0a100ef202a9a4d519c8462a2f426c5d08c7ce2d1cf15f6749567b8d82b3",
+        "width": 1064,
+        "height": 629
+      },
+      "alt": "Blood smear at high power: seven large purple cells packed with fine granules, several holding pink-purple needle-shaped rods; arrows mark Auer rods and one cell with a bundle of rods labelled faggot cell, among pale red cells.",
+      "caption": "APL in the blood: hypergranular promyelocytes with Auer rods, and a faggot cell holding a bundle of them. This smear, with a low fibrinogen, is reason enough to start ATRA.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Blood smear in acute promyelocytic leukaemia with Auer rods and a faggot cell (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13722898/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Clin Case Rep 2026;14(11):e73830, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-apl-sanz",
+      "caption": "Risk in APL (Sanz score), from the counts at diagnosis",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "White count",
+        "Platelets",
+        "Usual treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Low",
+            "10,000/mm3 or less",
+            "Above 40,000/mm3",
+            "ATRA with arsenic trioxide, no chemotherapy"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "10,000/mm3 or less",
+            "40,000/mm3 or less",
+            "ATRA with arsenic trioxide, no chemotherapy"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            "Above 10,000/mm3",
+            "Any",
+            "ATRA with arsenic, plus idarubicin or gemtuzumab ozogamicin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-smear",
+      "questionId": "q-apl-smear"
+    },
+    {
+      "type": "heading",
+      "id": "h-apl-first",
+      "level": 1,
+      "text": "The first hours: ATRA, blood products and what to avoid",
+      "minutes": 4
+    },
+    {
+      "type": "pearl",
+      "id": "b-apl-pearl-atra",
+      "content": [
+        {
+          "text": "Suspected APL is a medical emergency: "
+        },
+        {
+          "text": "start ATRA the moment APL is suspected",
+          "bold": true
+        },
+        {
+          "text": ", on the smear and the coagulation screen, without waiting for genetics. ATRA corrects the coagulopathy within days. If PML::RARA comes back negative, it is simply stopped."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-apl-support",
+      "content": [
+        {
+          "text": "Early death in APL is mostly bleeding, often intracranial or pulmonary, in the first two weeks. Population studies put early death far above the 5 to 10% seen in trials, because treatment starts late. While ATRA works, replace aggressively: "
+        },
+        {
+          "text": "platelets to keep above 30,000 to 50,000/mm3 and fibrinogen above 100 to 150 mg/dL",
+          "bold": true
+        },
+        {
+          "text": " with cryoprecipitate or fibrinogen concentrate, and plasma if the PT is long. Check counts and coagulation at least daily, more often while bleeding."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-apl-trap-procedures",
+      "title": "Where people go wrong: procedures and heparin",
+      "content": [
+        {
+          "text": "In the first days "
+        },
+        {
+          "text": "avoid central line insertion, lumbar puncture and leukapheresis",
+          "bold": true
+        },
+        {
+          "text": " until the coagulopathy is controlled; they cause fatal bleeding. Heparin and tranexamic acid have no proven benefit in APL coagulopathy. A peripheral line and an ultrasound-guided line placed only when essential, by the most experienced hand, are safer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-atra",
+      "questionId": "q-apl-atra"
+    },
+    {
+      "type": "heading",
+      "id": "h-apl-treat",
+      "level": 1,
+      "text": "ATRA and arsenic: cure with little chemotherapy",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-apl-atrato",
+      "content": [
+        {
+          "text": "Both drugs target the fusion protein. ATRA (all-trans retinoic acid) overcomes the maturation block; "
+        },
+        {
+          "text": "arsenic trioxide",
+          "bold": true
+        },
+        {
+          "text": " degrades PML::RARA. In low and intermediate risk, the APL0406 trial showed "
+        },
+        {
+          "text": "ATRA with arsenic trioxide beat ATRA with chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " for event-free and overall survival, with less marrow toxicity. High-risk patients get ATRA and arsenic with idarubicin or gemtuzumab ozogamicin to bring the count down (as in APOLLO and AML17); ATRA with anthracycline chemotherapy (AIDA) remains a choice where arsenic is unavailable. Molecular remission by PCR at the end of consolidation is the goal, and maintenance is not needed after ATRA with arsenic."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-apl-toxicity",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-qt",
+          "text": [
+            {
+              "text": "Arsenic, QT:",
+              "bold": true
+            },
+            {
+              "text": " baseline and weekly ECG; keep potassium above 4 mmol/L and magnesium in the high-normal range; stop other QT-prolonging drugs; hold arsenic if the QTc passes 500 ms."
+            }
+          ]
+        },
+        {
+          "id": "i-wbc",
+          "text": [
+            {
+              "text": "Leucocytosis:",
+              "bold": true
+            },
+            {
+              "text": " the count often rises on ATRA with arsenic; hydroxyurea controls it."
+            }
+          ]
+        },
+        {
+          "id": "i-ptc",
+          "text": [
+            {
+              "text": "ATRA, headache:",
+              "bold": true
+            },
+            {
+              "text": " pseudotumour cerebri, commoner in the young; ATRA is also teratogenic."
+            }
+          ]
+        },
+        {
+          "id": "i-liver",
+          "text": [
+            {
+              "text": "Both:",
+              "bold": true
+            },
+            {
+              "text": " raised liver enzymes; arsenic also neuropathy."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-apl-india-ato",
+      "content": [
+        {
+          "text": "India helped prove arsenic alone can cure APL. "
+        },
+        {
+          "text": "Christian Medical College, Vellore treated newly diagnosed APL with single-agent arsenic trioxide",
+          "bold": true
+        },
+        {
+          "text": ", with no ATRA or chemotherapy, and reported long-term cure in most low-risk patients, at a fraction of the cost of chemotherapy and with treatment largely as an outpatient. Generic arsenic trioxide and ATRA made in India keep APL among the most affordable leukaemias to cure. The lesson for a district hospital: recognise it, start ATRA, support the coagulation and transfer."
+        }
+      ],
+      "sources": [
+        "Mathews V et al. Single-agent arsenic trioxide in newly diagnosed APL: long-term follow-up. J Clin Oncol 2010",
+        "Sanz MA et al. Management of acute promyelocytic leukemia: updated ELN recommendations. Blood 2019"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-risk",
+      "questionId": "q-apl-risk"
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-qt",
+      "questionId": "q-apl-qt"
+    },
+    {
+      "type": "heading",
+      "id": "h-apl-ds",
+      "level": 1,
+      "text": "Differentiation syndrome",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-apl-ds",
+      "content": [
+        {
+          "text": "As the promyelocytes mature they release cytokines and migrate into tissues. About a quarter of patients develop "
+        },
+        {
+          "text": "differentiation syndrome",
+          "bold": true
+        },
+        {
+          "text": ", usually in the first two to three weeks: unexplained fever, breathlessness and hypoxia, pulmonary infiltrates, pleural or pericardial effusions, weight gain over 5 kg, low blood pressure and kidney injury. No test proves it; it is diagnosed on suspicion, alongside a search for infection and fluid overload."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-apl-pearl-dex",
+      "content": [
+        {
+          "text": "At the first sign, give "
+        },
+        {
+          "text": "dexamethasone 10 mg IV twice daily",
+          "bold": true
+        },
+        {
+          "text": " until it resolves, then taper. Pause ATRA and arsenic only if the syndrome is severe (ICU, kidney failure), and restart once it settles. High-risk patients, with a white count above 10,000/mm3, get prophylactic steroid from day 1 in many protocols."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-apl-trap-ds",
+      "title": "Where people go wrong: calling it pneumonia",
+      "content": [
+        {
+          "text": "Fever and infiltrates in a neutropenic patient look like pneumonia, and they may be. "
+        },
+        {
+          "text": "Treat both at once:",
+          "bold": true
+        },
+        {
+          "text": " antibiotics for possible infection and dexamethasone for possible differentiation syndrome. Waiting for cultures before starting the steroid lets the syndrome progress to respiratory failure."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-apl-lesson",
+      "title": "One APL patient, the first ten days",
+      "minutes": 5,
+      "reason": "Sorting first-hour actions, scoring risk from two numbers and managing a mid-induction deterioration teaches APL's order of priorities by doing it, which the list alone does not.",
+      "intro": "Take one young man from the emergency room through his first ten days.",
+      "case": [
+        {
+          "text": "32-year-old man with 5 days of gum bleeding and bruises. White count 18,000/mm3, platelets 22,000/mm3, haemoglobin 8.1 g/dL, fibrinogen 80 mg/dL, PT prolonged, D-dimer high. The smear shows hypergranular promyelocytes with many Auer rods."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-apl-first",
+          "prompt": "First hour. Sort each action into do now or do not.",
+          "hint": "Ask of each: does it stop the bleeding, or could it start one?",
+          "why": "ATRA on suspicion and aggressive replacement of fibrinogen and platelets prevent early haemorrhagic death. Waiting for genetics, invasive procedures and heparin add risk.",
+          "bins": [
+            {
+              "id": "bn-do",
+              "label": "Do now"
+            },
+            {
+              "id": "bn-dont",
+              "label": "Do not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-atra",
+              "text": "Start ATRA",
+              "bin": "bn-do",
+              "why": "ATRA starts on suspicion; it corrects the coagulopathy within days."
+            },
+            {
+              "id": "it-cryo",
+              "text": "Cryoprecipitate to fibrinogen above 150 mg/dL",
+              "bin": "bn-do",
+              "why": "Low fibrinogen drives the bleeding; replace it to 100 to 150 or more."
+            },
+            {
+              "id": "it-plt",
+              "text": "Platelets to keep the count above 30,000 to 50,000",
+              "bin": "bn-do",
+              "why": "A higher threshold than in other leukaemias, because of the coagulopathy."
+            },
+            {
+              "id": "it-wait",
+              "text": "Hold ATRA until PML::RARA is confirmed",
+              "bin": "bn-dont",
+              "why": "Waiting a day or two for genetics is when patients bleed to death."
+            },
+            {
+              "id": "it-pheresis",
+              "text": "Leukapheresis to lower the white count",
+              "bin": "bn-dont",
+              "why": "Contraindicated in APL: it worsens the coagulopathy and can be fatal."
+            },
+            {
+              "id": "it-heparin",
+              "text": "Heparin for the DIC",
+              "bin": "bn-dont",
+              "why": "No proven benefit in APL and a real bleeding risk."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-apl-risk",
+          "prompt": "PML::RARA is confirmed the next day. What is his Sanz risk group?",
+          "why": "Risk rests on the white count first: above 10,000/mm3 is high risk whatever the platelets.",
+          "answer": [
+            {
+              "text": "High risk",
+              "bold": true
+            },
+            {
+              "text": ": his white count is 18,000/mm3, above 10,000."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-apl-regimen",
+          "prompt": "Which induction does he need?",
+          "hint": "What does a high white count add to ATRA and arsenic?",
+          "why": "High-risk APL needs cytoreduction with the two targeted drugs: ATRA with arsenic plus idarubicin or gemtuzumab ozogamicin.",
+          "options": [
+            {
+              "id": "op-atrato-chemo",
+              "text": "ATRA with arsenic trioxide, plus idarubicin or gemtuzumab",
+              "right": true
+            },
+            {
+              "id": "op-atrato",
+              "text": "ATRA with arsenic trioxide only",
+              "why": "That is the regimen for low and intermediate risk; a high count needs cytoreduction too."
+            },
+            {
+              "id": "op-7plus3",
+              "text": "7+3 with midostaurin",
+              "why": "That is for FLT3-mutated non-APL AML; APL is treated with ATRA and arsenic."
+            },
+            {
+              "id": "op-atra",
+              "text": "ATRA alone until the count falls",
+              "why": "ATRA alone raises the count and the risk of differentiation syndrome, and relapses without a second agent."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-apl-ds",
+          "prompt": "Day 9: fever 38.6 C, breathlessness, SpO2 89% on air, a 5 kg weight gain and bilateral infiltrates with small effusions. What now?",
+          "adds": [
+            {
+              "text": "Blood cultures sent. Creatinine has risen from 0.9 to 1.6 mg/dL."
+            }
+          ],
+          "hint": "Two possibilities, both treatable today.",
+          "why": "This is likely differentiation syndrome. Dexamethasone 10 mg IV twice daily at once, pause ATRA and arsenic because it is severe, start empirical antibiotics, diurese if overloaded, and restart the drugs once it settles.",
+          "options": [
+            {
+              "id": "op-dex",
+              "text": "Dexamethasone 10 mg IV twice daily, pause ATRA and arsenic, and start empirical antibiotics",
+              "right": true
+            },
+            {
+              "id": "op-abx",
+              "text": "Antibiotics only, and reassess when cultures return",
+              "why": "Waiting lets differentiation syndrome progress to respiratory failure; steroid is given on suspicion."
+            },
+            {
+              "id": "op-stop",
+              "text": "Stop ATRA and arsenic permanently",
+              "why": "They are paused while severe and restarted once the syndrome resolves; they are his cure."
+            },
+            {
+              "id": "op-diur",
+              "text": "Furosemide alone for fluid overload",
+              "why": "Diuretics help the oedema but do not treat the cytokine-driven syndrome."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Start ATRA as soon as APL is suspected on the smear and a coagulation screen with low fibrinogen; do not wait for PML::RARA. Keep platelets above 30,000 to 50,000 and fibrinogen above 100 to 150 mg/dL. Avoid leukapheresis, heparin, central lines and lumbar puncture early. A white count above 10,000/mm3 is high risk: give ATRA with arsenic plus idarubicin or gemtuzumab. Fever, hypoxia, infiltrates, effusions, weight gain and kidney injury in the first weeks suggest differentiation syndrome: dexamethasone 10 mg IV twice daily at once, pause ATRA and arsenic if severe, treat possible infection, and restart once it settles."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-ds",
+      "questionId": "q-apl-ds"
+    },
+    {
+      "type": "heading",
+      "id": "h-apl-emerg",
+      "level": 1,
+      "text": "Leukostasis, tumour lysis and febrile neutropenia",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-apl-leukostasis",
+      "content": [
+        {
+          "text": "Hyperleukocytosis is a white count above 100,000/mm3. Myeloblasts are large and stiff, so they sludge in small vessels: "
+        },
+        {
+          "text": "leukostasis",
+          "bold": true
+        },
+        {
+          "text": " shows as breathlessness and hypoxia, headache, confusion, visual blurring, retinal haemorrhages or priapism. Treat by lowering the count: start induction or high-dose hydroxyurea at once, hydrate and prevent tumour lysis. Avoid red cell transfusion unless essential, since it raises viscosity. Leukapheresis lowers the count fast but has not been shown to improve survival, and it is never used in APL."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-apl-pearl-pseudo",
+      "content": [
+        {
+          "text": "Two false alarms with a huge white count: "
+        },
+        {
+          "text": "pseudohyperkalaemia",
+          "bold": true
+        },
+        {
+          "text": " (cells leak potassium in the tube; check a plasma or heparinised sample on a quick analyser) and "
+        },
+        {
+          "text": "pseudohypoxaemia",
+          "bold": true
+        },
+        {
+          "text": " (blasts consume oxygen in the blood gas syringe; trust the pulse oximeter if the patient looks well)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-apl-tls-table",
+      "caption": "Tumour lysis syndrome: the Cairo-Bishop definition in adults",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Criteria"
+      ],
+      "rows": [
+        {
+          "id": "r-lab",
+          "cells": [
+            "Laboratory TLS",
+            "Two or more within 3 days before to 7 days after starting treatment: uric acid 8 mg/dL or more; potassium 6 mmol/L or more; phosphate 4.5 mg/dL or more; calcium 7 mg/dL or less (or a 25% change from baseline)"
+          ]
+        },
+        {
+          "id": "r-clin",
+          "cells": [
+            "Clinical TLS",
+            "Laboratory TLS plus one of: creatinine 1.5 times the upper limit or more, arrhythmia or sudden death, seizure"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "High risk in AML",
+            "White count 100,000/mm3 or more, or 25,000 to 100,000 with LDH twice normal or more; venetoclax ramp-up; kidney impairment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-apl-tls-prevent",
+      "content": [
+        {
+          "text": "Prevention starts before the first dose: IV fluids of about 2.5 to 3 L/m2 a day to keep urine output high, "
+        },
+        {
+          "text": "allopurinol",
+          "bold": true
+        },
+        {
+          "text": " for intermediate risk, and "
+        },
+        {
+          "text": "rasburicase",
+          "bold": true
+        },
+        {
+          "text": " for high risk or a uric acid already raised. Monitor potassium, phosphate, calcium, uric acid and creatinine every 6 to 12 hours in high risk. Urine alkalinisation is no longer advised: it promotes calcium phosphate deposition. Hyperkalaemia and hypocalcaemia are managed as in the notes on potassium disorders and on hypocalcaemia; treat low calcium only if symptomatic, because calcium with a high phosphate precipitates in tissue. Rising potassium or oliguria despite this needs dialysis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-apl-trap-g6pd",
+      "title": "Where people go wrong: rasburicase and G6PD",
+      "content": [
+        {
+          "text": "Rasburicase makes hydrogen peroxide as it breaks down uric acid. In "
+        },
+        {
+          "text": "G6PD deficiency it causes haemolysis and methaemoglobinaemia",
+          "bold": true
+        },
+        {
+          "text": ". G6PD deficiency is common in many Indian communities, so test before giving it when time allows, and use allopurinol with fluids if the test is positive. A uric acid sample taken after rasburicase must go on ice, or it reads falsely low."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-apl-fn",
+      "content": [
+        {
+          "text": "Febrile neutropenia is a single temperature of 38.3 C or more, or 38.0 C sustained over an hour, with neutrophils below 500/mm3 or expected to fall below it. Every AML patient in induction is high risk. "
+        },
+        {
+          "text": "Give an anti-pseudomonal beta-lactam within 60 minutes",
+          "bold": true
+        },
+        {
+          "text": " of arrival, after blood cultures from a peripheral vein and every line lumen; do not wait for the count. Add vancomycin for line infection, skin infection, pneumonia, MRSA or shock. If fever persists 4 to 7 days, look for fungus (CT chest, galactomannan) and add an antifungal. The shock bundle is taught in the note on sepsis management."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-tls",
+      "questionId": "q-apl-tls"
+    },
+    {
+      "type": "india",
+      "id": "b-apl-india-fn",
+      "content": [
+        {
+          "text": "In Indian haematology wards "
+        },
+        {
+          "text": "carbapenem-resistant Enterobacterales and Acinetobacter",
+          "bold": true
+        },
+        {
+          "text": " cause a large share of bloodstream infections in neutropenia, and gut colonisation before chemotherapy predicts them. ICMR's guidelines ask units to choose the empirical regimen from their own antibiogram: piperacillin-tazobactam or cefepime where resistance is low, a carbapenem for the unstable patient, and early escalation (for example to colistin or ceftazidime-avibactam with aztreonam) when the unit or the patient carries resistant organisms. Rectal surveillance swabs at admission help choose."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019 (updated 2022)",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) annual reports"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-fn",
+      "questionId": "q-apl-fn"
+    },
+    {
+      "type": "question",
+      "id": "b-apl-q-leukostasis",
+      "questionId": "q-apl-leukostasis"
+    },
+    {
+      "type": "summary",
+      "id": "b-apl-summary",
+      "points": [
+        {
+          "id": "p-apl",
+          "text": "APL: t(15;17) PML::RARA, hypergranular promyelocytes, faggot cells, DIC with low fibrinogen; curable in over 90%."
+        },
+        {
+          "id": "p-atra",
+          "text": "Start ATRA on suspicion; platelets above 30,000 to 50,000, fibrinogen above 100 to 150; no leukapheresis, heparin or early invasive procedures."
+        },
+        {
+          "id": "p-risk",
+          "text": "Sanz: white count above 10,000 is high risk. Low or intermediate: ATRA with arsenic. High: add idarubicin or gemtuzumab."
+        },
+        {
+          "id": "p-ds",
+          "text": "Differentiation syndrome: fever, hypoxia, infiltrates, effusions, weight gain, AKI. Dexamethasone 10 mg twice daily at once."
+        },
+        {
+          "id": "p-ato",
+          "text": "Arsenic prolongs QT: keep potassium and magnesium high, weekly ECG, hold above 500 ms."
+        },
+        {
+          "id": "p-emerg",
+          "text": "Leukostasis: lower the count, avoid red cells. TLS: fluids, allopurinol, rasburicase (check G6PD). Febrile neutropenia: anti-pseudomonal beta-lactam within an hour."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-apl-smear",
+      "stem": "A 28-year-old woman has bruising and heavy menstrual bleeding. White count 3,200/mm3, platelets 31,000/mm3, fibrinogen 90 mg/dL, D-dimer high. The smear shows cells with dense granules and bundles of Auer rods. Which genetic lesion is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "t(15;17) PML::RARA"
+        },
+        {
+          "key": "B",
+          "text": "t(8;21) RUNX1::RUNX1T1"
+        },
+        {
+          "key": "C",
+          "text": "t(9;22) BCR::ABL1"
+        },
+        {
+          "key": "D",
+          "text": "inv(16) CBFB::MYH11"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "t(8;21) AML also shows Auer rods, often single long ones. It does not cause bundles of rods with DIC and low fibrinogen.",
+          "C": "BCR::ABL1 is the most famous leukaemia translocation, so it comes to mind first. It is CML or Ph-positive ALL, not this picture.",
+          "D": "inv(16) is another favourable AML with abnormal granules, in eosinophils. It does not cause this coagulopathy."
+        },
+        "whyRight": "Faggot cells with DIC and low fibrinogen are APL until proven otherwise. APL is defined by PML::RARA, usually from t(15;17).",
+        "memoryCues": [
+          "Faggot cells plus low fibrinogen: APL, 15;17.",
+          "Fifteen-seventeen: think ATRA."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "CBF AML.",
+          "C": "CML or Ph+ ALL.",
+          "D": "CBF AML with abnormal eosinophils."
+        },
+        "references": [
+          {
+            "source": "Sanz MA et al. ELN APL recommendations, Blood 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "apl",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-apl-what",
+        "b-apl-smear"
+      ]
+    },
+    {
+      "id": "q-apl-atra",
+      "stem": "A 35-year-old man's smear suggests APL and his fibrinogen is 70 mg/dL. The PML::RARA PCR will take 48 hours. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start ATRA now, with cryoprecipitate and platelets"
+        },
+        {
+          "key": "B",
+          "text": "Wait for PML::RARA before starting any leukaemia drug"
+        },
+        {
+          "key": "C",
+          "text": "Insert a central line and start 7+3 today"
+        },
+        {
+          "key": "D",
+          "text": "Start heparin for DIC, then ATRA when the PCR returns"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Confirming the diagnosis before treatment is usually good practice. In APL, the two days of waiting are when fatal bleeding happens.",
+          "C": "Starting induction quickly feels decisive. A central line now risks bleeding, and 7+3 is not the APL regimen.",
+          "D": "Heparin is a classic textbook answer for DIC. In APL it has no proven benefit and adds bleeding risk."
+        },
+        "whyRight": "ATRA is started on suspicion; it reverses the coagulopathy, and is stopped if APL is not confirmed. Fibrinogen and platelets are replaced at the same time.",
+        "memoryCues": [
+          "Suspect APL, start ATRA."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Deadly delay.",
+          "C": "Bleeding risk; wrong regimen.",
+          "D": "Heparin is not helpful."
+        },
+        "references": [
+          {
+            "source": "Sanz MA et al. ELN APL recommendations, Blood 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "apl",
+        "emergency"
+      ],
+      "teaches": [
+        "b-apl-pearl-atra",
+        "b-apl-support"
+      ]
+    },
+    {
+      "id": "q-apl-risk",
+      "stem": "A 40-year-old with confirmed APL has a white count of 4,000/mm3 and platelets of 25,000/mm3. Which induction is recommended?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ATRA with arsenic trioxide"
+        },
+        {
+          "key": "B",
+          "text": "ATRA with arsenic plus idarubicin"
+        },
+        {
+          "key": "C",
+          "text": "7+3 with ATRA"
+        },
+        {
+          "key": "D",
+          "text": "Venetoclax with azacitidine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low platelets sound high risk. In the Sanz score the white count decides: 10,000 or less is not high risk, so no chemotherapy is needed.",
+          "C": "Chemotherapy plus ATRA was the old standard. APL0406 showed ATRA with arsenic is better for non-high risk.",
+          "D": "Ven-aza is the modern regimen for unfit non-APL AML. APL has its own targeted cure."
+        },
+        "whyRight": "White count 10,000 or less with platelets 40,000 or less is intermediate risk. ATRA with arsenic trioxide, without chemotherapy, cures most (APL0406).",
+        "memoryCues": [
+          "White count over 10,000 is the only door to high risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For high risk.",
+          "C": "Old standard, inferior.",
+          "D": "Not for APL."
+        },
+        "references": [
+          {
+            "source": "Lo-Coco F et al. APL0406, N Engl J Med 2013"
+          },
+          {
+            "source": "Sanz MA et al. ELN APL recommendations, Blood 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "apl",
+        "treatment"
+      ],
+      "teaches": [
+        "b-apl-sanz",
+        "b-apl-atrato"
+      ]
+    },
+    {
+      "id": "q-apl-qt",
+      "stem": "On day 12 of arsenic trioxide, a patient's ECG shows a QTc of 520 ms. Potassium is 3.4 mmol/L. What is the right action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hold arsenic, correct potassium and magnesium, stop other QT-prolonging drugs"
+        },
+        {
+          "key": "B",
+          "text": "Continue arsenic and repeat the ECG next week"
+        },
+        {
+          "key": "C",
+          "text": "Stop arsenic permanently and switch to chemotherapy"
+        },
+        {
+          "key": "D",
+          "text": "Add amiodarone to prevent arrhythmia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "QT prolongation on arsenic is expected, so carrying on feels reasonable. Above 500 ms the risk of torsades is real and the drug is held.",
+          "C": "A dangerous ECG tempts a permanent stop. Arsenic is restarted, often at a lower dose, once the QTc and electrolytes are corrected.",
+          "D": "Amiodarone is an antiarrhythmic, but it prolongs the QT further."
+        },
+        "whyRight": "Hold arsenic when the QTc passes 500 ms, replace potassium above 4 and magnesium to the high-normal range, remove other QT drugs, and restart once the QTc falls.",
+        "memoryCues": [
+          "Arsenic: QT over 500, hold and replace."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risks torsades.",
+          "C": "Unnecessary.",
+          "D": "Worsens QT."
+        },
+        "references": [
+          {
+            "source": "Arsenic trioxide prescribing information"
+          },
+          {
+            "source": "Sanz MA et al. ELN APL recommendations, Blood 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "apl",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-apl-toxicity"
+      ]
+    },
+    {
+      "id": "q-apl-ds",
+      "stem": "Which of these is NOT a feature of differentiation syndrome in APL?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rising fibrinogen with weight loss"
+        },
+        {
+          "key": "B",
+          "text": "Weight gain of more than 5 kg"
+        },
+        {
+          "key": "C",
+          "text": "Pleural or pericardial effusion"
+        },
+        {
+          "key": "D",
+          "text": "Unexplained fever with hypoxia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Weight gain sounds like plain fluid overload. It is in fact a core feature, from capillary leak.",
+          "C": "Effusions might seem to belong to infection or heart failure. They are part of the syndrome.",
+          "D": "Fever suggests infection first. Unexplained fever with hypoxia is the classic opening of differentiation syndrome."
+        },
+        "whyRight": "Differentiation syndrome brings fever, hypoxia, infiltrates, effusions, weight gain, hypotension and kidney injury. A rising fibrinogen shows the coagulopathy is recovering on ATRA; weight loss is not a feature.",
+        "memoryCues": [
+          "Fever, fluid, lungs, kidneys: differentiation syndrome."
+        ],
+        "allOptions": {
+          "A": "Correct: not a feature.",
+          "B": "A feature.",
+          "C": "A feature.",
+          "D": "A feature."
+        },
+        "references": [
+          {
+            "source": "Sanz MA et al. ELN APL recommendations, Blood 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "apl",
+        "differentiation syndrome"
+      ],
+      "teaches": [
+        "b-apl-ds"
+      ]
+    },
+    {
+      "id": "q-apl-tls",
+      "stem": "A 30-year-old with AML and a white count of 150,000/mm3 is about to start induction. Uric acid is 11 mg/dL and creatinine is rising. G6PD status is unknown and the test will take 6 hours. What is the best approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV fluids and allopurinol now; give rasburicase once G6PD is known normal"
+        },
+        {
+          "key": "B",
+          "text": "Rasburicase at once; G6PD testing is not needed"
+        },
+        {
+          "key": "C",
+          "text": "Sodium bicarbonate to alkalinise the urine"
+        },
+        {
+          "key": "D",
+          "text": "Delay all treatment for a week until uric acid falls"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rasburicase is the right drug for high risk and works fast. But in G6PD deficiency, common in India, it causes severe haemolysis and methaemoglobinaemia.",
+          "C": "Alkalinisation was taught for decades. It is no longer advised because it promotes calcium phosphate deposition.",
+          "D": "Waiting seems cautious, but untreated leukaemia with this count will lyse and progress anyway."
+        },
+        "whyRight": "He is high risk for tumour lysis. Fluids and allopurinol start now; rasburicase follows as soon as G6PD deficiency is excluded. Monitor electrolytes every 6 to 12 hours.",
+        "memoryCues": [
+          "Rasburicase: G6PD first.",
+          "No bicarbonate in TLS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risks haemolysis.",
+          "C": "Outdated.",
+          "D": "Harmful delay."
+        },
+        "references": [
+          {
+            "source": "Cairo MS, Bishop M. Br J Haematol 2004"
+          },
+          {
+            "source": "Rasburicase prescribing information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "tumour lysis"
+      ],
+      "teaches": [
+        "b-apl-tls-prevent",
+        "b-apl-trap-g6pd",
+        "b-apl-tls-table"
+      ]
+    },
+    {
+      "id": "q-apl-fn",
+      "stem": "Day 10 of AML induction: temperature 38.6 C, BP 112/70, neutrophils 100/mm3, no localising signs. The unit's carbapenem resistance is low. What should be given within the hour after blood cultures?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Piperacillin-tazobactam or cefepime"
+        },
+        {
+          "key": "B",
+          "text": "Oral amoxicillin-clavulanate and ciprofloxacin at home"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone"
+        },
+        {
+          "key": "D",
+          "text": "Wait for culture results before starting antibiotics"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Oral outpatient therapy is a real option for low-risk febrile neutropenia. AML induction is high risk by definition.",
+          "C": "Ceftriaxone is the common broad-spectrum choice on general wards. It does not cover Pseudomonas, which kills neutropenic patients quickly.",
+          "D": "Targeted treatment sounds rational, but delay in febrile neutropenia raises mortality hour by hour."
+        },
+        "whyRight": "High-risk febrile neutropenia gets an IV anti-pseudomonal beta-lactam within 60 minutes. With low resistance and a stable patient, piperacillin-tazobactam or cefepime is right.",
+        "memoryCues": [
+          "Neutropenic fever: anti-pseudomonal within the hour."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Low-risk only.",
+          "C": "No Pseudomonas cover.",
+          "D": "Deadly delay."
+        },
+        "references": [
+          {
+            "source": "IDSA guideline for antimicrobial use in neutropenic patients with cancer, 2010"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use, 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "febrile neutropenia"
+      ],
+      "teaches": [
+        "b-apl-fn"
+      ]
+    },
+    {
+      "id": "q-apl-leukostasis",
+      "stem": "A man with newly diagnosed AML (not APL) has a white count of 210,000/mm3, confusion and SpO2 88%. Haemoglobin is 6.9 g/dL. Which step is most likely to harm him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transfusing 3 units of red cells quickly"
+        },
+        {
+          "key": "B",
+          "text": "Starting hydroxyurea and planning induction now"
+        },
+        {
+          "key": "C",
+          "text": "IV fluids and allopurinol"
+        },
+        {
+          "key": "D",
+          "text": "Platelet transfusion if the count is below 20,000"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hydroxyurea might seem to risk tumour lysis. Lowering the count is the core treatment of leukostasis, with lysis prophylaxis alongside.",
+          "C": "Fluids might seem to worsen hypoxia. They are needed to prevent tumour lysis and do not raise viscosity.",
+          "D": "Transfusing anything may feel risky. Platelets add little volume and do not thicken the blood, and they protect against bleeding."
+        },
+        "whyRight": "Red cells raise blood viscosity and can worsen leukostasis. Transfuse only if essential, slowly, after the count starts to fall.",
+        "memoryCues": [
+          "Leukostasis: lower the whites, spare the reds."
+        ],
+        "allOptions": {
+          "A": "Correct: harmful.",
+          "B": "Core treatment.",
+          "C": "Prevents TLS.",
+          "D": "Safe and useful."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Acute Myeloid Leukemia, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aml",
+        "leukostasis"
+      ],
+      "teaches": [
+        "b-apl-leukostasis"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-apl-genetics",
+      "front": "Genetic lesion of APL?",
+      "back": "t(15;17), PML::RARA fusion.",
+      "sourceBlockId": "b-apl-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-faggot",
+      "front": "What is a faggot cell?",
+      "back": "A promyelocyte packed with bundles of Auer rods: the hallmark of APL.",
+      "sourceBlockId": "b-apl-smear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-flow",
+      "front": "Typical flow pattern of APL?",
+      "back": "CD33 and CD13 positive; CD34 and HLA-DR usually negative.",
+      "sourceBlockId": "b-apl-smear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-sanz",
+      "front": "Sanz high-risk APL?",
+      "back": "White count above 10,000/mm3 at diagnosis.",
+      "sourceBlockId": "b-apl-sanz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-start",
+      "front": "When should ATRA be started in APL?",
+      "back": "On suspicion, from the smear and coagulation screen, before PML::RARA is confirmed.",
+      "sourceBlockId": "b-apl-pearl-atra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-targets",
+      "front": "Transfusion targets in APL coagulopathy?",
+      "back": "Platelets above 30,000 to 50,000/mm3; fibrinogen above 100 to 150 mg/dL.",
+      "sourceBlockId": "b-apl-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-avoid",
+      "front": "Three procedures to avoid early in APL?",
+      "back": "Leukapheresis, lumbar puncture and central line insertion (until coagulopathy is controlled).",
+      "sourceBlockId": "b-apl-trap-procedures",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-0406",
+      "front": "Low or intermediate risk APL induction?",
+      "back": "ATRA with arsenic trioxide, no chemotherapy (APL0406).",
+      "sourceBlockId": "b-apl-atrato",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-qt",
+      "front": "Arsenic trioxide: the ECG rule?",
+      "back": "Keep potassium above 4 and magnesium high-normal; hold if QTc above 500 ms.",
+      "sourceBlockId": "b-apl-toxicity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-vellore",
+      "front": "India's contribution to APL treatment?",
+      "back": "CMC Vellore showed single-agent arsenic trioxide cures most newly diagnosed low-risk APL, cheaply.",
+      "sourceBlockId": "b-apl-india-ato",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-ds",
+      "front": "Features of differentiation syndrome?",
+      "back": "Fever, hypoxia, pulmonary infiltrates, effusions, weight gain over 5 kg, hypotension, kidney injury.",
+      "sourceBlockId": "b-apl-ds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-dex",
+      "front": "Treatment of differentiation syndrome?",
+      "back": "Dexamethasone 10 mg IV twice daily at once; pause ATRA and arsenic only if severe.",
+      "sourceBlockId": "b-apl-pearl-dex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-leukostasis",
+      "front": "Leukostasis: what not to give?",
+      "back": "Red cells, unless essential: they raise viscosity. Lower the count with hydroxyurea or induction.",
+      "sourceBlockId": "b-apl-leukostasis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-cairo",
+      "front": "Laboratory TLS (Cairo-Bishop)?",
+      "back": "Two or more of: uric acid 8 or more, potassium 6 or more, phosphate 4.5 or more, calcium 7 or less, within 3 days before to 7 days after treatment.",
+      "sourceBlockId": "b-apl-tls-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-g6pd",
+      "front": "Check before rasburicase?",
+      "back": "G6PD status: deficiency causes haemolysis and methaemoglobinaemia.",
+      "sourceBlockId": "b-apl-trap-g6pd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-fn",
+      "front": "Definition of febrile neutropenia?",
+      "back": "Temperature 38.3 C once or 38.0 C over an hour, with neutrophils below 500/mm3 or expected to fall below it.",
+      "sourceBlockId": "b-apl-fn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-apl-fn-tx",
+      "front": "First antibiotic in high-risk febrile neutropenia?",
+      "back": "IV anti-pseudomonal beta-lactam within 60 minutes, chosen by the local antibiogram.",
+      "sourceBlockId": "b-apl-fn",
+      "kind": "manual"
+    }
+  ]
+}

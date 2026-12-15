@@ -1,0 +1,1222 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "marrow-mds",
+    "title": "Myelodysplastic neoplasms (MDS)",
+    "book": "harrisons-21e",
+    "chapter": 102,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Myelodysplastic syndrome",
+      "Myelodysplasia",
+      "MDS",
+      "IPSS-M",
+      "Ring sideroblasts",
+      "5q minus syndrome",
+      "Azacitidine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 792,
+      "to": 801
+    },
+    "guidelines": [
+      "WHO Classification of Haematolymphoid Tumours, 5th edition 2022",
+      "International Consensus Classification of Myeloid Neoplasms (Arber DA et al., Blood 2022)",
+      "Bernard E et al., IPSS-M, NEJM Evidence 2022",
+      "NCCN Guidelines: Myelodysplastic Syndromes, 2025",
+      "ESMO Clinical Practice Guideline: myelodysplastic syndromes 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-mds-mimic",
+    "q-mds-5q"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mds-what",
+      "level": 1,
+      "text": "What myelodysplasia is, and who gets it",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mds-define",
+      "content": [
+        {
+          "text": "Myelodysplastic neoplasms (MDS) are clonal stem cell cancers in which the marrow is usually full but the cells it makes are faulty and die before release.",
+          "bold": true
+        },
+        {
+          "text": " The result is cytopenias in the blood, dysplasia (abnormal shapes) in the marrow, and a risk of turning into acute myeloid leukaemia (AML). WHO renamed them neoplasms in 2022 to say plainly that they are cancers. The median age at diagnosis is about 70 in Western series; MDS is rare before 50 except after cancer treatment or with an inherited predisposition."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-causes",
+      "content": [
+        {
+          "text": "Most MDS arises without a cause, from mutations that build up with age. "
+        },
+        {
+          "text": "Therapy-related MDS",
+          "bold": true
+        },
+        {
+          "text": " follows alkylating agents and radiation (5 to 10 years later, often with chromosome 5 and 7 loss and TP53 mutation) or topoisomerase II inhibitors (sooner). Benzene, smoking and inherited syndromes (Fanconi anaemia, telomere disease, GATA2, DDX41) add risk. Older adults often carry a mutated clone in the blood with normal counts ("
+        },
+        {
+          "text": "clonal haematopoiesis of indeterminate potential, CHIP",
+          "bold": true
+        },
+        {
+          "text": ") or with an unexplained cytopenia ("
+        },
+        {
+          "text": "clonal cytopenia of undetermined significance, CCUS",
+          "bold": true
+        },
+        {
+          "text": "); these are precursors that progress to MDS in a minority."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-genes",
+      "content": [
+        {
+          "text": "The common mutations fall into groups: RNA splicing ("
+        },
+        {
+          "text": "SF3B1",
+          "bold": true
+        },
+        {
+          "text": ", SRSF2, U2AF1, ZRSR2), DNA methylation (TET2, DNMT3A), chromatin (ASXL1, EZH2), and "
+        },
+        {
+          "text": "TP53",
+          "bold": true
+        },
+        {
+          "text": ". Some have clear meaning: SF3B1 goes with ring sideroblasts and a better outlook; TP53, especially both copies, with a complex karyotype and a poor outlook. The commonest chromosome changes are del(5q), monosomy 7 or del(7q), trisomy 8 and del(20q)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-overlap",
+      "content": [
+        {
+          "text": "MDS sits beside two neighbours. "
+        },
+        {
+          "text": "MDS/myeloproliferative overlap neoplasms",
+          "bold": true
+        },
+        {
+          "text": " combine dysplasia with high counts; the commonest is "
+        },
+        {
+          "text": "chronic myelomonocytic leukaemia (CMML)",
+          "bold": true
+        },
+        {
+          "text": ", with persistent blood monocytes of 0.5 x 10^9/L or more making up at least 10% of white cells, often with a big spleen. And "
+        },
+        {
+          "text": "AML with myelodysplasia-related changes",
+          "bold": true
+        },
+        {
+          "text": " is what many MDS cases become: once blasts reach 20%, it is treated as AML."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-clinical",
+      "content": [
+        {
+          "text": "Anaemia is the presenting problem in most patients",
+          "bold": true
+        },
+        {
+          "text": ": fatigue and breathlessness in an older person, often with a raised MCV. Infections from neutropenia and poorly working neutrophils, and bleeding from thrombocytopenia, come next. The spleen is not enlarged in most. Some patients have autoimmune features (vasculitis, arthritis, Sweet syndrome)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mds-q-age",
+      "questionId": "q-mds-age"
+    },
+    {
+      "type": "heading",
+      "id": "h-mds-diagnose",
+      "level": 1,
+      "text": "Diagnosing MDS and the 2022 classifications",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mds-smear",
+      "content": [
+        {
+          "text": "The smear often gives the first clue",
+          "bold": true
+        },
+        {
+          "text": ": oval macrocytes, "
+        },
+        {
+          "text": "pseudo-Pelger-Huet neutrophils",
+          "bold": true
+        },
+        {
+          "text": " (two round lobes, like pince-nez) and neutrophils with few granules, giant platelets, and sometimes circulating blasts. The marrow aspirate and trephine show "
+        },
+        {
+          "text": "dysplasia in 10% or more of the cells of a lineage",
+          "bold": true
+        },
+        {
+          "text": ", count the blasts and stain for iron to find "
+        },
+        {
+          "text": "ring sideroblasts",
+          "bold": true
+        },
+        {
+          "text": " (red cell precursors with iron-laden mitochondria around the nucleus). Cytogenetics is essential, and a myeloid gene panel is now part of the standard work-up."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mds-rs-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "8a915da2efad50dd5244483e140c9b3e9965adfb3e6ddae0a1f379c32deab0f5",
+        "width": 1600,
+        "height": 1328
+      },
+      "alt": "Bone marrow at oil immersion on an iron stain: pale pink red cells, and three nucleated red cell precursors whose pink nuclei are ringed by coarse dark blue-green iron granules.",
+      "caption": "Ring sideroblasts on Perls Prussian blue stain: iron granules sit in a collar around the nucleus of red cell precursors. In MDS with low blasts, 15% or more ring sideroblasts can stand in for an SF3B1 mutation that was not tested (WHO 2022).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ring sideroblasts on Perls Prussian blue stain in SF3B1-mutated MDS (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13657541/",
+        "licence": "cc-by-4.0",
+        "credit": "Stain: Medicine (Baltimore) 2026;105(41):e51047, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-mds-mimic-trap",
+      "title": "Where people go wrong: calling it MDS too soon",
+      "content": [
+        {
+          "text": "Dysplasia is not specific.",
+          "bold": true
+        },
+        {
+          "text": " Before diagnosing MDS, exclude "
+        },
+        {
+          "text": "vitamin B12 and folate deficiency",
+          "bold": true
+        },
+        {
+          "text": ", copper deficiency (after bariatric surgery or with zinc excess), alcohol, HIV, recent chemotherapy, methotrexate or azathioprine, recent G-CSF, and heavy metal poisoning. In India, where B12 deficiency is common, a macrocytic pancytopenia with dysplasia is far more often megaloblastic than MDS: check B12 and folate and treat before any marrow verdict."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mds-who",
+      "caption": "WHO 2022 (5th edition): the main MDS types",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Defined by",
+        "Blasts"
+      ],
+      "rows": [
+        {
+          "id": "r-5q",
+          "cells": [
+            [
+              {
+                "text": "MDS with low blasts and isolated del(5q) (MDS-5q)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "del(5q) alone, or with one other change that is not monosomy 7 or del(7q)"
+              }
+            ],
+            [
+              {
+                "text": "Under 5% marrow, under 2% blood"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sf3b1",
+          "cells": [
+            [
+              {
+                "text": "MDS with low blasts and SF3B1 mutation (MDS-SF3B1)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "SF3B1 mutation, without del(5q), monosomy 7 or complex karyotype; ring sideroblasts 15% or more can stand in if not tested"
+              }
+            ],
+            [
+              {
+                "text": "Under 5% marrow, under 2% blood"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tp53",
+          "cells": [
+            [
+              {
+                "text": "MDS with biallelic TP53 (MDS-biTP53)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two TP53 hits"
+              }
+            ],
+            [
+              {
+                "text": "Under 20%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lb",
+          "cells": [
+            [
+              {
+                "text": "MDS with low blasts (MDS-LB)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Morphology"
+              }
+            ],
+            [
+              {
+                "text": "Under 5% marrow, under 2% blood"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h",
+          "cells": [
+            [
+              {
+                "text": "Hypoplastic MDS (MDS-h)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Marrow cellularity 25% or less for age"
+              }
+            ],
+            [
+              {
+                "text": "Under 5%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ib",
+          "cells": [
+            [
+              {
+                "text": "MDS with increased blasts (MDS-IB1, MDS-IB2, MDS-f)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IB1: 5 to 9% marrow or 2 to 4% blood. IB2: 10 to 19% marrow or 5 to 19% blood, or Auer rods. MDS-f: with marrow fibrosis"
+              }
+            ],
+            [
+              {
+                "text": "5 to 19%"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mds-q-mimic",
+      "questionId": "q-mds-mimic"
+    },
+    {
+      "type": "text",
+      "id": "b-mds-icc",
+      "content": [
+        {
+          "text": "Two classifications appeared in 2022. The "
+        },
+        {
+          "text": "WHO 5th edition",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "International Consensus Classification (ICC)",
+          "bold": true
+        },
+        {
+          "text": " agree on most points: genetic groups (del(5q), SF3B1, TP53) come first, and "
+        },
+        {
+          "text": "20% blasts still separates MDS from AML",
+          "bold": true
+        },
+        {
+          "text": " in most cases. They differ at the edge: the ICC calls 10 to 19% blasts "
+        },
+        {
+          "text": "MDS/AML",
+          "bold": true
+        },
+        {
+          "text": ", a group treated like AML in trials; it defines its TP53 group a little differently and does not use the hypoplastic and fibrotic types. AML-defining genetic changes (such as NPM1 or core-binding factor fusions) make the diagnosis AML at any blast count in WHO 2022, and at 10% or more in the ICC."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mds-20",
+      "content": [
+        {
+          "text": "Blasts under 20% in blood and marrow means MDS; 20% or more means AML.",
+          "bold": true
+        },
+        {
+          "text": " Count blasts on the aspirate, never on an estimate from the trephine alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mds-q-class",
+      "questionId": "q-mds-class"
+    },
+    {
+      "type": "heading",
+      "id": "h-mds-risk",
+      "level": 1,
+      "text": "Predicting the course: IPSS-R and IPSS-M",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mds-ipssr",
+      "content": [
+        {
+          "text": "Treatment follows risk, so every patient is scored at diagnosis. The "
+        },
+        {
+          "text": "Revised International Prognostic Scoring System (IPSS-R, 2012)",
+          "bold": true
+        },
+        {
+          "text": " adds points for the karyotype (five groups from very good to very poor), the marrow blast percentage, and the haemoglobin, platelet and neutrophil counts, giving five groups from very low to very high risk."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-ipssm",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Molecular IPSS (IPSS-M, 2022)",
+          "bold": true
+        },
+        {
+          "text": " adds mutations in 31 genes to the IPSS-R variables. It moves about half of patients into a different risk group, mostly by finding hidden high risk (TP53, FLT3, MLL partial tandem duplication) or low risk (SF3B1 without other bad mutations). It sorts patients into six categories: very low, low, moderate low, moderate high, high and very high. It is calculated with a free online tool."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-lower-higher",
+      "content": [
+        {
+          "text": "For treatment the scores collapse into two groups. "
+        },
+        {
+          "text": "Lower-risk MDS",
+          "bold": true
+        },
+        {
+          "text": " (IPSS-M very low, low or moderate low; IPSS-R 3.5 points or less) has a median survival of several years, and treatment aims at the cytopenias, mainly the anaemia. "
+        },
+        {
+          "text": "Higher-risk MDS",
+          "bold": true
+        },
+        {
+          "text": " (IPSS-M moderate high, high or very high) behaves like slow AML, and treatment aims to change the course: hypomethylating agents and, for the fit, transplant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mds-q-ipssm",
+      "questionId": "q-mds-ipssm"
+    },
+    {
+      "type": "pearl",
+      "id": "b-mds-risk-pearl",
+      "content": [
+        {
+          "text": "First decide lower-risk or higher-risk; the treatment follows.",
+          "bold": true
+        },
+        {
+          "text": " In lower-risk disease the goal is fewer transfusions; in higher-risk disease, longer life."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mds-treat",
+      "level": 1,
+      "text": "Treatment: from transfusions to transplant",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mds-lr-anaemia",
+      "content": [
+        {
+          "text": "Lower-risk anaemia.",
+          "bold": true
+        },
+        {
+          "text": " An "
+        },
+        {
+          "text": "erythropoiesis-stimulating agent (epoetin or darbepoetin)",
+          "bold": true
+        },
+        {
+          "text": " works best when serum EPO is below 500 U/L (best below 200) and transfusion need is low; about 40 to 60% respond. "
+        },
+        {
+          "text": "Luspatercept",
+          "bold": true
+        },
+        {
+          "text": ", given under the skin every 3 weeks, helps red cell precursors mature: it reduced transfusions after ESA failure in ring sideroblast MDS (MEDALIST) and "
+        },
+        {
+          "text": "beat epoetin as first treatment in ESA-naive, transfusion-dependent lower-risk MDS (COMMANDS, 2023)",
+          "bold": true
+        },
+        {
+          "text": ", especially with SF3B1 or ring sideroblasts. "
+        },
+        {
+          "text": "Lenalidomide",
+          "bold": true
+        },
+        {
+          "text": " is the drug for "
+        },
+        {
+          "text": "MDS-5q",
+          "bold": true
+        },
+        {
+          "text": ": about two-thirds become transfusion-free; check for TP53 mutation, which predicts a poor response. "
+        },
+        {
+          "text": "Imetelstat",
+          "bold": true
+        },
+        {
+          "text": ", a telomerase inhibitor, is an option after ESA failure. Hypoplastic MDS in younger patients may respond to ATG and ciclosporin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-support",
+      "content": [
+        {
+          "text": "Supportive care runs through every stage: red cell transfusion for symptoms, platelets for bleeding, prompt antibiotics for fever, and "
+        },
+        {
+          "text": "iron chelation in lower-risk patients with a long outlook",
+          "bold": true
+        },
+        {
+          "text": " who have had many transfusions (ferritin above about 1,000 µg/L), and in transplant candidates."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mds-hr",
+      "content": [
+        {
+          "text": "Higher-risk disease.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Azacitidine",
+          "bold": true
+        },
+        {
+          "text": " is the standard first treatment for patients who cannot have a transplant now: in the AZA-001 trial it lengthened median survival by about 9 months over conventional care (24.5 against 15 months). The schedule is 75 mg/m2 under the skin or into a vein for 7 days every 28 days, and "
+        },
+        {
+          "text": "at least 4 to 6 cycles are given before judging response",
+          "bold": true
+        },
+        {
+          "text": ", because counts often fall first. Decitabine, including an oral form with cedazuridine, is an alternative. Adding venetoclax to azacitidine has not shown a survival benefit in a phase 3 trial in MDS and is not standard outside trials. "
+        },
+        {
+          "text": "Allogeneic stem cell transplant is the only cure",
+          "bold": true
+        },
+        {
+          "text": ", offered to fit higher-risk patients (and selected lower-risk patients with poor features), increasingly up to about 70 to 75 years with reduced-intensity conditioning."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mds-aza-pearl",
+      "content": [
+        {
+          "text": "Do not stop azacitidine after two cycles because the counts fell.",
+          "bold": true
+        },
+        {
+          "text": " Response needs 4 to 6 cycles, and stopping early wastes the one drug shown to lengthen life in higher-risk MDS."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mds-q-5q",
+      "questionId": "q-mds-5q"
+    },
+    {
+      "type": "india",
+      "id": "b-mds-india",
+      "content": [
+        {
+          "text": "Indian series report MDS about a decade younger than in the West, with more hypocellular marrows and more patients presenting with infection. "
+        },
+        {
+          "text": "Megaloblastic anaemia from B12 and folate deficiency is common in India",
+          "bold": true
+        },
+        {
+          "text": " (the Comprehensive National Nutrition Survey 2016 to 2018 found B12 deficiency in about a quarter to a third of adolescents) and is the commonest mimic. Generic azacitidine, decitabine and lenalidomide made in India cost a fraction of the originals, putting hypomethylating therapy within reach of many patients; luspatercept and transplant remain limited by cost and access."
+        }
+      ],
+      "sources": [
+        "MoHFW, UNICEF and Population Council: Comprehensive National Nutrition Survey 2016 to 2018",
+        "Indian Journal of Hematology and Blood Transfusion: MDS series from Indian tertiary centres",
+        "NCCN Guidelines: Myelodysplastic Syndromes, 2025"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mds-q-aza",
+      "questionId": "q-mds-aza"
+    },
+    {
+      "type": "summary",
+      "id": "b-mds-summary",
+      "points": [
+        {
+          "id": "p-define",
+          "text": [
+            {
+              "text": "MDS: clonal stem cell neoplasm; full marrow, faulty cells, cytopenias, dysplasia, risk of AML; median age about 70."
+            }
+          ]
+        },
+        {
+          "id": "p-causes",
+          "text": [
+            {
+              "text": "Therapy-related after alkylators, radiation or topoisomerase II inhibitors; CHIP and CCUS are precursors."
+            }
+          ]
+        },
+        {
+          "id": "p-smear",
+          "text": [
+            {
+              "text": "Pseudo-Pelger-Huet, hypogranular neutrophils, oval macrocytes; dysplasia 10% or more of a lineage; ring sideroblasts on iron stain."
+            }
+          ]
+        },
+        {
+          "id": "p-mimic",
+          "text": [
+            {
+              "text": "Exclude B12, folate and copper deficiency, alcohol, HIV, drugs and recent G-CSF first."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "WHO 2022: MDS-5q, MDS-SF3B1, MDS-biTP53, MDS-LB, MDS-h, MDS-IB1/IB2/f. ICC 2022 adds MDS/AML at 10 to 19% blasts. 20% blasts means AML."
+            }
+          ]
+        },
+        {
+          "id": "p-ipssm",
+          "text": [
+            {
+              "text": "IPSS-M adds 31 genes to IPSS-R; six groups; splits lower-risk (to moderate low) from higher-risk."
+            }
+          ]
+        },
+        {
+          "id": "p-lr",
+          "text": [
+            {
+              "text": "Lower-risk anaemia: ESA if EPO under 500; luspatercept (first-line in COMMANDS, after ESA in MEDALIST); lenalidomide for del(5q)."
+            }
+          ]
+        },
+        {
+          "id": "p-hr",
+          "text": [
+            {
+              "text": "Higher-risk: azacitidine 75 mg/m2 for 7 days every 28 days, at least 4 to 6 cycles; transplant is the only cure."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mds-age",
+      "stem": "A 72-year-old man has fatigue. Hb 8.4 g/dL, MCV 106 fL, neutrophils 1.1 x 10^9/L, platelets 92 x 10^9/L. B12, folate, thyroid and liver tests are normal; he does not drink. He had chemotherapy with cyclophosphamide for lymphoma 7 years ago. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Therapy-related myelodysplastic neoplasm"
+        },
+        {
+          "key": "B",
+          "text": "Aplastic anaemia"
+        },
+        {
+          "key": "C",
+          "text": "Anaemia of chronic disease"
+        },
+        {
+          "key": "D",
+          "text": "Hypersplenism"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pancytopenia brings aplastic anaemia to mind, but at 72 with a raised MCV after alkylating chemotherapy, MDS is far likelier.",
+          "C": "Anaemia of chronic disease is common in older people, but it does not lower neutrophils and platelets or raise the MCV.",
+          "D": "Hypersplenism causes pancytopenia, but there is no spleen or liver disease described."
+        },
+        "whyRight": "An older patient with macrocytic anaemia and other cytopenias, after alkylating chemotherapy 5 to 10 years earlier, most likely has therapy-related MDS, which often carries chromosome 5 or 7 loss and TP53 mutation and a poor outlook.",
+        "memoryCues": [
+          "Alkylator years ago plus cytopenias now: therapy-related MDS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Less likely at his age and history.",
+          "C": "Does not explain pancytopenia.",
+          "D": "No spleen."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 102"
+          },
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MDS",
+        "therapy-related"
+      ],
+      "teaches": [
+        "b-mds-causes"
+      ]
+    },
+    {
+      "id": "q-mds-mimic",
+      "stem": "A 45-year-old vegetarian woman from Pune has pancytopenia, MCV 118 fL and hypersegmented neutrophils; the marrow is hypercellular with dysplastic-looking red cell precursors. What should be done before any diagnosis of MDS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Measure vitamin B12 and folate and treat any deficiency"
+        },
+        {
+          "key": "B",
+          "text": "Start azacitidine"
+        },
+        {
+          "key": "C",
+          "text": "Send a myeloid gene panel and wait for the result"
+        },
+        {
+          "key": "D",
+          "text": "Refer for stem cell transplant"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dysplasia and cytopenias sound like MDS, but treating a vitamin deficiency with chemotherapy would be a serious error.",
+          "C": "Gene panels are part of the MDS work-up, so this feels thorough, but the cheap, likely and reversible cause comes first.",
+          "D": "Transplant is the cure for MDS, but the diagnosis has not been made."
+        },
+        "whyRight": "Megaloblastic change mimics dysplasia, and B12 deficiency is common in vegetarian Indians. Hypersegmented neutrophils point to it. Check B12 and folate and treat; counts recover in weeks if that was the cause.",
+        "memoryCues": [
+          "Megaloblastic first, myelodysplastic second."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Diagnosis not made.",
+          "C": "Cheap reversible cause first.",
+          "D": "Premature."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Myelodysplastic Syndromes, 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MDS",
+        "differential"
+      ],
+      "teaches": [
+        "b-mds-mimic-trap"
+      ]
+    },
+    {
+      "id": "q-mds-class",
+      "stem": "A 68-year-old has anaemia and thrombocytopenia. Marrow blasts are 12%, blood blasts 3%, no Auer rods, no defining genetic change. How is this classified by WHO 2022 and by ICC 2022?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WHO: MDS with increased blasts 2; ICC: MDS/AML"
+        },
+        {
+          "key": "B",
+          "text": "WHO: AML; ICC: AML"
+        },
+        {
+          "key": "C",
+          "text": "WHO: MDS with low blasts; ICC: MDS NOS"
+        },
+        {
+          "key": "D",
+          "text": "WHO: MDS with increased blasts 1; ICC: MDS with excess blasts"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Blasts above 10% feel close to leukaemia, but both systems still need 20% for AML in this setting.",
+          "C": "Low blasts means under 5% in the marrow; 12% is well above that.",
+          "D": "IB1 covers 5 to 9% marrow blasts; 12% is IB2."
+        },
+        "whyRight": "Marrow blasts of 10 to 19% are MDS-IB2 in WHO 2022. The ICC calls the same patient MDS/AML, signalling that AML-type treatment and trials can apply.",
+        "memoryCues": [
+          "10 to 19%: WHO says IB2, ICC says MDS/AML. 20%: AML."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Under 20%.",
+          "C": "Blasts too high.",
+          "D": "IB1 is 5 to 9%."
+        },
+        "references": [
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition 2022"
+          },
+          {
+            "source": "Arber DA et al., International Consensus Classification, Blood 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "MDS",
+        "classification"
+      ],
+      "teaches": [
+        "b-mds-who",
+        "b-mds-icc"
+      ]
+    },
+    {
+      "id": "q-mds-ipssm",
+      "stem": "Why was the IPSS-M developed when the IPSS-R already existed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To add gene mutations, which re-stratify about half of patients"
+        },
+        {
+          "key": "B",
+          "text": "To remove cytogenetics from scoring"
+        },
+        {
+          "key": "C",
+          "text": "To score only patients with AML"
+        },
+        {
+          "key": "D",
+          "text": "To replace the marrow biopsy with a blood test"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A newer score sounds like it simplifies, but the IPSS-M keeps cytogenetics and adds to it.",
+          "C": "Molecular scores are used in AML too, but the IPSS-M is for MDS.",
+          "D": "Gene panels can be run on blood, which makes this sound plausible, but the IPSS-M still needs the marrow blast count."
+        },
+        "whyRight": "The IPSS-M adds mutations in 31 genes to the IPSS-R's clinical and cytogenetic variables; it moves about half of patients to a different risk group and predicts survival and leukaemic change better.",
+        "memoryCues": [
+          "IPSS-M: M for molecular."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Keeps cytogenetics.",
+          "C": "For MDS.",
+          "D": "Still needs marrow blasts."
+        },
+        "references": [
+          {
+            "source": "Bernard E et al., Molecular International Prognostic Scoring System, NEJM Evidence 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MDS",
+        "prognosis"
+      ],
+      "teaches": [
+        "b-mds-ipssm"
+      ]
+    },
+    {
+      "id": "q-mds-5q",
+      "stem": "A 74-year-old woman with transfusion-dependent anaemia has MDS with isolated del(5q), marrow blasts 2%, and no TP53 mutation. Which drug is most likely to make her transfusion-free?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lenalidomide"
+        },
+        {
+          "key": "B",
+          "text": "Azacitidine"
+        },
+        {
+          "key": "C",
+          "text": "Eltrombopag"
+        },
+        {
+          "key": "D",
+          "text": "Hydroxyurea"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Azacitidine is the best-known MDS drug, but it is for higher-risk disease; she has lower-risk MDS-5q.",
+          "C": "Eltrombopag helps aplastic anaemia, which shares a marrow, but it does not treat anaemia in del(5q).",
+          "D": "Hydroxyurea is used for high counts in myeloproliferative neoplasms; it would worsen her cytopenias."
+        },
+        "whyRight": "Lenalidomide selectively kills del(5q) cells (through haploinsufficiency of CSNK1A1 and degradation of its product), making about two-thirds of patients transfusion-free. TP53 mutation predicts a poor response.",
+        "memoryCues": [
+          "5q: lenalidomide."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Higher-risk drug.",
+          "C": "Aplastic anaemia drug.",
+          "D": "Lowers counts."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Myelodysplastic Syndromes, 2025"
+          },
+          {
+            "source": "List A et al., N Engl J Med 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MDS",
+        "del(5q)"
+      ],
+      "teaches": [
+        "b-mds-lr-anaemia"
+      ]
+    },
+    {
+      "id": "q-mds-aza",
+      "stem": "A 70-year-old with IPSS-M high-risk MDS started azacitidine 7 weeks ago. After two cycles his platelets have fallen from 60 to 35 x 10^9/L and he needs one more transfusion a month. What is the best course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue azacitidine for at least 4 to 6 cycles with support"
+        },
+        {
+          "key": "B",
+          "text": "Stop azacitidine; it has failed"
+        },
+        {
+          "key": "C",
+          "text": "Switch to lenalidomide"
+        },
+        {
+          "key": "D",
+          "text": "Change to best supportive care only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Falling counts feel like failure, but counts often drop in the first cycles before they recover.",
+          "C": "Lenalidomide is an MDS drug, but its role is lower-risk del(5q) disease.",
+          "D": "Supportive care alone may suit the frail, but it gives up the survival benefit azacitidine offers."
+        },
+        "whyRight": "Responses to azacitidine take 4 to 6 cycles, and early worsening of counts is common. Continue with transfusion and infection support, then judge.",
+        "memoryCues": [
+          "Aza: six before you judge."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too early.",
+          "C": "Wrong group.",
+          "D": "Gives up benefit."
+        },
+        "references": [
+          {
+            "source": "Fenaux P et al., AZA-001, Lancet Oncol 2009"
+          },
+          {
+            "source": "NCCN Guidelines: Myelodysplastic Syndromes, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MDS",
+        "azacitidine"
+      ],
+      "teaches": [
+        "b-mds-hr",
+        "b-mds-aza-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mds-define",
+      "front": "MDS in one line",
+      "back": "Clonal stem cell neoplasm: full marrow, ineffective haematopoiesis, cytopenias, dysplasia, risk of AML.",
+      "sourceBlockId": "b-mds-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-tmds",
+      "front": "Therapy-related MDS: timing and genetics",
+      "back": "Alkylators or radiation: 5 to 10 years, chromosome 5 and 7 loss, TP53. Topoisomerase II inhibitors: sooner.",
+      "sourceBlockId": "b-mds-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-chip",
+      "front": "CHIP versus CCUS",
+      "back": "Both a clonal mutation without MDS; CHIP with normal counts, CCUS with an unexplained cytopenia.",
+      "sourceBlockId": "b-mds-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-sf3b1",
+      "front": "SF3B1 mutation in MDS",
+      "back": "Ring sideroblasts and a better outlook.",
+      "sourceBlockId": "b-mds-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-pph",
+      "front": "Pseudo-Pelger-Huet neutrophil",
+      "back": "Bilobed, pince-nez nucleus; a sign of dysplasia in MDS.",
+      "sourceBlockId": "b-mds-smear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-rs",
+      "front": "Ring sideroblasts",
+      "back": "Erythroid precursors with iron-laden mitochondria ringing the nucleus, seen on Perls stain.",
+      "sourceBlockId": "b-mds-smear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-mimics",
+      "front": "Exclude before diagnosing MDS",
+      "back": "B12, folate and copper deficiency, alcohol, HIV, drugs (methotrexate, azathioprine), recent G-CSF or chemotherapy.",
+      "sourceBlockId": "b-mds-mimic-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-ib",
+      "front": "WHO 2022 MDS-IB1 and IB2 blast thresholds",
+      "back": "IB1: 5 to 9% marrow or 2 to 4% blood. IB2: 10 to 19% marrow or 5 to 19% blood, or Auer rods.",
+      "sourceBlockId": "b-mds-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-20",
+      "front": "Blast threshold between MDS and AML",
+      "back": "20% (lower for defining genetic changes).",
+      "sourceBlockId": "b-mds-20",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-ipssm",
+      "front": "IPSS-M",
+      "back": "IPSS-R variables plus 31 genes; six risk groups; re-stratifies about half of patients.",
+      "sourceBlockId": "b-mds-ipssm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-goals",
+      "front": "Goal of treatment in lower- versus higher-risk MDS",
+      "back": "Lower-risk: fewer transfusions, better counts. Higher-risk: change the course (azacitidine, transplant).",
+      "sourceBlockId": "b-mds-lower-higher",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-esa",
+      "front": "When do ESAs work in MDS?",
+      "back": "Serum EPO under 500 U/L (best under 200) and a low transfusion need.",
+      "sourceBlockId": "b-mds-lr-anaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-lusp",
+      "front": "Luspatercept in MDS",
+      "back": "Lower-risk anaemia: after ESA in ring sideroblast MDS (MEDALIST); first-line over epoetin in COMMANDS, 2023.",
+      "sourceBlockId": "b-mds-lr-anaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-aza",
+      "front": "Azacitidine schedule and when to judge",
+      "back": "75 mg/m2 for 7 days every 28 days; at least 4 to 6 cycles before judging.",
+      "sourceBlockId": "b-mds-hr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mds-cure",
+      "front": "The only cure for MDS",
+      "back": "Allogeneic stem cell transplant.",
+      "sourceBlockId": "b-mds-hr",
+      "kind": "manual"
+    }
+  ]
+}

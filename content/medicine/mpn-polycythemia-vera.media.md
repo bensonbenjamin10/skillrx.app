@@ -1,0 +1,37 @@
+# Media plan: mpn-polycythemia-vera (topic 1 of 2, Harrison's 21e ch. 103)
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
+placed; one active lesson (the chapter's only lesson). No video.
+
+- `h-mpv-mpn`: none. Driver mutations are a table; a JAK-STAT pathway cartoon would be a later own diagram, not a
+  found picture.
+- `h-mpv-pv`: none placed. Plethora is a face (identifiable faces rejected); a PV marrow (panmyelosis) was not found
+  under CC BY within the time cap. The erythrocytosis work-up is the algorithm `b-mpv-algo`.
+- `h-mpv-tx`: active lesson `b-mpv-lesson` (work-up to treatment plan by risk). Phlebotomy targets are a pearl and a
+  table; no picture teaches them.
+- `h-mpv-course`: none. Complications are a list.
+
+## Drafting notes (author, 15 Dec 2026)
+
+- Source: Harrison's 21e, chapter 103; `source.pages` 802 to 808. No block-level pages, figure numbers or quotations.
+- Scope: topic 1 of 2 (MPN overview, drivers, classification, PV). ET and myelofibrosis are in `mpn-et-myelofibrosis`;
+  CML in ch. 105 (`cml-*`). Acquired von Willebrand syndrome is mentioned in both MPN topics in the same words
+  (above about 1,000 × 10⁹/L; check ristocetin cofactor).
+- Tuning: 4 sections, 32 blocks, 6 questions (1, 2, 2, 1), 18 cards (5, 5, 5, 3), 0 pictures, 1 lesson.
+  Warm-up: `q-mpv-calr`, `q-mpv-hct`.
+
+## Verify
+
+1. Driver frequencies in the table (JAK2 V617F about 95/55/60%; exon 12 about 3%; CALR about 25% in ET and PMF; MPL
+   3 to 5% ET and 5 to 8% PMF; triple negative 10 to 15% ET, 5 to 10% PMF).
+2. WHO 2022 PV criteria: thresholds (16.5/16.0 g/dL; 49/48%) and the marrow-optional clause (18.5/16.5 g/dL;
+   55.5/49.5%) carried from WHO 2016 into the 5th edition and ICC.
+3. CYTO-PV (2013): "about four times" the rate of cardiovascular death and major thrombosis in the 45 to 50% arm.
+4. ELN 2021 indications for cytoreduction in low-risk PV (platelets above about 1,500 × 10⁹/L; progressive
+   leucocytosis; symptomatic splenomegaly; poor phlebotomy tolerance; symptom burden).
+5. Ropeginterferon approval dates (EMA 2019, FDA 2021) and dosing interval "every two to four weeks".
+6. SGLT2 inhibitors listed as a cause of secondary erythrocytosis.
+7. Median survival "about 14 to 15 years".
+8. Pregnancy: LMWH for 6 weeks after delivery.
+9. India blocks: hydroxyurea (hydroxycarbamide) on NLEM 2022; ropeginterferon availability in India; the named
+   sources are generic (no specific study cited); high-altitude erythrocytosis wording.

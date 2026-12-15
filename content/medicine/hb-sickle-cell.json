@@ -1,0 +1,1656 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hb-sickle-cell",
+    "title": "Haemoglobin and sickle cell disease",
+    "book": "harrisons-21e",
+    "chapter": 98,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Sickle cell disease",
+      "Sickle cell anaemia",
+      "Sickle cell anemia",
+      "HbS",
+      "Sickle cell trait",
+      "Acute chest syndrome",
+      "Hydroxyurea in sickle cell",
+      "Haemoglobinopathies"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 754,
+      "to": 765
+    },
+    "guidelines": [
+      "Ministry of Health and Family Welfare: National Sickle Cell Anaemia Elimination Mission, operational guidelines 2023",
+      "National Health Mission: Prevention and Control of Haemoglobinopathies in India, guidelines 2016",
+      "NHLBI Evidence-Based Management of Sickle Cell Disease, Expert Panel Report 2014",
+      "BSH guideline on management of acute chest syndrome in sickle cell disease 2015",
+      "ASH 2020 guidelines for sickle cell disease: transfusion support, cerebrovascular disease"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-hbs-hplc",
+    "q-hbs-hu"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hbs-basics",
+      "level": 1,
+      "text": "Haemoglobin, its genes, and how the disorders sort",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-structure",
+      "content": [
+        {
+          "text": "Adult haemoglobin is a tetramer of two alpha-like and two beta-like globin chains, each holding one haem. "
+        },
+        {
+          "text": "HbA (α2β2) is about 97% of adult haemoglobin, HbA2 (α2δ2) about 2 to 3.5%, and HbF (α2γ2) under 1%.",
+          "bold": true
+        },
+        {
+          "text": " The alpha genes sit on chromosome 16, two per chromosome, so a person has four. The beta, delta and gamma genes sit in one cluster on chromosome 11, one beta gene per chromosome, so a person has two."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-switch",
+      "content": [
+        {
+          "text": "Before birth the gamma genes are on, and HbF, which holds oxygen tightly, takes oxygen across the placenta. Around birth the switch moves to beta, and by "
+        },
+        {
+          "text": "6 months of age HbF has fallen to adult levels",
+          "bold": true
+        },
+        {
+          "text": ". This timing explains a clinical fact: beta-chain diseases (sickle cell disease, beta-thalassaemia major) are silent at birth and appear in the second half of the first year, while alpha-chain loss shows before birth, because HbF needs alpha chains too."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hbs-classes",
+      "caption": "The disorders of haemoglobin, sorted by what goes wrong",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "What goes wrong",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-structural",
+          "cells": [
+            [
+              {
+                "text": "Structural variants",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A changed amino acid alters how the molecule behaves"
+              }
+            ],
+            [
+              {
+                "text": "HbS (sickling), HbC (crystals), HbE (also made in reduced amounts), unstable haemoglobins (Heinz bodies)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-affinity",
+          "cells": [
+            [
+              {
+                "text": "Altered oxygen affinity",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The molecule grips oxygen too tightly or too loosely"
+              }
+            ],
+            [
+              {
+                "text": "High-affinity variants: erythrocytosis. Low-affinity variants and HbM: cyanosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-thal",
+          "cells": [
+            [
+              {
+                "text": "Thalassaemias",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Too little of one normal chain; the other chain is in excess"
+              }
+            ],
+            [
+              {
+                "text": "Beta-thalassaemia, alpha-thalassaemia, HbE (a variant that behaves like mild beta-thalassaemia)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hpfh",
+          "cells": [
+            [
+              {
+                "text": "Hereditary persistence of HbF",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The gamma genes stay on in adult life"
+              }
+            ],
+            [
+              {
+                "text": "Harmless on its own; softens sickle cell disease and beta-thalassaemia when co-inherited"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acquired",
+          "cells": [
+            [
+              {
+                "text": "Acquired",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal genes, damaged molecule"
+              }
+            ],
+            [
+              {
+                "text": "Methaemoglobinaemia from drugs, carboxyhaemoglobin from carbon monoxide"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-switch",
+      "questionId": "q-hbs-switch"
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-tests",
+      "content": [
+        {
+          "text": "The tests. A full blood count with red cell indices and a smear come first. "
+        },
+        {
+          "text": "High-performance liquid chromatography (HPLC) is the standard test in India: it separates and measures HbA, HbA2, HbF, HbS and HbE",
+          "bold": true
+        },
+        {
+          "text": " in one run. Haemoglobin electrophoresis gives the same answer more slowly. The sickle solubility test only says HbS is present; it cannot tell trait from disease. DNA tests settle alpha-thalassaemia and are needed for prenatal diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hbs-tests-pearl",
+      "content": [
+        {
+          "text": "Transfused blood fools HPLC for about three months.",
+          "bold": true
+        },
+        {
+          "text": " Send the sample before the first transfusion, or test the parents."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-hplc",
+      "questionId": "q-hbs-hplc"
+    },
+    {
+      "type": "heading",
+      "id": "h-hbs-disease",
+      "level": 1,
+      "text": "Sickle cell disease: how it works and how it shows",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-mechanism",
+      "content": [
+        {
+          "text": "HbS comes from a single base change in the beta gene: "
+        },
+        {
+          "text": "valine replaces glutamic acid at position 6",
+          "bold": true
+        },
+        {
+          "text": ". When HbS gives up its oxygen, the molecules stick together into long polymers that bend the red cell into a rigid sickle. Low oxygen, acidosis, dehydration, cold and fever all speed polymerisation. Repeated sickling damages the membrane, so the cells are destroyed early (haemolysis), and stiff, sticky cells block small vessels with help from activated endothelium, neutrophils and platelets (vaso-occlusion). Haemolysis also releases free haemoglobin, which mops up nitric oxide and stiffens vessels."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hbs-genotypes",
+      "caption": "Sickle genotypes, from mildest to most severe",
+      "rowHeaders": true,
+      "columns": [
+        "Genotype",
+        "What it is",
+        "How it behaves"
+      ],
+      "rows": [
+        {
+          "id": "r-as",
+          "cells": [
+            [
+              {
+                "text": "HbAS (sickle cell trait)"
+              }
+            ],
+            [
+              {
+                "text": "One sickle gene, one normal"
+              }
+            ],
+            [
+              {
+                "text": "Not a disease. Normal blood count. HbS about 35 to 40%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc",
+          "cells": [
+            [
+              {
+                "text": "HbSC"
+              }
+            ],
+            [
+              {
+                "text": "Sickle gene with an HbC gene"
+              }
+            ],
+            [
+              {
+                "text": "Milder anaemia; proliferative retinopathy and bone necrosis are common"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sbplus",
+          "cells": [
+            [
+              {
+                "text": "HbS/beta+ thalassaemia"
+              }
+            ],
+            [
+              {
+                "text": "Sickle gene with a beta-thalassaemia gene that still makes some HbA"
+              }
+            ],
+            [
+              {
+                "text": "Usually milder"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ss",
+          "cells": [
+            [
+              {
+                "text": "HbSS (sickle cell anaemia) and HbS/beta0 thalassaemia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No normal beta chain at all"
+              }
+            ],
+            [
+              {
+                "text": "The severe forms.",
+                "bold": true
+              },
+              {
+                "text": " No HbA; HbS about 80 to 95%, the rest HbF and HbA2"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-clinical",
+      "content": [
+        {
+          "text": "The picture follows the two mechanisms. "
+        },
+        {
+          "text": "Vaso-occlusion",
+          "bold": true
+        },
+        {
+          "text": " gives pain crises, painful swollen hands and feet in infants (dactylitis, often the first sign), acute chest syndrome, stroke, priapism, avascular necrosis of the femoral head, retinopathy and leg ulcers. "
+        },
+        {
+          "text": "Haemolysis",
+          "bold": true
+        },
+        {
+          "text": " gives chronic anaemia with a haemoglobin of 6 to 9 g/dL, jaundice and pigment gallstones. The kidney cannot concentrate urine (hyposthenuria), so patients dehydrate easily and wet the bed; papillary necrosis causes haematuria. The spleen infarcts itself in childhood, leaving the child "
+        },
+        {
+          "text": "functionally asplenic",
+          "bold": true
+        },
+        {
+          "text": " and open to pneumococcus, Haemophilus and Salmonella (osteomyelitis)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hbs-smear-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "469e599c36b991e55f775abfbf73d1bf9c992a66883b57d89d1e4a32a0c99a02",
+        "width": 750,
+        "height": 402
+      },
+      "alt": "Peripheral blood smear at high power: many round pink red cells, among them scattered elongated, crescent and sickle-shaped red cells, one neutrophil at the left edge, and small purple platelets.",
+      "caption": "Sickle cell disease (HbSS) on a Wright-Giemsa smear: rigid, elongated sickle cells scattered among rounder red cells. Sickle cells on a smear mean disease, not trait; in trait they are usually absent.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral blood smear with sickled red cells in sickle cell disease (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13349365/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Cureus 2026;18(6):e110547, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-hbs-spleen-pearl",
+      "content": [
+        {
+          "text": "A large spleen in an adult with HbSS is unusual: think of a milder genotype, high HbF or a co-inherited alpha-thalassaemia. "
+        },
+        {
+          "text": "Howell-Jolly bodies on the smear mean the spleen no longer works.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hbs-trait-trap",
+      "title": "Where people go wrong: calling the trait a disease",
+      "content": [
+        {
+          "text": "Sickle cell trait does not cause anaemia or pain crises. "
+        },
+        {
+          "text": "An anaemic person with trait has another cause for the anaemia, often iron deficiency.",
+          "bold": true
+        },
+        {
+          "text": " The trait does have a few real effects: painless haematuria, a urine that does not concentrate, a small risk of renal medullary carcinoma, splenic infarction at high altitude, and collapse with muscle breakdown during extreme exertion in heat. Its main importance is genetic: two carrier parents have a one in four chance of an affected child with each pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-asplenia",
+      "questionId": "q-hbs-asplenia"
+    },
+    {
+      "type": "india",
+      "id": "b-hbs-india",
+      "content": [
+        {
+          "text": "India has one of the largest numbers of people with sickle cell disease in the world, concentrated in "
+        },
+        {
+          "text": "tribal communities of central, western and southern India",
+          "bold": true
+        },
+        {
+          "text": " (Madhya Pradesh, Chhattisgarh, Maharashtra, Gujarat, Odisha, Jharkhand, Rajasthan, Telangana and the Nilgiris), with carrier rates of 1 to over 30% in different groups. Many Indian patients carry the "
+        },
+        {
+          "text": "Arab-Indian haplotype",
+          "bold": true
+        },
+        {
+          "text": ", which keeps HbF high and often makes the disease milder than in Africa, but severe disease is common. The "
+        },
+        {
+          "text": "National Sickle Cell Anaemia Elimination Mission",
+          "bold": true
+        },
+        {
+          "text": ", launched in July 2023 at Shahdol, Madhya Pradesh, aims to end sickle cell disease as a public health problem by 2047: universal screening of 7 crore people aged 0 to 40 in 17 high-burden states, a sickle cell status card for each person screened, genetic counselling before marriage and childbirth, and free care, including hydroxyurea, through Ayushman Arogya Mandirs."
+        }
+      ],
+      "sources": [
+        "Ministry of Health and Family Welfare: National Sickle Cell Anaemia Elimination Mission, operational guidelines 2023",
+        "National Health Mission: Prevention and Control of Haemoglobinopathies in India, guidelines 2016",
+        "ICMR: Colah RB et al., sickle cell disease in tribal populations of India, Indian J Med Res 2015"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hbs-crises",
+      "level": 1,
+      "text": "Crises and acute care",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-hbs-crisis-table",
+      "caption": "The acute crises and what each one needs",
+      "rowHeaders": true,
+      "columns": [
+        "Crisis",
+        "What happens",
+        "Clues",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-voc",
+          "cells": [
+            [
+              {
+                "text": "Vaso-occlusive (pain) crisis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sickled cells block bone and marrow vessels"
+              }
+            ],
+            [
+              {
+                "text": "Severe pain in back, limbs, chest; often no signs"
+              }
+            ],
+            [
+              {
+                "text": "Analgesia within an hour, opioids by the clock, fluids, warmth; look for a trigger"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acs",
+          "cells": [
+            [
+              {
+                "text": "Acute chest syndrome",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Infection, fat embolism from infarcted marrow or lung infarction"
+              }
+            ],
+            [
+              {
+                "text": "New infiltrate on chest X-ray with fever, chest pain, cough or hypoxia"
+              }
+            ],
+            [
+              {
+                "text": "Oxygen, antibiotics with atypical cover, incentive spirometry, transfusion; exchange if severe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-seq",
+          "cells": [
+            [
+              {
+                "text": "Splenic sequestration",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Blood pools in the spleen, mostly in young children"
+              }
+            ],
+            [
+              {
+                "text": "Sudden pallor, enlarging spleen, haemoglobin falls 2 g/dL or more, reticulocytes high, shock"
+              }
+            ],
+            [
+              {
+                "text": "Restore volume; small cautious transfusion (blood returns from the spleen)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aplastic",
+          "cells": [
+            [
+              {
+                "text": "Aplastic crisis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Parvovirus B19 halts red cell production for 7 to 10 days"
+              }
+            ],
+            [
+              {
+                "text": "Falling haemoglobin with "
+              },
+              {
+                "text": "reticulocytes near zero",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Transfuse; isolate from pregnant staff and other patients with haemolysis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stroke",
+          "cells": [
+            [
+              {
+                "text": "Stroke",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Large-artery narrowing, mostly in children"
+              }
+            ],
+            [
+              {
+                "text": "Weakness, speech loss, seizure"
+              }
+            ],
+            [
+              {
+                "text": "Urgent exchange transfusion to HbS below 30%, then a long-term transfusion programme"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-pain",
+      "content": [
+        {
+          "text": "A pain crisis is the commonest reason for admission. Believe the pain, and give the first dose of analgesia within an hour of arrival: "
+        },
+        {
+          "text": "an opioid such as morphine, by the clock or by patient-controlled analgesia, with paracetamol or an NSAID if the kidneys allow",
+          "bold": true
+        },
+        {
+          "text": ". Avoid pethidine, which causes seizures. Give fluids by mouth or vein without overloading. Oxygen helps only if the patient is hypoxic. Use an incentive spirometer every two hours while awake: shallow breathing from chest or rib pain is how many crises turn into acute chest syndrome."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hbs-fever-trap",
+      "title": "Where people go wrong: treating fever as a viral illness",
+      "content": [
+        {
+          "text": "A temperature of 38.5 °C or more in a child with sickle cell disease is an emergency.",
+          "bold": true
+        },
+        {
+          "text": " Without a working spleen, pneumococcal sepsis can kill within hours. Take blood cultures and give a parenteral third-generation cephalosporin such as ceftriaxone at once, before the results; add cover for Salmonella if bone pain suggests osteomyelitis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-acs",
+      "questionId": "q-hbs-acs"
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-transfusion",
+      "content": [
+        {
+          "text": "Transfusion in sickle cell disease follows two rules. "
+        },
+        {
+          "text": "Do not transfuse an uncomplicated pain crisis or the steady-state anaemia",
+          "bold": true
+        },
+        {
+          "text": ": these patients live with a haemoglobin of 6 to 9 g/dL. And "
+        },
+        {
+          "text": "do not raise the haemoglobin above about 10 to 11 g/dL with a simple transfusion",
+          "bold": true
+        },
+        {
+          "text": ", because more red cells with HbS make the blood viscous enough to cause a stroke. When HbS has to come down fast (stroke, severe acute chest syndrome, multi-organ failure), use exchange transfusion. Give phenotype-matched blood (ABO, Rh C, E and Kell) to limit alloimmunisation."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hbs-lesson",
+      "title": "A crisis that becomes acute chest syndrome",
+      "minutes": 5,
+      "reason": "Sickle crises are a run of decisions in order: name the crisis, choose the first actions, spot the chest syndrome, then pick between simple and exchange transfusion. Making each call teaches the order better than the table alone.",
+      "intro": "Walk one young woman from the emergency door to the decision on transfusion.",
+      "case": [
+        {
+          "text": "A 19-year-old woman from Chhattisgarh with "
+        },
+        {
+          "text": "HbSS",
+          "bold": true
+        },
+        {
+          "text": " arrives with 12 hours of severe pain in her back and both thighs. Temperature 37.9 °C, pulse 108, respiratory rate 18, SpO2 97% on air. Haemoglobin 7.4 g/dL (her usual is 7.8), reticulocytes 9%."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-first-hour",
+          "prompt": "First hour. Sort each action into do now or do not.",
+          "hint": "Ask of each: does it treat the pain, prevent a complication, or only treat a number?",
+          "why": "Fast opioid analgesia, fluids and an incentive spirometer are the core of a pain crisis. A transfusion for her usual haemoglobin, pethidine and oxygen for a normal saturation add harm without benefit.",
+          "bins": [
+            {
+              "id": "bn-do",
+              "label": "Do now"
+            },
+            {
+              "id": "bn-dont",
+              "label": "Do not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-morphine",
+              "text": "Morphine within the hour, then by the clock",
+              "bin": "bn-do",
+              "why": "Pain relief within an hour is the first standard of care in a crisis."
+            },
+            {
+              "id": "it-spiro",
+              "text": "Incentive spirometry every two hours while awake",
+              "bin": "bn-do",
+              "why": "Deep breaths prevent the atelectasis that turns a crisis into acute chest syndrome."
+            },
+            {
+              "id": "it-fluids",
+              "text": "Oral or IV fluids to cover her needs",
+              "bin": "bn-do",
+              "why": "She cannot concentrate urine and dehydrates easily; dehydration drives sickling."
+            },
+            {
+              "id": "it-transfuse",
+              "text": "Transfuse two units for a haemoglobin of 7.4 g/dL",
+              "bin": "bn-dont",
+              "why": "This is her steady state. An uncomplicated pain crisis is not an indication."
+            },
+            {
+              "id": "it-pethidine",
+              "text": "Pethidine for the pain",
+              "bin": "bn-dont",
+              "why": "Its metabolite norpethidine builds up and causes seizures."
+            },
+            {
+              "id": "it-oxygen",
+              "text": "High-flow oxygen for everyone in crisis",
+              "bin": "bn-dont",
+              "why": "Oxygen helps only when she is hypoxic; her saturation is 97%."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-day2",
+          "prompt": "On day 2 she has a fever of 38.8 °C, a cough and pleuritic chest pain. SpO2 92% on air. What is the most likely diagnosis?",
+          "adds": [
+            {
+              "text": "Day 2: temperature 38.8 °C, cough, right-sided chest pain on breathing, SpO2 92% on air."
+            }
+          ],
+          "hint": "What is the most dangerous chest complication of a pain crisis in an adult?",
+          "why": "Fever, chest symptoms and hypoxia during a pain crisis are acute chest syndrome until proved otherwise; a new infiltrate on the chest X-ray confirms it. It often starts 2 to 3 days into an admission.",
+          "options": [
+            {
+              "id": "op-acs",
+              "text": "Acute chest syndrome",
+              "right": true
+            },
+            {
+              "id": "op-pe",
+              "text": "Pulmonary embolism",
+              "why": "Possible in sickle cell disease, but fever, cough and an infiltrate point first to acute chest syndrome."
+            },
+            {
+              "id": "op-opioid",
+              "text": "Opioid-induced hypoventilation",
+              "why": "Opioids depress breathing but do not cause fever and pleuritic pain."
+            },
+            {
+              "id": "op-uri",
+              "text": "A viral upper respiratory infection",
+              "why": "Never settle for this with hypoxia in sickle cell disease."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-treat",
+          "prompt": "The chest X-ray shows new right lower-zone consolidation. Which treatment set is right?",
+          "hint": "Think of the causes: infection, including atypical organisms, and lung infarction.",
+          "why": "Acute chest syndrome is treated with oxygen to a saturation of 95% or more, a cephalosporin plus a macrolide for typical and atypical organisms, continued analgesia and spirometry, and transfusion.",
+          "options": [
+            {
+              "id": "op-bundle",
+              "text": "Oxygen, ceftriaxone plus azithromycin, analgesia, spirometry and a transfusion",
+              "right": true
+            },
+            {
+              "id": "op-ceft-only",
+              "text": "Ceftriaxone alone and review in 48 hours",
+              "why": "Misses atypical organisms and the transfusion that stops sickling in the lung."
+            },
+            {
+              "id": "op-stop-opioid",
+              "text": "Stop the opioids and give oxygen",
+              "why": "Uncontrolled chest pain makes breathing shallower and the chest syndrome worse."
+            },
+            {
+              "id": "op-steroid",
+              "text": "High-dose steroids",
+              "why": "Steroids trigger rebound pain crises in sickle cell disease and are not standard."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-exchange",
+          "prompt": "Twelve hours later her SpO2 is 88% on 6 L of oxygen and the infiltrate has spread to both lungs. Haemoglobin 7.0 g/dL. Which transfusion?",
+          "adds": [
+            {
+              "text": "Day 3: SpO2 88% on 6 L/min, bilateral infiltrates, respiratory rate 30."
+            }
+          ],
+          "hint": "She needs HbS down fast without making the blood thick.",
+          "why": "Severe or worsening acute chest syndrome needs exchange transfusion, which lowers HbS below 30% without raising the haemoglobin and viscosity. A simple transfusion suits mild disease when the haemoglobin is low.",
+          "options": [
+            {
+              "id": "op-exchange",
+              "text": "Red cell exchange transfusion to HbS below 30%",
+              "right": true
+            },
+            {
+              "id": "op-simple-12",
+              "text": "Simple transfusion to haemoglobin 12 g/dL",
+              "why": "Raising the haemoglobin this high with HbS still present makes the blood viscous and risks stroke."
+            },
+            {
+              "id": "op-none",
+              "text": "No transfusion; wait for the antibiotics",
+              "why": "Worsening hypoxia with spreading infiltrates is the indication for urgent exchange."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-discharge",
+          "prompt": "She recovers. What should change in her long-term care before she goes home?",
+          "why": "One episode of acute chest syndrome is an indication for hydroxyurea; it cuts pain crises and acute chest syndrome by about half.",
+          "answer": [
+            {
+              "text": "Start hydroxyurea",
+              "bold": true
+            },
+            {
+              "text": " (she has had a chest syndrome and frequent crises), confirm folic acid and her pneumococcal vaccines, teach her the warning signs, and plan contraception counselling, because hydroxyurea is stopped before a planned pregnancy."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A pain crisis gets analgesia within an hour (an opioid by the clock, never pethidine), fluids and an incentive spirometer; transfusion and oxygen only for a reason. Fever, chest pain, cough or hypoxia with a new infiltrate is acute chest syndrome: oxygen, a cephalosporin plus a macrolide, analgesia and transfusion, moving to exchange transfusion to HbS below 30% if it worsens. Afterwards, start hydroxyurea."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-aplastic",
+      "questionId": "q-hbs-aplastic"
+    },
+    {
+      "type": "heading",
+      "id": "h-hbs-longterm",
+      "level": 1,
+      "text": "Long-term care: hydroxyurea and the cures",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-hydroxyurea",
+      "content": [
+        {
+          "text": "Hydroxyurea is the one drug every doctor who sees sickle cell disease should know how to start.",
+          "bold": true
+        },
+        {
+          "text": " It raises HbF, which dilutes HbS and slows polymerisation; it also lowers neutrophils and makes red cells less sticky. In adults it roughly halves pain crises, acute chest syndrome and transfusions, and it improves survival. Current guidance offers it to every child with HbSS or HbS/beta0 from 9 months of age, whether or not they have symptoms, and to adults with three or more pain crises a year, acute chest syndrome, or anaemia that limits life."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-hu-dose",
+      "content": [
+        {
+          "text": "Dosing: start at about 15 mg/kg a day in children and 15 mg/kg in adults (lower in kidney disease), check the blood count every 4 weeks while increasing by 5 mg/kg every 8 weeks, and aim for the maximum tolerated dose (up to 35 mg/kg) that keeps "
+        },
+        {
+          "text": "neutrophils above 2,000/mm3 and platelets above 80,000/mm3",
+          "bold": true
+        },
+        {
+          "text": ". A rising MCV and HbF show it is being taken. Full benefit takes 3 to 6 months. In Indian programmes a fixed low dose of about 10 mg/kg a day is widely used and still cuts crises, though escalation gives more benefit where monitoring is possible. Stop it before a planned pregnancy and while breastfeeding."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-hu",
+      "questionId": "q-hbs-hu"
+    },
+    {
+      "type": "list",
+      "id": "b-hbs-prevention",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-penicillin",
+          "text": [
+            {
+              "text": "Penicillin prophylaxis from diagnosis to at least 5 years",
+              "bold": true
+            },
+            {
+              "text": " (penicillin V twice a day), with pneumococcal, Haemophilus and meningococcal vaccines."
+            }
+          ]
+        },
+        {
+          "id": "i-folate",
+          "text": [
+            {
+              "text": "Folic acid",
+              "bold": true
+            },
+            {
+              "text": " daily, because the marrow works hard."
+            }
+          ]
+        },
+        {
+          "id": "i-tcd",
+          "text": [
+            {
+              "text": "Transcranial Doppler every year from age 2 to 16",
+              "bold": true
+            },
+            {
+              "text": " in HbSS and HbS/beta0. A velocity of 200 cm/s or more in the middle cerebral or internal carotid artery means a high stroke risk: start regular transfusion, which cuts first strokes by about 90%."
+            }
+          ]
+        },
+        {
+          "id": "i-screen",
+          "text": [
+            {
+              "text": "Yearly checks",
+              "bold": true
+            },
+            {
+              "text": " for kidney protein, retinopathy (from about age 10), and, in adults, pulmonary hypertension by echocardiogram when symptoms suggest it."
+            }
+          ]
+        },
+        {
+          "id": "i-malaria",
+          "text": [
+            {
+              "text": "Malaria prevention",
+              "bold": true
+            },
+            {
+              "text": " where it is endemic: nets, prompt testing and treatment, because malaria triggers crises."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbs-cure",
+      "content": [
+        {
+          "text": "Newer drugs have had a mixed course. L-glutamine reduces crises modestly. Crizanlizumab, which blocks P-selectin, failed its confirmatory trial, and voxelotor, which holds HbS in its oxygenated form, was withdrawn worldwide in 2024 after more deaths and crises in later studies. "
+        },
+        {
+          "text": "The only established cure is allogeneic stem cell transplantation",
+          "bold": true
+        },
+        {
+          "text": ", best from a matched sibling in childhood, with over 90% survival free of disease. Gene therapies approved in 2023 (exagamglogene autotemcel, which edits the BCL11A enhancer to switch HbF back on, and lovotibeglogene autotemcel, which adds an anti-sickling beta gene) cure most patients treated, but cost and the need for myeloablative conditioning keep them out of reach for most."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbs-q-tcd",
+      "questionId": "q-hbs-tcd"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hbs-hu-pearl",
+      "content": [
+        {
+          "text": "Hydroxyurea is cheap, oral and given once a day.",
+          "bold": true
+        },
+        {
+          "text": " In India it is the single biggest step that changes the course of the disease, more than any new drug."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hbs-summary",
+      "points": [
+        {
+          "id": "p-tetramer",
+          "text": [
+            {
+              "text": "HbA α2β2 about 97%, HbA2 α2δ2 2 to 3.5%, HbF α2γ2 under 1%; four alpha genes on chromosome 16, two beta genes on chromosome 11."
+            }
+          ]
+        },
+        {
+          "id": "p-switch",
+          "text": [
+            {
+              "text": "HbF falls by 6 months, so beta-chain diseases show after 6 months; HPLC is the test, sent before any transfusion."
+            }
+          ]
+        },
+        {
+          "id": "p-mech",
+          "text": [
+            {
+              "text": "HbS: valine for glutamic acid at beta 6; deoxygenated HbS polymerises; vaso-occlusion plus haemolysis."
+            }
+          ]
+        },
+        {
+          "id": "p-trait",
+          "text": [
+            {
+              "text": "Trait (HbS 35 to 40%) is not a disease: haematuria, hyposthenuria, rare renal medullary carcinoma."
+            }
+          ]
+        },
+        {
+          "id": "p-spleen",
+          "text": [
+            {
+              "text": "Autosplenectomy: Howell-Jolly bodies, pneumococcal sepsis; fever is an emergency; penicillin to age 5."
+            }
+          ]
+        },
+        {
+          "id": "p-crises",
+          "text": [
+            {
+              "text": "Crises: pain, acute chest, sequestration, aplastic (parvovirus, reticulocytes near zero), stroke."
+            }
+          ]
+        },
+        {
+          "id": "p-transfuse",
+          "text": [
+            {
+              "text": "Do not transfuse a simple pain crisis; never simple-transfuse above 10 to 11 g/dL; exchange to HbS under 30% for stroke or severe acute chest syndrome."
+            }
+          ]
+        },
+        {
+          "id": "p-hu",
+          "text": [
+            {
+              "text": "Hydroxyurea raises HbF: offer from 9 months in HbSS; titrate to neutrophils above 2,000/mm3."
+            }
+          ]
+        },
+        {
+          "id": "p-tcd",
+          "text": [
+            {
+              "text": "TCD yearly age 2 to 16: 200 cm/s or more means chronic transfusion."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: tribal belt of central, western and southern India; Mission 2023 aims at 2047 with screening of 7 crore people aged 0 to 40."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hbs-switch",
+      "stem": "A 7-month-old boy from Odisha is brought with painful, swollen hands and feet. His newborn period was unremarkable. Why did his sickle cell disease not show at birth?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HbF made of alpha and gamma chains carried most of his oxygen until about 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Maternal antibodies protected his red cells from sickling"
+        },
+        {
+          "key": "C",
+          "text": "The beta-globin gene is not inherited until after birth"
+        },
+        {
+          "key": "D",
+          "text": "Neonatal red cells lack the membrane protein that HbS binds to"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Maternal antibodies do protect infants from infection, so the idea feels familiar, but they do nothing to stop HbS polymerising.",
+          "C": "Disease appearing at 6 months sounds like something switching on, but genes are inherited at conception; what changes is which globin gene is active.",
+          "D": "Membrane changes do matter in sickling, so this sounds mechanistic, but HbS polymerises inside the cell regardless of the membrane."
+        },
+        "whyRight": "Gamma chains replace beta chains before birth, so a fetus with two sickle genes makes HbF, not HbS. As HbF falls over the first 6 months, HbS takes over and dactylitis, often the first sign, appears.",
+        "memoryCues": [
+          "Gamma to beta by 6 months: beta diseases wait for the switch."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Antibodies do not affect polymerisation.",
+          "C": "Inherited at conception; expressed later.",
+          "D": "No such protein; polymerisation is intracellular."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haemoglobin",
+        "sickle cell"
+      ],
+      "teaches": [
+        "b-hbs-switch"
+      ]
+    },
+    {
+      "id": "q-hbs-hplc",
+      "stem": "A couple, both from a high-prevalence district of Maharashtra, want to know if they carry the sickle gene. Which single test best tells them whether each has trait, disease or neither?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sickle solubility test"
+        },
+        {
+          "key": "B",
+          "text": "Haemoglobin HPLC"
+        },
+        {
+          "key": "C",
+          "text": "Peripheral smear"
+        },
+        {
+          "key": "D",
+          "text": "Red cell osmotic fragility"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The solubility test is cheap and used in field screening, so it feels like the sickle test. But it is positive in both trait and disease and cannot tell them apart.",
+          "C": "Sickle cells on a smear feel like proof, but they are usually absent in trait.",
+          "D": "Osmotic fragility is a red cell test, but it is used for hereditary spherocytosis; thalassaemia cells resist lysis, which does not identify HbS."
+        },
+        "whyRight": "HPLC measures each haemoglobin: about 35 to 40% HbS with HbA in trait, no HbA and HbS over 80% in HbSS, and the HbA2 and HbF that point to a co-inherited thalassaemia. A positive solubility screen in the mission is confirmed by HPLC.",
+        "memoryCues": [
+          "Solubility screens, HPLC sorts."
+        ],
+        "allOptions": {
+          "A": "Screens only; cannot separate trait from disease.",
+          "B": "Correct.",
+          "C": "Insensitive for trait.",
+          "D": "Test for spherocytosis."
+        },
+        "references": [
+          {
+            "source": "National Sickle Cell Anaemia Elimination Mission guidelines 2023"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sickle cell",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-hbs-tests"
+      ]
+    },
+    {
+      "id": "q-hbs-asplenia",
+      "stem": "A 14-year-old with HbSS has no palpable spleen. Her smear shows sickle cells, target cells and small round dark inclusions in some red cells. Which infection is she most at risk of?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pneumococcal septicaemia"
+        },
+        {
+          "key": "B",
+          "text": "Pneumocystis pneumonia"
+        },
+        {
+          "key": "C",
+          "text": "Cytomegalovirus colitis"
+        },
+        {
+          "key": "D",
+          "text": "Invasive aspergillosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pneumocystis is the textbook infection of an immune defect, so it comes to mind, but it follows T-cell loss, not loss of the spleen.",
+          "C": "CMV is a classic infection of immunosuppressed patients, but asplenia does not raise its risk.",
+          "D": "Aspergillus follows neutropenia; her neutrophils are normal or high."
+        },
+        "whyRight": "The inclusions are Howell-Jolly bodies, nuclear remnants a working spleen would remove. Autosplenectomy leaves her open to encapsulated bacteria, above all Streptococcus pneumoniae, which is why fever is an emergency and penicillin and vaccines are given.",
+        "memoryCues": [
+          "No spleen: encapsulated organisms (pneumococcus, Haemophilus, meningococcus) and Salmonella."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "T-cell defect.",
+          "C": "T-cell defect.",
+          "D": "Neutropenia."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sickle cell",
+        "asplenia"
+      ],
+      "teaches": [
+        "b-hbs-clinical",
+        "b-hbs-spleen-pearl"
+      ]
+    },
+    {
+      "id": "q-hbs-acs",
+      "stem": "A 22-year-old man with HbSS, admitted with a pain crisis, develops fever of 38.6 °C, cough and SpO2 91% on day 3. Chest X-ray shows a new left lower-zone infiltrate. Which treatment is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oxygen, ceftriaxone plus azithromycin, incentive spirometry and transfusion"
+        },
+        {
+          "key": "B",
+          "text": "Stop opioids, start oxygen and observe"
+        },
+        {
+          "key": "C",
+          "text": "Intravenous methylprednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Amoxicillin by mouth and discharge"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Opioids can depress breathing, so stopping them feels safe, but uncontrolled pain makes breathing shallower and worsens the chest syndrome.",
+          "C": "Steroids help many inflammatory lung conditions, but in sickle cell disease they trigger rebound pain crises.",
+          "D": "A lobar infiltrate with fever looks like ordinary pneumonia, but hypoxia in sickle cell disease is acute chest syndrome, which can kill within a day."
+        },
+        "whyRight": "This is acute chest syndrome. Treat with oxygen, a cephalosporin plus a macrolide for typical and atypical organisms, continued analgesia, incentive spirometry and transfusion, moving to exchange if it worsens.",
+        "memoryCues": [
+          "New infiltrate plus fever or chest symptoms in SCD = acute chest syndrome."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Pain control is part of treatment.",
+          "C": "Rebound crises.",
+          "D": "Underestimates a lethal complication."
+        },
+        "references": [
+          {
+            "source": "NHLBI Evidence-Based Management of Sickle Cell Disease, Expert Panel Report 2014"
+          },
+          {
+            "source": "BSH guideline on management of acute chest syndrome in sickle cell disease 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sickle cell",
+        "acute chest syndrome"
+      ],
+      "teaches": [
+        "b-hbs-crisis-table"
+      ]
+    },
+    {
+      "id": "q-hbs-aplastic",
+      "stem": "A 6-year-old with HbSS has had a mild fever for a week and is now very pale. Haemoglobin is 3.8 g/dL (usual 7.5), reticulocytes 0.2%, spleen not palpable. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parvovirus B19 infection"
+        },
+        {
+          "key": "B",
+          "text": "Splenic sequestration"
+        },
+        {
+          "key": "C",
+          "text": "Hyperhaemolysis after transfusion"
+        },
+        {
+          "key": "D",
+          "text": "Iron deficiency"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sequestration also drops the haemoglobin fast in a child, but the spleen enlarges and reticulocytes are high.",
+          "C": "Hyperhaemolysis is a rapid fall, but it follows a recent transfusion and the reticulocytes are usually raised.",
+          "D": "Iron deficiency does occur in sickle cell disease, but it develops over months, not a week."
+        },
+        "whyRight": "Parvovirus B19 infects red cell precursors and stops production for about a week. In a person whose red cells live 10 to 20 days, that gives a sudden, severe anaemia with reticulocytes near zero: the aplastic crisis. Transfuse and isolate.",
+        "memoryCues": [
+          "Low Hb plus no reticulocytes in haemolysis: parvovirus."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Big spleen, high reticulocytes.",
+          "C": "Follows transfusion.",
+          "D": "Too fast."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sickle cell",
+        "crisis"
+      ],
+      "teaches": [
+        "b-hbs-crisis-table"
+      ]
+    },
+    {
+      "id": "q-hbs-hu",
+      "stem": "A 24-year-old woman with HbSS has had four admissions for pain crises this year. Which drug most reduces her crises, and how does it work?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydroxyurea, by raising HbF"
+        },
+        {
+          "key": "B",
+          "text": "Folic acid, by supporting red cell production"
+        },
+        {
+          "key": "C",
+          "text": "Penicillin V, by preventing infection-triggered crises"
+        },
+        {
+          "key": "D",
+          "text": "Iron, by correcting the anaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Folic acid is given to every patient, so it feels like a disease-modifying drug, but it only prevents folate deficiency.",
+          "C": "Infection does trigger crises, but penicillin prophylaxis is for young children and does not cut adult pain crises.",
+          "D": "Correcting anaemia sounds helpful, but most patients are iron-replete or overloaded, and more red cells with HbS do not prevent sickling."
+        },
+        "whyRight": "Hydroxyurea switches gamma chains back on. HbF dilutes HbS and interrupts polymers, roughly halving pain crises and acute chest syndrome.",
+        "memoryCues": [
+          "Hydroxyurea: F for fetal haemoglobin, F for fewer crises."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Supportive only.",
+          "C": "Childhood prophylaxis.",
+          "D": "Not indicated and may harm."
+        },
+        "references": [
+          {
+            "source": "NHLBI Evidence-Based Management of Sickle Cell Disease, Expert Panel Report 2014"
+          },
+          {
+            "source": "National Sickle Cell Anaemia Elimination Mission guidelines 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sickle cell",
+        "hydroxyurea"
+      ],
+      "teaches": [
+        "b-hbs-hydroxyurea"
+      ]
+    },
+    {
+      "id": "q-hbs-tcd",
+      "stem": "A 5-year-old with HbSS has a transcranial Doppler showing a middle cerebral artery velocity of 215 cm/s. She has never had neurological symptoms. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start regular transfusions"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the Doppler in 1 year"
+        },
+        {
+          "key": "C",
+          "text": "Start aspirin"
+        },
+        {
+          "key": "D",
+          "text": "MRI brain, and treat only if it shows an infarct"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She has no symptoms, so watching feels reasonable, but 200 cm/s or more carries a high stroke risk and regular transfusion prevents most first strokes.",
+          "C": "Aspirin prevents atherosclerotic strokes, but sickle strokes come from large-artery narrowing driven by sickling.",
+          "D": "Imaging before acting feels careful, but the Doppler velocity alone is the indication; waiting for an infarct defeats prevention."
+        },
+        "whyRight": "TCD of 200 cm/s or more means a high stroke risk. The STOP trial showed regular transfusion keeping HbS below 30% cuts first strokes by about 90%; hydroxyurea may later replace transfusion after a year in selected children.",
+        "memoryCues": [
+          "Doppler 200: transfuse before the stroke."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Wrong mechanism.",
+          "D": "Delays prevention."
+        },
+        "references": [
+          {
+            "source": "Adams RJ et al., STOP trial, N Engl J Med 1998"
+          },
+          {
+            "source": "NHLBI Expert Panel Report 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sickle cell",
+        "stroke"
+      ],
+      "teaches": [
+        "b-hbs-prevention"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hbs-adult-hb",
+      "front": "Adult haemoglobin fractions?",
+      "back": "HbA (α2β2) about 97%, HbA2 (α2δ2) 2 to 3.5%, HbF (α2γ2) under 1%.",
+      "sourceBlockId": "b-hbs-structure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-genes",
+      "front": "How many alpha and beta globin genes does a person have, and where?",
+      "back": "Four alpha genes (two on each chromosome 16); two beta genes (one on each chromosome 11).",
+      "sourceBlockId": "b-hbs-structure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-switch",
+      "front": "Why do beta-chain diseases appear after 6 months of age?",
+      "back": "HbF (α2γ2) carries oxygen until the gamma-to-beta switch is complete at about 6 months.",
+      "sourceBlockId": "b-hbs-switch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-hplc",
+      "front": "Why send HPLC before the first transfusion?",
+      "back": "Donor HbA masks the result for about three months; otherwise test the parents.",
+      "sourceBlockId": "b-hbs-tests-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-mutation",
+      "front": "The HbS mutation?",
+      "back": "Valine replaces glutamic acid at position 6 of the beta chain; deoxygenated HbS polymerises.",
+      "sourceBlockId": "b-hbs-mechanism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-dactylitis",
+      "front": "Often the first sign of sickle cell disease in an infant?",
+      "back": "Dactylitis: painful swollen hands and feet, from about 6 months.",
+      "sourceBlockId": "b-hbs-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-trait",
+      "front": "Sickle cell trait: what it does and does not do",
+      "back": "No anaemia or crises. Haematuria, hyposthenuria, rare renal medullary carcinoma, exertional rhabdomyolysis, splenic infarction at altitude.",
+      "sourceBlockId": "b-hbs-trait-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-hj",
+      "front": "Howell-Jolly bodies in sickle cell disease mean?",
+      "back": "Autosplenectomy: risk of pneumococcal and other encapsulated bacterial sepsis.",
+      "sourceBlockId": "b-hbs-spleen-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-mission",
+      "front": "National Sickle Cell Anaemia Elimination Mission: launch and goal",
+      "back": "Launched July 2023 at Shahdol, MP; end SCD as a public health problem by 2047; screen 7 crore people aged 0 to 40 in 17 states.",
+      "sourceBlockId": "b-hbs-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-acs",
+      "front": "Acute chest syndrome: definition",
+      "back": "New infiltrate on chest X-ray with fever, chest pain, cough, tachypnoea or hypoxia in sickle cell disease.",
+      "sourceBlockId": "b-hbs-crisis-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-aplastic",
+      "front": "Aplastic crisis in sickle cell disease: cause and clue",
+      "back": "Parvovirus B19; sudden fall in haemoglobin with reticulocytes near zero.",
+      "sourceBlockId": "b-hbs-crisis-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-fever",
+      "front": "Fever of 38.5 °C in a child with sickle cell disease?",
+      "back": "An emergency: blood cultures and parenteral ceftriaxone at once.",
+      "sourceBlockId": "b-hbs-fever-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-pethidine",
+      "front": "Which opioid to avoid in a sickle pain crisis, and why?",
+      "back": "Pethidine: norpethidine accumulates and causes seizures.",
+      "sourceBlockId": "b-hbs-pain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-viscosity",
+      "front": "Simple transfusion ceiling in sickle cell disease?",
+      "back": "Do not exceed about 10 to 11 g/dL; use exchange to bring HbS below 30%.",
+      "sourceBlockId": "b-hbs-transfusion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-hu",
+      "front": "Hydroxyurea in sickle cell disease: who and how it works",
+      "back": "Raises HbF. Offer to all children with HbSS or HbS/beta0 from 9 months, and adults with frequent crises or acute chest syndrome.",
+      "sourceBlockId": "b-hbs-hydroxyurea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-hu-target",
+      "front": "Hydroxyurea titration limits?",
+      "back": "Increase to the maximum tolerated dose (up to 35 mg/kg) keeping neutrophils above 2,000/mm3 and platelets above 80,000/mm3.",
+      "sourceBlockId": "b-hbs-hu-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-tcd",
+      "front": "Transcranial Doppler in sickle cell disease",
+      "back": "Yearly from age 2 to 16; 200 cm/s or more: regular transfusion (cuts first strokes about 90%).",
+      "sourceBlockId": "b-hbs-prevention",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbs-cure",
+      "front": "Curative options in sickle cell disease?",
+      "back": "Matched sibling stem cell transplant; gene therapy (exa-cel, lovo-cel, approved 2023).",
+      "sourceBlockId": "b-hbs-cure",
+      "kind": "manual"
+    }
+  ]
+}
