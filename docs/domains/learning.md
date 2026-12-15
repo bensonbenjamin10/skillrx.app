@@ -856,6 +856,16 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `test/ink.integration.test.ts` (narrative, order-free erase, Undo first, republish and Keep here, withdrawn note,
   ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound, a queue in
   order with errors in place, the guard stopping a queue, room made on a full note, the 30-day cleanup).
+- **App: showing ink (R1-166, behind `EXPO_PUBLIC_PEN`).** The reader lists a note's ink once when it opens
+  (`useNoteInk`; a failed load logs `READER_INK_LOAD_FAILED` and never blocks reading) and sorts each block's strokes
+  with the shared engine (`apps/learner/src/reader/ink/engine`): `px` ink is measured from the top left of the block's
+  drawn view in `BlockView` (the view Rx's ring goes round) and shows over the words only where the platform, the
+  reader's layout version (`INK_LAYOUT`) and the text scale are the frame's and the width (the column's, or the
+  block's own where `blockWidths` lists it) is within 1 px of it; elsewhere, and always on the web, it is a card after
+  the block ("Your ink · Written on your tablet", "See it as written"). `box` ink scales over its picture. A stroke
+  with `fits: false` is a dimmed card with Delete (one change, `erase`) and Keep it (one change, `keep`), each a
+  single PUT with a new change id and step 1 (no queue before R1-168). A list judged on another version than the one
+  on screen shows every stroke in a card, without buttons.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
