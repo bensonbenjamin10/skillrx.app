@@ -1,0 +1,32 @@
+# Media plan: acromegaly, Cushing disease and TSH-secreting adenomas (ch. 380, topic 2 of 2)
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
+placed, no video, no lesson (the chapter's lesson is in `pituitary-adenoma-prolactinoma`).
+
+- `h-ac-dx`: wanted, not found. A photograph of acromegalic hands and feet next to normal, or a hand X-ray with
+  tufting, would teach the change. The one CC BY candidate found (Cureus 2026;18(9):e117024, Figure 1) was rejected:
+  a shoe brand name is visible and the patient also had amyloidosis. Facial photographs rejected (identifiable).
+- `h-ac-tx`: none. Drugs are a table and the sequence an algorithm.
+- `h-cd`: none. A petrosal sinus sampling diagram would help; not found with a clear open licence in the time cap.
+- `h-tsh`: none. The differential is a table.
+
+## Drafting notes (builder, 15 Dec 2026)
+
+- Source: Harrison's 21e, chapter 380; `source.pages` 2902 to 2917 (whole chapter).
+- Scope: Cushing disease only from the pituitary step on; proving cortisol excess and ACTH dependence is in
+  `adrenal-cushing` (ch. 386), and the BIPSS thresholds here match that note. Prolactinoma and non-functioning
+  adenomas in `pituitary-adenoma-prolactinoma`.
+- Tuning: 4 sections, 32 blocks, 7 questions (2, 2, 2, 1), 17 cards (5, 4, 4, 4), 0 pictures.
+
+## Verify
+
+1. 2024 Acromegaly Consensus (Giustina et al, Pituitary 2024): high IGF-1 with features is diagnostic; GH nadir
+   cut-off after OGTT (1 µg/L used here; check whether 0.4 µg/L is retained for ultrasensitive assays); remission
+   defined by normal IGF-1, random GH under 1 µg/L.
+2. Surgical cure rates (micro 80 to 90%, macro lower); IGF-1 at 12 weeks.
+3. First-generation SRL efficacy ("a third to a half"); pegvisomant "most"; cabergoline for mild disease.
+4. Cushing disease: 2021 consensus thresholds (10 mm, 6 to 9 mm, under 6 mm); up to 4 in 10 MRI-negative;
+   recurrence about 1 in 4 over 10 years; Nelson syndrome wording.
+5. TSH-oma: share under 1%; SRL control "most"; alpha-subunit/TSH ratio not stated numerically.
+6. India block: PM-JAY neurosurgery package includes transsphenoidal pituitary surgery (confirm package name in
+   HBP 2.0 or 2022); SRL and pegvisomant affordability stated generally.

@@ -45,3 +45,14 @@ Licences checked from PMC13659184.1.json and PMC13789287.1.json: `license_code` 
    more falls and fractures, JAMA 2010).
 9. CNNS 2016-18 figures (14%, 18%, 24% below 12 ng/mL; urban and northern excess); Aparna P et al 2018; FSSAI 2018
    fortification standards for oil and milk.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed against the Second International Workshop guidelines (Khan AA et al, JBMR 2022, endocrinology.org copy):
+  diagnosis on two occasions at least 2 weeks apart; permanent after 12 months; post-surgical about 75%; targets
+  low-normal or just below calcium, normal urine calcium, normal magnesium, avoid hyperphosphataemia.
+- Item 4 fixed: the 2022 guidelines give no calcium-phosphate product target; "below 55" removed.
+- Item 8 fixed: daily alternative to the weekly load changed to "about 6,000 IU a day for 8 weeks".
+- Confirmed from knowledge: items 1, 2, 3, 5 (EMA Nov 2023, FDA Aug 2024, PaTHway JBMR 2023), 6, 7, 9 (CNNS 14/18/24%;
+  Aparna P et al JFMPC 2018; FSSAI 2018). Not re-checked online: Sanders 2010 trial details.
+- Consistent with lytes-potassium (calcium gluconate, magnesium) and ckd-complications (CKD-MBD).

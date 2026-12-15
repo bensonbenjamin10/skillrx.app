@@ -44,3 +44,16 @@ CT of the abdomen. Red circles: polycystic kidneys."
 9. Tolvaptan availability and indication in India (generic, hyponatraemia): confirm CDSCO status for ADPKD.
 10. ADTKD gene features (UMOD, MUC1, REN, HNF1B); belzutifan for VHL tumours; TSC2/PKD1 contiguous gene syndrome.
 11. Image: the source calls the CT non-contrast; the alt text avoids "enhancing".
+
+### Reviewer check (15 Dec 2026), against the KDIGO 2025 ADPKD executive summary (Kidney Int 2025;107:234-254)
+
+- Confirmed: MRI >10 cysts diagnoses, <5 excludes (16 to 40); tolvaptan for adults with eGFR ≥25 at risk of rapid
+  progression; rapid markers MIC 1C-1E, eGFR fall ≥3/year over 3 to 5 years, PROPKD >6; pooled eGFR difference 1.3
+  mL/min/1.73 m²/year; LFTs monthly for 18 months then 3-monthly; start 45/15 mg; cyst infection 4 to 6 weeks of antibiotics;
+  water at least 2 to 3 L/day with eGFR ≥30; prevalence about 1 per 1000 by genetics.
+- Fixed: BP target is ≤110/75 on home readings for ages 18 to 49 with CKD G1-G2 (KDIGO 2025 recommends, not suggests);
+  HALT-PKD enrolled ages 15 to 49; ≥50 or G3-G5 systolic <120. Aneurysm screening indications rewritten to KDIGO 2025
+  (personal SAH, or family history of ICA, SAH or unexplained sudden death; discuss for de novo or unknown family history,
+  before major surgery, transplant work-up or pregnancy, on request); "high-risk job" removed. Bosniak III-IV wording no
+  longer says "usually removed". Memory cue "one decade earlier" corrected to two decades.
+- Still uncertain: 9 (CDSCO status of tolvaptan for ADPKD); text claims only hyponatraemia use.

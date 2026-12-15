@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "osteo-diagnosis",
+    "title": "Osteoporosis: risk, DXA, FRAX and who to treat",
+    "book": "harrisons-21e",
+    "chapter": 411,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Low bone density",
+      "Osteopenia",
+      "DXA scan",
+      "Bone densitometry",
+      "T-score",
+      "FRAX",
+      "Fragility fracture",
+      "Secondary osteoporosis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3191,
+      "to": 3208
+    },
+    "guidelines": [
+      "Endocrine Society: osteoporosis in postmenopausal women (2019; romosozumab update 2020)",
+      "AACE/ACE: clinical practice guidelines for postmenopausal osteoporosis (2020 update)",
+      "Indian Menopause Society: postmenopausal osteoporosis guidelines (2020)",
+      "ISCD official positions (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-osd-define",
+    "q-osd-frax"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-osd-biology",
+      "level": 1,
+      "text": "What osteoporosis is and why bones break",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-osd-define",
+      "content": [
+        {
+          "text": "Osteoporosis is a skeletal disease of "
+        },
+        {
+          "text": "low bone mass and damaged microarchitecture that makes bone fragile",
+          "bold": true
+        },
+        {
+          "text": ". It is silent until a bone breaks. It can be diagnosed in two ways. By density: a "
+        },
+        {
+          "text": "DXA T-score of -2.5 or lower",
+          "bold": true
+        },
+        {
+          "text": " at the lumbar spine, total hip, femoral neck or one-third radius. By fracture: a "
+        },
+        {
+          "text": "fragility fracture of the hip or spine",
+          "bold": true
+        },
+        {
+          "text": ", whatever the T-score. A fragility fracture is one from a fall from standing height or less, or with no trauma. Many guidelines also call osteoporosis when a T-score between -1.0 and -2.5 comes with a fragility fracture of the proximal humerus, pelvis or distal forearm, or with a high FRAX score."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osd-remodel",
+      "content": [
+        {
+          "text": "Adult bone is renewed in small packets called remodelling units. "
+        },
+        {
+          "text": "Osteoclasts dig a cavity over about 3 weeks; osteoblasts take about 3 months to fill it.",
+          "bold": true
+        },
+        {
+          "text": " When resorption outruns formation, each cycle leaves a small deficit. Three signals set the balance. "
+        },
+        {
+          "text": "RANKL",
+          "bold": true
+        },
+        {
+          "text": " from osteoblast-lineage cells and osteocytes switches osteoclasts on; "
+        },
+        {
+          "text": "osteoprotegerin (OPG)",
+          "bold": true
+        },
+        {
+          "text": " is its decoy receptor. "
+        },
+        {
+          "text": "Sclerostin",
+          "bold": true
+        },
+        {
+          "text": " from osteocytes blocks Wnt signalling and so holds osteoblasts back. Oestrogen restrains RANKL, so the first years after menopause bring fast loss, mostly of trabecular bone in the spine. Peak bone mass is reached by about the late twenties; genes set most of it, and diet, exercise and puberty timing the rest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-osd-targets",
+      "caption": "Bone pathways and the drugs that act on them",
+      "rowHeaders": true,
+      "columns": [
+        "Pathway",
+        "What it does",
+        "Drug that acts here"
+      ],
+      "rows": [
+        {
+          "id": "r-rankl",
+          "cells": [
+            [
+              {
+                "text": "RANKL on osteoclast precursors"
+              }
+            ],
+            [
+              {
+                "text": "Forms and activates osteoclasts"
+              }
+            ],
+            [
+              {
+                "text": "Denosumab (antibody to RANKL)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fpps",
+          "cells": [
+            [
+              {
+                "text": "Farnesyl pyrophosphate synthase in osteoclasts"
+              }
+            ],
+            [
+              {
+                "text": "Keeps osteoclasts alive and working"
+              }
+            ],
+            [
+              {
+                "text": "Bisphosphonates (bind bone mineral, taken up by osteoclasts)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pth1r",
+          "cells": [
+            [
+              {
+                "text": "PTH type 1 receptor"
+              }
+            ],
+            [
+              {
+                "text": "Intermittent signalling builds bone; continuous signalling resorbs it"
+              }
+            ],
+            [
+              {
+                "text": "Teriparatide, abaloparatide (daily injection)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sost",
+          "cells": [
+            [
+              {
+                "text": "Sclerostin"
+              }
+            ],
+            [
+              {
+                "text": "Brakes Wnt signalling and bone formation"
+              }
+            ],
+            [
+              {
+                "text": "Romosozumab (antibody to sclerostin: builds bone and cuts resorption)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-er",
+          "cells": [
+            [
+              {
+                "text": "Oestrogen receptor"
+              }
+            ],
+            [
+              {
+                "text": "Restrains resorption"
+              }
+            ],
+            [
+              {
+                "text": "Menopausal hormone therapy, raloxifene (SERM)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-osd-cascade-pearl",
+      "content": [
+        {
+          "text": "A fracture is the strongest predictor of the next fracture.",
+          "bold": true
+        },
+        {
+          "text": " After a vertebral fracture the risk of another rises several-fold, and the excess is highest in the first 1 to 2 years (imminent risk). Treat the patient in front of you with the fresh fracture now, not after the next one."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-osd-osteomalacia-trap",
+      "title": "Where people go wrong: a low T-score is not always osteoporosis",
+      "content": [
+        {
+          "text": "DXA measures mineral, not the cause of low mineral. "
+        },
+        {
+          "text": "Osteomalacia",
+          "bold": true
+        },
+        {
+          "text": " (poor mineralisation from vitamin D deficiency or low phosphate) also gives a low T-score. Diffuse bone pain, proximal muscle weakness, a raised alkaline phosphatase, low or low-normal calcium and phosphate, a low 25(OH)D or Looser zones point to it. Treating osteomalacia with a bisphosphonate before vitamin D and calcium are replaced can drop the calcium. Check the basic bloods first (see calcium-hypocalcaemia)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-osd-define",
+      "questionId": "q-osd-define"
+    },
+    {
+      "type": "heading",
+      "id": "h-osd-risk",
+      "level": 1,
+      "text": "Who is at risk: risk factors and secondary causes",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-osd-riskfactors",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age",
+          "text": [
+            {
+              "text": "Age and female sex.",
+              "bold": true
+            },
+            {
+              "text": " Risk doubles roughly each decade after 50."
+            }
+          ]
+        },
+        {
+          "id": "i-prior",
+          "text": [
+            {
+              "text": "A previous fragility fracture",
+              "bold": true
+            },
+            {
+              "text": ", and a parent with a hip fracture."
+            }
+          ]
+        },
+        {
+          "id": "i-bmi",
+          "text": [
+            {
+              "text": "Low body weight",
+              "bold": true
+            },
+            {
+              "text": " (BMI under about 19 to 20 kg/m2)."
+            }
+          ]
+        },
+        {
+          "id": "i-steroid",
+          "text": [
+            {
+              "text": "Oral glucocorticoids",
+              "bold": true
+            },
+            {
+              "text": " for 3 months or more, at any dose of 2.5 mg prednisolone a day or above."
+            }
+          ]
+        },
+        {
+          "id": "i-habits",
+          "text": [
+            {
+              "text": "Smoking, alcohol of 3 units a day or more",
+              "bold": true
+            },
+            {
+              "text": ", and little physical activity."
+            }
+          ]
+        },
+        {
+          "id": "i-falls",
+          "text": [
+            {
+              "text": "Falls",
+              "bold": true
+            },
+            {
+              "text": ": poor vision, sedatives, postural hypotension, weak legs. Most hip fractures follow a sideways fall."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-osd-secondary",
+      "caption": "Secondary causes to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Causes"
+      ],
+      "rows": [
+        {
+          "id": "r-endo",
+          "cells": [
+            [
+              {
+                "text": "Endocrine"
+              }
+            ],
+            [
+              {
+                "text": "Hypogonadism (including early menopause, anorexia nervosa), hyperthyroidism or thyroxine excess, primary hyperparathyroidism (see calcium-hyperparathyroidism), Cushing syndrome, diabetes (type 1 more than type 2), acromegaly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gi",
+          "cells": [
+            [
+              {
+                "text": "Gut and liver"
+              }
+            ],
+            [
+              {
+                "text": "Coeliac disease, inflammatory bowel disease, bariatric surgery, chronic liver disease, malabsorption"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drugs",
+          "cells": [
+            [
+              {
+                "text": "Drugs"
+              }
+            ],
+            [
+              {
+                "text": "Glucocorticoids, aromatase inhibitors, androgen deprivation therapy, enzyme-inducing antiepileptics, long-term heparin, thiazolidinediones, high-dose thyroxine, long-term proton pump inhibitors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            [
+              {
+                "text": "Blood and marrow"
+              }
+            ],
+            [
+              {
+                "text": "Multiple myeloma, MGUS, systemic mastocytosis, thalassaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Other"
+              }
+            ],
+            [
+              {
+                "text": "Rheumatoid arthritis, CKD (bone disease of CKD-MBD), HIV, COPD, immobilisation, osteogenesis imperfecta"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osd-men",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "men",
+          "bold": true
+        },
+        {
+          "text": ", half or more have a secondary cause, most often "
+        },
+        {
+          "text": "hypogonadism, glucocorticoids or alcohol",
+          "bold": true
+        },
+        {
+          "text": ". Androgen deprivation for prostate cancer is a strong and growing cause. In premenopausal women and young men, a fracture or a low Z-score should always prompt a search for a cause before any drug."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-osd-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-basic",
+          "text": [
+            {
+              "text": "Everyone:",
+              "bold": true
+            },
+            {
+              "text": " complete blood count, calcium (corrected), phosphate, alkaline phosphatase, creatinine and eGFR, liver tests, 25(OH)D, TSH."
+            }
+          ]
+        },
+        {
+          "id": "i-men",
+          "text": [
+            {
+              "text": "Men:",
+              "bold": true
+            },
+            {
+              "text": " morning total testosterone."
+            }
+          ]
+        },
+        {
+          "id": "i-select",
+          "text": [
+            {
+              "text": "When suggested:",
+              "bold": true
+            },
+            {
+              "text": " serum protein electrophoresis with free light chains (myeloma), tissue transglutaminase IgA (coeliac), PTH, 24-hour urine calcium, overnight dexamethasone suppression test, serum tryptase."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-osd-young-trap",
+      "title": "Where people go wrong: a young patient with low bone density",
+      "content": [
+        {
+          "text": "In a woman before menopause or a man under 50, "
+        },
+        {
+          "text": "use the Z-score, not the T-score",
+          "bold": true
+        },
+        {
+          "text": ". A Z-score of -2.0 or below is 'below the expected range for age' and is not, on its own, osteoporosis. The job is to find the cause: coeliac disease, anorexia, hypogonadism, glucocorticoids, hyperthyroidism, myeloma, osteogenesis imperfecta. A bisphosphonate in such a patient, without a cause found, is rarely the answer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-osd-secondary",
+      "questionId": "q-osd-secondary"
+    },
+    {
+      "type": "india",
+      "id": "b-osd-india-burden",
+      "content": [
+        {
+          "text": "Indians fracture younger.",
+          "bold": true
+        },
+        {
+          "text": " Indian studies report hip fractures about a decade earlier than in Western populations, and low bone density is common in urban and rural women from the forties onward. Contributors are low calcium intake, widespread vitamin D deficiency, low body weight and early menopause. Most patients with a hip fracture in India leave hospital without any osteoporosis drug: "
+        },
+        {
+          "text": "a hip or spine fracture is a diagnosis, so start treatment before discharge",
+          "bold": true
+        },
+        {
+          "text": " (fracture liaison)."
+        }
+      ],
+      "sources": [
+        "Khadilkar AV, Mandlik RM. Osteoporosis in women: an Indian perspective. Int J Womens Health 2015",
+        "Indian Menopause Society: postmenopausal osteoporosis guidelines, update 2019-2020. J Midlife Health 2020"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-osd-dxa",
+      "level": 1,
+      "text": "Measuring bone: DXA, T- and Z-scores and the spine",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-osd-dxa",
+      "content": [
+        {
+          "text": "DXA (dual-energy X-ray absorptiometry)",
+          "bold": true
+        },
+        {
+          "text": " measures areal bone mineral density at the "
+        },
+        {
+          "text": "lumbar spine (L1 to L4), total hip and femoral neck",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "one-third (33%) radius",
+          "bold": true
+        },
+        {
+          "text": " is used when the hip or spine cannot be read, in hyperparathyroidism (cortical loss) and in very obese patients. The "
+        },
+        {
+          "text": "T-score",
+          "bold": true
+        },
+        {
+          "text": " compares the patient with a young adult reference; it is used for postmenopausal women and men aged 50 and over. The "
+        },
+        {
+          "text": "Z-score",
+          "bold": true
+        },
+        {
+          "text": " compares with people of the same age and sex; use it for children, premenopausal women and men under 50. Each standard deviation fall roughly doubles fracture risk. Diagnosis rests on the lowest T-score of the spine, total hip or femoral neck."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-osd-tscore",
+      "caption": "T-score categories (postmenopausal women, men 50 and over)",
+      "rowHeaders": true,
+      "columns": [
+        "T-score",
+        "Category"
+      ],
+      "rows": [
+        {
+          "id": "r-normal",
+          "cells": [
+            [
+              {
+                "text": "-1.0 or higher"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Between -1.0 and -2.5"
+              }
+            ],
+            [
+              {
+                "text": "Low bone mass (osteopenia)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-op",
+          "cells": [
+            [
+              {
+                "text": "-2.5 or lower"
+              }
+            ],
+            [
+              {
+                "text": "Osteoporosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-severe",
+          "cells": [
+            [
+              {
+                "text": "-2.5 or lower with one or more fragility fractures"
+              }
+            ],
+            [
+              {
+                "text": "Severe (established) osteoporosis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-osd-who-scan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age65",
+          "text": [
+            {
+              "text": "Women 65 and over and men 70 and over",
+              "bold": true
+            },
+            {
+              "text": ", whatever their risk factors."
+            }
+          ]
+        },
+        {
+          "id": "i-younger",
+          "text": [
+            {
+              "text": "Postmenopausal women under 65 and men 50 to 69",
+              "bold": true
+            },
+            {
+              "text": " with risk factors: low weight, prior fracture, smoking, steroid use, parental hip fracture."
+            }
+          ]
+        },
+        {
+          "id": "i-fracture",
+          "text": [
+            {
+              "text": "Anyone with a fragility fracture",
+              "bold": true
+            },
+            {
+              "text": " after age 50."
+            }
+          ]
+        },
+        {
+          "id": "i-drugs",
+          "text": [
+            {
+              "text": "Anyone on a bone-damaging drug or with a disease linked to bone loss",
+              "bold": true
+            },
+            {
+              "text": ": glucocorticoids, aromatase inhibitors, androgen deprivation, rheumatoid arthritis."
+            }
+          ]
+        },
+        {
+          "id": "i-treated",
+          "text": [
+            {
+              "text": "Anyone being treated",
+              "bold": true
+            },
+            {
+              "text": ", to monitor: usually every 1 to 2 years at first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-osd-spine-trap",
+      "title": "Where people go wrong: a 'normal' spine in an old patient",
+      "content": [
+        {
+          "text": "In older people the spine T-score is often falsely high. "
+        },
+        {
+          "text": "Osteophytes, facet arthritis, aortic calcification and old compression fractures add mineral to the picture.",
+          "bold": true
+        },
+        {
+          "text": " Drop any vertebra whose T-score differs from its neighbours by more than 1.0, use at least two vertebrae, and lean on the hip. A normal spine and an osteoporotic hip mean osteoporosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osd-vfa",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "two in three vertebral fractures are never diagnosed",
+          "bold": true
+        },
+        {
+          "text": ": they cause no pain, or the back pain is put down to strain. A missed vertebral fracture changes everything, because it raises the risk category. Look for one with a "
+        },
+        {
+          "text": "lateral spine X-ray or vertebral fracture assessment (VFA)",
+          "bold": true
+        },
+        {
+          "text": " on the DXA machine when there is height loss of 4 cm or more over life (or 2 cm on measurement), new kyphosis, unexplained back pain, or long-term glucocorticoids. "
+        },
+        {
+          "text": "Genant grades",
+          "bold": true
+        },
+        {
+          "text": " a vertebra by its loss of height: mild 20 to 25%, moderate 25 to 40%, severe over 40%. A wedge, biconcave or crush shape in the mid-thoracic or thoracolumbar spine is typical; a fracture above T7 or with a destroyed pedicle suggests cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-osd-zscore",
+      "questionId": "q-osd-zscore"
+    },
+    {
+      "type": "pearl",
+      "id": "b-osd-lsc-pearl",
+      "content": [
+        {
+          "text": "Change on repeat DXA counts only if it is "
+        },
+        {
+          "text": "larger than the least significant change",
+          "bold": true
+        },
+        {
+          "text": " of that machine, often about 3 to 5% at the spine. Always compare scans from the same machine, and compare BMD in g/cm2, not T-scores."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-osd-spine",
+      "questionId": "q-osd-spine"
+    },
+    {
+      "type": "heading",
+      "id": "h-osd-frax",
+      "level": 1,
+      "text": "FRAX and deciding who needs treatment",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-osd-frax",
+      "content": [
+        {
+          "text": "FRAX",
+          "bold": true
+        },
+        {
+          "text": " gives a "
+        },
+        {
+          "text": "10-year probability of a hip fracture and of a major osteoporotic fracture",
+          "bold": true
+        },
+        {
+          "text": " (clinical spine, hip, forearm or humerus). It is built for each country from that country's fracture and death rates. Inputs: age (40 to 90), sex, weight and height, previous fracture, parental hip fracture, current smoking, glucocorticoids, rheumatoid arthritis, secondary osteoporosis, alcohol of 3 units a day or more, and optionally femoral neck BMD. "
+        },
+        {
+          "text": "What it misses:",
+          "bold": true
+        },
+        {
+          "text": " glucocorticoid dose, the number and recency of fractures, falls, and spine BMD. Rough fixes exist: for prednisolone above 7.5 mg a day, raise the major fracture result by about 15% and the hip result by about 20%; trabecular bone score can adjust it too. FRAX is meant for people not yet treated."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-osd-thresholds",
+      "caption": "Who to treat with a drug (postmenopausal women and men 50 and over; US-style thresholds)",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Treat?"
+      ],
+      "rows": [
+        {
+          "id": "r-hipspine",
+          "cells": [
+            [
+              {
+                "text": "Hip or vertebral fragility fracture (clinical or found on imaging)"
+              }
+            ],
+            [
+              {
+                "text": "Yes, whatever the BMD"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tscore",
+          "cells": [
+            [
+              {
+                "text": "T-score -2.5 or lower at spine, total hip, femoral neck or 33% radius"
+              }
+            ],
+            [
+              {
+                "text": "Yes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-osteopenia",
+          "cells": [
+            [
+              {
+                "text": "T-score between -1.0 and -2.5 with FRAX hip 3% or more, or major osteoporotic 20% or more"
+              }
+            ],
+            [
+              {
+                "text": "Yes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-otherfx",
+          "cells": [
+            [
+              {
+                "text": "T-score between -1.0 and -2.5 with a fragility fracture of the humerus, pelvis or forearm"
+              }
+            ],
+            [
+              {
+                "text": "Yes (most guidelines)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low bone mass with FRAX below thresholds"
+              }
+            ],
+            [
+              {
+                "text": "No drug; lifestyle, calcium, vitamin D, falls; repeat DXA in 2 to 5 years"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-osd-india-frax",
+      "content": [
+        {
+          "text": "FRAX has an India model, but use it with care.",
+          "bold": true
+        },
+        {
+          "text": " It was built on limited Indian hip fracture data (a district-level study from Rohtak, Haryana) and estimates for other fracture sites were borrowed. India has no nationally agreed intervention threshold. In practice Indian guidelines advise treating any hip or vertebral fragility fracture and a T-score of -2.5 or lower, and using FRAX with US-style thresholds (hip 3%, major 20%) mainly for women with osteopenia. Machines in India mostly use Caucasian reference data for the T-score, as international guidance recommends."
+        }
+      ],
+      "sources": [
+        "Dhanwal DK et al. Hip fracture incidence in Rohtak district, North India. Arch Osteoporos 2013",
+        "Indian Menopause Society: postmenopausal osteoporosis guidelines, update 2019-2020. J Midlife Health 2020"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-osd-risk-cat",
+      "caption": "High versus very high fracture risk (AACE 2020; Endocrine Society 2019 and 2020)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk level",
+        "Features",
+        "First drug"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Osteoporosis by T-score or fracture, without very-high features"
+              }
+            ],
+            [
+              {
+                "text": "Antiresorptive: alendronate, risedronate, zoledronic acid or denosumab"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-veryhigh",
+          "cells": [
+            [
+              {
+                "text": "Very high (AACE)"
+              }
+            ],
+            [
+              {
+                "text": "Fracture in the past 12 months; fractures while on treatment; multiple fractures; fracture on bone-harming drugs such as glucocorticoids; T-score below -3.0; high fall risk; FRAX major above 30% or hip above 4.5%"
+              }
+            ],
+            [
+              {
+                "text": "Anabolic first (teriparatide, abaloparatide or romosozumab), then an antiresorptive; zoledronic acid or denosumab if anabolic not possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-es",
+          "cells": [
+            [
+              {
+                "text": "Very high (Endocrine Society)"
+              }
+            ],
+            [
+              {
+                "text": "Severe osteoporosis: T-score -2.5 or lower with multiple vertebral fractures (or a T-score well below -2.5 with a fracture)"
+              }
+            ],
+            [
+              {
+                "text": "Romosozumab or a PTH analogue first"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-osd-algo",
+      "title": "Postmenopausal woman or man over 50: who gets a drug",
+      "nodes": [
+        {
+          "id": "n-fx",
+          "text": "Hip or vertebral fragility fracture (including one found on X-ray)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-risk"
+            },
+            {
+              "label": "No",
+              "to": "n-t"
+            }
+          ]
+        },
+        {
+          "id": "n-t",
+          "text": "Lowest DXA T-score (spine, total hip, femoral neck, 33% radius)?",
+          "branches": [
+            {
+              "label": "-2.5 or lower",
+              "to": "n-risk"
+            },
+            {
+              "label": "Between -1.0 and -2.5",
+              "to": "n-frax"
+            },
+            {
+              "label": "-1.0 or higher",
+              "outcome": "No drug. Calcium from diet, vitamin D if low, exercise, fall prevention; repeat DXA in several years."
+            }
+          ]
+        },
+        {
+          "id": "n-frax",
+          "text": "FRAX hip 3% or more, or major osteoporotic 20% or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-risk"
+            },
+            {
+              "label": "No",
+              "outcome": "No drug now. Lifestyle and falls; repeat DXA in 2 to 5 years."
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Any very-high-risk feature (recent or multiple fractures, fracture on treatment, T-score below -3.0, very high FRAX, fracture on glucocorticoids)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Very high risk: anabolic first (romosozumab, teriparatide or abaloparatide), then antiresorptive."
+            },
+            {
+              "label": "No",
+              "outcome": "High risk: oral bisphosphonate, zoledronic acid or denosumab."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-osd-frax",
+      "questionId": "q-osd-frax"
+    },
+    {
+      "type": "pearl",
+      "id": "b-osd-anabolic-pearl",
+      "content": [
+        {
+          "text": "Very high risk means build first, then hold.",
+          "bold": true
+        },
+        {
+          "text": " Starting with an anabolic drug and following it with an antiresorptive gives more bone and fewer fractures than the reverse order. See osteo-treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-osd-veryhigh",
+      "questionId": "q-osd-veryhigh"
+    },
+    {
+      "type": "summary",
+      "id": "b-osd-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Osteoporosis: T-score -2.5 or lower, or a hip or spine fragility fracture whatever the T-score."
+            }
+          ]
+        },
+        {
+          "id": "p-remodel",
+          "text": [
+            {
+              "text": "RANKL drives osteoclasts; sclerostin brakes osteoblasts; oestrogen loss speeds resorption."
+            }
+          ]
+        },
+        {
+          "id": "p-secondary",
+          "text": [
+            {
+              "text": "Look for secondary causes in every patient, and above all in men and the young: hypogonadism, steroids, alcohol, coeliac, myeloma, thyrotoxicosis."
+            }
+          ]
+        },
+        {
+          "id": "p-z",
+          "text": [
+            {
+              "text": "Use Z-scores in premenopausal women and men under 50; -2.0 or below means search for a cause."
+            }
+          ]
+        },
+        {
+          "id": "p-spine",
+          "text": [
+            {
+              "text": "Spine BMD reads falsely high with osteophytes and calcification; trust the hip in the elderly."
+            }
+          ]
+        },
+        {
+          "id": "p-vfa",
+          "text": [
+            {
+              "text": "Two in three vertebral fractures are silent: X-ray the spine when height falls."
+            }
+          ]
+        },
+        {
+          "id": "p-frax",
+          "text": [
+            {
+              "text": "Treat osteopenia when FRAX hip is 3% or more or major 20% or more; FRAX India rests on thin data."
+            }
+          ]
+        },
+        {
+          "id": "p-veryhigh",
+          "text": [
+            {
+              "text": "Very high risk (recent or multiple fractures, T below -3.0): anabolic first, then antiresorptive."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-osd-define",
+      "stem": "A 68-year-old woman is seen after a fall from standing that broke her right hip. DXA done during the admission shows a femoral neck T-score of -2.1 and lumbar spine T-score of -1.6. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Osteopenia; treat only if FRAX is above threshold"
+        },
+        {
+          "key": "B",
+          "text": "Osteoporosis, because she has a hip fragility fracture"
+        },
+        {
+          "key": "C",
+          "text": "No bone disease; the fracture was from the fall"
+        },
+        {
+          "key": "D",
+          "text": "Osteomalacia until proven otherwise"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The T-scores sit in the osteopenia band, and FRAX is how osteopenia is usually handled.",
+          "C": "A fall is the cause of most hip fractures, so it is tempting to blame the fall alone.",
+          "D": "Low bone density can be osteomalacia, but nothing here points to it."
+        },
+        "whyRight": "A hip or vertebral fragility fracture is diagnostic of osteoporosis whatever the T-score. Healthy bone does not break in a fall from standing height. She needs treatment without waiting for FRAX.",
+        "memoryCues": [
+          "Hip or spine fragility fracture = osteoporosis, any T-score.",
+          "Standing-height fall should not break healthy bone."
+        ],
+        "allOptions": {
+          "A": "FRAX is for deciding treatment in osteopenia without a hip or spine fracture.",
+          "B": "Correct.",
+          "C": "A fall from standing is by definition a fragility fracture.",
+          "D": "Check vitamin D and alkaline phosphatase, but osteomalacia is not the default."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 411"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "osteoporosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-osd-define"
+      ]
+    },
+    {
+      "id": "q-osd-secondary",
+      "stem": "A 52-year-old man has a low-trauma vertebral fracture. Lumbar spine T-score is -2.8. He drinks socially and takes no regular drugs. Which test is most important to add to the routine bloods?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Morning serum testosterone"
+        },
+        {
+          "key": "B",
+          "text": "Serum oestradiol"
+        },
+        {
+          "key": "C",
+          "text": "Bone turnover markers before any other test"
+        },
+        {
+          "key": "D",
+          "text": "Repeat DXA in 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Oestradiol does matter for male bone, which makes it sound right.",
+          "C": "Turnover markers are used in osteoporosis care, so they sound like a natural first step.",
+          "D": "Confirming the low reading seems cautious."
+        },
+        "whyRight": "Half or more of men with osteoporosis have a secondary cause, and hypogonadism is among the commonest and most treatable. A morning total testosterone belongs in every man's workup, along with calcium, phosphate, ALP, creatinine, liver tests, 25(OH)D and TSH, and serum electrophoresis given a vertebral fracture.",
+        "memoryCues": [
+          "Men with osteoporosis: think testosterone, steroids, alcohol.",
+          "Vertebral fracture in a man: also exclude myeloma."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a routine test; low testosterone is the usual finding.",
+          "C": "They do not find a cause.",
+          "D": "Delays treatment; the fracture already makes the diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 411"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osteoporosis",
+        "men",
+        "secondary"
+      ],
+      "teaches": [
+        "b-osd-men",
+        "b-osd-workup"
+      ]
+    },
+    {
+      "id": "q-osd-zscore",
+      "stem": "A 34-year-old woman with regular periods and two years of loose stools has a lumbar spine DXA reported as 'T-score -2.7, Z-score -2.4'. She has never fractured. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnose osteoporosis and start alendronate"
+        },
+        {
+          "key": "B",
+          "text": "Call it low bone density for age and look for a cause such as coeliac disease"
+        },
+        {
+          "key": "C",
+          "text": "Reassure: T-scores are not valid at her age"
+        },
+        {
+          "key": "D",
+          "text": "Start teriparatide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The T-score is below -2.5, the threshold one remembers.",
+          "C": "It is true that the T-score is the wrong score, so ignoring the scan seems logical.",
+          "D": "A low score in a young person sounds severe, which makes an anabolic seem justified."
+        },
+        "whyRight": "In premenopausal women the Z-score is used. A Z-score of -2.0 or below means bone density below the expected range for age, which demands a search for a cause. Loose stools point to coeliac disease, which is treated with a gluten-free diet, calcium and vitamin D.",
+        "memoryCues": [
+          "Young: Z-score, and -2.0 means search.",
+          "Find the cause before choosing a drug."
+        ],
+        "allOptions": {
+          "A": "T-score criteria do not apply; bisphosphonates are rarely right here.",
+          "B": "Correct.",
+          "C": "The Z-score is valid and abnormal.",
+          "D": "No indication before the cause is known."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 411"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DXA",
+        "Z-score",
+        "coeliac"
+      ],
+      "teaches": [
+        "b-osd-dxa",
+        "b-osd-young-trap"
+      ]
+    },
+    {
+      "id": "q-osd-spine",
+      "stem": "A 79-year-old man with back pain has a lumbar spine T-score of +0.4 and a femoral neck T-score of -2.9. His spine X-ray shows large osteophytes and calcified aorta. How should the DXA be read?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discordant; average the two to a T-score of -1.2"
+        },
+        {
+          "key": "B",
+          "text": "Osteoporosis, based on the hip; the spine is falsely raised"
+        },
+        {
+          "key": "C",
+          "text": "Normal, because the spine is the most sensitive site"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the scan at another centre before any decision"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Averaging sounds fair when two sites disagree.",
+          "C": "The spine is sensitive to early bone loss in younger women, which is often taught.",
+          "D": "Disagreement between sites makes a repeat feel safe."
+        },
+        "whyRight": "Degenerative change and aortic calcification add mineral to the spine projection in older people, so the spine reads falsely high. Diagnosis rests on the lowest valid site. Here the femoral neck at -2.9 makes the diagnosis.",
+        "memoryCues": [
+          "Old spine lies; trust the hip.",
+          "Lowest valid site decides."
+        ],
+        "allOptions": {
+          "A": "Sites are never averaged.",
+          "B": "Correct.",
+          "C": "True only before arthritis sets in.",
+          "D": "Different machines cannot be compared directly; the reading is already clear."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 411"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DXA",
+        "artefact"
+      ],
+      "teaches": [
+        "b-osd-spine-trap",
+        "b-osd-dxa"
+      ]
+    },
+    {
+      "id": "q-osd-frax",
+      "stem": "A 63-year-old postmenopausal woman has a femoral neck T-score of -1.9 and no fracture. Her FRAX 10-year probability is 22% for a major osteoporotic fracture and 2.4% for hip fracture. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No drug; repeat DXA in 2 years"
+        },
+        {
+          "key": "B",
+          "text": "Start drug treatment, because the major fracture risk is above 20%"
+        },
+        {
+          "key": "C",
+          "text": "Start drug treatment only if the hip risk also exceeds 3%"
+        },
+        {
+          "key": "D",
+          "text": "Use her T-score alone; FRAX is not valid in osteopenia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her T-score is not in the osteoporosis band, so waiting feels reasonable.",
+          "C": "The two thresholds are often remembered as a pair, so both seem needed.",
+          "D": "FRAX is sometimes thought to replace, not add to, BMD."
+        },
+        "whyRight": "In osteopenia, treatment is advised when either threshold is met: hip 3% or more or major osteoporotic 20% or more. One is enough. An oral bisphosphonate is the usual start.",
+        "memoryCues": [
+          "Osteopenia + FRAX: hip 3 OR major 20.",
+          "Either threshold is enough."
+        ],
+        "allOptions": {
+          "A": "Under-treats a woman above threshold.",
+          "B": "Correct.",
+          "C": "Either threshold alone qualifies.",
+          "D": "FRAX was designed for this group."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 411"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "FRAX",
+        "thresholds"
+      ],
+      "teaches": [
+        "b-osd-thresholds",
+        "b-osd-frax"
+      ]
+    },
+    {
+      "id": "q-osd-veryhigh",
+      "stem": "A 72-year-old woman has two new vertebral fractures found on X-ray. Lumbar spine T-score is -3.4. She has no history of heart attack or stroke and normal kidney function. Per AACE 2020 and the Endocrine Society, which first treatment is preferred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral alendronate weekly"
+        },
+        {
+          "key": "B",
+          "text": "Romosozumab monthly for 12 months, then an antiresorptive"
+        },
+        {
+          "key": "C",
+          "text": "Calcium and vitamin D alone for 6 months, then reassess"
+        },
+        {
+          "key": "D",
+          "text": "Raloxifene daily"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Alendronate is the usual first drug for most patients and is cheap.",
+          "C": "Calcium and vitamin D are needed by everyone, which makes them feel like a start.",
+          "D": "Raloxifene reduces vertebral fractures, which is her problem."
+        },
+        "whyRight": "Multiple vertebral fractures with a T-score below -3.0 is very high risk. Both AACE 2020 and the Endocrine Society prefer an anabolic agent first (romosozumab, or teriparatide or abaloparatide), followed by an antiresorptive to keep the gain. Romosozumab is avoided after a recent MI or stroke, which she does not have.",
+        "memoryCues": [
+          "Very high risk: anabolic first.",
+          "Always follow an anabolic with an antiresorptive."
+        ],
+        "allOptions": {
+          "A": "Acceptable when anabolics cannot be used, but not preferred.",
+          "B": "Correct.",
+          "C": "Not treatment for very high risk.",
+          "D": "No hip benefit; weaker in severe disease."
+        },
+        "references": [
+          {
+            "source": "AACE/ACE: clinical practice guidelines for postmenopausal osteoporosis (2020 update)"
+          },
+          {
+            "source": "Endocrine Society: osteoporosis in postmenopausal women (2019; romosozumab update 2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "very high risk",
+        "romosozumab"
+      ],
+      "teaches": [
+        "b-osd-risk-cat"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-osd-def",
+      "front": "Two ways to diagnose osteoporosis?",
+      "back": "T-score -2.5 or lower (spine, hip, femoral neck, 33% radius), or a hip or vertebral fragility fracture whatever the T-score.",
+      "sourceBlockId": "b-osd-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-fragility",
+      "front": "Fragility fracture?",
+      "back": "A fracture from a fall from standing height or less, or with no trauma.",
+      "sourceBlockId": "b-osd-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-remodel",
+      "front": "Time for osteoclasts to resorb and osteoblasts to refill a remodelling unit?",
+      "back": "About 3 weeks to resorb; about 3 months to fill.",
+      "sourceBlockId": "b-osd-remodel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-sclerostin",
+      "front": "What does sclerostin do, and which drug blocks it?",
+      "back": "Made by osteocytes, it inhibits Wnt signalling and bone formation. Romosozumab is an antibody to it.",
+      "sourceBlockId": "b-osd-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-rankl",
+      "front": "Which drug targets RANKL?",
+      "back": "Denosumab, a monoclonal antibody that blocks osteoclast formation and activation.",
+      "sourceBlockId": "b-osd-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-men",
+      "front": "Three commonest secondary causes in men?",
+      "back": "Hypogonadism, glucocorticoids, alcohol (and androgen deprivation therapy).",
+      "sourceBlockId": "b-osd-men",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-labs",
+      "front": "Basic bloods in every osteoporosis workup?",
+      "back": "CBC, calcium, phosphate, ALP, creatinine, liver tests, 25(OH)D, TSH; testosterone in men; SPEP if vertebral fracture or anaemia.",
+      "sourceBlockId": "b-osd-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-young",
+      "front": "Young adult with low BMD: which score and what cut-off?",
+      "back": "Z-score; -2.0 or below = below expected range for age. Look for a cause.",
+      "sourceBlockId": "b-osd-young-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-india",
+      "front": "How much younger do Indians present with hip fracture?",
+      "back": "About a decade earlier than Western populations.",
+      "sourceBlockId": "b-osd-india-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-tscore",
+      "front": "T-score bands?",
+      "back": "-1.0 or higher normal; -1.0 to -2.5 low bone mass; -2.5 or lower osteoporosis; plus fracture = severe.",
+      "sourceBlockId": "b-osd-tscore",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-screen",
+      "front": "Who gets DXA regardless of risk factors?",
+      "back": "Women 65 and over, men 70 and over.",
+      "sourceBlockId": "b-osd-who-scan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-spine",
+      "front": "Why is spine BMD falsely high in the elderly?",
+      "back": "Osteophytes, facet arthritis, aortic calcification and old compression fractures.",
+      "sourceBlockId": "b-osd-spine-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-genant",
+      "front": "Genant grades of vertebral fracture?",
+      "back": "Mild 20 to 25% height loss, moderate 25 to 40%, severe over 40%.",
+      "sourceBlockId": "b-osd-vfa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-frax-out",
+      "front": "FRAX gives which two outputs?",
+      "back": "10-year probability of hip fracture and of major osteoporotic fracture (spine, hip, forearm, humerus).",
+      "sourceBlockId": "b-osd-frax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-frax-steroid",
+      "front": "FRAX adjustment for prednisolone above 7.5 mg/day?",
+      "back": "Major fracture result up about 15%; hip result up about 20%.",
+      "sourceBlockId": "b-osd-frax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-thresh",
+      "front": "FRAX thresholds to treat osteopenia (US)?",
+      "back": "Hip 3% or more, or major osteoporotic 20% or more.",
+      "sourceBlockId": "b-osd-thresholds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osd-veryhigh",
+      "front": "AACE very-high-risk features?",
+      "back": "Fracture in last 12 months, fracture on treatment, multiple fractures, fracture on glucocorticoids, T below -3.0, high fall risk, FRAX major above 30% or hip above 4.5%.",
+      "sourceBlockId": "b-osd-risk-cat",
+      "kind": "manual"
+    }
+  ]
+}

@@ -49,3 +49,12 @@ with polyomavirus inclusions (arrow), H&E; SV40 large T antigen positivity of tu
 10. Co-trimoxazole PJP prophylaxis 3 to 6 months (KDIGO 2009).
 11. TB rates in Indian recipients "many times commoner"; isoniazid prophylaxis practice in Indian centres.
 12. Pregnancy: MMF to azathioprine at least 6 weeks before conception; wait about 1 year of stable function.
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed: 1, 2 (KDIGO 2020: refer at least 6 to 12 months before expected dialysis), 3, 4 (THOTA 2011 amendment, swap,
+  board of four; NOTTO Feb 2023 dropped domicile and age-65 limit), 8 (AST IDCOP 2019 and 2018 consensus; letermovir FDA
+  June 2023), 9 (2024 Second International BK Consensus), 10 (KDIGO 2009), 12.
+- Changed: lesson trough target "8 to 10" to "the centre's target at this stage is 6 to 8" (typical at 4 months; still a
+  centre target, not a guideline).
+- 5, 6, 7, 11 kept as general teaching statements; no precise figure asserted beyond "several-fold" and "3 to 5 times".

@@ -34,3 +34,16 @@ with impaired kidney function, decide what keeps the calcium down). It is the on
 11. India block sources: Kaur P, Mishra SK, Mithal A, Clin Endocrinol (Oxf) 2015 (title and year); Marwaha and Goswami 2010
     chapter. The "600,000 IU injections" practice is widely described; confirm the case-series wording.
 12. CYP24A1 deficiency presentation (infantile hypercalcaemia, adult stones).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: items 1 to 5, 7 to 10, 12 against standard references (Harrison's 21e content, Endocrine Society 2023).
+- Item 6 fixed: Endocrine Society 2023 (El-Hajj Fuleihan G et al, JCEM 2023) suggests denosumab or an IV bisphosphonate
+  with a slight preference for denosumab, denosumab for recurrence on a bisphosphonate, and calcitonin plus an
+  antiresorptive for severe HCM (calcitonin limited to 48 to 72 h). Lesson step, denosumab block and card updated
+  (source: endocrinenews.endocrine.org guideline summary).
+- Item 11 confirmed: Kaur P, Mishra SK, Mithal A. Vitamin D toxicity resulting from overzealous correction of vitamin D
+  deficiency. Clin Endocrinol (Oxf) 2015 (PubMed 26053339). Marwaha and Goswami 2010 chapter not re-checked online.
+- Still uncertain: zoledronic acid label needs no dose cut in HCM below creatinine 4.5 mg/dL; the "reduced dose" in the
+  lesson is practice, not label. Left as "reasonable".
+- Consistent with lytes-potassium (albumin correction 0.8) and lytes-volume-water (nephrogenic DI).

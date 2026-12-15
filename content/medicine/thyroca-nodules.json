@@ -1,0 +1,3182 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "thyroca-nodules",
+    "title": "Thyroid nodules: ultrasound risk, FNA and Bethesda",
+    "book": "harrisons-21e",
+    "chapter": 385,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Thyroid nodule",
+      "TI-RADS",
+      "Bethesda system",
+      "Thyroid FNA",
+      "Multinodular goitre",
+      "Thyroid incidentaloma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2946,
+      "to": 2954
+    },
+    "guidelines": [
+      "ACR TI-RADS white paper (Tessler FN et al, J Am Coll Radiol 2017)",
+      "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)",
+      "The Bethesda System for Reporting Thyroid Cytopathology, 3rd ed (Ali SZ et al, Thyroid 2023)",
+      "AACE/ACE/AME guidelines for thyroid nodules (Gharib H et al, Endocr Pract 2016)",
+      "European Thyroid Association EU-TIRADS (Russ G et al, Eur Thyroid J 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T15:00:00Z"
+  },
+  "warmup": [
+    "q-tn-tsh",
+    "q-tn-beth4"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tn-first",
+      "level": 1,
+      "text": "A nodule in the neck: who is at risk, and the first test",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-tn-what",
+      "content": [
+        {
+          "text": "A thyroid nodule is a discrete lump within the gland that looks different from the tissue around it on imaging. Nodules are very common: about "
+        },
+        {
+          "text": "5% of women and 1% of men",
+          "bold": true
+        },
+        {
+          "text": " have one they can feel, and high-resolution ultrasound finds them in roughly half of adults, more with each decade. Most now turn up by chance on a CT, a carotid Doppler or a PET scan. Only about "
+        },
+        {
+          "text": "7 to 15% are cancers",
+          "bold": true
+        },
+        {
+          "text": ", so the whole work-up is a filter: find the few that need a needle, and spare the rest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-risk",
+      "caption": "Clues in the history and examination that raise the risk of cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-rad",
+          "cells": [
+            [
+              {
+                "text": "Head and neck radiation in childhood"
+              }
+            ],
+            [
+              {
+                "text": "The strongest environmental risk; includes radiotherapy for lymphoma and fallout exposure (Chernobyl)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fam",
+          "cells": [
+            [
+              {
+                "text": "Family history of thyroid cancer, MEN2 or familial syndromes"
+              }
+            ],
+            [
+              {
+                "text": "Familial papillary cancer; RET mutation in MEN2; also Cowden and familial adenomatous polyposis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-age",
+          "cells": [
+            [
+              {
+                "text": "Very young or old, or male"
+              }
+            ],
+            [
+              {
+                "text": "A nodule in a child or a man is more often malignant than one in a middle-aged woman"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-grow",
+          "cells": [
+            [
+              {
+                "text": "Rapid growth, hard and fixed"
+              }
+            ],
+            [
+              {
+                "text": "Suggests an aggressive cancer, anaplastic carcinoma or lymphoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-voice",
+          "cells": [
+            [
+              {
+                "text": "Hoarseness or vocal cord palsy"
+              }
+            ],
+            [
+              {
+                "text": "Invasion of the recurrent laryngeal nerve"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-node",
+          "cells": [
+            [
+              {
+                "text": "Firm cervical lymph node on the same side"
+              }
+            ],
+            [
+              {
+                "text": "Nodal spread, typical of papillary and medullary cancer"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-tsh",
+      "content": [
+        {
+          "text": "The first test for every nodule is a "
+        },
+        {
+          "text": "serum TSH",
+          "bold": true
+        },
+        {
+          "text": ". If TSH is "
+        },
+        {
+          "text": "low",
+          "bold": true
+        },
+        {
+          "text": ", get a radionuclide scan (technetium or iodine-123): a nodule that takes up more tracer than the rest of the gland (a hot, autonomously functioning nodule) is almost never malignant and does not need a needle; it is managed as a toxic adenoma (see the note on thyrotoxicosis causes). If TSH is "
+        },
+        {
+          "text": "normal or high",
+          "bold": true
+        },
+        {
+          "text": ", go straight to a diagnostic "
+        },
+        {
+          "text": "ultrasound of the thyroid and the neck nodes",
+          "bold": true
+        },
+        {
+          "text": ". A higher TSH within the normal range carries a slightly higher cancer risk. Serum thyroglobulin is not useful in assessing a nodule."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tn-hot",
+      "content": [
+        {
+          "text": "Low TSH plus a nodule: "
+        },
+        {
+          "text": "scan before you needle.",
+          "bold": true
+        },
+        {
+          "text": " A hot nodule is functioning tissue, and its cytology often looks worrying (follicular) without being cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-tsh",
+      "questionId": "q-tn-tsh"
+    },
+    {
+      "type": "text",
+      "id": "b-tn-incid",
+      "content": [
+        {
+          "text": "Incidental nodules need the same filter, not a new rule. A nodule seen on CT or MRI is assessed with ultrasound. "
+        },
+        {
+          "text": "Focal FDG uptake",
+          "bold": true
+        },
+        {
+          "text": " in the thyroid on PET, found in about 1 to 2% of scans, is cancer in roughly a third of cases and deserves ultrasound and, if it meets the size threshold, FNA. "
+        },
+        {
+          "text": "Diffuse",
+          "bold": true
+        },
+        {
+          "text": " thyroid uptake usually means chronic thyroiditis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-first",
+      "title": "Where people go wrong: the first steps",
+      "content": [
+        {
+          "text": "Three common errors. Ordering FNA before the "
+        },
+        {
+          "text": "TSH",
+          "bold": true
+        },
+        {
+          "text": ", and then needling a hot nodule. Judging risk on "
+        },
+        {
+          "text": "size alone",
+          "bold": true
+        },
+        {
+          "text": ": a large spongiform nodule is safer than a small, dark, irregular one. And reassuring a patient because the nodule is "
+        },
+        {
+          "text": "soft or painless",
+          "bold": true
+        },
+        {
+          "text": ": most cancers are painless, and examination misses many small ones."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-pet",
+      "questionId": "q-tn-pet"
+    },
+    {
+      "type": "india",
+      "id": "b-tn-india",
+      "content": [
+        {
+          "text": "India's nodule burden has two faces. In the sub-Himalayan goitre belt and other once-iodine-deficient areas, "
+        },
+        {
+          "text": "multinodular goitre",
+          "bold": true
+        },
+        {
+          "text": " remains common in older adults despite universal salt iodisation. At the same time, thyroid cancer registration is rising, as in the rest of the world, with the highest incidence in "
+        },
+        {
+          "text": "Kerala",
+          "bold": true
+        },
+        {
+          "text": ", where the Thiruvananthapuram registry reports thyroid cancer among the leading cancers in women. Much of this rise is small papillary cancer found by more ultrasound, which is why a risk filter matters more than finding every nodule."
+        }
+      ],
+      "sources": [
+        "MoHFW: National Iodine Deficiency Disorders Control Programme (NIDDCP)",
+        "ICMR-NCDIR: Report of the National Cancer Registry Programme 2020"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-us",
+      "level": 1,
+      "text": "Ultrasound: reading the risk",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tn-usfeat",
+      "content": [
+        {
+          "text": "Ultrasound decides who gets a needle. Features that point to cancer: a "
+        },
+        {
+          "text": "solid",
+          "bold": true
+        },
+        {
+          "text": " nodule that is "
+        },
+        {
+          "text": "hypoechoic",
+          "bold": true
+        },
+        {
+          "text": " (darker than normal thyroid; markedly hypoechoic means darker than the strap muscles), "
+        },
+        {
+          "text": "irregular or lobulated margins",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "taller-than-wide",
+          "bold": true
+        },
+        {
+          "text": " shape on a transverse view, "
+        },
+        {
+          "text": "punctate echogenic foci",
+          "bold": true
+        },
+        {
+          "text": " (microcalcifications, the psammoma bodies of papillary cancer), extension beyond the capsule, and abnormal neck nodes. Reassuring features: a purely "
+        },
+        {
+          "text": "cystic",
+          "bold": true
+        },
+        {
+          "text": " nodule, a "
+        },
+        {
+          "text": "spongiform",
+          "bold": true
+        },
+        {
+          "text": " nodule (many tiny cysts making up most of it), and "
+        },
+        {
+          "text": "large comet-tail artefacts",
+          "bold": true
+        },
+        {
+          "text": ", which come from colloid. Colour Doppler adds little."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tn-us-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f12e705e1b8e98e36c195d6ae855a5041b958161249641ff1c0da37cd6ed57fd",
+        "width": 1600,
+        "height": 1206
+      },
+      "alt": "Four greyscale thyroid ultrasound images in two rows. Top row, transverse and sagittal views of a dark oval solid nodule containing several small bright dots. Bottom row, a smaller dark nodule with bright dots and an uneven edge within the thyroid lobe.",
+      "caption": [
+        {
+          "text": "Two papillary cancers on ultrasound. "
+        },
+        {
+          "text": "Top (A):",
+          "bold": true
+        },
+        {
+          "text": " a solid, hypoechoic nodule with punctate echogenic foci (microcalcifications) and a taller-than-wide shape. "
+        },
+        {
+          "text": "Bottom (B):",
+          "bold": true
+        },
+        {
+          "text": " a 0.8 cm solid hypoechoic nodule with microcalcifications and irregular margins. Both scored TI-RADS 5."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "High-risk thyroid nodules on ultrasound, ACR TI-RADS 5, papillary carcinoma (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634164/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2026;18(9):e115751, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-tn-tirads",
+      "caption": "ACR TI-RADS: add the points from each of the five feature groups",
+      "rowHeaders": true,
+      "columns": [
+        "Feature group",
+        "0 points",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-comp",
+          "cells": [
+            [
+              {
+                "text": "Composition"
+              }
+            ],
+            [
+              {
+                "text": "Cystic or almost cystic; spongiform"
+              }
+            ],
+            [
+              {
+                "text": "Mixed cystic and solid"
+              }
+            ],
+            [
+              {
+                "text": "Solid or almost solid"
+              }
+            ],
+            [
+              {
+                "text": "-"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-echo",
+          "cells": [
+            [
+              {
+                "text": "Echogenicity"
+              }
+            ],
+            [
+              {
+                "text": "Anechoic"
+              }
+            ],
+            [
+              {
+                "text": "Hyperechoic or isoechoic"
+              }
+            ],
+            [
+              {
+                "text": "Hypoechoic"
+              }
+            ],
+            [
+              {
+                "text": "Very hypoechoic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shape",
+          "cells": [
+            [
+              {
+                "text": "Shape (transverse view)"
+              }
+            ],
+            [
+              {
+                "text": "Wider than tall"
+              }
+            ],
+            [
+              {
+                "text": "-"
+              }
+            ],
+            [
+              {
+                "text": "-"
+              }
+            ],
+            [
+              {
+                "text": "Taller than wide"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-margin",
+          "cells": [
+            [
+              {
+                "text": "Margin"
+              }
+            ],
+            [
+              {
+                "text": "Smooth or ill-defined"
+              }
+            ],
+            [
+              {
+                "text": "-"
+              }
+            ],
+            [
+              {
+                "text": "Lobulated or irregular"
+              }
+            ],
+            [
+              {
+                "text": "Extrathyroidal extension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-foci",
+          "cells": [
+            [
+              {
+                "text": "Echogenic foci (add each type)"
+              }
+            ],
+            [
+              {
+                "text": "None, or large comet-tail artefacts"
+              }
+            ],
+            [
+              {
+                "text": "Macrocalcifications"
+              }
+            ],
+            [
+              {
+                "text": "Peripheral (rim) calcifications"
+              }
+            ],
+            [
+              {
+                "text": "Punctate echogenic foci"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-tr",
+      "caption": "ACR TI-RADS levels and when to sample or follow (by the largest diameter)",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Points",
+        "FNA if",
+        "Follow with ultrasound if"
+      ],
+      "rows": [
+        {
+          "id": "r-tr1",
+          "cells": [
+            [
+              {
+                "text": "TR1 benign"
+              }
+            ],
+            [
+              {
+                "text": "0"
+              }
+            ],
+            [
+              {
+                "text": "No FNA"
+              }
+            ],
+            [
+              {
+                "text": "No follow-up"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr2",
+          "cells": [
+            [
+              {
+                "text": "TR2 not suspicious"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "No FNA"
+              }
+            ],
+            [
+              {
+                "text": "No follow-up"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr3",
+          "cells": [
+            [
+              {
+                "text": "TR3 mildly suspicious"
+              }
+            ],
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "2.5 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "1.5 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr4",
+          "cells": [
+            [
+              {
+                "text": "TR4 moderately suspicious"
+              }
+            ],
+            [
+              {
+                "text": "4 to 6"
+              }
+            ],
+            [
+              {
+                "text": "1.5 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "1.0 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tr5",
+          "cells": [
+            [
+              {
+                "text": "TR5 highly suspicious"
+              }
+            ],
+            [
+              {
+                "text": "7 or more"
+              }
+            ],
+            [
+              {
+                "text": "1.0 cm or more"
+              }
+            ],
+            [
+              {
+                "text": "0.5 cm or more"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-foci",
+      "title": "Where people go wrong: bright spots",
+      "content": [
+        {
+          "text": "Not every bright spot is a microcalcification. "
+        },
+        {
+          "text": "Large comet-tail artefacts",
+          "bold": true
+        },
+        {
+          "text": " inside cystic spaces are inspissated colloid and score zero. "
+        },
+        {
+          "text": "Punctate echogenic foci",
+          "bold": true
+        },
+        {
+          "text": " without a tail in solid tissue score three. Mixing them up turns a benign colloid nodule into a TR5 and a needle it never needed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-tirads",
+      "questionId": "q-tn-tirads"
+    },
+    {
+      "type": "table",
+      "id": "b-tn-ata",
+      "caption": "ATA 2015 sonographic patterns: the same idea in five pictures",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "What it looks like",
+        "Cancer risk",
+        "FNA if"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High suspicion"
+              }
+            ],
+            [
+              {
+                "text": "Solid hypoechoic plus one or more of: irregular margin, microcalcifications, taller than wide, rim calcification with extrusion, extrathyroidal extension"
+              }
+            ],
+            [
+              {
+                "text": "70 to 90%"
+              }
+            ],
+            [
+              {
+                "text": "1 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inter",
+          "cells": [
+            [
+              {
+                "text": "Intermediate"
+              }
+            ],
+            [
+              {
+                "text": "Solid hypoechoic with smooth margins and none of the above"
+              }
+            ],
+            [
+              {
+                "text": "10 to 20%"
+              }
+            ],
+            [
+              {
+                "text": "1 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Isoechoic or hyperechoic solid, or partly cystic with an eccentric solid area, without suspicious features"
+              }
+            ],
+            [
+              {
+                "text": "5 to 10%"
+              }
+            ],
+            [
+              {
+                "text": "1.5 cm or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vlow",
+          "cells": [
+            [
+              {
+                "text": "Very low"
+              }
+            ],
+            [
+              {
+                "text": "Spongiform, or partly cystic without any suspicious feature"
+              }
+            ],
+            [
+              {
+                "text": "Under 3%"
+              }
+            ],
+            [
+              {
+                "text": "2 cm or more, or simply observe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-benign",
+          "cells": [
+            [
+              {
+                "text": "Benign"
+              }
+            ],
+            [
+              {
+                "text": "Purely cystic"
+              }
+            ],
+            [
+              {
+                "text": "Under 1%"
+              }
+            ],
+            [
+              {
+                "text": "No FNA (aspirate only to relieve symptoms)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tn-size",
+      "content": [
+        {
+          "text": "The size cut-off "
+        },
+        {
+          "text": "falls as the suspicion rises",
+          "bold": true
+        },
+        {
+          "text": ". And below 1 cm, even a highly suspicious nodule is usually not sampled unless there are abnormal nodes, extension beyond the gland or another worry: a tiny papillary cancer is often safe to watch."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-ata",
+      "questionId": "q-tn-ata"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-micro",
+      "questionId": "q-tn-micro"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-fna",
+      "level": 1,
+      "text": "FNA and the Bethesda system",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tn-fna",
+      "content": [
+        {
+          "text": "Ultrasound-guided fine-needle aspiration",
+          "bold": true
+        },
+        {
+          "text": " (FNA) is the test that separates benign from malignant. Two to four passes with a fine needle (25 to 27 gauge) are taken from the solid part of the nodule; complications are rare (a small haematoma), and aspirin or anticoagulants can usually be continued. Suspicious neck nodes can be sampled at the same visit, with thyroglobulin measured in the needle washout. Cytology is reported in the "
+        },
+        {
+          "text": "Bethesda system",
+          "bold": true
+        },
+        {
+          "text": ", whose 2023 third edition gives each of six categories "
+        },
+        {
+          "text": "one name",
+          "bold": true
+        },
+        {
+          "text": ", a risk of malignancy and a usual next step."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tn-beth",
+      "caption": "Bethesda 2023: the six categories (average risk of malignancy in adults)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Risk of malignancy",
+        "Usual next step"
+      ],
+      "rows": [
+        {
+          "id": "r-b1",
+          "cells": [
+            [
+              {
+                "text": "I Nondiagnostic"
+              }
+            ],
+            [
+              {
+                "text": "About 13%"
+              }
+            ],
+            [
+              {
+                "text": "Repeat ultrasound-guided FNA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            [
+              {
+                "text": "II Benign"
+              }
+            ],
+            [
+              {
+                "text": "About 4%"
+              }
+            ],
+            [
+              {
+                "text": "Clinical and ultrasound follow-up"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            [
+              {
+                "text": "III Atypia of undetermined significance (AUS)"
+              }
+            ],
+            [
+              {
+                "text": "About 22%"
+              }
+            ],
+            [
+              {
+                "text": "Repeat FNA, molecular testing, diagnostic lobectomy or surveillance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            [
+              {
+                "text": "IV Follicular neoplasm"
+              }
+            ],
+            [
+              {
+                "text": "About 30%"
+              }
+            ],
+            [
+              {
+                "text": "Molecular testing or diagnostic lobectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b5",
+          "cells": [
+            [
+              {
+                "text": "V Suspicious for malignancy"
+              }
+            ],
+            [
+              {
+                "text": "About 74%"
+              }
+            ],
+            [
+              {
+                "text": "Molecular testing or lobectomy or total thyroidectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            [
+              {
+                "text": "VI Malignant"
+              }
+            ],
+            [
+              {
+                "text": "About 97%"
+              }
+            ],
+            [
+              {
+                "text": "Surgery (or active surveillance for a small low-risk papillary cancer)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-beth23",
+      "content": [
+        {
+          "text": "What changed in 2023: the old double names went, so category III is now only "
+        },
+        {
+          "text": "AUS",
+          "bold": true
+        },
+        {
+          "text": " (the term FLUS was dropped) and category IV only "
+        },
+        {
+          "text": "follicular neoplasm",
+          "bold": true
+        },
+        {
+          "text": " (with an oncocytic subtype, formerly Hurthle cell). AUS is subclassified into "
+        },
+        {
+          "text": "nuclear atypia",
+          "bold": true
+        },
+        {
+          "text": ", which carries a higher risk, and other atypia. Risks are given as an average with a range, and children have their own, higher figures. The risks also allow for "
+        },
+        {
+          "text": "NIFTP",
+          "bold": true
+        },
+        {
+          "text": " (non-invasive follicular thyroid neoplasm with papillary-like nuclear features), a lesion renamed from cancer in 2016 because lobectomy alone cures it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tn-follic",
+      "content": [
+        {
+          "text": "Cytology "
+        },
+        {
+          "text": "cannot tell a follicular adenoma from a follicular carcinoma",
+          "bold": true
+        },
+        {
+          "text": ". The difference is capsular or vascular invasion, and only histology of the whole nodule shows it. That is why Bethesda IV is called a neoplasm, not a cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-mol",
+      "content": [
+        {
+          "text": "Molecular tests",
+          "bold": true
+        },
+        {
+          "text": " on the aspirate help with the indeterminate categories, III and IV. Gene expression and sequencing panels (such as Afirma GSC and ThyroSeq v3) work mainly as "
+        },
+        {
+          "text": "rule-out",
+          "bold": true
+        },
+        {
+          "text": " tests: with a negative result the chance of cancer falls to a few per cent, and the patient can be followed like a benign nodule instead of having an operation. A "
+        },
+        {
+          "text": "BRAF V600E",
+          "bold": true
+        },
+        {
+          "text": " mutation or a high-risk fusion rules cancer in. The tests are expensive and not widely available, so many patients with category III or IV go straight to a "
+        },
+        {
+          "text": "diagnostic lobectomy",
+          "bold": true
+        },
+        {
+          "text": ", which settles the histology and treats a low-risk cancer at the same time."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-beth4",
+      "questionId": "q-tn-beth4"
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-nd",
+      "title": "Where people go wrong: reading the report",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "nondiagnostic",
+          "bold": true
+        },
+        {
+          "text": " sample is not a benign one: about one in eight turns out malignant, so the nodule is sampled again under ultrasound, ideally with on-site adequacy checking. A "
+        },
+        {
+          "text": "benign",
+          "bold": true
+        },
+        {
+          "text": " result is about 96% reliable, so it does not end follow-up of a nodule whose ultrasound looks highly suspicious. And "
+        },
+        {
+          "text": "Bethesda VI",
+          "bold": true
+        },
+        {
+          "text": " is surgery, not repeat FNA."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-aus",
+      "questionId": "q-tn-aus"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-nondx",
+      "questionId": "q-tn-nondx"
+    },
+    {
+      "type": "heading",
+      "id": "h-tn-benign",
+      "level": 1,
+      "text": "Benign nodules and multinodular goitre",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tn-follow",
+      "content": [
+        {
+          "text": "After a benign FNA, the ultrasound pattern decides follow-up (ATA 2015). A "
+        },
+        {
+          "text": "high-suspicion",
+          "bold": true
+        },
+        {
+          "text": " pattern despite benign cytology: repeat ultrasound and FNA within 12 months. "
+        },
+        {
+          "text": "Low or intermediate",
+          "bold": true
+        },
+        {
+          "text": " suspicion: repeat ultrasound at 12 to 24 months. "
+        },
+        {
+          "text": "Very low",
+          "bold": true
+        },
+        {
+          "text": " suspicion: follow at 24 months or more, if at all. Significant growth is a rise of at least 20% in two dimensions (minimum 2 mm), or more than 50% in volume; it calls for repeat FNA, not automatic surgery. "
+        },
+        {
+          "text": "Levothyroxine to suppress a benign nodule is not recommended",
+          "bold": true
+        },
+        {
+          "text": ": it shrinks few nodules and costs bone and heart rhythm (see the note on hypothyroidism for safe dosing)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-mng",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "multinodular goitre",
+          "bold": true
+        },
+        {
+          "text": " is assessed nodule by nodule: each nodule is scored on its own pattern, and the largest is not always the one to sample. Large or retrosternal goitres compress: breathlessness on lying flat, stridor, dysphagia and the "
+        },
+        {
+          "text": "Pemberton sign",
+          "bold": true
+        },
+        {
+          "text": " (facial plethora and neck vein distension when both arms are raised, from thoracic inlet obstruction). CT without iodinated contrast and a flow-volume loop assess the airway. Surgery treats compression; radioiodine is an option for a toxic multinodular goitre in an older patient. Iodinated contrast or amiodarone can tip a nodular goitre into iodine-induced thyrotoxicosis (Jod-Basedow)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tn-ablate",
+      "content": [
+        {
+          "text": "Non-surgical options for benign nodules: a "
+        },
+        {
+          "text": "simple cyst",
+          "bold": true
+        },
+        {
+          "text": " is aspirated, and one that keeps refilling can be treated by "
+        },
+        {
+          "text": "ethanol ablation",
+          "bold": true
+        },
+        {
+          "text": ". A solid benign nodule causing pressure symptoms or cosmetic concern can be shrunk by "
+        },
+        {
+          "text": "radiofrequency or laser ablation",
+          "bold": true
+        },
+        {
+          "text": " as an alternative to lobectomy, provided two benign cytology results have been obtained."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tn-trap-goitre",
+      "title": "Where people go wrong: the goitre",
+      "content": [
+        {
+          "text": "Treating a multinodular goitre as one lump: a dark, irregular small nodule hidden beside a large spongiform one is the one that matters. And ordering a "
+        },
+        {
+          "text": "contrast CT",
+          "bold": true
+        },
+        {
+          "text": " for a large goitre in an older patient risks iodine-induced thyrotoxicosis; ask for a non-contrast scan unless contrast is essential."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-tn-lesson",
+      "title": "A 2 cm nodule from TSH to the cytology report",
+      "minutes": 5,
+      "reason": "The nodule work-up is a fixed sequence of decisions (TSH, ultrasound score, size threshold, Bethesda action); making each call on one patient fixes the order and the cut-offs better than reading them.",
+      "intro": "Take one nodule from the first blood test to the operation decision.",
+      "case": [
+        {
+          "text": "A 38-year-old teacher noticed a lump on the right of her neck while buttoning a shirt. No radiation exposure, no family history, voice normal. A "
+        },
+        {
+          "text": "2 cm",
+          "bold": true
+        },
+        {
+          "text": " firm, mobile nodule moves with swallowing; no nodes."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What is the first test?",
+          "hint": "One test decides whether she needs a scan or an ultrasound.",
+          "why": [
+            {
+              "text": "TSH first.",
+              "bold": true
+            },
+            {
+              "text": " A low TSH sends her to a radionuclide scan to look for a hot nodule; a normal or high TSH sends her to ultrasound."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-tsh",
+              "text": "Serum TSH",
+              "right": true
+            },
+            {
+              "id": "op-fna",
+              "text": "FNA of the nodule",
+              "why": "Sampling before the TSH risks needling a hot nodule that is almost never cancer."
+            },
+            {
+              "id": "op-tg",
+              "text": "Serum thyroglobulin",
+              "why": "Thyroglobulin is raised by many benign nodules and does not help here."
+            },
+            {
+              "id": "op-ct",
+              "text": "Contrast CT of the neck",
+              "why": "CT does not grade nodule risk, and the iodine load spoils any later scan or radioiodine."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "TSH is 1.8 mU/L. Ultrasound shows a 2.0 cm solid, hypoechoic, wider-than-tall nodule with smooth margins and no echogenic foci. Which findings add TI-RADS points?",
+          "hint": "Add only what scores; smooth margins and a wide shape score zero.",
+          "why": [
+            {
+              "text": "Solid (2) plus hypoechoic (2) gives "
+            },
+            {
+              "text": "4 points: TR4",
+              "bold": true
+            },
+            {
+              "text": ". Wider than tall, smooth margins and no foci add nothing."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-pts",
+              "label": "Adds points"
+            },
+            {
+              "id": "bin-zero",
+              "label": "Scores zero"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-solid",
+              "text": "Solid composition",
+              "bin": "bin-pts",
+              "why": "Solid or almost solid scores 2."
+            },
+            {
+              "id": "it-hypo",
+              "text": "Hypoechoic",
+              "bin": "bin-pts",
+              "why": "Hypoechoic scores 2; very hypoechoic would score 3."
+            },
+            {
+              "id": "it-wide",
+              "text": "Wider than tall",
+              "bin": "bin-zero",
+              "why": "Only taller than wide scores (3 points)."
+            },
+            {
+              "id": "it-smooth",
+              "text": "Smooth margins",
+              "bin": "bin-zero",
+              "why": "Smooth or ill-defined margins score zero."
+            },
+            {
+              "id": "it-nofoci",
+              "text": "No echogenic foci",
+              "bin": "bin-zero",
+              "why": "Nothing to add for foci."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-fna",
+          "prompt": "A TR4 nodule, 2.0 cm. What now?",
+          "hint": "TR4 samples at 1.5 cm.",
+          "why": [
+            {
+              "text": "FNA.",
+              "bold": true
+            },
+            {
+              "text": " TR4 is sampled at "
+            },
+            {
+              "text": "1.5 cm or more",
+              "bold": true
+            },
+            {
+              "text": " and followed from 1.0 cm."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-dofna",
+              "text": "Ultrasound-guided FNA",
+              "right": true
+            },
+            {
+              "id": "op-follow",
+              "text": "Repeat ultrasound in a year",
+              "why": "Follow-up alone is for TR4 nodules of 1.0 to 1.4 cm."
+            },
+            {
+              "id": "op-lt4",
+              "text": "Levothyroxine to shrink it",
+              "why": "Suppression is not recommended for nodules."
+            },
+            {
+              "id": "op-surg",
+              "text": "Total thyroidectomy now",
+              "why": "There is no tissue diagnosis yet."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-beth",
+          "prompt": "Cytology returns Bethesda IV, follicular neoplasm. What is the usual next step?",
+          "hint": "Cytology cannot see capsular or vascular invasion.",
+          "why": [
+            {
+              "text": "Molecular testing or a diagnostic lobectomy.",
+              "bold": true
+            },
+            {
+              "text": " The risk is about 30%, and only histology of the whole nodule can show the invasion that defines follicular carcinoma."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-lobe",
+              "text": "Molecular testing, or diagnostic lobectomy",
+              "right": true
+            },
+            {
+              "id": "op-rpt",
+              "text": "Repeat FNA in 3 months",
+              "why": "Repeat FNA is the step for nondiagnostic and often for AUS; it cannot show invasion."
+            },
+            {
+              "id": "op-rai",
+              "text": "Radioiodine ablation",
+              "why": "Radioiodine follows a total thyroidectomy for selected cancers, never a cytology result."
+            },
+            {
+              "id": "op-reass",
+              "text": "Reassure and discharge",
+              "why": "A 30% risk of cancer is too high to discharge."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Every nodule starts with a TSH: low means a radionuclide scan, normal or high means ultrasound. Score the ultrasound (here solid 2 plus hypoechoic 2 = TR4) and sample by the size threshold for the level (TR4 at 1.5 cm or more). Act on the Bethesda category: a follicular neoplasm (IV, about 30% risk) needs molecular testing or a diagnostic lobectomy because only histology shows invasion."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-benign",
+      "questionId": "q-tn-benign"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tn-lt4",
+      "questionId": "q-tn-lt4"
+    },
+    {
+      "type": "summary",
+      "id": "b-tn-summary",
+      "points": [
+        {
+          "id": "p-common",
+          "text": [
+            {
+              "text": "Nodules are common (half of adults on ultrasound); 7 to 15% are cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-tsh",
+          "text": [
+            {
+              "text": "TSH first: low means a radionuclide scan (a hot nodule needs no FNA); normal or high means ultrasound."
+            }
+          ]
+        },
+        {
+          "id": "p-us",
+          "text": [
+            {
+              "text": "Suspicious: solid, hypoechoic, irregular margin, taller than wide, punctate echogenic foci, extension, abnormal nodes."
+            }
+          ]
+        },
+        {
+          "id": "p-tirads",
+          "text": [
+            {
+              "text": "TI-RADS FNA cut-offs: TR3 2.5 cm, TR4 1.5 cm, TR5 1.0 cm; TR1 and TR2 no FNA."
+            }
+          ]
+        },
+        {
+          "id": "p-ata",
+          "text": [
+            {
+              "text": "ATA: high and intermediate suspicion FNA at 1 cm, low at 1.5 cm, very low at 2 cm or observe."
+            }
+          ]
+        },
+        {
+          "id": "p-beth",
+          "text": [
+            {
+              "text": "Bethesda I repeat, II follow, III repeat/molecular, IV molecular/lobectomy, V and VI surgery."
+            }
+          ]
+        },
+        {
+          "id": "p-follic",
+          "text": [
+            {
+              "text": "FNA cannot show the capsular or vascular invasion that defines follicular carcinoma."
+            }
+          ]
+        },
+        {
+          "id": "p-benign",
+          "text": [
+            {
+              "text": "Benign nodules: follow by ultrasound pattern; no levothyroxine suppression."
+            }
+          ]
+        },
+        {
+          "id": "p-mng",
+          "text": [
+            {
+              "text": "Multinodular goitre: score every nodule; Pemberton sign for thoracic inlet obstruction."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tn-tsh",
+      "stem": [
+        {
+          "text": "A 45-year-old woman has a 2.5 cm nodule in the left lobe. She has lost 3 kg and feels her heart racing. TSH is 0.05 mU/L. What is the next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ultrasound-guided FNA"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Radionuclide thyroid scan"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Serum calcitonin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Total thyroidectomy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "FNA is the core of nodule work-up, so it feels like the obvious step for a 2.5 cm lump."
+            }
+          ],
+          "C": [
+            {
+              "text": "Calcitonin screens for medullary cancer, which is a real cause of a nodule."
+            }
+          ],
+          "D": [
+            {
+              "text": "A large nodule with symptoms can make surgery seem the end point anyway."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With a "
+          },
+          {
+            "text": "low TSH",
+            "bold": true
+          },
+          {
+            "text": " the question is whether the nodule is hot. A hot (autonomously functioning) nodule is almost never malignant and is treated as a toxic adenoma without FNA. A cold or indeterminate area is then assessed by ultrasound in the usual way."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Low TSH: scan before you needle."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not first when TSH is low; a hot nodule needs no FNA."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a routine first test in ATA guidance."
+            }
+          ],
+          "D": [
+            {
+              "text": "No indication yet; treatment of a toxic adenoma may be radioiodine or surgery."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)"
+          },
+          {
+            "source": "Harrison's 21e, Thyroid Nodular Disease and Thyroid Cancer (ch. 385)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nodule",
+        "tsh",
+        "hot-nodule"
+      ],
+      "teaches": [
+        "b-tn-tsh"
+      ]
+    },
+    {
+      "id": "q-tn-pet",
+      "stem": [
+        {
+          "text": "A 60-year-old man has a staging PET-CT for colon cancer. It shows "
+        },
+        {
+          "text": "focal",
+          "bold": true
+        },
+        {
+          "text": " intense FDG uptake in a 1.4 cm right thyroid nodule. TSH is normal. What should be done?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing; PET uptake in the thyroid is usually thyroiditis"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Thyroid ultrasound, and FNA if the nodule meets the size threshold for its pattern"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start levothyroxine and repeat PET in a year"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Total thyroidectomy without cytology"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Diffuse thyroid uptake on PET is indeed usually thyroiditis, and that rule is easy to over-apply."
+            }
+          ],
+          "C": [
+            {
+              "text": "Suppressing a nodule sounds like a safe middle path."
+            }
+          ],
+          "D": [
+            {
+              "text": "A third of focal PET lesions are cancer, which can make surgery seem justified."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Focal",
+            "bold": true
+          },
+          {
+            "text": " FDG uptake carries a cancer risk of about one in three. The nodule is assessed like any other: ultrasound pattern, then FNA by size threshold. A 1.4 cm nodule with a high or intermediate suspicion pattern would be sampled."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Diffuse PET uptake: thyroiditis. Focal: ultrasound and FNA."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "True for diffuse uptake, not focal."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Suppression is not recommended."
+            }
+          ],
+          "D": [
+            {
+              "text": "No tissue diagnosis; most are benign."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)"
+          },
+          {
+            "source": "Harrison's 21e, Thyroid Nodular Disease and Thyroid Cancer (ch. 385)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "incidentaloma",
+        "pet"
+      ],
+      "teaches": [
+        "b-tn-incid"
+      ]
+    },
+    {
+      "id": "q-tn-tirads",
+      "stem": [
+        {
+          "text": "A nodule is solid (2), isoechoic (1), wider than tall, with smooth margins and peripheral rim calcification (2). It measures 1.8 cm. Using ACR TI-RADS, what do you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "FNA now"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ultrasound follow-up, no FNA yet"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No FNA and no follow-up"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lobectomy"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A total of 5 can look modest, and isoechoic nodules are often benign."
+            }
+          ],
+          "C": [
+            {
+              "text": "Isoechoic and smooth suggests a TR2 nodule if you forget the rim calcification."
+            }
+          ],
+          "D": [
+            {
+              "text": "Rim calcification can sound like a reason to take the lobe out."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Points: 2 + 1 + 0 + 0 + 2 = "
+          },
+          {
+            "text": "5, which is TR4",
+            "bold": true
+          },
+          {
+            "text": ". TR4 is sampled at "
+          },
+          {
+            "text": "1.5 cm or more",
+            "bold": true
+          },
+          {
+            "text": ", so a 1.8 cm nodule gets FNA."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "TR4 = 4 to 6 points: FNA from 1.5 cm, follow from 1.0 cm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: TR4 and over 1.5 cm."
+            }
+          ],
+          "B": [
+            {
+              "text": "Follow-up alone is for TR4 nodules of 1.0 to 1.4 cm."
+            }
+          ],
+          "C": [
+            {
+              "text": "For TR1 and TR2 only."
+            }
+          ],
+          "D": [
+            {
+              "text": "No tissue diagnosis yet."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACR TI-RADS white paper (Tessler FN et al, J Am Coll Radiol 2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ti-rads",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-tn-tirads",
+        "b-tn-tr"
+      ]
+    },
+    {
+      "id": "q-tn-ata",
+      "stem": [
+        {
+          "text": "A 1.8 cm thyroid nodule is "
+        },
+        {
+          "text": "spongiform",
+          "bold": true
+        },
+        {
+          "text": ", with no suspicious features. TSH is normal. Under ATA 2015, what is appropriate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "FNA, because it is over 1.5 cm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Observation, or FNA only if it reaches 2 cm"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radionuclide scan"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lobectomy for diagnosis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "1.5 cm is the threshold for the low-suspicion pattern, one step up."
+            }
+          ],
+          "C": [
+            {
+              "text": "A scan is a nodule test, but it is used when TSH is low."
+            }
+          ],
+          "D": [
+            {
+              "text": "A diagnostic lobectomy is used for indeterminate cytology, which can make it feel like a general answer."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A spongiform nodule is a "
+          },
+          {
+            "text": "very low suspicion",
+            "bold": true
+          },
+          {
+            "text": " pattern (cancer risk under 3%): FNA only at "
+          },
+          {
+            "text": "2 cm or more",
+            "bold": true
+          },
+          {
+            "text": ", or simply observe."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Spongiform: very low risk; FNA at 2 cm or watch."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The threshold is 2 cm for very low suspicion."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not with a normal TSH."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not indicated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ata-pattern",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-tn-ata"
+      ]
+    },
+    {
+      "id": "q-tn-micro",
+      "stem": [
+        {
+          "text": "On ultrasound a 1.2 cm mixed cystic and solid nodule has several bright foci inside its cystic spaces, each with a long V-shaped trailing echo. How should these foci be scored in ACR TI-RADS?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3 points, as punctate echogenic foci"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "0 points, as large comet-tail artefacts"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1 point, as macrocalcifications"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2 points, as rim calcifications"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Small bright dots are the classic sign of papillary cancer, so every bright dot can look like one."
+            }
+          ],
+          "C": [
+            {
+              "text": "Bright and echogenic sounds like calcium."
+            }
+          ],
+          "D": [
+            {
+              "text": "The foci sit at the edge of the cystic spaces, which can suggest a rim."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Bright foci with a "
+          },
+          {
+            "text": "comet-tail",
+            "bold": true
+          },
+          {
+            "text": " in a cystic space are inspissated "
+          },
+          {
+            "text": "colloid",
+            "bold": true
+          },
+          {
+            "text": ", a benign sign, and score "
+          },
+          {
+            "text": "zero",
+            "bold": true
+          },
+          {
+            "text": ". Only punctate foci without a tail in solid tissue score 3."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Comet tail in a cyst: colloid, zero points."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Punctate foci lack a comet tail."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Macrocalcifications cast acoustic shadows."
+            }
+          ],
+          "D": [
+            {
+              "text": "Rim calcification outlines the nodule edge."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACR TI-RADS white paper (Tessler FN et al, J Am Coll Radiol 2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ti-rads",
+        "echogenic-foci"
+      ],
+      "teaches": [
+        "b-tn-trap-foci"
+      ]
+    },
+    {
+      "id": "q-tn-beth4",
+      "stem": [
+        {
+          "text": "FNA of a 2.4 cm solid nodule is reported as "
+        },
+        {
+          "text": "Bethesda IV, follicular neoplasm",
+          "bold": true
+        },
+        {
+          "text": ". Why can cytology not say whether this is cancer?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The sample was too small"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Malignancy is defined by capsular or vascular invasion, which only histology shows"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Follicular cancers lack nuclear atypia"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Follicular cells cannot be stained"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Inadequate samples are a real problem, but that is Bethesda I, not IV."
+            }
+          ],
+          "C": [
+            {
+              "text": "Follicular carcinoma indeed lacks papillary nuclear features, which is close to the truth but not the reason."
+            }
+          ],
+          "D": [
+            {
+              "text": "Special stains are used in thyroid cytology, so a staining limit sounds plausible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Follicular adenoma and follicular carcinoma look the same cell by cell. Carcinoma is diagnosed by "
+          },
+          {
+            "text": "invasion of the capsule or vessels",
+            "bold": true
+          },
+          {
+            "text": ", seen only on histology of the excised nodule. Hence molecular testing or "
+          },
+          {
+            "text": "diagnostic lobectomy",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Follicular: invasion makes the cancer, and only the knife sees invasion."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Category IV is an adequate sample."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "True of nuclei, but not why cytology fails."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not so."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "The Bethesda System for Reporting Thyroid Cytopathology, 3rd ed (Ali SZ et al, Thyroid 2023)"
+          },
+          {
+            "source": "Harrison's 21e, Thyroid Nodular Disease and Thyroid Cancer (ch. 385)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bethesda",
+        "follicular"
+      ],
+      "teaches": [
+        "b-tn-follic"
+      ]
+    },
+    {
+      "id": "q-tn-aus",
+      "stem": [
+        {
+          "text": "FNA of a 1.6 cm TR4 nodule is "
+        },
+        {
+          "text": "Bethesda III (AUS)",
+          "bold": true
+        },
+        {
+          "text": " with nuclear atypia. A ThyroSeq v3 panel is negative. What is reasonable now?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Total thyroidectomy"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Surveillance with ultrasound, as for a benign nodule"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Radioiodine ablation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Repeat FNA every 3 months"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Nuclear atypia raises the risk within category III, which makes surgery feel safer."
+            }
+          ],
+          "C": [
+            {
+              "text": "Radioiodine treats thyroid cancer, so it sounds active."
+            }
+          ],
+          "D": [
+            {
+              "text": "Repeat FNA is a standard step for AUS, so repeating it seems careful."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A negative "
+          },
+          {
+            "text": "rule-out",
+            "bold": true
+          },
+          {
+            "text": " molecular test lowers the chance of cancer to a few per cent, similar to a benign result, so the nodule can be "
+          },
+          {
+            "text": "followed",
+            "bold": true
+          },
+          {
+            "text": " instead of removed."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Negative molecular test in AUS: watch, as for benign."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Over-treatment after a negative rule-out test."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Never for cytology alone."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not needed after a negative panel."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "The Bethesda System for Reporting Thyroid Cytopathology, 3rd ed (Ali SZ et al, Thyroid 2023)"
+          },
+          {
+            "source": "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bethesda",
+        "molecular"
+      ],
+      "teaches": [
+        "b-tn-mol"
+      ]
+    },
+    {
+      "id": "q-tn-nondx",
+      "stem": [
+        {
+          "text": "The first FNA of a 2 cm TR4 nodule is "
+        },
+        {
+          "text": "Bethesda I, nondiagnostic",
+          "bold": true
+        },
+        {
+          "text": " (mostly blood). What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Reassure: no cancer cells were seen"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Repeat ultrasound-guided FNA"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Total thyroidectomy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Levothyroxine and review in a year"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "No malignant cells sounds like a negative result."
+            }
+          ],
+          "C": [
+            {
+              "text": "Two failed answers can make surgery feel like the only certain path."
+            }
+          ],
+          "D": [
+            {
+              "text": "Treating and waiting sounds conservative."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Nondiagnostic is "
+          },
+          {
+            "text": "not benign",
+            "bold": true
+          },
+          {
+            "text": ": the risk is about 13%. The answer is a "
+          },
+          {
+            "text": "repeat ultrasound-guided FNA",
+            "bold": true
+          },
+          {
+            "text": ", ideally with on-site adequacy assessment. Surgery is considered if repeated samples stay nondiagnostic and the ultrasound is suspicious."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Nondiagnostic is not negative: needle again."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unsafe; this is not a benign result."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Premature after one inadequate sample."
+            }
+          ],
+          "D": [
+            {
+              "text": "Suppression is not recommended."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "The Bethesda System for Reporting Thyroid Cytopathology, 3rd ed (Ali SZ et al, Thyroid 2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bethesda",
+        "nondiagnostic"
+      ],
+      "teaches": [
+        "b-tn-beth",
+        "b-tn-trap-nd"
+      ]
+    },
+    {
+      "id": "q-tn-benign",
+      "stem": [
+        {
+          "text": "A 50-year-old woman had a benign FNA (Bethesda II) of a 2.2 cm nodule with an intermediate-suspicion pattern. What follow-up does ATA 2015 suggest?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Discharge; benign cytology ends follow-up"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Repeat ultrasound in 12 to 24 months"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Repeat FNA every 6 months"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lobectomy"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A benign result is about 96% reliable, which sounds final."
+            }
+          ],
+          "C": [
+            {
+              "text": "Frequent re-sampling sounds thorough."
+            }
+          ],
+          "D": [
+            {
+              "text": "A 2.2 cm nodule can seem big enough to remove."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For a benign nodule with a "
+          },
+          {
+            "text": "low or intermediate",
+            "bold": true
+          },
+          {
+            "text": " pattern, repeat "
+          },
+          {
+            "text": "ultrasound at 12 to 24 months",
+            "bold": true
+          },
+          {
+            "text": ". Only a high-suspicion pattern needs repeat FNA within 12 months."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Benign cytology: the ultrasound pattern sets the follow-up."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "False-negative cytology is possible."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not indicated without growth."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only for compression or growth with concern."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "benign-nodule",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-tn-follow"
+      ]
+    },
+    {
+      "id": "q-tn-lt4",
+      "stem": [
+        {
+          "text": "A 62-year-old woman with a benign 2.5 cm nodule asks for tablets to shrink it. Her TSH is normal. Why is levothyroxine suppression not advised?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It makes the nodule malignant"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It shrinks few nodules and risks atrial fibrillation and bone loss"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It is contraindicated after FNA"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It only works for cysts"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Stimulating or suppressing growth can sound like it changes the biology."
+            }
+          ],
+          "C": [
+            {
+              "text": "Timing after a procedure sounds like a plausible rule."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cysts behave differently, so a split rule seems possible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Suppressive levothyroxine has a "
+          },
+          {
+            "text": "small effect",
+            "bold": true
+          },
+          {
+            "text": " on nodule size in iodine-sufficient populations and brings "
+          },
+          {
+            "text": "subclinical thyrotoxicosis",
+            "bold": true
+          },
+          {
+            "text": ": atrial fibrillation and bone loss, worst in older women. ATA 2015 recommends against it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Suppression: little shrinkage, real harm."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No such effect."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "No such rule."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cysts are aspirated or ablated, not suppressed."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ATA guidelines for adult thyroid nodules and differentiated thyroid cancer (Haugen BR et al, Thyroid 2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "benign-nodule",
+        "levothyroxine"
+      ],
+      "teaches": [
+        "b-tn-follow"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tn-prev",
+      "front": [
+        {
+          "text": "How many thyroid nodules are malignant?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 7 to 15%."
+        }
+      ],
+      "sourceBlockId": "b-tn-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-radiation",
+      "front": [
+        {
+          "text": "Strongest environmental risk for thyroid cancer in a nodule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Head and neck radiation in childhood."
+        }
+      ],
+      "sourceBlockId": "b-tn-risk",
+      "kind": "manual",
+      "sourcePart": "r-rad"
+    },
+    {
+      "id": "c-tn-first",
+      "front": [
+        {
+          "text": "First test for any thyroid nodule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Serum TSH. Low: radionuclide scan. Normal or high: ultrasound."
+        }
+      ],
+      "sourceBlockId": "b-tn-tsh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-hot",
+      "front": [
+        {
+          "text": "Hot nodule on scan: FNA?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Hot nodules are almost never malignant."
+        }
+      ],
+      "sourceBlockId": "b-tn-hot",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-pet",
+      "front": [
+        {
+          "text": "Focal FDG uptake in the thyroid: cancer risk?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About one in three; ultrasound and FNA by threshold."
+        }
+      ],
+      "sourceBlockId": "b-tn-incid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-susp",
+      "front": [
+        {
+          "text": "Five suspicious ultrasound features?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Solid hypoechoic, irregular margin, taller than wide, punctate echogenic foci, extrathyroidal extension."
+        }
+      ],
+      "sourceBlockId": "b-tn-usfeat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-tr",
+      "front": [
+        {
+          "text": "TI-RADS FNA size thresholds?"
+        }
+      ],
+      "back": [
+        {
+          "text": "TR3 2.5 cm, TR4 1.5 cm, TR5 1.0 cm."
+        }
+      ],
+      "sourceBlockId": "b-tn-tr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-tr5",
+      "front": [
+        {
+          "text": "Points for TR5?"
+        }
+      ],
+      "back": [
+        {
+          "text": "7 or more."
+        }
+      ],
+      "sourceBlockId": "b-tn-tr",
+      "kind": "manual",
+      "sourcePart": "r-tr5"
+    },
+    {
+      "id": "c-tn-ata-high",
+      "front": [
+        {
+          "text": "ATA high-suspicion pattern: cancer risk and FNA cut-off?"
+        }
+      ],
+      "back": [
+        {
+          "text": "70 to 90%; FNA at 1 cm or more."
+        }
+      ],
+      "sourceBlockId": "b-tn-ata",
+      "kind": "manual",
+      "sourcePart": "r-high"
+    },
+    {
+      "id": "c-tn-comet",
+      "front": [
+        {
+          "text": "Large comet-tail artefact in a cyst?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Colloid: benign, scores 0 in TI-RADS."
+        }
+      ],
+      "sourceBlockId": "b-tn-trap-foci",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-b3",
+      "front": [
+        {
+          "text": "Bethesda III name in 2023 and its risk?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Atypia of undetermined significance (AUS); about 22%."
+        }
+      ],
+      "sourceBlockId": "b-tn-beth",
+      "kind": "manual",
+      "sourcePart": "r-b3"
+    },
+    {
+      "id": "c-tn-b4",
+      "front": [
+        {
+          "text": "Bethesda IV risk and next step?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 30%; molecular testing or diagnostic lobectomy."
+        }
+      ],
+      "sourceBlockId": "b-tn-beth",
+      "kind": "manual",
+      "sourcePart": "r-b4"
+    },
+    {
+      "id": "c-tn-b5",
+      "front": [
+        {
+          "text": "Bethesda V risk?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 74%."
+        }
+      ],
+      "sourceBlockId": "b-tn-beth",
+      "kind": "manual",
+      "sourcePart": "r-b5"
+    },
+    {
+      "id": "c-tn-follic",
+      "front": [
+        {
+          "text": "What defines follicular carcinoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Capsular or vascular invasion, seen only on histology."
+        }
+      ],
+      "sourceBlockId": "b-tn-follic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-niftp",
+      "front": [
+        {
+          "text": "What is NIFTP?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Non-invasive follicular neoplasm with papillary-like nuclei; cured by lobectomy, no longer called cancer."
+        }
+      ],
+      "sourceBlockId": "b-tn-beth23",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-pemberton",
+      "front": [
+        {
+          "text": "Pemberton sign?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Facial plethora when both arms are raised: thoracic inlet obstruction by a goitre."
+        }
+      ],
+      "sourceBlockId": "b-tn-mng",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tn-supp",
+      "front": [
+        {
+          "text": "Levothyroxine for benign nodules?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Not recommended: little shrinkage, AF and bone loss."
+        }
+      ],
+      "sourceBlockId": "b-tn-follow",
+      "kind": "manual"
+    }
+  ]
+}

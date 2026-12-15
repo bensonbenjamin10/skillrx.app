@@ -1,0 +1,36 @@
+# Media plan: phaeochromocytoma and paraganglioma (ch. 387, topic 1 of 1)
+
+One line per level-1 section: the media it has, or none and why. No pictures. One active lesson (`b-phe-lesson`, a
+32-year-old with a noradrenergic adrenal tumour: order the preparation, refuse an early beta-blocker, suspect a
+hereditary cause, treat post-operative hypotension and hypoglycaemia). It is the only active lesson in chapter 387.
+
+- `h-phe-what`: none. Presentation is a list; a photograph would be decorative.
+- `h-phe-biochem`: none. Interpretation is tables.
+- `h-phe-locate`: none placed. A clear CT of an adrenal phaeochromocytoma or a 68Ga-DOTATATE PET of a paraganglioma
+  would teach. Searched Europe PMC 15 Dec: a CC BY axial CT (PMC13667493 Fig 2) was looked at and rejected (mass not
+  clearly seen); a zellballen micrograph (PMC13501165 Fig 3) was too small (600 px). Further searches failed (HTTP 503).
+- `h-phe-treat`: the active lesson.
+- `h-phe-after`: none.
+
+## Drafting notes (builder, 15 Dec 2026)
+
+- Source: Harrison's 21e ch. 387; `source.pages` 2976 to 2982. No block-level pages, no figure numbers, no quotations.
+- Tuning: 5 sections, 36 blocks, 7 questions (1, 2, 2, 1, 1), 20 cards (5, 5, 4, 3, 3), 0 pictures, 1 lesson.
+- Cross-references in text: adrenal-incidentaloma-cah.
+- ESE 2025: the brief asked for an ESE 2025 PPGL guideline if issued. A quick search (15 Dec) did not confirm one; the
+  note cites Endocrine Society 2014, ESE 2016 follow-up and the ESH 2020 position statement. Reviewer: check whether an
+  ESE (or European) PPGL guideline appeared in 2025 and update the guidelines and any changed advice.
+
+## Verify
+
+1. Prevalence "well under 1% of hypertensives"; adrenal share 80 to 85%; germline share "up to 35 to 40%".
+2. Crisis-trigger drug list (metoclopramide, high-dose glucocorticoids, glucagon, tricyclics, morphine).
+3. Plasma metanephrines: supine 30 min; "more than 3 to 4 times ULN near-diagnostic".
+4. Clonidine test: 300 micrograms, sample at 3 h, normetanephrine fall over 40% and into normal range.
+5. CT: unenhanced above 10 HU; MRI T2 bright; DOTATATE best for SDHx/metastatic; FDOPA for adrenal and head and neck.
+6. Gene table (RET, VHL, NF1, SDHB, SDHD paternal transmission, TMEM127, MAX, FH, EPAS1 with polycythaemia).
+7. India: Pandit R et al., Eur J Endocrinol 2016 (Mumbai cohort), germline share "about a third", commonest VHL and SDHx.
+8. Alpha-blockade 7 to 14 days; BP/HR targets; PRESCRIPT trial (phenoxybenzamine vs doxazosin) wording.
+9. Open surgery above about 6 cm; cortical-sparing surgery in MEN2/VHL.
+10. Follow-up: 2 to 6 weeks, then yearly for at least 10 years (ESE 2016), lifelong in high risk.
+11. Belzutifan approval for advanced PPGL (FDA 2025): confirm.

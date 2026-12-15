@@ -34,3 +34,9 @@ symptoms, the intolerance ladder).
 8. REDUCE-IT entry TG 135 to 499 (text says 150 to 499 as in ESC wording); 25% relative reduction.
 9. Atorvastatin in NLEM 2022; saroglitazar approval scope in India (diabetic dyslipidaemia; also NASH/NAFLD later).
 10. Simvastatin dose caps with amlodipine, amiodarone (20 mg) and verapamil, diltiazem (10 mg).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: ESC/EAS 2025 focused update (escardio.org CardioPractice summary): goals unchanged; high-intensity statin plus ezetimibe for lipid-naive ACS if goal unlikely (IIa); intensify during the index admission (I); bempedoic acid added; icosapent ethyl for TG 135-499 mg/dL (IIa); SCORE2 categories <2 / 2-<10 / 10-<20 / >=20%.
+- Fixed: ESC goal table SCORE2 thresholds (very high was "10% or more"); ACC/AHA 2018 replaced by the 2026 ACC/AHA multisociety dyslipidemia guideline (PREVENT 3/5/10% bands, LDL goals <70 and <55 in very high-risk ASCVD, CAC >=100 or >=75th centile) in block, pearl, q-lipidtx-accaha, card and recap; ORION-4 top-line positive (Nov 2026); REDUCE-IT/ESC TG range 135-499; rhabdomyolysis rate softened.
+- Left as written: items 3, 4, 7, 9, 10.

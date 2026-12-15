@@ -46,3 +46,9 @@ The chapter's one active lesson is in `lipid-treatment` (the LDL ladder after an
 8. Olezarsen (FDA 2024) and volanesorsen (EU) approved for FCS; plozasiran not named.
 9. Lipaemic samples masking a raised amylase: classic teaching, assay-dependent.
 10. Evinacumab and lomitapide for HoFH; FCS fat intake 10 to 15% of energy.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: Dutch Lipid Clinic points and bands; ESC/EAS 2025 focused update: Lp(a) >50 mg/dL (~105 nmol/L) risk-refining, measure once (IIa); 2026 ACC/AHA dyslipidemia guideline: measure Lp(a) once, >=50 mg/dL a risk enhancer.
+- Fixed: Lp(a)HORIZON (AHA Nov 2026): pelacarsen cut Lp(a) 78% with no reduction in events; text and q-lipid-lpa updated. Plozasiran (FDA Nov 2025) added to APOC3 drugs for FCS. Guideline list now cites the 2026 ACC/AHA guideline instead of 2018.
+- Left as written: items 1, 3, 5, 7, 9, 10 (standard figures).

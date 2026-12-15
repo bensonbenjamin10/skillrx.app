@@ -37,3 +37,13 @@ no video, no active lesson (the chapter's decisions are single-step and sit well
 10. Indian PD peritonitis spectrum (more gram-negative, fungal, culture-negative) is general; find an Indian series or
     soften.
 11. Icodextrin and GDH-PQQ glucose meters (maltose interference).
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed: 1 (KDOQI 2015 spKt/V 1.4 target, 1.2 minimum), 2 (KDOQI 2019 Life-Plan; rule of sixes from KDOQI 2006), 3 (IDEAL,
+  Cooper NEJM 2010), 4 (CONVINCE, NEJM 2023), 6, 7 (ISPD 2022: 2 of 3 criteria, WBC >100/µL after 2 h dwell with >50%
+  PMN, rate ≤0.4/patient-year, refractory at 5 days, antifungal prophylaxis), 8, 9 (PMNDP PD guidelines issued by MoHFW
+  October 2019; KDIGO 2022 HCV 6-monthly on HD), 11.
+- Softened 10: Indian PD peritonitis now "often high culture-negative rates and more fungal and gram-negative" without a
+  comparative claim to a single registry.
+- 5 kept as teaching wording.

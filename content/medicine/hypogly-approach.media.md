@@ -47,3 +47,9 @@ contrast axial image (A) non contrast ... (B) contrast enhanced image ... homoge
    for glucose monitoring in severe malaria on quinine (stated generally; artesunate is first line).
 8. Insulin autoimmune syndrome linked with methimazole and alpha-lipoic acid, commoner in East Asians (HLA-DR4).
 9. OGTT: "up to a tenth of healthy people dip low" stated loosely; check or soften.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: Endocrine Society 2009 cut-offs and fast-end rules (items 2); ADA 2026 section 6 (Diabetes Care 2026;49 Suppl 1:S132): levels 1-3, CGM TBR <4% below 70 and <1% below 54, Rec 6.16 glucagon "for all individuals taking insulin or at high risk for hypoglycemia" (text fixed: it said "level 2 or 3"); several weeks of avoidance restores awareness.
+- Fixed: removed the learner-visible "see Verify" note; fast yield now "about two-thirds by 24 h, over 90% by 48 h" (Hirshberg 2000: 67% / 93% / 99% at 24/48/72 h).
+- Left as written (standard teaching, not re-verified online): items 1, 5, 6, 7, 8, 9.

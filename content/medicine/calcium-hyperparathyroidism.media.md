@@ -41,3 +41,13 @@ Licence checked from PMC13860060.1.json: `license_code` "CC BY". 1600 x 675 px. 
    vitamin D deficiency, pancreatitis and brown tumours seen). Confirm the registry's lead publication (Bhadada SK et
    al, PGIMER) and whether any number should be added.
 9. AAES 2016 guideline name on the trust line.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: items 1, 2, 4 to 7, 9. Fifth Workshop 2022 (Bilezikian JP et al, JBMR 2022;37:2293) criteria as listed.
+- Item 3 fixed: workshop 25(OH)D target 30 ng/mL confirmed; genetic testing age changed to "under 30" (ESE concise
+  summary of the workshop).
+- Item 8 fixed: lead publication is Bhadada SK, Arya AK, Mukhopadhyay S et al. Primary hyperparathyroidism: insights
+  from the Indian PHPT registry. J Bone Miner Metab 2018;36:238-245. Added numbers: 464 patients, mean age 41, about 95%
+  symptomatic, bone disease over half, stones 31%, pancreatitis 12%.
+- Consistent with ckd-complications (tertiary HPT, FGF-23 sequence).
