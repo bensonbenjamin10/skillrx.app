@@ -44,3 +44,19 @@ Licence: `license_code` "CC BY" in the PMC OA JSON. 1600 x 1275 px. No faces, no
 8. "Asafoetida often mixed with wheat flour" (compounded hing): common Indian dietetic advice.
 9. Lactase non-persistence commoner in south and east India than north (Babu et al., 2010): check the citation.
 10. Refractory type 2 definition (loss of surface CD3 and CD8, clonal TCR) and EATL risk wording.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 1, 2: confirmed. ACG 2023 (Rubio-Tapia, Am J Gastroenterol 2023; ACG grand-round summary): challenge 3 g/day for
+  2 weeks, longer (up to 8 weeks) if tolerated; no-biopsy (tTG-IgA >10x ULN plus EMA on a 2nd sample) may be
+  considered in adults unwilling or unable to have endoscopy; 1-2 bulb plus 4 distal biopsies. Text reworded.
+- 3: confirmed (ESPGHAN 2020).
+- 4: FIXED. Ramakrishna 2016 (PMID 26729543): autoantibodies 1.23% north, 0.87% NE, 0.10% south; HLA-DQ2/DQ8
+  similar across regions (38%, 31%, 36%), difference tracks wheat intake. Removed "HLA-DQ2 is less common in the
+  south". ICMR is a co-author. Makharia 2011 is J Gastroenterol Hepatol (PMID 21182543), 1.04%, not AJG. Card reworded
+  (south 0.1% is antibodies; disease 0.01%). "ISG task force 2016" not found: replaced by Indian task force
+  (World J Gastroenterol 2009, PMID 20027674).
+- 5: FIXED to "IgA deficiency in 2 to 3% of coeliacs, about 10x"; relatives "1 in 10 to 1 in 15".
+- 6, 7, 8, 10: standard; accepted. 10: type 1 wording fixed (normal phenotype, not normal IELs).
+- 9: FIXED. Babu 2010 is Am J Clin Nutr (PMID 19889824), compared south vs north only; "and east" removed.
+- AGA 2020 IDA reference renamed to the guideline.

@@ -32,3 +32,13 @@ of tests, first-line treatment, then low-dose amitriptyline for pain).
    the INMA/ISG 2023 Indian consensus citation (journal, volume, pages) and its advice on stool microscopy;
    Makharia 2011 coeliac prevalence citation.
 8. Rifaximin dose 550 mg three times daily for 14 days (TARGET trials, Pimentel NEJM 2011).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: Rome IV; ACG 2021 (positive strategy, coeliac serology and calprotectin in IBS-D, against routine stool
+  pathogen testing, against PEG, against probiotics, against FMT, peppermint, TCAs, rifaximin, alosetron, eluxadoline);
+  BSG 2021 (Gut 2021;70:1214-40); TARGET rifaximin dosing; ATLANTIS Lancet 2023;402:1773-85; INMA/ISG consensus,
+  Indian J Gastroenterol 2023;42:249-73 (citation completed); Makharia JGH 2011;26:894-900 (title corrected).
+- Fixed: ACG 2021 recommends AGAINST antispasmodics for global IBS (BSG supports them); drug table and guideline trap
+  now say so. Rome IV memory cue reworded (3 months' criteria, onset 6 months before).
+- Uncertain: ISG 2008 task force details (male predominance) taken as stated.

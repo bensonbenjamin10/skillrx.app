@@ -30,3 +30,15 @@ no video, no active lesson (the chapter's one lesson is in `dili-antitb-paraceta
    (Ashwagandha); Saper et al., JAMA 2008 ("about a fifth" of Ayurvedic products bought online with metals).
 8. "INASL consensus on hepatitis E (2018)": check the exact title and year.
 9. Idiosyncratic incidence "1 in 10,000 to 100,000 users" is the usual textbook range.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (Aithal 2011 thresholds, used by EASL 2019); 2 (ACG 2021: about 10% with Hy's law); 3 (HLA-B*57:01,
+DRB1*15:01); 4 (Lammert 50 mg/day rule, simplified); 5 RUCAM bands (Danan and Teschke 2016); 6 ACG 2021: NAC in adults
+with early-stage ALF, not in children (Lee et al. 2009); 7 Nagral et al. JCEH 2021 (herbal immune boosters, Giloy),
+Philips et al. Hepatol Commun 2023 (Ashwagandha case series), Saper et al. JAMA 2008 (20.7% of online Ayurvedic
+products with lead, mercury or arsenic); 9 accepted as the usual range.
+Fixed: 8 no INASL hepatitis E consensus (2018) found; source replaced with EASL CPG on hepatitis E (2018). ACG 2021
+lists HEV IgM as a test to consider, so "asks for it" softened to "advises considering it". RECAM was published in
+2022 (Hayashi et al., Hepatology), after ACG 2021; the RUCAM text now says so, and that ACG 2021 uses scales as a
+framework with expert opinion.

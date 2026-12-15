@@ -41,3 +41,20 @@ None.
     cut-offs.
 11. India: "about 1 in 7 aged 10 to 75" (14.6%, Magnitude of Substance Use in India 2019); Singh V et al. G-CSF trial
     (Am J Gastroenterol 2014) and the European GRAFT trial; Philips CA FMT trials. INASL source named generally.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (Delphi 2023; MetALD position statement, J Hepatol 2024), 2 (NIAAA 2016), 3 (MDF 4.6 and 32; ACG 2024 MELD above 20 = severe),
+4 (STOPAH), 6 (Lille 0.45; ~25% 6-month survival in non-responders), 8 (ACG 2024: 35 kcal/kg, 1.2-1.5 g/kg protein),
+9 (ACG 2024: naltrexone avoided in decompensated cirrhosis; baclofen recommended, acamprosate suggested in compensated ALD),
+11 (14.6% current users, MoSJE/AIIMS 2019; Singh 2014). Source: ACG Clinical Guideline ALD, Am J Gastroenterol 2024
+(PMC11040545).
+
+Fixed: ACG 2024 *recommends* IV NAC with corticosteroids (strong, moderate evidence), not "suggests, low quality";
+steroid benefit band corrected to MELD 21-39, waning in the 40s, none above 50 (was "21 to 51"); GRAFT named as an
+ACLF trial; whisky grams 257 g.
+
+Still uncertain: EASL 2025 ALD CPG text not retrievable here; its specific stances (NAC, early LT, ALD stiffness
+cut-offs) not checked, so the note now says "EASL guidance" for early LT and gives only generic stiffness rules
+(consistent with the cirrhosis notes' Baveno VII/VIII figures). Item 7 (infection ~25%, 90-day mortality 20-33%)
+from memory of STOPAH and cohort data.

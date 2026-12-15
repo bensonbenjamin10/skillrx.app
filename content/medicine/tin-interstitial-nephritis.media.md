@@ -1,0 +1,42 @@
+# Media plan: interstitial nephritis, drugs, analgesics, reflux and CKDu (ch. 316, topic 1 of 1)
+
+One line per level-1 section: the media it wants, or none and why. 0 pictures placed (Europe PMC search returned
+503/500 errors throughout the 15 Dec run; shipped without). One active lesson (`b-tin-lesson`, PPI-associated AIN),
+the only one in chapter 316.
+
+- `h-tin-ain`: wanted, not placed: a kidney biopsy (H&E) of drug-induced AIN showing interstitial lymphocytes with
+  eosinophils and tubulitis (kind: histology). Teaches what "tubulitis" and an eosinophil-rich infiltrate look like.
+  Search again: "acute interstitial nephritis biopsy" CC BY case reports.
+- `h-tin-treat`: none. Stopping the drug and steroid dosing are decisions; the active lesson teaches them.
+- `h-tin-chronic`: wanted, not placed: non-contrast CT of analgesic nephropathy or papillary necrosis (small bumpy
+  kidneys, papillary calcification), or a DMSA scan with polar scars in reflux nephropathy (kind: scan).
+- `h-tin-ckdu`: none. A map or a photo of farm work would be decorative.
+
+## Pictures to import
+
+None.
+
+## Drafting notes (builder, 15 Dec 2026)
+
+- Source: Harrison's 21e ch. 316; `source.pages` is the whole chapter, 2357 to 2363. No block-level pages.
+- Cross-refers to the CKD notes (`ckd-staging-progression`) in `b-tin-chronic` and `b-tin-ckdu`; the CKDu facts
+  (under 1 g/day protein, bland urine, small kidneys, Uddanam, Tatapudi 2019) match that note.
+- Tuning: 4 sections, 42 blocks, 9 questions (2, 2, 3, 2 per section), 16 cards (4, 4, 5, 3), 0 pictures, 1 lesson.
+
+## Verify
+
+1. AIN share of biopsied AKI ("perhaps 10 to 15%") and drugs as "about two-thirds or more" of AIN.
+2. Triad in "fewer than 10%".
+3. Urine eosinophils: "found in only about 30% of proven AIN" (Muriithi, CJASN 2013).
+4. Steroid regimen: prednisolone about 1 mg/kg/day, cap 40 to 60 mg, 2 to 4 weeks then taper over 4 to 6 weeks;
+   trigger "no improvement within 5 to 7 days" (González, Kidney Int 2008).
+5. ICI-AIN: prednisolone 0.8 to 1 mg/kg/day; ASCO 2021 guideline citation and rechallenge wording.
+6. Lithium NDI mechanism via ENaC and amiloride; "large share of long-term users".
+7. POSTCARDS expansion (R = renal vein thrombosis or rejection).
+8. Reflux: surgical correction in adulthood does not protect the kidney.
+9. Uddanam: "about one in five adults had CKD" in Tatapudi 2019 screening; Palasa centre and the surface-water scheme
+   (2023) as a Government of Andhra Pradesh source; check the source string.
+10. Sri Lanka: Jayatilake BMC Nephrol 2013;14:180; reverse osmosis plants; Ministry case definition wording.
+11. Water, rest, shade: Wesseling et al BMJ Glob Health 2020 citation (title and year), and the claim that programmes
+    in Central American sugarcane workers reduced kidney injury (Adelante Initiative).
+12. Leptospirosis states list and the NPPCL source name.

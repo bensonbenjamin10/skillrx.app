@@ -45,3 +45,13 @@ above 640 px on the long side). Paediatric case series; endoscopic views only, n
 8. India caustic block: acid (HCl toilet cleaner) predominance in Indian adult series; Zargar 1991 from Srinagar;
    Supreme Court order date 18 July 2013 (Laxmi v Union of India).
 9. NCRP 2020 north-east oesophageal SCC statement; Kashmir as a high-incidence pocket.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: Lyon 2.0 (Gut 2024;73:361-71) thresholds and LA A borderline; ACG 2022 GERD (8-week PPI trial, test first
+  for isolated extraoesophageal symptoms, against metoclopramide, RYGB in obesity, baclofen); ACG 2022 Barrett's
+  (definition, 3+ risk factors, 5/3-year intervals, LGD EET preferred with 12-month surveillance alternative); AGA/JTF
+  2020 EoE and AGREE 2018; dupilumab FDA 2022 (12+), 2024 (1-11); Zargar 1991; Laxmi v Union of India 18 Jul 2013;
+  vonoprazan marketed in India (Takeda licensing to Lupin, Zydus and others, 2024).
+- Fixed: Q1 stem "no dysplasia" to "no dysphagia"; non-dysplastic Barrett's risk "well under 0.5%" to "roughly 0.2 to
+  0.5% a year" (ACG 2022).

@@ -45,3 +45,12 @@ or names. Europe PMC search returned 503 errors for most queries in this run, so
 7. India block: Nabi Z et al, Endosc Int Open 2017;5:E331-9 (AIG Hyderabad POEM in over 400 patients); NCRP 2020
    statement on high oesophageal cancer rates in the north-east.
 8. Food bolus: endoscopy within 24 hours, emergent if unable to handle secretions (ASGE/ESGE).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: Chicago 4.0 thresholds (Yadlapati, NGM 2021;33:e14058); Werner NEJM 2019;381:2219-29; Oude Nijhuis UEG J
+  2020;8:13-33; Vaezi ACG 2020; Nabi Z et al, Endosc Int Open 2017;5:E331-9 (408 achalasia patients, AIG Hyderabad);
+  food bolus timing (ASGE/ESGE); balloon sizes and ~1-2% perforation.
+- Fixed: table caption "ESGE/UEG" to "UEG/ESNM" (the 2020 European guideline is UEG/ESNM). Schatzki ring: rings wider
+  than ~20 mm rarely cause symptoms; under ~13 mm usually do (the old text said "above 13 mm rarely").
+- Left as approximate: pseudoachalasia age cut-off (Tucker criteria use over 50; "about 55" kept with "about").

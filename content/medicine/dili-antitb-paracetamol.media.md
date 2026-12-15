@@ -33,3 +33,15 @@ ATS 2006 reintroduction, name the culprit after a second rise).
 7. Yellow phosphorus: regional burden in Tamil Nadu, plasma exchange benefit in Indian series; Amanita outbreaks in
    north-east India. Sources named generally, not to a paper.
 8. Amanita treatment (silibinin, NAC, high-dose penicillin G) and timeline (6 to 12 hours, liver failure at 2 to 4 days).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 ATS 2006 thresholds and reintroduction; matches the ICMR Standard Treatment Workflow on ATT hepatitis
+(2022): stop at 3x ULN with symptoms or jaundice, 5x without; restart below 2x ULN, rifampicin first, isoniazid a week
+later, pyrazinamide may be avoided after severe injury; bridge with fluoroquinolone, ethambutol, aminoglycoside. ICMR
+STW added as a source. 3 Sharma et al. CID 2010 (similar recurrence across three regimens). 4 Devarbhavi et al. 2010:
+313 patients, anti-TB drugs 58%, 90-day mortality 21.5% vs 11.4%; figures now given. 6 King's College criteria as in
+tox-paracetamol-opioids. 7 Yellow phosphorus: Varghese et al., Indian J Gastroenterol 2020 (43 patients, plasma
+exchange, 79% survival, retrospective) now named; Amanita: Meghalaya death-cap deaths (2020) and IDSP outbreak reports.
+Still general: 2 exact NTEP 2016 wording; 5 age curve for isoniazid (Kopanoff 1978) kept as "after 35".
+Consistent with tb-treatment-prevention and tox-paracetamol-opioids (thresholds, restart, 2HRE/7HR, King's criteria).

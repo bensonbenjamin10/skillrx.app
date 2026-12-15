@@ -41,3 +41,17 @@ no brand names.
 7. Whipple regimen: ceftriaxone 2 g daily for 14 days then co-trimoxazole 960 mg twice a day for 12 months
    (Feurle 2010); doxycycline plus hydroxychloroquine as alternative.
 8. Lymphangiectasia question: stool alpha-1 antitrypsin clearance as the test for protein-losing enteropathy.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 1: accepted as standard textbook regimen (no formal guideline).
+- 2: Ghoshal et al., Indian J Med Res 2012 (PMID 23041739) added as a named source; "ISG reviews on tropical sprue"
+  (not a real document) replaced.
+- 3: confirmed (ACG 2020 aspirate >=10^3 CFU/mL; North American consensus 2017: H2 rise >=20 ppm by 90 min,
+  CH4 >=10 ppm).
+- 4: dose now "commonly 550 mg tid for 14 days" (ACG 2020 does not fix a dose).
+- 5, 6: classic teaching and ESPEN 2016/2023; accepted.
+- 7: confirmed, Feurle et al., Gastroenterology 2010 (PMID 19879276): ceftriaxone 2 g daily 14 days then TMP-SMX
+  12 months. "ESPEN-ESGAR guidance on Whipple's" does not exist: replaced by the Feurle trial.
+- 8: confirmed.
+- Cross-topic: no contradictions with malabs-coeliac (mimics, D-xylose, IgA deficiency consistent).

@@ -47,3 +47,17 @@ visible. Not previously used in content/medicine (sha256 grep). Considered and n
 10. Statins avoided only in decompensated (Child-Pugh C) cirrhosis.
 11. India: INASL 2023 guidance title and Asian waist cut-offs (90 / 80 cm); NAFLD added to NPCDCS in 2021 ("one of
     the first countries"); saroglitazar DCGI approval 2020 for non-cirrhotic NASH, not approved elsewhere.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (Delphi 2023 criteria), 2 (Shalimar 2022: 38.6% adults, 35.4% children), 3 (Singh 2015: 7.1 / 14.3 years),
+4 (AASLD 2023: FIB-4 for T2D, prediabetes, two or more metabolic risk factors or steatosis; EASL 2024: one), 5, 6
+(MAESTRO-NASH figures, FDA accelerated approval March 2024), 7 (ESSENCE; FDA accelerated approval August 2025),
+9, 10. FIB-4 1.3/2.67 and Baveno rule of five match `cirrhosis`.
+
+India status added: CDSCO approved semaglutide 2.4 mg (Wegovy) for non-cirrhotic MASH with moderate to advanced
+fibrosis in July 2026 (Medical Dialogues, 19 Jul 2026); resmetirom not approved in India (Torrent phase 3 under way,
+Medical Dialogues, 26 May 2026). Saroglitazar wording changed from "not approved elsewhere" to "not approved in the US
+or Europe" (approval in other markets not verified).
+
+Still uncertain: 11, "one of the first countries" (MoHFW 2021 claims "first"); INASL 2023 Asian waist 90/80 cm.
