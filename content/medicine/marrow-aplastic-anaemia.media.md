@@ -45,3 +45,12 @@ Not used by another note (grep of content/medicine for the sha256, 15 Dec 2026).
    Indian series is generic; the reviewer should name a specific paper or remove it.
 8. Prophylactic platelets below 10 x 10^9/L (20 with fever); mould-active antifungal prophylaxis when neutrophils
    very low.
+
+### Reviewer check (15 Dec 2026)
+
+- Fixed: India block now names Shah S et al., Ann Hematol 2019;98:41-46 (GCRI Ahmedabad, 91 patients, Thymogam horse ATG, adult median age 29, 96% severe or very severe). Generic AIIMS/PGIMER source removed.
+- Fixed: TBSY covers thalassaemia and aplastic anaemia transplants up to Rs 10 lakh (PIB, Ministry of Coal 2025).
+- Fixed: eltrombopag response now RACE 68% vs 41% at 6 months (NEJM 2022); NIH higher.
+- Fixed: chromosome breakage test "under about 50" (BSH 2016 table; BSH 2024 abstract does not contradict). Sibling HSCT age reworded: first-line to about 35 to 40, case by case 35 to 50 (BSH 2016).
+- Removed: ciclosporin trough 150 to 250 (BSH 2016 gives 100 to 200 µg/L for IST; BSH 2024 full text not reachable).
+- Still uncertain: BSH 2024 exact wording on irradiated products with ATG (BSH 2016 recommended them).

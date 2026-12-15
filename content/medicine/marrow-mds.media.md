@@ -47,3 +47,11 @@ Not used by another note (grep of content/medicine for the sha256, 15 Dec 2026).
     adolescents "about a quarter to a third"; generic azacitidine, decitabine and lenalidomide made in India. The
     India block's source naming Indian series is generic; the reviewer should name a specific paper or remove it.
 12. Transplant "up to about 70 to 75 years" with reduced-intensity conditioning.
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed: WHO 2022 types and blast cut-offs; ICC MDS/AML 10 to 19%; IPSS-M 31 genes, six groups, 46% re-stratified; AZA-001 24.5 vs 15 months; MDS-003 67%; COMMANDS and FDA approval August 2023; imetelstat FDA June 2024 (wording now "ESAs failed or unsuitable").
+- Fixed: VERONA (AbbVie, 16 June 2025) missed its OS endpoint (HR 0.908); text now names it.
+- Fixed: India block names Gupta R et al., Mediterr J Hematol Infect Dis 2017;9:e2017048 (SGPGI Lucknow, 150 patients, median age 55.5). The claims "more hypocellular" and "more infection" were removed: that series found about 9% hypoplastic MDS.
+- Fixed: CNNS B12 deficiency in adolescents is 31% (Shalini T et al., Nutrients 2023;15:3026).
+- Still uncertain: IPSS-M moderate-low split (some use a score above 0 as higher-risk).

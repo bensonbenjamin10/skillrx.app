@@ -1,0 +1,1721 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "nhl-diagnosis-staging",
+    "title": "Lymphoma: classification, biopsy, Lugano staging and the IPI",
+    "book": "harrisons-21e",
+    "chapter": 108,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "NHL",
+      "Lymphoma staging",
+      "Lugano classification",
+      "Ann Arbor staging",
+      "Deauville score",
+      "IPI",
+      "International Prognostic Index",
+      "PET-CT in lymphoma",
+      "B symptoms"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 841,
+      "to": 851
+    },
+    "guidelines": [
+      "WHO Classification of Haematolymphoid Tumours, 5th edition (2022); International Consensus Classification (ICC) 2022",
+      "Lugano classification for staging and response (Cheson et al., J Clin Oncol 2014)",
+      "ESMO Clinical Practice Guidelines: DLBCL (2024) and follicular lymphoma (2021)",
+      "NCCN Guidelines: B-Cell Lymphomas (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T18:00:00Z"
+  },
+  "warmup": [
+    "q-nhs-infect",
+    "q-nhs-stage"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nhs-class",
+      "level": 1,
+      "text": "What lymphomas are and how they are classified",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nhs-intro",
+      "content": [
+        {
+          "text": "Non-Hodgkin lymphomas (NHL)",
+          "bold": true
+        },
+        {
+          "text": " are cancers of lymphocytes that grow mainly as masses in nodes and other tissues, rather than in the blood. About "
+        },
+        {
+          "text": "85 to 90% are B-cell",
+          "bold": true
+        },
+        {
+          "text": " lymphomas; the rest are T-cell or NK-cell. Each one copies a stage of normal lymphocyte development, so the name of a lymphoma is the name of the normal cell it resembles. The commonest worldwide is "
+        },
+        {
+          "text": "diffuse large B-cell lymphoma (DLBCL)",
+          "bold": true
+        },
+        {
+          "text": ", about a third of all NHL, followed in Western series by "
+        },
+        {
+          "text": "follicular lymphoma",
+          "bold": true
+        },
+        {
+          "text": ". Incidence rises with age."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nhs-who",
+      "content": [
+        {
+          "text": "Two classifications appeared in 2022: the "
+        },
+        {
+          "text": "WHO 5th edition",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "International Consensus Classification (ICC)",
+          "bold": true
+        },
+        {
+          "text": ". Both define each lymphoma by "
+        },
+        {
+          "text": "morphology, immunophenotype, genetics and clinical features",
+          "bold": true
+        },
+        {
+          "text": ", and they agree on almost all common entities; they differ in a few names and borderline groups (for example, how high-grade B-cell lymphomas with "
+        },
+        {
+          "text": "MYC and BCL2 rearrangements",
+          "bold": true
+        },
+        {
+          "text": " are named and where MYC with BCL6 belongs). For the bedside, a simpler split by behaviour decides treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nhs-causes",
+      "caption": "Infections and immune states linked to lymphoma",
+      "rowHeaders": true,
+      "columns": [
+        "Agent or state",
+        "Lymphoma"
+      ],
+      "rows": [
+        {
+          "id": "r-cau-1",
+          "cells": [
+            "**Helicobacter pylori**",
+            "**Gastric MALT lymphoma**"
+          ]
+        },
+        {
+          "id": "r-cau-2",
+          "cells": [
+            "**Epstein-Barr virus**",
+            "**Endemic Burkitt**, post-transplant lymphoproliferative disorder, extranodal NK/T-cell lymphoma (nasal type), many HIV lymphomas, Hodgkin lymphoma"
+          ]
+        },
+        {
+          "id": "r-cau-3",
+          "cells": [
+            "**HTLV-1**",
+            "**Adult T-cell leukaemia-lymphoma** (hypercalcaemia, skin lesions)"
+          ]
+        },
+        {
+          "id": "r-cau-4",
+          "cells": [
+            "**HHV-8 (KSHV)**",
+            "**Primary effusion lymphoma**; multicentric Castleman disease"
+          ]
+        },
+        {
+          "id": "r-cau-5",
+          "cells": [
+            "**Hepatitis C**",
+            "**Splenic marginal zone lymphoma**; may regress with antivirals"
+          ]
+        },
+        {
+          "id": "r-cau-6",
+          "cells": [
+            "Chlamydia psittaci; Campylobacter jejuni",
+            "Ocular adnexal MALT; immunoproliferative small intestinal disease"
+          ]
+        },
+        {
+          "id": "r-cau-7",
+          "cells": [
+            "**HIV, transplant immunosuppression**",
+            "DLBCL, Burkitt, primary CNS lymphoma, plasmablastic lymphoma"
+          ]
+        },
+        {
+          "id": "r-cau-8",
+          "cells": [
+            "**Sjögren syndrome; Hashimoto thyroiditis**; coeliac disease",
+            "MALT lymphoma of salivary gland; of thyroid; **enteropathy-associated T-cell lymphoma**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nhs-behaviour",
+      "caption": "Lymphomas grouped by how they behave",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "Untreated course and goal"
+      ],
+      "rows": [
+        {
+          "id": "r-beh-1",
+          "cells": [
+            "**Indolent**",
+            "**Follicular**, marginal zone (MALT, splenic, nodal), small lymphocytic, lymphoplasmacytic (Waldenström)",
+            "Years; **usually not curable** with standard therapy when advanced, but long survival. Often watched until symptoms"
+          ]
+        },
+        {
+          "id": "r-beh-2",
+          "cells": [
+            "**Aggressive**",
+            "**DLBCL**, mantle cell, peripheral T-cell lymphomas, anaplastic large cell",
+            "Months; **curable in many** (DLBCL about 60 to 70%)"
+          ]
+        },
+        {
+          "id": "r-beh-3",
+          "cells": [
+            "**Very aggressive**",
+            "**Burkitt**, lymphoblastic lymphoma, adult T-cell leukaemia-lymphoma",
+            "Weeks; an emergency; curable with intensive therapy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nhs-paradox",
+      "content": [
+        {
+          "text": "The lymphoma paradox: indolent lymphomas are slow but rarely cured; aggressive ones kill fast if untreated but are often cured.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nhs-q-infect",
+      "questionId": "q-nhs-infect"
+    },
+    {
+      "type": "heading",
+      "id": "h-nhs-biopsy",
+      "level": 1,
+      "text": "Presentation and the biopsy",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nhs-present",
+      "content": [
+        {
+          "text": "Most patients notice a "
+        },
+        {
+          "text": "painless, rubbery, enlarging node",
+          "bold": true
+        },
+        {
+          "text": ", often in the neck, axilla or groin. Others present outside the nodes: stomach, skin, bone, CNS, testis, thyroid. "
+        },
+        {
+          "text": "B symptoms",
+          "bold": true
+        },
+        {
+          "text": " are "
+        },
+        {
+          "text": "fever above 38 °C, drenching night sweats, and weight loss of more than 10% in 6 months",
+          "bold": true
+        },
+        {
+          "text": ". Aggressive lymphomas can present as emergencies: "
+        },
+        {
+          "text": "superior vena cava obstruction",
+          "bold": true
+        },
+        {
+          "text": " from a mediastinal mass, "
+        },
+        {
+          "text": "spinal cord compression",
+          "bold": true
+        },
+        {
+          "text": ", obstructive uropathy, "
+        },
+        {
+          "text": "tumour lysis syndrome",
+          "bold": true
+        },
+        {
+          "text": " (Burkitt) or "
+        },
+        {
+          "text": "hypercalcaemia",
+          "bold": true
+        },
+        {
+          "text": " (adult T-cell lymphoma). A node is suspicious when it is larger than about 2 cm, hard or rubbery, growing, or supraclavicular, and has lasted more than 4 to 6 weeks without an infective cause."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nhs-fna-trap",
+      "title": "Where people go wrong: diagnosing lymphoma on a fine-needle aspirate",
+      "content": [
+        {
+          "text": "A neck node aspirate reports 'atypical lymphoid cells, suggestive of NHL', and chemotherapy is planned. "
+        },
+        {
+          "text": "Lymphoma is classified by architecture, immunohistochemistry and genetics, which an FNA cannot give.",
+          "bold": true
+        },
+        {
+          "text": " Follicular versus diffuse pattern, the cell of origin and MYC status all change treatment. The standard is an "
+        },
+        {
+          "text": "excision biopsy",
+          "bold": true
+        },
+        {
+          "text": " of a whole node, or an image-guided "
+        },
+        {
+          "text": "core biopsy",
+          "bold": true
+        },
+        {
+          "text": " when excision is unsafe. FNA is for ruling in metastatic carcinoma or TB, not for naming a lymphoma."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nhs-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-wup-1",
+          "text": [
+            {
+              "text": "Histology",
+              "bold": true
+            },
+            {
+              "text": " with an immunohistochemistry panel: "
+            },
+            {
+              "text": "CD20, CD3, CD10, BCL6, MUM1 (IRF4)",
+              "bold": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "BCL2, MYC",
+              "bold": true
+            },
+            {
+              "text": ", cyclin D1, CD5, CD30 and "
+            },
+            {
+              "text": "Ki-67",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-wup-2",
+          "text": [
+            {
+              "text": "FISH for MYC, BCL2 and BCL6 rearrangements",
+              "bold": true
+            },
+            {
+              "text": " in every large B-cell lymphoma (to find 'double-hit' disease); t(14;18) and t(11;14) when needed."
+            }
+          ]
+        },
+        {
+          "id": "i-wup-3",
+          "text": [
+            {
+              "text": "Flow cytometry",
+              "bold": true
+            },
+            {
+              "text": " of fresh tissue, blood or marrow for light-chain restriction and the small B-cell lymphomas."
+            }
+          ]
+        },
+        {
+          "id": "i-wup-4",
+          "text": [
+            {
+              "text": "EBV (EBER) in situ hybridisation",
+              "bold": true
+            },
+            {
+              "text": " where relevant, and "
+            },
+            {
+              "text": "review by a haematopathologist",
+              "bold": true
+            },
+            {
+              "text": ": about 1 in 5 referral lymphoma diagnoses change on expert review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nhs-india-tb",
+      "content": [
+        {
+          "text": "In India the first diagnosis offered for a matted neck node with fever and night sweats is usually "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ", and many lymphoma patients receive weeks or months of "
+        },
+        {
+          "text": "empirical anti-TB treatment",
+          "bold": true
+        },
+        {
+          "text": " before a biopsy. TB and lymphoma can look alike in symptoms, on CT and even on PET, and both can coexist. "
+        },
+        {
+          "text": "Never start ATT for lymphadenopathy without tissue.",
+          "bold": true
+        },
+        {
+          "text": " Send the excised node for "
+        },
+        {
+          "text": "histology and IHC",
+          "bold": true
+        },
+        {
+          "text": ", and a portion fresh (not in formalin) for "
+        },
+        {
+          "text": "CBNAAT (Xpert MTB/RIF), AFB smear and culture",
+          "bold": true
+        },
+        {
+          "text": ". NTEP guidance supports microbiological confirmation of extrapulmonary TB; a node that does not shrink by 2 to 3 months of ATT needs a biopsy, not a longer course. Ask also about "
+        },
+        {
+          "text": "steroids",
+          "bold": true
+        },
+        {
+          "text": " started for 'fever' by a local doctor, which can melt a lymphoma and spoil the biopsy."
+        }
+      ],
+      "sources": [
+        "National TB Elimination Programme (NTEP), Guidelines for Programmatic Management of TB in India 2021",
+        "INDEX-TB Guidelines: extrapulmonary TB in India (ICMR, 2016)",
+        "Indian Journal of Hematology and Blood Transfusion: lymphoma diagnostic delay studies"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nhs-steroid-trap",
+      "title": "Where people go wrong: steroids before the biopsy",
+      "content": [
+        {
+          "text": "A young man with a large mediastinal mass and mild breathlessness is given dexamethasone 'to shrink the mass' before the surgeon is free. A week later the biopsy shows necrosis and few viable cells. "
+        },
+        {
+          "text": "Steroids can shrink lymphoma within days and make the biopsy non-diagnostic.",
+          "bold": true
+        },
+        {
+          "text": " Unless the airway or SVC obstruction is life-threatening, get tissue first, the same day if needed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nhs-q-biopsy",
+      "questionId": "q-nhs-biopsy"
+    },
+    {
+      "type": "heading",
+      "id": "h-nhs-stage",
+      "level": 1,
+      "text": "Staging: Lugano and PET-CT",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nhs-staging",
+      "content": [
+        {
+          "text": "Lymphoma is staged by the "
+        },
+        {
+          "text": "Lugano classification (2014)",
+          "bold": true
+        },
+        {
+          "text": ", a modernised "
+        },
+        {
+          "text": "Ann Arbor",
+          "bold": true
+        },
+        {
+          "text": " system. "
+        },
+        {
+          "text": "PET-CT is the staging scan for FDG-avid lymphomas",
+          "bold": true
+        },
+        {
+          "text": " (DLBCL, Hodgkin, follicular, mantle cell, Burkitt, most others); contrast CT is used for lymphomas that take up little FDG (small lymphocytic, many marginal zone, mycosis fungoides). PET-CT finds marrow involvement well enough that a "
+        },
+        {
+          "text": "marrow biopsy is no longer needed in Hodgkin lymphoma or most DLBCL",
+          "bold": true
+        },
+        {
+          "text": " staged by PET. In NHL the suffixes A and B are no longer needed, as B symptoms do not change treatment; the stage number is used with risk scores."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nhs-lugano",
+      "caption": "Lugano staging",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Nodal disease",
+        "Extranodal disease"
+      ],
+      "rows": [
+        {
+          "id": "r-lug-1",
+          "cells": [
+            "**I**",
+            "One node or one group of adjacent nodes",
+            "IE: a single extranodal lesion without nodal disease"
+          ]
+        },
+        {
+          "id": "r-lug-2",
+          "cells": [
+            "**II**",
+            "**Two or more node groups on the same side of the diaphragm**",
+            "IIE: stage I or II nodes with limited, contiguous extranodal extension"
+          ]
+        },
+        {
+          "id": "r-lug-3",
+          "cells": [
+            "**II bulky**",
+            "Stage II with bulky disease",
+            "Treated as limited or advanced depending on histology and prognostic factors"
+          ]
+        },
+        {
+          "id": "r-lug-4",
+          "cells": [
+            "**III**",
+            "Nodes **on both sides of the diaphragm**, or nodes above it with **spleen** involvement",
+            "Not applicable"
+          ]
+        },
+        {
+          "id": "r-lug-5",
+          "cells": [
+            "**IV**",
+            "Any nodes",
+            "**Non-contiguous extranodal involvement** (marrow, liver, lung nodules, CSF)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nhs-spleen-pearl",
+      "content": [
+        {
+          "text": "The spleen counts as nodal tissue.",
+          "bold": true
+        },
+        {
+          "text": " Nodes above the diaphragm plus the spleen is stage III, not IV. Liver, marrow or lung disease that is not contiguous makes it stage IV."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nhs-deauville",
+      "content": [
+        {
+          "text": "PET response is read with the "
+        },
+        {
+          "text": "Deauville five-point scale",
+          "bold": true
+        },
+        {
+          "text": ", which compares each lesion's uptake with the "
+        },
+        {
+          "text": "mediastinal blood pool",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "liver",
+          "bold": true
+        },
+        {
+          "text": ". A score of "
+        },
+        {
+          "text": "1 to 3 is a complete metabolic response",
+          "bold": true
+        },
+        {
+          "text": " in most settings, even if a mass is still seen on CT: the residue is scar. A score of "
+        },
+        {
+          "text": "4 or 5 at the end of treatment",
+          "bold": true
+        },
+        {
+          "text": " means active disease and usually needs a biopsy before salvage therapy. Interim PET after 2 cycles guides de-escalation in Hodgkin lymphoma."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nhs-5ps",
+      "caption": "Deauville five-point scale",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Uptake in the lesion"
+      ],
+      "rows": [
+        {
+          "id": "r-dvl-1",
+          "cells": [
+            "**1**",
+            "No uptake above background"
+          ]
+        },
+        {
+          "id": "r-dvl-2",
+          "cells": [
+            "**2**",
+            "At or below the mediastinal blood pool"
+          ]
+        },
+        {
+          "id": "r-dvl-3",
+          "cells": [
+            "**3**",
+            "Above the mediastinum but at or below the liver"
+          ]
+        },
+        {
+          "id": "r-dvl-4",
+          "cells": [
+            "**4**",
+            "Moderately above the liver"
+          ]
+        },
+        {
+          "id": "r-dvl-5",
+          "cells": [
+            "**5**",
+            "Markedly above the liver (two to three times), or new lesions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nhs-baseline",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bsl-1",
+          "text": [
+            {
+              "text": "Blood count, "
+            },
+            {
+              "text": "LDH",
+              "bold": true
+            },
+            {
+              "text": ", uric acid, creatinine, calcium, liver tests, β2-microglobulin."
+            }
+          ]
+        },
+        {
+          "id": "i-bsl-2",
+          "text": [
+            {
+              "text": "HIV, hepatitis B (HBsAg and anti-HBc) and hepatitis C",
+              "bold": true
+            },
+            {
+              "text": " in every patient before rituximab."
+            }
+          ]
+        },
+        {
+          "id": "i-bsl-3",
+          "text": [
+            {
+              "text": "Echocardiogram",
+              "bold": true
+            },
+            {
+              "text": " before anthracyclines; pregnancy test and "
+            },
+            {
+              "text": "fertility",
+              "bold": true
+            },
+            {
+              "text": " counselling (sperm or oocyte storage)."
+            }
+          ]
+        },
+        {
+          "id": "i-bsl-4",
+          "text": [
+            {
+              "text": "Lumbar puncture with cytology and flow",
+              "bold": true
+            },
+            {
+              "text": " when CNS risk is high (Burkitt, high CNS-IPI, testicular, kidney or adrenal disease, HIV)."
+            }
+          ]
+        },
+        {
+          "id": "i-bsl-5",
+          "text": [
+            {
+              "text": "Marrow biopsy if PET is not done, the lymphoma is not FDG-avid, or the result would change treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nhs-q-stage",
+      "questionId": "q-nhs-stage"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-nhs-lesson",
+      "title": "One neck node, from biopsy to stage and score",
+      "minutes": 6,
+      "reason": "Staging and the IPI are applied to real scan and lab findings; placing one patient's PET findings into Lugano stages and counting his IPI teaches the rules better than reading the tables.",
+      "intro": "Take one man with a neck node from the right biopsy to a stage and a risk score.",
+      "case": [
+        {
+          "text": "A 63-year-old farmer from Nashik has a "
+        },
+        {
+          "text": "5 cm right neck node",
+          "bold": true
+        },
+        {
+          "text": " for 2 months, fevers and 7 kg weight loss. He has had 6 weeks of anti-TB drugs without a sputum or node test; the node has kept growing. He is up and about but cannot work (ECOG 2)."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-nhs-bx",
+          "prompt": "What is the right diagnostic test now?",
+          "hint": "Lymphoma is named by architecture and IHC; TB needs fresh tissue for CBNAAT.",
+          "why": "An excision biopsy gives architecture and IHC, and a fresh portion can go for CBNAAT and culture, answering both questions at once.",
+          "options": [
+            {
+              "id": "op-nhs-exc",
+              "text": "Excision biopsy: formalin for histology and IHC, fresh tissue for CBNAAT and culture",
+              "right": true
+            },
+            {
+              "id": "op-nhs-fna",
+              "text": "Fine-needle aspiration cytology",
+              "why": "Cannot classify a lymphoma."
+            },
+            {
+              "id": "op-nhs-att",
+              "text": "Change to a second-line ATT regimen",
+              "why": "No microbiological diagnosis has ever been made."
+            },
+            {
+              "id": "op-nhs-ster",
+              "text": "A trial of prednisolone",
+              "why": "Steroids blur the biopsy."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-nhs-sites",
+          "prompt": "Biopsy: DLBCL, germinal centre type. PET-CT shows the sites below. Sort each: does it, on its own, make him stage IV?",
+          "hint": "Spleen is nodal tissue; non-contiguous organ disease is stage IV.",
+          "why": "Nodes on both sides and the spleen make stage III. The separate liver lesions are non-contiguous extranodal disease, which makes it stage IV.",
+          "bins": [
+            {
+              "id": "bn-nhs-iv",
+              "label": "Makes it stage IV"
+            },
+            {
+              "id": "bn-nhs-not",
+              "label": "Does not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-nhs-liver",
+              "text": "Two FDG-avid liver lesions, away from any node",
+              "bin": "bn-nhs-iv",
+              "why": "Non-contiguous extranodal disease: stage IV."
+            },
+            {
+              "id": "it-nhs-spleen",
+              "text": "FDG-avid spleen",
+              "bin": "bn-nhs-not",
+              "why": "Spleen counts as nodal tissue (stage III with nodes above the diaphragm)."
+            },
+            {
+              "id": "it-nhs-para",
+              "text": "Para-aortic nodes",
+              "bin": "bn-nhs-not",
+              "why": "Nodes below the diaphragm make stage III, not IV."
+            },
+            {
+              "id": "it-nhs-medi",
+              "text": "Mediastinal nodes",
+              "bin": "bn-nhs-not",
+              "why": "Nodes are nodal disease."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-nhs-ipi",
+          "prompt": "Stage IV with one extranodal site (liver). LDH is 1.8 times normal. Count his IPI.",
+          "adds": [
+            {
+              "text": "Age 63, ECOG 2, LDH raised, stage IV, one extranodal site."
+            }
+          ],
+          "hint": "Age over 60, LDH above normal, ECOG 2 or more, stage III or IV, more than one extranodal site.",
+          "why": "Age over 60 (1), raised LDH (1), ECOG 2 (1), stage IV (1); only one extranodal site (0). IPI 4: high risk.",
+          "options": [
+            {
+              "id": "op-nhs-3",
+              "text": "3: high-intermediate",
+              "why": "You missed a factor: age, LDH, ECOG and stage all count."
+            },
+            {
+              "id": "op-nhs-4",
+              "text": "4: high",
+              "right": true
+            },
+            {
+              "id": "op-nhs-5",
+              "text": "5: high",
+              "why": "Extranodal scores only for more than one site; he has one."
+            },
+            {
+              "id": "op-nhs-2",
+              "text": "2: low-intermediate",
+              "why": "Too few: four factors are present."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-nhs-pre",
+          "prompt": "Before the first cycle of chemoimmunotherapy, put these in order.",
+          "why": "Stop the wrong treatment, screen for infections that rituximab will reactivate, check the heart before anthracyclines, then start with TLS prophylaxis.",
+          "items": [
+            {
+              "id": "or-nhs-stop",
+              "text": "Stop the empirical ATT once CBNAAT and culture are negative"
+            },
+            {
+              "id": "or-nhs-hbv",
+              "text": "HIV, HBsAg, anti-HBc and HCV tests"
+            },
+            {
+              "id": "or-nhs-echo",
+              "text": "Echocardiogram for ejection fraction"
+            },
+            {
+              "id": "or-nhs-start",
+              "text": "Start treatment with fluids and allopurinol"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A persistent node with B symptoms needs an excision or core biopsy, with fresh tissue for CBNAAT and culture; never empirical ATT or steroids first. Lugano: I one group; II two or more groups on one side of the diaphragm; III both sides, or above with spleen; IV non-contiguous extranodal disease. IPI: age over 60, LDH raised, ECOG 2 or more, stage III or IV, more than one extranodal site (0 to 1 low, 2 low-intermediate, 3 high-intermediate, 4 to 5 high). Before rituximab, test HIV, HBV and HCV; before anthracyclines, an echocardiogram."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nhs-q-deauville",
+      "questionId": "q-nhs-deauville"
+    },
+    {
+      "type": "heading",
+      "id": "h-nhs-ipi",
+      "level": 1,
+      "text": "Prognosis: the IPI and its cousins",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nhs-ipi-text",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "International Prognostic Index (IPI)",
+          "bold": true
+        },
+        {
+          "text": " was built for aggressive lymphoma before rituximab and is still the main score for "
+        },
+        {
+          "text": "DLBCL",
+          "bold": true
+        },
+        {
+          "text": ". It counts five adverse factors, one point each. With R-CHOP the groups still separate: roughly "
+        },
+        {
+          "text": "90% of low-risk",
+          "bold": true
+        },
+        {
+          "text": " and about "
+        },
+        {
+          "text": "half of high-risk",
+          "bold": true
+        },
+        {
+          "text": " patients are alive at 4 to 5 years (the revised R-IPI regroups them as very good, good and poor). Other lymphomas have their own scores built on the same idea."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nhs-ipi-table",
+      "caption": "IPI: one point for each",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Adverse value"
+      ],
+      "rows": [
+        {
+          "id": "r-ipi-1",
+          "cells": [
+            "**Age**",
+            "**Over 60 years**"
+          ]
+        },
+        {
+          "id": "r-ipi-2",
+          "cells": [
+            "**Performance status**",
+            "**ECOG 2 or more**"
+          ]
+        },
+        {
+          "id": "r-ipi-3",
+          "cells": [
+            "**LDH**",
+            "**Above the upper limit of normal**"
+          ]
+        },
+        {
+          "id": "r-ipi-4",
+          "cells": [
+            "**Extranodal sites**",
+            "**More than one**"
+          ]
+        },
+        {
+          "id": "r-ipi-5",
+          "cells": [
+            "**Stage**",
+            "**III or IV**"
+          ]
+        },
+        {
+          "id": "r-ipi-6",
+          "cells": [
+            "Risk groups",
+            "Low 0 to 1; low-intermediate 2; high-intermediate 3; high 4 to 5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-nhs-ipi-mnemonic",
+      "mnemonic": "APLES",
+      "expansion": [
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ge over 60, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "erformance status 2 or more, "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "DH raised, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "xtranodal sites more than one, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "tage III or IV."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nhs-other-scores",
+      "caption": "Scores for other lymphomas",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Used for",
+        "Factors"
+      ],
+      "rows": [
+        {
+          "id": "r-osc-1",
+          "cells": [
+            "**FLIPI**",
+            "Follicular lymphoma",
+            "Age over 60, stage III or IV, **Hb below 12 g/dL**, LDH raised, **more than 4 nodal areas** ('NoLASH')"
+          ]
+        },
+        {
+          "id": "r-osc-2",
+          "cells": [
+            "**MIPI**",
+            "Mantle cell lymphoma",
+            "Age, ECOG, LDH and white count; Ki-67 adds to it"
+          ]
+        },
+        {
+          "id": "r-osc-3",
+          "cells": [
+            "**CNS-IPI**",
+            "Risk of CNS relapse in DLBCL",
+            "The five IPI factors plus **kidney or adrenal involvement**; 4 to 6 points means about 10% CNS relapse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nhs-q-ipi",
+      "questionId": "q-nhs-ipi"
+    },
+    {
+      "type": "india",
+      "id": "b-nhs-india-access",
+      "content": [
+        {
+          "text": "Indian lymphoma registries show "
+        },
+        {
+          "text": "DLBCL as the commonest NHL",
+          "bold": true
+        },
+        {
+          "text": " (often 40% or more of cases), with "
+        },
+        {
+          "text": "follicular lymphoma less common",
+          "bold": true
+        },
+        {
+          "text": " than in the West and a larger share of T-cell lymphomas. Patients are younger, and more present with advanced stage, bulky disease and poor performance status after long delays, often including empirical ATT. "
+        },
+        {
+          "text": "PET-CT",
+          "bold": true
+        },
+        {
+          "text": " is now available in most cities but costs a family several thousand rupees a scan; many centres stage with contrast CT and keep PET for end-of-treatment response. "
+        },
+        {
+          "text": "Hepatitis B",
+          "bold": true
+        },
+        {
+          "text": " is common enough in India that HBsAg and anti-HBc testing before rituximab is mandatory, with antiviral prophylaxis when positive."
+        }
+      ],
+      "sources": [
+        "Indian Journal of Medical and Paediatric Oncology: NHL subtype distribution in India",
+        "ICMR National Cancer Registry Programme reports",
+        "INASL guidance on hepatitis B reactivation with immunosuppression"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nhs-q-hbv",
+      "questionId": "q-nhs-hbv"
+    },
+    {
+      "type": "summary",
+      "id": "b-nhs-summary",
+      "points": [
+        {
+          "id": "p-nhs-1",
+          "text": [
+            {
+              "text": "About 85 to 90% of NHL is B-cell; DLBCL is the commonest. WHO 2022 and ICC 2022 classify by morphology, phenotype, genetics and clinic."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-2",
+          "text": [
+            {
+              "text": "Indolent: slow, rarely cured. Aggressive: fast, often cured. Very aggressive (Burkitt): an emergency."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-3",
+          "text": [
+            {
+              "text": "H. pylori: gastric MALT. EBV: endemic Burkitt, PTLD, NK/T. HTLV-1: ATLL. HHV-8: primary effusion. HCV: splenic MZL."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-4",
+          "text": [
+            {
+              "text": "Diagnose with an excision or core biopsy with IHC and FISH; never FNA alone, steroids first or ATT without tissue."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-5",
+          "text": [
+            {
+              "text": "Lugano: I one group; II same side of diaphragm; III both sides or with spleen; IV non-contiguous extranodal."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-6",
+          "text": [
+            {
+              "text": "PET-CT stages FDG-avid lymphoma; Deauville 1 to 3 is complete metabolic response."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-7",
+          "text": [
+            {
+              "text": "IPI (APLES): age over 60, ECOG 2 or more, LDH raised, more than one extranodal site, stage III or IV."
+            }
+          ]
+        },
+        {
+          "id": "p-nhs-8",
+          "text": [
+            {
+              "text": "Test HIV, HBV and HCV before rituximab; echocardiogram before anthracyclines."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nhs-infect",
+      "stem": "A 52-year-old woman with dyspepsia has a gastric biopsy showing small atypical B cells infiltrating the glands (lymphoepithelial lesions). Which organism is most likely linked to her lymphoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Epstein-Barr virus"
+        },
+        {
+          "key": "B",
+          "text": "Helicobacter pylori"
+        },
+        {
+          "key": "C",
+          "text": "HTLV-1"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis C virus"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "EBV is the best-known lymphoma virus, but it drives Burkitt, PTLD and NK/T lymphomas, not gastric MALT.",
+          "C": "HTLV-1 causes adult T-cell leukaemia-lymphoma, a T-cell disease with hypercalcaemia.",
+          "D": "HCV is linked to splenic marginal zone lymphoma, a cousin of MALT but in the spleen."
+        },
+        "whyRight": "Small B cells forming lymphoepithelial lesions in the stomach describe extranodal marginal zone (MALT) lymphoma, driven by chronic H. pylori infection.",
+        "memoryCues": [
+          "Stomach MALT: think H. pylori first."
+        ],
+        "allOptions": {
+          "A": "Burkitt, PTLD, NK/T.",
+          "B": "Correct.",
+          "C": "ATLL.",
+          "D": "Splenic MZL."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 108 Non-Hodgkin's Lymphoma"
+          },
+          {
+            "source": "Lugano classification (Cheson et al., J Clin Oncol 2014)"
+          },
+          {
+            "source": "WHO Classification of Haematolymphoid Tumours, 5th edition (2022); ICC 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "NHL",
+        "MALT",
+        "infection"
+      ],
+      "teaches": [
+        "b-nhs-causes"
+      ]
+    },
+    {
+      "id": "q-nhs-biopsy",
+      "stem": "A 30-year-old man has a 4 cm supraclavicular node for 6 weeks with fever and night sweats. Chest X-ray shows a mediastinal widening; he is comfortable at rest. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start four-drug anti-TB treatment"
+        },
+        {
+          "key": "B",
+          "text": "Fine-needle aspiration cytology"
+        },
+        {
+          "key": "C",
+          "text": "Excision biopsy of the supraclavicular node, with fresh tissue for CBNAAT"
+        },
+        {
+          "key": "D",
+          "text": "Dexamethasone to shrink the mediastinal mass"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "TB is common and fits the symptoms, but ATT without tissue delays a lymphoma diagnosis.",
+          "B": "FNA is quick and safe, but it cannot give architecture or a full IHC panel.",
+          "D": "He is stable; steroids before a biopsy may make it non-diagnostic."
+        },
+        "whyRight": "An accessible node with B symptoms and a mediastinal mass needs an excision biopsy for histology and IHC; a fresh portion for CBNAAT and culture covers TB at the same time.",
+        "memoryCues": [
+          "Tissue before treatment: excise, split, send both ways."
+        ],
+        "allOptions": {
+          "A": "No diagnosis.",
+          "B": "Not enough tissue.",
+          "C": "Correct.",
+          "D": "Spoils the biopsy."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 108 Non-Hodgkin's Lymphoma"
+          },
+          {
+            "source": "Lugano classification (Cheson et al., J Clin Oncol 2014)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "NHL",
+        "biopsy",
+        "TB"
+      ],
+      "teaches": [
+        "b-nhs-fna-trap",
+        "b-nhs-india-tb"
+      ]
+    },
+    {
+      "id": "q-nhs-stage",
+      "stem": "A patient with DLBCL has FDG-avid cervical and mediastinal nodes and an FDG-avid spleen. There is no other disease. What is the Lugano stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage II"
+        },
+        {
+          "key": "B",
+          "text": "Stage III"
+        },
+        {
+          "key": "C",
+          "text": "Stage IV"
+        },
+        {
+          "key": "D",
+          "text": "Stage IIE"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "All the nodes are above the diaphragm, which tempts stage II, but the spleen sits below it.",
+          "C": "Spleen is counted as nodal tissue, not an extranodal organ.",
+          "D": "E is for limited contiguous extranodal extension; the spleen is not extranodal."
+        },
+        "whyRight": "Nodes above the diaphragm with splenic involvement is stage III in the Lugano system.",
+        "memoryCues": [
+          "Spleen is a node."
+        ],
+        "allOptions": {
+          "A": "Ignores the spleen.",
+          "B": "Correct.",
+          "C": "Spleen is not extranodal.",
+          "D": "Wrong suffix."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 108 Non-Hodgkin's Lymphoma"
+          },
+          {
+            "source": "Lugano classification (Cheson et al., J Clin Oncol 2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NHL",
+        "Lugano",
+        "staging"
+      ],
+      "teaches": [
+        "b-nhs-lugano",
+        "b-nhs-spleen-pearl"
+      ]
+    },
+    {
+      "id": "q-nhs-deauville",
+      "stem": "After 6 cycles of R-CHOP for DLBCL, PET-CT shows a 3 cm residual mediastinal mass with uptake above the mediastinal blood pool but below the liver. How is this read?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deauville 3: complete metabolic response"
+        },
+        {
+          "key": "B",
+          "text": "Deauville 4: residual disease; biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Partial response; give 2 more cycles"
+        },
+        {
+          "key": "D",
+          "text": "Progressive disease; start CAR-T"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A visible mass tempts 'residual disease', but uptake at or below the liver is score 3.",
+          "C": "Size on CT no longer defines response in FDG-avid lymphoma; uptake does.",
+          "D": "Nothing suggests progression: no new lesion and low uptake."
+        },
+        "whyRight": "Uptake above the mediastinum but not above the liver is Deauville 3, read as complete metabolic response. The residual mass is fibrosis; it is followed, not treated.",
+        "memoryCues": [
+          "1 to 3: done. 4 to 5: look again."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "That needs uptake above liver.",
+          "C": "Not by CT size.",
+          "D": "Not progression."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 108 Non-Hodgkin's Lymphoma"
+          },
+          {
+            "source": "Lugano classification (Cheson et al., J Clin Oncol 2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NHL",
+        "PET",
+        "Deauville"
+      ],
+      "teaches": [
+        "b-nhs-deauville",
+        "b-nhs-5ps"
+      ]
+    },
+    {
+      "id": "q-nhs-ipi",
+      "stem": "A 58-year-old woman with DLBCL is fully active (ECOG 1), LDH is 2 times normal, stage IV with marrow and bone involvement. What is her IPI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Counting only the stage misses LDH and the extranodal sites.",
+          "B": "Two sites of extranodal disease count as one factor, but it must still be added.",
+          "D": "She is under 60 and ECOG 1, so age and performance do not score."
+        },
+        "whyRight": "LDH raised (1), stage IV (1), more than one extranodal site, marrow and bone (1). Age 58 and ECOG 1 score nothing. IPI 3: high-intermediate.",
+        "memoryCues": [
+          "APLES: count each letter once."
+        ],
+        "allOptions": {
+          "A": "Too few.",
+          "B": "Too few.",
+          "C": "Correct.",
+          "D": "Age and PS not met."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 108 Non-Hodgkin's Lymphoma"
+          },
+          {
+            "source": "Lugano classification (Cheson et al., J Clin Oncol 2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NHL",
+        "IPI",
+        "DLBCL"
+      ],
+      "teaches": [
+        "b-nhs-ipi-table",
+        "b-nhs-ipi-mnemonic"
+      ]
+    },
+    {
+      "id": "q-nhs-hbv",
+      "stem": "A 61-year-old man with DLBCL is HBsAg-negative and anti-HBc-positive, with undetectable HBV DNA. R-CHOP is planned. What should be done about hepatitis B?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, as he is HBsAg-negative"
+        },
+        {
+          "key": "B",
+          "text": "Antiviral prophylaxis with entecavir or tenofovir through treatment and after it"
+        },
+        {
+          "key": "C",
+          "text": "Hepatitis B vaccination before the first cycle"
+        },
+        {
+          "key": "D",
+          "text": "Omit rituximab"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "HBsAg-negative feels safe, but anti-HBc means latent virus that rituximab can reactivate.",
+          "C": "Vaccination does not protect against reactivation of an existing infection.",
+          "D": "Rituximab adds survival in DLBCL; prophylaxis makes it safe."
+        },
+        "whyRight": "Rituximab can reactivate resolved hepatitis B (anti-HBc-positive) and cause fulminant hepatitis. Entecavir or tenofovir prophylaxis is given during treatment and for at least 12 to 18 months after the last rituximab dose.",
+        "memoryCues": [
+          "Anti-HBc plus rituximab: give the antiviral."
+        ],
+        "allOptions": {
+          "A": "Risk of reactivation.",
+          "B": "Correct.",
+          "C": "No effect on reactivation.",
+          "D": "Loses benefit."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 108 Non-Hodgkin's Lymphoma"
+          },
+          {
+            "source": "Lugano classification (Cheson et al., J Clin Oncol 2014)"
+          },
+          {
+            "source": "INASL and AASLD guidance on HBV reactivation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NHL",
+        "rituximab",
+        "hepatitis B"
+      ],
+      "teaches": [
+        "b-nhs-baseline"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nhs-bcell",
+      "front": "Share of NHL that is B-cell?",
+      "back": "About 85 to 90%; DLBCL is the commonest.",
+      "sourceBlockId": "b-nhs-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-classes",
+      "front": "Two classifications of lymphoma from 2022?",
+      "back": "WHO 5th edition and the International Consensus Classification (ICC).",
+      "sourceBlockId": "b-nhs-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-paradox",
+      "front": "Which lymphomas are curable: indolent or aggressive?",
+      "back": "Aggressive (DLBCL often cured); advanced indolent rarely.",
+      "sourceBlockId": "b-nhs-paradox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-htlv",
+      "front": "HTLV-1 lymphoma?",
+      "back": "Adult T-cell leukaemia-lymphoma, with hypercalcaemia.",
+      "sourceBlockId": "b-nhs-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-hhv8",
+      "front": "HHV-8 lymphoma?",
+      "back": "Primary effusion lymphoma.",
+      "sourceBlockId": "b-nhs-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-b",
+      "front": "B symptoms?",
+      "back": "Fever above 38 °C, drenching night sweats, weight loss over 10% in 6 months.",
+      "sourceBlockId": "b-nhs-present",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-fna",
+      "front": "Biopsy needed to diagnose lymphoma?",
+      "back": "Excision or core biopsy; FNA cannot classify it.",
+      "sourceBlockId": "b-nhs-fna-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-fish",
+      "front": "FISH sent in every large B-cell lymphoma?",
+      "back": "MYC, BCL2 and BCL6 rearrangements (double-hit).",
+      "sourceBlockId": "b-nhs-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-lugano3",
+      "front": "Lugano stage III?",
+      "back": "Nodes on both sides of the diaphragm, or above it with spleen.",
+      "sourceBlockId": "b-nhs-lugano",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-lugano4",
+      "front": "Lugano stage IV?",
+      "back": "Non-contiguous extranodal disease (marrow, liver, lung).",
+      "sourceBlockId": "b-nhs-lugano",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-marrow",
+      "front": "Marrow biopsy in PET-staged Hodgkin or DLBCL?",
+      "back": "Usually not needed.",
+      "sourceBlockId": "b-nhs-staging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-5ps",
+      "front": "Deauville scores that mean complete metabolic response?",
+      "back": "1 to 3.",
+      "sourceBlockId": "b-nhs-5ps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-ipi",
+      "front": "IPI factors?",
+      "back": "Age over 60, ECOG 2+, LDH raised, more than one extranodal site, stage III-IV.",
+      "sourceBlockId": "b-nhs-ipi-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-flipi",
+      "front": "FLIPI factors?",
+      "back": "Age over 60, stage III-IV, Hb below 12, LDH raised, more than 4 nodal areas.",
+      "sourceBlockId": "b-nhs-other-scores",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-cnsipi",
+      "front": "What CNS-IPI adds to the IPI?",
+      "back": "Kidney or adrenal involvement.",
+      "sourceBlockId": "b-nhs-other-scores",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nhs-hbv",
+      "front": "Tests before rituximab?",
+      "back": "HIV, HBsAg, anti-HBc, HCV.",
+      "sourceBlockId": "b-nhs-baseline",
+      "kind": "manual"
+    }
+  ]
+}

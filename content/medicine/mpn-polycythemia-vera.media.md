@@ -35,3 +35,14 @@ placed; one active lesson (the chapter's only lesson). No video.
 8. Pregnancy: LMWH for 6 weeks after delivery.
 9. India blocks: hydroxyurea (hydroxycarbamide) on NLEM 2022; ropeginterferon availability in India; the named
    sources are generic (no specific study cited); high-altitude erythrocytosis wording.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: WHO 2022/ICC PV criteria and marrow-optional clause (unchanged from WHO 2016); driver frequencies;
+CYTO-PV (Marchioli, NEJM 2013; HR about 3.9); ELN 2021 risk groups, haematocrit below 45%, low-risk cytoreduction
+indications and interferon preference in the young (Marchetti, Lancet Haematol 2022); ropeginterferon EMA 2019, FDA
+2021, every 2 to 4 weeks; SGLT2 inhibitors as a cause; hydroxyurea 500 mg on NLEM 2022 (sections 7.1 and 8.1; checked
+in the NLEM PDF). India sources replaced with named studies: Maddali et al., Hematol Oncol Stem Cell Ther 2021
+(Vellore, 407 MPNs; driver data added to the block) and Nath et al., Defence Sci J 1984 (chronic mountain sickness).
+Still uncertain: ropeginterferon has no Indian approval found (text says "not widely available"); median survival
+14 to 15 years is a range across series.

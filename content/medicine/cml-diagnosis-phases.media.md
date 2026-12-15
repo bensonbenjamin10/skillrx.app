@@ -42,3 +42,13 @@ is at ×400 and does not show basophils clearly; a sharper chronic-phase film wo
 8. HBV reactivation on TKIs (case reports; NCCN advises screening).
 9. India block: median age late 30s to early 40s; higher share of e13a2; more advanced disease at presentation.
    Sources are generic; specific Indian studies should be named by the reviewer.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: ELN 2020 AP/BP definitions and high-risk ACA list; ICC 2022 AP 10 to 19%, BP 20% (Arber, Blood 2022);
+ELTS variables. Fixed: ICC blast phase counts lymphoblasts above 5% (WHO: any increase), not "any increase" in both;
+CMML monocyte threshold now notes WHO 2022 0.5 × 10⁹/L; India block rewritten with named studies (Parikh, IJMPO
+2013, TMH median age 36; Ganesan, IJHBT 2019, Chennai median 36; Ganesan and Kumar, J Glob Oncol 2017, noting a
+population registry with a Western age pattern; Deb, IJMPO 2014). The claim of a higher e13a2 share in India was
+not supported (Kolkata: e14a2 56%, e13a2 41%) and was removed; card and summary adjusted.
+Still uncertain: leucostasis "usually above 300,000/µL" (textbook teaching, no guideline figure).

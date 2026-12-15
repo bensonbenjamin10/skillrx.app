@@ -38,3 +38,15 @@ lymphocytic foci". Not used by another note (sha256 grep, 15 Dec 2026).
 5. Lymphoma "about 5%" lifetime; predictors list.
 6. India block: Indian series of Sjögren's with distal RTA and hypokalaemic paralysis (replace the generic
    Indian Journal of Rheumatology source with a named study); Indian Rheumatology Association source is generic.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1. ACR/EULAR 2016 (Shiboski et al., Ann Rheum Dis 2017;76:9-16) items, weights, entry and exclusions,
+threshold 4. **Fixed**: unstimulated saliva collection "15 minutes" changed to "a timed 5 to 15 minutes" (methods vary;
+the cut-off is the rate). 2. EULAR 2020 (Ramos-Casals, Ann Rheum Dis 2020;79:3-18): residual-function ladder,
+pilocarpine 5 mg 3-4 times daily, topical ciclosporin/short topical steroids or NSAIDs, autologous serum, GC lowest
+dose, B-cell therapy for severe refractory disease. 3. JOQUER (JAMA 2014;312:249-58) no benefit. 4. CHB about 2%,
+recurrence about 18%; PATCH (Izmirly, J Am Coll Cardiol 2020;76:292-302) HCQ 400 mg roughly halved recurrence (7.4%);
+echo monitoring 16 to 26 weeks (ACR 2020 reproductive health guideline). 5. Lymphoma about 5% lifetime; predictors standard. 6. **Fixed** India:
+generic sources replaced with Sanjeevani et al. Cureus 2025;17(6):e86494 (North India, 38 renal pSS: 52.6% diagnosed
+via the kidney, dRTA 29%, hypokalaemic paralysis 26%) and Khandelwal et al. Indian J Endocrinol Metab 2012;16:853-5.

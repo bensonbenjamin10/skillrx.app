@@ -34,3 +34,13 @@ one active lesson (the chapter's only lesson). No video.
    studies (named generically).
 9. Question `q-cmt-india` distractors: Bayer v Natco compulsory licence (sorafenib, Controller of Patents 2012);
    Roche v Cipla (erlotinib, Delhi High Court, 2015 appeal decision).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: first-line doses; asciminib FDA first-line October 2024 (ASC4FIRST), 80 mg daily, 200 mg twice daily
+for T315I; ELN 2020 milestones, TFR mandatory/minimal/optimal requirements and monitoring schedule (Hochhaus,
+Leukemia 2020); NCCN mutation-to-drug pairs; Novartis v Union of India, 1 April 2013, Section 3(d); imatinib on
+NLEM 2022 (checked in the PDF); GIPAP began early 2002 (Max Foundation). Fixed: adherence pearl now gives Marin
+et al. (JCO 2010) figures (28% against 94% MMR at 6 years); removed unverified "India its largest country" (block
+and card); generic-outcome claim now cites TMH data (CCyR 75% generic, 72% branded; Parikh, IJMPO 2013).
+Still uncertain: TKI withdrawal syndrome "about a third" (EURO-SKI about 31%).

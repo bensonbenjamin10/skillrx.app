@@ -44,3 +44,16 @@ another note (sha256 grep, 15 Dec 2026).
 7. India block: WHO Module 1 (2024) lists people starting anti-TNF treatment for systematic testing and TPT; NTEP
    TPT guideline 2021 wording.
 8. Nintedanib for progressive fibrosing sarcoidosis (INBUILD included a small number); kept as "can be considered".
+
+## Reviewer check (15 Dec 2026)
+
+- Confirmed: HRS 2014 clinical criteria as listed; HRS 2014 ICD classes (I: sustained VT/arrest, LVEF 35% or less;
+  IIa: pacing indication, unexplained syncope, inducible VT); ESC 2022 IIa ICD for LVEF above 35% with significant
+  LGE after inflammation resolves (no numeric LGE threshold given). ERS 2021 (Baughman, ERJ 2021;58:2004079):
+  steroids, then methotrexate, then infliximab for pulmonary and neuro disease; steroid for cardiac disease, with
+  evidence too thin to recommend adding an immunosuppressant (text changed from "usually with methotrexate" to say
+  so); fatigue: rehabilitation, methylphenidate/armodafinil trial. ERS gives no numeric dose ("low to medium");
+  20 mg and the 6 to 12 month course stay as common practice. WHO Module 1 lists anti-TNF starters for LTBI testing.
+- Fixed: neurosarcoidosis "always treat" vs table "beyond a mild isolated facial palsy" contradiction; both now say
+  isolated facial palsy usually gets a short steroid course.
+- Still uncertain: AV block under 60 proportion (left unquantified); nintedanib in sarcoid kept as "can be considered".

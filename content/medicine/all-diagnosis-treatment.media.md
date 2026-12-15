@@ -50,3 +50,11 @@ alt text describes it neutrally.
     stratification and de-intensification; outcome claims kept general on purpose.
 11. NUDT15 frequency in South Asians compared with TPMT (CPIC 2018).
 12. Blinatumomab after-relapse trial names (TOWER; BLAST for MRD) and inotuzumab (INO-VATE) SOS risk.
+
+### Reviewer checks (15 Dec 2026)
+
+Items 1-8, 11-12 confirmed against NCCN ALL 2025, PhALLCON (Jabbour, JAMA 2024), E1910 (Litzow, NEJM 2024; FDA June
+2024), FDA labels (tisagenlecleucel to age 25, brexucabtagene ZUMA-3, obecabtagene Nov 2024), CPIC 2018. 9. NexCAR19
+CDSCO approval 2023 (IIT Bombay, Tata Memorial, ImmunoACT) confirmed. 10. **Fixed** citation: the ICiCLe-ALL-14
+protocol paper is Das N et al, Trials 2022;23:102 (PMC8805436), not BMJ Open. Both pictures looked at: real
+radiograph and real photomicrograph.

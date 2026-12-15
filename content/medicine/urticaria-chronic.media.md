@@ -49,3 +49,17 @@ file is used by another note (sha256 grep, 15 Dec 2026).
 8. India block: Godse K et al., Indian J Dermatol 2018;63(1):2-15 citation details; "Indian centres have reported
    good results with lower or spaced omalizumab doses" (find a named Indian study or soften); IADVL task force name.
 9. Omalizumab licensed from 12 years for CSU; anaphylaxis risk wording ("rare").
+
+## Reviewer check (15 Dec 2026)
+
+- New source: the international urticaria guideline 2024 update (Zuberbier et al., Allergy 2026, doi
+  10.1111/all.70210). Keeps the ladder (antihistamine, updose to 4x, omalizumab, ciclosporin); adds dupilumab and
+  remibrutinib as add-on options beside omalizumab (dotted lines, may be off-label); CBC and CRP/ESR for all, total
+  IgE and IgG anti-TPO "may be considered" in specialist settings; rescue steroid courses 3 to 5 days; cetirizine
+  preferred in pregnancy. Ladder node, tests list, question q-urc-tests, cards, steroid wording and references
+  updated to match.
+- Confirmed: dupilumab FDA CSU April 2025 (12 and over); remibrutinib FDA 30 Sept 2025 (adults, 25 mg twice daily),
+  then EU, UK (MHRA Aug 2026) and Canada; no Indian approval found (text leaves it to the prescriber). UAS7 0 to 42;
+  UCT under 12 poor, 16 complete. Omalizumab from 12 years. Godse K et al., Indian J Dermatol 2018;63(1):2-15.
+- Fixed: BTK memory cue called BTK a "brake" (it carries the signal); ciclosporin "two thirds" softened; Indian
+  low-dose omalizumab claim softened (no named study); unverifiable "IADVL task force" source removed.

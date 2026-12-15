@@ -40,3 +40,12 @@ placed, no video, no active lesson (the chapter's one lesson is in `hb-sickle-ce
    without) and dose 1 to 2 mg/kg over 5 minutes.
 9. Thalassemia Bal Sewa Yojana funded by Coal India CSR; nitrate-rich groundwater in Rajasthan; BIS IS 10500:2012
    nitrate limit (45 mg/L).
+
+### Reviewer check (15 Dec 2026)
+
+- Fixed: carrier rate now "about 3%" with the ICMR six-city study (Mohanty D et al., J Community Genet 2013;4:33-42: 2.78% overall, 1.48 to 3.96% by city; HbE trait 23.9% in Dibrugarh). "HbE 20 to 50%" removed. 10,000 to 15,000 births kept as the NHM 2016 estimate.
+- Fixed: Colah 2017 citation is Pediatr Hematol Oncol J 2017 ("Burden of thalassemia in India"), not Expert Rev Hematol.
+- Fixed: NTDT guideline is TIF 3rd edition 2023.
+- Fixed: luspatercept figures named: BELIEVE about 70% vs 30% with a 33% or more reduction in any 12 weeks; BEYOND Hb rise in NTDT.
+- Fixed: methaemoglobin confusion from 30 to 50%.
+- Confirmed: TIF 2021 transfusion start, 9.5 to 10.5 target, 14 to 15 ceiling, ABO/Rh/Kell; chelator doses; T2* 20 and 10 ms; splenectomy 200 to 220 mL/kg/yr after age 5; methylene blue 1 to 2 mg/kg at 20%/30%; IS 10500 nitrate 45 mg/L; TBSY funded by Coal India CSR.

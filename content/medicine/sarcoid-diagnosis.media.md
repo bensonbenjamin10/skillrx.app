@@ -48,3 +48,14 @@ Neither file is used by another note (sha256 grep, 15 Dec 2026).
    et al., Eur Respir J 2007;30:508) is named generically; IGRA and TST weakness from anergy.
 8. "A negative tuberculin test in an Indian adult with big hilar nodes is itself a clue": confirm wording is
    supported by Indian series.
+
+## Reviewer check (15 Dec 2026)
+
+- Confirmed: ATS 2020 (Crouser, AJRCCM 2020;201:e26): no node sampling when suspicion is high, incl. asymptomatic BHL
+  (conditional); EBUS first over mediastinoscopy (conditional); baseline calcium (strong), eye exam and CBC
+  (conditional), ECG, creatinine, ALP; against serum ACE for diagnosis; BAL CD4:CD8 above 3.5 (sensitivity about
+  half). Scadding remission ranges, Löfgren HLA-DRB1*03 and male ankle-only form, organ frequencies: standard.
+- Confirmed citations: Gupta D et al., Eur Respir J 2007;30:508 (mycobacteria meta-analysis); Gupta D et al., Chest
+  2014;146:547 (EBUS-TBNA vs cTBNA RCT, PGIMER).
+- No content changes needed. Still a judgement: "about a fifth" with airflow obstruction (series range widely);
+  the TST pearl ("most Indian adults with TB nodes react") is reasoning from TB lymphadenitis series, not one study.

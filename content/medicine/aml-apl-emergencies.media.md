@@ -1,11 +1,13 @@
 # Media plan: APL and the emergencies of AML (topic 2 of 2, chapter 104)
 
-One line per level-1 section: its media, or none and why (`docs/agents/content-media.md` §1). 1 picture placed, no
-video, and the chapter's one active lesson (`b-apl-lesson`: one APL patient from the emergency room to day 9,
+One line per level-1 section: its media, or none and why (`docs/agents/content-media.md` §1). 0 pictures (the one
+placed was dropped at review, see below), no video, and the chapter's one active lesson (`b-apl-lesson`: one APL patient from the emergency room to day 9,
 sorting first-hour actions, scoring Sanz risk, choosing induction and treating differentiation syndrome).
 
-- `h-apl-recognise`: one picture, `b-apl-smear-image` after `b-apl-smear`: APL blood smear with hypergranular
-  promyelocytes, Auer rods and a labelled faggot cell (micrograph). Teaches the sight that should trigger ATRA.
+- `h-apl-recognise`: none. The candidate smear (PMC13722898 Fig 1) was dropped at review: it is not a credible
+  photomicrograph (glossy capsule-shaped "Auer rods" with highlights lying on the nuclei, uniform rendered granules,
+  many rods where the case text says "occasional"; looks generated or illustrated). The smear text carries it; a
+  verified real APL smear can be added in a later media pass.
 - `h-apl-first`: none. The actions are a pearl, a text and a trap; the lesson's sort step practises them.
 - `h-apl-treat`: none. Regimens and toxicity are text and a list; an ECG of a long QT would be generic.
 - `h-apl-ds`: the active lesson (5 minutes, 4 steps). A chest film of differentiation syndrome would look like any
@@ -15,12 +17,7 @@ sorting first-hour actions, scoring Sanz risk, choosing induction and treating d
 
 ## Pictures to import
 
-| Library id | S3 file | Title | Credit | sha256 |
-| --- | --- | --- | --- | --- |
-| apl-smear-faggot-cell | https://pmc-oa-opendata.s3.amazonaws.com/PMC13722898.1/CCR3-14-e73830-g001.webp | Blood smear in acute promyelocytic leukaemia with Auer rods and a faggot cell (Figure 1) | Smear: Clin Case Rep 2026;14(11):e73830, CC BY 4.0, via PMC | 454a0a100ef202a9a4d519c8462a2f426c5d08c7ce2d1cf15f6749567b8d82b3 |
-
-1064 x 629 px. Licence read from the S3 JSON: `license_code` "CC BY". The image looks unusually clean for a smear;
-the reviewer may wish to confirm it is a photomicrograph and not an illustration (the caption says Wright-Giemsa x1000).
+None. `apl-smear-faggot-cell` (sha256 454a0a10...) was removed by the reviewer on 15 Dec 2026; do not import it.
 
 ## Drafting notes (author, 15 Dec 2026)
 
@@ -49,3 +46,13 @@ the reviewer may wish to confirm it is a photomicrograph and not an illustration
 11. IDSA fever definition (38.3 once, 38.0 for an hour) and the 4 to 7 day persistent-fever antifungal trigger.
 12. Indian carbapenem-resistance statements and the named escalation options (colistin; ceftazidime-avibactam with
     aztreonam) against ICMR 2019/2022.
+
+### Reviewer checks (15 Dec 2026)
+
+Confirmed against Sanz MA et al, ELN APL recommendations (Blood 2019): Sanz groups, ATRA+ATO for non-high risk
+(Lo-Coco F, APL0406, NEJM 2013), supportive targets (platelets 30,000 to 50,000, fibrinogen 100 to 150), no
+maintenance after ATRA+ATO, DS incidence and dexamethasone 10 mg IV twice daily, pausing drugs only if severe; ATO
+label (QTc above 500 ms hold, K above 4, Mg above 1.8); Mathews V, JCO 2010 (CMC Vellore). Cairo-Bishop 2004 lab and
+clinical TLS confirmed; **fixed** AML TLS risk row (Cairo 2010 consensus: WBC 25,000 to 100,000, or under 25,000 with
+LDH 2x ULN, is intermediate risk, not high) and made the 25% change apply to each analyte. IDSA 2010 fever definition
+and 4 to 7 day antifungal trigger confirmed. Item 12 (ICMR escalation options) kept as general wording.

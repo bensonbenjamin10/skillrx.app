@@ -42,3 +42,12 @@ video; no active lesson (the chapter's lesson is in `mpn-polycythemia-vera`).
    warnings); momelotinib FDA 2023 for MF with anaemia; ACVR1 mechanism.
 7. Luspatercept "has trial data in MF anaemia" (INDEPENDENCE trial); no approval claimed.
 8. India blocks: generic ruxolitinib in India; kala-azar endemic states; sources are generic.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: WHO 2022 ET and PMF criteria; revised IPSET-thrombosis groups and ELN 2021 treatment; PT-1 (Harrison,
+NEJM 2005); DIPSS weighting; fedratinib Wernicke warning; pacritinib (FDA 2022, platelets below 50); momelotinib
+(FDA 2023, MOMENTUM). Fixed: luspatercept now says it missed its primary end point in phase 3 INDEPENDENCE (2025)
+and is not approved for MF; removed the unverified claim that generic ruxolitinib is sold in India (only the
+originator brand found); generic sources replaced with the Central TB Division TPT guidelines 2021 and NCVBDC.
+Still uncertain: platelet target "below about 400" is a guide.

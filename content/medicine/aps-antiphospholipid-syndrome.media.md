@@ -37,3 +37,18 @@ None.
 7. India block: acenocoumarol use; ICMR-NIIH Mumbai LA testing; FOGSI recurrent pregnancy loss recommendation
    name and content; NLEM 2022 listing of warfarin and heparin. Replace sources with exact titles if found.
 8. LA testing interference by DOACs and heparin (ISTH 2020 guidance).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1. ACR/EULAR 2023 weights and entry rule as tabled (Barbhaiya et al., Ann Rheum Dis 2023;82:1258-70);
+`q-aps-iso-igm` scores 1 + 1, correct; lesson scoring 4 / 5 + 7 correct. 2. aPL in 30 to 40% of SLE. 3. EULAR 2019
+(Tektonidou, Ann Rheum Dis 2019;78:1296-304) INR options for arterial and recurrent events. **Fixed**: DOAC row said
+"possibly in a patient already stable on a DOAC"; EULAR says DOACs only when target INR cannot be reached despite
+adherence or VKA is contraindicated, and patients on rivaroxaban (especially triple positive) should be considered for
+a switch to VKA. 4. TRAPS (Pengo, Blood 2018;132:1365-71): 7 events (4 strokes, 3 MIs) vs 0; ASTRO-APS excess strokes;
+Ordi-Ros (Ann Intern Med 2019) rivaroxaban more strokes. 5. Pregnancy rows match EULAR 2019. 6. **Fixed** CAPS: CAPS
+Registry 441 patients (Rodríguez-Pintó et al., ACR 2016 abstract / Autoimmun Rev 2016): precipitant in 62.7%
+(infection 30%), first APS manifestation in 50.6%, mortality 36 to 39% ("about a third" kept). 7. **Fixed** India:
+FOGSI source unverified, replaced with MoHFW STG "Management of Recurrent Spontaneous Abortion" (Jan 2017: LA + aCL
+testing, low-dose aspirin plus heparin in APS); NLEM 2022 lists warfarin, heparin, enoxaparin (checked in the PDF);
+NIIH wording softened to "such as". 8. ISTH 2020 LA guidance: DOAC/VKA/heparin interference, correct.

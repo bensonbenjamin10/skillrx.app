@@ -45,3 +45,14 @@ step-by-step case teaches best.
 10. ICMR AML consensus document: confirm it exists under that name and year; Indian induction-death and
     carbapenem-resistance claims are general statements from Indian series, not a single source.
 11. Platelet transfusion threshold below 10,000/mm3 (prophylactic) and posaconazole prophylaxis in induction.
+
+### Reviewer checks (15 Dec 2026)
+
+1. **Fixed**: SEER median age is 69; text now "close to 70". 2-3. WHO 2022 / ICC thresholds and ELN 2022 table
+   (Döhner, Blood 2022) confirmed, including KIT-mutated CBF favourable and any FLT3-ITD intermediate. 4-7. 7+3 doses,
+   RATIFY, QuANTUM-First (ITD only), CPX-351 (trial age 60 to 75), VIALE-A (OS 14.7 vs 9.6 months; composite CR
+   66% vs 28%) confirmed. 8. Venetoclax label: 70 mg with posaconazole; 3-day AML ramp; WBC below 25,000 confirmed.
+   9. **Fixed**: revumenib (KMT2A Nov 2024, NPM1 Oct 2025) vs ziftomenib (NPM1 only, FDA Nov 2025); table now says so.
+   10. **Removed** the "ICMR Consensus Document for Management of AML" source: could not verify that title.
+   11. Confirmed. **Fixed**: ELN CR definition has no transfusion-independence criterion; replaced with "no
+   circulating blasts" in the pearl and card. AML smear picture (PMC10965747) looked at: a real photomicrograph.

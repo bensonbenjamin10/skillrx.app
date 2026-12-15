@@ -34,3 +34,18 @@ None.
 7. India: autoinjectors not readily marketed in India (check whether any brand has been launched in 2025 to 2026);
    AEFI guideline anaphylaxis-kit doses; IAP anaphylaxis guidance (exact title); Indian trigger data (antibiotics,
    NSAIDs; foods wheat, shellfish, peanut). Replace sources with exact citations if found.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1. WAO 2020 definition and two criteria (Cardona et al., World Allergy Organ J 2020;13:100472).
+**Fixed**: skin signs absent "about one in ten" changed to "about 10 to 20%". 2. RCUK 2021 doses, fluids, refractory
+definition (two IM doses), steroids not routine, 6- and 12-hour criteria. **Fixed**: 2-hour row now reads a prompt full
+response to one dose given within 30 minutes of onset, unused autoinjectors with training, supervision at home
+(RCUK 2021, as tabled in PMC9345203). 3. Max IM 0.5 mg adult, 0.3 mg child. 4. Tryptase timing and 1.2 × baseline + 2
+rule (RCUK 2021, EAACI 2021). **Fixed** `q-ana-tryptase` D: removed unverified "falls by 6 to 8 hours". 5. Biphasic
+about 5% (Lee 2015 meta-analysis 4.6%), mostly within 12 h. 6. Capillary leak up to 35% (Fisher 1986), "a third" kept.
+7. **Fixed** India: generic IAP source removed (no IAP anaphylaxis guideline title found); added Tanno et al. WAO J
+2023;16:100821 (autoinjector disparities), CDSCO SEC 3 Oct 2024 recommendation for Mylan epinephrine 0.3/0.15 mg
+autoinjector (Medical Dialogues, 26 Oct 2024; marketing status not confirmed, so text says supply varies), and
+Patel TK et al. Indian J Crit Care Med 2014;18:796-806 (antimicrobials 18.5%, NSAIDs 13%, NMBAs 13%, diclofenac
+commonest). Unverified Indian food-trigger claim (wheat, shellfish, peanut) removed.

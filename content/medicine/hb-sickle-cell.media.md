@@ -46,3 +46,11 @@ Not used by another note (grep of content/medicine for the sha256, 15 Dec 2026).
    September 2024; exa-cel and lovo-cel FDA approval December 2023.
 8. Matched sibling HSCT event-free survival "over 90%" in children.
 9. Hydroxyurea "roughly halves" pain crises and acute chest syndrome (MSH 1995); survival benefit.
+
+### Reviewer check (15 Dec 2026)
+
+- Confirmed: Mission launched 1 July 2023 at Shahdol, 2047 goal, 7 crore aged 0 to 40, 17 states; Colah RB et al., IJMR 2015 is a real paper.
+- Fixed: hydroxyurea starting dose is 20 mg/kg/day in infants and children, 15 in adults, 5 to 10 in CKD (NHLBI 2014, via ASH hydroxyurea guide); +5 mg/kg every 8 weeks to 35 mg/kg; ANC 2,000/µL (1,250 in young children with low baseline), platelets 80,000.
+- Fixed: adult indication wording is "severe or recurrent" acute chest syndrome (NHLBI), also in the lesson reveal.
+- Confirmed: STOP 1998 (92%), TCD yearly 2 to 16, fever 38.5 °C, penicillin to 5 years, exchange to HbS under 30%, ASH 2020 Rh C/E and K matching; crizanlizumab STAND/EMA 2023; voxelotor withdrawn September 2024; exa-cel and lovo-cel FDA 8 December 2023.
+- Source list now names ASH 2019/2020 guidelines.

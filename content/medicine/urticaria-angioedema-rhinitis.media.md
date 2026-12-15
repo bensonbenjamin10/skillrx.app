@@ -44,3 +44,16 @@ None.
    of many years"); FFP, danazol and tranexamic acid use in India; Singh AB and Kumar P, Ann Agric Environ Med
    2003;10(2):131-6 (citation details); Parthenium and Prosopis as relevant pollens.
 9. Decongestant spray limit "5 days at most" (sources vary from 3 to 10 days).
+
+## Reviewer check (15 Dec 2026)
+
+- Confirmed: WAO/EAACI 2021 (Maurer, Allergy 2022;77:1961): on-demand C1-INH, icatibant or ecallantide; carry
+  treatment for two attacks; pdC1-INH short-term prophylaxis; first-line LTP pdC1-INH, lanadelumab, berotralstat;
+  androgens second line. Fixed: tranexamic acid is NOT recommended for LTP (text and q-uar-hae-rx distractor
+  explanation corrected). A 2025 WAO HAE guideline (WAO J 2026;19(5):101335) adds treat-to-target; named in text and
+  sources. Garadacimab (FDA June 2025), sebetralstat (FDA July 2025) correct.
+- Confirmed: Jindal AK et al., Pediatr Allergy Immunol 2021;32(3):599-611 (type 1 HAE, North India); Singh AB,
+  Kumar P, Ann Agric Environ Med 2003;10(2):131-6; ARIA definitions; montelukast boxed warning 2020; icatibant RCT
+  negative in ACE-I angioedema.
+- Fixed: AIT asthma prevention softened to "may lower" (GAP missed its primary end point).
+- Still a judgement: decongestant limit "5 days" (sources 3 to 10 days).
