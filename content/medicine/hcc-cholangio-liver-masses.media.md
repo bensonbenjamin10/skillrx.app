@@ -36,3 +36,11 @@ placed, no video, no active lesson (chapter 82's lesson is in `hcc-bclc-treatmen
    ACG 2024.
 6. India block: biliary cancers in India more often gallbladder than bile duct (registry data), liver fluke not a
    significant cause in India.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: ICMR gallbladder cancer consensus given its year (2019), matching `biliary-cbd-cholangitis-cancer`.
+Confirmed: TOPAZ-1 (NEJM Evidence 2022), KEYNOTE-966 (Lancet 2023), BILCAP capecitabine 6 months; targeted second line
+(pemigatinib, futibatinib, ivosidenib, HER2, BRAF, NTRK, MSI-high). Incidental GBC T1b re-resection (IVb/V) and PSC
+risk 10-15% match `biliary-cbd-cholangitis-cancer`. Adenoma resection rules (EASL 2016). Site shares kept as the
+classic teaching split; intrahepatic share is rising in recent series (still a teaching approximation).

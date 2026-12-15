@@ -33,3 +33,13 @@ care), closing `h-hccb-bclc`.
    first-line; ramucirumab only with AFP >=400; regorafenib after tolerated sorafenib.
 6. Endoscopy within 6 months before atezolizumab-bevacizumab (IMbrave150 entry criterion).
 7. India: "most transplants from living donors" (NOTTO reports); PM-JAY covers TACE.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: India source "INASL Puri III (2014)" corrected to the 2023 Puri III update on intermediate and advanced HCC
+(J Clin Exp Hepatol 2024).
+Confirmed: BCLC 2022 (Reig, J Hepatol 2022): stage definitions, B subgroups (extended LT criteria / TACE / systemic),
+ECOG 1-2 for C, treatment stage migration. Milan; AFP >1,000 exclusion. IMbrave150 median OS ~19 months, EGD within
+6 months entry rule; HIMALAYA STRIDE; CheckMate 9DW (Lancet 2025) vs lenvatinib/sorafenib; REACH-2 AFP >=400;
+RESORCE after tolerated sorafenib; IMbrave050 RFS benefit not sustained. Child-Pugh lesson matches
+`cirrhosis-complications`. Resection/transplant survival figures are rounded and acceptable.

@@ -36,3 +36,17 @@ the biopsy report to the plan after surgery).
 10. Badwe Lancet Oncol 2015;16:1380-8; "about 1 in 10 present with metastases" in India.
 11. Ribociclib OS benefit (MONALEESA-2/3/7); trastuzumab in pregnancy causes oligohydramnios.
 12. Male breast cancer about 1%; nearly all ER-positive; tamoxifen preferred.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1, 2 (ASCO/CAP 2020 ER-low; 2023 HER2), 5 (FAST-Forward 26 Gy/5), 6 (TAILORx; monarchE 2 y; NATALEE
+3 y), 7 (KATHERINE 14 cycles, HR about 0.50; KEYNOTE-522; CREATE-X; OlympiA 1 y), 9 (FinHer NEJM 2006),
+10 (Badwe Lancet Oncol 2015;16:1380-8), 11, 12; Loibl Ann Oncol 2023 ESMO pregnancy consensus.
+
+Fixed:
+- 3: Sandhu meta-analysis is J Glob Oncol 2016;2:412-21 (pooled TNBC about 27%), not South Asian J Cancer.
+  A later IHC-heterogeneity critique (J Glob Oncol 2017) suggests the true rate may be lower; wording kept as a range.
+- CDK4/6: NATALEE also enrolled stage II node-negative high-risk disease; text and table said node-positive only.
+
+Still uncertain: 4 (ICMR breast consensus year 2016, widely cited, not confirmed on the ICMR page);
+8 (first biosimilar: DCGI approval late 2013, launch 2014).

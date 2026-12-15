@@ -40,3 +40,17 @@ None.
 10. Mammography misses 10 to 15% of palpable cancers (range in sources up to 20%).
 11. BI-RADS 3 malignancy 2% or less; BI-RADS 5 95% or more.
 12. Combined OC: small transient excess risk (Mørch NEJM 2017); WHI estrogen-alone arm lowered incidence.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed:
+- 1, 3, 5, 6: GLOBOCAN 2022; Kuchenbaecker JAMA 2017 (BRCA1 72%/44%, BRCA2 69%/17% to 80); NCCN high-risk 2025
+  (MRI from 25, mammography from 30, RRSO 35 to 40 / 40 to 45); USPSTF 2024 biennial 40 to 74, grade B.
+- 7: MoHFW Operational framework for common cancers (2016), Table 1: CBE, women 30 to 65, once in 5 years.
+- 8: Mittra BMJ 2021: CBE every 2 years by primary health workers; about 30% mortality fall at 50+, not overall.
+- 9: COG/NCCN: start 8 years after chest RT, not before 25 (MRI). 11: BI-RADS 5th ed. thresholds.
+- 4: NCCN criteria as written; ASCO-SSO 2024 (test all at 65 or under) cited in q-bcr-brca, not added to the list.
+
+Changed: "Most still present late" softened to "About half or more" (hospital series range about 50 to 70%).
+
+Still uncertain: 2 (Indian mean age late 40s: hospital series, not NCRP population data).

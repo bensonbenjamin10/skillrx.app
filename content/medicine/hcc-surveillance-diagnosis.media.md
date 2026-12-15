@@ -44,3 +44,15 @@ poorly differentiated HCC. The sha256 is not used by any other note.
 5. "80 to 90% arise in cirrhosis" and male:female 2-3:1 are rounded teaching figures.
 6. EASL HCC guideline year (2025 update) named in sources; INASL Puri III (2014) as the Indian source.
 7. Fibrolamellar: DNAJB1-PRKACA fusion; better outcome after resection than classic HCC.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: Indian source renamed. "INASL Puri III (2014)" conflated two documents: the INASL HCC consensus is 2014 and
+Puri III is its 2023 update (J Clin Exp Hepatol 2024). Now cited as both.
+Confirmed: AASLD 2023 (US + AFP 6-monthly; Child C only if listed; visualisation score C -> CT/MRI or abbreviated MRI;
+AFP >=20 or rising -> multiphase imaging). LI-RADS v2018 LR-5 rules (10-19 mm: APHE + washout or threshold growth;
+capsule alone LR-4; >=20 mm APHE + any one feature); threshold growth >=50% in <=6 months; LR-M, LR-TIV. No newer
+CT/MRI LI-RADS core version found. US LI-RADS as tabulated. EASL HCC CPG 2025 issued (J Hepatol 2025). Fibrolamellar
+DNAJB1-PRKACA confirmed.
+Still uncertain: HBV non-cirrhotic groups are the AASLD 2018 list; AASLD 2023 leans on risk scores (PAGE-B).
+Consistency: `cirrhosis` says US "with or without AFP"; this note says "with AFP" per AASLD 2023. Not contradictory.

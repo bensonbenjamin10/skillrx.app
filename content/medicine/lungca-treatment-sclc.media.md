@@ -41,3 +41,27 @@ figures." Same article as `oncemerg-svc-ct-sclc` (a different file).
    "a quarter to a third".
 9. Tarlatamab: FDA accelerated approval 2024; DeLLphi-304 (2025) OS benefit versus chemotherapy.
 10. Immune colitis grade 3 = 7 or more stools a day over baseline (CTCAE); infliximab after 2 to 3 days.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- ROS1 row: taletrectinib added (FDA approval June 2025; in NCCN NSCLC 2025–26).
+- Extensive-stage SCLC: lurbinectedin added to atezolizumab maintenance (IMforte; FDA approval October 2025).
+- `q-lct-irae` stem: "7 watery stools a day" changed to "7 more ... than his usual", to match the CTCAE grade 3
+  definition (increase of 7 or more over baseline) used in the explanation.
+- `q-lct-osimertinib` whyRight: no longer claims osimertinib alone gives "the longest control"; names FLAURA2.
+Checked against the Verify list:
+1. Chougule A et al. PLoS One 2013;8:e76164 (907 Indian adenocarcinomas, EGFR about 24%): confirmed.
+2. Noronha V et al. J Clin Oncol 2020;38:124-36: OS benefit with gefitinib plus pemetrexed-carboplatin. Confirmed.
+3. Driver frequencies and drug lists: confirmed as approximate; MARIPOSA amivantamab-lazertinib confirmed.
+4. ADAURA OS benefit (NEJM 2023), 3 years; ALINA (NEJM 2024); LAURA (NEJM 2024). Confirmed.
+5. PACIFIC 5-year OS 42.9% vs 33.4%; LACE about 5%: confirmed.
+6. JCOG0802 and CALGB 140503 (2 cm or less, node-negative): confirmed.
+7. CROWN 5-year PFS about 60%: confirmed.
+8. ADRIATIC (NEJM 2024): durvalumab up to 24 months after chemoradiation in LS-SCLC. Confirmed. LS-SCLC 5-year
+   survival a quarter to a third: acceptable.
+9. Tarlatamab FDA accelerated approval May 2024; DeLLphi-304 (NEJM 2025) OS benefit over chemotherapy: confirmed.
+10. Grade 3 colitis = 7 or more stools a day over baseline (CTCAE); infliximab if no response in 2–3 days (ASCO
+    2021): confirmed.
+Consistency: SIADH, ACTH and Lambert-Eaton agree with `lungca-risk-nodule-staging`; SCLC SVC picture agrees with
+`oncemerg-svc-cord-tamponade`.

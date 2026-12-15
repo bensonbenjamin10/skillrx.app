@@ -36,3 +36,22 @@ None.
 6. Hyperviscosity symptom threshold "about 4 to 5 cP", normal about 1.5 cP; IgA and IgG3 in myeloma.
 7. Rituximab IgM flare in Waldenstrom (reason to lower IgM before rituximab).
 8. ICMR 2019 febrile neutropenia regimen wording and ceftazidime-avibactam plus aztreonam for MBL producers.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+No content changes needed. Checked against the Verify list:
+1. MASCC weights (5/3, 5, 4, 4, 3, 3, 2; max 26; 21 or more low risk): confirmed; lesson arithmetic (26) correct.
+2–3. ASCO/IDSA 2018 outpatient guideline (Taplitz et al., J Clin Oncol 2018;36:1443-53): first dose within 1 hour,
+   CISNE for stable solid-tumour patients, observation about 4 hours, phone/transport/about 1 hour from hospital,
+   no oral fluoroquinolone after fluoroquinolone prophylaxis. Confirmed. No 2024–26 ASCO/IDSA update to this
+   guideline was found; 2018 remains current.
+4. Vancomycin indications and stop at 48–72 h (IDSA 2010): confirmed. Antifungal at 4–7 days: confirmed.
+5. G-CSF primary prophylaxis at about 20% risk, 10–20% with risk factors; therapeutic G-CSF not routine and without
+   survival benefit (ASCO 2015): confirmed.
+6–7. Hyperviscosity symptoms usually above about 4 cP (normal about 1.5); IgA/IgG3 in myeloma; rituximab IgM flare
+   in Waldenstrom: standard IWWM teaching. Confirmed.
+8. ICMR 2019 "unit antibiogram" approach and ceftazidime-avibactam plus aztreonam for MBL producers: consistent with
+   ICMR guidance; worded as examples, kept.
+Consistency: FN definition, vancomycin rules and "no leukapheresis in APL", "no urine alkalinisation" agree with
+`aml-apl-emergencies`; PTHrP mechanism, saline, calcitonin 48 h, zoledronic acid or denosumab agree with
+`calcium-hypercalcaemia`.

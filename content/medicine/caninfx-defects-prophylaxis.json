@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "caninfx-defects-prophylaxis",
+    "title": "Infections in cancer: the defect, the line, prophylaxis and vaccines",
+    "book": "harrisons-21e",
+    "chapter": 74,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Infection in the immunocompromised host",
+      "Catheter-related bloodstream infection",
+      "CRBSI",
+      "Antimicrobial prophylaxis in cancer",
+      "HBV reactivation with rituximab",
+      "Neutropenic enterocolitis",
+      "Vaccines in cancer patients"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 556,
+      "to": 564
+    },
+    "guidelines": [
+      "ASCO/IDSA Antimicrobial prophylaxis for adult patients with cancer-related immunosuppression, 2018",
+      "NCCN Prevention and treatment of cancer-related infections, current version",
+      "ASCO Provisional clinical opinion: HBV screening and management in patients with cancer, 2020",
+      "IDSA Diagnosis and management of intravascular catheter-related infection, 2009",
+      "IDSA Vaccination of the immunocompromised host, 2013",
+      "NTEP Guidelines for Programmatic Management of TB Preventive Treatment in India, 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-cif-defect",
+    "q-cif-hbv"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cif-defects",
+      "level": 1,
+      "text": "Think by the defect",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cif-intro",
+      "content": [
+        {
+          "text": "Infection is one of the commonest causes of death in people with cancer. The tumour, the chemotherapy, steroids, antibodies, surgery and devices each break a different part of the defence, and "
+        },
+        {
+          "text": "each broken part lets in a predictable group of organisms",
+          "bold": true
+        },
+        {
+          "text": ". Ask first which defence is down; the likely organism, the test and the prophylaxis follow. The first hours of fever in a neutropenic patient are an emergency taught in the note "
+        },
+        {
+          "text": "Oncologic emergencies: febrile neutropenia, hyperviscosity and metabolic crises",
+          "bold": true
+        },
+        {
+          "text": "; this note covers the rest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cif-table",
+      "caption": "The broken defence, its causes and the organisms it lets in",
+      "rowHeaders": true,
+      "columns": [
+        "Defect",
+        "Common causes",
+        "Organisms to expect"
+      ],
+      "rows": [
+        {
+          "id": "r-neut",
+          "cells": [
+            "Neutropenia",
+            "Chemotherapy, acute leukaemia, marrow infiltration",
+            "Gram-negative bacilli (E. coli, Klebsiella, Pseudomonas), gram-positive cocci; Candida, then Aspergillus and other moulds when it lasts"
+          ]
+        },
+        {
+          "id": "r-cell",
+          "cells": [
+            "Cell-mediated (T-cell) immunity",
+            "Lymphoma, glucocorticoids, fludarabine, alemtuzumab, stem cell transplant, ALL treatment",
+            "Pneumocystis, Listeria, Nocardia, Salmonella, mycobacteria, Cryptococcus, herpesviruses (HSV, VZV, CMV), Toxoplasma, Strongyloides"
+          ]
+        },
+        {
+          "id": "r-hum",
+          "cells": [
+            "Humoral (B-cell, antibody)",
+            "Myeloma, CLL, rituximab and other anti-CD20 drugs",
+            "Encapsulated bacteria: S. pneumoniae, H. influenzae, N. meningitidis; HBV reactivation with anti-CD20"
+          ]
+        },
+        {
+          "id": "r-spl",
+          "cells": [
+            "Asplenia",
+            "Splenectomy, splenic irradiation",
+            "Overwhelming pneumococcal, meningococcal and Hib sepsis; Capnocytophaga after dog bites; severe malaria and babesiosis"
+          ]
+        },
+        {
+          "id": "r-bar",
+          "cells": [
+            "Broken barriers",
+            "Mucositis, central lines, surgery, tumour blocking a duct or bronchus",
+            "Viridans streptococci and anaerobes (mouth), staphylococci and Candida (lines), gut flora (cholangitis, pneumonia behind a blocked bronchus)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-neutro",
+      "content": [
+        {
+          "text": "Neutropenia is graded by "
+        },
+        {
+          "text": "depth and duration",
+          "bold": true
+        },
+        {
+          "text": ". Below 500/microL the risk climbs, below 100/microL it is highest, and "
+        },
+        {
+          "text": "after about 7 days it changes kind",
+          "bold": true
+        },
+        {
+          "text": ". In the first week, bacteria dominate: gram-negative bacilli from the gut, and gram-positive cocci from lines and a damaged mouth. With longer neutropenia, as in induction for acute leukaemia, "
+        },
+        {
+          "text": "Candida and then moulds, Aspergillus above all,",
+          "bold": true
+        },
+        {
+          "text": " take over, along with resistant bacteria selected by the antibiotics already given."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-defect",
+      "questionId": "q-cif-defect"
+    },
+    {
+      "type": "text",
+      "id": "b-cif-cellular",
+      "content": [
+        {
+          "text": "Cell-mediated immunity fails with lymphoma, steroids and lymphocyte-killing drugs.",
+          "bold": true
+        },
+        {
+          "text": " Prednisolone 20 mg a day or more for a month or longer, fludarabine and other purine analogues, alemtuzumab, temozolomide with radiotherapy, and allogeneic transplant are the big causes. The organisms live inside cells: "
+        },
+        {
+          "text": "Pneumocystis",
+          "bold": true
+        },
+        {
+          "text": ", Listeria (meningitis, bacteraemia), Nocardia (lung and brain abscess), Cryptococcus, reactivated TB, HSV and VZV, CMV after transplant, and "
+        },
+        {
+          "text": "Strongyloides hyperinfection",
+          "bold": true
+        },
+        {
+          "text": ", which carries gut bacteria into the blood and causes gram-negative meningitis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-humoral",
+      "content": [
+        {
+          "text": "Antibody defects",
+          "bold": true
+        },
+        {
+          "text": " come with myeloma, CLL and anti-CD20 antibodies. They cause repeated sinus and chest infections and bacteraemia with encapsulated bacteria. In CLL and myeloma with "
+        },
+        {
+          "text": "recurrent serious infections and a low IgG",
+          "bold": true
+        },
+        {
+          "text": " (below about 400 to 500 mg/dL), monthly immunoglobulin replacement cuts the number of infections. Splenectomy removes the filter that clears unopsonised bacteria from blood."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cif-spleen",
+      "content": [
+        {
+          "text": "Fever in a person without a spleen is an emergency.",
+          "bold": true
+        },
+        {
+          "text": " Overwhelming post-splenectomy infection can go from fever to shock and purpura within hours. Give a third-generation cephalosporin at once; the patient should carry a standby antibiotic and a card saying they are asplenic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-cellular",
+      "questionId": "q-cif-cellular"
+    },
+    {
+      "type": "heading",
+      "id": "h-cif-sites",
+      "level": 1,
+      "text": "Reading the site: skin, lung and abdomen",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cif-skin",
+      "content": [
+        {
+          "text": "Look at the skin: it can name the organism. "
+        },
+        {
+          "text": "Ecthyma gangrenosum",
+          "bold": true
+        },
+        {
+          "text": ", a painless red macule that becomes a haemorrhagic blister and then a black ulcer with a red rim, is classically "
+        },
+        {
+          "text": "Pseudomonas aeruginosa",
+          "bold": true
+        },
+        {
+          "text": " in a neutropenic patient; other gram-negatives, streptococci and moulds can do the same. Crops of firm pink nodules suggest disseminated Candida, or Fusarium when blood cultures for mould are positive. A "
+        },
+        {
+          "text": "biopsy for culture and histology",
+          "bold": true
+        },
+        {
+          "text": " is quick and often decisive."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cif-eg-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "52b3597b8004e9bca90eb8cb69f1f61d1daf69eaabb91c826fce458de1dd4bdf",
+        "width": 750,
+        "height": 585
+      },
+      "alt": "The back of an upper arm with a round black eschar in a small crater, surrounded by a wide area of bright red, swollen skin.",
+      "caption": "Ecthyma gangrenosum: a black, necrotic eschar with a red halo. In this case Streptococcus pyogenes was the cause; in a neutropenic patient, Pseudomonas is the classic one.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ecthyma gangrenosum: a black eschar with surrounding erythema on the upper arm (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13378733/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(6):e111039, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-cif-lung",
+      "content": [
+        {
+          "text": "A new lung infiltrate after more than 10 days of neutropenia is a mould until proven otherwise.",
+          "bold": true
+        },
+        {
+          "text": " CT finds nodules early; a nodule with a ground-glass rim (the halo sign) suggests invasive aspergillosis. Send serum galactomannan, and galactomannan on bronchoalveolar lavage, and start voriconazole or isavuconazole without waiting. "
+        },
+        {
+          "text": "Diffuse ground-glass shadowing with hypoxia in a patient on steroids suggests Pneumocystis",
+          "bold": true
+        },
+        {
+          "text": ": a high LDH and beta-D-glucan support it, and PCR on lavage confirms it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-abdo",
+      "content": [
+        {
+          "text": "Neutropenic enterocolitis (typhlitis)",
+          "bold": true
+        },
+        {
+          "text": " is necrotising inflammation of the caecum and right colon during deep neutropenia: fever, right lower quadrant pain, diarrhoea, and a "
+        },
+        {
+          "text": "thickened caecal wall on CT",
+          "bold": true
+        },
+        {
+          "text": ". Treat with bowel rest, fluids and antibiotics that cover anaerobes and Pseudomonas (piperacillin-tazobactam or a carbapenem); operate only for perforation, uncontrolled bleeding or deterioration. Test for Clostridioides difficile too. "
+        },
+        {
+          "text": "Hepatosplenic candidiasis",
+          "bold": true
+        },
+        {
+          "text": " shows itself when the count recovers: persistent fever, a high alkaline phosphatase and bull's-eye lesions in liver and spleen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-eg",
+      "questionId": "q-cif-eg"
+    },
+    {
+      "type": "trap",
+      "id": "b-cif-recovery",
+      "title": "Where people go wrong: worse as the count recovers",
+      "content": [
+        {
+          "text": "Fever or bigger lesions as neutrophils return do not always mean treatment has failed.",
+          "bold": true
+        },
+        {
+          "text": " Returning neutrophils make aspergillus nodules look larger and cavitate (the air-crescent sign), and they unmask hepatosplenic candidiasis. Image and test again before changing every drug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-typhlitis",
+      "questionId": "q-cif-typhlitis"
+    },
+    {
+      "type": "heading",
+      "id": "h-cif-line",
+      "level": 1,
+      "text": "Catheter infections",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cif-line-types",
+      "content": [
+        {
+          "text": "Central lines give organisms a highway into blood. Name the infection by where it is: an "
+        },
+        {
+          "text": "exit-site infection",
+          "bold": true
+        },
+        {
+          "text": " is redness within about 2 cm of where the line leaves the skin; a "
+        },
+        {
+          "text": "tunnel infection",
+          "bold": true
+        },
+        {
+          "text": " spreads more than 2 cm along the tunnelled track; a "
+        },
+        {
+          "text": "pocket infection",
+          "bold": true
+        },
+        {
+          "text": " involves the space around an implanted port; and a "
+        },
+        {
+          "text": "catheter-related bloodstream infection (CRBSI)",
+          "bold": true
+        },
+        {
+          "text": " is bacteraemia with the line as its source. Coagulase-negative staphylococci are commonest, followed by S. aureus, gram-negative bacilli and Candida."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-line-dx",
+      "content": [
+        {
+          "text": "Before antibiotics, take "
+        },
+        {
+          "text": "paired blood cultures: one through the line and one from a peripheral vein",
+          "bold": true
+        },
+        {
+          "text": ", of equal volume. "
+        },
+        {
+          "text": "If the line culture turns positive 2 hours or more before the peripheral one",
+          "bold": true
+        },
+        {
+          "text": " (differential time to positivity), the line is the likely source. Do not culture a line tip unless the line is removed for suspected infection."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cif-line-remove",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tunnel",
+          "text": [
+            {
+              "text": "Tunnel or pocket infection.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-shock",
+          "text": [
+            {
+              "text": "Septic shock",
+              "bold": true
+            },
+            {
+              "text": ", or sepsis that does not settle."
+            }
+          ]
+        },
+        {
+          "id": "i-comp",
+          "text": [
+            {
+              "text": "Complications",
+              "bold": true
+            },
+            {
+              "text": ": septic thrombosis, endocarditis, osteomyelitis."
+            }
+          ]
+        },
+        {
+          "id": "i-persist",
+          "text": [
+            {
+              "text": "Bacteraemia persisting beyond 72 hours",
+              "bold": true
+            },
+            {
+              "text": " on antibiotics the organism is sensitive to."
+            }
+          ]
+        },
+        {
+          "id": "i-org",
+          "text": [
+            {
+              "text": "The organism itself",
+              "bold": true
+            },
+            {
+              "text": ": S. aureus, Pseudomonas aeruginosa, Candida and other fungi, rapidly growing mycobacteria."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-line-keep",
+      "content": [
+        {
+          "text": "Some lines can stay. An "
+        },
+        {
+          "text": "exit-site infection",
+          "bold": true
+        },
+        {
+          "text": " without bacteraemia usually settles with local care and antibiotics. "
+        },
+        {
+          "text": "Coagulase-negative staphylococcal CRBSI",
+          "bold": true
+        },
+        {
+          "text": " can be treated through a line that is hard to replace, with systemic antibiotics and an "
+        },
+        {
+          "text": "antibiotic lock",
+          "bold": true
+        },
+        {
+          "text": " for 10 to 14 days. "
+        },
+        {
+          "text": "S. aureus",
+          "bold": true
+        },
+        {
+          "text": " means removing the line, an echocardiogram, and at least 14 days of IV therapy from the first negative culture (4 to 6 weeks if complicated). "
+        },
+        {
+          "text": "Candidaemia",
+          "bold": true
+        },
+        {
+          "text": " means removing the line, an echinocandin, an eye examination, and treatment for 14 days after the first negative culture."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cif-lesson",
+      "title": "Fever with a Hickman line",
+      "minutes": 5,
+      "reason": "A line infection is a short chain of decisions: how to culture, how to read the timing, whether the line stays, and how long to treat. Making each decision in order teaches the rules better than a list.",
+      "intro": "Follow one patient on a haematology day unit from the first rigor to the treatment plan.",
+      "case": [
+        {
+          "text": "A 34-year-old man with Hodgkin lymphoma, between chemotherapy cycles, has a "
+        },
+        {
+          "text": "tunnelled Hickman line",
+          "bold": true
+        },
+        {
+          "text": ". One hour after the line is flushed he has "
+        },
+        {
+          "text": "rigors and a temperature of 39.1 C",
+          "bold": true
+        },
+        {
+          "text": ". ANC 2,800/microL. BP 112/70. The exit site looks normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-cult",
+          "prompt": "Which cultures do you send before the first antibiotic dose?",
+          "hint": "You want to know whether the line is the source.",
+          "why": [
+            {
+              "text": "Paired cultures, one through the line and one from a peripheral vein",
+              "bold": true
+            },
+            {
+              "text": ", of equal volume, so the time to positivity can be compared."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-line",
+              "text": "One set through the line only",
+              "why": "Without a peripheral set you cannot compare the timing or tell colonisation from bacteraemia."
+            },
+            {
+              "id": "op-paired",
+              "text": "One set through the line and one from a peripheral vein",
+              "right": true
+            },
+            {
+              "id": "op-tip",
+              "text": "Pull the line and send the tip",
+              "why": "A long-term line is not removed just to culture it; the paired cultures may let it stay."
+            },
+            {
+              "id": "op-none",
+              "text": "No cultures; start antibiotics first",
+              "why": "Cultures take minutes and decide everything that follows."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dtp",
+          "prompt": "The line culture flags positive at 9 hours and the peripheral at 13 hours. What does this mean?",
+          "adds": [
+            {
+              "text": "Line culture positive at 9 hours; peripheral culture positive at 13 hours."
+            }
+          ],
+          "hint": "Two hours is the cut-off.",
+          "why": [
+            {
+              "text": "The line set turned positive "
+            },
+            {
+              "text": "4 hours earlier",
+              "bold": true
+            },
+            {
+              "text": ", beyond the 2-hour cut-off: more organisms in the line, so "
+            },
+            {
+              "text": "the line is the source",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-crbsi",
+              "text": "Catheter-related bloodstream infection",
+              "right": true
+            },
+            {
+              "id": "op-contam",
+              "text": "Contamination of the line culture",
+              "why": "Both sets grew; contamination rarely grows in the peripheral set too."
+            },
+            {
+              "id": "op-other",
+              "text": "A source elsewhere seeding the line",
+              "why": "A distant source would make the peripheral set turn positive first or at the same time."
+            },
+            {
+              "id": "op-unclear",
+              "text": "Cannot say without a tip culture",
+              "why": "Differential time to positivity is designed to answer this without removing the line."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-keep",
+          "prompt": "Both grow an organism. Sort: which organisms mean the line must come out?",
+          "hint": "Think of organisms that are hard to clear from plastic or seed distant sites.",
+          "why": [
+            {
+              "text": "S. aureus, Pseudomonas, Candida and rapidly growing mycobacteria",
+              "bold": true
+            },
+            {
+              "text": " mean removal. Coagulase-negative staphylococci can be treated through the line with an antibiotic lock if it is uncomplicated."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-out",
+              "label": "Remove the line"
+            },
+            {
+              "id": "bin-try",
+              "label": "Line may stay"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-sa",
+              "text": "Staphylococcus aureus",
+              "bin": "bin-out",
+              "why": "Seeds valves and bones; relapses if the line stays."
+            },
+            {
+              "id": "it-cand",
+              "text": "Candida albicans",
+              "bin": "bin-out",
+              "why": "Biofilm on plastic; candidaemia persists with the line in."
+            },
+            {
+              "id": "it-pseudo",
+              "text": "Pseudomonas aeruginosa",
+              "bin": "bin-out",
+              "why": "Hard to clear from a line."
+            },
+            {
+              "id": "it-cons",
+              "text": "Staphylococcus epidermidis, uncomplicated",
+              "bin": "bin-try",
+              "why": "Systemic antibiotics plus a lock for 10 to 14 days can save the line."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-plan",
+          "prompt": "The organism is methicillin-sensitive S. aureus. What is the plan?",
+          "adds": [
+            {
+              "text": "Both sets: methicillin-sensitive Staphylococcus aureus."
+            }
+          ],
+          "why": [
+            {
+              "text": "S. aureus bacteraemia from a line is common and dangerous; it seeds valves, bones and spine."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Remove the line",
+              "bold": true
+            },
+            {
+              "text": ", give IV cefazolin or an anti-staphylococcal penicillin, repeat blood cultures until negative, do an "
+            },
+            {
+              "text": "echocardiogram",
+              "bold": true
+            },
+            {
+              "text": " (transoesophageal if risk is high), and treat for "
+            },
+            {
+              "text": "at least 14 days from the first negative culture",
+              "bold": true
+            },
+            {
+              "text": ", 4 to 6 weeks if anything is complicated."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A man with a Hickman line who has rigors after a flush gets paired cultures through the line and from a vein. The line set turns positive 4 hours earlier, so the line is the source. S. aureus, Pseudomonas, Candida and rapidly growing mycobacteria mean the line comes out; uncomplicated coagulase-negative staphylococci may be treated through it with a lock. For his S. aureus: remove the line, cefazolin, repeat cultures, echocardiogram, and at least 14 days from the first negative culture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-dtp",
+      "questionId": "q-cif-dtp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-remove",
+      "questionId": "q-cif-remove"
+    },
+    {
+      "type": "heading",
+      "id": "h-cif-proph",
+      "level": 1,
+      "text": "Prophylaxis: who gets which drug",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cif-proph-intro",
+      "content": [
+        {
+          "text": "Prophylaxis is matched to risk, not given to everyone. "
+        },
+        {
+          "text": "The highest risk is profound neutropenia (ANC below 100/microL) expected to last more than 7 days",
+          "bold": true
+        },
+        {
+          "text": ": induction for acute myeloid leukaemia or myelodysplasia, and stem cell transplant. Most patients with solid tumours on standard chemotherapy need no antibacterial or antifungal prophylaxis. Steroids and lymphocyte-killing drugs bring their own needs: Pneumocystis, herpesviruses and hepatitis B."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cif-proph-table",
+      "caption": "Prophylaxis by target (ASCO/IDSA 2018, NCCN)",
+      "rowHeaders": true,
+      "columns": [
+        "Target",
+        "Who",
+        "Usual drug"
+      ],
+      "rows": [
+        {
+          "id": "r-bact",
+          "cells": [
+            "Bacteria",
+            "Expected ANC below 100/microL for more than 7 days",
+            "Levofloxacin (or ciprofloxacin)"
+          ]
+        },
+        {
+          "id": "r-yeast",
+          "cells": [
+            "Yeasts",
+            "Autologous transplant with mucositis; allogeneic transplant before engraftment",
+            "Fluconazole"
+          ]
+        },
+        {
+          "id": "r-mould",
+          "cells": [
+            "Moulds",
+            "AML or MDS induction with prolonged neutropenia; allogeneic transplant with graft-versus-host disease",
+            "Posaconazole"
+          ]
+        },
+        {
+          "id": "r-pjp",
+          "cells": [
+            "Pneumocystis",
+            "Prednisolone 20 mg/day or more for a month or longer; ALL; allogeneic transplant; alemtuzumab, fludarabine, temozolomide with radiotherapy",
+            "Co-trimoxazole; dapsone, atovaquone or inhaled pentamidine if intolerant"
+          ]
+        },
+        {
+          "id": "r-hsv",
+          "cells": [
+            "HSV and VZV",
+            "HSV-seropositive in leukaemia induction or transplant; bortezomib and other proteasome inhibitors; alemtuzumab, purine analogues",
+            "Aciclovir or valaciclovir"
+          ]
+        },
+        {
+          "id": "r-cmv",
+          "cells": [
+            "CMV",
+            "CMV-seropositive allogeneic transplant recipients",
+            "Letermovir, or monitoring with pre-emptive treatment"
+          ]
+        },
+        {
+          "id": "r-hbv",
+          "cells": [
+            "Hepatitis B",
+            "HBsAg positive; HBsAg negative and anti-HBc positive with anti-CD20 antibody or transplant",
+            "Entecavir or tenofovir"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-fq",
+      "content": [
+        {
+          "text": "Fluoroquinolone prophylaxis",
+          "bold": true
+        },
+        {
+          "text": " reduces fever and bacteraemia in profound, prolonged neutropenia, and in several trials and meta-analyses also all-cause mortality. Its costs are real: resistant gram-negative bacilli, C. difficile, and viridans streptococcal bacteraemia after high-dose cytarabine. Where most gut gram-negatives already resist fluoroquinolones, the benefit is smaller, so each unit decides from its own resistance data."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-pjp",
+      "questionId": "q-cif-pjp"
+    },
+    {
+      "type": "text",
+      "id": "b-cif-hbv",
+      "content": [
+        {
+          "text": "Hepatitis B reactivation with rituximab can kill",
+          "bold": true
+        },
+        {
+          "text": ", through fulminant hepatitis, and it is preventable. ASCO advises "
+        },
+        {
+          "text": "testing every patient before systemic cancer therapy",
+          "bold": true
+        },
+        {
+          "text": " for HBsAg, total anti-HBc and anti-HBs. "
+        },
+        {
+          "text": "HBsAg positive",
+          "bold": true
+        },
+        {
+          "text": ": start entecavir or tenofovir before or with the cancer drugs. "
+        },
+        {
+          "text": "HBsAg negative, anti-HBc positive (past infection)",
+          "bold": true
+        },
+        {
+          "text": ": give antiviral prophylaxis with anti-CD20 antibodies or stem cell transplant, where the risk is high; with other therapy, monitor HBV DNA and ALT and treat on demand. Continue prophylaxis "
+        },
+        {
+          "text": "at least 12 months after the last dose",
+          "bold": true
+        },
+        {
+          "text": " (many advise 18 months after anti-CD20). Lamivudine is avoided because resistance develops."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cif-india",
+      "content": [
+        {
+          "text": "In India, the screening matters more because the background is higher. "
+        },
+        {
+          "text": "HBsAg prevalence is about 2 to 4% (intermediate endemicity), and past HBV infection is far commoner",
+          "bold": true
+        },
+        {
+          "text": ", so anti-HBc must be checked before rituximab, not just HBsAg. "
+        },
+        {
+          "text": "Latent TB is common",
+          "bold": true
+        },
+        {
+          "text": ": NTEP includes people preparing for transplant and those on anti-TNF and other immunosuppressants among groups to test and offer TB preventive treatment, and a patient starting long courses of high-dose steroids deserves the same thought. Fluoroquinolone resistance in E. coli and Klebsiella is very high in ICMR surveillance, which weakens fluoroquinolone prophylaxis. Give ivermectin before high-dose steroids to anyone with possible Strongyloides exposure."
+        }
+      ],
+      "sources": [
+        "National Viral Hepatitis Control Programme: National Guidelines for Diagnosis and Management of Viral Hepatitis, 2018",
+        "NTEP Guidelines for Programmatic Management of TB Preventive Treatment in India, 2021",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, Annual Report 2022"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-hbv",
+      "questionId": "q-cif-hbv"
+    },
+    {
+      "type": "trap",
+      "id": "b-cif-fq-trap",
+      "title": "Where people go wrong: the same drug for the fever",
+      "content": [
+        {
+          "text": "A patient who develops febrile neutropenia while on fluoroquinolone prophylaxis should not be treated with a fluoroquinolone",
+          "bold": true
+        },
+        {
+          "text": ", and the outpatient oral route is out. Stop the prophylaxis and start an IV anti-pseudomonal beta-lactam, as in the febrile neutropenia note."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cif-vax",
+      "level": 1,
+      "text": "Vaccines",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cif-vax",
+      "content": [
+        {
+          "text": "Inactivated vaccines are safe at any time",
+          "bold": true
+        },
+        {
+          "text": ", but they work best before treatment starts or between cycles. Give them "
+        },
+        {
+          "text": "at least 2 weeks before chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " where possible. Response is weak during intensive chemotherapy and for about 6 months after anti-CD20 antibodies, so vaccines given then may need repeating. Household contacts should be fully vaccinated too, including yearly influenza vaccine."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cif-vax-table",
+      "caption": "Vaccines for adults with cancer (IDSA 2013, ACIP)",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-flu",
+          "cells": [
+            "Inactivated influenza",
+            "Every year, for patients and household contacts"
+          ]
+        },
+        {
+          "id": "r-pneumo",
+          "cells": [
+            "Pneumococcal conjugate",
+            "PCV20 or PCV21 alone, or PCV15 followed by PPSV23"
+          ]
+        },
+        {
+          "id": "r-zoster",
+          "cells": [
+            "Recombinant zoster (non-live)",
+            "Two doses for immunocompromised adults aged 19 and over"
+          ]
+        },
+        {
+          "id": "r-covid",
+          "cells": [
+            "COVID-19",
+            "As per current national schedule for the immunocompromised"
+          ]
+        },
+        {
+          "id": "r-asplenia",
+          "cells": [
+            "Before splenectomy",
+            "Pneumococcal, meningococcal ACWY and B, and Hib, at least 2 weeks before an elective splenectomy, or 2 weeks after an emergency one"
+          ]
+        },
+        {
+          "id": "r-live",
+          "cells": [
+            "Live vaccines (MMR, varicella, yellow fever, live zoster, oral typhoid)",
+            "Not during chemotherapy; wait at least 3 months after it ends, and at least 6 months after anti-B-cell antibodies"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cif-live",
+      "title": "Where people go wrong: a live vaccine before travel",
+      "content": [
+        {
+          "text": "Live vaccines can cause the disease they prevent in an immunocompromised patient.",
+          "bold": true
+        },
+        {
+          "text": " A patient on chemotherapy who plans travel to a yellow fever zone should not receive yellow fever vaccine; delay travel or give a medical exemption letter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cif-hsct",
+      "content": [
+        {
+          "text": "After a stem cell transplant, immunity is lost and the patient is vaccinated again from the start.",
+          "bold": true
+        },
+        {
+          "text": " Inactivated vaccines (pneumococcal, tetanus-diphtheria-pertussis, Hib, hepatitis B, influenza) begin about 3 to 6 months after transplant. Live MMR waits until "
+        },
+        {
+          "text": "24 months, and then only if the patient has no active graft-versus-host disease and is off immunosuppression",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-live",
+      "questionId": "q-cif-live"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cif-splen",
+      "questionId": "q-cif-splen"
+    },
+    {
+      "type": "summary",
+      "id": "b-cif-summary",
+      "points": [
+        {
+          "id": "p-defect",
+          "text": [
+            {
+              "text": "Ask which defence is down: neutrophils, T cells, antibody, spleen or barriers; each predicts its organisms."
+            }
+          ]
+        },
+        {
+          "id": "p-neut",
+          "text": [
+            {
+              "text": "Neutropenia over 7 days: fungi follow bacteria. A new infiltrate is a mould until proven otherwise."
+            }
+          ]
+        },
+        {
+          "id": "p-cell",
+          "text": [
+            {
+              "text": "T-cell defects: Pneumocystis, Listeria, Nocardia, Cryptococcus, herpesviruses, Strongyloides."
+            }
+          ]
+        },
+        {
+          "id": "p-site",
+          "text": [
+            {
+              "text": "Ecthyma gangrenosum means Pseudomonas; typhlitis is treated medically; hepatosplenic candidiasis shows at count recovery."
+            }
+          ]
+        },
+        {
+          "id": "p-line",
+          "text": [
+            {
+              "text": "Line infections: paired cultures, 2-hour differential; remove for S. aureus, Pseudomonas, Candida, tunnel or pocket."
+            }
+          ]
+        },
+        {
+          "id": "p-proph",
+          "text": [
+            {
+              "text": "Prophylaxis by risk: levofloxacin and posaconazole for long profound neutropenia, co-trimoxazole for steroids and T-cell drugs."
+            }
+          ]
+        },
+        {
+          "id": "p-hbv",
+          "text": [
+            {
+              "text": "Test HBsAg and anti-HBc before therapy; entecavir or tenofovir with rituximab, for at least 12 months after."
+            }
+          ]
+        },
+        {
+          "id": "p-vax",
+          "text": [
+            {
+              "text": "Inactivated vaccines 2 weeks before treatment; no live vaccines during it; revaccinate after transplant."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cif-defect",
+      "stem": "A 68-year-old man with myeloma on lenalidomide has had three episodes of pneumococcal pneumonia in a year. His neutrophil count is normal. Which defence is most likely broken?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neutrophil number"
+        },
+        {
+          "key": "B",
+          "text": "T-cell function"
+        },
+        {
+          "key": "C",
+          "text": "Antibody production"
+        },
+        {
+          "key": "D",
+          "text": "The splenic filter"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "His neutrophil count is normal, and neutropenia brings gram-negative bacilli more than pneumococci.",
+          "B": "T-cell defects let in intracellular organisms such as Pneumocystis, Listeria and herpesviruses, not repeated pneumococcal pneumonia.",
+          "D": "Asplenia also invites pneumococci, but myeloma's main defect is low functional antibody, not loss of the spleen."
+        },
+        "whyRight": "Myeloma crowds out normal plasma cells, so functional antibody is low even when total protein is high. Antibody coats encapsulated bacteria for clearance; without it, pneumococci return again and again.",
+        "memoryCues": [
+          "Myeloma and CLL: low antibody, encapsulated bugs."
+        ],
+        "allOptions": {
+          "A": "Neutropenia: gram-negatives, then fungi.",
+          "B": "Cellular: intracellular organisms.",
+          "C": "Correct: humoral.",
+          "D": "Asplenia: overwhelming sepsis."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer, 2010"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 74"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "immune defect"
+      ],
+      "teaches": [
+        "b-cif-table"
+      ]
+    },
+    {
+      "id": "q-cif-cellular",
+      "stem": "A 59-year-old woman with CLL treated with fludarabine 3 months ago has fever, headache and neck stiffness. CSF shows gram-positive rods. Which organism is most likely, and which drug must the regimen include?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Listeria monocytogenes; ampicillin"
+        },
+        {
+          "key": "B",
+          "text": "Streptococcus pneumoniae; vancomycin"
+        },
+        {
+          "key": "C",
+          "text": "Nocardia; co-trimoxazole"
+        },
+        {
+          "key": "D",
+          "text": "Corynebacterium; no change"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pneumococci are gram-positive cocci, not rods, though antibody defects in CLL do invite them.",
+          "C": "Nocardia is a branching gram-positive organism that causes brain abscess more than meningitis.",
+          "D": "A gram-positive rod in CSF of an immunocompromised patient is not a skin contaminant until proven so."
+        },
+        "whyRight": "Fludarabine destroys T cells, and Listeria is an intracellular organism controlled by them. Gram-positive rods in the CSF of such a patient mean Listeria, which cephalosporins miss: add ampicillin.",
+        "memoryCues": [
+          "T-cell defect plus gram-positive rods in CSF: Listeria, ampicillin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cocci, not rods.",
+          "C": "Abscess, branching.",
+          "D": "Dangerous assumption."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice guidelines for the management of bacterial meningitis, 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Listeria",
+        "cellular immunity"
+      ],
+      "teaches": [
+        "b-cif-cellular"
+      ]
+    },
+    {
+      "id": "q-cif-eg",
+      "stem": "A 45-year-old man on day 12 of induction for AML (ANC 50/microL) develops fever and a painless lesion on the thigh that has become a black ulcer with a red rim over 24 hours. Which organism must the empirical regimen cover first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pseudomonas aeruginosa"
+        },
+        {
+          "key": "B",
+          "text": "Staphylococcus epidermidis"
+        },
+        {
+          "key": "C",
+          "text": "Herpes simplex virus"
+        },
+        {
+          "key": "D",
+          "text": "Mycobacterium tuberculosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Coagulase-negative staphylococci cause line infections, not necrotic skin ulcers.",
+          "C": "HSV makes grouped vesicles and erosions, mostly around the mouth and genitals, not a single black eschar.",
+          "D": "TB does not produce a black necrotic ulcer within a day."
+        },
+        "whyRight": "A painless macule turning into a black ulcer with a red rim in a neutropenic patient is ecthyma gangrenosum, classically Pseudomonas bacteraemia. Cover it with an anti-pseudomonal beta-lactam and biopsy the lesion.",
+        "memoryCues": [
+          "Black ulcer, red rim, neutropenia: Pseudomonas."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Lines.",
+          "C": "Vesicles.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical practice guideline for neutropenic patients with cancer, 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ecthyma gangrenosum"
+      ],
+      "teaches": [
+        "b-cif-skin"
+      ]
+    },
+    {
+      "id": "q-cif-typhlitis",
+      "stem": "A 30-year-old woman with ALL, ANC 80/microL, has fever, right lower quadrant pain and diarrhoea. CT shows a thickened caecal wall without free air. What is the best initial management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent right hemicolectomy"
+        },
+        {
+          "key": "B",
+          "text": "Bowel rest, IV fluids and piperacillin-tazobactam"
+        },
+        {
+          "key": "C",
+          "text": "Oral vancomycin alone"
+        },
+        {
+          "key": "D",
+          "text": "Colonoscopy with biopsy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Surgery is kept for perforation, uncontrolled bleeding or deterioration despite medical care.",
+          "C": "Oral vancomycin treats C. difficile, which should be tested for, but it does not cover the gram-negative and anaerobic flora of typhlitis.",
+          "D": "Endoscopy risks perforating a necrotic, friable bowel in deep neutropenia."
+        },
+        "whyRight": "This is neutropenic enterocolitis. Most patients recover with bowel rest, fluids and broad antibiotics covering anaerobes and Pseudomonas, as the count returns.",
+        "memoryCues": [
+          "Typhlitis: rest the bowel, cover anaerobes, operate only for complications."
+        ],
+        "allOptions": {
+          "A": "For perforation only.",
+          "B": "Correct.",
+          "C": "Wrong target.",
+          "D": "Risks perforation."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 74"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "typhlitis"
+      ],
+      "teaches": [
+        "b-cif-abdo"
+      ]
+    },
+    {
+      "id": "q-cif-dtp",
+      "stem": "Paired blood cultures from a patient with a port: the port set becomes positive 50 minutes before the peripheral set, both growing E. coli. The patient also has cholangitis from a blocked biliary stent. What is the most likely source?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The port"
+        },
+        {
+          "key": "B",
+          "text": "The biliary tree"
+        },
+        {
+          "key": "C",
+          "text": "Contamination"
+        },
+        {
+          "key": "D",
+          "text": "Both equally"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The port set did flag first, but by less than the 2-hour cut-off, so the timing does not implicate the port.",
+          "C": "Both sets growing the same gut organism is true bacteraemia.",
+          "D": "The timing gives no evidence for the port, and a blocked stent with cholangitis explains E. coli well."
+        },
+        "whyRight": "A differential time to positivity of 2 hours or more points to the line. Fifty minutes does not, and a blocked biliary stent is a common source of gram-negative bacteraemia in cancer.",
+        "memoryCues": [
+          "Line first by 2 hours or more: the line."
+        ],
+        "allOptions": {
+          "A": "Below the 2-hour cut-off.",
+          "B": "Correct.",
+          "C": "Both sets positive.",
+          "D": "Not supported."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical practice guidelines for the diagnosis and management of intravascular catheter-related infection, 2009"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CRBSI"
+      ],
+      "teaches": [
+        "b-cif-line-dx"
+      ]
+    },
+    {
+      "id": "q-cif-remove",
+      "stem": "In which situation can a long-term central line usually be kept while the infection is treated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uncomplicated CRBSI with coagulase-negative staphylococci"
+        },
+        {
+          "key": "B",
+          "text": "Candida parapsilosis CRBSI"
+        },
+        {
+          "key": "C",
+          "text": "A tunnel infection with redness 4 cm along the track"
+        },
+        {
+          "key": "D",
+          "text": "S. aureus CRBSI with fever settling on day 2"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Candida forms biofilm on plastic; the line comes out in candidaemia.",
+          "C": "Tunnel and pocket infections do not clear with the line in place.",
+          "D": "S. aureus means removal however fast the fever settles; it relapses and seeds distant sites."
+        },
+        "whyRight": "Uncomplicated coagulase-negative staphylococcal CRBSI can be treated through the line with systemic antibiotics and an antibiotic lock for 10 to 14 days, if the line is hard to replace.",
+        "memoryCues": [
+          "Keep for CoNS; remove for SA, Pseudomonas, Candida, tunnel or pocket."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Remove.",
+          "C": "Remove.",
+          "D": "Remove."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical practice guidelines for intravascular catheter-related infection, 2009"
+          },
+          {
+            "source": "IDSA Clinical practice guideline for the management of candidiasis, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CRBSI"
+      ],
+      "teaches": [
+        "b-cif-line-remove",
+        "b-cif-line-keep"
+      ]
+    },
+    {
+      "id": "q-cif-pjp",
+      "stem": "Which patient most clearly needs Pneumocystis prophylaxis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A woman with breast cancer on 3 days of dexamethasone with each chemotherapy cycle"
+        },
+        {
+          "key": "B",
+          "text": "A man with glioblastoma on temozolomide with radiotherapy and dexamethasone 4 mg a day for 6 weeks"
+        },
+        {
+          "key": "C",
+          "text": "A man with colon cancer on FOLFOX"
+        },
+        {
+          "key": "D",
+          "text": "A woman with myeloma on lenalidomide alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Short steroid pulses as antiemetics do not reach the 20 mg a day for a month threshold.",
+          "C": "Standard FOLFOX does not suppress T cells enough to need Pneumocystis prophylaxis.",
+          "D": "Lenalidomide alone is not a listed Pneumocystis risk; antibody defects are the problem in myeloma."
+        },
+        "whyRight": "Temozolomide with radiotherapy causes lymphopenia, and prolonged steroids add to the risk; guidelines list this regimen for co-trimoxazole prophylaxis until lymphocytes recover.",
+        "memoryCues": [
+          "PJP prophylaxis: steroids 20 mg a month, ALL, transplant, alemtuzumab, fludarabine, temozolomide with RT."
+        ],
+        "allOptions": {
+          "A": "Too short.",
+          "B": "Correct.",
+          "C": "Low risk.",
+          "D": "Not a PJP risk."
+        },
+        "references": [
+          {
+            "source": "ASCO/IDSA Antimicrobial prophylaxis for adult patients with cancer-related immunosuppression, 2018"
+          },
+          {
+            "source": "NCCN Prevention and treatment of cancer-related infections, current version"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Pneumocystis"
+      ],
+      "teaches": [
+        "b-cif-proph-table"
+      ]
+    },
+    {
+      "id": "q-cif-hbv",
+      "stem": "A 52-year-old woman with diffuse large B-cell lymphoma is to start R-CHOP. HBsAg negative, anti-HBc positive, anti-HBs positive, HBV DNA undetectable, ALT normal. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No action; anti-HBs shows immunity"
+        },
+        {
+          "key": "B",
+          "text": "Entecavir prophylaxis, continued at least 12 months after the last rituximab dose"
+        },
+        {
+          "key": "C",
+          "text": "Lamivudine only for the 6 cycles"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis B vaccine booster before chemotherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Anti-HBs does not prevent reactivation; virus persists in liver cells and rituximab removes the B-cell control.",
+          "C": "Lamivudine invites resistance, and stopping at the end of chemotherapy misses late reactivation after rituximab.",
+          "D": "Vaccination does not treat past infection or prevent reactivation."
+        },
+        "whyRight": "Past HBV infection with an anti-CD20 antibody is high risk for reactivation. ASCO advises antiviral prophylaxis with a high-barrier drug such as entecavir or tenofovir, continued at least 12 months after therapy ends.",
+        "memoryCues": [
+          "Rituximab plus anti-HBc: entecavir, and keep it going a year after."
+        ],
+        "allOptions": {
+          "A": "False reassurance.",
+          "B": "Correct.",
+          "C": "Wrong drug and too short.",
+          "D": "Not protective."
+        },
+        "references": [
+          {
+            "source": "ASCO Provisional clinical opinion: hepatitis B virus screening and management for patients with cancer, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hepatitis B",
+        "rituximab"
+      ],
+      "teaches": [
+        "b-cif-hbv"
+      ]
+    },
+    {
+      "id": "q-cif-live",
+      "stem": "A 40-year-old woman finished R-CHOP for lymphoma 2 months ago. She is not immune to measles and asks for MMR. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give MMR today"
+        },
+        {
+          "key": "B",
+          "text": "Wait until at least 6 months after the last rituximab dose"
+        },
+        {
+          "key": "C",
+          "text": "MMR is never allowed after lymphoma"
+        },
+        {
+          "key": "D",
+          "text": "Give MMR with IVIG cover"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two months after chemotherapy and anti-CD20 is too soon for a live vaccine.",
+          "C": "Live vaccines become safe once immunity recovers; there is no lifelong ban.",
+          "D": "IVIG makes the vaccine fail and does not make an unsafe live vaccine safe."
+        },
+        "whyRight": "Live vaccines are delayed at least 3 months after chemotherapy and at least 6 months after anti-B-cell antibodies, when immune recovery makes them both safe and effective.",
+        "memoryCues": [
+          "Live vaccines: 3 months after chemotherapy, 6 after rituximab."
+        ],
+        "allOptions": {
+          "A": "Too early.",
+          "B": "Correct.",
+          "C": "Too strict.",
+          "D": "Not helpful."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical practice guideline for vaccination of the immunocompromised host, 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vaccines"
+      ],
+      "teaches": [
+        "b-cif-live",
+        "b-cif-vax-table"
+      ]
+    },
+    {
+      "id": "q-cif-splen",
+      "stem": "A 35-year-old man with a splenic lymphoma is booked for elective splenectomy in 3 weeks. When should his pneumococcal, meningococcal and Hib vaccines be given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Now, at least 2 weeks before surgery"
+        },
+        {
+          "key": "B",
+          "text": "On the day of surgery"
+        },
+        {
+          "key": "C",
+          "text": "6 months after surgery"
+        },
+        {
+          "key": "D",
+          "text": "Only if he develops an infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "On the day of surgery leaves no time for an antibody response before the spleen goes.",
+          "C": "Six months leaves him unprotected through the period of highest risk.",
+          "D": "Overwhelming post-splenectomy infection can kill within hours; vaccines prevent it."
+        },
+        "whyRight": "Vaccines given at least 2 weeks before an elective splenectomy produce a better response while the spleen is still present. After an emergency splenectomy, give them from 2 weeks after.",
+        "memoryCues": [
+          "Splenectomy vaccines: 2 weeks before, or 2 weeks after."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Too late.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical practice guideline for vaccination of the immunocompromised host, 2013"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asplenia",
+        "vaccines"
+      ],
+      "teaches": [
+        "b-cif-vax-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cif-neut",
+      "front": "Neutropenia beyond about 7 days: what changes?",
+      "back": "Fungi take over from bacteria: Candida, then Aspergillus and other moulds.",
+      "sourceBlockId": "b-cif-neutro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-cell",
+      "front": "Organisms of a T-cell defect?",
+      "back": "Pneumocystis, Listeria, Nocardia, Cryptococcus, TB, herpesviruses, Toxoplasma, Strongyloides.",
+      "sourceBlockId": "b-cif-cellular",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-hum",
+      "front": "Myeloma and CLL: which organisms?",
+      "back": "Encapsulated bacteria: pneumococcus, H. influenzae, meningococcus.",
+      "sourceBlockId": "b-cif-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-ivig",
+      "front": "When to give immunoglobulin in CLL or myeloma?",
+      "back": "Recurrent serious bacterial infections with a low IgG.",
+      "sourceBlockId": "b-cif-humoral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-spleen",
+      "front": "Fever in an asplenic patient?",
+      "back": "Emergency: a third-generation cephalosporin at once; overwhelming sepsis can follow within hours.",
+      "sourceBlockId": "b-cif-spleen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-eg",
+      "front": "Ecthyma gangrenosum in neutropenia: organism?",
+      "back": "Pseudomonas aeruginosa, classically; biopsy and cover with an anti-pseudomonal beta-lactam.",
+      "sourceBlockId": "b-cif-skin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-mould",
+      "front": "New infiltrate after 10 days of neutropenia?",
+      "back": "Mould until proven otherwise: CT (halo sign), galactomannan, start voriconazole or isavuconazole.",
+      "sourceBlockId": "b-cif-lung",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-typh",
+      "front": "Typhlitis: CT sign and treatment?",
+      "back": "Thickened caecal wall; bowel rest, fluids, antibiotics covering anaerobes and Pseudomonas; surgery for complications.",
+      "sourceBlockId": "b-cif-abdo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-hsc",
+      "front": "Fever as neutrophils recover, high ALP, bull's-eye lesions in liver and spleen?",
+      "back": "Hepatosplenic (chronic disseminated) candidiasis.",
+      "sourceBlockId": "b-cif-recovery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-tunnel",
+      "front": "Exit-site versus tunnel infection?",
+      "back": "Exit site: redness within about 2 cm of the exit. Tunnel: spreads more than 2 cm along the track; the line comes out.",
+      "sourceBlockId": "b-cif-line-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-dtp",
+      "front": "Differential time to positivity for CRBSI?",
+      "back": "Line culture positive 2 hours or more before the peripheral culture.",
+      "sourceBlockId": "b-cif-line-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-remove",
+      "front": "Organisms that mean the line must come out?",
+      "back": "S. aureus, Pseudomonas aeruginosa, Candida and other fungi, rapidly growing mycobacteria.",
+      "sourceBlockId": "b-cif-line-remove",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-sa",
+      "front": "S. aureus CRBSI: duration?",
+      "back": "Remove the line, echocardiogram, at least 14 days from the first negative culture; 4 to 6 weeks if complicated.",
+      "sourceBlockId": "b-cif-line-keep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-fq",
+      "front": "Who gets fluoroquinolone prophylaxis?",
+      "back": "Expected ANC below 100/microL for more than 7 days (AML or MDS induction, transplant); levofloxacin.",
+      "sourceBlockId": "b-cif-proph-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-posa",
+      "front": "Mould-active prophylaxis: drug and who?",
+      "back": "Posaconazole: AML or MDS induction, allogeneic transplant with GVHD.",
+      "sourceBlockId": "b-cif-proph-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-pjp",
+      "front": "Steroid dose that calls for Pneumocystis prophylaxis?",
+      "back": "Prednisolone 20 mg a day or more for a month or longer; co-trimoxazole.",
+      "sourceBlockId": "b-cif-proph-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-hbv",
+      "front": "HBsAg negative, anti-HBc positive, starting rituximab?",
+      "back": "Entecavir or tenofovir prophylaxis, continued at least 12 months after the last dose.",
+      "sourceBlockId": "b-cif-hbv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-hbv-screen",
+      "front": "HBV tests before cancer therapy (ASCO)?",
+      "back": "HBsAg, total anti-HBc and anti-HBs, in every patient.",
+      "sourceBlockId": "b-cif-hbv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-vax-time",
+      "front": "Best time for inactivated vaccines in cancer?",
+      "back": "At least 2 weeks before chemotherapy, or between cycles.",
+      "sourceBlockId": "b-cif-vax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-live",
+      "front": "Live vaccines after chemotherapy?",
+      "back": "At least 3 months after it ends; at least 6 months after anti-B-cell antibodies.",
+      "sourceBlockId": "b-cif-vax-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-splen-vax",
+      "front": "Vaccines before elective splenectomy?",
+      "back": "Pneumococcal, meningococcal ACWY and B, Hib, at least 2 weeks before.",
+      "sourceBlockId": "b-cif-vax-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cif-hsct-mmr",
+      "front": "MMR after stem cell transplant?",
+      "back": "At 24 months, only if no active GVHD and off immunosuppression.",
+      "sourceBlockId": "b-cif-hsct",
+      "kind": "manual"
+    }
+  ]
+}

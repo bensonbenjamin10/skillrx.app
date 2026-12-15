@@ -48,3 +48,16 @@ not used by any other note.
    MoHFW operational guidelines); Indian claims of more young-onset and rectal cancers are from hospital series,
    named generally.
 8. IBD surveillance from about 8 years after onset; PSC at diagnosis and yearly (BSG/ECCO/AGA).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question, lesson step and card. No errors found; no changes to the JSON.
+1. Confirmed: USMSTF 2020 intervals as tabulated (incl. SSL >=10 mm/dysplasia and TSA 3 y; piecemeal >=20 mm 6 months).
+2. Confirmed as standard teaching figures (CIN 70-85%, MSI ~15%, Lynch ~3%).
+3. Confirmed against NCCN genetic/familial high-risk (colorectal): MLH1/MSH2/EPCAM colonoscopy from 20-25 every 1-2 y; MSH6/PMS2 from 30-35. Hysterectomy-BSO "often around 40" kept general.
+4. Aspirin dose left unstated (CaPP3): agreed.
+5. Confirmed: USMSTF 2017 family-history rules.
+6. Confirmed: USPSTF 2021 (45-49 B, 50-75 A, 76-85 C) and intervals; perforation figure is rough (USPSTF ~3 per 10,000).
+7. India: no national CRC screening; NP-NCD screens oral, breast, cervix from 30. Kept.
+8. IBD surveillance from 8 years; PSC from diagnosis, yearly: consistent with `biliary-cbd-cholangitis-cancer`.
+Universal tumour MMR testing and the MLH1 -> BRAF/methylation -> germline order match NCCN.

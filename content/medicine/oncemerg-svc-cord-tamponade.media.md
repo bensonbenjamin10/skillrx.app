@@ -50,3 +50,23 @@ A) and superior vena cava (blue arrow, panel B)." No faces, no brand names.
    paradoxus absent with ASD or severe hypotension.
 9. Malignant pericardial effusion cytology "positive in most" (often quoted around 70 to 90%).
 10. Spinal TB versus metastasis MRI features (disc destruction, paraspinal abscess) per Index-TB 2016.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+No content changes needed. Checked against the Verify list:
+1–3. SVC causes, Pemberton sign (also retrosternal goitre), stent-first for stridor or confusion and tissue before
+   steroids or radiotherapy: consistent with ESMO oncological emergencies guidance; worded qualitatively. Confirmed.
+4. MSCC about 5%, pain first in over 90%, about two thirds thoracic: standard figures. Confirmed.
+5. Patchell (Lancet 2005;366:643-8): 101 randomised, single level, not paraplegic over 48 h, radiosensitive tumours
+   excluded; surgery plus RT better for walking. Confirmed.
+6. SCORAD III (JAMA 2019): 8 Gy x1 vs 20 Gy/5, ambulation at 8 weeks 69% vs 73%; the lower CI bound (-11.5%) did
+   NOT clear the -11% non-inferiority margin. The note says only "close to", which is accurate; the builder's
+   "margin narrowly met" was wrong but never reached the text.
+7. NICE NG234 (nice.org.uk/guidance/ng234/chapter/recommendations): MRI "as soon as possible (and always within 24
+   hours)" for suspected MSCC, within 1 week for suspected spinal metastases without MSCC; 16 mg dexamethasone;
+   rec 1.10.5 "8 Gy single fraction ... unless high risk of side effects". Confirmed.
+8. RV early diastolic collapse more specific, RA collapse more sensitive; pulsus absent with ASD or severe
+   hypotension (ESC 2015). Confirmed.
+9. Cytology "positive in most" malignant effusions: acceptable qualitative wording.
+10. Spinal TB vs metastasis MRI pattern (Index-TB 2016): confirmed.
+Consistency: steroid, MRI and 8 Gy facts agree with `cord-syndromes-compression`.

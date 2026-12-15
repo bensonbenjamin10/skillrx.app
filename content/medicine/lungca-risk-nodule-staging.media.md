@@ -44,3 +44,19 @@ lobe, suggestive of an underlying malignant or inflammatory process"; the articl
    volume and pages); Mohan A et al. Lung India 2020;37:190-7 (ATT before diagnosis); Behera and Balamugesh JAPI
    2005;53:190-2; PMUY launch 2016.
 8. Lambert-Eaton: about half associated with SCLC; ectopic ACTH with few Cushingoid features.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed: Behera and Balamugesh source title corrected to "Indoor air pollution as a risk factor for lung cancer in
+women. J Assoc Physicians India 2005;53:190-2".
+Checked against the Verify list:
+1. NLST 20% relative reduction (NEJM 2011); NELSON about 24% in men at 10 years (NEJM 2020). Confirmed.
+2. USPSTF 2021: 50–80, 20 pack-years, current or quit within 15 years; stop rules. Confirmed.
+3. Fleischner 2017 solid and subsolid rules as tabled: confirmed.
+4. Doubling time about 20–400 days: standard teaching; kept.
+5. TNM 9th edition (IASLC 2024, effective 1 Jan 2025): T unchanged; N2a/N2b (single vs multiple stations);
+   M1c1/M1c2 (one vs several organ systems). Confirmed.
+6. Brain MRI for stage II or higher: NCCN wording; kept.
+7. Singh N et al. J Thorac Oncol 2021;16(8):1250-66 (doi 10.1016/j.jtho.2021.02.004) confirmed; Mohan A et al.
+   Lung India 2020;37:190-7 (10-year analysis of 1862 patients) confirmed; PMUY launched 2016 confirmed.
+8. Lambert-Eaton about half with SCLC; ectopic ACTH with few Cushingoid features: confirmed.

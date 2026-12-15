@@ -38,3 +38,19 @@ Chapter 80 is pages 626 to 635 (10 pages), split into oesophageal (this topic) a
    squamous (CheckMate 648); recent FDA label restrictions.
 8. Stent versus brachytherapy evidence (Homs, Lancet 2004).
 9. Indian sources: ICMR consensus document for oesophageal cancer (year), Tata Memorial EBM guideline volume.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 4 (CROSS pCR 49% squamous), 5 (ESOPEC, Hoeppner NEJM 2025), 6 (CheckMate 577 DFS 22.4 vs 11.0 mo),
+8 (Homs Lancet 2004), 2 (ICMR-NCDIR NE profile 2021; Dar NA Br J Cancer 2012 Kashmir hookah/nass study).
+Consistent with oesoph-gerd-oesophagitis (India mostly squamous, NE and Kashmir) and oesoph-dysphagia-motility.
+
+Fixed:
+- CheckMate 577 final OS (2025): HR 0.85, p = 0.11, not significant; added to q-oca-nivo and card.
+- 7: PD-L1 wording. FDA (May 2025) restricted first-line pembrolizumab and nivolumab to PD-L1 1 or more; EMA
+  thresholds (pembrolizumab CPS 10, nivolumab TC 1% in squamous) now named as European.
+- ESOPEC dated NEJM 2025. References: unverifiable "ACG guideline on oesophageal cancer" replaced by ASGE dysphagia
+  2014; unverified "ESGE 2022 superficial squamous" replaced by Japan Esophageal Society guidelines 2022; ESMO
+  "updated 2025" removed; ICMR oesophageal consensus year (2019) removed as unverified.
+
+Still uncertain: 1 (5-year survival about 20%), 3 (Indian squamous share, "nearly all" in NE/Kashmir).

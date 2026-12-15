@@ -40,3 +40,19 @@ satiety from endoscopy to staging laparoscopy and the biomarker-chosen regimen).
 9. KEYNOTE-811 benefit limited to CPS 1 or more (FDA 2025 label).
 10. Indian sources: Tata Memorial EBM gastric cancer volume; ICMR consensus document for gastric cancer (exists?
     year).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (GLOBOCAN 2022 fifth), 5, 6 (NCCN 16 or more nodes), 7 (FLOT4 50 vs 35 mo; MATTERHORN NEJM 2025 EFS
+benefit, text claims EFS only), 8 (HER2 15 to 20%, CPS 5+ about 60%, CPS 1+ about 80%, MSI about 5%, CLDN18.2 about
+38%), 9 (KEYNOTE-811 CPS 1 or more), 3 (IGCLC 2020).
+
+Fixed:
+- 2: Phukan citation is J Gastroenterol 2006;41:418-24 (diet), not Br J Cancer.
+- 8: PD-L1 row said CPS 5 or more; FDA (May 2025) labels for nivolumab and pembrolizumab now require CPS 1 or
+  more, EMA nivolumab CPS 5. Row, table and lesson step updated.
+- Consistency with pud-ulcer-disease: endoscopy age threshold now 60 (ACG/CAG) with Indian practice about 45;
+  re-scope of gastric ulcer made selective (few biopsies, suspicious ulcer, persisting symptoms), and q-gca-ulcer
+  stem now says two biopsies. ACG PUD reference replaced by ASGE 2010 PUD endoscopy guideline.
+
+Still uncertain: 10 (ICMR gastric consensus document, year unknown, cited without year); Chennai/Bengaluru rank.
