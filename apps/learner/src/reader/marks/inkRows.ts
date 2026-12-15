@@ -67,26 +67,48 @@ export function inkRows(spots: readonly InkSpot[], blocks: readonly Block[], sec
 /**
  * Her other marks with the ink rows, in the note's order: an ink row stands after the marks on its block (her words
  * marked first, then what she wrote on them) and before the typed notes at its section's end; a row that opens nothing
- * stays last, in the order it came. `rows`: My marks' rows (highlights, then typed notes placed by `withNotes`).
+ * stays last, in the order it came. `rows`: My marks' rows (highlights, then typed notes placed by `withNotes`), already
+ * in reading order: they keep that order, and each ink row is put in before the first of them that stands after it
+ * (review L4), so having ink never moves a typed note or a highlight.
  */
 export function withInk(rows: readonly MarkRow[], ink: readonly MarkRow[], blocks: readonly Block[], sections: readonly Section[]): MarkRow[] {
   if (ink.length === 0) return [...rows];
   const index = new Map(blocks.map((b, i) => [b.id, i] as const));
   const LAST = Number.MAX_SAFE_INTEGER;
-  /** A typed note stands at its section's end: after the section's last block. */
-  const noteAt = (block: string): number => {
-    const i = index.get(block);
-    if (i === undefined) return LAST;
-    const k = sectionIndexAt(sections, i);
-    return (sections[k + 1]?.start ?? blocks.length) - 1 + 0.75;
+  const blockAt = (id: string): number => index.get(id) ?? LAST;
+  /** Where an existing row stands: a typed note at its section's end (before the first heading for ''), a mark at its block. */
+  const rowAt = (r: MarkRow): number => {
+    if (r.body.kind === 'note') {
+      if (!r.opens) return LAST;
+      const section = r.body.section;
+      const k = section === '' ? -1 : sections.findIndex((s) => s.blockId === section);
+      return (sections[k + 1]?.start ?? blocks.length) - 1 + 0.75;
+    }
+    // A highlight that opens nothing (a removed part) still stands at its block when the note has it (`markRows`).
+    return blockAt(r.opens ? r.opens.block : r.key.split('|')[0]!);
   };
-  const placeOf = (r: MarkRow, isInk: boolean): number => {
-    if (!r.opens) return LAST;
-    if (r.body.kind === 'note') return noteAt(r.opens.block);
-    const i = index.get(r.opens.block);
-    return i === undefined ? LAST : i + (isInk ? 0.5 : 0);
-  };
-  const keyed = [...rows.map((row, n) => ({ row, at: placeOf(row, false), n })), ...ink.map((row, n) => ({ row, at: placeOf(row, true), n: rows.length + n }))];
-  keyed.sort((x, y) => x.at - y.at || x.n - y.n);
-  return keyed.map((k) => k.row);
+  const queue = ink.map((row, n) => ({ row, at: row.opens ? blockAt(row.opens.block) + 0.5 : LAST, n })).sort((x, y) => x.at - y.at || x.n - y.n);
+  const out: MarkRow[] = [];
+  let q = 0;
+  for (const r of rows) {
+    const at = rowAt(r);
+    while (q < queue.length && queue[q]!.at < at) out.push(queue[q++]!.row);
+    out.push(r);
+  }
+  for (; q < queue.length; q++) out.push(queue[q]!.row);
+  return out;
 }
+
+/** Where "Show my ink" is turned off: the web writes nothing; a phone draws with "Draw with a finger" as well as a pen. */
+export type InkWhere = 'web' | 'phone' | 'tablet';
+
+/** The switch's hint while the ink is hidden: what stays, and what shows the ink again where something can (review L7). */
+export function inkOffHint(where: InkWhere): string {
+  const stays = 'Your highlights and typed notes stay.';
+  if (where === 'web') return stays;
+  if (where === 'phone') return `${stays} Drawing on the note, with a pen or Draw with a finger, shows your ink again`;
+  return `${stays} A pen touching the note, or Draw with a finger, shows your ink again`;
+}
+
+/** The doors' count: her ink joins her other marks only once the list they open has loaded (review L5). */
+export const doorCount = (marks: { ready: boolean; count: number }, ink: number): number => (marks.ready ? marks.count + ink : 0);

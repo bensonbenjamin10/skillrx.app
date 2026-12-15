@@ -43,7 +43,7 @@ const REGION = Platform.OS === 'web' ? ({ role: 'region', 'aria-label': 'My mark
 const BONES: readonly Bone[] = [{ h: 84, r: 16 }, { h: 64, r: 16 }, { h: 84, r: 16 }];
 const PAD = { panel: 20, drawer: 20, sheet: 0 } as const;
 const WEB = Platform.OS === 'web';
-/** On the web, over the list (board PenWeb2): her ink shows here, and nothing is drawn (contract v2.1 has no web writer). */
+/** On the web, over the list (board PenWeb2): her ink shows here, and nothing is drawn (contract v2.1 has no web writer). On `meter`, the theme's quiet neutral grey, as the board's light panel (review L6). */
 const WEB_INK_LINE = 'On the web you can read your ink, highlight and write notes. Drawing needs the app on a phone or tablet.';
 
 /**
@@ -105,7 +105,7 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
         onScroll={(e) => void (view.current.y = e.nativeEvent.contentOffset.y)}
         onLayout={(e) => void (view.current.h = e.nativeEvent.layout.height)}
       >
-        {ink && WEB && status === 'ready' ? <Text style={[styles.web, { backgroundColor: t.control, color: t.secondary }]}>{WEB_INK_LINE}</Text> : null}
+        {ink && WEB && status === 'ready' ? <Text style={[styles.web, { backgroundColor: t.meter, color: t.secondary }]}>{WEB_INK_LINE}</Text> : null}
         {status === 'loading' ? (
           <Skeleton bones={BONES} label="Loading your marks" tint={t.track} gap={12} />
         ) : status === 'failed' ? (

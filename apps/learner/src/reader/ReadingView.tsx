@@ -8,6 +8,7 @@ import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-n
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
+import { doorCount } from './marks/inkRows';
 import { useMyMarks } from './marks/useMyMarks';
 import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
@@ -176,7 +177,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const cut = upTo !== null && upTo < ids.length - 1;
   // Her ink in My marks (R1-170): a row per block she wrote on; the doors count them with her other marks.
   const inkMarks = useInkMarks(pen.source, blocks, sections, topic.blocks);
-  const marksCount = myMarks.count + (inkMarks?.rows.length ?? 0);
+  const marksCount = doorCount(myMarks, inkMarks?.rows.length ?? 0);
   const marksDoor = { label: doorLabel(marksCount), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;

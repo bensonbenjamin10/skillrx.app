@@ -977,7 +977,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   PenMarksPhone, PenMarksPortrait, PenMarksTablet, PenWeb2, PenStates "Ink hidden").** One row per block she wrote on,
   "Your ink · <section>" over a small picture of the ink as written (`InkRowPreview`, part 1's `asWritten` and
   `InkPreview`, at most 64 high), among her highlights and typed notes in the note's order: after the marks on its block,
-  before the typed notes at its section's end (`marks/inkRows.ts` `withInk`). A tap opens the block (My marks' `go`).
+  before the typed notes at its section's end (`marks/inkRows.ts` `withInk`, which never moves her other rows: a note
+  before the first heading stays first, a highlight on a removed part stays at its block). A tap opens the block (My marks' `go`).
   The rows come from the ink the reader already holds, **not a new call**: the list loaded when the note opened
   (`GET …/ink`), the ink still waiting on the device (`useWaitingInk`, so offline ink is listed) and this visit's
   strokes (the pen's store). The summary route (`GET …/ink/summary`) is not used: it has no points, so it cannot draw
@@ -986,15 +987,19 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   stroke. Ink written before its block changed is a dimmed, dashed row; ink on a block the note no longer has is "Your
   ink · no longer in the note" and opens where its card stands; at another depth, "not in your note", opening nothing.
   An ink row has **no Remove**: ink is erased on the note (eraser or lasso). The doors and the count count the rows
-  ("My marks (5)", "5 marks, in reading order"). On the web a line over the list says "On the web you can read your
+  ("My marks (5)", "5 marks, in reading order"), the doors only once the list has loaded (`doorCount`). On the web a line over the list says "On the web you can read your
   ink, highlight and write notes. Drawing needs the app on a phone or tablet." **"Show my ink"** is a switch at the foot
   of My marks over the typed-note field, shown while she has ink in the note (or it is off): off, the note draws none
   of her ink, cards included (`shownPlan`), and her highlights and typed notes stay; My marks still lists the rows. A
-  pen touching the note (or "Draw with a finger") turns it on again. It is each doctor's preference on the device
+  pen touching the note, or "Draw with a finger" turned on, turns it on again (`ink/pen/showInk.ts`): an event, never
+  the tools being open, so she can hide her ink with the tools open beside My marks. With the ink hidden, an eraser or
+  lasso touch only shows it (it acts on the next touch, on ink she can see); a pen or highlighter touch writes at once.
+  The switch reports its state on the web (`aria-checked`) and Space toggles it; its hint while off names only what
+  shows the ink on that platform (none on the web). It is each doctor's preference on the device
   (`prefs.ts`, `skillrx.reader.inkhidden.v1.<doctorId>`; SecureStore in the apps, localStorage on the web), read before
   the note shows so ink never flashes on and off; turning it holds her reading place. Not a server change. Not built:
   Rx's line under an ink row ("You wrote a question. This trap answers it") needs handwriting read (no vendor yet).
-  Tests: `marks/inkRows.test.ts`, narrative `marks/inkFlow.test.ts`.
+  Tests: `marks/inkRows.test.ts`, `ink/pen/showInk.test.ts`, narrative `marks/inkFlow.test.ts`.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

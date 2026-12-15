@@ -272,6 +272,8 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
   return {
     /** How many marks the list holds: the doors say it ("My marks (5)"). */
     count: status === 'ready' ? rows.length : 0,
+    /** The list has loaded: the doors count her ink with it only then (R1-170 review L5). */
+    ready: status === 'ready',
     /** Where the note draws her typed notes (at the end of their sections). */
     places,
     isOpen,

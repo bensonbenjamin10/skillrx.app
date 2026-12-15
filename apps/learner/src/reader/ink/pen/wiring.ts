@@ -33,6 +33,9 @@ export interface PenWiring {
   origins: Registry<InkOrigin>;
   /** The lines over the words as the note's ink was last planned (`InkProvider` keeps it): what the eraser meets. */
   over: { current: ReadonlyMap<string, readonly InkLine[]> };
+  /** "Show my ink" is off (R1-170): a touch-down on the note shows it again (`showInk.ts` `penDown`). */
+  inkOff: boolean;
+  showInk?: (on: boolean) => void;
   /** The lasso (R1-169): what a loop caught, its pill and its drawing. Absent: no lasso. */
   lasso?: LassoWiring;
 }

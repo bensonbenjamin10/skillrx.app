@@ -14,6 +14,7 @@ import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
 import { nearHover, type HoverMark, type Pointer } from './input';
 import { measureOrigins, originsNear } from './measure';
 import type { PenTool } from './mode';
+import { penDown } from './showInk';
 import { eraseChange } from './steps';
 import { TOUCH_IDLE, touchStep, type Touch, type TouchEffect, type TouchEvent } from './touch';
 import type { PenWiring } from './wiring';
@@ -85,6 +86,10 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
         announce('Pen tools open');
       }
       const tool = p.mode.tool;
+      // "Show my ink" off: this touch shows her ink again; an eraser or a lasso touch does only that (review H1, M3).
+      const down = penDown(tool, p.inkOff);
+      if (down.show) p.showInk?.(true);
+      if (!down.start) return;
       if (tool === 'lasso') {
         // A new loop lets go of the last, and of the note's selection (M2); it is drawn as it goes, in the reader's ink (R1-169).
         p.lasso?.started();

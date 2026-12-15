@@ -20,8 +20,8 @@ export type MarkBody =
   | { kind: 'removed' }
   /** The place is in the note, in a part this doctor's depth does not show: the row opens nothing. */
   | { kind: 'hidden' }
-  /** A typed note on a section (R1-158, `notes/noteRows`): her words in the ink colour, no wash. `fits`: false when written on an earlier version. */
-  | { kind: 'note'; text: string; fits: boolean }
+  /** A typed note on a section (R1-158, `notes/noteRows`): her words in the ink colour, no wash. `fits`: false when written on an earlier version. `section`: its section ('' before the first heading). */
+  | { kind: 'note'; text: string; fits: boolean; section: string }
   /** Her handwriting on a block (R1-170, `inkRows`): drawn small from the reader's ink. `changed`: written before the block changed, or the block is gone. */
   | { kind: 'ink'; block: string; changed: boolean };
 

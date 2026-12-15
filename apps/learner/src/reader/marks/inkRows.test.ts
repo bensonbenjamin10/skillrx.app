@@ -4,7 +4,7 @@ import { decodeInk } from '../ink/engine';
 import { BLOCKS, EVERY, TABLET, stroke } from '../ink/testInk';
 import { sectionsOf } from '../model';
 import { bodyLine, countLine, markRows, spokenRow, type MarkRow } from './markRows';
-import { inkKey, inkRows, inkSpots, isInkKey, spotsKey, spotsOf, withInk } from './inkRows';
+import { doorCount, inkKey, inkOffHint, inkRows, inkSpots, isInkKey, spotsKey, spotsOf, withInk } from './inkRows';
 
 const SECTIONS = sectionsOf(BLOCKS);
 const lines = (...s: ReturnType<typeof stroke>[]) => decodeInk(s, [TABLET]).lines;
@@ -50,11 +50,36 @@ describe('My marks: her ink as rows (R1-170, boards PenMarks)', () => {
   it('joins her marks in the note’s order: after the marks on its block, before the section’s typed notes', () => {
     const hl = (id: string, block: string): Highlight => ({ id, anchor: { block, range: [0, 1] }, origin: 'doctor', askId: null, label: null, version: 1, fits: true, at: '2026-12-15T10:00:00.000Z' });
     const marks = markRows([hl('h-b', 'b-b'), hl('h-c', 'b-c'), hl('h-a', 'b-a')], BLOCKS, SECTIONS);
-    const note: MarkRow = { id: 'n1', key: 'note:n1', rx: false, heading: 'Your note · One', body: { kind: 'note', text: 'raw milk', fits: true }, rxLine: null, opens: { block: 'h-1' } };
-    const gone: MarkRow = { ...marks[0]!, id: 'h-x', opens: null };
+    const note: MarkRow = { id: 'n1', key: 'note:n1', rx: false, heading: 'Your note · One', body: { kind: 'note', text: 'raw milk', fits: true, section: 'h-1' }, rxLine: null, opens: { block: 'h-1' } };
+    const gone: MarkRow = { ...marks[0]!, id: 'h-x', key: 'b-zz|||0-1', opens: null };
     const ink = rowsOf(lines(stroke({ block: 'b-a' }), stroke({ block: 'b-c', section: 'h-3', after: 'h-3' })));
-    expect(withInk([...marks, note, gone], ink, BLOCKS, SECTIONS).map((r) => r.id)).toEqual(['h-a', inkKey('b-a'), 'h-b', 'n1', 'h-c', inkKey('b-c'), 'h-x']);
+    // My marks' rows as `withNotes` gives them: the note after section One's marks, what opens nothing last.
+    expect(withInk([marks[0]!, marks[1]!, note, marks[2]!, gone], ink, BLOCKS, SECTIONS).map((r) => r.id)).toEqual(['h-a', inkKey('b-a'), 'h-b', 'n1', 'h-c', inkKey('b-c'), 'h-x']);
     expect(withInk(marks, [], BLOCKS, SECTIONS)).toEqual(marks);
+  });
+
+  it('never moves her other rows: a note before the first heading stays first, a removed part stays at its block (review L4)', () => {
+    const hl = (id: string, block: string, part?: string): Highlight => ({ id, anchor: { block, ...(part ? { part } : {}), range: [0, 1] }, origin: 'doctor', askId: null, label: null, version: 1, fits: true, at: '2026-12-15T10:00:00.000Z' });
+    // The note opens with a heading: a '' note opens h-1, as a section One note would, yet stands before everything.
+    const top: MarkRow = { id: 'n0', key: 'note:n0', rx: false, heading: 'Your note · FUO', body: { kind: 'note', text: 'first', fits: true, section: '' }, rxLine: null, opens: { block: 'h-1' } };
+    const marks = markRows([hl('h-a', 'b-a'), hl('h-x', 'b-b', 'gone-part'), hl('h-c', 'b-c')], BLOCKS, SECTIONS);
+    expect(marks.map((r) => [r.id, r.opens])).toEqual([['h-a', { block: 'b-a', range: [0, 1] }], ['h-x', null], ['h-c', { block: 'b-c', range: [0, 1] }]]);
+    const rows = [top, ...marks];
+    const ink = rowsOf(lines(stroke({ block: 'b-a' }), stroke({ block: 'b-b' }), stroke({ block: 'b-table', section: 'h-2', after: 'h-2' })));
+    const merged = withInk(rows, ink, BLOCKS, SECTIONS).map((r) => r.id);
+    expect(merged).toEqual(['n0', 'h-a', inkKey('b-a'), 'h-x', inkKey('b-b'), inkKey('b-table'), 'h-c']);
+    expect(merged.filter((id) => !isInkKey(id))).toEqual(rows.map((r) => r.id));
+  });
+
+  it('the door counts her ink only once the list has loaded, never over "Couldn’t load" (review L5)', () => {
+    expect(doorCount({ ready: true, count: 2 }, 2)).toBe(4);
+    expect(doorCount({ ready: false, count: 0 }, 2)).toBe(0);
+  });
+
+  it('the hint while hidden promises only what the platform does (review L7)', () => {
+    expect(inkOffHint('web')).toBe('Your highlights and typed notes stay.');
+    expect(inkOffHint('phone')).toMatch(/Draw with a finger/);
+    expect(inkOffHint('tablet')).toMatch(/A pen touching the note/);
   });
 
   it('counts with her marks and is said as handwriting', () => {

@@ -13,6 +13,7 @@ import type { NoteInkSource } from '../useNoteInk';
 import { LiveInk } from './LiveInk';
 import { createPenLive } from './live';
 import { erasedWords, PEN_START, penMode } from './mode';
+import { shownAfter } from './showInk';
 import { PenArea } from './PenArea';
 import { PenBar } from './PenBar';
 import { createPenStore, createSignal } from './store';
@@ -97,18 +98,16 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     const sub = BackHandler.addEventListener('hardwareBackPress', () => (act({ kind: 'done' }), true));
     return () => sub.remove();
   }, [mode.open]);
-  // A pen touching the note (or "Draw with a finger") shows her ink again (board PenStates "Ink hidden", R1-170).
+  // "Show my ink" (R1-170): only a pen touching the note (`PenSurface`'s `draw`) or "Draw with a finger" turned on shows
+  // her ink again, never the tools being open, so she can hide it with them open (review H1; `showInk.ts`).
   const inkOff = !!ink?.off;
   const showInk = ink?.show;
-  useEffect(() => {
-    if (mode.open && inkOff) showInk?.(true);
-  }, [mode.open, inkOff, showInk]);
   const origins = ink?.origins;
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
   const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
-    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, lasso: lasso.wiring } : null),
-    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, lasso.wiring],
+    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, inkOff, showInk, lasso: lasso.wiring } : null),
+    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, inkOff, showInk, lasso.wiring],
   );
   const source = useMemo(() => (ink && wiring ? { ...ink, pen: wiring } : ink), [ink, wiring]);
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
@@ -120,7 +119,13 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
       {said}
     </View>
   ) : null;
-  const onFinger = useCallback((on: boolean) => act({ kind: 'finger', on }), []);
+  const onFinger = useCallback(
+    (on: boolean) => {
+      act({ kind: 'finger', on });
+      if (inkOff && shownAfter(false, { kind: 'finger', on })) showInk?.(true);
+    },
+    [inkOff, showInk],
+  );
   const surface = useCallback((content: ReactNode) => (wiring ? <PenArea pen={wiring}>{content}</PenArea> : content), [wiring]);
   return {
     source,
