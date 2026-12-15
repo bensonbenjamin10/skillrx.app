@@ -151,7 +151,7 @@ describe('Listen (R1-25 P2a): a published note is recorded and a doctor’s mani
   });
 
   it('outside local, boot keeps the bucket CORS rule for this env\'s https origins and probes the newest ready file with Range (R1-182)', async () => {
-    const newest = (await sql`select object_key from content.listen_recordings where status = 'ready' and object_key is not null order by recorded_at desc limit 1`)[0]!.object_key as string;
+    const newest = (await sql`select object_key from content.listen_recordings where status = 'ready' and object_key is not null order by recorded_at desc nulls last limit 1`)[0]!.object_key as string;
     const seen: Array<{ url: URL; method: string; headers: Record<string, string> }> = [];
     const answers = [new Response(null, { status: 404 }), new Response(null, { status: 200 }), new Response(new Uint8Array(2), { status: 206, headers: { 'content-range': 'bytes 0-1/9000', 'access-control-allow-origin': 'https://learner.example.test' } })];
     const fake = (async (u: URL | string, init: RequestInit) => (seen.push({ url: new URL(String(u)), method: String(init.method), headers: init.headers as Record<string, string> }), answers.shift()!)) as unknown as typeof fetch;
@@ -161,9 +161,12 @@ describe('Listen (R1-25 P2a): a published note is recorded and a doctor’s mani
     const staging = await buildTestApp(env, [{ token: OBJECT_STORE, value: objects }]);
     const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
     try {
+      expect(staging.get(BucketCheckService).enabled).toBe(true);
       await staging.get(BucketCheckService).run();
-      const codes = out.mock.calls.map((c) => String(c[0])).filter((l) => l.includes('STORAGE_')).map((l) => (JSON.parse(l) as Json).code);
-      expect(codes).toEqual(['STORAGE_CORS_SET', 'STORAGE_RANGE_OK']);
+      const lines = out.mock.calls.map((c) => String(c[0])).filter((l) => l.includes('STORAGE_')).map((l) => JSON.parse(l) as Json);
+      expect(lines.map((l) => l.code)).toEqual(['STORAGE_CORS_SET', 'STORAGE_RANGE_OK']);
+      expect(lines[0]).toMatchObject({ replaced: 0 });
+      expect(lines[1]).toMatchObject({ corsAllowed: true });
     } finally {
       out.mockRestore();
       await staging.close();

@@ -87,7 +87,7 @@ describe('S3Store bucket setup (R1-182)', () => {
 
   it('no configuration yet (404): PUTs the rule with its Content-MD5 and XML type, both signed', async () => {
     const { seen, fake } = bucket([new Response('<Error><Code>NoSuchCORSConfiguration</Code></Error>', { status: 404 }), new Response(null, { status: 200 })]);
-    expect(await new S3Store(cfg, fake, at).ensureCors(rule)).toBe('set');
+    expect(await new S3Store(cfg, fake, at).ensureCors(rule)).toEqual({ done: 'set', replaced: 0 });
     expect(seen.map((s) => [s.init.method, s.url])).toEqual([
       ['GET', 'https://media-abc.t3.storageapi.dev/?cors'],
       ['PUT', 'https://media-abc.t3.storageapi.dev/?cors'],
@@ -105,18 +105,24 @@ describe('S3Store bucket setup (R1-182)', () => {
   it('the same rule already there: reads it and writes nothing (idempotent)', async () => {
     const echoed = corsXml({ ...rule, allowedHeaders: ['range'], exposeHeaders: ['ETag', 'Content-Range'] });
     const { seen, fake } = bucket([new Response(echoed, { status: 200 })]);
-    expect(await new S3Store(cfg, fake, at).ensureCors(rule)).toBe('matched');
+    expect(await new S3Store(cfg, fake, at).ensureCors(rule)).toEqual({ done: 'matched', replaced: 0 });
     expect(seen).toHaveLength(1);
   });
 
-  it('a different rule is replaced; refusals are typed', async () => {
+  it('a different rule is replaced and counted (a dashboard rule does not survive); refusals are typed', async () => {
     const other = corsXml({ ...rule, allowedOrigins: ['https://old.example'] });
     const a = bucket([new Response(other), new Response(null, { status: 200 })]);
-    expect(await new S3Store(cfg, a.fake, at).ensureCors(rule)).toBe('set');
+    expect(await new S3Store(cfg, a.fake, at).ensureCors(rule)).toEqual({ done: 'set', replaced: 1 });
     expect(a.seen[1]!.init.method).toBe('PUT');
     await expect(new S3Store(cfg, bucket([new Response('x', { status: 403 })]).fake, at).ensureCors(rule)).rejects.toMatchObject({ code: 'STORAGE_REJECTED', message: 'GetBucketCors answered 403' });
     await expect(new S3Store(cfg, bucket([new Response(null, { status: 404 }), new Response('x', { status: 400 })]).fake, at).ensureCors(rule)).rejects.toMatchObject({ code: 'STORAGE_REJECTED', message: 'PutBucketCors answered 400' });
     await expect(new S3Store(cfg, bucket([new Response('x', { status: 503 })]).fake, at).ensureCors(rule)).rejects.toMatchObject({ code: 'STORAGE_UNAVAILABLE' });
+  });
+
+  it('a store without the CORS calls (501, or a NotImplemented error) is CORS_UNSUPPORTED, not an outage', async () => {
+    await expect(new S3Store(cfg, bucket([new Response('x', { status: 501 })]).fake, at).ensureCors(rule)).rejects.toMatchObject({ code: 'STORAGE_CORS_UNSUPPORTED', message: 'GetBucketCors answered 501' });
+    const notImpl = '<Error><Code>NotImplemented</Code><Message>A header you provided implies functionality that is not implemented</Message></Error>';
+    await expect(new S3Store(cfg, bucket([new Response(null, { status: 404 }), new Response(notImpl, { status: 400 })]).fake, at).ensureCors(rule)).rejects.toMatchObject({ code: 'STORAGE_CORS_UNSUPPORTED', message: 'PutBucketCors answered 400' });
   });
 
   it('range probe: a presigned GET with Range and Origin; answers 206, 200 and 403 as they came', async () => {

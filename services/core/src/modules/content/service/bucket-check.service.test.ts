@@ -4,12 +4,12 @@ import { BucketCheckService } from './bucket-check.service';
 import type { BucketSetup } from './bucket-ports';
 import { StorageFailure } from './media-ports';
 
-const env = { STORAGE_CORS_ENSURE: true, CORS_ORIGINS: 'https://learner.up.railway.app,http://localhost:8081', LEARNER_WEB_URL: 'https://learner.up.railway.app/' };
+const env = { APP_ENV: 'staging' as const, STORAGE_CORS_ENSURE: true, CORS_ORIGINS: 'https://learner.up.railway.app,http://localhost:8081', LEARNER_WEB_URL: 'https://learner.up.railway.app/' };
 const ok206: RangeAnswer = { status: 206, contentRange: 'bytes 0-1/48213', acceptRanges: 'bytes', allowOrigin: 'https://learner.up.railway.app' };
 const KEY = 'listen/ab12.5f0e.mp3';
 
 const bucketOf = (over: Partial<BucketSetup> = {}): BucketSetup & { ensureCors: ReturnType<typeof vi.fn>; rangeProbe: ReturnType<typeof vi.fn> } => ({
-  ensureCors: vi.fn(async () => 'set' as const),
+  ensureCors: vi.fn(async () => ({ done: 'set' as const, replaced: 0 })),
   rangeProbe: vi.fn(async () => ok206),
   ...over,
 }) as never;
@@ -42,8 +42,25 @@ describe('BucketCheckService', () => {
   });
 
   it('an unchanged rule logs CORS_OK', async () => {
-    const lines = await linesOf(new BucketCheckService(env, bucketOf({ ensureCors: vi.fn(async () => 'matched' as const) }), listenOf()));
+    const lines = await linesOf(new BucketCheckService(env, bucketOf({ ensureCors: vi.fn(async () => ({ done: 'matched' as const, replaced: 0 })) }), listenOf()));
     expect(codes(lines)).toEqual(['STORAGE_CORS_OK', 'STORAGE_RANGE_OK']);
+  });
+
+  it('SET logs how many rules it replaced, so a wiped dashboard rule shows', async () => {
+    const lines = await linesOf(new BucketCheckService(env, bucketOf({ ensureCors: vi.fn(async () => ({ done: 'set' as const, replaced: 2 })) }), listenOf()));
+    expect(lines[0]).toMatchObject({ code: 'STORAGE_CORS_SET', replaced: 2 });
+  });
+
+  it('a 206 whose origin the bucket did not echo is RANGE_NO_CORS (warn), never RANGE_OK', async () => {
+    const lines = await linesOf(new BucketCheckService(env, bucketOf({ rangeProbe: vi.fn(async () => ({ ...ok206, allowOrigin: null })) }), listenOf()));
+    expect(codes(lines)).toEqual(['STORAGE_CORS_SET', 'STORAGE_RANGE_NO_CORS']);
+    expect(lines[1]).toMatchObject({ level: 'warn', status: 206, corsAllowed: false });
+  });
+
+  it('a CORS_UNSUPPORTED store is CORS_FAILED with that reason', async () => {
+    const bucket = bucketOf({ ensureCors: vi.fn(async () => Promise.reject(new StorageFailure('STORAGE_CORS_UNSUPPORTED', 'GetBucketCors answered 501'))) });
+    const lines = await linesOf(new BucketCheckService(env, bucket, listenOf()));
+    expect(lines[0]).toMatchObject({ code: 'STORAGE_CORS_FAILED', reason: 'STORAGE_CORS_UNSUPPORTED' });
   });
 
   it('a 200 (Range ignored) and a 403 (link refused) are RANGE_FAILED with the status', async () => {
@@ -89,9 +106,20 @@ describe('BucketCheckService', () => {
     expect(text).not.toMatch(/X-Amz-|Signature|Credential|https:\/\/[^"]*\.mp3/);
   });
 
+  it('is off with APP_ENV=local even with a real bucket (a deployed bucket\'s keys in a local .env), and never starts', async () => {
+    const local = new BucketCheckService({ ...env, APP_ENV: 'local' }, bucketOf(), listenOf());
+    expect(local.enabled).toBe(false);
+    vi.useFakeTimers();
+    const bucket = bucketOf();
+    new BucketCheckService({ ...env, APP_ENV: 'local' }, bucket, listenOf()).onApplicationBootstrap();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(bucket.ensureCors).not.toHaveBeenCalled();
+  });
+
   it('is off without a real bucket or with STORAGE_CORS_ENSURE=false; on, it starts after boot and stops on shutdown', async () => {
     expect(new BucketCheckService(env, null, listenOf()).enabled).toBe(false);
     expect(new BucketCheckService({ ...env, STORAGE_CORS_ENSURE: false }, bucketOf(), listenOf()).enabled).toBe(false);
+    expect(new BucketCheckService(env, bucketOf(), listenOf()).enabled).toBe(true);
     vi.useFakeTimers();
     const off = bucketOf();
     new BucketCheckService({ ...env, STORAGE_CORS_ENSURE: false }, off, listenOf()).onApplicationBootstrap();

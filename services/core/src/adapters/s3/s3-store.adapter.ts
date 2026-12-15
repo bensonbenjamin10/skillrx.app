@@ -1,4 +1,4 @@
-import { type BucketSetup, type CorsRule, type ObjectStore, type RangeAnswer, StorageFailure, type StoredObject } from '../../modules/content';
+import { type BucketSetup, type CorsOutcome, type CorsRule, type ObjectStore, type RangeAnswer, StorageFailure, type StoredObject } from '../../modules/content';
 import { contentMd5, corsMatches, corsXml, parseCorsXml } from './cors-xml';
 import { presignGetV4, sha256Hex, signV4 } from './sigv4';
 
@@ -67,20 +67,29 @@ export class S3Store implements ObjectStore, BucketSetup {
   /**
    * GetBucketCors, then PutBucketCors only when the bucket's configuration is not exactly `rule` (idempotent: a restart
    * writes nothing). No configuration yet is a 404 (NoSuchCORSConfiguration). The PUT carries Content-MD5, which S3
-   * requires on this call, and is signed with it.
+   * requires on this call, and is signed with it. A store without these calls (501 NotImplemented) is
+   * STORAGE_CORS_UNSUPPORTED, not an outage. `replaced` counts the rules the PUT overwrote, so a wipe of a rule set in
+   * the store's dashboard shows in the log.
    */
-  async ensureCors(rule: CorsRule): Promise<'set' | 'matched'> {
+  async ensureCors(rule: CorsRule): Promise<CorsOutcome> {
     const url = this.bucketUrlOf('cors');
     const got = await this.sendTo(url, 'GET', undefined, {}, SETUP_TIMEOUT_MS);
-    if (got.status !== 404 && !got.ok) throw this.failure('GetBucketCors', got.status);
+    if (got.status !== 404 && !got.ok) throw await this.corsFailure('GetBucketCors', got);
     const current = got.status === 404 ? [] : parseCorsXml(await got.text());
     if (got.status === 404) await got.body?.cancel();
-    if (corsMatches(current, rule)) return 'matched';
+    if (corsMatches(current, rule)) return { done: 'matched', replaced: 0 };
     const body = corsXml(rule);
     const put = await this.sendTo(url, 'PUT', new TextEncoder().encode(body), { 'content-md5': contentMd5(body), 'content-type': 'application/xml' }, SETUP_TIMEOUT_MS);
+    if (!put.ok) throw await this.corsFailure('PutBucketCors', put);
     await put.body?.cancel();
-    if (!put.ok) throw this.failure('PutBucketCors', put.status);
-    return 'set';
+    return { done: 'set', replaced: current.length };
+  }
+
+  /** A refused bucket CORS call: 501, or an error body whose code is NotImplemented, means the store lacks the call. */
+  private async corsFailure(call: string, res: Response): Promise<StorageFailure> {
+    const text = await res.text().catch(() => '');
+    if (res.status === 501 || /<Code>\s*NotImplemented\s*<\/Code>/.test(text)) return new StorageFailure('STORAGE_CORS_UNSUPPORTED', `${call} answered ${res.status}`);
+    return this.failure(call, res.status);
   }
 
   /** A browser's first seek: a presigned GET of `key` with `Range: bytes=0-1` (and `Origin`). The body is not read. */

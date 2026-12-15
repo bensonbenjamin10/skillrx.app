@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ListenVoice } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { listenRecordings, listenScripts, listenSpend } from '@skillrx/db/schema/content';
-import { and, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { LOCKS } from '../../../platform/locks';
 import type { StoredListenScript } from '../domain/listen-recordings';
@@ -258,7 +258,7 @@ export class DrizzleListenStore implements ListenStore {
       .select({ objectKey: listenRecordings.objectKey })
       .from(listenRecordings)
       .where(and(eq(listenRecordings.status, 'ready'), isNotNull(listenRecordings.objectKey)))
-      .orderBy(desc(listenRecordings.recordedAt))
+      .orderBy(sql`${listenRecordings.recordedAt} desc nulls last`)
       .limit(1);
     return r?.objectKey ?? null;
   }

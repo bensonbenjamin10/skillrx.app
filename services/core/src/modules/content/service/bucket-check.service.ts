@@ -19,10 +19,14 @@ const detailOf = (e: unknown): string => (e instanceof StorageFailure ? e.messag
  * Listen's production gate (ADR-0028 addendum, R1-182): the learner web app plays MP3s straight from the bucket by
  * presigned links and must seek. With a real bucket bound (and STORAGE_CORS_ENSURE on, the default), each boot, in the
  * background:
- * 1. keeps the bucket's CORS rule for this environment's web origins: `STORAGE_CORS_SET` (written, with the origins),
+ * 1. keeps the bucket's CORS rule for this environment's web origins: `STORAGE_CORS_SET` (written, with the origins and
+ *    `replaced`, the number of rules overwritten: a rule set in Railway's dashboard does not survive a boot),
  *    `STORAGE_CORS_OK` (already so), `STORAGE_CORS_SKIPPED` (no https origin configured) or `STORAGE_CORS_FAILED`;
  * 2. GETs the first two bytes of the newest ready Listen recording by a presigned link: `STORAGE_RANGE_OK` (206 and its
- *    Content-Range), `STORAGE_RANGE_FAILED` (with the status, or the store's code) or `STORAGE_RANGE_SKIPPED` (none yet).
+ *    Content-Range; `corsAllowed: true` when an origin was sent, which proves the rule is honoured),
+ *    `STORAGE_RANGE_NO_CORS` (206, but the origin was not echoed), `STORAGE_RANGE_FAILED` (with the status, or the
+ *    store's code) or `STORAGE_RANGE_SKIPPED` (none yet).
+ * Off with APP_ENV=local.
  * Never throws and never fails boot; never logs a secret or a link.
  */
 @Injectable()
@@ -30,14 +34,17 @@ export class BucketCheckService implements OnApplicationBootstrap, OnModuleDestr
   private timer: NodeJS.Timeout | null = null;
 
   constructor(
-    @Inject(ENV) private readonly env: Pick<Env, 'STORAGE_CORS_ENSURE' | 'CORS_ORIGINS' | 'LEARNER_WEB_URL'>,
+    @Inject(ENV) private readonly env: Pick<Env, 'APP_ENV' | 'STORAGE_CORS_ENSURE' | 'CORS_ORIGINS' | 'LEARNER_WEB_URL'>,
     @Inject(BUCKET_SETUP) private readonly bucket: BucketSetup | null,
     @Inject(LISTEN_STORE) private readonly listen: Pick<ListenStore, 'latestReadyFile'>,
   ) {}
 
-  /** Whether this boot runs the check: a real bucket and the switch on. */
+  /**
+   * Whether this boot runs the check: a real bucket, the switch on, and not APP_ENV=local, so a developer with a
+   * deployed bucket's keys in a local .env never rewrites that bucket's rule with local origins.
+   */
   get enabled(): boolean {
-    return this.bucket !== null && this.env.STORAGE_CORS_ENSURE;
+    return this.bucket !== null && this.env.STORAGE_CORS_ENSURE && this.env.APP_ENV !== 'local';
   }
 
   onApplicationBootstrap(): void {
@@ -76,8 +83,8 @@ export class BucketCheckService implements OnApplicationBootstrap, OnModuleDestr
       return [];
     }
     try {
-      const done = await bucket.ensureCors(rule);
-      if (done === 'set') log.info('STORAGE_CORS_SET', 'media bucket CORS rule written', { origins: rule.allowedOrigins });
+      const { done, replaced } = await bucket.ensureCors(rule);
+      if (done === 'set') log.info('STORAGE_CORS_SET', 'media bucket CORS rule written', { origins: rule.allowedOrigins, replaced });
       else log.info('STORAGE_CORS_OK', 'media bucket CORS rule already in place', { origins: rule.allowedOrigins });
       return rule.allowedOrigins;
     } catch (e) {
@@ -97,9 +104,11 @@ export class BucketCheckService implements OnApplicationBootstrap, OnModuleDestr
     }
     try {
       const a = await bucket.rangeProbe(key, origin);
-      const fields = { key, status: a.status, contentRange: a.contentRange, acceptRanges: a.acceptRanges, ...(origin ? { corsAllowed: a.allowOrigin === origin || a.allowOrigin === '*' } : {}) };
-      if (rangeOk(a)) log.info('STORAGE_RANGE_OK', 'bucket answered Range with 206', fields);
-      else log.warn('STORAGE_RANGE_FAILED', 'bucket did not answer Range with 206', fields);
+      const corsAllowed = origin ? a.allowOrigin === origin || a.allowOrigin === '*' : null;
+      const fields = { key, status: a.status, contentRange: a.contentRange, acceptRanges: a.acceptRanges, ...(corsAllowed === null ? {} : { corsAllowed }) };
+      if (!rangeOk(a)) log.warn('STORAGE_RANGE_FAILED', 'bucket did not answer Range with 206', fields);
+      else if (corsAllowed === false) log.warn('STORAGE_RANGE_NO_CORS', 'bucket answered Range with 206 but did not allow the web origin', fields);
+      else log.info('STORAGE_RANGE_OK', 'bucket answered Range with 206', fields);
     } catch (e) {
       log.warn('STORAGE_RANGE_FAILED', 'ranged GET did not complete', { key, reason: codeOf(e), detail: detailOf(e) });
     }

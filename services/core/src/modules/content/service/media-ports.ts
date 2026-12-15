@@ -11,10 +11,13 @@ export interface StoredObject {
   contentType: string;
 }
 
-/** Typed failures. UNAVAILABLE: network or a 5xx (worth a retry). REJECTED: the store refused our request (keys, bucket). */
+/**
+ * Typed failures. UNAVAILABLE: network or a 5xx (worth a retry). REJECTED: the store refused our request (keys, bucket).
+ * CORS_UNSUPPORTED: the store does not implement the bucket CORS calls (501 NotImplemented; R1-182's boot check only).
+ */
 export class StorageFailure extends Error {
   constructor(
-    readonly code: 'STORAGE_UNAVAILABLE' | 'STORAGE_REJECTED',
+    readonly code: 'STORAGE_UNAVAILABLE' | 'STORAGE_REJECTED' | 'STORAGE_CORS_UNSUPPORTED',
     message: string,
   ) {
     super(message);
