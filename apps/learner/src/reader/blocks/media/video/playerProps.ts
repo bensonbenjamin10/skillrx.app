@@ -24,6 +24,8 @@ export interface PlayerProps {
    */
   onTime?: (playerSec: number) => void;
   onEnd?: () => void;
+  /** A whole video of our own (not a part) played to its own end (R1-165: it leaves Watch later). YouTube's whole video is not heard. */
+  onDone?: () => void;
   /** A clip on the web: its T key opens or closes the transcript (board ClipWeb's hint row). */
   onTranscript?: () => void;
   /** Our own clip: the doctor scrubbed or stepped out of the range being played, so it no longer stops at its end (review L1). */

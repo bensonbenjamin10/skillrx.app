@@ -18,6 +18,7 @@ import { useSectionNotes } from '../notes/useSectionNotes';
 import { WatchLaterList } from '../listen/WatchLaterList';
 import { NoteField } from './NoteField';
 import { useWaiting } from './useWaiting';
+import { REMOVED_WAITING } from './waitingHold';
 import { MY_MARKS_ID, MyMarks, type MarksFrame } from './MyMarks';
 
 const WEB = Platform.OS === 'web';
@@ -72,16 +73,27 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
   const litSaved = useCallback((id: string) => setLit({ id, keys: false }), []);
   const field = useNoteField(notes, inView.section, litSaved);
   const [toast, setToast] = useState<NoteToastLine | null>(null);
-  const now = useRef({ online, rows, isOpen, client, list, onOpen });
-  now.current = { online, rows, isOpen, client, list, onOpen };
+  // Watch later in this note (R1-165): its removal is held as a highlight's is, and a failure is said the same way.
+  const shownIds = useMemo(() => blocks.map((b) => b.id), [blocks]);
+  const failed = useRef<(line: { lead: string; text: string }) => void>(() => undefined);
+  const waiting = useWaiting(note.slug, shownIds, isOpen, (line) => failed.current(line));
+  const now = useRef({ online, rows, isOpen, client, list, onOpen, waiting });
+  now.current = { online, rows, isOpen, client, list, onOpen, waiting };
 
   const title = useRef<ComponentRef<typeof Text>>(null);
   /** The removal whose Undo is on offer. */
   const pending = useRef<Highlight | null>(null);
   /** A failure that came while another removal's Undo was on offer: said when that toast has gone. */
   const late = useRef<NoteToastLine | null>(null);
-  /** Tells the server of the held removal. If it does not get through, the mark is back, and the doctor is told where they are. */
+  /** A removal that did not get through, said where the doctor is: over the note, or in My marks after the Undo on offer. */
+  failed.current = (line) => {
+    if (!now.current.isOpen) toasts.say(line);
+    else if (pending.current || now.current.waiting.holding()) late.current = { kind: 'amber', ...line };
+    else setToast({ kind: 'amber', ...line });
+  };
+  /** Tells the server of the held removals (a mark's, a Watch later item's). If one does not get through, it is back, and the doctor is told where they are. */
   const flush = useCallback(() => {
+    now.current.waiting.flush();
     const h = pending.current;
     pending.current = null;
     const { client: api, list: marks } = now.current;
@@ -91,13 +103,10 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       () => marks.back(h.id),
       () => {
         marks.back(h.id, h);
-        const line = { lead: 'Not removed.', text: now.current.online ? 'The mark is still here.' : 'You’re offline.' };
-        if (!now.current.isOpen) toasts.say(line);
-        else if (pending.current) late.current = { kind: 'amber', ...line };
-        else setToast({ kind: 'amber', ...line });
+        failed.current({ lead: 'Not removed.', text: now.current.online ? 'The mark is still here.' : 'You’re offline.' });
       },
     );
-  }, [toasts]);
+  }, []);
   // Leaving the note sends what is held.
   useEffect(() => flush, [flush]);
   /** The toast goes: a failure that waited behind it is said now. */
@@ -160,6 +169,19 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       setToast({ kind: 'toast', text: 'Removed from My marks.', action: { label: 'Undo', onPress: undo }, keys: byKeys });
     },
     [all, list, flush, undo, settle, toasts, removeNote],
+  );
+
+  /** A Watch later item leaves the card at once; its Undo puts it back without the server (design pass W1 ruling). */
+  const { remove: holdWaiting, undo: unholdWaiting } = waiting;
+  const removeWaiting = useCallback(
+    (block: string, byKeys: boolean) => {
+      flush();
+      holdWaiting(block);
+      setLit(null);
+      toasts.take(settle);
+      setToast({ kind: 'toast', text: REMOVED_WAITING, action: { label: 'Undo', onPress: () => void (unholdWaiting(), clear()) }, keys: byKeys });
+    },
+    [flush, holdWaiting, unholdWaiting, clear, settle, toasts],
   );
 
   const close = useCallback(() => {
@@ -228,8 +250,7 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     },
     [frame, close, go],
   );
-  const shownIds = useMemo(() => blocks.map((b) => b.id), [blocks]);
-  const { items: waiting, again: waitingAgain } = useWaiting(note.slug, shownIds, isOpen);
+  const { items: waitingItems, again: waitingAgain } = waiting;
   const openWaiting = useCallback(
     (block: string) => {
       if (frame !== 'panel') close();
@@ -244,7 +265,7 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     waitingAgain();
   }, [list, notesAgain, waitingAgain]);
   const surface = isOpen ? (
-    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} watchLater={<WatchLaterList card items={waiting} onOpen={openWaiting} />} />
+    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} watchLater={<WatchLaterList card items={waitingItems} onOpen={openWaiting} onRemove={removeWaiting} />} />
   ) : null;
   const door = useMemo<MarksDoor>(() => ({ open, nameOf: (key, byRx) => tabName(now.current.rows.find((r) => r.key === key), byRx) }), [open]);
 
@@ -257,6 +278,8 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     open,
     close,
     door,
+    /** A video or lesson in the note played to its end: it leaves Watch later (R1-165). */
+    mediaDone: waiting.done,
     /** Beside the note (a tablet on its side, the web). */
     panel: frame === 'panel' ? surface : null,
     /** Over the note: the drawer on a tablet held upright, the sheet on a phone. */

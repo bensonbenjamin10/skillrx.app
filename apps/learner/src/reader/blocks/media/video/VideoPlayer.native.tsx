@@ -18,14 +18,14 @@ import { embedFor, type PlayRange } from './videoTime';
  * own foot (play, the clip's time, captions, sound, full screen; design pass V1). Plays `range` and stops once at its end. A part (R1-159): a YouTube part's range
  * is mapped into the lecture (`hostRange`) and its page passes the embed's reports on; a clip of our own reports its time.
  */
-export function VideoPlayer({ grant, range, n, width, height, title, length, stretch, onError, onPlaying, onTime, onEnd, onLeaveRange }: PlayerProps) {
+export function VideoPlayer({ grant, range, n, width, height, title, length, stretch, onError, onPlaying, onTime, onEnd, onDone, onLeaveRange }: PlayerProps) {
   const part = grant.part ?? null;
   const track = part ? { onTime, onEnd } : null;
   if (grant.play.kind === 'youtube') {
     const r = tubeRange(part, range);
     return <TubePlayer embedUrl={part ? withJsApi(grant.play.embedUrl) : grant.play.embedUrl} range={r.embed} stopAt={r.stopAt} n={n} width={width} height={height} title={title} onError={onError} track={track} />;
   }
-  return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} onPlaying={onPlaying} track={track} length={length ?? clipLength(part, grant.durationSec)} stretch={stretch ?? null} onLeaveRange={onLeaveRange} />;
+  return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} onPlaying={onPlaying} track={track} onDone={onDone} length={length ?? clipLength(part, grant.durationSec)} stretch={stretch ?? null} onLeaveRange={onLeaveRange} />;
 }
 
 /** A part's player reports its time and its end; a whole video's is not asked (null). */
@@ -95,6 +95,8 @@ interface Stream extends Box {
   url: string;
   onPlaying?: (on: boolean) => void;
   track: Track;
+  /** A whole video played to its end (a part's end is `track.onEnd`). */
+  onDone?: () => void;
   length: number;
   stretch: { from: number; to: number } | null;
   onLeaveRange?: () => void;
@@ -106,7 +108,7 @@ interface Stream extends Box {
  * turns its native controls on before it enters (iOS copies that setting into full screen; Android shows its own anyway)
  * and off again when it leaves; our foot steps aside meanwhile. A failed entry puts everything back and never throws.
  */
-function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying, track, length, stretch, onLeaveRange }: Stream) {
+function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying, track, onDone, length, stretch, onLeaveRange }: Stream) {
   const player = useVideoPlayer({ uri: url }, (p) => {
     p.timeUpdateEventInterval = 0.5;
   });
@@ -158,7 +160,7 @@ function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying,
     put({ at: currentTime });
     track?.onTime?.(currentTime);
   });
-  useEventListener(player, 'playToEnd', () => track?.onEnd?.());
+  useEventListener(player, 'playToEnd', () => (track ? track.onEnd?.() : onDone?.()));
   const act = {
     onToggle: () => {
       if (player.playing) return player.pause();

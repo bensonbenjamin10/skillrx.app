@@ -274,7 +274,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
     >
-      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places}>
+      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}
