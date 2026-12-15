@@ -54,3 +54,23 @@ below 640); PMC13566781 Fig 1 (CT panels too small within a multi-panel figure).
 9. Never-smoker biomass COPD "more airway disease, less emphysema": from comparative CT studies; confirm.
 10. Post-TB lung disease standards cited as Int J Tuberc Lung Dis 2021 (Migliori et al, first international
     standards); confirm citation.
+
+## Review (reviewer agent, 14 Dec 2026)
+
+Checked against GOLD 2027 (Nov 2026, latest), GOLD 2026 and ICS/NCCP(I) 2013. Fixed: ABE group E is now 1 or more
+moderate or severe exacerbations in the past year (GOLD 2026 key changes, goldcopd.org); A and B have none; algorithm,
+trap, summary, question q-cpd-group-e and two cards updated. CT once in every patient where available (GOLD 2027).
+Pre-COPD now includes PRISm as one of its types (GOLD 2027). ABG threshold SpO2 below 92% (GOLD). GOLD 2025 references
+updated to GOLD 2027.
+Confirmed: (4) etiotypes G, D, C (incl. vaping, cannabis), P, I, A, U (GOLD 2023 on). (5) 400 micrograms, 10 to 15
+minutes, repeat if 0.60 to 0.80. (6) mMRC 2 wording, CAT 0 to 40. (7) PiZZ 10 to 15%, below 11 micromol/L, WHO 1997.
+(10) Migliori et al, Int J Tuberc Lung Dis 2021;25(10):797-813. (2) NFHS-5: about 59% of households use clean fuel.
+Still uncertain: (1), (3), (8), (9) kept general, no numbers added.
+
+## Review, completed (second reviewer agent, 15 Dec 2026)
+
+Re-checked the earlier reviewer's edits; all kept. Sources: GOLD 2026 key changes (goldcopd.org, 10 Nov 2025: group E
+= 1 or more moderate or severe exacerbations); UMN pharmacy GOLD 2026 summary; Healio 9 Nov 2026 on GOLD 2027 (CT at
+least once in all patients where available; six pre-COPD types, the first preserved-ratio impaired spirometry).
+Fixed now: ABE algorithm outcomes A and B said "few exacerbations" (now "no exacerbations"); memory cue of
+q-cpd-group-e still taught "two at home, or one in hospital" (now "since GOLD 2026, one is enough").

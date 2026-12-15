@@ -54,3 +54,22 @@ no faces or brand names (the ECG footer shows the printing hospital's Turkish wo
 9. Pericardial fluid ADA cut-off "above about 40 U/L".
 10. Chest X-ray shows enlargement once more than about 200 to 250 mL has gathered.
 11. "TB is the commonest cause of large effusion and constriction in India": stated qualitatively with INDEX-TB as source.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Sources: ESC 2025 myocarditis and pericarditis guideline via official summaries (see peri-acute-pericarditis.media.md),
+ESC 2015 pericardial guideline, IMPI (Mayosi BM et al. NEJM 2014;371:1121-30), WHO Module 4 2022, INDEX-TB 2016.
+
+- Verify 1: confirmed (mitral about 25%, tricuspid about 40%, IVC under 50% collapse; ASE/ESC 2015).
+- Verify 2, 10: confirmed as conventional approximations (ESC 2015 size bands).
+- Verify 3, 4: confirmed (Mayo criteria; pericardium over 4 mm; about 18% normal thickness, Talreja 2003; no number
+  written).
+- Verify 5: confirmed. ESC 2025 separates active (inflammatory) constriction, treated with anti-inflammatory therapy
+  first, from fibrotic constriction, for pericardiectomy.
+- Verify 6: confirmed. Prednisolone: composite neutral; constriction 4.4% vs 7.8%, hospitalisation reduced; prednisolone
+  and M. indicus pranii both linked to more cancers, mainly HIV-associated.
+- Verify 7: confirmed (WHO 2022 conditional recommendation, very low certainty; ESC 2015 IIb for HIV-negative).
+- Verify 8: confirmed (ESC 2015 class I, 4 to 8 weeks; NTEP 2HRZE/4HRE).
+- Verify 9: confirmed (ESC 2015, ADA 40 U/L or more).
+- Verify 11: qualitative; consistent with INDEX-TB.
+- No changes needed in this topic. Consistent with peri-acute-pericarditis.

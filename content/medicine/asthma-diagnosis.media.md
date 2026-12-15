@@ -46,3 +46,14 @@ Licence checked in the article's S3 .json (`license_code` "CC BY"). Size 1600x10
 7. Tropical pulmonary eosinophilia: eosinophils often above 3000/µL; DEC for 2 to 3 weeks (WHO/IAP: 6 mg/kg/day
    for 21 days).
 8. Paracetamol and COX-2 selective drugs usually tolerated in AERD (paracetamol at high doses may cross-react).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 1: abstract (Lancet Glob Health 2018, PMID 30219316) gives 37.9 million cases in 2016 and DALYs per case 2.4 times
+  the global average; it gives no age-standardised death rank. Text, summary and card changed to the DALY figure.
+- 4, 5: confirmed in the GINA 2025 Summary Guide: adult BDR is 12% and 200 mL (10%-of-predicted is not used for
+  adults); PEF diurnal variability more than 10% over 2 weeks in adults. T2 thresholds as in GINA severe asthma guide.
+- 6: NG245 adult FeNO 50 ppb or eosinophils above range, children 35 ppb: consistent with NICE NG245 (not refetched).
+- Fixed: exercise bronchoconstriction "starts 5 to 10 min after" changed to "usually peaks 5 to 15 min after";
+  Charcot-Leyden crystals attributed to galectin-10 (an eosinophil protein), not granule protein.
+- 2, 3, 7, 8: consistent with reviewer knowledge; not refetched.

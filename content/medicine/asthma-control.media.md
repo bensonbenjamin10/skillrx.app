@@ -36,3 +36,16 @@ Harrison's 21e ch. 287, pages 2147-2159. 0 pictures placed. No active lesson (th
     above 7.5 mg daily for more than 2 weeks).
 12. India block: ICS/NCCP position on oral salbutamol and theophylline; GINA mention of an improvised plastic-bottle
     spacer.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 1, 4: confirmed in the GINA 2025 Summary Guide: reliever question counts SABA only (not ICS-formoterol), excluding
+  pre-exercise doses; Track 2 step 1 ICS taken with SABA, step 2 low-dose ICS with SABA or ICS-SABA reliever.
+- 5, 6, 8, 9: consistent with GINA 2025 full report as known to the reviewer (MART maxima on p.44 not visible in the
+  summary); ICS dose table matches GINA.
+- 10: SpO2 target in pregnancy changed from "95% or more" to 94 to 98% (BTS/SIGN); GINA summary gives no
+  pregnancy-specific target.
+- 11: fixed to BTS/SIGN wording: prednisolone above 7.5 mg a day for more than 2 weeks before delivery (text and card).
+- q-asc-pph distractor D: ergometrine can occasionally cause bronchospasm (BTS/SIGN, mainly with general
+  anaesthesia); explanation corrected, key unchanged.
+- 12: "among the cheapest in the world" removed (unverified); now "relatively inexpensive".

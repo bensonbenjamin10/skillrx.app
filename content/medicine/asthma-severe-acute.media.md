@@ -47,3 +47,12 @@ Licence checked in the article's S3 .json (`license_code` "CC BY"). Size 1300x12
 9. Discharge thresholds: PEF over 75% (BTS) vs GINA 60 to 80%; follow-up 2 to 7 days (GINA), 2 working days (BTS).
 10. India block on routine aminophylline and etofylline-theophylline use in Indian emergency departments: written
     qualitatively; confirm ICS/NCCP wording on methylxanthines in acute asthma.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 3: confirmed in revised ISHAM-ABPA criteria (Eur Respir J 2024;63:2400061): A. fumigatus-specific IgE 0.35 kUA/L or
+  more AND total IgE 500 IU/mL or more are both essential; prednisolone or itraconazole as initial therapy.
+  q-asa-abpa explanation corrected (sIgE is not the only essential test).
+- 8, 9: confirmed in GINA 2025 Summary Guide: oxygen 93 to 95%; discharge PEF more than 60 to 80%; follow-up 2 to 7 days.
+- 1, 2, 4, 5, 7, 10: consistent with GINA 2025, BTS/SIGN 2019 and reviewer knowledge; not refetched. 6 left general.
+- Chapter consistency checked: oxygen targets, steroid doses, discharge follow-up and T2 thresholds agree across topics.

@@ -18,7 +18,7 @@ judge NIV at 2 hours).
   quotations. Written from knowledge of the chapter, GOLD 2025 and GOLD 2026, ICS/NCCP 2013, the Rome proposal and the
   ERS/ATS NIV guideline; no book PDF.
 - Scope: diagnosis, grades, ABE groups and AATD are topic 1 (`copd-diagnosis`). The two topics use the same cut-offs:
-  eosinophils 100 and 300, group E = 2 moderate or 1 admission.
+  eosinophils 100 and 300, group E = 1 or more moderate or severe exacerbations (GOLD 2026 onward).
 - Tuning: 4 sections, 40 blocks, 10 questions (2, 3, 2, 3), 19 cards (4, 5, 5, 5), 1 lesson, no pictures.
 
 ## Verify
@@ -43,3 +43,26 @@ judge NIV at 2 hours).
 11. ICS and TB risk "in some Asian studies" (Korean and Taiwanese cohorts); kept general.
 12. Azithromycin regimens 250 mg daily (Albert 2011) or 500 mg three times weekly (COLUMBUS); "less effect in current
     smokers".
+
+## Review (reviewer agent, 14 Dec 2026)
+
+Checked against GOLD 2027 (released Nov 2026, the latest), GOLD 2026, ICS/NCCP(I) 2013, the Rome proposal and BTS/ERS-ATS NIV guidance.
+Fixed: group A now starts a LAMA (GOLD 2027; short-acting if a LAMA cannot be had); group E is 1 or more moderate or
+severe exacerbations (GOLD 2026); follow-up node n-triple now asks only eosinophils 300 or more, then dupilumab if
+chronic bronchitis or mepolizumab with or without it (GOLD 2026/2027); RSV vaccine from 50 (GOLD 2026); GOLD 2025
+references updated to GOLD 2027.
+
+Confirmed: (1) mepolizumab in GOLD 2026 and 2027 algorithm, chronic bronchitis needed for dupilumab only (GOLD 2026 key
+changes, goldcopd.org; Healio, epocrates GOLD 2027 summaries). (2) ensifentrine: GOLD dyspnoea path "consider adding
+ensifentrine"; dose left out. (3) BOREAS 30%, NOTUS 34%. (4) PCV20/21 or PCV15 then PPSV23; RSV from 50. (7) Rome
+thresholds match Celli 2021. (9) 5 to 7 days. (10) Quit line 1800-11-2356 (NTCP). (12) Albert 2011, COLUMBUS regimens.
+Still uncertain: whether GOLD 2026/2027 changed the ICS "factors to consider" figure (row "2 or more moderate
+exacerbations" kept as GOLD 2025 wording); (5), (6), (8), (11) left as approximate wording.
+
+## Review, completed (second reviewer agent, 15 Dec 2026)
+
+Re-checked the earlier reviewer's edits; all kept. Group A LAMA, short-acting if a LAMA is unavailable or unaffordable,
+and biologics (dupilumab with chronic bronchitis, mepolizumab regardless) confirmed for GOLD 2027 (epocrates GOLD 2027
+summary; HCPLive 9 Nov 2026). RSV from 50 confirmed for GOLD 2026 (UMN pharmacy summary). ICS "factors to consider"
+row resolved: GOLD 2026 keeps "2 or more moderate exacerbations a year" as strongly favouring ICS and 1 moderate as
+favouring (Practice Nurse GOLD 2026 summary); table row b-cpm-ics kept. No further errors found.

@@ -60,3 +60,30 @@ Note: in PMC13809852 the file names do not follow the figure numbers: `g001` is 
    Its categories "A to E" and their ingredients are written from press summaries only; reviewer to check against the
    guideline text. No 2025/2026 ESC PE update found at drafting.
 9. Pregnancy imaging: relative breast and fetal doses of CTPA vs perfusion scan as in ESC 2019.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question, lesson step and card against ESC 2019 PE (no newer ESC PE guideline found; ESC 2025
+pregnancy guideline only touches VTE in pregnancy), the 2026 AHA/ACC acute PE guideline (Creager MA et al., JACC
+2026;87(13):1626-1710 / Circulation 2026;153:e977-e1051, Table 5 and Figure 2 read in the primary text), ASH 2018/2020,
+CHEST 2021 and NICE NG158.
+
+1. Confirmed: ESC 2019 strong/moderate/weak grouping as in the table (knee arthroscopy, transfusion, IBD moderate).
+2. Fixed: India block. Unverifiable claim (protein C/S/AT deficiency commoner than FVL in Indians) removed; sources now
+   named: Pinjala R, ENDORSE Indian subset, Indian J Med Res 2012 (2,058 patients, 10 hospitals; at risk 61.3% surgical,
+   44.7% medical; recommended prophylaxis 16.3% and 19.1%) and NAMS task force report on VTE, Ann Natl Acad Med Sci
+   (India) 2024 (FVL and prothrombin variant of limited role in Indians; hyperhomocysteinaemia studies).
+3. Confirmed: age-adjusted D-dimer (ADJUST-PE; NICE NG158 allows it over 50).
+4. Confirmed: Wells DVT items and 2-or-more cut-off; Wells PE two-level (>4 likely). Fixed: calf swelling is "more than
+   3 cm" (was "3 cm or more") in text, table and question stem.
+5. Confirmed: PERC eight items, gestalt below ~15%; YEARS 1000/500 ng/mL; pregnancy-adapted YEARS (Artemis).
+6. Confirmed: SVT at least 5 cm, fondaparinux 2.5 mg 45 days (CALISTO); within 3 cm of SFJ treated as DVT.
+7. Confirmed: sPESI items, ~1% 30-day mortality at 0; ESC 2019 class table and footnotes; TAPSE <16 mm; RV/LV >=1.0;
+   instability definition.
+8. Fixed: AHA/ACC block now states the categories from the primary text: A incidental asymptomatic; B symptomatic, low
+   severity score; C elevated score, subdivided C1-C3 by RV and biomarkers; D incipient cardiopulmonary failure (D1
+   transient hypotension, D2 with hypoperfusion, "normotensive shock"); E cardiopulmonary failure (E1 shock, E2
+   refractory shock or arrest); R respiratory modifier. C1-C3 thresholds not stated in the note (Figure 2 not fully read).
+9. Fixed: pregnancy imaging. ESC 2019 radiation table gives overlapping fetal doses for CTPA and perfusion scanning
+   (both far below harm); the "fetus gets slightly more with perfusion" claim was removed; breast dose much higher with CTPA.
+10. Softened: "most clots need two of the three" (not a guideline statement) now "many patients have more than one".

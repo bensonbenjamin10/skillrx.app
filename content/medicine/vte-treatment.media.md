@@ -45,3 +45,35 @@ video, no active lesson (the chapter's lesson is in `vte-diagnosis`).
 13. CTEPH after PE "a few percent"; V/Q preferred screening (ESC/ERS 2022 PH guideline).
 14. India prophylaxis source "Indian consensus guidelines on VTE prophylaxis (Parakh R et al.)": confirm the citation
     exists and its year, or replace.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against ESC 2019 PE, 2026 AHA/ACC acute PE guideline, ASH 2020 (treatment), ASH 2021 (cancer), ASH 2018
+(prophylaxis), CHEST 2021, RCOG 37b, EHRA 2021 NOAC guide, ESC/ERS 2022 PH.
+
+1. Confirmed: DOAC regimens, edoxaban 30 mg criteria, enoxaparin doses.
+2. Confirmed: UFH 80 U/kg then 18 U/kg/h; aPTT 1.5-2.5x; warfarin overlap >=5 days and INR >=2 for 24 h.
+3. Confirmed in the NLEM 2022 PDF: warfarin, heparin, enoxaparin and dabigatran are listed; text now says so.
+4. Fixed: rifampicin reference changed from NTEP to Steffel J et al., 2021 EHRA Practical Guide on NOACs (avoid DOACs
+   with rifampicin).
+5. Confirmed: reduced-dose extended apixaban/rivaroxaban after 6 months (ESC 2019 IIa). Reworded: bleeding "close to
+   that of aspirin or placebo" (EINSTEIN-CHOICE vs aspirin, AMPLIFY-EXT vs placebo).
+6. Fixed: cancer VTE. DOAC preferred by ASH 2021 and CHEST 2021; ESC 2019 only accepts edoxaban/rivaroxaban as an
+   alternative to LMWH (was "preferred ... by ESC"). Exceptions reworded (luminal GI/GU, especially unresected).
+7. Confirmed: RCOG 37b 24 h stop of therapeutic LMWH; 6 weeks postpartum, 3 months total minimum.
+8. Fixed: CHEST 2021 isolated distal DVT: anticoagulate if the clot extends at all (distal or proximal), not only into
+   the popliteal vein. Subsegmental PE: "ESC and most clinicians" changed to "many clinicians" (ESC 2019 gives no
+   recommendation).
+9. Confirmed: lysis regimens, UFH continued with alteplase and stopped with SK/UK, 48 h best and up to 14 days,
+   contraindication table matches ESC 2019.
+10. Confirmed: PEITHO. Fixed: "trials under way" was out of date: HI-PEITHO (NEJM 2026, ultrasound-facilitated CDT,
+    primary composite 4.0% vs 10.3%, no excess major bleeding, no mortality difference) and PRAGUE-26 (ESC Congress
+    2026, conventional CDT, 0.7% vs 6.8%, bleeding 4.6% vs 5.0%) now summarised in one sentence without numbers.
+11. Fixed: PREPIC2 endpoint was recurrent PE, not PE deaths. SOX, CLOTS and PTS frequency confirmed.
+12. Confirmed: Padua >=4, enoxaparin 40 mg. Clarified 4 weeks LMWH after major abdominal or pelvic cancer surgery.
+13. Confirmed: CTEPH a few percent; V/Q screening (ESC/ERS 2022).
+14. Fixed: "Parakh R et al." citation exists (Parakh, Kakkar, Kakkar, JAPI 2007;55:49-70) but is titled "Management of
+    venous thromboembolism" and is old; replaced by the NAMS task force report on VTE (Ann Natl Acad Med Sci India 2024),
+    and the ENDORSE source by the Indian subset paper (Pinjala R, Indian J Med Res 2012). Text now gives the figure
+    (fewer than 1 in 5 at-risk patients given prophylaxis).
+15. Summary point on starting before imaging now says "high or intermediate" probability, matching the text and ESC 2019.

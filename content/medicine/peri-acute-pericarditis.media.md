@@ -47,3 +47,27 @@ Licence checked in the PMC open-data JSON (`license_code` "CC BY"); 1600 x 748 p
 8. ST/T ratio in V6 above 0.25 favouring pericarditis.
 9. "Fever above 38 °C is not typical of viral pericarditis" (ESC 2015 lists it as a major high-risk feature).
 10. India block: INDEX-TB cited for the TB-first approach; no Indian incidence figures given.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Sources: ESC 2025 myocarditis and pericarditis guideline (Schulz-Menger J et al. Eur Heart J 2025;46:3952-4041,
+doi:10.1093/eurheartj/ehaf192) via its official summaries (Rev Esp Cardiol 2025 "Insights into the 2025 ESC
+guidelines"; J Cardiovasc Magn Reson 2026 CMR summary; Trends Cardiovasc Med 2026 ESC vs ACC comparison); ESC 2015
+pericardial guideline where 2025 is silent.
+
+- Verify 1: CHANGED. ESC 2025 diagnosis = typical clinical picture (usually typical chest pain) plus at least one more
+  criterion: rub, ECG change, new or worse effusion, raised CRP, or CMR pericardial inflammation. Fixed in
+  `b-peri-criteria`, summary `p-criteria` and card `c-peri-criteria`; the 2015 "2 of 4" kept as the older rule.
+- Verify 2: confirmed (colchicine at least 3 months first episode, at least 6 months recurrence, stopped last; weight
+  dosing from ESC 2015).
+- Verify 3: confirmed (ESC 2015 dose table).
+- Verify 4: confirmed (15 to 30%; up to 50% after a first recurrence, ESC 2015).
+- Verify 5: fixed wording. ESC 2025: IL-1 blockers class I (A) with raised CRP, IIa with normal CRP but CMR
+  inflammation. Anakinra 100 mg daily, rilonacept weekly, AIRTRIP and RHAPSODY confirmed.
+- Verify 6: ESC 2025 restricts physical activity initially for 1 month, then individualised; added "at first for
+  about a month (ESC 2025)".
+- Verify 7: confirmed (COPPS 8.9% vs 21.1%).
+- Verify 8: fixed. The V6 ST/T ratio over 0.25 separates pericarditis from benign early repolarisation, not from
+  STEMI; table row reworded.
+- Verify 9: confirmed (ESC 2015 major predictor).
+- Verify 10: qualitative, no figures; acceptable.
