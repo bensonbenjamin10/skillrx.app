@@ -1,10 +1,10 @@
 import { made, NO_STEPS, redo, undo, type LocalChange, type PenSteps } from './steps';
 
 /**
- * The note's local ink changes (one store per open note): THE place saving plugs in (part 3, R1-168). Part 3
- * subscribes here and, for every change whose `step` it has not sent, sends `wire(change)` to
- * `PUT /v1/learning/ink/changes/:id` (or queues it offline and syncs it), keeps the list across a restart, and drops a
- * change once the list it reloads holds what it made. Until then strokes live only in this session.
+ * The note's local ink changes (one store per open note): THE place saving plugs in (R1-168, `../save/usePenSaving`).
+ * Saving subscribes here and hands every change at a step it has not handed yet to the app's ink queue, which sends it
+ * (`PUT /v1/learning/ink/changes/:id`, or the sync route for several), keeps it on the device until taken, and shows it
+ * from there when the note is opened again. The store keeps its changes for the session (Undo and Redo after a save).
  */
 export interface PenStore {
   get: () => PenSteps;

@@ -8,8 +8,7 @@ import type { BuiltStroke } from './stroke';
  * lifts adds a change; each eraser sweep is one change that erases whole strokes (one Undo). Undo and Redo send the
  * same change again with the next `step` (Undo: `applied: false`). Pure: `PenStore` holds one of these per note.
  *
- * Saving is part 3 (R1-168): it sends `wire(change)` for each change whose step it has not sent yet, queues them
- * offline, and keeps them across a restart. Nothing here is sent.
+ * Saving (R1-168, `../save/`) queues each change at each new step and sends its `wire`; nothing here is sent.
  */
 export interface LocalChange {
   /** The app's id for the change: `PUT /v1/learning/ink/changes/:id`. */

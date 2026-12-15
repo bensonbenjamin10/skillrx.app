@@ -17,7 +17,8 @@ const nothing = () => NOTHING;
 export function usePenLines(saved: readonly InkLine[] | null, pen: PenWiring | undefined): readonly InkLine[] | null {
   const steps = useSyncExternalStore(pen?.store.subscribe ?? unsubscribed, pen?.store.get ?? noSteps);
   const hiding = useSyncExternalStore(pen?.hiding.subscribe ?? unsubscribed, pen?.hiding.get ?? nothing);
-  return useMemo(() => (pen ? shownLines(saved, steps, hiding) : saved), [pen, saved, steps, hiding]);
+  const refused = useSyncExternalStore(pen?.refused.subscribe ?? unsubscribed, pen?.refused.get ?? nothing);
+  return useMemo(() => (pen ? shownLines(saved, steps, refused.size ? new Set([...hiding, ...refused]) : hiding) : saved), [pen, saved, steps, hiding, refused]);
 }
 
 /** Tells the pen what lies over the words as planned now: what its eraser meets. */

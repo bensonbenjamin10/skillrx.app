@@ -19,6 +19,8 @@ export interface PenWiring {
   live: PenLive;
   /** Strokes the eraser is passing over now: gone from the page before she lifts (empty: none). */
   hiding: Signal<ReadonlySet<string>>;
+  /** Strokes the server will not show (refused for the note's limit, or that an Undo could not bring back, R1-168). */
+  refused: Signal<ReadonlySet<string>>;
   /** An eraser sweep took `n` strokes away in change `id`: "3 strokes erased." with Undo. */
   erased: (n: number, id: string) => void;
   topic: string;

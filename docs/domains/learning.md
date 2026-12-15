@@ -906,12 +906,32 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   (`tool: 'highlighter'`), not a word mark (a deviation from board PenStates pending Benson's decision, LEDGER
   R1-167). Undo and Redo step the session's changes (`pen/steps.ts`: the same change again with the next `step`, Undo
   as `applied: false`). Every change is kept, in the contract's shape, in the note's `PenStore` (`pen/store.ts`), the
-  one place R1-168 sends and queues from; until then strokes live only in the session, drawn with her saved ink (a
+  one place R1-168 sends and queues from (below), drawn with her saved ink (a
   saved line a local change added is drawn once). The strokes are read where the ink is planned (`usePenLines`) and by
   the bar (`PenBar`), so a lift redraws the ink and the bar, not the reader. The bar (pen, highlighter, eraser, three
   colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks under the note on a phone, with
   how it works, stacked over Listen's player or Rx's bar (never in their place). Done, Android's Back, or turning
   "Draw with a finger" off closes the tools. The web shows no bar and writes nothing.
+- **App: saving the pen's ink (R1-168, behind `EXPO_PUBLIC_PEN`).** Every change of the note's `PenStore` is handed,
+  at each new step, to the doctor's one ink queue (`reader/ink/save/`: `queue.ts` `newSends`), in the order made for
+  every note, and sent at once: one change by `PUT …/ink/changes/:id` (an Undo as `{topic, step, applied: false}`, a
+  Redo or a resend as the first body with only `step` changed), several by `POST …/ink/sync` (at most 100 and the body
+  limit a call). A later step of a change still waiting takes its place (only the highest step matters; one on its way
+  is followed, never replaced). Retries: no network, 408, 429 (never sooner than its `retryAfterSeconds`) and 5xx are
+  sent again unchanged after 1, 2, 4… 30 s (the server holds each change by its id); offline tries are not counted;
+  five in a row online stop it with "Couldn’t save your last strokes." and Try again. Any other 4xx lets that change go
+  (`READER_PEN_SAVE_REFUSED`; 404 takes the note's; a sync refused whole is sent one change at a time); `resumeAt` is
+  sent on after its wait. Drops per id (`policy.ts` `judgeAnswer`): an added stroke not kept (`limit`, `invalid`,
+  `space`, `place`, `noteChanged`) or one that cannot come back (`gone`) stops showing; `limit` makes the note full ("This
+  note is full of ink. Erase some to write more."): no stroke is made until she erases or undoes one (`gate.ts`; the
+  server stays the judge); a dropped erase or keep changes nothing; all logged as counts (`READER_PEN_DROPPED`). The
+  queue is kept on the device for the signed-in doctor (`shelf.ts` in the app's device store: the sends under one value,
+  each body under its own; deleted on sign-out) and sent again when the network is back, the app comes to the front, a
+  note opens, Done, or the note is left. A note opened with changes waiting shows them as they will be (`lines.ts`
+  `waitingInk`), held until the list is read again after they are taken, so a stroke never blinks or draws twice; the
+  open note's own changes are drawn by its store. Offline with changes of this note waiting, the bar says "You’re
+  offline. Your ink is saved on this device. It syncs when you’re back online." (with the tools closed too). Delete and
+  Keep it on a dimmed card go through the same queue.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
