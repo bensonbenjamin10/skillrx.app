@@ -29,3 +29,15 @@ No pictures, no video, no lesson.
 9. NVHCP launch 28 July 2018 and goals; HBIG for newborns at delivery points.
 10. WHO Global hepatitis report 2024 India figures (2.98 crore HBV, 55 lakh HCV, 2022) and WHO 2030 targets.
 11. Mandatory blood screening list (HBsAg, anti-HCV, HIV, syphilis, malaria).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: WHO 2024 tenofovir prophylaxis (HBV DNA 200,000 IU/mL or more or HBeAg positive; all HBsAg-positive women
+  where neither test exists; "preferably from the second trimester until at least delivery"; 24 to 28 weeks matches
+  `chb-*`); CDC 2013 HCW HBV PEP table, HBIG 0.06 mL/kg, 7 and 14 days; ACIP 2020 HAV PEP; WHO 2015 HEV vaccine position
+  (outbreaks, pregnant women); NVHCP launch 28 July 2018 and goals; WHO 2030 targets; blood screening list.
+- Fixed: HEV vaccine also licensed in Pakistan (2020; WHO SAGE background paper March 2024), in block, summary and
+  card. CDC 2020 HCV PEP: HCV RNA at 3 to 6 weeks, then a final anti-HCV at 4 to 6 months if RNA negative (was "if RNA
+  was not done"); needle-stick HCV risk now "about 0.2%" (CDC 2020), not "1 to 2%". India burden 2.98 crore HBV (WHO
+  Global hepatitis report 2024), not 2.9. HBV PEP table: dropped "(if source positive or high risk)" for the
+  unvaccinated, which contradicted the caption (source positive or unknown: HBIG plus vaccine).

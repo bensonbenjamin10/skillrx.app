@@ -35,3 +35,13 @@ used: PMC13680148 Fig 2 (six-panel, small panels), PMC13259554 Fig 3 (644 px, un
    cirrhosis at diagnosis "about a third".
 7. India: anti-TB drugs commonest DILI cause (Devarbhavi, Indian DILI network); herbal and dietary supplements rising;
    AIH presenting as ACLF. Sources are named generally.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed against EASL 2025 AIH CPG (J Hepatol 2025): simplified 2008 score items and 6/7 cut-offs; prednisolone
+0.5 to 1 mg/kg; azathioprine 50 mg from about 2 weeks; acute severe AIH INR 1.5 or more; budesonide contraindicated
+in cirrhosis. IAIHG 2022 CBR: normal transaminases and IgG within 6 months (EASL 2025 allows 6 to 12).
+Fixed: MMF now an accepted first-line alternative to azathioprine (EASL 2025, CAMARO trial), no longer "second
+line" (list, question D, summary, card); withdrawal rule now at least 2 years of complete remission on low-dose
+monotherapy, no retry after relapse; card c-aih-duration no longer carries MMF text absent from its block.
+Still uncertain: 7-day transplant-listing window (EASL 2015 and common practice; 2025 text not fully read).

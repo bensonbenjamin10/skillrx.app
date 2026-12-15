@@ -25,3 +25,14 @@ placed, no video, no active lesson (the chapter's one lesson is in `avh-clinical
 5. HCV genotype 3 commonest in India, then 1; high-prevalence pockets (Punjab, Haryana, north-east PWID).
 6. India sources in `b-avh1-india-shift` (Kashmir 1978 recognition of HEV; Delhi 1955 to 1956) and IDSP/ICMR naming.
 7. Chronic HEV defined as RNA beyond 3 months (EASL 2018).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: incubation ranges, chronicity by age (matches `chb-phases-who-to-treat`), HDV coinfection under 5% versus
+  superinfection most (matches `chb-treatment-hdv`), anti-HCV 8 to 12 weeks, about a quarter clear HCV (`chc-*` says a
+  quarter to a third), WHO accepts HCV core antigen, chronic HEV as RNA beyond 3 months (EASL 2018), Kashmir 1978 and
+  Delhi 1955 to 1956 epidemics.
+- Fixed: HEV vaccine licensed in China and Pakistan, not only China (WHO SAGE background paper on hepatitis E, March
+  2024). Adult recovery from acute HBV "90 to 95%" changed to "95% or more", to agree with under 5% chronic and with
+  `avh-clinical-liver-failure`.
+- Still general: the India-block sources on HAV seroprevalence and Punjab/north-east HCV name study groups, not papers.

@@ -33,3 +33,14 @@ No pictures and no active lesson (the chapter's lesson is in `chb-phases-who-to-
    few per cent".
 8. Entecavir 1 mg in decompensated cirrhosis (AASLD); "avoid entecavir in pregnancy" wording.
 9. Low birth weight: birth dose not counted toward the series if under 2 kg (ACIP rule; check Indian UIP wording).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: WHO 2024 TDF prophylaxis for DNA >=200,000 IU/mL or HBeAg positive, all HBsAg-positive where untestable,
+"preferably from the second trimester until at least delivery" (PMC11462912); universal anti-HDV testing then HDV
+RNA (WHO 2024, EASL 2025). AGA 2015 reactivation tiers: HBsAg-positive on prednisolone 10 mg or more for 4 weeks or
+longer is high risk. EASL 2025: antiviral if DNA >200,000 in pregnancy; birth dose within 24 h, ideally 12, with HBIG.
+Fixed: "from 24 to 28 weeks" and "third trimester" (now second trimester, usually by 24 to 28 weeks); HBIG timing
+(ideally within 12 h); steroid threshold 20 mg -> 10 mg (high) and moderate tier wording; HBsAg loss "about 1% a
+year or less".
+Still uncertain: bulevirtide approval status outside Europe; Indian anti-HDV prevalence figure (kept general).

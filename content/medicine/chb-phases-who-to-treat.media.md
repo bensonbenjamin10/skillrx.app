@@ -37,3 +37,16 @@ decision and a family-history twist) sits in `h-chb-phases`.
 9. HCC surveillance groups (AASLD 2018: Asian men over 40, women over 50, Africans; EASL PAGE-B).
 10. EASL 2017 / AASLD 2018 thresholds in `b-chb-aasld` (20,000 HBeAg-positive, 2,000 HBeAg-negative); whether an EASL
     2025 HBV guideline has superseded 2017 and broadened treatment ("newer society updates" kept general).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: WHO 2024 four routes (APRI >0.5 or TE >7 kPa; DNA >2,000 with ALT >ULN; coinfection, family history,
+immunosuppression, diabetes/MASLD, extrahepatic disease; persistent ALT without DNA), ages 12 and over; ALT 30/19;
+at least 50% eligible vs about 8 to 15% under 2015 (PMC11462912; WHO news 29 Mar 2024). EASL 2025 HBV CPG is out
+(J Hepatol, May 2025): DNA >2,000 with raised ALT and/or significant fibrosis; cirrhosis with any detectable DNA; ALT
+>40 still called raised; no immediate treatment for HBeAg-positive under 30 with normal ALT and no risk features.
+India: WHO Global Hepatitis Report 2024, 2.98 crore HBV (2022). NVHCP launched 28 July 2018.
+Fixed: "about a fifth" eligible under 2015 (now 8 to 15%); EASL 2017 wrongly given a 20,000 threshold (now AASLD
+2018 vs EASL 2025); "AASLD rounds" ULN wording; NVHCP/INASL said to use WHO 2024 rules (they predate it); India
+burden 2 to 4 crore; inactive-carrier reactivation softened to 10 to 20%.
+Still uncertain: whether NVHCP has formally adopted the WHO 2024 criteria.

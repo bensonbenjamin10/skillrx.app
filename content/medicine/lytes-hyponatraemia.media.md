@@ -42,3 +42,13 @@ placed, no video, and the chapter's one active lesson (`b-hn-lesson`: severe sym
    ICMR INDEX-TB 2016 named generally.
 9. Tolvaptan: start in hospital, avoid in liver disease (FDA). 
 10. Lesson: age not an ODS risk factor; potassium replacement raises sodium (Edelman).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed against Spasovski et al, Eur J Endocrinol 2014;170:G1 (ESE/ESICM/ERBP): items 1, 6 (Furst ratio), 7. No
+  replacement guideline found; a 2025 ESE survey (Beck et al, Eur J Endocrinol 2025;192(6):754) still cites 2014 as current.
+- Item 3 matches Verbalis et al, Am J Med 2013 (high risk 4 to 6, limit 8; ordinary 10 to 12, 18 in 48 h).
+- Item 5: SALSA (Baek, JAMA Intern Med 2021): overcorrection no different; less therapeutic re-lowering with bolus. Matches.
+- Item 8: Misra UK, Kalita J, et al, "A study of hyponatremia in tuberculous meningitis", J Neurol Sci 2016: confirmed.
+- Item 9: FDA tolvaptan label (hospital initiation; avoid in liver disease): confirmed. Items 2, 4, 10: standard, unchanged.
+- No edits needed in this topic.

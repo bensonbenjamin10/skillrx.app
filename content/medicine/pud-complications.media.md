@@ -47,3 +47,20 @@ From a CC BY case report (conservative management of a perforated peptic ulcer);
     no difference in VAP or C. difficile.
 12. SCCM/ASHP 2024 SUP guideline risk factors (coagulopathy, shock, chronic liver disease) and the PPI-over-H2RA
     suggestion.
+
+## Reviewer verification (15 Dec 2026, separate agent)
+
+- Confirmed: GBS item points and 0-1 outpatient cut-off (ESGE 2021, ACG 2021); ESGE transfusion 7 (target 7-9) and 8
+  (target 10 or more) with CVD; erythromycin 250 mg 30-120 min; no tranexamic acid (HALT-IT); Lau NEJM 2020; Forrest
+  rebleed rates (Laine and Peterson 1994); 72 h high-dose PPI then bd to day 14; aspirin restart immediately for low-risk
+  and by day 3 for high-risk stigmata; TAE after failed repeat endoscopy; ZES criteria (gastrin >10x ULN with pH 2 or less;
+  secretin rise 120 pg/mL or more), MEN1 about a quarter, surgery for MEN1 pancreatic tumours above 2 cm.
+- REVISE (NEJM 2024): 4,821 patients; bleeding 1.0% vs 3.5%; 90-day mortality not different; no VAP or C. difficile
+  difference. Confirmed.
+- SCCM/ASHP 2024 (sccm.org): risk factors are coagulopathy, shock and chronic liver disease; it found no firm evidence
+  that ventilation alone is a risk factor; PPI or H2RA both acceptable (PPIs reduce bleeding more). The draft attributed
+  ventilation to the guideline and said "advises against for all without risk factors"; corrected in b-cx-sup-who,
+  b-cx-revise and q-cx-sup.
+- Jhobta RS et al, World J Emerg Surg 2006;1:26 confirmed: duodenal 289/504 (57%), appendix 12%, gastric 8%, typhoid 41;
+  84% men, mean age 36.8; 53% presented after 24 h; age and delay predicted death. Unsourced "smoker, OTC painkillers,
+  alcohol" profile removed and replaced with these figures.

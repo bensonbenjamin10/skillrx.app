@@ -38,3 +38,13 @@ Licence checked on the PMC open-data JSON: `license_code` "CC BY". Size 1600 x 2
 7. PPI management with velpatasvir (4 hours before omeprazole 20 mg, with food).
 8. Pregnancy: DAAs "not yet routinely recommended" (AASLD now allows case-by-case treatment; WHO 2022 wording).
 9. Seven genotypes ("at least seven"; eight described).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: WHO 2022 treat all aged 3 and over, pan-genotypic; chronicity about 70%; cirrhosis 15 to 30% in 20
+years; SOF/VEL+RBV 12 weeks in decompensation; G/P 8 weeks in naive compensated cirrhosis (AASLD/EASL; WHO 2018 says
+12); India HCV 55 lakh (WHO Global Hepatitis Report 2024); NVHCP 28 July 2018.
+Fixed: India burden (6 to 12 million, 0.5 to 1% -> about 55 lakh, about 0.5%); statin row (atorvastatin and
+simvastatin are avoided with G/P, not dose-reduced) and its distractor explanation; FIB-4 3.25 labelled advanced
+fibrosis; G/P cirrhosis note on WHO 12 weeks; pregnancy wording (AASLD case by case); cryoglobulin type II/III.
+Still uncertain: exact current NVHCP regimen table for compensated cirrhosis.

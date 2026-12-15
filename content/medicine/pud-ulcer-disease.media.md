@@ -30,3 +30,13 @@ No pictures placed, no video, no active lesson (the chapter's one lesson is in `
    not named in the text, check the claims.
 8. DU night pain "about two-thirds" and timing 90 min to 3 h.
 9. Refractory definitions: DU 8 weeks, GU 12 weeks.
+
+## Reviewer verification (15 Dec 2026, separate agent)
+
+- Confirmed: ACG 2009 (Lanza) NSAID risk strata incl. naproxen plus PPI for high CV risk; misoprostol and H2RA claims;
+  ACG/CAG 2017 age 60; refractory 8/12 weeks; Chan NEJM 2005 (aspirin plus PPI beat clopidogrel) and CONCERN/Chan 2007
+  (celecoxib plus PPI) support the claims; night pain two-thirds.
+- NLEM 2022 (qps.nhsrcindia.org nlem2022.pdf): omeprazole listed; pantoprazole listed as injection only; ranitidine
+  deleted. Text corrected to say so. Ranitidine "withdrawn in 2020" narrowed to US and Europe (it was not withdrawn in India).
+- "Indian centres scope from 45 to 50" had no guideline source; replaced with Shetty A et al, Indian J Gastroenterol
+  2021 (age cut-off about 46.5 predicted malignancy). Still uncertain: whether any Indian guideline sets an age cut-off.

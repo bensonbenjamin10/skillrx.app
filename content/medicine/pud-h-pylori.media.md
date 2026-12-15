@@ -31,3 +31,22 @@ No pictures placed, no video, no active lesson.
 6. MALT lymphoma remission "most" after eradication (often quoted 60 to 80% in localised low-grade disease).
 7. MAPS II surveillance every 3 years for extensive atrophy or IM.
 8. Menetrier disease: TGF-alpha/EGFR, cetuximab.
+
+## Reviewer verification (15 Dec 2026, separate agent)
+
+- Indian consensus found: Singh SP, Ahuja V, Ghoshal UC et al, Management of H. pylori infection: the Bhubaneswar
+  Consensus Report of the Indian Society of Gastroenterology, Indian J Gastroenterol 2021;40:420-444. Statements: 14 days
+  for every regimen (24); clarithromycin triple only where resistance is low (21); bismuth quadruple first line where
+  clarithromycin resistance is high (28); fluoroquinolone regimens after bismuth quadruple failure (29); washout PPI 2 wk,
+  antibiotics/bismuth 4 wk (15); resistance metronidazole 70-80%, clarithromycin 17-45%, amoxicillin 20-50%, levofloxacin
+  and tetracycline under 10% (discussion of 18); prevalence about 60%, range 31-84% (6). Source names and India blocks
+  updated.
+- Thyagarajan SP et al, J Gastroenterol Hepatol 2003;18:1373-8 confirmed: 259 isolates, metronidazole 77.9%,
+  clarithromycin 44.7%, amoxicillin 32.8%. The draft's "amoxicillin resistance stays low" was wrong; removed.
+- Shetty V et al, Gut Pathog 2019;11:21 (Karnataka, 113 isolates): metronidazole 81.4%, levofloxacin 54.9%,
+  clarithromycin 20.4%, amoxicillin 7.1%, tetracycline 5.3%. Added as the source for high levofloxacin resistance
+  (the consensus's "<10%" is outdated). "Typhoid and TB use" as the cause was unsourced; removed.
+- Confirmed: ACG 2024 (optimized BQT; vonoprazan 20 mg bd plus amoxicillin 1 g tds; rifabutin triple first-line options;
+  clarithromycin only with known susceptibility); Maastricht VI 15% threshold, second line fluoroquinolone after BQT,
+  test of cure; MAPS II 3-yearly surveillance for extensive atrophy or IM.
+- Still uncertain: NCRP 2020 Mizoram/northeast wording kept as stated (Aizawl has the highest stomach cancer rates).

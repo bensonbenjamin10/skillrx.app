@@ -37,3 +37,11 @@ placed, no video, no active lesson (the chapter's one lesson is in `lytes-hypona
     (primary polydipsia), accuracy about 95% (Fenske NEJM 2018; Refardt NEJM 2023 comparing arginine).
 11. Water deprivation stop rules (3% weight loss, sodium above 145) and desmopressin response above 50% for AVP deficiency.
 12. Lithium: ENaC entry, amiloride benefit; thiazide raises lithium levels.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Items 1 to 5, 7, 9 to 12 checked: SMART (Semler, NEJM 2018) MAKE30 lower with balanced fluids; WHO low-osmolarity ORS
+  245 mOsm/L composition and Plan C timings; copeptin cut-offs (Timper 2015 baseline 21.4; Fenske NEJM 2018 96.5%,
+  Refardt NEJM 2023 95.6% for hypertonic saline above 4.9): "about 95%" kept. 2022 DI renaming confirmed.
+- Worked examples recalculated (deficit 3.5 L and 7.2 L; first-day share): correct. No edits needed.
+- Items 6, 8 (Stop Diarrhoea Campaign, NAPHRI 2021): names exist; wording kept general.

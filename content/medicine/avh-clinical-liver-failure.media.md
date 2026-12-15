@@ -41,3 +41,15 @@ Both licences read from the PMC S3 .json (`license_code` "CC BY"). Sizes 661 x 3
 8. Severe acute HBV treatment threshold (INR 1.5 or more, or protracted jaundice over about 4 weeks; AASLD 2018).
 9. India-mimics block sources: "ICMR Standard Treatment Workflows: acute febrile illness" and the ISG/INASL naming are
    general; confirm or replace.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: AASLD ALF definition (INR 1.5 or more, encephalopathy, no cirrhosis, under 26 weeks); King's College
+  non-paracetamol criteria (O'Grady 1989); IV NAC benefit limited to coma grades 1 and 2 (Lee 2009); severe acute HBV
+  treatment threshold (AASLD 2018: INR above 1.5 or jaundice beyond about 4 weeks); AASLD/IDSA treat acute HCV without
+  waiting; HEV in third trimester 15 to 25% maternal mortality (WHO fact sheet: up to 20 to 25%); Patra Ann Intern Med
+  2007 (Delhi); Khuroo 1981 (Kashmir). Clinical numbers (splenomegaly, serum-sickness, ALT, bilirubin) match standard
+  texts.
+- Fixed: removed the unverifiable "ISG and INASL statements on tropical liver disease" source from the India-mimics block.
+- Still uncertain: "delivery does not improve maternal survival" rests on observational series only (worded as "not
+  shown to").

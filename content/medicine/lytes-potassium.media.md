@@ -46,3 +46,14 @@ placed, no video, no active lesson (the chapter's lesson is in `lytes-hyponatrae
 9. Corrected calcium 0.8 mg/dL per 1 g/dL; calcium gluconate 10 to 20 mL for symptomatic hypocalcaemia; MgSO4 2 g IV
    over 10 to 15 minutes for torsades.
 10. Picture 2 caption: the case patient was on digoxin with AKI (from the article text); the circled leads read V3 and V4.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- UKKA guideline (2023, updated July 2026) checked: grades, insulin 10 units with 25 g glucose, 10% glucose 50 mL/h for
+  5 h if glucose below 7, glucose checks to 6 h, salbutamol 10 to 20 mg add-on, K checks at 1, 2, 4, 6, 24 h, no routine
+  bicarbonate or calcium resonium: confirmed. Fixed: calcium gluconate over 10 minutes and chloride over 5 minutes;
+  SZC recommended for severe and considered for moderate (was "for moderate and severe").
+- Fixed: DKA insulin hold threshold 3.3 to above 3.5 mmol/L (2024 ADA/EASD/JBDS hyperglycaemic crises consensus,
+  Umpierrez et al, Diabetes Care 2024).
+- Items 2, 3, 5, 6, 7, 9: standard values, unchanged. Item 8: Maurya/Kalita/Misra citation not located by search; left as
+  named by the builder, flag for the content head.
