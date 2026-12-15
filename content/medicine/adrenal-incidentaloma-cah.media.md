@@ -41,3 +41,11 @@ Picture 2's article reports adrenocortical carcinoma (Weiss score 6) on histolog
 5. India block: ICMR multicentre newborn screening study (Indian J Pediatr 2018) CAH incidence about 1 in 5,000 to
    6,000 (reported figure near 1 in 5,762): confirm.
 6. Mnemonic "1 and 7 at the start, 1 and 1 at the end" is our own wording of a common teaching aid.
+
+### Reviewer (15 Dec 2026)
+
+- Confirmed (ESE/ENSAT 2023 slides): 10 HU or less homogeneous, no further imaging; indeterminate small masses,
+  extra imaging or repeat at 12 months; growth over 20% and at least 5 mm suggests resection; MACS cut-off 50 nmol/L;
+  no repeat hormones if initially normal.
+- Confirmed: ICMR Task Force, Indian J Pediatr 2018: CAH 1 in 5,762.
+- Fixed: "adenomas do not turn into carcinomas" softened to "almost never".

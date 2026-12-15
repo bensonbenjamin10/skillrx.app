@@ -49,3 +49,32 @@ px (WebP; the S3 file names the figure g003 for the rash because PMC numbers fil
    gram-negatives 21+).
 10. Saudi Hajj/Umrah ACWY requirement still current for 2026.
 11. Neonatal regimen wording (ampicillin plus cefotaxime or gentamicin; ceftriaxone avoided).
+
+### Reviewer record (15 Dec 2026, separate agent)
+
+- 1 Confirmed as originally cited (van de Beek NEJM 2004); not changed.
+- 2 ESCMID 2016 full text not reachable (publisher blocks it); the CT criteria match the guideline as widely cited and
+  the IDSA 2004 list. Kept.
+- 3 Confirmed in NICE NG240 recommendations: IV or IM ceftriaxone or benzylpenicillin before transfer unless it delays
+  transfer (1.2.5); dexamethasone with or before the first antibiotic, still given if under 12 hours late, specialist
+  advice if later (1.8.5); continued only for pneumococcus or Hib, stopped for all other organisms including Listeria
+  (1.8.3); audiology within 4 weeks of being fit to test, preferably before discharge (1.12.7). Trap and key point
+  now give the 12-hour window.
+- 4 FIXED: "ESCMID advises stopping it in Listeria" could not be confirmed; now attributed to NICE 2024, with a
+  note that a Dutch cohort (Brouwer, van de Beek. eClinicalMedicine 2023;58:101922) suggested benefit.
+- 5 Doses match the UK joint guideline 2016 (ceftriaxone 2 g 12-hourly, amoxicillin 2 g 4-hourly, vancomycin or
+  rifampicin for resistance, chloramphenicol for anaphylaxis); IDSA vancomycin for all 2 to 50.
+- 6 FIXED from the ICMR 2019 PDF (chapter 8, tables 8.3, 8.4): ceftriaxone PLUS vancomycin 1 month to 50 years;
+  ampicillin + ceftriaxone + vancomycin over 50 or impaired CMI; meropenem first line in neonates; high-dose
+  meropenem + vancomycin for healthcare-associated meningitis. "Resistance still uncommon" removed: ICMR cites Vellore
+  CSF pneumococci 2008 to 2016, 14.9% cephalosporin-resistant. No newer ICMR edition found.
+- 7 PCV nationwide 29 Oct 2021 confirmed (PIB 1767478). ICMR confirms GBS and Listeria uncommon in Indian neonates;
+  neonatal sentence now says sepsis and meningitis (DeNIS is a sepsis cohort).
+- 8 Confirmed in UKHSA guidance (updated Nov 2026): ciprofloxacin 500 mg once first choice, acceptable in pregnancy;
+  rifampicin 600 mg 12-hourly 2 days; ceftriaxone 250 mg IM; 7 days before onset; HCW only with direct secretion
+  exposure; index case needs eradication unless given IV/IM cephalosporin; benzylpenicillin does not reliably clear.
+- 9 Consistent with NICE (meningococcus 5, Hib 7 to 10, pneumococcus 10, GBS 14, Listeria 21, Enterobacterales 21)
+  and ICMR (7, 7, 10 to 14, 2 to 3 weeks, 3 to 6 weeks, 3 weeks).
+- 10 Saudi MoH Hajj and Umrah health requirements still list ACWY (2026 pages). Kept.
+- 11 Softened to "ceftriaxone is usually avoided in neonates" (NICE allows it with BNFC checks).
+- CSF lactate: UK 2016 cut-off 35 mg/dL (about 3.9 mmol/L); now "about 3.5 to 4 mmol/L" in both topics.

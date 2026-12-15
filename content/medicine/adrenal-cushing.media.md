@@ -41,3 +41,14 @@ violaceous striae affecting left inner thigh after six months of topical clobeta
    wording; ITATSA (IADVL task force) confirmed as a real body. Dexamethasone in unlabelled herbal/ayurvedic powders
    stated generally, no figure.
 7. Pneumocystis prophylaxis in severe hypercortisolism stated as "consider".
+
+### Reviewer (15 Dec 2026)
+
+- Confirmed: Pituitary Society 2021 (Fleseriu, PMC8743006): 10 mm or more with concordant tests, no IPSS needed; 6 to 9 mm,
+  most experts advise IPSS (text and algorithm now say so; branch changed to "under 10 mm"); under 6 mm, IPSS for all;
+  gradient 2 basal, 3 stimulated. DST 1.8 µg/dL, UFC, ACTH cut-offs per ES 2008.
+- Confirmed: MoHFW Drugs and Cosmetics (Second Amendment) Rules, 23 Mar 2018, moved 14 topical steroids to Schedule H
+  (source line reworded; clobetasol is not among the 14, and the text does not claim it).
+- Fixed: UFC false positive "incomplete collection overcounted" to "collection over more than 24 hours"; exogenous row
+  now notes prednisolone cross-reacts in cortisol assays.
+- Not verified, left general: Pneumocystis "consider" (not in the 2021 consensus text read).

@@ -31,3 +31,11 @@ One line per level-1 section: what media it has, or none and why. No picture pla
    histoplasmosis, nine cases): confirm both citations and that INDEX-TB covers adrenal TB; if not, replace with an
    Indian adrenal TB series. Histoplasmosis "endemic in the Gangetic plains" stated generally.
 7. Rifampicin: hydrocortisone "commonly doubled".
+
+### Reviewer (15 Dec 2026)
+
+- INDEX-TB (Sharma et al, IJMR 2017) does not cover adrenal TB: source replaced with the Madurai series (Indian J
+  Endocrinol Metab 2022;26(1):50-54, 36 patients, TB about 13%). Text softened: TB "an important cause", autoimmune
+  now leads in some recent Indian series.
+- Confirmed: Kumar et al, Abdom Imaging 2003, adrenal histoplasmosis, nine cases.
+- Crisis doses, Synacthen cut-offs, replacement doses, ESE/ES 2024 thresholds (300 and 150 nmol/L) match the guidelines.

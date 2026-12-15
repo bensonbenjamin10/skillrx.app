@@ -31,3 +31,20 @@ video, no active lesson.
 7. HBV needlestick risk "up to about 30%" from an HBeAg-positive source (CDC 22 to 31%).
 8. Condoms "about 80% or more" protection; VMMC about 60%; HPTN 052 96%.
 9. Caesarean threshold above 1,000 copies/mL near delivery (DHHS).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Confirmed: WHO lenacapavir PrEP guideline July 2025 (IAS 2025); PURPOSE 1 zero infections, PURPOSE 2 about 96%
+   fewer than background.
+2. Fixed: WHO 2024 PEP: TDF + 3TC/FTC + DTG preferred, start ideally within 24 h and not after 72 h, retest at 4 and
+   12 weeks. NACO 2021 (text read): first dose within 2 h; after 72 h may still be used after counselling; HIV test
+   at 6 weeks, 3 months and 6 months for all. Text, trap, card and summary updated.
+3. Fixed: NACO 2021 Table 2.5.4/2.5.8: high-risk infants get AZT + NVP together for 12 weeks if breastfed, 6 weeks
+   if replacement fed (not dual 6 then NVP 6, which is the WHO option, now mentioned). Low risk = maternal VL below
+   1,000 after 32 weeks. Question, card and summary updated.
+4. Confirmed: NACO viral load at 32 to 36 weeks.
+5. Added `b-hivp-india-prep`: NACO PrEP technical guidelines 2022, not yet free in the programme as of 2025
+   (IndiaSpend); Indian generic lenacapavir, about US$40 a year from 2027 (Medical Dialogues, Nov 2026).
+6. Unverified operational-guideline name for EVTHS left as written in the source line only.
+7. Reworded: HBeAg-positive source risk "about 30% or more" (CDC: 22 to 31% clinical hepatitis, higher seroconversion).
+8, 9. Confirmed. Removed unverifiable "NACO Annual Report 2024-25" source. PrEP HIV-test interval made regimen-specific.

@@ -30,3 +30,10 @@ One line per level-1 section: what media it has, or none and why. No picture, no
 5. India block: IHCI protocol drug order (amlodipine, telmisartan, chlorthalidone); mulethi (Yashtimadhu) in the
    Ayurvedic Pharmacopoeia of India.
 6. Adrenalectomy outcomes kept equal to htn-secondary-emergencies.
+
+### Reviewer (15 Dec 2026)
+
+- Confirmed (ES 2025, Adler; CCJM 2026 summary): screen all with hypertension; screen on current drugs; confirmation may
+  be skipped when it would not change management; renin-guided MRA titration; AVS may be skipped under 35 with
+  hypokalaemia, marked excess and a unilateral adenoma; MRA preferred, amiloride only if MRA not tolerated (text fixed).
+- Familial genes (I to IV), drug effects, adrenalectomy outcomes consistent with htn-secondary-emergencies.

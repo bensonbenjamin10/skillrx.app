@@ -38,3 +38,22 @@ None.
    (Aurelius et al. 2012) did not prevent recurrence.
 9. UK joint specialist societies viral meningitis guideline citation (McGill et al. J Infect 2016;72:405-38).
 10. Drugs causing aseptic meningitis (NSAIDs, co-trimoxazole, IVIG, lamotrigine).
+
+### Reviewer record (15 Dec 2026, separate agent)
+
+- 1 Table ranges are within standard ranges (ICMR 2019 table 8.2 gives viral 10 to 1,000, TBM 50 to 1,000). Kept.
+- 2 FIXED: lactate now "about 3.5 to 4 mmol/L" (UK 2016 guideline cut-off 35 mg/dL). Procalcitonin 0.5 kept.
+- 3 FIXED: bloody tap now "roughly one white cell per 1,000 red cells" (UK 2016 guideline 1:1,000).
+- 4 IAP ACVIP 2023 schedule confirmed (Indian Pediatr, Feb 2024). MR in UIP kept.
+- 5 FIXED: "6 mL or more" could not be confirmed as a guideline figure; now "as large a volume as is safe". Marais
+  2010 and INDEX-TB 2016 citations correct.
+- 6 WHO JE fact sheet: about 1 in 250 infections severe; case fatality up to 30% (FIXED from "a quarter"); Culex
+  tritaeniorhynchus, pigs and water birds; no antiviral. NPPCJA document: SA-14-14-2, two doses from 2013, with
+  measles at 9 months and DPT booster at 16 to 24 months.
+- 7 FIXED: the NCVBDC NPPCJA document does not advise empirical doxycycline; ICMR 2019 section 8.1 does (ceftriaxone,
+  aciclovir, artesunate, doxycycline). Text and sources changed. Citation corrected to Mittal M et al. Emerg Infect
+  Dis 2017;23(8):1414-6 (the "Jain 2018 EID" paper does not exist as cited).
+- 8 Aurelius et al. 2012 (Clin Infect Dis) confirmed: valaciclovir suppression did not prevent recurrence.
+- 9 McGill et al. J Infect 2016;72:405-38 confirmed.
+- 10 Drug list matches McGill 2016 and the lamotrigine FDA warning. Kept.
+- SAH row FIXED: LP for xanthochromia at least 12 hours after onset if a CT done after 6 hours is normal.

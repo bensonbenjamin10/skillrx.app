@@ -35,3 +35,13 @@ video, no active lesson (the chapter's one lesson is in `hiv-opportunistic-infec
    unexplained anaemia/neutropenia/thrombocytopenia stage 3).
 7. "About a third present with advanced disease": WHO estimate; ranges by country.
 8. HIV and AIDS Act 2017 details and the NACO helpline 1097.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Updated: NACO estimates for 2024 (released Dec 2025): 25.61 lakh PLHIV, adult prevalence 0.20% (PIB World AIDS Day 2025 factsheet; Medical Dialogues report). Now "about 2.6 million"; "third-largest" removed (reports say second); source renamed India HIV Estimates 2025. Mizoram, Nagaland, Manipur kept (highest in every recent round).
+2. Confirmed: UNAIDS 2025 (about 40.8 million, 1.3 million new, about 630,000 deaths).
+3. Confirmed: CDC per-act table; 0.3% needlestick kept as the classic figure (CDC 0.23%).
+4. Kept: western India (Maharashtra, Goa).
+5, 6, 7, 8. Confirmed from standard sources (WHO 2007 staging, HIV Act 2017, helpline 1097).
+- Fixed: "the few people cured ... CCR5-delta32 donors" to "most of": the Geneva patient had wild-type donor cells.
+- Fixed: talaromycosis removed from the 200 row (mostly below 100); histoplasmosis marked disseminated.

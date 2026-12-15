@@ -33,3 +33,14 @@ video, no active lesson.
 6. Window periods: fourth-generation about 2 to 3 weeks (CDC: 18 to 45 days), RNA about 10 to 12 days (10 to 33).
 7. WHO HPV screening for women with HIV: from 25, every 3 to 5 years (WHO 2021 cervical screening guideline).
 8. Pre-emptive fluconazole doses (800/400/200) and ART at 2 weeks after starting fluconazole (WHO 2022).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Uncertain: NACO EID ages (the EVTHS 2024 guideline text was not readable). Note softened: DNA PCR from 6 weeks, further tests through infancy and after breastfeeding, antibody at 18 months. Removed "repeated at 6 months" (older NACO used antibody first at 6 and 12 months).
+2. Fixed: WHO 2022 cryptococcal guideline: CrAg screening strongly recommended below CD4 100, conditional below 200. All mentions changed; NACO-specific threshold removed (not verified).
+3. Confirmed: WHO 2021 VL at 6 and 12 months then yearly; >1,000 twice 3 months apart with EAC.
+4. Fixed: title is "National HIV Counselling and Testing Guidelines, 2024" (NACO, published 2025).
+5. Confirmed: HIV Act ss. 3, 5, 6, 9.
+6, 7. Confirmed (CDC window; WHO 2021 cervical screening).
+8. Confirmed: fluconazole 800 (WHO 800 to 1,200) for 2 weeks, 400 for 8 weeks, 200 after; WHO defers ART 2 weeks after a positive CrAg.
+- Fixed: algorithm branch A1 reactive, A2 non-reactive was "inconclusive"; WHO 2019 reports it negative and the NACO figure could not be read, so the branch now says "not positive, report per national algorithm".

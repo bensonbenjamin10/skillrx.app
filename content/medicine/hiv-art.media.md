@@ -30,3 +30,15 @@ video, no active lesson.
 7. TB-IRIS prednisolone dose (1.5 mg/kg/day for 2 weeks, then 0.75 mg/kg/day for 2 weeks: Meintjes 2010).
 8. NACO 2021 adopted TLD for adults and adolescents (and weight cut-off for adolescents, 30 kg).
 9. Tenofovir DF creatinine clearance cut-off (below 50 mL/min) for substitution.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Confirmed: WHO 2021 TB meningitis, ART at 4 to 8 weeks; WHO 2022 crypto meningitis, ART at 4 to 6 weeks.
+2. Fixed: WHO updated recommendations on HIV clinical management (2025, announced Jan 2026) make darunavir/r the preferred PI and allow tenofovir and abacavir reuse. Switch table, card and summary updated. NACO's current second-line drugs not verified, so not stated.
+3. Kept: SACEP (NACO term).
+4. Added: WHO 2025 recommends long-acting injectables in selected people; NACO status not verified, not stated.
+5. Confirmed.
+6. Softened: start low and titrate, consider a 1,000 mg cap (DHHS/EACS differ).
+7, 9. Confirmed.
+8. Fixed: children's cut-off for ABC/3TC/DTG is weight under 30 kg (WHO), not age 10.
+- Fixed: Treat All is WHO 2015, NACO 2017. AZT "Hb below 8" cut-off removed (sources differ).

@@ -54,3 +54,19 @@ sarcoma figures (600 px), PMC13754744 CMV retinitis (HIV-negative Good syndrome,
 9. CMV retinitis treatment: valganciclovir 900 mg bd for 21 days then 900 mg od; intravitreal ganciclovir for
    zone 1 lesions.
 10. LF-LAM in TB-HIV: criteria as in `tb-diagnosis` (cross-topic consistency).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed or fixed against WHO cryptococcal 2022, WHO AHD package, NACO 2021 (text read), DHHS OI guidelines:
+1. Confirmed: WHO 2022 induction, alternative, consolidation 800 mg 8 weeks, maintenance 200 mg, stop rule.
+2. Confirmed: therapeutic LP at 25 cm H2O; drain to 50% or 20 cm H2O (WHO 2022, DHHS).
+3. Confirmed: DHHS steroid thresholds and 21-day prednisone schedule.
+4. Fixed: NACO 2021 Table 2.9.2 stops CPT when CD4 is above 350 on two counts 6 months apart, no stage 3/4
+   condition; no viral load criterion. Start rule confirmed.
+5. Confirmed: WHO TPT 2024 allows 3HP with once-daily dolutegravir. India 3HP wording softened to "being introduced".
+6. Fixed: framework year 2023 not verifiable; year removed.
+7. Confirmed (DHHS). 8. Kept qualitative.
+9. Fixed: DHHS gives valganciclovir induction 14 to 21 days; text, card, summary now say 14 to 21.
+10. Consistent with `tb-diagnosis` and `hiv-diagnosis-monitoring`.
+Also fixed: recurrent severe bacterial pneumonia is WHO stage 4, not stage 3. CryptoDex: dexamethasone did not
+raise deaths significantly; it gave more disability and adverse events; wording changed in pearl, question, lesson.
