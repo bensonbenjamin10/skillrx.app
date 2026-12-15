@@ -48,3 +48,15 @@ No brand visible in the image (the software is named only in the source caption,
     India stated qualitatively.
 13. HERO (relugolix vs leuprolide): fewer major adverse cardiovascular events; written as "may carry less risk".
 14. NICE NG234 (2023) cited for cord compression.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+No factual errors found; no edits to the JSON.
+Confirmed: AUA 2023 amendment (5-ARI for volume over 30 mL, PSA over 1.5 or palpable enlargement; tadalafil 5 mg;
+IPSS bands); PSA PPV and density cut-offs; USPSTF 2018 C (55-69) and D (70+); EAU 2025 risk-adapted start 50 / 45
+(family history, African descent) / 40 (BRCA2), MRI before biopsy, transperineal route preferred; ERSPC about 20%;
+NCCN risk groups (simplified, accurate); proPSMA; ProtecT 15-year (Hamdy NEJM 2023); ADT 4-6 and 18-36 months;
+castrate under 50 ng/dL; ARPIs in mHSPC (abiraterone, enzalutamide, apalutamide, darolutamide) and triplet with
+docetaxel for high volume (PEACE-1, ARASENS); PROfound, VISION, ALSYMPCA; Szmulewitz JCO 2018; HERO MACE fewer with
+relugolix; NICE NG234 (Sept 2023).
+Still uncertain: item 12, exact title of the Tata Memorial guideline cited in the India cost block (kept generic).

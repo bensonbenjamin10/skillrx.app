@@ -1,0 +1,1728 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "vt-sustained",
+    "title": "Wide-complex tachycardia and sustained monomorphic VT",
+    "book": "harrisons-21e",
+    "chapter": 254,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Ventricular tachycardia",
+      "VT",
+      "Wide complex tachycardia",
+      "Broad complex tachycardia",
+      "Brugada criteria",
+      "Monomorphic VT",
+      "Implantable cardioverter-defibrillator",
+      "Fascicular VT",
+      "RVOT VT"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1919,
+      "to": 1922
+    },
+    "guidelines": [
+      "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death",
+      "2017 AHA/ACC/HRS Guideline for ventricular arrhythmias and the prevention of sudden cardiac death",
+      "European Resuscitation Council Guidelines 2025: Adult Advanced Life Support",
+      "Brugada P et al. Differential diagnosis of a regular wide-QRS tachycardia. Circulation 1991"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-vts-history",
+    "q-vts-icd"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vts-what",
+      "level": 1,
+      "text": "What sustained VT is, and why the heart behind it matters",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vts-define",
+      "content": [
+        {
+          "text": "Ventricular tachycardia (VT) is "
+        },
+        {
+          "text": "three or more consecutive beats from the ventricles at over 100 a minute",
+          "bold": true
+        },
+        {
+          "text": ". It is "
+        },
+        {
+          "text": "sustained",
+          "bold": true
+        },
+        {
+          "text": " if it lasts "
+        },
+        {
+          "text": "more than 30 seconds or must be stopped sooner",
+          "bold": true
+        },
+        {
+          "text": " because the patient collapses. "
+        },
+        {
+          "text": "Monomorphic",
+          "bold": true
+        },
+        {
+          "text": " VT has one QRS shape beat after beat, because it comes from one stable circuit or focus. "
+        },
+        {
+          "text": "Polymorphic",
+          "bold": true
+        },
+        {
+          "text": " VT changes shape from beat to beat and is taught in the note on polymorphic VT and VF (vt-polymorphic-vf)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vts-scar",
+      "content": [
+        {
+          "text": "Most sustained monomorphic VT is "
+        },
+        {
+          "text": "re-entry around scar",
+          "bold": true
+        },
+        {
+          "text": ". After a myocardial infarction, strands of surviving muscle thread through the scar and its border; they conduct slowly and form the protected channel of a circuit. This VT can appear "
+        },
+        {
+          "text": "months or years after the infarct",
+          "bold": true
+        },
+        {
+          "text": ", often when the ejection fraction is low. The same mechanism works in non-ischaemic scar: "
+        },
+        {
+          "text": "dilated cardiomyopathy, arrhythmogenic right ventricular cardiomyopathy (ARVC), cardiac sarcoidosis, Chagas disease, hypertrophic cardiomyopathy and repaired tetralogy of Fallot",
+          "bold": true
+        },
+        {
+          "text": ". A distinct form in dilated hearts is "
+        },
+        {
+          "text": "bundle branch re-entry",
+          "bold": true
+        },
+        {
+          "text": ", which runs down one bundle and up the other and is cured by ablating the right bundle."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vts-idio-table",
+      "caption": "VT in a structurally normal heart (idiopathic VT)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "ECG during VT",
+        "Who and when",
+        "Responds to"
+      ],
+      "rows": [
+        {
+          "id": "r-ot",
+          "cells": [
+            "Outflow tract VT (most often right ventricular outflow tract)",
+            "LBBB-like with an inferior axis (tall R in II, III, aVF)",
+            "Young to middle-aged; exercise or stress; often runs of ectopics",
+            "Adenosine, beta-blockers, verapamil; ablation cures most"
+          ]
+        },
+        {
+          "id": "r-fasc",
+          "cells": [
+            "Fascicular (left posterior fascicle) VT",
+            "RBBB-like with a left superior axis; QRS only modestly wide",
+            "Young men; often mistaken for SVT",
+            "IV verapamil; ablation cures most"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vts-normal-pearl",
+      "content": [
+        {
+          "text": "Idiopathic VT has a "
+        },
+        {
+          "text": "good prognosis",
+          "bold": true
+        },
+        {
+          "text": " because the heart is normal: it is cured by ablation and seldom causes sudden death. So the first question in any VT is "
+        },
+        {
+          "text": "'what is the heart like?'",
+          "bold": true
+        },
+        {
+          "text": ": an echo, and an MRI if the echo is normal but the story is not."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-fasc",
+      "questionId": "q-vts-fasc"
+    },
+    {
+      "type": "india",
+      "id": "b-vts-india",
+      "content": [
+        {
+          "text": "Indians develop coronary disease younger, so "
+        },
+        {
+          "text": "post-infarct scar VT",
+          "bold": true
+        },
+        {
+          "text": " is met in patients in their 40s and 50s. Cardiac sarcoidosis is an important cause of VT and heart block in young adults and is easily mistaken for tuberculosis in India: granulomas on a node biopsy may lead to empirical anti-TB treatment while the heart scar grows. "
+        },
+        {
+          "text": "ICD uptake is very low",
+          "bold": true
+        },
+        {
+          "text": " in India, mainly from cost; ICD implantation is listed in "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": " cardiology packages, and every eligible patient should be told so."
+        }
+      ],
+      "sources": [
+        "Prabhakaran D et al. Cardiovascular diseases in India. Circulation 2016",
+        "National Health Authority: Ayushman Bharat PM-JAY Health Benefit Packages 2022",
+        "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-rvot",
+      "questionId": "q-vts-rvot"
+    },
+    {
+      "type": "heading",
+      "id": "h-vts-wct",
+      "level": 1,
+      "text": "Wide-complex tachycardia: VT until proven otherwise",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-vts-ddx",
+      "content": [
+        {
+          "text": "A regular wide-complex tachycardia (QRS 120 ms or more) is one of four things: "
+        },
+        {
+          "text": "VT",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "SVT with bundle branch block or aberrancy",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "SVT conducted over an accessory pathway",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "paced rhythm",
+          "bold": true
+        },
+        {
+          "text": ". Remember also "
+        },
+        {
+          "text": "hyperkalaemia and sodium-channel blocker poisoning",
+          "bold": true
+        },
+        {
+          "text": " (tricyclics, flecainide), which widen the QRS of any rhythm (see the note on potassium, lytes-potassium). In unselected adults "
+        },
+        {
+          "text": "about 80% are VT",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "over 90% if the patient has had an infarct",
+          "bold": true
+        },
+        {
+          "text": " or has structural heart disease."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vts-stable-trap",
+      "title": "Where people go wrong: 'he is talking and his pressure is fine, so it is SVT'",
+      "content": [
+        {
+          "text": "A good blood pressure does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " make a wide-complex tachycardia supraventricular; many patients tolerate VT for hours. Age over 35 and a history of infarction or heart failure point strongly to VT. Calling it SVT leads to "
+        },
+        {
+          "text": "IV verapamil",
+          "bold": true
+        },
+        {
+          "text": ", which in VT can cause profound hypotension and cardiac arrest. "
+        },
+        {
+          "text": "When in doubt, treat as VT.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vts-signs",
+      "content": [
+        {
+          "text": "Some findings "
+        },
+        {
+          "text": "prove",
+          "bold": true
+        },
+        {
+          "text": " VT. "
+        },
+        {
+          "text": "AV dissociation",
+          "bold": true
+        },
+        {
+          "text": ": P waves marching through at their own slower rate, unrelated to the QRS; at the bedside, "
+        },
+        {
+          "text": "irregular cannon 'a' waves",
+          "bold": true
+        },
+        {
+          "text": " in the neck and a first heart sound that changes in loudness. "
+        },
+        {
+          "text": "Capture beats",
+          "bold": true
+        },
+        {
+          "text": ": a sinus impulse gets through and produces one normal narrow beat. "
+        },
+        {
+          "text": "Fusion beats",
+          "bold": true
+        },
+        {
+          "text": ": a sinus and a ventricular impulse meet and produce a hybrid QRS. Other strong pointers: a "
+        },
+        {
+          "text": "very wide QRS",
+          "bold": true
+        },
+        {
+          "text": " (over 140 ms with RBBB shape, over 160 ms with LBBB shape), a "
+        },
+        {
+          "text": "'northwest' axis",
+          "bold": true
+        },
+        {
+          "text": " (between -90 and ±180 degrees), and "
+        },
+        {
+          "text": "precordial concordance",
+          "bold": true
+        },
+        {
+          "text": " (all QRS complexes in V1 to V6 pointing the same way)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-vts-avd-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f32c8642118431e0eafa1f33c90ed91040406553790cc0696ec8fd82c236adf2",
+        "width": 760,
+        "height": 423
+      },
+      "alt": "12-lead ECG with a regular broad-complex tachycardia at about 124 a minute. Yellow arrowheads in a lower rhythm strip mark P waves falling at points unrelated to the QRS complexes; orange arrows in aVR mark a dominant positive R wave.",
+      "caption": "VT with AV dissociation: a regular broad-complex tachycardia (QRS about 160 ms). The arrowheads mark P waves that come at their own rate, unrelated to the QRS, which proves the rhythm is ventricular. The arrows mark a dominant R wave in aVR, another VT sign. In this patient the VT came from flecainide toxicity.",
+      "source": {
+        "origin": "open-licence",
+        "title": "ECG of broad-complex tachycardia showing atrioventricular dissociation and a dominant R wave in aVR (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12342815/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Eur Heart J Case Rep 2025;9(8):ytaf368, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-history",
+      "questionId": "q-vts-history"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vts-brugada",
+      "title": "The Brugada algorithm for a regular wide-complex tachycardia",
+      "nodes": [
+        {
+          "id": "n-rs",
+          "text": "Is an RS complex absent from all precordial leads (V1 to V6)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "VT."
+            },
+            {
+              "label": "No",
+              "to": "n-rsint"
+            }
+          ]
+        },
+        {
+          "id": "n-rsint",
+          "text": "In any precordial lead, is the RS interval (start of R to the nadir of S) over 100 ms?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "VT."
+            },
+            {
+              "label": "No",
+              "to": "n-avd"
+            }
+          ]
+        },
+        {
+          "id": "n-avd",
+          "text": "Is there AV dissociation?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "VT."
+            },
+            {
+              "label": "No",
+              "to": "n-morph"
+            }
+          ]
+        },
+        {
+          "id": "n-morph",
+          "text": "Do V1-V2 and V6 both meet the VT morphology criteria for an RBBB-like or LBBB-like QRS?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "VT."
+            },
+            {
+              "label": "No",
+              "outcome": "SVT with aberrancy is likely; if any doubt remains, treat as VT."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vts-brugada-notes",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Brugada criteria",
+          "bold": true
+        },
+        {
+          "text": " (1991) ask four questions in order and stop at the first 'yes'. They were very accurate in the original series but less so in later ones, and "
+        },
+        {
+          "text": "they do not separate VT from pre-excited tachycardia",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "Vereckei aVR algorithm",
+          "bold": true
+        },
+        {
+          "text": " uses one lead: an "
+        },
+        {
+          "text": "initial R wave in aVR",
+          "bold": true
+        },
+        {
+          "text": ", an initial r or q wider than 40 ms, or a notch on the downstroke of a negative QRS all favour VT. No rule beats the history: "
+        },
+        {
+          "text": "structural heart disease plus a wide tachycardia is VT",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-brugada",
+      "questionId": "q-vts-brugada"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-capture",
+      "questionId": "q-vts-capture"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-vts-lesson",
+      "title": "A wide, regular tachycardia in a man with an old infarct",
+      "minutes": 7,
+      "reason": "Wide-complex tachycardia is a chain of calls under pressure: read the ECG, resist the SVT label, pick a safe treatment, then plan prevention. Making the calls in order teaches the logic better than reading the rules.",
+      "intro": "Read his ECG, choose a safe treatment, then plan what keeps him alive.",
+      "case": [
+        {
+          "text": "A 64-year-old man, "
+        },
+        {
+          "text": "anterior MI 6 years ago",
+          "bold": true
+        },
+        {
+          "text": ", has palpitations for an hour. Pulse 168 regular, "
+        },
+        {
+          "text": "BP 118/74",
+          "bold": true
+        },
+        {
+          "text": ", alert. ECG: regular wide-complex tachycardia, QRS 160 ms."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-ecg",
+          "prompt": "Sort each ECG finding: does it point to VT or not help?",
+          "hint": "Ask whether the finding shows the ventricles working on their own.",
+          "why": [
+            {
+              "text": "AV dissociation, capture and fusion beats, concordance, a northwest axis and an RS interval over 100 ms all point to VT. A regular rate and a BP of 118 tell you nothing about origin."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-vt",
+              "label": "Points to VT"
+            },
+            {
+              "id": "bin-none",
+              "label": "Does not help"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-avd",
+              "text": "P waves at 80 a minute unrelated to the QRS",
+              "bin": "bin-vt",
+              "why": "AV dissociation proves VT."
+            },
+            {
+              "id": "it-fusion",
+              "text": "One hybrid beat between a narrow and a wide shape",
+              "bin": "bin-vt",
+              "why": "A fusion beat proves VT."
+            },
+            {
+              "id": "it-concord",
+              "text": "All precordial QRS complexes negative",
+              "bin": "bin-vt",
+              "why": "Negative concordance: no RS in any precordial lead, step 1 of Brugada."
+            },
+            {
+              "id": "it-regular",
+              "text": "Perfectly regular rhythm",
+              "bin": "bin-none",
+              "why": "Both VT and SVT are usually regular."
+            },
+            {
+              "id": "it-bp",
+              "text": "Blood pressure 118/74",
+              "bin": "bin-none",
+              "why": "Stability does not exclude VT."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "He stays stable. Which treatment is wrong here?",
+          "hint": "One drug can drop the pressure badly in VT.",
+          "why": [
+            {
+              "text": "IV verapamil in VT can cause collapse and arrest. Synchronised cardioversion under sedation, IV procainamide or IV amiodarone are all reasonable."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-verap",
+              "text": "IV verapamil, to test whether it is SVT",
+              "right": true
+            },
+            {
+              "id": "op-dc",
+              "text": "Synchronised cardioversion under sedation",
+              "why": "ESC 2022 makes cardioversion first-line for tolerated VT when sedation risk is low: a right choice."
+            },
+            {
+              "id": "op-proc",
+              "text": "IV procainamide",
+              "why": "A reasonable drug for tolerated monomorphic VT (ESC 2022), where available."
+            },
+            {
+              "id": "op-amio",
+              "text": "IV amiodarone",
+              "why": "Reasonable in structural heart disease, though slower to act."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-labs",
+          "prompt": "While preparing for cardioversion, which blood test changes immediate management most?",
+          "hint": "Think of what makes VT more likely to recur after the shock.",
+          "why": [
+            {
+              "text": "Correct "
+            },
+            {
+              "text": "potassium to about 4.5 or more and give magnesium",
+              "bold": true
+            },
+            {
+              "text": "; low levels make VT recur."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-k",
+              "text": "Potassium and magnesium",
+              "right": true
+            },
+            {
+              "id": "op-trop",
+              "text": "Troponin",
+              "why": "A small rise is expected after VT; monomorphic VT is usually scar, not acute ischaemia."
+            },
+            {
+              "id": "op-tsh",
+              "text": "Thyroid function",
+              "why": "Worth checking later; it changes nothing in the next hour."
+            },
+            {
+              "id": "op-bnp",
+              "text": "NT-proBNP",
+              "why": "It will be high and does not change the acute plan."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-icd",
+          "prompt": "He is cardioverted to sinus rhythm. Echo shows an LVEF of 30% with an anterior scar. Coronary angiography shows no new lesion. What protects him long-term?",
+          "adds": [
+            {
+              "text": "Echo: LVEF 30%, anterior akinesia. Angiogram: old LAD occlusion, nothing new."
+            }
+          ],
+          "why": [
+            {
+              "text": "Sustained VT in a scarred ventricle with no reversible cause is a secondary-prevention indication for an ICD."
+            }
+          ],
+          "answer": [
+            {
+              "text": "An ICD (secondary prevention)",
+              "bold": true
+            },
+            {
+              "text": ", with optimal heart failure therapy including a beta-blocker. If VT recurs despite amiodarone, "
+            },
+            {
+              "text": "catheter ablation",
+              "bold": true
+            },
+            {
+              "text": " is preferred to escalating drugs (ESC 2022)."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A wide regular tachycardia after a myocardial infarction is VT until proven otherwise, even when the blood pressure is normal. AV dissociation, capture and fusion beats and precordial concordance prove or strongly support VT. Never give IV verapamil to test for SVT. A tolerated VT is treated with synchronised cardioversion under sedation (ESC 2022 first-line when sedation risk is low), or IV procainamide or amiodarone; correct potassium and magnesium. With a scarred ventricle and no reversible cause, implant an ICD, and ablate recurrent VT rather than escalating drugs."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-vts-acute",
+      "level": 1,
+      "text": "Treating the attack",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vts-acute-unstable",
+      "content": [
+        {
+          "text": "No pulse",
+          "bold": true
+        },
+        {
+          "text": ": this is a cardiac arrest; defibrillate and follow ALS (see the note on cardiac arrest, arrest-resuscitation). "
+        },
+        {
+          "text": "Pulse but unstable",
+          "bold": true
+        },
+        {
+          "text": " (shock, syncope, ischaemic chest pain, heart failure): "
+        },
+        {
+          "text": "synchronised DC cardioversion",
+          "bold": true
+        },
+        {
+          "text": " under sedation. ERC 2025 allows up to "
+        },
+        {
+          "text": "three attempts",
+          "bold": true
+        },
+        {
+          "text": "; if they fail, give "
+        },
+        {
+          "text": "amiodarone 300 mg IV over 10 to 20 minutes",
+          "bold": true
+        },
+        {
+          "text": " and shock again."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vts-acute-stable",
+      "content": [
+        {
+          "text": "Pulse and stable",
+          "bold": true
+        },
+        {
+          "text": ": ESC 2022 makes "
+        },
+        {
+          "text": "synchronised cardioversion first-line",
+          "bold": true
+        },
+        {
+          "text": " when the risk of sedation is low, because it works fast and reliably. Drug options are "
+        },
+        {
+          "text": "IV procainamide",
+          "bold": true
+        },
+        {
+          "text": " (the PROCAMIO trial found it ended VT more often, with fewer major adverse events, than amiodarone) and "
+        },
+        {
+          "text": "IV amiodarone",
+          "bold": true
+        },
+        {
+          "text": " for patients with structural heart disease. "
+        },
+        {
+          "text": "Lidocaine",
+          "bold": true
+        },
+        {
+          "text": " helps when VT is driven by acute ischaemia. For idiopathic VT, use "
+        },
+        {
+          "text": "IV verapamil for fascicular VT",
+          "bold": true
+        },
+        {
+          "text": " and a beta-blocker or verapamil for outflow tract VT. In every case "
+        },
+        {
+          "text": "correct potassium (to 4.5 to 5) and give magnesium",
+          "bold": true
+        },
+        {
+          "text": ", and look for ischaemia, heart failure, drugs and thyroid disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-unstable",
+      "questionId": "q-vts-unstable"
+    },
+    {
+      "type": "text",
+      "id": "b-vts-storm-brief",
+      "content": [
+        {
+          "text": "Three or more episodes of sustained VT in 24 hours is an "
+        },
+        {
+          "text": "electrical storm",
+          "bold": true
+        },
+        {
+          "text": ". It needs sedation, a beta-blocker, amiodarone, correction of triggers and often urgent ablation; it is taught with polymorphic VT in the note vt-polymorphic-vf."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-stable",
+      "questionId": "q-vts-stable"
+    },
+    {
+      "type": "heading",
+      "id": "h-vts-prevent",
+      "level": 1,
+      "text": "Preventing the next one: ICD, ablation and drugs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vts-icd-secondary",
+      "content": [
+        {
+          "text": "Secondary prevention",
+          "bold": true
+        },
+        {
+          "text": ": an "
+        },
+        {
+          "text": "ICD",
+          "bold": true
+        },
+        {
+          "text": " is recommended for survivors of VF or of haemodynamically not-tolerated VT "
+        },
+        {
+          "text": "without a reversible cause",
+          "bold": true
+        },
+        {
+          "text": ", and for sustained VT with structural heart disease (ESC 2022, class I), when the patient is expected to live more than a year in reasonable health. Trials showed that the ICD lowers mortality more than amiodarone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vts-icd-primary",
+      "content": [
+        {
+          "text": "Primary prevention",
+          "bold": true
+        },
+        {
+          "text": " (no arrhythmia yet): an ICD is recommended in "
+        },
+        {
+          "text": "ischaemic cardiomyopathy with an LVEF of 35% or less and NYHA class II or III despite at least 3 months of optimal medical therapy",
+          "bold": true
+        },
+        {
+          "text": " (ESC 2022, class I). For "
+        },
+        {
+          "text": "non-ischaemic dilated cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": " the evidence is weaker and ESC 2022 makes it class IIa, guided by extra risk markers such as scar on MRI and high-risk genes (LMNA, for example). "
+        },
+        {
+          "text": "Do not implant a primary-prevention ICD within 40 days of an infarct",
+          "bold": true
+        },
+        {
+          "text": ": trials of early ICDs showed no survival benefit. A "
+        },
+        {
+          "text": "wearable defibrillator",
+          "bold": true
+        },
+        {
+          "text": " can bridge this period in selected patients."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vts-ablation",
+      "content": [
+        {
+          "text": "Catheter ablation",
+          "bold": true
+        },
+        {
+          "text": " targets the scar channels. In ischaemic heart disease with "
+        },
+        {
+          "text": "recurrent symptomatic monomorphic VT despite amiodarone",
+          "bold": true
+        },
+        {
+          "text": ", ESC 2022 recommends "
+        },
+        {
+          "text": "ablation over escalating drug therapy",
+          "bold": true
+        },
+        {
+          "text": " (class I), based on the VANISH trial. ESC 2022 also allows ablation in experienced centres "
+        },
+        {
+          "text": "instead of an ICD",
+          "bold": true
+        },
+        {
+          "text": " for selected patients with ischaemic heart disease, well-tolerated monomorphic VT and a preserved or only mildly reduced LVEF (40% or more). For idiopathic outflow tract and fascicular VT, ablation is the cure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-icd",
+      "questionId": "q-vts-icd"
+    },
+    {
+      "type": "text",
+      "id": "b-vts-drugs",
+      "content": [
+        {
+          "text": "Drugs reduce VT and shocks but do not replace the ICD. "
+        },
+        {
+          "text": "Beta-blockers",
+          "bold": true
+        },
+        {
+          "text": " are the base for all. "
+        },
+        {
+          "text": "Amiodarone",
+          "bold": true
+        },
+        {
+          "text": " (watch thyroid, lung, liver and eyes) and "
+        },
+        {
+          "text": "sotalol",
+          "bold": true
+        },
+        {
+          "text": " (watch the QT and kidneys) reduce ICD shocks. "
+        },
+        {
+          "text": "Class IC drugs (flecainide, propafenone) are avoided after an infarct or with a scarred ventricle",
+          "bold": true
+        },
+        {
+          "text": ": in the CAST trial they raised mortality. Treat the heart failure fully: optimal therapy itself lowers sudden death."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vts-ablate",
+      "questionId": "q-vts-ablate"
+    },
+    {
+      "type": "summary",
+      "id": "b-vts-summary",
+      "points": [
+        {
+          "id": "p-define",
+          "text": [
+            {
+              "text": "Sustained VT: over 30 seconds or needing termination; monomorphic means one stable circuit, usually scar."
+            }
+          ]
+        },
+        {
+          "id": "p-causes",
+          "text": [
+            {
+              "text": "Scar: old MI, DCM, ARVC, sarcoid, HCM, repaired tetralogy. Normal heart: outflow tract (LBBB, inferior axis) and fascicular (RBBB, superior axis, verapamil)."
+            }
+          ]
+        },
+        {
+          "id": "p-wct",
+          "text": [
+            {
+              "text": "Wide tachycardia is VT until proven otherwise: about 80% overall, over 90% after an MI. Stability proves nothing."
+            }
+          ]
+        },
+        {
+          "id": "p-signs",
+          "text": [
+            {
+              "text": "AV dissociation, capture and fusion beats prove VT; concordance, northwest axis and very wide QRS support it."
+            }
+          ]
+        },
+        {
+          "id": "p-brugada",
+          "text": [
+            {
+              "text": "Brugada: no RS in V1 to V6, RS over 100 ms, AV dissociation, morphology. Stop at the first yes."
+            }
+          ]
+        },
+        {
+          "id": "p-acute",
+          "text": [
+            {
+              "text": "No pulse: ALS. Unstable: synchronised shocks x3, then amiodarone 300 mg. Stable: cardiovert, or procainamide or amiodarone. Never verapamil unless fascicular VT is certain."
+            }
+          ]
+        },
+        {
+          "id": "p-icd",
+          "text": [
+            {
+              "text": "ICD for VF or not-tolerated VT without a reversible cause; primary prevention at LVEF 35% or less after 3 months of therapy, not within 40 days of an MI."
+            }
+          ]
+        },
+        {
+          "id": "p-ablate",
+          "text": [
+            {
+              "text": "Recurrent VT despite amiodarone in IHD: ablate (VANISH). No class IC drugs after an MI."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vts-fasc",
+      "stem": "A 22-year-old man has a regular tachycardia at 180 with a QRS of 130 ms, RBBB morphology and a left superior axis. His echo is normal. Adenosine does nothing. What is the likely diagnosis and the drug that usually ends it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AVNRT with aberrancy; give more adenosine"
+        },
+        {
+          "key": "B",
+          "text": "Fascicular VT; IV verapamil"
+        },
+        {
+          "key": "C",
+          "text": "Outflow tract VT; IV lidocaine"
+        },
+        {
+          "key": "D",
+          "text": "Antidromic AVRT; IV digoxin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A modestly wide QRS in a young man feels like SVT with aberrancy, and that is the classic mistake. But RBBB with a left superior axis in a normal heart, unmoved by adenosine, is the fascicular VT pattern.",
+          "C": "Outflow tract VT is the other idiopathic VT, but it is LBBB-like with an inferior axis and often responds to adenosine.",
+          "D": "Antidromic AVRT is wide, but digoxin is dangerous with a pathway, and the pattern here is fascicular."
+        },
+        "whyRight": "**Fascicular VT** arises near the left posterior fascicle, so it looks like **RBBB with a left superior axis** and is only modestly wide. It is typically **verapamil-sensitive**, a rare situation where verapamil is right for a wide-complex tachycardia, and only once the diagnosis is secure.",
+        "memoryCues": [
+          "Fascicular: RBBB, superior axis, verapamil.",
+          "Outflow tract: LBBB, inferior axis, adenosine."
+        ],
+        "allOptions": {
+          "A": "The classic misdiagnosis.",
+          "B": "Correct.",
+          "C": "Different pattern and drug.",
+          "D": "Harmful with a pathway."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Sustained Ventricular Tachycardia"
+          },
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "vt",
+        "idiopathic"
+      ],
+      "teaches": [
+        "b-vts-idio-table"
+      ]
+    },
+    {
+      "id": "q-vts-rvot",
+      "stem": "A 30-year-old woman has palpitations on exertion. Holter shows runs of a wide-complex tachycardia with LBBB morphology and tall R waves in II, III and aVF. Echo and cardiac MRI are normal. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right ventricular outflow tract VT"
+        },
+        {
+          "key": "B",
+          "text": "Arrhythmogenic right ventricular cardiomyopathy"
+        },
+        {
+          "key": "C",
+          "text": "Fascicular VT"
+        },
+        {
+          "key": "D",
+          "text": "Scar-related VT"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "ARVC also gives LBBB-type VT and must be excluded, which is why it tempts. But it shows on the MRI as a dilated, scarred right ventricle, and this MRI is normal.",
+          "C": "Fascicular VT is the other idiopathic VT, but it is RBBB-like with a superior axis.",
+          "D": "Scar VT needs scar; the MRI shows none."
+        },
+        "whyRight": "LBBB morphology with an **inferior axis** in a **normal heart**, provoked by exercise, is **outflow tract VT**, usually from the right ventricular outflow tract. It is triggered activity driven by cAMP, so beta-blockers, verapamil and adenosine can suppress it, and ablation cures most.",
+        "memoryCues": [
+          "LBBB and inferior axis in a normal heart: RVOT VT.",
+          "Exclude ARVC with an MRI first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "MRI would be abnormal.",
+          "C": "RBBB, superior axis.",
+          "D": "Needs scar."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Sustained Ventricular Tachycardia"
+          },
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "idiopathic"
+      ],
+      "teaches": [
+        "b-vts-idio-table",
+        "b-vts-normal-pearl"
+      ]
+    },
+    {
+      "id": "q-vts-history",
+      "stem": "A 62-year-old man who had an anterior infarct 4 years ago has palpitations. Pulse 170 regular, BP 128/80, alert. The ECG shows a regular wide-complex tachycardia, QRS 150 ms. What is the most likely rhythm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SVT with aberrancy, because he is haemodynamically stable"
+        },
+        {
+          "key": "B",
+          "text": "Ventricular tachycardia"
+        },
+        {
+          "key": "C",
+          "text": "Sinus tachycardia with a bundle branch block"
+        },
+        {
+          "key": "D",
+          "text": "Atrial flutter with 2:1 block and aberrancy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stability feels like it rules out VT, but VT is often well tolerated. Stability tells you nothing about the origin.",
+          "C": "Sinus tachycardia at 170 in a resting patient with no trigger is unlikely, and the history points elsewhere.",
+          "D": "Flutter with aberrancy is possible at 150, but at 170 and with an old infarct, VT is far more likely."
+        },
+        "whyRight": "With a **previous infarct**, over 90% of wide-complex tachycardias are **VT**. Haemodynamic stability does not change that. Treat as VT.",
+        "memoryCues": [
+          "Old MI plus wide tachycardia: VT.",
+          "Stable does not mean SVT."
+        ],
+        "allOptions": {
+          "A": "The classic trap.",
+          "B": "Correct.",
+          "C": "Unlikely.",
+          "D": "Less likely than VT."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Sustained Ventricular Tachycardia"
+          },
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          },
+          {
+            "source": "European Resuscitation Council Guidelines 2025: Adult Advanced Life Support"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vt",
+        "wct"
+      ],
+      "teaches": [
+        "b-vts-ddx",
+        "b-vts-stable-trap"
+      ]
+    },
+    {
+      "id": "q-vts-brugada",
+      "stem": "In a regular wide-complex tachycardia, V1 to V6 all show RS complexes. In V4 the interval from the start of the R wave to the deepest point of the S wave is 120 ms. Using the Brugada algorithm, what is the conclusion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SVT with aberrancy, because RS complexes are present"
+        },
+        {
+          "key": "B",
+          "text": "VT"
+        },
+        {
+          "key": "C",
+          "text": "Go on to look for AV dissociation before deciding"
+        },
+        {
+          "key": "D",
+          "text": "Pre-excited tachycardia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RS complexes being present only passes the first step; the second step still has to be checked.",
+          "C": "AV dissociation is step 3; the algorithm stops at the first positive step, which is step 2 here.",
+          "D": "The Brugada criteria cannot identify pre-excited tachycardia; nothing here points to it."
+        },
+        "whyRight": "Step 1 is negative (RS complexes present), but **step 2 is positive: an RS interval over 100 ms in any precordial lead means VT**. The algorithm stops at the first positive answer.",
+        "memoryCues": [
+          "Brugada: no RS, long RS, AV dissociation, morphology.",
+          "Stop at the first yes."
+        ],
+        "allOptions": {
+          "A": "Step 1 only.",
+          "B": "Correct: step 2 positive.",
+          "C": "Already decided.",
+          "D": "Not assessable."
+        },
+        "references": [
+          {
+            "source": "Brugada P et al. Differential diagnosis of a regular wide-QRS tachycardia. Circulation 1991"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "wct",
+        "ecg"
+      ],
+      "teaches": [
+        "b-vts-brugada"
+      ]
+    },
+    {
+      "id": "q-vts-capture",
+      "stem": "On a rhythm strip of a wide-complex tachycardia, one beat is narrow and comes slightly early, and another has a shape halfway between the narrow beat and the wide ones. What do these beats show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SVT with rate-related aberrancy"
+        },
+        {
+          "key": "B",
+          "text": "Capture and fusion beats, which prove VT"
+        },
+        {
+          "key": "C",
+          "text": "Ventricular ectopics during SVT"
+        },
+        {
+          "key": "D",
+          "text": "Intermittent pre-excitation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A narrow beat appearing among wide ones looks like the bundle branch recovering. But in aberrancy the narrow beat would be the tachycardia conducting normally, not a single early beat.",
+          "C": "Ectopics would be wider, not narrower, than the beats around them.",
+          "D": "Intermittent pre-excitation is a sinus-rhythm finding in WPW, not a pattern within a wide tachycardia."
+        },
+        "whyRight": "A **capture beat** is a sinus impulse that reaches the ventricles through the normal system, giving one narrow beat; a **fusion beat** is a hybrid of sinus and ventricular activation. Both mean the atria are independent of the ventricles: **AV dissociation, which proves VT**.",
+        "memoryCues": [
+          "Capture and fusion: the sinus node knocking on the door of a VT."
+        ],
+        "allOptions": {
+          "A": "Not the mechanism.",
+          "B": "Correct.",
+          "C": "Would be wider.",
+          "D": "Sinus-rhythm finding."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Sustained Ventricular Tachycardia"
+          },
+          {
+            "source": "Brugada P et al. Differential diagnosis of a regular wide-QRS tachycardia. Circulation 1991"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "ecg"
+      ],
+      "teaches": [
+        "b-vts-signs"
+      ]
+    },
+    {
+      "id": "q-vts-unstable",
+      "stem": "A man with a regular wide-complex tachycardia at 190 has a BP of 75/40 mmHg and is drowsy, with a palpable pulse. Three synchronised shocks have failed. What does ERC 2025 recommend next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unsynchronised shock at maximum energy"
+        },
+        {
+          "key": "B",
+          "text": "Amiodarone 300 mg IV over 10 to 20 minutes, then a further synchronised shock"
+        },
+        {
+          "key": "C",
+          "text": "Adrenaline 1 mg IV"
+        },
+        {
+          "key": "D",
+          "text": "IV verapamil 5 mg"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Unsynchronised shocks are for pulseless VT and VF; with a pulse, a shock on the T wave can cause VF.",
+          "C": "Adrenaline is a cardiac arrest drug; he has a pulse.",
+          "D": "Verapamil in VT causes collapse."
+        },
+        "whyRight": "For VT with a pulse and adverse features, ERC gives **up to three synchronised shocks**; if they fail, **amiodarone 300 mg IV over 10 to 20 minutes** and then shock again.",
+        "memoryCues": [
+          "Pulse plus adverse features: synchronised shock x3, then amiodarone 300 mg."
+        ],
+        "allOptions": {
+          "A": "For pulseless rhythms.",
+          "B": "Correct.",
+          "C": "Arrest only.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "European Resuscitation Council Guidelines 2025: Adult Advanced Life Support"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "acute",
+        "als"
+      ],
+      "teaches": [
+        "b-vts-acute-unstable"
+      ]
+    },
+    {
+      "id": "q-vts-stable",
+      "stem": "A 58-year-old with ischaemic cardiomyopathy has sustained monomorphic VT at 160, BP 116/70, alert. An anaesthetist is present and the sedation risk is low. What does ESC 2022 recommend first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV verapamil"
+        },
+        {
+          "key": "B",
+          "text": "IV adenosine to clarify the rhythm"
+        },
+        {
+          "key": "C",
+          "text": "Synchronised DC cardioversion"
+        },
+        {
+          "key": "D",
+          "text": "Oral sotalol and observation"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Verapamil may be tried to 'see if it is SVT', but in VT with structural disease it can cause cardiovascular collapse.",
+          "B": "Adenosine is sometimes used for a stable regular wide-complex tachycardia of unclear origin, but here the diagnosis is not in doubt and it will not stop scar VT.",
+          "D": "Oral drugs are too slow for an ongoing sustained VT."
+        },
+        "whyRight": "In **tolerated sustained monomorphic VT** with low sedation risk, **synchronised cardioversion is first-line** in ESC 2022: fast and reliable. IV procainamide or amiodarone are the drug options.",
+        "memoryCues": [
+          "Tolerated VT, low sedation risk: cardiovert."
+        ],
+        "allOptions": {
+          "A": "Dangerous in VT.",
+          "B": "Not useful for scar VT.",
+          "C": "Correct.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "acute"
+      ],
+      "teaches": [
+        "b-vts-acute-stable"
+      ]
+    },
+    {
+      "id": "q-vts-icd",
+      "stem": "A 59-year-old man was resuscitated from sustained VT with syncope 10 days ago. There was no acute infarct and his potassium was normal. LVEF is 32% from an old inferior infarct. What is recommended?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait 40 days after the event and re-measure the LVEF before deciding"
+        },
+        {
+          "key": "B",
+          "text": "Amiodarone alone"
+        },
+        {
+          "key": "C",
+          "text": "An ICD before discharge (secondary prevention)"
+        },
+        {
+          "key": "D",
+          "text": "A wearable defibrillator only"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 40-day wait applies to primary-prevention ICDs after an acute infarct. He has had an arrhythmic event with no reversible cause: that is secondary prevention.",
+          "B": "Amiodarone suppresses VT but lowers mortality less than an ICD; it is an add-on, not a substitute.",
+          "D": "A wearable defibrillator bridges the waiting period for primary prevention; he does not need to wait."
+        },
+        "whyRight": "**Haemodynamically not-tolerated VT without a reversible cause** is a **class I secondary-prevention indication** for an ICD, whatever the time since the old infarct. The 40-day rule is for primary prevention after a new infarct.",
+        "memoryCues": [
+          "Arrest or syncopal VT, no reversible cause: ICD.",
+          "40 days applies to primary prevention after an MI."
+        ],
+        "allOptions": {
+          "A": "Primary-prevention rule.",
+          "B": "Inferior to ICD.",
+          "C": "Correct.",
+          "D": "Bridge only."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          },
+          {
+            "source": "2017 AHA/ACC/HRS Guideline for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "icd"
+      ],
+      "teaches": [
+        "b-vts-icd-secondary",
+        "b-vts-icd-primary"
+      ]
+    },
+    {
+      "id": "q-vts-ablate",
+      "stem": "A man with an ICD for post-infarct VT has had four appropriate shocks for monomorphic VT in two months, despite amiodarone. Potassium and magnesium are normal. What is the best next step according to ESC 2022?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add flecainide"
+        },
+        {
+          "key": "B",
+          "text": "Catheter ablation of the VT"
+        },
+        {
+          "key": "C",
+          "text": "Turn off ICD shock therapy"
+        },
+        {
+          "key": "D",
+          "text": "Increase the amiodarone dose and wait"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adding a second drug feels logical, but flecainide raises mortality after an infarct (CAST).",
+          "C": "Switching off therapy would remove his protection.",
+          "D": "Escalating amiodarone is what VANISH compared against: ablation did better."
+        },
+        "whyRight": "For **recurrent symptomatic monomorphic VT in ischaemic heart disease despite amiodarone**, ESC 2022 recommends **catheter ablation over escalating antiarrhythmic drugs** (class I), from the VANISH trial.",
+        "memoryCues": [
+          "Shocks despite amiodarone: ablate, do not escalate.",
+          "No flecainide after an MI."
+        ],
+        "allOptions": {
+          "A": "Harmful after MI.",
+          "B": "Correct.",
+          "C": "Removes protection.",
+          "D": "Inferior to ablation."
+        },
+        "references": [
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vt",
+        "ablation"
+      ],
+      "teaches": [
+        "b-vts-ablation"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vts-sustained",
+      "front": "Define sustained VT.",
+      "back": "Ventricular rhythm over 100 lasting more than 30 seconds or needing earlier termination for collapse.",
+      "sourceBlockId": "b-vts-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-scar",
+      "front": "Commonest mechanism of sustained monomorphic VT?",
+      "back": "Re-entry through surviving channels in scar, usually after a myocardial infarction.",
+      "sourceBlockId": "b-vts-scar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-bbr",
+      "front": "Bundle branch re-entry VT: setting and cure?",
+      "back": "Dilated hearts with conduction disease; ablate the right bundle.",
+      "sourceBlockId": "b-vts-scar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-rvot",
+      "front": "Outflow tract VT ECG?",
+      "back": "LBBB-like with an inferior axis; normal heart; exercise-provoked; adenosine-sensitive.",
+      "sourceBlockId": "b-vts-idio-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-fasc",
+      "front": "Fascicular VT ECG and drug?",
+      "back": "RBBB-like with a left superior axis; IV verapamil.",
+      "sourceBlockId": "b-vts-idio-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-wct-odds",
+      "front": "What share of wide-complex tachycardias are VT?",
+      "back": "About 80%; over 90% after a myocardial infarction.",
+      "sourceBlockId": "b-vts-ddx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-stable",
+      "front": "Does a normal blood pressure suggest SVT in a wide-complex tachycardia?",
+      "back": "No. VT is often tolerated; treat as VT when in doubt.",
+      "sourceBlockId": "b-vts-stable-trap",
+      "kind": "auto"
+    },
+    {
+      "id": "c-vts-proof",
+      "front": "Which ECG findings prove VT?",
+      "back": "AV dissociation, capture beats and fusion beats.",
+      "sourceBlockId": "b-vts-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-brugada",
+      "front": "The four Brugada steps?",
+      "back": "No RS in V1 to V6; RS interval over 100 ms; AV dissociation; VT morphology in V1-2 and V6.",
+      "sourceBlockId": "b-vts-brugada",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-avr",
+      "front": "Vereckei aVR sign of VT?",
+      "back": "An initial R wave in aVR.",
+      "sourceBlockId": "b-vts-brugada-notes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-unstable",
+      "front": "VT with a pulse and adverse features (ERC 2025)?",
+      "back": "Synchronised cardioversion up to 3 times; then amiodarone 300 mg IV over 10 to 20 min and shock again.",
+      "sourceBlockId": "b-vts-acute-unstable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-stable-rx",
+      "front": "Tolerated monomorphic VT, low sedation risk (ESC 2022)?",
+      "back": "Synchronised cardioversion first; IV procainamide or amiodarone as drug options.",
+      "sourceBlockId": "b-vts-acute-stable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-k",
+      "front": "Electrolyte targets in VT?",
+      "back": "Potassium 4.5 to 5 mmol/L; give magnesium.",
+      "sourceBlockId": "b-vts-acute-stable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-storm",
+      "front": "Define electrical storm.",
+      "back": "Three or more sustained VT episodes in 24 hours.",
+      "sourceBlockId": "b-vts-storm-brief",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-icd2",
+      "front": "Secondary-prevention ICD?",
+      "back": "VF or not-tolerated VT without a reversible cause, life expectancy over a year.",
+      "sourceBlockId": "b-vts-icd-secondary",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-icd1",
+      "front": "Primary-prevention ICD in ischaemic cardiomyopathy (ESC 2022)?",
+      "back": "LVEF 35% or less, NYHA II-III, after 3 months of optimal therapy; not within 40 days of an MI.",
+      "sourceBlockId": "b-vts-icd-primary",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-vanish",
+      "front": "Recurrent VT in IHD despite amiodarone?",
+      "back": "Catheter ablation rather than escalating drugs (VANISH; ESC 2022 class I).",
+      "sourceBlockId": "b-vts-ablation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vts-cast",
+      "front": "Why avoid flecainide after an MI?",
+      "back": "CAST: class IC drugs raised mortality in post-infarct patients.",
+      "sourceBlockId": "b-vts-drugs",
+      "kind": "manual"
+    }
+  ]
+}

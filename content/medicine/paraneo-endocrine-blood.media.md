@@ -44,3 +44,36 @@ None.
    4 to 5; NMDAR and P/Q VGCC as intermediate-risk; re-screen every 4 to 6 months for about 2 years.
 10. India block: lung cancer the commonest cancer in men in many Indian registries (NCRP 2020) and frequent prior
     anti-TB treatment before diagnosis (Indian series; no number given).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question (key and distractors), lesson step and card. Fixed:
+
+- ASCO 2023 Khorana wording: the guideline says thromboprophylaxis with apixaban, rivaroxaban or LMWH "may be
+  offered" at a score of 2 or more (no significant bleeding risk or interactions); "offer" softened in `b-pne-vte`,
+  the Khorana table, summary, `c-pne-khorana` and `q-pne-khorana`.
+- `q-pne-epo` distractor C said JAK2 was "negative twice"; the stem tests once. Reworded.
+
+Verify list, confirmed:
+
+1. SIADH in about 10 to 15% of small cell cancer, which causes most cancer SIADH (standard teaching; Harrison ch. 93).
+2. Ectopic ACTH about 10 to 15% of Cushing syndrome; matches `adrenal-cushing` table. Lung tumours (SCLC plus
+   bronchial carcinoid) about half of ectopic cases: accepted.
+3. Potassium below 3.0 mmol/L: hypokalaemia in most ectopic ACTH versus about 10% of Cushing disease; kept as a pointer.
+4. NICTH: tumours, low insulin/C-peptide/beta-hydroxybutyrate, GH as an option: confirmed (Endocrine Society 2009).
+5. hCG hyperthyroidism (TSH-receptor cross-reaction at very high hCG), lung-cancer hCG and gynaecomastia: confirmed.
+6. Erythrocytosis list: consistent with Harrison ch. 93.
+7. Khorana items and points: confirmed (stomach/pancreas 2; lung, lymphoma, gynaecological, bladder, testis 1;
+   platelets 350k or more, Hb below 10 or ESA, WBC above 11k, BMI 35 or more, 1 each). ASCO 2023 (Key et al., JCO
+   2023) wording fixed as above; myeloma on IMiDs: aspirin or LMWH (LMWH if higher risk): confirmed.
+8. Occult cancer about 4 to 5% within a year of unprovoked VTE; SOME trial (Carrier, NEJM 2015): CT added nothing: confirmed.
+9. PNS-Care (Graus, Neurol Neuroimmunol Neuroinflamm 2021): phenotype 3/2/0, antibody 3/2/0, cancer 4/1/0, cut-offs
+   8, 6 to 7, 4 to 5: confirmed. NMDAR and P/Q VGCC in the intermediate-risk (30 to 70%) group: confirmed.
+   Re-screening every 4 to 6 months for 2 years: kept (matches the 2-year window of the cancer criterion).
+10. India: NCRP 2020 lung cancer leading site in men; delayed diagnosis after empirical anti-TB treatment in Indian
+    series: accepted, no number given.
+
+Consistency: `lytes-hyponatraemia` (SIADH criteria), `calcium-hypercalcaemia` (saline, calcitonin 48 h, zoledronic
+acid or denosumab), `adrenal-cushing` (10 to 15%, 11-beta-HSD2, DOTATATE), `vte-treatment` (DOAC preferred, LMWH for
+luminal GI/GU with bleeding risk) all agree.
+Still uncertain: the exact PNS-Care re-screening interval wording (the 2011 EFNS advice was 6-monthly for up to 4 years).

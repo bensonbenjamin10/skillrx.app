@@ -48,3 +48,24 @@ dorsum of the tongue (yellow arrow) and a cleft at the tip (red arrow).
 12. National Tobacco Quitline number 1800-11-2356.
 13. Induction gemcitabine-cisplatin for locoregionally advanced NPC (Zhang, NEJM 2019).
 14. Lesson: adjuvant chemoradiation "within about 6 weeks of surgery".
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- Item 9: Patil JCO 2023 (PMID 36265101; ASCO Post Nov 2022): nivolumab 20 mg every 3 weeks added to triple
+  metronomic chemotherapy (methotrexate 9 mg/m2 weekly, celecoxib 200 mg twice daily, erlotinib 150 mg daily);
+  1-year OS 43.4% vs 16.3%. Regimen table now names erlotinib.
+- KEYNOTE-689 (Uppaluri, NEJM 2025; FDA approval 12 June 2025): resectable stage III-IVA HNSCC, PD-L1 CPS 1 or
+  more: 2 neoadjuvant cycles, 3 with adjuvant RT +/- cisplatin, then 12 more; EFS HR 0.70. Added to locally advanced
+  treatment (FDA approval stated; NCCN category not checked, so not claimed).
+- OSMF mechanism: "arecoline-related tannins" corrected to areca tannins and catechins.
+- HPV-oropharynx epidemiology softened to "most in the USA" (not all of Europe).
+- q-hnca-cisplatin stem: patient now "advised chemoradiation", because NCCN allows RT alone or TORS for some
+  p16-positive T1-2 N1 disease.
+
+Confirmed (no change): items 1-8, 10-14 (GLOBOCAN 2020 lip/oral cavity first in Indian men, India about a third of
+world cases; GATS-2 21.4% smokeless vs 10.7% smoking; AJCC 8 DOI 5/10 mm; D'Cruz 2015; Noronha 2018; RTOG 1016,
+De-ESCALaTE; Lancet 2005 OVE; NP-NCD Operational Guidelines 2023-2030 (renamed from NPCDCS), population screening 30+
+for oral, breast and cervical cancer, OVE by frontline workers at SHC-AAM; Quitline 1800-11-2356; Zhang NEJM 2019;
+adjuvant RT within 6 weeks). pN3b for multiple nodes with ENE is correct (AJCC 8).
+Still uncertain: none material.

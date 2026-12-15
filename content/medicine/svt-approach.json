@@ -1,0 +1,1606 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "svt-approach",
+    "title": "Narrow-complex tachycardia: read it, then stop it",
+    "book": "harrisons-21e",
+    "chapter": 246,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "SVT",
+      "Supraventricular tachycardia",
+      "Narrow complex tachycardia",
+      "Adenosine",
+      "Modified Valsalva",
+      "Vagal manoeuvres",
+      "Multifocal atrial tachycardia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1888,
+      "to": 1890
+    },
+    "guidelines": [
+      "2019 ESC Guidelines for the management of patients with supraventricular tachycardia",
+      "2015 ACC/AHA/HRS Guideline for the management of adult patients with supraventricular tachycardia",
+      "Appelboam A et al. REVERT trial of a modified Valsalva manoeuvre. Lancet 2015",
+      "MoHFW National List of Essential Medicines 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-sva-rp",
+    "q-sva-revert"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sva-what",
+      "level": 1,
+      "text": "What counts as SVT, and the question that sorts it",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sva-define",
+      "content": [
+        {
+          "text": "A supraventricular tachycardia (SVT) is any rhythm over "
+        },
+        {
+          "text": "100 beats a minute",
+          "bold": true
+        },
+        {
+          "text": " that starts above the bundle of His or needs atrial or AV nodal tissue to keep going. Because the ventricles are entered through the normal conducting system, the QRS is usually "
+        },
+        {
+          "text": "narrow (under 120 ms)",
+          "bold": true
+        },
+        {
+          "text": ". It is wide when the patient has a bundle branch block, when a branch tires at high rates (aberrancy), or when the impulse reaches the ventricle down an accessory pathway (pre-excitation). In everyday speech 'SVT' often means the paroxysmal re-entrant kind, AVNRT and AVRT; in the strict sense it also covers sinus tachycardia, atrial tachycardia, flutter and atrial fibrillation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sva-mech",
+      "content": [
+        {
+          "text": "Three mechanisms drive every tachycardia. "
+        },
+        {
+          "text": "Enhanced automaticity",
+          "bold": true
+        },
+        {
+          "text": ": a focus fires faster than the sinus node, warming up at the start and cooling down at the end (sinus tachycardia, focal atrial tachycardia). "
+        },
+        {
+          "text": "Triggered activity",
+          "bold": true
+        },
+        {
+          "text": ": afterdepolarisations from calcium overload, as in digoxin toxicity. "
+        },
+        {
+          "text": "Re-entry",
+          "bold": true
+        },
+        {
+          "text": ": an impulse circles a loop with two limbs of different speed and recovery; it starts and stops "
+        },
+        {
+          "text": "abruptly",
+          "bold": true
+        },
+        {
+          "text": ", often with an ectopic beat, and can be started and ended by pacing. Most paroxysmal SVTs in young people are re-entry."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sva-avnode-table",
+      "caption": "Is the AV node part of the circuit?",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Rhythms",
+        "What adenosine or vagal block does"
+      ],
+      "rows": [
+        {
+          "id": "r-dependent",
+          "cells": [
+            "AV node is inside the circuit",
+            "AVNRT, orthodromic and antidromic AVRT, junctional tachycardia",
+            "Usually ends it: break the node and the loop breaks"
+          ]
+        },
+        {
+          "id": "r-independent",
+          "cells": [
+            "AV node is only a gate",
+            "Sinus tachycardia, atrial tachycardia, atrial flutter, AF, multifocal atrial tachycardia",
+            "Slows the ventricles for a few seconds and unmasks the atrial rhythm; the atria go on"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sva-avnode-pearl",
+      "content": [
+        {
+          "text": "Ask one question of every narrow-complex tachycardia: "
+        },
+        {
+          "text": "does the AV node sit inside the circuit?",
+          "bold": true
+        },
+        {
+          "text": " If yes, AV nodal block ends it. If no, AV nodal block only shows you what the atria are doing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sva-history",
+      "content": [
+        {
+          "text": "The story points to the mechanism. Re-entry SVT gives "
+        },
+        {
+          "text": "sudden onset and sudden offset",
+          "bold": true
+        },
+        {
+          "text": ", often in a young adult, sometimes ended by a breath-hold or a cold drink. Patients describe a regular "
+        },
+        {
+          "text": "pounding in the neck",
+          "bold": true
+        },
+        {
+          "text": ", from atria contracting against closed AV valves, and may pass a lot of urine afterwards, from atrial stretch releasing natriuretic peptide. Sinus tachycardia and automatic rhythms "
+        },
+        {
+          "text": "build up and wind down",
+          "bold": true
+        },
+        {
+          "text": ". Syncope is uncommon in SVT; when it occurs think of a very fast rate, pre-excited AF, or structural heart disease, and look further."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-avdependent",
+      "questionId": "q-sva-avdependent"
+    },
+    {
+      "type": "india",
+      "id": "b-sva-india",
+      "content": [
+        {
+          "text": "In Indian casualty departments, paroxysmal SVT is a common cause of 'ghabrahat' with a racing heart in young adults and in pregnancy. Many first contacts are in district or taluk hospitals. The "
+        },
+        {
+          "text": "modified Valsalva manoeuvre costs nothing",
+          "bold": true
+        },
+        {
+          "text": " and should be tried first everywhere. Verapamil and adenosine injections are on the "
+        },
+        {
+          "text": "National List of Essential Medicines",
+          "bold": true
+        },
+        {
+          "text": ", so both should be stocked; if adenosine is out of stock, IV verapamil is a safe alternative for a narrow, regular tachycardia in a patient with a normal blood pressure and no heart failure. Catheter ablation is offered in government teaching hospitals and is covered under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": " cardiology packages, so recurrent SVT need not mean lifelong tablets."
+        }
+      ],
+      "sources": [
+        "MoHFW, Government of India: National List of Essential Medicines 2022",
+        "National Health Authority: Ayushman Bharat PM-JAY Health Benefit Packages 2022",
+        "Appelboam A et al. REVERT trial of a modified Valsalva manoeuvre. Lancet 2015"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-onset",
+      "questionId": "q-sva-onset"
+    },
+    {
+      "type": "heading",
+      "id": "h-sva-ecg",
+      "level": 1,
+      "text": "Reading the ECG: regular or not, and where is the P wave?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sva-steps",
+      "content": [
+        {
+          "text": "Read every narrow-complex tachycardia in the same order. "
+        },
+        {
+          "text": "First, regular or irregular?",
+          "bold": true
+        },
+        {
+          "text": " An irregular one is AF, "
+        },
+        {
+          "text": "multifocal atrial tachycardia",
+          "bold": true
+        },
+        {
+          "text": " (three or more P wave shapes with varying PR intervals, usually in severe lung disease), or flutter or atrial tachycardia with varying block. "
+        },
+        {
+          "text": "Second, if regular, find the P waves",
+          "bold": true
+        },
+        {
+          "text": ": look in II, III, aVF and V1 and compare with a sinus ECG if one exists. "
+        },
+        {
+          "text": "Third, measure the RP interval",
+          "bold": true
+        },
+        {
+          "text": ": from the start of the QRS to the P wave after it, and compare it with the PR interval."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sva-rp-table",
+      "caption": "Where the P wave sits in a regular narrow-complex tachycardia",
+      "rowHeaders": true,
+      "columns": [
+        "P wave position",
+        "Likely rhythm",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-buried",
+          "cells": [
+            "Hidden in the QRS, or a small notch at its end",
+            "Typical (slow-fast) AVNRT",
+            "Pseudo r' in V1, pseudo S in II, III, aVF; RP under 70 ms"
+          ]
+        },
+        {
+          "id": "r-shortrp",
+          "cells": [
+            "Just after the QRS, in the ST segment (short RP, over 70 ms)",
+            "Orthodromic AVRT",
+            "Inverted P in the ST segment; may show QRS alternans"
+          ]
+        },
+        {
+          "id": "r-longrp",
+          "cells": [
+            "Before the next QRS (long RP: RP longer than PR)",
+            "Atrial tachycardia, sinus tachycardia, atypical AVNRT, PJRT",
+            "P shape tells the source: upright in II for sinus or high atrial focus"
+          ]
+        },
+        {
+          "id": "r-saw",
+          "cells": [
+            "Many P waves for each QRS, often sawtooth",
+            "Atrial flutter or atrial tachycardia with block",
+            "Atrial rate near 300 in flutter; check aVF and V1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sva-avnrt-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2f3201b7bccdc88ab73b3284727d9f4a348727c0139b95cec71024e650881522",
+        "width": 1064,
+        "height": 926
+      },
+      "alt": "Two photographed 12-lead ECGs on grid paper. Panel A: a fast, regular tachycardia with narrow QRS complexes and no clearly separate P waves. Panel B: a slower recording speed of the same patient's tracing, with the complexes spread out.",
+      "caption": "A regular narrow-complex tachycardia in typical AVNRT. No P wave stands apart from the QRS: the atria and ventricles fire almost together. Panel B is the tracing at 50 mm/s, which spreads the complexes so the end of each QRS can be inspected for a retrograde P wave.",
+      "source": {
+        "origin": "open-licence",
+        "title": "12-lead ECGs of typical atrioventricular nodal re-entrant tachycardia at 25 and 50 mm/s (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13852852/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Clin Case Rep 2026;14(12):e74111, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sva-150",
+      "content": [
+        {
+          "text": "Any regular narrow-complex tachycardia at "
+        },
+        {
+          "text": "about 150 a minute is atrial flutter with 2:1 block until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ". One flutter wave hides in the QRS or the T wave, so only one is seen. Look in the inferior leads for a "
+        },
+        {
+          "text": "sawtooth baseline",
+          "bold": true
+        },
+        {
+          "text": " and in V1 for discrete upright atrial waves; turning up the gain, running the strip at 50 mm/s, or a vagal manoeuvre or adenosine will expose the second wave."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-mat",
+      "questionId": "q-sva-mat"
+    },
+    {
+      "type": "trap",
+      "id": "b-sva-150-trap",
+      "title": "Where people go wrong: calling flutter 'SVT' at 150",
+      "content": [
+        {
+          "text": "A regular rate of 150 is labelled 'PSVT', adenosine is given, the rhythm slows for a few seconds and then returns, and the team calls it 'adenosine-resistant SVT' and repeats the dose. The "
+        },
+        {
+          "text": "transient slowing was the diagnosis",
+          "bold": true
+        },
+        {
+          "text": ": flutter waves were on the strip during the pause. Always run a rhythm strip during adenosine. Flutter needs rate control, cardioversion or ablation, and anticoagulation decided as for AF."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-rp",
+      "questionId": "q-sva-rp"
+    },
+    {
+      "type": "heading",
+      "id": "h-sva-acute",
+      "level": 1,
+      "text": "Stopping it: vagal manoeuvres, adenosine and cardioversion",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sva-unstable",
+      "content": [
+        {
+          "text": "First decide whether the patient is "
+        },
+        {
+          "text": "unstable",
+          "bold": true
+        },
+        {
+          "text": ": hypotension with shock, altered consciousness, ischaemic chest pain or acute heart failure caused by the rate. If so, give "
+        },
+        {
+          "text": "synchronised DC cardioversion",
+          "bold": true
+        },
+        {
+          "text": " under sedation now (ESC 2019 and ACC/AHA 2015, class I). Drugs come first only when the patient is stable; and cardioversion is still the answer when drugs fail."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sva-vagal",
+      "content": [
+        {
+          "text": "In a stable patient start with a vagal manoeuvre. The "
+        },
+        {
+          "text": "modified Valsalva",
+          "bold": true
+        },
+        {
+          "text": " of the REVERT trial works best: the patient sits semi-recumbent and strains against a closed glottis, or blows into a manometer at "
+        },
+        {
+          "text": "40 mmHg for 15 seconds",
+          "bold": true
+        },
+        {
+          "text": ", then is laid "
+        },
+        {
+          "text": "flat at once with the legs raised to 45 degrees",
+          "bold": true
+        },
+        {
+          "text": " for 15 seconds. In REVERT this restored sinus rhythm in about "
+        },
+        {
+          "text": "43% versus 17%",
+          "bold": true
+        },
+        {
+          "text": " with a standard Valsalva. Blowing hard enough to push the plunger of a 10 mL syringe gives a similar strain. "
+        },
+        {
+          "text": "Carotid sinus massage",
+          "bold": true
+        },
+        {
+          "text": " on one side for 5 to 10 seconds is an alternative after listening for a bruit; avoid it with a bruit or a recent TIA or stroke. "
+        },
+        {
+          "text": "Never press on the eyeballs.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sva-adenosine",
+      "content": [
+        {
+          "text": "If the rhythm persists, give "
+        },
+        {
+          "text": "adenosine 6 mg as a rapid IV push",
+          "bold": true
+        },
+        {
+          "text": " into a large antecubital vein, followed at once by a 20 mL saline flush, with a "
+        },
+        {
+          "text": "rhythm strip running",
+          "bold": true
+        },
+        {
+          "text": ". If there is no response, give "
+        },
+        {
+          "text": "12 mg",
+          "bold": true
+        },
+        {
+          "text": "; ESC 2019 allows up to 18 mg. Its half-life is under 10 seconds. Warn the patient: flushing, chest tightness, breathlessness and a brief sense of doom are common and pass in seconds. "
+        },
+        {
+          "text": "Use 3 mg",
+          "bold": true
+        },
+        {
+          "text": " with a central line, after a heart transplant, or with dipyridamole. Theophylline and caffeine block its effect. Avoid it in "
+        },
+        {
+          "text": "severe asthma",
+          "bold": true
+        },
+        {
+          "text": ". It is safe in pregnancy. Keep a defibrillator ready, because rarely it triggers AF that can race down an accessory pathway."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-unstable",
+      "questionId": "q-sva-unstable"
+    },
+    {
+      "type": "text",
+      "id": "b-sva-after-aden",
+      "content": [
+        {
+          "text": "Read the strip from the adenosine. "
+        },
+        {
+          "text": "Abrupt termination",
+          "bold": true
+        },
+        {
+          "text": " means an AV-node-dependent re-entry (AVNRT or AVRT). "
+        },
+        {
+          "text": "Transient AV block with the atrial rhythm continuing",
+          "bold": true
+        },
+        {
+          "text": " unmasks flutter waves or an atrial tachycardia. "
+        },
+        {
+          "text": "No effect at all",
+          "bold": true
+        },
+        {
+          "text": " usually means too small a dose or too slow a push; occasionally the rhythm is VT. If adenosine fails or the tachycardia keeps returning, give "
+        },
+        {
+          "text": "IV verapamil or diltiazem",
+          "bold": true
+        },
+        {
+          "text": " (verapamil 5 mg over 2 minutes, repeated if needed) or an "
+        },
+        {
+          "text": "IV beta-blocker",
+          "bold": true
+        },
+        {
+          "text": " such as metoprolol or esmolol. Avoid verapamil and diltiazem in hypotension, heart failure with low ejection fraction, a wide-complex tachycardia of unknown origin, or with an IV beta-blocker on board."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-revert",
+      "questionId": "q-sva-revert"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sva-algo",
+      "title": "Regular narrow-complex tachycardia in the emergency room",
+      "nodes": [
+        {
+          "id": "n-stable",
+          "text": "Shock, altered consciousness, ischaemic chest pain or acute heart failure from the rate?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Synchronised DC cardioversion under sedation."
+            },
+            {
+              "label": "No",
+              "to": "n-vagal"
+            }
+          ]
+        },
+        {
+          "id": "n-vagal",
+          "text": "Modified Valsalva (or one-sided carotid massage). Back in sinus rhythm?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Record a 12-lead ECG in sinus rhythm; look for pre-excitation; plan follow-up."
+            },
+            {
+              "label": "No",
+              "to": "n-aden"
+            }
+          ]
+        },
+        {
+          "id": "n-aden",
+          "text": "Adenosine 6 mg rapid bolus with flush, then 12 mg, with a strip running. What happened?",
+          "branches": [
+            {
+              "label": "Abrupt stop",
+              "outcome": "AVNRT or AVRT: 12-lead ECG in sinus rhythm, refer for ablation if recurrent."
+            },
+            {
+              "label": "Brief block, atrial rhythm goes on",
+              "outcome": "Flutter or atrial tachycardia unmasked: rate control, cardioversion or ablation; anticoagulate as for AF."
+            },
+            {
+              "label": "No effect or rapid return",
+              "to": "n-second"
+            }
+          ]
+        },
+        {
+          "id": "n-second",
+          "text": "Blood pressure normal and no heart failure with low ejection fraction?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "IV verapamil or diltiazem, or an IV beta-blocker; if this fails, synchronised cardioversion."
+            },
+            {
+              "label": "No",
+              "outcome": "Synchronised cardioversion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-adenosine-dose",
+      "questionId": "q-sva-adenosine-dose"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sva-lesson",
+      "title": "A racing heart in casualty",
+      "minutes": 6,
+      "reason": "Narrow-complex tachycardia is managed as a run of quick calls: stable or not, which manoeuvre, how to give adenosine, and what the strip during adenosine means. Making each call teaches the order better than reading it.",
+      "intro": "Walk one patient from triage to a diagnosis, reading the strip as you go.",
+      "case": [
+        {
+          "text": "A 38-year-old teacher arrives with "
+        },
+        {
+          "text": "palpitations for 40 minutes",
+          "bold": true
+        },
+        {
+          "text": ". Pulse regular at 150, BP 118/76, alert, no chest pain."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-stable",
+          "prompt": "Sort these findings: would each make this tachycardia unstable, or not?",
+          "hint": "Unstable means the rate is starving an organ now.",
+          "why": [
+            {
+              "text": "Shock, confusion, ischaemic pain and pulmonary oedema caused by the rate mean electricity now. Palpitations, anxiety and a fast but normal-pressure pulse do not."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-unstable",
+              "label": "Unstable: cardiovert now"
+            },
+            {
+              "id": "bin-stable",
+              "label": "Not by itself"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-bp",
+              "text": "BP 72/40 mmHg with cold peripheries",
+              "bin": "bin-unstable",
+              "why": "Shock caused by the rate: synchronised cardioversion."
+            },
+            {
+              "id": "it-confused",
+              "text": "New confusion",
+              "bin": "bin-unstable",
+              "why": "Brain hypoperfusion: unstable."
+            },
+            {
+              "id": "it-oedema",
+              "text": "Crackles to the mid zones and SpO2 86%",
+              "bin": "bin-unstable",
+              "why": "Acute heart failure from the rate: unstable."
+            },
+            {
+              "id": "it-anxious",
+              "text": "Anxious and frightened",
+              "bin": "bin-stable",
+              "why": "Fear is expected; it is not organ failure."
+            },
+            {
+              "id": "it-rate",
+              "text": "Heart rate 190 with BP 120/80",
+              "bin": "bin-stable",
+              "why": "A fast rate alone, with good pressure, is stable."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "She is stable. What do you do first?",
+          "hint": "The first step costs nothing and needs no drug.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "modified Valsalva",
+              "bold": true
+            },
+            {
+              "text": " first: 40 mmHg strain for 15 seconds, then flat with legs raised."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-revert",
+              "text": "Modified Valsalva: strain sitting up, then lie flat with legs raised",
+              "right": true
+            },
+            {
+              "id": "op-aden",
+              "text": "Adenosine 6 mg at once",
+              "why": "A good second step; a vagal manoeuvre first is free and ends some episodes."
+            },
+            {
+              "id": "op-dc",
+              "text": "Synchronised cardioversion",
+              "why": "She is stable; cardioversion needs sedation and is kept for instability or failed drugs."
+            },
+            {
+              "id": "op-amio",
+              "text": "IV amiodarone",
+              "why": "Not a first-line drug for a regular narrow SVT."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-aden",
+          "prompt": "The Valsalva fails. Put the adenosine steps in order.",
+          "hint": "The drug lasts seconds: everything is ready before it goes in.",
+          "why": [
+            {
+              "text": "Strip running and patient warned, then a rapid push into a big vein chased by a flush, then read the strip."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-cannula",
+              "text": "Large cannula in the antecubital fossa; defibrillator nearby"
+            },
+            {
+              "id": "o-warn",
+              "text": "Warn her about flushing and a brief odd feeling; start the rhythm strip"
+            },
+            {
+              "id": "o-push",
+              "text": "6 mg as a rapid push, then a 20 mL saline flush at once"
+            },
+            {
+              "id": "o-read",
+              "text": "Read the strip; if no response, give 12 mg"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-strip",
+          "prompt": "During 12 mg the ventricles pause for 4 seconds; regular sawtooth waves at 300 a minute march through the pause, then the rate returns to 150. What is it, and what now?",
+          "adds": [
+            {
+              "text": "Strip during adenosine: 4-second ventricular pause with sawtooth atrial waves at 300 per minute."
+            }
+          ],
+          "why": [
+            {
+              "text": "Adenosine blocked the node and unmasked the atrial rhythm without stopping it: the node is a gate, not part of the circuit."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Atrial flutter with 2:1 block.",
+              "bold": true
+            },
+            {
+              "text": " Do not repeat adenosine. Control the rate (beta-blocker or a non-dihydropyridine calcium blocker) or cardiovert, decide anticoagulation by the same score as for AF, and refer for cavotricuspid isthmus ablation."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "First decide whether the tachycardia is unstable: shock, confusion, ischaemic pain or heart failure from the rate mean synchronised cardioversion. A stable patient gets a modified Valsalva first (40 mmHg strain for 15 seconds, then flat with legs raised). Then adenosine 6 mg as a rapid push into a large vein with a flush and a strip running, then 12 mg. Abrupt termination means AVNRT or AVRT; a pause that shows sawtooth waves at 300 means flutter, which needs rate control or cardioversion, anticoagulation by score, and ablation, not more adenosine."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sva-other",
+      "level": 1,
+      "text": "The other narrow tachycardias, and what comes after",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sva-sinus",
+      "content": [
+        {
+          "text": "Sinus tachycardia is a response, not a disease.",
+          "bold": true
+        },
+        {
+          "text": " Look for fever, pain, hypovolaemia, anaemia, hypoxia, pulmonary embolism, thyrotoxicosis, sepsis, drugs and alcohol withdrawal, and treat that; slowing the rate with a beta-blocker can remove the compensation that keeps the blood pressure up. "
+        },
+        {
+          "text": "Inappropriate sinus tachycardia",
+          "bold": true
+        },
+        {
+          "text": " is a resting rate over 100 with an exaggerated rise on effort and no cause, mostly in young women; ivabradine (ESC 2019, class IIa) or a beta-blocker helps symptoms. "
+        },
+        {
+          "text": "Postural tachycardia syndrome (POTS)",
+          "bold": true
+        },
+        {
+          "text": " is a rise of 30 or more on standing without hypotension; treat with fluids, salt, compression and graded exercise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sva-at",
+      "content": [
+        {
+          "text": "Focal atrial tachycardia",
+          "bold": true
+        },
+        {
+          "text": " comes from one atrial site, often near the crista terminalis or the pulmonary veins, with a P wave of a different shape and a long RP. It may warm up and cool down. "
+        },
+        {
+          "text": "Atrial tachycardia with AV block",
+          "bold": true
+        },
+        {
+          "text": " in a patient on digoxin suggests "
+        },
+        {
+          "text": "digoxin toxicity",
+          "bold": true
+        },
+        {
+          "text": ": stop the drug, check potassium and the digoxin level. "
+        },
+        {
+          "text": "Atrial flutter",
+          "bold": true
+        },
+        {
+          "text": " is a large circuit around the tricuspid annulus; "
+        },
+        {
+          "text": "cavotricuspid isthmus ablation",
+          "bold": true
+        },
+        {
+          "text": " cures typical flutter in over 90%, and the stroke risk is managed exactly as in AF (see the note on AF mechanisms and rhythm control, af-mechanisms-rhythm)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sva-long",
+      "content": [
+        {
+          "text": "After an episode of paroxysmal SVT, record a "
+        },
+        {
+          "text": "12-lead ECG in sinus rhythm",
+          "bold": true
+        },
+        {
+          "text": " and look for a delta wave. Arrange an echo if there is any hint of structural disease. For recurrent or troublesome AVNRT or AVRT, "
+        },
+        {
+          "text": "catheter ablation is first-line",
+          "bold": true
+        },
+        {
+          "text": " (ESC 2019, class I): it cures over 95% with a small risk. Patients who decline it can take a beta-blocker, diltiazem or verapamil daily, or a single dose of the same drug taken at the start of an episode ('pill in the pocket') if episodes are rare and well tolerated (ACC/AHA 2015). The re-entry SVTs are taught in the note on paroxysmal SVT (svt-paroxysmal)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sva-dig",
+      "questionId": "q-sva-dig"
+    },
+    {
+      "type": "pearl",
+      "id": "b-sva-ecg-sinus-pearl",
+      "content": [
+        {
+          "text": "The most useful test after an SVT is the "
+        },
+        {
+          "text": "12-lead ECG in sinus rhythm",
+          "bold": true
+        },
+        {
+          "text": ". A delta wave changes everything: it means an accessory pathway, a different drug list, and a referral for ablation."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-sva-summary",
+      "points": [
+        {
+          "id": "p-define",
+          "text": [
+            {
+              "text": "SVT: over 100, originates above the His bundle or needs atrial or nodal tissue; usually narrow QRS."
+            }
+          ]
+        },
+        {
+          "id": "p-node",
+          "text": [
+            {
+              "text": "Ask whether the AV node is in the circuit: if yes, adenosine ends it; if no, adenosine unmasks it."
+            }
+          ]
+        },
+        {
+          "id": "p-history",
+          "text": [
+            {
+              "text": "Sudden on and off with neck pounding: re-entry. Warm up, cool down: automatic."
+            }
+          ]
+        },
+        {
+          "id": "p-ecg",
+          "text": [
+            {
+              "text": "Regular or irregular; find the P; measure RP. Pseudo r' in V1: AVNRT. P in ST: AVRT. Long RP: atrial tachycardia."
+            }
+          ]
+        },
+        {
+          "id": "p-150",
+          "text": [
+            {
+              "text": "Regular at 150: flutter with 2:1 block until proven otherwise."
+            }
+          ]
+        },
+        {
+          "id": "p-acute",
+          "text": [
+            {
+              "text": "Unstable: synchronised cardioversion. Stable: modified Valsalva, adenosine 6 then 12 mg, then verapamil, diltiazem or a beta-blocker."
+            }
+          ]
+        },
+        {
+          "id": "p-aden",
+          "text": [
+            {
+              "text": "Adenosine 3 mg with a central line, dipyridamole or a transplant; always with a strip running."
+            }
+          ]
+        },
+        {
+          "id": "p-after",
+          "text": [
+            {
+              "text": "ECG in sinus rhythm for a delta wave; ablation is first-line for recurrent AVNRT and AVRT."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sva-avdependent",
+      "stem": "A 26-year-old woman has a regular narrow-complex tachycardia at 180 per minute. A 12 mg adenosine bolus ends it abruptly. Which rhythm is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atrial flutter with 2:1 block"
+        },
+        {
+          "key": "B",
+          "text": "Focal atrial tachycardia"
+        },
+        {
+          "key": "C",
+          "text": "Atrioventricular nodal re-entrant tachycardia"
+        },
+        {
+          "key": "D",
+          "text": "Sinus tachycardia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Flutter is a common regular narrow tachycardia, but its circuit lies in the right atrium. Adenosine blocks the node for seconds and shows the flutter waves; the flutter itself goes on.",
+          "B": "Some focal atrial tachycardias do stop with adenosine, which is why this feels possible. But abrupt termination of a regular tachycardia at 180 in a young woman is far more often a nodal-dependent re-entry.",
+          "D": "Sinus tachycardia slows briefly with adenosine and then speeds up again; it does not stop abruptly."
+        },
+        "whyRight": "The AV node is part of the AVNRT circuit. Adenosine blocks the node for a few seconds and the loop breaks: **abrupt termination means an AV-node-dependent rhythm**, AVNRT or AVRT, and AVNRT is the commonest in this age group.",
+        "memoryCues": [
+          "Ends with adenosine: the node was in the loop.",
+          "Slows then resumes: the node was only the gate."
+        ],
+        "allOptions": {
+          "A": "Unmasked, not ended, by adenosine.",
+          "B": "Occasionally adenosine-sensitive, but less likely.",
+          "C": "Correct: nodal re-entry, ended by AV block.",
+          "D": "Transient slowing only."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to Supraventricular Tachyarrhythmias"
+          },
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "svt",
+        "adenosine"
+      ],
+      "teaches": [
+        "b-sva-avnode-table",
+        "b-sva-avnode-pearl"
+      ]
+    },
+    {
+      "id": "q-sva-onset",
+      "stem": "A 30-year-old man has had several episodes of a fast, regular heartbeat that starts and stops in an instant, with pounding in the neck. After each he passes a large amount of urine. What is the most likely mechanism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Enhanced automaticity of the sinus node"
+        },
+        {
+          "key": "B",
+          "text": "Re-entry involving the AV node"
+        },
+        {
+          "key": "C",
+          "text": "Triggered activity from digoxin"
+        },
+        {
+          "key": "D",
+          "text": "Anxiety with sinus tachycardia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Automatic rhythms are fast and regular too, but they warm up and cool down; they do not switch on and off.",
+          "C": "Triggered activity is real, but he takes no digoxin and the story is classic re-entry.",
+          "D": "Panic attacks bring palpitations and urination too. But sinus tachycardia builds and settles gradually, and neck pounding from atria contracting against closed valves points to AV nodal re-entry."
+        },
+        "whyRight": "**Abrupt onset and offset** is the signature of re-entry. Neck pounding (atria contracting against closed AV valves) and post-episode polyuria (natriuretic peptide from stretched atria) are typical of AVNRT.",
+        "memoryCues": [
+          "Switch on, switch off: re-entry.",
+          "Warm up, cool down: automaticity."
+        ],
+        "allOptions": {
+          "A": "Gradual onset and offset.",
+          "B": "Correct: re-entry, typically AVNRT.",
+          "C": "Needs a trigger such as digoxin.",
+          "D": "Gradual, with a cause."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to Supraventricular Tachyarrhythmias"
+          },
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "svt",
+        "history"
+      ],
+      "teaches": [
+        "b-sva-mech",
+        "b-sva-history"
+      ]
+    },
+    {
+      "id": "q-sva-mat",
+      "stem": "A 68-year-old man with an exacerbation of COPD has an irregular narrow-complex tachycardia at 130. Every QRS is preceded by a P wave, and the P waves come in at least three different shapes with varying PR intervals. What is the rhythm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atrial fibrillation"
+        },
+        {
+          "key": "B",
+          "text": "Multifocal atrial tachycardia"
+        },
+        {
+          "key": "C",
+          "text": "Atrial flutter with variable block"
+        },
+        {
+          "key": "D",
+          "text": "Sinus tachycardia with atrial ectopics"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is irregular and narrow, the commonest such rhythm. But AF has no organised P waves at all, and here every QRS has one.",
+          "C": "Variable block makes flutter irregular too, but flutter waves are uniform and come at about 300 a minute, not one shape-changing P per beat.",
+          "D": "Sinus rhythm with ectopics shows one dominant P shape with occasional different ones; here no single shape dominates."
+        },
+        "whyRight": "**Three or more P wave shapes, varying PR intervals and an irregular rate over 100** define multifocal atrial tachycardia. It goes with severe lung disease, hypoxia, theophylline and low magnesium. Treat the lungs and correct magnesium and potassium; cardioversion does not work.",
+        "memoryCues": [
+          "MAT: many P shapes in a sick chest.",
+          "Treat the lungs, not the rhythm."
+        ],
+        "allOptions": {
+          "A": "No P waves.",
+          "B": "Correct.",
+          "C": "Uniform flutter waves.",
+          "D": "One dominant P shape."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to Supraventricular Tachyarrhythmias"
+          },
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "svt",
+        "ecg"
+      ],
+      "teaches": [
+        "b-sva-steps"
+      ]
+    },
+    {
+      "id": "q-sva-rp",
+      "stem": "A regular narrow-complex tachycardia at 190 shows no visible P waves except a small r' in V1 and a small S wave in II, III and aVF, both absent on the patient's sinus ECG. What is the most likely rhythm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Orthodromic AVRT"
+        },
+        {
+          "key": "B",
+          "text": "Focal atrial tachycardia"
+        },
+        {
+          "key": "C",
+          "text": "Typical (slow-fast) AVNRT"
+        },
+        {
+          "key": "D",
+          "text": "Sinus tachycardia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "AVRT is the other short-RP tachycardia, which is why it tempts. But the circuit runs through the ventricle and the pathway, so the P comes later, separate from the QRS in the ST segment.",
+          "B": "Atrial tachycardia gives a long RP, with the P wave well before the next QRS.",
+          "D": "Sinus tachycardia has a visible upright P wave before each QRS in II."
+        },
+        "whyRight": "In typical AVNRT the atria and ventricles are activated almost at once, so the retrograde P wave lands **inside or at the very end of the QRS**: a **pseudo r' in V1 and pseudo S in the inferior leads**, gone in sinus rhythm.",
+        "memoryCues": [
+          "Pseudo r' in V1: the P wave hiding in AVNRT.",
+          "AVRT: the P stands clear in the ST segment."
+        ],
+        "allOptions": {
+          "A": "Short RP, but over 70 ms and visible.",
+          "B": "Long RP.",
+          "C": "Correct: P buried at the end of the QRS.",
+          "D": "Upright P before each QRS."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to Supraventricular Tachyarrhythmias"
+          },
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          },
+          {
+            "source": "2015 ACC/AHA/HRS Guideline for the management of adult patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "svt",
+        "ecg",
+        "avnrt"
+      ],
+      "teaches": [
+        "b-sva-rp-table"
+      ]
+    },
+    {
+      "id": "q-sva-unstable",
+      "stem": "A 50-year-old man has a regular narrow-complex tachycardia at 210. His blood pressure is 70/40 mmHg, he is confused and clammy. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Modified Valsalva manoeuvre"
+        },
+        {
+          "key": "B",
+          "text": "Adenosine 6 mg rapid IV bolus"
+        },
+        {
+          "key": "C",
+          "text": "IV verapamil 5 mg"
+        },
+        {
+          "key": "D",
+          "text": "Synchronised DC cardioversion with sedation"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vagal manoeuvres are the first step for a stable patient, and nothing is cheaper or safer. But he is in shock and confused; he cannot wait for something that works in fewer than half.",
+          "B": "Adenosine often ends SVT and is tempting because it is fast. In a patient in shock with altered consciousness, the guidelines go straight to electricity.",
+          "C": "Verapamil drops the blood pressure further and is contraindicated in hypotension."
+        },
+        "whyRight": "Hypotension with shock and confusion make this **unstable SVT**: **synchronised DC cardioversion** under sedation is class I in ESC 2019 and ACC/AHA 2015. Synchronising avoids a shock on the T wave.",
+        "memoryCues": [
+          "Unstable: shock it, synchronised.",
+          "Stable: vagal, adenosine, then drugs or shock."
+        ],
+        "allOptions": {
+          "A": "First step only if stable.",
+          "B": "Stable patients only here.",
+          "C": "Hypotension forbids it.",
+          "D": "Correct: the unstable patient gets electricity."
+        },
+        "references": [
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          },
+          {
+            "source": "2015 ACC/AHA/HRS Guideline for the management of adult patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "svt",
+        "acute"
+      ],
+      "teaches": [
+        "b-sva-unstable"
+      ]
+    },
+    {
+      "id": "q-sva-revert",
+      "stem": "A stable 34-year-old woman has a regular narrow-complex tachycardia at 180. You want to try the vagal manoeuvre with the best evidence. Which is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Strain at 40 mmHg for 15 seconds sitting up, then lie flat at once with the legs raised"
+        },
+        {
+          "key": "B",
+          "text": "Firm pressure on both closed eyes for 15 seconds"
+        },
+        {
+          "key": "C",
+          "text": "Massage both carotid sinuses together for 30 seconds"
+        },
+        {
+          "key": "D",
+          "text": "Strain lying flat for 15 seconds and stay flat"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Eyeball pressure does raise vagal tone, which is why it is remembered. But it can detach the retina and is no longer used.",
+          "C": "Carotid sinus massage is a real option, but only one side at a time and for 5 to 10 seconds; both together can stop cerebral flow.",
+          "D": "This is the standard supine Valsalva, which works only about one time in six. The leg raise after the strain is what adds the vagal surge."
+        },
+        "whyRight": "The **modified Valsalva** (REVERT): a 40 mmHg strain for 15 seconds semi-recumbent, then supine with the legs raised to 45 degrees for 15 seconds. The leg raise floods the heart with venous return as the strain ends and boosts the vagal reflex. It restored sinus rhythm in about 43% versus 17%, and ESC 2019 recommends vagal manoeuvres preferably in the supine position with leg elevation.",
+        "memoryCues": [
+          "Blow, then drop and lift: REVERT.",
+          "40 mmHg for 15 seconds, then legs up."
+        ],
+        "allOptions": {
+          "A": "Correct: the modified Valsalva.",
+          "B": "Abandoned: risks the eye.",
+          "C": "One side only, briefly.",
+          "D": "Standard Valsalva, weaker."
+        },
+        "references": [
+          {
+            "source": "Appelboam A et al. REVERT trial of a modified Valsalva manoeuvre. Lancet 2015"
+          },
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "svt",
+        "acute",
+        "vagal"
+      ],
+      "teaches": [
+        "b-sva-vagal"
+      ]
+    },
+    {
+      "id": "q-sva-adenosine-dose",
+      "stem": "A stable patient with a regular narrow-complex tachycardia has a central venous line in place and takes dipyridamole after a stroke. What first dose of adenosine is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 mg"
+        },
+        {
+          "key": "B",
+          "text": "6 mg"
+        },
+        {
+          "key": "C",
+          "text": "12 mg"
+        },
+        {
+          "key": "D",
+          "text": "18 mg"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "6 mg is the standard first dose, which is why it feels safe. But a central line delivers it straight to the heart, and dipyridamole blocks its breakdown; both strengthen and prolong the effect.",
+          "C": "12 mg is the second dose after 6 mg fails in an ordinary patient.",
+          "D": "18 mg is the ESC upper step, for a patient who did not respond to 12 mg; here it risks long asystole."
+        },
+        "whyRight": "Dipyridamole blocks adenosine reuptake, and a central line delivers the bolus straight to the heart: both make the standard dose too strong. **Start at 3 mg** with a central line, dipyridamole or a transplanted heart. Theophylline and caffeine do the opposite and may need a larger dose.",
+        "memoryCues": [
+          "Central line, dipyridamole, transplant: halve to 3 mg.",
+          "Theophylline and coffee blunt it."
+        ],
+        "allOptions": {
+          "A": "Correct: reduced first dose.",
+          "B": "Standard peripheral first dose.",
+          "C": "Second standard dose.",
+          "D": "ESC upper step."
+        },
+        "references": [
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          },
+          {
+            "source": "2015 ACC/AHA/HRS Guideline for the management of adult patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "svt",
+        "adenosine",
+        "dose"
+      ],
+      "teaches": [
+        "b-sva-adenosine"
+      ]
+    },
+    {
+      "id": "q-sva-dig",
+      "stem": "A 74-year-old woman on digoxin for heart failure has nausea and yellow-tinged vision. Her ECG shows a regular atrial rhythm at 180 with P waves of a new shape and 2:1 AV block. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atrial flutter"
+        },
+        {
+          "key": "B",
+          "text": "Digoxin toxicity causing atrial tachycardia with block"
+        },
+        {
+          "key": "C",
+          "text": "Typical AVNRT"
+        },
+        {
+          "key": "D",
+          "text": "Sinus tachycardia from heart failure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Flutter also shows more atrial waves than QRS complexes, but at about 300 a minute and with a sawtooth baseline, not discrete P waves at 180.",
+          "C": "AVNRT runs 1:1 through the node; AV block would stop it.",
+          "D": "Sinus tachycardia conducts 1:1 with normal P waves; block during a fast atrial rhythm in a patient on digoxin is the clue."
+        },
+        "whyRight": "Digoxin raises atrial automaticity and triggered activity while it slows the AV node, so **atrial tachycardia with AV block** is its classic rhythm. With nausea and xanthopsia, stop digoxin, check potassium, magnesium, creatinine and the level, and give digoxin-specific antibody fragments for dangerous arrhythmias.",
+        "memoryCues": [
+          "Fast atria, blocked node, on digoxin: toxicity.",
+          "Digoxin's signature pair: atrial tachycardia with block, and bidirectional VT."
+        ],
+        "allOptions": {
+          "A": "Atrial rate near 300.",
+          "B": "Correct.",
+          "C": "Needs 1:1 conduction.",
+          "D": "Conducts 1:1."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to Supraventricular Tachyarrhythmias"
+          },
+          {
+            "source": "2019 ESC Guidelines for the management of patients with supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "svt",
+        "digoxin"
+      ],
+      "teaches": [
+        "b-sva-at"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sva-define",
+      "front": "What makes a tachycardia supraventricular?",
+      "back": "It starts above the His bundle or needs atrial or AV nodal tissue to continue; the QRS is usually narrow.",
+      "sourceBlockId": "b-sva-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-reentry",
+      "front": "How does re-entry behave clinically?",
+      "back": "Abrupt onset and offset, often started by an ectopic beat; can be started and stopped by pacing.",
+      "sourceBlockId": "b-sva-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-node",
+      "front": "Which SVTs does adenosine terminate?",
+      "back": "AV-node-dependent ones: AVNRT, AVRT and junctional tachycardia. It only unmasks flutter, atrial tachycardia and AF.",
+      "sourceBlockId": "b-sva-avnode-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-sva-neck",
+      "front": "Why do patients with AVNRT feel pounding in the neck?",
+      "back": "Atria contract against closed AV valves at the same time as the ventricles: cannon waves.",
+      "sourceBlockId": "b-sva-history",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-pseudo",
+      "front": "ECG clue to typical AVNRT?",
+      "back": "Pseudo r' in V1 and pseudo S in II, III, aVF; RP under 70 ms; absent in sinus rhythm.",
+      "sourceBlockId": "b-sva-rp-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-longrp",
+      "front": "Long-RP tachycardias?",
+      "back": "Atrial tachycardia, sinus tachycardia, atypical (fast-slow) AVNRT and PJRT.",
+      "sourceBlockId": "b-sva-rp-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-150",
+      "front": "Regular narrow-complex tachycardia at 150?",
+      "back": "Atrial flutter with 2:1 block until proven otherwise.",
+      "sourceBlockId": "b-sva-150",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-mat",
+      "front": "Define multifocal atrial tachycardia.",
+      "back": "Irregular rate over 100 with three or more P wave shapes and varying PR; COPD, hypoxia, theophylline. Treat the cause.",
+      "sourceBlockId": "b-sva-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-unstable",
+      "front": "Unstable SVT: treatment?",
+      "back": "Synchronised DC cardioversion under sedation.",
+      "sourceBlockId": "b-sva-unstable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-revert",
+      "front": "Modified Valsalva (REVERT)?",
+      "back": "Strain at 40 mmHg for 15 s semi-recumbent, then flat with legs up at 45 degrees for 15 s: 43% vs 17% conversion.",
+      "sourceBlockId": "b-sva-vagal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-aden-dose",
+      "front": "Adenosine dosing for SVT?",
+      "back": "6 mg rapid IV push with a flush, then 12 mg (ESC allows 18 mg). 3 mg with a central line, dipyridamole or transplant.",
+      "sourceBlockId": "b-sva-adenosine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-aden-avoid",
+      "front": "When should adenosine be avoided?",
+      "back": "Severe asthma; pre-excited AF. It is safe in pregnancy.",
+      "sourceBlockId": "b-sva-adenosine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-verap",
+      "front": "When not to give IV verapamil?",
+      "back": "Hypotension, HFrEF, a wide-complex tachycardia of unknown origin, or with an IV beta-blocker.",
+      "sourceBlockId": "b-sva-after-aden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-sinus",
+      "front": "Treatment of sinus tachycardia?",
+      "back": "Find and treat the cause; do not suppress the rate.",
+      "sourceBlockId": "b-sva-sinus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-dig",
+      "front": "Atrial tachycardia with AV block in a patient on digoxin?",
+      "back": "Digoxin toxicity until proven otherwise.",
+      "sourceBlockId": "b-sva-at",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-flutter-abl",
+      "front": "Best long-term treatment for typical atrial flutter?",
+      "back": "Cavotricuspid isthmus ablation; anticoagulate as for AF.",
+      "sourceBlockId": "b-sva-at",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sva-after",
+      "front": "First test after an SVT episode ends?",
+      "back": "A 12-lead ECG in sinus rhythm, looking for a delta wave.",
+      "sourceBlockId": "b-sva-ecg-sinus-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-sva-ablate",
+      "front": "Long-term treatment of recurrent AVNRT or AVRT (ESC 2019)?",
+      "back": "Catheter ablation, class I, over 95% success.",
+      "sourceBlockId": "b-sva-long",
+      "kind": "manual"
+    }
+  ]
+}

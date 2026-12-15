@@ -1,0 +1,1762 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "brady-av-block",
+    "title": "AV block: the degrees, the unstable patient and when to pace",
+    "book": "harrisons-21e",
+    "chapter": 245,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Heart block",
+      "Complete heart block",
+      "Third-degree AV block",
+      "Mobitz II",
+      "Wenckebach",
+      "First-degree AV block",
+      "Temporary pacing",
+      "Transcutaneous pacing",
+      "Pacemaker indications"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1880,
+      "to": 1887
+    },
+    "guidelines": [
+      "2018 ACC/AHA/HRS Guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay",
+      "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy",
+      "2020 AHA Guidelines for CPR and ECC: adult bradycardia algorithm",
+      "ERC Guidelines 2021: adult advanced life support"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T11:00:00Z"
+  },
+  "warmup": [
+    "q-avb-mobitz",
+    "q-avb-pace"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-avb-where",
+      "level": 1,
+      "text": "Where the block sits, and why that decides the danger",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-avb-anatomy",
+      "content": [
+        {
+          "text": "Each impulse leaves the atria through the "
+        },
+        {
+          "text": "AV node",
+          "bold": true
+        },
+        {
+          "text": ", which slows it, then runs down the "
+        },
+        {
+          "text": "His bundle",
+          "bold": true
+        },
+        {
+          "text": " and the right and left bundle branches into the Purkinje network. The AV node is rich in autonomic nerves and is fed by the "
+        },
+        {
+          "text": "AV nodal artery, from the right coronary artery in about 80 to 90% of people",
+          "bold": true
+        },
+        {
+          "text": ". The His-Purkinje system has little autonomic supply. So the first question in any AV block is "
+        },
+        {
+          "text": "where",
+          "bold": true
+        },
+        {
+          "text": ": in the node, or below it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avb-level",
+      "caption": "Block in the node versus block below it",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "AV node (nodal)",
+        "His-Purkinje (infranodal)"
+      ],
+      "rows": [
+        {
+          "id": "r-patterns",
+          "cells": [
+            "Usual patterns",
+            "First-degree, Mobitz I (Wenckebach)",
+            "Mobitz II, high-grade, most acquired complete block"
+          ]
+        },
+        {
+          "id": "r-qrs",
+          "cells": [
+            "QRS",
+            "Usually narrow",
+            "Often wide (bundle branch block)"
+          ]
+        },
+        {
+          "id": "r-escape",
+          "cells": [
+            "Escape rhythm in complete block",
+            "Junctional, narrow, 40 to 60 per minute, fairly reliable",
+            "Ventricular, wide, 20 to 40 per minute, unreliable; asystole can follow"
+          ]
+        },
+        {
+          "id": "r-auto",
+          "cells": [
+            "Vagal tone, atropine, exercise",
+            "Block worsens with vagal tone; **improves** with atropine or exercise",
+            "Little effect, or block **worsens** as the atrial rate rises"
+          ]
+        },
+        {
+          "id": "r-outlook",
+          "cells": [
+            "Outlook",
+            "Often benign or reversible",
+            "Progresses; syncope and sudden death; usually needs pacing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avb-causes",
+      "caption": "Causes of AV block",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-degen",
+          "cells": [
+            "Degenerative",
+            "Fibrosis and calcification of the conducting system with age (Lenegre and Lev disease); aortic and mitral annular calcification"
+          ]
+        },
+        {
+          "id": "r-isch",
+          "cells": [
+            "Ischaemic",
+            "**Inferior MI**: nodal, transient, vagal. **Anterior MI**: infranodal, from septal necrosis, a bad sign"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drugs and toxins",
+            "Beta-blockers, verapamil, diltiazem, digoxin, amiodarone and other antiarrhythmics; yellow oleander; hyperkalaemia"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infection and inflammation",
+            "**Aortic root abscess in endocarditis**, acute rheumatic fever (first-degree), diphtheria, Lyme disease, Chagas disease, viral myocarditis"
+          ]
+        },
+        {
+          "id": "r-infil",
+          "cells": [
+            "Infiltrative and systemic",
+            "**Cardiac sarcoidosis** (suspect it in AV block under 60), amyloidosis, systemic sclerosis, myotonic dystrophy"
+          ]
+        },
+        {
+          "id": "r-iat",
+          "cells": [
+            "Iatrogenic",
+            "**TAVI**, aortic and mitral valve surgery, septal reduction, catheter ablation"
+          ]
+        },
+        {
+          "id": "r-cong",
+          "cells": [
+            "Congenital",
+            "Maternal anti-Ro (SSA) antibodies damaging the fetal conduction system; structural congenital heart disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-avb-sarcoid-pearl",
+      "content": [
+        {
+          "text": "Unexplained high-grade AV block in someone under 60",
+          "bold": true
+        },
+        {
+          "text": " is cardiac sarcoidosis, or another infiltrate, until proved otherwise. ACC/AHA/HRS suggests imaging (cardiac MRI or FDG-PET) before the pacemaker: it changes treatment, and often the device chosen is an ICD."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-level",
+      "questionId": "q-avb-level"
+    },
+    {
+      "type": "india",
+      "id": "b-avb-india",
+      "content": [
+        {
+          "text": "Several causes of AV block are common in India and rare in Western texts. "
+        },
+        {
+          "text": "Yellow oleander",
+          "bold": true
+        },
+        {
+          "text": " seeds, taken in self-poisoning in south India and Sri Lanka, act like digoxin and cause sinus and AV block; anti-digoxin Fab works but is costly and seldom available, so atropine and temporary pacing carry most patients. "
+        },
+        {
+          "text": "Acute rheumatic fever",
+          "bold": true
+        },
+        {
+          "text": " still presents with a long PR interval, a minor Jones criterion. "
+        },
+        {
+          "text": "Diphtheria myocarditis",
+          "bold": true
+        },
+        {
+          "text": " in unvaccinated children can cause complete block with a high death rate. Permanent pacemaker implantation is covered under Ayushman Bharat PM-JAY, which has widened access beyond large private centres."
+        }
+      ],
+      "sources": [
+        "Eddleston M et al. Anti-digoxin Fab fragments in yellow oleander poisoning. Lancet 2000;355:967-72",
+        "Gewitz MH et al. Revised Jones criteria. Circulation 2015;131:1806-18",
+        "Ayushman Bharat PM-JAY Health Benefit Packages 2.0"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-avb-ecg",
+      "level": 1,
+      "text": "Reading the degrees of block",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-avb-degrees",
+      "caption": "The degrees of AV block on the ECG",
+      "rowHeaders": true,
+      "columns": [
+        "Block",
+        "ECG",
+        "Usual level"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "First-degree",
+            "PR **over 200 ms**; every P conducts",
+            "Node (usually)"
+          ]
+        },
+        {
+          "id": "r-mob1",
+          "cells": [
+            "Second-degree Mobitz I (Wenckebach)",
+            "PR **lengthens beat by beat** until one P fails to conduct; the PR after the pause is the shortest",
+            "Node"
+          ]
+        },
+        {
+          "id": "r-mob2",
+          "cells": [
+            "Second-degree Mobitz II",
+            "**Constant PR**, then a P suddenly fails to conduct; QRS often wide",
+            "His-Purkinje"
+          ]
+        },
+        {
+          "id": "r-21",
+          "cells": [
+            "2:1 block",
+            "Every second P is blocked; cannot be called type I or II from one strip",
+            "Either"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High-grade (advanced)",
+            "Two or more **consecutive** P waves blocked, with some conduction",
+            "Usually infranodal"
+          ]
+        },
+        {
+          "id": "r-third",
+          "cells": [
+            "Third-degree (complete)",
+            "**No P conducts**: P waves and QRS complexes march independently; atrial rate faster than ventricular; regular escape",
+            "Node or below"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avb-wenck",
+      "content": [
+        {
+          "text": "Wenckebach",
+          "bold": true
+        },
+        {
+          "text": " has a fingerprint beyond the PR: the beats come in "
+        },
+        {
+          "text": "groups",
+          "bold": true
+        },
+        {
+          "text": ", and the RR intervals "
+        },
+        {
+          "text": "shorten",
+          "bold": true
+        },
+        {
+          "text": " across a group before the pause, because each PR grows by a smaller step. The pause is less than twice the PP interval. In a fit young person asleep it is normal vagal tone; awake, after an inferior MI or on nodal drugs it is the node failing, and it is usually benign."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-avb-wenck-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8eb503e8a166951bdbcc379a0159d76545b8488c6d82495df89bd326053d7f1f",
+        "width": 750,
+        "height": 258
+      },
+      "alt": "A monitor printout with ECG leads II and V, a pleth trace and a respiration trace. Blue double arrows mark PR intervals that lengthen across successive beats; a red arrow marks a P wave with no QRS after it.",
+      "caption": "Mobitz I (Wenckebach) on telemetry: the PR interval lengthens beat by beat (blue arrows) until a P wave is not conducted (red arrow), then the cycle restarts with a shorter PR. The pleth trace shows the missing pulse at the dropped beat.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Telemetry tracing of Mobitz type I (Wenckebach) AV block (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13040611/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(3):e104528, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-avb-21",
+      "content": [
+        {
+          "text": "2:1 block",
+          "bold": true
+        },
+        {
+          "text": " hides its level, because there are never two conducted PRs in a row to compare. Clues: a "
+        },
+        {
+          "text": "wide QRS",
+          "bold": true
+        },
+        {
+          "text": " and a normal PR point below the node; a "
+        },
+        {
+          "text": "narrow QRS",
+          "bold": true
+        },
+        {
+          "text": ", a long PR, or Wenckebach elsewhere on the strip point to the node. "
+        },
+        {
+          "text": "Atropine or exercise",
+          "bold": true
+        },
+        {
+          "text": " helps decide: nodal block improves as conduction speeds, while infranodal block worsens as more atrial impulses reach the diseased bundle."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-mobitz",
+      "questionId": "q-avb-mobitz"
+    },
+    {
+      "type": "trap",
+      "id": "b-avb-af-trap",
+      "title": "Where people go wrong: missing complete block in AF",
+      "content": [
+        {
+          "text": "In atrial fibrillation there are no P waves to march, so complete block looks different: the irregular rhythm becomes "
+        },
+        {
+          "text": "slow and regular",
+          "bold": true
+        },
+        {
+          "text": ". A regular ventricular rhythm in a patient known to have AF is complete AV block with an escape rhythm until proved otherwise, often from "
+        },
+        {
+          "text": "digoxin toxicity",
+          "bold": true
+        },
+        {
+          "text": " or nodal drugs. The note on AF mechanisms, rate and rhythm covers the drugs that cause it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avb-chb",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "complete heart block",
+          "bold": true
+        },
+        {
+          "text": " the atria and ventricles beat independently. The P waves march through at their own regular rate, the QRS complexes at a slower regular rate, and the PR interval varies at random. "
+        },
+        {
+          "text": "AV dissociation is not the same thing",
+          "bold": true
+        },
+        {
+          "text": ": in dissociation the ventricular rate can be faster than the atrial (as in VT or an accelerated junctional rhythm), and a well-timed P conducts. In complete block, the atrial rate is always faster and no well-timed P ever gets through."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-avb-chb-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ba268c7d0542528e4845886beb3b6bb23a4b5943290fd1a239d58f87c7655704",
+        "width": 1600,
+        "height": 748
+      },
+      "alt": "A 12-lead ECG with a long lead II rhythm strip. Red arrows mark P waves at a regular rate, some falling between and some next to the QRS complexes; red stars mark narrow QRS complexes at a slower regular rate. T waves are inverted in V2 to V4.",
+      "caption": "Complete heart block: the P waves (arrows) run at their own faster rate and the narrow QRS complexes (stars) at about 46 per minute, with no fixed PR. A narrow escape means a junctional pacemaker, so the block is at or just below the node. The patient was a young woman with lupus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "ECG: complete AV block with a narrow junctional escape rhythm (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13716154/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(9):e117091, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-chb",
+      "questionId": "q-avb-chb"
+    },
+    {
+      "type": "heading",
+      "id": "h-avb-acute",
+      "level": 1,
+      "text": "The slow, unwell patient: atropine and temporary pacing",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-avb-unstable",
+      "content": [
+        {
+          "text": "Treat the patient, not the rate. A slow rhythm needs emergency treatment when it causes "
+        },
+        {
+          "text": "hypotension or shock, syncope, altered mental state, ischaemic chest pain or acute heart failure",
+          "bold": true
+        },
+        {
+          "text": ". Meanwhile give oxygen if hypoxic, put in IV access, record a 12-lead ECG, attach pacing pads, and look for a "
+        },
+        {
+          "text": "reversible cause",
+          "bold": true
+        },
+        {
+          "text": ": hyperkalaemia, drugs (beta-blocker, calcium-channel blocker, digoxin), acute MI, hypothermia, poisoning."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-avb-algorithm",
+      "title": "Unstable bradycardia: the first hour",
+      "nodes": [
+        {
+          "id": "n-adverse",
+          "text": "Shock, syncope, ischaemia, heart failure or altered consciousness?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Monitor, 12-lead ECG, treat reversible causes; expert review for Mobitz II, high-grade or complete block."
+            },
+            {
+              "label": "Yes",
+              "to": "n-atropine"
+            }
+          ]
+        },
+        {
+          "id": "n-atropine",
+          "text": "Atropine 1 mg IV (ERC: 0.5 mg), repeat every 3 to 5 minutes to 3 mg. Satisfactory response?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Monitor; if the block is Mobitz II, high-grade or complete, arrange pacing anyway."
+            },
+            {
+              "label": "No",
+              "to": "n-second"
+            }
+          ]
+        },
+        {
+          "id": "n-second",
+          "text": "Start an infusion (isoprenaline, adrenaline 2 to 10 micrograms per minute, or dopamine 5 to 20 micrograms/kg/min) or transcutaneous pacing. Response?",
+          "branches": [
+            {
+              "label": "Yes, cause reversible",
+              "outcome": "Treat the cause (antidote, potassium, reperfusion) and observe."
+            },
+            {
+              "label": "No, or block will not reverse",
+              "outcome": "Temporary transvenous pacing, then decide on a permanent device."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-avb-atropine-pearl",
+      "content": [
+        {
+          "text": "Atropine works on the node, not below it.",
+          "bold": true
+        },
+        {
+          "text": " It speeds sinus rate and AV nodal conduction, so it helps sinus bradycardia and nodal block. In "
+        },
+        {
+          "text": "infranodal block",
+          "bold": true
+        },
+        {
+          "text": " (wide-complex escape, Mobitz II, anterior MI) it rarely helps and can even worsen block by sending more atrial beats to a failing bundle. In a "
+        },
+        {
+          "text": "heart transplant",
+          "bold": true
+        },
+        {
+          "text": " recipient, the denervated heart does not respond. Do not let a failed dose of atropine delay pacing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avb-tcp",
+      "content": [
+        {
+          "text": "Transcutaneous pacing",
+          "bold": true
+        },
+        {
+          "text": " is a bridge for minutes to hours, not a treatment. Place pads front and back, set the rate at 60 to 70, raise the current until each spike is followed by a wide QRS ("
+        },
+        {
+          "text": "electrical capture",
+          "bold": true
+        },
+        {
+          "text": "), then confirm a "
+        },
+        {
+          "text": "pulse with each beat",
+          "bold": true
+        },
+        {
+          "text": " (mechanical capture) by feeling the femoral pulse or watching the arterial or pleth trace. It is painful: give analgesia and sedation. "
+        },
+        {
+          "text": "Temporary transvenous pacing",
+          "bold": true
+        },
+        {
+          "text": ", usually through the right internal jugular or femoral vein, follows when the block will not quickly reverse; ultrasound guidance and an experienced operator lower complications."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-avb-tcp-trap",
+      "title": "Where people go wrong: reading pacing spikes as capture",
+      "content": [
+        {
+          "text": "On the monitor, large pacing spikes can look like broad QRS complexes. The patient may have "
+        },
+        {
+          "text": "no capture at all",
+          "bold": true
+        },
+        {
+          "text": " while the screen looks reassuring. Always check for a "
+        },
+        {
+          "text": "palpable pulse at the paced rate",
+          "bold": true
+        },
+        {
+          "text": ". Check the femoral pulse, not the carotid, because the muscle twitch of pacing can be felt as a false carotid pulse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-atropine",
+      "questionId": "q-avb-atropine"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-avb-lesson",
+      "title": "Complete heart block in casualty",
+      "minutes": 6,
+      "reason": "Managing an unstable bradycardia is a run of quick decisions in order: name the rhythm, judge stability, try atropine, then pace and look for the cause. Making each call teaches the sequence better than reading the algorithm.",
+      "intro": "Walk one patient from the monitor to a pacing decision.",
+      "case": [
+        {
+          "text": "A 76-year-old woman fainted at home. Pulse "
+        },
+        {
+          "text": "34 per minute",
+          "bold": true
+        },
+        {
+          "text": ", blood pressure "
+        },
+        {
+          "text": "78/50 mmHg",
+          "bold": true
+        },
+        {
+          "text": ", drowsy. She takes amlodipine and atorvastatin."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-rhythm",
+          "prompt": "Her strip shows P waves at 80 per minute, wide QRS complexes at 34 per minute, and PR intervals that vary at random. What is it?",
+          "hint": "Do any P waves conduct?",
+          "why": [
+            {
+              "text": "P waves and QRS complexes march independently and the atrial rate is faster: "
+            },
+            {
+              "text": "complete heart block",
+              "bold": true
+            },
+            {
+              "text": ". A wide escape at 34 means a ventricular escape, so the block is infranodal."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-chb",
+              "text": "Complete heart block with a ventricular escape",
+              "right": true
+            },
+            {
+              "id": "op-mob1",
+              "text": "Mobitz I",
+              "why": "Mobitz I has a PR that grows steadily and groups of conducted beats; here no P conducts."
+            },
+            {
+              "id": "op-sb",
+              "text": "Sinus bradycardia",
+              "why": "In sinus bradycardia every P is followed by a QRS at a fixed PR, and the atrial rate is slow too."
+            },
+            {
+              "id": "op-dissoc",
+              "text": "AV dissociation from an accelerated idioventricular rhythm",
+              "why": "That has a ventricular rate faster than the atrial; here the atria are faster."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-adverse",
+          "prompt": "Which of her findings are adverse features that demand treatment now?",
+          "hint": "Think shock, syncope, ischaemia, heart failure.",
+          "why": [
+            {
+              "text": "Syncope, hypotension and drowsiness are all signs that the slow rate is failing her circulation. Her age and amlodipine do not decide the urgency."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-adv",
+              "label": "Adverse feature"
+            },
+            {
+              "id": "bin-no",
+              "label": "Not an adverse feature"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-syncope",
+              "text": "Fainted at home",
+              "bin": "bin-adv",
+              "why": "Syncope is an adverse feature."
+            },
+            {
+              "id": "it-bp",
+              "text": "BP 78/50 mmHg",
+              "bin": "bin-adv",
+              "why": "Shock."
+            },
+            {
+              "id": "it-gcs",
+              "text": "Drowsy",
+              "bin": "bin-adv",
+              "why": "Poor cerebral perfusion."
+            },
+            {
+              "id": "it-age",
+              "text": "Aged 76",
+              "bin": "bin-no",
+              "why": "Age alone is not an adverse feature."
+            },
+            {
+              "id": "it-aml",
+              "text": "Takes amlodipine",
+              "bin": "bin-no",
+              "why": "A dihydropyridine; it does not block the AV node."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-atropine",
+          "prompt": "Atropine 1 mg is given twice with no change in rate. Why, and what now?",
+          "hint": "Where is the block?",
+          "why": [
+            {
+              "text": "A wide escape means "
+            },
+            {
+              "text": "infranodal",
+              "bold": true
+            },
+            {
+              "text": " block, which atropine does not reach. Move straight to an infusion or transcutaneous pacing."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-pace",
+              "text": "Infranodal block; start transcutaneous pacing (or an isoprenaline or adrenaline infusion)",
+              "right": true
+            },
+            {
+              "id": "op-more",
+              "text": "Give a third dose and wait 10 minutes",
+              "why": "One more dose is allowed, but waiting on a drug that cannot reach the block wastes time."
+            },
+            {
+              "id": "op-fluid",
+              "text": "Give 2 litres of fluid",
+              "why": "A fluid bolus is reasonable, but it will not fix a rate of 34."
+            },
+            {
+              "id": "op-ca",
+              "text": "IV calcium chloride for presumed calcium-channel blocker toxicity",
+              "why": "Amlodipine does not cause AV block; check potassium before reaching for calcium."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the next steps in order.",
+          "hint": "Bridge, confirm, then the longer-term route.",
+          "why": [
+            {
+              "text": "Pace through the pads, confirm a pulse with each beat, sedate, then place a temporary wire and look for a reversible cause before deciding on a permanent device."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-tcp",
+              "text": "Transcutaneous pacing at 70 per minute, current up to capture"
+            },
+            {
+              "id": "o-pulse",
+              "text": "Confirm a femoral pulse with each paced beat"
+            },
+            {
+              "id": "o-sed",
+              "text": "Analgesia and sedation"
+            },
+            {
+              "id": "o-tvp",
+              "text": "Temporary transvenous wire"
+            },
+            {
+              "id": "o-cause",
+              "text": "Check potassium, drugs, troponin and ECG for ischaemia"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-ppm",
+          "prompt": "Potassium, troponin and thyroid are normal and she takes no nodal drugs. What next?",
+          "adds": "No reversible cause found after 24 hours.",
+          "why": [
+            {
+              "text": "Acquired complete block with no reversible cause is a class 1 indication for permanent pacing, with or without symptoms."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Permanent pacemaker",
+              "bold": true
+            },
+            {
+              "text": ", dual-chamber as she is in sinus rhythm, before discharge."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Complete heart block: P waves faster than and independent of the QRS. A wide escape means the block is below the node. With adverse features (syncope, shock, drowsiness) give atropine, but expect it to fail in infranodal block; move to an infusion or transcutaneous pacing, confirm a pulse with each paced beat, sedate, and place a temporary transvenous wire. Look for reversible causes: potassium, nodal drugs, ischaemia, thyroid. With none, acquired complete block is a class 1 indication for a permanent pacemaker, dual-chamber in sinus rhythm."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-tcp",
+      "questionId": "q-avb-tcp"
+    },
+    {
+      "type": "heading",
+      "id": "h-avb-pacing",
+      "level": 1,
+      "text": "Permanent pacing: who needs it, and which device",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-avb-pace",
+      "content": [
+        {
+          "text": "The rule is simpler than for sinus node disease: "
+        },
+        {
+          "text": "block below the node is paced whether or not it causes symptoms",
+          "bold": true
+        },
+        {
+          "text": ", because its natural course is syncope and sudden death. Under ACC/AHA/HRS 2018 and ESC 2021, permanent pacing is indicated (class 1) for acquired "
+        },
+        {
+          "text": "Mobitz II, high-grade or third-degree AV block",
+          "bold": true
+        },
+        {
+          "text": " not due to a reversible or physiological cause. "
+        },
+        {
+          "text": "First-degree block and Mobitz I",
+          "bold": true
+        },
+        {
+          "text": " are paced only when symptoms clearly come from them, or when an EP study shows the block is infranodal. Before any device, rule out what will reverse: drugs, hyperkalaemia, Lyme carditis, acute inferior MI, hypothyroidism."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avb-indications",
+      "caption": "AV block: pace or not",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Decision"
+      ],
+      "rows": [
+        {
+          "id": "r-third",
+          "cells": [
+            "Third-degree or high-grade block, no reversible cause",
+            "**Pace**, with or without symptoms (class 1)"
+          ]
+        },
+        {
+          "id": "r-mob2",
+          "cells": [
+            "Mobitz II, or 2:1 block with a wide QRS",
+            "**Pace** (class 1)"
+          ]
+        },
+        {
+          "id": "r-mob1",
+          "cells": [
+            "Mobitz I or first-degree with symptoms clearly attributable",
+            "Pace is reasonable (IIa)"
+          ]
+        },
+        {
+          "id": "r-asym1",
+          "cells": [
+            "Asymptomatic first-degree or Mobitz I that is nodal",
+            "**Do not pace**"
+          ]
+        },
+        {
+          "id": "r-mi",
+          "cells": [
+            "AV block after acute MI",
+            "Wait for recovery (ESC 2021: at least 5 days); pace if it persists"
+          ]
+        },
+        {
+          "id": "r-tavi",
+          "cells": [
+            "Complete or high-grade block after TAVI or valve surgery",
+            "Pace if it persists beyond the observation window (24 to 48 hours after TAVI, ESC 2021)"
+          ]
+        },
+        {
+          "id": "r-alt",
+          "cells": [
+            "Alternating bundle branch block",
+            "**Pace** (class 1): it means disease of both bundles"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avb-bifasc",
+      "content": [
+        {
+          "text": "Bifascicular block",
+          "bold": true
+        },
+        {
+          "text": " (RBBB with left anterior or posterior fascicular block, or LBBB) with "
+        },
+        {
+          "text": "unexplained syncope",
+          "bold": true
+        },
+        {
+          "text": " raises the question of intermittent complete block. If echo is normal, an "
+        },
+        {
+          "text": "EP study",
+          "bold": true
+        },
+        {
+          "text": " measures the HV interval: "
+        },
+        {
+          "text": "70 ms or more",
+          "bold": true
+        },
+        {
+          "text": " (ESC), or block induced below the His, leads to pacing. If the study is normal, an implantable loop recorder follows. Asymptomatic bifascicular block alone is not paced."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-pace",
+      "questionId": "q-avb-pace"
+    },
+    {
+      "type": "text",
+      "id": "b-avb-mode",
+      "content": [
+        {
+          "text": "Choose the device by the atrial rhythm and the heart's function. "
+        },
+        {
+          "text": "Sinus rhythm",
+          "bold": true
+        },
+        {
+          "text": ": a dual-chamber pacemaker (DDD) keeps AV synchrony. "
+        },
+        {
+          "text": "Permanent AF",
+          "bold": true
+        },
+        {
+          "text": ": a single ventricular lead (VVIR). Because AV block means the ventricle is paced most of the time, "
+        },
+        {
+          "text": "right ventricular pacing can weaken the left ventricle",
+          "bold": true
+        },
+        {
+          "text": " (pacing-induced cardiomyopathy). When pacing is expected to be frequent and the ejection fraction is reduced, guidelines favour "
+        },
+        {
+          "text": "cardiac resynchronisation therapy",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "conduction system pacing",
+          "bold": true
+        },
+        {
+          "text": " of the His bundle or left bundle branch area (ESC 2021: CRT for HFrEF with high-grade AV block; ACC/AHA/HRS 2018 IIa when LVEF is 36 to 50% and over 40% pacing is expected). "
+        },
+        {
+          "text": "Leadless pacemakers",
+          "bold": true
+        },
+        {
+          "text": " suit patients with poor venous access or high infection risk."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-avb-wait-pearl",
+      "content": [
+        {
+          "text": "Not every complete block is permanent.",
+          "bold": true
+        },
+        {
+          "text": " Inferior MI, digoxin, beta-blocker or calcium-channel blocker toxicity, hyperkalaemia, Lyme carditis and early post-surgical block often recover. Pace them temporarily and wait; a permanent device placed too early cannot be taken back easily, and an infected one is a serious problem."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-mode",
+      "questionId": "q-avb-mode"
+    },
+    {
+      "type": "question",
+      "id": "b-avb-q-bifasc",
+      "questionId": "q-avb-bifasc"
+    },
+    {
+      "type": "summary",
+      "id": "b-avb-summary",
+      "points": [
+        {
+          "id": "p-where",
+          "text": [
+            {
+              "text": "The first question is where: nodal block is usually benign and helped by atropine; infranodal block progresses and needs pacing."
+            }
+          ]
+        },
+        {
+          "id": "p-degrees",
+          "text": [
+            {
+              "text": "First-degree: PR over 200 ms. Mobitz I: PR lengthens then a drop. Mobitz II: fixed PR, sudden drop, often wide QRS. Complete: P and QRS independent."
+            }
+          ]
+        },
+        {
+          "id": "p-21",
+          "text": [
+            {
+              "text": "2:1 block: a wide QRS and normal PR point below the node; atropine helps nodal block and worsens infranodal."
+            }
+          ]
+        },
+        {
+          "id": "p-af",
+          "text": [
+            {
+              "text": "AF that becomes slow and regular is complete block, often from digoxin."
+            }
+          ]
+        },
+        {
+          "id": "p-acute",
+          "text": [
+            {
+              "text": "Unstable: atropine 1 mg to 3 mg, then isoprenaline, adrenaline or dopamine, or transcutaneous pacing; confirm a pulse with each beat; then a transvenous wire."
+            }
+          ]
+        },
+        {
+          "id": "p-pace",
+          "text": [
+            {
+              "text": "Pace Mobitz II, high-grade, complete and alternating BBB without a reversible cause, with or without symptoms."
+            }
+          ]
+        },
+        {
+          "id": "p-young",
+          "text": [
+            {
+              "text": "High-grade block under 60: look for sarcoidosis before the device."
+            }
+          ]
+        },
+        {
+          "id": "p-mode",
+          "text": [
+            {
+              "text": "DDD in sinus rhythm, VVIR in permanent AF; CRT or conduction system pacing when pacing is frequent and EF is reduced."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-avb-level",
+      "stem": "A 64-year-old man with no symptoms has 2:1 AV block on a routine ECG. The conducted beats have a PR of 160 ms and a QRS of 140 ms with RBBB and left anterior fascicular block. Where is the block most likely, and what happens with atropine?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Infranodal; atropine may worsen the block"
+        },
+        {
+          "key": "B",
+          "text": "AV nodal; atropine will restore 1:1 conduction"
+        },
+        {
+          "key": "C",
+          "text": "AV nodal; atropine has no effect"
+        },
+        {
+          "key": "D",
+          "text": "Infranodal; atropine will restore 1:1 conduction"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "2:1 block with a narrow QRS and long PR would suggest the node. This one has a normal PR and bifascicular block: disease in the bundles.",
+          "C": "Nodal block is the one that does respond to atropine; and the clues here point below the node anyway.",
+          "D": "The level is right, but atropine cannot speed conduction in the His-Purkinje system; raising the atrial rate sends more impulses to a failing bundle."
+        },
+        "whyRight": "A **normal PR with a wide QRS** in 2:1 block points to **infranodal** disease. Atropine speeds the sinus rate and nodal conduction only, so more impulses reach the diseased bundles, and block can **worsen** (for example to 3:1).",
+        "memoryCues": [
+          "2:1 with wide QRS: below the node.",
+          "Atropine helps the node and can hurt below it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Clues point below the node.",
+          "C": "Wrong level, wrong effect.",
+          "D": "Atropine cannot reach it."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Bradyarrhythmias: Disorders of the Atrioventricular Node"
+          },
+          {
+            "source": "2018 ACC/AHA/HRS Guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "av-block",
+        "level"
+      ],
+      "teaches": [
+        "b-avb-level"
+      ]
+    },
+    {
+      "id": "q-avb-mobitz",
+      "stem": "A rhythm strip shows PR intervals of 200, 280 and 320 ms in successive beats, then a P wave with no QRS, then a PR of 200 ms. The QRS is narrow. Which is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mobitz I; the block is usually in the AV node"
+        },
+        {
+          "key": "B",
+          "text": "Mobitz II; a pacemaker is indicated"
+        },
+        {
+          "key": "C",
+          "text": "Complete heart block"
+        },
+        {
+          "key": "D",
+          "text": "First-degree block only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A dropped beat after a long PR may look like Mobitz II. But Mobitz II needs a constant PR before the drop; here the PR grows.",
+          "C": "In complete block no P conducts and the PR varies at random; here the PR lengthens in a pattern and most P waves conduct.",
+          "D": "The first PR is at the limit, but a dropped beat makes this second-degree block."
+        },
+        "whyRight": "PR lengthening beat by beat until a P fails to conduct, with the **shortest PR after the pause**: **Mobitz I (Wenckebach)**. With a narrow QRS the block is almost always nodal and usually benign.",
+        "memoryCues": [
+          "Wenckebach: longer, longer, longer, drop.",
+          "Mobitz II: same, same, same, drop."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "PR not constant.",
+          "C": "Most P waves conduct.",
+          "D": "A beat drops."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Bradyarrhythmias: Disorders of the Atrioventricular Node"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "av-block",
+        "ecg"
+      ],
+      "teaches": [
+        "b-avb-degrees",
+        "b-avb-wenck"
+      ]
+    },
+    {
+      "id": "q-avb-chb",
+      "stem": "An 80-year-old man with long-standing AF on digoxin and metoprolol presents with dizziness. His ECG shows fibrillatory waves with a regular, narrow QRS rhythm at 40 per minute. What is the rhythm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AF with complete heart block and a junctional escape"
+        },
+        {
+          "key": "B",
+          "text": "AF with good rate control"
+        },
+        {
+          "key": "C",
+          "text": "Return to sinus rhythm"
+        },
+        {
+          "key": "D",
+          "text": "Atrial flutter with 4:1 block"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A slow rate on rate-control drugs feels like success. But AF conducted through the node is always irregular; a regular rate means nothing is getting through.",
+          "C": "Sinus rhythm would show P waves before each QRS; fibrillatory waves are still present.",
+          "D": "Flutter with 4:1 block is regular, but flutter waves are regular saw-tooth waves at about 300, not fibrillatory waves, and 4:1 would give about 75 per minute."
+        },
+        "whyRight": "AF with a **slow, regular** ventricular rhythm means the fibrillating atria are not conducting at all: **complete AV block** with a junctional escape. Digoxin and the beta-blocker are the likely cause; stop them and check potassium and digoxin level.",
+        "memoryCues": [
+          "AF that turns regular and slow: complete block.",
+          "Think digoxin toxicity."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "AF conduction is irregular.",
+          "C": "No P waves.",
+          "D": "Not flutter waves."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Bradyarrhythmias: Disorders of the Atrioventricular Node"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "av-block",
+        "af",
+        "digoxin"
+      ],
+      "teaches": [
+        "b-avb-af-trap"
+      ]
+    },
+    {
+      "id": "q-avb-atropine",
+      "stem": "A 58-year-old man with an acute anterior STEMI develops a wide-complex escape rhythm at 30 per minute with complete heart block and a BP of 75/40 mmHg. Atropine 1 mg has no effect. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transcutaneous pacing as a bridge to a temporary transvenous wire"
+        },
+        {
+          "key": "B",
+          "text": "Repeat atropine every 3 minutes to 3 mg before anything else"
+        },
+        {
+          "key": "C",
+          "text": "IV amiodarone"
+        },
+        {
+          "key": "D",
+          "text": "Wait for reperfusion to restore conduction"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "More atropine is allowed, but a wide escape after an anterior infarct is infranodal, which atropine does not reach; waiting for it delays pacing.",
+          "C": "Amiodarone suppresses escape rhythms and can cause asystole.",
+          "D": "Inferior MI block often recovers with reperfusion; anterior MI block reflects septal necrosis and needs pacing now."
+        },
+        "whyRight": "A wide escape in **anterior MI** means septal necrosis and **infranodal** block. With shock, move to **pacing**: transcutaneous at once, then a transvenous wire. An infusion of adrenaline or isoprenaline can bridge.",
+        "memoryCues": [
+          "Anterior MI block: below the node, pace.",
+          "Inferior MI block: nodal, often transient."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delays definitive care.",
+          "C": "Dangerous.",
+          "D": "Anterior block rarely recovers quickly."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Bradyarrhythmias: Disorders of the Atrioventricular Node"
+          },
+          {
+            "source": "2020 AHA Guidelines for CPR and ECC: adult bradycardia algorithm"
+          },
+          {
+            "source": "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "av-block",
+        "acute"
+      ],
+      "teaches": [
+        "b-avb-atropine-pearl",
+        "b-avb-algorithm"
+      ]
+    },
+    {
+      "id": "q-avb-pace",
+      "stem": "Which patient should receive a permanent pacemaker?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 70-year-old with asymptomatic Mobitz II and a wide QRS, no reversible cause"
+        },
+        {
+          "key": "B",
+          "text": "A 25-year-old athlete with Wenckebach during sleep"
+        },
+        {
+          "key": "C",
+          "text": "A 60-year-old with first-degree AV block (PR 260 ms) and no symptoms"
+        },
+        {
+          "key": "D",
+          "text": "A 55-year-old with complete block on day 2 of an inferior STEMI, now improving"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Wenckebach in sleep in a fit young person is vagal and physiological.",
+          "C": "Asymptomatic first-degree block, even quite long, is not paced.",
+          "D": "Complete block is a pacing indication in general, but after inferior MI it is usually nodal and transient; wait for recovery."
+        },
+        "whyRight": "**Mobitz II is infranodal** and progresses to complete block and sudden death. It is paced with or without symptoms when no reversible cause is found (class 1).",
+        "memoryCues": [
+          "Mobitz II, high-grade, complete: pace even without symptoms.",
+          "Post-MI and drug block: wait for recovery first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Physiological.",
+          "C": "No indication.",
+          "D": "Wait first."
+        },
+        "references": [
+          {
+            "source": "2018 ACC/AHA/HRS Guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay"
+          },
+          {
+            "source": "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "av-block",
+        "pacing"
+      ],
+      "teaches": [
+        "b-avb-pace",
+        "b-avb-indications"
+      ]
+    },
+    {
+      "id": "q-avb-mode",
+      "stem": "A 68-year-old woman in sinus rhythm with complete heart block has an ejection fraction of 32% and heart failure symptoms. Which device is preferred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cardiac resynchronisation (biventricular) pacing, or conduction system pacing"
+        },
+        {
+          "key": "B",
+          "text": "Single-chamber ventricular pacemaker (VVI)"
+        },
+        {
+          "key": "C",
+          "text": "Dual-chamber pacemaker with a standard right ventricular apical lead"
+        },
+        {
+          "key": "D",
+          "text": "Single-chamber atrial pacemaker (AAI)"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "VVI loses AV synchrony in a patient in sinus rhythm, and paces the right ventricle all the time.",
+          "C": "DDD keeps AV synchrony, but near-constant right ventricular pacing makes the left ventricle more dyssynchronous and can worsen a weak heart.",
+          "D": "An atrial lead cannot help when the AV node does not conduct."
+        },
+        "whyRight": "Complete block means **near-100% ventricular pacing**. With a reduced EF, right ventricular pacing worsens dyssynchrony, so guidelines favour **CRT** (ESC 2021 class I in HFrEF with high-grade AV block) or **conduction system pacing**.",
+        "memoryCues": [
+          "Low EF plus constant ventricular pacing: CRT or conduction system pacing.",
+          "AAI is useless in AV block."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Loses synchrony.",
+          "C": "RV pacing harms a weak LV.",
+          "D": "Cannot conduct."
+        },
+        "references": [
+          {
+            "source": "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy"
+          },
+          {
+            "source": "2018 ACC/AHA/HRS Guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "av-block",
+        "pacing-mode",
+        "crt"
+      ],
+      "teaches": [
+        "b-avb-mode"
+      ]
+    },
+    {
+      "id": "q-avb-bifasc",
+      "stem": "A 72-year-old man has had two sudden faints. ECG shows RBBB with left anterior fascicular block and a PR of 200 ms. Echo is normal, and a Holter is unremarkable. What is the most appropriate next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrophysiology study to measure the HV interval"
+        },
+        {
+          "key": "B",
+          "text": "No action; bifascicular block is common"
+        },
+        {
+          "key": "C",
+          "text": "Tilt-table test"
+        },
+        {
+          "key": "D",
+          "text": "An ICD"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Asymptomatic bifascicular block is common and not paced, but this man has syncope.",
+          "C": "Tilt testing looks for reflex syncope; sudden faints with conduction disease point to intermittent complete block.",
+          "D": "An ICD is for ventricular arrhythmia risk, chiefly with a low EF; his echo is normal."
+        },
+        "whyRight": "Bifascicular block with **unexplained syncope** may hide intermittent complete block. An **EP study** with an **HV interval of 70 ms or more** (ESC), or induced infranodal block, leads to a pacemaker; if normal, an implantable loop recorder.",
+        "memoryCues": [
+          "Bifascicular block plus syncope: EP study or loop recorder.",
+          "HV 70 ms or more: pace."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "He has syncope.",
+          "C": "Wrong mechanism.",
+          "D": "Normal EF."
+        },
+        "references": [
+          {
+            "source": "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy"
+          },
+          {
+            "source": "2018 ACC/AHA/HRS Guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "av-block",
+        "bifascicular",
+        "syncope"
+      ],
+      "teaches": [
+        "b-avb-bifasc"
+      ]
+    },
+    {
+      "id": "q-avb-tcp",
+      "stem": "During transcutaneous pacing for complete heart block, the monitor shows a pacing spike followed by a wide complex at 70 per minute. What confirms the pacing is working?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A femoral pulse felt at 70 per minute"
+        },
+        {
+          "key": "B",
+          "text": "A wide complex after every spike on the monitor"
+        },
+        {
+          "key": "C",
+          "text": "Muscle twitching of the chest wall"
+        },
+        {
+          "key": "D",
+          "text": "A carotid pulse felt at 70 per minute"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Electrical capture is the first check, but large spikes and artefact can mimic a QRS; only a pulse proves the heart is pumping.",
+          "C": "Muscle twitching shows current is flowing, not that the heart is captured.",
+          "D": "The carotid feels pulsatile from the muscle twitch of pacing; the femoral is more reliable."
+        },
+        "whyRight": "Pacing works only if each beat makes a **pulse**: **mechanical capture**. Feel the **femoral** pulse or watch an arterial or pleth trace.",
+        "memoryCues": [
+          "Electrical capture on the screen; mechanical capture at the groin.",
+          "Never trust the carotid during pacing."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Electrical only.",
+          "C": "Not cardiac capture.",
+          "D": "Twitch artefact."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, The Bradyarrhythmias: Disorders of the Atrioventricular Node"
+          },
+          {
+            "source": "2020 AHA Guidelines for CPR and ECC: adult bradycardia algorithm"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "av-block",
+        "pacing",
+        "acute"
+      ],
+      "teaches": [
+        "b-avb-tcp",
+        "b-avb-tcp-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-avb-supply",
+      "front": "Blood supply of the AV node?",
+      "back": "AV nodal artery, from the RCA in about 80 to 90% of people.",
+      "sourceBlockId": "b-avb-anatomy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-escape",
+      "front": "Escape rhythm: nodal vs infranodal complete block?",
+      "back": "Nodal: narrow, 40 to 60, reliable. Infranodal: wide, 20 to 40, unreliable.",
+      "sourceBlockId": "b-avb-level",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-mi",
+      "front": "AV block in inferior vs anterior MI?",
+      "back": "Inferior: nodal, vagal, transient, atropine helps. Anterior: infranodal, septal necrosis, needs pacing.",
+      "sourceBlockId": "b-avb-causes",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-sarcoid",
+      "front": "High-grade AV block under 60 with no cause?",
+      "back": "Think cardiac sarcoidosis; image (MRI or FDG-PET) before the device.",
+      "sourceBlockId": "b-avb-sarcoid-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-oleander",
+      "front": "Indian toxin that acts like digoxin and causes AV block?",
+      "back": "Yellow oleander seeds.",
+      "sourceBlockId": "b-avb-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-mob1",
+      "front": "Mobitz I on the ECG?",
+      "back": "PR lengthens beat by beat until a P fails to conduct; shortest PR after the pause; grouped beats.",
+      "sourceBlockId": "b-avb-degrees",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-mob2",
+      "front": "Mobitz II on the ECG?",
+      "back": "Constant PR, then a sudden non-conducted P; often wide QRS; infranodal.",
+      "sourceBlockId": "b-avb-degrees",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-21",
+      "front": "Clues to the level of 2:1 block?",
+      "back": "Wide QRS and normal PR: infranodal. Narrow QRS, long PR: nodal. Atropine helps nodal, worsens infranodal.",
+      "sourceBlockId": "b-avb-21",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-dissoc",
+      "front": "AV dissociation vs complete block?",
+      "back": "Complete block: atrial rate faster, no P conducts. Dissociation: ventricular rate can be faster, a well-timed P conducts.",
+      "sourceBlockId": "b-avb-chb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-af",
+      "front": "Regular slow rhythm in a patient with AF?",
+      "back": "Complete heart block with an escape rhythm; think digoxin toxicity.",
+      "sourceBlockId": "b-avb-af-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-adverse",
+      "front": "Adverse features in bradycardia?",
+      "back": "Shock or hypotension, syncope, altered mental state, ischaemic chest pain, acute heart failure.",
+      "sourceBlockId": "b-avb-unstable",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-atropine",
+      "front": "When does atropine fail in bradycardia?",
+      "back": "Infranodal block (wide escape, Mobitz II, anterior MI) and the denervated transplanted heart.",
+      "sourceBlockId": "b-avb-atropine-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-capture",
+      "front": "How to confirm transcutaneous pacing works?",
+      "back": "Electrical capture on the screen, then a femoral pulse with each paced beat.",
+      "sourceBlockId": "b-avb-tcp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-pace",
+      "front": "AV blocks paced regardless of symptoms?",
+      "back": "Mobitz II, high-grade, third-degree (no reversible cause) and alternating bundle branch block.",
+      "sourceBlockId": "b-avb-indications",
+      "kind": "auto"
+    },
+    {
+      "id": "c-avb-hv",
+      "front": "HV interval that leads to pacing in bifascicular block with syncope (ESC)?",
+      "back": "70 ms or more, or induced infranodal block.",
+      "sourceBlockId": "b-avb-bifasc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-crt",
+      "front": "Device for AV block with HFrEF needing frequent ventricular pacing?",
+      "back": "CRT (ESC 2021 class I) or conduction system pacing, not plain RV pacing.",
+      "sourceBlockId": "b-avb-mode",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avb-wait",
+      "front": "AV blocks to wait on before a permanent device?",
+      "back": "Inferior MI, nodal drug toxicity, hyperkalaemia, Lyme carditis, early post-surgical block.",
+      "sourceBlockId": "b-avb-wait-pearl",
+      "kind": "auto"
+    }
+  ]
+}

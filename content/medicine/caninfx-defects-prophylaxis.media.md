@@ -49,3 +49,38 @@ Licence read from the S3 JSON: `license_code` "CC BY". Original 750 x 585 px. No
 8. India block: HBsAg 2 to 4% (NVHCP 2018); NTEP TPT 2021 risk groups (transplant, anti-TNF); fluoroquinolone
    resistance in E. coli and Klebsiella in ICMR AMRSN 2022.
 9. Typhlitis antibiotic choice and surgical indications.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked every block, question (key and distractors), lesson step, card and the picture caption. Fixed:
+
+- `b-cif-fq`: the mortality benefit of fluoroquinolone prophylaxis came from meta-analyses (Gafter-Gvili, Cochrane),
+  not individual trials; reworded.
+
+Verify list, confirmed:
+
+1. IgG replacement in CLL/myeloma with recurrent serious infections and IgG below about 4 to 5 g/L: matches
+   ESMO/BSH practice; kept as "about".
+2. ASCO/IDSA 2018 (Taplitz, JCO 2018) and NCCN 2025: fluoroquinolone for expected ANC below 100 for more than 7
+   days; fluconazole for yeast-risk groups; posaconazole for AML/MDS induction and GVHD; PJP for prednisone 20 mg or
+   more for 4 weeks or longer, purine analogues, ALL, allo-HSCT, alemtuzumab, temozolomide with RT; VZV prophylaxis
+   with proteasome inhibitors; letermovir for CMV-seropositive allo-HSCT: confirmed.
+3. Viridans streptococcal bacteraemia with high-dose cytarabine and FQ prophylaxis: confirmed.
+4. ASCO 2020 HBV PCO (Hwang, JCO 2020): universal HBsAg, total anti-HBc, anti-HBs; prophylaxis for HBsAg-positive and
+   for past infection with anti-CD20 or HSCT; at least 12 months after therapy; EASL 2017 and AASLD 2018 favour 18
+   months after anti-CD20: confirmed.
+5. IDSA 2009 (Mermel): DTP 2 hours; removal for tunnel/pocket, severe sepsis, septic thrombosis, endocarditis,
+   bacteraemia over 72 h, S. aureus, P. aeruginosa, fungi, mycobacteria; CoNS lock 10 to 14 days; S. aureus 14 days
+   or 4 to 6 weeks; IDSA 2016 candidaemia 14 days after clearance: confirmed. No newer IDSA CRBSI guideline found.
+6. Exit site within 2 cm, tunnel beyond 2 cm: confirmed (IDSA 2009 definitions).
+7. ACIP 2024 pneumococcal (PCV20 or PCV21, or PCV15 then PPSV23); RZV from 19 for the immunocompromised; IDSA 2013
+   live vaccines 3 months after chemotherapy and 6 months after anti-B-cell antibodies, inactivated 2 weeks before;
+   splenectomy 2 weeks before or after; HSCT inactivated 3 to 6 months, MMR at 24 months without GVHD or
+   immunosuppression: confirmed. ASCO 2024 adult cancer vaccination guideline consistent.
+8. India: HBsAg 2 to 4% (NVHCP); NTEP 2021 TPT groups include transplant and anti-TNF; ICMR AMRSN high FQ
+   resistance in E. coli and Klebsiella: accepted.
+9. Typhlitis: medical first, pip-tazo or carbapenem, surgery for perforation, bleeding or deterioration: confirmed.
+
+Consistency: `oncemerg-neutropenia-viscosity` (no FQ for fever after FQ prophylaxis) and `hai-hospital-infections`
+(paired cultures, 2-hour DTP) agree. Picture caption, alt and credit checked against the register row.
+Still uncertain: none material.

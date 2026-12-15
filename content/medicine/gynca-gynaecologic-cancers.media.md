@@ -1,7 +1,7 @@
 # Media plan: cervical, ovarian and endometrial cancer (Harrison's 21e ch. 89, topic 1 of 1)
 
 One topic for the chapter (pages 695 to 700, 6 pages). One picture placed, no video, one active lesson
-(`b-gyn-lesson`, the chapter's only lesson: an HPV screen-and-treat visit at an Ayushman Arogya Mandir).
+(`b-gyn-lesson`, the chapter's only lesson: an HPV screen-and-treat visit at a community health centre screening clinic).
 
 - `h-gyn-cervix`: none placed. A speculum photo of an invasive cervical cancer was found (PMC13298013, Figure 8, CC BY)
   but not used, to keep one picture from the same article and because the acetowhite picture teaches screening, the
@@ -49,3 +49,27 @@ colposcopic abnormality suggestive of HSIL; B iodine-negative epithelium after t
 15. Postmenopausal bleeding: about 1 in 10 have cancer; 4 mm cut-off; FIGO 2023 molecular classification;
     RUBY and NRG-GY018.
 16. Lesson: no intercourse for 4 weeks after thermal ablation; repeat HPV at 1 year (WHO post-treatment follow-up).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Fixed:
+- Item 5, national rollout: rewritten from PIB/MoHFW (28 Feb 2026, "Cervical Cancer Vaccination Campaign Launched",
+  PRID 2234009) and Business Standard (24 Feb 2026). Confirmed: launched 28 Feb 2026 (PM at Ajmer, states the same
+  day); girls aged 14 (those turning 15 within 90 days also eligible); single dose; vaccine Gardasil 4 (MSD,
+  quadrivalent), procured with Gavi (2023 Gavi-GoI partnership, US$250 million); free at government facilities; 90-day
+  campaign then routine immunisation days; about 1.15 crore girls targeted. Cervavac is not the programme vaccine
+  (girls already given Cervavac or another HPV vaccine are excluded). Interim Budget Feb 2024 wording kept as
+  "encourage vaccination of girls 9 to 14". India block, lesson reveal step and summary corrected; sources replaced.
+- Item 9, NP-NCD: Operational Guidelines 2023-2030 (MoHFW) say VIA by a trained staff nurse or MO at PHC-level
+  Ayushman Arogya Mandirs; VIA-positive women are referred to CHC or district hospital for colposcopy and/or
+  cryotherapy. No same-visit thermal ablation at AAMs in the programme text: India block and summary fixed; the lesson
+  setting moved to a community health centre screening clinic. 30-65 every 5 years kept from the 2016 framework.
+- Item 14, SOLO-1: the 7-year figures (45.3% vs 20.6%, DiSilvestro JCO 2023) are "alive without a first subsequent
+  treatment", not progression-free; rewritten.
+- Endometrial ICI: durvalumab (DUO-E, FDA June 2024, dMMR only) added beside dostarlimab (RUBY) and pembrolizumab
+  (NRG-GY018).
+
+Confirmed (no change): items 1, 2, 3 (Cervavac DCGI July 2022, launch Jan 2023), 4, 6, 7, 8, 10, 11, 12, 13, 15
+(FIGO 2023, Berek IJGO 2023: molecular class modifies stage, POLEmut downstaged, p53abn upstaged), 16 (WHO thermal
+ablation aftercare: abstain 4 weeks; HPV retest at 12 months).
+Still uncertain: none material.
