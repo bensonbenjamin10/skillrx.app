@@ -1,5 +1,5 @@
 import { color, font, radius, readerTheme, touchTarget, type } from '@skillrx/tokens';
-import { RowChevron } from '@skillrx/ui';
+import { RowChevron, Switch } from '@skillrx/ui';
 import { useRef } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,9 +21,10 @@ const WEB_CLICK = (onClick: () => void): object => ({ onClick });
  * reader follows the device's dark mode; tapping that line goes back to it. A modal, like the explanation sheet: a
  * screen reader stays inside it, focus moves into it on the web, and Escape, Back or a tap outside closes it. Under the
  * themes, the door to My marks (board AaMenuPhone): "My marks (5)", the one way to them on a phone. The menu closes
- * first; My marks opens once it has gone.
+ * first; My marks opens once it has gone. In the apps with the pen (boards AaMenuTablet, AaMenuPhone, PenStates), "Draw
+ * with a finger" at every size: on, the pen's tools open and one finger draws, two scroll; off, a finger scrolls again.
  */
-export function ThemePicker({ open, pref, onPick, onClose, marks }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void; marks?: { label: string; onOpen: () => void } }) {
+export function ThemePicker({ open, pref, onPick, onClose, marks, pen }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void; marks?: { label: string; onOpen: () => void }; pen?: { on: boolean; onChange: (on: boolean) => void } }) {
   const t = useReaderTheme();
   const { top } = useSafeAreaInsets();
   // My marks opens once this menu has gone. iOS drops a modal presented while another is still dismissing (a phone's
@@ -86,6 +87,15 @@ export function ThemePicker({ open, pref, onPick, onClose, marks }: { open: bool
             <RowChevron />
           </Pressable>
         ) : null}
+        {pen ? (
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: pen.on }} accessibilityLabel="Draw with a finger" accessibilityHint="One finger draws, two scroll" onPress={() => pen.onChange(!pen.on)} style={({ pressed }) => [styles.door, { borderTopColor: t.sheetBorder }, pressed && styles.pressed]}>
+            <View style={styles.grow}>
+              <Text style={[styles.doorText, { color: t.ink }]}>Draw with a finger</Text>
+              <Text style={[styles.sub, { color: t.muted }]}>One finger draws, two scroll</Text>
+            </View>
+            <Switch value={pen.on} colors={{ on: t.teal, off: t.muted, thumb: t.surface }} />
+          </Pressable>
+        ) : null}
       </View>
     </Modal>
   );
@@ -105,5 +115,7 @@ const styles = StyleSheet.create({
   door: { minHeight: touchTarget + 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, marginTop: 4, paddingTop: 4 },
   doorText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   pressed: { opacity: 0.6 },
+  grow: { flex: 1 },
+  sub: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
   autoText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

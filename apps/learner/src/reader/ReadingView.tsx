@@ -35,6 +35,7 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useReaderInk } from './ink/useReaderInk';
+import { useReaderPen } from './ink/pen/useReaderPen';
 import { noteQuestion } from './noteQuestion';
 import { useListenInReader } from './listen/useListenInReader';
 import { LISTEN_ON } from './listen/flag';
@@ -165,6 +166,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
+  const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say });
   const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left, listenNow: listenNow === 'play' });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
   // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
@@ -240,8 +242,8 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
-      foot={rx.foot ?? listen.foot}
-      pill={<>{picked.pill}{concepts.pill}{listen.pill}</>}
+      foot={pen.foot ?? rx.foot ?? listen.foot}
+      pill={<>{picked.pill}{concepts.pill}{listen.pill}{pen.pill}</>}
       cover={cover}
       overlay={
         <>
@@ -251,16 +253,17 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
               {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
             </ExplanationSheet>
           )}
-          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} />
+          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} pen={pen.aa} />
           {rx.overlay}
           {picked.overlay}
           {concepts.overlay}
           {myMarks.overlay}
+          {pen.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
-      <View {...openingHidden(ink.shown)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={ink.source}>
+      <View {...openingHidden(ink.shown)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={pen.source}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}

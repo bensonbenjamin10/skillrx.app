@@ -6,6 +6,7 @@ import { useSession } from '../../session/context';
 import { newAttemptId } from '../model';
 import { decodeInk, type InkLine } from './engine';
 import { PEN_ON } from './flag';
+import type { PenWiring } from './pen/wiring';
 import { createRegistry, type InkOrigin, type Registry } from './registry';
 import { isStale, retriesLoad, settleBody, settleTaken, shownKey, withoutErased, type InkSettle } from './settle';
 
@@ -32,6 +33,8 @@ export interface NoteInkSource {
   origins: Registry<InkOrigin>;
   /** Where focus may go after Delete or Keep it: a block's first ink card, or a section's heading. */
   targets: Registry<unknown>;
+  /** The pen (R1-167, the apps only): `lines` then hold her saved ink and this session's strokes together. */
+  pen?: PenWiring;
 }
 
 const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UNKNOWN');
