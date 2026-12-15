@@ -229,7 +229,7 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     [frame, close, go],
   );
   const shownIds = useMemo(() => blocks.map((b) => b.id), [blocks]);
-  const waiting = useWaiting(note.slug, shownIds, isOpen);
+  const { items: waiting, again: waitingAgain } = useWaiting(note.slug, shownIds, isOpen);
   const openWaiting = useCallback(
     (block: string) => {
       if (frame !== 'panel') close();
@@ -241,7 +241,8 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
   const retry = useCallback(() => {
     list.refresh();
     notesAgain();
-  }, [list, notesAgain]);
+    waitingAgain();
+  }, [list, notesAgain, waitingAgain]);
   const surface = isOpen ? (
     <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} watchLater={<WatchLaterList card items={waiting} onOpen={openWaiting} />} />
   ) : null;

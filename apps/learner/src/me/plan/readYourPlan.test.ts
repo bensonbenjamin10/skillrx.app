@@ -1,10 +1,11 @@
-import type { AccountPlan, EntitlementResponse, PlansResponse } from '@skillrx/contracts';
+import { EntitlementResponse, type AccountPlan, type PlansResponse } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { readYourPlan } from './readYourPlan';
 
 const PLAN: AccountPlan = { name: 'Yearly', source: 'store', store: 'app_store', willRenew: true, paidUntil: '2027-12-11T00:00:00.000Z' } as AccountPlan;
 const entitlement = (yourPlan: AccountPlan | null | undefined): EntitlementResponse =>
-  ({ entitlement: { active: !!yourPlan, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false, ...(yourPlan === undefined ? {} : { yourPlan }) }) as EntitlementResponse;
+  // Through the contract, as the api-client reads it: a server older than R1-180 sends no yourPlan, which parses to null.
+  EntitlementResponse.parse({ entitlement: { active: !!yourPlan, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false, ...(yourPlan === undefined ? {} : { yourPlan }) });
 
 function billing(yourPlan: AccountPlan | null | undefined, plans: () => Promise<PlansResponse> = async () => ({ freeMinutesPerDay: 15 }) as PlansResponse) {
   const calls: string[] = [];

@@ -111,7 +111,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
             </View>
           ))
         )}
-        {status === 'loading' ? null : watchLater}
+        {status === 'loading' || status === 'stale' ? null : watchLater}
       </ScrollView>
       <View pointerEvents="box-none" style={[styles.toast, { paddingHorizontal: pad }]}>
         {/* At night the toast's surface is the rows' own: here it is one step lighter, so it reads as over them. */}
