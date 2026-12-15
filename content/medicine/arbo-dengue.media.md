@@ -37,3 +37,13 @@ No video, no active lesson (the chapter's one lesson is in `arbo-dengue-manageme
 8. NS1 window days 1 to 5 and IgM from day 5; IgM persistence 2 to 3 months.
 9. "Co-infection is common in India" phrasing (dengue with malaria, scrub typhus, leptospirosis in Indian series).
 10. ICMR 2019 AUF advice: empirical doxycycline or azithromycin when scrub typhus or leptospirosis suspected.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: 2009 classification and warning signs; AST/ALT 1,000 U/L severe organ involvement (WHO 2009); DHF
+  grades (SEARO 2011); NS1 days 1 to 5, IgM from day 5; WHO 2025 guideline keeps warning signs for admission.
+- Fixed (item 4): NCVBDC issued a 2023 "National Guidelines for Clinical Management of Dengue Fever" (seen in the
+  AIIMS circulated copy, aiims.edu msoffice-27-7-24.pdf). It uses mild/moderate/severe (groups A, B, C) like WHO 2009
+  and no longer lists DHF grades or expanded dengue syndrome. `b-ad-india-class` rewritten (2023 now, 2014 described as
+  the earlier edition); 2023 added to guidelines; table caption no longer says Indian guidelines use DHF/DSS.
+- Left as written: incubation 4 to 10 days, tourniquet wording, burden "two lakh" (NCVBDC 2.89 lakh in 2023).

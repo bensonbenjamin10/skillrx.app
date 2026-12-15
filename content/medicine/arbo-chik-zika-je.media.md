@@ -42,3 +42,12 @@ No video, no active lesson.
 
 471 x 671 px. Licence checked in the PMC open-data JSON: `license_code` "CC BY". Source caption: an 8-month-old with
 numerous flaccid blisters, some confluent, on the lower limbs, with exulceration and haematic crusts. No face shown.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Item 5 updated: Ixchiq US licence suspended August 2025 (FDA; CIDRAP), Valneva withdrew US filings January 2026,
+  UK MHRA revoked its authorisation; text now says so without dates beyond 2025. No chikungunya vaccine in India.
+- Item 8 confirmed: WHO 2016 sexual-transmission guidance, 3 months men, 2 months women (still current).
+- Item 10 confirmed against `mening-viral-csf`: Culex tritaeniorhynchus, pigs, 1 in 250, CSF IgM, SA 14-14-2 at
+  9 to 12 and 16 to 24 months; no contradiction.
+- Items 1 to 4, 6, 7, 9, 11, 12 not individually re-searched; no change.

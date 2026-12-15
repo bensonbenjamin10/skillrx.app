@@ -47,3 +47,24 @@ None.
 13. Pakistan first to introduce TCV in routine immunisation, November 2019.
 14. NTS: incubation 6 to 72 hours; antibiotic indications list; NTS bacteraemia in a few per cent; recurrent
     Salmonella septicaemia as AIDS-defining.
+
+### Reviewer check (15 Dec 2026, separate agent)
+
+- 1: regimens aligned to NCDC/ICMR National Treatment Guidelines v2.0 (2025) and IAP STG 2022: azithromycin
+  20 mg/kg/day max 1 g, 7 days; co-trimoxazole 960 mg twice daily 2 weeks listed first-line (added); cefixime
+  20 mg/kg/day 10 to 14 days (IAP max 1.2 g); ceftriaxone 2 g once daily 10 to 14 days (was "12 to 24-hourly"),
+  children 100 mg/kg/day max 4 g (was 75 to 100). ICMR 2022 text not retrieved; citations switched to NTG 2025.
+- 2: meropenem 1 g 8-hourly with oral azithromycin for complicated XDR confirmed (British Infection Association 2022;
+  CDC: carbapenem for complicated illness after Pakistan travel). Paediatric 20 mg/kg 8-hourly is standard dosing.
+- 4, 5, 6, 13: consistent with Klemm mBio 2018 and CLSI M100; kept.
+- 7: dose matches IAP STG 2022 (3 mg/kg then 1 mg/kg 6-hourly for 2 days); added that BIA 2022 does not recommend it.
+- 8: relapse reworded to 5 to 10% (CDC ~10%, IAP 5 to 20%); carriage 1 to 6% kept (CDC 1 to 4%); carrier
+  ciprofloxacin 4 weeks confirmed (BIA: 750 mg twice daily 28 days).
+- 10: TCV efficacy reworded "80 to 85%". WHO schedule (Jan 2025): TCV one dose from 6 months, catch-up to 15 years,
+  ViPS revaccination every 3 years, Ty21a from 6 years. Kept.
+- 11: Navi Mumbai citation corrected to Date K et al., Am J Trop Med Hyg 2024 (effectiveness 83.7%, ages 9 months
+  to 14 years).
+- 12: IAP ACVIP 2023 schedule (Indian Pediatr 2024): TCV at 6 to 9 months, no booster recommended. UIP status
+  stated "as of late 2025" (still not in UIP per Nov 2025 press); recheck.
+- Still uncertain: 3 (AMRSN latest numbers not read), 9 (ICMR gallbladder cancer document title), 14 (NTS details
+  from Harrison, not rechecked online).

@@ -40,3 +40,14 @@ No video, no active lesson.
 
 750 x 1226 px. Licence checked in the PMC open-data JSON: `license_code` "CC BY". Source caption: "Hemorrhage on the
 flexor aspect of the right elbow." No face shown.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Item 3 fixed: the vaccine citation was wrong. Now Kasabi GS et al. PLoS Negl Trop Dis 2013;7(1):e2025 (PMC3554520).
+  New vaccine: ICMR two-dose adjuvanted inactivated vaccine, phase 1 trial started with CDSCO approval (AIR news,
+  7 Feb 2026); text updated.
+- Item 4: ribavirin for CCHF rests on observational data; benefit uncertain (PMC10492918 review). Wording kept.
+- Item 5 confirmed: Patel AK et al. JAPI 2011, Gujarat January 2011; index patient, a doctor and a nurse died.
+- Item 6 fixed: Chandy 2013 (PMID 22856552) found antibodies (Thailand virus antigen on blot) and RNA in bandicoot
+  and black rats, not shrews, and does not name "Seoul-like"; India block reworded and title corrected.
+- Items 1, 2, 7, 8 not changed (consistent with WHO/CDC fact sheets).

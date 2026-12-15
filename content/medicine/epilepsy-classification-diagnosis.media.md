@@ -47,3 +47,13 @@ says which side.
 7. India epilepsy burden "10 to 12 million" and the Amudhan 2015 Neurol India citation (title shortened in sources).
 8. Prolactin timing (10 to 20 minutes) and PNES share of "drug-resistant" referrals (a fifth to a third).
 9. Isoniazid antidote pyridoxine gram for gram, 5 g empirical.
+
+## Reviewer checks (15 Dec 2026, different agent)
+
+- 1 Confirmed: ILAE 2025 (Beniczky, Epilepsia 2025; PMC12747708 practical guide) keeps four classes, uses preserved/impaired consciousness, and retains "focal-to-bilateral tonic-clonic".
+- 2, 8, 9 Confirmed (ILAE 2014; AAN prolactin 10 to 20 min; pyridoxine gram for gram, 5 g).
+- 3 Fixed: "1 to 2% non-specific changes" replaced by "about 1% epileptiform discharges, more non-specific changes".
+- 4 Fixed: recurrence now "about a third (21 to 45%, AAN/AES 2015)" and treatment cuts early recurrence "by about a third", not "halves".
+- 5 Fixed: NICE NG217 offers MRI to everyone diagnosed with epilepsy within 6 weeks, except IGE and SeLECTS (nice.org.uk, chapter 1).
+- 6 Confirmed from indianpediatrics.net full text: ACN 2021 body says praziquantel for more than two viable cysts (abstract says more than one), ASM 6 months if resolved, at least 24 months if persistent/calcified/multiple. Fundus check and steroids reattributed to IDSA/ASTMH 2017 (ACN text does not mention fundus).
+- 7 Fixed source: Amudhan S, Gururaj G, Satishchandra P. Ann Indian Acad Neurol 2015;18:263-77 (not Neurol India).

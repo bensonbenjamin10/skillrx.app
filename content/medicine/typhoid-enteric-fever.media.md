@@ -48,3 +48,20 @@ Source article: "Fluoroquinolone-resistant Salmonella Typhi presenting as ileal 
    consensus) and year; replace the generic citation.
 10. Rose spots size 2 to 4 mm; relative bradycardia also in dengue (kept as "suggests, never proves").
 11. Algorithm threshold "fever for 3 days or more" (ICMR may use a different duration).
+
+### Reviewer check (15 Dec 2026, separate agent)
+
+- 1, 4, 10: consistent with standard texts; kept. 2: specific share not verifiable (NSSEFI found few Paratyphi A
+  isolates); numbers removed, "substantial minority, varies by region" kept.
+- 3: corrected to NSSEFI, John J et al. "Burden of typhoid and paratyphoid fever in India", NEJM 2023;388:1491-1500:
+  typhoid 576 (Delhi), 714 (Kolkata), 1,173 (Vellore) per 100,000 child-years, 35 in rural Pune; adults a large share
+  of hospitalised cases. "Highest in school years" removed. IDSP wording changed to "reportable".
+- 5: blood culture 40 to 80% and volume effect confirmed (British Infection Association 2022); bone marrow reworded to
+  "up to about 90%".
+- 6: IAP STG 2022 uses O or H 1:160; kept.
+- 8: the ICMR 2022 enteric text could not be retrieved; ICMR 2019 (2nd edition) and the NCDC/ICMR National Treatment
+  Guidelines v2.0 (July 2025, section 3.2) were read. Citations switched to NTG 2025: "Blood culture remains the gold
+  standard", "Avoid using Widal test", "Empirical use of fluoroquinolones should be avoided".
+- 9: IAP source named: IAP Standard Treatment Guidelines 2022, Enteric fever (culture reference standard; serology
+  not to drive management).
+- 11: algorithm opening reworded to "fever of several days" (ICMR 2019 adds blood cultures from day 5).

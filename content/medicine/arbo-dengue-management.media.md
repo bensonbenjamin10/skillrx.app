@@ -34,3 +34,18 @@ the door to the recovery phase, in `h-adm-fluids`.
    been licensed in India by CDSCO.
 8. National Dengue Day 16 May.
 9. National Blood Transfusion Council source name in `b-adm-india-plt`.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- WHO 2025 arboviral guideline (medbox copy of WHO 9789240111110): strong against NSAIDs; conditional against
+  corticosteroids; conditional against prophylactic platelets (severe disease, platelets under 50,000, no bleeding);
+  conditional for crystalloid over colloid in severe disease; paracetamol conditional for. Wording changed to
+  "advises against" for platelets; colloid sentence now attributes the colloid step to the 2012 handbook.
+- NCVBDC 2023 guideline replaces 2014 in citations: platelets not prophylactically except below 10,000/µL (still
+  correct); its fluid boluses are larger (compensated shock 10 to 20 mL/kg over 1 h), now stated in `h-adm-fluids`;
+  the compensated-shock question now names the WHO 2012 regimen and cites SEARO 2011 instead.
+- Vaccines (item 7): CDSCO licensed Qdenga (Takeda) on 21 July 2026 for ages 4 to 60, two doses at 0 and 3 months
+  (PIB release PRID 2286883); not in UIP. DengiAll (ICMR/Panacea, single dose) phase 3 enrolment complete, results
+  awaited. Butantan-DV licensed in Brazil 2025 (sentence corrected from "in later trials").
+- Item 6 softened: "Once shock is corrected well, fluid overload becomes a leading avoidable cause of death."
+- Confirmed: WHO 2012 fluid steps, ADEPT (Lancet 2017;389:1611-8), National Dengue Day 16 May.

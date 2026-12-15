@@ -34,3 +34,10 @@ One line per level-1 section: the media it carries, or none and why. No pictures
     DVLA: 12 months; 6 months after a first unprovoked low-risk seizure; group 2: 10 years off ASMs.
 12. Kerala Registry of Epilepsy and Pregnancy: start year 1998 and its reported findings.
 13. HLA-B*15:02 frequency in Indian populations ("lower and variable").
+
+## Reviewer checks (15 Dec 2026, different agent)
+
+- 1, 2, 3, 5, 6, 7, 9, 10 Confirmed as written (MHRA Jan 2024 two-specialist rule; EMA PRAC Jan 2024 men, 3 months; MHRA topiramate PPP 2024; EURAP; SANAD II; Glauser 2010; SUDEP 1/1,000; Wiebe 2001).
+- 4 Fixed: NICE NG217 lists folic acid only as a review topic and gives no dose; 5 mg now attributed to RCOG Green-top 68 (block and card).
+- 11 Confirmed: Indian Epilepsy Association PDF (epilepsyindia.org, May 2026): DGHS committee met 3 December 2025; 3 years seizure-free on ASMs, private licence, neurologist certificate (revised Form 1A), two-year renewal, drug-refractory excluded; awaiting MoRTH, not notified. No notification found by 15 Dec 2026. DVLA figures confirmed.
+- 8, 12, 13 Not contradicted; kept general wording.

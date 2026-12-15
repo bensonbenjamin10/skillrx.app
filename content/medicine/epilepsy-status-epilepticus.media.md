@@ -30,3 +30,11 @@ only one in the chapter).
 7. NORSE: "about half autoimmune"; immunotherapy within 72 h (Wickstrom 2022 consensus).
 8. India: MoHFW magnesium sulphate guidance title; Indian aetiology cohorts named generically; confirm or replace
    with a specific Indian study.
+
+## Reviewer checks (15 Dec 2026, different agent)
+
+- 1, 2, 4, 6 Confirmed (ILAE 2015 t1/t2; AES 2016 doses and maxima; RAMPART 73.4 vs 63.4%; ESETT 47/45/46%).
+- 3 Partly: NICE NG217 ch. 7 gives the second dose at 5 to 10 min, levetiracetam/phenytoin/valproate (levetiracetam quicker, off-label), a different second-line drug, then phenobarbital or anaesthesia. NICE states no maximum and no pre-hospital counting; text now says "usual practice is two doses at most".
+- 5 Fixed: DeLorenzo 1998 wording now "about half still had EEG seizures, about one in seven NCSE".
+- 7 Fixed: Gaspard 2015 NORSE series 52% cryptogenic, 37% autoimmune; text and card no longer say "about half autoimmune". Wickstrom 2022 immunotherapy within 72 h confirmed.
+- 8 Indian cohort source left generic (no single study verified).
