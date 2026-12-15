@@ -47,3 +47,12 @@ Neither file is used by another note.
    "many countries".
 9. Suppressive valacyclovir halves transmission (Corey et al., NEJM 2004: symptomatic acquisition down about 75%,
    any HSV-2 acquisition down about 48%).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Item 1: CDC STI 2021 regimens (first episode, episodic, suppressive, severe IV 5 to 10 mg/kg) match. Correct.
+- Items 2 to 4: ACOG PB 220 (2020) and AAP Red Book (neonatal 20 mg/kg 8-hourly, 14/21 days, repeat CSF PCR, 6 months oral suppression) match.
+- Item 5: NACO source title corrected to "National Technical Guidelines on Sexually Transmitted Infections and Reproductive Tract Infections, 2024" (naco.mohfw.gov.in PDF). Kit number not stated in the note; nothing to fix.
+- Added HEDS fact: oral acyclovir 400 mg twice daily for a year after a prior attack cuts recurrence of ocular HSV by about 40% (HEDS Acyclovir Prevention Trial, NEJM 1998).
+- Items 6, 7, 9: consistent with Freeman 2006 (RR about 3), Corey 2004; resistance figure is a range in the literature (higher in HSCT), kept.
+- Consistent with `enceph-viral-hsv` (10 mg/kg 8-hourly; cross-reference only).

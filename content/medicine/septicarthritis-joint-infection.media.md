@@ -32,3 +32,23 @@ One line per level-1 section: what media it has, or none and why. No picture pla
    threshold about 3,000/µL and over 80% neutrophils; 2-week antibiotic-free window before aspiration.
 8. HbA1c above about 8% as a PJI risk threshold; cefazolin within 60 minutes before incision.
 9. India: Phemister's triad wording; Index-TB synovial biopsy advice; ICMR 2019 septic arthritis empirical advice.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: synovial culture over 90% without prior antibiotics, Gram stain about half, blood cultures about half in
+S. aureus (Mathews, Lancet 2010); synovial fluid ranges; Kocher 1999 (0.2%, 3%, 40%, 93%, 99.6%) and Caird 2006 CRP
+above 2 mg/dL (20 mg/L); Gjika, Ann Rheum Dis 2019 (2 vs 4 weeks after drainage); CDC 2021 DGI regimen (ceftriaxone
+1 g IV/IM daily, oral step-down 24 to 48 hours after improvement, at least 7 days; doxycycline if chlamydia not
+excluded); IDSA 2013 PJI (Osmon, CID 2013): DAIR criteria, rifampicin combination 3 months hip, 6 months knee,
+2-week antibiotic-free window; ICM 2018 (Parvizi) major criteria, scored minor criteria, chronic synovial WBC 3,000/µL
+and neutrophils over 80%; cefazolin within 60 minutes.
+
+Fixed:
+- Children's duration: PIDS/IDSA 2023 acute bacterial arthritis guideline suggests about 10 to 14 days in all for
+  uncomplicated disease, not 2 to 3 weeks.
+- IDSA 2013 definition: histology is "highly suggestive", not definitive; purulence is around the prosthesis. Reworded.
+- ICM 2018 chronic thresholds apply to hip and knee, not knee only.
+- Two-stage row: 4 to 6 weeks is the antibiotic course after explant (IDSA 2013), not the interval between stages.
+
+Still uncertain: ICMR 2019 septic arthritis wording kept general; HbA1c threshold given as "about 8%" (ICM 2018 cites
+about 7.7%); outcome figures (a third lose function, mortality about 10%) are series ranges.

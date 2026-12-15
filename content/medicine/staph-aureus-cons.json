@@ -1,0 +1,2311 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "staph-aureus-cons",
+    "title": "S. aureus bacteraemia, MRSA, toxic shock and coagulase-negative staphylococci",
+    "book": "harrisons-21e",
+    "chapter": 147,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "MRSA",
+      "S. aureus bacteraemia",
+      "SAB bundle",
+      "Toxic shock syndrome",
+      "Scalded skin syndrome",
+      "Staphylococcus epidermidis",
+      "Vancomycin AUC dosing",
+      "CoNS"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1178,
+      "to": 1187
+    },
+    "guidelines": [
+      "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011",
+      "ASHP/IDSA/PIDS/SIDP Vancomycin Therapeutic Monitoring Consensus, 2020",
+      "CDC Toxic Shock Syndrome (other than streptococcal) case definition, 2011",
+      "ESC Guidelines for the Management of Endocarditis, 2023",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-staph-sab-single",
+    "q-staph-vanc-auc"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-staph-organism",
+      "level": 1,
+      "text": "The organism, who carries it, and what it does",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-staph-organism",
+      "content": [
+        {
+          "text": "Staphylococci are Gram-positive cocci that sit in "
+        },
+        {
+          "text": "grape-like clusters",
+          "bold": true
+        },
+        {
+          "text": " and are catalase-positive. "
+        },
+        {
+          "text": "Coagulase splits the genus in two",
+          "bold": true
+        },
+        {
+          "text": ": S. aureus makes it and is the aggressive one; the coagulase-negative staphylococci (S. epidermidis and its relatives) are skin commensals that cause disease mainly on plastic and metal. S. aureus is armed with surface proteins that grip tissue and foreign material, protein A that blunts antibody, toxins that lyse white cells, and superantigens that switch on T cells in bulk."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-staph-gram-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "5fedbb8b604af039c795ca2137e1120233cc00c819373065883d136e95aa4bf2",
+        "width": 750,
+        "height": 498
+      },
+      "alt": "Gram stain at oil immersion: dark purple round cocci in irregular grape-like clumps, two clumps marked by blue arrows, on a pink background.",
+      "caption": "S. aureus on Gram stain: purple Gram-positive cocci in grape-like clusters. Streptococci line up in chains or pairs instead.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Gram stain showing Gram-positive cocci in clusters (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242279/",
+        "licence": "cc-by-4.0",
+        "credit": "Stain: Cureus 2026;18(5):e108432, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-staph-carriage",
+      "content": [
+        {
+          "text": "About a third of people carry S. aureus in the anterior nares at any time, and a smaller group carry it all the time. Carriage is commoner in people on haemodialysis, insulin-treated diabetes, injection drug use, HIV and chronic skin disease. "
+        },
+        {
+          "text": "Most S. aureus infections come from the patient's own strain",
+          "bold": true
+        },
+        {
+          "text": ": the nose seeds the skin, and a breach (a cannula, a wound, a dialysis catheter) lets it in. That is why decolonisation before some surgery works."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-staph-spectrum",
+      "caption": "S. aureus disease in three groups",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "Mechanism"
+      ],
+      "rows": [
+        {
+          "id": "r-skin",
+          "cells": [
+            [
+              {
+                "text": "Skin and soft tissue"
+              }
+            ],
+            [
+              {
+                "text": "Furuncle, carbuncle, abscess, impetigo, wound infection, mastitis"
+              }
+            ],
+            [
+              {
+                "text": "Local invasion and pus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-invasive",
+          "cells": [
+            [
+              {
+                "text": "Invasive and bloodstream"
+              }
+            ],
+            [
+              {
+                "text": "Bacteraemia, endocarditis, vertebral osteomyelitis, septic arthritis, pyomyositis, epidural and psoas abscess, post-influenza pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "Spread by the blood to any organ; metastatic abscesses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-toxin",
+          "cells": [
+            [
+              {
+                "text": "Toxin-mediated"
+              }
+            ],
+            [
+              {
+                "text": "Toxic shock syndrome, scalded skin syndrome, food poisoning"
+              }
+            ],
+            [
+              {
+                "text": "A toxin acting at a distance; the organism may be absent from the blood"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-staph-pvl-pearl",
+      "content": [
+        {
+          "text": "Panton-Valentine leukocidin (PVL)",
+          "bold": true
+        },
+        {
+          "text": " strains, typically community MRSA, cause recurrent boils and a rare "
+        },
+        {
+          "text": "necrotising pneumonia",
+          "bold": true
+        },
+        {
+          "text": " after influenza in young healthy people: haemoptysis, leucopenia and cavitation within days. Add a toxin-suppressing drug (linezolid or clindamycin) to the backbone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-staph-skin-pointer",
+      "content": [
+        {
+          "text": "Furuncles, carbuncles, impetigo and abscess drainage are taught in the skin and soft-tissue note (ssti-skin-soft-tissue), and staphylococcal endocarditis, bone and joint infection in their own notes. This note is about the bloodstream, MRSA, the toxin diseases and the coagulase-negative species."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-pvl",
+      "questionId": "q-staph-pvl"
+    },
+    {
+      "type": "heading",
+      "id": "h-staph-sab",
+      "level": 1,
+      "text": "S. aureus bacteraemia: the bundle and the clock",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-staph-sab-never",
+      "content": [
+        {
+          "text": "S. aureus in a blood culture is never a contaminant.",
+          "bold": true
+        },
+        {
+          "text": " One bottle out of two is enough to treat. About a fifth to a quarter of patients die within three months, and roughly one in eight has endocarditis, more if a valve is abnormal, a device is in place, or the bacteraemia persists. The bacteria seed bone, joints, spine, kidney and lung from the blood, often silently."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-staph-bundle",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-id",
+          "text": [
+            {
+              "text": "Infectious diseases consult.",
+              "bold": true
+            },
+            {
+              "text": " In cohort studies and meta-analyses it lowers mortality, mainly by making the other steps happen."
+            }
+          ]
+        },
+        {
+          "id": "i-cultures",
+          "text": [
+            {
+              "text": "Repeat blood cultures",
+              "bold": true
+            },
+            {
+              "text": " every 24 to 48 hours until negative. The date of the first negative culture starts the clock."
+            }
+          ]
+        },
+        {
+          "id": "i-echo",
+          "text": [
+            {
+              "text": "Echocardiography in every patient",
+              "bold": true
+            },
+            {
+              "text": ": transthoracic first; transoesophageal when the risk of endocarditis is high (prosthetic valve or device, persistent bacteraemia, injection drug use, haemodialysis, vertebral osteomyelitis) or the transthoracic view is poor."
+            }
+          ]
+        },
+        {
+          "id": "i-source",
+          "text": [
+            {
+              "text": "Find and remove the source",
+              "bold": true
+            },
+            {
+              "text": ": pull an infected cannula or catheter, drain an abscess, image a sore spine or joint."
+            }
+          ]
+        },
+        {
+          "id": "i-drug",
+          "text": [
+            {
+              "text": "The right drug",
+              "bold": true
+            },
+            {
+              "text": ": a beta-lactam for MSSA, vancomycin or daptomycin for MRSA, given intravenously and in full dose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-staph-duration",
+      "caption": "How long: uncomplicated versus complicated bacteraemia",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Uncomplicated",
+        "Complicated"
+      ],
+      "rows": [
+        {
+          "id": "r-def",
+          "cells": [
+            [
+              {
+                "text": "Definition (IDSA 2011)"
+              }
+            ],
+            [
+              {
+                "text": "All of: endocarditis excluded by echo, no implanted prosthesis, follow-up cultures negative within 2 to 4 days, fever gone within 72 hours of effective therapy, no metastatic focus"
+              }
+            ],
+            [
+              {
+                "text": "Any one of those criteria not met"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            [
+              {
+                "text": "Duration"
+              }
+            ],
+            [
+              {
+                "text": "At least 14 days",
+                "bold": true
+              },
+              {
+                "text": " of IV therapy from the first negative culture"
+              }
+            ],
+            [
+              {
+                "text": "4 to 6 weeks",
+                "bold": true
+              },
+              {
+                "text": " (28 days or more), longer for some bone and spine foci"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-route",
+          "cells": [
+            [
+              {
+                "text": "Route"
+              }
+            ],
+            [
+              {
+                "text": "IV; selected low-risk patients may switch to oral after a week of IV (SABATO trial, 2024)"
+              }
+            ],
+            [
+              {
+                "text": "IV, with oral step-down only in trial-style settings (for example POET in left-sided endocarditis)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-single",
+      "questionId": "q-staph-sab-single"
+    },
+    {
+      "type": "text",
+      "id": "b-staph-mssa",
+      "content": [
+        {
+          "text": "For MSSA, "
+        },
+        {
+          "text": "a beta-lactam beats vancomycin",
+          "bold": true
+        },
+        {
+          "text": ": an anti-staphylococcal penicillin (cloxacillin, flucloxacillin, nafcillin) or "
+        },
+        {
+          "text": "cefazolin",
+          "bold": true
+        },
+        {
+          "text": ". Cefazolin is as effective, has fewer adverse effects, and suits haemodialysis because it can be given after each session. Vancomycin kills MSSA more slowly, and patients kept on it after an MSSA result do worse. Adding rifampicin (ARREST trial) or gentamicin does not help, and gentamicin harms the kidney."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-staph-vanc-trap",
+      "title": "Where people go wrong: staying on vancomycin",
+      "content": [
+        {
+          "text": "Vancomycin is started while the susceptibility is unknown, and it is easy to leave it running once MSSA is reported, especially in a dialysis patient where it is convenient. "
+        },
+        {
+          "text": "Switch to cefazolin or an anti-staphylococcal penicillin the day MSSA is reported.",
+          "bold": true
+        },
+        {
+          "text": " Convenience is not a reason to use the weaker drug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-mssa",
+      "questionId": "q-staph-mssa-drug"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-staph-lesson",
+      "title": "S. aureus in the blood of a dialysis patient",
+      "minutes": 6,
+      "reason": "SAB care is a run of decisions in order: believe the culture, cover MRSA, run the bundle, narrow the drug, then judge complicated or not. Making each call teaches the sequence better than a list.",
+      "intro": "Walk one bacteraemia from the first Gram stain to the decision on duration.",
+      "case": [
+        {
+          "text": "A 58-year-old man with diabetes on haemodialysis through a "
+        },
+        {
+          "text": "tunnelled neck catheter",
+          "bold": true
+        },
+        {
+          "text": " has fever and rigors during dialysis. "
+        },
+        {
+          "text": "Both blood culture bottles",
+          "bold": true
+        },
+        {
+          "text": " grow Gram-positive cocci in clusters at 14 hours."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-empiric",
+          "prompt": "Clusters in both bottles. Susceptibility is 48 hours away. What do you start?",
+          "hint": "MRSA is common in Indian hospitals, and dialysis patients are at high risk.",
+          "why": [
+            {
+              "text": "Until the susceptibility is known, cover MRSA with "
+            },
+            {
+              "text": "vancomycin",
+              "bold": true
+            },
+            {
+              "text": " at a weight-based loading dose. A Gram-positive coccus in clusters in a dialysis patient is S. aureus until shown otherwise."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-vanc",
+              "text": "IV vancomycin with a loading dose",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Nothing yet: wait for the species and susceptibility",
+              "why": "Two days untreated in S. aureus bacteraemia costs lives; start empiric cover now."
+            },
+            {
+              "id": "op-cotrim",
+              "text": "Oral cotrimoxazole",
+              "why": "Oral cotrimoxazole is a skin-infection drug, not a bacteraemia drug."
+            },
+            {
+              "id": "op-contam",
+              "text": "Call it a skin contaminant and repeat cultures",
+              "why": "Two of two bottles is not contamination, and S. aureus is never a contaminant."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-bundle",
+          "prompt": "The lab confirms S. aureus. Sort these: part of the bundle, or adds nothing?",
+          "hint": "The bundle finds the source and the spread; extra drugs on top do not.",
+          "why": [
+            {
+              "text": "ID consult, repeat cultures, echo and removing the catheter are the bundle. Adding rifampicin or gentamicin does not improve survival and gentamicin injures the kidney."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-do",
+              "label": "Part of the bundle"
+            },
+            {
+              "id": "bin-no",
+              "label": "Adds nothing or harms"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-id",
+              "text": "Infectious diseases consult",
+              "bin": "bin-do",
+              "why": "A consult lowers mortality by making the rest happen."
+            },
+            {
+              "id": "it-repeat",
+              "text": "Repeat blood cultures in 48 hours",
+              "bin": "bin-do",
+              "why": "The first negative culture starts the clock and shows whether it is persistent."
+            },
+            {
+              "id": "it-echo",
+              "text": "Echocardiogram",
+              "bin": "bin-do",
+              "why": "Every SAB patient needs an echo; a dialysis patient often needs TEE."
+            },
+            {
+              "id": "it-line",
+              "text": "Remove the tunnelled catheter",
+              "bin": "bin-do",
+              "why": "An infected catheter left in keeps seeding the blood."
+            },
+            {
+              "id": "it-rif",
+              "text": "Add rifampicin to the vancomycin",
+              "bin": "bin-no",
+              "why": "ARREST showed no benefit from adjunctive rifampicin in SAB."
+            },
+            {
+              "id": "it-genta",
+              "text": "Add gentamicin for synergy",
+              "bin": "bin-no",
+              "why": "No survival gain and more kidney injury."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-mssa",
+          "prompt": "Day 2: MSSA, sensitive to oxacillin. What now?",
+          "hint": "Which drug kills MSSA fastest and suits thrice-weekly dialysis?",
+          "why": [
+            {
+              "text": "Switch to "
+            },
+            {
+              "text": "cefazolin",
+              "bold": true
+            },
+            {
+              "text": ", dosed after each dialysis session. It is as good as an anti-staphylococcal penicillin for MSSA and better than vancomycin."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cefaz",
+              "text": "Switch to cefazolin after each dialysis",
+              "right": true
+            },
+            {
+              "id": "op-keepv",
+              "text": "Continue vancomycin, it is easy on dialysis",
+              "why": "Vancomycin is slower and worse for MSSA; convenience does not justify it."
+            },
+            {
+              "id": "op-dapto",
+              "text": "Switch to daptomycin",
+              "why": "Daptomycin is an MRSA or allergy option, not the first choice for MSSA."
+            },
+            {
+              "id": "op-oral",
+              "text": "Oral cloxacillin and discharge",
+              "why": "Too early: the bundle and the first negative culture are not done."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-persist",
+          "prompt": "Day 5: cultures from day 4 still grow MSSA. TTE shows no vegetation. He has new low back pain. What does this mean and what do you do?",
+          "adds": [
+            {
+              "text": "Day 4 cultures: MSSA again. TTE normal. New lumbar pain, tender spine."
+            }
+          ],
+          "why": [
+            {
+              "text": "Bacteraemia beyond 72 hours makes it "
+            },
+            {
+              "text": "complicated",
+              "bold": true
+            },
+            {
+              "text": " whatever the echo shows."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Complicated SAB.",
+              "bold": true
+            },
+            {
+              "text": " Get a TEE, MRI of the spine for discitis or an epidural abscess, and look for other foci. Treat for "
+            },
+            {
+              "text": "4 to 6 weeks",
+              "bold": true
+            },
+            {
+              "text": " from the first negative culture, longer if the spine is involved, with drainage if there is an abscess."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A Gram-positive coccus in clusters in two bottles from a dialysis patient is S. aureus: start vancomycin until the susceptibility is known. Run the bundle: ID consult, repeat cultures every 24 to 48 hours, echocardiography (TEE if high risk), remove the catheter. When MSSA is reported, switch to cefazolin after each dialysis; do not add rifampicin or gentamicin. Bacteraemia that persists beyond 72 hours, a prosthesis, endocarditis or a metastatic focus makes it complicated: TEE, MRI of a painful spine, and 4 to 6 weeks of IV treatment from the first negative culture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-duration",
+      "questionId": "q-staph-duration"
+    },
+    {
+      "type": "heading",
+      "id": "h-staph-mrsa",
+      "level": 1,
+      "text": "MRSA: who gets it, which drug, and dosing vancomycin",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-staph-meca",
+      "content": [
+        {
+          "text": "Methicillin resistance comes from the "
+        },
+        {
+          "text": "mecA gene",
+          "bold": true
+        },
+        {
+          "text": ", carried on a mobile cassette (SCCmec), which makes an altered penicillin-binding protein, "
+        },
+        {
+          "text": "PBP2a",
+          "bold": true
+        },
+        {
+          "text": ", with low affinity for beta-lactams. An MRSA isolate is resistant to every penicillin, cephalosporin and carbapenem, with one exception: "
+        },
+        {
+          "text": "ceftaroline",
+          "bold": true
+        },
+        {
+          "text": " (and ceftobiprole) binds PBP2a. Oxacillin or cefoxitin resistance in the lab means MRSA."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-staph-ha-ca",
+      "caption": "Hospital and community MRSA",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Hospital-associated",
+        "Community-associated"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            [
+              {
+                "text": "Who"
+              }
+            ],
+            [
+              {
+                "text": "Inpatients, dialysis, long-term care, recent surgery or lines"
+              }
+            ],
+            [
+              {
+                "text": "Young healthy people, athletes, prisoners, crowded living"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-disease",
+          "cells": [
+            [
+              {
+                "text": "Typical disease"
+              }
+            ],
+            [
+              {
+                "text": "Bacteraemia, line and wound infection, ventilator pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "Boils and abscesses; rarely necrotising pneumonia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-genes",
+          "cells": [
+            [
+              {
+                "text": "Genetics"
+              }
+            ],
+            [
+              {
+                "text": "Larger SCCmec cassettes; resistant to many classes"
+              }
+            ],
+            [
+              {
+                "text": "Smaller cassette (type IV); often PVL-positive; often susceptible to cotrimoxazole, doxycycline and clindamycin"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-staph-mrsa-drugs",
+      "caption": "MRSA: drugs by syndrome (IDSA 2011, current practice)",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "First choice",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-abscess",
+          "cells": [
+            [
+              {
+                "text": "Abscess or purulent cellulitis"
+              }
+            ],
+            [
+              {
+                "text": "Incision and drainage; oral cotrimoxazole, doxycycline, clindamycin or linezolid if antibiotics are needed"
+              }
+            ],
+            [
+              {
+                "text": "Drainage is the main treatment; antibiotics add cure in small abscesses too"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bact",
+          "cells": [
+            [
+              {
+                "text": "Bacteraemia or right-sided endocarditis"
+              }
+            ],
+            [
+              {
+                "text": "IV vancomycin or "
+              },
+              {
+                "text": "daptomycin",
+                "bold": true
+              },
+              {
+                "text": " (6 mg/kg, many use 8 to 10 mg/kg)"
+              }
+            ],
+            [
+              {
+                "text": "Vancomycin MIC 2 or more, or failure: daptomycin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            [
+              {
+                "text": "Pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "IV vancomycin or "
+              },
+              {
+                "text": "linezolid",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Never daptomycin",
+                "bold": true
+              },
+              {
+                "text": ": lung surfactant inactivates it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-persist",
+          "cells": [
+            [
+              {
+                "text": "Persistent bacteraemia (7 days or more)"
+              }
+            ],
+            [
+              {
+                "text": "High-dose daptomycin with a second agent such as ceftaroline"
+              }
+            ],
+            [
+              {
+                "text": "Search again for an undrained focus"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-staph-dapto-pearl",
+      "content": [
+        {
+          "text": "Daptomycin works in the blood and fails in the lung.",
+          "bold": true
+        },
+        {
+          "text": " Surfactant binds and inactivates it, so MRSA pneumonia gets vancomycin or linezolid."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-staph-vanc-auc",
+      "content": [
+        {
+          "text": "Vancomycin dosing changed in 2020. The consensus of ASHP, IDSA, PIDS and SIDP replaced trough-only monitoring with a target "
+        },
+        {
+          "text": "AUC over 24 hours of 400 to 600 mg·h/L",
+          "bold": true
+        },
+        {
+          "text": " (assuming an MIC of 1 mg/L), estimated by Bayesian software or from two levels (a peak and a trough). Troughs of 15 to 20 mg/L overshoot the AUC needed and cause acute kidney injury. In the seriously ill, give a "
+        },
+        {
+          "text": "loading dose of 20 to 35 mg/kg",
+          "bold": true
+        },
+        {
+          "text": " by actual body weight (most cap it at 3 g), then about 15 to 20 mg/kg every 8 to 12 hours, adjusted to the AUC and the kidney."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-dapto",
+      "questionId": "q-staph-dapto-lung"
+    },
+    {
+      "type": "trap",
+      "id": "b-staph-trough-trap",
+      "title": "Where people go wrong: chasing a trough of 20",
+      "content": [
+        {
+          "text": "A trough of 15 to 20 mg/L was the old target, and many units still push the dose to reach it. It adds kidney injury without adding cure. "
+        },
+        {
+          "text": "Target the AUC (400 to 600), not the trough.",
+          "bold": true
+        },
+        {
+          "text": " Where AUC software is not available, a trough is used as a guide, but a high trough is a reason to lower the dose, not a sign of success."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-staph-other-drugs",
+      "content": [
+        {
+          "text": "Linezolid",
+          "bold": true
+        },
+        {
+          "text": " is oral and IV with near-complete absorption; beyond two weeks watch for thrombocytopenia and anaemia, and later optic and peripheral neuropathy, and avoid it with serotonergic drugs. "
+        },
+        {
+          "text": "Clindamycin",
+          "bold": true
+        },
+        {
+          "text": " suppresses toxin production but may carry inducible resistance: when an isolate is erythromycin-resistant and clindamycin-susceptible, the lab runs a "
+        },
+        {
+          "text": "D-test",
+          "bold": true
+        },
+        {
+          "text": ", and a positive one means clindamycin may fail. Teicoplanin is a glycopeptide given once daily, used widely in India."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-staph-india-mrsa",
+      "content": [
+        {
+          "text": "In ICMR's antimicrobial resistance surveillance network, "
+        },
+        {
+          "text": "roughly two in five S. aureus isolates from Indian hospitals are MRSA",
+          "bold": true
+        },
+        {
+          "text": ", with wide variation between centres and higher rates in ICUs. ICMR's treatment guidelines advise "
+        },
+        {
+          "text": "empiric MRSA cover in serious hospital infections until the culture returns",
+          "bold": true
+        },
+        {
+          "text": ", then de-escalation to a beta-lactam if it is MSSA. Linezolid resistance has been reported from Indian centres, so linezolid is kept for when it is needed."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) Annual Report 2023",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed, 2022"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-auc",
+      "questionId": "q-staph-vanc-auc"
+    },
+    {
+      "type": "text",
+      "id": "b-staph-decol",
+      "content": [
+        {
+          "text": "Decolonisation",
+          "bold": true
+        },
+        {
+          "text": " with nasal mupirocin and chlorhexidine body washes for about 5 days lowers S. aureus infection after cardiac and orthopaedic surgery in carriers, and reduces recurrence in patients with repeated boils when done for the whole household. Routine decolonisation of everyone is not advised: mupirocin resistance follows wide use."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-dtest",
+      "questionId": "q-staph-dtest"
+    },
+    {
+      "type": "heading",
+      "id": "h-staph-toxin",
+      "level": 1,
+      "text": "Toxin diseases: toxic shock, scalded skin and food poisoning",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-staph-tss",
+      "content": [
+        {
+          "text": "Staphylococcal toxic shock syndrome",
+          "bold": true
+        },
+        {
+          "text": " is caused by a superantigen, usually "
+        },
+        {
+          "text": "TSST-1",
+          "bold": true
+        },
+        {
+          "text": ", which links T-cell receptors to MHC class II outside the normal antigen groove and releases a cytokine storm. Menstrual TSS follows high-absorbency tampon or menstrual cup use; non-menstrual TSS, now about half of cases, follows surgical wounds, nasal packing, burns, postpartum infection and boils. "
+        },
+        {
+          "text": "Blood cultures are positive in under 5%",
+          "bold": true
+        },
+        {
+          "text": ": the toxin travels, the organism stays local."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-staph-tss-criteria",
+      "caption": "Staphylococcal TSS: the clinical criteria (CDC 2011)",
+      "rowHeaders": true,
+      "columns": [
+        "Criterion",
+        "What counts"
+      ],
+      "rows": [
+        {
+          "id": "r-fever",
+          "cells": [
+            [
+              {
+                "text": "Fever"
+              }
+            ],
+            [
+              {
+                "text": "38.9 °C or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rash",
+          "cells": [
+            [
+              {
+                "text": "Rash"
+              }
+            ],
+            [
+              {
+                "text": "Diffuse macular erythroderma, like sunburn"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-desq",
+          "cells": [
+            [
+              {
+                "text": "Desquamation"
+              }
+            ],
+            [
+              {
+                "text": "Of palms and soles, 1 to 2 weeks after onset"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            [
+              {
+                "text": "Hypotension"
+              }
+            ],
+            [
+              {
+                "text": "Systolic 90 mmHg or less in adults, or orthostatic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-organs",
+          "cells": [
+            [
+              {
+                "text": "Three or more organ systems"
+              }
+            ],
+            [
+              {
+                "text": "Vomiting or diarrhoea; myalgia or CK twice normal; mucosal hyperaemia; urea or creatinine twice normal; bilirubin or transaminases twice normal; platelets under 100,000; confusion without focal signs"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-staph-tss-rx",
+      "content": [
+        {
+          "text": "Treat with "
+        },
+        {
+          "text": "source control first",
+          "bold": true
+        },
+        {
+          "text": ": remove the tampon or nasal packing, open and wash out the wound. Give fluids and vasopressors, and two drugs: "
+        },
+        {
+          "text": "clindamycin to switch off toxin synthesis",
+          "bold": true
+        },
+        {
+          "text": " plus vancomycin until the susceptibility is known (an anti-staphylococcal beta-lactam once MSSA is shown). Linezolid also suppresses toxin. IV immunoglobulin may be considered in severe cases; its evidence is stronger in streptococcal TSS."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-staph-tss-pearl",
+      "content": [
+        {
+          "text": "Sunburn rash, shock, three organs, and peeling palms a week later.",
+          "bold": true
+        },
+        {
+          "text": " Look for the tampon or the packing before you look for the bug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-tss",
+      "questionId": "q-staph-tss"
+    },
+    {
+      "type": "text",
+      "id": "b-staph-ssss",
+      "content": [
+        {
+          "text": "Staphylococcal scalded skin syndrome",
+          "bold": true
+        },
+        {
+          "text": " (SSSS) is caused by exfoliative toxins A and B, which cleave "
+        },
+        {
+          "text": "desmoglein 1",
+          "bold": true
+        },
+        {
+          "text": " in the granular layer of the epidermis. It affects neonates and children under 5, and adults with kidney failure who cannot clear the toxin. Tender erythema is followed within a day or two by flaccid blisters and sheets of peeling skin; "
+        },
+        {
+          "text": "Nikolsky sign is positive",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "mucous membranes are spared",
+          "bold": true
+        },
+        {
+          "text": ". Treat with an anti-staphylococcal beta-lactam (clindamycin is often added), fluids and burn-style skin care; steroids are not used."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-staph-ten-trap",
+      "title": "Where people go wrong: SSSS or TEN?",
+      "content": [
+        {
+          "text": "Both peel in sheets with a positive Nikolsky sign. "
+        },
+        {
+          "text": "SSSS spares the mouth and eyes; toxic epidermal necrolysis (TEN) involves them.",
+          "bold": true
+        },
+        {
+          "text": " SSSS splits high in the epidermis (subcorneal), is usually a child, and follows an infection; TEN splits at the dermoepidermal junction, follows a drug, and carries a far higher mortality. A frozen section of the peeled skin settles it in hours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-staph-food",
+      "content": [
+        {
+          "text": "Staphylococcal food poisoning",
+          "bold": true
+        },
+        {
+          "text": " is an intoxication, not an infection. A food handler's strain grows in cream pastries, custard, mayonnaise salads, milk sweets or ham left at room temperature and makes a "
+        },
+        {
+          "text": "heat-stable enterotoxin",
+          "bold": true
+        },
+        {
+          "text": "; reheating kills the bacteria but not the toxin. "
+        },
+        {
+          "text": "Vomiting starts 1 to 6 hours after eating",
+          "bold": true
+        },
+        {
+          "text": ", with cramps and some diarrhoea, little or no fever, and resolves within a day or two. Treatment is fluids; antibiotics do nothing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-ssss",
+      "questionId": "q-staph-ssss"
+    },
+    {
+      "type": "heading",
+      "id": "h-staph-cons",
+      "level": 1,
+      "text": "Coagulase-negative staphylococci: devices and contaminants",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-staph-cons",
+      "content": [
+        {
+          "text": "S. epidermidis",
+          "bold": true
+        },
+        {
+          "text": " lives on everyone's skin and causes infection where there is foreign material: central lines, prosthetic valves and joints, pacemakers, CSF shunts and peritoneal dialysis catheters, and in preterm neonates. It forms a "
+        },
+        {
+          "text": "biofilm",
+          "bold": true
+        },
+        {
+          "text": " on the device that shields it from antibiotics and white cells, so the infection is indolent and the device usually has to come out. Most hospital isolates are methicillin-resistant, so "
+        },
+        {
+          "text": "vancomycin",
+          "bold": true
+        },
+        {
+          "text": " is the usual drug; prosthetic valve endocarditis adds rifampicin and, for the first two weeks, gentamicin."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-staph-contam",
+      "caption": "CoNS in a blood culture: contaminant or real?",
+      "rowHeaders": false,
+      "columns": [
+        "Favours a contaminant",
+        "Favours true bacteraemia"
+      ],
+      "rows": [
+        {
+          "id": "r-sets",
+          "cells": [
+            [
+              {
+                "text": "One of two or more sets positive"
+              }
+            ],
+            [
+              {
+                "text": "Two or more sets positive with the same species and susceptibility"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            [
+              {
+                "text": "Long time to positivity (more than about a day)"
+              }
+            ],
+            [
+              {
+                "text": "Short time to positivity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-device",
+          "cells": [
+            [
+              {
+                "text": "No line or prosthesis"
+              }
+            ],
+            [
+              {
+                "text": "A central line, prosthetic valve, joint or other device"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-clinic",
+          "cells": [
+            [
+              {
+                "text": "Patient well, no other cause sought"
+              }
+            ],
+            [
+              {
+                "text": "Fever or sepsis with no other source"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-staph-cons-trap",
+      "title": "Where people go wrong: treating every bottle",
+      "content": [
+        {
+          "text": "A single bottle of CoNS in a well patient with no device is almost always skin contamination, and a course of vancomycin for it adds cost, kidney risk and resistance. "
+        },
+        {
+          "text": "Repeat two sets before treating",
+          "bold": true
+        },
+        {
+          "text": ", and take every set through clean skin with chlorhexidine. The reverse mistake is worse: never apply this rule to S. aureus or S. lugdunensis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-staph-lugd-pearl",
+      "content": [
+        {
+          "text": "S. lugdunensis is the CoNS that behaves like S. aureus",
+          "bold": true
+        },
+        {
+          "text": ": aggressive native-valve endocarditis with abscesses and emboli. Treat it as you would S. aureus; it is usually sensitive to penicillin and oxacillin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-contam",
+      "questionId": "q-staph-cons-contam"
+    },
+    {
+      "type": "text",
+      "id": "b-staph-sapro",
+      "content": [
+        {
+          "text": "S. saprophyticus",
+          "bold": true
+        },
+        {
+          "text": " is the coagulase-negative species of the urinary tract: after E. coli it is a leading cause of uncomplicated cystitis in young sexually active women, often in late summer. The lab separates it from S. epidermidis by "
+        },
+        {
+          "text": "novobiocin resistance",
+          "bold": true
+        },
+        {
+          "text": ". It responds to the usual cystitis drugs, nitrofurantoin or cotrimoxazole."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-staph-q-lugd",
+      "questionId": "q-staph-lugdunensis"
+    },
+    {
+      "type": "summary",
+      "id": "b-staph-summary",
+      "points": [
+        {
+          "id": "p-clusters",
+          "text": [
+            {
+              "text": "Gram-positive cocci in clusters; coagulase separates S. aureus from CoNS. A third of people carry S. aureus in the nose."
+            }
+          ]
+        },
+        {
+          "id": "p-never",
+          "text": [
+            {
+              "text": "S. aureus in one blood culture bottle is real. Bundle: ID consult, repeat cultures, echo (TEE if high risk), source control, beta-lactam for MSSA."
+            }
+          ]
+        },
+        {
+          "id": "p-duration",
+          "text": [
+            {
+              "text": "Uncomplicated (echo clear, no prosthesis, cultures clear within 2 to 4 days, afebrile by 72 hours, no focus): 14 days. Otherwise 4 to 6 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-mssa",
+          "text": [
+            {
+              "text": "MSSA: cefazolin or cloxacillin, never stay on vancomycin. No rifampicin or gentamicin add-on."
+            }
+          ]
+        },
+        {
+          "id": "p-mrsa",
+          "text": [
+            {
+              "text": "MRSA (mecA, PBP2a): vancomycin to an AUC of 400 to 600, or daptomycin; not daptomycin for pneumonia. Ceftaroline binds PBP2a."
+            }
+          ]
+        },
+        {
+          "id": "p-tss",
+          "text": [
+            {
+              "text": "TSS: TSST-1 superantigen; fever, erythroderma, shock, three organs, late desquamation; blood cultures usually negative. Remove the source; clindamycin plus an anti-staphylococcal drug."
+            }
+          ]
+        },
+        {
+          "id": "p-ssss",
+          "text": [
+            {
+              "text": "SSSS: desmoglein 1, children, Nikolsky positive, mucosa spared. TEN involves mucosa."
+            }
+          ]
+        },
+        {
+          "id": "p-food",
+          "text": [
+            {
+              "text": "Food poisoning: preformed heat-stable toxin, vomiting at 1 to 6 hours, no antibiotics."
+            }
+          ]
+        },
+        {
+          "id": "p-cons",
+          "text": [
+            {
+              "text": "CoNS: biofilm on devices, usually methicillin-resistant, remove the device. S. lugdunensis acts like S. aureus; S. saprophyticus causes cystitis."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-staph-pvl",
+      "stem": "A 24-year-old man has had influenza for 4 days. He now has high fever, haemoptysis and hypotension. WBC is 1,800/µL. Chest X-ray shows multiple cavities in both lungs, and sputum shows Gram-positive cocci in clusters. Which feature of the organism best explains this picture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Panton-Valentine leukocidin"
+        },
+        {
+          "key": "B",
+          "text": "Exfoliative toxin B"
+        },
+        {
+          "key": "C",
+          "text": "Toxic shock syndrome toxin-1"
+        },
+        {
+          "key": "D",
+          "text": "Heat-stable enterotoxin A"
+        },
+        {
+          "key": "E",
+          "text": "Coagulase"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Exfoliative toxins sound destructive, but they cleave desmoglein 1 in skin and cause scalded skin, not lung necrosis.",
+          "C": "Shock points to TSST-1, but TSS gives erythroderma and multiorgan failure without cavitating pneumonia.",
+          "D": "Enterotoxins are superantigens too, but enterotoxin A is the food-poisoning toxin.",
+          "E": "Coagulase defines S. aureus, but every strain has it, so it cannot explain this rare picture."
+        },
+        "whyRight": "Necrotising pneumonia after influenza in a young, healthy person, with haemoptysis, leucopenia and cavities, is the PVL picture, usually a community MRSA strain. PVL lyses neutrophils, hence the low count. Treat with an anti-MRSA drug plus a toxin suppressor such as linezolid or clindamycin.",
+        "memoryCues": [
+          "Flu, then blood in the sputum, low white count, holes in the lung: PVL.",
+          "PVL: Panton-Valentine kills the leucocytes."
+        ],
+        "allOptions": {
+          "A": "Correct: a leukocidin that kills neutrophils and causes necrotising pneumonia.",
+          "B": "Scalded skin syndrome.",
+          "C": "Toxic shock syndrome.",
+          "D": "Food poisoning.",
+          "E": "Present in all S. aureus; not a disease marker."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staphylococcus",
+        "pneumonia",
+        "PVL"
+      ],
+      "teaches": [
+        "b-staph-pvl-pearl"
+      ]
+    },
+    {
+      "id": "q-staph-sab-single",
+      "stem": "A 66-year-old woman admitted with a urinary infection grows S. aureus in one of two blood culture bottles taken on admission. She is now afebrile on ceftriaxone. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as S. aureus bacteraemia: repeat cultures, echocardiogram and IV anti-staphylococcal treatment"
+        },
+        {
+          "key": "B",
+          "text": "Ignore it as a skin contaminant because only one bottle grew"
+        },
+        {
+          "key": "C",
+          "text": "Repeat a single set and treat only if it is positive"
+        },
+        {
+          "key": "D",
+          "text": "Complete 7 days of ceftriaxone for the urinary infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The one-of-two rule is true for coagulase-negative staphylococci, so it feels safe to apply here. It does not apply to S. aureus.",
+          "C": "Repeating cultures is part of the bundle, so waiting on one feels measured. But she may already have seeded a valve or the spine, and she needs treatment now.",
+          "D": "She is better, so finishing the planned course feels enough. Ceftriaxone is not reliable for S. aureus bacteraemia, and 7 days is too short."
+        },
+        "whyRight": "S. aureus in any blood culture bottle is real until proven otherwise. She needs the full bundle: repeat cultures, an echocardiogram, a search for a source and IV cefazolin or an anti-staphylococcal penicillin (or vancomycin until the susceptibility is known), for at least 14 days from the first negative culture.",
+        "memoryCues": [
+          "S. aureus in the blood is never a contaminant.",
+          "One bottle of aureus is a diagnosis; one bottle of epidermidis is a question."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Contaminant logic belongs to CoNS, not S. aureus.",
+          "C": "Delays treatment of a high-mortality infection.",
+          "D": "Wrong drug and too short."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staphylococcus",
+        "bacteraemia"
+      ],
+      "teaches": [
+        "b-staph-sab-never"
+      ]
+    },
+    {
+      "id": "q-staph-mssa-drug",
+      "stem": "A 50-year-old man has MSSA bacteraemia from an infected cannula. The cannula is out, the echo is normal, and he is on IV vancomycin started on admission. He has no allergy. What should his treatment be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch to IV cefazolin or cloxacillin"
+        },
+        {
+          "key": "B",
+          "text": "Continue IV vancomycin to complete the course"
+        },
+        {
+          "key": "C",
+          "text": "Add rifampicin to vancomycin"
+        },
+        {
+          "key": "D",
+          "text": "Add gentamicin for the first 5 days"
+        },
+        {
+          "key": "E",
+          "text": "Switch to oral linezolid now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vancomycin covers MSSA in the lab, so continuing feels safe. It kills MSSA more slowly and outcomes are worse than with a beta-lactam.",
+          "C": "Rifampicin penetrates biofilm and sounds like an add-on that helps. The ARREST trial showed no benefit in S. aureus bacteraemia.",
+          "D": "Synergy sounds attractive for a dangerous organism, but gentamicin adds kidney injury and no survival gain.",
+          "E": "Linezolid is well absorbed orally, but it is bacteriostatic and not a first choice for bacteraemia, and it is too early to go oral."
+        },
+        "whyRight": "For MSSA a beta-lactam is the best drug. Cefazolin and the anti-staphylococcal penicillins are equally effective, and cefazolin has fewer adverse effects. Switch as soon as MSSA is reported.",
+        "memoryCues": [
+          "MSSA: back to the beta-lactam.",
+          "Vancomycin is a bridge for MSSA, never the destination."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Inferior for MSSA.",
+          "C": "No benefit (ARREST).",
+          "D": "Nephrotoxic, no benefit.",
+          "E": "Bacteriostatic; too early for oral."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011"
+          },
+          {
+            "source": "Thwaites GE et al. ARREST trial, Lancet 2018"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staphylococcus",
+        "bacteraemia",
+        "MSSA"
+      ],
+      "teaches": [
+        "b-staph-mssa"
+      ]
+    },
+    {
+      "id": "q-staph-duration",
+      "stem": "Which finding turns S. aureus bacteraemia from uncomplicated (14 days) into complicated (4 to 6 weeks)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blood cultures still positive 4 days after starting effective therapy"
+        },
+        {
+          "key": "B",
+          "text": "A peripheral cannula as the source, now removed"
+        },
+        {
+          "key": "C",
+          "text": "Fever that settles within 48 hours of starting cefazolin"
+        },
+        {
+          "key": "D",
+          "text": "MSSA rather than MRSA"
+        },
+        {
+          "key": "E",
+          "text": "A normal transthoracic echocardiogram"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A line source sounds like a complication, but a removable source that is removed is the classic uncomplicated case.",
+          "C": "Fever settling within 72 hours is one of the uncomplicated criteria, not a complication.",
+          "D": "MRSA feels more serious, but the duration is set by the course, not the susceptibility.",
+          "E": "A normal echo is part of excluding endocarditis, so it supports uncomplicated."
+        },
+        "whyRight": "Uncomplicated SAB needs all of: endocarditis excluded, no implanted prosthesis, follow-up cultures negative within 2 to 4 days, defervescence within 72 hours, and no metastatic focus. Cultures still positive at day 4 break that, so the bacteraemia is complicated: TEE, a search for foci, and 4 to 6 weeks.",
+        "memoryCues": [
+          "Uncomplicated needs all five: clean echo, no metal, clear in 2 to 4 days, cool in 72 hours, no focus.",
+          "Positive at day 4 means 4 weeks or more."
+        ],
+        "allOptions": {
+          "A": "Correct: persistent bacteraemia.",
+          "B": "Removed line: uncomplicated.",
+          "C": "Meets the criterion.",
+          "D": "Susceptibility does not set the duration.",
+          "E": "Supports uncomplicated."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staphylococcus",
+        "bacteraemia",
+        "duration"
+      ],
+      "teaches": [
+        "b-staph-duration"
+      ]
+    },
+    {
+      "id": "q-staph-dapto-lung",
+      "stem": "A 70-year-old man on a ventilator develops pneumonia; tracheal aspirate grows MRSA. A resident suggests daptomycin because the patient's creatinine is rising on vancomycin. What is the problem with that choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pulmonary surfactant inactivates daptomycin"
+        },
+        {
+          "key": "B",
+          "text": "Daptomycin has no activity against MRSA"
+        },
+        {
+          "key": "C",
+          "text": "Daptomycin is more nephrotoxic than vancomycin"
+        },
+        {
+          "key": "D",
+          "text": "Daptomycin cannot be given intravenously"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Daptomycin is often grouped with second-line drugs, but it kills MRSA well and is a first choice in MRSA bacteraemia.",
+          "C": "Kidney injury on vancomycin may make every IV MRSA drug feel risky, but daptomycin's toxicity is muscle (CK), not kidney.",
+          "D": "Some MRSA options are oral, which may make this sound plausible, but daptomycin is only given IV."
+        },
+        "whyRight": "Daptomycin is inactivated by surfactant and fails in pneumonia. For MRSA pneumonia with rising creatinine, linezolid is the usual choice.",
+        "memoryCues": [
+          "Daptomycin: blood yes, lung no."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "It is active against MRSA.",
+          "C": "Its toxicity is CK rise and eosinophilic pneumonia.",
+          "D": "It is IV only."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MRSA",
+        "pneumonia",
+        "daptomycin"
+      ],
+      "teaches": [
+        "b-staph-mrsa-drugs",
+        "b-staph-dapto-pearl"
+      ]
+    },
+    {
+      "id": "q-staph-vanc-auc",
+      "stem": "Under the 2020 vancomycin consensus, what is the target for a serious MRSA infection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An AUC over 24 hours of 400 to 600 mg·h/L"
+        },
+        {
+          "key": "B",
+          "text": "A trough of 15 to 20 mg/L"
+        },
+        {
+          "key": "C",
+          "text": "A peak above 40 mg/L"
+        },
+        {
+          "key": "D",
+          "text": "A trough below 5 mg/L"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Trough targets of 15 to 20 were the standard for years and many units still use them. They overshoot the needed exposure and add kidney injury.",
+          "C": "Peak targets fit aminoglycosides, whose killing depends on concentration; vancomycin's depends on exposure over time.",
+          "D": "A low trough sounds kind to the kidney but gives too little drug."
+        },
+        "whyRight": "The 2020 consensus moved to AUC-guided dosing: 400 to 600 mg·h/L over 24 hours (MIC 1 mg/L), by Bayesian software or two levels, with a loading dose of 20 to 35 mg/kg in the seriously ill.",
+        "memoryCues": [
+          "Vancomycin: aim for the AUC, 400 to 600, not the trough of 20."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "The old target; more AKI.",
+          "C": "An aminoglycoside idea.",
+          "D": "Underdosing."
+        },
+        "references": [
+          {
+            "source": "ASHP/IDSA/PIDS/SIDP Vancomycin Therapeutic Monitoring Consensus, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MRSA",
+        "vancomycin",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-staph-vanc-auc"
+      ]
+    },
+    {
+      "id": "q-staph-dtest",
+      "stem": "An MRSA skin abscess isolate is reported erythromycin-resistant and clindamycin-susceptible. Before using clindamycin, what should the lab do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A D-test for inducible clindamycin resistance"
+        },
+        {
+          "key": "B",
+          "text": "A test for mecA by PCR"
+        },
+        {
+          "key": "C",
+          "text": "A vancomycin MIC by E-test"
+        },
+        {
+          "key": "D",
+          "text": "A PVL toxin gene PCR"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "mecA testing sounds definitive, but the isolate is already known to be MRSA; mecA says nothing about clindamycin.",
+          "C": "A vancomycin MIC matters for bacteraemia, not for deciding on clindamycin.",
+          "D": "PVL matters for necrotising disease, but does not predict clindamycin failure."
+        },
+        "whyRight": "Erythromycin resistance can come from an inducible erm gene that switches on clindamycin resistance during treatment. A flattened, D-shaped zone of inhibition around the clindamycin disc next to an erythromycin disc is a positive D-test: do not rely on clindamycin.",
+        "memoryCues": [
+          "Ery R, clinda S: do the D-test."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Already MRSA.",
+          "C": "Irrelevant to clindamycin.",
+          "D": "Irrelevant to clindamycin."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Treatment of MRSA Infections, 2011"
+          },
+          {
+            "source": "CLSI M100, Performance Standards for Antimicrobial Susceptibility Testing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MRSA",
+        "clindamycin",
+        "microbiology"
+      ],
+      "teaches": [
+        "b-staph-other-drugs"
+      ]
+    },
+    {
+      "id": "q-staph-tss",
+      "stem": "A 19-year-old woman on day 3 of her period has fever 40 °C, vomiting, diarrhoea, BP 80/50 mmHg and a diffuse red rash like sunburn. Platelets are 80,000/µL and creatinine is twice normal. Blood cultures are sterile at 48 hours. What is the most important first step besides fluids?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Look for and remove a tampon, and start clindamycin with an anti-staphylococcal drug"
+        },
+        {
+          "key": "B",
+          "text": "Wait for a positive blood culture before starting antibiotics"
+        },
+        {
+          "key": "C",
+          "text": "Start IV ceftriaxone alone for meningococcal disease"
+        },
+        {
+          "key": "D",
+          "text": "Give high-dose steroids for a drug rash"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sterile cultures feel reassuring, but in staphylococcal TSS they are negative in over 95%: the toxin does the harm.",
+          "C": "Meningococcaemia also causes shock and rash, so ceftriaxone feels right. The rash here is diffuse erythroderma, not purpura, and the setting is menstrual.",
+          "D": "A red rash and fever can be a drug reaction, but shock with multiorgan failure in a menstruating woman is TSS until proven otherwise."
+        },
+        "whyRight": "Menstrual toxic shock: the toxin-producing S. aureus sits on the tampon. Remove the source, resuscitate, and give clindamycin to stop toxin synthesis plus vancomycin or an anti-staphylococcal beta-lactam.",
+        "memoryCues": [
+          "TSS: take out the tampon, then turn off the toxin with clindamycin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cultures are usually negative in staphylococcal TSS.",
+          "C": "Misses the source and the toxin.",
+          "D": "Steroids do not treat TSS."
+        },
+        "references": [
+          {
+            "source": "CDC Toxic Shock Syndrome (other than streptococcal) case definition, 2011"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staphylococcus",
+        "toxic shock"
+      ],
+      "teaches": [
+        "b-staph-tss",
+        "b-staph-tss-rx"
+      ]
+    },
+    {
+      "id": "q-staph-ssss",
+      "stem": "A 3-year-old with an impetigo crust near the nose develops fever and tender red skin, then large flaccid blisters that peel in sheets on the trunk and in the skin folds. Gentle rubbing separates the epidermis. The lips, mouth and eyes are normal. What is the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Staphylococcal exfoliative toxin cleaving desmoglein 1"
+        },
+        {
+          "key": "B",
+          "text": "Toxic epidermal necrolysis from a drug"
+        },
+        {
+          "key": "C",
+          "text": "Bullous pemphigoid"
+        },
+        {
+          "key": "D",
+          "text": "Streptococcal pyrogenic exotoxin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "TEN also peels in sheets with a positive Nikolsky sign, but it involves the mucosa, which is spared here.",
+          "C": "Pemphigoid is blistering, but the blisters are tense, Nikolsky is negative, and it affects the elderly.",
+          "D": "Strep toxins cause scarlet fever's sandpaper rash and toxic shock, not sheets of peeling skin in a toddler."
+        },
+        "whyRight": "Staphylococcal scalded skin syndrome: an impetigo focus, exfoliative toxin, a superficial split at the granular layer, a positive Nikolsky sign and spared mucous membranes in a young child.",
+        "memoryCues": [
+          "SSSS spares the mouth; TEN takes it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Mucosa involved; drug cause; deeper split.",
+          "C": "Elderly, tense blisters.",
+          "D": "Scarlet fever or strep TSS."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staphylococcus",
+        "SSSS",
+        "dermatology"
+      ],
+      "teaches": [
+        "b-staph-ssss",
+        "b-staph-ten-trap"
+      ]
+    },
+    {
+      "id": "q-staph-cons-contam",
+      "stem": "A well 40-year-old man with no line or prosthesis had two blood culture sets taken for a fever that settled without treatment. One bottle of one set grew coagulase-negative staphylococci after 40 hours. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat it as a likely contaminant: no antibiotic, repeat cultures if fever returns"
+        },
+        {
+          "key": "B",
+          "text": "Start vancomycin for 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Request a transoesophageal echocardiogram"
+        },
+        {
+          "key": "D",
+          "text": "Remove and culture all his cannulas and start daptomycin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "CoNS is usually methicillin-resistant, so vancomycin feels like the right reflex. But one bottle growing late in a well man with no device is contamination.",
+          "C": "Endocarditis must be considered in bacteraemia, but this is not bacteraemia.",
+          "D": "Line infections by CoNS are real, but he has no line."
+        },
+        "whyRight": "One of two sets, a long time to positivity, no device and a well patient all point to skin contamination. Treating adds harm. The rule does not apply to S. aureus or S. lugdunensis.",
+        "memoryCues": [
+          "One late bottle of CoNS in a well patient: contaminant."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Overtreatment.",
+          "C": "Not indicated.",
+          "D": "No line, no infection."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for the Diagnosis and Management of Intravascular Catheter-Related Infection, 2009"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "staphylococcus",
+        "CoNS",
+        "blood culture"
+      ],
+      "teaches": [
+        "b-staph-contam"
+      ]
+    },
+    {
+      "id": "q-staph-lugdunensis",
+      "stem": "A 55-year-old man with a native mitral valve has two blood culture sets growing a coagulase-negative staphylococcus. Echo shows a 14 mm vegetation with a perivalvular abscess. The lab identifies the species. Which species fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "S. lugdunensis"
+        },
+        {
+          "key": "B",
+          "text": "S. epidermidis"
+        },
+        {
+          "key": "C",
+          "text": "S. saprophyticus"
+        },
+        {
+          "key": "D",
+          "text": "S. haemolyticus"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "S. epidermidis is the commonest CoNS and does cause endocarditis, but mainly on prosthetic valves and with an indolent course.",
+          "C": "S. saprophyticus is a CoNS that causes cystitis in young women, not valve abscesses.",
+          "D": "S. haemolyticus is a multiresistant hospital CoNS seen with devices, not aggressive native-valve disease."
+        },
+        "whyRight": "S. lugdunensis is the coagulase-negative species that behaves like S. aureus: native-valve endocarditis with abscess and emboli. It is treated like S. aureus, often needs surgery, and is usually penicillin-susceptible.",
+        "memoryCues": [
+          "Lugdunensis: coagulase-negative, aureus-aggressive."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Prosthetic devices, indolent.",
+          "C": "Cystitis.",
+          "D": "Devices, multiresistant."
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for the Management of Endocarditis, 2023"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 147"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CoNS",
+        "endocarditis"
+      ],
+      "teaches": [
+        "b-staph-lugd-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-staph-coag",
+      "front": "What test separates S. aureus from the other staphylococci?",
+      "back": "Coagulase: S. aureus is coagulase-positive; S. epidermidis and the rest are coagulase-negative.",
+      "sourceBlockId": "b-staph-organism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-carriage",
+      "front": "Where does S. aureus live, and in how many people?",
+      "back": "The anterior nares, in about a third of people; most infections come from the patient's own strain.",
+      "sourceBlockId": "b-staph-carriage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-pvl",
+      "front": "PVL S. aureus: what disease, in whom?",
+      "back": "Recurrent boils, and necrotising haemorrhagic pneumonia with leucopenia after influenza in young healthy people (often community MRSA).",
+      "sourceBlockId": "b-staph-pvl-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-contam-aureus",
+      "front": "S. aureus in one of two blood culture bottles?",
+      "back": "Real bacteraemia: never a contaminant. Treat and run the bundle.",
+      "sourceBlockId": "b-staph-sab-never",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-bundle",
+      "front": "The S. aureus bacteraemia bundle?",
+      "back": "ID consult, repeat cultures every 24 to 48 hours, echo in all (TEE if high risk), source control, beta-lactam for MSSA.",
+      "sourceBlockId": "b-staph-bundle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-uncomplicated",
+      "front": "Uncomplicated SAB: the five criteria and the duration?",
+      "back": "Endocarditis excluded, no prosthesis, cultures negative within 2 to 4 days, afebrile within 72 hours, no metastatic focus: at least 14 days IV from the first negative culture.",
+      "sourceBlockId": "b-staph-duration",
+      "kind": "manual",
+      "sourcePart": "r-def"
+    },
+    {
+      "id": "c-staph-complicated",
+      "front": "Complicated SAB duration?",
+      "back": "4 to 6 weeks of IV therapy from the first negative culture.",
+      "sourceBlockId": "b-staph-duration",
+      "kind": "manual",
+      "sourcePart": "r-time"
+    },
+    {
+      "id": "c-staph-mssa",
+      "front": "Best drug for MSSA bacteraemia?",
+      "back": "Cefazolin or an anti-staphylococcal penicillin (cloxacillin, flucloxacillin, nafcillin). Not vancomycin; no rifampicin or gentamicin add-on.",
+      "sourceBlockId": "b-staph-mssa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-meca",
+      "front": "How does MRSA resist beta-lactams, and which cephalosporin still works?",
+      "back": "mecA (on SCCmec) makes PBP2a with low beta-lactam affinity. Ceftaroline (and ceftobiprole) bind PBP2a.",
+      "sourceBlockId": "b-staph-meca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-dapto",
+      "front": "Why not daptomycin for MRSA pneumonia?",
+      "back": "Lung surfactant inactivates it. Use vancomycin or linezolid.",
+      "sourceBlockId": "b-staph-dapto-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-auc",
+      "front": "Vancomycin target, 2020 consensus?",
+      "back": "AUC24 of 400 to 600 mg·h/L (MIC 1), by Bayesian software or two levels; loading 20 to 35 mg/kg in the seriously ill. Trough-only 15 to 20 no longer advised.",
+      "sourceBlockId": "b-staph-vanc-auc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-dtest",
+      "front": "When is a D-test done?",
+      "back": "When S. aureus is erythromycin-resistant and clindamycin-susceptible: a positive D-test means inducible clindamycin resistance.",
+      "sourceBlockId": "b-staph-other-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-tss-toxin",
+      "front": "Staphylococcal TSS: toxin, blood culture yield?",
+      "back": "TSST-1 (a superantigen); blood cultures positive in under 5%.",
+      "sourceBlockId": "b-staph-tss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-tss-rx",
+      "front": "Treatment of staphylococcal TSS?",
+      "back": "Remove the source (tampon, packing, wound), fluids and pressors, clindamycin plus vancomycin or an anti-staphylococcal beta-lactam; consider IVIG.",
+      "sourceBlockId": "b-staph-tss-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-ssss",
+      "front": "SSSS: toxin target and the bedside clue against TEN?",
+      "back": "Exfoliative toxin cleaves desmoglein 1 (granular layer). Mucous membranes are spared in SSSS and involved in TEN.",
+      "sourceBlockId": "b-staph-ten-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-food",
+      "front": "Staphylococcal food poisoning: onset and treatment?",
+      "back": "Vomiting 1 to 6 hours after eating (preformed heat-stable enterotoxin); fluids only, no antibiotics.",
+      "sourceBlockId": "b-staph-food",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-cons-device",
+      "front": "Why are S. epidermidis device infections hard to cure?",
+      "back": "Biofilm on the device shields it; the device usually has to come out. Most isolates are methicillin-resistant: vancomycin.",
+      "sourceBlockId": "b-staph-cons",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-contam-cons",
+      "front": "CoNS in a blood culture: what favours a contaminant?",
+      "back": "One of two or more sets, long time to positivity, no device, a well patient.",
+      "sourceBlockId": "b-staph-contam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-lugd",
+      "front": "Which CoNS behaves like S. aureus?",
+      "back": "S. lugdunensis: aggressive native-valve endocarditis; treat as S. aureus.",
+      "sourceBlockId": "b-staph-lugd-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-staph-sapro",
+      "front": "S. saprophyticus: disease and lab marker?",
+      "back": "Cystitis in young sexually active women; novobiocin-resistant.",
+      "sourceBlockId": "b-staph-sapro",
+      "kind": "manual"
+    }
+  ]
+}

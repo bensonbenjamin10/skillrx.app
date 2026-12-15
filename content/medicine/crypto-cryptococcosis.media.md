@@ -47,3 +47,13 @@ Already in the library from `hiv-opportunistic-infections` (reused picture: same
    HIV disease package naming CrAg screening (NACO 2021 guidelines). Check the exact NACO wording.
 10. Flucytosine availability in India: "long been hard to obtain". Check current supply before sign-off.
 11. CSF white cells "under 50/µL" typical in HIV; opening pressure over 25 cm in most.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed against WHO 2022 cryptococcal guideline (full PDF, docs.bvsalud.org copy of ISBN 9789240052178):
+- Items 1, 2: preferred single 10 mg/kg L-AmB + 14 days 5FC + fluconazole 1,200 mg; alternatives (AmB-d 1 mg/kg + 5FC 7 days then fluconazole 7 days; fluconazole + 5FC 14 days; L-AmB 3 to 4 mg/kg/day + fluconazole 14 days if no 5FC). Consolidation 800 mg 8 weeks, maintenance 200 mg. Correct.
+- Item 4: CrAg screening strong at CD4 <100, conditional <200; ART deferred 2 weeks after positive screen without meningitis, 4 to 6 weeks with meningitis; no routine steroids. WHO 2022 gives pre-emptive fluconazole 800 to 1,200 mg for 2 weeks; the note's 800/400/200 (WHO 2018) sits within it and matches `hiv-opportunistic-infections`.
+- Items 3, 5 to 8, 11: consistent with WHO 2018/2022, IDSA 2010 (Perfect), Rajasingham 2022 (19%), COAT, CryptoDex.
+- Fixed: steroid/mannitol/acetazolamide trap overstated harm for mannitol; reworded to "not recommended; steroids and acetazolamide did harm in trials". COAT excess deaths no longer attributed "mostly" to IRIS (IRIS difference not significant in COAT); now "the likely reason".
+- Still open: item 9 exact NACO 2021 AHD wording (PDF located at aidsdatahub, not read in full); item 10 current flucytosine supply in India.
+- Consistent with `hiv-opportunistic-infections` (regimen, LPs, ART 4 to 6 weeks, no steroids).

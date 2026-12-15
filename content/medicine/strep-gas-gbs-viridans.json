@@ -1,0 +1,2265 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "strep-gas-gbs-viridans",
+    "title": "Streptococci: strep throat, invasive group A, group B, viridans and S. gallolyticus",
+    "book": "harrisons-21e",
+    "chapter": 148,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Strep throat",
+      "GAS pharyngitis",
+      "Centor score",
+      "McIsaac score",
+      "Scarlet fever",
+      "Invasive group A strep",
+      "Streptococcal toxic shock syndrome",
+      "Group B streptococcus",
+      "Viridans streptococci",
+      "Streptococcus bovis",
+      "Streptococcus gallolyticus"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1188,
+      "to": 1196
+    },
+    "guidelines": [
+      "IDSA Guideline for Group A Streptococcal Pharyngitis, 2012",
+      "CDC Streptococcal Toxic Shock Syndrome case definition, 2010",
+      "ACOG Committee Opinion 797: Prevention of Group B Streptococcal Early-Onset Disease in Newborns, 2020",
+      "ESC Guidelines for the Management of Endocarditis, 2023",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022",
+      "IDSA Practice Guidelines for Skin and Soft Tissue Infections, 2014"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-strep-centor",
+    "q-strep-sequelae"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-strep-groups",
+      "level": 1,
+      "text": "Sorting the streptococci",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-strep-sorting",
+      "content": [
+        {
+          "text": "Streptococci are Gram-positive cocci in "
+        },
+        {
+          "text": "chains or pairs",
+          "bold": true
+        },
+        {
+          "text": ", catalase-negative, which separates them from staphylococci. Two old lab tools still sort them at the bedside. "
+        },
+        {
+          "text": "Haemolysis",
+          "bold": true
+        },
+        {
+          "text": " on blood agar: beta (a clear zone: groups A, B, C and G), alpha (a green zone: pneumococcus and the viridans streptococci) and gamma (none). "
+        },
+        {
+          "text": "Lancefield grouping",
+          "bold": true
+        },
+        {
+          "text": " by cell-wall carbohydrate names the beta-haemolytic ones: group A is S. pyogenes, group B is S. agalactiae, groups C and G are mostly S. dysgalactiae."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-strep-table",
+      "caption": "The streptococci that matter, and what each causes",
+      "rowHeaders": true,
+      "columns": [
+        "Organism",
+        "Lab clue",
+        "Main diseases"
+      ],
+      "rows": [
+        {
+          "id": "r-gas",
+          "cells": [
+            [
+              {
+                "text": "Group A (S. pyogenes)"
+              }
+            ],
+            [
+              {
+                "text": "Beta; bacitracin-sensitive, PYR-positive"
+              }
+            ],
+            [
+              {
+                "text": "Pharyngitis, scarlet fever, impetigo, cellulitis, necrotising fasciitis, toxic shock; rheumatic fever and glomerulonephritis afterwards"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gbs",
+          "cells": [
+            [
+              {
+                "text": "Group B (S. agalactiae)"
+              }
+            ],
+            [
+              {
+                "text": "Beta; CAMP-positive, hippurate-positive"
+              }
+            ],
+            [
+              {
+                "text": "Neonatal sepsis and meningitis; in adults, diabetic foot, bacteraemia, endocarditis in the elderly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cg",
+          "cells": [
+            [
+              {
+                "text": "Groups C and G (S. dysgalactiae)"
+              }
+            ],
+            [
+              {
+                "text": "Beta"
+              }
+            ],
+            [
+              {
+                "text": "Cellulitis, bacteraemia in the elderly; disease like group A"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-viridans",
+          "cells": [
+            [
+              {
+                "text": "Viridans group (S. mitis, sanguinis, mutans, anginosus)"
+              }
+            ],
+            [
+              {
+                "text": "Alpha; optochin-resistant"
+              }
+            ],
+            [
+              {
+                "text": "Native-valve endocarditis, dental caries, abscesses (anginosus), shock in neutropenia (mitis)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gallo",
+          "cells": [
+            [
+              {
+                "text": "S. gallolyticus (old S. bovis, group D)"
+              }
+            ],
+            [
+              {
+                "text": "Non-haemolytic or alpha; bile-esculin positive, no growth in 6.5% salt"
+              }
+            ],
+            [
+              {
+                "text": "Endocarditis and bacteraemia linked to colon cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pneumo",
+          "cells": [
+            [
+              {
+                "text": "S. pneumoniae"
+              }
+            ],
+            [
+              {
+                "text": "Alpha; lancet-shaped diplococci, optochin-sensitive, bile-soluble"
+              }
+            ],
+            [
+              {
+                "text": "Pneumonia, meningitis, otitis, sinusitis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-strep-pen-pearl",
+      "content": [
+        {
+          "text": "Group A strep has never become resistant to penicillin.",
+          "bold": true
+        },
+        {
+          "text": " Penicillin or amoxicillin is always the first drug; resistance to macrolides and clindamycin is what varies."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-pneumo-pointer",
+      "content": [
+        {
+          "text": "The pneumococcus is a streptococcus, but its diseases are taught in their own notes: "
+        },
+        {
+          "text": "pneumonia",
+          "bold": true
+        },
+        {
+          "text": " in the community-acquired pneumonia note and "
+        },
+        {
+          "text": "meningitis",
+          "bold": true
+        },
+        {
+          "text": " in the bacterial meningitis note. Enterococci, once called group D streptococci, are a separate genus."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-lab",
+      "questionId": "q-strep-lab"
+    },
+    {
+      "type": "heading",
+      "id": "h-strep-throat",
+      "level": 1,
+      "text": "Strep throat and scarlet fever",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-strep-pharyngitis",
+      "content": [
+        {
+          "text": "Group A strep causes about a fifth to a third of sore throats in children aged 5 to 15 and far fewer in adults; most sore throats at every age are viral. Strep throat starts suddenly with "
+        },
+        {
+          "text": "fever, painful swallowing, tonsillar exudate and tender anterior cervical nodes",
+          "bold": true
+        },
+        {
+          "text": ", often with headache and abdominal pain in children. "
+        },
+        {
+          "text": "Cough, a runny nose, hoarseness, conjunctivitis and mouth ulcers point to a virus.",
+          "bold": true
+        },
+        {
+          "text": " No feature on its own separates strep from a virus, so scores are used to decide who to test."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-strep-mcisaac",
+      "caption": "Centor score, with the McIsaac age adjustment",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-exud",
+          "cells": [
+            [
+              {
+                "text": "Tonsillar exudate or swelling"
+              }
+            ],
+            [
+              {
+                "text": "+1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nodes",
+          "cells": [
+            [
+              {
+                "text": "Tender, swollen anterior cervical nodes"
+              }
+            ],
+            [
+              {
+                "text": "+1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fever",
+          "cells": [
+            [
+              {
+                "text": "Temperature above 38 °C"
+              }
+            ],
+            [
+              {
+                "text": "+1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cough",
+          "cells": [
+            [
+              {
+                "text": "No cough"
+              }
+            ],
+            [
+              {
+                "text": "+1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-young",
+          "cells": [
+            [
+              {
+                "text": "Age 3 to 14 (McIsaac)"
+              }
+            ],
+            [
+              {
+                "text": "+1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            [
+              {
+                "text": "Age 45 or over (McIsaac)"
+              }
+            ],
+            [
+              {
+                "text": "−1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            [
+              {
+                "text": "How to use it"
+              }
+            ],
+            [
+              {
+                "text": "0 to 1: no test, no antibiotic. 2 to 3: rapid antigen test or culture, treat if positive. 4 or more: test; some guidelines allow treatment without a test"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-tests",
+      "content": [
+        {
+          "text": "IDSA advises "
+        },
+        {
+          "text": "test before treating",
+          "bold": true
+        },
+        {
+          "text": ": a rapid antigen detection test (specificity about 95%, sensitivity about 85%) or a throat culture. A negative rapid test in a child or adolescent is backed up by culture; in adults it is not, because strep and rheumatic fever are uncommon. Children under 3 are rarely tested. "
+        },
+        {
+          "text": "ASO and anti-DNase B rise only after 1 to 3 weeks",
+          "bold": true
+        },
+        {
+          "text": ": they prove a past infection for rheumatic fever or glomerulonephritis and have no place in an acute sore throat."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-rx",
+      "content": [
+        {
+          "text": "Treat with "
+        },
+        {
+          "text": "amoxicillin 50 mg/kg once daily (up to 1 g) or penicillin V, for 10 days",
+          "bold": true
+        },
+        {
+          "text": ", or one deep IM dose of "
+        },
+        {
+          "text": "benzathine penicillin G",
+          "bold": true
+        },
+        {
+          "text": " (600,000 units under 27 kg, 1.2 million units above) when adherence is in doubt. In penicillin allergy without anaphylaxis, a first-generation cephalosporin for 10 days; with anaphylaxis, clindamycin for 10 days or azithromycin for 5. Treatment shortens symptoms by about a day, stops spread after 12 to 24 hours, prevents peritonsillar abscess, and "
+        },
+        {
+          "text": "prevents rheumatic fever if started within 9 days",
+          "bold": true
+        },
+        {
+          "text": ". It does not prevent glomerulonephritis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-strep-carrier-trap",
+      "title": "Where people go wrong: the carrier and the short course",
+      "content": [
+        {
+          "text": "Up to about 1 in 10 school children carry group A strep in the throat without illness, so a positive swab with a viral picture (cough, runny nose) may be a "
+        },
+        {
+          "text": "carrier with a cold",
+          "bold": true
+        },
+        {
+          "text": ": carriers spread little, rarely get rheumatic fever, and are not treated. The opposite error is stopping at day 3 to 5 because the child feels better: "
+        },
+        {
+          "text": "shorter courses of oral penicillin clear strep less reliably",
+          "bold": true
+        },
+        {
+          "text": ", and clearing it is what protects the heart."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-centor",
+      "questionId": "q-strep-centor"
+    },
+    {
+      "type": "india",
+      "id": "b-strep-india-throat",
+      "content": [
+        {
+          "text": "Rheumatic heart disease is still common in India, so a likely strep throat in a school-age child matters more here than in most high-income countries. ICMR's treatment guidelines advise "
+        },
+        {
+          "text": "amoxicillin or penicillin V for 10 days, or one dose of benzathine penicillin",
+          "bold": true
+        },
+        {
+          "text": ", for streptococcal pharyngitis, and keep macrolides for penicillin allergy because macrolide resistance in group A strep is common in Indian isolates. Rapid antigen tests are not available in many clinics, which is why the clinical score carries more weight."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022",
+        "WHO Rheumatic Heart Disease technical package and WHO guideline on prevention and diagnosis of rheumatic fever, 2024"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-scarlet",
+      "content": [
+        {
+          "text": "Scarlet fever",
+          "bold": true
+        },
+        {
+          "text": " is strep throat (rarely a strep wound) with a rash caused by "
+        },
+        {
+          "text": "streptococcal pyrogenic exotoxins",
+          "bold": true
+        },
+        {
+          "text": ". A day or two after the fever, a fine red rash that feels like "
+        },
+        {
+          "text": "sandpaper",
+          "bold": true
+        },
+        {
+          "text": " spreads from the neck and chest to the trunk and limbs, deepest in skin folds where it forms lines ("
+        },
+        {
+          "text": "Pastia lines",
+          "bold": true
+        },
+        {
+          "text": "), with a flushed face and "
+        },
+        {
+          "text": "circumoral pallor",
+          "bold": true
+        },
+        {
+          "text": ". The tongue is first coated white with red papillae poking through, then a "
+        },
+        {
+          "text": "red strawberry tongue",
+          "bold": true
+        },
+        {
+          "text": ". The skin of the hands and feet peels in the second week. Treatment is the same as strep throat."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-strep-tongue-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "a98df2361d53468353c31939d4d1eb813f095524d14d3ceb22f2a8cbd30fc975",
+        "width": 709,
+        "height": 905
+      },
+      "alt": "Four photographs of one patient's tongue, mouth open, lower face only. A: a bright red tongue with prominent raised papillae. B: crusting on the tongue and dry lips. C: shallow brown-crusted ulcers on the tongue. D: a normal pink tongue.",
+      "caption": "Strawberry tongue in a patient with streptococcal toxic shock: a red tongue with swollen papillae (A), then crusting and shallow ulcers as it heals (B, C), back to normal (D). Scarlet fever gives the same red strawberry tongue.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Strawberry tongue in streptococcal toxic shock syndrome, day by day (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13246461/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Clin Case Rep 2026;14(6):e72915, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-strep-lesson",
+      "title": "A sore throat in a 9-year-old",
+      "minutes": 5,
+      "reason": "Deciding on a sore throat is a short chain: score it, choose the test, choose the drug and its length, then explain why the course matters. Doing the scoring on a real child teaches it better than the table.",
+      "intro": "Score one child's sore throat, test, treat, and explain the 10 days.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "9-year-old girl",
+          "bold": true
+        },
+        {
+          "text": " in Lucknow has had a sore throat and fever since yesterday. Her mother wants an injection so she can go back to school."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-score",
+          "prompt": "Sort her findings: adds a point to the McIsaac score, or not?",
+          "hint": "Five things score; signs of a virus do not.",
+          "why": [
+            {
+              "text": "Fever above 38 °C, tonsillar exudate, tender anterior nodes, no cough and age 3 to 14 each add a point: she scores "
+            },
+            {
+              "text": "5",
+              "bold": true
+            },
+            {
+              "text": ". Posterior nodes with a big spleen suggest glandular fever, not strep."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-point",
+              "label": "Adds a point"
+            },
+            {
+              "id": "bin-none",
+              "label": "Does not add a point"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-temp",
+              "text": "Temperature 38.8 °C",
+              "bin": "bin-point",
+              "why": "Fever above 38 °C scores."
+            },
+            {
+              "id": "it-exud",
+              "text": "White exudate on both tonsils",
+              "bin": "bin-point",
+              "why": "Exudate or swelling scores."
+            },
+            {
+              "id": "it-nodes",
+              "text": "Tender nodes at the angle of the jaw",
+              "bin": "bin-point",
+              "why": "Tender anterior cervical nodes score."
+            },
+            {
+              "id": "it-cough",
+              "text": "No cough",
+              "bin": "bin-point",
+              "why": "The absence of cough scores; a cough points to a virus."
+            },
+            {
+              "id": "it-age",
+              "text": "Age 9",
+              "bin": "bin-point",
+              "why": "Age 3 to 14 adds one in the McIsaac version."
+            },
+            {
+              "id": "it-post",
+              "text": "Her younger brother has posterior neck nodes and a palpable spleen",
+              "bin": "bin-none",
+              "why": "Not her finding, and posterior nodes with splenomegaly suggest EBV, not strep."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "She scores 5. What next?",
+          "hint": "IDSA tests before treating, even with a high score.",
+          "why": [
+            {
+              "text": "Send a "
+            },
+            {
+              "text": "rapid antigen test or a throat culture",
+              "bold": true
+            },
+            {
+              "text": ". With a score this high, many Indian clinics without a rapid test treat on the score."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-radt",
+              "text": "Rapid antigen test or throat culture",
+              "right": true
+            },
+            {
+              "id": "op-aso",
+              "text": "ASO titre",
+              "why": "ASO rises only after 1 to 3 weeks; it says nothing about today's throat."
+            },
+            {
+              "id": "op-none",
+              "text": "Nothing: most sore throats are viral",
+              "why": "True in general, but not at a score of 5 in a school-age child."
+            },
+            {
+              "id": "op-cbc",
+              "text": "Blood count and CRP",
+              "why": "Neither separates strep from a virus."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "The rapid test is positive. She has no allergy. Which treatment?",
+          "hint": "Penicillin-class, and long enough to clear the throat.",
+          "why": [
+            {
+              "text": "Amoxicillin 50 mg/kg once daily for 10 days",
+              "bold": true
+            },
+            {
+              "text": " (or penicillin V for 10 days, or one IM benzathine penicillin if adherence is in doubt)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-amox10",
+              "text": "Amoxicillin once daily for 10 days",
+              "right": true
+            },
+            {
+              "id": "op-amox5",
+              "text": "Amoxicillin for 5 days",
+              "why": "Shorter oral penicillin courses clear group A strep less reliably."
+            },
+            {
+              "id": "op-azith",
+              "text": "Azithromycin for 3 days",
+              "why": "Macrolide resistance is common; keep it for penicillin anaphylaxis, and then give 5 days."
+            },
+            {
+              "id": "op-cipro",
+              "text": "Ciprofloxacin for 5 days",
+              "why": "Poor activity against streptococci; never for strep throat."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-why10",
+          "prompt": "On day 3 she is well. Her mother asks why she must take 7 more days. What do you tell her?",
+          "why": [
+            {
+              "text": "The 10-day course is about clearing the strep, not the symptoms."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Ten days clears the strep from the throat, and that prevents rheumatic fever",
+              "bold": true
+            },
+            {
+              "text": ", which can scar the heart valves. Treatment started within 9 days of the sore throat works. She can go back to school after 24 hours on the antibiotic. Watch for dark urine and puffy eyes in the next few weeks: kidney inflammation is not prevented by the antibiotic."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Score a sore throat with Centor and McIsaac: fever above 38 °C, tonsillar exudate, tender anterior cervical nodes, no cough, and age 3 to 14 each add a point; 45 or over subtracts one. A score of 2 or more is tested with a rapid antigen test or culture; ASO has no place. Treat a positive test with amoxicillin once daily or penicillin V for 10 days, or one dose of IM benzathine penicillin; macrolides only for anaphylaxis. Ten days clears the strep and prevents rheumatic fever if started within 9 days; it does not prevent glomerulonephritis. School after 24 hours of treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-scarlet",
+      "questionId": "q-strep-scarlet"
+    },
+    {
+      "type": "heading",
+      "id": "h-strep-invasive",
+      "level": 1,
+      "text": "Invasive group A strep: necrotising fasciitis and toxic shock",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-strep-igas",
+      "content": [
+        {
+          "text": "Invasive group A strep (iGAS) means the organism is found in a normally sterile site: blood, joint, pleura, deep tissue. It strikes the very young and the old, people with diabetes, cancer, injection drug use or recent varicella or influenza, and women after childbirth. Europe saw a sharp rise from late 2022, driven by the "
+        },
+        {
+          "text": "M1UK",
+          "bold": true
+        },
+        {
+          "text": " lineage of emm1 strains that make more pyrogenic exotoxin A. "
+        },
+        {
+          "text": "Necrotising fasciitis",
+          "bold": true
+        },
+        {
+          "text": " with group A strep is taught in the skin and soft-tissue note; its warning sign is "
+        },
+        {
+          "text": "pain out of proportion",
+          "bold": true
+        },
+        {
+          "text": " to what the skin shows."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-strep-tss-table",
+      "caption": "Toxic shock: streptococcal against staphylococcal",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Streptococcal TSS",
+        "Staphylococcal TSS"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            [
+              {
+                "text": "Usual source"
+              }
+            ],
+            [
+              {
+                "text": "Soft tissue: necrotising fasciitis, myositis, wound, postpartum; often a minor bruise"
+              }
+            ],
+            [
+              {
+                "text": "Tampon, nasal packing, surgical wound"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            [
+              {
+                "text": "Early clue"
+              }
+            ],
+            [
+              {
+                "text": "Severe local pain, often before any skin sign"
+              }
+            ],
+            [
+              {
+                "text": "Sunburn-like rash and vomiting"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bc",
+          "cells": [
+            [
+              {
+                "text": "Blood cultures"
+              }
+            ],
+            [
+              {
+                "text": "Positive in most",
+                "bold": true
+              },
+              {
+                "text": " (around 60%)"
+              }
+            ],
+            [
+              {
+                "text": "Positive in under 5%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rash",
+          "cells": [
+            [
+              {
+                "text": "Rash"
+              }
+            ],
+            [
+              {
+                "text": "Less common"
+              }
+            ],
+            [
+              {
+                "text": "Diffuse erythroderma, then peeling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-death",
+          "cells": [
+            [
+              {
+                "text": "Mortality"
+              }
+            ],
+            [
+              {
+                "text": "High: about 30 to 60%"
+              }
+            ],
+            [
+              {
+                "text": "Lower: under 5 to 10% in menstrual cases"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-tss-def",
+      "content": [
+        {
+          "text": "The CDC case definition of "
+        },
+        {
+          "text": "streptococcal toxic shock",
+          "bold": true
+        },
+        {
+          "text": " asks for group A strep from a sterile site (a non-sterile site makes it probable), "
+        },
+        {
+          "text": "hypotension",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "two or more",
+          "bold": true
+        },
+        {
+          "text": " of: kidney impairment, coagulopathy (platelets 100,000/µL or less, or DIC), liver involvement, ARDS, a generalised red macular rash that may peel, and "
+        },
+        {
+          "text": "soft-tissue necrosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-clinda",
+      "content": [
+        {
+          "text": "Treat iGAS with "
+        },
+        {
+          "text": "penicillin plus clindamycin",
+          "bold": true
+        },
+        {
+          "text": ", and operate early on necrotising infection. Penicillin alone can fail in a large, dense inoculum because the bacteria stop growing and lose the penicillin-binding proteins it targets (the "
+        },
+        {
+          "text": "Eagle effect",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Clindamycin works whatever the growth phase, and switches off toxin and M protein production.",
+          "bold": true
+        },
+        {
+          "text": " Linezolid is the alternative when clindamycin resistance is likely. IV immunoglobulin, which neutralises superantigens, is often given in streptococcal TSS; the trials are small but point to lower mortality."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-strep-clinda-pearl",
+      "content": [
+        {
+          "text": "Penicillin kills the strep; clindamycin stops the toxin.",
+          "bold": true
+        },
+        {
+          "text": " Every invasive group A infection with shock or necrosis gets both, plus the surgeon."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-clinda",
+      "questionId": "q-strep-clinda"
+    },
+    {
+      "type": "trap",
+      "id": "b-strep-postpartum-trap",
+      "title": "Where people go wrong: the postpartum fever",
+      "content": [
+        {
+          "text": "A woman with fever and abdominal pain two days after delivery is often treated for a urinary infection or endometritis with oral drugs. "
+        },
+        {
+          "text": "Postpartum group A strep moves from fever to shock in hours.",
+          "bold": true
+        },
+        {
+          "text": " Fever with tachycardia, severe pain or a falling BP after childbirth needs blood cultures and IV penicillin with clindamycin at once. Household contacts of a severe case, especially a mother and newborn, may need prophylaxis under public-health advice."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-tss",
+      "questionId": "q-strep-tss-compare"
+    },
+    {
+      "type": "heading",
+      "id": "h-strep-sequelae",
+      "level": 1,
+      "text": "After the infection: rheumatic fever and glomerulonephritis",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-strep-sequelae",
+      "content": [
+        {
+          "text": "Group A strep leaves two non-suppurative sequelae, both immune reactions that come weeks after the infection has gone. "
+        },
+        {
+          "text": "Acute rheumatic fever",
+          "bold": true
+        },
+        {
+          "text": " follows only pharyngitis, through molecular mimicry between streptococcal M protein and heart, joint and brain antigens; it is taught in the two acute rheumatic fever notes (diagnosis, and treatment with prophylaxis). "
+        },
+        {
+          "text": "Post-streptococcal glomerulonephritis",
+          "bold": true
+        },
+        {
+          "text": " follows throat or skin infection by nephritogenic strains; it is taught in the nephritic glomerular disease note. "
+        },
+        {
+          "text": "Post-streptococcal reactive arthritis",
+          "bold": true
+        },
+        {
+          "text": " is a third, debated, entity."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-strep-arf-psgn",
+      "caption": "Rheumatic fever and glomerulonephritis side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Acute rheumatic fever",
+        "PSGN"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            [
+              {
+                "text": "Preceding infection"
+              }
+            ],
+            [
+              {
+                "text": "Throat only"
+              }
+            ],
+            [
+              {
+                "text": "Throat or skin (impetigo, infected scabies)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lag",
+          "cells": [
+            [
+              {
+                "text": "Latent period"
+              }
+            ],
+            [
+              {
+                "text": "About 2 to 3 weeks"
+              }
+            ],
+            [
+              {
+                "text": "1 to 3 weeks after throat, 3 to 6 weeks after skin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prevent",
+          "cells": [
+            [
+              {
+                "text": "Prevented by treating the infection?"
+              }
+            ],
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              },
+              {
+                "text": ", if penicillin starts within 9 days"
+              }
+            ],
+            [
+              {
+                "text": "No",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-serol",
+          "cells": [
+            [
+              {
+                "text": "Best serology"
+              }
+            ],
+            [
+              {
+                "text": "ASO (rising titre)"
+              }
+            ],
+            [
+              {
+                "text": "Anti-DNase B after skin infection; ASO after throat; low C3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-recur",
+          "cells": [
+            [
+              {
+                "text": "Recurrence"
+              }
+            ],
+            [
+              {
+                "text": "Common with new infections: needs secondary prophylaxis"
+              }
+            ],
+            [
+              {
+                "text": "Rare: one attack, no prophylaxis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-strep-skin-pearl",
+      "content": [
+        {
+          "text": "Skin strep causes nephritis but not rheumatic fever.",
+          "bold": true
+        },
+        {
+          "text": " A child with healing impetigo and cola-coloured urine three weeks later has PSGN; antibiotics would not have prevented it."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-strep-india-sequelae",
+      "content": [
+        {
+          "text": "India carries a large share of the world's rheumatic heart disease, and much paediatric PSGN in India follows "
+        },
+        {
+          "text": "pyoderma and infected scabies",
+          "bold": true
+        },
+        {
+          "text": " rather than sore throat. Secondary prophylaxis depends on a steady supply of benzathine penicillin, which has had shortages; the national RHD and ARF details are in the rheumatic fever treatment note."
+        }
+      ],
+      "sources": [
+        "WHO Rheumatic Heart Disease technical package, 2024",
+        "Global Burden of Disease rheumatic heart disease estimates (Watkins DA et al., NEJM 2017)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-sequelae",
+      "questionId": "q-strep-sequelae"
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-serology",
+      "questionId": "q-strep-serology"
+    },
+    {
+      "type": "heading",
+      "id": "h-strep-others",
+      "level": 1,
+      "text": "Group B, viridans, S. gallolyticus and the pneumococcus",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-strep-gbs",
+      "content": [
+        {
+          "text": "Group B strep",
+          "bold": true
+        },
+        {
+          "text": " colonises the vagina and rectum of about 10 to 30% of pregnant women worldwide. Passed to the baby at birth, it causes "
+        },
+        {
+          "text": "early-onset disease",
+          "bold": true
+        },
+        {
+          "text": " (in the first 6 days, mostly the first day: sepsis and pneumonia) and "
+        },
+        {
+          "text": "late-onset disease",
+          "bold": true
+        },
+        {
+          "text": " (7 to 89 days, often meningitis). In adults it affects the "
+        },
+        {
+          "text": "elderly and people with diabetes, cancer or cirrhosis",
+          "bold": true
+        },
+        {
+          "text": ": skin and soft-tissue infection, diabetic foot infection, bacteraemia with no focus, osteomyelitis, and endocarditis with large vegetations and emboli."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-gbs-iap",
+      "content": [
+        {
+          "text": "ACOG advises "
+        },
+        {
+          "text": "screening every pregnant woman by vaginal-rectal culture at 36 0/7 to 37 6/7 weeks",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Intrapartum IV penicillin G",
+          "bold": true
+        },
+        {
+          "text": " (5 million units, then 2.5 to 3 million units every 4 hours until delivery) or ampicillin is given to: a positive screen, GBS bacteriuria at any time in the pregnancy, a previous baby with GBS disease, or unknown status with labour before 37 weeks, membranes ruptured 18 hours or more, or fever of 38 °C or more. It is adequate when started "
+        },
+        {
+          "text": "at least 4 hours before delivery",
+          "bold": true
+        },
+        {
+          "text": ". Penicillin allergy at low risk of anaphylaxis: cefazolin; at high risk: clindamycin if the isolate is susceptible, else vancomycin. A planned caesarean before labour with intact membranes needs none. "
+        },
+        {
+          "text": "Intrapartum antibiotics prevent early-onset disease only.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-strep-gbs-trap",
+      "title": "Where people go wrong: antibiotics in labour for late disease",
+      "content": [
+        {
+          "text": "Intrapartum penicillin works by clearing the birth canal during delivery, so it prevents "
+        },
+        {
+          "text": "early-onset",
+          "bold": true
+        },
+        {
+          "text": " disease only. A baby whose mother was correctly treated can still get "
+        },
+        {
+          "text": "late-onset GBS meningitis",
+          "bold": true
+        },
+        {
+          "text": " at 4 weeks. Fever or poor feeding in an infant under 3 months needs a full sepsis work-up, whatever happened in labour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-gbs",
+      "questionId": "q-strep-gbs"
+    },
+    {
+      "type": "text",
+      "id": "b-strep-viridans",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "viridans streptococci",
+          "bold": true
+        },
+        {
+          "text": " live in the mouth and gut. They are the classic cause of "
+        },
+        {
+          "text": "subacute native-valve endocarditis",
+          "bold": true
+        },
+        {
+          "text": " after bacteraemia from the gums (treatment in the endocarditis treatment note). "
+        },
+        {
+          "text": "S. mitis",
+          "bold": true
+        },
+        {
+          "text": " causes bacteraemia with shock and ARDS in neutropenic patients with mucositis, especially after high-dose cytarabine. The "
+        },
+        {
+          "text": "S. anginosus group",
+          "bold": true
+        },
+        {
+          "text": " (old name S. milleri) is the exception that "
+        },
+        {
+          "text": "forms abscesses",
+          "bold": true
+        },
+        {
+          "text": ": brain, liver, lung and empyema. A culture of S. anginosus from blood means look for pus."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-strep-gallo",
+      "content": [
+        {
+          "text": "S. gallolyticus",
+          "bold": true
+        },
+        {
+          "text": " (formerly S. bovis biotype I) bacteraemia or endocarditis is strongly linked to "
+        },
+        {
+          "text": "colorectal adenoma and cancer",
+          "bold": true
+        },
+        {
+          "text": ": a large share of patients have a colonic neoplasm, often unsuspected. ESC 2023 advises "
+        },
+        {
+          "text": "colonoscopy for every patient with S. gallolyticus endocarditis",
+          "bold": true
+        },
+        {
+          "text": ", and most experts extend this to bacteraemia. The related S. gallolyticus subspecies pasteurianus is linked more with liver disease and neonatal meningitis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-strep-gallo-pearl",
+      "content": [
+        {
+          "text": "S. gallolyticus in the blood: scope the colon.",
+          "bold": true
+        },
+        {
+          "text": " The endocarditis may be the first sign of a bowel cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-gallo",
+      "questionId": "q-strep-gallolyticus"
+    },
+    {
+      "type": "india",
+      "id": "b-strep-india-pcv",
+      "content": [
+        {
+          "text": "The pneumococcal conjugate vaccine entered India's Universal Immunisation Programme in 2017 in selected states and was extended nationwide in 2021, given at 6 weeks, 14 weeks and 9 months. Adult pneumococcal vaccination is not part of the national programme and is advised by Indian society guidance for the elderly and people with chronic disease."
+        }
+      ],
+      "sources": [
+        "MoHFW, Operational Guidelines for introduction of Pneumococcal Conjugate Vaccine in the UIP, 2017",
+        "Union Budget 2021-22: nationwide PCV roll-out"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-strep-q-anginosus",
+      "questionId": "q-strep-anginosus"
+    },
+    {
+      "type": "summary",
+      "id": "b-strep-summary",
+      "points": [
+        {
+          "id": "p-sort",
+          "text": [
+            {
+              "text": "Chains, catalase-negative. Beta-haemolytic groups A, B, C, G; alpha: pneumococcus (optochin-sensitive) and viridans."
+            }
+          ]
+        },
+        {
+          "id": "p-pen",
+          "text": [
+            {
+              "text": "Group A strep is always penicillin-sensitive; macrolide and clindamycin resistance vary."
+            }
+          ]
+        },
+        {
+          "id": "p-centor",
+          "text": [
+            {
+              "text": "Centor/McIsaac: exudate, anterior nodes, fever above 38 °C, no cough, age 3 to 14 (+1), 45 or over (−1). Score 2 or more: test. ASO has no role in acute sore throat."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "Strep throat: amoxicillin or penicillin V for 10 days or one IM benzathine penicillin. Prevents ARF if started within 9 days, not PSGN."
+            }
+          ]
+        },
+        {
+          "id": "p-scarlet",
+          "text": [
+            {
+              "text": "Scarlet fever: pyrogenic exotoxin, sandpaper rash, Pastia lines, circumoral pallor, strawberry tongue, later peeling."
+            }
+          ]
+        },
+        {
+          "id": "p-igas",
+          "text": [
+            {
+              "text": "Invasive GAS: pain out of proportion; streptococcal TSS is usually bacteraemic. Penicillin plus clindamycin, surgery, consider IVIG."
+            }
+          ]
+        },
+        {
+          "id": "p-seq",
+          "text": [
+            {
+              "text": "ARF after throat only, 2 to 3 weeks; PSGN after throat or skin, not prevented by antibiotics, low C3."
+            }
+          ]
+        },
+        {
+          "id": "p-gbs",
+          "text": [
+            {
+              "text": "GBS: screen at 36 to 37 weeks; intrapartum penicillin at least 4 hours before delivery prevents early-onset disease only."
+            }
+          ]
+        },
+        {
+          "id": "p-vir",
+          "text": [
+            {
+              "text": "Viridans: subacute endocarditis; anginosus: abscesses; mitis: shock in neutropenia."
+            }
+          ]
+        },
+        {
+          "id": "p-gallo",
+          "text": [
+            {
+              "text": "S. gallolyticus bacteraemia or endocarditis: colonoscopy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-strep-lab",
+      "stem": "A sputum isolate grows alpha-haemolytic, lancet-shaped Gram-positive diplococci that are inhibited by optochin and dissolve in bile. Which organism is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "S. pneumoniae"
+        },
+        {
+          "key": "B",
+          "text": "S. mitis"
+        },
+        {
+          "key": "C",
+          "text": "S. pyogenes"
+        },
+        {
+          "key": "D",
+          "text": "S. agalactiae"
+        },
+        {
+          "key": "E",
+          "text": "Enterococcus faecalis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "S. mitis is alpha-haemolytic too and can look similar, but viridans streptococci are optochin-resistant and bile-insoluble.",
+          "C": "S. pyogenes is the best-known streptococcus, but it is beta-haemolytic and bacitracin-sensitive.",
+          "D": "Group B is beta-haemolytic and CAMP-positive.",
+          "E": "Enterococci were once grouped with streptococci, but they are bile-esculin positive and grow in 6.5% salt, and are not bile-soluble."
+        },
+        "whyRight": "Alpha haemolysis with optochin sensitivity and bile solubility identifies the pneumococcus. Its diseases are in the pneumonia and meningitis notes.",
+        "memoryCues": [
+          "Optochin and bile: the pneumococcus dissolves."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Optochin-resistant.",
+          "C": "Beta, bacitracin-sensitive.",
+          "D": "Beta, CAMP-positive.",
+          "E": "Bile-esculin positive, salt-tolerant."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "streptococcus",
+        "microbiology"
+      ],
+      "teaches": [
+        "b-strep-table"
+      ]
+    },
+    {
+      "id": "q-strep-centor",
+      "stem": "A 32-year-old teacher has a sore throat, a temperature of 38.4 °C, tonsillar exudate and tender anterior cervical nodes. She has no cough. What is her McIsaac score, and what should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "4: rapid antigen test or culture, and treat if positive"
+        },
+        {
+          "key": "B",
+          "text": "4: start azithromycin without testing"
+        },
+        {
+          "key": "C",
+          "text": "3: no test or antibiotic needed"
+        },
+        {
+          "key": "D",
+          "text": "5: send ASO and treat if raised"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A high score feels like enough to treat, and some guidelines allow it, but azithromycin is the wrong drug: macrolide resistance is common and it is kept for penicillin allergy.",
+          "C": "Adults over 15 do lose the age point, which may make the score seem lower, but she still has four findings.",
+          "D": "ASO sounds like a strep test, but it rises only after weeks and has no role in an acute sore throat; and the age point applies only to ages 3 to 14."
+        },
+        "whyRight": "Exudate, tender anterior nodes, fever above 38 °C and no cough give 4; age 15 to 44 adds nothing. At 4 she is tested and treated with penicillin or amoxicillin if positive.",
+        "memoryCues": [
+          "Four findings plus age: exudate, nodes, fever, no cough; young adds, old subtracts.",
+          "Test the throat, not the ASO."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong drug; testing preferred.",
+          "C": "Miscounted.",
+          "D": "Miscounted; ASO is useless acutely."
+        },
+        "references": [
+          {
+            "source": "IDSA Guideline for Group A Streptococcal Pharyngitis, 2012"
+          },
+          {
+            "source": "McIsaac WJ et al. CMAJ 1998"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "streptococcus",
+        "pharyngitis",
+        "scores"
+      ],
+      "teaches": [
+        "b-strep-mcisaac",
+        "b-strep-tests"
+      ]
+    },
+    {
+      "id": "q-strep-scarlet",
+      "stem": "A 6-year-old has had fever and sore throat for 2 days. She now has a fine red rash that feels rough, deepest in the elbow creases, with a flushed face, pale skin around the mouth and a red tongue with prominent papillae. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral amoxicillin or penicillin V for 10 days"
+        },
+        {
+          "key": "B",
+          "text": "IV immunoglobulin and aspirin"
+        },
+        {
+          "key": "C",
+          "text": "Supportive care only: this is a viral exanthem"
+        },
+        {
+          "key": "D",
+          "text": "Oral prednisolone for a drug rash"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A red tongue, rash and fever in a child call Kawasaki disease to mind, but Kawasaki needs 5 days of fever with conjunctivitis and extremity changes, and the sandpaper texture, Pastia lines and pharyngitis fit scarlet fever.",
+          "C": "Most childhood rashes are viral, but a sandpaper rash with strep pharyngitis is scarlet fever.",
+          "D": "A rash after starting a drug can mimic it, but no drug was given and the pattern is classic."
+        },
+        "whyRight": "Sandpaper rash, Pastia lines, circumoral pallor and strawberry tongue after a strep sore throat are scarlet fever, caused by pyrogenic exotoxins. It is treated exactly like strep throat.",
+        "memoryCues": [
+          "Sandpaper, Pastia, pale mouth, strawberry tongue: scarlet fever."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Kawasaki treatment.",
+          "C": "Misses a bacterial cause.",
+          "D": "Not a drug rash."
+        },
+        "references": [
+          {
+            "source": "IDSA Guideline for Group A Streptococcal Pharyngitis, 2012"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "streptococcus",
+        "scarlet fever"
+      ],
+      "teaches": [
+        "b-strep-scarlet"
+      ]
+    },
+    {
+      "id": "q-strep-clinda",
+      "stem": "A 45-year-old man has necrotising fasciitis of the thigh with hypotension; tissue and blood grow group A strep, sensitive to penicillin. Why is clindamycin added to penicillin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It stops toxin production and works when the bacteria are not dividing"
+        },
+        {
+          "key": "B",
+          "text": "It is needed because group A strep is often penicillin-resistant"
+        },
+        {
+          "key": "C",
+          "text": "It covers anaerobes that are always present"
+        },
+        {
+          "key": "D",
+          "text": "It allows surgery to be delayed"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Resistance worries are reasonable for many organisms, but group A strep has never become penicillin-resistant.",
+          "C": "Clindamycin does cover anaerobes, which matters in mixed (type 1) fasciitis, but this is group A strep alone.",
+          "D": "Better drugs might seem to buy time, but necrotising fasciitis needs early surgery whatever the antibiotics."
+        },
+        "whyRight": "In a large inoculum, strep stop dividing and penicillin loses its target (the Eagle effect). Clindamycin inhibits protein synthesis, so it works whatever the growth phase and switches off exotoxin and M protein production.",
+        "memoryCues": [
+          "Penicillin kills, clindamycin silences."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "GAS is penicillin-sensitive.",
+          "C": "Not the reason here.",
+          "D": "Surgery cannot wait."
+        },
+        "references": [
+          {
+            "source": "IDSA Practice Guidelines for Skin and Soft Tissue Infections, 2014"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "streptococcus",
+        "necrotising fasciitis",
+        "clindamycin"
+      ],
+      "teaches": [
+        "b-strep-clinda"
+      ]
+    },
+    {
+      "id": "q-strep-tss-compare",
+      "stem": "Which feature points to streptococcal rather than staphylococcal toxic shock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Severe limb pain before any skin change, with positive blood cultures"
+        },
+        {
+          "key": "B",
+          "text": "A tampon in place"
+        },
+        {
+          "key": "C",
+          "text": "Diffuse sunburn-like erythroderma"
+        },
+        {
+          "key": "D",
+          "text": "Peeling of the palms a week later"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A tampon is the classic staphylococcal source.",
+          "C": "Erythroderma is the staphylococcal TSS rash; strep TSS has a rash less often.",
+          "D": "Peeling follows both, so it does not separate them."
+        },
+        "whyRight": "Streptococcal TSS usually arises from soft tissue, with pain out of proportion, and blood cultures are positive in most. Staphylococcal TSS is usually bacteraemia-negative.",
+        "memoryCues": [
+          "Strep TSS: pain and positive blood. Staph TSS: rash and negative blood."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Staphylococcal.",
+          "C": "Staphylococcal.",
+          "D": "Either."
+        },
+        "references": [
+          {
+            "source": "CDC Streptococcal Toxic Shock Syndrome case definition, 2010"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "streptococcus",
+        "toxic shock"
+      ],
+      "teaches": [
+        "b-strep-tss-table",
+        "b-strep-igas"
+      ]
+    },
+    {
+      "id": "q-strep-sequelae",
+      "stem": "An 8-year-old had impetigo on his legs 4 weeks ago. He now has cola-coloured urine, puffy eyelids and BP 140/90 mmHg. C3 is low. Which statement is true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Antibiotics for the impetigo would not have prevented this"
+        },
+        {
+          "key": "B",
+          "text": "He needs monthly benzathine penicillin prophylaxis"
+        },
+        {
+          "key": "C",
+          "text": "He is at high risk of rheumatic fever from this skin infection"
+        },
+        {
+          "key": "D",
+          "text": "ASO is the best test to show the preceding infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Monthly benzathine penicillin is what follows rheumatic fever, so it feels like the post-strep plan. PSGN rarely recurs and needs no prophylaxis.",
+          "C": "Both sequelae follow group A strep, so the risk feels shared. Rheumatic fever follows throat infection only.",
+          "D": "ASO is the familiar strep antibody, but it rises poorly after skin infection; anti-DNase B is better."
+        },
+        "whyRight": "This is PSGN after skin infection. Treating the strep does not prevent PSGN, there is no prophylaxis, and anti-DNase B is the better antibody after impetigo.",
+        "memoryCues": [
+          "Skin strep: kidney yes, heart no.",
+          "Antibiotics prevent ARF, not PSGN."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For rheumatic fever, not PSGN.",
+          "C": "ARF follows pharyngitis only.",
+          "D": "Anti-DNase B is better after skin infection."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          },
+          {
+            "source": "KDIGO Clinical Practice Guideline for the Management of Glomerular Diseases, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "streptococcus",
+        "PSGN",
+        "sequelae"
+      ],
+      "teaches": [
+        "b-strep-arf-psgn",
+        "b-strep-skin-pearl"
+      ]
+    },
+    {
+      "id": "q-strep-serology",
+      "stem": "A 10-year-old girl has a migratory polyarthritis and a new mitral regurgitant murmur three weeks after a sore throat. Which test best shows the preceding group A strep infection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A raised or rising ASO titre"
+        },
+        {
+          "key": "B",
+          "text": "A rapid antigen test of the throat today"
+        },
+        {
+          "key": "C",
+          "text": "Blood cultures"
+        },
+        {
+          "key": "D",
+          "text": "Throat culture growing group A strep"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A rapid antigen test is the right test for an acute sore throat, but by now the strep may have cleared.",
+          "C": "Blood cultures matter in endocarditis, which also causes a murmur, but rheumatic fever is non-suppurative and cultures are sterile.",
+          "D": "A positive throat culture is acceptable evidence, but it may be a carrier and is often negative by the time arthritis starts."
+        },
+        "whyRight": "Rheumatic fever comes 2 to 3 weeks after pharyngitis, when the throat is often clear. A raised or rising ASO (or anti-DNase B) is the usual evidence of the preceding infection.",
+        "memoryCues": [
+          "Weeks later, prove the strep with antibodies."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Often negative by now.",
+          "C": "Sterile in ARF.",
+          "D": "Possible but less reliable."
+        },
+        "references": [
+          {
+            "source": "AHA Revised Jones Criteria, 2015"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "streptococcus",
+        "rheumatic fever",
+        "serology"
+      ],
+      "teaches": [
+        "b-strep-tests",
+        "b-strep-arf-psgn"
+      ]
+    },
+    {
+      "id": "q-strep-gbs",
+      "stem": "A woman at 37 weeks has a positive vaginal-rectal GBS culture. She arrives in labour and delivers 2 hours after IV penicillin is started. What does this mean for the baby?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prophylaxis was inadequate: observe the newborn closely under the neonatal pathway"
+        },
+        {
+          "key": "B",
+          "text": "She was fully protected, so routine care"
+        },
+        {
+          "key": "C",
+          "text": "The baby needs a full course of IV antibiotics regardless of signs"
+        },
+        {
+          "key": "D",
+          "text": "Nothing: GBS only causes disease after 7 days"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She did get penicillin, which feels like enough, but it is adequate only when started at least 4 hours before delivery.",
+          "C": "Treating every exposed baby feels safe, but a well newborn is observed, not treated, under current pathways.",
+          "D": "Late-onset disease does start after 7 days, but early-onset disease, in the first days, is what intrapartum penicillin targets."
+        },
+        "whyRight": "Intrapartum prophylaxis counts as adequate when penicillin, ampicillin or cefazolin starts 4 or more hours before delivery. Under 4 hours, the newborn is observed closely and evaluated if signs appear.",
+        "memoryCues": [
+          "GBS prophylaxis: 4 hours before birth or it does not count."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Under 4 hours is inadequate.",
+          "C": "Overtreatment in a well baby.",
+          "D": "Early-onset disease is the target."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 797: Prevention of Group B Streptococcal Early-Onset Disease in Newborns, 2020"
+          },
+          {
+            "source": "AAP Clinical Report: Management of Infants at Risk for Group B Streptococcal Disease, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "streptococcus",
+        "GBS",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-strep-gbs-iap"
+      ]
+    },
+    {
+      "id": "q-strep-gallolyticus",
+      "stem": "A 68-year-old man has subacute endocarditis of the aortic valve. Blood cultures grow Streptococcus gallolyticus. Besides treating the endocarditis, what test is needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colonoscopy"
+        },
+        {
+          "key": "B",
+          "text": "Dental panoramic X-ray"
+        },
+        {
+          "key": "C",
+          "text": "Upper GI endoscopy"
+        },
+        {
+          "key": "D",
+          "text": "CT of the brain"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dental sources are the classic origin of viridans endocarditis, so a dental X-ray feels natural. S. gallolyticus comes from the colon.",
+          "C": "An endoscopy looks at the gut, but the link is with the colon, not the stomach.",
+          "D": "Brain imaging is for neurological signs of emboli, not for every case."
+        },
+        "whyRight": "S. gallolyticus bacteraemia and endocarditis are strongly linked with colorectal adenoma and carcinoma. ESC 2023 recommends colonoscopy.",
+        "memoryCues": [
+          "Gallolyticus: look in the colon."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For viridans, not S. gallolyticus.",
+          "C": "Wrong part of the gut.",
+          "D": "Only for neurological signs."
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for the Management of Endocarditis, 2023"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "streptococcus",
+        "endocarditis",
+        "colon cancer"
+      ],
+      "teaches": [
+        "b-strep-gallo"
+      ]
+    },
+    {
+      "id": "q-strep-anginosus",
+      "stem": "A 50-year-old man with fever and headache has blood cultures growing Streptococcus anginosus. What should the team look for?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An abscess, such as in the brain or liver"
+        },
+        {
+          "key": "B",
+          "text": "Colon cancer"
+        },
+        {
+          "key": "C",
+          "text": "Neutropenia after cytarabine"
+        },
+        {
+          "key": "D",
+          "text": "A carrier state in the throat"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "S. gallolyticus is the streptococcus linked to colon cancer, and the names are easy to confuse.",
+          "C": "Neutropenic shock is the S. mitis picture.",
+          "D": "Throat carriage is a group A idea; S. anginosus in the blood is never just carriage."
+        },
+        "whyRight": "The S. anginosus group are the viridans streptococci that form abscesses: brain, liver, lung, empyema. With fever and headache, image the brain.",
+        "memoryCues": [
+          "Anginosus finds abscesses."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "S. gallolyticus.",
+          "C": "S. mitis.",
+          "D": "Not relevant."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, ch. 148"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "streptococcus",
+        "viridans",
+        "abscess"
+      ],
+      "teaches": [
+        "b-strep-viridans"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-strep-chains",
+      "front": "Streptococci versus staphylococci on Gram stain and catalase?",
+      "back": "Streptococci: chains or pairs, catalase-negative. Staphylococci: clusters, catalase-positive.",
+      "sourceBlockId": "b-strep-sorting",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-pneumo-lab",
+      "front": "Lab marks of S. pneumoniae?",
+      "back": "Alpha-haemolytic lancet-shaped diplococci, optochin-sensitive, bile-soluble.",
+      "sourceBlockId": "b-strep-table",
+      "kind": "manual",
+      "sourcePart": "r-pneumo"
+    },
+    {
+      "id": "c-strep-pen",
+      "front": "Is group A strep ever penicillin-resistant?",
+      "back": "No. Macrolide and clindamycin resistance vary; penicillin always works.",
+      "sourceBlockId": "b-strep-pen-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-mcisaac",
+      "front": "Centor/McIsaac items?",
+      "back": "Tonsillar exudate, tender anterior nodes, fever above 38 °C, no cough (+1 each); age 3 to 14 +1; 45 or over −1.",
+      "sourceBlockId": "b-strep-mcisaac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-aso",
+      "front": "Role of ASO in an acute sore throat?",
+      "back": "None: it rises after 1 to 3 weeks. It proves a past infection for ARF or PSGN.",
+      "sourceBlockId": "b-strep-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-rx",
+      "front": "Strep throat treatment?",
+      "back": "Amoxicillin 50 mg/kg once daily (max 1 g) or penicillin V for 10 days, or one IM benzathine penicillin (600,000 U under 27 kg; 1.2 MU above).",
+      "sourceBlockId": "b-strep-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-9days",
+      "front": "How late can penicillin still prevent rheumatic fever?",
+      "back": "Within 9 days of the start of the strep sore throat. It does not prevent PSGN.",
+      "sourceBlockId": "b-strep-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-scarlet",
+      "front": "Signs of scarlet fever?",
+      "back": "Sandpaper rash, Pastia lines in skin folds, flushed face with circumoral pallor, white then red strawberry tongue, peeling in week 2.",
+      "sourceBlockId": "b-strep-scarlet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-eagle",
+      "front": "Why add clindamycin in invasive group A strep?",
+      "back": "Eagle effect: penicillin fails in large non-dividing inocula; clindamycin works whatever the growth phase and stops toxin and M protein synthesis.",
+      "sourceBlockId": "b-strep-clinda",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-tss-bc",
+      "front": "Blood cultures in strep versus staph TSS?",
+      "back": "Strep TSS: positive in most (around 60%). Staph TSS: under 5%.",
+      "sourceBlockId": "b-strep-tss-table",
+      "kind": "manual",
+      "sourcePart": "r-bc"
+    },
+    {
+      "id": "c-strep-stss-def",
+      "front": "Streptococcal TSS definition?",
+      "back": "GAS from a sterile site, hypotension, and two or more of: renal impairment, coagulopathy, liver involvement, ARDS, macular rash, soft-tissue necrosis.",
+      "sourceBlockId": "b-strep-tss-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-postpartum",
+      "front": "Fever, tachycardia and pain 2 days after delivery?",
+      "back": "Think group A strep: blood cultures, IV penicillin plus clindamycin now.",
+      "sourceBlockId": "b-strep-postpartum-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-arf-psgn",
+      "front": "Which strep sequela follows skin infection?",
+      "back": "PSGN (latent 3 to 6 weeks). ARF follows throat infection only.",
+      "sourceBlockId": "b-strep-skin-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-prevent",
+      "front": "Which strep sequela is prevented by antibiotics?",
+      "back": "Rheumatic fever, if treated within 9 days. PSGN is not prevented.",
+      "sourceBlockId": "b-strep-arf-psgn",
+      "kind": "manual",
+      "sourcePart": "r-prevent"
+    },
+    {
+      "id": "c-strep-dnase",
+      "front": "Best antibody after streptococcal impetigo?",
+      "back": "Anti-DNase B (ASO rises poorly after skin infection).",
+      "sourceBlockId": "b-strep-arf-psgn",
+      "kind": "manual",
+      "sourcePart": "r-serol"
+    },
+    {
+      "id": "c-strep-gbs-onset",
+      "front": "GBS early-onset versus late-onset disease?",
+      "back": "Early: 0 to 6 days, sepsis and pneumonia. Late: 7 to 89 days, often meningitis.",
+      "sourceBlockId": "b-strep-gbs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-gbs-screen",
+      "front": "GBS screening and intrapartum prophylaxis?",
+      "back": "Vaginal-rectal culture at 36 0/7 to 37 6/7 weeks; IV penicillin G 5 MU then 2.5 to 3 MU every 4 hours, adequate if started 4 hours or more before delivery.",
+      "sourceBlockId": "b-strep-gbs-iap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-late-gbs",
+      "front": "Does intrapartum penicillin prevent late-onset GBS?",
+      "back": "No: only early-onset disease.",
+      "sourceBlockId": "b-strep-gbs-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-anginosus",
+      "front": "Which viridans streptococcus forms abscesses?",
+      "back": "The S. anginosus (milleri) group: brain, liver, lung, empyema.",
+      "sourceBlockId": "b-strep-viridans",
+      "kind": "manual"
+    },
+    {
+      "id": "c-strep-gallo",
+      "front": "S. gallolyticus bacteraemia: what next?",
+      "back": "Colonoscopy: strong link with colorectal adenoma and cancer.",
+      "sourceBlockId": "b-strep-gallo-pearl",
+      "kind": "manual"
+    }
+  ]
+}

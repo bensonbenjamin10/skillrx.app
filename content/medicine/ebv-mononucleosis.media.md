@@ -39,3 +39,10 @@ Licence read from the S3 JSON: `license_code` "CC BY". 750 x 905 px. No face, no
    frequency in north-east India (check source). Second India source title ("Cancer in north-east India") to confirm.
 7. Amoxicillin rash frequency in IM: older series 70 to 100%, recent about 30%; note says "many patients".
 8. Chronic active EBV mainly East Asia; XLP gene SH2D1A.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Items 1 to 5, 8: consistent with Dunmire 2018, Womack AFP 2015 and standard references; steroids only for airway obstruction, severe haemolysis or thrombocytopenia; no contact sport at least 3 to 4 weeks from onset and longer while the spleen is enlarged (AFP 2015; sports-medicine consensus). No change.
+- Item 7: fixed q-ebv-rash whyRight "Most adults ... develop a rash" to "Many patients", matching the trap block.
+- Item 6: NK/T-cell lymphoma "high rates in north-east India" not verifiable; removed from the India block and the tumour table. Second source renamed to the real ICMR-NCDIR report "Profile of Cancer and Related Factors: North-East Region of India, 2021" (ncdirindia.org).
+- Still open: Burkitt, OHL and PTLD questions cite IM review papers; acceptable, but a tumour-specific reference would be better.

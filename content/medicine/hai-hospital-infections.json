@@ -1,0 +1,2039 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hai-hospital-infections",
+    "title": "Hospital infections: lines, catheters, ventilators, wounds and resistant bugs",
+    "book": "harrisons-21e",
+    "chapter": 142,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Nosocomial infection",
+      "Hospital-acquired infection",
+      "CLABSI",
+      "CAUTI",
+      "Ventilator-associated pneumonia",
+      "Hospital-acquired pneumonia",
+      "Surgical site infection",
+      "Clostridioides difficile infection",
+      "Carbapenem-resistant Enterobacterales",
+      "Hand hygiene",
+      "Infection control bundles"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1128,
+      "to": 1135
+    },
+    "guidelines": [
+      "IDSA/ATS Management of Adults with Hospital-acquired and Ventilator-associated Pneumonia 2016",
+      "ERS/ESICM/ESCMID/ALAT International guidelines for HAP and VAP 2017",
+      "IDSA/SHEA Clostridioides difficile infection: 2021 focused update",
+      "SHEA/IDSA/APIC Compendium of strategies to prevent healthcare-associated infections, 2022 update",
+      "WHO Global guidelines for the prevention of surgical site infection, 2018",
+      "NCDC National Guidelines for Infection Prevention and Control in Healthcare Facilities 2020",
+      "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) annual report"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-hai-handrub",
+    "q-hai-vap-duration"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hai-basics",
+      "level": 1,
+      "text": "What counts, and how it spreads",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hai-def",
+      "content": [
+        {
+          "text": "An infection is "
+        },
+        {
+          "text": "healthcare-associated",
+          "bold": true
+        },
+        {
+          "text": " when it was not present or incubating on admission and appears in hospital, by surveillance rules from "
+        },
+        {
+          "text": "day 3 of the stay",
+          "bold": true
+        },
+        {
+          "text": " onwards, or soon after discharge, surgery or a procedure. Most are caused by the devices and wounds we give patients: central lines, urinary catheters, ventilators and incisions. Many are preventable, and that is the point of this note."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hai-big-five",
+      "caption": "The big five and what drives each",
+      "rowHeaders": true,
+      "columns": [
+        "Infection",
+        "What drives it",
+        "Prevention that works"
+      ],
+      "rows": [
+        {
+          "id": "r-clabsi",
+          "cells": [
+            "Central line-associated bloodstream infection (CLABSI)",
+            "Skin organisms tracking along the line; contaminated hubs",
+            "Insertion and maintenance bundle; remove lines not needed"
+          ]
+        },
+        {
+          "id": "r-cauti",
+          "cells": [
+            "Catheter-associated urinary tract infection (CAUTI)",
+            "Biofilm on the catheter; days in place",
+            "Avoid the catheter; remove it early"
+          ]
+        },
+        {
+          "id": "r-vap",
+          "cells": [
+            "Hospital-acquired and ventilator-associated pneumonia (HAP, VAP)",
+            "Secretions pooling above the cuff and aspirated",
+            "Head up, sedation breaks, early extubation"
+          ]
+        },
+        {
+          "id": "r-ssi",
+          "cells": [
+            "Surgical site infection (SSI)",
+            "The patient's own skin flora at incision",
+            "Timely prophylaxis, clipping not shaving, skin prep"
+          ]
+        },
+        {
+          "id": "r-cdi",
+          "cells": [
+            "Clostridioides difficile infection (CDI)",
+            "Antibiotics wiping out gut flora; spores on hands and surfaces",
+            "Stewardship, soap and water, bleach cleaning"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hai-hands",
+      "content": [
+        {
+          "text": "The hands of staff carry most organisms from patient to patient.",
+          "bold": true
+        },
+        {
+          "text": " WHO's five moments are when to clean them: before touching a patient, before a clean or aseptic procedure, after a risk of body-fluid exposure, after touching a patient, and after touching the patient's surroundings. An alcohol hand rub for 20 to 30 seconds is the default; it is faster, kinder to skin and kills more organisms than washing. Gloves are not a substitute: hands are cleaned before putting them on and after taking them off."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hai-spores",
+      "content": [
+        {
+          "text": "Alcohol does not kill spores.",
+          "bold": true
+        },
+        {
+          "text": " For C. difficile, and for norovirus, wash with "
+        },
+        {
+          "text": "soap and water",
+          "bold": true
+        },
+        {
+          "text": " so the spores are rinsed off, and clean the room with a sporicidal agent such as bleach (sodium hypochlorite)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hai-precautions",
+      "content": [
+        {
+          "text": "Standard precautions",
+          "bold": true
+        },
+        {
+          "text": " apply to every patient: hand hygiene, gloves and gowns for body fluids, safe sharps, cough etiquette. "
+        },
+        {
+          "text": "Transmission-based precautions",
+          "bold": true
+        },
+        {
+          "text": " are added for specific organisms: contact (gown and gloves, single room) for MRSA, VRE, carbapenem-resistant gram-negatives and C. difficile; droplet (surgical mask) for influenza and meningococcus; airborne (N95 and a negative-pressure or well-ventilated room) for TB, measles and varicella."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hai-india-network",
+      "content": [
+        {
+          "text": "India runs its own HAI surveillance: the "
+        },
+        {
+          "text": "ICMR-AIIMS HAI surveillance network",
+          "bold": true
+        },
+        {
+          "text": ", started in 2017 with AIIMS New Delhi and the US CDC, trains hospitals to count bloodstream and urinary infections in ICUs by one set of definitions. Its multicentre data show device-associated infection rates in Indian ICUs well above those in high-income countries, "
+        },
+        {
+          "text": "mostly gram-negative",
+          "bold": true
+        },
+        {
+          "text": " (Klebsiella, Acinetobacter) and often carbapenem-resistant. The "
+        },
+        {
+          "text": "NCDC national IPC guidelines (2020)",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "Kayakalp",
+          "bold": true
+        },
+        {
+          "text": " awards set hospital standards for hand hygiene, cleaning and infection control committees."
+        }
+      ],
+      "sources": [
+        "Mathur P et al. HAI bloodstream and urinary infections in a network of hospitals in India. Lancet Glob Health 2022",
+        "NCDC National Guidelines for Infection Prevention and Control in Healthcare Facilities 2020",
+        "Ministry of Health and Family Welfare: Kayakalp guidelines, 2015"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-handrub",
+      "questionId": "q-hai-handrub"
+    },
+    {
+      "type": "heading",
+      "id": "h-hai-devices",
+      "level": 1,
+      "text": "Lines and catheters: CLABSI and CAUTI",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-hai-clabsi-bundle",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hh",
+          "text": [
+            {
+              "text": "Insertion:",
+              "bold": true
+            },
+            {
+              "text": " hand hygiene, full sterile barrier (cap, mask, sterile gown and gloves, a full-body drape)."
+            }
+          ]
+        },
+        {
+          "id": "i-chg",
+          "text": [
+            {
+              "text": "Skin prep:",
+              "bold": true
+            },
+            {
+              "text": " chlorhexidine above 0.5% in alcohol, allowed to dry."
+            }
+          ]
+        },
+        {
+          "id": "i-site",
+          "text": [
+            {
+              "text": "Site:",
+              "bold": true
+            },
+            {
+              "text": " avoid the femoral vein in adults where possible; ultrasound guidance for the internal jugular."
+            }
+          ]
+        },
+        {
+          "id": "i-maint",
+          "text": [
+            {
+              "text": "Maintenance:",
+              "bold": true
+            },
+            {
+              "text": " scrub the hub before every access, chlorhexidine dressings, daily chlorhexidine bathing in ICU."
+            }
+          ]
+        },
+        {
+          "id": "i-daily",
+          "text": [
+            {
+              "text": "Every day:",
+              "bold": true
+            },
+            {
+              "text": " ask whether the line is still needed, and take it out if not."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hai-clabsi-dx",
+      "content": [
+        {
+          "text": "Suspect a line infection in any patient with a central line and fever without another source, or "
+        },
+        {
+          "text": "pus or redness at the exit site",
+          "bold": true
+        },
+        {
+          "text": ". Take "
+        },
+        {
+          "text": "paired blood cultures",
+          "bold": true
+        },
+        {
+          "text": ", one through the line and one from a peripheral vein, before antibiotics. If the line culture turns positive "
+        },
+        {
+          "text": "2 hours or more before",
+          "bold": true
+        },
+        {
+          "text": " the peripheral one (differential time to positivity), the line is the likely source."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hai-line-out",
+      "caption": "When the catheter must come out",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-sa",
+          "cells": [
+            "Staphylococcus aureus",
+            "Remove the line; echocardiogram; at least 14 days from the first negative blood culture, longer if complicated"
+          ]
+        },
+        {
+          "id": "r-candida",
+          "cells": [
+            "Candida",
+            "Remove the line; an echinocandin; dilated eye examination; 14 days from the first negative culture"
+          ]
+        },
+        {
+          "id": "r-gn",
+          "cells": [
+            "Pseudomonas and other gram-negative rods",
+            "Remove the line in most; treat 7 to 14 days by the antibiogram"
+          ]
+        },
+        {
+          "id": "r-cons",
+          "cells": [
+            "Coagulase-negative staphylococci",
+            "Often a contaminant; treat only if it grows in two sets; the line may sometimes be kept with antibiotic lock therapy"
+          ]
+        },
+        {
+          "id": "r-compl",
+          "cells": [
+            "Tunnel infection, septic thrombosis, endocarditis, shock, bacteraemia beyond 72 hours",
+            "Remove the line whatever the organism"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hai-cons-trap",
+      "title": "Where people go wrong: one bottle of coagulase-negative staph",
+      "content": [
+        {
+          "text": "A single positive culture for coagulase-negative staphylococci is usually skin contamination.",
+          "bold": true
+        },
+        {
+          "text": " Starting vancomycin on it adds kidney injury and resistance without benefit. Treat it only if it grows in two separate sets, or in one set with a line in place and a clinical picture that fits. A single bottle of "
+        },
+        {
+          "text": "S. aureus",
+          "bold": true
+        },
+        {
+          "text": " is the opposite: never a contaminant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hai-cauti",
+      "content": [
+        {
+          "text": "The urinary catheter is the single biggest cause of hospital UTI",
+          "bold": true
+        },
+        {
+          "text": ", and the risk rises with each day it stays. The best prevention is not to place one, or to remove it early: a catheter placed for nursing convenience or for incontinence alone is not indicated. When one is needed, insert it aseptically, keep the system closed and the bag below the bladder, and review it every day. A catheter left in for a long time grows a biofilm, so "
+        },
+        {
+          "text": "replace it before taking a urine sample",
+          "bold": true
+        },
+        {
+          "text": " if it has been in for more than about two weeks."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hai-asb-trap",
+      "title": "Where people go wrong: treating the urine culture",
+      "content": [
+        {
+          "text": "Almost every patient with a catheter for long enough has bacteria in the urine. "
+        },
+        {
+          "text": "Bacteriuria without symptoms is not CAUTI",
+          "bold": true
+        },
+        {
+          "text": " and should not be tested for or treated, except in pregnancy and before urological surgery that breaches the mucosa. Fever in a catheterised patient needs a search for every other source before the urine is blamed."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hai-lesson",
+      "title": "Fever on day 6 in the ICU",
+      "minutes": 6,
+      "reason": "A new ICU fever is a run of linked decisions: which cultures, which source, whether the line comes out, then the follow-up S. aureus demands. Making each call in order teaches the sequence better than the table.",
+      "intro": "Work out where a new ICU fever is coming from, and what to do about it.",
+      "case": [
+        {
+          "text": "A 58-year-old man is on day 6 in the ICU after abdominal surgery. He has a "
+        },
+        {
+          "text": "right internal jugular line placed in the emergency room",
+          "bold": true
+        },
+        {
+          "text": ", a urinary catheter and is breathing on his own. Tonight his temperature is 39 °C."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-cultures",
+          "prompt": "Before any antibiotic, which blood cultures do you send?",
+          "hint": "You want to know whether the line is the source.",
+          "why": [
+            {
+              "text": "Paired cultures",
+              "bold": true
+            },
+            {
+              "text": ", one through the line and one from a peripheral vein, drawn at the same time, let you compare time to positivity."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-paired",
+              "text": "One set through the line and one from a peripheral vein, at the same time",
+              "right": true
+            },
+            {
+              "id": "op-line",
+              "text": "Two sets, both through the central line",
+              "why": "Both bottles may grow line colonisers; there is nothing to compare against."
+            },
+            {
+              "id": "op-tip",
+              "text": "Remove the line and send only the tip",
+              "why": "A tip culture alone cannot show bacteraemia, and the line may not be the source."
+            },
+            {
+              "id": "op-none",
+              "text": "No cultures; start meropenem now",
+              "why": "Without cultures you can never narrow the drug or know the source."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sources",
+          "prompt": "These results come back over the next day. Sort each: does it point to a source, or is it a finding to leave alone?",
+          "hint": "Ask whether the finding fits his fever and symptoms.",
+          "why": [
+            {
+              "text": "Redness at the exit site and an earlier line culture point to the line. Bacteriuria in a catheterised patient with no urinary signs, and a single coagulase-negative staph bottle, are usually not the cause."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-source",
+              "label": "Points to a source"
+            },
+            {
+              "id": "bin-leave",
+              "label": "Leave alone"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-dtp",
+              "text": "Line culture positive 3 hours before the peripheral culture",
+              "bin": "bin-source",
+              "why": "A gap of 2 hours or more favours the line."
+            },
+            {
+              "id": "it-exit",
+              "text": "Redness and pus at the line exit site",
+              "bin": "bin-source",
+              "why": "Exit-site pus is a local sign of line infection."
+            },
+            {
+              "id": "it-urine",
+              "text": "Urine culture 10^5 E. coli, no urinary symptoms",
+              "bin": "bin-leave",
+              "why": "Bacteriuria is near universal with a catheter; it is not the fever without symptoms."
+            },
+            {
+              "id": "it-cons",
+              "text": "Coagulase-negative staphylococci in one of four bottles",
+              "bin": "bin-leave",
+              "why": "One bottle of CoNS is usually a contaminant."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-line",
+          "prompt": "Both sets grow Staphylococcus aureus. What happens to the line?",
+          "adds": "Blood cultures: S. aureus in both sets; methicillin susceptibility awaited.",
+          "hint": "Some organisms always mean the catheter comes out.",
+          "why": [
+            {
+              "text": "S. aureus in the blood with a line in place means the line comes out",
+              "bold": true
+            },
+            {
+              "text": ", and he gets vancomycin until the susceptibility is known."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-remove",
+              "text": "Remove the line and start vancomycin",
+              "right": true
+            },
+            {
+              "id": "op-lock",
+              "text": "Keep it and use an antibiotic lock",
+              "why": "Lock therapy is for selected CoNS or gram-negative infections, not S. aureus."
+            },
+            {
+              "id": "op-wire",
+              "text": "Change it over a guidewire at the same site",
+              "why": "An exchange over a wire leaves the infection in the tract."
+            },
+            {
+              "id": "op-keep",
+              "text": "Keep it; it is still needed for drugs",
+              "why": "Put a new line in at a new site if needed; the infected one must go."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-sab",
+          "prompt": "It is MSSA. Put the rest of his S. aureus care in order.",
+          "hint": "Narrow the drug, prove clearance, look at the valves, then count the days.",
+          "why": [
+            {
+              "text": "Switch to cefazolin or cloxacillin, repeat blood cultures until negative, do an echo, and treat for at least 14 days from the first negative culture; longer if anything is complicated."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-narrow",
+              "text": "Switch vancomycin to cefazolin or cloxacillin"
+            },
+            {
+              "id": "o-repeat",
+              "text": "Repeat blood cultures every 24 to 48 hours until negative"
+            },
+            {
+              "id": "o-echo",
+              "text": "Echocardiogram"
+            },
+            {
+              "id": "o-days",
+              "text": "Count at least 14 days from the first negative culture"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A new ICU fever in a patient with a central line: take paired blood cultures, one through the line and one peripheral, before antibiotics. A line culture positive 2 hours or more earlier, or pus at the exit site, points to the line. Asymptomatic bacteriuria with a catheter and a single bottle of coagulase-negative staphylococci are usually not the cause. S. aureus in the blood means the line comes out and vancomycin starts until susceptibility is known. For MSSA switch to cefazolin or cloxacillin, repeat cultures until negative, do an echo and treat at least 14 days from the first negative culture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-cons",
+      "questionId": "q-hai-cons"
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-cauti",
+      "questionId": "q-hai-cauti"
+    },
+    {
+      "type": "heading",
+      "id": "h-hai-pneumonia",
+      "level": 1,
+      "text": "Pneumonia in hospital: HAP and VAP",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hai-hap-def",
+      "content": [
+        {
+          "text": "Hospital-acquired pneumonia (HAP)",
+          "bold": true
+        },
+        {
+          "text": " starts 48 hours or more after admission; "
+        },
+        {
+          "text": "ventilator-associated pneumonia (VAP)",
+          "bold": true
+        },
+        {
+          "text": " starts 48 hours or more after intubation. Diagnosis needs a new infiltrate plus at least two of fever, purulent secretions and a raised or low white count, with falling oxygenation. The organisms are those of the hospital, not of the community: "
+        },
+        {
+          "text": "S. aureus, Pseudomonas, Klebsiella, Acinetobacter and other gram-negatives",
+          "bold": true
+        },
+        {
+          "text": ", not the pneumococcus and atypicals of community pneumonia (see the note on community-acquired pneumonia)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hai-sampling",
+      "content": [
+        {
+          "text": "Take a lower respiratory sample before antibiotics. IDSA/ATS 2016 suggests a "
+        },
+        {
+          "text": "non-invasive endotracheal aspirate with semi-quantitative culture",
+          "bold": true
+        },
+        {
+          "text": " for VAP rather than routine bronchoscopy, and blood cultures in all. Procalcitonin is not used to decide whether to start antibiotics."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hai-empirical",
+      "caption": "Empirical cover: what to add and when",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "IDSA/ATS 2016",
+        "ERS/ESICM 2017"
+      ],
+      "rows": [
+        {
+          "id": "r-base",
+          "cells": [
+            "Base drug",
+            "One antipseudomonal beta-lactam: piperacillin-tazobactam, cefepime, meropenem",
+            "Narrow-spectrum in low-risk patients; antipseudomonal if high risk"
+          ]
+        },
+        {
+          "id": "r-mrsa",
+          "cells": [
+            "Add MRSA cover (vancomycin or linezolid)",
+            "IV antibiotics in the last 90 days, or unit MRSA above 10 to 20% or unknown",
+            "When MRSA risk factors are present"
+          ]
+        },
+        {
+          "id": "r-double",
+          "cells": [
+            "Add a second gram-negative drug",
+            "VAP with MDR risk (IV antibiotics in 90 days, septic shock, ARDS, 5 or more days in hospital, renal replacement) or unit resistance above 10%",
+            "Septic shock, or a unit where resistance exceeds about 25%"
+          ]
+        },
+        {
+          "id": "r-days",
+          "cells": [
+            "Duration",
+            "7 days",
+            "7 to 8 days for most"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hai-seven",
+      "content": [
+        {
+          "text": "Seven days is enough for most HAP and VAP",
+          "bold": true
+        },
+        {
+          "text": ", including Pseudomonas, once the patient is responding. Longer courses add resistance and C. difficile without fewer relapses. Narrow the drug as soon as the culture allows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-mdr",
+      "questionId": "q-hai-mdr"
+    },
+    {
+      "type": "list",
+      "id": "b-hai-vap-bundle",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-head",
+          "text": [
+            {
+              "text": "Head of bed up 30 to 45 degrees.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-sedation",
+          "text": [
+            {
+              "text": "Daily sedation interruption with a spontaneous breathing trial",
+              "bold": true
+            },
+            {
+              "text": ", to extubate as early as possible."
+            }
+          ]
+        },
+        {
+          "id": "i-niv",
+          "text": [
+            {
+              "text": "Avoid intubation",
+              "bold": true
+            },
+            {
+              "text": " where non-invasive ventilation or high-flow oxygen will do."
+            }
+          ]
+        },
+        {
+          "id": "i-subglottic",
+          "text": [
+            {
+              "text": "Subglottic secretion drainage",
+              "bold": true
+            },
+            {
+              "text": " tubes for patients expected to be ventilated beyond 48 to 72 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-oral",
+          "text": [
+            {
+              "text": "Oral care with toothbrushing",
+              "bold": true
+            },
+            {
+              "text": "; routine chlorhexidine mouthwash is no longer advised by SHEA 2022."
+            }
+          ]
+        },
+        {
+          "id": "i-mobility",
+          "text": [
+            {
+              "text": "Early mobilisation",
+              "bold": true
+            },
+            {
+              "text": ", and avoid needless circuit changes and reintubation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-vap-duration",
+      "questionId": "q-hai-vap-duration"
+    },
+    {
+      "type": "heading",
+      "id": "h-hai-ssi-cdi",
+      "level": 1,
+      "text": "Surgical wounds and C. difficile",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hai-ssi",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "surgical site infection",
+          "bold": true
+        },
+        {
+          "text": " appears within 30 days of the operation, or within 90 days when an implant was placed. It is "
+        },
+        {
+          "text": "superficial incisional",
+          "bold": true
+        },
+        {
+          "text": " (skin and subcutis), "
+        },
+        {
+          "text": "deep incisional",
+          "bold": true
+        },
+        {
+          "text": " (fascia and muscle) or "
+        },
+        {
+          "text": "organ or space",
+          "bold": true
+        },
+        {
+          "text": " (an abscess in the abdomen or around a joint). The source is usually the patient's own skin or gut flora at the time of incision, which is why the minutes around the cut matter most."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hai-ssi-prevent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-timing",
+          "text": [
+            {
+              "text": "Prophylaxis within 60 minutes before incision",
+              "bold": true
+            },
+            {
+              "text": " (120 minutes for vancomycin and fluoroquinolones); cefazolin for most clean operations."
+            }
+          ]
+        },
+        {
+          "id": "i-redose",
+          "text": [
+            {
+              "text": "Redose",
+              "bold": true
+            },
+            {
+              "text": " in long operations (cefazolin every 4 hours) or after heavy blood loss."
+            }
+          ]
+        },
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Stop it",
+              "bold": true
+            },
+            {
+              "text": " at the end of surgery: WHO 2018 advises against continuing prophylaxis after the operation."
+            }
+          ]
+        },
+        {
+          "id": "i-hair",
+          "text": [
+            {
+              "text": "No razors",
+              "bold": true
+            },
+            {
+              "text": ": leave hair, or clip it."
+            }
+          ]
+        },
+        {
+          "id": "i-skin",
+          "text": [
+            {
+              "text": "Chlorhexidine-alcohol",
+              "bold": true
+            },
+            {
+              "text": " skin prep; bathe before surgery."
+            }
+          ]
+        },
+        {
+          "id": "i-host",
+          "text": [
+            {
+              "text": "Control glucose",
+              "bold": true
+            },
+            {
+              "text": ", keep the patient warm, stop smoking; decolonise known S. aureus carriers before cardiac and orthopaedic surgery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hai-prophylaxis-trap",
+      "title": "Where people go wrong: five days of \"cover\" after surgery",
+      "content": [
+        {
+          "text": "In many Indian hospitals prophylactic antibiotics run for days after a clean operation, from the belief that more is safer. "
+        },
+        {
+          "text": "It does not prevent SSI",
+          "bold": true
+        },
+        {
+          "text": "; it breeds resistance and C. difficile. The dose that matters is the one in the tissue at the moment of incision."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-ssi",
+      "questionId": "q-hai-ssi"
+    },
+    {
+      "type": "text",
+      "id": "b-hai-cdi",
+      "content": [
+        {
+          "text": "C. difficile",
+          "bold": true
+        },
+        {
+          "text": " causes diarrhoea after antibiotics, especially clindamycin, fluoroquinolones and cephalosporins, and in older patients and those on proton pump inhibitors. Test only "
+        },
+        {
+          "text": "unformed stools, three or more in 24 hours, in a patient not on laxatives",
+          "bold": true
+        },
+        {
+          "text": ". Use a two-step test (GDH or NAAT with a toxin assay). Do not test formed stool and do not test for cure. Stop the inciting antibiotic if you can."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hai-cdi-rx",
+      "caption": "Treating C. difficile (IDSA/SHEA 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Episode",
+        "Preferred",
+        "Alternative"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "First episode",
+            "Fidaxomicin 200 mg twice daily for 10 days",
+            "Oral vancomycin 125 mg four times daily for 10 days; metronidazole only if neither is available, for non-severe disease"
+          ]
+        },
+        {
+          "id": "r-recur",
+          "cells": [
+            "First recurrence",
+            "Fidaxomicin, standard or extended-pulsed",
+            "Vancomycin in a tapered and pulsed course"
+          ]
+        },
+        {
+          "id": "r-multi",
+          "cells": [
+            "Second or later recurrence",
+            "Faecal microbiota transplantation after antibiotic treatment",
+            "Fidaxomicin, or vancomycin taper or followed by rifaximin"
+          ]
+        },
+        {
+          "id": "r-fulminant",
+          "cells": [
+            "Fulminant (shock, ileus, megacolon)",
+            "Oral vancomycin 500 mg four times daily plus IV metronidazole; rectal vancomycin if ileus",
+            "Early surgical review for colectomy"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hai-severe",
+      "content": [
+        {
+          "text": "C. difficile is "
+        },
+        {
+          "text": "severe",
+          "bold": true
+        },
+        {
+          "text": " when the white count is 15,000/µL or more or the creatinine is above 1.5 mg/dL. Severity does not change the first drug, but it raises the watch for ileus and megacolon."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hai-india-cdi",
+      "content": [
+        {
+          "text": "C. difficile is "
+        },
+        {
+          "text": "under-tested in India",
+          "bold": true
+        },
+        {
+          "text": ": many laboratories do not offer toxin or NAAT testing, and fidaxomicin is costly or hard to obtain. Where it is unavailable, "
+        },
+        {
+          "text": "oral vancomycin",
+          "bold": true
+        },
+        {
+          "text": " is the practical first choice; give the IV preparation by mouth if no capsule is at hand. Metronidazole is a fallback only for non-severe disease."
+        }
+      ],
+      "sources": [
+        "Vaishnavi C. Clinical spectrum and pathogenesis of C. difficile associated diseases. Indian J Med Res 2010;131:487-99",
+        "IDSA/SHEA Clostridioides difficile infection: 2021 focused update"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-cdi",
+      "questionId": "q-hai-cdi"
+    },
+    {
+      "type": "heading",
+      "id": "h-hai-mdr",
+      "level": 1,
+      "text": "Resistant organisms in Indian hospitals",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hai-mdr-list",
+      "content": [
+        {
+          "text": "The resistant organisms that matter in hospital are "
+        },
+        {
+          "text": "MRSA, vancomycin-resistant enterococci (VRE), ESBL-producing Enterobacterales, carbapenem-resistant Enterobacterales (CRE), carbapenem-resistant Acinetobacter baumannii and carbapenem-resistant Pseudomonas",
+          "bold": true
+        },
+        {
+          "text": ". They spread on hands, equipment and surfaces, and they are selected by every unnecessary broad-spectrum antibiotic. The answer is the same everywhere: hand hygiene, contact precautions, cleaning, removing devices early, and "
+        },
+        {
+          "text": "antimicrobial stewardship",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hai-india-amrsn",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ICMR AMRSN",
+          "bold": true
+        },
+        {
+          "text": " reports, from tertiary hospitals across India, that most Acinetobacter baumannii isolates and a large share of Klebsiella pneumoniae are "
+        },
+        {
+          "text": "carbapenem-resistant",
+          "bold": true
+        },
+        {
+          "text": ", and carbapenem susceptibility in E. coli and Klebsiella has fallen year on year. The usual carbapenemases are "
+        },
+        {
+          "text": "NDM (a metallo-beta-lactamase, first named after New Delhi)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "OXA-48-like enzymes (OXA-181, OXA-232)",
+          "bold": true
+        },
+        {
+          "text": ", often together. In practice: send cultures before every broad-spectrum start and read your own unit's antibiogram."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) annual report",
+        "Walsh TR et al. Dissemination of NDM-1 positive bacteria in the New Delhi environment. Lancet Infect Dis 2011"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hai-cre",
+      "caption": "Carbapenemase and drug choice",
+      "rowHeaders": true,
+      "columns": [
+        "Enzyme",
+        "Drugs that work"
+      ],
+      "rows": [
+        {
+          "id": "r-kpc",
+          "cells": [
+            "KPC (uncommon in India)",
+            "Ceftazidime-avibactam, meropenem-vaborbactam, imipenem-relebactam"
+          ]
+        },
+        {
+          "id": "r-oxa48",
+          "cells": [
+            "OXA-48-like",
+            "Ceftazidime-avibactam"
+          ]
+        },
+        {
+          "id": "r-ndm",
+          "cells": [
+            "NDM and other metallo-beta-lactamases",
+            "Ceftazidime-avibactam plus aztreonam, or cefiderocol; polymyxins if nothing else"
+          ]
+        },
+        {
+          "id": "r-crab",
+          "cells": [
+            "Carbapenem-resistant Acinetobacter",
+            "Sulbactam-based regimens (including sulbactam-durlobactam where available), polymyxin B, tigecycline, as tested"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hai-colistin",
+      "content": [
+        {
+          "text": "Colistin and polymyxin B",
+          "bold": true
+        },
+        {
+          "text": " are old drugs brought back as a last resort. They are nephrotoxic and neurotoxic, dosing is difficult, and colistin alone is weak in the lung. Resistance has appeared, including the plasmid gene "
+        },
+        {
+          "text": "mcr-1",
+          "bold": true
+        },
+        {
+          "text": " that can spread between bacteria. Use them only when tests show nothing better, guided by an infectious diseases or microbiology opinion."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hai-india-policy",
+      "content": [
+        {
+          "text": "India's response: the "
+        },
+        {
+          "text": "National Action Plan on AMR (2017)",
+          "bold": true
+        },
+        {
+          "text": " with its One Health approach, the "
+        },
+        {
+          "text": "Red Line campaign",
+          "bold": true
+        },
+        {
+          "text": " (antibiotics marked with a vertical red line are prescription-only), the "
+        },
+        {
+          "text": "Kerala Antimicrobial Resistance Strategic Action Plan",
+          "bold": true
+        },
+        {
+          "text": ", and the "
+        },
+        {
+          "text": "2019 ban on colistin",
+          "bold": true
+        },
+        {
+          "text": " for use in food-producing animals and as a growth promoter. ICMR's "
+        },
+        {
+          "text": "Antimicrobial Stewardship Programme guidelines",
+          "bold": true
+        },
+        {
+          "text": " set out hospital stewardship committees and prescription audit."
+        }
+      ],
+      "sources": [
+        "National Action Plan on Antimicrobial Resistance (NAP-AMR) 2017-2021, Government of India",
+        "MoHFW notification prohibiting colistin for food-producing animals, July 2019",
+        "ICMR Antimicrobial Stewardship Program Guideline 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hai-q-ndm",
+      "questionId": "q-hai-ndm"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hai-algorithm",
+      "title": "A new fever in a hospital patient",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "New fever or sepsis after day 3 in hospital. Cultures first (paired blood, and the likely site). Central line in place?",
+          "branches": [
+            {
+              "label": "Yes, no other source",
+              "outcome": "Suspect CLABSI: paired cultures, vancomycin plus gram-negative cover by the antibiogram; remove the line for S. aureus, Candida, Pseudomonas or shock."
+            },
+            {
+              "label": "No, or another source likely",
+              "to": "n-chest"
+            }
+          ]
+        },
+        {
+          "id": "n-chest",
+          "text": "New infiltrate with secretions and worse oxygenation?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "HAP or VAP: antipseudomonal beta-lactam, add MRSA and second gram-negative cover by risk; 7 days."
+            },
+            {
+              "label": "No",
+              "to": "n-gut"
+            }
+          ]
+        },
+        {
+          "id": "n-gut",
+          "text": "Three or more unformed stools in 24 hours on antibiotics?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Test for C. difficile; contact precautions, soap and water; fidaxomicin or oral vancomycin."
+            },
+            {
+              "label": "No",
+              "outcome": "Look at the wound, the urine only with symptoms, drug fever, thrombosis, and deep collections."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hai-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Healthcare-associated: not present on admission, from day 3. Devices and wounds cause most."
+            }
+          ]
+        },
+        {
+          "id": "p-hands",
+          "text": [
+            {
+              "text": "Five moments of hand hygiene; alcohol rub by default, soap and water for spores."
+            }
+          ]
+        },
+        {
+          "id": "p-clabsi",
+          "text": [
+            {
+              "text": "CLABSI: bundle at insertion and every day; paired cultures, 2-hour differential; remove the line for S. aureus, Candida, gram-negatives, shock."
+            }
+          ]
+        },
+        {
+          "id": "p-cauti",
+          "text": [
+            {
+              "text": "CAUTI: the catheter is the cause; remove it. Never treat asymptomatic bacteriuria."
+            }
+          ]
+        },
+        {
+          "id": "p-vap",
+          "text": [
+            {
+              "text": "HAP and VAP: hospital organisms; add MRSA and a second gram-negative drug by risk; 7 days."
+            }
+          ]
+        },
+        {
+          "id": "p-ssi",
+          "text": [
+            {
+              "text": "SSI: prophylaxis within 60 minutes before incision; stop after surgery."
+            }
+          ]
+        },
+        {
+          "id": "p-cdi",
+          "text": [
+            {
+              "text": "C. difficile: fidaxomicin preferred, oral vancomycin next; metronidazole only as fallback."
+            }
+          ]
+        },
+        {
+          "id": "p-mdr",
+          "text": [
+            {
+              "text": "India: CRE with NDM and OXA-48-like enzymes; ceftazidime-avibactam (plus aztreonam for NDM); polymyxins last."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hai-handrub",
+      "stem": "A nurse has just cared for a patient with C. difficile diarrhoea and removed her gloves. How should she clean her hands?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Soap and water"
+        },
+        {
+          "key": "B",
+          "text": "Alcohol hand rub for 30 seconds"
+        },
+        {
+          "key": "C",
+          "text": "No hand hygiene is needed after gloves"
+        },
+        {
+          "key": "D",
+          "text": "Chlorhexidine-alcohol rub twice"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Alcohol rub is the right default for almost every moment, so it feels correct here too. But alcohol does not kill C. difficile spores.",
+          "C": "Gloves feel like full protection, but hands are contaminated as gloves come off and through tiny defects.",
+          "D": "Two rubs feel more thorough, but more alcohol still does not kill spores; they must be washed off."
+        },
+        "whyRight": "C. difficile spores survive alcohol. Hand washing with soap and running water removes them mechanically, so it is the method after contact with a C. difficile patient or their room.",
+        "memoryCues": [
+          "Spores: soap and water, and bleach for the room."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not kill spores.",
+          "C": "Hands are cleaned after gloves come off.",
+          "D": "Still alcohol."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines on Hand Hygiene in Health Care 2009"
+          },
+          {
+            "source": "IDSA/SHEA Clostridioides difficile infection: 2021 focused update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hai",
+        "hand-hygiene"
+      ],
+      "teaches": [
+        "b-hai-spores"
+      ]
+    },
+    {
+      "id": "q-hai-cons",
+      "stem": "A ventilated patient with a central line has one of two blood culture sets positive for coagulase-negative staphylococci. He is afebrile and improving. What is the best course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as a contaminant and repeat cultures only if he becomes unwell"
+        },
+        {
+          "key": "B",
+          "text": "Start vancomycin for 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Remove the line and start vancomycin"
+        },
+        {
+          "key": "D",
+          "text": "Start vancomycin and get an echocardiogram"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A positive blood culture with a line in place feels like it must be treated. But one bottle of CoNS in a well patient is nearly always skin contamination.",
+          "C": "Removing the line would be right for S. aureus or Candida. It is not needed for a probable contaminant.",
+          "D": "Endocarditis work-up is for S. aureus or persistent bacteraemia, not one CoNS bottle."
+        },
+        "whyRight": "Coagulase-negative staphylococci in a single set, in a patient who is well, are most often contamination. Treat only if two sets grow it or the clinical picture fits.",
+        "memoryCues": [
+          "One bottle of CoNS: probably skin. One bottle of S. aureus: always real."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Overtreats a contaminant.",
+          "C": "Not needed.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "IDSA Clinical Practice Guidelines for Intravascular Catheter-related Infection 2009"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hai",
+        "clabsi"
+      ],
+      "teaches": [
+        "b-hai-cons-trap",
+        "b-hai-line-out"
+      ]
+    },
+    {
+      "id": "q-hai-cauti",
+      "stem": "A 75-year-old woman has had a urinary catheter for 5 days after hip surgery. She is afebrile and well. A routine urine culture grows 10^5 CFU/mL of E. coli. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remove the catheter if it is no longer needed and give no antibiotic"
+        },
+        {
+          "key": "B",
+          "text": "Treat with nitrofurantoin for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "Change the catheter and treat for 7 days"
+        },
+        {
+          "key": "D",
+          "text": "Start ceftriaxone and repeat the culture"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A positive culture with a high count looks like a UTI that needs a short course. But she has no symptoms, so it is bacteriuria, not infection.",
+          "C": "Changing the catheter is right before treating a true CAUTI, but there is no infection to treat.",
+          "D": "IV treatment feels safe in an older patient, but it breeds resistance and C. difficile without benefit."
+        },
+        "whyRight": "Asymptomatic bacteriuria in a catheterised patient is not treated. The useful action is to ask whether the catheter is still needed and take it out.",
+        "memoryCues": [
+          "No symptoms, no treatment; remove the catheter."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats bacteriuria.",
+          "C": "Nothing to treat.",
+          "D": "Harmful overtreatment."
+        },
+        "references": [
+          {
+            "source": "IDSA Catheter-associated Urinary Tract Infection guidelines 2009"
+          },
+          {
+            "source": "SHEA/IDSA/APIC Compendium of strategies to prevent healthcare-associated infections, 2022 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hai",
+        "cauti"
+      ],
+      "teaches": [
+        "b-hai-asb-trap",
+        "b-hai-cauti"
+      ]
+    },
+    {
+      "id": "q-hai-mdr",
+      "stem": "A patient intubated for 8 days after a stroke develops VAP with septic shock. He had IV piperacillin-tazobactam a month ago. The unit's MRSA rate is unknown. What empirical regimen fits IDSA/ATS 2016?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meropenem plus amikacin plus vancomycin"
+        },
+        {
+          "key": "B",
+          "text": "Ceftriaxone plus azithromycin"
+        },
+        {
+          "key": "C",
+          "text": "Piperacillin-tazobactam alone"
+        },
+        {
+          "key": "D",
+          "text": "Vancomycin alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is the community pneumonia regimen; it misses Pseudomonas, Acinetobacter and MRSA in a ventilated patient.",
+          "C": "One antipseudomonal drug is the base for low-risk VAP, but septic shock and recent IV antibiotics call for two gram-negative drugs.",
+          "D": "MRSA cover is needed, but alone it leaves the gram-negatives untreated."
+        },
+        "whyRight": "Septic shock, more than 5 days in hospital and IV antibiotics within 90 days are MDR risk factors. IDSA/ATS 2016 then advises two antipseudomonal drugs of different classes plus MRSA cover, de-escalated as cultures return.",
+        "memoryCues": [
+          "VAP plus shock or recent IV antibiotics: two gram-negative drugs and MRSA cover."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Community regimen.",
+          "C": "One gram-negative drug is not enough here.",
+          "D": "No gram-negative cover."
+        },
+        "references": [
+          {
+            "source": "IDSA/ATS Management of Adults with Hospital-acquired and Ventilator-associated Pneumonia 2016"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hai",
+        "vap"
+      ],
+      "teaches": [
+        "b-hai-empirical"
+      ]
+    },
+    {
+      "id": "q-hai-vap-duration",
+      "stem": "A patient with VAP from Pseudomonas aeruginosa is afebrile and off vasopressors by day 4 on cefepime. How long should treatment run in total?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 days"
+        },
+        {
+          "key": "B",
+          "text": "14 days"
+        },
+        {
+          "key": "C",
+          "text": "21 days"
+        },
+        {
+          "key": "D",
+          "text": "Until the chest X-ray clears"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pseudomonas feels like it needs a longer course, and older practice gave 14 days. Trials and IDSA/ATS 2016 support 7 days in a patient who is responding.",
+          "C": "Three weeks is for complications such as empyema or abscess, not uncomplicated VAP.",
+          "D": "The film lags weeks behind clinical cure; it is not a stop signal."
+        },
+        "whyRight": "Seven days treats most HAP and VAP, including Pseudomonas, when the patient is improving. Longer courses select resistance.",
+        "memoryCues": [
+          "HAP and VAP: 7 days, even for Pseudomonas."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Older practice.",
+          "C": "For complications.",
+          "D": "Lags behind cure."
+        },
+        "references": [
+          {
+            "source": "IDSA/ATS Management of Adults with Hospital-acquired and Ventilator-associated Pneumonia 2016"
+          },
+          {
+            "source": "ERS/ESICM/ESCMID/ALAT International guidelines for HAP and VAP 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hai",
+        "vap"
+      ],
+      "teaches": [
+        "b-hai-seven"
+      ]
+    },
+    {
+      "id": "q-hai-ssi",
+      "stem": "A 40-year-old woman is having an elective open hernia repair with mesh. When should cefazolin be given, and for how long?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Within 60 minutes before incision, as a single dose"
+        },
+        {
+          "key": "B",
+          "text": "At induction and continued for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "After closure of the wound, for 24 hours"
+        },
+        {
+          "key": "D",
+          "text": "Only if the wound looks red on day 2"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A mesh feels like it needs longer cover, and this is common practice. But continuing after surgery does not cut SSI and adds harm.",
+          "C": "Giving the drug after closure misses the moment bacteria enter the wound, at incision.",
+          "D": "Waiting for redness is treatment, not prophylaxis; the chance to prevent has passed."
+        },
+        "whyRight": "Prophylaxis must be in the tissue when the skin is cut, so it is given within 60 minutes before incision. WHO 2018 advises against continuing it after the operation.",
+        "memoryCues": [
+          "Prophylaxis: before the knife, not after the stitches."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too long.",
+          "C": "Too late.",
+          "D": "Not prophylaxis."
+        },
+        "references": [
+          {
+            "source": "WHO Global guidelines for the prevention of surgical site infection, 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hai",
+        "ssi"
+      ],
+      "teaches": [
+        "b-hai-ssi-prevent"
+      ]
+    },
+    {
+      "id": "q-hai-cdi",
+      "stem": "A 70-year-old woman on day 8 of ceftriaxone for pyelonephritis has 5 watery stools a day. GDH and toxin are positive. WBC 11,000/µL, creatinine 0.9 mg/dL. Fidaxomicin is available. What is the preferred treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral fidaxomicin 200 mg twice daily for 10 days"
+        },
+        {
+          "key": "B",
+          "text": "Oral metronidazole 500 mg three times daily for 10 days"
+        },
+        {
+          "key": "C",
+          "text": "IV vancomycin 1 g twice daily"
+        },
+        {
+          "key": "D",
+          "text": "Loperamide and probiotics"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Metronidazole was first-line for years, so it is the drug many remember. IDSA/SHEA now keep it only for when fidaxomicin and vancomycin are unavailable.",
+          "C": "Vancomycin is right as oral therapy; given IV it does not reach the colon.",
+          "D": "Slowing the bowel feels like symptom relief but risks toxic megacolon and treats nothing."
+        },
+        "whyRight": "IDSA/SHEA 2021 prefer fidaxomicin for a first episode because it lowers recurrence; oral vancomycin is an acceptable alternative.",
+        "memoryCues": [
+          "C. diff: fidaxomicin first, oral vancomycin second, metronidazole last."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Fallback only.",
+          "C": "IV vancomycin does not reach the gut.",
+          "D": "Dangerous and ineffective."
+        },
+        "references": [
+          {
+            "source": "IDSA/SHEA Clostridioides difficile infection: 2021 focused update"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hai",
+        "c-difficile"
+      ],
+      "teaches": [
+        "b-hai-cdi-rx",
+        "b-hai-cdi"
+      ]
+    },
+    {
+      "id": "q-hai-ndm",
+      "stem": "A ventilated patient in Delhi has bacteraemia with Klebsiella pneumoniae resistant to meropenem. The laboratory reports an NDM carbapenemase. Which treatment is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftazidime-avibactam plus aztreonam"
+        },
+        {
+          "key": "B",
+          "text": "Ceftazidime-avibactam alone"
+        },
+        {
+          "key": "C",
+          "text": "High-dose meropenem by extended infusion"
+        },
+        {
+          "key": "D",
+          "text": "Piperacillin-tazobactam"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ceftazidime-avibactam is the new drug for CRE, so it feels like enough. But avibactam does not inhibit metallo-beta-lactamases such as NDM.",
+          "C": "Extended infusion can rescue borderline MICs, but not a carbapenemase that hydrolyses meropenem.",
+          "D": "Piperacillin-tazobactam is destroyed by carbapenemases."
+        },
+        "whyRight": "NDM hydrolyses carbapenems and ceftazidime but not aztreonam; aztreonam is broken down by the ESBLs that travel with NDM, which avibactam blocks. The pair together restore activity.",
+        "memoryCues": [
+          "NDM: add aztreonam to ceftazidime-avibactam."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Avibactam misses MBLs.",
+          "C": "Enzyme destroys it.",
+          "D": "Enzyme destroys it."
+        },
+        "references": [
+          {
+            "source": "IDSA Guidance on the Treatment of Antimicrobial Resistant Gram-Negative Infections 2024"
+          },
+          {
+            "source": "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) annual report"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hai",
+        "cre",
+        "amr"
+      ],
+      "teaches": [
+        "b-hai-cre"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hai-def",
+      "front": "When is an infection healthcare-associated by surveillance rules?",
+      "back": "When it appears from day 3 of admission and was not present or incubating on arrival.",
+      "sourceBlockId": "b-hai-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-moments",
+      "front": "WHO five moments of hand hygiene?",
+      "back": "Before patient contact, before aseptic task, after body-fluid risk, after patient contact, after touching the surroundings.",
+      "sourceBlockId": "b-hai-hands",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-spores",
+      "front": "Hand hygiene for C. difficile?",
+      "back": "Soap and water; alcohol does not kill spores. Bleach for the room.",
+      "sourceBlockId": "b-hai-spores",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-contact",
+      "front": "Which organisms need contact precautions?",
+      "back": "MRSA, VRE, carbapenem-resistant gram-negatives and C. difficile.",
+      "sourceBlockId": "b-hai-precautions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-network",
+      "front": "What is the ICMR-AIIMS HAI surveillance network?",
+      "back": "India's ICU surveillance of bloodstream and urinary HAIs by common definitions, started in 2017 with AIIMS and the US CDC.",
+      "sourceBlockId": "b-hai-india-network",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-bundle",
+      "front": "CLABSI insertion bundle?",
+      "back": "Hand hygiene, full sterile barrier, chlorhexidine-alcohol prep, avoid femoral, remove when not needed.",
+      "sourceBlockId": "b-hai-clabsi-bundle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-dtp",
+      "front": "Differential time to positivity for a line infection?",
+      "back": "Line culture positive 2 hours or more before the peripheral one.",
+      "sourceBlockId": "b-hai-clabsi-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-line-out",
+      "front": "Organisms that mean the central line must come out?",
+      "back": "S. aureus, Candida, Pseudomonas and most gram-negatives; also tunnel infection, septic thrombosis, shock.",
+      "sourceBlockId": "b-hai-line-out",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-cons",
+      "front": "One bottle of coagulase-negative staph?",
+      "back": "Usually a contaminant; treat only if two sets grow it.",
+      "sourceBlockId": "b-hai-cons-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-asb",
+      "front": "Asymptomatic bacteriuria with a catheter?",
+      "back": "Do not test or treat, except pregnancy and before urological surgery.",
+      "sourceBlockId": "b-hai-asb-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-hap",
+      "front": "HAP and VAP timing?",
+      "back": "HAP from 48 hours after admission; VAP from 48 hours after intubation.",
+      "sourceBlockId": "b-hai-hap-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-mrsa-cover",
+      "front": "When to add MRSA cover in HAP or VAP (IDSA/ATS 2016)?",
+      "back": "IV antibiotics in the last 90 days, or unit MRSA above 10 to 20% or unknown.",
+      "sourceBlockId": "b-hai-empirical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-double",
+      "front": "When two gram-negative drugs for VAP?",
+      "back": "MDR risk (septic shock, ARDS, 5+ days in hospital, IV antibiotics in 90 days, RRT) or unit resistance above 10% (ERS: about 25%).",
+      "sourceBlockId": "b-hai-empirical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-seven",
+      "front": "Duration for HAP or VAP?",
+      "back": "7 days for most, including Pseudomonas, if responding.",
+      "sourceBlockId": "b-hai-seven",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-vap-bundle",
+      "front": "VAP prevention bundle?",
+      "back": "Head up 30 to 45 degrees, daily sedation break and breathing trial, subglottic drainage, toothbrushing, early mobility.",
+      "sourceBlockId": "b-hai-vap-bundle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-ssi-types",
+      "front": "Three types of surgical site infection?",
+      "back": "Superficial incisional, deep incisional, organ or space; within 30 days, or 90 with an implant.",
+      "sourceBlockId": "b-hai-ssi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-ssi-timing",
+      "front": "When is surgical prophylaxis given?",
+      "back": "Within 60 minutes before incision (120 for vancomycin), redosed in long cases, stopped after surgery.",
+      "sourceBlockId": "b-hai-ssi-prevent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-cdi-test",
+      "front": "Who gets tested for C. difficile?",
+      "back": "Three or more unformed stools in 24 hours, not on laxatives; no test of cure.",
+      "sourceBlockId": "b-hai-cdi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-cdi-first",
+      "front": "First-line treatment of C. difficile (IDSA/SHEA 2021)?",
+      "back": "Fidaxomicin 200 mg twice daily for 10 days; oral vancomycin 125 mg four times daily is the alternative.",
+      "sourceBlockId": "b-hai-cdi-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-cdi-severe",
+      "front": "Markers of severe C. difficile?",
+      "back": "WBC 15,000/µL or more, or creatinine above 1.5 mg/dL.",
+      "sourceBlockId": "b-hai-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-cre-india",
+      "front": "Main carbapenemases in India?",
+      "back": "NDM (metallo-beta-lactamase) and OXA-48-like (OXA-181, OXA-232).",
+      "sourceBlockId": "b-hai-india-amrsn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-ndm",
+      "front": "Treatment for an NDM-producing Enterobacterales?",
+      "back": "Ceftazidime-avibactam plus aztreonam, or cefiderocol.",
+      "sourceBlockId": "b-hai-cre",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-colistin",
+      "front": "Problems with colistin?",
+      "back": "Nephrotoxic and neurotoxic, hard to dose, weak in the lung; mcr-1 plasmid resistance.",
+      "sourceBlockId": "b-hai-colistin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hai-red-line",
+      "front": "What does a red line on an Indian antibiotic pack mean?",
+      "back": "Prescription-only antibiotic: do not take without a doctor's prescription.",
+      "sourceBlockId": "b-hai-india-policy",
+      "kind": "manual"
+    }
+  ]
+}

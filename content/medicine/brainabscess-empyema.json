@@ -1,0 +1,1611 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "brainabscess-empyema",
+    "title": "Brain abscess and subdural empyema: find the source, aspirate, treat",
+    "book": "harrisons-21e",
+    "chapter": 140,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Cerebral abscess",
+      "Pyogenic brain abscess",
+      "Subdural empyema",
+      "Cranial epidural abscess",
+      "Otogenic brain abscess",
+      "Ring-enhancing lesion",
+      "Pott puffy tumour"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1117,
+      "to": 1123
+    },
+    "guidelines": [
+      "ESCMID guidelines on the management of brain abscess, 2024",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition 2019",
+      "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-brabs-source",
+    "q-brabs-regimen"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-brabs-source",
+      "level": 1,
+      "text": "Where a brain abscess comes from",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-def",
+      "content": [
+        {
+          "text": "A brain abscess is a "
+        },
+        {
+          "text": "focal collection of pus inside the brain",
+          "bold": true
+        },
+        {
+          "text": ". It starts as a patch of inflamed, swollen brain (cerebritis) and over about "
+        },
+        {
+          "text": "two weeks",
+          "bold": true
+        },
+        {
+          "text": " the body walls it off with a collagen capsule. The capsule is thinner on the side facing the ventricle, which is why an abscess tends to burst inward. It behaves as a growing mass: headache, focal signs, raised pressure."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-brabs-routes",
+      "caption": "Three routes in, and where each lands",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "Source",
+        "Where the abscess sits"
+      ],
+      "rows": [
+        {
+          "id": "r-ear",
+          "cells": [
+            "Contiguous: ear",
+            "Chronic otitis media, mastoiditis",
+            "Temporal lobe or cerebellum, single"
+          ]
+        },
+        {
+          "id": "r-sinus",
+          "cells": [
+            "Contiguous: sinus and teeth",
+            "Frontal or ethmoid sinusitis, dental abscess",
+            "Frontal lobe, single"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Blood-borne",
+            "Endocarditis, lung abscess, bronchiectasis, empyema, dental sepsis; cyanotic heart disease and pulmonary AV malformations let it bypass the lung",
+            "Often many, at the grey-white junction in the middle cerebral artery territory"
+          ]
+        },
+        {
+          "id": "r-direct",
+          "cells": [
+            "Direct entry",
+            "Penetrating head injury, neurosurgery",
+            "At the wound or operative site"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-cryptogenic",
+      "content": [
+        {
+          "text": "In about a quarter to a third of patients no source is found: the abscess is called "
+        },
+        {
+          "text": "cryptogenic",
+          "bold": true
+        },
+        {
+          "text": ". Most of these are probably blood-borne from the mouth. Look hard anyway: the teeth, the heart with an echo, and the lungs, including a bubble study for a pulmonary arteriovenous malformation in hereditary haemorrhagic telangiectasia."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-brabs-cyanotic",
+      "content": [
+        {
+          "text": "A child over two with "
+        },
+        {
+          "text": "cyanotic congenital heart disease",
+          "bold": true
+        },
+        {
+          "text": " (tetralogy of Fallot) and a new headache or focal deficit has a brain abscess until proven otherwise. The right-to-left shunt sends venous blood, and its bacteria, past the lung's filter straight to the brain."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-brabs-organisms",
+      "caption": "Organisms by setting",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Usual organisms"
+      ],
+      "rows": [
+        {
+          "id": "r-community",
+          "cells": [
+            "Community-acquired, immunocompetent",
+            "Streptococci, especially the S. anginosus (milleri) group, and mouth anaerobes; often mixed"
+          ]
+        },
+        {
+          "id": "r-otogenic",
+          "cells": [
+            "Ear source",
+            "Streptococci, anaerobes, Enterobacterales, sometimes Pseudomonas"
+          ]
+        },
+        {
+          "id": "r-trauma",
+          "cells": [
+            "Trauma or neurosurgery",
+            "S. aureus (including MRSA), Pseudomonas and other gram-negatives"
+          ]
+        },
+        {
+          "id": "r-hiv",
+          "cells": [
+            "HIV with a low CD4 count",
+            "Toxoplasma gondii first; also TB, Nocardia, Cryptococcus, lymphoma as a mimic"
+          ]
+        },
+        {
+          "id": "r-transplant",
+          "cells": [
+            "Transplant, neutropenia, steroids",
+            "Nocardia, Aspergillus and other moulds, Listeria, Candida, TB"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-brabs-india-source",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "chronic suppurative otitis media",
+          "bold": true
+        },
+        {
+          "text": " is a leading source of brain abscess, so an ear with a long history of foul discharge and a new headache is a warning sign; uncorrected "
+        },
+        {
+          "text": "cyanotic heart disease",
+          "bold": true
+        },
+        {
+          "text": " is the other common source in children. Tuberculoma and tuberculous abscess, and "
+        },
+        {
+          "text": "neurocysticercosis",
+          "bold": true
+        },
+        {
+          "text": ", are the commonest ring-enhancing lesions in Indian adults and must be in every differential."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition 2019",
+        "Garg RK. Neurocysticercosis. Postgrad Med J 1998;74:321-6",
+        "Rajshekhar V, Chandy MJ. Diagnostic criteria for solitary cysticercus granuloma. Acta Neurol Scand 1997"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-source",
+      "questionId": "q-brabs-source"
+    },
+    {
+      "type": "heading",
+      "id": "h-brabs-scan",
+      "level": 1,
+      "text": "Clinical picture and the scan",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-clinical",
+      "content": [
+        {
+          "text": "The picture is that of a "
+        },
+        {
+          "text": "growing mass, not of an infection",
+          "bold": true
+        },
+        {
+          "text": ". Headache is the commonest symptom and is often the only one. The classic triad of headache, fever and a focal deficit is present in "
+        },
+        {
+          "text": "under half",
+          "bold": true
+        },
+        {
+          "text": "; fever is absent in about half, and the white count and CRP may be normal. Seizures, vomiting, papilloedema and drowsiness follow as the mass grows. A normal temperature does not rule out an abscess."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-brabs-rupture",
+      "title": "Where people go wrong: the sudden worsening",
+      "content": [
+        {
+          "text": "A patient with a known abscess who suddenly develops a "
+        },
+        {
+          "text": "severe headache, neck stiffness and falling consciousness",
+          "bold": true
+        },
+        {
+          "text": " has not merely \"got worse\". The abscess has likely "
+        },
+        {
+          "text": "ruptured into the ventricle",
+          "bold": true
+        },
+        {
+          "text": ", giving ventriculitis with a high death rate. Scan at once and call the neurosurgeon: it needs urgent drainage and often an external ventricular drain."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-lp",
+      "content": [
+        {
+          "text": "Do not do a lumbar puncture",
+          "bold": true
+        },
+        {
+          "text": " when an abscess is suspected. The mass can cause herniation when CSF is removed, and the CSF rarely grows the organism anyway. Scan first, as for any patient with focal signs before a tap (see the note on acute bacterial meningitis)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-mri",
+      "content": [
+        {
+          "text": "MRI with contrast and diffusion-weighted imaging is the test of choice. A mature abscess is a "
+        },
+        {
+          "text": "thin, smooth ring of enhancement",
+          "bold": true
+        },
+        {
+          "text": " with oedema around it. Its pus is thick, so water cannot move: the centre is "
+        },
+        {
+          "text": "bright on DWI with a low ADC (restricted diffusion)",
+          "bold": true
+        },
+        {
+          "text": ". A necrotic tumour or metastasis usually has a thick, irregular rim and a centre that does not restrict. CT with contrast is the fallback where MRI is not available, but it misses early cerebritis."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-brabs-mri-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "255bb29bee4aac7c040010310b194769e8ac23b969564405b6c79b53e0105a07",
+        "width": 782,
+        "height": 234
+      },
+      "alt": "Four axial MRI brain images side by side, labelled T1, T2, DWI and CE. A left frontal round lesion contains a small pocket of black gas at the top. On T1 it is dark and circled in red; on T2 it is bright with bright swelling around it; on DWI part of the lesion is very bright, marked by an arrow; on the contrast image a thin smooth enhancing ring is circled and measured about 4.5 by 2.9 cm.",
+      "caption": [
+        {
+          "text": "A frontal brain abscess on MRI. The "
+        },
+        {
+          "text": "contrast image (CE)",
+          "bold": true
+        },
+        {
+          "text": " shows a thin, smooth ring; the "
+        },
+        {
+          "text": "DWI",
+          "bold": true
+        },
+        {
+          "text": " image shows bright pus that cannot diffuse. The black pocket at the top is gas, which points to gas-forming organisms or a communication with a sinus."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI of a frontal brain abscess: T1, T2, DWI and contrast-enhanced (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13280670/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Front Surg 2026;13:1782105, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-dwi",
+      "questionId": "q-brabs-dwi"
+    },
+    {
+      "type": "trap",
+      "id": "b-brabs-lp-trap",
+      "title": "Where people go wrong: chasing a diagnosis in the CSF",
+      "content": [
+        {
+          "text": "Fever, headache and a stiff neck send many residents straight to the lumbar puncture tray. "
+        },
+        {
+          "text": "In a patient with focal signs, papilloedema or reduced consciousness, scan before any tap.",
+          "bold": true
+        },
+        {
+          "text": " If the scan shows an abscess, the tap is not done at all: the organism comes from the pus, the blood or the source."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-brabs-ddx",
+      "caption": "Ring-enhancing lesions: telling them apart",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Clues"
+      ],
+      "rows": [
+        {
+          "id": "r-abscess",
+          "cells": [
+            "Pyogenic abscess",
+            "Thin smooth ring, thinner towards the ventricle; restricted diffusion in the centre"
+          ]
+        },
+        {
+          "id": "r-gbm",
+          "cells": [
+            "Glioblastoma",
+            "Thick irregular rim, no central restriction, older adult"
+          ]
+        },
+        {
+          "id": "r-mets",
+          "cells": [
+            "Metastases",
+            "Many, at the grey-white junction, known cancer, no central restriction"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            "Tuberculoma",
+            "Often small, many, at the base; a tuberculous abscess can restrict; TB elsewhere"
+          ]
+        },
+        {
+          "id": "r-ncc",
+          "cells": [
+            "Neurocysticercosis",
+            "Under 2 cm, a scolex as a dot inside the cyst, seizures, often single in India"
+          ]
+        },
+        {
+          "id": "r-toxo",
+          "cells": [
+            "Toxoplasmosis",
+            "HIV with CD4 below 100, many, basal ganglia; eccentric target sign"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-lp",
+      "questionId": "q-brabs-lp"
+    },
+    {
+      "type": "heading",
+      "id": "h-brabs-treat",
+      "level": 1,
+      "text": "Aspirate, then treat",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-aspirate",
+      "content": [
+        {
+          "text": "Neurosurgical aspiration",
+          "bold": true
+        },
+        {
+          "text": " (stereotactic, through a burr hole) is the key step for most abscesses: it gives pus for Gram stain, culture and molecular tests, and it shrinks the mass. Open excision is kept for abscesses near the surface, many-chambered ones, those with a foreign body or gas from a fistula, and those that do not shrink after repeated aspiration. Small abscesses (often under about 2.5 cm), early cerebritis, many deep abscesses or a patient too sick for surgery may be treated with antibiotics alone, with close repeat imaging."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-timing",
+      "content": [
+        {
+          "text": "ESCMID 2024 advises taking "
+        },
+        {
+          "text": "blood cultures",
+          "bold": true
+        },
+        {
+          "text": " first in everyone. If the patient is stable, without sepsis or impending herniation, and aspiration can happen soon (within about a day), antibiotics may wait until the pus is taken, because one dose can make the culture sterile. A sick patient gets antibiotics at once."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-brabs-regimen",
+      "caption": "Empirical regimens (ESCMID 2024 and ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Empirical regimen"
+      ],
+      "rows": [
+        {
+          "id": "r-community",
+          "cells": [
+            "Community-acquired, immunocompetent",
+            "Ceftriaxone 2 g 12-hourly or cefotaxime, plus metronidazole"
+          ]
+        },
+        {
+          "id": "r-post-op",
+          "cells": [
+            "After neurosurgery or penetrating trauma",
+            "Vancomycin (or linezolid) plus meropenem, or plus ceftazidime or cefepime"
+          ]
+        },
+        {
+          "id": "r-hiv",
+          "cells": [
+            "HIV with low CD4 count and ring lesions",
+            "Treat for toxoplasma (pyrimethamine with sulfadiazine, or high-dose co-trimoxazole) and rescan in about two weeks"
+          ]
+        },
+        {
+          "id": "r-transplant",
+          "cells": [
+            "Transplant or other severe immunosuppression",
+            "Add co-trimoxazole for Nocardia and voriconazole for Aspergillus, guided by aspiration"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-brabs-third-gen",
+      "content": [
+        {
+          "text": "The backbone of an empirical regimen is "
+        },
+        {
+          "text": "a third-generation cephalosporin plus metronidazole",
+          "bold": true
+        },
+        {
+          "text": ": the cephalosporin for streptococci and gram-negatives, metronidazole for anaerobes, both crossing into the brain well. Switch to the narrowest drug the culture allows, because the course is long."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-duration",
+      "content": [
+        {
+          "text": "Treatment is long: usually "
+        },
+        {
+          "text": "6 to 8 weeks",
+          "bold": true
+        },
+        {
+          "text": ", IV for at least the first two weeks. ESCMID 2024 allows a "
+        },
+        {
+          "text": "switch to oral drugs after about two weeks",
+          "bold": true
+        },
+        {
+          "text": " of IV therapy in suitable patients, using drugs that reach the brain well (for example amoxicillin, metronidazole, co-trimoxazole, linezolid, fluoroquinolones as the culture allows). Repeat imaging guides the end: a little enhancement can persist for months after cure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-regimen",
+      "questionId": "q-brabs-regimen"
+    },
+    {
+      "type": "list",
+      "id": "b-brabs-adjuncts",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-source",
+          "text": [
+            {
+              "text": "Control the source",
+              "bold": true
+            },
+            {
+              "text": ": ENT surgery for mastoiditis or sinusitis, dental extraction, an echo for endocarditis."
+            }
+          ]
+        },
+        {
+          "id": "i-steroid",
+          "text": [
+            {
+              "text": "Dexamethasone",
+              "bold": true
+            },
+            {
+              "text": " only for severe oedema with mass effect or impending herniation, for the shortest time; it slows capsule formation and lowers antibiotic entry."
+            }
+          ]
+        },
+        {
+          "id": "i-seizure",
+          "text": [
+            {
+              "text": "Treat seizures",
+              "bold": true
+            },
+            {
+              "text": "; whether to start an antiepileptic as prophylaxis is decided case by case."
+            }
+          ]
+        },
+        {
+          "id": "i-rescan",
+          "text": [
+            {
+              "text": "Rescan",
+              "bold": true
+            },
+            {
+              "text": " within one to two weeks, or at once if the patient worsens; an abscess that grows needs repeat aspiration or excision."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-brabs-india-icmr",
+      "content": [
+        {
+          "text": "The ICMR syndromic guideline gives "
+        },
+        {
+          "text": "ceftriaxone plus metronidazole",
+          "bold": true
+        },
+        {
+          "text": " for community-acquired brain abscess and keeps meropenem with vancomycin for post-neurosurgical infection. In India, a lesion that is small, single and seizure-presenting is more often "
+        },
+        {
+          "text": "neurocysticercosis or a tuberculoma",
+          "bold": true
+        },
+        {
+          "text": " than a pyogenic abscess: no fever, a scolex or a TB history changes the whole plan, so do not aspirate every ring."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition 2019"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-brabs-lesson",
+      "title": "Headache and a discharging ear",
+      "minutes": 6,
+      "reason": "Brain abscess care is a run of decisions in a fixed order: recognise the mass, avoid the tap, image well, get pus, choose the regimen, then catch the complication. Making each call teaches the order better than reading it.",
+      "intro": "Walk one patient from the casualty bed to the neurosurgical ward.",
+      "case": [
+        {
+          "text": "A 22-year-old man has had a "
+        },
+        {
+          "text": "foul discharge from his left ear for years",
+          "bold": true
+        },
+        {
+          "text": ". For 12 days he has had a worsening headache. Today he vomited twice. Temperature 37.6 °C."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "The resident wants to do a lumbar puncture for meningitis. What do you do first?",
+          "adds": "On examination: drowsy but obeys, mild neck stiffness, left-sided past-pointing and ataxia.",
+          "hint": "Look at the neurological signs before reaching for the needle.",
+          "why": [
+            {
+              "text": "Cerebellar signs and drowsiness mean a posterior fossa mass. "
+            },
+            {
+              "text": "Scan before any tap",
+              "bold": true
+            },
+            {
+              "text": "; take blood cultures now."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-scan",
+              "text": "Blood cultures, then an urgent contrast MRI (or CT) of the brain",
+              "right": true
+            },
+            {
+              "id": "op-lp",
+              "text": "Lumbar puncture now, then a scan",
+              "why": "Removing CSF below a cerebellar mass can cause herniation."
+            },
+            {
+              "id": "op-ent",
+              "text": "Admit under ENT for ear toilet and drops",
+              "why": "The ear is the source, but the headache and ataxia mean the brain is already involved."
+            },
+            {
+              "id": "op-steroid",
+              "text": "Start dexamethasone for meningitis",
+              "why": "Steroids before a diagnosis can hide a lymphoma and slow abscess healing."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-scan",
+          "prompt": "The MRI shows a 3.5 cm left cerebellar ring lesion. Sort each finding: favours abscess, or favours tumour?",
+          "hint": "Ask what thick pus does to water and how the capsule forms.",
+          "why": [
+            {
+              "text": "Pus restricts diffusion and the capsule is thin and smooth. Tumours have thick, irregular rims and a centre that does not restrict."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-abscess",
+              "label": "Favours abscess"
+            },
+            {
+              "id": "bin-tumour",
+              "label": "Favours tumour"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-dwi",
+              "text": "Centre bright on DWI, dark on ADC",
+              "bin": "bin-abscess",
+              "why": "Restricted diffusion is the hallmark of pus."
+            },
+            {
+              "id": "it-thin",
+              "text": "Thin, smooth enhancing ring",
+              "bin": "bin-abscess",
+              "why": "A collagen capsule is thin and even."
+            },
+            {
+              "id": "it-thick",
+              "text": "Thick, nodular, irregular rim",
+              "bin": "bin-tumour",
+              "why": "Irregular solid tumour lines a necrotic glioma or metastasis."
+            },
+            {
+              "id": "it-nodwi",
+              "text": "Centre dark on DWI",
+              "bin": "bin-tumour",
+              "why": "Necrotic tumour fluid moves freely."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-pus",
+          "prompt": "He is drowsy, the fourth ventricle is compressed and blood cultures are drawn. What next?",
+          "hint": "One step both diagnoses and treats.",
+          "why": [
+            {
+              "text": "Urgent neurosurgical aspiration or excision",
+              "bold": true
+            },
+            {
+              "text": ", with empirical antibiotics started now because he is deteriorating."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-aspirate",
+              "text": "Start antibiotics and arrange urgent neurosurgical drainage",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Antibiotics alone and rescan in two weeks",
+              "why": "A large posterior fossa abscess in a drowsy patient can block the fourth ventricle; it needs drainage now."
+            },
+            {
+              "id": "op-biopsy",
+              "text": "Wait for blood culture results before any treatment",
+              "why": "He is worsening; delay risks herniation."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "Which empirical regimen do you start?",
+          "hint": "An ear source: think streptococci, anaerobes and gram-negatives.",
+          "why": [
+            {
+              "text": "Ceftriaxone plus metronidazole",
+              "bold": true
+            },
+            {
+              "text": " covers streptococci, anaerobes and Enterobacterales. Some add an antipseudomonal cephalosporin when the ear has grown Pseudomonas before."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cefmet",
+              "text": "Ceftriaxone plus metronidazole",
+              "right": true
+            },
+            {
+              "id": "op-vanmero",
+              "text": "Vancomycin plus meropenem",
+              "why": "Kept for abscesses after surgery or trauma; more than he needs."
+            },
+            {
+              "id": "op-cipro",
+              "text": "Ciprofloxacin ear drops and oral ciprofloxacin",
+              "why": "Treats the ear, not the brain."
+            },
+            {
+              "id": "op-cef",
+              "text": "Ceftriaxone alone",
+              "why": "Misses the anaerobes from a chronic ear."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-rupture",
+          "prompt": "On day 4 he suddenly develops a severe headache, neck stiffness and his GCS falls to 9. What has happened?",
+          "adds": "Day 4: GCS 9, marked neck stiffness, temperature 39 °C.",
+          "why": [
+            {
+              "text": "The capsule is thinnest on the ventricular side."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Rupture into the ventricle (ventriculitis).",
+              "bold": true
+            },
+            {
+              "text": " Urgent scan, neurosurgical drainage and often an external ventricular drain; continue IV antibiotics. Mortality is high."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A chronic discharging ear with headache and cerebellar signs means a cerebellar abscess until proven otherwise. Take blood cultures and scan before any lumbar puncture. On MRI an abscess has a thin smooth ring and a centre that is bright on DWI; tumours have thick rims without restriction. A drowsy patient with a compressed fourth ventricle needs antibiotics now and urgent neurosurgical drainage. Start ceftriaxone plus metronidazole. A sudden severe headache, neck stiffness and falling GCS mean rupture into the ventricle: urgent scan and drainage."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-hiv",
+      "questionId": "q-brabs-hiv"
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-duration",
+      "questionId": "q-brabs-duration"
+    },
+    {
+      "type": "heading",
+      "id": "h-brabs-empyema",
+      "level": 1,
+      "text": "Subdural empyema and epidural abscess",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-sde",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "subdural empyema",
+          "bold": true
+        },
+        {
+          "text": " is pus between the dura and the arachnoid. Nothing in that space stops it, so it "
+        },
+        {
+          "text": "spreads over a whole hemisphere within hours",
+          "bold": true
+        },
+        {
+          "text": " and inflames the cortex and its veins. The usual patient is an adolescent or young man with "
+        },
+        {
+          "text": "frontal sinusitis",
+          "bold": true
+        },
+        {
+          "text": "; ear infection, trauma and surgery are other sources. Within a day or two of a sinus headache come high fever, a stiff neck, then focal seizures, hemiparesis and drowsiness."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-brabs-emergency",
+      "content": [
+        {
+          "text": "Subdural empyema is a neurosurgical emergency.",
+          "bold": true
+        },
+        {
+          "text": " It needs drainage within hours, usually by craniotomy rather than burr holes, plus IV antibiotics (a third-generation cephalosporin, metronidazole and vancomycin until the culture is known). Delay costs brain, and cortical vein thrombosis adds infarcts."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-sde-imaging",
+      "content": [
+        {
+          "text": "MRI shows a thin "
+        },
+        {
+          "text": "crescent of fluid over the hemisphere or along the falx",
+          "bold": true
+        },
+        {
+          "text": " that restricts on DWI. It is easily missed on CT, which may look nearly normal early. A lumbar puncture is dangerous and adds nothing."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-brabs-sde-trap",
+      "title": "Where people go wrong: a normal CT in a septic teenager",
+      "content": [
+        {
+          "text": "A teenager with sinusitis, fever, a stiff neck and a new focal seizure has a "
+        },
+        {
+          "text": "CT that looks almost normal",
+          "bold": true
+        },
+        {
+          "text": ". It is tempting to tap for meningitis. "
+        },
+        {
+          "text": "A thin subdural collection is easily missed on CT.",
+          "bold": true
+        },
+        {
+          "text": " Get an MRI with DWI before any tap, and look at the frontal sinuses."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-brabs-epidural",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "cranial epidural abscess",
+          "bold": true
+        },
+        {
+          "text": " sits between the skull and the dura. The dura is stuck firmly to the bone, so it spreads slowly, as a lens-shaped collection, with headache and fever over weeks. It usually follows sinusitis, mastoiditis or a craniotomy. "
+        },
+        {
+          "text": "Pott puffy tumour",
+          "bold": true
+        },
+        {
+          "text": " is a soft swelling on the forehead from frontal bone osteomyelitis with pus under the periosteum; it often sits over an epidural or subdural collection. Treatment is surgical drainage with the same antibiotics."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-brabs-q-sde",
+      "questionId": "q-brabs-sde"
+    },
+    {
+      "type": "summary",
+      "id": "b-brabs-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Brain abscess: cerebritis becomes a capsule in about two weeks; the capsule is thinnest towards the ventricle."
+            }
+          ]
+        },
+        {
+          "id": "p-routes",
+          "text": [
+            {
+              "text": "Ear: temporal or cerebellar. Sinus or teeth: frontal. Blood: many, grey-white junction. Cyanotic heart disease bypasses the lung."
+            }
+          ]
+        },
+        {
+          "id": "p-clinical",
+          "text": [
+            {
+              "text": "Headache is the commonest symptom; the triad and fever are often absent."
+            }
+          ]
+        },
+        {
+          "id": "p-lp",
+          "text": [
+            {
+              "text": "No lumbar puncture. MRI: thin smooth ring with restricted diffusion in the centre."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "In India think CSOM, cyanotic heart disease, tuberculoma and neurocysticercosis."
+            }
+          ]
+        },
+        {
+          "id": "p-aspirate",
+          "text": [
+            {
+              "text": "Aspirate most abscesses for diagnosis and drainage; blood cultures first."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "Ceftriaxone or cefotaxime plus metronidazole; vancomycin plus meropenem after surgery or trauma; toxoplasma treatment in advanced HIV."
+            }
+          ]
+        },
+        {
+          "id": "p-duration",
+          "text": [
+            {
+              "text": "6 to 8 weeks; oral switch after about two weeks if stable (ESCMID 2024). Steroids only for dangerous oedema."
+            }
+          ]
+        },
+        {
+          "id": "p-sde",
+          "text": [
+            {
+              "text": "Subdural empyema: teenager, frontal sinusitis, seizures and hemiparesis; MRI and drainage within hours."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-brabs-source",
+      "stem": "A 19-year-old with years of foul-smelling discharge from the right ear now has 10 days of headache and vomiting. Where is the abscess most likely to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right temporal lobe or right cerebellum"
+        },
+        {
+          "key": "B",
+          "text": "Left frontal lobe"
+        },
+        {
+          "key": "C",
+          "text": "Multiple, at the grey-white junction"
+        },
+        {
+          "key": "D",
+          "text": "Brainstem"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Frontal abscesses are common, but they come from the sinuses and teeth, not the ear.",
+          "C": "Many abscesses at the grey-white junction are blood-borne, from endocarditis or a lung source, not from the ear.",
+          "D": "The brainstem is close to the ear but is rarely the site; the infection reaches the temporal lobe or cerebellum through bone first."
+        },
+        "whyRight": "Chronic otitis media and mastoiditis spread through bone and veins to the nearest brain: the temporal lobe above or the cerebellum behind, on the same side.",
+        "memoryCues": [
+          "Ear: temporal or cerebellar. Sinus: frontal. Blood: many."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Sinus or dental source.",
+          "C": "Blood-borne pattern.",
+          "D": "Rare site."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 140"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "brain-abscess",
+        "source"
+      ],
+      "teaches": [
+        "b-brabs-routes"
+      ]
+    },
+    {
+      "id": "q-brabs-dwi",
+      "stem": "A 55-year-old has a 3 cm ring-enhancing lesion in the left parietal lobe. Which MRI finding most favours a pyogenic abscess over a necrotic glioblastoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bright centre on DWI with a low ADC"
+        },
+        {
+          "key": "B",
+          "text": "Surrounding vasogenic oedema"
+        },
+        {
+          "key": "C",
+          "text": "Ring enhancement after contrast"
+        },
+        {
+          "key": "D",
+          "text": "Mass effect with midline shift"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Oedema looks like a sign of inflammation, but tumours and metastases cause just as much of it.",
+          "C": "Ring enhancement defines the problem, it does not solve it: abscess, tumour, metastasis, tuberculoma and toxoplasma can all show a ring.",
+          "D": "Any large mass shifts the midline; it says nothing about what it is made of."
+        },
+        "whyRight": "Thick pus restricts the movement of water, so an abscess cavity is bright on DWI with a low ADC. The necrotic centre of a tumour usually does not restrict.",
+        "memoryCues": [
+          "Pus restricts: bright DWI, dark ADC."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Tumours swell too.",
+          "C": "Shared by many lesions.",
+          "D": "Non-specific."
+        },
+        "references": [
+          {
+            "source": "ESCMID guidelines on the management of brain abscess, 2024"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 140"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brain-abscess",
+        "mri"
+      ],
+      "teaches": [
+        "b-brabs-mri"
+      ]
+    },
+    {
+      "id": "q-brabs-lp",
+      "stem": "A 30-year-old with right ear discharge has headache, fever and a right-sided limb ataxia. A CT shows a 3 cm ring-enhancing lesion in the right cerebellar hemisphere. What is the next step to find the organism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stereotactic or open neurosurgical aspiration"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture for CSF culture"
+        },
+        {
+          "key": "C",
+          "text": "Sputum culture"
+        },
+        {
+          "key": "D",
+          "text": "Wait for blood culture before any further step"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A tap is the routine test for CNS infection, so it feels like the way to the organism. But a posterior fossa mass makes herniation likely, and the CSF rarely grows the bug.",
+          "C": "Sputum makes sense for a lung source; here the source is the ear.",
+          "D": "Blood cultures should be taken, and are positive in a minority. They do not replace aspiration, which treats as well as diagnoses."
+        },
+        "whyRight": "The pus itself gives the organism and draining it lowers the pressure. A cerebellar abscess near the fourth ventricle needs neurosurgery urgently.",
+        "memoryCues": [
+          "Abscess: the bug comes from the pus, never from a tap."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risks herniation; low yield.",
+          "C": "Wrong source.",
+          "D": "Take them, but aspirate."
+        },
+        "references": [
+          {
+            "source": "ESCMID guidelines on the management of brain abscess, 2024"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 140"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brain-abscess",
+        "lumbar-puncture"
+      ],
+      "teaches": [
+        "b-brabs-lp",
+        "b-brabs-lp-trap"
+      ]
+    },
+    {
+      "id": "q-brabs-regimen",
+      "stem": "A 35-year-old woman with recent frontal sinusitis has a single 3.5 cm frontal abscess. She is not immunosuppressed and has not had surgery. What empirical regimen fits after aspiration?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone plus metronidazole"
+        },
+        {
+          "key": "B",
+          "text": "Ceftriaxone alone"
+        },
+        {
+          "key": "C",
+          "text": "Vancomycin plus meropenem"
+        },
+        {
+          "key": "D",
+          "text": "Amoxicillin-clavulanate by mouth"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ceftriaxone is the meningitis drug and covers streptococci well, but a sinus or dental source carries anaerobes that it misses.",
+          "C": "This broad regimen is for abscesses after neurosurgery or trauma, where S. aureus and Pseudomonas are likely; here it is more than needed.",
+          "D": "An oral drug feels reasonable for an abscess elsewhere, but the first weeks of a brain abscess need high-dose IV drugs that reach the brain."
+        },
+        "whyRight": "A community-acquired abscess from a sinus source holds streptococci and anaerobes, sometimes gram-negatives. A third-generation cephalosporin with metronidazole covers them all and penetrates the brain.",
+        "memoryCues": [
+          "Community brain abscess: cephalosporin plus metronidazole."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses anaerobes.",
+          "C": "Kept for post-surgical or trauma cases.",
+          "D": "Not for the start."
+        },
+        "references": [
+          {
+            "source": "ESCMID guidelines on the management of brain abscess, 2024"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "brain-abscess",
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-brabs-regimen",
+        "b-brabs-third-gen"
+      ]
+    },
+    {
+      "id": "q-brabs-hiv",
+      "stem": "A man with HIV, CD4 count 60 cells/µL, not on ART, has three ring-enhancing lesions in the basal ganglia and his toxoplasma IgG is positive. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat for toxoplasmosis and rescan in about two weeks"
+        },
+        {
+          "key": "B",
+          "text": "Stereotactic aspiration of the largest lesion now"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone plus metronidazole"
+        },
+        {
+          "key": "D",
+          "text": "Start ART today and watch"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "In a pyogenic abscess, aspiration is right. But toxoplasmosis is so likely in this picture that a trial of treatment comes first; biopsy is for lesions that do not shrink.",
+          "C": "The usual brain abscess regimen fits an immunocompetent host; it does nothing for toxoplasma.",
+          "D": "ART is needed, but starting it before treating an active CNS infection risks a dangerous immune reconstitution reaction; it follows in about two weeks."
+        },
+        "whyRight": "Many ring lesions in the basal ganglia with a CD4 count under 100 and a positive toxoplasma IgG are treated empirically for toxoplasmosis. A clear response on the scan in about two weeks confirms it; no response means biopsy for lymphoma or another cause.",
+        "memoryCues": [
+          "HIV, low CD4, ring lesions: treat toxo, rescan at two weeks."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Biopsy only if no response.",
+          "C": "Wrong target.",
+          "D": "ART follows treatment."
+        },
+        "references": [
+          {
+            "source": "NIH/CDC/HIVMA-IDSA Guidelines for Opportunistic Infections in Adults and Adolescents with HIV"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brain-abscess",
+        "hiv",
+        "toxoplasmosis"
+      ],
+      "teaches": [
+        "b-brabs-regimen"
+      ]
+    },
+    {
+      "id": "q-brabs-duration",
+      "stem": "A brain abscess has been aspirated and grew S. anginosus. After two weeks of IV ceftriaxone and metronidazole the patient is well and the abscess is shrinking. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consider oral step-down and continue to about 6 to 8 weeks in total, guided by imaging"
+        },
+        {
+          "key": "B",
+          "text": "Stop all antibiotics now"
+        },
+        {
+          "key": "C",
+          "text": "Continue IV until the scan shows no enhancement at all"
+        },
+        {
+          "key": "D",
+          "text": "Add dexamethasone for 6 weeks"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The patient is well, so stopping feels safe. But two weeks is far too short for a walled-off cavity, and relapse is common.",
+          "C": "Waiting for every bit of enhancement to go seems thorough, but enhancement can last months after cure and is not a reason to keep a line in.",
+          "D": "Steroids help only short-term with severe oedema; they slow healing and cut antibiotic entry."
+        },
+        "whyRight": "Brain abscess treatment runs about 6 to 8 weeks. ESCMID 2024 allows an oral switch after about two weeks of IV therapy in a patient who is doing well, with drugs that reach the brain. Imaging and the clinical course decide the end.",
+        "memoryCues": [
+          "Brain abscess: 6 to 8 weeks; oral after 2 in a stable patient."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Far too short.",
+          "C": "Enhancement outlasts infection.",
+          "D": "Steroids are short-term only."
+        },
+        "references": [
+          {
+            "source": "ESCMID guidelines on the management of brain abscess, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brain-abscess",
+        "duration"
+      ],
+      "teaches": [
+        "b-brabs-duration"
+      ]
+    },
+    {
+      "id": "q-brabs-sde",
+      "stem": "A 16-year-old boy had frontal sinusitis a week ago. Over the past day he developed high fever, neck stiffness, right-sided focal seizures and right arm weakness. CT shows only frontal sinus opacification. What should happen next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent contrast MRI with DWI and neurosurgical review"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture for meningitis"
+        },
+        {
+          "key": "C",
+          "text": "Oral amoxicillin-clavulanate for sinusitis"
+        },
+        {
+          "key": "D",
+          "text": "EEG and an antiepileptic, then outpatient review"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fever with a stiff neck shouts meningitis, but focal seizures and weakness after sinusitis point to a subdural empyema, where a tap risks herniation.",
+          "C": "The sinusitis is real, but he now has cortical signs; oral antibiotics for the sinus will not reach a subdural collection.",
+          "D": "The seizures need treating, but they are a sign of the cause, not the diagnosis."
+        },
+        "whyRight": "Sinusitis, then fever, meningism, focal seizures and hemiparesis in an adolescent is a subdural empyema until proven otherwise. CT can miss it; MRI with DWI shows the crescent, and drainage is urgent.",
+        "memoryCues": [
+          "Teen, sinus, seizures, weakness: subdural empyema; MRI and the surgeon tonight."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Dangerous and unhelpful.",
+          "C": "Misses the intracranial pus.",
+          "D": "Treats the symptom only."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 140"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "subdural-empyema",
+        "emergency"
+      ],
+      "teaches": [
+        "b-brabs-sde",
+        "b-brabs-sde-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-brabs-def",
+      "front": "How long does cerebritis take to become a capsule?",
+      "back": "About two weeks. The capsule is thinner towards the ventricle, so abscesses rupture inward.",
+      "sourceBlockId": "b-brabs-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-ear",
+      "front": "Brain abscess site from a chronic ear?",
+      "back": "Temporal lobe or cerebellum on the same side.",
+      "sourceBlockId": "b-brabs-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-sinus",
+      "front": "Brain abscess site from frontal sinusitis or teeth?",
+      "back": "Frontal lobe.",
+      "sourceBlockId": "b-brabs-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-blood",
+      "front": "Pattern of a blood-borne brain abscess?",
+      "back": "Often many, at the grey-white junction in the middle cerebral artery territory.",
+      "sourceBlockId": "b-brabs-routes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-cyanotic",
+      "front": "Why do children with tetralogy of Fallot get brain abscesses?",
+      "back": "The right-to-left shunt carries venous bacteria past the lung's filter to the brain.",
+      "sourceBlockId": "b-brabs-cyanotic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-clinical",
+      "front": "How often is the classic triad present in brain abscess?",
+      "back": "In under half. Headache is commonest; fever is absent in about half.",
+      "sourceBlockId": "b-brabs-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-rupture",
+      "front": "Known abscess, sudden severe headache, stiff neck, falling GCS?",
+      "back": "Rupture into the ventricle: urgent scan and drainage, often an external ventricular drain.",
+      "sourceBlockId": "b-brabs-rupture",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-lp",
+      "front": "Lumbar puncture in suspected brain abscess?",
+      "back": "No: risk of herniation and the CSF rarely grows the organism.",
+      "sourceBlockId": "b-brabs-lp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-dwi",
+      "front": "Abscess or necrotic tumour on DWI?",
+      "back": "Abscess pus restricts: bright DWI, low ADC. Necrotic tumour usually does not.",
+      "sourceBlockId": "b-brabs-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-ncc",
+      "front": "Small ring lesion under 2 cm with a dot inside, seizures, in India?",
+      "back": "Neurocysticercosis: the dot is the scolex.",
+      "sourceBlockId": "b-brabs-ddx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-aspirate",
+      "front": "Why aspirate a brain abscess?",
+      "back": "It gives the organism and drains the mass; repeated if it regrows.",
+      "sourceBlockId": "b-brabs-aspirate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-regimen",
+      "front": "Empirical regimen for a community-acquired brain abscess?",
+      "back": "Ceftriaxone or cefotaxime plus metronidazole. After neurosurgery or trauma: vancomycin plus meropenem.",
+      "sourceBlockId": "b-brabs-regimen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-toxo",
+      "front": "HIV, CD4 below 100, many ring lesions?",
+      "back": "Treat toxoplasmosis empirically and rescan in about two weeks; biopsy if no response.",
+      "sourceBlockId": "b-brabs-regimen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-duration",
+      "front": "Duration of brain abscess treatment?",
+      "back": "About 6 to 8 weeks; oral step-down after about two weeks of IV in stable patients (ESCMID 2024).",
+      "sourceBlockId": "b-brabs-duration",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-steroid",
+      "front": "When is dexamethasone given in brain abscess?",
+      "back": "Only for severe oedema with mass effect or impending herniation, briefly.",
+      "sourceBlockId": "b-brabs-adjuncts",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-sde",
+      "front": "Typical patient with subdural empyema?",
+      "back": "Adolescent or young man with frontal sinusitis; fever, meningism, focal seizures, hemiparesis.",
+      "sourceBlockId": "b-brabs-sde",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-sde-rx",
+      "front": "Treatment of subdural empyema?",
+      "back": "Neurosurgical drainage within hours, usually craniotomy, plus cephalosporin, metronidazole and vancomycin.",
+      "sourceBlockId": "b-brabs-emergency",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brabs-pott",
+      "front": "Pott puffy tumour?",
+      "back": "Forehead swelling from frontal bone osteomyelitis with subperiosteal pus, often over an intracranial collection.",
+      "sourceBlockId": "b-brabs-epidural",
+      "kind": "manual"
+    }
+  ]
+}

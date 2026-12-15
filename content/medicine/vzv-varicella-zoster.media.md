@@ -39,3 +39,12 @@ None.
 9. IAP ACVIP varicella schedule (two doses, 15 months and 3 to 6 months later or at 4 to 6 years); India serosurvey
    source (Lokeshwar et al., Indian Pediatr 2000): confirm citation.
 10. Steroids do not prevent PHN (Cochrane 2023 review).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Items 1 to 6, 10: consistent with CDC/ACIP varicella guidance, RCOG GTG 13, UKHSA 2023 and Cochrane; no change.
+- Item 7: "up to a third of over-80s" not verified; replaced with "rare under 50 and steadily commoner with each decade".
+- Item 8: ACIP 2022: RZV for 50+ and 19+ immunodeficient/immunosuppressed (FDA label 18+). Note keeps ACIP 19. India source replaced: API "Indian Consensus Guidelines on Adult Immunization" (2024 first edition; 2026 update recommends RZV at 50+ and 18+ high-risk/immunocompromised); India block updated to say so. The "2023 update" title could not be found.
+- Fixed: localised zoster in a healthy patient needs standard precautions with lesions covered (CDC isolation guideline), not contact precautions.
+- Item 9: IAP schedule kept generic (two doses); Lokeshwar et al. Indian Pediatr 2000;37:714-9 matches memory, not re-fetched.
+- Consistent with `enceph-viral-hsv` (IV acyclovir 10 mg/kg 8-hourly; steroids often added for vasculopathy).

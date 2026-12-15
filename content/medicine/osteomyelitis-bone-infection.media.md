@@ -46,3 +46,22 @@ view." (article: "Pott Disease: A Tale of Two Cases").
 6. IWGDF/IDSA 2023: ulcer size over 2 cm², ESR above about 70 mm/h, antibiotics-alone criteria, durations.
 7. OVIVA figures: 1,054 patients, failure 13.2% oral versus 14.6% IV at one year.
 8. Linezolid blood count monitoring after 2 weeks; ICMR AMRSN fluoroquinolone resistance in gram-negative rods.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: IDSA 2015 native vertebral osteomyelitis (Berbari, CID 2015): blood cultures, ESR/CRP, MRI; no biopsy with
+S. aureus, S. lugdunensis or Brucella in blood and a fitting MRI; hold antibiotics if stable and neurologically intact;
+6 weeks (Bernard, Lancet 2015, 6 vs 12 weeks non-inferior). PIDS/IDSA 2021 paediatric AHO: short IV then oral, about
+3 to 4 weeks in all. IWGDF/IDSA 2023: probe-to-bone plus X-ray, ESR above 70 supports, MRI if doubt, antibiotics alone
+for selected forefoot DFO, 6 weeks without resection, about 3 weeks with a positive margin, days if fully resected;
+consistent with dmc-nerve-foot-heart. OVIVA (Li, NEJM 2019): 1,054 patients, failure 13.2% oral vs 14.6% IV.
+Pyogenic vs TB imaging features (disc, levels, thin smooth abscess wall, posterior elements, thoracolumbar level)
+match Indian series and Index-TB 2016.
+
+Fixed:
+- Spinal TB duration: aligned with tb-treatment-prevention (continuation phase lengthened, about 9 to 12 months in all),
+  noting 12 months is common in India.
+
+Still uncertain: X-ray mineral-loss figure (30 to 50%; some texts say 50 to 75%); linezolid count monitoring "after
+2 weeks" (many advise weekly from the start); a few questions cite IDSA 2015 vertebral or OVIVA as reference for
+non-vertebral facts (harmless, left).

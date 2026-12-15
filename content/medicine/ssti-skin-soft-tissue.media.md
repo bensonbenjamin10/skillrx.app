@@ -50,3 +50,23 @@ tracking along the entire swollen right psoas muscle into the iliacus, with enha
    regimen doxycycline plus ceftazidime or ceftriaxone; M. marinum clarithromycin plus ethambutol.
 9. India: MMDP guideline wording (ADLA, limb hygiene); ICMR AMRSN 2023 MRSA share described only as "a large share";
    PVL-positive S. aureus in Indian pyomyositis series (sources named generally, confirm a specific citation).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: IDSA 2014 (Stevens, CID 2014;59:e10) mild/moderate/severe non-purulent regimens and 5-day course; blood
+cultures positive in 5% or fewer; recurrent cellulitis prophylaxis at 3 to 4 episodes a year (penicillin or
+erythromycin twice daily, benzathine every 2 to 4 weeks); bite prophylaxis 3 to 5 days in high-risk bites; Vibrio
+(doxycycline plus ceftazidime) and Aeromonas regimens; Talan NEJM 2016 and Daum NEJM 2017. LRINEC points (CRP 4, WBC 1/2,
+Hb 1/2, Na 2, creatinine 2, glucose 1) and cut-offs 6 and 8 (Wong 2004); Fernando Ann Surg 2019 sensitivity 68% at 6.
+WSES/SIS 2018: early debridement, second look within 24 hours, clindamycin for toxin, IVIG weak evidence. Pseudocellulitis
+about 30% (Weng, JAMA Dermatol 2017). Pyomyositis stages and S. aureus about 90% in tropical series.
+
+Fixed:
+- Lesson step 2: the listed labs scored 6, not 5 (CRP 4 + WBC 17,000 1 + glucose 1). WBC changed to 14,500/µL so the
+  score is 5 as the step says.
+- Abscess antibiotic indications: "extensive cellulitis" and "failure of drainage" come from IDSA 2011 MRSA guidance;
+  IDSA 2014 itself keys on SIRS and immunosuppression. Attribution changed to IDSA 2011 and 2014 (block, card, question).
+- Pyomyositis duration: IDSA 2014 says 2 to 3 weeks (not 3 to 4) and vancomycin first empirically; text corrected.
+
+Still uncertain: NF mortality "about 20%" (series range about 20 to 30%; kept); PVL-positive pyomyositis in Indian
+series is cited generally, no single paper confirmed; ICMR AMRSN MRSA share deliberately left unquantified.
