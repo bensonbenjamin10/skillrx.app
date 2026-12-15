@@ -83,6 +83,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
         announce('Pen tools open');
       }
       const tool = p.mode.tool;
+      // A full note takes no stroke: none is drawn, and the note-full line says why (R1-168, review L6).
+      if (tool !== 'eraser' && p.store.full?.()) return;
       p.live.start(tool, tool === 'highlighter' ? theme.penHighlighter : inkColour(theme, p.mode.colour), [from.abs]);
       const s: Stroke = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: tool === 'eraser' ? { lines: null, hits: new Set(), from: 0 } : null };
       stroke.current = s;

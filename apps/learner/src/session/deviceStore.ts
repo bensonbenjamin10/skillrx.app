@@ -18,18 +18,15 @@ export interface DeviceStore {
  * localStorage; phone and tablet the keychain / keystore store the app already uses (`expo-secure-store`, no new native
  * module; keep values under 2 KB). Deleted on sign-out. Callers keep the doctor's id inside the value.
  */
-const readKey = async (key: string): Promise<string | null> => (web ? (globalThis.localStorage?.getItem(key) ?? null) : SecureStore.getItemAsync(key));
-const writeKey = async (key: string, raw: string | null): Promise<void> => {
-  if (web) {
-    if (raw === null) globalThis.localStorage?.removeItem(key);
-    else globalThis.localStorage?.setItem(key, raw);
-  } else if (raw === null) await SecureStore.deleteItemAsync(key);
-  else await SecureStore.setItemAsync(key, raw);
-};
-
 export function deviceStore(key: string): DeviceStore {
-  const read = (): Promise<string | null> => readKey(key);
-  const write = (raw: string | null): Promise<void> => writeKey(key, raw);
+  const read = async (): Promise<string | null> => (web ? (globalThis.localStorage?.getItem(key) ?? null) : SecureStore.getItemAsync(key));
+  const write = async (raw: string | null): Promise<void> => {
+    if (web) {
+      if (raw === null) globalThis.localStorage?.removeItem(key);
+      else globalThis.localStorage?.setItem(key, raw);
+    } else if (raw === null) await SecureStore.deleteItemAsync(key);
+    else await SecureStore.setItemAsync(key, raw);
+  };
   let chain: Promise<unknown> = Promise.resolve();
   const queued = <T,>(f: () => Promise<T>): Promise<T> => {
     const next = chain.then(f, f);
@@ -38,14 +35,4 @@ export function deviceStore(key: string): DeviceStore {
   };
   forgetOnSignOut(() => void queued(() => write(null)).catch(() => undefined));
   return { queued, read, write };
-}
-
-/**
- * Values kept under one prefix, each by its own name (letters, digits, `_`, `.`, `-`): for a queue whose items are
- * too big to rewrite together on every change (ink, R1-168: one value per change, so a stroke writes a few KB, not the
- * whole queue). The same device store as `deviceStore`; its owner lists the names in a `deviceStore` value of its own
- * and deletes them on sign-out.
- */
-export function deviceShelf(prefix: string): { read: (name: string) => Promise<string | null>; write: (name: string, raw: string | null) => Promise<void> } {
-  return { read: (name) => readKey(`${prefix}.${name}`), write: (name, raw) => writeKey(`${prefix}.${name}`, raw) };
 }

@@ -918,20 +918,32 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   Redo or a resend as the first body with only `step` changed), several by `POST …/ink/sync` (at most 100 and the body
   limit a call). A later step of a change still waiting takes its place (only the highest step matters; one on its way
   is followed, never replaced). Retries: no network, 408, 429 (never sooner than its `retryAfterSeconds`) and 5xx are
-  sent again unchanged after 1, 2, 4… 30 s (the server holds each change by its id); offline tries are not counted;
-  five in a row online stop it with "Couldn’t save your last strokes." and Try again. Any other 4xx lets that change go
-  (`READER_PEN_SAVE_REFUSED`; 404 takes the note's; a sync refused whole is sent one change at a time); `resumeAt` is
-  sent on after its wait. Drops per id (`policy.ts` `judgeAnswer`): an added stroke not kept (`limit`, `invalid`,
+  sent again unchanged after 1, 2, 4… 30 s (the server holds each change by its id); offline tries are not counted.
+  Order holds per note: a change that gets no answer five times in a row online stops its note ("Couldn’t save your
+  last strokes." with Try again; its changes stay queued) and the other notes go on. Only a change's own refusal lets
+  it go: its PUT's 4xx from the core (`READER_PEN_SAVE_REFUSED`; the core's `NOT_FOUND` takes the note's) or its own
+  result in a sync. A sync that fails as a whole never lets go of ink: a refusal (400, 403, 404) sends one change at a
+  time, a 413 halves the batch, five failed tries fall back to PUTs; an answer that is not the core's (`BAD_RESPONSE`,
+  a proxy page) is tried again. `resumeAt` is sent on after its wait. Drops per id (`policy.ts` `judgeAnswer`): an
+  added stroke not kept (`limit`, `invalid`,
   `space`, `place`, `noteChanged`) or one that cannot come back (`gone`) stops showing; `limit` makes the note full ("This
   note is full of ink. Erase some to write more."): no stroke is made until she erases or undoes one (`gate.ts`; the
-  server stays the judge); a dropped erase or keep changes nothing; all logged as counts (`READER_PEN_DROPPED`). The
-  queue is kept on the device for the signed-in doctor (`shelf.ts` in the app's device store: the sends under one value,
-  each body under its own; deleted on sign-out) and sent again when the network is back, the app comes to the front, a
-  note opens, Done, or the note is left. A note opened with changes waiting shows them as they will be (`lines.ts`
-  `waitingInk`), held until the list is read again after they are taken, so a stroke never blinks or draws twice; the
-  open note's own changes are drawn by its store. Offline with changes of this note waiting, the bar says "You’re
-  offline. Your ink is saved on this device. It syncs when you’re back online." (with the tools closed too). Delete and
-  Keep it on a dimmed card go through the same queue.
+  server stays the judge, and the pen draws no live stroke meanwhile); a `limit` answer to a send queued before her last
+  erase is ignored; a dropped erase or keep changes nothing; all logged as counts (`READER_PEN_DROPPED`). The queue is
+  kept on the device per doctor (`shelf.ts` behind the `InkDisk` port: on the apps `expo-file-system`, a folder
+  `skillrx-ink/<doctorId>/` with `index.json` rewritten whole through a temp file and one `b.<id>.json` per change; on
+  the web localStorage). A change counts as kept only once the write succeeded (`keeper.ts`): a failed write is logged
+  (`READER_PEN_KEEP_FAILED`) and tried again with every body; nothing is written until the kept queue has been read; a
+  read tidies files no index names. The queue stays when the server ends her session and when she signs in again; it
+  is deleted when she signs out herself, and another doctor signing in deletes every other doctor's (`whoseInk.ts`). It
+  is sent again when the network is back, the app comes to the front, a note opens, Done, or the note is left. A note
+  opened with changes waiting shows them as they will be (`lines.ts` `waitingInk`), held until a list asked for after
+  they were taken comes in (`afterList`: a list asked before is not trusted, and is asked again), so a stroke never
+  blinks, vanishes or draws twice; the open note's own changes are drawn by its store. Offline with changes of this
+  note waiting, the bar says "You’re offline. Your ink is saved on this device. It syncs when you’re back online." (with
+  the tools closed too). Delete and Keep it on a dimmed card go through the same queue: a Delete made offline shows at
+  once; a Keep it made offline says the offline line on its card (Delete stays on) and is announced only once taken; the
+  list is read again when it syncs.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

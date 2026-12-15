@@ -35,12 +35,13 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
   const [tick, setTick] = useState(0);
   const settle = useCallback(
     async (from: string, ids: readonly string[], how: InkSettle) => {
-      const ok = await send(ids, how);
-      if (ok) {
+      const r = await send(ids, how);
+      // Only what was done is announced: a Keep it waiting to sync is not "Ink kept" yet (review M4).
+      if (r === 'done') {
         settled.current = { from, how };
         setTick((n) => n + 1);
       }
-      return ok;
+      return r;
     },
     [send],
   );

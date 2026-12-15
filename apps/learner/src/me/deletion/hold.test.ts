@@ -9,7 +9,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 
 describe('the hold', () => {
   it('is unknown until read, then what /v1/me said, per doctor', async () => {
-    forgetSignedOutDoctor();
+    forgetSignedOutDoctor({ kind: 'asked' });
     expect(holdFor('a')).toBeUndefined();
     readHold(clientWith(async () => ({ id: 'a', deletion: req })), 'a');
     await tick();
@@ -20,7 +20,7 @@ describe('the hold', () => {
   });
 
   it('a failed read lets screens through and can be asked again', async () => {
-    forgetSignedOutDoctor();
+    forgetSignedOutDoctor({ kind: 'asked' });
     readHold(clientWith(async () => Promise.reject(new Error('offline'))), 'a');
     await tick();
     expect(holdFor('a')).toBeUndefined();
@@ -32,10 +32,10 @@ describe('the hold', () => {
   });
 
   it('a read that ends after a sign-out notes nothing', async () => {
-    forgetSignedOutDoctor();
+    forgetSignedOutDoctor({ kind: 'asked' });
     let answer: (v: unknown) => void = () => undefined;
     readHold(clientWith(() => new Promise((r) => (answer = r))), 'a');
-    forgetSignedOutDoctor();
+    forgetSignedOutDoctor({ kind: 'asked' });
     answer({ id: 'a', deletion: req });
     await tick();
     expect(holdFor('a')).toBeUndefined();
@@ -43,7 +43,7 @@ describe('the hold', () => {
 
   it('is forgotten at sign-out', () => {
     noteHold('a', req);
-    forgetSignedOutDoctor();
+    forgetSignedOutDoctor({ kind: 'asked' });
     expect(holdFor('a')).toBeUndefined();
   });
 });

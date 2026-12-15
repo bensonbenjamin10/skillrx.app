@@ -11,6 +11,8 @@ export interface PenStore {
   make: (c: LocalChange) => void;
   undo: () => void;
   redo: () => void;
+  /** The note is full of ink (R1-168, `save/gate`): the pen draws no new stroke, not even live. Absent: never full. */
+  full?: () => boolean;
   /** Called after every change to the steps; returns the way to stop. */
   subscribe: (listener: () => void) => () => void;
 }

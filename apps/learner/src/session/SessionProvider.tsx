@@ -25,7 +25,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const { manager, client } = useMemo(() => {
     const m = new SessionManager({ baseUrl: API_URL, ...transport, fetch: observed, webCookie: isWeb }, sessionStore, () => {
-      forgetSignedOutDoctor();
+      forgetSignedOutDoctor({ kind: 'ended' });
       setDoctor(null);
       setStatus('signedOut');
     });
@@ -70,7 +70,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const signedIn = useCallback(
     async (s: Session) => {
       await manager.signedIn(s);
-      forgetSignedOutDoctor();
+      forgetSignedOutDoctor({ kind: 'signedIn', doctorId: s.doctor.id });
       setDoctor(s.doctor);
       setStatus('signedIn');
     },
@@ -82,7 +82,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const token = await Promise.race([push.current().then((d) => d?.token ?? null), new Promise<null>((r) => setTimeout(() => r(null), 3000))]).catch(() => null);
     const owed = await manager.signOut(token);
     if (owed) await owedSignOut.save(owed);
-    forgetSignedOutDoctor();
+    forgetSignedOutDoctor({ kind: 'asked' });
     // What the tabs last showed is this doctor's: gone with the session. So is a question waiting for its note to reload.
     forgetLoads();
     carry.drop();

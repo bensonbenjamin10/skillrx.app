@@ -55,7 +55,7 @@ export function usePenSaving(raw: PenStore, slug: string, open: boolean, penSent
     follow();
     return saver.subscribe(follow);
   }, [saver, slug, refused]);
-  const said = useSyncExternalStore(saver?.subscribe ?? unsubscribed, () => (saver ? (saveLine(saver.state(), waitingFor(saver.queue(), slug), saver.full(slug))?.kind ?? '') : ''));
+  const said = useSyncExternalStore(saver?.subscribe ?? unsubscribed, () => (saver ? (saveLine(saver.state(), waitingFor(saver.queue(), slug), saver.full(slug), saver.stuck(slug))?.kind ?? '') : ''));
   const line = useMemo<NoteToastLine | null>(() => {
     if (said === 'full') return { kind: 'amber', text: NOTE_FULL_LINE, stays: true };
     if (said === 'offline') return { kind: 'amber', lead: OFFLINE_LEAD, text: OFFLINE_LINE, stays: true };

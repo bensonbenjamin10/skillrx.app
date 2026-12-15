@@ -1,54 +1,38 @@
 import type { SkillRxClient } from '@skillrx/api-client';
 import { AppState } from 'react-native';
 import { network } from '../../../network/status';
-import { forgetOnSignOut } from '../../../session/signedOut';
+import { forgetOnSignOut, type SignOutWhy } from '../../../session/signedOut';
 import { PEN_ON } from '../flag';
-import { EMPTY_QUEUE, type InkQueue } from './queue';
+import { createKeeper } from './keeper';
 import { createInkSaver, type InkSaver } from './saver';
 import { inkShelf } from './shelf';
+import { whoseInk } from './whoseInk';
 
 let line: { doctorId: string; saver: InkSaver; stop: () => void } | null = null;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const warn = (code: string, detail?: Record<string, unknown>) => console.warn(code, detail ?? '');
 
 /**
  * The signed-in doctor's ink saver (R1-168), one for the app, so a change keeps going after its note is left: every
- * note's changes go through it in order. The queue kept on the device is read once and goes first; nothing is written
- * back until it has been read (so a stroke made meanwhile never overwrites it). It sends again by itself when the
- * network is back and when the app comes to the front. Deleted, with the queue on the device, on sign-out.
+ * note's changes go through it in order. The queue kept on the device (`keeper.ts`, `shelf.ts`) is read once and goes
+ * first; nothing is written back until it has been. It sends again by itself when the network is back and when the
+ * app comes to the front. What waits on the device is deleted only on an asked-for sign-out or when another doctor signs
+ * in (`whoseInk`, review M2).
  */
 export function inkSaverFor(client: SkillRxClient, doctorId: string): InkSaver {
   if (line?.doctorId === doctorId) return line.saver;
   line?.stop();
-  let loaded = false;
-  let kept: InkQueue = EMPTY_QUEUE;
-  let latest: InkQueue | null = null;
-  let stopped = false;
-  const keep = (q: InkQueue) => {
-    if (stopped) return;
-    if (!loaded) {
-      latest = q;
-      return;
-    }
-    const was = kept;
-    kept = q;
-    void inkShelf.keep(doctorId, was, q);
-  };
+  const keeper = createKeeper({ shelf: inkShelf, doctorId, wait: sleep, log: warn });
   const saver = createInkSaver({
     change: (changeId, body) => client.ink.change({ changeId }, body),
     sync: (body) => client.ink.sync(body),
-    keep,
+    keep: keeper.keep,
     online: network.online,
     wait: sleep,
-    log: (code, detail) => console.warn(code, detail ?? ''),
+    log: warn,
   });
-  void inkShelf.load(doctorId).then((q) => {
-    if (stopped) return;
-    loaded = true;
-    kept = q;
-    if (q.sends.length) saver.restore(q);
-    else if (latest) keep(latest);
-  });
+  void keeper.load((q) => saver.restore(q));
   let wasOnline = network.online();
   const offNetwork = network.subscribe(() => {
     const now = network.online();
@@ -57,7 +41,7 @@ export function inkSaverFor(client: SkillRxClient, doctorId: string): InkSaver {
   });
   const front = AppState.addEventListener('change', (s) => s === 'active' && void saver.pump(true));
   const stop = () => {
-    stopped = true;
+    keeper.stop();
     offNetwork();
     front.remove();
     saver.dispose();
@@ -66,10 +50,17 @@ export function inkSaverFor(client: SkillRxClient, doctorId: string): InkSaver {
   return saver;
 }
 
+/** The doctor changed (`whoseInk`): the line stops, and her ink stays or goes. */
+function signedOut(why: SignOutWhy): void {
+  const plan = whoseInk(why, line?.doctorId ?? null);
+  if (plan.stop) {
+    line?.stop();
+    line = null;
+  }
+  const failed = () => warn('READER_PEN_FORGET_FAILED');
+  if (plan.forget === 'all') void inkShelf.forgetAll().catch(failed);
+  if (plan.forget === 'others' && why.kind === 'signedIn') void inkShelf.forgetOthers(why.doctorId).catch(failed);
+}
+
 // With the pen off nothing is ever queued: the sign-out has nothing to delete (and touches no device store).
-if (PEN_ON) forgetOnSignOut(() => {
-  // The old line stops: a send that answers after sign-out writes nothing back for the next doctor.
-  line?.stop();
-  line = null;
-  void inkShelf.forget();
-});
+if (PEN_ON) forgetOnSignOut(signedOut);

@@ -3,24 +3,32 @@ import type { InkChangeBody, InkChangeResponse, InkDrop } from '@skillrx/contrac
 
 /**
  * How the saver treats a failed send (contract `inkRoutes`, M7): no network, a timeout, 408, 429 and 5xx are sent
- * again with the same id and step, after a wait; any other 4xx is final for that send (400 an app bug, 404 the note
- * was never published, 409 the id was used for another body): it is let go with a typed code, never sent again.
- * 401 waits too: the session renews itself, and a sign-out forgets the queue.
+ * again with the same id and step, after a wait; any other 4xx the core answered (its error envelope) is final for that
+ * send (400 an app bug, 404 the note was never published, 409 the id was used for another body). 413 is final too, but
+ * for a sync it only means "smaller" (`tooBig`). An answer that is not the core's (`BAD_RESPONSE`: a proxy page, a
+ * route an older core does not have) is never a reason to let go of ink: it is sent again. 401 waits too: the session
+ * renews itself. Only a send's own refusal lets go of it; a whole sync that fails falls back to one PUT at a time
+ * (`saver.ts`).
  */
 export type Failure = 'again' | 'final';
 
+/** The body was too big for the server or a proxy (413), whoever answered. */
+export const tooBig = (e: unknown): boolean => e instanceof ApiCallError && e.status === 413;
+
 export function failureOf(e: unknown): Failure {
   if (!(e instanceof ApiCallError)) return 'again';
-  if (e.code === 'NETWORK' || e.code === 'TIMEOUT') return 'again';
+  if (tooBig(e)) return 'final';
+  if (e.code === 'NETWORK' || e.code === 'TIMEOUT' || e.code === 'BAD_RESPONSE') return 'again';
   return e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429 ? 'final' : 'again';
 }
 
-/** The code a failure is logged with (`ApiCallError.code`, or `UNKNOWN` for something that is not a call failure). */
-export const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UNKNOWN');
+/** The code a failure is logged with (`ApiCallError.code`, `TOO_LARGE` for a 413, or `UNKNOWN` for something that is not a call failure). */
+export const codeOf = (e: unknown): string => (tooBig(e) ? 'TOO_LARGE' : e instanceof ApiCallError ? e.code : 'UNKNOWN');
 
 /**
- * Tries in a row that get no answer while the device is online before the saver stops and says "Couldn't save your
- * last strokes." with Try again. Offline tries are not counted: the queue waits for the network.
+ * Tries in a row that get no answer while the device is online: for a sync, before it falls back to one PUT at a time;
+ * for one PUT, before its note stops (parked) and says "Couldn't save your last strokes." with Try again, while the
+ * other notes go on. Offline tries are not counted: the queue waits for the network.
  */
 export const MAX_TRIES = 5;
 const FIRST_WAIT_MS = 1000;

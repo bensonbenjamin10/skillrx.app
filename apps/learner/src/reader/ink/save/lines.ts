@@ -14,12 +14,13 @@ export type SaveLine = { kind: 'full' } | { kind: 'offline' } | { kind: 'failed'
 
 /**
  * What the pen says about saving on the open note, the first that holds: the note is full (until something is erased);
- * saving stopped after its tries ("Couldn't save your last strokes." with Try again; changes stay queued); offline with
- * changes of this note kept on the device. Nothing while it sends or when all is sent: saving is quiet when it works.
+ * this note's saving stopped after its tries (`stuck`: "Couldn't save your last strokes." with Try again; its changes
+ * stay queued, and other notes go on); offline with changes of this note kept on the device. Nothing while it sends or
+ * when all is sent: saving is quiet when it works.
  */
-export function saveLine(state: SaveState, waiting: number, full: boolean): SaveLine {
+export function saveLine(state: SaveState, waiting: number, full: boolean, stuck = state === 'failed'): SaveLine {
   if (full) return { kind: 'full' };
-  if (state === 'failed' && waiting > 0) return { kind: 'failed' };
+  if (stuck && waiting > 0) return { kind: 'failed' };
   if (state === 'offline' && waiting > 0) return { kind: 'offline' };
   return null;
 }
@@ -27,22 +28,34 @@ export function saveLine(state: SaveState, waiting: number, full: boolean): Save
 export interface WaitingInk {
   lines: readonly InkLine[];
   erased: ReadonlySet<string>;
+  /** Changes that keep strokes (Keep it): nothing to draw, but once taken the list must be read again (review M4). */
+  keeps: ReadonlySet<string>;
 }
 
-export const NO_WAITING: WaitingInk = { lines: [], erased: new Set() };
+export const NO_WAITING: WaitingInk = { lines: [], erased: new Set(), keeps: new Set() };
 
 /** Both: what waited before and what waits now (a change taken since stays shown until the list is read again). */
 export function joinWaiting(a: WaitingInk, b: WaitingInk): WaitingInk {
   if (a === NO_WAITING) return b;
+  if (b === NO_WAITING) return a;
   const ids = new Set(a.lines.map((l) => l.id));
-  return { lines: [...a.lines, ...b.lines.filter((l) => !ids.has(l.id))], erased: new Set([...a.erased, ...b.erased]) };
+  return { lines: [...a.lines, ...b.lines.filter((l) => !ids.has(l.id))], erased: new Set([...a.erased, ...b.erased]), keeps: new Set([...a.keeps, ...b.keeps]) };
 }
 
 /** What `held` shows that `now` no longer waits for: taken (or refused) since, so the list must be read again to show it. */
 export const leftQueue = (held: WaitingInk, now: WaitingInk): boolean => {
   const ids = new Set(now.lines.map((l) => l.id));
-  return held.lines.some((l) => !ids.has(l.id)) || [...held.erased].some((id) => !now.erased.has(id));
+  return held.lines.some((l) => !ids.has(l.id)) || [...held.erased].some((id) => !now.erased.has(id)) || [...held.keeps].some((id) => !now.keeps.has(id));
 };
+
+/**
+ * A list came in (review M5). `askedAt`: how many of this note's sends had left the queue when it was asked for;
+ * `takenNow`: how many have now. A list asked after the last one left holds everything taken: only what still waits is
+ * held. A list asked before it may lack what was taken meanwhile: everything stays held, and it is read again.
+ */
+export function afterList(held: WaitingInk, now: WaitingInk, askedAt: number, takenNow: number): { held: WaitingInk; again: boolean } {
+  return askedAt >= takenNow ? { held: now, again: false } : { held: joinWaiting(held, now), again: true };
+}
 
 /**
  * Her changes to this note that wait on the device, as they will show once taken: the strokes their applied sends add
@@ -54,10 +67,12 @@ export function waitingInk(q: InkQueue, topic: string, version: number, blocks: 
   const strokes: InkStroke[] = [];
   const frames: InkFrameEntry[] = [];
   const erased = new Set<string>();
+  const keeps = new Set<string>();
   for (const s of q.sends) {
     const b: InkChangeBody | undefined = s.applied && s.topic === topic && !skip.has(s.id) ? q.bodies.get(s.id) : undefined;
     if (!b) continue;
     for (const id of b.erase ?? []) erased.add(id);
+    if (b.keep?.length) keeps.add(s.id);
     if (!b.add || !b.frame) continue;
     frames.push({ ...b.frame, id: s.id });
     for (const a of b.add) {
@@ -65,7 +80,7 @@ export function waitingInk(q: InkQueue, topic: string, version: number, blocks: 
       strokes.push({ id: a.id, block: a.block, ...at, tool: a.tool, colour: a.colour, size: a.size, space: a.space, points: a.points, frame: s.id, version: b.version ?? version, fits: (b.version ?? version) === version, at: '' });
     }
   }
-  return strokes.length || erased.size ? { lines: decodeInk(strokes, frames).lines, erased } : NO_WAITING;
+  return strokes.length || erased.size || keeps.size ? { lines: decodeInk(strokes, frames).lines, erased, keeps } : NO_WAITING;
 }
 
 /** Saved ink with what waits on the device: waiting strokes join (a saved one is drawn once), waiting erases take strokes away. */
