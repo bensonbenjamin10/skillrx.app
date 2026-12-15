@@ -1,0 +1,2921 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "stroke-recognition",
+    "title": "Ischaemic stroke: recognise it, place it, image it",
+    "book": "harrisons-21e",
+    "chapter": 427,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Acute ischaemic stroke",
+      "Brain attack",
+      "CVA",
+      "TIA",
+      "Lacunar infarct",
+      "Wallenberg syndrome",
+      "NIHSS",
+      "ASPECTS",
+      "Stroke mimics",
+      "Stroke syndromes"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3335,
+      "to": 3347
+    },
+    "guidelines": [
+      "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke",
+      "2021 AHA/ASA Guideline for the Prevention of Stroke in Patients With Stroke and TIA",
+      "Indian Stroke Association guidelines",
+      "ICMR-NCDIR stroke registries"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T02:00:00Z"
+  },
+  "warmup": [
+    "q-srec-wallenberg",
+    "q-srec-tia"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-srec-what",
+      "level": 1,
+      "text": "What happens when a brain artery shuts",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-srec-def",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "stroke",
+          "bold": true
+        },
+        {
+          "text": " is a sudden focal neurological deficit from a vascular cause. Most strokes are "
+        },
+        {
+          "text": "ischaemic",
+          "bold": true
+        },
+        {
+          "text": ": an artery is blocked by a clot, an embolus or disease of the vessel wall. The rest are haemorrhages, which look the same at the bedside. "
+        },
+        {
+          "text": "Only imaging tells them apart",
+          "bold": true
+        },
+        {
+          "text": ", and that is why every treatment decision waits for a scan of the brain, and for nothing else."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-srec-tia",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "transient ischaemic attack (TIA)",
+          "bold": true
+        },
+        {
+          "text": " is now defined by tissue, not by the clock: a brief episode of focal brain, spinal cord or retinal ischaemia "
+        },
+        {
+          "text": "with no infarct on imaging",
+          "bold": true
+        },
+        {
+          "text": ". The old rule of symptoms lasting under 24 hours is gone. Most true TIAs last minutes. If MRI diffusion shows a fresh infarct, the event is a "
+        },
+        {
+          "text": "minor stroke",
+          "bold": true
+        },
+        {
+          "text": ", however quickly the symptoms resolved. A TIA is a warning, not a relief: the risk of stroke is highest in the next 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-srec-penumbra",
+      "content": [
+        {
+          "text": "When an artery shuts, two zones form. At the centre, flow is so low that neurons die within minutes: the "
+        },
+        {
+          "text": "ischaemic core",
+          "bold": true
+        },
+        {
+          "text": ". Around it is the "
+        },
+        {
+          "text": "penumbra",
+          "bold": true
+        },
+        {
+          "text": ": tissue that has stopped working but is still alive, kept going by collateral flow. Below roughly 20 mL per 100 g per minute neurons stop firing; below roughly 10 they die. The penumbra turns into core over minutes to hours, faster when collaterals are poor. "
+        },
+        {
+          "text": "Every acute treatment is an attempt to save the penumbra",
+          "bold": true
+        },
+        {
+          "text": " by opening the artery before it is lost."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-srec-time-pearl",
+      "content": [
+        {
+          "text": "Time is brain.",
+          "bold": true
+        },
+        {
+          "text": " In an untreated large-vessel stroke about 1.9 million neurons are lost every minute. A patient with good collaterals may still have a lot of penumbra at 12 or 24 hours, which is why the window for thrombectomy is now set by imaging, not only by the clock."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-tia",
+      "questionId": "q-srec-tia"
+    },
+    {
+      "type": "table",
+      "id": "b-srec-causes",
+      "caption": "Why the artery shut: the mechanisms (TOAST)",
+      "rowHeaders": true,
+      "columns": [
+        "Mechanism",
+        "How it happens",
+        "Clues"
+      ],
+      "rows": [
+        {
+          "id": "r-lav",
+          "cells": [
+            [
+              {
+                "text": "Large-artery atherosclerosis"
+              }
+            ],
+            [
+              {
+                "text": "Plaque at the carotid bifurcation, vertebral origin or an intracranial artery; thrombus forms and embolises (artery to artery), or flow fails beyond a tight stenosis"
+              }
+            ],
+            [
+              {
+                "text": "Preceding TIAs in the same territory, carotid bruit, 50% or more stenosis on imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ce",
+          "cells": [
+            [
+              {
+                "text": "Cardioembolism"
+              }
+            ],
+            [
+              {
+                "text": "Clot from the heart: atrial fibrillation, recent MI, LV thrombus, rheumatic mitral stenosis, prosthetic valve, endocarditis"
+              }
+            ],
+            [
+              {
+                "text": "Sudden maximal deficit, cortical signs, infarcts in more than one territory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-svd",
+          "cells": [
+            [
+              {
+                "text": "Small-vessel disease (lacune)"
+              }
+            ],
+            [
+              {
+                "text": "Lipohyalinosis or microatheroma of a single deep penetrating artery, driven by hypertension and diabetes"
+              }
+            ],
+            [
+              {
+                "text": "A lacunar syndrome, infarct under 1.5 cm deep in the brain, no cortical signs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Other determined cause"
+              }
+            ],
+            [
+              {
+                "text": "Dissection, vasculitis (including tuberculous), hypercoagulable states, sickle cell disease, drugs"
+              }
+            ],
+            [
+              {
+                "text": "Young patient, neck pain, systemic illness"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-crypto",
+          "cells": [
+            [
+              {
+                "text": "Undetermined (cryptogenic)"
+              }
+            ],
+            [
+              {
+                "text": "No cause found after full work-up, or two competing causes. An embolic-looking infarct with no source is called ESUS"
+              }
+            ],
+            [
+              {
+                "text": "Needs long ECG monitoring and a look for PFO"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-srec-india-burden",
+      "content": [
+        {
+          "text": "Stroke is among the leading causes of death and disability in India, and it strikes "
+        },
+        {
+          "text": "younger",
+          "bold": true
+        },
+        {
+          "text": " than in high-income countries. "
+        },
+        {
+          "text": "Hypertension",
+          "bold": true
+        },
+        {
+          "text": " is the biggest modifiable driver, as INTERSTROKE showed across countries including India. Haemorrhage makes up a larger share of strokes in India than in Western series, so the rule of scanning before any treatment matters even more. Indian causes a Western textbook mentions only briefly are common here: "
+        },
+        {
+          "text": "rheumatic heart disease",
+          "bold": true
+        },
+        {
+          "text": " as a cardioembolic source in the young, and "
+        },
+        {
+          "text": "tuberculous meningitis",
+          "bold": true
+        },
+        {
+          "text": " causing basal ganglia infarcts. ICMR runs population-based stroke registries to track the burden."
+        }
+      ],
+      "sources": [
+        "India State-Level Disease Burden Initiative, Lancet Glob Health 2018",
+        "O'Donnell MJ et al. INTERSTROKE. Lancet 2016",
+        "ICMR-NCDIR population-based stroke registries"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-mechanism",
+      "questionId": "q-srec-mechanism"
+    },
+    {
+      "type": "heading",
+      "id": "h-srec-syndromes",
+      "level": 1,
+      "text": "Where is it? The syndromes by territory",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-srec-territories",
+      "caption": "Anterior circulation and PCA: what each territory gives",
+      "rowHeaders": true,
+      "columns": [
+        "Artery",
+        "Main deficits (contralateral unless stated)",
+        "Tells it apart"
+      ],
+      "rows": [
+        {
+          "id": "r-mca",
+          "cells": [
+            [
+              {
+                "text": "Middle cerebral (M1 stem)"
+              }
+            ],
+            [
+              {
+                "text": "Face and arm more than leg weakness and sensory loss, homonymous hemianopia, eyes deviated "
+              },
+              {
+                "text": "towards the lesion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dominant side: aphasia. Non-dominant side: neglect, denial of the deficit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mca-sup",
+          "cells": [
+            [
+              {
+                "text": "MCA superior division"
+              }
+            ],
+            [
+              {
+                "text": "Face and arm weakness, Broca (expressive) aphasia if dominant"
+              }
+            ],
+            [
+              {
+                "text": "Leg spared; fluent speech lost, comprehension kept"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mca-inf",
+          "cells": [
+            [
+              {
+                "text": "MCA inferior division"
+              }
+            ],
+            [
+              {
+                "text": "Wernicke (receptive) aphasia if dominant; neglect if non-dominant; upper quadrantanopia"
+              }
+            ],
+            [
+              {
+                "text": "Little or no weakness, so it is mistaken for confusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aca",
+          "cells": [
+            [
+              {
+                "text": "Anterior cerebral"
+              }
+            ],
+            [
+              {
+                "text": "Leg",
+                "bold": true
+              },
+              {
+                "text": " weakness more than arm, abulia, urinary incontinence, grasp reflex"
+              }
+            ],
+            [
+              {
+                "text": "Leg-predominant weakness points here"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pca",
+          "cells": [
+            [
+              {
+                "text": "Posterior cerebral"
+              }
+            ],
+            [
+              {
+                "text": "Homonymous hemianopia with "
+              },
+              {
+                "text": "macular sparing",
+                "bold": true
+              },
+              {
+                "text": "; alexia without agraphia if dominant and the splenium is involved; thalamic sensory loss and later pain"
+              }
+            ],
+            [
+              {
+                "text": "The patient may not notice the field loss"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ica",
+          "cells": [
+            [
+              {
+                "text": "Internal carotid"
+              }
+            ],
+            [
+              {
+                "text": "Transient monocular blindness (ophthalmic artery), then any mix of MCA and ACA deficits"
+              }
+            ],
+            [
+              {
+                "text": "Amaurosis fugax is a carotid warning"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-srec-cortical",
+      "content": [
+        {
+          "text": "Cortical signs mean a big artery.",
+          "bold": true
+        },
+        {
+          "text": " Aphasia, neglect, a field defect and forced gaze deviation point to a large-vessel occlusion, the stroke that thrombectomy treats. A lacune never causes them. In a hemispheric stroke the eyes look towards the lesion and away from the weak side."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-aca",
+      "questionId": "q-srec-aca"
+    },
+    {
+      "type": "table",
+      "id": "b-srec-lacunar",
+      "caption": "The five classic lacunar syndromes",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "What the patient has",
+        "Usual site"
+      ],
+      "rows": [
+        {
+          "id": "r-pm",
+          "cells": [
+            [
+              {
+                "text": "Pure motor hemiparesis"
+              }
+            ],
+            [
+              {
+                "text": "Face, arm and leg weak to a similar degree; no sensory, visual or language loss"
+              }
+            ],
+            [
+              {
+                "text": "Posterior limb of the internal capsule, or basis pontis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ps",
+          "cells": [
+            [
+              {
+                "text": "Pure sensory stroke"
+              }
+            ],
+            [
+              {
+                "text": "Numbness of face, arm and leg on one side"
+              }
+            ],
+            [
+              {
+                "text": "Ventral posterior thalamus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sm",
+          "cells": [
+            [
+              {
+                "text": "Sensorimotor stroke"
+              }
+            ],
+            [
+              {
+                "text": "Weakness and sensory loss together on one side"
+              }
+            ],
+            [
+              {
+                "text": "Thalamus and the adjacent internal capsule"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ah",
+          "cells": [
+            [
+              {
+                "text": "Ataxic hemiparesis"
+              }
+            ],
+            [
+              {
+                "text": "Weakness with ataxia out of proportion to it, on the same side"
+              }
+            ],
+            [
+              {
+                "text": "Basis pontis or internal capsule"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dch",
+          "cells": [
+            [
+              {
+                "text": "Dysarthria and clumsy hand"
+              }
+            ],
+            [
+              {
+                "text": "Slurred speech with a clumsy hand"
+              }
+            ],
+            [
+              {
+                "text": "Basis pontis or genu of the internal capsule"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-srec-posterior",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "posterior circulation",
+          "bold": true
+        },
+        {
+          "text": " (vertebral arteries, basilar, PCAs) supplies the brainstem, cerebellum, thalamus and occipital lobes. Its strokes give "
+        },
+        {
+          "text": "vertigo, double vision, slurred speech, trouble swallowing, ataxia, crossed signs",
+          "bold": true
+        },
+        {
+          "text": " (cranial nerve on one side, limbs on the other) and reduced consciousness. "
+        },
+        {
+          "text": "Basilar artery occlusion",
+          "bold": true
+        },
+        {
+          "text": " can stutter and fluctuate over hours before a patient becomes locked in or comatose; it is easy to miss and deadly if missed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-lacunar",
+      "questionId": "q-srec-lacunar"
+    },
+    {
+      "type": "image",
+      "id": "b-srec-medulla-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "56ba9ac78cb372e45d7299c22738a5f29f092724ab7d5221e2201318d53302d7",
+        "width": 892,
+        "height": 893
+      },
+      "alt": "Axial diffusion-weighted MRI at the level of the medulla and cerebellum, with a red arrow on a small bright spot in the right side of the medulla.",
+      "caption": "Lateral medullary infarct: a small bright focus of restricted diffusion in the right lateral medulla (arrow). The patient was dizzy, with a right Horner syndrome and reduced temperature sense in the left leg: crossed signs from one small lesion.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Diffusion-weighted MRI of a right lateral medullary infarct (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13137547/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: J Med Case Rep 2026;20:236, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-srec-brainstem",
+      "caption": "Brainstem syndromes worth knowing by name",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Artery",
+        "Same side as the lesion",
+        "Opposite side"
+      ],
+      "rows": [
+        {
+          "id": "r-lms",
+          "cells": [
+            [
+              {
+                "text": "Lateral medullary (Wallenberg)"
+              }
+            ],
+            [
+              {
+                "text": "Vertebral artery, or PICA"
+              }
+            ],
+            [
+              {
+                "text": "Face pain and temperature loss, Horner syndrome, limb ataxia, hoarseness and dysphagia (IX, X); vertigo and nystagmus"
+              }
+            ],
+            [
+              {
+                "text": "Pain and temperature loss in the body. "
+              },
+              {
+                "text": "No weakness",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mms",
+          "cells": [
+            [
+              {
+                "text": "Medial medullary"
+              }
+            ],
+            [
+              {
+                "text": "Vertebral or anterior spinal artery"
+              }
+            ],
+            [
+              {
+                "text": "Tongue weakness: the tongue deviates towards the lesion (XII)"
+              }
+            ],
+            [
+              {
+                "text": "Hemiparesis; loss of position and vibration sense"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-weber",
+          "cells": [
+            [
+              {
+                "text": "Weber (midbrain)"
+              }
+            ],
+            [
+              {
+                "text": "Penetrating branches of the PCA or top of the basilar"
+              }
+            ],
+            [
+              {
+                "text": "Third nerve palsy: eye down and out, ptosis, dilated pupil"
+              }
+            ],
+            [
+              {
+                "text": "Hemiparesis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-locked",
+          "cells": [
+            [
+              {
+                "text": "Locked-in"
+              }
+            ],
+            [
+              {
+                "text": "Basilar artery (ventral pons, both sides)"
+              }
+            ],
+            [
+              {
+                "text": "Quadriplegia and loss of speech, both sides"
+              }
+            ],
+            [
+              {
+                "text": "Awake; vertical eye movements and blinking kept"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tob",
+          "cells": [
+            [
+              {
+                "text": "Top of the basilar"
+              }
+            ],
+            [
+              {
+                "text": "Distal basilar embolus"
+              }
+            ],
+            [
+              {
+                "text": "Drowsiness, vertical gaze palsy, pupil changes, hallucinations"
+              }
+            ],
+            [
+              {
+                "text": "Bilateral occipital infarcts: cortical blindness"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-srec-posterior-trap",
+      "title": "Where people go wrong: calling a posterior stroke 'vertigo'",
+      "content": [
+        {
+          "text": "Acute vertigo with vomiting is labelled peripheral and sent home with an antiemetic, and a "
+        },
+        {
+          "text": "cerebellar or medullary stroke",
+          "bold": true
+        },
+        {
+          "text": " is missed. Early CT is often normal in the posterior fossa. In acute continuous vertigo, a "
+        },
+        {
+          "text": "normal head impulse test, direction-changing nystagmus or skew deviation",
+          "bold": true
+        },
+        {
+          "text": " points to a central cause, as does any inability to walk unaided. Get an MRI with diffusion. A missed cerebellar infarct can swell and compress the brainstem two or three days later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-wallenberg",
+      "questionId": "q-srec-wallenberg"
+    },
+    {
+      "type": "heading",
+      "id": "h-srec-first",
+      "level": 1,
+      "text": "The first ten minutes: is this a stroke, and how bad?",
+      "minutes": 5
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-srec-befast",
+      "mnemonic": "BE FAST",
+      "expansion": [
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "alance lost suddenly, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "yes (sudden loss of vision or double vision), "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "ace drooping, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "rm weakness, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "peech slurred or lost, "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "ime to call for help and note the time. The B and E catch posterior strokes that the older FAST missed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-srec-nihss",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "NIH Stroke Scale (NIHSS)",
+          "bold": true
+        },
+        {
+          "text": " scores 11 items from 0 to 42: consciousness, gaze, fields, face, each arm and leg, ataxia, sensation, language, speech and neglect. It takes about 5 minutes and anyone trained can do it. It measures severity, tracks change, and predicts a "
+        },
+        {
+          "text": "large-vessel occlusion",
+          "bold": true
+        },
+        {
+          "text": " when high (especially 6 or more with cortical signs). It underscores posterior strokes: a patient who cannot walk because of ataxia can score 2. Short prehospital scales such as RACE flag a likely LVO so the ambulance can choose the right hospital."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-srec-mimics",
+      "caption": "Stroke mimics and the clue to each",
+      "rowHeaders": true,
+      "columns": [
+        "Mimic",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo",
+          "cells": [
+            [
+              {
+                "text": "Hypoglycaemia"
+              }
+            ],
+            [
+              {
+                "text": "Diabetic on insulin or a sulfonylurea; corrects within minutes of glucose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-todd",
+          "cells": [
+            [
+              {
+                "text": "Post-seizure (Todd) paresis"
+              }
+            ],
+            [
+              {
+                "text": "Witnessed seizure, tongue bite, deficit fading over hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-migraine",
+          "cells": [
+            [
+              {
+                "text": "Migraine with aura"
+              }
+            ],
+            [
+              {
+                "text": "Symptoms that march and spread over minutes, positive phenomena (sparkles, tingling), headache after"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-functional",
+          "cells": [
+            [
+              {
+                "text": "Functional disorder"
+              }
+            ],
+            [
+              {
+                "text": "Inconsistent findings, Hoover sign, no fit to a vascular territory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sepsis",
+          "cells": [
+            [
+              {
+                "text": "Old stroke unmasked by infection or metabolic upset"
+              }
+            ],
+            [
+              {
+                "text": "The same deficit as an old stroke, with fever or low sodium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sol",
+          "cells": [
+            [
+              {
+                "text": "Tumour, subdural haematoma"
+              }
+            ],
+            [
+              {
+                "text": "Gradual onset over days; the scan shows it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bell",
+          "cells": [
+            [
+              {
+                "text": "Bell palsy"
+              }
+            ],
+            [
+              {
+                "text": "Forehead weak as well (lower motor neuron); nothing else"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-srec-glucose",
+      "content": [
+        {
+          "text": "Check the capillary glucose first",
+          "bold": true
+        },
+        {
+          "text": ", at the bedside. Low glucose can cause any focal deficit and is fixed in a minute. Glucose is the "
+        },
+        {
+          "text": "only blood test needed before thrombolysis",
+          "bold": true
+        },
+        {
+          "text": ", unless a bleeding disorder or anticoagulant use is suspected; waiting for a platelet count or INR in everyone loses brain."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-srec-lkw",
+      "content": [
+        {
+          "text": "The clock starts at the time the patient was "
+        },
+        {
+          "text": "last known well",
+          "bold": true
+        },
+        {
+          "text": ", not when the symptoms were found. A patient who woke up with a deficit was last known well when they went to sleep (a "
+        },
+        {
+          "text": "wake-up stroke",
+          "bold": true
+        },
+        {
+          "text": "). If a deficit improved fully and then came back, the clock restarts from the time of full recovery. Ask a relative, look at the phone's last message, check when the patient was last seen normal: the exact time decides which treatments are possible."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-mimic",
+      "questionId": "q-srec-mimic"
+    },
+    {
+      "type": "trap",
+      "id": "b-srec-mimic-trap",
+      "title": "Where people go wrong: waiting to be sure it is not a mimic",
+      "content": [
+        {
+          "text": "Fear of treating a mimic delays thrombolysis in real strokes. When glucose is normal, the scan shows no bleed and the picture fits a stroke, "
+        },
+        {
+          "text": "treat",
+          "bold": true
+        },
+        {
+          "text": ". Thrombolysis given to a mimic rarely causes a brain bleed, while every minute of delay costs a real stroke patient brain. The opposite error matters too: do not dismiss a patient with a deficit as 'functional' or 'drunk' without a scan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-lkw",
+      "questionId": "q-srec-lkw"
+    },
+    {
+      "type": "heading",
+      "id": "h-srec-imaging",
+      "level": 1,
+      "text": "Imaging: what each scan answers",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-srec-ct",
+      "content": [
+        {
+          "text": "Non-contrast CT",
+          "bold": true
+        },
+        {
+          "text": " is the first scan: fast, available and good at showing "
+        },
+        {
+          "text": "blood",
+          "bold": true
+        },
+        {
+          "text": ", which rules out thrombolysis. In the first hours of an ischaemic stroke it is often "
+        },
+        {
+          "text": "normal",
+          "bold": true
+        },
+        {
+          "text": ", or shows early signs: a "
+        },
+        {
+          "text": "hyperdense artery",
+          "bold": true
+        },
+        {
+          "text": " (clot in the MCA), loss of the grey-white border at the insula or lentiform nucleus, and sulcal swelling. A clearly dark (hypodense) area means tissue already dead, and if it is large and the onset time is uncertain, it tells you the stroke is older than you were told."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-srec-ct-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "daab8c7c2b570ae69daca6b432fe2fb752820e939f47eb531587371a29899cd9",
+        "width": 1400,
+        "height": 810
+      },
+      "alt": "Two axial non-contrast CT slices of the brain side by side, labelled A and B. A looks almost normal; B shows a small dark area in the left deep grey matter beside the lateral ventricle, marked with a white arrow.",
+      "caption": "The same infarct on two CTs. A: 3 hours after onset, only a subtle change in the left basal ganglia, easy to call normal. B: 48 hours later, a clear dark infarct in the same place (arrow). Early CT rules out blood; it often cannot yet show the infarct.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Serial non-contrast CT: left basal ganglia infarct at 3 hours and 48 hours (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13593602/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Front Cardiovasc Med 2026;13:1828224, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-srec-aspects",
+      "content": [
+        {
+          "text": "ASPECTS",
+          "bold": true
+        },
+        {
+          "text": " grades early ischaemic change in the MCA territory on CT. Ten regions are scored: caudate, lentiform nucleus, internal capsule, insula and six cortical areas (M1 to M6). Start at "
+        },
+        {
+          "text": "10",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "subtract one",
+          "bold": true
+        },
+        {
+          "text": " for each region with early change. A normal scan is 10; a whole MCA infarct is 0. ASPECTS 6 or more is a small core; "
+        },
+        {
+          "text": "3 to 5 is a large core",
+          "bold": true
+        },
+        {
+          "text": ", which trials now show still benefits from thrombectomy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-srec-imaging-table",
+      "caption": "Which scan answers which question",
+      "rowHeaders": true,
+      "columns": [
+        "Scan",
+        "Question it answers",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-ncct",
+          "cells": [
+            [
+              {
+                "text": "Non-contrast CT"
+              }
+            ],
+            [
+              {
+                "text": "Is there blood? How much is already dead (ASPECTS)?"
+              }
+            ],
+            [
+              {
+                "text": "Every patient, at once"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cta",
+          "cells": [
+            [
+              {
+                "text": "CT angiography, arch to vertex"
+              }
+            ],
+            [
+              {
+                "text": "Is there a large-vessel occlusion? Carotid disease, dissection, access for the catheter"
+              }
+            ],
+            [
+              {
+                "text": "Every suspected LVO; in the same sitting as the CT"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ctp",
+          "cells": [
+            [
+              {
+                "text": "CT perfusion"
+              }
+            ],
+            [
+              {
+                "text": "How big is the core and how much penumbra is left?"
+              }
+            ],
+            [
+              {
+                "text": "Beyond 6 hours, unknown onset, or selected cases"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dwi",
+          "cells": [
+            [
+              {
+                "text": "MRI diffusion (DWI) with ADC"
+              }
+            ],
+            [
+              {
+                "text": "Is there an acute infarct? Small, posterior or doubtful strokes"
+              }
+            ],
+            [
+              {
+                "text": "When CT is unclear, mimic suspected, or wake-up stroke"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-flair",
+          "cells": [
+            [
+              {
+                "text": "MRI DWI with FLAIR"
+              }
+            ],
+            [
+              {
+                "text": "Did it start within about 4.5 hours?"
+              }
+            ],
+            [
+              {
+                "text": "Wake-up or unknown-onset stroke"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-aspects",
+      "questionId": "q-srec-aspects"
+    },
+    {
+      "type": "pearl",
+      "id": "b-srec-dwi",
+      "content": [
+        {
+          "text": "DWI lights up within minutes",
+          "bold": true
+        },
+        {
+          "text": " of ischaemia, with a dark ADC map underneath; FLAIR takes about 4 to 6 hours to turn bright. So a lesion "
+        },
+        {
+          "text": "bright on DWI but not yet on FLAIR",
+          "bold": true
+        },
+        {
+          "text": " (DWI-FLAIR mismatch) probably began within 4.5 hours, and the WAKE-UP trial used it to thrombolyse wake-up strokes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-srec-cta",
+      "content": [
+        {
+          "text": "Do "
+        },
+        {
+          "text": "CT angiography straight after the plain CT",
+          "bold": true
+        },
+        {
+          "text": " in anyone who may have a large-vessel occlusion, on the same table. Do not wait for creatinine: the risk of contrast to the kidney is small, and the cost of missing an occlusion is a lost brain. Within 4.5 hours, thrombolysis starts as soon as the plain CT excludes blood; the CTA and any perfusion scan run while the drug goes in."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-srec-imaging-trap",
+      "title": "Where people go wrong: waiting for more pictures",
+      "content": [
+        {
+          "text": "Two delays are common. One is holding thrombolysis within 4.5 hours until the CTA or perfusion scan is reported; "
+        },
+        {
+          "text": "the plain CT is enough to give it",
+          "bold": true
+        },
+        {
+          "text": ". The other is calling a normal early CT 'no stroke' and sending the patient home; early CT is often normal, and a "
+        },
+        {
+          "text": "normal CT does not rule out an infarct",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-srec-q-dwiflair",
+      "questionId": "q-srec-dwiflair"
+    },
+    {
+      "type": "summary",
+      "id": "b-srec-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Most strokes are ischaemic, but only a scan separates infarct from bleed."
+            }
+          ]
+        },
+        {
+          "id": "p-tia",
+          "text": [
+            {
+              "text": "TIA is tissue-based: transient symptoms with no infarct on imaging. DWI-positive means minor stroke."
+            }
+          ]
+        },
+        {
+          "id": "p-penumbra",
+          "text": [
+            {
+              "text": "Core dies in minutes; penumbra can be saved for hours. Every acute treatment saves penumbra."
+            }
+          ]
+        },
+        {
+          "id": "p-toast",
+          "text": [
+            {
+              "text": "TOAST: large artery, cardioembolic, small vessel, other, undetermined (ESUS)."
+            }
+          ]
+        },
+        {
+          "id": "p-cortical",
+          "text": [
+            {
+              "text": "Aphasia, neglect, field cut and gaze deviation mean a large vessel; lacunes never cause them."
+            }
+          ]
+        },
+        {
+          "id": "p-aca",
+          "text": [
+            {
+              "text": "ACA: leg more than arm, abulia, incontinence. PCA: hemianopia with macular sparing."
+            }
+          ]
+        },
+        {
+          "id": "p-wallenberg",
+          "text": [
+            {
+              "text": "Wallenberg: ipsilateral face and contralateral body pain-temperature loss, Horner, ataxia, IX and X; no weakness."
+            }
+          ]
+        },
+        {
+          "id": "p-glucose",
+          "text": [
+            {
+              "text": "Glucose first; it is the only test needed before lysis in most patients."
+            }
+          ]
+        },
+        {
+          "id": "p-lkw",
+          "text": [
+            {
+              "text": "The clock starts at last known well; wake-up stroke starts at sleep."
+            }
+          ]
+        },
+        {
+          "id": "p-ct",
+          "text": [
+            {
+              "text": "Plain CT excludes blood and is enough to start lysis; it is often normal early."
+            }
+          ]
+        },
+        {
+          "id": "p-aspects",
+          "text": [
+            {
+              "text": "ASPECTS: 10 minus one per region with early change; 3 to 5 is a large core."
+            }
+          ]
+        },
+        {
+          "id": "p-dwiflair",
+          "text": [
+            {
+              "text": "DWI bright with FLAIR normal: probably within 4.5 hours."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-srec-tia",
+      "stem": [
+        {
+          "text": "A 62-year-old man has 40 minutes of weakness of the right arm that resolves completely. MRI the next morning shows a small focus of restricted diffusion in the left frontal cortex. How should this event be classified?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Transient ischaemic attack, because symptoms lasted under 24 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Minor ischaemic stroke"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stroke mimic"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Reversible ischaemic neurological deficit"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The 24-hour rule was the old, time-based definition, and it is the one many textbooks still quote. The current definition is tissue-based: an infarct on imaging makes it a stroke."
+            }
+          ],
+          "C": [
+            {
+              "text": "A mimic has no infarct. Here the MRI shows one in a territory that fits the arm weakness."
+            }
+          ],
+          "D": [
+            {
+              "text": "An old label for deficits lasting more than 24 hours that resolved; it is no longer used and does not fit a 40-minute event."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A TIA is focal ischaemia "
+          },
+          {
+            "text": "without infarction",
+            "bold": true
+          },
+          {
+            "text": ". Diffusion MRI shows a fresh infarct, so this is a "
+          },
+          {
+            "text": "minor ischaemic stroke",
+            "bold": true
+          },
+          {
+            "text": ", whatever the duration. It is managed as an urgent high-risk event."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "TIA: symptoms gone and the scan clean."
+            }
+          ],
+          [
+            {
+              "text": "DWI-positive is a stroke, even at 10 minutes."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Time-based definition, now replaced."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: infarct on DWI."
+            }
+          ],
+          "C": [
+            {
+              "text": "Mimics show no infarct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Obsolete term."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          },
+          {
+            "source": "AHA/ASA tissue-based definition of TIA (2009)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tia",
+        "definition"
+      ],
+      "teaches": [
+        "b-srec-tia"
+      ]
+    },
+    {
+      "id": "q-srec-mechanism",
+      "stem": [
+        {
+          "text": "A 71-year-old woman with palpitations wakes with global aphasia and right hemiplegia that were maximal at onset. MRI shows acute infarcts in the left MCA territory and a smaller one in the right PCA territory. Which mechanism is most likely?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Large-artery atherosclerosis of the left carotid"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cardioembolism"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Small-vessel disease"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Cervical artery dissection"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A left carotid plaque explains the left MCA infarct but cannot send emboli to the right PCA, which is fed from the basilar."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lacunes are single small deep infarcts with no cortical signs. Global aphasia is a cortical sign."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dissection usually affects younger patients with neck pain, and one artery's territory."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Infarcts in "
+          },
+          {
+            "text": "more than one arterial territory",
+            "bold": true
+          },
+          {
+            "text": " (both carotid and vertebrobasilar), with a sudden maximal deficit and palpitations, point to a source upstream of both: the "
+          },
+          {
+            "text": "heart",
+            "bold": true
+          },
+          {
+            "text": ", most often atrial fibrillation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Two territories, one heart."
+            }
+          ],
+          [
+            {
+              "text": "Sudden maximal onset with cortical signs: think embolus."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Explains one territory only."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: emboli reach both circulations."
+            }
+          ],
+          "C": [
+            {
+              "text": "No cortical signs in lacunes."
+            }
+          ],
+          "D": [
+            {
+              "text": "Young, neck pain, one vessel."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mechanism",
+        "cardioembolism"
+      ],
+      "teaches": [
+        "b-srec-causes"
+      ]
+    },
+    {
+      "id": "q-srec-aca",
+      "stem": [
+        {
+          "text": "A 64-year-old man is brought in apathetic and slow to respond. His right leg is much weaker than his right arm, his face is spared and he has been incontinent of urine. Which artery is occluded?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Left middle cerebral artery, superior division"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Left anterior cerebral artery"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Right anterior cerebral artery"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Left lenticulostriate artery"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The superior MCA division gives face and arm weakness more than leg, the reverse of this pattern."
+            }
+          ],
+          "C": [
+            {
+              "text": "The weakness is on the right, so the lesion is in the left hemisphere."
+            }
+          ],
+          "D": [
+            {
+              "text": "A lacune gives face, arm and leg weakness to a similar degree, without abulia or incontinence."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The ACA supplies the medial surface of the frontal and parietal lobes, where the "
+          },
+          {
+            "text": "leg",
+            "bold": true
+          },
+          {
+            "text": " is represented, and the frontal areas for initiative and bladder control. "
+          },
+          {
+            "text": "Leg more than arm, abulia and incontinence",
+            "bold": true
+          },
+          {
+            "text": " on the right mean the "
+          },
+          {
+            "text": "left ACA",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "ACA: legs, lethargy of will (abulia), leaking bladder."
+            }
+          ],
+          [
+            {
+              "text": "MCA: face and arm; ACA: leg."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Face and arm, not leg."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong side."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lacune: equal weakness, no frontal signs."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "localisation",
+        "aca"
+      ],
+      "teaches": [
+        "b-srec-territories"
+      ]
+    },
+    {
+      "id": "q-srec-lacunar",
+      "stem": [
+        {
+          "text": "A 70-year-old man with long-standing hypertension and diabetes has weakness of the right face, arm and leg to an equal degree. Sensation, vision, speech content and gaze are normal. CT shows no bleed. Where is the lesion most likely?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Left MCA stem (M1)"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Posterior limb of the left internal capsule"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Left ventral posterior thalamus"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Right basis pontis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "An M1 occlusion would weaken the face and arm more than the leg and add aphasia, a field defect and gaze deviation."
+            }
+          ],
+          "C": [
+            {
+              "text": "The thalamus gives pure sensory or sensorimotor stroke; this man has no sensory loss."
+            }
+          ],
+          "D": [
+            {
+              "text": "A pontine lacune can give pure motor hemiparesis, but on the side opposite the lesion; right-sided weakness means a left-sided lesion."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Equal weakness of face, arm and leg with "
+          },
+          {
+            "text": "nothing else",
+            "bold": true
+          },
+          {
+            "text": " is "
+          },
+          {
+            "text": "pure motor hemiparesis",
+            "bold": true
+          },
+          {
+            "text": ", the commonest lacunar syndrome. The motor fibres are packed tightly in the "
+          },
+          {
+            "text": "posterior limb of the internal capsule",
+            "bold": true
+          },
+          {
+            "text": ", so one small deep infarct weakens all three equally."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pure motor: capsule packs face, arm and leg together."
+            }
+          ],
+          [
+            {
+              "text": "No cortical signs: think lacune."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Cortical signs expected."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sensory lacune."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong side."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "localisation",
+        "lacunar"
+      ],
+      "teaches": [
+        "b-srec-lacunar",
+        "b-srec-cortical"
+      ]
+    },
+    {
+      "id": "q-srec-wallenberg",
+      "stem": [
+        {
+          "text": "A 58-year-old man has sudden vertigo, vomiting and hoarseness. He has a left Horner syndrome, loss of pain and temperature on the left face and the right side of the body, and left limb ataxia. Power is normal. Where is the lesion?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Right lateral medulla"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Left lateral medulla"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Left medial medulla"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Left midbrain"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The body sensory loss is on the right, which tempts a right-sided lesion. But the spinothalamic tract has already crossed, so body signs are opposite the lesion; the face, Horner and ataxia mark the side."
+            }
+          ],
+          "C": [
+            {
+              "text": "Medial medullary stroke gives contralateral weakness and ipsilateral tongue palsy; this man has normal power."
+            }
+          ],
+          "D": [
+            {
+              "text": "A midbrain lesion gives a third nerve palsy with crossed hemiparesis (Weber), not hoarseness or crossed pain loss."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Ipsilateral face pain-temperature loss (spinal trigeminal nucleus), Horner (descending sympathetics), ataxia (inferior cerebellar peduncle) and hoarseness (nucleus ambiguus), with contralateral body pain-temperature loss (spinothalamic tract) and "
+          },
+          {
+            "text": "no weakness",
+            "bold": true
+          },
+          {
+            "text": ": the "
+          },
+          {
+            "text": "left lateral medulla",
+            "bold": true
+          },
+          {
+            "text": ", from the left vertebral artery or PICA."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Wallenberg: crossed pain loss, Horner, hoarse, wobbly, no weakness."
+            }
+          ],
+          [
+            {
+              "text": "Medial is motor; lateral is sensory and autonomic."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong side: the face and Horner mark the lesion side."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Medial: weakness and tongue."
+            }
+          ],
+          "D": [
+            {
+              "text": "Weber: third nerve."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "localisation",
+        "brainstem"
+      ],
+      "teaches": [
+        "b-srec-brainstem"
+      ]
+    },
+    {
+      "id": "q-srec-mimic",
+      "stem": [
+        {
+          "text": "A 55-year-old man on insulin is found drowsy at home with right arm and leg weakness and slurred speech. He was last seen well 50 minutes ago. What should be done first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Non-contrast CT of the brain"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Capillary blood glucose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CT angiography"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Tenecteplase bolus"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The scan is urgent and must not wait long, but a fingerstick takes seconds and may give the whole answer."
+            }
+          ],
+          "C": [
+            {
+              "text": "CTA follows the plain CT for suspected large-vessel occlusion; it is not the first step."
+            }
+          ],
+          "D": [
+            {
+              "text": "Never thrombolyse before excluding hypoglycaemia and haemorrhage."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Hypoglycaemia",
+            "bold": true
+          },
+          {
+            "text": " is the mimic that must never be missed, and a diabetic on insulin is at high risk. A "
+          },
+          {
+            "text": "bedside glucose",
+            "bold": true
+          },
+          {
+            "text": " takes seconds, and if low, glucose reverses the deficit. It is also the only blood test needed before thrombolysis in most patients."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Glucose before scan, before drug."
+            }
+          ],
+          [
+            {
+              "text": "Insulin plus hemiparesis: check sugar."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Next, immediately after glucose."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "After the plain CT."
+            }
+          ],
+          "D": [
+            {
+              "text": "Only after glucose and CT."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          },
+          {
+            "source": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mimic",
+        "glucose"
+      ],
+      "teaches": [
+        "b-srec-mimics",
+        "b-srec-glucose"
+      ]
+    },
+    {
+      "id": "q-srec-lkw",
+      "stem": [
+        {
+          "text": "A 66-year-old woman went to bed normal at 10 pm. Her husband woke at 5 am and found her normal when she went to the bathroom. At 7 am she was found unable to speak. When does her stroke clock start?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7 am, when the deficit was found"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10 pm, when she went to bed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5 am, when she was last seen normal"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1:30 am, halfway through the night"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The time of discovery feels like onset, but the stroke may have begun any time after she was last seen well."
+            }
+          ],
+          "B": [
+            {
+              "text": "Bedtime is the last known well only if nobody saw her normal after it. Here her husband did, at 5 am."
+            }
+          ],
+          "D": [
+            {
+              "text": "The midpoint of sleep is used in some trial criteria for wake-up strokes; it is not how onset is defined when a later normal time is known."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Onset is the time the patient was "
+          },
+          {
+            "text": "last known well",
+            "bold": true
+          },
+          {
+            "text": ". She was seen normal at "
+          },
+          {
+            "text": "5 am",
+            "bold": true
+          },
+          {
+            "text": ", so that is time zero: at 7 am she is 2 hours in and within the standard window for thrombolysis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Last known well, not first found abnormal."
+            }
+          ],
+          [
+            {
+              "text": "Any witnessed normal moment resets the clock forward."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Discovery time."
+            }
+          ],
+          "B": [
+            {
+              "text": "Superseded by the 5 am sighting."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a definition of onset."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          },
+          {
+            "source": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "onset",
+        "window"
+      ],
+      "teaches": [
+        "b-srec-lkw"
+      ]
+    },
+    {
+      "id": "q-srec-aspects",
+      "stem": [
+        {
+          "text": "On non-contrast CT, a patient with a left MCA occlusion has early ischaemic change in the insula, the lentiform nucleus and one cortical region (M2). Everything else looks normal. What is the ASPECTS?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "13"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Three regions are affected, but ASPECTS counts what is left, not what is lost."
+            }
+          ],
+          "C": [
+            {
+              "text": "A score of 10 means a normal scan; three regions have changed."
+            }
+          ],
+          "D": [
+            {
+              "text": "There are only 10 regions; the score cannot exceed 10."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ASPECTS starts at "
+          },
+          {
+            "text": "10",
+            "bold": true
+          },
+          {
+            "text": " and loses "
+          },
+          {
+            "text": "one point per affected region",
+            "bold": true
+          },
+          {
+            "text": ". Three regions (insula, lentiform, M2) are affected: "
+          },
+          {
+            "text": "10 minus 3 = 7",
+            "bold": true
+          },
+          {
+            "text": ", a small core."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Start at 10, take away what is lost."
+            }
+          ],
+          [
+            {
+              "text": "Low ASPECTS, big core."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The number of regions lost, not the score."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Normal scan."
+            }
+          ],
+          "D": [
+            {
+              "text": "Impossible."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ischemic Stroke"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "imaging",
+        "aspects"
+      ],
+      "teaches": [
+        "b-srec-aspects"
+      ]
+    },
+    {
+      "id": "q-srec-dwiflair",
+      "stem": [
+        {
+          "text": "A 59-year-old man wakes with left hemiparesis; he was last known well 8 hours ago. MRI shows a bright lesion on diffusion in the right MCA territory, smaller than a third of it, with no change on FLAIR. What does this mean?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The infarct is more than 6 hours old, so thrombolysis is not possible"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The infarct probably began within the last 4.5 hours, and thrombolysis can be considered"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "The lesion is a haemorrhage"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The deficit is a mimic, because FLAIR is normal"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Eight hours since last known well suggests an old stroke, but the onset is unknown. The MRI dates the infarct better than the history."
+            }
+          ],
+          "C": [
+            {
+              "text": "Diffusion brightness with a normal FLAIR is the pattern of fresh ischaemia; haemorrhage has its own signal on susceptibility sequences."
+            }
+          ],
+          "D": [
+            {
+              "text": "A mimic would not show restricted diffusion in an arterial territory that fits the deficit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "DWI turns bright within minutes, FLAIR only after about 4 to 6 hours. "
+          },
+          {
+            "text": "DWI-FLAIR mismatch",
+            "bold": true
+          },
+          {
+            "text": " means the stroke probably started within "
+          },
+          {
+            "text": "4.5 hours",
+            "bold": true
+          },
+          {
+            "text": ", so in a wake-up stroke thrombolysis can be beneficial (WAKE-UP trial; 2026 AHA/ASA)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "DWI fast, FLAIR slow: the mismatch is a clock."
+            }
+          ],
+          [
+            {
+              "text": "Unknown onset: let the MRI date it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "History-based dating, overruled by the scan."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the haemorrhage pattern."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mimics do not restrict diffusion in a territory."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke"
+          },
+          {
+            "source": "Thomalla G et al. WAKE-UP. N Engl J Med 2018"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "imaging",
+        "wake-up"
+      ],
+      "teaches": [
+        "b-srec-dwi"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-srec-tia",
+      "front": [
+        {
+          "text": "How is TIA defined now?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Transient focal brain, cord or retinal ischaemia with no infarct on imaging. DWI-positive means stroke."
+        }
+      ],
+      "sourceBlockId": "b-srec-tia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-penumbra",
+      "front": [
+        {
+          "text": "Core vs penumbra?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Core: flow so low that neurons die in minutes. Penumbra: silent but alive, savable for hours if the artery opens."
+        }
+      ],
+      "sourceBlockId": "b-srec-penumbra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-neurons",
+      "front": [
+        {
+          "text": "Neurons lost per minute in untreated large-vessel stroke?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1.9 million: time is brain."
+        }
+      ],
+      "sourceBlockId": "b-srec-time-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-srec-toast",
+      "front": [
+        {
+          "text": "The five TOAST mechanisms?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Large-artery atherosclerosis, cardioembolism, small vessel, other determined, undetermined."
+        }
+      ],
+      "sourceBlockId": "b-srec-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-cortical",
+      "front": [
+        {
+          "text": "Which signs mean a large-vessel occlusion, not a lacune?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Aphasia, neglect, hemianopia, forced gaze deviation (cortical signs)."
+        }
+      ],
+      "sourceBlockId": "b-srec-cortical",
+      "kind": "auto"
+    },
+    {
+      "id": "c-srec-aca",
+      "front": [
+        {
+          "text": "ACA stroke: the triad?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Contralateral leg more than arm weakness, abulia, urinary incontinence."
+        }
+      ],
+      "sourceBlockId": "b-srec-territories",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-pca",
+      "front": [
+        {
+          "text": "PCA stroke visual sign?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Contralateral homonymous hemianopia with macular sparing."
+        }
+      ],
+      "sourceBlockId": "b-srec-territories",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-puremotor",
+      "front": [
+        {
+          "text": "Pure motor hemiparesis: usual site?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Posterior limb of the internal capsule, or basis pontis."
+        }
+      ],
+      "sourceBlockId": "b-srec-lacunar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-wallenberg",
+      "front": [
+        {
+          "text": "Lateral medullary syndrome: which artery, and what is absent?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Vertebral artery or PICA. No limb weakness."
+        }
+      ],
+      "sourceBlockId": "b-srec-brainstem",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-befast",
+      "front": [
+        {
+          "text": "BE FAST stands for?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Balance, Eyes, Face, Arm, Speech, Time."
+        }
+      ],
+      "sourceBlockId": "b-srec-befast",
+      "kind": "auto"
+    },
+    {
+      "id": "c-srec-glucose",
+      "front": [
+        {
+          "text": "The only blood test needed before thrombolysis in most patients?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Blood glucose."
+        }
+      ],
+      "sourceBlockId": "b-srec-glucose",
+      "kind": "auto"
+    },
+    {
+      "id": "c-srec-lkw",
+      "front": [
+        {
+          "text": "When does the stroke clock start?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At last known well; for a wake-up stroke, when last seen normal before sleep."
+        }
+      ],
+      "sourceBlockId": "b-srec-lkw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-ct",
+      "front": [
+        {
+          "text": "What does the first plain CT answer?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Is there blood? It is often normal in early ischaemia."
+        }
+      ],
+      "sourceBlockId": "b-srec-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-aspects",
+      "front": [
+        {
+          "text": "How is ASPECTS scored?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 MCA regions; start at 10 and subtract one per region with early change. 3 to 5 is a large core."
+        }
+      ],
+      "sourceBlockId": "b-srec-aspects",
+      "kind": "manual"
+    },
+    {
+      "id": "c-srec-dwiflair",
+      "front": [
+        {
+          "text": "Meaning of DWI-FLAIR mismatch?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Infarct probably under 4.5 hours old; supports lysis in wake-up stroke."
+        }
+      ],
+      "sourceBlockId": "b-srec-dwi",
+      "kind": "auto"
+    },
+    {
+      "id": "c-srec-cta",
+      "front": [
+        {
+          "text": "Wait for creatinine before CTA in suspected LVO?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Do CTA straight after the plain CT."
+        }
+      ],
+      "sourceBlockId": "b-srec-cta",
+      "kind": "manual"
+    }
+  ]
+}

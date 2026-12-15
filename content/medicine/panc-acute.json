@@ -1,0 +1,1560 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "panc-acute",
+    "title": "Acute pancreatitis",
+    "book": "harrisons-21e",
+    "chapter": 348,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Gallstone pancreatitis",
+      "Necrotising pancreatitis",
+      "Revised Atlanta classification",
+      "Walled-off necrosis",
+      "Pancreatic pseudocyst",
+      "Hypertriglyceridaemia-induced pancreatitis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2657,
+      "to": 2670
+    },
+    "guidelines": [
+      "ACG guideline: management of acute pancreatitis (2024)",
+      "Revised Atlanta classification of acute pancreatitis (2012)",
+      "AGA guideline: initial management of acute pancreatitis (2018)",
+      "AGA clinical practice update: management of pancreatic necrosis (2020)",
+      "IAP/APA evidence-based guidelines for acute pancreatitis (2013)",
+      "WATERFALL trial, de-Madaria et al, N Engl J Med 2022",
+      "ESGE guideline: ERCP-related adverse events (2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-pa-atlanta",
+    "q-pa-fluids"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pa-causes",
+      "level": 1,
+      "text": "Causes, and how the gland digests itself",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-pa-mech",
+      "content": [
+        {
+          "text": "Acute pancreatitis starts inside the acinar cell. Trypsinogen is switched on to "
+        },
+        {
+          "text": "trypsin too early, inside the gland",
+          "bold": true
+        },
+        {
+          "text": ", and trypsin then activates the other enzymes. The cell has brakes: SPINK1 binds stray trypsin, and trypsin can destroy itself. Gene variants that weaken a brake (SPINK1, CFTR, CTRC) or strengthen trypsin (PRSS1) lower the threshold for an attack. Injured acinar cells release cytokines, so a local burn becomes a systemic one. The illness runs in two phases: in the first week, the systemic inflammatory response and organ failure kill; after that, necrosis, infection and collections do."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pa-causes",
+      "caption": "Causes of acute pancreatitis and their clues",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-gall",
+          "cells": [
+            "Gallstones (commonest overall; small stones and sludge)",
+            "Older, female; ALT above 150 U/L in the first 48 hours; stones on ultrasound",
+            "Cholecystectomy before discharge if mild; ERCP only for cholangitis"
+          ]
+        },
+        {
+          "id": "r-alc",
+          "cells": [
+            "Alcohol",
+            "Years of heavy drinking, usually men; often a first attack on a gland already scarred",
+            "Brief alcohol intervention before discharge"
+          ]
+        },
+        {
+          "id": "r-tg",
+          "cells": [
+            "Hypertriglyceridaemia",
+            "Triglycerides above 1,000 mg/dL (11.3 mmol/L); uncontrolled diabetes, pregnancy, alcohol, oestrogens",
+            "Insulin infusion, then a fibrate and diet"
+          ]
+        },
+        {
+          "id": "r-ercp",
+          "cells": [
+            "After ERCP",
+            "Pain and enzymes rising within hours of the procedure",
+            "Prevent: rectal NSAID, pancreatic stent, Ringer's lactate"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Hypercalcaemia",
+            "Hyperparathyroidism; calcium high on admission",
+            "Treat the parathyroid"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drugs",
+            "Azathioprine, 6-mercaptopurine, valproate, L-asparaginase, didanosine, pentamidine, among others",
+            "Stop the drug; avoid rechallenge"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Others",
+            "Trauma, a tumour blocking the duct (cancer, IPMN), genetic variants, mumps and other infections, scorpion venom",
+            "Over 40 with no cause found: look for a tumour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pa-gall-pearl",
+      "content": [
+        {
+          "text": "Every first attack gets an "
+        },
+        {
+          "text": "abdominal ultrasound on admission",
+          "bold": true
+        },
+        {
+          "text": " for gallstones, whatever the history. In a patient without alcohol excess, an ALT above about 150 U/L in the first 48 hours points strongly to a stone that passed through the ampulla."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-tg-trap",
+      "title": "Where people go wrong: a normal amylase in a milky sample",
+      "content": [
+        {
+          "text": "In hypertriglyceridaemia the lipaemic serum can interfere with the amylase assay, and in alcohol-related attacks amylase may barely rise. A normal amylase with a typical story is not the end: "
+        },
+        {
+          "text": "measure lipase, and look at the serum",
+          "bold": true
+        },
+        {
+          "text": ". Check triglycerides early, because they fall fast once the patient fasts and a level taken on day 3 can hide the cause."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-cause",
+      "questionId": "q-pa-cause"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-dx",
+      "level": 1,
+      "text": "Diagnosis and severity",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pa-dx",
+      "content": [
+        {
+          "text": "The diagnosis needs "
+        },
+        {
+          "text": "two of three",
+          "bold": true
+        },
+        {
+          "text": ": typical pain (acute, severe, epigastric, often through to the back), serum lipase or amylase at least three times the upper limit of normal, and features on imaging. Lipase is preferred: it is more specific and stays up longer. The height of the enzyme says nothing about severity, and repeating it daily guides nothing. When pain and enzymes agree, no CT is needed on admission. Contrast CT is for diagnostic doubt, or for a patient who is not improving after 48 to 72 hours; done earlier, it misses necrosis that has not yet declared itself."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-signs",
+      "content": [
+        {
+          "text": "At the bedside: a sick patient with vomiting, tachycardia, low-grade fever and a tender, guarded upper abdomen; bowel sounds may be absent from ileus. Look for a left pleural effusion, jaundice (a stone in the bile duct) and low calcium (fat necrosis binds it). Bruising of the flanks ("
+        },
+        {
+          "text": "Grey Turner sign",
+          "bold": true
+        },
+        {
+          "text": ") or around the umbilicus ("
+        },
+        {
+          "text": "Cullen sign",
+          "bold": true
+        },
+        {
+          "text": ") means blood tracking from the retroperitoneum; it is uncommon, appears after a day or two and marks a severe, haemorrhagic attack."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pa-cullen-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "7eea554ee8fa358227438d1d0e24b218b1d537cfa4e734e702a96237d67dcffc",
+        "width": 756,
+        "height": 468
+      },
+      "alt": "Left: a patient's lower abdomen with a purple-yellow bruise ringing the umbilicus. Right: coronal CT of the abdomen with coloured arrows on a rounded collection near the spleen and on fluid around the liver.",
+      "caption": "Cullen sign: periumbilical bruising from blood tracking out of the retroperitoneum (left). In this patient the source was a bleeding pancreatic pseudocyst after blunt trauma, seen on CT with free blood in the abdomen (right). The sign is not specific to pancreatitis; any retroperitoneal bleed can cause it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Periumbilical ecchymosis (Cullen sign) and CT of a haemorrhagic pancreatic cyst (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12757181/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo and CT: Pan Afr Med J 2025;52:78, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-dx",
+      "questionId": "q-pa-dx"
+    },
+    {
+      "type": "table",
+      "id": "b-pa-atlanta",
+      "caption": "Revised Atlanta: grading the attack",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Definition",
+        "Outlook"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "Mild",
+            "No organ failure, no local or systemic complications",
+            "Settles within a week; deaths are rare"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Moderately severe",
+            "Organ failure that resolves within 48 hours, or a local complication, or an exacerbation of a comorbidity",
+            "Longer stay; death uncommon"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Severe",
+            "Organ failure persisting beyond 48 hours, in one system or more",
+            "Mortality about 30%, higher with infected necrosis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-of",
+      "content": [
+        {
+          "text": "Organ failure means a "
+        },
+        {
+          "text": "modified Marshall score of 2 or more",
+          "bold": true
+        },
+        {
+          "text": " in the lungs, kidneys or circulation: a PaO2/FiO2 ratio of 300 or less, a creatinine of 1.9 mg/dL (170 µmol/L) or more, or a systolic pressure below 90 mmHg that does not respond to fluid. Atlanta also names the local complications (fluid collections, necrosis) and separates two kinds of attack: interstitial oedematous pancreatitis, the common mild form, and necrotising pancreatitis, where part of the gland or the fat around it dies."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pa-predict",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-sirs",
+          "text": "Systemic inflammatory response (SIRS) on admission, and above all SIRS that persists beyond 48 hours."
+        },
+        {
+          "id": "i-bun",
+          "text": "Urea nitrogen above 20 mg/dL, or rising over the first 24 hours; a rising creatinine."
+        },
+        {
+          "id": "i-hct",
+          "text": "Haematocrit above 44%, or failing to fall with fluids: a sign of haemoconcentration."
+        },
+        {
+          "id": "i-host",
+          "text": "Age over 60, obesity, and heavy comorbidity."
+        },
+        {
+          "id": "i-bisap",
+          "text": "BISAP of 3 or more (urea nitrogen above 25 mg/dL, impaired mental state, SIRS, age over 60, pleural effusion)."
+        },
+        {
+          "id": "i-crp",
+          "text": "CRP above 150 mg/L at 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pa-predict-pearl",
+      "content": [
+        {
+          "text": "No score beats "
+        },
+        {
+          "text": "a repeated bedside check over the first 48 hours",
+          "bold": true
+        },
+        {
+          "text": ": pulse, pressure, saturation, urine output, mental state, urea and haematocrit. Scores such as Ranson and APACHE II flag risk but miss many; what defines a severe attack is organ failure that lasts beyond 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-atlanta",
+      "questionId": "q-pa-atlanta"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-early",
+      "level": 1,
+      "text": "The first 72 hours",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pa-fluids",
+      "content": [
+        {
+          "text": "Fluids come first, and the dose has moved. "
+        },
+        {
+          "text": "Ringer's lactate at a moderate, goal-directed rate",
+          "bold": true
+        },
+        {
+          "text": ": a 10 mL/kg bolus if the patient is hypovolaemic (none if not), then 1.5 mL/kg an hour, reassessed often against pulse, pressure, urine output, urea and haematocrit. The WATERFALL trial (2022) compared this with aggressive fluid (a 20 mL/kg bolus, then 3 mL/kg an hour) and stopped early: aggressive fluid caused more fluid overload and did not improve outcomes. Fluid helps most in the first 24 hours; after 48 hours it mostly adds oedema."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pa-early-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": "Pain relief is part of treatment: opioids are safe and effective; give them as needed."
+        },
+        {
+          "id": "i-o2",
+          "text": "Oxygen to keep saturation above 95%; watch for ARDS in the first days."
+        },
+        {
+          "id": "i-feed",
+          "text": "Feed early: a low-fat solid diet within 24 hours if the patient is not vomiting, rather than nil by mouth."
+        },
+        {
+          "id": "i-enteral",
+          "text": "If oral feeding fails, feed through a tube: nasogastric works as well as nasojejunal. Parenteral nutrition only if the gut cannot be used."
+        },
+        {
+          "id": "i-noabx",
+          "text": "No prophylactic antibiotics, even in severe or necrotising pancreatitis. Treat a proven infection (chest, urine, bile, blood) as you would anyway."
+        },
+        {
+          "id": "i-icu",
+          "text": "High-dependency or ICU care for persistent SIRS, organ failure, or a patient who is not improving."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-fluids-trap",
+      "title": "Where people go wrong: drowning the pancreas",
+      "content": [
+        {
+          "text": "Old teaching said to pour fluid in, 250 to 500 mL an hour for everyone. That causes "
+        },
+        {
+          "text": "pulmonary oedema, abdominal compartment syndrome and longer stays",
+          "bold": true
+        },
+        {
+          "text": " without saving lives. Fluid is a drug: give a measured dose, check the response at the bedside every few hours, and stop pushing it once the patient is filled. Normal saline in large amounts adds hyperchloraemic acidosis; Ringer's lactate is preferred."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-fluids",
+      "questionId": "q-pa-fluids"
+    },
+    {
+      "type": "text",
+      "id": "b-pa-ercp",
+      "content": [
+        {
+          "text": "In gallstone pancreatitis, the stone has usually passed by the time the patient arrives. "
+        },
+        {
+          "text": "Urgent ERCP (within 24 hours) is for cholangitis",
+          "bold": true
+        },
+        {
+          "text": ": fever, jaundice and sepsis. Without cholangitis, early ERCP does not change the course of the pancreatitis, even in predicted severe disease. If a stone is suspected to remain (a dilated duct, rising bilirubin), check with MRCP or EUS first and remove it if found. ERCP itself causes pancreatitis in a few per cent of procedures; a rectal NSAID (indomethacin or diclofenac 100 mg) around the procedure, a pancreatic duct stent in high-risk cases and Ringer's lactate lower that risk."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pa-feed-pearl",
+      "content": [
+        {
+          "text": "Do not wait for the pain to settle or the lipase to normalise before feeding.",
+          "bold": true
+        },
+        {
+          "text": " Early oral or tube feeding keeps the gut barrier intact, which lowers the chance that gut bacteria seed necrosis later. Nil by mouth for days is a habit, not a treatment."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pa-lesson",
+      "title": "Gallstone pancreatitis, from admission to discharge",
+      "minutes": 5,
+      "reason": "Deciding whether a CT is needed, sorting the first-day orders, grading the attack at 48 hours and timing the cholecystectomy teaches the sequence of care by doing it, which a list of rules does not.",
+      "intro": "Take one patient through the decisions that the first three days ask of you.",
+      "case": [
+        {
+          "text": "A 42-year-old woman has 8 hours of severe epigastric pain going through to her back, with vomiting. Pulse 108, BP 118/74, SpO2 97% on air. Lipase 9 times the upper limit, ALT 310 U/L, bilirubin 1.4 mg/dL, creatinine 0.9 mg/dL, haematocrit 46%. She drinks no alcohol."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-ct",
+          "prompt": "Does she need a contrast CT today to make the diagnosis?",
+          "hint": "Count the criteria you already have.",
+          "why": [
+            {
+              "text": "Typical pain plus lipase above three times normal makes two of three criteria. CT now adds radiation and contrast and can miss necrosis that is not yet visible. Ultrasound for gallstones is the scan she needs today."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-no-ct",
+              "text": "No: the diagnosis is made; get an abdominal ultrasound",
+              "right": true
+            },
+            {
+              "id": "op-ct-now",
+              "text": "Yes: CT now to grade severity",
+              "why": "Early CT underestimates necrosis and does not change first-day care; grade by organ function instead."
+            },
+            {
+              "id": "op-mri",
+              "text": "Yes: MRCP now to look for a stone in the bile duct",
+              "why": "Without cholangitis or a rising bilirubin, a duct stone is unlikely to remain and MRCP can wait."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-orders",
+          "prompt": "First-day orders. Sort each one.",
+          "hint": "Ask of each: does it treat her, or only feel safe?",
+          "why": [
+            {
+              "text": "Moderate Ringer's lactate, opioid analgesia and early feeding treat her. Prophylactic antibiotics, aggressive fluid and ERCP without cholangitis add harm without benefit."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-do",
+              "label": "Order"
+            },
+            {
+              "id": "bn-dont",
+              "label": "Do not order"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-rl",
+              "text": "Ringer's lactate 1.5 mL/kg an hour after a 10 mL/kg bolus",
+              "bin": "bn-do",
+              "why": "She is tachycardic with a haematocrit of 46%: a measured bolus, then a moderate rate, is the WATERFALL regimen."
+            },
+            {
+              "id": "it-opioid",
+              "text": "Opioid analgesia as needed",
+              "bin": "bn-do",
+              "why": "Pain control is treatment, and opioids are safe in pancreatitis."
+            },
+            {
+              "id": "it-diet",
+              "text": "Low-fat diet as soon as vomiting settles",
+              "bin": "bn-do",
+              "why": "Early feeding protects the gut barrier and shortens the stay."
+            },
+            {
+              "id": "it-mero",
+              "text": "Meropenem to prevent infected necrosis",
+              "bin": "bn-dont",
+              "why": "Prophylactic antibiotics do not prevent infection or death, even in necrotising disease."
+            },
+            {
+              "id": "it-ercp",
+              "text": "ERCP within 24 hours",
+              "bin": "bn-dont",
+              "why": "She has no cholangitis: no fever, bilirubin only 1.4. Early ERCP does not help the pancreatitis."
+            },
+            {
+              "id": "it-500",
+              "text": "Saline 500 mL an hour for 24 hours",
+              "bin": "bn-dont",
+              "why": "Aggressive fluid causes overload without benefit."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-grade",
+          "prompt": "Grade the attack at 48 hours.",
+          "adds": [
+            {
+              "text": "Day 1: creatinine rose to 2.0 mg/dL. Day 2: creatinine 1.1 mg/dL, eating, pain settling. Ultrasound: gallstones, normal bile duct. No collections."
+            }
+          ],
+          "hint": "Was there organ failure, and how long did it last?",
+          "why": [
+            {
+              "text": "A creatinine of 1.9 mg/dL or more is renal failure on the modified Marshall score; it resolved within 48 hours, so this is moderately severe pancreatitis by Revised Atlanta. Severe needs organ failure beyond 48 hours."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-mod",
+              "text": "Moderately severe",
+              "right": true
+            },
+            {
+              "id": "op-mild",
+              "text": "Mild",
+              "why": "Mild means no organ failure at all; her kidneys failed briefly."
+            },
+            {
+              "id": "op-sev",
+              "text": "Severe",
+              "why": "Severe needs organ failure persisting beyond 48 hours; hers resolved."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-chole",
+          "prompt": "When should she have her gallbladder removed?",
+          "hint": "She has no necrosis and no collections.",
+          "why": [
+            {
+              "text": "Without necrosis or collections, laparoscopic cholecystectomy during the same admission prevents recurrent gallstone events, which are common in the weeks after discharge (PONCHO trial)."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-same",
+              "text": "During this admission, once she is recovering",
+              "right": true
+            },
+            {
+              "id": "op-6wk",
+              "text": "Electively after 6 weeks",
+              "why": "Waiting is for necrotising pancreatitis with collections. In her case it lets stones cause another attack."
+            },
+            {
+              "id": "op-never",
+              "text": "Not needed if she avoids fatty food",
+              "why": "Diet does not stop stones migrating; recurrence is common without surgery."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Typical pain with lipase three times normal makes the diagnosis; ultrasound looks for gallstones and CT waits unless the diagnosis is in doubt or the patient fails to improve after 48 to 72 hours. On day 1: Ringer's lactate at a moderate rate (10 mL/kg bolus if hypovolaemic, then 1.5 mL/kg an hour), opioid analgesia and early feeding; no prophylactic antibiotics; no ERCP without cholangitis. Organ failure that resolves within 48 hours makes the attack moderately severe; beyond 48 hours, severe. Without necrosis or collections, remove the gallbladder in the same admission."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-ercp",
+      "questionId": "q-pa-ercp"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-local",
+      "level": 1,
+      "text": "Collections, necrosis and infection",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-pa-collections",
+      "caption": "Local collections by Revised Atlanta",
+      "rowHeaders": true,
+      "columns": [
+        "Collection",
+        "When",
+        "What is in it",
+        "Wall"
+      ],
+      "rows": [
+        {
+          "id": "r-apfc",
+          "cells": [
+            "Acute peripancreatic fluid collection",
+            "Under 4 weeks, interstitial pancreatitis",
+            "Fluid only",
+            "None; most resolve"
+          ]
+        },
+        {
+          "id": "r-pseudo",
+          "cells": [
+            "Pseudocyst",
+            "Over 4 weeks, interstitial pancreatitis",
+            "Fluid, no solid debris",
+            "Well-defined, no epithelium"
+          ]
+        },
+        {
+          "id": "r-anc",
+          "cells": [
+            "Acute necrotic collection",
+            "Under 4 weeks, necrotising pancreatitis",
+            "Fluid and necrotic tissue",
+            "None"
+          ]
+        },
+        {
+          "id": "r-won",
+          "cells": [
+            "Walled-off necrosis",
+            "Over 4 weeks, necrotising pancreatitis",
+            "Necrotic debris and fluid",
+            "Mature, well-defined"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pa-infected",
+      "content": [
+        {
+          "text": "About a third of necrotising pancreatitis becomes infected, usually in the second to fourth week, from gut bacteria. Suspect it when a patient who was improving "
+        },
+        {
+          "text": "deteriorates after the first week",
+          "bold": true
+        },
+        {
+          "text": ", with fever, rising white cells or CRP, or new organ failure, or when CT shows "
+        },
+        {
+          "text": "gas in the collection",
+          "bold": true
+        },
+        {
+          "text": ". Fine-needle aspiration is no longer routine. Start an antibiotic that reaches necrosis: a carbapenem, or a quinolone with metronidazole. Then wait: many patients settle on antibiotics alone, and drainage works best once the necrosis is walled off, around 4 weeks. The "
+        },
+        {
+          "text": "step-up approach",
+          "bold": true
+        },
+        {
+          "text": " drains first (endoscopic transgastric drainage, or a percutaneous catheter) and moves to necrosectomy, preferably endoscopic, only if that fails. Open necrosectomy is a last resort."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pa-won-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b4c5a8e371458bacfbd7e30e8f0be6d5b91434beb548df49eb8ff7506277a2b8",
+        "width": 1600,
+        "height": 1067
+      },
+      "alt": "Axial contrast CT of the upper abdomen. A large oval collection with a thin enhancing wall lies in front of the pancreas, filled with mottled low-density material and several black bubbles of gas. Labels mark the gas, the collection as walled-off necrosis, and the inflamed fat around it.",
+      "caption": "Infected walled-off necrosis on contrast CT: an encapsulated collection of necrotic debris beside the pancreas, with bubbles of gas inside it (red arrows) and inflamed fat around it. Gas in a collection, in a patient who has not had a procedure, means infection.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Contrast-enhanced CT showing infected pancreatic walled-off necrosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840718/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(11):e119226, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-pa-abx-trap",
+      "title": "Where people go wrong: antibiotics for sterile necrosis",
+      "content": [
+        {
+          "text": "A CT showing 50% necrosis feels like a reason to start meropenem. It is not: trials of "
+        },
+        {
+          "text": "prophylactic antibiotics in sterile necrosis show no fall in infection or death",
+          "bold": true
+        },
+        {
+          "text": ", and they breed resistant bacteria and fungi. Antibiotics are for infection that is proven or strongly suspected. Early fever in the first week is usually the inflammatory response itself."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-abx",
+      "questionId": "q-pa-abx"
+    },
+    {
+      "type": "text",
+      "id": "b-pa-pseudocyst",
+      "content": [
+        {
+          "text": "Most acute fluid collections resolve. A pseudocyst is drained "
+        },
+        {
+          "text": "only if it causes symptoms",
+          "bold": true
+        },
+        {
+          "text": ": pain, early satiety, gastric outlet or bile duct obstruction, infection or bleeding. The old rule to drain anything over 6 cm or 6 weeks old has gone; an asymptomatic pseudocyst is watched whatever its size. Drainage is now mostly endoscopic, into the stomach (cystgastrostomy). Before calling a cystic lesion a pseudocyst, make sure the history fits: a cyst with no preceding pancreatitis may be a cystic neoplasm."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pa-other",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-svt",
+          "text": "Splenic vein thrombosis: isolated gastric varices from left-sided portal hypertension."
+        },
+        {
+          "id": "i-psa",
+          "text": "Pseudoaneurysm, usually of the splenic artery: sudden pain, a falling haemoglobin or a bleed into a collection or the gut. CT angiography, then embolisation."
+        },
+        {
+          "id": "i-acs",
+          "text": "Abdominal compartment syndrome: bladder pressure above 20 mmHg with new organ failure. Decompress."
+        },
+        {
+          "id": "i-duct",
+          "text": "Disconnected pancreatic duct after central necrosis: persistent collections, fistulas, recurrence."
+        },
+        {
+          "id": "i-metab",
+          "text": "Hypocalcaemia, hyperglycaemia, ARDS, AKI, and rarely Purtscher retinopathy (sudden loss of vision)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pa-india",
+      "content": [
+        {
+          "text": "In Indian series, "
+        },
+        {
+          "text": "alcohol and gallstones",
+          "bold": true
+        },
+        {
+          "text": " cause most attacks: alcohol leads among men, and gallstone pancreatitis is common where gallstone disease is common, as in north India. Hypertriglyceridaemia from poorly controlled diabetes is a cause to test for. AIIMS, New Delhi, showed that many stable patients with infected necrosis recover on antibiotics alone or with a percutaneous catheter, and that operating early does worse; this underpins the step-up, delay-and-drain approach now standard. Where lumen-apposing metal stents are costly, endoscopic drainage with plastic stents or percutaneous drainage is widely used."
+        }
+      ],
+      "sources": [
+        "Garg PK et al, Clin Gastroenterol Hepatol 2010: primary conservative treatment of infected pancreatic necrosis (AIIMS)",
+        "Garg PK, Singh VP, Gastroenterology 2019: organ failure in acute pancreatitis",
+        "ACG guideline: management of acute pancreatitis (2024)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-pseudocyst",
+      "questionId": "q-pa-pseudocyst"
+    },
+    {
+      "type": "heading",
+      "id": "h-pa-after",
+      "level": 1,
+      "text": "After the attack: preventing the next one",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-pa-chole",
+      "content": [
+        {
+          "text": "Gallstone pancreatitis recurs if the gallbladder stays. After a mild attack, "
+        },
+        {
+          "text": "remove the gallbladder during the same admission",
+          "bold": true
+        },
+        {
+          "text": ": the PONCHO trial found that waiting a few weeks led to more readmissions for gallstone complications, with no gain in safety. After necrotising pancreatitis, wait until collections have resolved or matured, or about 6 weeks, because early surgery in an inflamed field goes badly. A patient too frail for surgery can have an ERCP sphincterotomy instead, which cuts recurrent pancreatitis but not gallbladder attacks."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pa-recur",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-alc",
+          "text": "Alcohol: a structured brief intervention before discharge, repeated at follow-up, lowers readmission. Stop smoking too."
+        },
+        {
+          "id": "i-tg",
+          "text": "Hypertriglyceridaemia: fenofibrate, diet, diabetes control, aiming for triglycerides well below 500 mg/dL."
+        },
+        {
+          "id": "i-cal",
+          "text": "Check calcium and treat hyperparathyroidism; stop any implicated drug."
+        },
+        {
+          "id": "i-idio",
+          "text": "No cause found after a second look: EUS for microlithiasis, small tumours and early chronic pancreatitis; genetic testing in the young or with a family history."
+        },
+        {
+          "id": "i-old",
+          "text": "Over 40 with a first unexplained attack: think of pancreatic cancer or an IPMN blocking the duct."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pa-dm-pearl",
+      "content": [
+        {
+          "text": "Acute pancreatitis is a common, missed cause of diabetes. About one patient in five develops "
+        },
+        {
+          "text": "diabetes within a few years of an attack",
+          "bold": true
+        },
+        {
+          "text": ", more after necrosis. Check HbA1c at follow-up, and ask about steatorrhoea: exocrine insufficiency follows too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pa-q-chole",
+      "questionId": "q-pa-chole"
+    },
+    {
+      "type": "summary",
+      "id": "b-pa-summary",
+      "points": [
+        {
+          "id": "p-cause",
+          "text": "Gallstones and alcohol cause most attacks; check triglycerides and calcium; ultrasound every first attack."
+        },
+        {
+          "id": "p-dx",
+          "text": "Two of three: typical pain, lipase or amylase at least 3 times normal, imaging. No CT on day 1 if the first two agree."
+        },
+        {
+          "id": "p-grade",
+          "text": "Revised Atlanta: mild (no organ failure), moderately severe (organ failure under 48 hours or local complications), severe (organ failure beyond 48 hours)."
+        },
+        {
+          "id": "p-fluid",
+          "text": "Moderate Ringer's lactate: 10 mL/kg bolus if dry, then 1.5 mL/kg an hour, reassessed. Aggressive fluid harms."
+        },
+        {
+          "id": "p-feed",
+          "text": "Feed early, by mouth or nasogastric tube. No prophylactic antibiotics. ERCP within 24 hours only for cholangitis."
+        },
+        {
+          "id": "p-necrosis",
+          "text": "Infected necrosis: deterioration after week 1 or gas on CT. Antibiotics, then step-up drainage once walled off, around 4 weeks."
+        },
+        {
+          "id": "p-pseudo",
+          "text": "Drain a pseudocyst only for symptoms, whatever its size."
+        },
+        {
+          "id": "p-after",
+          "text": "Mild gallstone pancreatitis: cholecystectomy in the same admission. Alcohol counselling, triglyceride control, HbA1c at follow-up."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pa-cause",
+      "stem": "A 36-year-old woman who does not drink presents with acute pancreatitis. Lipase is 12 times the upper limit; ALT 340 U/L on admission. Triglycerides 210 mg/dL, calcium 9.2 mg/dL. Which test is most likely to show the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Abdominal ultrasound"
+        },
+        {
+          "key": "B",
+          "text": "Serum IgG4"
+        },
+        {
+          "key": "C",
+          "text": "Genetic testing for PRSS1 and SPINK1"
+        },
+        {
+          "key": "D",
+          "text": "EUS for a pancreatic tumour"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Autoimmune pancreatitis is a real cause, but it presents more often with painless jaundice and a swollen gland than a classic acute attack, and nothing here points to it.",
+          "C": "Genes matter in young patients with recurrent or unexplained attacks, but this is a first attack with a clear clue to a common cause.",
+          "D": "EUS is the next test when the first look finds nothing, and a tumour is a concern over 40. She is younger and has a strong pointer elsewhere."
+        },
+        "whyRight": "An ALT above about 150 U/L early in the attack points strongly to gallstones, and gallstones are the commonest cause in a woman who does not drink. Ultrasound on admission finds them in most cases.",
+        "memoryCues": [
+          "ALT over 150 in the first 48 hours: think stone.",
+          "Every first attack: ultrasound on admission."
+        ],
+        "allOptions": {
+          "A": "Correct: the raised ALT points to gallstones.",
+          "B": "Autoimmune pancreatitis: rarely a classic acute attack.",
+          "C": "For young, recurrent or familial cases.",
+          "D": "For idiopathic attacks, especially over 40."
+        },
+        "references": [
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-pancreatitis",
+        "aetiology",
+        "gallstones"
+      ],
+      "teaches": [
+        "b-pa-causes",
+        "b-pa-gall-pearl"
+      ]
+    },
+    {
+      "id": "q-pa-dx",
+      "stem": "A 45-year-old man has 6 hours of severe epigastric pain radiating to the back after a night of drinking. Lipase is 7 times the upper limit. He is alert, pulse 104, BP 126/80. What is the best imaging today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contrast-enhanced CT of the abdomen"
+        },
+        {
+          "key": "B",
+          "text": "Abdominal ultrasound"
+        },
+        {
+          "key": "C",
+          "text": "MRCP"
+        },
+        {
+          "key": "D",
+          "text": "No imaging until day 7"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CT feels thorough, and it does show necrosis. But the diagnosis is already made by pain plus lipase, and CT in the first 72 hours underestimates necrosis.",
+          "C": "MRCP shows the ducts well, but it is for a suspected retained bile duct stone, which needs a rising bilirubin or a dilated duct first.",
+          "D": "Imaging is not needed for the diagnosis, but gallstones must still be looked for in every first attack, even in a drinker."
+        },
+        "whyRight": "Pain and lipase at least three times normal satisfy two of three criteria, so no CT is needed to diagnose. Ultrasound looks for gallstones, which change management (cholecystectomy), and drinkers can have stones too.",
+        "memoryCues": [
+          "Two of three criteria: no CT on day 1.",
+          "CT at 72 to 96 hours, only if not improving or in doubt."
+        ],
+        "allOptions": {
+          "A": "For diagnostic doubt or failure to improve after 48 to 72 hours.",
+          "B": "Correct: ultrasound for gallstones.",
+          "C": "For a suspected retained duct stone.",
+          "D": "Ultrasound is still needed now."
+        },
+        "references": [
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "Revised Atlanta classification of acute pancreatitis (2012)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-pancreatitis",
+        "diagnosis",
+        "imaging"
+      ],
+      "teaches": [
+        "b-pa-dx"
+      ]
+    },
+    {
+      "id": "q-pa-atlanta",
+      "stem": "A man with acute pancreatitis has a PaO2/FiO2 ratio of 240 on day 1, which rises to 360 by hour 36 with oxygen and fluid. CT on day 5 shows no necrosis or collection. How is the attack graded by Revised Atlanta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mild"
+        },
+        {
+          "key": "B",
+          "text": "Moderately severe"
+        },
+        {
+          "key": "C",
+          "text": "Severe"
+        },
+        {
+          "key": "D",
+          "text": "Critical"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He recovered quickly and has no local complication, so it feels mild. But mild means no organ failure at all.",
+          "C": "A PaO2/FiO2 of 240 is respiratory failure, which feels severe. Severe needs it to persist beyond 48 hours; his lasted 36.",
+          "D": "Critical is a grade in the determinant-based classification (infected necrosis with persistent organ failure), not in Revised Atlanta."
+        },
+        "whyRight": "Organ failure (modified Marshall 2 or more: PaO2/FiO2 300 or less) that resolves within 48 hours, with no local complication, makes the attack moderately severe.",
+        "memoryCues": [
+          "Mild: none. Moderately severe: transient (under 48 hours) or local. Severe: persistent (over 48 hours)."
+        ],
+        "allOptions": {
+          "A": "No organ failure, no complications.",
+          "B": "Correct: transient organ failure.",
+          "C": "Organ failure beyond 48 hours.",
+          "D": "Not a Revised Atlanta grade."
+        },
+        "references": [
+          {
+            "source": "Revised Atlanta classification of acute pancreatitis (2012)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-pancreatitis",
+        "severity",
+        "atlanta"
+      ],
+      "teaches": [
+        "b-pa-atlanta",
+        "b-pa-of"
+      ]
+    },
+    {
+      "id": "q-pa-fluids",
+      "stem": "A 50-year-old with acute pancreatitis weighing 70 kg has a pulse of 112, BP 108/70, dry mucosa and a haematocrit of 47%. Which fluid plan fits current evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal saline 500 mL an hour for 24 hours"
+        },
+        {
+          "key": "B",
+          "text": "Ringer's lactate 700 mL bolus, then about 105 mL an hour, reassessed every few hours"
+        },
+        {
+          "key": "C",
+          "text": "Ringer's lactate 1.4 L bolus, then 210 mL an hour for 48 hours"
+        },
+        {
+          "key": "D",
+          "text": "Maintenance fluid only, 80 mL an hour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was standard teaching for years. Large volumes of saline cause overload and hyperchloraemic acidosis, and trials do not show benefit.",
+          "C": "This is the aggressive arm of WATERFALL (20 mL/kg then 3 mL/kg an hour). It feels protective in a dry patient but caused more fluid overload without better outcomes.",
+          "D": "He is clearly hypovolaemic: tachycardic and haemoconcentrated. Maintenance alone under-resuscitates him."
+        },
+        "whyRight": "A moderate, goal-directed plan: 10 mL/kg bolus (700 mL) because he is hypovolaemic, then 1.5 mL/kg an hour (about 105 mL), with frequent reassessment of pulse, pressure, urine output, urea and haematocrit.",
+        "memoryCues": [
+          "WATERFALL: 10 bolus, 1.5 an hour; aggressive (20 and 3) harms."
+        ],
+        "allOptions": {
+          "A": "Saline, too much, no endpoints.",
+          "B": "Correct: moderate goal-directed Ringer's lactate.",
+          "C": "Aggressive arm: more overload.",
+          "D": "Under-resuscitation."
+        },
+        "references": [
+          {
+            "source": "WATERFALL trial, de-Madaria et al, N Engl J Med 2022"
+          },
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-pancreatitis",
+        "fluids"
+      ],
+      "teaches": [
+        "b-pa-fluids"
+      ]
+    },
+    {
+      "id": "q-pa-ercp",
+      "stem": "A 58-year-old woman has gallstone pancreatitis. Temperature 37.4 °C, bilirubin 2.1 mg/dL on admission falling to 1.3 mg/dL next day, bile duct 6 mm on ultrasound. She is predicted to have a severe attack. What about ERCP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ERCP within 24 hours because the attack is predicted severe"
+        },
+        {
+          "key": "B",
+          "text": "ERCP within 72 hours for every gallstone pancreatitis"
+        },
+        {
+          "key": "C",
+          "text": "No urgent ERCP: she has no cholangitis and the bilirubin is falling"
+        },
+        {
+          "key": "D",
+          "text": "ERCP only after cholecystectomy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Removing the stone sounds like treating the cause. But trials show early ERCP does not improve predicted severe gallstone pancreatitis without cholangitis.",
+          "B": "A routine ERCP for every case exposes patients to post-ERCP pancreatitis and bleeding for no gain; most stones have already passed.",
+          "D": "ERCP after surgery is used when a stone is found at operative cholangiography, but it is not the plan for this patient now."
+        },
+        "whyRight": "Urgent ERCP is for cholangitis (fever, jaundice, sepsis). Her bilirubin is falling and the duct is not dilated, so the stone has likely passed. If doubt remains, MRCP or EUS first.",
+        "memoryCues": [
+          "ERCP within 24 hours: cholangitis, not severity."
+        ],
+        "allOptions": {
+          "A": "Not for severity alone.",
+          "B": "Not routine.",
+          "C": "Correct: no cholangitis, stone likely passed.",
+          "D": "Not the plan here."
+        },
+        "references": [
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "IAP/APA evidence-based guidelines for acute pancreatitis (2013)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-pancreatitis",
+        "ercp",
+        "gallstones"
+      ],
+      "teaches": [
+        "b-pa-ercp"
+      ]
+    },
+    {
+      "id": "q-pa-abx",
+      "stem": "On day 4 of severe acute pancreatitis, CT shows 40% necrosis of the gland with no gas. Temperature 38.0 °C, white cells 15,000/mm3; no source of infection found. What is the right antibiotic plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meropenem for 14 days to prevent infected necrosis"
+        },
+        {
+          "key": "B",
+          "text": "No antibiotics now; reassess for infection, especially after the first week"
+        },
+        {
+          "key": "C",
+          "text": "CT-guided aspiration of the necrosis today"
+        },
+        {
+          "key": "D",
+          "text": "Fluconazole with meropenem"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Extensive necrosis feels like a reason to protect it, and older practice did. Trials show prophylactic antibiotics do not cut infection or death.",
+          "C": "Aspiration was once routine to prove infection, but it is no longer needed, and on day 4 infection is unlikely.",
+          "D": "Antifungals were added in old regimens for fear of Candida. They are not recommended, and the trigger for any treatment is missing."
+        },
+        "whyRight": "Fever and leucocytosis in the first week reflect inflammation. Sterile necrosis is not treated with antibiotics. Infected necrosis usually declares itself after the first week with deterioration or gas on CT; then a carbapenem or quinolone with metronidazole is started.",
+        "memoryCues": [
+          "Necrosis is not infection. Gas or late deterioration is."
+        ],
+        "allOptions": {
+          "A": "Prophylaxis: no benefit.",
+          "B": "Correct.",
+          "C": "Not routine; infection unlikely on day 4.",
+          "D": "No prophylactic antifungals."
+        },
+        "references": [
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "AGA clinical practice update: management of pancreatic necrosis (2020)"
+          },
+          {
+            "source": "IAP/APA evidence-based guidelines for acute pancreatitis (2013)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute-pancreatitis",
+        "necrosis",
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-pa-infected"
+      ]
+    },
+    {
+      "id": "q-pa-pseudocyst",
+      "stem": "Eight weeks after alcohol-related acute pancreatitis, a man is well and eating normally. CT shows a 7 cm round, thin-walled fluid collection behind the stomach with no solid debris. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Endoscopic cystgastrostomy because it is over 6 cm"
+        },
+        {
+          "key": "B",
+          "text": "Surgical cystojejunostomy"
+        },
+        {
+          "key": "C",
+          "text": "Observe and review if symptoms develop"
+        },
+        {
+          "key": "D",
+          "text": "Percutaneous drainage to prevent rupture"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 6 cm and 6 week rule is still widely taught, so size feels like the trigger. It has been abandoned: many large pseudocysts resolve or stay silent.",
+          "B": "Surgery was the classic drainage, but it is for a symptomatic cyst where endoscopy fails, not for a silent one.",
+          "D": "Rupture is rare, and percutaneous drains in pseudocysts risk external fistulas."
+        },
+        "whyRight": "A pseudocyst is drained only for symptoms or complications (pain, obstruction, infection, bleeding), whatever its size. This man has none.",
+        "memoryCues": [
+          "Pseudocyst: drain the symptoms, not the centimetres."
+        ],
+        "allOptions": {
+          "A": "Size alone is not an indication.",
+          "B": "For symptomatic cysts.",
+          "C": "Correct.",
+          "D": "Not indicated; fistula risk."
+        },
+        "references": [
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "AGA clinical practice update: management of pancreatic necrosis (2020)"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-pancreatitis",
+        "pseudocyst"
+      ],
+      "teaches": [
+        "b-pa-pseudocyst"
+      ]
+    },
+    {
+      "id": "q-pa-chole",
+      "stem": "A 39-year-old woman recovers from mild gallstone pancreatitis in 3 days and is eating. Ultrasound shows gallstones and a normal bile duct. When should she have a cholecystectomy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "During this admission"
+        },
+        {
+          "key": "B",
+          "text": "Electively after 6 to 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Only if she has a second attack"
+        },
+        {
+          "key": "D",
+          "text": "Not needed after ERCP sphincterotomy, which should be done now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting for inflammation to settle feels safer, and it is right after necrotising pancreatitis. After a mild attack, delay only brings more gallstone readmissions.",
+          "C": "Watchful waiting leaves her exposed; a second attack may be severe.",
+          "D": "Sphincterotomy is for patients unfit for surgery. It lowers pancreatitis recurrence but not biliary colic or cholecystitis."
+        },
+        "whyRight": "After mild gallstone pancreatitis, same-admission cholecystectomy reduces recurrent gallstone complications without extra surgical risk (PONCHO).",
+        "memoryCues": [
+          "Mild: same admission. Necrotising: wait for collections, about 6 weeks."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For necrotising pancreatitis.",
+          "C": "Leaves her at risk.",
+          "D": "For the unfit only."
+        },
+        "references": [
+          {
+            "source": "ACG guideline: management of acute pancreatitis (2024)"
+          },
+          {
+            "source": "PONCHO trial, da Costa et al, Lancet 2015"
+          },
+          {
+            "source": "Harrison's 21e, Acute and Chronic Pancreatitis (ch. 348)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acute-pancreatitis",
+        "cholecystectomy"
+      ],
+      "teaches": [
+        "b-pa-chole"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pa-mech",
+      "front": "Where does acute pancreatitis begin?",
+      "back": "Premature activation of trypsinogen to trypsin inside the acinar cell; SPINK1 and trypsin self-destruction are the brakes.",
+      "sourceBlockId": "b-pa-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-gall-alt",
+      "front": "Biochemical clue to gallstone pancreatitis?",
+      "back": "ALT above about 150 U/L in the first 48 hours.",
+      "sourceBlockId": "b-pa-gall-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-tg",
+      "front": "Triglyceride level that causes pancreatitis?",
+      "back": "Above 1,000 mg/dL (11.3 mmol/L). Amylase may read falsely normal; check early, it falls with fasting.",
+      "sourceBlockId": "b-pa-causes",
+      "kind": "manual",
+      "sourcePart": "r-tg"
+    },
+    {
+      "id": "c-pa-drugs",
+      "front": "Drugs that cause acute pancreatitis?",
+      "back": "Azathioprine, 6-mercaptopurine, valproate, L-asparaginase, didanosine, pentamidine.",
+      "sourceBlockId": "b-pa-causes",
+      "kind": "manual",
+      "sourcePart": "r-drug"
+    },
+    {
+      "id": "c-pa-criteria",
+      "front": "Diagnosis of acute pancreatitis?",
+      "back": "Two of three: typical pain, lipase or amylase at least 3 times normal, imaging features.",
+      "sourceBlockId": "b-pa-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-cullen",
+      "front": "Cullen and Grey Turner signs?",
+      "back": "Periumbilical and flank bruising from retroperitoneal blood: a severe, haemorrhagic attack, appearing after a day or two.",
+      "sourceBlockId": "b-pa-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-atlanta",
+      "front": "Revised Atlanta grades?",
+      "back": "Mild: no organ failure. Moderately severe: organ failure under 48 hours or local complications. Severe: organ failure beyond 48 hours.",
+      "sourceBlockId": "b-pa-atlanta",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-marshall",
+      "front": "Organ failure in pancreatitis?",
+      "back": "Modified Marshall 2 or more: PaO2/FiO2 300 or less, creatinine 1.9 mg/dL or more, or SBP below 90 not fluid-responsive.",
+      "sourceBlockId": "b-pa-of",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-bisap",
+      "front": "BISAP?",
+      "back": "BUN over 25, Impaired mental state, SIRS, Age over 60, Pleural effusion; 3 or more is high risk.",
+      "sourceBlockId": "b-pa-predict",
+      "kind": "manual",
+      "sourcePart": "i-bisap"
+    },
+    {
+      "id": "c-pa-fluid",
+      "front": "Fluid regimen in acute pancreatitis (WATERFALL)?",
+      "back": "Ringer's lactate: 10 mL/kg bolus if hypovolaemic, then 1.5 mL/kg an hour, reassessed. Aggressive fluid harms.",
+      "sourceBlockId": "b-pa-fluids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-ercp",
+      "front": "Indication for ERCP within 24 hours in gallstone pancreatitis?",
+      "back": "Cholangitis. Not predicted severity.",
+      "sourceBlockId": "b-pa-ercp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-feed",
+      "front": "When to feed in acute pancreatitis?",
+      "back": "Early, within 24 hours if not vomiting; nasogastric tube if oral fails; parenteral only if the gut cannot be used.",
+      "sourceBlockId": "b-pa-feed-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-collections",
+      "front": "Atlanta collections at 4 weeks?",
+      "back": "Interstitial: APFC becomes pseudocyst. Necrotising: acute necrotic collection becomes walled-off necrosis.",
+      "sourceBlockId": "b-pa-collections",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-infected",
+      "front": "Signs of infected necrosis?",
+      "back": "Deterioration after week 1, or gas in the collection on CT. Carbapenem, then step-up drainage once walled off.",
+      "sourceBlockId": "b-pa-infected",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-noprophylaxis",
+      "front": "Prophylactic antibiotics in sterile necrosis?",
+      "back": "No: no fall in infection or death.",
+      "sourceBlockId": "b-pa-abx-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-pseudo",
+      "front": "When to drain a pseudocyst?",
+      "back": "Only for symptoms or complications, whatever the size.",
+      "sourceBlockId": "b-pa-pseudocyst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-chole",
+      "front": "Timing of cholecystectomy after gallstone pancreatitis?",
+      "back": "Mild: same admission. Necrotising: after collections resolve or about 6 weeks.",
+      "sourceBlockId": "b-pa-chole",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pa-dm",
+      "front": "Late metabolic sequel of acute pancreatitis?",
+      "back": "Diabetes in about 1 in 5 within a few years; check HbA1c.",
+      "sourceBlockId": "b-pa-dm-pearl",
+      "kind": "manual"
+    }
+  ]
+}
