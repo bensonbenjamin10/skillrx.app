@@ -25,7 +25,12 @@ export const INK_WIDTH_SLACK_PX = 1;
 /** Text scales are rounded to 0.01; anything closer than half a step is the same scale. */
 const SCALE_SLACK = 0.005;
 
-/** The width the block was drawn at when she wrote: its own entry, else the column's. */
+/**
+ * The width the block was drawn at when she wrote: its own entry, else the column's. Which blocks get an entry
+ * (`blockWidths`, M1): only a block whose ink origin (`InkOrigin.own`) is not bound to the column, today a table drawn
+ * as a grid (its scroll content's width). Column-bound blocks (text, lists, a callout running into the lane on a phone,
+ * a table as row cards) have none: their width follows from the column's.
+ */
 export const writtenWidth = (frame: InkFrameEntry, block: string): number => frame.blockWidths?.[block] ?? frame.width;
 
 /**

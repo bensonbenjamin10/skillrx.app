@@ -91,7 +91,8 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : listenNow && LISTEN_ON ? listenOpenAt(state.listening, ids) : null));
   const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
   const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
-  const cover = useOpeningCover(pos.placed, t.track);
+  const ink = useNoteInk(slug, topic.version.number, blocks, topic.blocks, () => void (pos.placed && pos.current && pos.keepInView(pos.current)));
+  const cover = useOpeningCover(pos.placed && ink.ready, t.track);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
@@ -145,7 +146,6 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     [questions, answers, answer, retry],
   );
   const mine = useHighlights(slug, topic.version.number, blocks);
-  const ink = useNoteInk(slug, topic.version.number);
   const { dispatcher } = actions;
   const { current } = pos;
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
@@ -276,7 +276,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
     >
-      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={ink}>
+      <View {...openingHidden(pos.placed && ink.ready)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={ink.source}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}

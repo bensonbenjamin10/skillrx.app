@@ -13,6 +13,8 @@ export interface InkLine {
   id: string;
   block: string;
   section: string;
+  /** The block before its block when she wrote (with `section`, places ink whose block the note no longer has). */
+  after: string | null;
   tool: InkStroke['tool'];
   colour: InkStroke['colour'];
   space: InkStroke['space'];
@@ -43,6 +45,7 @@ export function decodeInk(strokes: readonly InkStroke[], frames: readonly InkFra
       id: s.id,
       block: s.block,
       section: s.section,
+      after: s.after,
       tool: s.tool,
       colour: s.colour,
       space: s.space,

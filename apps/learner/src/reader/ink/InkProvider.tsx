@@ -1,0 +1,57 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { InkContext, type NoteInk } from './InkContext';
+import { announce, moveFocusTo } from './focus';
+import { EMPTY_PLAN, focusAfterSettle, planInk, type InkSize } from './plan';
+import { SETTLED_WORDS, type InkSettle } from './settle';
+import { useInkHere } from './useInkHere';
+import type { NoteInkSource } from './useNoteInk';
+
+/** How long after the cards change focus moves (the reloaded cards are drawn by then). */
+const FOCUS_AFTER_MS = 150;
+
+/**
+ * Plans her ink for the screen the note is read on (inside the reader's screen, so the column's width is the one the
+ * blocks are drawn at) and gives it to the note's blocks. After Delete or Keep it, focus goes to the next card in the
+ * section, else the section's heading, and a screen reader hears "Ink deleted" or "Ink kept" (L4).
+ */
+export function InkProvider({ source, children }: { source: NoteInkSource; children: ReactNode }) {
+  const here = useInkHere();
+  const [sizes, setSizes] = useState<ReadonlyMap<string, InkSize>>(() => new Map());
+  const measure = useCallback((block: string, s: InkSize) => {
+    setSizes((m) => {
+      const was = m.get(block);
+      return was && was.width === s.width && was.height === s.height ? m : new Map(m).set(block, s);
+    });
+  }, []);
+  const { lines, blocks, every, stale, settle: send, origins, targets } = source;
+  const plan = useMemo(() => (lines ? planInk({ lines, blocks, every, here, sizes, stale }) : EMPTY_PLAN), [lines, blocks, every, here, sizes, stale]);
+  const latest = useRef(plan);
+  latest.current = plan;
+  const settled = useRef<{ from: string; how: InkSettle } | null>(null);
+  const [tick, setTick] = useState(0);
+  const settle = useCallback(
+    async (from: string, ids: readonly string[], how: InkSettle) => {
+      const ok = await send(ids, how);
+      if (ok) {
+        settled.current = { from, how };
+        setTick((n) => n + 1);
+      }
+      return ok;
+    },
+    [send],
+  );
+  useEffect(() => {
+    if (!tick) return;
+    const t = setTimeout(() => {
+      const done = settled.current;
+      settled.current = null;
+      if (!done) return;
+      const to = focusAfterSettle(latest.current, blocks, done.from);
+      moveFocusTo(to ? targets.get(to) : null);
+      announce(SETTLED_WORDS[done.how]);
+    }, FOCUS_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [tick, blocks, targets]);
+  const value = useMemo<NoteInk>(() => ({ plan, sizes, measure, settle, origins, targets }), [plan, sizes, measure, settle, origins, targets]);
+  return <InkContext.Provider value={value}>{children}</InkContext.Provider>;
+}

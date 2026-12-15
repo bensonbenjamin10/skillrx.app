@@ -1,4 +1,4 @@
-import type { ReaderTheme } from '@skillrx/tokens';
+import { PEN_HIGHLIGHTER_OPACITY, type ReaderTheme } from '@skillrx/tokens';
 import type { HighlightColour } from '@skillrx/contracts';
 import { inkPath, type PlacedLine } from './engine';
 
@@ -20,12 +20,12 @@ export interface InkPainterProps {
   opacity?: number;
 }
 
-/** How see-through a highlighter stroke is. */
-export const HIGHLIGHTER_OPACITY = 0.4;
+/** How see-through a highlighter stroke is (the tokens' own, tested with the highlighter's colour in each theme). */
+export const HIGHLIGHTER_OPACITY = PEN_HIGHLIGHTER_OPACITY;
 /** Ink whose section changed since it was written (board PenStates, "The section changed after you wrote on it"). */
 export const DIMMED_OPACITY = 0.45;
 
-/** The pen's colours in the reading theme; the highlighter's yellow is the kept tab's (a kept highlight's own yellow). */
+/** The pen's colours in the reading theme; the highlighter's yellow is its own token (a yellow wash at night too, L5). */
 export function inkColour(t: ReaderTheme, colour: HighlightColour): string {
   switch (colour) {
     case 'ink':
@@ -35,7 +35,7 @@ export function inkColour(t: ReaderTheme, colour: HighlightColour): string {
     case 'blue':
       return t.penBlue;
     case 'yellow':
-      return t.keptTab;
+      return t.penHighlighter;
   }
 }
 

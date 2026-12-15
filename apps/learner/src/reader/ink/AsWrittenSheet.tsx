@@ -1,5 +1,6 @@
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, Sheet } from '@skillrx/ui';
+import { useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { canvasFor, type InkLine } from './engine';
 import { InkPainter } from './InkPainter';
@@ -9,18 +10,22 @@ import { readerButtons, useReaderTheme } from '../theme';
 
 interface Props {
   lines: readonly InkLine[] | null;
+  ratios: ReadonlyMap<string, number>;
   onClose: () => void;
 }
 
 /**
  * "See it as written": her ink at the size she wrote it, at the width of the page she wrote on, scrolled sideways where
- * that is wider than the screen. Only the ink: the words under it moved, which is why it is in a card.
+ * that is wider than the screen. Only the ink: the words under it moved, which is why it is in a card. While it closes
+ * it keeps the ink it showed, so it never fades out over empty paper (L2).
  */
-export function AsWrittenSheet({ lines, onClose }: Props) {
+export function AsWrittenSheet({ lines, ratios, onClose }: Props) {
   const t = useReaderTheme();
-  const shown = lines ?? [];
+  const kept = useRef<readonly InkLine[]>([]);
+  if (lines?.length) kept.current = lines;
+  const shown = kept.current;
   const width = Math.max(0, ...shown.map((l) => l.frame.blockWidths?.[l.block] ?? l.frame.width));
-  const canvas = canvasFor(asWritten(shown), { width, height: 0 });
+  const canvas = canvasFor(asWritten(shown, ratios), { width, height: 0 });
   return (
     <Sheet open={!!lines?.length} onClose={onClose} closeLabel="Close your ink" accessibilityLabel="Your ink as written" colors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}>
       <Text style={[styles.label, { color: t.muted }]}>{`Your ink · ${writtenOn(shown)}`}</Text>

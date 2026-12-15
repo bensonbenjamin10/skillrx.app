@@ -12,9 +12,9 @@ const stroke = (over: Record<string, unknown> = {}) => ({
 });
 
 describe('painting ink in the reading theme', () => {
-  it('takes the pen’s colours from the theme, night included, and the highlighter’s yellow from the kept tab', () => {
+  it('takes the pen’s colours from the theme, night included, and the highlighter’s yellow from its own token', () => {
     for (const t of Object.values(readerTheme)) {
-      expect([inkColour(t, 'ink'), inkColour(t, 'red'), inkColour(t, 'blue'), inkColour(t, 'yellow')]).toEqual([t.penInk, t.penRed, t.penBlue, t.keptTab]);
+      expect([inkColour(t, 'ink'), inkColour(t, 'red'), inkColour(t, 'blue'), inkColour(t, 'yellow')]).toEqual([t.penInk, t.penRed, t.penBlue, t.penHighlighter]);
     }
   });
 
@@ -31,10 +31,16 @@ describe('ink as written', () => {
     const { lines } = decodeInk([stroke()], [FRAME]);
     expect(writtenOn(lines)).toBe('Written on your tablet');
     expect(writtenOn(decodeInk([stroke()], [{ ...FRAME, device: 'phone' }]).lines)).toBe('Written on your phone');
+    // Mixed devices name both (L6), whichever line comes first.
+    const PHONE = { ...FRAME, id: '44444444-4444-4444-8444-444444444444', device: 'phone' as const, width: 342 };
+    const mixed = decodeInk([stroke({ frame: PHONE.id }), stroke({ id: '33333333-3333-4333-8333-333333333333' })], [FRAME, PHONE]).lines;
+    expect(writtenOn(mixed)).toBe('Written on your tablet and phone');
   });
 
   it('puts picture ink on a picture of the width it was written at', () => {
     const { lines } = decodeInk([stroke({ space: 'box', points: encodeInkPoints([{ x: 10_000, y: 10_000 }]) })], [FRAME]);
     expect(asWritten(lines)[0]!.points).toEqual([{ x: 680, y: 510 }]);
+    // At the picture's own shape where the note has it (L1): a 3:4 picture is taller than it is wide.
+    expect(asWritten(lines, new Map([['b-1', 4 / 3]]))[0]!.points[0]!.y).toBeCloseTo(906.67, 1);
   });
 });

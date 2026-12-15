@@ -857,15 +857,24 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound, a queue in
   order with errors in place, the guard stopping a queue, room made on a full note, the 30-day cleanup).
 - **App: showing ink (R1-166, behind `EXPO_PUBLIC_PEN`).** The reader lists a note's ink once when it opens
-  (`useNoteInk`; a failed load logs `READER_INK_LOAD_FAILED` and never blocks reading) and sorts each block's strokes
-  with the shared engine (`apps/learner/src/reader/ink/engine`): `px` ink is measured from the top left of the block's
-  drawn view in `BlockView` (the view Rx's ring goes round) and shows over the words only where the platform, the
-  reader's layout version (`INK_LAYOUT`) and the text scale are the frame's and the width (the column's, or the
-  block's own where `blockWidths` lists it) is within 1 px of it; elsewhere, and always on the web, it is a card after
-  the block ("Your ink · Written on your tablet", "See it as written"). `box` ink scales over its picture. A stroke
-  with `fits: false` is a dimmed card with Delete (one change, `erase`) and Keep it (one change, `keep`), each a
-  single PUT with a new change id and step 1 (no queue before R1-168). A list judged on another version than the one
-  on screen shows every stroke in a card, without buttons.
+  (`useNoteInk`; a failed load logs `READER_INK_LOAD_FAILED` and never blocks reading). The opening cover waits for
+  the answer, at most 800 ms, so cards are in the first layout; a later answer (or a reload) holds the block she is
+  reading in place on screen (`keepInView`). One plan for the whole note (`ink/plan.ts`, pure, tested) sorts her
+  strokes with the shared engine (`apps/learner/src/reader/ink/engine`): `px` ink is measured from the block's ink
+  origin, the `InkLayer` view registered in the ink context (`origins`, where the pen writes from in R1-167): the
+  block's drawn view in `BlockView`, a table's scroll content (so ink moves with the columns), a picture's frame. It
+  shows over the words only where the platform, the reader's layout version (`INK_LAYOUT`) and the text scale are the
+  frame's and the width (the column's, or the block's own where `blockWidths` lists it: only a table drawn as a grid;
+  column-bound blocks have no entry) is within 1 px of it; a block with its own width is decided once measured, with
+  no card first. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
+  ("Your ink · Written on your tablet", "See it as written"; stacked on a phone). `box` ink scales over its picture. A
+  stroke with `fits: false` on a block the note has is a dimmed card after that block with Delete (one change,
+  `erase`) and Keep it (one change, `keep`); on a block the note no longer has, a dimmed card after `after` (else the
+  end of its `section`, else the note's end) with Delete only. Each is a single PUT with a new change id and step 1 (no
+  queue before R1-168); a reply that drops any id is not taken ("Couldn't save. Try again.",
+  `READER_INK_SETTLE_DROPPED`), and the buttons stay off until the list is loaded again. Focus then goes to the next
+  card in the section, else its heading. A list judged on another version than the one on screen shows every stroke
+  in its section's card, without buttons.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
