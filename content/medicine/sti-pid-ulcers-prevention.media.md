@@ -40,3 +40,18 @@ Licence read from the S3 JSON: `license_code` "CC BY". Size 655 x 435 px. Not us
    cisgender women.
 9. EPT for heterosexual partners with chlamydia and gonorrhoea; retest at 3 months.
 10. Index-TB guidelines citation for female genital TB (2016).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Confirmed: CDC 2021 PID minimum criteria, outpatient and inpatient regimens, admission criteria, IUD may stay.
+2. **Fixed**: "over about 7 to 8 cm" drainage threshold removed (not verified to a guideline); now "a large abscess, or one that fails to shrink or ruptures".
+3. Confirmed: CDC 2021 chancroid, LGV, donovanosis regimens.
+4. Confirmed: consistent with hsv-herpes-simplex.
+5. Confirmed: FC428 first reported 2015; CDC test of cure for pharyngeal gonorrhoea 7 to 14 days.
+6. Confirmed: FDA approved gepotidacin (11 Dec 2025, for patients with limited or no alternatives) and zoliflodacin (12 Dec 2025) for uncomplicated urogenital gonorrhoea. Added WHO 2024 ceftriaxone 1 g.
+7. Kept: GASP India, Regional STI Centre at VMMC and Safdarjung (resistance pattern statements general; not re-verified against a specific year's report).
+8. Confirmed: CDC 2024 doxy-PEP (MMWR Recomm Rep 2024;73(2)); Stewart J et al., NEJM 2023 (Kenya, no benefit). **Fixed**: "not recommended for cisgender women" changed to "CDC makes no recommendation"; added that NACO 2024 (section 7.2.5) allows doxy-PEP for high-risk MSM and transgender women. Trap wording on gonorrhoea corrected.
+9. Confirmed: EPT and retest at 3 months (CDC 2021).
+10. Kept: Index-TB guidelines 2016.
+
+**Fixed for NACO 2024**: Kit 6 cefixime 800 mg (was 400 mg); Kit 7 doxycycline 21 days alone, also for LGV proctitis; India GASP block notes the cefixime rise; NACO 2014 citations replaced by NACO 2024.

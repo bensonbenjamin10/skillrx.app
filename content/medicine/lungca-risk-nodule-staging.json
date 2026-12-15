@@ -1,0 +1,1593 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "lungca-risk-nodule-staging",
+    "title": "Lung cancer: risk, screening, the nodule and staging",
+    "book": "harrisons-21e",
+    "chapter": 78,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Bronchogenic carcinoma",
+      "Lung cancer screening",
+      "Low-dose CT",
+      "Solitary pulmonary nodule",
+      "Fleischner criteria",
+      "TNM 9th edition lung",
+      "Pancoast tumour",
+      "Lambert-Eaton syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 594,
+      "to": 610
+    },
+    "guidelines": [
+      "USPSTF Recommendation Statement: Screening for Lung Cancer, 2021",
+      "Fleischner Society Guidelines for Management of Incidental Pulmonary Nodules, 2017",
+      "IASLC Lung Cancer Staging Project: 9th edition of the TNM classification, 2024",
+      "ACR Lung-RADS v2022",
+      "ICMR Consensus Document for Management of Lung Cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-lcr-uspstf",
+    "q-lcr-lems"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-lcr-risk",
+      "level": 1,
+      "text": "Who gets lung cancer, and why India finds it late",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-smoking",
+      "content": [
+        {
+          "text": "Lung cancer is the leading cause of cancer death worldwide. "
+        },
+        {
+          "text": "Cigarette smoking causes most of it",
+          "bold": true
+        },
+        {
+          "text": ": risk rises with pack-years (packs a day times years smoked), and stopping lowers it over the following decade or two, though it never falls quite to a never-smoker's level. Bidis carry at least as much risk as cigarettes. Other causes add to smoking or act alone: radon, asbestos (which multiplies the risk of smoking), arsenic, chromium, nickel, silica, radiation, outdoor air pollution, pulmonary fibrosis and a family history."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-histology",
+      "content": [
+        {
+          "text": "There are two families. "
+        },
+        {
+          "text": "Non-small cell lung cancer (NSCLC)",
+          "bold": true
+        },
+        {
+          "text": " is about 85%: adenocarcinoma, the commonest type overall and the usual type in never-smokers and women, mostly peripheral; squamous cell carcinoma, central and closely tied to smoking, which may cavitate; and large cell carcinoma. "
+        },
+        {
+          "text": "Small cell lung cancer (SCLC)",
+          "bold": true
+        },
+        {
+          "text": " is about 15%, almost always in heavy smokers, central, fast-growing and early to spread."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lcr-india-biomass",
+      "content": [
+        {
+          "text": "In India a large share of lung cancer occurs in "
+        },
+        {
+          "text": "never-smokers, many of them women",
+          "bold": true
+        },
+        {
+          "text": ", and adenocarcinoma is now the commonest type in many Indian series. "
+        },
+        {
+          "text": "Household smoke from cooking on wood, dung and crop residue",
+          "bold": true
+        },
+        {
+          "text": " is a major suspected cause: women who cook over an open fire for decades in poorly ventilated kitchens inhale fine particles and carcinogens every day. The Pradhan Mantri Ujjwala Yojana (2016) gave LPG connections to poor households partly to cut this exposure. Ask every woman with a lung mass what fuel she cooked on, and for how long."
+        }
+      ],
+      "sources": [
+        "Singh N et al. Lung cancer in India. J Thorac Oncol 2021;16:1250-66",
+        "Behera D, Balamugesh T. Indoor air pollution and lung cancer in women. JAPI 2005;53:190-2",
+        "IARC Monographs volume 95: household use of solid fuels, 2010"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lcr-india-tb",
+      "content": [
+        {
+          "text": "Lung cancer in India is often treated as tuberculosis first.",
+          "bold": true
+        },
+        {
+          "text": " Cough, weight loss, haemoptysis and an upper-lobe shadow fit both, and TB is far commoner. Indian series report that a substantial share of patients receive anti-TB treatment before the cancer is found, often without any microbiological proof, and the diagnosis is delayed by months, by which time most have stage III or IV disease. The rule: "
+        },
+        {
+          "text": "start anti-TB treatment only on a positive test",
+          "bold": true
+        },
+        {
+          "text": " (NAAT, smear or culture), and if a patient on empirical treatment is not better in a few weeks, or the shadow grows, get a CT and tissue."
+        }
+      ],
+      "sources": [
+        "Singh N et al. Lung cancer in India. J Thorac Oncol 2021;16:1250-66",
+        "Mohan A et al. Clinical profile of lung cancer in North India (1862 patients). Lung India 2020;37:190-7",
+        "NTEP Training Modules 2021"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-biomass",
+      "questionId": "q-lcr-biomass"
+    },
+    {
+      "type": "trap",
+      "id": "b-lcr-tb-trap",
+      "title": "Where people go wrong: a sputum-negative 'TB' that does not improve",
+      "content": [
+        {
+          "text": "A smoker over 40 with a negative NAAT, an upper-lobe mass and no improvement on anti-TB treatment is not 'slow-responding TB'. "
+        },
+        {
+          "text": "A mass with hilar or mediastinal nodes, collapse of a lobe, or a shadow that grows on treatment is cancer until tissue says otherwise.",
+          "bold": true
+        },
+        {
+          "text": " TB and cancer can also coexist, and an old TB scar can itself give rise to cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-tb-delay",
+      "questionId": "q-lcr-tb-delay"
+    },
+    {
+      "type": "heading",
+      "id": "h-lcr-screen",
+      "level": 1,
+      "text": "Screening with low-dose CT",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-trials",
+      "content": [
+        {
+          "text": "Chest X-ray screening does not save lives. "
+        },
+        {
+          "text": "Low-dose CT (LDCT) does.",
+          "bold": true
+        },
+        {
+          "text": " In the US National Lung Screening Trial (NLST, 2011), three annual LDCTs cut lung cancer deaths by "
+        },
+        {
+          "text": "20%",
+          "bold": true
+        },
+        {
+          "text": " compared with chest X-ray in heavy smokers aged 55 to 74. The Dutch-Belgian NELSON trial (2020) found a similar or larger effect in men. Screening finds cancers at stage I, when surgery or stereotactic radiotherapy can cure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-uspstf",
+      "content": [
+        {
+          "text": "USPSTF 2021",
+          "bold": true
+        },
+        {
+          "text": " recommends "
+        },
+        {
+          "text": "annual LDCT for adults aged 50 to 80 with a 20 pack-year history who smoke now or quit within the past 15 years",
+          "bold": true
+        },
+        {
+          "text": ". Stop once a person has not smoked for 15 years, or develops a health problem that limits life expectancy or the ability or willingness to have curative lung surgery. The 2021 update lowered the start age from 55 to 50 and the threshold from 30 to 20 pack-years, which brings in more women and more Black smokers. Screening is offered with shared decision-making and smoking-cessation help, and results are reported in Lung-RADS categories."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-harms",
+      "content": [
+        {
+          "text": "The harms are real: "
+        },
+        {
+          "text": "false positives",
+          "bold": true
+        },
+        {
+          "text": " (most screen-detected nodules are benign), invasive procedures on benign lesions, "
+        },
+        {
+          "text": "overdiagnosis",
+          "bold": true
+        },
+        {
+          "text": " of slow cancers that would never have caused harm, radiation, and incidental findings. Screening works only in a programme that can manage nodules carefully and that helps the person stop smoking, which is the single most effective step."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-uspstf",
+      "questionId": "q-lcr-uspstf"
+    },
+    {
+      "type": "india",
+      "id": "b-lcr-india-screen",
+      "content": [
+        {
+          "text": "No Indian national programme recommends population LDCT screening. "
+        },
+        {
+          "text": "Old TB scars, granulomas and infections",
+          "bold": true
+        },
+        {
+          "text": " make benign nodules far commoner on Indian CTs than in the trials, so false positives and needless biopsies would rise, and many Indian patients with lung cancer never smoked and would fall outside the smoking-based criteria. Indian experts suggest LDCT for individual high-risk smokers who can be followed in a centre that can manage nodules."
+        }
+      ],
+      "sources": [
+        "Singh N et al. Lung cancer in India. J Thorac Oncol 2021;16:1250-66",
+        "ICMR Consensus Document for Management of Lung Cancer"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-screen-harm",
+      "questionId": "q-lcr-screen-harm"
+    },
+    {
+      "type": "heading",
+      "id": "h-lcr-nodule",
+      "level": 1,
+      "text": "The pulmonary nodule",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-nodule-def",
+      "content": [
+        {
+          "text": "A pulmonary nodule is a rounded opacity "
+        },
+        {
+          "text": "up to 3 cm",
+          "bold": true
+        },
+        {
+          "text": " across, surrounded by lung; anything larger is a mass and is presumed malignant. Nodules are "
+        },
+        {
+          "text": "solid",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "subsolid",
+          "bold": true
+        },
+        {
+          "text": ": pure ground-glass, or part-solid with a solid core. The risk of cancer rises with "
+        },
+        {
+          "text": "size",
+          "bold": true
+        },
+        {
+          "text": ", a "
+        },
+        {
+          "text": "spiculated",
+          "bold": true
+        },
+        {
+          "text": " edge, an "
+        },
+        {
+          "text": "upper-lobe",
+          "bold": true
+        },
+        {
+          "text": " site, a "
+        },
+        {
+          "text": "part-solid",
+          "bold": true
+        },
+        {
+          "text": " pattern, "
+        },
+        {
+          "text": "growth",
+          "bold": true
+        },
+        {
+          "text": ", age, smoking and emphysema. Calculators such as the Brock (PanCan) model combine these."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lcr-nodule-ct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "20f154cc4029e99fe6df7c8b4afc6e5386f46beedf7101088aa5843f42e20de5",
+        "width": 1600,
+        "height": 774
+      },
+      "alt": "Two axial chest CT slices in lung window. In the right upper lobe, a small nodule with spiky margins sits near the chest wall in panel A, and an irregular opacity with strands radiating from it lies near the right main bronchus in panel B.",
+      "caption": "Spiculated nodules in the right upper lobe, proven to be adenocarcinoma. Spikes radiating into the lung, an upper-lobe site and growth over time are the features that raise suspicion.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Axial chest CT: spiculated right upper lobe nodules (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793732/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Med Insights Case Rep 2026;19:11795476261508924, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-benign",
+      "content": [
+        {
+          "text": "Some features mean benign. "
+        },
+        {
+          "text": "Calcification in a benign pattern",
+          "bold": true
+        },
+        {
+          "text": " (diffuse, central, laminated, or 'popcorn' calcification of a hamartoma) and fat inside the nodule (hamartoma) need no follow-up. "
+        },
+        {
+          "text": "A solid nodule unchanged for 2 years",
+          "bold": true
+        },
+        {
+          "text": " is very likely benign. Subsolid nodules grow slowly, so they need about 5 years of stability. Most malignant solid nodules double in volume in between about 20 and 400 days."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lcr-fleischner",
+      "caption": "Fleischner 2017: a single incidental solid nodule in an adult (not for screening, known cancer or immunosuppression)",
+      "rowHeaders": true,
+      "columns": [
+        "Size",
+        "Low-risk patient",
+        "High-risk patient"
+      ],
+      "rows": [
+        {
+          "id": "r-lt6",
+          "cells": [
+            "Under 6 mm",
+            "No routine follow-up",
+            "Optional CT at 12 months"
+          ]
+        },
+        {
+          "id": "r-6to8",
+          "cells": [
+            "6 to 8 mm",
+            "CT at 6 to 12 months, then consider at 18 to 24 months",
+            "CT at 6 to 12 months, then at 18 to 24 months"
+          ]
+        },
+        {
+          "id": "r-gt8",
+          "cells": [
+            "Over 8 mm",
+            "Consider CT at 3 months, PET-CT or tissue",
+            "Consider CT at 3 months, PET-CT or tissue"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-calc",
+      "questionId": "q-lcr-calc"
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-subsolid",
+      "content": [
+        {
+          "text": "For a single "
+        },
+        {
+          "text": "ground-glass",
+          "bold": true
+        },
+        {
+          "text": " nodule, under 6 mm needs nothing; 6 mm or more gets CT at 6 to 12 months to confirm it persists, then every 2 years to 5 years. A "
+        },
+        {
+          "text": "part-solid",
+          "bold": true
+        },
+        {
+          "text": " nodule of 6 mm or more gets CT at 3 to 6 months; if it persists with a solid part under 6 mm, yearly CT for 5 years; a "
+        },
+        {
+          "text": "solid part of 6 mm or more is highly suspicious",
+          "bold": true
+        },
+        {
+          "text": ". Persistent subsolid nodules are often adenocarcinoma in situ or minimally invasive adenocarcinoma."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-lcr-pet-trap",
+      "title": "Where people go wrong: trusting PET either way",
+      "content": [
+        {
+          "text": "PET-CT helps for a solid nodule of 8 mm or more. "
+        },
+        {
+          "text": "It misses small nodules, ground-glass lesions, carcinoid and some adenocarcinomas",
+          "bold": true
+        },
+        {
+          "text": ", so a negative PET does not clear a growing subsolid nodule. "
+        },
+        {
+          "text": "TB, fungal infection and sarcoidosis light up",
+          "bold": true
+        },
+        {
+          "text": ", so a positive PET in India is not proof of cancer. Tissue decides."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-fleischner",
+      "questionId": "q-lcr-fleischner"
+    },
+    {
+      "type": "heading",
+      "id": "h-lcr-present",
+      "level": 1,
+      "text": "Presentation and paraneoplastic syndromes",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-local",
+      "content": [
+        {
+          "text": "Most patients have symptoms when first seen, and most then have advanced disease. "
+        },
+        {
+          "text": "Central tumours",
+          "bold": true
+        },
+        {
+          "text": " (squamous, small cell) cause cough, haemoptysis, wheeze, stridor and post-obstructive pneumonia that does not clear. "
+        },
+        {
+          "text": "Peripheral tumours",
+          "bold": true
+        },
+        {
+          "text": " (adenocarcinoma) may be silent until they reach the pleura or chest wall. Spread inside the chest gives "
+        },
+        {
+          "text": "hoarseness",
+          "bold": true
+        },
+        {
+          "text": " (left recurrent laryngeal nerve, which loops under the aortic arch), a raised hemidiaphragm (phrenic nerve), dysphagia, SVC obstruction, and pleural or pericardial effusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-pancoast",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "Pancoast (superior sulcus) tumour",
+          "bold": true
+        },
+        {
+          "text": " grows at the lung apex into the lower brachial plexus, the sympathetic chain and the upper ribs. It causes "
+        },
+        {
+          "text": "shoulder pain running down the inner arm (C8 to T1), wasting of the small hand muscles, and Horner syndrome",
+          "bold": true
+        },
+        {
+          "text": " (ptosis, miosis, anhidrosis), often with few chest symptoms, so it is mistaken for cervical spondylosis or a frozen shoulder. Distant spread goes to "
+        },
+        {
+          "text": "brain, bone, liver and adrenals",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lcr-paraneo",
+      "caption": "Paraneoplastic syndromes of lung cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Usual type",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-siadh",
+          "cells": [
+            "SIADH (hyponatraemia)",
+            "Small cell",
+            "Euvolaemic low sodium, concentrated urine"
+          ]
+        },
+        {
+          "id": "r-acth",
+          "cells": [
+            "Ectopic ACTH",
+            "Small cell, carcinoid",
+            "Hypokalaemic alkalosis, weakness, oedema; few Cushingoid features"
+          ]
+        },
+        {
+          "id": "r-pthrp",
+          "cells": [
+            "Hypercalcaemia (PTHrP)",
+            "Squamous cell",
+            "High calcium, suppressed PTH"
+          ]
+        },
+        {
+          "id": "r-lems",
+          "cells": [
+            "Lambert-Eaton myasthenic syndrome",
+            "Small cell",
+            "Proximal weakness that improves with effort, dry mouth, low reflexes; VGCC antibodies"
+          ]
+        },
+        {
+          "id": "r-hu",
+          "cells": [
+            "Encephalomyelitis, sensory neuronopathy, cerebellar degeneration",
+            "Small cell",
+            "Anti-Hu (ANNA-1) antibodies"
+          ]
+        },
+        {
+          "id": "r-hpoa",
+          "cells": [
+            "Clubbing and hypertrophic pulmonary osteoarthropathy",
+            "NSCLC, mostly adenocarcinoma",
+            "Painful wrists and ankles, periosteal new bone"
+          ]
+        },
+        {
+          "id": "r-clot",
+          "cells": [
+            "Venous thrombosis, Trousseau syndrome",
+            "Adenocarcinoma",
+            "Migratory or unexplained clots"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-pancoast",
+      "questionId": "q-lcr-pancoast"
+    },
+    {
+      "type": "trap",
+      "id": "b-lcr-lems-trap",
+      "title": "Where people go wrong: Lambert-Eaton is not myasthenia",
+      "content": [
+        {
+          "text": "Both cause weakness and both have antibodies at the neuromuscular junction. "
+        },
+        {
+          "text": "Myasthenia worsens with effort and spares reflexes; Lambert-Eaton improves briefly with effort, depresses reflexes and adds autonomic symptoms",
+          "bold": true
+        },
+        {
+          "text": " such as dry mouth. Lambert-Eaton is presynaptic (voltage-gated calcium channel antibodies) and points to small cell cancer, which may not show for months: screen with CT and repeat it."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-lcr-mn",
+      "mnemonic": "Small cell makes hormones, squamous makes calcium",
+      "expansion": [
+        {
+          "text": "Small cell",
+          "bold": true
+        },
+        {
+          "text": " is neuroendocrine: SIADH, ACTH and the antibody syndromes (Lambert-Eaton, anti-Hu). "
+        },
+        {
+          "text": "Squamous",
+          "bold": true
+        },
+        {
+          "text": " makes PTHrP and hypercalcaemia. Adenocarcinoma gives clubbing, osteoarthropathy and clots."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-lems",
+      "questionId": "q-lcr-lems"
+    },
+    {
+      "type": "heading",
+      "id": "h-lcr-stage",
+      "level": 1,
+      "text": "Tissue, staging and the 9th edition TNM",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-tissue",
+      "content": [
+        {
+          "text": "Choose "
+        },
+        {
+          "text": "the least invasive biopsy that proves the highest stage",
+          "bold": true
+        },
+        {
+          "text": ". A pleural effusion is tapped for cytology; an enlarged or PET-positive mediastinal node is sampled by "
+        },
+        {
+          "text": "EBUS-guided needle aspiration",
+          "bold": true
+        },
+        {
+          "text": "; a peripheral nodule by CT-guided biopsy; a central tumour by bronchoscopy. Ask for enough tissue for "
+        },
+        {
+          "text": "immunohistochemistry and molecular testing",
+          "bold": true
+        },
+        {
+          "text": ": TTF-1 and napsin A mark adenocarcinoma, p40 marks squamous carcinoma, and synaptophysin, chromogranin and INSM1 mark small cell. Too little tissue means a second biopsy and weeks of delay."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-staging",
+      "content": [
+        {
+          "text": "Staging tests: contrast CT of the chest and upper abdomen, "
+        },
+        {
+          "text": "PET-CT",
+          "bold": true
+        },
+        {
+          "text": " for anyone who may be treated with curative intent, and "
+        },
+        {
+          "text": "MRI of the brain",
+          "bold": true
+        },
+        {
+          "text": " for stage II or higher NSCLC and for all small cell cancer. A PET-positive mediastinal node is confirmed by EBUS before the patient is denied surgery, because inflammation and TB light up too."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-tnm",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "9th edition TNM (IASLC, in use from January 2025)",
+          "bold": true
+        },
+        {
+          "text": " keeps the T categories of the 8th: T1 up to 3 cm (T1a to T1c in 1 cm steps), T2 over 3 to 5 cm or involving the main bronchus or visceral pleura, T3 over 5 to 7 cm or invading the chest wall, phrenic nerve or parietal pericardium, or a separate nodule in the same lobe, and T4 over 7 cm or invading the mediastinum, heart, great vessels, trachea, carina, oesophagus, vertebra or diaphragm, or a nodule in another ipsilateral lobe. N1 is ipsilateral hilar, N2 ipsilateral mediastinal or subcarinal, N3 contralateral or supraclavicular. "
+        },
+        {
+          "text": "What changed: N2 is split into N2a (one mediastinal station) and N2b (more than one), and M1c into M1c1 (many metastases in one organ system) and M1c2 (in more than one system).",
+          "bold": true
+        },
+        {
+          "text": " M1a remains pleural or pericardial disease or a contralateral lung nodule; M1b a single extrathoracic metastasis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-ebus",
+      "questionId": "q-lcr-ebus"
+    },
+    {
+      "type": "pearl",
+      "id": "b-lcr-stage-pearl",
+      "content": [
+        {
+          "text": "A malignant pleural effusion is M1a: stage IV",
+          "bold": true
+        },
+        {
+          "text": ", not locally advanced disease. A cytology-negative effusion that is bloody or exudative is treated as malignant unless a second tap and thoracoscopy say otherwise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lcr-sclc-stage",
+      "content": [
+        {
+          "text": "Small cell cancer is staged by TNM too, but treatment still follows the older split: "
+        },
+        {
+          "text": "limited stage",
+          "bold": true
+        },
+        {
+          "text": " (disease confined to one hemithorax and regional nodes that fit in one tolerable radiotherapy field) and "
+        },
+        {
+          "text": "extensive stage",
+          "bold": true
+        },
+        {
+          "text": " (anything beyond, including a malignant effusion). About two thirds have extensive disease at diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lcr-tnm",
+      "questionId": "q-lcr-tnm"
+    },
+    {
+      "type": "summary",
+      "id": "b-lcr-summary",
+      "points": [
+        {
+          "id": "p-smoke",
+          "text": [
+            {
+              "text": "Smoking causes most lung cancer; India adds never-smoking women exposed to biomass smoke, mostly with adenocarcinoma."
+            }
+          ]
+        },
+        {
+          "id": "p-tb",
+          "text": [
+            {
+              "text": "India: start anti-TB treatment only on a positive test; no response or a growing shadow means CT and tissue."
+            }
+          ]
+        },
+        {
+          "id": "p-screen",
+          "text": [
+            {
+              "text": "USPSTF 2021: annual LDCT at 50 to 80 with 20 pack-years, smoking now or quit within 15 years. NLST: 20% fewer lung cancer deaths."
+            }
+          ]
+        },
+        {
+          "id": "p-nodule",
+          "text": [
+            {
+              "text": "Nodule up to 3 cm. Benign calcification or 2-year stability of a solid nodule means benign; subsolid needs 5 years."
+            }
+          ]
+        },
+        {
+          "id": "p-fleischner",
+          "text": [
+            {
+              "text": "Fleischner 2017 solid: under 6 mm nothing (low risk); 6 to 8 mm CT at 6 to 12 months; over 8 mm CT at 3 months, PET-CT or tissue."
+            }
+          ]
+        },
+        {
+          "id": "p-paraneo",
+          "text": [
+            {
+              "text": "Small cell: SIADH, ACTH, Lambert-Eaton, anti-Hu. Squamous: PTHrP. Adenocarcinoma: clubbing, HPOA, clots."
+            }
+          ]
+        },
+        {
+          "id": "p-pancoast",
+          "text": [
+            {
+              "text": "Pancoast: C8 to T1 pain, hand wasting, Horner syndrome."
+            }
+          ]
+        },
+        {
+          "id": "p-tnm",
+          "text": [
+            {
+              "text": "TNM 9: N2a one station, N2b more than one; M1c1 one organ system, M1c2 more than one. Effusion is M1a."
+            }
+          ]
+        },
+        {
+          "id": "p-tissue",
+          "text": [
+            {
+              "text": "Least invasive biopsy that proves the highest stage, with enough tissue for molecular tests."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lcr-biomass",
+      "stem": "A 58-year-old woman from a village in Odisha who has never smoked has a 4 cm peripheral right lung mass. She cooked on a wood fire for 40 years. Which histology is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Small cell carcinoma"
+        },
+        {
+          "key": "B",
+          "text": "Squamous cell carcinoma"
+        },
+        {
+          "key": "C",
+          "text": "Adenocarcinoma"
+        },
+        {
+          "key": "D",
+          "text": "Large cell carcinoma"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Small cell is the most aggressive and often learnt first, but it is almost confined to heavy smokers and is usually central.",
+          "B": "Squamous carcinoma is the classic smoker's cancer of older teaching; it is mostly central and tied to tobacco.",
+          "D": "Large cell carcinoma is a diagnosis of exclusion and uncommon."
+        },
+        "whyRight": "In never-smokers, women and those exposed to biomass smoke, adenocarcinoma is the commonest type, and it is usually peripheral.",
+        "memoryCues": [
+          "Never-smoker, woman, peripheral mass: adenocarcinoma."
+        ],
+        "allOptions": {
+          "A": "Smokers, central.",
+          "B": "Smokers, central.",
+          "C": "Correct.",
+          "D": "Uncommon."
+        },
+        "references": [
+          {
+            "source": "Singh N et al. Lung cancer in India. J Thorac Oncol 2021;16:1250-66"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lung cancer",
+        "india",
+        "biomass"
+      ],
+      "teaches": [
+        "b-lcr-histology",
+        "b-lcr-india-biomass"
+      ]
+    },
+    {
+      "id": "q-lcr-tb-delay",
+      "stem": "A 55-year-old smoker was started on anti-TB treatment 2 months ago for cough and a right upper-lobe opacity. Sputum NAAT was negative. He is losing weight and the opacity is larger, with a collapsed right upper lobe. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue anti-TB treatment to 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Switch to a drug-resistant TB regimen"
+        },
+        {
+          "key": "C",
+          "text": "Contrast CT chest and bronchoscopy for tissue"
+        },
+        {
+          "key": "D",
+          "text": "Repeat sputum smear"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Finishing the course feels disciplined, but a growing shadow on treatment with a negative test is not TB responding slowly.",
+          "B": "Treatment failure raises drug resistance, but there was never any proof of TB to be resistant.",
+          "D": "Another sputum test is reasonable for TB, but a smear is less sensitive than the NAAT that was already negative, and it delays tissue."
+        },
+        "whyRight": "A growing upper-lobe mass with collapse in a smoker, with a negative NAAT and no response to treatment, is lung cancer until tissue shows otherwise. CT and bronchoscopy give the diagnosis.",
+        "memoryCues": [
+          "No proof of TB and no response: get tissue."
+        ],
+        "allOptions": {
+          "A": "Delays the cancer diagnosis.",
+          "B": "No evidence of TB.",
+          "C": "Correct.",
+          "D": "Less sensitive, delays."
+        },
+        "references": [
+          {
+            "source": "Singh N et al. Lung cancer in India. J Thorac Oncol 2021;16:1250-66"
+          },
+          {
+            "source": "NTEP Training Modules 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung cancer",
+        "india",
+        "tuberculosis"
+      ],
+      "teaches": [
+        "b-lcr-india-tb"
+      ]
+    },
+    {
+      "id": "q-lcr-uspstf",
+      "stem": "Under USPSTF 2021, which person should be offered annual low-dose CT screening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 52-year-old who smokes 1 pack a day for 22 years"
+        },
+        {
+          "key": "B",
+          "text": "A 45-year-old who smoked 2 packs a day for 25 years"
+        },
+        {
+          "key": "C",
+          "text": "A 70-year-old who smoked 40 pack-years and quit 20 years ago"
+        },
+        {
+          "key": "D",
+          "text": "A 60-year-old never-smoker with a family history of lung cancer"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "50 pack-years is a heavy history, but she is below the start age of 50.",
+          "C": "40 pack-years qualifies, but he quit more than 15 years ago.",
+          "D": "A family history raises risk, but the criteria are based on smoking."
+        },
+        "whyRight": "USPSTF 2021: age 50 to 80, 20 pack-years or more, smoking now or quit within 15 years. 22 pack-years at 52 qualifies.",
+        "memoryCues": [
+          "50 to 80, 20 pack-years, quit under 15 years."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too young.",
+          "C": "Quit too long ago.",
+          "D": "Not eligible."
+        },
+        "references": [
+          {
+            "source": "USPSTF Recommendation Statement: Screening for Lung Cancer, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lung cancer",
+        "screening"
+      ],
+      "teaches": [
+        "b-lcr-uspstf"
+      ]
+    },
+    {
+      "id": "q-lcr-screen-harm",
+      "stem": "Which is the most frequent harm of LDCT screening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiation-induced cancer"
+        },
+        {
+          "key": "B",
+          "text": "False-positive findings"
+        },
+        {
+          "key": "C",
+          "text": "Contrast nephropathy"
+        },
+        {
+          "key": "D",
+          "text": "Missed cancers at stage IV"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Radiation sounds like the main danger of a CT, but the dose of low-dose CT is small and cancers from it are rare.",
+          "C": "Screening CT uses no contrast.",
+          "D": "Screening can miss cancers, but this is uncommon compared with false positives."
+        },
+        "whyRight": "Most screen-detected nodules are benign, so false positives, with further scans and some invasive procedures, are the commonest harm. In India, TB scars and granulomas would make them commoner still.",
+        "memoryCues": [
+          "Screening harm number one: the benign nodule."
+        ],
+        "allOptions": {
+          "A": "Small risk.",
+          "B": "Correct.",
+          "C": "No contrast used.",
+          "D": "Uncommon."
+        },
+        "references": [
+          {
+            "source": "USPSTF Recommendation Statement: Screening for Lung Cancer, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lung cancer",
+        "screening"
+      ],
+      "teaches": [
+        "b-lcr-harms"
+      ]
+    },
+    {
+      "id": "q-lcr-calc",
+      "stem": "An incidental 12 mm nodule has a 'popcorn' pattern of calcification with areas of fat on CT. What is it most likely to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hamartoma"
+        },
+        {
+          "key": "B",
+          "text": "Adenocarcinoma"
+        },
+        {
+          "key": "C",
+          "text": "Carcinoid tumour"
+        },
+        {
+          "key": "D",
+          "text": "Metastasis from osteosarcoma"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Over 8 mm, a nodule makes us think cancer, but fat and popcorn calcification are benign signs.",
+          "C": "Carcinoids can calcify, but they lack fat and are usually central.",
+          "D": "Osteosarcoma metastases can calcify, but they do not contain fat and are usually many."
+        },
+        "whyRight": "Popcorn calcification with fat is the signature of a hamartoma, the commonest benign lung tumour. It needs no follow-up.",
+        "memoryCues": [
+          "Popcorn plus fat: hamartoma."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Fat argues against.",
+          "C": "No fat, central.",
+          "D": "Usually multiple."
+        },
+        "references": [
+          {
+            "source": "Fleischner Society Guidelines for Management of Incidental Pulmonary Nodules, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pulmonary nodule"
+      ],
+      "teaches": [
+        "b-lcr-benign"
+      ]
+    },
+    {
+      "id": "q-lcr-fleischner",
+      "stem": "A 62-year-old ex-smoker has an incidental 7 mm solid nodule on CT. What does Fleischner 2017 advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No follow-up"
+        },
+        {
+          "key": "B",
+          "text": "CT at 6 to 12 months, then at 18 to 24 months"
+        },
+        {
+          "key": "C",
+          "text": "PET-CT now"
+        },
+        {
+          "key": "D",
+          "text": "CT-guided biopsy now"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No follow-up applies to nodules under 6 mm in low-risk people.",
+          "C": "PET-CT is for nodules over 8 mm; small nodules give false negatives.",
+          "D": "Biopsy of a 7 mm nodule has a low yield and real risk."
+        },
+        "whyRight": "A 6 to 8 mm solid nodule in a high-risk person gets CT at 6 to 12 months and again at 18 to 24 months to look for growth.",
+        "memoryCues": [
+          "6 to 8 mm: watch at 6 to 12 months. Over 8 mm: act at 3 months."
+        ],
+        "allOptions": {
+          "A": "Under 6 mm only.",
+          "B": "Correct.",
+          "C": "Over 8 mm.",
+          "D": "Too small."
+        },
+        "references": [
+          {
+            "source": "Fleischner Society Guidelines for Management of Incidental Pulmonary Nodules, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary nodule",
+        "fleischner"
+      ],
+      "teaches": [
+        "b-lcr-fleischner"
+      ]
+    },
+    {
+      "id": "q-lcr-pancoast",
+      "stem": "A 60-year-old smoker has 4 months of right shoulder pain down the inner arm, wasting of the small hand muscles and a small right pupil with ptosis. His neck X-ray shows spondylosis. What is the most important test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI of the cervical spine"
+        },
+        {
+          "key": "B",
+          "text": "Nerve conduction studies"
+        },
+        {
+          "key": "C",
+          "text": "CT of the chest including the lung apex"
+        },
+        {
+          "key": "D",
+          "text": "Shoulder ultrasound"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "C8 to T1 pain and hand wasting suggest a cervical root, and the X-ray shows spondylosis, but spondylosis does not cause Horner syndrome.",
+          "B": "Nerve studies would show a lower plexus lesion but not its cause.",
+          "D": "Shoulder pain suggests the joint, but hand wasting and Horner syndrome cannot come from the shoulder."
+        },
+        "whyRight": "Lower plexus pain and wasting with Horner syndrome in a smoker is a Pancoast tumour at the lung apex. CT of the chest (and MRI of the plexus for planning) shows it.",
+        "memoryCues": [
+          "Shoulder pain plus Horner in a smoker: look at the lung apex."
+        ],
+        "allOptions": {
+          "A": "Misses the apex.",
+          "B": "Shows the lesion, not the cause.",
+          "C": "Correct.",
+          "D": "Wrong site."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 78"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung cancer",
+        "pancoast"
+      ],
+      "teaches": [
+        "b-lcr-pancoast"
+      ]
+    },
+    {
+      "id": "q-lcr-lems",
+      "stem": "A 63-year-old smoker has proximal leg weakness and a dry mouth. Knee reflexes are absent, and strength improves briefly after a few seconds of maximal effort. Which cancer should be sought?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thymoma"
+        },
+        {
+          "key": "B",
+          "text": "Small cell lung cancer"
+        },
+        {
+          "key": "C",
+          "text": "Squamous cell lung cancer"
+        },
+        {
+          "key": "D",
+          "text": "Renal cell carcinoma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Thymoma goes with myasthenia gravis, which worsens with effort and spares reflexes.",
+          "C": "Squamous cancer is the paraneoplastic cause of hypercalcaemia, not of neuromuscular syndromes.",
+          "D": "Renal cancer causes polycythaemia and fever, not Lambert-Eaton."
+        },
+        "whyRight": "Facilitation with effort, areflexia and autonomic symptoms are Lambert-Eaton syndrome, from antibodies to voltage-gated calcium channels; about half have small cell lung cancer.",
+        "memoryCues": [
+          "Better with effort, no reflexes, dry mouth: Lambert-Eaton, look for small cell."
+        ],
+        "allOptions": {
+          "A": "Myasthenia.",
+          "B": "Correct.",
+          "C": "PTHrP.",
+          "D": "Not associated."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 78"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "paraneoplastic",
+        "lambert-eaton"
+      ],
+      "teaches": [
+        "b-lcr-paraneo",
+        "b-lcr-lems-trap"
+      ]
+    },
+    {
+      "id": "q-lcr-ebus",
+      "stem": "A 64-year-old has a 3 cm right lower-lobe mass and a PET-positive 2 cm subcarinal node. Which single procedure best gives the diagnosis and the stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT-guided biopsy of the lung mass"
+        },
+        {
+          "key": "B",
+          "text": "EBUS-guided needle aspiration of the subcarinal node"
+        },
+        {
+          "key": "C",
+          "text": "Sputum cytology"
+        },
+        {
+          "key": "D",
+          "text": "Lobectomy with node dissection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The mass is the obvious target, but a positive result does not stage the node, and a second procedure would follow.",
+          "C": "Sputum is non-invasive, but its yield is low for a peripheral tumour and it gives no stage.",
+          "D": "Surgery gives the most tissue, but N2 disease may make surgery the wrong first treatment."
+        },
+        "whyRight": "Sampling the node by EBUS proves cancer and N2 disease at once, the highest stage, with one minimally invasive test.",
+        "memoryCues": [
+          "Biopsy what proves the highest stage."
+        ],
+        "allOptions": {
+          "A": "Diagnosis without stage.",
+          "B": "Correct.",
+          "C": "Low yield.",
+          "D": "Premature."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 78"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung cancer",
+        "staging"
+      ],
+      "teaches": [
+        "b-lcr-tissue",
+        "b-lcr-staging"
+      ]
+    },
+    {
+      "id": "q-lcr-tnm",
+      "stem": "In the 9th edition TNM for lung cancer, what does N2b mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contralateral mediastinal nodes"
+        },
+        {
+          "key": "B",
+          "text": "Ipsilateral mediastinal nodes at more than one station"
+        },
+        {
+          "key": "C",
+          "text": "A single ipsilateral mediastinal station"
+        },
+        {
+          "key": "D",
+          "text": "Supraclavicular nodes"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Contralateral mediastinal nodes are N3, unchanged from the 8th edition.",
+          "C": "A single station is N2a.",
+          "D": "Supraclavicular nodes are N3."
+        },
+        "whyRight": "The 9th edition splits N2 by the number of ipsilateral mediastinal stations involved: N2a one, N2b more than one, because outcomes differ.",
+        "memoryCues": [
+          "N2a one station, N2b many."
+        ],
+        "allOptions": {
+          "A": "N3.",
+          "B": "Correct.",
+          "C": "N2a.",
+          "D": "N3."
+        },
+        "references": [
+          {
+            "source": "IASLC Lung Cancer Staging Project: 9th edition of the TNM classification, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung cancer",
+        "tnm"
+      ],
+      "teaches": [
+        "b-lcr-tnm"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-lcr-packyear",
+      "front": "Pack-years?",
+      "back": "Packs smoked a day times years smoked.",
+      "sourceBlockId": "b-lcr-smoking",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-asbestos",
+      "front": "Asbestos and smoking together?",
+      "back": "The risks multiply, not just add.",
+      "sourceBlockId": "b-lcr-smoking",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-types",
+      "front": "Commonest lung cancer type overall and in never-smokers?",
+      "back": "Adenocarcinoma, usually peripheral.",
+      "sourceBlockId": "b-lcr-histology",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-biomass",
+      "front": "Main suspected cause of lung cancer in never-smoking Indian women?",
+      "back": "Household smoke from cooking on wood, dung or crop residue.",
+      "sourceBlockId": "b-lcr-india-biomass",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-tb-rule",
+      "front": "When should a growing lung shadow on anti-TB treatment prompt CT and tissue?",
+      "back": "When TB was never proven and the patient is not better in a few weeks, or the shadow grows.",
+      "sourceBlockId": "b-lcr-india-tb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-nlst",
+      "front": "NLST result?",
+      "back": "Low-dose CT cut lung cancer deaths by 20% compared with chest X-ray.",
+      "sourceBlockId": "b-lcr-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-uspstf",
+      "front": "USPSTF 2021 lung cancer screening criteria?",
+      "back": "Age 50 to 80, 20 pack-years or more, smoking now or quit within 15 years; annual LDCT.",
+      "sourceBlockId": "b-lcr-uspstf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-harms",
+      "front": "Harms of LDCT screening?",
+      "back": "False positives, needless procedures, overdiagnosis, radiation, incidental findings.",
+      "sourceBlockId": "b-lcr-harms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-nodule",
+      "front": "Nodule versus mass?",
+      "back": "Nodule up to 3 cm; mass over 3 cm.",
+      "sourceBlockId": "b-lcr-nodule-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-benign-calc",
+      "front": "Benign calcification patterns in a nodule?",
+      "back": "Diffuse, central, laminated, popcorn.",
+      "sourceBlockId": "b-lcr-benign",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-stable",
+      "front": "Stability that means benign?",
+      "back": "Solid nodule: 2 years. Subsolid: about 5 years.",
+      "sourceBlockId": "b-lcr-benign",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-fleischner-gt8",
+      "front": "Fleischner 2017: solid nodule over 8 mm?",
+      "back": "Consider CT at 3 months, PET-CT or tissue sampling.",
+      "sourceBlockId": "b-lcr-fleischner",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-pet-fp",
+      "front": "PET false positives and negatives for nodules?",
+      "back": "Positives: TB, fungi, sarcoid. Negatives: under 8 mm, ground-glass, carcinoid, some adenocarcinomas.",
+      "sourceBlockId": "b-lcr-pet-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-hoarse",
+      "front": "Why is hoarseness from lung cancer usually left-sided?",
+      "back": "The left recurrent laryngeal nerve loops under the aortic arch, close to the left hilum and aortopulmonary nodes.",
+      "sourceBlockId": "b-lcr-local",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-pancoast",
+      "front": "Pancoast tumour: the triad?",
+      "back": "Shoulder and inner-arm pain (C8 to T1), hand muscle wasting, Horner syndrome.",
+      "sourceBlockId": "b-lcr-pancoast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-acth",
+      "front": "Ectopic ACTH from small cell cancer: typical picture?",
+      "back": "Hypokalaemic alkalosis, weakness, oedema, few Cushingoid features.",
+      "sourceBlockId": "b-lcr-paraneo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-lems",
+      "front": "Lambert-Eaton versus myasthenia?",
+      "back": "Lambert-Eaton: better with effort, low reflexes, dry mouth, VGCC antibodies, small cell cancer.",
+      "sourceBlockId": "b-lcr-lems-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-hpoa",
+      "front": "Lung cancer type with clubbing and HPOA?",
+      "back": "NSCLC, mostly adenocarcinoma.",
+      "sourceBlockId": "b-lcr-paraneo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-ihc",
+      "front": "Immunostains: adenocarcinoma, squamous, small cell?",
+      "back": "TTF-1 and napsin A; p40; synaptophysin, chromogranin, INSM1.",
+      "sourceBlockId": "b-lcr-tissue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-tnm9",
+      "front": "TNM 9th edition changes?",
+      "back": "N2 split into N2a (one station) and N2b (more); M1c split into M1c1 (one organ system) and M1c2 (more).",
+      "sourceBlockId": "b-lcr-tnm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-m1a",
+      "front": "Malignant pleural effusion in lung cancer: stage?",
+      "back": "M1a, stage IV.",
+      "sourceBlockId": "b-lcr-stage-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lcr-sclc-ls",
+      "front": "Limited-stage small cell cancer?",
+      "back": "Confined to one hemithorax and regional nodes within one tolerable radiotherapy field.",
+      "sourceBlockId": "b-lcr-sclc-stage",
+      "kind": "manual"
+    }
+  ]
+}

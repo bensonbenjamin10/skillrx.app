@@ -39,3 +39,20 @@ None.
 8. WHO validated India for maternal and neonatal tetanus elimination in 2015 (announced May 2015).
 9. Culture positive in about a third; no wound found in up to a fifth of cases; median incubation about 7 days.
 10. Ablett grading wording (grades I to IV).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Verify list checked:
+
+1. Confirmed: WHO 2010 humanitarian note gives human TIG 500 IU IM or IV; metronidazole 500 mg 6-hourly. Kept "500 IU now, 3,000 to 6,000 IU older practice".
+2. Confirmed (WHO 2010, CDC): metronidazole 500 mg IV 6 to 8 hourly; 7 to 10 days kept.
+3. Confirmed: Thwaites, Lancet 2006 (40 mg/kg load, 2 g/h; less midazolam, pipecuronium, verapamil; ventilation and deaths not reduced).
+4. **Fixed**: later trial named and quantified: Van Hao N et al., Lancet Glob Health 2022;10:e862-72 (272 adults, 500 IU intrathecal vs sham; ventilation 43% vs 50%, RR 0.87, 0.66-1.13; human and equine IM equal). Card c-tet-it updated.
+5. Confirmed (Yen and Thwaites, Lancet 2019): avoid propranolol alone; short-acting agents.
+6. Confirmed: CDC Pink Book wound table, TIG 250 units, HIV/severe immunosuppression gets TIG for prone wounds.
+7. Confirmed: MoHFW Td operational guidelines 2018 (Td-1, Td-2 4 weeks apart; one booster if vaccinated in a pregnancy within 3 years; Td at 10 and 16 years).
+8. Confirmed: WHO announced India's MNT elimination in May 2015.
+9. **Fixed**: wound culture "about a third" softened to "a minority of cases" (figure varies by series). Incubation 3 to 21 days, median about 7, confirmed (CDC).
+10. **Fixed**: Ablett grade II now "mild dysphagia, respiratory rate over 30"; grade III adds pulse over 120.
+
+Also fixed: strychnine mimic reworded (muscles relax between spasms); neonatal onset "usually 3 to 14 days", WHO case definition 3 to 28 days (block and q-tet-neonatal).

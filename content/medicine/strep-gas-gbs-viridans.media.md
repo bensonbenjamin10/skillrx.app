@@ -58,3 +58,31 @@ Licence checked in PMC13246461.1.json: `license_code` "CC BY". 709 x 905 px.
 13. S. mitis shock and ARDS after high-dose cytarabine in neutropenia.
 14. PCV in India's UIP: 2017 phased start, nationwide 2021, schedule 6 weeks, 14 weeks and 9 months booster.
 15. India sequelae block: GBD RHD source (Watkins, NEJM 2017) and benzathine penicillin shortages stated qualitatively.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed (sources):
+- 1 to 4: IDSA 2012 GAS pharyngitis (test before treating, RADT backup culture in children only, amoxicillin
+  50 mg/kg once daily max 1 g x 10 d, BPG 600,000 U under 27 kg / 1.2 MU, azithromycin 5 d); Centor/McIsaac items and
+  age adjustments correct. School return harmonised to "12 to 24 hours" (AAP Red Book 12 h; UK 24 h) in the lesson and
+  fallback.
+- 6, 10: UKHSA 2022 to 23 iGAS surge with emm1 M1UK lineage (more SpeA); wording "driven largely by" since emm12 and
+  viral co-circulation also contributed. UKHSA 2023 contact guidance kept qualitative.
+- 7, 8: CDC 2010 STSS case definition items correct. Staph TSS mortality reworded to "under 5% menstrual, higher
+  non-menstrual" (was "under 5 to 10%").
+- 11: ACOG Committee Opinion 797 (2020): screening 36 0/7 to 37 6/7 wk, penicillin G 5 MU then 2.5 to 3 MU 4-hourly,
+  adequate at 4 h or more, cefazolin / clindamycin / vancomycin by allergy risk. Correct.
+- 12: ESC 2023 endocarditis guideline (text checked) has NO specific colonoscopy recommendation for S. gallolyticus
+  (it lists colonoscopy only as the test for colon neoplasm sources). Attribution changed to "expert guidance" in
+  `b-strep-gallo` and q-strep-gallolyticus; Duke-ISCVID 2023 typical organism status noted, consistent with
+  ie-diagnosis-complications.
+- 14: PCV in UIP 2017 phased, nationwide 2021 (Budget 2021-22), 6 wk, 14 wk, 9 mo: correct.
+- 15: "WHO RHD technical package 2024" not found; source replaced by the WHO guideline on the prevention and diagnosis
+  of rheumatic fever and RHD (2024) in both india blocks.
+- Consistency fix: arf-diagnosis says GAS impetigo may trigger ARF in some high-burden populations. "Throat only"
+  softened to "classically throat" in `b-strep-sequelae`, the ARF/PSGN table, the skin pearl, the summary, a card and
+  q-strep-sequelae option C. PSGN latency and low C3 match gn-nephritic; 9-day window and 2 to 3 week latency match
+  arf-*.
+
+Still uncertain: 5 (ICMR 2022 pharyngitis regimen not re-read; kept as standard), 7 (strep TSS blood-culture "around
+60%"), 9 (IVIG evidence stated qualitatively), 13 (S. mitis after cytarabine, standard teaching).

@@ -48,3 +48,13 @@ None.
     CRAB; KPC uncommon in India.
 12. Policy dates: NAP-AMR 2017; Red Line campaign; KARSAP; colistin ban for food-producing animals July 2019; ICMR
     AMSP guideline 2018; Kayakalp 2015; NCDC IPC guidelines 2020.
+
+### Review (reviewer agent, 15 Dec 2026)
+
+- 1, 3: confirmed. NHSN HAI date of event on or after day 3; IDSA/ATS 2016 48 h, VAP MDR risks (IV antibiotics 90 days, septic shock, ARDS, 5+ days, acute RRT), MRSA 10 to 20% or unknown, gram-negative 10%; ERS/ESICM 2017 >25% and 7 to 8 days.
+- 2: FIXED. Mathur P et al. Lancet Glob Health 2022;10(9):e1317-25 confirmed (26 hospitals, 89 ICUs, May 2017 to Oct 2018, AIIMS with US CDC funding; Klebsiella top in BSI, Candida top in UTI; carbapenem resistance Klebsiella 72%, Acinetobacter 77%). Network renamed "Indian HAI surveillance network" (the "ICMR-AIIMS" label could not be confirmed); Candida added; citation corrected.
+- 4 to 7: confirmed (SHEA 2022 compendium; IDSA 2009 CRBSI and CAUTI; WHO 2018 SSI).
+- 8: confirmed (IDSA/SHEA 2021; ACG/IDSA fulminant regimen). Bezlotoxumab discontinued by its maker in Jan 2025: omission correct.
+- 9 to 10: Vaishnavi IJMR 2010;131:487-99 and Walsh 2011 confirmed. AMRSN wording kept qualitative.
+- 11: FIXED. IDSA 2024: OXA-48-like row adds cefiderocol as alternative; CRAB row now sulbactam-durlobactam plus a carbapenem, else high-dose ampicillin-sulbactam with a second agent.
+- 12: dates match published policies (NAP-AMR 2017, colistin animal ban July 2019, ICMR AMSP 2018, Kayakalp 2015, NCDC IPC 2020).

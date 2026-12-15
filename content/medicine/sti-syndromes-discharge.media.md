@@ -43,3 +43,18 @@ Licence read from the S3 JSON: `license_code` "CC BY". Size 1600 x 1617 px. Not 
 6. CDC screening: women under 25 yearly; MSM at all exposed sites at least yearly, 3 to 6 monthly if high risk.
 7. Indian RTI aetiology statement (BV and candidiasis commoner than GC/CT in women with discharge): add a specific
    Indian study citation.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against CDC STI guidelines 2021 (no full CDC update found for 2025), WHO 2024 updated gonorrhoea, chlamydia and syphilis treatment, and **NACO National Technical Guidelines on STI and RTI, 2024** (Table 3.9), plus NACO kit technical specifications 2023.
+
+1. **Fixed: NACO 2024 changed the kits.** Kit 1 grey is now cefixime **800 mg** + azithromycin 1 g (also scrotal swelling and presumptive treatment); Kit 4 blue doxycycline **14** days (not 15); Kit 6 yellow cefixime **800 mg**; Kit 7 black doxycycline 21 days alone (bubo and LGV proctitis); new **Kit 8 brown** for anorectal discharge (cefixime 800 mg + doxycycline 7 days). Colours unchanged. Kits block, lesson step 2, fallback, card c-sti1-grey and summary updated. Guideline and sources now cite NACO 2024.
+2. Confirmed: CDC 2021 urethritis criteria.
+3. Confirmed: CDC 2021 regimens. **Fixed** q-sti1-gc-rx distractor C: the CDC and WHO cefixime alternative is 800 mg. Added WHO 2024 (ceftriaxone 1 g IM; doxycycline preferred for chlamydia) to the 2021 pearl.
+4. Confirmed: epididymitis regimens (CDC 2021; same in NACO 2024).
+5. Kept: HIV risk two- to fourfold; 60-day partner window and 7-day abstinence confirmed (CDC, NACO 2024).
+6. Confirmed: CDC screening.
+7. **Fixed**: unsourced Indian aetiology sentence replaced with NACO 2024's own statement (candidiasis, BV and trichomoniasis commonest; discharge predicts cervical infection poorly). The India block now gives the 2024 rule: speculum for all; Kit 1 added for signs of cervicitis; if no speculum, treat all five (Kits 1 and 2); secnidazole preferred.
+8. **Fixed**: BV partner treatment changed from "No" to "Not routinely" after Vodstrcil LA et al., NEJM 2025 (male-partner treatment reduced recurrence); q-sti1-trich distractor A updated.
+
+Cross-note inconsistency for the content head (not edited, outside this chapter): `syphilis-stages-serology-treatment` block 30 says NACO Kit 4 holds doxycycline for **15** days and cites NACO 2014; NACO 2024 says 14 days. `hsv-herpes-simplex` already cites NACO 2024 and is consistent.

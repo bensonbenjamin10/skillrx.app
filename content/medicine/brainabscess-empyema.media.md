@@ -44,3 +44,14 @@ side meets 640 px, each panel is small, so zoom stays on).
 7. India block citations: Garg RK Postgrad Med J 1998;74:321-6; Rajshekhar and Chandy, Acta Neurol Scand 1997 (SCG
    criteria); CSOM and cyanotic heart disease as leading Indian sources.
 8. Toxoplasma in HIV: treat when CD4 under 100 with positive IgG; rescan at about 2 weeks; ART timing about 2 weeks.
+
+### Review (reviewer agent, 15 Dec 2026)
+
+- 1: ESCMID guideline is Bodilsen J et al. Clin Microbiol Infect 2024;30(1):66-89. Confirmed: withhold antibiotics until aspiration if not severe and surgery likely within about 24 h (conditional); third-generation cephalosporin plus metronidazole; 6 to 8 weeks IV (4 weeks after excision); against antiepileptic prophylaxis; steroids for severe oedema or herniation. FIXED: ESCMID made NO recommendation on early oral switch (insufficient evidence); duration block, summary, card and q-brabs-duration reworded. FIXED: post-neurosurgical regimen is meropenem plus vancomycin or linezolid (ceftazidime/cefepime removed). FIXED: seizure item now says no routine prophylaxis.
+- 2: ceftriaxone 2 g 12-hourly confirmed in ICMR 2019 Table 8.6.
+- 3: FIXED. Cryptogenic now "a fifth to a quarter" (Brouwer meta-analysis 2014); triad under half and fever in about half kept.
+- 4: FIXED to "under about 2 to 3 cm" (no ESCMID cut-off; textbook figure).
+- 5: craniotomy over burr holes and empirical vancomycin kept (case series, no guideline).
+- 6: FIXED. ICMR 2019 Table 8.5 read: ceftriaxone plus metronidazole, with or without vancomycin for blood-borne spread; 4 to 6 weeks; no post-neurosurgical regimen. India block reworded.
+- 7: Garg Postgrad Med J 1998;74:321-6 and Rajshekhar and Chandy Acta Neurol Scand 1997 kept.
+- 8: consistent with NIH OI guidelines (CD4 under 100, IgG positive; response in about 2 weeks; ART within 2 to 3 weeks).

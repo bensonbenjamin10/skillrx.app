@@ -53,3 +53,25 @@ Licence checked in PMC13242279.1.json: `license_code` "CC BY". 750 x 498 px.
 12. Staphylococcal food poisoning incubation 1 to 6 hours.
 13. S. saprophyticus "late summer" seasonality; novobiocin resistance.
 14. Decolonisation: mupirocin plus chlorhexidine for about 5 days; household decolonisation for recurrent boils.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed (sources):
+- 3, 5, 6, 7, 8: IDSA 2011 MRSA guideline (uncomplicated SAB criteria, 14 days vs 4 to 6 weeks; high-dose daptomycin
+  with a second agent for persistent bacteraemia); ARREST (Lancet 2018); ASHP/IDSA/PIDS/SIDP 2020 vancomycin consensus
+  (AUC 400 to 600, loading 20 to 35 mg/kg, 3 g cap). SNAP (2025, NEJM): cefazolin non-inferior to flucloxacillin for
+  90-day mortality (15.0% vs 17.0%) with less AKI; added to `b-staph-mssa`.
+- 4: SABATO (Kaasch, Lancet Infect Dis 2024;24:523-34): oral switch after 5 to 7 days IV non-inferior in low-risk SAB.
+  Table wording changed from "after a week" to "after 5 to 7 days".
+- 9: ICMR AMRSN Annual Report Jan to Dec 2023: MRSA 44.5% (cefoxitin), close to 50% in ICUs; linezolid resistance
+  rare, use discouraged because it is an anti-TB drug. India block reworded to these figures (was "two in five",
+  "linezolid resistance reported").
+- 10 to 13: CDC 2011 TSS case definition items match; blood cultures under 5%; SSSS desmoglein 1; food poisoning 1 to
+  6 h; S. saprophyticus novobiocin resistance: standard teaching, kept.
+- Fixed: S. lugdunensis "usually penicillin-sensitive" softened to "often" (block and q-staph-lugdunensis); slug
+  removed from prose in `b-staph-pointer`.
+- Consistent with ie-treatment-prevention (MSSA switch to beta-lactam, AUC 400 to 600) and
+  community-acquired-pneumonia (MRSA cover only with risk factors; S. aureus after influenza).
+
+Still uncertain: 1, 2 (carriage and mortality fractions are rounded ranges); 14 (decolonisation duration, kept as
+"about 5 days").

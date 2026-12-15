@@ -38,3 +38,17 @@ None.
    is generic and should be replaced with a specific report if found.
 8. Myocarditis timing (1 to 2 weeks), neuropathy sequence (palatal first weeks, accommodation, later limbs).
 9. Td at 10 and 16 years and in pregnancy from 2018 (matches the tetanus note).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against WHO, Clinical management of diphtheria: guideline (2 Feb 2024), CDC Pink Book and DAT protocol, ICMR, EID 2025.
+
+1. **Fixed**: "India reports more than any other country" softened to "for years more than almost any other country"; outbreak list cut to Kerala (Malappuram 2016), Delhi (2018) and "several northern and north-eastern states" (Assam, Haryana, Rajasthan, UP not individually verified). Card c-dip-india and summary rewritten.
+2. Confirmed: Murhekar M, Am J Trop Med Hyg 2017, Epidemiology of diphtheria in India, 1996-2016.
+3. **Fixed** (WHO 2024): macrolide (azithromycin, erythromycin) preferred over penicillin, strong recommendation; **no routine sensitivity testing before DAT**, strong recommendation; escalating DAT dose by severity and duration. Block b-dip-dat, b-dip-abx, q-dip-dat option A and explanations, summary and cards updated.
+4. **Fixed**: dose table now shows WHO 2024 doses (20,000 IU pharyngeal or laryngeal under 48 h; 40,000 IU nasopharyngeal with extensive membrane under 48 h; 80,000 IU for bull neck, 48 h or more, or severe) beside the older CDC ranges.
+5. Confirmed (CDC): erythromycin 40 mg/kg/day, max 2 g, 14 days; two negative cultures 24 h apart after therapy. WHO 2024 gives no duration; "usually 14 days (CDC)" stated.
+6. Confirmed (CDC): benzathine penicillin 600,000 U under 6 y, 1.2 MU from 6 y; erythromycin 7 to 10 days; toxoid if no booster in 5 years.
+7. **Fixed**: DAT supply block rewritten with real sources: ICMR-NITM policy brief "Diphtheria: a battle not yet won" (2017: DAT unavailable in most facilities, a root cause of deaths); Marshall C et al., Emerg Infect Dis 2025;31(12) (global DAT production and procurement). The unverified claim about stock at district hospitals or state vaccine stores was removed.
+8. Kept: myocarditis 1 to 2 weeks; palatal palsy, accommodation, then limb neuropathy (textbook consensus).
+9. Confirmed: matches tetanus-toxin-wound-care (Td 2018).

@@ -38,3 +38,11 @@ abscess; the caption describes only what is visible and does not name the organi
 6. Melioidosis states named (coastal Karnataka, Kerala, Tamil Nadu, Odisha) and the Mukhopadhyay 2018 citation.
 7. Abscess versus empyema radiological table (air-fluid level length on PA vs lateral).
 8. Bronchoscopy triggers (smoker over about 45, edentulous, no response).
+
+### Review (reviewer agent, 15 Dec 2026)
+
+- 1 to 4, 7, 8: consistent with standard references (80 to 90% medical cure; over 6 cm predicts failure; 4 to 6+ weeks; metronidazole monotherapy failure and clindamycin over penicillin, Levison 1983 and Gudiol 1990; equal air-fluid level lengths on PA and lateral for abscess).
+- 5: FIXED. Read the ICMR 2019 syndromic guideline (pp. 39-40): it has no lung abscess regimen, only lists lung abscess among pneumonias needing more than 7 days. India block reworded; the regimens are now attributed to hospital practice, not ICMR.
+- 6: Mukhopadhyay C et al. Trop Med Infect Dis 2018;3(2):51 kept; states named match the published Indian case series.
+- Cosmetic: leading spaces removed from the organism table cells.
+- Cross-topic: consistent with hai-hospital-infections and brainabscess-empyema.

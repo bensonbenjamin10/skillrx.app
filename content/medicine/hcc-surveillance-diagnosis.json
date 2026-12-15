@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hcc-surveillance-diagnosis",
+    "title": "Hepatocellular carcinoma: risk, surveillance and diagnosis",
+    "book": "harrisons-21e",
+    "chapter": 82,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Hepatocellular carcinoma",
+      "HCC",
+      "Hepatoma",
+      "Liver cancer",
+      "HCC surveillance",
+      "LI-RADS",
+      "Alpha-fetoprotein",
+      "AFP",
+      "Fibrolamellar carcinoma"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 643,
+      "to": 656
+    },
+    "guidelines": [
+      "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)",
+      "ACR LI-RADS CT/MRI v2018 and US LI-RADS v2017",
+      "EASL clinical practice guidelines: hepatocellular carcinoma (2025)",
+      "INASL Puri III consensus on hepatocellular carcinoma (2014)",
+      "National Viral Hepatitis Control Programme (NVHCP), MoHFW (2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T11:00:00Z"
+  },
+  "warmup": [
+    "q-hccs-surv",
+    "q-hccs-lr5"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hccs-risk",
+      "level": 1,
+      "text": "Who gets HCC",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hccs-epi",
+      "content": [
+        {
+          "text": "Hepatocellular carcinoma (HCC) is the commonest primary liver cancer and one of the leading causes of cancer death worldwide. Men are affected two to three times as often as women. "
+        },
+        {
+          "text": "About 80 to 90% arise in a cirrhotic liver",
+          "bold": true
+        },
+        {
+          "text": ", whatever the cause of the cirrhosis; the rest arise mainly in hepatitis B without cirrhosis. A cancer found on surveillance while small can be cured; one found because of symptoms usually cannot. That gap is why this note is mostly about finding HCC early."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hccs-causes",
+      "caption": "The main drivers of HCC",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "How it drives cancer",
+        "Points to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-hbv",
+          "cells": [
+            [
+              {
+                "text": "Hepatitis B",
+                "bold": true
+              }
+            ],
+            "Viral DNA integrates into the host genome, plus years of inflammation",
+            "Can cause HCC without cirrhosis; risk falls with antivirals but does not vanish"
+          ]
+        },
+        {
+          "id": "r-hcv",
+          "cells": [
+            "Hepatitis C",
+            "Inflammation and fibrosis; no integration",
+            "HCC almost only once fibrosis is advanced; risk persists after cure if cirrhotic"
+          ]
+        },
+        {
+          "id": "r-alc",
+          "cells": [
+            "Alcohol",
+            "Cirrhosis; adds to viral and metabolic risk",
+            "Smoking and diabetes add further"
+          ]
+        },
+        {
+          "id": "r-masld",
+          "cells": [
+            "MASLD",
+            "Cirrhosis, and sometimes HCC without cirrhosis",
+            "A rising cause as obesity and diabetes spread"
+          ]
+        },
+        {
+          "id": "r-afla",
+          "cells": [
+            "Aflatoxin B1",
+            "Mould toxin on stored grain and nuts; mutates TP53 at codon 249",
+            "Multiplies the risk from hepatitis B"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Others",
+            "Haemochromatosis, alpha-1 antitrypsin deficiency, tyrosinaemia, autoimmune hepatitis and PBC with cirrhosis",
+            "Wilson disease rarely causes HCC"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccs-hbv",
+      "content": [
+        {
+          "text": "Hepatitis B is the one cause where "
+        },
+        {
+          "text": "HCC surveillance is needed even without cirrhosis",
+          "bold": true
+        },
+        {
+          "text": ", in carriers at high risk: Asian men over 40, Asian women over 50, people of African origin, a family history of HCC, and hepatitis D co-infection. Risk scores such as PAGE-B (age, sex, platelets) help decide in treated patients."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hccs-prevent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-vacc",
+          "text": "Hepatitis B vaccination at birth: the first vaccine shown to prevent a cancer, cutting childhood HCC in Taiwan."
+        },
+        {
+          "id": "i-antiviral",
+          "text": "Treating hepatitis B (tenofovir, entecavir) and curing hepatitis C lower the risk."
+        },
+        {
+          "id": "i-lifestyle",
+          "text": "Stopping alcohol, losing weight and controlling diabetes."
+        },
+        {
+          "id": "i-coffee",
+          "text": "Coffee, statins and metformin are linked with lower risk in observational studies; none is a proven preventive treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-hbv",
+      "questionId": "q-hccs-hbv"
+    },
+    {
+      "type": "india",
+      "id": "b-hccs-india",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "hepatitis B is the commonest cause of HCC",
+          "bold": true
+        },
+        {
+          "text": ", followed by alcohol and hepatitis C, with MASLD rising fast. Indian patients are often diagnosed late, with large or multiple tumours and portal vein invasion, when cure is no longer possible. The hepatitis B birth dose in the Universal Immunisation Programme and free testing and treatment under the National Viral Hepatitis Control Programme are India's main HCC prevention tools. For cirrhosis and hepatitis B care, see the notes on cirrhosis and on chronic hepatitis B."
+        }
+      ],
+      "sources": [
+        "INASL Puri III consensus on hepatocellular carcinoma (2014)",
+        "National Viral Hepatitis Control Programme (NVHCP), MoHFW (2018)",
+        "Universal Immunisation Programme, MoHFW"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hccs-surv",
+      "level": 1,
+      "text": "Surveillance",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hccs-surv-how",
+      "content": [
+        {
+          "text": "AASLD 2023 advises "
+        },
+        {
+          "text": "ultrasound with AFP every 6 months",
+          "bold": true
+        },
+        {
+          "text": " for people at high risk. Six months matches how fast a typical HCC doubles: long enough to be practical, short enough to catch a tumour under 2 to 3 cm. Ultrasound is cheap and safe but depends on the operator and the patient: obesity, a coarse nodular liver and fatty liver hide small tumours. Each report should grade how well the liver was seen. When the view is poor, surveillance switches to multiphase CT or MRI, or an abbreviated MRI."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hccs-surv-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cirr",
+          "text": "Cirrhosis of any cause, Child-Pugh A or B, and Child-Pugh C if listed for transplant."
+        },
+        {
+          "id": "i-hbv",
+          "text": "Hepatitis B carriers at high risk, with or without cirrhosis (see the pearl above)."
+        },
+        {
+          "id": "i-svr",
+          "text": "Cirrhosis after hepatitis C cure or on hepatitis B suppression: surveillance continues."
+        },
+        {
+          "id": "i-not",
+          "text": "Not advised: Child-Pugh C patients who cannot have a transplant, because they could not be treated; and fatty liver or hepatitis C without advanced fibrosis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccs-afp",
+      "content": [
+        {
+          "text": "AFP adds to ultrasound but cannot stand alone: "
+        },
+        {
+          "text": "many small HCCs make no AFP",
+          "bold": true
+        },
+        {
+          "text": ", and it rises in hepatitis flares, pregnancy and germ cell tumours. A level of 20 ng/mL or more, or one that is rising, calls for multiphase CT or MRI even if ultrasound is clear. A very high level with a liver mass in a cirrhotic patient strongly suggests HCC, but imaging, not AFP, makes the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-surv",
+      "questionId": "q-hccs-surv"
+    },
+    {
+      "type": "table",
+      "id": "b-hccs-us",
+      "caption": "Reading the surveillance ultrasound (US LI-RADS)",
+      "rowHeaders": true,
+      "columns": [
+        "Result",
+        "What it means",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-us1",
+          "cells": [
+            "US-1 negative",
+            "No lesion, or a definitely benign one such as a simple cyst",
+            "Ultrasound with AFP again in 6 months"
+          ]
+        },
+        {
+          "id": "r-us2",
+          "cells": [
+            "US-2 subthreshold",
+            "Lesion under 10 mm that is not definitely benign",
+            "Ultrasound again in 3 to 6 months"
+          ]
+        },
+        {
+          "id": "r-us3",
+          "cells": [
+            [
+              {
+                "text": "US-3 positive",
+                "bold": true
+              }
+            ],
+            "Lesion 10 mm or more, or a new thrombus in a vein",
+            [
+              {
+                "text": "Multiphase CT or MRI",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hccs-surv-trap",
+      "title": "Where people go wrong: surveillance that fails quietly",
+      "content": [
+        {
+          "text": "Most surveillance fails not in the scanner but in the clinic: "
+        },
+        {
+          "text": "patients are never enrolled, or drop out after a scan or two",
+          "bold": true
+        },
+        {
+          "text": ". Others stop surveillance after hepatitis C cure, though the cirrhosis and much of the risk remain. A yearly scan instead of six-monthly finds fewer early cancers. Recall systems and a named person to chase the next scan save more lives than a better machine."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-us",
+      "questionId": "q-hccs-us"
+    },
+    {
+      "type": "heading",
+      "id": "h-hccs-dx",
+      "level": 1,
+      "text": "Diagnosis: LI-RADS and when to biopsy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hccs-dx-why",
+      "content": [
+        {
+          "text": "HCC is unusual among cancers: in a high-risk liver it can be "
+        },
+        {
+          "text": "diagnosed on imaging alone, without a biopsy",
+          "bold": true
+        },
+        {
+          "text": ". The reason is its blood supply. As a nodule turns malignant it loses its portal venous supply and gains new arteries. So on a contrast scan it lights up brighter than the liver in the arterial phase, then fades below the liver in the portal venous or delayed phase. In a cirrhotic liver almost nothing else does that."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hccs-features",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-aphe",
+          "text": "Non-rim arterial phase hyperenhancement (APHE): the lesion brightens as a whole in the arterial phase. Required for LR-5."
+        },
+        {
+          "id": "i-washout",
+          "text": "Non-peripheral washout: darker than the liver in the portal venous or delayed phase."
+        },
+        {
+          "id": "i-capsule",
+          "text": "Enhancing capsule: a smooth rim that brightens late."
+        },
+        {
+          "id": "i-growth",
+          "text": "Threshold growth: size up by half or more within 6 months."
+        },
+        {
+          "id": "i-size",
+          "text": "Size: 10 to 19 mm needs more features than 20 mm or more."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hccs-washout-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "893c30f4aea49a8113309dceb1f19e3e5dfdb1d588b2dcd2814f7572af9cb039",
+        "width": 793,
+        "height": 560
+      },
+      "alt": "Four axial liver MRI slices from two patients. Top row: a large right-lobe tumour, outlined by arrows, is brighter than the liver in the arterial phase (a) and stays bright in the portal phase (b). Bottom row: a small right-lobe nodule, arrowed, is bright in the arterial phase (c) and darker than the surrounding liver in the portal phase (d).",
+      "caption": [
+        {
+          "text": "Two HCCs on contrast MRI. Both brighten in the arterial phase (a, c). Only the lower one "
+        },
+        {
+          "text": "washes out",
+          "bold": true
+        },
+        {
+          "text": ", turning darker than the liver in the portal phase (d); the upper one stays bright (b). Arterial hyperenhancement with washout is the pattern that makes a nodule LR-5. On pathology the washout tumour was the poorly differentiated one."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Gadoxetate MRI: arterial hyperenhancement with and without portal phase washout in two HCCs (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12523583/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cancers (Basel) 2025;17(19):3195, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-hccs-lirads",
+      "caption": "LI-RADS categories on multiphase CT or MRI (ACR, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning",
+        "Usual action"
+      ],
+      "rows": [
+        {
+          "id": "r-lr1",
+          "cells": [
+            "LR-1, LR-2",
+            "Definitely or probably benign",
+            "Back to routine surveillance"
+          ]
+        },
+        {
+          "id": "r-lr3",
+          "cells": [
+            "LR-3",
+            "Intermediate probability",
+            "Repeat imaging in 3 to 6 months"
+          ]
+        },
+        {
+          "id": "r-lr4",
+          "cells": [
+            "LR-4",
+            "Probably HCC",
+            "Discuss in a multidisciplinary meeting: repeat imaging, other modality or biopsy"
+          ]
+        },
+        {
+          "id": "r-lr5",
+          "cells": [
+            [
+              {
+                "text": "LR-5",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Definitely HCC: 20 mm or more with APHE plus washout, capsule or threshold growth; or 10 to 19 mm with APHE plus washout or threshold growth (or two features)",
+                "bold": true
+              }
+            ],
+            "Treat as HCC; no biopsy needed"
+          ]
+        },
+        {
+          "id": "r-lrm",
+          "cells": [
+            "LR-M",
+            "Malignant but not typical of HCC: rim enhancement, targetoid look",
+            "Biopsy: could be cholangiocarcinoma or mixed tumour"
+          ]
+        },
+        {
+          "id": "r-tiv",
+          "cells": [
+            "LR-TIV",
+            "Tumour in vein: enhancing soft tissue inside a vein",
+            "Changes stage; treat as advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hccs-biopsy",
+      "content": [
+        {
+          "text": "LI-RADS applies only to people at high risk: cirrhosis, chronic hepatitis B, or past HCC. "
+        },
+        {
+          "text": "Without cirrhosis or hepatitis B, a liver mass needs a biopsy",
+          "bold": true
+        },
+        {
+          "text": ", because adenomas, focal nodular hyperplasia and metastases can mimic the pattern. Biopsy is also used for LR-4 and LR-M lesions, for cirrhosis caused by vascular disease such as Budd-Chiari (where benign nodules enhance in the arterial phase), and increasingly before systemic therapy to profile the tumour. The risk of tumour seeding along the needle tract is small."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-lr5",
+      "questionId": "q-hccs-lr5"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccs-pvt",
+      "content": [
+        {
+          "text": "A new portal vein thrombus in cirrhosis can be bland clot or tumour. "
+        },
+        {
+          "text": "Tumour thrombus enhances in the arterial phase and expands the vein",
+          "bold": true
+        },
+        {
+          "text": "; bland thrombus does neither. The difference decides whether the patient is anticoagulated or staged as advanced HCC."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-biopsy",
+      "questionId": "q-hccs-biopsy"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hccs-algorithm",
+      "title": "A nodule on the surveillance ultrasound",
+      "nodes": [
+        {
+          "id": "n-size",
+          "text": "Ultrasound finds a nodule in a cirrhotic liver. How big?",
+          "branches": [
+            {
+              "label": "Under 10 mm",
+              "outcome": "Repeat ultrasound in 3 to 6 months; if it grows to 10 mm or more, go to multiphase imaging."
+            },
+            {
+              "label": "10 mm or more",
+              "to": "n-ct"
+            }
+          ]
+        },
+        {
+          "id": "n-ct",
+          "text": "Multiphase CT or MRI. LI-RADS category?",
+          "branches": [
+            {
+              "label": "LR-5",
+              "outcome": "HCC: stage it (BCLC) and treat. No biopsy needed."
+            },
+            {
+              "label": "LR-4",
+              "outcome": "Multidisciplinary review: biopsy, another modality, or close repeat imaging."
+            },
+            {
+              "label": "LR-M",
+              "outcome": "Biopsy: may be cholangiocarcinoma or another tumour."
+            },
+            {
+              "label": "LR-3",
+              "outcome": "Repeat imaging in 3 to 6 months."
+            },
+            {
+              "label": "LR-1 or LR-2",
+              "outcome": "Back to six-monthly surveillance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hccs-clinical",
+      "level": 1,
+      "text": "How HCC presents when not caught early",
+      "minutes": 3
+    },
+    {
+      "type": "list",
+      "id": "b-hccs-symptoms",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": "Right upper quadrant pain or fullness, weight loss, a hard irregular liver, sometimes an arterial bruit over it."
+        },
+        {
+          "id": "i-decomp",
+          "text": [
+            {
+              "text": "Sudden decompensation of stable cirrhosis",
+              "bold": true
+            },
+            {
+              "text": ": new ascites, jaundice, variceal bleeding or encephalopathy, often from tumour invading the portal vein."
+            }
+          ]
+        },
+        {
+          "id": "i-rupture",
+          "text": "Rupture: sudden pain, shock and haemoperitoneum; stabilised by arterial embolisation."
+        },
+        {
+          "id": "i-para",
+          "text": "Paraneoplastic signs: hypoglycaemia, erythrocytosis, hypercalcaemia, hypercholesterolaemia, watery diarrhoea."
+        },
+        {
+          "id": "i-spread",
+          "text": "Spread: portal vein, lungs, bone, adrenals and regional nodes."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hccs-decomp-trap",
+      "title": "Where people go wrong: blaming the drink",
+      "content": [
+        {
+          "text": "When a patient with long-stable cirrhosis suddenly decompensates, it is easy to blame alcohol, infection or diuretics. "
+        },
+        {
+          "text": "Always image the liver and check AFP",
+          "bold": true
+        },
+        {
+          "text": ": a new HCC, often with portal vein invasion, is a common hidden cause."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccs-fibrolamellar",
+      "content": [
+        {
+          "text": "Fibrolamellar carcinoma is a different disease: "
+        },
+        {
+          "text": "adolescents and young adults, a normal liver, a normal AFP",
+          "bold": true
+        },
+        {
+          "text": ", and a large mass with a central scar that can mimic focal nodular hyperplasia. It carries a DNAJB1-PRKACA fusion gene and does better than ordinary HCC when it can be removed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-decomp",
+      "questionId": "q-hccs-decomp"
+    },
+    {
+      "type": "question",
+      "id": "b-hccs-q-flc",
+      "questionId": "q-hccs-flc"
+    },
+    {
+      "type": "summary",
+      "id": "b-hccs-summary",
+      "points": [
+        {
+          "id": "p-cirr",
+          "text": "80 to 90% of HCC arises in cirrhosis; hepatitis B can cause it without cirrhosis."
+        },
+        {
+          "id": "p-india",
+          "text": "India: hepatitis B leads; most patients present late. Birth-dose vaccination and NVHCP are the prevention."
+        },
+        {
+          "id": "p-surv",
+          "text": "AASLD 2023: ultrasound with AFP every 6 months in cirrhosis (Child A, B, or C on a transplant list) and high-risk hepatitis B."
+        },
+        {
+          "id": "p-cont",
+          "text": "Surveillance continues after hepatitis C cure and on hepatitis B treatment."
+        },
+        {
+          "id": "p-afp",
+          "text": "AFP 20 or more or rising: multiphase imaging. AFP never diagnoses HCC on its own."
+        },
+        {
+          "id": "p-us",
+          "text": "Ultrasound nodule under 10 mm: repeat in 3 to 6 months. 10 mm or more: multiphase CT or MRI."
+        },
+        {
+          "id": "p-lr5",
+          "text": "LR-5 (APHE plus washout, capsule or growth) in a high-risk liver is HCC without biopsy."
+        },
+        {
+          "id": "p-bx",
+          "text": "Biopsy: no cirrhosis or hepatitis B, LR-4, LR-M, or vascular liver disease."
+        },
+        {
+          "id": "p-pres",
+          "text": "Sudden decompensation of stable cirrhosis: look for HCC and portal vein invasion."
+        },
+        {
+          "id": "p-flc",
+          "text": "Fibrolamellar: young, normal liver, normal AFP, central scar."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hccs-hbv",
+      "stem": "Which person needs six-monthly HCC surveillance even though they do not have cirrhosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 52-year-old Indian man with chronic hepatitis B, HBV DNA suppressed on tenofovir, and a liver stiffness of 6 kPa"
+        },
+        {
+          "key": "B",
+          "text": "A 45-year-old woman with MASLD and F2 fibrosis"
+        },
+        {
+          "key": "C",
+          "text": "A 38-year-old man cured of hepatitis C with F1 fibrosis"
+        },
+        {
+          "key": "D",
+          "text": "A 50-year-old with alcohol-related steatosis, no fibrosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "MASLD can cause HCC without cirrhosis, but the absolute risk is too low to justify surveillance before advanced fibrosis.",
+          "C": "Hepatitis C is a major cause of HCC, but only once fibrosis is advanced; at F1 after cure the risk is very low.",
+          "D": "Alcohol causes HCC through cirrhosis; steatosis alone does not warrant surveillance."
+        },
+        "whyRight": "Hepatitis B integrates into the genome and causes HCC without cirrhosis. Asian men over 40 with chronic hepatitis B are surveyed even when the virus is suppressed, because treatment lowers but does not remove the risk.",
+        "memoryCues": [
+          "Hepatitis B is the exception: watch the liver even without cirrhosis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too low a risk at F2.",
+          "C": "Too low a risk at F1 after cure.",
+          "D": "No fibrosis, no surveillance."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcc",
+        "hepatitis-b",
+        "surveillance"
+      ],
+      "teaches": [
+        "b-hccs-hbv"
+      ]
+    },
+    {
+      "id": "q-hccs-surv",
+      "stem": "A 58-year-old man has compensated cirrhosis (Child-Pugh A) from hepatitis C, cured 2 years ago. What HCC surveillance does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None, as the virus is cured"
+        },
+        {
+          "key": "B",
+          "text": "Ultrasound with AFP every 6 months"
+        },
+        {
+          "key": "C",
+          "text": "AFP alone every 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Contrast CT every year"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cure lowers the risk, which makes stopping feel reasonable. But the cirrhosis remains, and so does a risk high enough to justify surveillance.",
+          "C": "AFP is cheap and needs no scanner, but many small HCCs make no AFP; on its own it misses too many.",
+          "D": "CT feels more thorough, but yearly is too long an interval and repeated CT adds radiation and cost. It is kept for patients whose ultrasound view is poor."
+        },
+        "whyRight": "AASLD 2023 advises ultrasound with AFP every 6 months for everyone with cirrhosis who could be treated, and this continues after hepatitis C cure.",
+        "memoryCues": [
+          "Cirrhosis stays after cure, so the scans stay: every six months."
+        ],
+        "allOptions": {
+          "A": "Risk persists.",
+          "B": "Correct.",
+          "C": "Insensitive alone.",
+          "D": "Wrong interval; second-line modality."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcc",
+        "surveillance"
+      ],
+      "teaches": [
+        "b-hccs-surv-how",
+        "b-hccs-surv-who"
+      ]
+    },
+    {
+      "id": "q-hccs-us",
+      "stem": "A surveillance ultrasound in a man with alcohol-related cirrhosis shows a new 14 mm hypoechoic nodule. AFP is 8 ng/mL. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat ultrasound in 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Multiphase contrast CT or MRI"
+        },
+        {
+          "key": "C",
+          "text": "Ultrasound-guided biopsy"
+        },
+        {
+          "key": "D",
+          "text": "Reassure: AFP is normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Six months is the routine interval, but that is for a clear scan. A nodule of 10 mm or more must be characterised now.",
+          "C": "Biopsy feels definitive, but in a cirrhotic liver imaging can diagnose HCC without a needle; biopsy is kept for lesions imaging cannot settle.",
+          "D": "A normal AFP is common with small HCCs and does not rule one out."
+        },
+        "whyRight": "A nodule 10 mm or more on surveillance ultrasound (US-3) goes to multiphase CT or MRI, read with LI-RADS. Most HCCs found this way can be diagnosed on imaging.",
+        "memoryCues": [
+          "Ten millimetres or more: get the multiphase scan."
+        ],
+        "allOptions": {
+          "A": "For a clear scan or a nodule under 10 mm (3 to 6 months).",
+          "B": "Correct.",
+          "C": "Only if imaging is not diagnostic.",
+          "D": "False reassurance."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          },
+          {
+            "source": "ACR LI-RADS CT/MRI v2018 and US LI-RADS v2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcc",
+        "ultrasound"
+      ],
+      "teaches": [
+        "b-hccs-us"
+      ]
+    },
+    {
+      "id": "q-hccs-lr5",
+      "stem": "A 61-year-old woman with hepatitis B cirrhosis has a 26 mm nodule. On multiphase MRI it brightens throughout in the arterial phase and is darker than the liver in the portal venous phase. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Biopsy to confirm before treatment"
+        },
+        {
+          "key": "B",
+          "text": "Treat as HCC: stage and plan treatment"
+        },
+        {
+          "key": "C",
+          "text": "Repeat MRI in 3 months"
+        },
+        {
+          "key": "D",
+          "text": "PET-CT to confirm malignancy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "In almost every other cancer we insist on tissue first. In a high-risk liver an LR-5 lesion is HCC with over 95% certainty, and biopsy adds risk and delay.",
+          "C": "Repeat imaging is right for LR-3; this lesion already has the full pattern.",
+          "D": "PET seems a natural tie-breaker, but well-differentiated HCC is often not FDG-avid; PET has no role in diagnosis."
+        },
+        "whyRight": "A 20 mm or larger nodule with non-rim arterial hyperenhancement and washout in a patient with cirrhosis is LR-5: definite HCC. It is staged with BCLC and treated without biopsy.",
+        "memoryCues": [
+          "Bright early, dark late, in cirrhosis: HCC, no needle."
+        ],
+        "allOptions": {
+          "A": "Not needed for LR-5.",
+          "B": "Correct.",
+          "C": "For LR-3.",
+          "D": "Not diagnostic for HCC."
+        },
+        "references": [
+          {
+            "source": "ACR LI-RADS CT/MRI v2018 and US LI-RADS v2017"
+          },
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcc",
+        "lirads",
+        "imaging"
+      ],
+      "teaches": [
+        "b-hccs-dx-why",
+        "b-hccs-lirads"
+      ]
+    },
+    {
+      "id": "q-hccs-biopsy",
+      "stem": "A 40-year-old man with no liver disease, normal liver stiffness and negative hepatitis B and C tests has a 4 cm liver mass that brightens in the arterial phase and washes out. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnose HCC by LI-RADS and treat"
+        },
+        {
+          "key": "B",
+          "text": "Biopsy the mass"
+        },
+        {
+          "key": "C",
+          "text": "Repeat imaging in 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Check AFP; if above 20 ng/mL, diagnose HCC"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The enhancement pattern is classic, but LI-RADS is valid only in high-risk livers; in a normal liver adenomas and metastases can look the same.",
+          "C": "Waiting six months on a 4 cm mass of uncertain nature risks progression.",
+          "D": "AFP is tempting as a shortcut, but it cannot diagnose HCC on its own and is normal in many."
+        },
+        "whyRight": "Without cirrhosis or hepatitis B, imaging alone cannot diagnose HCC. A biopsy is needed to tell HCC from adenoma, fibrolamellar carcinoma or a metastasis.",
+        "memoryCues": [
+          "No cirrhosis, no hepatitis B: no LI-RADS, get tissue."
+        ],
+        "allOptions": {
+          "A": "LI-RADS does not apply.",
+          "B": "Correct.",
+          "C": "Unsafe delay.",
+          "D": "AFP does not diagnose."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcc",
+        "biopsy"
+      ],
+      "teaches": [
+        "b-hccs-biopsy"
+      ]
+    },
+    {
+      "id": "q-hccs-decomp",
+      "stem": "A 64-year-old man with hepatitis B cirrhosis, stable for 5 years on entecavir, presents with new tense ascites and jaundice. He missed his last two surveillance scans. Which investigation is most important to add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HBV DNA to look for drug resistance"
+        },
+        {
+          "key": "B",
+          "text": "Multiphase CT or MRI of the liver with AFP"
+        },
+        {
+          "key": "C",
+          "text": "Serum ceruloplasmin"
+        },
+        {
+          "key": "D",
+          "text": "Upper GI endoscopy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Resistance can cause a flare, but it is rare with entecavir in a treatment-naive patient, and missed scans point elsewhere.",
+          "C": "Wilson disease is a cause of liver disease to test once in young patients, not a cause of decompensation at 64.",
+          "D": "He may need varices checked, but it does not explain new ascites and jaundice."
+        },
+        "whyRight": "Sudden decompensation in stable cirrhosis, with missed surveillance, is HCC until proven otherwise, often with portal vein invasion. Multiphase imaging and AFP answer it.",
+        "memoryCues": [
+          "Stable liver suddenly fails: look for the tumour in the portal vein."
+        ],
+        "allOptions": {
+          "A": "Less likely.",
+          "B": "Correct.",
+          "C": "Irrelevant here.",
+          "D": "Useful later, not the key test."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Tumors of the Liver and Biliary Tree (ch. 82)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcc",
+        "decompensation"
+      ],
+      "teaches": [
+        "b-hccs-symptoms",
+        "b-hccs-decomp-trap"
+      ]
+    },
+    {
+      "id": "q-hccs-flc",
+      "stem": "A 19-year-old woman has an 11 cm liver mass with a central calcified scar. Her liver is otherwise normal, there is no viral hepatitis, and AFP is normal. Which diagnosis is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hepatoblastoma"
+        },
+        {
+          "key": "B",
+          "text": "Fibrolamellar carcinoma"
+        },
+        {
+          "key": "C",
+          "text": "Classic HCC"
+        },
+        {
+          "key": "D",
+          "text": "Hepatic haemangioma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hepatoblastoma is the liver cancer of youth, but it affects infants and small children and raises AFP sharply.",
+          "C": "Classic HCC is the commonest liver cancer, but it rarely arises in a normal liver at 19 and usually raises AFP.",
+          "D": "Haemangioma is the commonest liver mass and can be large, but it has peripheral nodular enhancement and no calcified central scar."
+        },
+        "whyRight": "Fibrolamellar carcinoma affects adolescents and young adults with normal livers, AFP is normal, and a large mass with a central (often calcified) scar is typical. Focal nodular hyperplasia also has a scar, but it is rarely calcified and is usually smaller.",
+        "memoryCues": [
+          "Young, normal liver, normal AFP, scar: fibrolamellar."
+        ],
+        "allOptions": {
+          "A": "Infants; high AFP.",
+          "B": "Correct.",
+          "C": "Cirrhosis or HBV; older.",
+          "D": "Different enhancement."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Tumors of the Liver and Biliary Tree (ch. 82)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fibrolamellar",
+        "liver-mass"
+      ],
+      "teaches": [
+        "b-hccs-fibrolamellar"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hccs-cirr",
+      "front": "What share of HCC arises in cirrhosis?",
+      "back": "About 80 to 90%.",
+      "sourceBlockId": "b-hccs-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-afla",
+      "front": "Aflatoxin B1: what mutation and what synergy?",
+      "back": "TP53 codon 249; multiplies the HCC risk of hepatitis B.",
+      "sourceBlockId": "b-hccs-causes",
+      "sourcePart": "r-afla",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-hbv",
+      "front": "Who with hepatitis B needs HCC surveillance without cirrhosis?",
+      "back": "Asian men over 40, Asian women over 50, African origin, family history of HCC, hepatitis D.",
+      "sourceBlockId": "b-hccs-hbv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-india",
+      "front": "Commonest cause of HCC in India?",
+      "back": "Hepatitis B.",
+      "sourceBlockId": "b-hccs-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-how",
+      "front": "HCC surveillance test and interval (AASLD 2023)?",
+      "back": "Ultrasound with AFP every 6 months.",
+      "sourceBlockId": "b-hccs-surv-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-childc",
+      "front": "Child-Pugh C cirrhosis: HCC surveillance?",
+      "back": "Only if listed for transplant.",
+      "sourceBlockId": "b-hccs-surv-who",
+      "sourcePart": "i-not",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-afp",
+      "front": "AFP level that triggers multiphase imaging?",
+      "back": "20 ng/mL or more, or rising.",
+      "sourceBlockId": "b-hccs-afp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-us3",
+      "front": "Ultrasound nodule 10 mm or more in cirrhosis: next?",
+      "back": "Multiphase CT or MRI (US-3).",
+      "sourceBlockId": "b-hccs-us",
+      "sourcePart": "r-us3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-us2",
+      "front": "Ultrasound nodule under 10 mm in cirrhosis: next?",
+      "back": "Repeat ultrasound in 3 to 6 months.",
+      "sourceBlockId": "b-hccs-us",
+      "sourcePart": "r-us2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-hallmark",
+      "front": "The imaging hallmark of HCC?",
+      "back": "Non-rim arterial phase hyperenhancement, then washout in the portal venous or delayed phase.",
+      "sourceBlockId": "b-hccs-dx-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-lr5",
+      "front": "LR-5 for a nodule 20 mm or more?",
+      "back": "APHE plus one of washout, enhancing capsule or threshold growth.",
+      "sourceBlockId": "b-hccs-lirads",
+      "sourcePart": "r-lr5",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-lrm",
+      "front": "LR-M: what does it mean and what next?",
+      "back": "Malignant, not typical of HCC (rim or targetoid enhancement): biopsy.",
+      "sourceBlockId": "b-hccs-lirads",
+      "sourcePart": "r-lrm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-bx",
+      "front": "When does a suspected HCC need a biopsy?",
+      "back": "No cirrhosis or hepatitis B, LR-4 or LR-M, vascular liver disease, or for tumour profiling.",
+      "sourceBlockId": "b-hccs-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-pvt",
+      "front": "Tumour thrombus versus bland portal vein thrombus?",
+      "back": "Tumour thrombus enhances in the arterial phase and expands the vein.",
+      "sourceBlockId": "b-hccs-pvt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-para",
+      "front": "Paraneoplastic features of HCC?",
+      "back": "Hypoglycaemia, erythrocytosis, hypercalcaemia, hypercholesterolaemia, watery diarrhoea.",
+      "sourceBlockId": "b-hccs-symptoms",
+      "sourcePart": "i-para",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccs-flc",
+      "front": "Fibrolamellar carcinoma: who and what clues?",
+      "back": "Adolescents and young adults, normal liver, normal AFP, central scar; DNAJB1-PRKACA fusion.",
+      "sourceBlockId": "b-hccs-fibrolamellar",
+      "kind": "manual"
+    }
+  ]
+}

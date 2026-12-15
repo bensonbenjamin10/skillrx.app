@@ -1,0 +1,35 @@
+# Media plan: hcc-bclc-treatment (topic 2 of 3, ch. 82 Tumors of the Liver and Biliary Tree)
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
+placed, no video. This topic holds chapter 82's one active lesson (`b-hccb-lesson`: score Child-Pugh, place a single
+4 cm tumour in BCLC, choose resection, then sort four patients to transplant, TACE, systemic therapy or supportive
+care), closing `h-hccb-bclc`.
+
+- `h-hccb-bclc`: none; the lesson and the table carry it. A BCLC flowchart would be a redraw of the published figure,
+  so it is not drawn.
+- `h-hccb-cure`: none. Criteria are text and a mnemonic.
+- `h-hccb-loco`: none placed. An angiogram before and after TACE (tumour blush, then lipiodol cast) would teach what
+  TACE does; not found within the chapter's 20-minute picture cap. Candidate for a later pass.
+- `h-hccb-systemic`: none. Regimens are a table; nothing visual.
+
+## Drafting notes (builder, 15 Dec 2026)
+
+- Source: Harrison's 21e, chapter 82 (pages 643 to 656, the whole chapter range). No block-level pages, figure numbers
+  or quotations. Written from knowledge of the chapter and the named guidelines; no book PDF.
+- Scope: BCLC 2022, resection, Milan and transplant, ablation, TACE and contraindications, TARE and SBRT, first and
+  second-line systemic therapy, safety (varices before bevacizumab, HBV antiviral cover, transplant and checkpoint
+  inhibitors). Child-Pugh scoring matches `cirrhosis-complications` lesson wording.
+- Tuning: 6 questions (at most 3 per section), 16 cards (3 to 5 per section), 1 lesson (4 steps, 6 minutes).
+
+## Verify
+
+1. BCLC 2022 (Reig et al, J Hepatol 2022) details: stage 0 treatment wording (ablation; resection if suitable), stage
+   B three subgroups, ECOG 1-2 for C, treatment stage migration.
+2. Resection outcomes (5-year survival 60-70%, recurrence about 70% at 5 years) and HVPG <10 mmHg threshold.
+3. "No adjuvant drug has been shown to prolong survival": IMbrave050 RFS benefit was not sustained at later analysis.
+4. Milan (Mazzaferro 1996), transplant 5-year survival about 70%; AFP >1,000 ng/mL as an exclusion is used in several
+   allocation systems.
+5. Systemic: IMbrave150 median OS about 19 months; HIMALAYA STRIDE; CheckMate 9DW (Lancet 2025) nivolumab-ipilimumab
+   first-line; ramucirumab only with AFP >=400; regorafenib after tolerated sorafenib.
+6. Endoscopy within 6 months before atezolizumab-bevacizumab (IMbrave150 entry criterion).
+7. India: "most transplants from living donors" (NOTTO reports); PM-JAY covers TACE.

@@ -67,3 +67,4 @@ Verify list outcome (CDC 2021 pages p-and-s-syphilis.htm and latent-syphilis.htm
 10. Accepted (Oslo study ~one third tertiary; incubation 10-90 days, mean ~3 weeks per CDC).
 11. Left out, as planned.
 No 2025 CDC change to these regimens found; CDC 2024 laboratory recommendations allow both screening orders.
+- 16 Dec: Kit 4 doxycycline course changed from 15 to 14 days to match NACO 2024 (flagged by the STI reviewer).
