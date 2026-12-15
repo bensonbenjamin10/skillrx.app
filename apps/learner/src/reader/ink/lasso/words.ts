@@ -29,8 +29,43 @@ export interface PlacedText {
   lines: readonly TextLine[];
 }
 
-/** The boxes (one per line) that hold characters `[from, to)` of the text, in the pen surface's px. */
-export function rangeBoxes(t: PlacedText, from: number, to: number): Bounds[] {
+/** The most characters the app draws between two stored ones: a play link's ' ► ', a missed concept's ' •'. */
+const DRAWN_EXTRA = 4;
+const same = (a: string | undefined, b: string | undefined) => a === b || ((a === ' ' || a === '\u00a0') && (b === ' ' || b === '\u00a0'));
+const drawnMaps = new WeakMap<PlacedText, number[]>();
+
+/**
+ * Where each stored character (and the end) is in the drawn lines (review L3). The lines hold what is drawn, which is
+ * the stored text with a few characters added: a play link's ' ► ' before its words and ' ' after them, a missed
+ * concept's ' •'. Each stored character is matched to the next drawn one within those few; one that is not (a playing
+ * link's label stands in for its words) keeps its place. Where nothing was added, the places are the same.
+ */
+export function drawnPlaces(t: PlacedText): number[] {
+  const known = drawnMaps.get(t);
+  if (known) return known;
+  const drawn = t.lines.map((l) => l.text).join('');
+  const at: number[] = [];
+  let d = 0;
+  for (let i = 0; i < t.text.length; i++) {
+    if (drawn.length !== t.text.length) {
+      let k = 0;
+      while (k <= DRAWN_EXTRA && d + k < drawn.length && !same(t.text[i], drawn[d + k])) k++;
+      if (k <= DRAWN_EXTRA && d + k < drawn.length) d += k;
+    }
+    at.push(d);
+    d = Math.min(d + 1, drawn.length);
+  }
+  at.push(d);
+  drawnMaps.set(t, at);
+  return at;
+}
+
+/** The boxes (one per line) that hold characters `[from, to)` of the stored text, in the pen surface's px. */
+export function rangeBoxes(t: PlacedText, storedFrom: number, storedTo: number): Bounds[] {
+  const places = drawnPlaces(t);
+  const clamp = (i: number) => places[Math.max(0, Math.min(i, places.length - 1))]!;
+  const from = clamp(storedFrom);
+  const to = storedTo > storedFrom ? clamp(storedTo - 1) + 1 : from;
   const out: Bounds[] = [];
   let at = 0;
   for (const l of t.lines) {

@@ -26,13 +26,15 @@ const box = (x0: number, y0: number, x1: number, y1: number) => [{ x: x0, y: y0 
 const TEXT = 'In classic FUO the rule is diagnose first, treat second.';
 const PLACED: PlacedText = { anchor: { block: 'b-b' }, text: TEXT, x: 0, y: 180, lines: [{ text: TEXT, x: 0, y: 0, width: TEXT.length * 10, height: 28 }] };
 const at = TEXT.indexOf('diagnose');
-const RING: Highlight = { id: '88888888-8888-4888-8888-000000000001', anchor: { block: 'b-b', range: [at, at + 'diagnose first'.length] }, origin: 'doctor', askId: null, label: null, style: 'circle', colour: 'red', version: 2, fits: true, at: '2026-12-15T10:00:00.000Z' };
+const MARK: Highlight = { id: '88888888-8888-4888-8888-000000000001', anchor: { block: 'b-b', range: [at, at + 'diagnose first'.length] }, origin: 'doctor', askId: null, label: null, style: 'highlight', colour: 'yellow', version: 2, fits: true, at: '2026-12-15T10:00:00.000Z' };
 
 /**
  * Narrative (R1-169): a doctor on her tablet has written three strokes on b-a. She takes the lasso, rings them: Delete
- * alone. Delete is one change (one Undo): "3 strokes deleted."; Undo brings them back. Then she rings a ring of hers
- * and a stroke beside it on b-b: Ask Rx asks about the ringed words' place; Make a card would send that place (left out
- * of the pill until a route makes the card); Delete takes both. A loop round printed words alone selects them.
+ * alone. Delete is one change (one Undo): "3 strokes deleted."; Undo brings them back. Then she loops a highlight of
+ * hers (made with the selection pill's Highlight) and a stroke beside it on b-b: Ask Rx asks about the highlighted
+ * words' place; Make a card would send that place (left out of the pill until a route makes the card); Delete takes
+ * both. A loop round printed words alone selects them. A pen ring or underline is free ink today, not a word mark
+ * (review M4): looped, it offers Delete alone. The marks held off and brought back by Undo: `control.test.ts`.
  */
 describe('a doctor acts on what she circled', () => {
   it('lasso 3 strokes → Delete → Undo → lasso a mark → Ask Rx / Make a card context', async () => {
@@ -51,7 +53,7 @@ describe('a doctor acts on what she circled', () => {
 
     // 2. A loop round all three: ink alone, so Delete alone.
     const loop = box(80, 60, 300, 160);
-    let caught = { strokes: caughtStrokes(loop, lines), marks: caughtMarks(loop, [PLACED], [RING]), words: null };
+    let caught = { strokes: caughtStrokes(loop, lines), marks: caughtMarks(loop, [PLACED], [MARK]), words: null };
     expect(caught.strokes).toHaveLength(3);
     expect(caught.marks).toEqual([]);
     expect(pillFor(caught)).toEqual({ kind: 'actions', actions: ['delete'] });
@@ -65,25 +67,25 @@ describe('a doctor acts on what she circled', () => {
     expect(shownLines([], store.get())).toHaveLength(3);
     expect(wire(store.get().changes[3]!)).toEqual({ topic: 'fuo', step: 2, applied: false });
 
-    // 4. She writes beside her ring on b-b, and loops the ring and the stroke together.
+    // 4. She writes beside her highlight on b-b, and loops the highlight and the stroke together.
     store.make((await strokeChange({ tool: 'pen', colour: 'blue', points: [{ x: 290, y: 200 }, { x: 400, y: 202 }] }, async () => RECTS, writing))!);
     const lines2 = hitLinesOf(plan(shownLines([], store.get())!).over, RECTS);
     const loop2 = box(260, 178, 440, 214);
-    caught = { strokes: caughtStrokes(loop2, lines2), marks: caughtMarks(loop2, [PLACED], [RING]), words: null };
+    caught = { strokes: caughtStrokes(loop2, lines2), marks: caughtMarks(loop2, [PLACED], [MARK]), words: null };
     expect(caught.strokes).toHaveLength(1);
-    expect(caught.marks.map((m) => [m.highlight.id, m.quote])).toEqual([[RING.id, 'diagnose first']]);
+    expect(caught.marks.map((m) => [m.highlight.id, m.quote])).toEqual([[MARK.id, 'diagnose first']]);
     expect(pillFor(caught)).toEqual({ kind: 'actions', actions: ['ask', 'delete'] });
     expect(pillFor(caught, { card: true, text: false })).toEqual({ kind: 'actions', actions: ['ask', 'card', 'delete'] });
 
-    // 5. Ask Rx: the ringed words' place, as the selection pill's Ask Rx sends it (the words are only shown back).
-    expect(askOf(caught)).toEqual({ anchor: RING.anchor, quote: 'diagnose first' });
+    // 5. Ask Rx: the highlighted words' place, as the selection pill's Ask Rx sends it (the words are only shown back).
+    expect(askOf(caught)).toEqual({ anchor: MARK.anchor, quote: 'diagnose first' });
     // 6. Make a card (once a route takes it): the note, the version on screen, and the marked place with its words.
-    expect(cardOf('fuo', 2, caught)).toEqual({ topic: 'fuo', version: 2, places: [{ highlight: RING.id, anchor: RING.anchor, quote: 'diagnose first' }] });
+    expect(cardOf('fuo', 2, caught)).toEqual({ topic: 'fuo', version: 2, places: [{ highlight: MARK.id, anchor: MARK.anchor, quote: 'diagnose first' }] });
 
-    // 7. Delete takes the stroke and the ring in one change: "1 stroke and a ring deleted."
+    // 7. Delete takes the stroke and the highlight in one change: "1 stroke and a highlight deleted."
     const both = deleteChange(newId(), 'fuo', 2, caught)!;
-    expect(both.body).toMatchObject({ erase: caught.strokes, hide: [RING.id] });
-    expect(deletedWords(caught)).toBe('1 stroke and a ring deleted.');
+    expect(both.body).toMatchObject({ erase: caught.strokes, hide: [MARK.id] });
+    expect(deletedWords(caught)).toBe('1 stroke and a highlight deleted.');
 
     // 8. A loop round printed words alone selects them: the selection pill comes.
     const words = caughtWords(box(0, 178, 100, 210), [PLACED]);

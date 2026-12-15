@@ -948,20 +948,31 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   the pen's bar ("Circle ink or marks to act on" on a phone). She draws a free loop; on lift it is closed and tested
   (`reader/ink/lasso/`, pure: `loop.ts` point-in-polygon, a stroke is caught when 60% of its points are inside; `words.ts`
   a word or a word mark is caught when more than half of its sample points are inside, its place on screen estimated
-  from the part's `Text` lines (`onTextLayout`, characters shared evenly along a line), registered by `Rich` through
-  `useLassoText` only round the pen's surface). Only ink over the words is caught (not ink in a card). What it caught
-  decides the pill (`caught.ts` `pillFor`), docked at the foot of the note like the selection pill: her ink alone →
-  Delete alone; her word marks (highlights; rings and underlines once the pen makes them), with or without ink → Ask Rx
-  and Delete; printed words alone → those whole words are put in the note's selection and the selection pill comes
-  (Ask Rx, Highlight, Save); nothing → the loop goes after a second. Ask Rx asks about the first caught mark's place
-  through the reader's own Ask Rx start (the anchor is sent, never words). Delete is one ink change
-  (`erase` the strokes, `hide` the marks) through the same store and queue as an eraser sweep, with one Undo: "3 strokes
-  and a ring deleted." (`deletedWords`); her hidden marks are held off the screen while it is applied and come back on
-  its Undo (`HighlightList.hold/back`). The loop is let go by a new loop, a tap, another tool, Done or Back; Done puts
-  the lasso down (the next pen touch writes). **Left out, not greyed (D-78):** Make a card (`MAKE_A_CARD`: no route makes
-  a card from a place in a note) and Turn into text (`TURN_INTO_TEXT`: waits for a handwriting vendor). Not yet: a
-  hide waiting offline does not hide the mark when the note is reopened before it syncs; whole-thing marks (a ringed
-  table row, a picture's label) are not caught.
+  from the part's `Text` lines (`onTextLayout`, characters shared evenly along a line; the characters the app draws
+  but the note does not store, a play link's ' ► ' and a missed concept's ' •', are skipped: `drawnPlaces`), registered
+  by `Rich` through `useLassoText` only round the pen's surface). Only ink over the words is caught (not ink in a card).
+  The live loop stays until the kept loop is drawn, so nothing blinks at the lift. What it caught decides the pill
+  (`caught.ts` `pillFor`), docked at the foot of the note like the selection pill: her ink alone → Delete alone; her
+  word marks, with or without ink → Ask Rx and Delete; printed words alone → those whole words are put in the note's
+  selection, **only those words are tinted** (`useSelectedWords`; a long press still tints the whole part), and the
+  selection pill comes (Ask Rx, Highlight, Save); nothing → the loop fades out after a second. Screen readers hear
+  "Circled on the note. Delete is ready." (or "…Ask Rx and Delete are ready."), "Words selected." or "Nothing circled."
+  **Word marks today are highlights only** (the selection pill's Highlight, and Rx's kept marks): a pen ring or
+  underline is free ink, like the highlighter (R1-167 M4), so a loop round it offers Delete alone, not Ask Rx; "ring
+  plus handwriting → Ask Rx" (PenLassoStates) waits for Benson's answer on the word match. Ask Rx asks about one place
+  through the reader's own Ask Rx start (the anchor is sent, never words): marks caught in one part are asked about
+  together (the range from the first to the last, `askAbout`); marks in several parts ask about the first. Delete is one
+  ink change (`erase` the strokes, `hide` the marks) through the same store and queue as an eraser sweep, with one
+  Undo: "1 stroke and a highlight deleted." (`deletedWords`); her hidden marks are held off the screen while it is
+  applied, come back on its Undo and go again on Redo (`HighlightList.hold/back`, `control.ts`). Once the server takes
+  the hide, the mark is off for good and counts as room made for "Keep them" (the server does not count a hidden
+  highlight); a hide it refuses brings the marks back and the list is read again (`READER_LASSO_HIDE_DROPPED`). A hide
+  waiting on the device keeps the mark off the note and out of My marks when the note is opened again before it syncs
+  (`WaitingInk.hidden`). Only one pill at a time: a new loop clears the note's selection, and a new selection lets go of
+  the loop. The loop is let go by a new loop, a pen or finger tap (not a scroll), a new selection, another tool, Done or
+  Back; Done puts the lasso down (the next pen touch writes). **Left out, not greyed (D-78):** Make a card
+  (`MAKE_A_CARD`: no route makes a card from a place in a note; R1-172) and Turn into text (`TURN_INTO_TEXT`: waits for a
+  handwriting vendor). Not yet: whole-thing marks (a ringed table row, a picture's label) are not caught.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

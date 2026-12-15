@@ -58,4 +58,21 @@ describe('ink waiting on the device', () => {
     expect(leftQueue(held, NO_WAITING)).toBe(true);
     expect(withWaiting(saved, joinWaiting(held, NO_WAITING))).toHaveLength(2);
   });
+
+  it('a highlight the lasso deleted offline stays hidden when the note is opened again (review M6)', () => {
+    const mark = id();
+    const del = { id: id(), step: 1, applied: true, lines: [], body: { topic: 'fuo', version: 1, step: 1, erase: [saved[0]!.id], hide: [mark] } };
+    let q = enqueue(EMPTY_QUEUE, { id: del.id, topic: 'fuo', step: 1, applied: true }, del.body);
+    const w = waitingInk(q, 'fuo', 1, BLOCKS);
+    expect([...w.hidden]).toEqual([mark]);
+    expect(withWaiting(saved, w)).toEqual([]);
+    // Held until a list asked after it was taken: it does not flash back in between.
+    expect(leftQueue(joinWaiting(NO_WAITING, w), NO_WAITING)).toBe(true);
+    expect([...joinWaiting(w, NO_WAITING).hidden]).toEqual([mark]);
+    // Its Undo, made offline too, takes the Delete's place in the queue: nothing is hidden any more.
+    q = enqueue(q, { id: del.id, topic: 'fuo', step: 2, applied: false }, undefined);
+    expect(waitingInk(q, 'fuo', 1, BLOCKS)).toBe(NO_WAITING);
+    // The open note's own Delete is held by its lasso, never from here.
+    expect(waitingInk(enqueue(EMPTY_QUEUE, { id: del.id, topic: 'fuo', step: 1, applied: true }, del.body), 'fuo', 1, BLOCKS, new Set([del.id]))).toBe(NO_WAITING);
+  });
 });

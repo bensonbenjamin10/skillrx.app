@@ -5,7 +5,7 @@ import { Animated, Text, type StyleProp, type TextProps, type TextStyle } from '
 import type { PartAnchor } from '../rx/anchor';
 import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
-import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
+import { useAnchorProps, usePartKept, usePartMarks, useSelectedWords } from '../rx/select';
 import { useMarkLines } from '../rx/useMarkLines';
 import { useLassoText } from '../ink/lasso/useLassoText';
 import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
@@ -54,14 +54,30 @@ export function Rich({ spans, style, spanStyle, serif, anchor, line, lineReveal,
   // The reading line (Listen): the sentence being said, tinted behind its words, inside any marks, kept or found words
   // that already cut the runs (review U7); a whole part where it has no range.
   const heard = useListenLine(line ?? anchor, lineReveal);
+  // Words the pen's lasso selected: tinted there only, like the reading line (R1-169 review M1).
+  const chosen = useSelectedWords(anchor);
+  const washes: [[number, number], string][] = [];
+  if (chosen) washes.push([chosen.range, chosen.tint]);
+  if (Array.isArray(heard)) washes.push([heard, t.listenLine]);
+  const wash = (ss: readonly Span[], from: number, key: string, w: number): React.ReactNode[] => {
+    const end = from + ss.reduce((n, s) => n + s.text.length, 0);
+    const x = washes[w];
+    if (!x) return ss.map((s, j) => run(s, `${key}.${j}`));
+    const [[a, b], color] = x;
+    if (b <= from || a >= end) return wash(ss, from, key, w + 1);
+    let at = from;
+    return cutFound(ss, [[Math.max(0, a - from), Math.min(end, b) - from]]).map((p, i) => {
+      const pf = at;
+      at += p.spans.reduce((n, s) => n + s.text.length, 0);
+      const inner = wash(p.spans, pf, `${key}w${w}.${i}`, w + 1);
+      return p.found ? <Text key={`${key}h${w}.${i}`} style={{ backgroundColor: color }}>{inner}</Text> : inner;
+    });
+  };
   let off = 0;
   const draw = (ss: readonly Span[], key: string) => {
     const from = off;
     off += ss.reduce((n, s) => n + s.text.length, 0);
-    if (!Array.isArray(heard) || heard[1] <= from || heard[0] >= off) return ss.map((s, j) => run(s, `${key}.${j}`));
-    return cutFound(ss, [[Math.max(0, heard[0] - from), Math.min(off, heard[1]) - from]]).map((p, i) =>
-      p.found ? <Text key={`${key}h${i}`} style={{ backgroundColor: t.listenLine }}>{p.spans.map((s, j) => run(s, `${key}h${i}.${j}`))}</Text> : p.spans.map((s, j) => run(s, `${key}c${i}.${j}`)),
-    );
+    return wash(ss, from, key, 0);
   };
   const drawn =
     pieces === null

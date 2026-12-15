@@ -31,4 +31,18 @@ describe('words on their lines', () => {
     expect(picked).toEqual({ anchor: { block: 'b-a', range: [dx, dx + 8] }, quote: 'diagnose' });
     expect(caughtWords(box(500, 500, 600, 600), [TEXT])).toBeNull();
   });
+
+  it('places words after a play link or a missed concept’s dot where they are drawn (review L3)', () => {
+    // Stored "see video now, then rest"; drawn with the play link's ' ► ' and ' ' round "video", and a dot after "then".
+    const stored = 'see video now, then rest';
+    const drawn = 'see  ► video  now, then • rest';
+    const t: PlacedText = { anchor: { block: 'b-a' }, text: stored, x: 0, y: 0, lines: [{ text: drawn, x: 0, y: 0, width: drawn.length * 10, height: 20 }] };
+    const at = (w: string) => rangeBoxes(t, stored.indexOf(w), stored.indexOf(w) + w.length)[0]!;
+    expect(at('see')).toMatchObject({ x: 0, width: 30 });
+    expect(at('video')).toMatchObject({ x: drawn.indexOf('video') * 10, width: 50 });
+    expect(at('now')).toMatchObject({ x: drawn.indexOf('now') * 10, width: 30 });
+    expect(at('rest')).toMatchObject({ x: drawn.indexOf('rest') * 10, width: 40 });
+    // Nothing added: the places are the stored ones.
+    expect(rangeBoxes(TEXT, 3, 10)).toEqual([{ x: 50, y: 100, width: 70, height: 24 }]);
+  });
 });

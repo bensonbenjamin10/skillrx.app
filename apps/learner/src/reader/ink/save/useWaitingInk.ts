@@ -6,6 +6,7 @@ import { EMPTY_QUEUE } from './queue';
 import type { InkSaver } from './saver';
 
 const unsubscribed = () => () => {};
+const NO_HIDDEN: ReadonlySet<string> = new Set();
 const emptyQueue = () => EMPTY_QUEUE;
 
 /** A list that came in: the `n`th, asked for when `askedAt` of the note's sends had left the queue (`InkSaver.taken`). */
@@ -44,5 +45,8 @@ export function useWaitingInk(saver: InkSaver | null, slug: string, version: num
     if (stale) reload();
   }, [stale, reload]);
   const merge = useMemo(() => (saved: readonly InkLine[] | null) => withWaiting(saved, joinWaiting(held, now)), [held, now]);
-  return { merge, pen };
+  // Highlights a waiting change hides (the lasso's Delete, review M6): one set while they stay the same.
+  const hiddenKey = [...joinWaiting(held, now).hidden].sort().join(',');
+  const hidden = useMemo<ReadonlySet<string>>(() => (hiddenKey ? new Set(hiddenKey.split(',')) : NO_HIDDEN), [hiddenKey]);
+  return { merge, pen, hidden };
 }

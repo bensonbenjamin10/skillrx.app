@@ -5,7 +5,8 @@ import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../../NoteToast';
 import { EMPTY_PLAN } from '../plan';
 import { createRegistry, type InkOrigin } from '../registry';
-import { useLasso, type LassoHooks } from '../lasso/useLasso';
+import type { LassoHooks } from '../lasso/control';
+import { useLasso } from '../lasso/useLasso';
 import { usePenSaving } from '../save/usePenSaving';
 import { PEN_ON } from '../flag';
 import type { NoteInkSource } from '../useNoteInk';
@@ -98,7 +99,7 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   }, [mode.open]);
   const origins = ink?.origins;
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
-  const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, hooks });
+  const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
     () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, lasso: lasso.wiring } : null),
     [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, lasso.wiring],

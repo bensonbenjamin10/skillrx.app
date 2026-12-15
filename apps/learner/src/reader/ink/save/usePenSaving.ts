@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import type { NoteToastLine } from '../../NoteToast';
 import { createSignal, type PenStore, type Signal } from '../pen/store';
 import { NOTE_FULL_LINE, NOT_SAVED_LINE, OFFLINE_LEAD, OFFLINE_LINE, saveLine } from './lines';
-import { newSends, waitingFor } from './queue';
+import { newSends, waitingFor, type Send } from './queue';
+import type { SendOutcome } from './saver';
 import { gatedStore } from './gate';
 import { useInkSaver } from './useInkSaver';
 
@@ -16,6 +17,11 @@ export interface PenSaving {
   refused: Signal<ReadonlySet<string>>;
   /** "This note is full of ink…", "Couldn't save your last strokes." with Try again, or offline: shown by the reader with the pen's bar. */
   line: NoteToastLine | null;
+  /**
+   * What became of the send of change `id` at `step`: taken, dropped (refused), or kept on the device; null when it was
+   * never handed to the saver. The lasso's Delete follows it for the marks it hid (R1-169 review L1, L2).
+   */
+  settled: (id: string, step: number) => Promise<SendOutcome | null>;
 }
 
 /**
@@ -29,11 +35,14 @@ export function usePenSaving(raw: PenStore, slug: string, open: boolean, penSent
   const store = useMemo(() => (saver ? gatedStore(raw, () => saver.full(slug)) : raw), [raw, saver, slug]);
   const [refused] = useState(() => createSignal(NONE));
   const known = useRef(new Map<string, number>());
+  /** Each send that hides marks, by change and step, as handed to the saver: it answers for the very send it was given. */
+  const handed = useRef(new Map<string, Send>());
   useEffect(() => {
     if (!saver) return;
     const hand = () => {
       for (const { send, body } of newSends(raw.get(), known.current)) {
         known.current.set(send.id, send.step);
+        if (send.applied && body.hide?.length) handed.current.set(`${send.id}:${send.step}`, send);
         penSent?.add(send.id);
         saver.add(send, body);
         // Room again: an erase, or an Undo of strokes she added.
@@ -62,5 +71,13 @@ export function usePenSaving(raw: PenStore, slug: string, open: boolean, penSent
     if (said === 'failed') return { kind: 'amber', text: NOT_SAVED_LINE, stays: true, action: { label: 'Try again', onPress: () => void saver?.pump(true) } };
     return null;
   }, [said, saver]);
-  return { store, refused, line };
+  const settled = useMemo(
+    () => (id: string, step: number) => {
+      const send = handed.current.get(`${id}:${step}`);
+      handed.current.delete(`${id}:${step}`);
+      return send && saver ? saver.outcome(send) : Promise.resolve(null);
+    },
+    [saver],
+  );
+  return { store, refused, line, settled };
 }

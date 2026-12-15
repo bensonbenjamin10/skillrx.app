@@ -1,10 +1,11 @@
 import type { InkPoint } from '@skillrx/contracts';
 import { useEffect, useMemo, useRef, type ComponentRef, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import { GestureDetector, GestureStateManager, PointerType, useHoverGesture, useManualGesture, useSimultaneousGestures, type GestureTouchEvent } from 'react-native-gesture-handler';
 import { newAttemptId } from '../../model';
 import { useReaderTheme } from '../../theme';
 import { announce } from '../focus';
+import { isTap } from '../lasso/loop';
 import { LassoTextsContext } from '../lasso/texts';
 import { inkColour } from '../paint';
 import { useInkHere } from '../useInkHere';
@@ -85,8 +86,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       }
       const tool = p.mode.tool;
       if (tool === 'lasso') {
-        // A new loop lets go of the last; the loop is drawn as it goes, in the reader's ink (R1-169).
-        p.lasso?.letGo();
+        // A new loop lets go of the last, and of the note's selection (M2); it is drawn as it goes, in the reader's ink (R1-169).
+        p.lasso?.started();
         p.live.start('lasso', theme.ink, [from.abs]);
         stroke.current = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: null };
         return;
@@ -117,8 +118,9 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       if (!s) return;
       const p = now.current.pen;
       if (s.tool === 'lasso') {
-        endLive(s);
-        p.lasso?.closed(s.points, surface.current);
+        // The live loop stays until the kept loop is drawn in its place, so nothing blinks at the lift (review M3).
+        if (p.lasso) p.lasso.closed(s.points, surface.current, () => afterFrames(KEEP_FRAMES, () => endLive(s)));
+        else endLive(s);
         return;
       }
       if (s.tool === 'eraser') {
@@ -224,9 +226,17 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   );
   const both = useSimultaneousGestures(draw, hovering);
   const fingerDraws = pen.mode.open && pen.mode.finger;
+  // A finger's tap on the note lets go of the loop (a pen's tap is a loop round nothing); a scroll does not (review L6).
+  const tap = useRef<{ x: number; y: number; t: number } | null>(null);
+  const touchStart = (e: GestureResponderEvent) => void (tap.current = e.nativeEvent.touches.length <= 1 ? { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, t: Date.now() } : null);
+  const touchEnd = (e: GestureResponderEvent) => {
+    const down = tap.current;
+    tap.current = null;
+    if (down && now.current.pen.mode.tool === 'lasso' && isTap(down, { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, t: Date.now() })) now.current.pen.lasso?.letGo();
+  };
   return (
     <GestureDetector gesture={both}>
-      <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : undefined} onMoveShouldSetResponderCapture={handlers.holds}>
+      <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : undefined} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
         <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
         {pen.lasso?.overlay}
       </View>

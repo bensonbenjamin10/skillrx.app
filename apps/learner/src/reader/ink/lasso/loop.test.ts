@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boundsOf, caughtStrokes, insideLoop, isLoop, shareInside } from './loop';
+import { boundsOf, caughtStrokes, insideLoop, isLoop, isTap, shareInside } from './loop';
 
 /** A loop drawn round x 100..300, y 100..200, as a pen draws it: not closed, a little wobbly. */
 const LOOP = [
@@ -34,5 +34,13 @@ describe('the lasso loop', () => {
   it('has bounds', () => {
     expect(boundsOf(LOOP)).toEqual({ x: 98, y: 96, width: 206, height: 108 });
     expect(boundsOf([])).toBeNull();
+  });
+});
+
+describe('a finger tap lets go of the loop, a scroll does not (review L6)', () => {
+  it('is a tap only near one spot and quickly', () => {
+    expect(isTap({ x: 10, y: 10, t: 0 }, { x: 14, y: 13, t: 120 })).toBe(true);
+    expect(isTap({ x: 10, y: 10, t: 0 }, { x: 10, y: 80, t: 120 })).toBe(false);
+    expect(isTap({ x: 10, y: 10, t: 0 }, { x: 11, y: 10, t: 900 })).toBe(false);
   });
 });

@@ -73,3 +73,10 @@ export function caughtStrokes(loop: readonly InkPoint[], lines: readonly HitLine
   if (!isLoop(loop)) return [];
   return lines.filter((l) => shareInside(l.points, loop) >= share).map((l) => l.id);
 }
+
+/** A touch that went down and up near one spot, quickly: a tap, which lets go of the loop (PenLassoStates; review L6). */
+export const TAP_SLOP = 10;
+export const TAP_MS = 300;
+export function isTap(down: { x: number; y: number; t: number }, up: { x: number; y: number; t: number }): boolean {
+  return Math.hypot(up.x - down.x, up.y - down.y) <= TAP_SLOP && up.t - down.t <= TAP_MS;
+}

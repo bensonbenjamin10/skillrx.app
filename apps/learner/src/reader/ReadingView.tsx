@@ -146,7 +146,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
     [questions, answers, answer, retry],
   );
-  const mine = useHighlights(slug, topic.version.number, blocks);
+  const mine = useHighlights(slug, topic.version.number, blocks, ink.source?.hidden);
   const { dispatcher } = actions;
   const { current } = pos;
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);

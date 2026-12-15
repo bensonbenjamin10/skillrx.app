@@ -42,6 +42,8 @@ export interface NoteInkSource {
   pen?: PenWiring;
   /** Ids of the changes the open note's pen sent (R1-168): drawn by its store, so never from the queue's waiting ink. */
   penSent: Set<string>;
+  /** Her highlights that a change waiting on the device hides (an offline lasso Delete): not drawn or listed (review M6). */
+  hidden: ReadonlySet<string>;
 }
 
 const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UNKNOWN');
@@ -135,10 +137,10 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const [origins] = useState(() => createRegistry<InkOrigin>());
   const [targets] = useState(() => createRegistry<unknown>());
   const everyIds = useMemo(() => new Set(every.map((b) => b.id)), [every]);
-  const { merge, pen: penSent } = waiting;
+  const { merge, pen: penSent, hidden } = waiting;
   const source = useMemo<NoteInkSource>(
-    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, targets, penSent }),
-    [lines, merge, version, blocks, everyIds, settle, origins, targets, penSent],
+    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, targets, penSent, hidden }),
+    [lines, merge, version, blocks, everyIds, settle, origins, targets, penSent, hidden],
   );
   return { source, ready };
 }

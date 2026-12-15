@@ -30,22 +30,24 @@ export interface WaitingInk {
   erased: ReadonlySet<string>;
   /** Changes that keep strokes (Keep it): nothing to draw, but once taken the list must be read again (review M4). */
   keeps: ReadonlySet<string>;
+  /** Her highlights a waiting change hides (the lasso's Delete, R1-169 review M6): kept off the note until it is taken. */
+  hidden: ReadonlySet<string>;
 }
 
-export const NO_WAITING: WaitingInk = { lines: [], erased: new Set(), keeps: new Set() };
+export const NO_WAITING: WaitingInk = { lines: [], erased: new Set(), keeps: new Set(), hidden: new Set() };
 
 /** Both: what waited before and what waits now (a change taken since stays shown until the list is read again). */
 export function joinWaiting(a: WaitingInk, b: WaitingInk): WaitingInk {
   if (a === NO_WAITING) return b;
   if (b === NO_WAITING) return a;
   const ids = new Set(a.lines.map((l) => l.id));
-  return { lines: [...a.lines, ...b.lines.filter((l) => !ids.has(l.id))], erased: new Set([...a.erased, ...b.erased]), keeps: new Set([...a.keeps, ...b.keeps]) };
+  return { lines: [...a.lines, ...b.lines.filter((l) => !ids.has(l.id))], erased: new Set([...a.erased, ...b.erased]), keeps: new Set([...a.keeps, ...b.keeps]), hidden: new Set([...a.hidden, ...b.hidden]) };
 }
 
 /** What `held` shows that `now` no longer waits for: taken (or refused) since, so the list must be read again to show it. */
 export const leftQueue = (held: WaitingInk, now: WaitingInk): boolean => {
   const ids = new Set(now.lines.map((l) => l.id));
-  return held.lines.some((l) => !ids.has(l.id)) || [...held.erased].some((id) => !now.erased.has(id)) || [...held.keeps].some((id) => !now.keeps.has(id));
+  return held.lines.some((l) => !ids.has(l.id)) || [...held.erased].some((id) => !now.erased.has(id)) || [...held.keeps].some((id) => !now.keeps.has(id)) || [...held.hidden].some((id) => !now.hidden.has(id));
 };
 
 /**
@@ -59,7 +61,8 @@ export function afterList(held: WaitingInk, now: WaitingInk, askedAt: number, ta
 
 /**
  * Her changes to this note that wait on the device, as they will show once taken: the strokes their applied sends add
- * (as lines, placed as the pen placed them) and the strokes they erase. An Undo waiting hides nothing more: the change
+ * (as lines, placed as the pen placed them), the strokes they erase and the highlights they hide (the lasso's Delete:
+ * a highlight deleted offline stays off the note when it is opened again). An Undo waiting hides nothing more: the change
  * it undoes is no longer an applied send in the queue. So a note left offline, or after a restart, shows her ink as
  * she left it before anything is synced. `skip`: changes drawn already (the open note's own pen strokes, in its store).
  */
@@ -68,10 +71,12 @@ export function waitingInk(q: InkQueue, topic: string, version: number, blocks: 
   const frames: InkFrameEntry[] = [];
   const erased = new Set<string>();
   const keeps = new Set<string>();
+  const hidden = new Set<string>();
   for (const s of q.sends) {
     const b: InkChangeBody | undefined = s.applied && s.topic === topic && !skip.has(s.id) ? q.bodies.get(s.id) : undefined;
     if (!b) continue;
     for (const id of b.erase ?? []) erased.add(id);
+    for (const id of b.hide ?? []) hidden.add(id);
     if (b.keep?.length) keeps.add(s.id);
     if (!b.add || !b.frame) continue;
     frames.push({ ...b.frame, id: s.id });
@@ -80,7 +85,7 @@ export function waitingInk(q: InkQueue, topic: string, version: number, blocks: 
       strokes.push({ id: a.id, block: a.block, ...at, tool: a.tool, colour: a.colour, size: a.size, space: a.space, points: a.points, frame: s.id, version: b.version ?? version, fits: (b.version ?? version) === version, at: '' });
     }
   }
-  return strokes.length || erased.size || keeps.size ? { lines: decodeInk(strokes, frames).lines, erased, keeps } : NO_WAITING;
+  return strokes.length || erased.size || keeps.size || hidden.size ? { lines: decodeInk(strokes, frames).lines, erased, keeps, hidden } : NO_WAITING;
 }
 
 /** Saved ink with what waits on the device: waiting strokes join (a saved one is drawn once), waiting erases take strokes away. */
