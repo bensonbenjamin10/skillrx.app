@@ -1,0 +1,2077 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ards-management",
+    "title": "ARDS: lung-protective ventilation, prone position, steroids and ECMO",
+    "book": "harrisons-21e",
+    "chapter": 301,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "ARDS management",
+      "Lung-protective ventilation",
+      "Low tidal volume ventilation",
+      "Prone positioning",
+      "Predicted body weight",
+      "Driving pressure",
+      "VV-ECMO",
+      "ARDSNet",
+      "PROSEVA"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2225,
+      "to": 2229
+    },
+    "guidelines": [
+      "ATS clinical practice guideline on ARDS (Am J Respir Crit Care Med 2024; 2017 guideline for tidal volume and prone)",
+      "ESICM guidelines on acute respiratory distress syndrome (Intensive Care Med 2023)",
+      "SCCM focused update on corticosteroids (Crit Care Med 2024)",
+      "2023 global definition of ARDS (Matthay et al., Am J Respir Crit Care Med 2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-ardsm-pbw",
+    "q-ardsm-prone"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ardsm-vent",
+      "level": 1,
+      "text": "Lung-protective ventilation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-vili",
+      "content": [
+        {
+          "text": "A ventilator can save the ARDS lung or finish it off. "
+        },
+        {
+          "text": "Ventilator-induced lung injury",
+          "bold": true
+        },
+        {
+          "text": " comes from over-stretching the small aerated lung ("
+        },
+        {
+          "text": "volutrauma",
+          "bold": true
+        },
+        {
+          "text": "), high pressures ("
+        },
+        {
+          "text": "barotrauma",
+          "bold": true
+        },
+        {
+          "text": ": pneumothorax and air leaks), alveoli snapping open and shut with each breath ("
+        },
+        {
+          "text": "atelectrauma",
+          "bold": true
+        },
+        {
+          "text": "), and the inflammation all of these release into the blood ("
+        },
+        {
+          "text": "biotrauma",
+          "bold": true
+        },
+        {
+          "text": "), which spreads organ failure beyond the lung."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-arma",
+      "content": [
+        {
+          "text": "The ARDS Network "
+        },
+        {
+          "text": "ARMA trial (2000)",
+          "bold": true
+        },
+        {
+          "text": " compared a tidal volume of "
+        },
+        {
+          "text": "6 mL/kg of predicted body weight",
+          "bold": true
+        },
+        {
+          "text": " with a plateau of 30 cmH2O or less against the then usual 12 mL/kg. Mortality fell from about "
+        },
+        {
+          "text": "40% to 31%",
+          "bold": true
+        },
+        {
+          "text": ". It is still the foundation of ARDS care, and both the ATS and ESICM guidelines strongly recommend low tidal volumes (4 to 8 mL/kg)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ardsm-targets",
+      "caption": "Lung-protective ventilation: the settings and targets",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Target",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-vt",
+          "cells": [
+            [
+              {
+                "text": "Tidal volume",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "6 mL/kg predicted body weight (range 4 to 8)"
+              }
+            ],
+            [
+              {
+                "text": "Go down towards 4 if the plateau is high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pplat",
+          "cells": [
+            [
+              {
+                "text": "Plateau pressure",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "30 cmH2O or less"
+              }
+            ],
+            [
+              {
+                "text": "Measure with a 0.5-second inspiratory hold"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp",
+          "cells": [
+            [
+              {
+                "text": "Driving pressure",
+                "bold": true
+              },
+              {
+                "text": " (plateau minus PEEP)"
+              }
+            ],
+            [
+              {
+                "text": "Aim below about 15 cmH2O"
+              }
+            ],
+            [
+              {
+                "text": "Linked with survival in observational data"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-peep",
+          "cells": [
+            [
+              {
+                "text": "PEEP",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At least 5; higher in moderate to severe ARDS"
+              }
+            ],
+            [
+              {
+                "text": "Set with a PEEP/FiO2 table or by mechanics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oxy",
+          "cells": [
+            [
+              {
+                "text": "Oxygenation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "SpO2 88 to 95%, PaO2 55 to 80 mmHg"
+              }
+            ],
+            [
+              {
+                "text": "Avoid both hypoxaemia and hyperoxia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            [
+              {
+                "text": "pH and CO2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Accept a high PaCO2 if pH stays above about 7.20"
+              }
+            ],
+            [
+              {
+                "text": "Permissive hypercapnia; rate up to about 35 a minute"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ardsm-pbw-pearl",
+      "content": [
+        {
+          "text": "Set tidal volume by height, never by weight.",
+          "bold": true
+        },
+        {
+          "text": " Predicted body weight: men 50 + 0.91 x (height in cm minus 152.4); women 45.5 + 0.91 x (height in cm minus 152.4)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-driving",
+      "content": [
+        {
+          "text": "Driving pressure",
+          "bold": true
+        },
+        {
+          "text": " is the plateau minus PEEP. It tells you how hard each breath stretches the lung that is still open: the same 400 mL in a small baby lung gives a high driving pressure. In pooled trial data, a lower driving pressure was the setting most strongly linked with survival. When PEEP goes up and the driving pressure falls, the PEEP has opened lung; when it rises, the PEEP is over-distending."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-pbw",
+      "questionId": "q-ardsm-pbw"
+    },
+    {
+      "type": "trap",
+      "id": "b-ardsm-weight-trap",
+      "title": "Where people go wrong: the obese patient and the short woman",
+      "content": [
+        {
+          "text": "The ventilator asks for a number, and the weight on the chart is the one at hand. But lungs grow with height, not fat. Using actual weight gives a "
+        },
+        {
+          "text": "90 kg man 540 mL",
+          "bold": true
+        },
+        {
+          "text": " instead of 400, and short women, whose predicted weight is lowest, get the most over-stretch. "
+        },
+        {
+          "text": "Measure the height",
+          "bold": true
+        },
+        {
+          "text": " (a tape on the bed, or knee height) and use the formula."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-plateau",
+      "questionId": "q-ardsm-plateau"
+    },
+    {
+      "type": "heading",
+      "id": "h-ardsm-peep",
+      "level": 1,
+      "text": "PEEP, recruitment and the patient not yet intubated",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-peep",
+      "content": [
+        {
+          "text": "PEEP",
+          "bold": true
+        },
+        {
+          "text": " keeps alveoli open at the end of each breath, cuts shunt and stops the open-shut cycling of atelectrauma. The "
+        },
+        {
+          "text": "ATS 2024",
+          "bold": true
+        },
+        {
+          "text": " guideline suggests "
+        },
+        {
+          "text": "higher PEEP without recruitment manoeuvres",
+          "bold": true
+        },
+        {
+          "text": " in moderate to severe ARDS; the "
+        },
+        {
+          "text": "ESICM 2023",
+          "bold": true
+        },
+        {
+          "text": " guideline makes no recommendation for or against routine higher PEEP, because lungs differ in how much they can be recruited. Both "
+        },
+        {
+          "text": "recommend against prolonged high-pressure recruitment manoeuvres",
+          "bold": true
+        },
+        {
+          "text": ": in the ART trial, sustained high pressures with high PEEP raised mortality."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-niv",
+      "content": [
+        {
+          "text": "Many patients meet the 2023 definition before intubation. "
+        },
+        {
+          "text": "High-flow nasal oxygen",
+          "bold": true
+        },
+        {
+          "text": " is preferred over standard oxygen for hypoxaemic respiratory failure, and NIV or CPAP are options. Watch closely: a patient breathing very hard can injure his own lung with huge swings in pressure ("
+        },
+        {
+          "text": "patient self-inflicted lung injury",
+          "bold": true
+        },
+        {
+          "text": "), and "
+        },
+        {
+          "text": "late intubation after failed high flow is linked with higher mortality",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "ROX index",
+          "bold": true
+        },
+        {
+          "text": " (SpO2/FiO2 divided by the breathing rate) helps: a low value at 2, 6 or 12 hours predicts failure. "
+        },
+        {
+          "text": "Awake prone positioning",
+          "bold": true
+        },
+        {
+          "text": " reduced intubation in COVID-19 on high-flow oxygen."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ardsm-niv-pearl",
+      "content": [
+        {
+          "text": "High flow buys time; it must not waste it.",
+          "bold": true
+        },
+        {
+          "text": " Rising rate, accessory muscles and a falling ROX index mean intubate now, not tomorrow."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ardsm-rm-trap",
+      "title": "Where people go wrong: 'open the lung' with a big breath-hold",
+      "content": [
+        {
+          "text": "A sustained inflation to 40 cmH2O often lifts the saturation on the monitor, so it feels like it works. But the ART trial showed "
+        },
+        {
+          "text": "more deaths, pneumothoraces and haemodynamic collapse",
+          "bold": true
+        },
+        {
+          "text": " with prolonged recruitment and high PEEP. Both major guidelines now advise against prolonged high-pressure recruitment manoeuvres."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-peep",
+      "questionId": "q-ardsm-peep"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-niv",
+      "questionId": "q-ardsm-niv"
+    },
+    {
+      "type": "heading",
+      "id": "h-ardsm-rescue",
+      "level": 1,
+      "text": "Prone position, paralysis and ECMO",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-prone",
+      "content": [
+        {
+          "text": "Prone position",
+          "bold": true
+        },
+        {
+          "text": " is the rescue with the strongest evidence. In "
+        },
+        {
+          "text": "PROSEVA (2013)",
+          "bold": true
+        },
+        {
+          "text": ", patients with a PaO2/FiO2 "
+        },
+        {
+          "text": "below 150",
+          "bold": true
+        },
+        {
+          "text": " on FiO2 at least 0.6 and PEEP at least 5, turned prone "
+        },
+        {
+          "text": "for at least 16 hours a day",
+          "bold": true
+        },
+        {
+          "text": " within the first 1 to 2 days, had a 28-day mortality of 16% against 33%. Proning makes the lung more even: the dorsal lung reopens, stress spreads more evenly, and the right ventricle is unloaded. The ATS recommends prone for more than 12 hours a day in severe ARDS; ESICM recommends it for moderate to severe ARDS. Stop when PaO2/FiO2 stays at least 150 on PEEP 10 or less and FiO2 0.6 or less, 4 hours after turning back."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ardsm-prone-care",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-team",
+          "text": [
+            {
+              "text": "A trained team of 4 to 5",
+              "bold": true
+            },
+            {
+              "text": ", one at the head controlling the tube; check tube position and lines before and after."
+            }
+          ]
+        },
+        {
+          "id": "i-skin",
+          "text": [
+            {
+              "text": "Pressure care",
+              "bold": true
+            },
+            {
+              "text": ": face, chin, chest, knees and the iliac crests; protect the eyes; free the abdomen."
+            }
+          ]
+        },
+        {
+          "id": "i-feed",
+          "text": [
+            {
+              "text": "Enteral feeding can continue, with the head of the bed raised (reverse Trendelenburg)."
+            }
+          ]
+        },
+        {
+          "id": "i-contra",
+          "text": [
+            {
+              "text": "Avoid",
+              "bold": true
+            },
+            {
+              "text": " with an unstable spine, an open chest or abdomen, raised intracranial pressure or massive haemoptysis; pregnancy needs care, not refusal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ardsm-prone-pearl",
+      "content": [
+        {
+          "text": "PaO2/FiO2 below 150 after 12 to 24 hours of good ventilation: prone, for 16 hours or more a day.",
+          "bold": true
+        },
+        {
+          "text": " It costs nothing but staff, and it saves lives."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-nmb",
+      "content": [
+        {
+          "text": "Neuromuscular blockers",
+          "bold": true
+        },
+        {
+          "text": " stop the patient fighting the ventilator. ACURASYS (2010) found lower mortality with 48 hours of cisatracurium in early severe ARDS, but the larger "
+        },
+        {
+          "text": "ROSE (2019)",
+          "bold": true
+        },
+        {
+          "text": " trial, against lighter sedation, found no benefit. The "
+        },
+        {
+          "text": "ATS 2024",
+          "bold": true
+        },
+        {
+          "text": " suggests neuromuscular blockade in early severe ARDS; "
+        },
+        {
+          "text": "ESICM 2023",
+          "bold": true
+        },
+        {
+          "text": " advises against routine continuous infusion. In practice: use it for "
+        },
+        {
+          "text": "severe dyssynchrony or high-risk proning",
+          "bold": true
+        },
+        {
+          "text": ", briefly, with deep sedation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-prone",
+      "questionId": "q-ardsm-prone"
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-ecmo",
+      "content": [
+        {
+          "text": "Venovenous ECMO",
+          "bold": true
+        },
+        {
+          "text": " oxygenates and clears CO2 outside the body, letting the lung rest on very low pressures. "
+        },
+        {
+          "text": "EOLIA (2018)",
+          "bold": true
+        },
+        {
+          "text": " enrolled patients despite optimal care with a PaO2/FiO2 "
+        },
+        {
+          "text": "below 50 for 3 hours, below 80 for 6 hours",
+          "bold": true
+        },
+        {
+          "text": ", or a pH below 7.25 with a PaCO2 of 60 mmHg or more for 6 hours. Mortality was 35% against 46%: not significant on its own, but supported by later analysis, and the UK "
+        },
+        {
+          "text": "CESAR",
+          "bold": true
+        },
+        {
+          "text": " trial favoured transfer to an ECMO centre. ATS suggests VV-ECMO in selected severe ARDS; ESICM recommends it for patients who meet EOLIA criteria, in experienced centres. Poor candidates: more than about 7 days of high-pressure ventilation, irreversible lung disease, or a bar to anticoagulation."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ardsm-algorithm",
+      "title": "Severe hypoxaemia in ARDS: the escalation",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Protective ventilation in place (6 mL/kg PBW, plateau 30 or less, adequate PEEP). PaO2/FiO2 still below 150 after 12 to 24 hours?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Continue protective ventilation, conservative fluids once shock settles, consider steroids, treat the cause, and test daily for weaning."
+            },
+            {
+              "label": "Yes",
+              "to": "n-prone"
+            }
+          ]
+        },
+        {
+          "id": "n-prone",
+          "text": "Prone 16 hours or more a day; a short neuromuscular blocker for severe dyssynchrony. Improving?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Repeat prone sessions until PaO2/FiO2 stays 150 or more on PEEP 10 or less and FiO2 0.6 or less, 4 hours after turning back."
+            },
+            {
+              "label": "No",
+              "to": "n-ecmo"
+            }
+          ]
+        },
+        {
+          "id": "n-ecmo",
+          "text": "PaO2/FiO2 below 50 for 3 hours, below 80 for 6 hours, or pH below 7.25 with PaCO2 60 or more for 6 hours?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Call an ECMO centre now for VV-ECMO, unless there is a contraindication such as more than 7 days of high-pressure ventilation."
+            },
+            {
+              "label": "No",
+              "outcome": "Keep optimising PEEP, fluids and the cause; an inhaled vasodilator only as a short bridge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ardsm-ino-trap",
+      "title": "Where people go wrong: chasing the oxygen number",
+      "content": [
+        {
+          "text": "Inhaled nitric oxide and high-frequency oscillation both make the blood gas look better, so they feel like progress. But "
+        },
+        {
+          "text": "nitric oxide",
+          "bold": true
+        },
+        {
+          "text": " gives a short-lived rise in oxygen with "
+        },
+        {
+          "text": "no survival benefit",
+          "bold": true
+        },
+        {
+          "text": " and more kidney injury, and "
+        },
+        {
+          "text": "high-frequency oscillation",
+          "bold": true
+        },
+        {
+          "text": " raised mortality in OSCILLATE. Guidelines advise against both as routine. Judge a treatment by survival, not by the next gas."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ardsm-lesson",
+      "title": "Ventilating a man with severe ARDS",
+      "minutes": 6,
+      "reason": "ARDS care is a chain of numbers and timed decisions: work out the tidal volume, react to the plateau, decide when to prone and when to call for ECMO. Doing the sums and calls in order teaches it better than reading the targets.",
+      "intro": "Set the ventilator for one patient and make each call as his lungs get worse.",
+      "case": [
+        {
+          "text": "A 45-year-old man, "
+        },
+        {
+          "text": "170 cm tall and 90 kg",
+          "bold": true
+        },
+        {
+          "text": ", is intubated for pneumococcal pneumonia with septic shock. His film shows bilateral shadowing and his PaO2/FiO2 is "
+        },
+        {
+          "text": "110 on PEEP 10",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-vt",
+          "prompt": "What tidal volume do you set first?",
+          "hint": "Use his height, not his weight. Men: 50 + 0.91 x (height in cm minus 152.4).",
+          "why": [
+            {
+              "text": "His predicted body weight is 50 + 0.91 x 17.6, about "
+            },
+            {
+              "text": "66 kg",
+              "bold": true
+            },
+            {
+              "text": ". Six mL/kg of that is about "
+            },
+            {
+              "text": "400 mL",
+              "bold": true
+            },
+            {
+              "text": ". His actual weight does not change the size of his lungs."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-540",
+              "text": "540 mL (6 mL/kg of his actual 90 kg)",
+              "why": "Lungs do not grow with body fat; this over-stretches the baby lung."
+            },
+            {
+              "id": "op-400",
+              "text": "400 mL (6 mL/kg of predicted body weight, about 66 kg)",
+              "right": true
+            },
+            {
+              "id": "op-660",
+              "text": "660 mL (10 mL/kg of predicted body weight)",
+              "why": "That was the old practice that ARMA showed kills more patients."
+            },
+            {
+              "id": "op-260",
+              "text": "260 mL (4 mL/kg) from the start",
+              "why": "4 mL/kg is the floor you go down to if the plateau stays high, not the start."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-plat",
+          "prompt": "On 400 mL and PEEP 12 his plateau pressure is 33 cmH2O and pH 7.31. What now?",
+          "adds": [
+            {
+              "text": "Plateau 33 cmH2O, PEEP 12, pH 7.31, PaCO2 52 mmHg."
+            }
+          ],
+          "hint": "Which number is over its limit, and what can you give up to fix it?",
+          "why": [
+            {
+              "text": "The plateau is over 30. "
+            },
+            {
+              "text": "Lower the tidal volume",
+              "bold": true
+            },
+            {
+              "text": " step by step towards 4 mL/kg, raise the rate, and "
+            },
+            {
+              "text": "accept a higher CO2",
+              "bold": true
+            },
+            {
+              "text": " as long as the pH stays above about 7.20."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-lowvt",
+              "text": "Cut the tidal volume towards 5, then 4 mL/kg; raise the rate; accept the CO2",
+              "right": true
+            },
+            {
+              "id": "op-lowpeep",
+              "text": "Drop PEEP to 6 to lower the plateau",
+              "why": "It lowers the plateau but lets alveoli collapse and worsens his oxygen."
+            },
+            {
+              "id": "op-accept",
+              "text": "Accept it: the limit is 35",
+              "why": "The target is 30 or less."
+            },
+            {
+              "id": "op-raisevt",
+              "text": "Raise the tidal volume to clear CO2",
+              "why": "This adds stretch; the CO2 is tolerated."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-prone",
+          "prompt": "Eighteen hours in, PaO2/FiO2 is 95 on FiO2 0.8 and PEEP 14. Best next step?",
+          "adds": [
+            {
+              "text": "18 hours: PaO2/FiO2 95, FiO2 0.8, PEEP 14."
+            }
+          ],
+          "hint": "Which rescue has a mortality benefit in a trial?",
+          "why": [
+            {
+              "text": "Prone position for at least 16 hours a day",
+              "bold": true
+            },
+            {
+              "text": " cut 28-day mortality by about half in PROSEVA for patients with PaO2/FiO2 below 150. It is cheap and should come before ECMO."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-prone",
+              "text": "Turn him prone for 16 hours or more",
+              "right": true
+            },
+            {
+              "id": "op-ino",
+              "text": "Start inhaled nitric oxide",
+              "why": "Oxygen rises for a day or two, but survival does not."
+            },
+            {
+              "id": "op-hfov",
+              "text": "Switch to high-frequency oscillation",
+              "why": "OSCILLATE found more deaths; guidelines advise against it."
+            },
+            {
+              "id": "op-ecmo",
+              "text": "Put him on ECMO straight away",
+              "why": "Prone first: ECMO is for failure despite prone and optimal ventilation."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort these orders for his next days: helps, or does not help?",
+          "hint": "Ask whether a trial showed fewer deaths or more ventilator-free days.",
+          "why": [
+            {
+              "text": "Conservative fluids once shock settles, early dexamethasone and a short neuromuscular blocker for severe dyssynchrony are supported. Routine nitric oxide, sustained high-pressure recruitment and nebulised salbutamol are not."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-yes",
+              "label": "Helps"
+            },
+            {
+              "id": "bin-no",
+              "label": "Does not help"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-fluid",
+              "text": "Conservative fluids and diuretics once off vasopressors",
+              "bin": "bin-yes",
+              "why": "FACTT: more ventilator-free days without more dialysis."
+            },
+            {
+              "id": "it-dexa",
+              "text": "Early dexamethasone for 10 days",
+              "bin": "bin-yes",
+              "why": "DEXA-ARDS; ATS 2024 suggests steroids for ARDS."
+            },
+            {
+              "id": "it-nmb",
+              "text": "A short neuromuscular blocker for severe dyssynchrony",
+              "bin": "bin-yes",
+              "why": "Reasonable in early severe ARDS (ATS 2024), not as a routine infusion."
+            },
+            {
+              "id": "it-ino",
+              "text": "Routine inhaled nitric oxide",
+              "bin": "bin-no",
+              "why": "No survival benefit and more kidney injury."
+            },
+            {
+              "id": "it-rm",
+              "text": "Recruitment at 40 cmH2O held for a minute, repeated daily",
+              "bin": "bin-no",
+              "why": "Prolonged high-pressure recruitment raised mortality in the ART trial."
+            },
+            {
+              "id": "it-salb",
+              "text": "Nebulised salbutamol to clear alveolar fluid",
+              "bin": "bin-no",
+              "why": "Beta-agonists did not help and IV salbutamol harmed in BALTI-2."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-ecmo",
+          "prompt": "After two prone sessions his PaO2/FiO2 has been below 70 for 7 hours. He has been ventilated for 3 days. What now?",
+          "adds": [
+            {
+              "text": "Day 3: PaO2/FiO2 below 70 for 7 hours despite prone and paralysis."
+            }
+          ],
+          "why": [
+            {
+              "text": "He meets EOLIA-type criteria (PaO2/FiO2 below 80 for more than 6 hours) early in his course, with a reversible cause."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Call an ECMO centre now for venovenous ECMO.",
+              "bold": true
+            },
+            {
+              "text": " Transfer early, ideally with a mobile ECMO team, before he has had more than a week of high-pressure ventilation."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Set tidal volume at 6 mL/kg of predicted body weight (men 50 + 0.91 x (height cm minus 152.4); women 45.5 + the same), about 400 mL for a 170 cm man whatever his weight. Keep the plateau at 30 cmH2O or less: if it is higher, lower the tidal volume towards 4 mL/kg, raise the rate and accept hypercapnia with pH above about 7.20; do not drop PEEP to do it. If PaO2/FiO2 stays below 150 after 12 to 24 hours, turn prone for 16 hours or more a day. Use conservative fluids once shock resolves, consider early dexamethasone and a short neuromuscular blocker for severe dyssynchrony; avoid routine nitric oxide, sustained high-pressure recruitment and salbutamol. If PaO2/FiO2 stays below 80 for more than 6 hours despite prone, call an ECMO centre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-ecmo",
+      "questionId": "q-ardsm-ecmo"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-ino",
+      "questionId": "q-ardsm-ino"
+    },
+    {
+      "type": "heading",
+      "id": "h-ardsm-drugs",
+      "level": 1,
+      "text": "Steroids, fluids and life after ARDS",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-steroids",
+      "content": [
+        {
+          "text": "Steroids are now "
+        },
+        {
+          "text": "suggested for ARDS",
+          "bold": true
+        },
+        {
+          "text": " by the "
+        },
+        {
+          "text": "ATS 2024",
+          "bold": true
+        },
+        {
+          "text": " guideline and the SCCM 2024 corticosteroid update (conditional recommendations). The key trial, "
+        },
+        {
+          "text": "DEXA-ARDS (2020)",
+          "bold": true
+        },
+        {
+          "text": ", gave dexamethasone early in moderate to severe ARDS and found more ventilator-free days and fewer deaths. ESICM 2023 did not cover drugs. Two cautions: "
+        },
+        {
+          "text": "do not start steroids after day 14",
+          "bold": true
+        },
+        {
+          "text": ", when an older ARDS Network trial found higher mortality, and "
+        },
+        {
+          "text": "treat infection first",
+          "bold": true
+        },
+        {
+          "text": ", because steroids can unmask it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ardsm-steroid-regimens",
+      "caption": "Corticosteroid regimens used in ARDS and its triggers",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Regimen",
+        "Source"
+      ],
+      "rows": [
+        {
+          "id": "r-s-dexa",
+          "cells": [
+            [
+              {
+                "text": "Moderate to severe ARDS",
+                "bold": true
+              },
+              {
+                "text": ", early"
+              }
+            ],
+            [
+              {
+                "text": "Dexamethasone 20 mg IV daily on days 1 to 5, then 10 mg daily on days 6 to 10"
+              }
+            ],
+            [
+              {
+                "text": "DEXA-ARDS (2020)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-mp",
+          "cells": [
+            [
+              {
+                "text": "Early ARDS",
+                "bold": true
+              },
+              {
+                "text": ", alternative"
+              }
+            ],
+            [
+              {
+                "text": "Methylprednisolone 1 mg/kg/day, then tapered over about 4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Meduri trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-covid",
+          "cells": [
+            [
+              {
+                "text": "COVID-19",
+                "bold": true
+              },
+              {
+                "text": " needing oxygen"
+              }
+            ],
+            [
+              {
+                "text": "Dexamethasone 6 mg daily for up to 10 days"
+              }
+            ],
+            [
+              {
+                "text": "RECOVERY (2020)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-cap",
+          "cells": [
+            [
+              {
+                "text": "Severe community-acquired pneumonia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hydrocortisone 200 mg/day, then tapered"
+              }
+            ],
+            [
+              {
+                "text": "CAPE COD (2023)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-fluids",
+      "content": [
+        {
+          "text": "Once shock is over, a "
+        },
+        {
+          "text": "conservative fluid strategy",
+          "bold": true
+        },
+        {
+          "text": " helps the leaky lung. In "
+        },
+        {
+          "text": "FACTT (2006)",
+          "bold": true
+        },
+        {
+          "text": ", fluid restriction and diuretics guided by filling pressures gave more ventilator-free days without more kidney failure or dialysis. Add "
+        },
+        {
+          "text": "light sedation",
+          "bold": true
+        },
+        {
+          "text": " with daily waking, early mobilisation, enteral feeding, clot prevention, head-up nursing and daily tests of readiness to breathe alone. Many drugs that looked promising have failed: "
+        },
+        {
+          "text": "beta-agonists, statins, surfactant and routine nitric oxide",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ardsm-india",
+      "content": [
+        {
+          "text": "Most Indian ICUs can do the things that work. "
+        },
+        {
+          "text": "Low tidal volume and prone position cost almost nothing",
+          "bold": true
+        },
+        {
+          "text": ", and the 2023 definition lets a district hospital diagnose ARDS with a pulse oximeter and an ultrasound probe. "
+        },
+        {
+          "text": "ECMO",
+          "bold": true
+        },
+        {
+          "text": " is offered by a limited number of centres, mainly in large cities, so "
+        },
+        {
+          "text": "refer early",
+          "bold": true
+        },
+        {
+          "text": ", before the patient is too sick to move. Two local cautions before steroids: in areas where "
+        },
+        {
+          "text": "strongyloidiasis",
+          "bold": true
+        },
+        {
+          "text": " is common, consider empirical ivermectin, because steroids can trigger fatal hyperinfection; and keep looking for "
+        },
+        {
+          "text": "tropical triggers",
+          "bold": true
+        },
+        {
+          "text": " (malaria, leptospirosis, scrub typhus, dengue) that need their own drugs. In malaria and dengue ARDS, fluid overload kills: give fluid only for proven need."
+        }
+      ],
+      "sources": [
+        "Matthay MA et al. Global definition of ARDS. Am J Respir Crit Care Med 2024",
+        "ISCCM guidelines on tropical fevers, Indian J Crit Care Med",
+        "NCVBDC national guidelines on malaria and dengue"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-steroid",
+      "questionId": "q-ardsm-steroid"
+    },
+    {
+      "type": "text",
+      "id": "b-ardsm-outcome",
+      "content": [
+        {
+          "text": "ARDS kills about "
+        },
+        {
+          "text": "30 to 45%",
+          "bold": true
+        },
+        {
+          "text": " of patients, mostly from sepsis and multi-organ failure rather than from hypoxaemia. Lung function in survivors usually returns "
+        },
+        {
+          "text": "close to normal within 6 to 12 months",
+          "bold": true
+        },
+        {
+          "text": ", with a small drop in diffusing capacity. What lasts is the rest: "
+        },
+        {
+          "text": "muscle weakness, poor exercise capacity, memory and concentration problems, depression, anxiety and post-traumatic stress",
+          "bold": true
+        },
+        {
+          "text": ", together called the post-intensive care syndrome. Survivors and their families need a follow-up plan, not just a discharge letter."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-fluids",
+      "questionId": "q-ardsm-fluids"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ardsm-survivor",
+      "questionId": "q-ardsm-survivor"
+    },
+    {
+      "type": "summary",
+      "id": "b-ardsm-summary",
+      "points": [
+        {
+          "id": "p-vt",
+          "text": [
+            {
+              "text": "Tidal volume 6 mL/kg of predicted body weight (by height), plateau 30 or less, driving pressure ideally below 15."
+            }
+          ]
+        },
+        {
+          "id": "p-co2",
+          "text": [
+            {
+              "text": "Accept hypercapnia with pH above about 7.20; SpO2 88 to 95%."
+            }
+          ]
+        },
+        {
+          "id": "p-peep",
+          "text": [
+            {
+              "text": "Higher PEEP suggested in moderate to severe ARDS (ATS 2024); no prolonged high-pressure recruitment manoeuvres."
+            }
+          ]
+        },
+        {
+          "id": "p-hfno",
+          "text": [
+            {
+              "text": "Non-intubated: high flow preferred; do not delay intubation when it is failing (ROX index)."
+            }
+          ]
+        },
+        {
+          "id": "p-prone",
+          "text": [
+            {
+              "text": "PaO2/FiO2 below 150: prone 16 hours or more a day (PROSEVA)."
+            }
+          ]
+        },
+        {
+          "id": "p-nmb",
+          "text": [
+            {
+              "text": "Neuromuscular blockers: briefly, for severe dyssynchrony; not a routine infusion."
+            }
+          ]
+        },
+        {
+          "id": "p-ecmo",
+          "text": [
+            {
+              "text": "VV-ECMO for EOLIA-type failure despite prone; refer early."
+            }
+          ]
+        },
+        {
+          "id": "p-no",
+          "text": [
+            {
+              "text": "No routine nitric oxide, high-frequency oscillation, beta-agonists or statins."
+            }
+          ]
+        },
+        {
+          "id": "p-steroid",
+          "text": [
+            {
+              "text": "Steroids suggested (ATS 2024): dexamethasone 20 mg then 10 mg over 10 days; never start after day 14."
+            }
+          ]
+        },
+        {
+          "id": "p-fluid",
+          "text": [
+            {
+              "text": "Conservative fluids once shock resolves; survivors need follow-up for weakness, cognition and mood."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ardsm-pbw",
+      "stem": "A woman with ARDS is 160 cm tall and weighs 80 kg. What initial tidal volume fits lung-protective ventilation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 480 mL"
+        },
+        {
+          "key": "B",
+          "text": "About 315 mL"
+        },
+        {
+          "key": "C",
+          "text": "About 420 mL"
+        },
+        {
+          "key": "D",
+          "text": "About 240 mL"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "6 mL/kg feels right, but this uses her actual weight of 80 kg, not her predicted weight.",
+          "C": "This is 8 mL/kg of predicted weight, the top of the range, not the starting point.",
+          "D": "This is under 5 mL/kg; you go this low only if the plateau stays above 30."
+        },
+        "whyRight": "Predicted body weight for a woman = 45.5 + 0.91 x (160 minus 152.4) = about **52 kg**. Six mL/kg of that is about **315 mL**. Her extra weight does not make her lungs bigger.",
+        "memoryCues": [
+          "Height sets the lung; weight does not.",
+          "Women: 45.5 + 0.91 x (cm minus 152.4)."
+        ],
+        "allOptions": {
+          "A": "Wrong: actual weight.",
+          "B": "Correct.",
+          "C": "Wrong: 8 mL/kg.",
+          "D": "Wrong: too low to start."
+        },
+        "references": [
+          {
+            "source": "ARDS Network ARMA trial. N Engl J Med 2000"
+          },
+          {
+            "source": "Harrison's 21e, Acute Respiratory Distress Syndrome"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards",
+        "ventilation",
+        "pbw"
+      ],
+      "teaches": [
+        "b-ardsm-pbw-pearl"
+      ]
+    },
+    {
+      "id": "q-ardsm-plateau",
+      "stem": "On 6 mL/kg PBW and PEEP 10, a patient's plateau pressure is 34 cmH2O; pH is 7.30. What do you change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lower PEEP to 5 to bring the plateau down"
+        },
+        {
+          "key": "B",
+          "text": "Accept it: plateau up to 35 is safe"
+        },
+        {
+          "key": "C",
+          "text": "Reduce tidal volume towards 4 mL/kg, raise the rate, and accept a higher CO2"
+        },
+        {
+          "key": "D",
+          "text": "Increase tidal volume to bring the pH up"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lowering PEEP does lower the plateau, so it looks like a fix, but alveoli collapse, shunt worsens and atelectrauma returns.",
+          "B": "Older practice tolerated 35, but the trial target is 30 or less.",
+          "D": "A pH of 7.30 is acceptable; a bigger breath adds stretch to fix a number that needs no fixing."
+        },
+        "whyRight": "The plateau must stay **at or below 30 cmH2O**. Step the tidal volume down (to 5, then 4 mL/kg), raise the rate to limit CO2 rise, and accept **permissive hypercapnia** while the pH stays above about 7.20.",
+        "memoryCues": [
+          "Plateau above 30: smaller breaths, not less PEEP.",
+          "pH above 7.20 is fine."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Wrong.",
+          "C": "Correct.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "ARDS Network ARMA trial. N Engl J Med 2000"
+          },
+          {
+            "source": "ATS clinical practice guideline: ARDS. Am J Respir Crit Care Med 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards",
+        "ventilation",
+        "plateau"
+      ],
+      "teaches": [
+        "b-ardsm-targets"
+      ]
+    },
+    {
+      "id": "q-ardsm-peep",
+      "stem": "Which practice do both the ATS 2024 and the ESICM 2023 ARDS guidelines recommend against?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prone position in severe ARDS"
+        },
+        {
+          "key": "B",
+          "text": "Tidal volume of 4 to 8 mL/kg PBW"
+        },
+        {
+          "key": "C",
+          "text": "Prolonged high-pressure recruitment manoeuvres"
+        },
+        {
+          "key": "D",
+          "text": "High-flow nasal oxygen for hypoxaemic respiratory failure"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Prone sounds drastic, but both guidelines recommend it, strongly.",
+          "B": "Both strongly recommend low tidal volumes.",
+          "D": "ESICM prefers high flow over standard oxygen in hypoxaemic respiratory failure."
+        },
+        "whyRight": "Sustained high-pressure recruitment increased mortality in the **ART trial**, and both guidelines recommend against **prolonged high-pressure recruitment manoeuvres**. Higher PEEP itself is suggested by ATS for moderate to severe ARDS; ESICM makes no recommendation either way.",
+        "memoryCues": [
+          "Open the lung gently, not with a 40 cmH2O hold.",
+          "ART trial: recruitment harmed."
+        ],
+        "allOptions": {
+          "A": "Recommended.",
+          "B": "Recommended.",
+          "C": "Correct: recommended against.",
+          "D": "Suggested by ESICM."
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: ARDS. Am J Respir Crit Care Med 2024"
+          },
+          {
+            "source": "ESICM guidelines on ARDS. Intensive Care Med 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards",
+        "peep",
+        "guidelines"
+      ],
+      "teaches": [
+        "b-ardsm-peep"
+      ]
+    },
+    {
+      "id": "q-ardsm-niv",
+      "stem": "A man with pneumonia has been on high-flow oxygen at 60 L/min, FiO2 0.7, for 12 hours. SpO2 89%, rate 38, using accessory muscles; ROX index is about 3.3. Next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue and recheck in 12 hours"
+        },
+        {
+          "key": "B",
+          "text": "Add awake prone and wait"
+        },
+        {
+          "key": "C",
+          "text": "Intubate and start lung-protective ventilation"
+        },
+        {
+          "key": "D",
+          "text": "Raise FiO2 to 1.0 and continue high flow"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "High flow often works, so waiting feels kind, but this is failure, and late intubation after failed high flow carries higher mortality.",
+          "B": "Awake prone helped in COVID-19 on high flow, but it should not delay intubation in a patient already tiring.",
+          "D": "More oxygen raises the number but not the work of breathing, and his own big breaths keep injuring the lung."
+        },
+        "whyRight": "Rate 38, accessory muscles and a low **ROX index** (SpO2/FiO2 divided by rate) at 12 hours mean high flow is failing. **Intubate now** and ventilate protectively; delay risks patient self-inflicted lung injury and a crash intubation.",
+        "memoryCues": [
+          "Low ROX, high rate, tiring: intubate.",
+          "High flow buys time; it must not waste it."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Wrong.",
+          "C": "Correct.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "ESICM guidelines on ARDS. Intensive Care Med 2023"
+          },
+          {
+            "source": "Harrison's 21e, Acute Respiratory Distress Syndrome"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards",
+        "hfno",
+        "intubation"
+      ],
+      "teaches": [
+        "b-ardsm-niv"
+      ]
+    },
+    {
+      "id": "q-ardsm-prone",
+      "stem": "Eighteen hours after intubation, a woman with ARDS has PaO2/FiO2 110 on FiO2 0.7 and PEEP 12, with protective settings. What has the best evidence for survival?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inhaled nitric oxide"
+        },
+        {
+          "key": "B",
+          "text": "Prone position for 16 hours or more a day"
+        },
+        {
+          "key": "C",
+          "text": "High-frequency oscillatory ventilation"
+        },
+        {
+          "key": "D",
+          "text": "Immediate VV-ECMO"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Nitric oxide improves oxygen quickly, but not survival.",
+          "C": "Oscillation sounds like the most lung-protective option, but OSCILLATE found more deaths.",
+          "D": "ECMO is for failure despite prone, not instead of it."
+        },
+        "whyRight": "**PROSEVA**: in PaO2/FiO2 below 150, prone for at least 16 hours a day halved 28-day mortality (16% against 33%). It should come early, after 12 to 24 hours of stabilisation.",
+        "memoryCues": [
+          "Below 150: turn her over.",
+          "PROSEVA: 16 hours, half the deaths."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong: not yet."
+        },
+        "references": [
+          {
+            "source": "Guérin C et al. PROSEVA. N Engl J Med 2013"
+          },
+          {
+            "source": "ATS clinical practice guideline: ARDS. Am J Respir Crit Care Med 2024"
+          },
+          {
+            "source": "ESICM guidelines on ARDS. Intensive Care Med 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ards",
+        "prone"
+      ],
+      "teaches": [
+        "b-ardsm-prone"
+      ]
+    },
+    {
+      "id": "q-ardsm-ecmo",
+      "stem": "Which patient should be referred now for VV-ECMO?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Day 2, PaO2/FiO2 130 on FiO2 0.6, not yet proned"
+        },
+        {
+          "key": "B",
+          "text": "Day 3, PaO2/FiO2 70 for 7 hours despite prone and paralysis"
+        },
+        {
+          "key": "C",
+          "text": "Day 14 of high-pressure ventilation with established fibrosis"
+        },
+        {
+          "key": "D",
+          "text": "pH 7.32, PaCO2 55 mmHg on protective settings"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is sick, but she has not had prone, and her ratio is well above the ECMO thresholds.",
+          "C": "He is the sickest, but two weeks of injurious ventilation and irreversible fibrosis make ECMO unlikely to help.",
+          "D": "This is acceptable permissive hypercapnia, not ECMO territory."
+        },
+        "whyRight": "EOLIA-type criteria: despite optimal care including prone, **PaO2/FiO2 below 50 for 3 hours or below 80 for 6 hours**, or pH below 7.25 with PaCO2 60 or more for 6 hours. Refer early in the course, while the lung can still recover.",
+        "memoryCues": [
+          "Below 80 for 6 hours despite prone: ECMO call.",
+          "Early and reversible: the best ECMO candidate."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Combes A et al. EOLIA. N Engl J Med 2018"
+          },
+          {
+            "source": "ESICM guidelines on ARDS. Intensive Care Med 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards",
+        "ecmo"
+      ],
+      "teaches": [
+        "b-ardsm-ecmo"
+      ]
+    },
+    {
+      "id": "q-ardsm-ino",
+      "stem": "In severe ARDS, inhaled nitric oxide raises the PaO2/FiO2 from 80 to 130 within an hour. What does trial evidence say about this drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It lowers mortality and should be routine"
+        },
+        {
+          "key": "B",
+          "text": "It improves oxygenation briefly, with no survival benefit and more kidney injury"
+        },
+        {
+          "key": "C",
+          "text": "It should replace prone position"
+        },
+        {
+          "key": "D",
+          "text": "It is the treatment of choice before ECMO"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A large rise in the ratio feels like proof, but trials show it does not translate into survival.",
+          "C": "Prone has a mortality benefit; nitric oxide does not.",
+          "D": "At most it is a short bridge while ECMO is arranged."
+        },
+        "whyRight": "Nitric oxide dilates vessels in ventilated lung and **improves oxygen for a day or two**, but trials found **no survival benefit and more acute kidney injury**. Use it only as a brief rescue bridge.",
+        "memoryCues": [
+          "Better gas is not better survival.",
+          "Nitric oxide: bridge, not treatment."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Respiratory Distress Syndrome"
+          },
+          {
+            "source": "ESICM guidelines on ARDS. Intensive Care Med 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ards",
+        "nitric-oxide"
+      ],
+      "teaches": [
+        "b-ardsm-ino-trap"
+      ]
+    },
+    {
+      "id": "q-ardsm-steroid",
+      "stem": "A man without COVID-19 has moderate to severe ARDS from pneumonia, diagnosed today. Which steroid regimen has trial support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dexamethasone 6 mg daily for 10 days"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone 20 mg daily for 5 days, then 10 mg daily for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "Hydrocortisone 50 mg 6-hourly until off vasopressors"
+        },
+        {
+          "key": "D",
+          "text": "Wait until day 14; start steroids if he is not improving"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the RECOVERY dose, right for COVID-19 needing oxygen, not the dose tested in non-COVID ARDS.",
+          "C": "This is the septic shock dose, aimed at the circulation, not the ARDS regimen.",
+          "D": "Late steroids sound careful, but starting after day 14 raised mortality in an ARDS Network trial."
+        },
+        "whyRight": "**DEXA-ARDS**: dexamethasone **20 mg IV daily on days 1 to 5, then 10 mg daily on days 6 to 10**, started early in moderate to severe ARDS, gave more ventilator-free days and fewer deaths. ATS 2024 suggests steroids for ARDS.",
+        "memoryCues": [
+          "Twenty for five, ten for five.",
+          "COVID: 6 mg. Never start after day 14."
+        ],
+        "allOptions": {
+          "A": "Wrong for non-COVID ARDS.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Villar J et al. DEXA-ARDS. Lancet Respir Med 2020"
+          },
+          {
+            "source": "ATS clinical practice guideline: ARDS. Am J Respir Crit Care Med 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards",
+        "steroids"
+      ],
+      "teaches": [
+        "b-ardsm-steroid-regimens"
+      ]
+    },
+    {
+      "id": "q-ardsm-fluids",
+      "stem": "Day 3 of ARDS: vasopressors stopped yesterday, fluid balance is 6 L positive, PaO2/FiO2 is 150. What fluid plan has trial support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep generous maintenance fluid to protect the kidneys"
+        },
+        {
+          "key": "B",
+          "text": "A conservative strategy with diuretics"
+        },
+        {
+          "key": "C",
+          "text": "Albumin for every ARDS patient"
+        },
+        {
+          "key": "D",
+          "text": "Fluid boluses whenever urine output falls"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Protecting the kidneys feels right, but in FACTT the conservative arm did not need more dialysis.",
+          "C": "Albumin is not a routine ARDS treatment.",
+          "D": "Boluses for low urine output keep adding water to a leaking lung."
+        },
+        "whyRight": "**FACTT**: once shock has resolved, a **conservative fluid strategy** with diuretics gave more ventilator-free days without more kidney failure. The leaky lung keeps less water when the circulation holds less.",
+        "memoryCues": [
+          "Shock over: dry the lung.",
+          "FACTT: more days off the ventilator."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "ARDS Network FACTT trial. N Engl J Med 2006"
+          },
+          {
+            "source": "Harrison's 21e, Acute Respiratory Distress Syndrome"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ards",
+        "fluids"
+      ],
+      "teaches": [
+        "b-ardsm-fluids"
+      ]
+    },
+    {
+      "id": "q-ardsm-survivor",
+      "stem": "A year after severe ARDS, which problem is a survivor most likely to still have?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Severe restrictive lung disease needing home oxygen"
+        },
+        {
+          "key": "B",
+          "text": "Muscle weakness, poor exercise capacity and memory or mood problems"
+        },
+        {
+          "key": "C",
+          "text": "Recurrent ARDS with every chest infection"
+        },
+        {
+          "key": "D",
+          "text": "Chronic hypercapnic respiratory failure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The lung was the organ that failed, so it seems the likeliest to stay damaged, but most survivors regain near-normal lung function by 6 to 12 months.",
+          "C": "ARDS does not recur with ordinary infections.",
+          "D": "Chronic hypercapnia is not a usual long-term result."
+        },
+        "whyRight": "Lung function usually returns **close to normal** with a small drop in diffusing capacity. The lasting burden is **weakness, reduced exercise capacity, cognitive problems, depression, anxiety and PTSD**: the post-intensive care syndrome.",
+        "memoryCues": [
+          "The lung recovers; the person takes longer.",
+          "Post-ICU syndrome: body, mind, mood."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Respiratory Distress Syndrome"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ards",
+        "outcomes"
+      ],
+      "teaches": [
+        "b-ardsm-outcome"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ardsm-vili",
+      "front": "Four mechanisms of ventilator-induced lung injury?",
+      "back": "Volutrauma (over-stretch), barotrauma (pressure, air leak), atelectrauma (open-shut cycling), biotrauma (released inflammation).",
+      "sourceBlockId": "b-ardsm-vili",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-arma",
+      "front": "ARMA trial: settings and result?",
+      "back": "6 mL/kg PBW with plateau 30 or less vs 12 mL/kg: mortality about 31% vs 40%.",
+      "sourceBlockId": "b-ardsm-arma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-pbw",
+      "front": "Predicted body weight formulas?",
+      "back": "Men 50 + 0.91 x (height cm minus 152.4); women 45.5 + 0.91 x (height cm minus 152.4).",
+      "sourceBlockId": "b-ardsm-pbw-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-targets",
+      "front": "ARDS ventilation targets: plateau, driving pressure, SpO2, pH?",
+      "back": "Plateau 30 or less; driving pressure below about 15; SpO2 88 to 95%; pH above about 7.20.",
+      "sourceBlockId": "b-ardsm-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-dp",
+      "front": "What is driving pressure?",
+      "back": "Plateau minus PEEP: how hard each breath stretches the open lung.",
+      "sourceBlockId": "b-ardsm-driving",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-rm",
+      "front": "Recruitment manoeuvres: guideline view?",
+      "back": "ATS 2024 and ESICM 2023 both recommend against prolonged high-pressure recruitment (ART trial harm).",
+      "sourceBlockId": "b-ardsm-peep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-rox",
+      "front": "ROX index: formula and meaning?",
+      "back": "(SpO2/FiO2) divided by breathing rate; a low value predicts high-flow failure.",
+      "sourceBlockId": "b-ardsm-niv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-prone",
+      "front": "PROSEVA: who, how long, result?",
+      "back": "PaO2/FiO2 below 150; prone 16 hours or more a day; 28-day mortality 16% vs 33%.",
+      "sourceBlockId": "b-ardsm-prone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-pronestop",
+      "front": "When to stop prone sessions?",
+      "back": "PaO2/FiO2 150 or more on PEEP 10 or less and FiO2 0.6 or less, 4 hours after turning back.",
+      "sourceBlockId": "b-ardsm-prone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-nmb",
+      "front": "Neuromuscular blockers in ARDS after ROSE?",
+      "back": "Not routine; briefly for severe dyssynchrony in early severe ARDS (ATS 2024 suggests; ESICM against routine infusion).",
+      "sourceBlockId": "b-ardsm-nmb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-eolia",
+      "front": "EOLIA criteria for VV-ECMO?",
+      "back": "Despite optimal care: P/F below 50 for 3 h, below 80 for 6 h, or pH below 7.25 with PaCO2 60 or more for 6 h.",
+      "sourceBlockId": "b-ardsm-ecmo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-ino",
+      "front": "Inhaled nitric oxide and HFOV in ARDS?",
+      "back": "Nitric oxide: brief oxygen rise, no survival benefit, more AKI. HFOV: more deaths (OSCILLATE). Neither routine.",
+      "sourceBlockId": "b-ardsm-ino-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-dexa",
+      "front": "DEXA-ARDS regimen?",
+      "back": "Dexamethasone 20 mg IV daily days 1 to 5, then 10 mg daily days 6 to 10.",
+      "sourceBlockId": "b-ardsm-steroid-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-late",
+      "front": "Steroids started after day 14 of ARDS?",
+      "back": "Avoid: higher mortality in the ARDS Network late steroid trial.",
+      "sourceBlockId": "b-ardsm-steroids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-factt",
+      "front": "FACTT trial result?",
+      "back": "Conservative fluids after shock: more ventilator-free days, no more dialysis.",
+      "sourceBlockId": "b-ardsm-fluids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-strongy",
+      "front": "Before steroids in an endemic area, what infection to cover?",
+      "back": "Strongyloides: consider empirical ivermectin to prevent hyperinfection.",
+      "sourceBlockId": "b-ardsm-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ardsm-pics",
+      "front": "What persists in ARDS survivors at 1 year?",
+      "back": "Weakness, low exercise capacity, cognitive problems, depression, anxiety, PTSD; lung function mostly near normal.",
+      "sourceBlockId": "b-ardsm-outcome",
+      "kind": "manual"
+    }
+  ]
+}
