@@ -7,7 +7,7 @@ import { newAttemptId } from '../model';
 import { decodeInk, type InkLine } from './engine';
 import { PEN_ON } from './flag';
 import { createRegistry, type InkOrigin, type Registry } from './registry';
-import { isStale, retriesLoad, settleBody, settleTaken, withoutErased, type InkSettle } from './settle';
+import { isStale, retriesLoad, settleBody, settleTaken, shownKey, withoutErased, type InkSettle } from './settle';
 
 /**
  * The opening waits this long at most for the ink list (H2): cards in the first layout never push the line she
@@ -41,7 +41,8 @@ const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UN
  * shows the note without it, logs a typed code (`READER_INK_LOAD_FAILED`) and is asked again when the network is
  * back; a note that is not live (404) is not asked again. A stroke that cannot be read is left out
  * (`READER_INK_SKIPPED`, a count). `ready`: the list has answered (or failed), or `INK_WAIT_MS` has passed: the
- * opening cover waits for it. `hold` is called just before the ink on screen changes, to keep her reading place.
+ * opening cover waits for it. `hold` is called just before the ink on screen changes, to keep her reading place, and
+ * only then: an empty or unchanged answer does not hold (N4), so it never ends the saved place's restore.
  */
 function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], every: readonly Block[], hold: () => void): { source: NoteInkSource; ready: boolean } {
   const { client } = useSession();
@@ -50,6 +51,16 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const [ready, setReady] = useState(false);
   const holding = useRef(hold);
   holding.current = hold;
+  const versionNow = useRef(version);
+  versionNow.current = version;
+  /** `shownKey` of the ink on screen: `show` holds her place only when the next list differs from it. */
+  const onScreen = useRef<{ key: string; all: readonly InkLine[]; live: number }>({ key: '', all: [], live: version });
+  const show = useCallback((all: readonly InkLine[], live: number) => {
+    const key = shownKey(all, isStale(live, versionNow.current));
+    if (key !== onScreen.current.key) holding.current();
+    onScreen.current = { key, all, live };
+    setLines({ all, live });
+  }, []);
   /** Moves on with each load: an older answer that lands late is thrown away. */
   const asked = useRef(0);
   const load = useCallback((): Promise<void> => {
@@ -60,8 +71,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
         if (asked.current !== at) return;
         const { lines: all, skipped } = decodeInk(r.strokes, r.frames);
         if (skipped) console.warn('READER_INK_SKIPPED', skipped);
-        holding.current();
-        setLines({ all, live: r.liveVersion });
+        show(all, r.liveVersion);
         setReady(true);
       },
       (e: unknown) => {
@@ -72,7 +82,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
         setReady(true);
       },
     );
-  }, [client, slug]);
+  }, [client, slug, show]);
   useEffect(() => void load(), [load]);
   useEffect(() => {
     const t = setTimeout(() => setReady(true), INK_WAIT_MS);
@@ -94,14 +104,12 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
         return false;
       }
       // An erase is off the screen at once; the list is asked again either way (a kept stroke has a new anchor).
-      if (how === 'erase') {
-        holding.current();
-        setLines((l) => l && { ...l, all: withoutErased(l.all, ids) });
-      }
+      const was = onScreen.current;
+      if (how === 'erase') show(withoutErased(was.all, ids), was.live);
       await load();
       return true;
     },
-    [client, slug, version, load],
+    [client, slug, version, load, show],
   );
 
   const [origins] = useState(() => createRegistry<InkOrigin>());

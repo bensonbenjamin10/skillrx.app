@@ -120,8 +120,9 @@ export function pictureRatios(blocks: readonly Block[]): Map<string, number> {
 export const hasCards = (plan: InkPlan, block: string): boolean => plan.dimmed.has(block) || plan.removed.has(block) || plan.cards.has(block);
 
 /**
- * Where focus goes after Delete or Keep it on the cards after block `from` (L4): the first block at or after it, in
- * its section, that still has a card; else the section's heading; else nothing (the part before the first heading).
+ * Where focus goes after Delete or Keep it on the cards after block `from` (L4, N3): those cards' block if it still has
+ * a card, or the very next block's, both on screen where she pressed; else the section's heading, never a card further
+ * down (on a one-section note that is the free-ink card at the note's end, off screen). Nothing before the first heading.
  */
 export function focusAfterSettle(plan: InkPlan, blocks: readonly Block[], from: string): string | undefined {
   const sections = sectionsOf(blocks);
@@ -129,6 +130,6 @@ export function focusAfterSettle(plan: InkPlan, blocks: readonly Block[], from: 
   if (i < 0) return undefined;
   const k = sectionIndexAt(sections, i);
   const end = (sections[k + 1]?.start ?? blocks.length) - 1;
-  for (let j = i; j <= end; j++) if (hasCards(plan, blocks[j]!.id)) return blocks[j]!.id;
+  for (let j = i; j <= Math.min(i + 1, end); j++) if (hasCards(plan, blocks[j]!.id)) return blocks[j]!.id;
   return k < 0 ? undefined : sections[k]!.blockId;
 }

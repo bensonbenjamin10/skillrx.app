@@ -33,3 +33,14 @@ export const withoutErased = (lines: readonly InkLine[], ids: readonly string[])
 
 /** The list was judged on another version than the one on screen (the note was republished while open). */
 export const isStale = (liveVersion: number, version: number): boolean => liveVersion !== version;
+
+/**
+ * What the ink on screen is made of, as one string: equal strings plan the same cards and over-ink, so the reading
+ * place is held (`hold`) only when this changes (N4). No lines is '' whatever the version, so an empty or unchanged
+ * answer (every doctor with no ink) never holds, and the saved place's restore is left alone.
+ */
+export function shownKey(lines: readonly InkLine[] | null, stale: boolean): string {
+  if (!lines?.length) return '';
+  const each = lines.map((l) => [l.id, l.block, l.section, l.after ?? '', l.fits, l.space, l.frame.id].join(':'));
+  return `${stale}|${each.sort().join(',')}`;
+}

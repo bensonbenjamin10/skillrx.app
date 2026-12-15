@@ -81,9 +81,15 @@ describe('where her ink shows', () => {
 });
 
 describe('where focus goes after Delete or Keep it (L4)', () => {
-  it('the next card in the section, else the section’s heading', () => {
+  it('a card on the same or the next block, else the section’s heading, never a card further down (N3)', () => {
     const p = plan(lines(stroke({ block: 'b-b' })), { here: WEB_HERE });
     expect(focusAfterSettle(p, BLOCKS, 'b-a')).toBe('b-b');
+    expect(focusAfterSettle(p, BLOCKS, 'b-b')).toBe('b-b');
+    // The free-ink card two blocks on (at the section's end) is not where she was: the heading is.
+    expect(focusAfterSettle(p, BLOCKS, 'h-1')).toBe('h-1');
+    // Not past the section's end, even to the very next block.
+    const next = plan(lines(stroke({ block: 'b-table', section: 'h-2', after: 'h-2', fits: false })));
+    expect(focusAfterSettle(next, BLOCKS, 'b-b')).toBe('h-1');
     expect(focusAfterSettle(EMPTY_PLAN, BLOCKS, 'b-a')).toBe('h-1');
     expect(focusAfterSettle(EMPTY_PLAN, BLOCKS, 'nowhere')).toBeUndefined();
   });

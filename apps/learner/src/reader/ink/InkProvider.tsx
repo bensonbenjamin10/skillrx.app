@@ -11,8 +11,8 @@ const FOCUS_AFTER_MS = 150;
 
 /**
  * Plans her ink for the screen the note is read on (inside the reader's screen, so the column's width is the one the
- * blocks are drawn at) and gives it to the note's blocks. After Delete or Keep it, focus goes to the next card in the
- * section, else the section's heading, and a screen reader hears "Ink deleted" or "Ink kept" (L4).
+ * blocks are drawn at) and gives it to the note's blocks. After Delete or Keep it, focus goes to a card on the same or
+ * the next block, else the section's heading (N3), and a screen reader hears "Ink deleted" or "Ink kept" (L4).
  */
 export function InkProvider({ source, children }: { source: NoteInkSource; children: ReactNode }) {
   const here = useInkHere();

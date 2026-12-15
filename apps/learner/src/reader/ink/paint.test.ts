@@ -1,9 +1,9 @@
 import { encodeInkPoints } from '@skillrx/contracts';
 import { readerTheme } from '@skillrx/tokens';
 import { describe, expect, it } from 'vitest';
-import { decodeInk, placeLine } from './engine';
+import { decodeInk, inkExtent, placeLine } from './engine';
 import { inkColour, paintLines } from './paint';
-import { asWritten, writtenOn } from './preview';
+import { BLOCK_GAP_PX, asWritten, writtenOn } from './preview';
 
 const FRAME = { id: '11111111-1111-4111-8111-111111111111', width: 680, textScale: 1, platform: 'ios' as const, layout: 1, device: 'tablet' as const };
 const stroke = (over: Record<string, unknown> = {}) => ({
@@ -42,5 +42,28 @@ describe('ink as written', () => {
     expect(asWritten(lines)[0]!.points).toEqual([{ x: 680, y: 510 }]);
     // At the picture's own shape where the note has it (L1): a 3:4 picture is taller than it is wide.
     expect(asWritten(lines, new Map([['b-1', 4 / 3]]))[0]!.points[0]!.y).toBeCloseTo(906.67, 1);
+  });
+
+  it('stacks each block’s ink under the one before it, so two blocks’ ink never overlaps (N1)', () => {
+    const at = (y: number) => encodeInkPoints([{ x: 20, y }, { x: 200, y: y + 30 }]);
+    const { lines } = decodeInk(
+      [
+        stroke({ block: 'b-1', points: at(10) }),
+        stroke({ id: '33333333-3333-4333-8333-333333333333', block: 'b-2', points: at(12) }),
+        stroke({ id: '44444444-4444-4444-8444-444444444444', block: 'b-1', points: at(60) }),
+        stroke({ id: '55555555-5555-4555-8555-555555555555', block: 'b-3', points: at(0) }),
+      ],
+      [FRAME],
+    );
+    const placed = asWritten(lines);
+    const boxes = ['b-1', 'b-2', 'b-3'].map((b) => inkExtent(placed.filter((p) => p.line.block === b))!);
+    // The first block's ink stays where she wrote it; each next block's starts the gap under the one above.
+    expect(boxes[0]!.minY).toBe(inkExtent(asWritten(lines.filter((l) => l.block === 'b-1')))!.minY);
+    for (let i = 1; i < boxes.length; i++) {
+      expect(boxes[i]!.minY).toBeCloseTo(boxes[i - 1]!.maxY + BLOCK_GAP_PX);
+      expect(boxes[i]!.minY).toBeGreaterThan(boxes[i - 1]!.maxY);
+    }
+    // Across, every line keeps its written place.
+    expect(placed.map((p) => p.points.map((q) => q.x))).toEqual(lines.map((l) => l.points.map((q) => q.x)));
   });
 });
