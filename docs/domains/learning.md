@@ -296,8 +296,15 @@ alone (`playable`) is added the same way for now: its "Play its sound (1 min) | 
 sound (Stream or Vimeo) that the app does not have, and silence adds it under ADR-0028. The end card ("That's the note")
 reads `GET …/watch-later` once every add and Undo on its way is through (L1), and lists what waits and is still in the
 note as loaded (L3; title · length: "1:08", "6 min"); a tap scrolls to its place. My marks shows the same list as its own "Watch later" card
-under the marks, read each time it opens, only when something waits (R1-164, board PenStates). A list across notes,
-any Watch later on Today or Saved, and marking an item watched or removing it in the app wait for boards. Today's "Resume
+under the marks, read each time it opens, only when something waits (R1-164, board PenStates). Each row there has
+"Remove" (R1-165, design pass W1 ruling, My marks' own pattern): the item leaves the card at once with "Removed from
+Watch later." and Undo; `DELETE …/watch-later/:blockId` is sent only when the toast goes, My marks closes, another
+removal comes or she leaves the note, so Undo never calls the server; a failed removal puts the item back with "Not
+removed." ("It’s still in Watch later." / "You’re offline."). A video or lesson played to its end in the note (a part's
+end card, a whole video of our own reaching its end, a lesson's last step) is marked `POST …/watched` once a visit and
+leaves the card; no button. A whole YouTube video is not heard ending (its embed is listened to only for a part), so it
+stays waiting until removed. The end card keeps no Remove. A list across notes and any Watch later on Today or Saved
+wait for boards. Today's "Resume
 listening" (`path.md`) opens the note with `?listen=1` at the stored listen block (`resume.ts` `listenOpenAt`, as a
 recall card's `?at=`; UX U1), and Listen starts there at once (one tap; a refused autoplay waits for play). With no
 stored place it opens at the top and starts there; the start is used up either way (M2). The place's `at` is never
