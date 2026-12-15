@@ -1,8 +1,12 @@
 import type { WatchLaterItem } from '@skillrx/contracts';
 import { font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { lengthLabel } from './media';
+
+const WEB = Platform.OS === 'web';
+type Focusable = { matches?: (selector: string) => boolean };
 
 interface Props {
   items: readonly WatchLaterItem[];
@@ -19,6 +23,8 @@ interface Props {
  */
 export function WatchLaterList({ items, onOpen, card = false }: Props) {
   const t = useReaderTheme();
+  /** The row the keyboard is on (`:focus-visible`, as the Contents rail's rows): a click gives no ring (re-walk R1). */
+  const [ring, setRing] = useState<string | null>(null);
   if (!items.length) return null;
   return (
     <View style={card ? [styles.card, { backgroundColor: t.sheet, borderColor: t.sheetBorder }] : [styles.box, { borderTopColor: t.border }]}>
@@ -26,7 +32,7 @@ export function WatchLaterList({ items, onOpen, card = false }: Props) {
       {items.map((i) => {
         const words = `${i.title} · ${lengthLabel(i.kind, i.durationSec)}`;
         return (
-          <Pressable key={i.blockId} accessibilityRole="link" accessibilityLabel={`${words}. Open its place in the note`} onPress={() => onOpen(i.blockId)} style={(at) => [styles.row, (at as { focused?: boolean }).focused ? ({ ...styles.focus, outlineColor: t.tealText } as ViewStyle) : null]}>
+          <Pressable key={i.blockId} accessibilityRole="link" accessibilityLabel={`${words}. Open its place in the note`} onPress={() => onOpen(i.blockId)} onFocus={(e) => setRing(WEB && (e.target as unknown as Focusable).matches?.(':focus-visible') ? i.blockId : null)} onBlur={() => setRing(null)} style={[styles.row, ring === i.blockId ? ({ ...styles.focus, outlineColor: t.tealText } as ViewStyle) : null]}>
             <Text style={[styles.mark, { color: t.tealText }]}>▸</Text>
             <Text numberOfLines={2} style={[styles.item, { color: t.tealText }]}>{words}</Text>
           </Pressable>
