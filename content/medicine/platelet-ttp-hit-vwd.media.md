@@ -36,3 +36,10 @@ including helmet cells (Figure 1)", credit "Smear: Cureus 2026;18(8):e115520, CC
    0.50 for at least 3 days; desmopressin 0.3 µg/kg.
 6. India block: cryoprecipitate use, type 3 VWD commoner with consanguinity, NLEM 2022 listing of desmopressin and
    tranexamic acid, state NHM programmes registering VWD: confirm each.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (Bendapudi Lancet Haematol 2017), 2 (Zheng JTH 2020: steroids recommended, rituximab and caplacizumab suggested, caplacizumab may start before the ADAMTS13 result), 3 (Lo JTH 2006), 5 (James/Connell Blood Adv 2021).
+Fixed: 4, ASH 2018 (Cuker, Blood Adv 2018): isolated HIT is treated at least until the count recovers, and not for 3 months or more; HITT is typically treated for 3 to 6 months. The old "4 weeks / 3 months" was changed in the block, the lesson, the fallback and the card.
+Fixed: the PLASMIC distractor explanation, which miscounted the lab items.
+Fixed: 6, desmopressin is NOT on NLEM 2022. Tranexamic acid, cryoprecipitate and factor VIII are. The unverified NHM registration claim was removed. The India source is now Elayaperumal et al, Haemophilia 2018;24(6):930-940 (type 3 VWD in India, CMC Vellore, n=102).

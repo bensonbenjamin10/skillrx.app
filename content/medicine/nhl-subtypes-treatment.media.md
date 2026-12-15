@@ -37,3 +37,9 @@ None.
 9. Burkitt: cure "70 to 90%" in younger patients; DA-EPOCH-R for lower-risk adults.
 10. India blocks: NexCAR19 CDSCO approval (October 2023) and its developers; first Indian rituximab biosimilar 2007;
     PM-JAY coverage of R-CHOP; H. pylori 'Indian enigma' wording; ISG 2022 consensus regimen (14 days).
+
+## Review (15 Dec 2026, reviewer agent)
+
+Confirmed: POLARIX 5-year update (Morschhauser, JCO 2025): PFS HR 0.77 (64.9% vs 59.1%), OS HR 0.85 not significant (82.3% vs 79.5%). ZUMA-7 OS benefit and TRANSFORM; FLYER; WHO 2022 FL grading (FL3B → follicular large B-cell lymphoma); GELF criteria; MCL TRIANGLE, SHINE, ECHO; MALT regression ~75%, t(11;18); Burkitt regimens and cure rates; NexCAR19 CDSCO approval Oct 2023 (IIT Bombay, Tata Memorial, ImmunoACT); Indian rituximab biosimilar 2007.
+Fixed: POLARIX "OS modestly better" was wrong (not significant): now states PFS gain without OS difference. TRIANGLE wording now says ibrutinib is added to induction and maintenance and the trial questions the need for transplant. NexCAR19 non-proprietary name corrected to talicabtagene autoleucel (was "actalycabtagene"). ISG H. pylori consensus is the Bhubaneswar Consensus 2021 (Singh et al., Indian J Gastroenterol 2021;40:420-44), not 2022; regimen wording loosened to "14-day regimen of a PPI with antibiotics". CAR-T India source now the phase 1/2 study (Lancet Haematol 2025).
+Still uncertain: exact antibiotic combination the Bhubaneswar consensus prefers first-line (full text not reachable).

@@ -27,3 +27,9 @@ No pictures placed, no video, no active lesson (the chapter's lesson, a HIT case
 6. Indian national dengue guideline year: written as NCVBDC 2023; the earlier text is NVBDCP 2015. Confirm the
    current edition and the below 10 x 10^9/L prophylaxis rule (matches `arbo-dengue-management`).
 7. Eltrombopag lower starting dose in East Asian ancestry (25 mg).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (Neunert, Blood Adv 2019), 2 (Provan, Blood Adv 2019), 3, 4, 5, 7.
+Confirmed: 6, the NCVBDC 2023 dengue guideline exists and keeps prophylaxis only below 10,000/µL without bleeding. This matches `arbo-dengue-management`.
+Fixed: the malaria source said "National Guidelines ... 2023", and no 2023 edition could be found. It now reads "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India", as other notes cite it.

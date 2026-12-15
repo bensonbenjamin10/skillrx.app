@@ -71,3 +71,9 @@ visible (an implanted device shows at the edge, unlabelled). Not used by any oth
 - Item 11: nitrate advice changed to the ACC/AHA instruction (call for help if not better 5 minutes after the first
   dose; repeat every 5 minutes up to three).
 - Items 6, 8, 10 left as written (standard; NPPA cap 13 Feb 2017).
+
+### Consistency edit (15 Dec 2026, chapter 116 reviewer)
+
+- Item 3 superseded: the March 2026 ACC/AHA dyslipidaemia guideline (as reviewed in `lipid-treatment`) sets LDL below
+  70 mg/dL for clinical ASCVD and below 55 mg/dL in very high risk. Changed `b-ihdt-lipid` text and the ACC/AHA row of
+  `b-ihdt-lipid-goals` to say so; guideline added to `source.guidelines`. No card or question quoted the old 70 figure.

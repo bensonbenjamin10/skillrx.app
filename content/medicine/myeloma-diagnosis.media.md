@@ -38,3 +38,10 @@ Both: licence_code "CC BY" in the PMC OA S3 metadata; 755 x 345 and 720 x 724 px
 6. India block: median age about a decade younger and more renal failure at diagnosis in Indian series; the source
    line names the centres generally, check a specific citation (e.g. AIIMS or PGIMER series) and replace.
 7. IMWG 2019 imaging: whole-body low-dose CT first line.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (IMWG 2014, Rajkumar Lancet Oncol 2014), 3 (Mayo MGUS risk; IMWG 2010 follow-up), 4, 5 (R2-ISS, D'Agostino JCO 2022: groups 0 / 0.5-1 / 1.5-2.5 / 3-5), 7 (IMWG 2019 imaging, Hillengass Lancet Oncol 2019).
+Fixed: 2, Lakshman 2018 high-risk 2-year progression is 44%, so "about half" became "nearly half (about 44%)".
+Added: 2025 IMS/IMWG high-risk definition (Avet-Loiseau, JCO 2025) to `b-myd-cyto`; t(4;14), t(14;16) and t(14;20) count only with 1q gain or del(1p32).
+Fixed: 6, India block now cites Veerendra et al, Cancer Res Stat Treat 2023;6(3):392-399 (Bengaluru, n=106, median 57, ISS III in 80-90%) and Bora, Cancer Epidemiol 2019;59:215-220 (NCRP data, peak 60-69). The generic AIIMS/PGIMER line was removed.

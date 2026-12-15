@@ -29,3 +29,26 @@ chapter 116).
    4F-PCC 25 to 50 IU/kg by INR; FFP 15 mL/kg.
 7. Idarucizumab 5 g; andexanet or 4F-PCC 50 IU/kg for Xa inhibitors (ACC 2020 ECDP); protamine 1 mg per 100 units.
 8. "Acenocoumarol used as often as warfarin in India": soften or cite an Indian anticoagulation study.
+
+### Reviewer (15 Dec 2026, separate agent)
+
+- Item 1 fixed: ISTH SSC 2025 update (Iba et al, J Thromb Haemost 2025) scores D-dimer above 3 x ULN as 2 and above
+  7 x ULN as 3; PT 3 to under 6 s 1, 6 s or more 2; platelets and fibrinogen unchanged; 5 or more overt. Table, card
+  and `q-cod-isth` (stem now gives D-dimer as 10 x ULN; distractor B explanation was arithmetically wrong, fixed).
+  SIC score (platelets, INR, SOFA) for sepsis added to `b-cod-trend`. No 2025 ISTH sepsis-DIC treatment guideline
+  with specific anticoagulant recommendations found; treatment text kept general.
+- Item 2 kept (BCSH 2009 thresholds). Item 3: MoHFW STG Snake Bite dated August 2017 (2 mL, clean dry glass tube,
+  repeat 6 hours after ASV) confirmed; NAPSE launched 12 March 2024 (NCDC). Item 4 kept (IAP/NNF).
+- Item 5 fixed: AGA update is 2019 (O'Leary et al, Gastroenterology 2019): platelets above 50,000, fibrinogen above
+  120 mg/dL; AASLD 2021 also against routine plasma.
+- Item 6 confirmed: ACCP 2012 and ASH 2018 (Witt et al, Blood Adv 2018, rec 16 and 17): no vitamin K for INR 4.5 to 10
+  without bleeding; 4F-PCC over plasma plus IV vitamin K for life-threatening bleeding. IV vitamin K timing reworded
+  (starts within hours, full by 12 to 24 hours) in text, trap, summary and two explanations.
+- Item 7: idarucizumab 5 g, PCC 50 IU/kg, protamine confirmed. Andexanet withdrawn from the US market December 2025
+  (FDA: excess thrombosis in ANNEXA-I; AABB news 23 Dec 2025), still licensed in the EU (G-BA assessment January 2026);
+  text, card and summary now put 4F-PCC first and andexanet "where licensed".
+- Item 8 softened: acenocoumarol "widely used, in many valve clinics more than warfarin" (93% of 91 valve-thrombosis
+  patients in Bengaluru, Medicine 2019, doi 10.1097/MD.0000000000014365). "Superwarfarin a common poisoning in India"
+  removed (unverified; zinc and yellow phosphorus dominate).
+- Consistency: `vte-treatment` (protamine, idarucizumab), `af-stroke-prevention` (andexanet or PCC) and
+  `snake-asv-treatment` (6-hourly 20WBCT) agree. `af-stroke-prevention` does not mention the US andexanet withdrawal.

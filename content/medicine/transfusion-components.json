@@ -1,0 +1,1585 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "transfusion-components",
+    "title": "Blood groups, components and when to transfuse",
+    "book": "harrisons-21e",
+    "chapter": 113,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Blood transfusion",
+      "ABO blood groups",
+      "Transfusion threshold",
+      "Packed red cells",
+      "Platelet transfusion",
+      "Fresh frozen plasma",
+      "Massive transfusion protocol"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 884,
+      "to": 896
+    },
+    "guidelines": [
+      "AABB International Guidelines: red blood cell transfusion thresholds and storage, JAMA 2023",
+      "AABB clinical practice guideline: platelet transfusion, Ann Intern Med 2015",
+      "British Society for Haematology guidelines on the use of platelet transfusions (2017) and plasma components (2018)",
+      "MINT trial: restrictive or liberal transfusion in myocardial infarction and anaemia, N Engl J Med 2023",
+      "PROPPR trial: 1:1:1 versus 1:1:2 transfusion in severe trauma, JAMA 2015",
+      "National Blood Transfusion Council (MoHFW): guidelines for blood donor selection and donor referral, 2017",
+      "DGHS and NACO: transfusion medicine technical manual, 2nd edition"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T14:00:00Z"
+  },
+  "warmup": [
+    "q-trc-abo",
+    "q-trc-threshold"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-trc-groups",
+      "level": 1,
+      "text": "Blood groups and compatibility",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-trc-abo",
+      "content": [
+        {
+          "text": "Of more than 40 blood group systems, two matter at every bedside. In "
+        },
+        {
+          "text": "ABO",
+          "bold": true
+        },
+        {
+          "text": ", people make "
+        },
+        {
+          "text": "naturally occurring IgM antibodies",
+          "bold": true
+        },
+        {
+          "text": " against the A or B antigen they lack, from early childhood, without ever being transfused. These antibodies fix complement, so ABO-incompatible red cells are destroyed "
+        },
+        {
+          "text": "inside the vessels",
+          "bold": true
+        },
+        {
+          "text": " within minutes. That is why an ABO mistake can kill, and why ABO is checked on every unit."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-trc-abo-table",
+      "caption": "ABO groups: who can receive what",
+      "rowHeaders": true,
+      "columns": [
+        "Recipient group",
+        "Antibodies in plasma",
+        "Compatible red cells",
+        "Compatible plasma"
+      ],
+      "rows": [
+        {
+          "id": "r-o",
+          "cells": [
+            "O",
+            "Anti-A and anti-B",
+            "O only",
+            "O, A, B, AB"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "A",
+            "Anti-B",
+            "A, O",
+            "A, AB"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B",
+            "Anti-A",
+            "B, O",
+            "B, AB"
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            "AB",
+            "None",
+            "AB, A, B, O",
+            "AB only"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-trc-rh",
+      "content": [
+        {
+          "text": "RhD",
+          "bold": true
+        },
+        {
+          "text": " is the most immunogenic antigen after A and B, but there is no natural anti-D: it appears only after exposure, through transfusion or pregnancy. Anti-D is IgG, crosses the placenta and causes haemolytic disease of the fetus and newborn. So "
+        },
+        {
+          "text": "RhD-negative girls and women of childbearing age get RhD-negative red cells",
+          "bold": true
+        },
+        {
+          "text": ", and anti-D immunoglobulin is given after a sensitising event in pregnancy. Other antigens (Kell, Kidd, Duffy, MNS) cause trouble mainly in people who have been transfused or pregnant before; anti-Kidd antibodies are notorious for fading below detection and then causing delayed haemolysis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-trc-plasma-pearl",
+      "content": [
+        {
+          "text": "Red cells and plasma follow "
+        },
+        {
+          "text": "opposite rules",
+          "bold": true
+        },
+        {
+          "text": ". Group O red cells can go to anyone (no A or B antigen), but group O plasma carries anti-A and anti-B. "
+        },
+        {
+          "text": "AB plasma is the universal plasma",
+          "bold": true
+        },
+        {
+          "text": ", and O red cells the universal red cells."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-abo",
+      "questionId": "q-trc-abo"
+    },
+    {
+      "type": "text",
+      "id": "b-trc-testing",
+      "content": [
+        {
+          "text": "Before a planned transfusion the laboratory does a "
+        },
+        {
+          "text": "group and screen",
+          "bold": true
+        },
+        {
+          "text": ": ABO and RhD typing of the patient's cells and serum, and an "
+        },
+        {
+          "text": "antibody screen",
+          "bold": true
+        },
+        {
+          "text": " against reagent red cells that carry the important antigens. If the screen is negative, a short immediate-spin or electronic crossmatch confirms ABO compatibility and blood can be issued within minutes. If an antibody is found, it is identified and antigen-negative units are crossmatched by the "
+        },
+        {
+          "text": "indirect antiglobulin test",
+          "bold": true
+        },
+        {
+          "text": ", which takes hours. A sample for crossmatch should be no more than 3 days old in anyone transfused or pregnant in the last 3 months, because new antibodies appear quickly."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-trc-id-trap",
+      "title": "Where people go wrong: the label, not the lab",
+      "content": [
+        {
+          "text": "Most ABO-incompatible transfusions are not laboratory errors but "
+        },
+        {
+          "text": "identification errors",
+          "bold": true
+        },
+        {
+          "text": ": the wrong patient bled, a mislabelled tube, or the right unit hung on the wrong patient. "
+        },
+        {
+          "text": "Label the tube at the bedside, from the patient's wristband, and check identity again at the bedside before spiking the bag.",
+          "bold": true
+        },
+        {
+          "text": " Many hospitals take a second sample before issuing a first-time patient's blood."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-trc-bombay",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Bombay phenotype",
+          "bold": true
+        },
+        {
+          "text": " (Oh) was first described in Mumbai in 1952 and is commoner in western India than elsewhere. These people lack the H antigen, so they type as group O on forward grouping but make a strong "
+        },
+        {
+          "text": "anti-H",
+          "bold": true
+        },
+        {
+          "text": " that destroys ordinary group O cells. Suspect it when an apparent group O patient's serum reacts with O cells. They can receive "
+        },
+        {
+          "text": "only Bombay blood",
+          "bold": true
+        },
+        {
+          "text": ", so blood centres in Mumbai and elsewhere keep a registry of Bombay donors. Many Indian blood centres still use only tube or slide grouping, so "
+        },
+        {
+          "text": "reverse (serum) grouping must always be done",
+          "bold": true
+        },
+        {
+          "text": " to catch it."
+        }
+      ],
+      "sources": [
+        "Bhende et al, a new blood group character related to the ABO system, Lancet 1952",
+        "DGHS and NACO: transfusion medicine technical manual, 2nd edition"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-emergency",
+      "questionId": "q-trc-emergency"
+    },
+    {
+      "type": "heading",
+      "id": "h-trc-red",
+      "level": 1,
+      "text": "Red cells: the components and the threshold",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-trc-components",
+      "caption": "Blood components at a glance",
+      "rowHeaders": true,
+      "columns": [
+        "Component",
+        "Stored",
+        "Usual adult dose and effect",
+        "Main use"
+      ],
+      "rows": [
+        {
+          "id": "r-rbc",
+          "cells": [
+            "Packed red cells",
+            "2 to 6 °C, 35 to 42 days depending on the additive",
+            "One unit raises Hb by about 1 g/dL",
+            "Symptomatic anaemia or bleeding"
+          ]
+        },
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets: random-donor (pooled 4 to 6) or single-donor apheresis",
+            "20 to 24 °C with agitation, 5 days",
+            "One adult dose raises the count by about 20,000 to 40,000/µL",
+            "Bleeding or prophylaxis in low counts"
+          ]
+        },
+        {
+          "id": "r-ffp",
+          "cells": [
+            "Fresh frozen plasma",
+            "Minus 18 °C or colder, up to 1 to 2 years",
+            "10 to 15 mL/kg",
+            "Bleeding with many factor deficiencies"
+          ]
+        },
+        {
+          "id": "r-cryo",
+          "cells": [
+            "Cryoprecipitate",
+            "Minus 18 °C or colder",
+            "About 1 unit per 10 kg; raises fibrinogen about 0.5 to 1 g/L",
+            "Low fibrinogen with bleeding"
+          ]
+        },
+        {
+          "id": "r-wb",
+          "cells": [
+            "Whole blood",
+            "2 to 6 °C",
+            "Red cells plus plasma, few working platelets",
+            "Acute major blood loss where components are not available"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-trc-why",
+      "content": [
+        {
+          "text": "Red cells are given to carry oxygen, not to raise a number. A healthy heart compensates for anaemia by raising cardiac output and extracting more oxygen, and most patients tolerate a haemoglobin of 7 g/dL. Transfusion carries real risks (reactions, circulatory overload, infection, alloimmunisation, iron load) and the blood is scarce. Trials in intensive care, surgery and bleeding consistently found that "
+        },
+        {
+          "text": "a restrictive threshold is as safe as a liberal one",
+          "bold": true
+        },
+        {
+          "text": ", and saves about 40% of units."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-trc-aabb",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "AABB 2023",
+          "bold": true
+        },
+        {
+          "text": " international guideline recommends a "
+        },
+        {
+          "text": "restrictive threshold of 7 g/dL",
+          "bold": true
+        },
+        {
+          "text": " for stable hospitalised adults, including the critically ill. It suggests "
+        },
+        {
+          "text": "7.5 g/dL for cardiac surgery",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "8 g/dL for orthopaedic surgery or pre-existing cardiovascular disease",
+          "bold": true
+        },
+        {
+          "text": ". These thresholds do not apply to active bleeding, acute coronary syndrome, severe thrombocytopenia under treatment for cancer, or chronic transfusion-dependent anaemia such as thalassaemia, where the aim is different."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-trc-acs",
+      "content": [
+        {
+          "text": "Heart disease is the hardest case. The "
+        },
+        {
+          "text": "MINT trial",
+          "bold": true
+        },
+        {
+          "text": " (2023) randomised patients with myocardial infarction and a haemoglobin under 10 g/dL to a liberal (below 10) or restrictive (below 7 or 8) threshold. Death or reinfarction at 30 days was lower with the liberal strategy, but "
+        },
+        {
+          "text": "the difference was not significant",
+          "bold": true
+        },
+        {
+          "text": ". Many cardiologists now aim for about 8 to 10 g/dL during an acute coronary syndrome."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-trc-one",
+      "content": [
+        {
+          "text": "One unit, then reassess.",
+          "bold": true
+        },
+        {
+          "text": " For a stable, non-bleeding patient, give a single unit and check the symptoms and haemoglobin before the next. In an adult, each unit raises the haemoglobin by about 1 g/dL."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-trc-iron-trap",
+      "title": "Where people go wrong: transfusing iron deficiency",
+      "content": [
+        {
+          "text": "A 24-year-old woman with menorrhagia walks into clinic with a haemoglobin of 6.4 g/dL, breathless only on stairs, pulse 92. Two units feel decisive. But she is "
+        },
+        {
+          "text": "stable and compensated, and the cause is iron deficiency",
+          "bold": true
+        },
+        {
+          "text": ": intravenous iron (such as ferric carboxymaltose) raises her haemoglobin within 2 to 3 weeks with none of the transfusion risks. Transfuse for instability or symptoms at rest, not for a number."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-threshold",
+      "questionId": "q-trc-threshold"
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-mint",
+      "questionId": "q-trc-mint"
+    },
+    {
+      "type": "heading",
+      "id": "h-trc-plt",
+      "level": 1,
+      "text": "Platelets, plasma and cryoprecipitate",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-trc-plt",
+      "content": [
+        {
+          "text": "Platelets are stored warm, which keeps them working but lets bacteria grow, so they last only 5 days. For a patient with failing marrow (chemotherapy, leukaemia, aplastic anaemia), "
+        },
+        {
+          "text": "prophylactic platelets are given below 10,000/µL",
+          "bold": true
+        },
+        {
+          "text": " (AABB 2015). Higher counts are wanted before procedures and for bleeding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-trc-plt-table",
+      "caption": "Platelet thresholds in adults (AABB 2015; BSH 2017)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Transfuse if the count is below"
+      ],
+      "rows": [
+        {
+          "id": "r-p1",
+          "cells": [
+            "Stable, no bleeding, marrow failure (prophylaxis)",
+            "10,000/µL"
+          ]
+        },
+        {
+          "id": "r-p2",
+          "cells": [
+            "Central venous catheter",
+            "20,000/µL"
+          ]
+        },
+        {
+          "id": "r-p3",
+          "cells": [
+            "Lumbar puncture",
+            "40,000 to 50,000/µL"
+          ]
+        },
+        {
+          "id": "r-p4",
+          "cells": [
+            "Major surgery, or significant bleeding",
+            "50,000/µL"
+          ]
+        },
+        {
+          "id": "r-p5",
+          "cells": [
+            "Neurosurgery, eye surgery, or bleeding in the brain",
+            "100,000/µL"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-trc-plt-trap",
+      "title": "Where people go wrong: platelets where they harm or waste",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "TTP and heparin-induced thrombocytopenia",
+          "bold": true
+        },
+        {
+          "text": " platelets feed the clots and are avoided unless there is life-threatening bleeding. In "
+        },
+        {
+          "text": "ITP",
+          "bold": true
+        },
+        {
+          "text": " transfused platelets are destroyed within hours, so they are kept for serious bleeding, with IVIG and steroids. In "
+        },
+        {
+          "text": "dengue",
+          "bold": true
+        },
+        {
+          "text": " without bleeding, prophylactic platelets do not prevent bleeding; see the dengue management note."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-plt",
+      "questionId": "q-trc-plt"
+    },
+    {
+      "type": "text",
+      "id": "b-trc-ffp",
+      "content": [
+        {
+          "text": "Fresh frozen plasma contains all the clotting factors. It is used for "
+        },
+        {
+          "text": "bleeding with deficiencies of many factors",
+          "bold": true
+        },
+        {
+          "text": ": massive transfusion, disseminated intravascular coagulation with bleeding, and liver disease with bleeding. It is also the replacement fluid in plasma exchange for TTP. It is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " a volume expander, and it should not be given to correct a mildly raised INR before a procedure: an INR under about 1.8 barely changes with plasma. For warfarin reversal in serious bleeding, "
+        },
+        {
+          "text": "four-factor prothrombin complex concentrate with intravenous vitamin K",
+          "bold": true
+        },
+        {
+          "text": " is faster and better; plasma is the fallback where PCC is not available."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-trc-cryo",
+      "content": [
+        {
+          "text": "Cryoprecipitate",
+          "bold": true
+        },
+        {
+          "text": " is the cold-insoluble part of plasma, rich in "
+        },
+        {
+          "text": "fibrinogen",
+          "bold": true
+        },
+        {
+          "text": ", factor VIII, von Willebrand factor and factor XIII. Its main use is a low fibrinogen with bleeding: below 1.5 g/L in trauma and surgery, and below 2 g/L in postpartum haemorrhage. Fibrinogen concentrate is an alternative where available."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-trc-mods",
+      "content": [
+        {
+          "text": "Modified components prevent specific harms. "
+        },
+        {
+          "text": "Leucoreduction",
+          "bold": true
+        },
+        {
+          "text": " (filtering out white cells) cuts febrile reactions, HLA alloimmunisation and CMV transmission. "
+        },
+        {
+          "text": "Irradiation",
+          "bold": true
+        },
+        {
+          "text": " (25 Gy) stops donor T cells dividing and prevents "
+        },
+        {
+          "text": "transfusion-associated graft-versus-host disease",
+          "bold": true
+        },
+        {
+          "text": "; it is needed for stem cell transplant recipients, Hodgkin lymphoma, patients on purine analogues such as fludarabine, intrauterine transfusion, and "
+        },
+        {
+          "text": "blood from a blood relative",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Washed",
+          "bold": true
+        },
+        {
+          "text": " cells are used for patients with anti-IgA antibodies or repeated severe allergic reactions."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-ffp",
+      "questionId": "q-trc-ffp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-irr",
+      "questionId": "q-trc-irr"
+    },
+    {
+      "type": "heading",
+      "id": "h-trc-massive",
+      "level": 1,
+      "text": "Massive transfusion and the Indian blood supply",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-trc-mtp",
+      "content": [
+        {
+          "text": "Massive transfusion",
+          "bold": true
+        },
+        {
+          "text": " is replacing a blood volume in 24 hours (about 10 units in an adult), or 4 or more units in an hour with ongoing bleeding. Trauma kills through the "
+        },
+        {
+          "text": "lethal triad",
+          "bold": true
+        },
+        {
+          "text": " of coagulopathy, hypothermia and acidosis, to which low ionised calcium is now added. A "
+        },
+        {
+          "text": "massive transfusion protocol",
+          "bold": true
+        },
+        {
+          "text": " releases red cells, plasma and platelets together, in a ratio near "
+        },
+        {
+          "text": "1:1:1",
+          "bold": true
+        },
+        {
+          "text": " (PROPPR trial, 2015), so the team does not wait for laboratory results. Give "
+        },
+        {
+          "text": "tranexamic acid within 3 hours",
+          "bold": true
+        },
+        {
+          "text": " of injury (CRASH-2). Warm all fluids, keep crystalloid to a minimum, and check ionised calcium, potassium and fibrinogen every 30 to 60 minutes; viscoelastic tests (TEG or ROTEM) guide targeted replacement where available."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-trc-calcium",
+      "content": [
+        {
+          "text": "Each unit carries citrate, which binds calcium. In massive transfusion, "
+        },
+        {
+          "text": "check ionised calcium early and replace it",
+          "bold": true
+        },
+        {
+          "text": ": low calcium weakens the heart and worsens bleeding, and it is the commonest metabolic trap in the first hour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-mtp",
+      "questionId": "q-trc-mtp"
+    },
+    {
+      "type": "text",
+      "id": "b-trc-donor",
+      "content": [
+        {
+          "text": "A donor gives about 350 or 450 mL. Under India's "
+        },
+        {
+          "text": "NBTC 2017 donor selection guidelines",
+          "bold": true
+        },
+        {
+          "text": " a donor is 18 to 65 years old, weighs at least 45 kg (for 350 mL; 55 kg for 450 mL) and has a haemoglobin of at least 12.5 g/dL. Whole blood can be given every 3 months by men and every 4 months by women. Every unit is tested for HIV, hepatitis B, hepatitis C, syphilis and malaria; the infection risks and NAT testing are in the transfusion reactions note."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-trc-india",
+      "content": [
+        {
+          "text": "India collects around 1.2 to 1.5 crore units a year. "
+        },
+        {
+          "text": "Paid (professional) donation has been banned since 1998",
+          "bold": true
+        },
+        {
+          "text": ", after a Supreme Court order, and the "
+        },
+        {
+          "text": "National Blood Policy",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "National Blood Transfusion Council (NBTC)",
+          "bold": true
+        },
+        {
+          "text": " aim at "
+        },
+        {
+          "text": "100% voluntary, non-remunerated donation",
+          "bold": true
+        },
+        {
+          "text": ", the safest source. Yet in many hospitals a family is still asked to bring a "
+        },
+        {
+          "text": "replacement donor",
+          "bold": true
+        },
+        {
+          "text": " for each unit used. Replacement donors are more often first-time donors under pressure, with a higher rate of infection markers, and the practice sometimes hides paid donation. NBTC policy discourages demanding a replacement donor as a condition of issuing blood. Many district blood centres still issue whole blood because they lack "
+        },
+        {
+          "text": "component separation",
+          "bold": true
+        },
+        {
+          "text": ", though each unit could serve up to three patients. The "
+        },
+        {
+          "text": "e-RaktKosh",
+          "bold": true
+        },
+        {
+          "text": " portal shows blood stocks across registered blood centres."
+        }
+      ],
+      "sources": [
+        "National Blood Policy, NACO and MoHFW, 2002 (revised 2007)",
+        "NBTC guidelines for blood donor selection and donor referral, 2017",
+        "Supreme Court of India, Common Cause v Union of India, 1996",
+        "e-RaktKosh, MoHFW national blood centre portal"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-trc-wb-trap",
+      "title": "Where people go wrong: whole blood for everything",
+      "content": [
+        {
+          "text": "A child with thalassaemia needs red cells, a dengue patient with bleeding may need platelets, a bleeding cirrhotic may need plasma. Giving each of them "
+        },
+        {
+          "text": "whole blood wastes two components and overloads the circulation",
+          "bold": true
+        },
+        {
+          "text": ". Ask for the component the patient lacks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-trc-india",
+      "questionId": "q-trc-india"
+    },
+    {
+      "type": "summary",
+      "id": "b-trc-summary",
+      "points": [
+        {
+          "id": "p-abo",
+          "text": [
+            {
+              "text": "ABO antibodies are natural IgM: incompatible red cells lyse in the vessels. O red cells to anyone; AB plasma to anyone."
+            }
+          ]
+        },
+        {
+          "id": "p-rh",
+          "text": [
+            {
+              "text": "RhD-negative girls and women of childbearing age get RhD-negative red cells."
+            }
+          ]
+        },
+        {
+          "id": "p-id",
+          "text": [
+            {
+              "text": "Most ABO accidents are identification errors: label at the bedside, check at the bedside."
+            }
+          ]
+        },
+        {
+          "id": "p-thr",
+          "text": [
+            {
+              "text": "AABB 2023: Hb 7 g/dL for stable inpatients; 7.5 cardiac surgery; 8 orthopaedic surgery or cardiovascular disease. One unit, then reassess."
+            }
+          ]
+        },
+        {
+          "id": "p-plt",
+          "text": [
+            {
+              "text": "Platelets: below 10,000 prophylaxis, 20,000 central line, 50,000 surgery or bleeding, 100,000 brain or eye. Avoid in TTP and HIT."
+            }
+          ]
+        },
+        {
+          "id": "p-ffp",
+          "text": [
+            {
+              "text": "Plasma for bleeding with many factor deficiencies; PCC plus vitamin K for warfarin bleeding. Cryo for fibrinogen below 1.5 g/L (2 g/L postpartum)."
+            }
+          ]
+        },
+        {
+          "id": "p-irr",
+          "text": [
+            {
+              "text": "Irradiate for stem cell transplant, Hodgkin, fludarabine, intrauterine, and blood from relatives."
+            }
+          ]
+        },
+        {
+          "id": "p-mtp",
+          "text": [
+            {
+              "text": "Massive transfusion: 1:1:1, tranexamic acid within 3 hours, warm, check calcium."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: no paid donors since 1998; NBTC aims at 100% voluntary donation; replacement donors and whole blood still common."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-trc-abo",
+      "stem": "A group AB, RhD-positive man needs fresh frozen plasma. Group AB plasma is not in stock. Which plasma is compatible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None of the other groups; only AB plasma is compatible"
+        },
+        {
+          "key": "B",
+          "text": "Group O plasma"
+        },
+        {
+          "key": "C",
+          "text": "Group A or group B plasma"
+        },
+        {
+          "key": "D",
+          "text": "Any group, because plasma has no red cells"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "O is the universal donor for red cells, which makes it feel safe, but O plasma carries anti-A and anti-B that attack his A and B cells.",
+          "C": "A and B plasma would suit a group A or group B patient, but A plasma carries anti-B and B plasma carries anti-A, both of which react with his AB cells.",
+          "D": "It is true that plasma has no red cells, but the antibodies in it can still destroy the recipient's red cells."
+        },
+        "whyRight": "Plasma compatibility runs opposite to red cells. An AB patient has both A and B antigens on his cells, so only AB plasma, with no anti-A or anti-B, is fully compatible. In practice, group A plasma with a low anti-B titre is sometimes used in emergencies where AB is not available.",
+        "memoryCues": [
+          "Red cells: O to all. Plasma: AB to all.",
+          "An AB patient takes only AB plasma."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Anti-A and anti-B.",
+          "C": "Anti-B or anti-A.",
+          "D": "Plasma antibodies still matter."
+        },
+        "references": [
+          {
+            "source": "DGHS and NACO: transfusion medicine technical manual, 2nd edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion",
+        "abo"
+      ],
+      "teaches": [
+        "b-trc-abo-table"
+      ]
+    },
+    {
+      "id": "q-trc-emergency",
+      "stem": "A 26-year-old woman arrives in haemorrhagic shock after a road accident. Her group is unknown and blood is needed now. Which red cells should be given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Group O RhD-negative"
+        },
+        {
+          "key": "B",
+          "text": "Group O RhD-positive"
+        },
+        {
+          "key": "C",
+          "text": "Group AB RhD-negative"
+        },
+        {
+          "key": "D",
+          "text": "Wait for a full crossmatch"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "O RhD-positive is used for men and older women when O-negative is scarce, so it is reasonable to reach for, but in a woman of childbearing age it risks anti-D and haemolytic disease in a future pregnancy.",
+          "C": "AB is the universal plasma donor, which is easy to confuse, but AB red cells carry both antigens and would be destroyed by her anti-A or anti-B.",
+          "D": "A full crossmatch is safest in theory, but it takes too long in haemorrhagic shock."
+        },
+        "whyRight": "When the group is unknown, give group O red cells; in girls and women of childbearing age they should be RhD-negative to prevent anti-D. Take a sample before the first unit and switch to group-specific blood as soon as the group is known.",
+        "memoryCues": [
+          "Unknown group, bleeding: O.",
+          "Young woman: O-negative."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Acceptable for men or older women.",
+          "C": "AB is universal for plasma, not red cells.",
+          "D": "Too slow in shock."
+        },
+        "references": [
+          {
+            "source": "DGHS and NACO: transfusion medicine technical manual, 2nd edition"
+          },
+          {
+            "source": "AABB International Guidelines: red blood cell transfusion thresholds and storage, JAMA 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "transfusion",
+        "abo",
+        "emergency"
+      ],
+      "teaches": [
+        "b-trc-rh",
+        "b-trc-abo-table"
+      ]
+    },
+    {
+      "id": "q-trc-threshold",
+      "stem": "A 58-year-old man in the ICU with pneumonia and septic shock, now on reducing noradrenaline, has a haemoglobin of 7.6 g/dL. He has no heart disease and is not bleeding. What should be done about transfusion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No transfusion now; transfuse if the haemoglobin falls below 7 g/dL"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse 2 units to reach 10 g/dL"
+        },
+        {
+          "key": "C",
+          "text": "Transfuse 1 unit because he is in the ICU"
+        },
+        {
+          "key": "D",
+          "text": "Transfuse because he is on a vasopressor"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A haemoglobin of 10 g/dL was the old ICU target and feels protective, but trials showed no benefit and more harm from liberal transfusion.",
+          "C": "ICU patients feel too sick for restraint, but the restrictive threshold of 7 g/dL was tested and holds in the critically ill.",
+          "D": "A vasopressor suggests poor oxygen delivery, but septic shock trials (TRISS) found 7 g/dL as safe as 9 g/dL."
+        },
+        "whyRight": "AABB 2023 recommends a restrictive threshold of 7 g/dL for hospitalised adults including the critically ill, which saves blood with no increase in death or complications. He is above it and not bleeding.",
+        "memoryCues": [
+          "Seven for the stable, even in the ICU.",
+          "One unit, then reassess."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Liberal; no benefit.",
+          "C": "He is above the threshold.",
+          "D": "Septic shock does not change the threshold."
+        },
+        "references": [
+          {
+            "source": "AABB International Guidelines: red blood cell transfusion thresholds and storage, JAMA 2023"
+          },
+          {
+            "source": "TRISS trial: transfusion thresholds in septic shock, N Engl J Med 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "transfusion",
+        "threshold"
+      ],
+      "teaches": [
+        "b-trc-aabb",
+        "b-trc-why"
+      ]
+    },
+    {
+      "id": "q-trc-mint",
+      "stem": "A 71-year-old man with an acute myocardial infarction has a haemoglobin of 7.8 g/dL and is not bleeding. What does current evidence suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A more liberal target, about 8 to 10 g/dL, is reasonable; the restrictive 7 g/dL threshold has not been shown safe in acute MI"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse only below 7 g/dL, as for any inpatient"
+        },
+        {
+          "key": "C",
+          "text": "Never transfuse in acute MI, as it raises blood viscosity"
+        },
+        {
+          "key": "D",
+          "text": "Transfuse to 12 g/dL to maximise oxygen delivery to the heart"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Seven is the right number for most inpatients, which is why it feels safe, but AABB 2023 excluded acute coronary syndrome, and MINT leaned towards a liberal strategy.",
+          "C": "Fears about viscosity and overload are real, but withholding all transfusion in anaemic MI is not supported.",
+          "D": "More oxygen sounds better for an ischaemic heart, but transfusing to normal raises the risk of overload without proven benefit."
+        },
+        "whyRight": "In MINT, a liberal threshold (below 10 g/dL) gave a non-significantly lower rate of death or reinfarction than a restrictive one. AABB 2023 makes no restrictive recommendation for acute coronary syndrome, so many aim for about 8 to 10 g/dL.",
+        "memoryCues": [
+          "The heart is the exception to seven.",
+          "MINT: liberal leaned better, not significantly."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "ACS was excluded from the 7 g/dL recommendation.",
+          "C": "Too absolute.",
+          "D": "Overshoots; overload risk."
+        },
+        "references": [
+          {
+            "source": "MINT trial: restrictive or liberal transfusion in myocardial infarction and anaemia, N Engl J Med 2023"
+          },
+          {
+            "source": "AABB International Guidelines: red blood cell transfusion thresholds and storage, JAMA 2023"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "transfusion",
+        "threshold",
+        "acs"
+      ],
+      "teaches": [
+        "b-trc-acs"
+      ]
+    },
+    {
+      "id": "q-trc-plt",
+      "stem": "A 40-year-old man on induction chemotherapy for acute myeloid leukaemia has a platelet count of 8,000/µL. He is afebrile and not bleeding. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give one adult dose of platelets"
+        },
+        {
+          "key": "B",
+          "text": "No platelets unless he bleeds"
+        },
+        {
+          "key": "C",
+          "text": "Give platelets only if the count falls below 5,000/µL"
+        },
+        {
+          "key": "D",
+          "text": "Give fresh frozen plasma"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Holding platelets until bleeding is right in ITP, which makes it tempting, but in marrow failure prophylaxis below 10,000/µL reduces serious bleeding.",
+          "C": "Some older practice used 5,000, but the standard prophylactic threshold is 10,000/µL.",
+          "D": "Plasma replaces clotting factors, not platelets."
+        },
+        "whyRight": "For hypoproliferative thrombocytopenia from chemotherapy, AABB recommends prophylactic platelets when the count is below 10,000/µL. One adult dose (an apheresis unit or a pool of 4 to 6 random-donor units) is enough.",
+        "memoryCues": [
+          "Marrow failure: ten thousand.",
+          "ITP, TTP, HIT: hold."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Right for ITP, not marrow failure.",
+          "C": "Threshold is 10,000.",
+          "D": "Wrong component."
+        },
+        "references": [
+          {
+            "source": "AABB clinical practice guideline: platelet transfusion, Ann Intern Med 2015"
+          },
+          {
+            "source": "British Society for Haematology guidelines on the use of platelet transfusions (2017) and plasma components (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "transfusion",
+        "platelets"
+      ],
+      "teaches": [
+        "b-trc-plt",
+        "b-trc-plt-table"
+      ]
+    },
+    {
+      "id": "q-trc-ffp",
+      "stem": "A 66-year-old man on warfarin for atrial fibrillation has an intracranial haemorrhage. INR is 3.4. What reverses the warfarin fastest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four-factor prothrombin complex concentrate with intravenous vitamin K"
+        },
+        {
+          "key": "B",
+          "text": "Fresh frozen plasma 15 mL/kg alone"
+        },
+        {
+          "key": "C",
+          "text": "Oral vitamin K alone"
+        },
+        {
+          "key": "D",
+          "text": "Cryoprecipitate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Plasma does contain the missing factors and was the old answer, but it needs thawing and a large volume, and corrects the INR slowly.",
+          "C": "Vitamin K is needed for a lasting effect, but by mouth it takes about a day and cannot stop a bleed now.",
+          "D": "Cryoprecipitate is a clotting product, but it is rich in fibrinogen and factor VIII, not the vitamin K-dependent factors."
+        },
+        "whyRight": "Four-factor PCC replaces factors II, VII, IX and X in a small volume within minutes; intravenous vitamin K keeps the INR down once the PCC wears off. Plasma is the fallback where PCC is not available.",
+        "memoryCues": [
+          "Warfarin bleed: PCC plus IV vitamin K.",
+          "Plasma is the fallback."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Slower and larger volume.",
+          "C": "Too slow alone.",
+          "D": "Fibrinogen, not II, VII, IX, X."
+        },
+        "references": [
+          {
+            "source": "British Society for Haematology guidelines on the use of platelet transfusions (2017) and plasma components (2018)"
+          },
+          {
+            "source": "American College of Cardiology decision pathway on bleeding with oral anticoagulants, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion",
+        "plasma",
+        "warfarin"
+      ],
+      "teaches": [
+        "b-trc-ffp"
+      ]
+    },
+    {
+      "id": "q-trc-irr",
+      "stem": "A 45-year-old man with aplastic anaemia awaiting a stem cell transplant needs red cells. His brother offers to donate. What must be done to the brother's blood?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Irradiate it"
+        },
+        {
+          "key": "B",
+          "text": "Wash it"
+        },
+        {
+          "key": "C",
+          "text": "Nothing extra; a relative's blood is safest"
+        },
+        {
+          "key": "D",
+          "text": "Use it only as whole blood"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Washing removes plasma proteins and helps in IgA deficiency or severe allergy, but it does not stop donor T cells from engrafting.",
+          "C": "Family blood feels safest, but a relative often shares HLA haplotypes, so the recipient fails to reject the donor's T cells, which then attack him.",
+          "D": "Whole blood carries more donor lymphocytes, not fewer."
+        },
+        "whyRight": "Blood from a relative, and any blood for a stem cell transplant candidate, must be irradiated to prevent transfusion-associated graft-versus-host disease, which is almost always fatal. Directed family donation should also be avoided if the patient may later receive a transplant from that relative.",
+        "memoryCues": [
+          "Relative's blood: irradiate.",
+          "TA-GVHD: prevent, because you cannot cure."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For anti-IgA or severe allergy.",
+          "C": "Higher risk, not lower.",
+          "D": "More lymphocytes."
+        },
+        "references": [
+          {
+            "source": "British Society for Haematology guidelines on the use of platelet transfusions (2017) and plasma components (2018)"
+          },
+          {
+            "source": "DGHS and NACO: transfusion medicine technical manual, 2nd edition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion",
+        "irradiation"
+      ],
+      "teaches": [
+        "b-trc-mods"
+      ]
+    },
+    {
+      "id": "q-trc-mtp",
+      "stem": "A 30-year-old man with a crushed pelvis is in haemorrhagic shock, injured 1 hour ago. The massive transfusion protocol is activated. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Red cells, plasma and platelets near 1:1:1, tranexamic acid now, warm fluids, and check ionised calcium"
+        },
+        {
+          "key": "B",
+          "text": "Two litres of crystalloid first, then red cells only"
+        },
+        {
+          "key": "C",
+          "text": "Red cells only until the INR comes back"
+        },
+        {
+          "key": "D",
+          "text": "Tranexamic acid only if bleeding continues beyond 6 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Crystalloid first was the old teaching, which is why it feels standard, but large volumes dilute clotting factors and worsen the coagulopathy.",
+          "C": "Waiting for the INR feels evidence-based, but results lag far behind a bleeding patient.",
+          "D": "Tranexamic acid works only early; after 3 hours it may harm."
+        },
+        "whyRight": "Damage-control resuscitation gives balanced components near 1:1:1 (PROPPR), tranexamic acid within 3 hours (CRASH-2), minimal crystalloid, warming, and replacement of calcium, which citrate binds.",
+        "memoryCues": [
+          "Bleeding to death: 1:1:1, TXA within 3 hours.",
+          "Warm, and check calcium."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Dilutional coagulopathy.",
+          "C": "Too slow.",
+          "D": "TXA works within 3 hours."
+        },
+        "references": [
+          {
+            "source": "PROPPR trial: 1:1:1 versus 1:1:2 transfusion in severe trauma, JAMA 2015"
+          },
+          {
+            "source": "CRASH-2: tranexamic acid in bleeding trauma patients, Lancet 2010"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion",
+        "massive"
+      ],
+      "teaches": [
+        "b-trc-mtp"
+      ]
+    },
+    {
+      "id": "q-trc-india",
+      "stem": "Under India's national blood policy, which source of blood is considered safest and is the policy target?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Voluntary, non-remunerated donors"
+        },
+        {
+          "key": "B",
+          "text": "Replacement donors from the patient's family"
+        },
+        {
+          "key": "C",
+          "text": "Professional (paid) donors with negative tests"
+        },
+        {
+          "key": "D",
+          "text": "Directed donation from the patient's own siblings"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Replacement donors are common and family feels trustworthy, but they donate under pressure and have higher rates of infection markers.",
+          "C": "Negative tests sound reassuring, but paid donation has been banned in India since 1998 because paid donors carried far more infections, and tests miss the window period.",
+          "D": "Siblings feel safest, but a relative's blood carries the risk of transfusion-associated GVHD and must be irradiated."
+        },
+        "whyRight": "The National Blood Policy and NBTC aim at 100% voluntary non-remunerated blood donation. Regular voluntary donors have the lowest rate of transfusion-transmissible infection.",
+        "memoryCues": [
+          "Safest blood: voluntary, unpaid, regular.",
+          "Paid donation: banned since 1998."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Discouraged; higher infection markers.",
+          "C": "Banned.",
+          "D": "GVHD risk; needs irradiation."
+        },
+        "references": [
+          {
+            "source": "National Blood Policy, NACO and MoHFW, 2002"
+          },
+          {
+            "source": "National Blood Transfusion Council (MoHFW): guidelines for blood donor selection and donor referral, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "transfusion",
+        "india"
+      ],
+      "teaches": [
+        "b-trc-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-trc-abo-ab",
+      "front": "Why do ABO mismatches cause intravascular haemolysis?",
+      "back": "Anti-A and anti-B are naturally occurring IgM antibodies that fix complement.",
+      "sourceBlockId": "b-trc-abo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-universal",
+      "front": "Universal red cell donor and universal plasma donor?",
+      "back": "Red cells: group O. Plasma: group AB.",
+      "sourceBlockId": "b-trc-plasma-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-rhneg",
+      "front": "Who must get RhD-negative red cells?",
+      "back": "RhD-negative girls and women of childbearing age.",
+      "sourceBlockId": "b-trc-rh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-kidd",
+      "front": "Which antibody is notorious for fading and causing delayed haemolysis?",
+      "back": "Anti-Kidd (Jk).",
+      "sourceBlockId": "b-trc-rh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-bombay",
+      "front": "Bombay phenotype?",
+      "back": "No H antigen; types as O but has anti-H; can receive only Bombay blood. Found by reverse grouping.",
+      "sourceBlockId": "b-trc-bombay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-1unit",
+      "front": "Effect of one unit of red cells in an adult?",
+      "back": "Raises Hb by about 1 g/dL.",
+      "sourceBlockId": "b-trc-one",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-aabb",
+      "front": "AABB 2023 red cell thresholds?",
+      "back": "7 g/dL stable inpatients (including ICU); 7.5 cardiac surgery; 8 orthopaedic surgery or cardiovascular disease.",
+      "sourceBlockId": "b-trc-aabb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-storage",
+      "front": "Storage of red cells and platelets?",
+      "back": "Red cells 2 to 6 °C for 35 to 42 days; platelets 20 to 24 °C with agitation for 5 days.",
+      "sourceBlockId": "b-trc-components",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-mint",
+      "front": "MINT trial result?",
+      "back": "In MI with Hb under 10, a liberal threshold gave a non-significantly lower rate of death or reinfarction.",
+      "sourceBlockId": "b-trc-acs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-pltthr",
+      "front": "Platelet thresholds?",
+      "back": "Prophylaxis 10,000; central line 20,000; LP 40,000 to 50,000; surgery or bleeding 50,000; brain or eye 100,000 per µL.",
+      "sourceBlockId": "b-trc-plt-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-pltavoid",
+      "front": "When are platelets avoided?",
+      "back": "TTP and HIT (unless life-threatening bleeding); ITP only for serious bleeding.",
+      "sourceBlockId": "b-trc-plt-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-cryo",
+      "front": "What is in cryoprecipitate?",
+      "back": "Fibrinogen, factor VIII, von Willebrand factor, factor XIII. Used for fibrinogen below 1.5 g/L with bleeding (2 g/L postpartum).",
+      "sourceBlockId": "b-trc-cryo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-irr",
+      "front": "Indications for irradiated blood?",
+      "back": "Stem cell transplant, Hodgkin lymphoma, purine analogues (fludarabine), intrauterine transfusion, blood from relatives.",
+      "sourceBlockId": "b-trc-mods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-mtp",
+      "front": "Massive transfusion essentials?",
+      "back": "Red cells, plasma, platelets near 1:1:1; tranexamic acid within 3 hours; warm; check ionised calcium.",
+      "sourceBlockId": "b-trc-mtp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-citrate",
+      "front": "Why give calcium in massive transfusion?",
+      "back": "Citrate in each unit binds ionised calcium.",
+      "sourceBlockId": "b-trc-calcium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-donor",
+      "front": "NBTC 2017 donor criteria?",
+      "back": "Age 18 to 65; weight 45 kg (350 mL) or 55 kg (450 mL); Hb 12.5 g/dL; interval 3 months men, 4 months women.",
+      "sourceBlockId": "b-trc-donor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-paid",
+      "front": "Since when is paid blood donation banned in India?",
+      "back": "1998, after a Supreme Court order.",
+      "sourceBlockId": "b-trc-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-trc-target",
+      "front": "India's blood policy target?",
+      "back": "100% voluntary non-remunerated blood donation.",
+      "sourceBlockId": "b-trc-india",
+      "kind": "manual"
+    }
+  ]
+}

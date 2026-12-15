@@ -1,0 +1,2706 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "antithrombotic-doacs-procedures",
+    "title": "DOACs, fibrinolytics and anticoagulants around procedures",
+    "book": "harrisons-21e",
+    "chapter": 118,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "DOACs",
+      "NOACs",
+      "Apixaban",
+      "Rivaroxaban",
+      "Dabigatran",
+      "Edoxaban",
+      "Thrombolysis",
+      "Tenecteplase",
+      "Streptokinase",
+      "Bridging anticoagulation",
+      "Perioperative anticoagulation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 924,
+      "to": 940
+    },
+    "guidelines": [
+      "ESC Guidelines for atrial fibrillation, 2024",
+      "EHRA practical guide on the use of NOACs in AF, 2021",
+      "CHEST guideline on perioperative management of antithrombotic therapy, 2022",
+      "ESC Guidelines for the management of acute coronary syndromes, 2023",
+      "AHA/ASA guideline for the early management of acute ischaemic stroke, 2019",
+      "ASRA guidelines on regional anaesthesia in the patient receiving antithrombotic therapy, 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-dc-contra",
+    "q-dc-bridge"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dc-drugs",
+      "level": 1,
+      "text": "The DOACs: which one, and at what dose",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dc-what",
+      "content": [
+        {
+          "text": "The direct oral anticoagulants block one clotting enzyme directly, without antithrombin. "
+        },
+        {
+          "text": "Dabigatran",
+          "bold": true
+        },
+        {
+          "text": " inhibits "
+        },
+        {
+          "text": "thrombin",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "rivaroxaban, apixaban and edoxaban",
+          "bold": true
+        },
+        {
+          "text": " inhibit "
+        },
+        {
+          "text": "factor Xa",
+          "bold": true
+        },
+        {
+          "text": ". They work within 2 to 4 hours, wear off within 1 to 3 days, need no routine monitoring and have few food interactions. In trials against warfarin in AF and VTE they were at least as effective and caused "
+        },
+        {
+          "text": "about half the intracranial bleeding",
+          "bold": true
+        },
+        {
+          "text": ". For most patients with non-valvular AF or VTE they are now the first choice."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-table",
+      "caption": "DOAC doses and the kidney (non-valvular AF; VTE doses differ)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Renal clearance",
+        "Usual AF dose",
+        "Dose reduction or avoid"
+      ],
+      "rows": [
+        {
+          "id": "r-dabi",
+          "cells": [
+            [
+              {
+                "text": "Dabigatran"
+              }
+            ],
+            [
+              {
+                "text": "About 80%"
+              }
+            ],
+            [
+              {
+                "text": "150 mg twice daily"
+              }
+            ],
+            [
+              {
+                "text": "110 mg twice daily if 80 or over, on verapamil or at high bleeding risk; "
+              },
+              {
+                "text": "avoid if CrCl under 30",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-riva",
+          "cells": [
+            [
+              {
+                "text": "Rivaroxaban"
+              }
+            ],
+            [
+              {
+                "text": "About 35%"
+              }
+            ],
+            [
+              {
+                "text": "20 mg once daily "
+              },
+              {
+                "text": "with the evening meal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "15 mg once daily if CrCl 15 to 49; avoid under 15"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-apix",
+          "cells": [
+            [
+              {
+                "text": "Apixaban"
+              }
+            ],
+            [
+              {
+                "text": "About 27%"
+              }
+            ],
+            [
+              {
+                "text": "5 mg twice daily"
+              }
+            ],
+            [
+              {
+                "text": "2.5 mg twice daily if "
+              },
+              {
+                "text": "two of three",
+                "bold": true
+              },
+              {
+                "text": ": age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-edox",
+          "cells": [
+            [
+              {
+                "text": "Edoxaban"
+              }
+            ],
+            [
+              {
+                "text": "About 50%"
+              }
+            ],
+            [
+              {
+                "text": "60 mg once daily"
+              }
+            ],
+            [
+              {
+                "text": "30 mg once daily if CrCl 15 to 50, weight 60 kg or less, or a strong P-gp inhibitor"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dc-cg",
+      "content": [
+        {
+          "text": "Dose DOACs by Cockcroft-Gault creatinine clearance using actual body weight, not by eGFR.",
+          "bold": true
+        },
+        {
+          "text": " The trials used it, and eGFR overestimates clearance in small elderly patients. Recheck kidney function at least yearly, and every 3 to 6 months if CrCl is under 60."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-vte",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "VTE",
+          "bold": true
+        },
+        {
+          "text": ", rivaroxaban (15 mg twice daily for 3 weeks, then 20 mg daily) and apixaban (10 mg twice daily for 7 days, then 5 mg twice daily) can be started alone, without heparin. Dabigatran and edoxaban need 5 days of a parenteral anticoagulant first. After 6 months, a reduced dose (apixaban 2.5 mg twice daily or rivaroxaban 10 mg daily) is used for extended prevention. The whole VTE plan, including duration and cancer, sits in the VTE treatment note."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dc-underdose-trap",
+      "title": "Where people go wrong: the wrong reduced dose",
+      "content": [
+        {
+          "text": "An 82-year-old woman weighing 64 kg with creatinine 1.1 mg/dL is given apixaban 2.5 mg twice daily \"because she is old\". She meets only "
+        },
+        {
+          "text": "one",
+          "bold": true
+        },
+        {
+          "text": " of the three criteria, so she needs "
+        },
+        {
+          "text": "5 mg twice daily",
+          "bold": true
+        },
+        {
+          "text": ". Off-label under-dosing is common in Asian practice and is linked to more strokes without less bleeding. Apply the label criteria exactly."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dc-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mech",
+          "text": [
+            {
+              "text": "Mechanical heart valves",
+              "bold": true
+            },
+            {
+              "text": " (RE-ALIGN: more valve thrombosis and bleeding with dabigatran)."
+            }
+          ]
+        },
+        {
+          "id": "i-ms",
+          "text": [
+            {
+              "text": "Moderate or severe rheumatic mitral stenosis",
+              "bold": true
+            },
+            {
+              "text": " with AF (INVICTUS: a VKA did better than rivaroxaban)."
+            }
+          ]
+        },
+        {
+          "id": "i-aps",
+          "text": [
+            {
+              "text": "Triple-positive antiphospholipid syndrome",
+              "bold": true
+            },
+            {
+              "text": " (TRAPS: more arterial clots on rivaroxaban)."
+            }
+          ]
+        },
+        {
+          "id": "i-preg",
+          "text": [
+            {
+              "text": "Pregnancy and breastfeeding.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-renal",
+          "text": [
+            {
+              "text": "Severe kidney failure",
+              "bold": true
+            },
+            {
+              "text": " below each drug's limit; dialysis only with specialist input."
+            }
+          ]
+        },
+        {
+          "id": "i-liver",
+          "text": [
+            {
+              "text": "Child-Pugh C cirrhosis",
+              "bold": true
+            },
+            {
+              "text": " (and B for rivaroxaban)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-dose",
+      "questionId": "q-dc-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-contra",
+      "questionId": "q-dc-contra"
+    },
+    {
+      "type": "heading",
+      "id": "h-dc-safety",
+      "level": 1,
+      "text": "Interactions, bleeding risk and reversal",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dc-interact",
+      "content": [
+        {
+          "text": "DOACs are carried out of gut cells by "
+        },
+        {
+          "text": "P-glycoprotein",
+          "bold": true
+        },
+        {
+          "text": ", and the Xa inhibitors are also broken down by "
+        },
+        {
+          "text": "CYP3A4",
+          "bold": true
+        },
+        {
+          "text": ". Drugs that "
+        },
+        {
+          "text": "induce",
+          "bold": true
+        },
+        {
+          "text": " both ("
+        },
+        {
+          "text": "rifampicin",
+          "bold": true
+        },
+        {
+          "text": ", carbamazepine, phenytoin, phenobarbital, St John's wort) can cut DOAC levels by half or more: avoid the combination. Strong "
+        },
+        {
+          "text": "inhibitors",
+          "bold": true
+        },
+        {
+          "text": " of both (ketoconazole, itraconazole, HIV protease inhibitors such as ritonavir) raise levels and bleeding: avoid or reduce. Verapamil, amiodarone, dronedarone and clarithromycin are moderate and usually managed with care or dose reduction."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dc-india",
+      "content": [
+        {
+          "text": "Two Indian problems meet here. "
+        },
+        {
+          "text": "TB with AF or VTE",
+          "bold": true
+        },
+        {
+          "text": ": rifampicin makes every DOAC unreliable, so use "
+        },
+        {
+          "text": "LMWH or a carefully titrated VKA",
+          "bold": true
+        },
+        {
+          "text": " during rifampicin treatment, or a rifampicin-free regimen where the TB team allows. "
+        },
+        {
+          "text": "Rheumatic heart disease",
+          "bold": true
+        },
+        {
+          "text": " remains common, and AF with moderate or severe mitral stenosis needs a VKA, not a DOAC. Generic DOACs are now inexpensive in India, which has removed much of the old cost argument for warfarin in non-valvular AF."
+        }
+      ],
+      "sources": [
+        "INVICTUS trial (Connolly SJ et al., NEJM 2022)",
+        "NTEP Technical and Operational Guidelines: drug interactions of rifampicin",
+        "EHRA practical guide on the use of NOACs in AF, 2021"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-bleed",
+      "content": [
+        {
+          "text": "The yearly risk of "
+        },
+        {
+          "text": "major bleeding",
+          "bold": true
+        },
+        {
+          "text": " on any oral anticoagulant is around 2 to 3%. A bleeding score such as "
+        },
+        {
+          "text": "HAS-BLED",
+          "bold": true
+        },
+        {
+          "text": " (see the AF stroke prevention note) is used to find and fix "
+        },
+        {
+          "text": "modifiable",
+          "bold": true
+        },
+        {
+          "text": " risks, not to deny anticoagulation: uncontrolled blood pressure, a labile INR, alcohol excess, NSAIDs and antiplatelets taken without a clear reason. Adding aspirin to an anticoagulant in stable coronary disease adds bleeding without fewer events; after a year from an ACS or stent, the anticoagulant alone is usually enough."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-reverse",
+      "caption": "Reversal at a glance (full plan in the DIC and reversal note)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Specific reversal",
+        "Fallback"
+      ],
+      "rows": [
+        {
+          "id": "r-r-dabi",
+          "cells": [
+            [
+              {
+                "text": "Dabigatran"
+              }
+            ],
+            [
+              {
+                "text": "Idarucizumab",
+                "bold": true
+              },
+              {
+                "text": " 5 g IV"
+              }
+            ],
+            [
+              {
+                "text": "Dialysis removes it; PCC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-xa",
+          "cells": [
+            [
+              {
+                "text": "Apixaban, rivaroxaban, edoxaban"
+              }
+            ],
+            [
+              {
+                "text": "Andexanet alfa",
+                "bold": true
+              },
+              {
+                "text": ", where available"
+              }
+            ],
+            [
+              {
+                "text": "4F-PCC",
+                "bold": true
+              },
+              {
+                "text": " about 50 units/kg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-warf",
+          "cells": [
+            [
+              {
+                "text": "Warfarin, acenocoumarol"
+              }
+            ],
+            [
+              {
+                "text": "4F-PCC plus IV vitamin K",
+                "bold": true
+              },
+              {
+                "text": " 5 to 10 mg"
+              }
+            ],
+            [
+              {
+                "text": "Plasma if PCC is unavailable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-ufh",
+          "cells": [
+            [
+              {
+                "text": "UFH"
+              }
+            ],
+            [
+              {
+                "text": "Protamine",
+                "bold": true
+              },
+              {
+                "text": " 1 mg per 100 units"
+              }
+            ],
+            [
+              {
+                "text": "Stop the infusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-r-lmwh",
+          "cells": [
+            [
+              {
+                "text": "LMWH"
+              }
+            ],
+            [
+              {
+                "text": "Protamine, partial"
+              }
+            ],
+            [
+              {
+                "text": "Time"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dc-level-pearl",
+      "content": [
+        {
+          "text": "A normal PT or aPTT does not mean a DOAC has gone.",
+          "bold": true
+        },
+        {
+          "text": " Apixaban barely moves either. If you must know, ask for a drug-calibrated anti-Xa level (for the Xa inhibitors) or a dilute thrombin time (for dabigatran); a normal ordinary thrombin time does exclude meaningful dabigatran. Otherwise go by the time since the last dose and the kidneys."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-inter",
+      "questionId": "q-dc-inter"
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-level",
+      "questionId": "q-dc-level"
+    },
+    {
+      "type": "heading",
+      "id": "h-dc-lytics",
+      "level": 1,
+      "text": "Fibrinolytic drugs",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dc-lytic-mech",
+      "content": [
+        {
+          "text": "Fibrinolytics turn "
+        },
+        {
+          "text": "plasminogen into plasmin",
+          "bold": true
+        },
+        {
+          "text": ", which digests fibrin and dissolves a fresh clot. "
+        },
+        {
+          "text": "Streptokinase",
+          "bold": true
+        },
+        {
+          "text": " is a bacterial protein that is not fibrin-specific: it depletes circulating fibrinogen, is antigenic and causes hypotension and allergy, and antibodies after one course make a second course within months or years ineffective. "
+        },
+        {
+          "text": "Alteplase",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "reteplase",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "tenecteplase",
+          "bold": true
+        },
+        {
+          "text": " are tissue plasminogen activators that are more "
+        },
+        {
+          "text": "fibrin-specific",
+          "bold": true
+        },
+        {
+          "text": ". Tenecteplase is the most fibrin-specific and has the longest half-life, so it is given as a "
+        },
+        {
+          "text": "single bolus",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-lytic-table",
+      "caption": "Fibrinolytic doses by indication",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "STEMI",
+        "Acute ischaemic stroke",
+        "Massive PE"
+      ],
+      "rows": [
+        {
+          "id": "r-sk",
+          "cells": [
+            [
+              {
+                "text": "Streptokinase"
+              }
+            ],
+            [
+              {
+                "text": "1.5 million units over 30 to 60 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Not used"
+              }
+            ],
+            [
+              {
+                "text": "Not a first choice"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tpa",
+          "cells": [
+            [
+              {
+                "text": "Alteplase"
+              }
+            ],
+            [
+              {
+                "text": "Accelerated: 15 mg bolus, 0.75 mg/kg over 30 minutes, 0.5 mg/kg over 60 minutes (max 100 mg)"
+              }
+            ],
+            [
+              {
+                "text": "0.9 mg/kg (max 90 mg): 10% bolus, rest over 60 minutes"
+              }
+            ],
+            [
+              {
+                "text": "100 mg over 2 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tnk",
+          "cells": [
+            [
+              {
+                "text": "Tenecteplase"
+              }
+            ],
+            [
+              {
+                "text": "Single weight-based bolus, 30 to 50 mg (half dose if 75 or over)"
+              }
+            ],
+            [
+              {
+                "text": "0.25 mg/kg single bolus (max 25 mg)"
+              }
+            ],
+            [
+              {
+                "text": "Weight-based bolus, off label"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rpa",
+          "cells": [
+            [
+              {
+                "text": "Reteplase"
+              }
+            ],
+            [
+              {
+                "text": "10 units, then 10 units 30 minutes later"
+              }
+            ],
+            [
+              {
+                "text": "Not standard"
+              }
+            ],
+            [
+              {
+                "text": "Not standard"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dc-lytic-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ich",
+          "text": [
+            {
+              "text": "Any previous "
+            },
+            {
+              "text": "intracranial haemorrhage",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-stroke",
+          "text": [
+            {
+              "text": "Ischaemic stroke within 3 months",
+              "bold": true
+            },
+            {
+              "text": " (unless this is the stroke being treated)."
+            }
+          ]
+        },
+        {
+          "id": "i-lesion",
+          "text": [
+            {
+              "text": "Known "
+            },
+            {
+              "text": "structural cerebral vascular lesion",
+              "bold": true
+            },
+            {
+              "text": " or "
+            },
+            {
+              "text": "intracranial tumour",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-bleed",
+          "text": [
+            {
+              "text": "Active bleeding",
+              "bold": true
+            },
+            {
+              "text": " or bleeding tendency (menstruation excepted)."
+            }
+          ]
+        },
+        {
+          "id": "i-dissect",
+          "text": [
+            {
+              "text": "Suspected aortic dissection",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-head",
+          "text": [
+            {
+              "text": "Significant head or facial trauma",
+              "bold": true
+            },
+            {
+              "text": " or brain or spinal surgery within about 3 months."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-lytic-bleed",
+      "content": [
+        {
+          "text": "About 1% of patients given a fibrinolytic for STEMI have an "
+        },
+        {
+          "text": "intracranial haemorrhage",
+          "bold": true
+        },
+        {
+          "text": "; older age, low weight, female sex and high blood pressure raise the risk. If a patient bleeds seriously during or after lysis: stop the infusion and any heparin, give "
+        },
+        {
+          "text": "cryoprecipitate",
+          "bold": true
+        },
+        {
+          "text": " to restore fibrinogen, consider "
+        },
+        {
+          "text": "tranexamic acid",
+          "bold": true
+        },
+        {
+          "text": ", and reverse heparin with protamine. Angioedema can follow alteplase, more often in patients on ACE inhibitors."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dc-india-lytic",
+      "content": [
+        {
+          "text": "Where a cath lab cannot be reached in time, India relies on "
+        },
+        {
+          "text": "pharmaco-invasive",
+          "bold": true
+        },
+        {
+          "text": " STEMI care: lysis at the first hospital, then transfer for angiography within 2 to 24 hours. State programmes (such as the Tamil Nadu and Kerala STEMI networks) built hub-and-spoke systems on this model. "
+        },
+        {
+          "text": "Tenecteplase",
+          "bold": true
+        },
+        {
+          "text": ", now made in India, is the usual agent in such networks, and streptokinase is still given in many district hospitals. A patient who has had streptokinase before should get a tissue plasminogen activator next time."
+        }
+      ],
+      "sources": [
+        "STEMI India: Tamil Nadu STEMI programme (Alexander T et al., JAMA Cardiology 2017)",
+        "Cardiological Society of India consensus on STEMI care"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-lyticci",
+      "questionId": "q-dc-lyticci"
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-sk",
+      "questionId": "q-dc-sk"
+    },
+    {
+      "type": "heading",
+      "id": "h-dc-periop",
+      "level": 1,
+      "text": "Stopping and restarting around a procedure",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dc-periop-steps",
+      "content": [
+        {
+          "text": "Plan in three steps. "
+        },
+        {
+          "text": "Classify the procedure's bleeding risk",
+          "bold": true
+        },
+        {
+          "text": ": minimal (most dental work, cataract, skin surgery, diagnostic endoscopy), low to moderate, or high (major abdominal, cardiac, orthopaedic or neurosurgery, neuraxial anaesthesia, polypectomy of large polyps). "
+        },
+        {
+          "text": "Classify the patient's clot risk",
+          "bold": true
+        },
+        {
+          "text": " while off the drug. Then "
+        },
+        {
+          "text": "match the drug",
+          "bold": true
+        },
+        {
+          "text": " to a stop-and-restart schedule. Minimal-risk procedures go ahead without stopping."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-pause",
+      "caption": "DOAC interruption (PAUSE schedule)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug and kidneys",
+        "Last dose before low or moderate bleed-risk procedure",
+        "Last dose before high bleed-risk procedure",
+        "Restart"
+      ],
+      "rows": [
+        {
+          "id": "r-xa",
+          "cells": [
+            [
+              {
+                "text": "Apixaban, rivaroxaban, edoxaban"
+              }
+            ],
+            [
+              {
+                "text": "Skip "
+              },
+              {
+                "text": "1 day",
+                "bold": true
+              },
+              {
+                "text": " (last dose 2 days before)"
+              }
+            ],
+            [
+              {
+                "text": "Skip "
+              },
+              {
+                "text": "2 days",
+                "bold": true
+              },
+              {
+                "text": " (last dose 3 days before)"
+              }
+            ],
+            [
+              {
+                "text": "24 hours after low risk; 48 to 72 hours after high risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dabi50",
+          "cells": [
+            [
+              {
+                "text": "Dabigatran, CrCl 50 or more"
+              }
+            ],
+            [
+              {
+                "text": "Skip 1 day"
+              }
+            ],
+            [
+              {
+                "text": "Skip 2 days"
+              }
+            ],
+            [
+              {
+                "text": "As above"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dabi-low",
+          "cells": [
+            [
+              {
+                "text": "Dabigatran, CrCl under 50"
+              }
+            ],
+            [
+              {
+                "text": "Skip 2 days"
+              }
+            ],
+            [
+              {
+                "text": "Skip "
+              },
+              {
+                "text": "4 days",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "As above"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dc-pause-pearl",
+      "content": [
+        {
+          "text": "DOACs are never bridged.",
+          "bold": true
+        },
+        {
+          "text": " In PAUSE, more than 3,000 AF patients stopped their DOAC on this simple schedule with no heparin and no pre-operative levels: major bleeding was under 2% and stroke or embolism under 1%. A DOAC wears off and comes back on faster than any bridge."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-warf-periop",
+      "content": [
+        {
+          "text": "Warfarin",
+          "bold": true
+        },
+        {
+          "text": " is stopped "
+        },
+        {
+          "text": "5 days",
+          "bold": true
+        },
+        {
+          "text": " before a procedure that needs it stopped; check the INR the day before (1.5 or less is usually acceptable; give a small dose of oral vitamin K if it is higher). Restart the usual dose the evening of surgery or the next day, once bleeding is controlled. In the "
+        },
+        {
+          "text": "BRIDGE",
+          "bold": true
+        },
+        {
+          "text": " trial, AF patients who received LMWH bridging had "
+        },
+        {
+          "text": "no fewer strokes",
+          "bold": true
+        },
+        {
+          "text": " but about "
+        },
+        {
+          "text": "twice the major bleeding",
+          "bold": true
+        },
+        {
+          "text": " of those who received none."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dc-bridge",
+      "caption": "Who still gets bridging with LMWH when warfarin stops",
+      "rowHeaders": true,
+      "columns": [
+        "Bridge (high clot risk)",
+        "Do not bridge"
+      ],
+      "rows": [
+        {
+          "id": "r-valve",
+          "cells": [
+            [
+              {
+                "text": "Mechanical mitral valve",
+                "bold": true
+              },
+              {
+                "text": ", an older caged-ball or tilting-disc valve, or any mechanical valve with a recent stroke"
+              }
+            ],
+            [
+              {
+                "text": "Bileaflet mechanical aortic valve without other risk factors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stroke",
+          "cells": [
+            [
+              {
+                "text": "Stroke or TIA within 3 months"
+              }
+            ],
+            [
+              {
+                "text": "AF without a recent stroke, whatever the CHA2DS2-VASc (most patients)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vte",
+          "cells": [
+            [
+              {
+                "text": "VTE within 3 months, or a severe thrombophilia"
+              }
+            ],
+            [
+              {
+                "text": "VTE more than 12 months ago"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dc-bridge-trap",
+      "title": "Where people go wrong: bridging everybody",
+      "content": [
+        {
+          "text": "A 70-year-old on warfarin for AF with a CHA2DS2-VASc of 4 is admitted 5 days early for a hernia repair and given full-dose enoxaparin. He bleeds into the wound. "
+        },
+        {
+          "text": "For AF without a recent stroke or a mechanical valve, stop warfarin and do not bridge.",
+          "bold": true
+        },
+        {
+          "text": " Bridging, when used, starts 3 days before, stops 24 hours before surgery, and restarts 48 to 72 hours after high bleed-risk surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dc-neuraxial",
+      "content": [
+        {
+          "text": "Spinal and epidural anaesthesia carry a risk of "
+        },
+        {
+          "text": "spinal haematoma",
+          "bold": true
+        },
+        {
+          "text": " and paralysis. Allow at least "
+        },
+        {
+          "text": "12 hours",
+          "bold": true
+        },
+        {
+          "text": " after a prophylactic LMWH dose and "
+        },
+        {
+          "text": "24 hours",
+          "bold": true
+        },
+        {
+          "text": " after a treatment dose before a needle or catheter; for DOACs follow the high bleed-risk schedule. Aspirin alone is not a bar to a neuraxial block."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-dc-lesson",
+      "title": "Hip replacement on apixaban",
+      "minutes": 6,
+      "reason": "Periprocedural plans are a short chain of decisions: the procedure's bleeding risk, the drug's schedule, whether to bridge and when to restart. Making each call for one patient teaches the order and stops reflex bridging better than the tables.",
+      "intro": "Plan one patient's anticoagulant around an elective operation, then compare a warfarin patient.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "74-year-old",
+          "bold": true
+        },
+        {
+          "text": " man with non-valvular AF takes "
+        },
+        {
+          "text": "apixaban 5 mg twice daily",
+          "bold": true
+        },
+        {
+          "text": ". CHA2DS2-VASc 3, no stroke ever. Creatinine clearance 52 mL/min. He is booked for an "
+        },
+        {
+          "text": "elective total hip replacement",
+          "bold": true
+        },
+        {
+          "text": " under spinal anaesthesia next Thursday."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-dc-risk",
+          "prompt": "First, practise on other procedures. Which can go ahead without stopping an anticoagulant, and which need it stopped?",
+          "hint": "Think about whether bleeding can be seen and pressed.",
+          "why": "Bleeding that can be seen and compressed (teeth, skin, lens) is minimal risk; deep surgery, spinal needles and large polypectomies are not.",
+          "bins": [
+            {
+              "id": "bin-dc-cont",
+              "label": "Continue the drug"
+            },
+            {
+              "id": "bin-dc-stop",
+              "label": "Stop the drug"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-dc-tooth",
+              "text": "Single tooth extraction with local haemostasis",
+              "bin": "bin-dc-cont",
+              "why": "Minimal risk; use tranexamic acid mouthwash and local measures."
+            },
+            {
+              "id": "it-dc-cat",
+              "text": "Cataract surgery",
+              "bin": "bin-dc-cont",
+              "why": "Minimal risk; the lens is avascular."
+            },
+            {
+              "id": "it-dc-hip",
+              "text": "Total hip replacement under spinal anaesthesia",
+              "bin": "bin-dc-stop",
+              "why": "Major orthopaedic surgery and a neuraxial block: high bleed risk."
+            },
+            {
+              "id": "it-dc-polyp",
+              "text": "Removal of a 25 mm colonic polyp",
+              "bin": "bin-dc-stop",
+              "why": "Large polypectomy bleeds, sometimes days later."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dc-when",
+          "prompt": "For his hip replacement on Thursday morning, when is his last apixaban dose?",
+          "hint": "High bleed risk, and a spinal needle.",
+          "why": "High bleed-risk surgery on an Xa inhibitor: **skip 2 full days** (Tuesday and Wednesday), so the last dose is on **Monday**, three days before. In PAUSE, residual levels were negligible with this schedule, which also satisfies the spinal anaesthetist.",
+          "options": [
+            {
+              "id": "op-dc-mon",
+              "text": "Monday morning (no doses on Tuesday or Wednesday)",
+              "right": true
+            },
+            {
+              "id": "op-dc-wed",
+              "text": "Wednesday morning",
+              "why": "Only one day off is the low-risk schedule; too short for major surgery and a spinal."
+            },
+            {
+              "id": "op-dc-fri",
+              "text": "The previous Friday, with LMWH from Saturday",
+              "why": "Stopping a week early and bridging adds bleeding; DOACs are never bridged."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dc-bridge",
+          "prompt": "The ward team asks whether he needs enoxaparin between stopping and surgery.",
+          "hint": "What did PAUSE do?",
+          "why": "**No bridging for a DOAC.** The drug wears off over two days and the risk of a stroke in those days is very low; bridging only adds bleeding.",
+          "options": [
+            {
+              "id": "op-dc-none",
+              "text": "No bridging",
+              "right": true
+            },
+            {
+              "id": "op-dc-full",
+              "text": "Full-dose enoxaparin until 24 hours before surgery",
+              "why": "Bridging a DOAC adds bleeding without fewer strokes."
+            },
+            {
+              "id": "op-dc-ufh",
+              "text": "An unfractionated heparin infusion until 6 hours before",
+              "why": "Same problem, with a drip and aPTT checks."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-dc-restart",
+          "prompt": "The operation goes well. When does full-dose apixaban restart?",
+          "hint": "High bleed-risk surgery; the drug acts within hours.",
+          "why": "After high bleed-risk surgery restart the full dose at **48 to 72 hours**, once the wound is dry. Use **prophylactic-dose** anticoagulation from the day after surgery to cover the post-operative VTE risk until then.",
+          "options": [
+            {
+              "id": "op-dc-48",
+              "text": "48 to 72 hours after surgery, with prophylactic-dose cover in between",
+              "right": true
+            },
+            {
+              "id": "op-dc-6h",
+              "text": "6 hours after surgery at the full dose",
+              "why": "Full dose that early, after major surgery, risks a wound or joint bleed."
+            },
+            {
+              "id": "op-dc-2w",
+              "text": "In two weeks, at the follow-up visit",
+              "why": "Too long without protection after hip surgery and with AF."
+            }
+          ]
+        }
+      ],
+      "fallback": "For an apixaban patient having a high bleed-risk operation such as a hip replacement under spinal anaesthesia: skip two full days, so the last dose is three days before surgery. Do not bridge a DOAC. Restart the full dose 48 to 72 hours after surgery, once bleeding is controlled, with prophylactic-dose cover in between. Minimal-risk procedures (a tooth, a cataract, skin) go ahead without stopping. Warfarin is different: stop 5 days before, check the INR, and bridge only for a mechanical mitral valve, a stroke or VTE within 3 months, or a severe thrombophilia."
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-bridge",
+      "questionId": "q-dc-bridge"
+    },
+    {
+      "type": "question",
+      "id": "b-dc-q-pause",
+      "questionId": "q-dc-pause"
+    },
+    {
+      "type": "summary",
+      "id": "b-dc-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": [
+            {
+              "text": "Dabigatran blocks thrombin; rivaroxaban, apixaban, edoxaban block Xa. About half the intracranial bleeding of warfarin."
+            }
+          ]
+        },
+        {
+          "id": "p-dose",
+          "text": [
+            {
+              "text": "Dose by Cockcroft-Gault. Apixaban 2.5 mg twice daily only with two of: 80 or over, 60 kg or less, creatinine 1.5 or more. Dabigatran avoided under CrCl 30. Rivaroxaban with food."
+            }
+          ]
+        },
+        {
+          "id": "p-contra",
+          "text": [
+            {
+              "text": "No DOAC: mechanical valves, rheumatic moderate or severe MS, triple-positive APS, pregnancy."
+            }
+          ]
+        },
+        {
+          "id": "p-inter",
+          "text": [
+            {
+              "text": "Rifampicin, carbamazepine and phenytoin cut DOAC levels; azoles and ritonavir raise them."
+            }
+          ]
+        },
+        {
+          "id": "p-reverse",
+          "text": [
+            {
+              "text": "Idarucizumab for dabigatran; andexanet or 4F-PCC for Xa inhibitors. Normal PT and aPTT do not exclude apixaban."
+            }
+          ]
+        },
+        {
+          "id": "p-lytic",
+          "text": [
+            {
+              "text": "Lytics make plasmin. Streptokinase is antigenic, not fibrin-specific; tenecteplase is a single bolus. Prior ICH is an absolute bar."
+            }
+          ]
+        },
+        {
+          "id": "p-bleed",
+          "text": [
+            {
+              "text": "Bleeding on lysis: stop, cryoprecipitate, tranexamic acid."
+            }
+          ]
+        },
+        {
+          "id": "p-pause",
+          "text": [
+            {
+              "text": "DOAC before surgery: skip 1 day (low risk) or 2 days (high risk); dabigatran with CrCl under 50 longer. Never bridge."
+            }
+          ]
+        },
+        {
+          "id": "p-bridge",
+          "text": [
+            {
+              "text": "Warfarin: stop 5 days before. BRIDGE: no bridging for AF. Bridge only for mechanical mitral valve, stroke or VTE within 3 months, severe thrombophilia."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dc-dose",
+      "stem": [
+        {
+          "text": "A 78-year-old woman with non-valvular AF weighs 58 kg; creatinine is 1.2 mg/dL. Which apixaban dose is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 mg twice daily"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2.5 mg twice daily"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2.5 mg once daily"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Apixaban is contraindicated"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "She is elderly and light, so the low dose feels safer, but she meets only one criterion (weight); the reduced dose needs two."
+            }
+          ],
+          "C": [
+            {
+              "text": "A once-daily low dose is not an approved AF regimen."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nothing here contraindicates apixaban."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The reduced AF dose needs two of three: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more. She has one, so the full 5 mg twice daily applies."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Apixaban 2.5: two of 80, 60, 1.5."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Under-dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not a regimen."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not contraindicated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for atrial fibrillation, 2024"
+          },
+          {
+            "source": "EHRA practical guide on the use of NOACs in AF, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulant",
+        "DOAC",
+        "dosing"
+      ],
+      "teaches": [
+        "b-dc-table",
+        "b-dc-underdose-trap"
+      ]
+    },
+    {
+      "id": "q-dc-contra",
+      "stem": [
+        {
+          "text": "In which patient is a DOAC the right first choice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A 58-year-old with a first unprovoked PE and normal kidneys"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A 45-year-old with AF and moderate rheumatic mitral stenosis"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A 38-year-old with triple-positive antiphospholipid syndrome and a past DVT"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A 30-year-old with a mechanical aortic valve"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "AF feels like the classic DOAC indication, but rheumatic mitral stenosis needs a VKA (INVICTUS)."
+            }
+          ],
+          "C": [
+            {
+              "text": "A past DVT feels like VTE, but triple-positive APS did worse on a DOAC (TRAPS)."
+            }
+          ],
+          "D": [
+            {
+              "text": "An aortic valve feels lower risk than mitral, but all mechanical valves need a VKA."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "DOACs are first choice for VTE without a special reason against them. Rheumatic MS, triple-positive APS and mechanical valves need a VKA."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "No DOAC: metal valve, rheumatic MS, triple-positive APS, pregnancy."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "VKA."
+            }
+          ],
+          "C": [
+            {
+              "text": "VKA."
+            }
+          ],
+          "D": [
+            {
+              "text": "VKA."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for atrial fibrillation, 2024"
+          },
+          {
+            "source": "CHEST guideline on antithrombotic therapy for VTE disease, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anticoagulant",
+        "DOAC",
+        "contraindications"
+      ],
+      "teaches": [
+        "b-dc-contra",
+        "b-dc-what"
+      ]
+    },
+    {
+      "id": "q-dc-inter",
+      "stem": [
+        {
+          "text": "A 64-year-old man on rivaroxaban 20 mg daily for AF is diagnosed with pulmonary TB and starts the standard rifampicin-containing regimen. What is the best anticoagulation plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Switch to LMWH or a carefully monitored VKA for the duration of rifampicin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue rivaroxaban at the same dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Double the rivaroxaban dose"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop anticoagulation until TB treatment ends"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "DOACs have few food interactions, which makes them feel safe with new drugs, but rifampicin induces both P-gp and CYP3A4."
+            }
+          ],
+          "C": [
+            {
+              "text": "Doubling feels like fair compensation, but it is untested and the fall in level is unpredictable."
+            }
+          ],
+          "D": [
+            {
+              "text": "Stopping for six months leaves a real stroke risk unprotected."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Rifampicin can halve DOAC levels or worse. Use LMWH or a VKA with close INR checks (expecting a much higher warfarin dose) until rifampicin stops."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rifampicin: no DOAC."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Under-anticoagulated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Untested."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unprotected."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "EHRA practical guide on the use of NOACs in AF, 2021"
+          },
+          {
+            "source": "NTEP Technical and Operational Guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulant",
+        "DOAC",
+        "interactions",
+        "tuberculosis"
+      ],
+      "teaches": [
+        "b-dc-interact",
+        "b-dc-india"
+      ]
+    },
+    {
+      "id": "q-dc-level",
+      "stem": [
+        {
+          "text": "A 70-year-old on apixaban needs an emergency laparotomy. His last dose was 10 hours ago. PT and aPTT are normal. What does that tell you?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Little: apixaban can be present at meaningful levels with a normal PT and aPTT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Apixaban has cleared and surgery is safe"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "He has not been taking his apixaban"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "The aPTT would be raised if apixaban were present"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Normal clotting tests feel reassuring, but they are insensitive to apixaban."
+            }
+          ],
+          "C": [
+            {
+              "text": "It feels like proof of non-adherence, but normal tests are expected on apixaban."
+            }
+          ],
+          "D": [
+            {
+              "text": "The aPTT tracks heparin and dabigatran better; apixaban barely moves it."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Apixaban hardly changes the PT or aPTT. Only a drug-calibrated anti-Xa assay shows its level; otherwise rely on time since the last dose and kidney function."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Apixaban hides from the PT and aPTT."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "False reassurance."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not shown."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "EHRA practical guide on the use of NOACs in AF, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulant",
+        "DOAC",
+        "laboratory"
+      ],
+      "teaches": [
+        "b-dc-level-pearl"
+      ]
+    },
+    {
+      "id": "q-dc-sk",
+      "stem": [
+        {
+          "text": "A 60-year-old man had streptokinase for an inferior STEMI 8 months ago. He now has an anterior STEMI and the nearest cath lab is 5 hours away. Which fibrinolytic should he receive?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Tenecteplase"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Streptokinase again"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "No lytic: only primary PCI is allowed"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Urokinase infusion"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "It worked last time, which feels reassuring, but antibodies made after the first course neutralise it and raise the allergy risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "PCI is best when it is quick, but a 5-hour delay favours a pharmaco-invasive approach."
+            }
+          ],
+          "D": [
+            {
+              "text": "Urokinase is not a standard STEMI agent."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Streptokinase is antigenic: antibodies after a course can neutralise a repeat dose. Give a tissue plasminogen activator, such as tenecteplase as a single bolus, then transfer for angiography."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Streptokinase once in a lifetime; next time a tPA."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Neutralised."
+            }
+          ],
+          "C": [
+            {
+              "text": "Delay too long."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not standard."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for the management of acute coronary syndromes, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fibrinolytic",
+        "STEMI"
+      ],
+      "teaches": [
+        "b-dc-lytic-mech",
+        "b-dc-india-lytic"
+      ]
+    },
+    {
+      "id": "q-dc-lyticci",
+      "stem": [
+        {
+          "text": "Which is an absolute contraindication to fibrinolysis for STEMI?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A haemorrhagic stroke 4 years ago"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Blood pressure 170/100 mmHg on arrival"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Warfarin with an INR of 1.8"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A traumatic CPR of 4 minutes"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "High blood pressure feels like a bar, but uncontrolled pressure is a relative contraindication."
+            }
+          ],
+          "C": [
+            {
+              "text": "Anticoagulant use raises bleeding but is a relative contraindication."
+            }
+          ],
+          "D": [
+            {
+              "text": "Short CPR is not a contraindication; prolonged traumatic CPR is relative."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Any previous intracranial haemorrhage, at any time, is an absolute contraindication."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Prior brain bleed, ever: no lysis."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Relative."
+            }
+          ],
+          "C": [
+            {
+              "text": "Relative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a bar."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for the management of acute coronary syndromes, 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fibrinolytic",
+        "contraindications"
+      ],
+      "teaches": [
+        "b-dc-lytic-contra"
+      ]
+    },
+    {
+      "id": "q-dc-bridge",
+      "stem": [
+        {
+          "text": "A 68-year-old woman with AF (CHA2DS2-VASc 4, no stroke) on warfarin needs a colectomy. Which plan is best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop warfarin 5 days before, check the INR the day before, no bridging"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stop warfarin 5 days before and bridge with full-dose enoxaparin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Continue warfarin through surgery"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to aspirin for 2 weeks around the operation"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A CHA2DS2-VASc of 4 feels high enough to bridge, but in BRIDGE bridging did not lower strokes and doubled major bleeding."
+            }
+          ],
+          "C": [
+            {
+              "text": "Continuing feels like no gap in protection, but a colectomy is high bleed risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "Aspirin feels like gentle cover, but it does not protect against AF stroke and adds bleeding."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "For AF without a recent stroke or a mechanical valve, stop warfarin 5 days before, check the INR, and do not bridge."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "AF on warfarin: stop, check INR, no bridge."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "BRIDGE: more bleeding."
+            }
+          ],
+          "C": [
+            {
+              "text": "High-risk surgery."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not protective."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "BRIDGE trial (Douketis JD et al., NEJM 2015)"
+          },
+          {
+            "source": "CHEST guideline on perioperative management of antithrombotic therapy, 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulant",
+        "perioperative",
+        "warfarin"
+      ],
+      "teaches": [
+        "b-dc-warf-periop",
+        "b-dc-bridge"
+      ]
+    },
+    {
+      "id": "q-dc-pause",
+      "stem": [
+        {
+          "text": "A 72-year-old on dabigatran 110 mg twice daily (CrCl 42 mL/min) is having a laparoscopic cholecystectomy, judged high bleeding risk, on Friday morning. When should the last dose be taken?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "The previous Sunday evening (skip 4 days)"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Wednesday morning (skip 1 day)"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Thursday evening"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Tuesday morning (skip 2 days)"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "One day off is the low-risk schedule for an Xa inhibitor, which is easy to apply by reflex."
+            }
+          ],
+          "C": [
+            {
+              "text": "The night before feels safe because dabigatran is short acting, but it is renally cleared and he has CrCl 42."
+            }
+          ],
+          "D": [
+            {
+              "text": "Two days is right for an Xa inhibitor or for dabigatran with good kidneys, not with CrCl under 50."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Dabigatran with CrCl under 50 before high bleed-risk surgery: skip 4 days. It is 80% renally cleared and lingers in poor kidneys."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Dabigatran, weak kidneys, big surgery: four days."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too short."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too short."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too short for CrCl under 50."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "PAUSE trial (Douketis JD et al., JAMA Intern Med 2019)"
+          },
+          {
+            "source": "CHEST guideline on perioperative management of antithrombotic therapy, 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "anticoagulant",
+        "perioperative",
+        "DOAC"
+      ],
+      "teaches": [
+        "b-dc-pause"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dc-targets",
+      "front": [
+        {
+          "text": "DOAC targets?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dabigatran: thrombin. Rivaroxaban, apixaban, edoxaban: factor Xa."
+        }
+      ],
+      "sourceBlockId": "b-dc-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-apix",
+      "front": [
+        {
+          "text": "Apixaban 2.5 mg twice daily in AF: criteria?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more."
+        }
+      ],
+      "sourceBlockId": "b-dc-table",
+      "kind": "manual",
+      "sourcePart": "r-apix"
+    },
+    {
+      "id": "c-dc-dabi",
+      "front": [
+        {
+          "text": "Dabigatran: renal share and limit?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 80% renal; avoid with CrCl under 30."
+        }
+      ],
+      "sourceBlockId": "b-dc-table",
+      "kind": "manual",
+      "sourcePart": "r-dabi"
+    },
+    {
+      "id": "c-dc-cg",
+      "front": [
+        {
+          "text": "Which kidney measure doses DOACs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cockcroft-Gault creatinine clearance with actual body weight."
+        }
+      ],
+      "sourceBlockId": "b-dc-cg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-contra",
+      "front": [
+        {
+          "text": "No DOAC in?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mechanical valves, moderate or severe rheumatic MS, triple-positive APS, pregnancy and breastfeeding."
+        }
+      ],
+      "sourceBlockId": "b-dc-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-inter",
+      "front": [
+        {
+          "text": "Drugs that make DOACs fail?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Rifampicin, carbamazepine, phenytoin, phenobarbital, St John's wort (P-gp and CYP3A4 inducers)."
+        }
+      ],
+      "sourceBlockId": "b-dc-interact",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-reverse",
+      "front": [
+        {
+          "text": "DOAC reversal agents?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dabigatran: idarucizumab 5 g. Xa inhibitors: andexanet or 4F-PCC about 50 units/kg."
+        }
+      ],
+      "sourceBlockId": "b-dc-reverse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-level",
+      "front": [
+        {
+          "text": "Normal PT and aPTT on apixaban: drug gone?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Use a drug-calibrated anti-Xa level, or time and kidneys."
+        }
+      ],
+      "sourceBlockId": "b-dc-level-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-hasbled",
+      "front": [
+        {
+          "text": "What is a bleeding score for?"
+        }
+      ],
+      "back": [
+        {
+          "text": "To find and fix modifiable risks, not to deny anticoagulation."
+        }
+      ],
+      "sourceBlockId": "b-dc-bleed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-sk",
+      "front": [
+        {
+          "text": "Streptokinase: three problems?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Not fibrin-specific, antigenic (no repeat), hypotension and allergy."
+        }
+      ],
+      "sourceBlockId": "b-dc-lytic-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-tnk",
+      "front": [
+        {
+          "text": "Tenecteplase in stroke: dose?"
+        }
+      ],
+      "back": [
+        {
+          "text": "0.25 mg/kg single bolus, maximum 25 mg."
+        }
+      ],
+      "sourceBlockId": "b-dc-lytic-table",
+      "kind": "manual",
+      "sourcePart": "r-tnk"
+    },
+    {
+      "id": "c-dc-lci",
+      "front": [
+        {
+          "text": "Absolute contraindications to lysis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Prior ICH ever, ischaemic stroke within 3 months, cerebral vascular lesion or tumour, active bleeding, aortic dissection, recent major head trauma."
+        }
+      ],
+      "sourceBlockId": "b-dc-lytic-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-lbleed",
+      "front": [
+        {
+          "text": "Bleeding after lysis: what to give?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stop drugs; cryoprecipitate; tranexamic acid; protamine for heparin."
+        }
+      ],
+      "sourceBlockId": "b-dc-lytic-bleed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-pause",
+      "front": [
+        {
+          "text": "PAUSE: Xa inhibitor before high bleed-risk surgery?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Skip 2 days (last dose 3 days before). Low risk: skip 1 day. No bridging."
+        }
+      ],
+      "sourceBlockId": "b-dc-pause",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-bridge-trial",
+      "front": [
+        {
+          "text": "BRIDGE trial result?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bridging warfarin in AF: no fewer strokes, about twice the major bleeding."
+        }
+      ],
+      "sourceBlockId": "b-dc-warf-periop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-bridge-who",
+      "front": [
+        {
+          "text": "Who still gets bridged off warfarin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mechanical mitral or older valves, stroke or VTE within 3 months, severe thrombophilia."
+        }
+      ],
+      "sourceBlockId": "b-dc-bridge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dc-neur",
+      "front": [
+        {
+          "text": "LMWH and spinal needles: gap?"
+        }
+      ],
+      "back": [
+        {
+          "text": "12 hours after prophylactic, 24 hours after treatment dose."
+        }
+      ],
+      "sourceBlockId": "b-dc-neuraxial",
+      "kind": "manual"
+    }
+  ]
+}

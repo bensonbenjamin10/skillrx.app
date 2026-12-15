@@ -33,3 +33,9 @@ None.
 8. HBV prophylaxis duration "at least 12 to 18 months after the last rituximab".
 9. India blocks: DLBCL "often 40% or more" in Indian series; follicular less common; PET cost wording; NTEP
    2-to-3-month ATT response rule for nodes (reviewer to confirm the exact NTEP wording).
+
+## Review (15 Dec 2026, reviewer agent)
+
+Confirmed: Lugano 2014 (Cheson, JCO 2014) stage definitions, A/B dropped for NHL, marrow biopsy unnecessary in PET-staged HL and most DLBCL, II bulky wording; Deauville 1–5 and 1–3 = CMR; IPI and R-IPI outcomes; CNS-IPI (kidney/adrenal; high risk ~10–12%); FLIPI, MIPI; HBV prophylaxis ≥12–18 months after rituximab (EASL/AASLD, INASL 2018). WHO-HAEM5 / ICC 2022 differences as described.
+Fixed: "about 1 in 5" expert-review discordance changed to "roughly 1 in 10 to 1 in 5" (published series range). Unverifiable NTEP "2 to 3 months of ATT" rule removed; rephrased to the general principle. Indian DLBCL share corrected to "about a third to over 40%" with named studies: Naresh et al., Ann Oncol 2000 (2773 NHL, DLBCL 34%, FL 12.6%, T-cell 16%); Jain et al., Clin Exp Med 2021 (AIIMS, 4115 cases, DLBCL 42.5%, FL 10.8%). INASL 2018 named; generic delay-study source dropped.
+Still uncertain: none material.

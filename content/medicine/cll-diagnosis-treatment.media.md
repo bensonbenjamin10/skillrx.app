@@ -45,3 +45,10 @@ None.
     "around a year" for clonally related.
 12. India block: lower incidence and more advanced stage in Indian series; generic ibrutinib and venetoclax in India;
     PM-JAY coverage of CLL regimens. Sources are named generically; the reviewer should attach specific papers.
+
+## Review (15 Dec 2026, reviewer agent)
+
+Confirmed against iwCLL 2018 (Hallek, Blood 2018): diagnostic count, MBL, treatment indications (Hb <10, plt <100, spleen ≥6 cm, nodes ≥10 cm, LDT <6 months or ≥50% in 2 months, constitutional symptoms), Rai and Binet, IVIG threshold. CLL-IPI (Lancet Oncol 2016): points and groups as written. CLL14 (Ven 12 cycles, obinutuzumab 6), ELEVATE-RR, ALPINE, CLL12, venetoclax TLS risk and admission rules (label), Richter 2–10%, AIHA 5–10%: consistent with ESMO 2024 / NCCN 2025.
+Fixed: "Binet in much of India" softened (both systems are used). India block: generic journal sources replaced with Gogia et al., Leuk Lymphoma 2012 (285 AIIMS cases, median age 59, 41% Rai III–IV) and Gogia et al., Ann Oncol 2019 (BR in Indian CLL); INASL 2018 HBV guideline named.
+Picture: Europe PMC still unreachable (timeouts, 15 Dec); no CC BY smudge-cell film found by web search. None placed.
+Still uncertain: none material.

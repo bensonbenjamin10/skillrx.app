@@ -29,3 +29,10 @@ No pictures placed, no video, no active lesson (the chapter's lesson is in `myel
 8. POEMS: lambda nearly always; solitary bone plasmacytoma: "about half progress within ten years".
 9. India block sources: confirm a specific IMAGe consensus document and the ICMR consensus document for multiple
    myeloma (year and title).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (PERSEUS, Sonneveld NEJM 2024, D-VRd then D-R maintenance; CEPHEUS D-VRd and IMROZ Isa-VRd 2024/25; MAIA D-Rd), 3 (TEAMM, Drayson Lancet Oncol 2019), 4 (IMWG renal guidance; MERIT, Clark Ann Intern Med 2005), 6, 7 (IWWM: plasmapheresis before rituximab at IgM 4,000 mg/dL or more), 8.
+Fixed: maintenance now says "with daratumumab, as in PERSEUS".
+Fixed: 9, India sources are now Yanamandra et al, Indian J Hematol Blood Transfus 2017;33(1):15-21 (IMAGe consensus) and ICMR Consensus Document for Management of Multiple Myeloma, 2017.
+Still uncertain: 2 and 5 are approximate wording only (fat pad sensitivity varies by series).

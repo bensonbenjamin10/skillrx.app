@@ -32,3 +32,18 @@ licence_code "CC BY" in the PMC OA S3 metadata; 760 x 1652 px; no faces or brand
 6. Acquired haemophilia A 2020 international recommendations (Tiede et al, Haematologica 2020).
 7. India block: registration gap from the WFH Annual Global Survey, free factor through NHM state programmes, and
    states supplying emicizumab: confirm with current WFH survey and state programme notices.
+
+### Reviewer (15 Dec 2026, separate agent)
+
+- Items 1 to 4 confirmed against WFH 2020 (severity bands, prophylaxis for all severe, FVIII 2 and FIX 1 IU/dL per IU/kg,
+  half-lives, joint 40 to 60 and CNS 80 to 100 IU/dL; inhibitors up to about 30% of severe A, high responder 5 BU/mL or more).
+- Item 5: HAVEN 1 / emicizumab label warning (aPCC average above 100 U/kg per 24 h for 24 h or more: TMA, thrombosis)
+  confirmed. The "BSH 2024 emicizumab laboratory guideline" could not be found; replaced by UKHCDO guidance (Collins et
+  al, Haemophilia 2018;24:344-7: aPCC capped about 100 U/kg/day, rFVIIa first line for inhibitor bleeds, chromogenic
+  bovine assays on emicizumab).
+- Item 6 left (Tiede et al, Haematologica 2020).
+- Item 7 fixed: generic India sources replaced. WFH Annual Global Survey 2024: about 26,352 registered against about
+  1.4 lakh expected; state-funded programmes in Kerala, Karnataka, Tamil Nadu, Maharashtra; Kerala provides emicizumab
+  (Yanamandra, Sidharthan, John, IJMR 2026;163(4):423-6). "Free factor through NHM" and "commonest disability" removed
+  as unverified (now "a leading cause of disability").
+- Still uncertain: exact HFI registry count (not cited).
