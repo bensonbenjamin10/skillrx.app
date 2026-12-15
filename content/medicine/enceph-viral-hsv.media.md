@@ -41,3 +41,16 @@ encephalitis), in `h-env-hsv`.
 9. Nipah outbreak years in Kerala (2018, 2019, 2021, 2023, 2024; 2025 cases also reported) and West Bengal (2001,
    2007).
 10. HHV-6 post-transplant limbic encephalitis with hyponatraemia (SIADH) association.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. IEC 2013 table: confirmed against Venkatesan et al., Clin Infect Dis 2013 (major plus 2 minor possible, 3 or more probable).
+2. PCR: kept "about 95% or more" (IDSA 2008 cites 98% sensitivity, 94% specificity); early negatives and repeat at 3 to 7 days confirmed.
+3. Stopping rule: corrected to the full ABN/BIA 2012 wording (PCR negative more than 72 h after onset, unaltered consciousness, normal MRI, CSF under 5 cells).
+4. End-of-treatment LP: ABN/BIA recommends a repeat LP at 14 to 21 days for proven HSE, weekly PCR if still positive; "selected patients" removed.
+5. Mortality figures: standard (IDSA, Harrison); unchanged.
+6. Armangue 2018 confirmed: 27%; age 4 or under choreoathetosis and reduced consciousness, older mostly psychiatric. Text corrected; question child changed from 7 to 3 years.
+7. DexEnceph published (Lancet Neurol, Jan 2026): dexamethasone safe, no benefit on 26-week verbal memory. Block updated.
+8. Rabies paralytic form corrected to about a fifth (WHO). NGRP 2019 ID Updated TRC and monoclonal antibody: confirmed.
+9. Nipah years replaced by "since 2018"; West Bengal 2001 and 2007 named.
+10. HHV-6 post-transplant limbic encephalitis with SIADH: confirmed.

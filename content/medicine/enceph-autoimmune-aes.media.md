@@ -42,3 +42,17 @@ no video, no active lesson (the chapter's one lesson is in `enceph-viral-hsv`).
 11. Chandipura: Gujarat 2024 outbreak; AP 2003; sandfly vector.
 12. India block source "Annals of Indian Academy of Neurology: autoimmune encephalitis case series" is generic; name a
     specific series or remove.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Graus 2016 possible AE and probable/definite anti-NMDAR criteria: match the paper.
+2-3. Titulaer 2013: 81% female, tumour 38% (mostly ovarian teratoma), 81% mRS 0 to 2 at 24 months, 12% relapse. Confirmed.
+4. LGI1 hyponatraemia and GABA-B with SCLC about half: confirmed.
+5. Methylprednisolone 1 g x 5 days, IVIg 2 g/kg over 5 days: standard.
+6. AES case definition: matches WHO/NCVBDC wording.
+7. JE: sequelae corrected to 30 to 50% of survivors (WHO). UIP uses SA 14-14-2 (9 to 12 and 16 to 24 months); JENVAC is licensed, not stated as UIP vaccine (now consistent with arbo-chik-zika-je and mening-viral-csf).
+8. Empirical doxycycline: attributed to ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes 2019 (AFE/AES: ceftriaxone, acyclovir, artesunate, doxycycline). Note: the ICMR/DHR paediatric AES STW (2019) does not list doxycycline. Gorakhpur source named: Mittal M et al., Emerg Infect Dis 2017.
+9. INTREST (NEJM 2023;388:792-803): confirmed.
+10. Shrivastava 2017 litchi: confirmed (dextrose within 4 hours, evening meal).
+11. Chandipura: confirmed, consistent with arbo-chik-zika-je.
+12. Generic AIAN source replaced by Pandit AK et al., Ann Indian Acad Neurol 2013;16(4):577-84 (AIIMS, NMDAR commonest, about half); unsourced "Indian series" sentence rewritten to that study. Generic NCVBDC name replaced by the named NPPCJA operational guidelines.

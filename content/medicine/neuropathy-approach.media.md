@@ -34,3 +34,14 @@ from pattern to nerve conduction to glucose tolerance test), in `h-npa-manage`.
    tramadol), NNT about 4 to 7.
 6. India block: "over half of the world's new leprosy cases" (WHO global leprosy update); the NTEP DR-TB 2021 source
    for linezolid neuropathy.
+
+### Reviewer checks (15 Dec 2026)
+
+- 1, 3, 4: confirmed (EAN/PNS 2021 CIDP tempo; fibrillations from about 2 to 3 weeks; PMP22 dup/del, MFN2, GJB1).
+- 2: confirmed, AAN/AANEM/AAPM&R 2009 (glucose with OGTT, B12 with MMA, SPEP with immunofixation).
+- 5: NeuPSIG 2015 (Finnerup, Lancet Neurol) NNTs: TCA 3.6, SNRI 6.4, gabapentin 7.2, pregabalin 7.7. Fixed "4 to 7"
+  to "4 to 8" in `b-npa-pain-pearl` and its card.
+- Q `q-npa-pain` option D reworded: ADA 2025 lists sodium channel blockers among initial drugs for painful diabetic
+  neuropathy, so "not for painful polyneuropathy" was too strong.
+- 6: WHO WER 2024 update: 172,717 new cases worldwide in 2024; India still over half. Confirmed.
+- Consistent with `dmc-nerve-foot-heart` (pain drugs, B12 on metformin) and the mega-* notes.

@@ -1,0 +1,1346 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "dili-approach",
+    "title": "Drug-induced liver injury: patterns, causality and care",
+    "book": "harrisons-21e",
+    "chapter": 340,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "DILI",
+      "Drug-induced hepatitis",
+      "Hy's law",
+      "RUCAM",
+      "Herbal liver injury",
+      "Hepatotoxicity"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2584,
+      "to": 2590
+    },
+    "guidelines": [
+      "EASL clinical practice guidelines: drug-induced liver injury (2019)",
+      "ACG clinical guideline: idiosyncratic drug-induced liver injury (2021)",
+      "Updated RUCAM (Danan and Teschke, 2016)",
+      "International DILI Expert Working Group: case definition and phenotypes (Aithal et al., 2011)",
+      "LiverTox (NIDDK, NIH)",
+      "Pharmacovigilance Programme of India (PvPI)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-da-r",
+    "q-da-hy"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-da-kinds",
+      "level": 1,
+      "text": "Three ways a drug injures the liver",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-da-why",
+      "content": [
+        {
+          "text": "The liver meets every oral drug first and turns most of them into water-soluble products, sometimes through reactive intermediates. That is why it is the organ drugs most often injure, and why liver injury is a leading reason for drugs being withdrawn from the market. Drug-induced liver injury ("
+        },
+        {
+          "text": "DILI",
+          "bold": true
+        },
+        {
+          "text": ") is uncommon in any one patient, but it is a leading cause of acute liver failure in the West, and in India "
+        },
+        {
+          "text": "anti-TB drugs",
+          "bold": true
+        },
+        {
+          "text": " are its commonest single cause."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-da-types",
+      "caption": "Intrinsic, idiosyncratic and indirect injury",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "How it behaves",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-intrinsic",
+          "cells": [
+            [
+              {
+                "text": "Intrinsic (direct)"
+              }
+            ],
+            [
+              {
+                "text": "Predictable and dose-dependent; anyone given enough is injured; short latency of hours to days"
+              }
+            ],
+            [
+              {
+                "text": "Paracetamol overdose, Amanita toxin, yellow phosphorus, carbon tetrachloride, high-dose IV methotrexate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-idio",
+          "cells": [
+            [
+              {
+                "text": "Idiosyncratic"
+              }
+            ],
+            [
+              {
+                "text": "Unpredictable, rare (1 in 10,000 to 100,000 users), not clearly dose-related, latency of days to months; immune or metabolic host factors"
+              }
+            ],
+            [
+              {
+                "text": "Amoxicillin-clavulanate, isoniazid, flucloxacillin, nitrofurantoin, many herbal products"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-indirect",
+          "cells": [
+            [
+              {
+                "text": "Indirect"
+              }
+            ],
+            [
+              {
+                "text": "The drug's action changes the liver or the immune system, causing a new liver disease"
+              }
+            ],
+            [
+              {
+                "text": "Checkpoint inhibitor hepatitis, hepatitis B reactivation on rituximab or chemotherapy, fatty liver on steroids or tamoxifen"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-da-host",
+      "content": [
+        {
+          "text": "Idiosyncratic DILI depends on the host. Risk rises with age for isoniazid and amoxicillin-clavulanate, with alcohol, malnutrition and pre-existing liver disease, and with particular "
+        },
+        {
+          "text": "HLA alleles",
+          "bold": true
+        },
+        {
+          "text": ": flucloxacillin injury is strongly linked to "
+        },
+        {
+          "text": "HLA-B*57:01",
+          "bold": true
+        },
+        {
+          "text": ", amoxicillin-clavulanate to HLA-DRB1*15:01. Drugs given at 50 mg a day or more, and drugs largely metabolised by the liver, carry more risk than small doses."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-da-latency-pearl",
+      "content": [
+        {
+          "text": "Most idiosyncratic DILI appears "
+        },
+        {
+          "text": "5 to 90 days",
+          "bold": true
+        },
+        {
+          "text": " after starting a drug. Amoxicillin-clavulanate can surface "
+        },
+        {
+          "text": "weeks after the course has ended",
+          "bold": true
+        },
+        {
+          "text": ", so ask about antibiotics in the last two months, not only current drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-types",
+      "questionId": "q-da-types"
+    },
+    {
+      "type": "heading",
+      "id": "h-da-pattern",
+      "level": 1,
+      "text": "Reading the pattern: R ratio and Hy's law",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-da-define",
+      "content": [
+        {
+          "text": "Most rises in liver enzymes on a drug are small and settle on their own ("
+        },
+        {
+          "text": "adaptation",
+          "bold": true
+        },
+        {
+          "text": "). DILI is defined by thresholds that separate real injury from this noise: ALT 5 or more times the upper limit of normal (ULN); or ALP 2 or more times ULN, especially with a raised GGT and no bone disease; or ALT 3 or more times ULN with bilirubin more than 2 times ULN."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-da-r",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "R ratio",
+          "bold": true
+        },
+        {
+          "text": " names the pattern at the first abnormal test: "
+        },
+        {
+          "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN)",
+          "bold": true
+        },
+        {
+          "text": ". An R of "
+        },
+        {
+          "text": "5 or more is hepatocellular",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "2 or less is cholestatic",
+          "bold": true
+        },
+        {
+          "text": ", and between 2 and 5 is mixed. The pattern narrows the list of culprit drugs and of other diseases to exclude: hepatocellular injury needs viral and autoimmune tests, cholestatic injury needs imaging of the bile ducts."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-da-patterns",
+      "caption": "Patterns and their usual culprits",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Typical drugs"
+      ],
+      "rows": [
+        {
+          "id": "r-hc",
+          "cells": [
+            [
+              {
+                "text": "Hepatocellular (R 5 or more)"
+              }
+            ],
+            [
+              {
+                "text": "Isoniazid, pyrazinamide, paracetamol, diclofenac, valproate, nitrofurantoin, many herbal products"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-chol",
+          "cells": [
+            [
+              {
+                "text": "Cholestatic (R 2 or less)"
+              }
+            ],
+            [
+              {
+                "text": "Amoxicillin-clavulanate, flucloxacillin, chlorpromazine, anabolic steroids, oral contraceptives, ceftriaxone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mixed",
+          "cells": [
+            [
+              {
+                "text": "Mixed (R between 2 and 5)"
+              }
+            ],
+            [
+              {
+                "text": "Phenytoin, carbamazepine, sulfonamides, co-trimoxazole, amoxicillin-clavulanate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-auto",
+          "cells": [
+            [
+              {
+                "text": "Autoimmune-like"
+              }
+            ],
+            [
+              {
+                "text": "Nitrofurantoin, minocycline, methyldopa, hydralazine, Giloy (Tinospora cordifolia)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Other signatures"
+              }
+            ],
+            [
+              {
+                "text": "Microvesicular steatosis: valproate, IV tetracycline, aspirin in children. Fibrosis: methotrexate. Steatohepatitis: amiodarone. Sinusoidal obstruction: pyrrolizidine alkaloids, busulfan, azathioprine"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-r",
+      "questionId": "q-da-r"
+    },
+    {
+      "type": "pearl",
+      "id": "b-da-hy",
+      "content": [
+        {
+          "text": "Hy's law",
+          "bold": true
+        },
+        {
+          "text": ": hepatocellular injury (ALT more than 3 times ULN) with jaundice (bilirubin more than 2 times ULN), without a large ALP rise and with no other cause, carries a mortality or transplant rate of about "
+        },
+        {
+          "text": "10%",
+          "bold": true
+        },
+        {
+          "text": ". A drug that produces Hy's law cases in trials is a drug that will kill someone after approval. Named after Hyman Zimmerman, who described it."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-da-trap-adapt",
+      "title": "Where people go wrong: stopping for a small rise, or not stopping for a big one",
+      "content": [
+        {
+          "text": "An ALT of twice normal with no symptoms on isoniazid or a statin is often adaptation and settles on continued treatment with monitoring. But ALT above 3 times normal with "
+        },
+        {
+          "text": "symptoms or jaundice",
+          "bold": true
+        },
+        {
+          "text": ", or above 5 to 8 times normal without, means stop. Jaundice is the dividing line: once bilirubin rises, the injury is no longer a laboratory finding."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-hy",
+      "questionId": "q-da-hy"
+    },
+    {
+      "type": "heading",
+      "id": "h-da-causality",
+      "level": 1,
+      "text": "Proving the drug did it",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-da-exclusion",
+      "content": [
+        {
+          "text": "There is "
+        },
+        {
+          "text": "no single test for DILI",
+          "bold": true
+        },
+        {
+          "text": ". It is diagnosed by a link in time to a drug, a response when the drug is stopped (dechallenge), and the exclusion of other causes. A full drug history includes over-the-counter medicines, antibiotics in the last 2 months, and every herbal, Ayurvedic, homeopathic and dietary supplement, which patients often do not count as medicines."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-da-excl-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-viral",
+          "text": [
+            {
+              "text": "Viral: hepatitis A IgM, HBsAg and anti-HBc IgM, anti-HCV with HCV RNA, "
+            },
+            {
+              "text": "hepatitis E IgM",
+              "bold": true
+            },
+            {
+              "text": " (HEV RNA if available); CMV, EBV and HSV if the picture fits."
+            }
+          ]
+        },
+        {
+          "id": "i-auto",
+          "text": [
+            {
+              "text": "Autoimmune: ANA, anti-smooth muscle antibody, IgG."
+            }
+          ]
+        },
+        {
+          "id": "i-biliary",
+          "text": [
+            {
+              "text": "Biliary obstruction: ultrasound in every case; MRCP if cholestatic and ultrasound is unhelpful."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Alcohol, ischaemic hepatitis after hypotension, Wilson disease in the young, Budd-Chiari."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-da-india-hev",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "hepatitis E is endemic",
+          "bold": true
+        },
+        {
+          "text": " and can mimic DILI exactly: an acute hepatocellular injury in an adult who happens to be on a drug. Test HEV IgM in every suspected hepatocellular DILI; ACG 2021 asks for it even in the West. Hepatitis B reactivation on chemotherapy, rituximab or anti-TB treatment in a carrier is another Indian mimic: check HBsAg and anti-HBc before such drugs, and HBV DNA if the enzymes rise."
+        }
+      ],
+      "sources": [
+        "ACG clinical guideline: idiosyncratic drug-induced liver injury (2021)",
+        "INASL consensus on hepatitis E (2018)",
+        "Devarbhavi et al., DILI series from India (Am J Gastroenterol 2010)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-da-rucam",
+      "content": [
+        {
+          "text": "RUCAM",
+          "bold": true
+        },
+        {
+          "text": " (Roussel Uclaf Causality Assessment Method, updated 2016) turns this reasoning into a score. It scores the time to onset, the course after stopping, risk factors (age 55 or more, alcohol, pregnancy), other drugs taken, the search for other causes, what is already known about the drug's hepatotoxicity, and any rechallenge. Separate scales apply to hepatocellular and to cholestatic or mixed injury. EASL 2019 recommends RUCAM as a structured aid; ACG 2021 notes that expert opinion is used in research registries and that RECAM, a newer computerised method, may replace it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-da-rucam-table",
+      "caption": "Reading a RUCAM score",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Causality"
+      ],
+      "rows": [
+        {
+          "id": "r-0",
+          "cells": [
+            [
+              {
+                "text": "0 or less"
+              }
+            ],
+            [
+              {
+                "text": "Excluded"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-12",
+          "cells": [
+            [
+              {
+                "text": "1 to 2"
+              }
+            ],
+            [
+              {
+                "text": "Unlikely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-35",
+          "cells": [
+            [
+              {
+                "text": "3 to 5"
+              }
+            ],
+            [
+              {
+                "text": "Possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-68",
+          "cells": [
+            [
+              {
+                "text": "6 to 8"
+              }
+            ],
+            [
+              {
+                "text": "Probable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-9",
+          "cells": [
+            [
+              {
+                "text": "9 or more"
+              }
+            ],
+            [
+              {
+                "text": "Highly probable"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-hev",
+      "questionId": "q-da-hev"
+    },
+    {
+      "type": "trap",
+      "id": "b-da-trap-rechallenge",
+      "title": "Where people go wrong: rechallenge 'to be sure'",
+      "content": [
+        {
+          "text": "A positive rechallenge is the strongest proof in RUCAM, which tempts some to try it. After a hepatocellular injury with jaundice, or any immune-mediated reaction, a second exposure can bring a faster and more severe injury. "
+        },
+        {
+          "text": "Do not rechallenge",
+          "bold": true
+        },
+        {
+          "text": " unless the drug is essential and no alternative exists, as with first-line anti-TB drugs, and then only with close monitoring."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-rucam",
+      "questionId": "q-da-rucam"
+    },
+    {
+      "type": "heading",
+      "id": "h-da-care",
+      "level": 1,
+      "text": "Herbal products, and caring for the patient",
+      "minutes": 6
+    },
+    {
+      "type": "india",
+      "id": "b-da-india-herbal",
+      "content": [
+        {
+          "text": "Herbal and dietary supplements cause a growing share of DILI in India, and they are often taken alongside prescribed drugs without being mentioned. During the COVID-19 pandemic, Indian hepatologists reported "
+        },
+        {
+          "text": "autoimmune-like hepatitis after Giloy (Tinospora cordifolia)",
+          "bold": true
+        },
+        {
+          "text": " taken as an immune booster. Indian case series have described "
+        },
+        {
+          "text": "cholestatic hepatitis after Ashwagandha (Withania somnifera)",
+          "bold": true
+        },
+        {
+          "text": ". Some Ayurvedic rasa shastra preparations (bhasmas) contain "
+        },
+        {
+          "text": "lead, mercury or arsenic",
+          "bold": true
+        },
+        {
+          "text": ", which a US study found in about a fifth of Ayurvedic products sold online. Weight-loss and bodybuilding products (green tea extract, Garcinia, anabolic steroids) add to the list. Ask by name, look at the bottle, and report each case to the Pharmacovigilance Programme of India."
+        }
+      ],
+      "sources": [
+        "Nagral et al., J Clin Exp Hepatol 2021 (Giloy)",
+        "Philips et al., Hepatol Commun 2023 (Ashwagandha)",
+        "Saper et al., JAMA 2008 (metals in Ayurvedic products)",
+        "Pharmacovigilance Programme of India (PvPI)"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-da-manage",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Stop the suspected drug",
+              "bold": true
+            },
+            {
+              "text": ": most patients recover in weeks to months. Do not replace it with a closely related drug."
+            }
+          ]
+        },
+        {
+          "id": "i-severity",
+          "text": [
+            {
+              "text": "Judge severity by bilirubin, INR and mental state. INR 1.5 or more with any encephalopathy is acute liver failure: transfer to a liver transplant centre."
+            }
+          ]
+        },
+        {
+          "id": "i-nac",
+          "text": [
+            {
+              "text": "N-acetylcysteine",
+              "bold": true
+            },
+            {
+              "text": " is used in paracetamol toxicity, and ACG 2021 suggests it in adults with early-stage (grade 1 to 2 encephalopathy) acute liver failure from other drugs, where it improved transplant-free survival in a trial. It is not recommended for children with non-paracetamol liver failure."
+            }
+          ]
+        },
+        {
+          "id": "i-steroid",
+          "text": [
+            {
+              "text": "Corticosteroids for DRESS (drug reaction with eosinophilia and systemic symptoms), autoimmune-like DILI and checkpoint inhibitor hepatitis; not routinely otherwise."
+            }
+          ]
+        },
+        {
+          "id": "i-specific",
+          "text": [
+            {
+              "text": "Specific measures: L-carnitine for valproate toxicity; cholestyramine to wash out leflunomide; silibinin and penicillin for Amanita poisoning."
+            }
+          ]
+        },
+        {
+          "id": "i-report",
+          "text": [
+            {
+              "text": "Record the reaction in the notes, tell the patient in writing, and report to PvPI."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-giloy",
+      "questionId": "q-da-giloy"
+    },
+    {
+      "type": "text",
+      "id": "b-da-outcome",
+      "content": [
+        {
+          "text": "Most idiosyncratic DILI resolves after the drug is stopped. About 1 in 10 patients with jaundice die or need a transplant. A minority develop "
+        },
+        {
+          "text": "chronic DILI",
+          "bold": true
+        },
+        {
+          "text": ", with enzymes still raised many months later, more often after cholestatic injury, and occasionally vanishing bile duct syndrome. In acute liver failure from idiosyncratic DILI, spontaneous recovery is less likely than after paracetamol, so early transplant referral matters more."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-da-nac",
+      "questionId": "q-da-nac"
+    },
+    {
+      "type": "summary",
+      "id": "b-da-summary",
+      "points": [
+        {
+          "id": "p-types",
+          "text": [
+            {
+              "text": "Intrinsic (dose, predictable: paracetamol, Amanita), idiosyncratic (host, rare: amox-clav, isoniazid), indirect (checkpoint inhibitors, HBV reactivation)."
+            }
+          ]
+        },
+        {
+          "id": "p-latency",
+          "text": [
+            {
+              "text": "Most idiosyncratic DILI appears 5 to 90 days in; amox-clav can appear weeks after the course ends."
+            }
+          ]
+        },
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "DILI: ALT 5 times ULN, or ALP 2 times ULN, or ALT 3 times ULN with bilirubin 2 times ULN."
+            }
+          ]
+        },
+        {
+          "id": "p-r",
+          "text": [
+            {
+              "text": "R = ALT multiple over ALP multiple: 5 or more hepatocellular, 2 or less cholestatic."
+            }
+          ]
+        },
+        {
+          "id": "p-hy",
+          "text": [
+            {
+              "text": "Hy's law: hepatocellular injury with jaundice, no other cause, about 10% death or transplant."
+            }
+          ]
+        },
+        {
+          "id": "p-excl",
+          "text": [
+            {
+              "text": "Exclude hepatitis A, B, C and E, autoimmune hepatitis and obstruction. In India, test HEV IgM every time."
+            }
+          ]
+        },
+        {
+          "id": "p-rucam",
+          "text": [
+            {
+              "text": "RUCAM: 3 to 5 possible, 6 to 8 probable, 9 or more highly probable. Do not rechallenge."
+            }
+          ]
+        },
+        {
+          "id": "p-herbal",
+          "text": [
+            {
+              "text": "Ask about Giloy, Ashwagandha, bhasmas and supplements by name."
+            }
+          ]
+        },
+        {
+          "id": "p-care",
+          "text": [
+            {
+              "text": "Stop the drug. INR 1.5 with encephalopathy is liver failure: transfer. NAC in adult early non-paracetamol ALF; steroids for DRESS and immune forms. Report to PvPI."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-da-types",
+      "stem": "A 30-year-old woman develops jaundice 2 days after taking 30 tablets of paracetamol 500 mg. A 68-year-old man develops cholestatic jaundice 3 weeks after finishing a course of amoxicillin-clavulanate. How are these two injuries best classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both idiosyncratic"
+        },
+        {
+          "key": "B",
+          "text": "The first intrinsic, the second idiosyncratic"
+        },
+        {
+          "key": "C",
+          "text": "The first idiosyncratic, the second intrinsic"
+        },
+        {
+          "key": "D",
+          "text": "Both indirect"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both are drugs injuring the liver, which feels like the same kind, but paracetamol overdose injures anyone who takes enough.",
+          "C": "The antibiotic course was a normal dose, which is exactly why it cannot be intrinsic.",
+          "D": "Indirect injury means the drug's effect causes a new liver disease, such as checkpoint inhibitor hepatitis; neither of these works that way."
+        },
+        "whyRight": "Paracetamol in overdose is the model intrinsic hepatotoxin: dose-dependent, predictable, within days. Amoxicillin-clavulanate at a normal dose causes rare, unpredictable cholestatic injury, often delayed until after the course ends: idiosyncratic.",
+        "memoryCues": [
+          "Intrinsic: dose decides. Idiosyncratic: the host decides."
+        ],
+        "allOptions": {
+          "A": "Half right.",
+          "B": "Correct.",
+          "C": "Reversed.",
+          "D": "Neither."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          },
+          {
+            "source": "Harrison's 21e, Toxic and Drug-Induced Hepatitis (ch. 340)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DILI",
+        "classification"
+      ],
+      "teaches": [
+        "b-da-types"
+      ]
+    },
+    {
+      "id": "q-da-r",
+      "stem": "A 45-year-old man on a new drug has ALT 400 U/L (ULN 40) and ALP 260 U/L (ULN 130). What is the pattern of injury?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hepatocellular"
+        },
+        {
+          "key": "B",
+          "text": "Cholestatic"
+        },
+        {
+          "key": "C",
+          "text": "Mixed"
+        },
+        {
+          "key": "D",
+          "text": "Cannot be judged without bilirubin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "An ALP of twice normal looks cholestatic on its own, but the ratio compares the two rises, and ALT has risen far more.",
+          "C": "Both enzymes are up, which feels mixed, but R is 5, which is at the hepatocellular cut-off.",
+          "D": "Bilirubin decides severity and Hy's law, but not the pattern, which uses only ALT and ALP."
+        },
+        "whyRight": "ALT is 10 times ULN and ALP 2 times ULN, so R = 10 ÷ 2 = 5. An R of 5 or more is hepatocellular. Work up for viral hepatitis (A, B, C, E) and autoimmune hepatitis.",
+        "memoryCues": [
+          "R: ALT multiple over ALP multiple; 5 up hepatocellular, 2 down cholestatic."
+        ],
+        "allOptions": {
+          "A": "Correct: R = 5.",
+          "B": "Needs R 2 or less.",
+          "C": "Needs R between 2 and 5.",
+          "D": "Bilirubin is not in the ratio."
+        },
+        "references": [
+          {
+            "source": "International DILI Expert Working Group: case definition and phenotypes (Aithal et al., 2011)"
+          },
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DILI",
+        "R ratio"
+      ],
+      "teaches": [
+        "b-da-r"
+      ]
+    },
+    {
+      "id": "q-da-hy",
+      "stem": "A 52-year-old woman on a new antifungal has ALT 620 U/L (ULN 40), ALP 150 U/L (ULN 130) and bilirubin 4.1 mg/dL. Viral and autoimmune tests are negative; ultrasound is normal. Why does this pattern matter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cholestatic DILI, which is slow but rarely fatal"
+        },
+        {
+          "key": "B",
+          "text": "Hy's law: hepatocellular injury with jaundice, about 10% mortality or transplant"
+        },
+        {
+          "key": "C",
+          "text": "Adaptation: continue and recheck in a month"
+        },
+        {
+          "key": "D",
+          "text": "Gilbert syndrome unmasked by the drug"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Jaundice is common in cholestatic injury, which is why this feels like it, but here ALT is 15 times normal and ALP barely raised.",
+          "C": "Mild ALT rises often settle on the drug, but adaptation never comes with jaundice.",
+          "D": "Gilbert syndrome raises unconjugated bilirubin with normal enzymes; this ALT rules it out."
+        },
+        "whyRight": "ALT above 3 times ULN with bilirubin above 2 times ULN, little ALP rise and no other cause is Hy's law. Such patients have about a 10% risk of death or transplant. Stop the drug at once, watch INR and mental state, and refer early.",
+        "memoryCues": [
+          "Hy's law: hepatocellular plus jaundice equals 1 in 10."
+        ],
+        "allOptions": {
+          "A": "Wrong pattern.",
+          "B": "Correct.",
+          "C": "Jaundice excludes adaptation.",
+          "D": "Enzymes would be normal."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          },
+          {
+            "source": "ACG clinical guideline: idiosyncratic drug-induced liver injury (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DILI",
+        "Hy's law"
+      ],
+      "teaches": [
+        "b-da-hy",
+        "b-da-define"
+      ]
+    },
+    {
+      "id": "q-da-hev",
+      "stem": "A 40-year-old man from Delhi has been on atorvastatin for 4 months. He presents with malaise and jaundice: ALT 1,850 U/L, ALP 160 U/L, bilirubin 6.2 mg/dL. HAV IgM, HBsAg and anti-HCV are negative. What test should come next, before attributing this to the statin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liver biopsy"
+        },
+        {
+          "key": "B",
+          "text": "Hepatitis E IgM"
+        },
+        {
+          "key": "C",
+          "text": "Rechallenge with atorvastatin at a lower dose"
+        },
+        {
+          "key": "D",
+          "text": "RUCAM score alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsy feels definitive, but DILI has no diagnostic histology and biopsy is kept for unclear or autoimmune-like cases.",
+          "C": "A positive rechallenge would prove the link, but deliberately re-exposing a patient with jaundice is dangerous.",
+          "D": "RUCAM is the tool for causality, but it scores the exclusion of other causes, and the main one in India is not yet tested."
+        },
+        "whyRight": "Hepatitis E is common in India and gives exactly this acute hepatocellular picture. A RUCAM score loses points until it is excluded. Test HEV IgM (and HEV RNA if available) before blaming the statin, which rarely causes severe injury.",
+        "memoryCues": [
+          "In India, every 'DILI' gets an HEV test."
+        ],
+        "allOptions": {
+          "A": "Not first.",
+          "B": "Correct.",
+          "C": "Dangerous.",
+          "D": "Incomplete without exclusion."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: idiosyncratic drug-induced liver injury (2021)"
+          },
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DILI",
+        "hepatitis E"
+      ],
+      "teaches": [
+        "b-da-excl-list",
+        "b-da-india-hev"
+      ]
+    },
+    {
+      "id": "q-da-rucam",
+      "stem": "A RUCAM score for suspected amoxicillin-clavulanate injury comes to 7. How is causality graded, and what is usually advised about future use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Possible; it can be used again with monitoring"
+        },
+        {
+          "key": "B",
+          "text": "Probable; avoid amoxicillin-clavulanate in future"
+        },
+        {
+          "key": "C",
+          "text": "Highly probable; a rechallenge is needed to confirm"
+        },
+        {
+          "key": "D",
+          "text": "Unlikely; look harder for another cause"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A middle-of-the-range number can feel like possible, but 3 to 5 is possible and 6 to 8 is probable.",
+          "C": "Highly probable needs 9 or more, and rechallenge is not needed or advised.",
+          "D": "Unlikely is 1 to 2."
+        },
+        "whyRight": "A RUCAM of 6 to 8 is probable. The patient should be told, the reaction recorded and reported to pharmacovigilance, and the drug avoided in future, together with closely related drugs where cross-reactivity is known.",
+        "memoryCues": [
+          "RUCAM: 3 possible, 6 probable, 9 highly probable."
+        ],
+        "allOptions": {
+          "A": "Wrong band.",
+          "B": "Correct.",
+          "C": "Wrong band, unsafe idea.",
+          "D": "Wrong band."
+        },
+        "references": [
+          {
+            "source": "Updated RUCAM (Danan and Teschke, 2016)"
+          },
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DILI",
+        "RUCAM"
+      ],
+      "teaches": [
+        "b-da-rucam-table",
+        "b-da-rucam"
+      ]
+    },
+    {
+      "id": "q-da-giloy",
+      "stem": "A 48-year-old woman has jaundice and ALT 900 U/L. She has been taking Giloy tablets daily for 3 months 'for immunity'. ANA is positive at 1:160 and IgG is raised. Viral tests and ultrasound are normal. What is the most appropriate next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue Giloy, since herbal products are safe, and treat as autoimmune hepatitis"
+        },
+        {
+          "key": "B",
+          "text": "Stop Giloy, monitor closely, and consider a liver biopsy and steroids if she does not improve"
+        },
+        {
+          "key": "C",
+          "text": "Start ursodeoxycholic acid and continue Giloy at half dose"
+        },
+        {
+          "key": "D",
+          "text": "Start lifelong azathioprine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A positive ANA and raised IgG make autoimmune hepatitis look settled, but the timing with Giloy points to autoimmune-like DILI, and 'natural' does not mean safe.",
+          "C": "UDCA is often given in Indian practice, but it has no proven benefit in DILI, and continuing the culprit at any dose risks progression.",
+          "D": "Long-term immunosuppression is for true autoimmune hepatitis; DILI that resolves after withdrawal does not need it."
+        },
+        "whyRight": "Giloy (Tinospora cordifolia) can cause autoimmune-like hepatitis with ANA and raised IgG. Stop it and watch the enzymes. Many recover; if not, a biopsy and a short course of steroids may be needed. Relapse after steroids are stopped suggests true autoimmune hepatitis unmasked by the herb.",
+        "memoryCues": [
+          "Herb plus ANA plus raised IgG: stop the herb first, then decide on steroids."
+        ],
+        "allOptions": {
+          "A": "Wrong: the herb is the suspect.",
+          "B": "Correct.",
+          "C": "No benefit, and exposure continues.",
+          "D": "Premature."
+        },
+        "references": [
+          {
+            "source": "Nagral et al., J Clin Exp Hepatol 2021"
+          },
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          },
+          {
+            "source": "ACG clinical guideline: idiosyncratic drug-induced liver injury (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "DILI",
+        "herbal",
+        "India"
+      ],
+      "teaches": [
+        "b-da-india-herbal",
+        "b-da-patterns"
+      ]
+    },
+    {
+      "id": "q-da-nac",
+      "stem": "A 35-year-old man develops acute liver failure 6 weeks after starting a new anticonvulsant. He is drowsy but rousable (grade 1 to 2 encephalopathy); INR 2.8. Paracetamol levels are undetectable. Besides stopping the drug and referring to a transplant centre, which treatment has trial support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intravenous N-acetylcysteine"
+        },
+        {
+          "key": "B",
+          "text": "High-dose prednisolone"
+        },
+        {
+          "key": "C",
+          "text": "Ursodeoxycholic acid"
+        },
+        {
+          "key": "D",
+          "text": "None: NAC helps only in paracetamol poisoning"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids help immune forms such as DRESS, which an anticonvulsant can cause, but there is no rash or eosinophilia here and they do not help liver failure in general.",
+          "C": "UDCA is widely used, but it has no evidence in acute liver failure.",
+          "D": "NAC is the paracetamol antidote, which makes this feel true, but it also improved transplant-free survival in early non-paracetamol acute liver failure in adults."
+        },
+        "whyRight": "In a randomised trial, IV N-acetylcysteine improved transplant-free survival in adults with non-paracetamol acute liver failure in early (grade 1 to 2) coma, the benefit being clearest in DILI. ACG 2021 suggests it. It does not replace transfer to a transplant centre.",
+        "memoryCues": [
+          "NAC: not only for paracetamol, in adults with early-stage liver failure."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only for immune-mediated forms.",
+          "C": "No evidence.",
+          "D": "Not true in adults."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: idiosyncratic drug-induced liver injury (2021)"
+          },
+          {
+            "source": "Lee et al., Gastroenterology 2009 (NAC in non-paracetamol ALF)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "DILI",
+        "acute liver failure",
+        "NAC"
+      ],
+      "teaches": [
+        "b-da-manage"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-da-types",
+      "front": "Three types of DILI?",
+      "back": "Intrinsic (dose-dependent), idiosyncratic (host-dependent, rare), indirect (the drug's action causes a new disease).",
+      "sourceBlockId": "b-da-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-hla",
+      "front": "HLA alleles in DILI?",
+      "back": "Flucloxacillin: HLA-B*57:01. Amoxicillin-clavulanate: HLA-DRB1*15:01.",
+      "sourceBlockId": "b-da-host",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-latency",
+      "front": "Usual latency of idiosyncratic DILI?",
+      "back": "5 to 90 days; amoxicillin-clavulanate may appear weeks after stopping.",
+      "sourceBlockId": "b-da-latency-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-def",
+      "front": "Biochemical case definition of DILI?",
+      "back": "ALT 5 times ULN, or ALP 2 times ULN, or ALT 3 times ULN plus bilirubin over 2 times ULN.",
+      "sourceBlockId": "b-da-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-r",
+      "front": "R ratio and its cut-offs?",
+      "back": "(ALT/ULN) ÷ (ALP/ULN): 5 or more hepatocellular, 2 or less cholestatic, between mixed.",
+      "sourceBlockId": "b-da-r",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-auto",
+      "front": "Drugs causing autoimmune-like DILI?",
+      "back": "Nitrofurantoin, minocycline, methyldopa, hydralazine; Giloy among herbs.",
+      "sourceBlockId": "b-da-patterns",
+      "kind": "manual",
+      "sourcePart": "r-auto"
+    },
+    {
+      "id": "c-da-hy",
+      "front": "Hy's law?",
+      "back": "ALT over 3 times ULN with bilirubin over 2 times ULN, no big ALP rise, no other cause: about 10% death or transplant.",
+      "sourceBlockId": "b-da-hy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-adapt",
+      "front": "When is a raised ALT on a drug adaptation?",
+      "back": "A small rise without symptoms or jaundice that settles on continued treatment; jaundice is never adaptation.",
+      "sourceBlockId": "b-da-trap-adapt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-excl",
+      "front": "Tests to exclude before calling it DILI?",
+      "back": "HAV IgM, HBsAg and anti-HBc IgM, HCV, HEV IgM; ANA, ASMA, IgG; ultrasound.",
+      "sourceBlockId": "b-da-excl-list",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-hev",
+      "front": "Commonest DILI mimic in India?",
+      "back": "Acute hepatitis E: test HEV IgM in every hepatocellular case.",
+      "sourceBlockId": "b-da-india-hev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-rucam",
+      "front": "RUCAM bands?",
+      "back": "0 or less excluded; 1 to 2 unlikely; 3 to 5 possible; 6 to 8 probable; 9 or more highly probable.",
+      "sourceBlockId": "b-da-rucam-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-herbal",
+      "front": "Herbal products linked to liver injury in India?",
+      "back": "Giloy (autoimmune-like), Ashwagandha (cholestatic), metal-containing bhasmas; also green tea extract, Garcinia.",
+      "sourceBlockId": "b-da-india-herbal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-da-nac",
+      "front": "NAC in non-paracetamol acute liver failure?",
+      "back": "Suggested in adults with early (grade 1 to 2) encephalopathy; not in children.",
+      "sourceBlockId": "b-da-manage",
+      "kind": "manual",
+      "sourcePart": "i-nac"
+    },
+    {
+      "id": "c-da-steroid",
+      "front": "When are steroids used in DILI?",
+      "back": "DRESS, autoimmune-like DILI, checkpoint inhibitor hepatitis.",
+      "sourceBlockId": "b-da-manage",
+      "kind": "manual",
+      "sourcePart": "i-steroid"
+    },
+    {
+      "id": "c-da-carnitine",
+      "front": "Specific antidotes in DILI?",
+      "back": "L-carnitine for valproate; cholestyramine for leflunomide; silibinin and penicillin for Amanita.",
+      "sourceBlockId": "b-da-manage",
+      "kind": "manual",
+      "sourcePart": "i-specific"
+    }
+  ]
+}

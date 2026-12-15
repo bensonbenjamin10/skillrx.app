@@ -1,0 +1,1624 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "masld-fatty-liver",
+    "title": "MASLD and MASH: metabolic fatty liver disease",
+    "book": "harrisons-21e",
+    "chapter": 343,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "NAFLD",
+      "NASH",
+      "Fatty liver",
+      "Non-alcoholic fatty liver disease",
+      "Metabolic dysfunction-associated steatotic liver disease",
+      "MASH",
+      "Lean MASLD",
+      "FIB-4"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2619,
+      "to": 2623
+    },
+    "guidelines": [
+      "Multisociety Delphi consensus on steatotic liver disease nomenclature (Rinella et al., 2023)",
+      "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)",
+      "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)",
+      "MAESTRO-NASH trial of resmetirom (Harrison et al., N Engl J Med 2024)",
+      "ESSENCE trial of semaglutide in MASH (Sanyal et al., N Engl J Med 2025)",
+      "INASL guidance paper on nomenclature, diagnosis and treatment of NAFLD (Duseja et al., 2023)",
+      "National Programme for Prevention and Control of Non-Communicable Diseases: NAFLD operational guidelines, MoHFW (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T15:00:00Z"
+  },
+  "warmup": [
+    "q-masld-histo",
+    "q-masld-fib4"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-masld-names",
+      "level": 1,
+      "text": "Names and definitions",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-masld-intro",
+      "content": [
+        {
+          "text": "Fat in more than 5% of hepatocytes is "
+        },
+        {
+          "text": "hepatic steatosis",
+          "bold": true
+        },
+        {
+          "text": ". For decades the commonest form was called non-alcoholic fatty liver disease (NAFLD), defined by what it was not. In 2023 a multisociety "
+        },
+        {
+          "text": "Delphi consensus",
+          "bold": true
+        },
+        {
+          "text": " (AASLD, EASL and the Latin American association, with more than 50 countries) renamed it by what it is: "
+        },
+        {
+          "text": "metabolic dysfunction-associated steatotic liver disease (MASLD)",
+          "bold": true
+        },
+        {
+          "text": ". The inflamed, progressive form, once NASH, is now "
+        },
+        {
+          "text": "MASH",
+          "bold": true
+        },
+        {
+          "text": ". Almost everyone who had NAFLD meets the new definition, so older studies still apply. MASLD affects about "
+        },
+        {
+          "text": "3 in 10 adults worldwide",
+          "bold": true
+        },
+        {
+          "text": " and is now the commonest liver disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-masld-sld",
+      "caption": "The steatotic liver disease umbrella (Delphi 2023)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-sl-masld",
+          "cells": [
+            [
+              {
+                "text": "MASLD",
+                "bold": true
+              }
+            ],
+            "Steatosis + at least one cardiometabolic risk factor; alcohol below 140 g a week (women) or 210 g (men); no other cause"
+          ]
+        },
+        {
+          "id": "r-sl-mash",
+          "cells": [
+            [
+              {
+                "text": "MASH",
+                "bold": true
+              }
+            ],
+            "MASLD with steatohepatitis on histology"
+          ]
+        },
+        {
+          "id": "r-sl-metald",
+          "cells": [
+            [
+              {
+                "text": "MetALD",
+                "bold": true
+              }
+            ],
+            "MASLD criteria + alcohol 140 to 350 g a week (women) or 210 to 420 g (men)"
+          ]
+        },
+        {
+          "id": "r-sl-ald",
+          "cells": [
+            "ALD",
+            "Alcohol above those amounts, with or without metabolic risk"
+          ]
+        },
+        {
+          "id": "r-sl-spec",
+          "cells": [
+            "Specific cause",
+            "Drugs (amiodarone, methotrexate, tamoxifen, steroids, valproate), hepatitis C genotype 3, Wilson disease, hypobetalipoproteinaemia, starvation, lipodystrophy"
+          ]
+        },
+        {
+          "id": "r-sl-crypto",
+          "cells": [
+            "Cryptogenic SLD",
+            "Steatosis with no cardiometabolic risk factor and no other cause"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-masld-criteria",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-cr-bmi",
+          "text": [
+            {
+              "text": "BMI 25 or more (23 or more in Asians)",
+              "bold": true
+            },
+            {
+              "text": ", or waist above 94 cm in men and 80 cm in women (or the ethnic cut-off)."
+            }
+          ]
+        },
+        {
+          "id": "i-cr-glu",
+          "text": "Fasting glucose 100 mg/dL or more, 2-hour glucose 140 mg/dL or more, HbA1c 5.7% or more, type 2 diabetes, or treatment for it."
+        },
+        {
+          "id": "i-cr-bp",
+          "text": "Blood pressure 130/85 mmHg or more, or treatment."
+        },
+        {
+          "id": "i-cr-tg",
+          "text": "Triglycerides 150 mg/dL or more, or treatment."
+        },
+        {
+          "id": "i-cr-hdl",
+          "text": "HDL cholesterol 40 mg/dL or less in men, 50 mg/dL or less in women, or treatment."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-masld-name-trap",
+      "title": "Where people go wrong: steatosis is not always MASLD",
+      "content": [
+        {
+          "text": "One cardiometabolic criterion is enough, but one is needed.",
+          "bold": true
+        },
+        {
+          "text": " A thin patient with steatosis and none of the five is not MASLD: look for another cause, from drugs to Wilson disease, before calling it cryptogenic. And a patient with diabetes who drinks 300 g a week has MetALD, not MASLD; the alcohol needs treating as well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-def",
+      "questionId": "q-masld-def"
+    },
+    {
+      "type": "heading",
+      "id": "h-masld-course",
+      "level": 1,
+      "text": "Why it happens and why it matters",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-masld-path",
+      "content": [
+        {
+          "text": "Insulin resistance is at the centre. Resistant adipose tissue keeps releasing fatty acids; high insulin drives the liver to make new fat from sugar, especially "
+        },
+        {
+          "text": "fructose",
+          "bold": true
+        },
+        {
+          "text": "; the liver cannot burn or export it all. Fat itself is not the harm: "
+        },
+        {
+          "text": "lipotoxic",
+          "bold": true
+        },
+        {
+          "text": " intermediates stress hepatocytes, which balloon and die, call in inflammatory cells and activate stellate cells to lay down scar. Genes set the pace: "
+        },
+        {
+          "text": "PNPLA3 I148M",
+          "bold": true
+        },
+        {
+          "text": " (common in South Asians and Hispanics) and TM6SF2 raise the risk of fibrosis and cancer; an "
+        },
+        {
+          "text": "HSD17B13",
+          "bold": true
+        },
+        {
+          "text": " loss-of-function variant protects."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-masld-histo",
+      "content": [
+        {
+          "text": "On biopsy, "
+        },
+        {
+          "text": "MASH",
+          "bold": true
+        },
+        {
+          "text": " needs three things together: "
+        },
+        {
+          "text": "steatosis, lobular inflammation and hepatocyte ballooning",
+          "bold": true
+        },
+        {
+          "text": ". Ballooning (swollen hepatocytes with pale, wispy cytoplasm, sometimes holding Mallory-Denk bodies) marks cell injury and separates MASH from simple steatosis. The NAFLD activity score adds steatosis (0 to 3), lobular inflammation (0 to 3) and ballooning (0 to 2). Fibrosis begins as "
+        },
+        {
+          "text": "perisinusoidal scar in zone 3",
+          "bold": true
+        },
+        {
+          "text": " (F1), then adds portal fibrosis (F2), bridging (F3) and cirrhosis (F4)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-masld-histo-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "437333788ac34cce510b9007df8ee953e96915b2dce0229bc6de4ec527b7ca35",
+        "width": 745,
+        "height": 562
+      },
+      "alt": "H&E-stained liver at high power. Many hepatocytes contain a single large, round, clear fat vacuole that pushes the nucleus aside. Between them, some hepatocytes are swollen with pale, wispy cytoplasm. A band of pink fibrous tissue with small dark inflammatory cells runs diagonally across the field.",
+      "caption": "Steatohepatitis: large-droplet (macrovesicular) fat, swollen ballooned hepatocytes with pale cytoplasm, and a mild inflammatory infiltrate along a strand of connective tissue.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Liver biopsy with macrovesicular steatosis, hepatocyte ballooning and mild inflammation (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12843194/",
+        "licence": "cc-by-4.0",
+        "credit": "Biopsy: Life (Basel) 2026;16(1):156, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-masld-fibrosis",
+      "content": [
+        {
+          "text": "Fibrosis stage, not inflammation or fat, predicts outcome.",
+          "bold": true
+        },
+        {
+          "text": " Liver-related death rises steeply from F2 and most at F3 to F4. Untreated MASH progresses about one fibrosis stage every 7 years on average, simple steatosis about half as fast, with wide variation. MASH with F2 or more is called "
+        },
+        {
+          "text": "at-risk MASH",
+          "bold": true
+        },
+        {
+          "text": ": these are the patients drugs are aimed at."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-masld-outcome",
+      "content": [
+        {
+          "text": "Most people with MASLD "
+        },
+        {
+          "text": "die of cardiovascular disease",
+          "bold": true
+        },
+        {
+          "text": ", then of cancers outside the liver, and only then of liver disease. So the liver clinic is also a cardiovascular clinic: blood pressure, lipids, glucose and smoking are treated as firmly as the liver. MASLD is now a leading cause of cirrhosis and of liver transplant, and "
+        },
+        {
+          "text": "hepatocellular carcinoma can arise in MASLD without cirrhosis",
+          "bold": true
+        },
+        {
+          "text": ", though too rarely to justify surveillance before cirrhosis. MASLD also raises the risk of type 2 diabetes and chronic kidney disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-histo",
+      "questionId": "q-masld-histo"
+    },
+    {
+      "type": "india",
+      "id": "b-masld-india",
+      "content": [
+        {
+          "text": "MASLD is very common in India: a 2022 meta-analysis put it at about "
+        },
+        {
+          "text": "38% of adults",
+          "bold": true
+        },
+        {
+          "text": " and a third of children, with higher rates in cities. Indians develop it at a "
+        },
+        {
+          "text": "lower BMI",
+          "bold": true
+        },
+        {
+          "text": ": many patients have a normal BMI by Western cut-offs but central fat, low muscle mass and insulin resistance. This "
+        },
+        {
+          "text": "lean MASLD",
+          "bold": true
+        },
+        {
+          "text": " is not milder; it carries fibrosis and cardiovascular risk similar to MASLD with obesity. INASL guidance uses Asian cut-offs (BMI 23, waist 90 cm in men and 80 cm in women) and advises looking for MASLD in every patient with diabetes, obesity or the metabolic syndrome. In 2021 India became one of the first countries to bring NAFLD into its national non-communicable disease programme. "
+        },
+        {
+          "text": "Saroglitazar",
+          "bold": true
+        },
+        {
+          "text": ", a dual PPAR alpha and gamma agonist, is approved in India for non-cirrhotic MASH, on smaller Indian trials; it is not approved elsewhere."
+        }
+      ],
+      "sources": [
+        "Shalimar et al., prevalence of NAFLD in India: systematic review and meta-analysis (J Clin Exp Hepatol 2022)",
+        "INASL guidance paper on nomenclature, diagnosis and treatment of NAFLD (Duseja et al., 2023)",
+        "National Programme for Prevention and Control of Non-Communicable Diseases: NAFLD operational guidelines, MoHFW (2021)",
+        "DCGI approval of saroglitazar for non-cirrhotic NASH (2020)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-death",
+      "questionId": "q-masld-death"
+    },
+    {
+      "type": "heading",
+      "id": "h-masld-assess",
+      "level": 1,
+      "text": "Finding it and staging fibrosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-masld-who",
+      "content": [
+        {
+          "text": "Most MASLD is found by chance on an ultrasound or a slightly raised ALT. Guidelines now ask doctors to "
+        },
+        {
+          "text": "look for it in people at risk",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "type 2 diabetes",
+          "bold": true
+        },
+        {
+          "text": ", obesity with at least one other metabolic risk factor (AASLD: two), or abnormal liver tests or steatosis on imaging. Ultrasound detects moderate fat but misses mild steatosis; "
+        },
+        {
+          "text": "controlled attenuation parameter (CAP)",
+          "bold": true
+        },
+        {
+          "text": " on FibroScan and MRI proton density fat fraction measure it. Exclude the other causes: alcohol (AUDIT), hepatitis B and C, drugs, and the tests in the cirrhosis notes."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-masld-alt",
+      "content": [
+        {
+          "text": "A normal ALT does not exclude MASH or advanced fibrosis.",
+          "bold": true
+        },
+        {
+          "text": " Many patients with F3 or F4 have normal or barely raised enzymes. Stage fibrosis in everyone with MASLD, whatever the ALT."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-masld-pathway",
+      "caption": "Two-step fibrosis assessment (AASLD 2023, EASL-EASD-EASO 2024)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Result",
+        "What it means and what next"
+      ],
+      "rows": [
+        {
+          "id": "r-pw-low",
+          "cells": [
+            [
+              {
+                "text": "FIB-4",
+                "bold": true
+              },
+              {
+                "text": " (age, AST, ALT, platelets)"
+              }
+            ],
+            [
+              {
+                "text": "Below 1.3",
+                "bold": true
+              },
+              {
+                "text": " (below 2.0 if 65 or older)"
+              }
+            ],
+            "Low risk: manage in primary care; lifestyle and cardiovascular care; repeat FIB-4 in 1 to 3 years"
+          ]
+        },
+        {
+          "id": "r-pw-mid",
+          "cells": [
+            "FIB-4",
+            "1.3 to 2.67",
+            "Indeterminate: second test, elastography (VCTE) or ELF"
+          ]
+        },
+        {
+          "id": "r-pw-high",
+          "cells": [
+            "FIB-4",
+            "Above 2.67",
+            "High risk: elastography and refer to hepatology"
+          ]
+        },
+        {
+          "id": "r-pw-vlow",
+          "cells": [
+            [
+              {
+                "text": "Liver stiffness (VCTE)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Below 8 kPa",
+                "bold": true
+              }
+            ],
+            "Advanced fibrosis unlikely: back to primary care"
+          ]
+        },
+        {
+          "id": "r-pw-vmid",
+          "cells": [
+            "VCTE",
+            "8 to 12 kPa",
+            "Indeterminate: hepatology; consider MR elastography or biopsy"
+          ]
+        },
+        {
+          "id": "r-pw-vhigh",
+          "cells": [
+            "VCTE",
+            [
+              {
+                "text": "12 kPa or more",
+                "bold": true
+              }
+            ],
+            "Advanced fibrosis likely; above 15 kPa suspect compensated advanced chronic liver disease (see the cirrhosis notes)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-masld-fib4-notes",
+      "content": [
+        {
+          "text": "FIB-4 is unreliable "
+        },
+        {
+          "text": "under 35",
+          "bold": true
+        },
+        {
+          "text": " and gives false highs over 65, hence the higher cut-off of 2.0 in older patients. Liver stiffness reads falsely high after food, with a raised ALT, congestion or heavy drinking, and can fail in severe obesity (use the XL probe). "
+        },
+        {
+          "text": "ELF",
+          "bold": true
+        },
+        {
+          "text": " (a blood panel of hyaluronic acid, PIIINP and TIMP-1) is an alternative second test, 9.8 or more pointing to advanced fibrosis. A "
+        },
+        {
+          "text": "biopsy",
+          "bold": true
+        },
+        {
+          "text": " is kept for doubt: uncertain diagnosis, discordant tests, or a second cause."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-masld-lesson",
+      "title": "One diabetic patient through the fibrosis pathway",
+      "minutes": 5,
+      "reason": "Calculating FIB-4 from real numbers, choosing the second test and acting on the stiffness teaches the two-step pathway and its cut-offs by use; the table alone reads as numbers to memorise.",
+      "intro": "Score her, choose the next test, then decide the plan.",
+      "case": [
+        {
+          "text": "52-year-old woman with type 2 diabetes for 6 years, on metformin and atorvastatin. BMI 29, waist 96 cm. Ultrasound for gallstones showed a fatty liver. AST 40 U/L, ALT 48 U/L, platelets 180,000/mm3. She drinks no alcohol; HBsAg and anti-HCV are negative."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "reveal",
+          "id": "st-masld-fib4",
+          "prompt": "Calculate her FIB-4. Which band is it in?",
+          "hint": "Age x AST, divided by platelets (in thousands) x the square root of ALT.",
+          "why": [
+            {
+              "text": "FIB-4 = 52 x 40 / (180 x square root of 48) = 2,080 / (180 x 6.9), about 1.7. Between 1.3 and 2.67 is indeterminate."
+            }
+          ],
+          "answer": [
+            {
+              "text": "About 1.7: indeterminate.",
+              "bold": true
+            },
+            {
+              "text": " She needs a second test."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-masld-next",
+          "prompt": "What is the next step?",
+          "hint": "The second step of the pathway.",
+          "why": [
+            {
+              "text": "An indeterminate FIB-4 is followed by elastography (VCTE) or ELF, not by a biopsy or by watching."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-masld-vcte",
+              "text": "Transient elastography (FibroScan)",
+              "right": true
+            },
+            {
+              "id": "op-masld-bx",
+              "text": "Liver biopsy",
+              "why": "Biopsy is reserved for doubt after non-invasive tests, not the second step."
+            },
+            {
+              "id": "op-masld-rpt",
+              "text": "Repeat FIB-4 in 3 years",
+              "why": "That is the plan for FIB-4 below 1.3; hers is indeterminate."
+            },
+            {
+              "id": "op-masld-us",
+              "text": "Repeat the ultrasound",
+              "why": "Ultrasound shows fat, not fibrosis."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-masld-lsm",
+          "prompt": "FibroScan: liver stiffness 13.5 kPa, CAP 330 dB/m. What does this mean?",
+          "adds": [
+            {
+              "text": "Fasting, valid readings, IQR/median 18%."
+            }
+          ],
+          "hint": "Where does 13.5 fall against 8 and 12?",
+          "why": [
+            {
+              "text": "A stiffness of 12 kPa or more makes advanced fibrosis (F3 or more) likely: refer to hepatology. She is a candidate for MASH-directed treatment."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-masld-adv",
+              "text": "Advanced fibrosis likely; refer to hepatology",
+              "right": true
+            },
+            {
+              "id": "op-masld-low",
+              "text": "Low risk; back to primary care",
+              "why": "Low risk is below 8 kPa."
+            },
+            {
+              "id": "op-masld-csph",
+              "text": "Clinically significant portal hypertension ruled in",
+              "why": "CSPH is ruled in at 25 kPa or more."
+            },
+            {
+              "id": "op-masld-fat",
+              "text": "Severe steatosis only, no fibrosis",
+              "why": "CAP measures fat; stiffness measures scar, and hers is raised."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-masld-plan",
+          "prompt": "Her plan. Sort each into do or do not.",
+          "hint": "Treat the liver and the heart together.",
+          "why": [
+            {
+              "text": "Weight loss of 10% or more is the aim. Semaglutide treats her diabetes and weight and improved MASH and fibrosis in ESSENCE; resmetirom is the alternative liver-directed drug for F2 to F3. Statins are safe and needed. Metformin and vitamin E do not reverse fibrosis."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-masld-do",
+              "label": "Do"
+            },
+            {
+              "id": "bn-masld-dont",
+              "label": "Do not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-masld-wt",
+              "text": "Aim for 10% weight loss with diet and exercise",
+              "bin": "bn-masld-do",
+              "why": "10% or more can regress fibrosis."
+            },
+            {
+              "id": "it-masld-sema",
+              "text": "Add weekly semaglutide",
+              "bin": "bn-masld-do",
+              "why": "Improves glucose, weight and MASH with fibrosis (ESSENCE)."
+            },
+            {
+              "id": "it-masld-statin",
+              "text": "Stop atorvastatin because the ALT is raised",
+              "bin": "bn-masld-dont",
+              "why": "Statins are safe in MASLD and she needs one for her heart."
+            },
+            {
+              "id": "it-masld-metf",
+              "text": "Double metformin to treat the fibrosis",
+              "bin": "bn-masld-dont",
+              "why": "Metformin does not improve liver histology."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "FIB-4 = age x AST / (platelets x square root of ALT): here 52 x 40 / (180 x 6.9), about 1.7, which is indeterminate (1.3 to 2.67). The next step is elastography or ELF, not biopsy. Her stiffness of 13.5 kPa is above 12, so advanced fibrosis is likely: refer to hepatology. Aim for 10% weight loss; semaglutide suits her diabetes and weight and improves MASH with fibrosis; resmetirom is the alternative for F2 to F3. Keep her statin. Metformin does not treat the liver."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-fib4",
+      "questionId": "q-masld-fib4"
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-vcte",
+      "questionId": "q-masld-vcte"
+    },
+    {
+      "type": "heading",
+      "id": "h-masld-treat",
+      "level": 1,
+      "text": "Treatment",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-masld-weight",
+      "caption": "What weight loss does to the liver",
+      "rowHeaders": true,
+      "columns": [
+        "Weight lost",
+        "Effect"
+      ],
+      "rows": [
+        {
+          "id": "r-wt-5",
+          "cells": [
+            [
+              {
+                "text": "5% or more",
+                "bold": true
+              }
+            ],
+            "Less liver fat"
+          ]
+        },
+        {
+          "id": "r-wt-7",
+          "cells": [
+            [
+              {
+                "text": "7 to 10%",
+                "bold": true
+              }
+            ],
+            "MASH resolves in many"
+          ]
+        },
+        {
+          "id": "r-wt-10",
+          "cells": [
+            [
+              {
+                "text": "10% or more",
+                "bold": true
+              }
+            ],
+            "Fibrosis can regress"
+          ]
+        },
+        {
+          "id": "r-wt-lean",
+          "cells": [
+            "Lean MASLD",
+            "3 to 5% is often enough"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-masld-life",
+      "content": [
+        {
+          "text": "Lifestyle is the base for everyone.",
+          "bold": true
+        },
+        {
+          "text": " A calorie deficit of about 500 to 1,000 kcal a day, a Mediterranean-style diet, fewer sugary drinks and less fructose, and "
+        },
+        {
+          "text": "150 to 300 minutes of moderate activity a week",
+          "bold": true
+        },
+        {
+          "text": " with some resistance exercise. Exercise helps even without weight loss. Coffee is linked to less fibrosis. Keep alcohol low, and "
+        },
+        {
+          "text": "avoid it completely with advanced fibrosis",
+          "bold": true
+        },
+        {
+          "text": ". For severe obesity, "
+        },
+        {
+          "text": "bariatric surgery",
+          "bold": true
+        },
+        {
+          "text": " resolves MASH in most patients and can regress fibrosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-weight",
+      "questionId": "q-masld-weight"
+    },
+    {
+      "type": "table",
+      "id": "b-masld-drugs",
+      "caption": "Drugs for MASH with fibrosis (F2 to F3), 2024 to 2025",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it works",
+        "Evidence and status"
+      ],
+      "rows": [
+        {
+          "id": "r-dr-resm",
+          "cells": [
+            [
+              {
+                "text": "Resmetirom",
+                "bold": true
+              }
+            ],
+            "Oral liver-targeted thyroid hormone receptor beta agonist, once daily (80 mg, or 100 mg at 100 kg or more)",
+            [
+              {
+                "text": "MAESTRO-NASH: MASH resolution about 26 to 30% against 10%; fibrosis better in about a quarter against 14%. "
+              },
+              {
+                "text": "First drug approved for MASH",
+                "bold": true
+              },
+              {
+                "text": " (FDA 2024), for non-cirrhotic F2 to F3. Diarrhoea and nausea; lower statin doses; avoid with gemfibrozil"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dr-sema",
+          "cells": [
+            [
+              {
+                "text": "Semaglutide 2.4 mg weekly",
+                "bold": true
+              }
+            ],
+            "GLP-1 receptor agonist: weight loss and insulin sensitivity",
+            "ESSENCE: MASH resolution 63% against 34%; fibrosis better in 37% against 22% at 72 weeks. FDA approval for MASH F2 to F3 in 2025. Suits patients with diabetes or obesity"
+          ]
+        },
+        {
+          "id": "r-dr-pio",
+          "cells": [
+            "Pioglitazone",
+            "PPAR gamma agonist, insulin sensitiser",
+            "Improves MASH histology, with or without diabetes; weight gain, oedema, fractures. Used for patients with type 2 diabetes"
+          ]
+        },
+        {
+          "id": "r-dr-vite",
+          "cells": [
+            "Vitamin E 800 IU a day",
+            "Antioxidant",
+            "Improved MASH in non-diabetic adults in older trials; EASL 2024 does not recommend it as MASH therapy"
+          ]
+        },
+        {
+          "id": "r-dr-none",
+          "cells": [
+            "Metformin, ursodeoxycholic acid, silymarin",
+            "Various",
+            [
+              {
+                "text": "No benefit",
+                "bold": true
+              },
+              {
+                "text": " on liver histology"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-masld-statin-trap",
+      "title": "Where people go wrong: stopping the statin",
+      "content": [
+        {
+          "text": "A raised ALT in MASLD is "
+        },
+        {
+          "text": "not a reason to withhold or stop a statin",
+          "bold": true
+        },
+        {
+          "text": ". Statins are safe in MASLD and in compensated cirrhosis, and these patients die mostly of heart disease. Treat lipids to target. Statins are avoided only in decompensated cirrhosis (Child-Pugh C)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-masld-cirr",
+      "content": [
+        {
+          "text": "MASH cirrhosis is managed like any cirrhosis: screen for varices by the Baveno rules, survey for HCC with ultrasound every 6 months, vaccinate, and refer for transplant when it decompensates. These steps are in the cirrhosis notes. Resmetirom and semaglutide are licensed for "
+        },
+        {
+          "text": "non-cirrhotic",
+          "bold": true
+        },
+        {
+          "text": " MASH; trials in compensated cirrhosis are under way. GLP-1 drugs and SGLT2 inhibitors remain good choices for diabetes in compensated cirrhosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-resm",
+      "questionId": "q-masld-resm"
+    },
+    {
+      "type": "question",
+      "id": "b-q-masld-statin",
+      "questionId": "q-masld-statin"
+    },
+    {
+      "type": "summary",
+      "id": "b-masld-summary",
+      "points": [
+        {
+          "id": "p-masld-name",
+          "text": "2023: NAFLD became MASLD, NASH became MASH. MASLD = steatosis + at least one of five cardiometabolic criteria + little alcohol + no other cause."
+        },
+        {
+          "id": "p-masld-metald",
+          "text": "MetALD: MASLD with 140 to 350 g of alcohol a week (women) or 210 to 420 g (men)."
+        },
+        {
+          "id": "p-masld-asian",
+          "text": "Asian cut-offs: BMI 23, waist 90 and 80 cm. Lean MASLD is common in India and not benign."
+        },
+        {
+          "id": "p-masld-histo",
+          "text": "MASH = steatosis + lobular inflammation + ballooning. Fibrosis starts perisinusoidal in zone 3."
+        },
+        {
+          "id": "p-masld-out",
+          "text": "Fibrosis stage predicts outcome; cardiovascular disease is the commonest cause of death."
+        },
+        {
+          "id": "p-masld-fib4",
+          "text": "FIB-4 below 1.3 (2.0 over 65): low risk. 1.3 to 2.67: elastography. Stiffness below 8 kPa low risk, 12 or more advanced fibrosis."
+        },
+        {
+          "id": "p-masld-wt",
+          "text": "Weight loss: 5% fat, 7 to 10% MASH, 10% fibrosis."
+        },
+        {
+          "id": "p-masld-drugs",
+          "text": "Non-cirrhotic MASH F2 to F3: resmetirom (MAESTRO-NASH) or semaglutide (ESSENCE). Keep statins. Saroglitazar is approved in India."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-masld-def",
+      "stem": "A 40-year-old Indian man has steatosis on ultrasound. BMI 24 kg/m2, blood pressure 122/78, fasting glucose 92 mg/dL, triglycerides 120 mg/dL, HDL 48 mg/dL. He does not drink; viral, autoimmune and drug causes are excluded. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MASLD"
+        },
+        {
+          "key": "B",
+          "text": "Cryptogenic steatotic liver disease"
+        },
+        {
+          "key": "C",
+          "text": "MetALD"
+        },
+        {
+          "key": "D",
+          "text": "Steatosis of no clinical relevance"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Most of his metabolic results are normal, so 'no risk factor' feels right, but in Asians a BMI of 23 or more counts.",
+          "C": "MetALD needs 210 to 420 g of alcohol a week in a man; he does not drink.",
+          "D": "Lean MASLD is not benign; it carries fibrosis and cardiovascular risk."
+        },
+        "whyRight": "MASLD needs steatosis plus one cardiometabolic criterion. With the Asian BMI cut-off of 23, his BMI of 24 meets it.",
+        "memoryCues": [
+          "Asian BMI: 23 is the line."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "He meets the BMI criterion.",
+          "C": "No alcohol.",
+          "D": "Lean MASLD matters."
+        },
+        "references": [
+          {
+            "source": "Multisociety Delphi consensus on steatotic liver disease nomenclature (Rinella et al., 2023)"
+          },
+          {
+            "source": "INASL guidance paper on nomenclature, diagnosis and treatment of NAFLD (Duseja et al., 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "masld",
+        "nomenclature",
+        "lean-masld"
+      ],
+      "teaches": [
+        "b-masld-criteria",
+        "b-masld-sld"
+      ]
+    },
+    {
+      "id": "q-masld-histo",
+      "stem": "Which combination is required for a histological diagnosis of MASH?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Steatosis, lobular inflammation and hepatocyte ballooning"
+        },
+        {
+          "key": "B",
+          "text": "Steatosis and fibrosis"
+        },
+        {
+          "key": "C",
+          "text": "Steatosis and Mallory-Denk bodies"
+        },
+        {
+          "key": "D",
+          "text": "Steatosis with a raised ALT"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fibrosis matters most for prognosis, but it is staged separately and is not part of the definition of MASH.",
+          "C": "Mallory-Denk bodies can be seen in ballooned cells, but they are neither required nor specific.",
+          "D": "ALT is often normal in MASH and does not make the diagnosis."
+        },
+        "whyRight": "MASH is steatosis plus lobular inflammation plus ballooning; fibrosis is staged separately (F0 to F4).",
+        "memoryCues": [
+          "MASH: fat, inflammation, balloons."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Fibrosis is staged separately.",
+          "C": "Not required.",
+          "D": "Not histology."
+        },
+        "references": [
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          },
+          {
+            "source": "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "masld",
+        "histology",
+        "mash"
+      ],
+      "teaches": [
+        "b-masld-histo"
+      ]
+    },
+    {
+      "id": "q-masld-death",
+      "stem": "A 55-year-old man has MASLD with F2 fibrosis. What is the most likely cause of his death?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cardiovascular disease"
+        },
+        {
+          "key": "B",
+          "text": "Liver failure"
+        },
+        {
+          "key": "C",
+          "text": "Hepatocellular carcinoma"
+        },
+        {
+          "key": "D",
+          "text": "Variceal bleeding"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Liver deaths rise with fibrosis stage, but at F2 they remain less common than heart disease.",
+          "C": "HCC can occur even without cirrhosis, but it is rare compared with cardiovascular death.",
+          "D": "Variceal bleeding needs portal hypertension, which is unusual before cirrhosis."
+        },
+        "whyRight": "Cardiovascular disease is the leading cause of death in MASLD, followed by extrahepatic cancers, then liver disease.",
+        "memoryCues": [
+          "MASLD patients die of the heart first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Less common at F2.",
+          "C": "Rare.",
+          "D": "Needs cirrhosis."
+        },
+        "references": [
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          },
+          {
+            "source": "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "masld",
+        "natural-history"
+      ],
+      "teaches": [
+        "b-masld-outcome"
+      ]
+    },
+    {
+      "id": "q-masld-fib4",
+      "stem": "A 48-year-old woman with type 2 diabetes and steatosis has a FIB-4 of 0.9. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lifestyle and cardiometabolic care; repeat FIB-4 in 1 to 3 years"
+        },
+        {
+          "key": "B",
+          "text": "Transient elastography now"
+        },
+        {
+          "key": "C",
+          "text": "Liver biopsy"
+        },
+        {
+          "key": "D",
+          "text": "Refer to hepatology"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Elastography feels thorough for a diabetic, but a FIB-4 below 1.3 already makes advanced fibrosis unlikely.",
+          "C": "Biopsy is for doubt after non-invasive tests, not for a low FIB-4.",
+          "D": "Referral is for indeterminate or high-risk results."
+        },
+        "whyRight": "FIB-4 below 1.3 (below 2.0 at 65 or more) is low risk: manage in primary care and repeat in 1 to 3 years.",
+        "memoryCues": [
+          "FIB-4 under 1.3: stay in primary care."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed yet.",
+          "C": "Not indicated.",
+          "D": "Not indicated."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)"
+          },
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "masld",
+        "fib-4"
+      ],
+      "teaches": [
+        "b-masld-pathway"
+      ]
+    },
+    {
+      "id": "q-masld-vcte",
+      "stem": "A 60-year-old man with MASLD has FIB-4 2.1. FibroScan shows a liver stiffness of 6.5 kPa. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Advanced fibrosis is unlikely; continue care in primary care"
+        },
+        {
+          "key": "B",
+          "text": "He needs a liver biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Advanced fibrosis is likely"
+        },
+        {
+          "key": "D",
+          "text": "Repeat FibroScan next month"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Discordant tests can need a biopsy, but a stiffness below 8 kPa is a reassuring second test.",
+          "C": "A FIB-4 above 1.3 raised the question, but the second test answers it.",
+          "D": "Stiffness changes slowly; a repeat is planned over years, not weeks."
+        },
+        "whyRight": "In the two-step pathway, a stiffness below 8 kPa after an indeterminate FIB-4 makes advanced fibrosis unlikely.",
+        "memoryCues": [
+          "Stiffness under 8: low risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed.",
+          "C": "Under 8 kPa.",
+          "D": "Too soon."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)"
+          },
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "masld",
+        "elastography"
+      ],
+      "teaches": [
+        "b-masld-pathway"
+      ]
+    },
+    {
+      "id": "q-masld-weight",
+      "stem": "A man with biopsy-proven MASH and F2 fibrosis asks how much weight he must lose to make the scar regress. What do you tell him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 10% of his body weight"
+        },
+        {
+          "key": "B",
+          "text": "About 3%"
+        },
+        {
+          "key": "C",
+          "text": "Any weight loss works the same"
+        },
+        {
+          "key": "D",
+          "text": "Weight does not affect fibrosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "3 to 5% reduces liver fat and may be enough in lean MASLD, but fibrosis needs more.",
+          "C": "Benefit rises with the amount lost: fat at 5%, MASH at 7 to 10%, fibrosis at 10%.",
+          "D": "Weight loss is the best-proven treatment for fibrosis in MASH."
+        },
+        "whyRight": "Losing 10% or more of body weight resolves MASH in most and regresses fibrosis in many.",
+        "memoryCues": [
+          "5, 7 to 10, 10: fat, MASH, fibrosis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Fat only.",
+          "C": "Dose-dependent.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          },
+          {
+            "source": "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "masld",
+        "lifestyle"
+      ],
+      "teaches": [
+        "b-masld-weight"
+      ]
+    },
+    {
+      "id": "q-masld-resm",
+      "stem": "Which patient fits the approved use of resmetirom?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Non-cirrhotic MASH with F2 to F3 fibrosis"
+        },
+        {
+          "key": "B",
+          "text": "MASH cirrhosis with ascites"
+        },
+        {
+          "key": "C",
+          "text": "Simple steatosis with normal stiffness"
+        },
+        {
+          "key": "D",
+          "text": "Alcohol-associated hepatitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Advanced disease feels like the greatest need, but resmetirom is not licensed in decompensated cirrhosis.",
+          "C": "Steatosis without fibrosis has a good liver prognosis; lifestyle is the treatment.",
+          "D": "Resmetirom has no role in alcohol hepatitis."
+        },
+        "whyRight": "Resmetirom, a thyroid hormone receptor beta agonist, is approved for non-cirrhotic MASH with moderate to advanced fibrosis (F2 to F3), with diet and exercise.",
+        "memoryCues": [
+          "Resmetirom: F2, F3, no cirrhosis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not licensed.",
+          "C": "Not needed.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "MAESTRO-NASH trial of resmetirom (Harrison et al., N Engl J Med 2024)"
+          },
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "masld",
+        "resmetirom",
+        "treatment"
+      ],
+      "teaches": [
+        "b-masld-drugs"
+      ]
+    },
+    {
+      "id": "q-masld-statin",
+      "stem": "A 58-year-old woman with MASLD has LDL 168 mg/dL and an ALT of 72 U/L (twice the upper limit). What is the right approach to lipid treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start a statin; the raised ALT is not a contraindication"
+        },
+        {
+          "key": "B",
+          "text": "Avoid statins until the ALT is normal"
+        },
+        {
+          "key": "C",
+          "text": "Use ezetimibe only"
+        },
+        {
+          "key": "D",
+          "text": "Treat the liver first, lipids later"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Statins can raise ALT, so waiting feels safe, but they are safe in MASLD and the delay leaves cardiovascular risk untreated.",
+          "C": "Ezetimibe helps as an add-on, but it is not a substitute for a statin.",
+          "D": "Her greatest risk is cardiovascular, so lipids cannot wait."
+        },
+        "whyRight": "Statins are safe in MASLD and compensated cirrhosis and should be used for cardiovascular risk; they are avoided only in decompensated cirrhosis.",
+        "memoryCues": [
+          "Fatty liver: statin yes."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a contraindication.",
+          "C": "Add-on only.",
+          "D": "Heart risk first."
+        },
+        "references": [
+          {
+            "source": "EASL-EASD-EASO clinical practice guidelines on MASLD (2024)"
+          },
+          {
+            "source": "AASLD practice guidance on the clinical assessment and management of NAFLD (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "masld",
+        "statins"
+      ],
+      "teaches": [
+        "b-masld-statin-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-masld-name",
+      "front": "NAFLD and NASH, new names (2023)?",
+      "back": "MASLD and MASH.",
+      "sourceBlockId": "b-masld-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-def",
+      "front": "MASLD definition?",
+      "back": "Steatosis + at least one cardiometabolic criterion + alcohol under 140 g/week (women) or 210 g (men) + no other cause.",
+      "sourceBlockId": "b-masld-sld",
+      "kind": "manual",
+      "sourcePart": "r-sl-masld"
+    },
+    {
+      "id": "c-masld-metald",
+      "front": "MetALD?",
+      "back": "MASLD criteria + 140 to 350 g alcohol a week (women) or 210 to 420 g (men).",
+      "sourceBlockId": "b-masld-sld",
+      "kind": "manual",
+      "sourcePart": "r-sl-metald"
+    },
+    {
+      "id": "c-masld-bmi",
+      "front": "BMI criterion for MASLD in Asians?",
+      "back": "23 or more.",
+      "sourceBlockId": "b-masld-criteria",
+      "kind": "manual",
+      "sourcePart": "i-cr-bmi"
+    },
+    {
+      "id": "c-masld-five",
+      "front": "Five cardiometabolic criteria?",
+      "back": "BMI or waist, glucose or diabetes, BP 130/85, triglycerides 150, low HDL.",
+      "sourceBlockId": "b-masld-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-pnpla3",
+      "front": "Gene raising MASLD fibrosis risk; protective gene?",
+      "back": "PNPLA3 I148M (and TM6SF2); HSD17B13 loss of function protects.",
+      "sourceBlockId": "b-masld-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-mash",
+      "front": "Histology needed for MASH?",
+      "back": "Steatosis, lobular inflammation and hepatocyte ballooning.",
+      "sourceBlockId": "b-masld-histo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-stage",
+      "front": "Best predictor of outcome in MASLD?",
+      "back": "Fibrosis stage.",
+      "sourceBlockId": "b-masld-fibrosis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-death",
+      "front": "Commonest cause of death in MASLD?",
+      "back": "Cardiovascular disease.",
+      "sourceBlockId": "b-masld-outcome",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-india",
+      "front": "MASLD prevalence in Indian adults?",
+      "back": "About 38% (2022 meta-analysis); lean MASLD common.",
+      "sourceBlockId": "b-masld-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-alt",
+      "front": "Does a normal ALT exclude advanced fibrosis in MASLD?",
+      "back": "No; stage fibrosis whatever the ALT.",
+      "sourceBlockId": "b-masld-alt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-fib4",
+      "front": "FIB-4 cut-offs?",
+      "back": "Below 1.3 low (2.0 if 65 or older); 1.3 to 2.67 indeterminate; above 2.67 high.",
+      "sourceBlockId": "b-masld-pathway",
+      "kind": "manual",
+      "sourcePart": "r-pw-low"
+    },
+    {
+      "id": "c-masld-vcte",
+      "front": "VCTE cut-offs in MASLD?",
+      "back": "Below 8 kPa low risk; 8 to 12 indeterminate; 12 or more advanced fibrosis likely.",
+      "sourceBlockId": "b-masld-pathway",
+      "kind": "manual",
+      "sourcePart": "r-pw-vlow"
+    },
+    {
+      "id": "c-masld-fib4-age",
+      "front": "When is FIB-4 unreliable?",
+      "back": "Under 35; over 65 use 2.0 as the low cut-off.",
+      "sourceBlockId": "b-masld-fib4-notes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-wt",
+      "front": "Weight loss targets?",
+      "back": "5% less fat; 7 to 10% MASH resolves; 10% fibrosis regresses.",
+      "sourceBlockId": "b-masld-weight",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-exercise",
+      "front": "Exercise target in MASLD?",
+      "back": "150 to 300 minutes of moderate activity a week, plus resistance work.",
+      "sourceBlockId": "b-masld-life",
+      "kind": "manual"
+    },
+    {
+      "id": "c-masld-resm",
+      "front": "Resmetirom?",
+      "back": "Oral THR-beta agonist; non-cirrhotic MASH F2 to F3 (MAESTRO-NASH).",
+      "sourceBlockId": "b-masld-drugs",
+      "kind": "manual",
+      "sourcePart": "r-dr-resm"
+    },
+    {
+      "id": "c-masld-sema",
+      "front": "ESSENCE trial?",
+      "back": "Semaglutide 2.4 mg weekly in MASH F2 to F3: more MASH resolution (63% vs 34%) and fibrosis improvement (37% vs 22%).",
+      "sourceBlockId": "b-masld-drugs",
+      "kind": "manual",
+      "sourcePart": "r-dr-sema"
+    },
+    {
+      "id": "c-masld-statin",
+      "front": "Statins in MASLD?",
+      "back": "Safe, including compensated cirrhosis; avoid only in decompensated (Child-Pugh C).",
+      "sourceBlockId": "b-masld-statin-trap",
+      "kind": "manual"
+    }
+  ]
+}

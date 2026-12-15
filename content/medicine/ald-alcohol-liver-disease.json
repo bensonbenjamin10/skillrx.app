@@ -1,0 +1,1808 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ald-alcohol-liver-disease",
+    "title": "Alcohol-associated liver disease and alcoholic hepatitis",
+    "book": "harrisons-21e",
+    "chapter": 342,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Alcoholic liver disease",
+      "ALD",
+      "Alcoholic hepatitis",
+      "Alcohol-associated hepatitis",
+      "Maddrey discriminant function",
+      "Lille score",
+      "MetALD"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2617,
+      "to": 2618
+    },
+    "guidelines": [
+      "ACG clinical guideline: alcohol-associated liver disease (2024)",
+      "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)",
+      "AASLD practice guidance: alcohol-associated liver disease (2019)",
+      "NIAAA Alcoholic Hepatitis Consortia definitions (2016)",
+      "STOPAH trial (Thursz et al., N Engl J Med 2015)",
+      "Multisociety Delphi consensus on steatotic liver disease nomenclature (2023)",
+      "INASL consensus statements on alcohol-related liver disease"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T15:00:00Z"
+  },
+  "warmup": [
+    "q-ald-ratio",
+    "q-ald-mdf"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ald-spectrum",
+      "level": 1,
+      "text": "Alcohol and the liver: who gets what",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ald-intro",
+      "content": [
+        {
+          "text": "Alcohol injures the liver in a sequence that overlaps. Almost every heavy drinker gets "
+        },
+        {
+          "text": "fatty liver (steatosis)",
+          "bold": true
+        },
+        {
+          "text": "; a smaller share go on to steatohepatitis, fibrosis and cirrhosis, and some have a sudden flare of "
+        },
+        {
+          "text": "alcohol-associated hepatitis",
+          "bold": true
+        },
+        {
+          "text": " on top of any stage. The 2023 multisociety Delphi consensus placed alcohol-associated liver disease (ALD) under the umbrella of "
+        },
+        {
+          "text": "steatotic liver disease",
+          "bold": true
+        },
+        {
+          "text": ", beside MASLD, with "
+        },
+        {
+          "text": "MetALD",
+          "bold": true
+        },
+        {
+          "text": " for people who have metabolic risk factors and drink moderately. Steatosis reverses within weeks of stopping; cirrhosis does not, though even cirrhosis stabilises with abstinence."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ald-amounts",
+      "caption": "How much alcohol, and what it is called (2023 nomenclature)",
+      "rowHeaders": true,
+      "columns": [
+        "Drinking (grams of alcohol)",
+        "With no cardiometabolic risk factor",
+        "With at least one cardiometabolic risk factor"
+      ],
+      "rows": [
+        {
+          "id": "r-am-low",
+          "cells": [
+            "Women under 140 g a week (about 20 g a day); men under 210 g a week (about 30 g a day)",
+            "Other steatotic liver disease: look for a cause",
+            "MASLD"
+          ]
+        },
+        {
+          "id": "r-am-mid",
+          "cells": [
+            "Women 140 to 350 g a week; men 210 to 420 g a week",
+            "ALD if alcohol is the main driver",
+            [
+              {
+                "text": "MetALD",
+                "bold": true
+              },
+              {
+                "text": ": both metabolic and alcohol injury"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-am-high",
+          "cells": [
+            "Women over 350 g a week (about 50 g a day); men over 420 g a week (about 60 g a day)",
+            [
+              {
+                "text": "ALD",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "ALD",
+                "bold": true
+              },
+              {
+                "text": " (metabolic factors add risk)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ald-grams",
+      "content": [
+        {
+          "text": "Grams = volume (mL) x strength (%) x 0.8. A 750 mL bottle of whisky at 42.8% holds about "
+        },
+        {
+          "text": "255 g of alcohol",
+          "bold": true
+        },
+        {
+          "text": "; a 650 mL bottle of strong beer at 8% holds about 40 g. Ask what, how much, how often and for how long, and convert to grams a day. Risk of cirrhosis rises steeply above about "
+        },
+        {
+          "text": "40 to 60 g a day for 10 years or more",
+          "bold": true
+        },
+        {
+          "text": ", but most heavy drinkers never get cirrhosis, so dose alone does not decide who does."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ald-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rk-sex",
+          "text": [
+            {
+              "text": "Female sex",
+              "bold": true
+            },
+            {
+              "text": ": less gastric alcohol dehydrogenase and a smaller body water, so the same dose gives a higher blood level and more injury."
+            }
+          ]
+        },
+        {
+          "id": "i-rk-pattern",
+          "text": [
+            {
+              "text": "Daily drinking",
+              "bold": true
+            },
+            {
+              "text": " and drinking outside meals carry more risk than the same amount drunk with food on fewer days; binges add to it."
+            }
+          ]
+        },
+        {
+          "id": "i-rk-gene",
+          "text": [
+            {
+              "text": "Genes",
+              "bold": true
+            },
+            {
+              "text": ": PNPLA3 I148M, TM6SF2 and MBOAT7 raise the risk; an HSD17B13 variant protects."
+            }
+          ]
+        },
+        {
+          "id": "i-rk-meta",
+          "text": [
+            {
+              "text": "Obesity and diabetes",
+              "bold": true
+            },
+            {
+              "text": " (the metabolic half of MetALD), "
+            },
+            {
+              "text": "hepatitis B or C",
+              "bold": true
+            },
+            {
+              "text": ", iron overload and smoking all speed fibrosis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ald-path",
+      "content": [
+        {
+          "text": "How alcohol hurts the liver. Alcohol dehydrogenase and CYP2E1 turn ethanol into "
+        },
+        {
+          "text": "acetaldehyde",
+          "bold": true
+        },
+        {
+          "text": ", which forms protein adducts and damages mitochondria. The excess NADH from this metabolism drives fat synthesis and blocks fat burning, hence steatosis. CYP2E1 is induced by drinking and generates oxidative stress (the same induction makes heavy drinkers vulnerable to paracetamol). Alcohol also opens the gut wall: bacterial "
+        },
+        {
+          "text": "endotoxin (LPS) reaches Kupffer cells",
+          "bold": true
+        },
+        {
+          "text": ", which release TNF-alpha and other cytokines, call in neutrophils, and activate stellate cells to lay down collagen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-metald",
+      "questionId": "q-ald-metald"
+    },
+    {
+      "type": "heading",
+      "id": "h-ald-recognise",
+      "level": 1,
+      "text": "Recognising alcohol-associated liver disease",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ald-history",
+      "content": [
+        {
+          "text": "The diagnosis rests on "
+        },
+        {
+          "text": "a history of heavy drinking plus liver injury, with other causes excluded",
+          "bold": true
+        },
+        {
+          "text": ". Patients under-report, so ask family too and use a structured screen: "
+        },
+        {
+          "text": "AUDIT",
+          "bold": true
+        },
+        {
+          "text": " (10 items) or the 3-item AUDIT-C. Look for signs of long drinking: parotid swelling, Dupuytren contracture, gynaecomastia, peripheral neuropathy, and the stigmata of chronic liver disease covered in the cirrhosis notes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ald-labs",
+      "caption": "Laboratory clues to alcohol",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Typical finding",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-lb-ratio",
+          "cells": [
+            "AST:ALT",
+            [
+              {
+                "text": "2 or more",
+                "bold": true
+              },
+              {
+                "text": "; AST rarely above 300 to 400 U/L"
+              }
+            ],
+            "Alcohol lowers ALT activity (pyridoxal phosphate deficiency); an AST in the thousands means another cause"
+          ]
+        },
+        {
+          "id": "r-lb-ggt",
+          "cells": [
+            "GGT",
+            "Raised",
+            "Induced by alcohol; not specific (obesity, drugs, cholestasis)"
+          ]
+        },
+        {
+          "id": "r-lb-mcv",
+          "cells": [
+            "MCV",
+            "Macrocytosis",
+            "Falls slowly, over months, after stopping"
+          ]
+        },
+        {
+          "id": "r-lb-peth",
+          "cells": [
+            "Blood phosphatidylethanol (PEth)",
+            "Positive",
+            "Direct marker of drinking over the past 2 to 4 weeks; urine ethyl glucuronide covers a few days"
+          ]
+        },
+        {
+          "id": "r-lb-other",
+          "cells": [
+            "Others",
+            "Raised triglycerides, uric acid, IgA; low platelets",
+            "Low platelets: marrow suppression, or hypersplenism once there is portal hypertension"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ald-histo",
+      "content": [
+        {
+          "text": "A biopsy is rarely needed, but its findings are examined. "
+        },
+        {
+          "text": "Macrovesicular steatosis",
+          "bold": true
+        },
+        {
+          "text": ", most marked around the central veins (zone 3), is the earliest change. Steatohepatitis adds "
+        },
+        {
+          "text": "ballooned hepatocytes containing Mallory-Denk bodies",
+          "bold": true
+        },
+        {
+          "text": " (clumped keratin 8 and 18, ropy pink cytoplasmic inclusions), a "
+        },
+        {
+          "text": "neutrophil infiltrate",
+          "bold": true
+        },
+        {
+          "text": " that crowds round damaged cells, and "
+        },
+        {
+          "text": "pericellular 'chicken-wire' fibrosis",
+          "bold": true
+        },
+        {
+          "text": " around the central veins and along the sinusoids. Mallory-Denk bodies also occur in MASH, Wilson disease and with amiodarone, so they are not proof of alcohol."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ald-stiff",
+      "content": [
+        {
+          "text": "Liver stiffness stages fibrosis in ALD as in other liver disease, but it "
+        },
+        {
+          "text": "reads falsely high while a patient is drinking heavily or has alcohol-associated hepatitis",
+          "bold": true
+        },
+        {
+          "text": ", from inflammation and congestion. Repeat it after a few weeks of abstinence before calling it cirrhosis. A stiffness below about 8 kPa makes advanced fibrosis unlikely; above 15 kPa suggests compensated advanced chronic liver disease (the Baveno 'rule of five' in the cirrhosis notes)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-ratio",
+      "questionId": "q-ald-ratio"
+    },
+    {
+      "type": "text",
+      "id": "b-ald-exclude",
+      "content": [
+        {
+          "text": "Rule out the other causes even in an obvious drinker, because they coexist: "
+        },
+        {
+          "text": "HBsAg, anti-HCV, ferritin and transferrin saturation",
+          "bold": true
+        },
+        {
+          "text": ", autoantibodies, and caeruloplasmin under 40. Drinkers often have MASLD risk factors as well, and hepatitis B or C with alcohol progresses much faster than either alone."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ald-trap-ast",
+      "title": "Where people go wrong: the very high AST",
+      "content": [
+        {
+          "text": "An AST of 2,000 U/L in a known drinker is "
+        },
+        {
+          "text": "not alcohol-associated hepatitis",
+          "bold": true
+        },
+        {
+          "text": ". Alcohol hepatitis keeps both transaminases below about 400. Think paracetamol overdose (CYP2E1 induction and low glutathione make a small dose dangerous), ischaemic hepatitis after a bleed or seizure, acute viral hepatitis, or a drug. Measure a paracetamol level and ask about the days before admission."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-histo",
+      "questionId": "q-ald-histo"
+    },
+    {
+      "type": "heading",
+      "id": "h-ald-ah",
+      "level": 1,
+      "text": "Alcohol-associated hepatitis",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ald-ah-what",
+      "content": [
+        {
+          "text": "Alcohol-associated hepatitis (AH) is a "
+        },
+        {
+          "text": "sudden onset of jaundice in someone drinking heavily",
+          "bold": true
+        },
+        {
+          "text": ", usually for years and often more in the weeks before. The patient is ill: jaundice, fever, tender enlarged liver (sometimes with a bruit), raised white count, and often ascites or encephalopathy. Many have cirrhosis underneath. "
+        },
+        {
+          "text": "Severe AH carries a high short-term mortality",
+          "bold": true
+        },
+        {
+          "text": ", roughly a fifth to a third within 3 months, mostly from infection, kidney injury and liver failure."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ald-niaaa",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ni-onset",
+          "text": [
+            {
+              "text": "Jaundice that began "
+            },
+            {
+              "text": "within the past 8 weeks",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-ni-drink",
+          "text": [
+            {
+              "text": "Heavy drinking (more than 40 g a day in women, 60 g in men) for "
+            },
+            {
+              "text": "6 months or more",
+              "bold": true
+            },
+            {
+              "text": ", with "
+            },
+            {
+              "text": "less than 60 days",
+              "bold": true
+            },
+            {
+              "text": " of abstinence before the jaundice."
+            }
+          ]
+        },
+        {
+          "id": "i-ni-bili",
+          "text": [
+            {
+              "text": "Bilirubin above 3 mg/dL",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-ni-ast",
+          "text": [
+            {
+              "text": "AST above 50 U/L, AST:ALT above 1.5, and both below 400 U/L",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-ni-biopsy",
+          "text": "No other cause found. A transjugular biopsy is needed only when the picture is confounded: uncertain drinking history, other possible causes, or atypical tests."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ald-scores",
+      "caption": "Severity scores in alcohol-associated hepatitis",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Built from",
+        "Severe or poor response"
+      ],
+      "rows": [
+        {
+          "id": "r-sc-mdf",
+          "cells": [
+            [
+              {
+                "text": "Maddrey discriminant function (MDF)",
+                "bold": true
+              }
+            ],
+            "4.6 x (patient PT minus control PT, seconds) + bilirubin (mg/dL)",
+            [
+              {
+                "text": "32 or more",
+                "bold": true
+              },
+              {
+                "text": ": severe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-meld",
+          "cells": [
+            [
+              {
+                "text": "MELD",
+                "bold": true
+              }
+            ],
+            "Bilirubin, INR, creatinine (MELD-Na adds sodium)",
+            [
+              {
+                "text": "Above 20",
+                "bold": true
+              },
+              {
+                "text": ": severe (ACG 2024 uses MELD as the main severity score)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-gahs",
+          "cells": [
+            "Glasgow (GAHS), ABIC",
+            "Age, white count, urea or creatinine, bilirubin, INR, albumin",
+            "GAHS 9 or more: poor prognosis"
+          ]
+        },
+        {
+          "id": "r-sc-lille",
+          "cells": [
+            [
+              {
+                "text": "Lille score",
+                "bold": true
+              }
+            ],
+            "Change in bilirubin from day 0 to day 7, with age, albumin, creatinine and PT",
+            [
+              {
+                "text": "0.45 or more at day 7",
+                "bold": true
+              },
+              {
+                "text": ": non-response; stop steroids"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ald-ah-care",
+      "content": [
+        {
+          "text": "Every patient with AH, mild or severe, gets the same base care. "
+        },
+        {
+          "text": "Abstinence",
+          "bold": true
+        },
+        {
+          "text": " is the most important single treatment, for short and long-term survival. Screen for and treat "
+        },
+        {
+          "text": "infection",
+          "bold": true
+        },
+        {
+          "text": " on admission and repeatedly (blood, urine and ascitic cultures, chest X-ray), as about a quarter are infected at presentation. Treat "
+        },
+        {
+          "text": "alcohol withdrawal",
+          "bold": true
+        },
+        {
+          "text": ". Give "
+        },
+        {
+          "text": "thiamine",
+          "bold": true
+        },
+        {
+          "text": " before glucose. Feed: 35 to 40 kcal/kg and 1.2 to 1.5 g/kg of protein a day, by nasogastric tube if the patient cannot eat enough. Avoid nephrotoxins and over-diuresis, as kidney injury predicts death."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-mdf",
+      "questionId": "q-ald-mdf"
+    },
+    {
+      "type": "text",
+      "id": "b-ald-steroids",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "severe AH (MDF 32 or more, or MELD above 20)",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "prednisolone 40 mg a day for 28 days",
+          "bold": true
+        },
+        {
+          "text": " is the only drug with evidence of short-term benefit. In the largest trial, "
+        },
+        {
+          "text": "STOPAH (2015)",
+          "bold": true
+        },
+        {
+          "text": ", prednisolone cut 28-day mortality only modestly (about 14% against 18%, not quite significant) and gave no benefit at 90 days or a year; meta-analyses including STOPAH confirm a "
+        },
+        {
+          "text": "28-day benefit only",
+          "bold": true
+        },
+        {
+          "text": ". Benefit is greatest in the middle band of severity (MELD roughly 21 to 51); in very severe disease steroids are futile. "
+        },
+        {
+          "text": "Pentoxifylline does not work",
+          "bold": true
+        },
+        {
+          "text": " and is no longer recommended. ACG 2024 suggests intravenous "
+        },
+        {
+          "text": "N-acetylcysteine",
+          "bold": true
+        },
+        {
+          "text": " can be added to prednisolone, on low-quality evidence."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ald-steroid-no",
+      "caption": "Before steroids: reasons to hold or not to start",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-sn-infect",
+          "cells": [
+            "Active infection",
+            "Treat first; steroids can start once it is controlled, usually within days"
+          ]
+        },
+        {
+          "id": "r-sn-bleed",
+          "cells": [
+            "Active GI bleeding",
+            "Control bleeding first"
+          ]
+        },
+        {
+          "id": "r-sn-aki",
+          "cells": [
+            "Acute kidney injury, HRS-AKI",
+            "Treat the kidney first; AKI on steroids predicts death"
+          ]
+        },
+        {
+          "id": "r-sn-severe",
+          "cells": [
+            "MELD above about 51, multiorgan failure",
+            "Steroids futile; consider transplant assessment or palliative care"
+          ]
+        },
+        {
+          "id": "r-sn-uncertain",
+          "cells": [
+            "Doubtful diagnosis",
+            "Biopsy (transjugular) before exposing the patient to steroids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ald-lille-pearl",
+      "content": [
+        {
+          "text": "Steroids are given on trial. "
+        },
+        {
+          "text": "Calculate the Lille score at day 7",
+          "bold": true
+        },
+        {
+          "text": " (day 4 is also validated): a score of "
+        },
+        {
+          "text": "0.45 or more means non-response",
+          "bold": true
+        },
+        {
+          "text": ", and steroids are stopped, because they add infection without benefit. Non-responders have a 6-month survival of only about a quarter. Selected non-responders, with good social support and a first presentation of liver disease, can be offered "
+        },
+        {
+          "text": "early liver transplant",
+          "bold": true
+        },
+        {
+          "text": " in experienced centres, which ACG 2024 and EASL 2025 now accept."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ald-trap-steroid",
+      "title": "Where people go wrong: steroids as a cure",
+      "content": [
+        {
+          "text": "Steroids buy a little time in severe AH; they do not change the 3-month or 1-year outcome. "
+        },
+        {
+          "text": "What decides long-term survival is abstinence.",
+          "bold": true
+        },
+        {
+          "text": " A patient who responds at day 7 and goes home without an alcohol use disorder plan is likely to return. Start the addiction plan on the ward."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ald-india",
+      "content": [
+        {
+          "text": "In India, about "
+        },
+        {
+          "text": "1 in 7 people aged 10 to 75 drink alcohol",
+          "bold": true
+        },
+        {
+          "text": " (the 2019 national survey on the magnitude of substance use), and many drink spirits, often country liquor, in heavy single sittings. Indian centres see "
+        },
+        {
+          "text": "severe AH in younger men",
+          "bold": true
+        },
+        {
+          "text": ", frequently with infection or acute-on-chronic liver failure at presentation. Two treatments studied mainly in India deserve mention: "
+        },
+        {
+          "text": "G-CSF",
+          "bold": true
+        },
+        {
+          "text": ", which improved survival in small Indian trials but not in a larger European one, and "
+        },
+        {
+          "text": "faecal microbiota transplantation",
+          "bold": true
+        },
+        {
+          "text": " for steroid-ineligible severe AH, with encouraging small trials from Kerala. Neither is standard care yet; both are used in trials and some Indian centres."
+        }
+      ],
+      "sources": [
+        "Magnitude of Substance Use in India, MoSJE and NDDTC AIIMS (2019)",
+        "INASL consensus statements on alcohol-related liver disease",
+        "Singh V et al., G-CSF in severe alcoholic hepatitis, PGIMER Chandigarh (Am J Gastroenterol 2014)",
+        "Philips CA et al., faecal microbiota transplantation in severe alcoholic hepatitis (Kerala)",
+        "APASL ACLF consensus (2019)"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ald-ah-lesson",
+      "title": "One patient with severe alcohol-associated hepatitis, day 0 to day 7",
+      "minutes": 5,
+      "reason": "Calculating MDF from real numbers, clearing infection before steroids and judging the day-7 response teaches the sequence by doing it; the scores alone read as formulas to memorise.",
+      "intro": "Score him, decide on steroids, then decide whether to keep going.",
+      "case": [
+        {
+          "text": "38-year-old man, drinking about 180 g of alcohol a day for 12 years, more in the last month. Jaundice for 3 weeks, fever 38.2 C, tender liver 4 cm below the costal margin, mild ascites. Bilirubin 14 mg/dL, PT 26 s (control 13 s), AST 210 U/L, ALT 80 U/L, white count 16,000/mm3, creatinine 0.9 mg/dL."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "reveal",
+          "id": "st-ald-mdf",
+          "prompt": "Calculate his Maddrey discriminant function. Is this severe?",
+          "hint": "4.6 times the PT prolongation, plus bilirubin.",
+          "why": [
+            {
+              "text": "MDF is 4.6 x (26 minus 13) + 14. A score of 32 or more marks severe AH, where steroids may help."
+            }
+          ],
+          "answer": [
+            {
+              "text": "MDF about 74: severe.",
+              "bold": true
+            },
+            {
+              "text": " 4.6 x 13 = 59.8, plus 14 = 73.8."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-ald-before",
+          "prompt": "Before the first dose of prednisolone. Sort each into do now or do not.",
+          "hint": "What would make steroids dangerous?",
+          "why": [
+            {
+              "text": "Infection must be looked for and treated first, as fever and a high white count occur in AH itself and in sepsis. Pentoxifylline adds nothing, and waiting weeks for a biopsy is not needed when the NIAAA criteria are met."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-ald-do",
+              "label": "Do now"
+            },
+            {
+              "id": "bn-ald-dont",
+              "label": "Do not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-ald-cult",
+              "text": "Blood, urine and ascitic fluid cultures, chest X-ray",
+              "bin": "bn-ald-do",
+              "why": "About a quarter are infected at presentation; fever here could be either."
+            },
+            {
+              "id": "it-ald-thia",
+              "text": "Thiamine before any glucose",
+              "bin": "bn-ald-do",
+              "why": "Protects against Wernicke encephalopathy in a malnourished drinker."
+            },
+            {
+              "id": "it-ald-feed",
+              "text": "Nutrition, 35 to 40 kcal/kg a day",
+              "bin": "bn-ald-do",
+              "why": "Malnutrition predicts death; feed by tube if he cannot eat enough."
+            },
+            {
+              "id": "it-ald-ptx",
+              "text": "Start pentoxifylline",
+              "bin": "bn-ald-dont",
+              "why": "STOPAH showed no benefit; it is no longer recommended."
+            },
+            {
+              "id": "it-ald-bx",
+              "text": "Wait for a liver biopsy before any decision",
+              "bin": "bn-ald-dont",
+              "why": "He meets the clinical criteria; biopsy is for doubtful cases."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ald-drug",
+          "prompt": "Cultures are negative after 48 hours and the fever settles. What do you start?",
+          "adds": [
+            {
+              "text": "Creatinine stays 0.9 mg/dL; no bleeding."
+            }
+          ],
+          "hint": "Severe, no infection, no AKI.",
+          "why": [
+            {
+              "text": "Severe AH with no contraindication: prednisolone 40 mg a day, planned for 28 days, judged at day 7."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ald-pred",
+              "text": "Prednisolone 40 mg a day",
+              "right": true
+            },
+            {
+              "id": "op-ald-ptx",
+              "text": "Pentoxifylline 400 mg three times a day",
+              "why": "No survival benefit in STOPAH."
+            },
+            {
+              "id": "op-ald-none",
+              "text": "Supportive care only, since steroids do not help",
+              "why": "Steroids give a modest 28-day survival benefit in severe AH; supportive care alone is for mild disease or contraindications."
+            },
+            {
+              "id": "op-ald-ab",
+              "text": "Prophylactic antibiotics for 28 days instead of steroids",
+              "why": "Prophylactic antibiotics did not improve survival in severe AH; treat infection when found."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ald-day7",
+          "prompt": "Day 7: bilirubin 15.5 mg/dL (from 14), albumin 2.4 g/dL. Lille score 0.71. What now?",
+          "hint": "What does 0.45 mean?",
+          "why": [
+            {
+              "text": "Lille 0.45 or more is non-response: stop steroids, which only add infection risk. Discuss early transplant assessment if he is a suitable candidate, and keep abstinence support and nutrition going."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ald-stop",
+              "text": "Stop prednisolone; assess for early transplant if eligible",
+              "right": true
+            },
+            {
+              "id": "op-ald-cont",
+              "text": "Continue prednisolone to complete 28 days",
+              "why": "A non-responder gets no benefit and more infections."
+            },
+            {
+              "id": "op-ald-up",
+              "text": "Double the prednisolone dose",
+              "why": "No evidence for higher doses; non-response is not underdosing."
+            },
+            {
+              "id": "op-ald-ptx2",
+              "text": "Switch to pentoxifylline",
+              "why": "Switching to pentoxifylline did not help non-responders."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Severe AH is MDF 32 or more or MELD above 20. This man's MDF is 4.6 x (26 minus 13) + 14, about 74. Before steroids, look for infection (cultures of blood, urine and ascites, chest X-ray), give thiamine and start feeding; pentoxifylline is not used and biopsy is only for doubtful cases. With infection excluded and no bleeding or kidney injury, start prednisolone 40 mg a day for a planned 28 days. At day 7, a Lille score of 0.45 or more means non-response: stop steroids and assess selected patients for early transplant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-lille",
+      "questionId": "q-ald-lille"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-steroid-infect",
+      "questionId": "q-ald-steroid-infect"
+    },
+    {
+      "type": "heading",
+      "id": "h-ald-longterm",
+      "level": 1,
+      "text": "Abstinence, alcohol use disorder and transplant",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ald-abstain",
+      "content": [
+        {
+          "text": "Abstinence improves every stage",
+          "bold": true
+        },
+        {
+          "text": ": steatosis clears in weeks, inflammation settles, portal pressure falls, and many with decompensated cirrhosis recompensate. Advise complete abstinence (not cutting down) for anyone with ALD beyond simple steatosis. Brief intervention helps those who are not yet dependent; dependence needs combined psychosocial and drug treatment, ideally from a hepatology and addiction team working together."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ald-aud",
+      "caption": "Drugs for alcohol use disorder in liver disease",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Use in liver disease"
+      ],
+      "rows": [
+        {
+          "id": "r-aud-bac",
+          "cells": [
+            [
+              {
+                "text": "Baclofen",
+                "bold": true
+              }
+            ],
+            "Studied in cirrhosis; renally cleared; first choice for many hepatologists"
+          ]
+        },
+        {
+          "id": "r-aud-aca",
+          "cells": [
+            [
+              {
+                "text": "Acamprosate",
+                "bold": true
+              }
+            ],
+            "Renally cleared; safe in compensated liver disease; adjust for kidney function"
+          ]
+        },
+        {
+          "id": "r-aud-nal",
+          "cells": [
+            "Naltrexone",
+            "Effective, but avoid in decompensated cirrhosis and alcohol hepatitis"
+          ]
+        },
+        {
+          "id": "r-aud-dis",
+          "cells": [
+            "Disulfiram",
+            [
+              {
+                "text": "Avoid",
+                "bold": true
+              },
+              {
+                "text": ": hepatotoxic, and a reaction can be dangerous"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aud-oth",
+          "cells": [
+            "Topiramate, gabapentin",
+            "Off-label options; little data in cirrhosis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ald-withdraw",
+      "content": [
+        {
+          "text": "In alcohol withdrawal with liver disease, give benzodiazepines "
+        },
+        {
+          "text": "by symptoms (CIWA-Ar), not on a fixed schedule",
+          "bold": true
+        },
+        {
+          "text": ", and prefer "
+        },
+        {
+          "text": "lorazepam or oxazepam",
+          "bold": true
+        },
+        {
+          "text": ", which are glucuronidated and have no active metabolites, over chlordiazepoxide or diazepam, which accumulate and can tip a patient into hepatic encephalopathy. Thiamine comes first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-aud",
+      "questionId": "q-ald-aud"
+    },
+    {
+      "type": "text",
+      "id": "b-ald-tx",
+      "content": [
+        {
+          "text": "ALD is now a leading indication for "
+        },
+        {
+          "text": "liver transplant",
+          "bold": true
+        },
+        {
+          "text": " in many countries. A fixed "
+        },
+        {
+          "text": "6-month abstinence rule is no longer required",
+          "bold": true
+        },
+        {
+          "text": " on its own: centres judge the risk of relapse from the addiction history, insight and social support. Outcomes after transplant for ALD match those of other causes; return to harmful drinking is the main threat, so addiction care continues after the transplant. Managing ascites, varices and encephalopathy, and HCC surveillance, are covered in the cirrhosis notes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ald-withdraw",
+      "questionId": "q-ald-withdraw"
+    },
+    {
+      "type": "summary",
+      "id": "b-ald-summary",
+      "points": [
+        {
+          "id": "p-ald-spec",
+          "text": "Steatosis in most heavy drinkers; steatohepatitis, fibrosis, cirrhosis and alcohol hepatitis in a minority. Female sex, daily drinking, obesity, PNPLA3 and viral hepatitis add risk."
+        },
+        {
+          "id": "p-ald-metald",
+          "text": "2023 names: MetALD is metabolic risk plus 140 to 350 g a week (women) or 210 to 420 g (men); above that, ALD."
+        },
+        {
+          "id": "p-ald-labs",
+          "text": "AST:ALT 2 or more, AST under 400, raised GGT and MCV; PEth confirms drinking. AST in thousands: think paracetamol or ischaemia."
+        },
+        {
+          "id": "p-ald-histo",
+          "text": "Zone 3 steatosis, ballooning with Mallory-Denk bodies, neutrophils, chicken-wire fibrosis."
+        },
+        {
+          "id": "p-ald-ah",
+          "text": "AH: jaundice within 8 weeks, heavy drinking, bilirubin above 3, AST 50 to 400 with ratio above 1.5."
+        },
+        {
+          "id": "p-ald-steroid",
+          "text": "Severe (MDF 32 or more, MELD above 20): exclude infection, bleeding and AKI, then prednisolone 40 mg for 28 days. 28-day benefit only. No pentoxifylline."
+        },
+        {
+          "id": "p-ald-lille",
+          "text": "Lille 0.45 or more at day 7: stop steroids; early transplant for selected patients."
+        },
+        {
+          "id": "p-ald-aud",
+          "text": "Abstinence decides survival. Baclofen or acamprosate; avoid disulfiram. Lorazepam or oxazepam by symptoms for withdrawal."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ald-metald",
+      "stem": "A 46-year-old woman with type 2 diabetes and a BMI of 29 drinks about 200 g of alcohol a week. Ultrasound shows a fatty liver; viral and autoimmune tests are negative. Under the 2023 nomenclature, what is her diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MetALD"
+        },
+        {
+          "key": "B",
+          "text": "MASLD"
+        },
+        {
+          "key": "C",
+          "text": "Alcohol-associated liver disease"
+        },
+        {
+          "key": "D",
+          "text": "Cryptogenic steatotic liver disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She has cardiometabolic risk factors, which is the core of MASLD, but MASLD allows less than 140 g a week in a woman.",
+          "C": "Her intake is substantial, but ALD in women starts above 350 g a week under the 2023 cut-offs.",
+          "D": "Cryptogenic is used when no metabolic factor and no other cause is found; she has both."
+        },
+        "whyRight": "Steatosis, at least one cardiometabolic risk factor, and 140 to 350 g of alcohol a week in a woman (210 to 420 g in a man) define MetALD.",
+        "memoryCues": [
+          "MetALD sits in the middle: metabolic plus moderate drinking."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too much alcohol for MASLD.",
+          "C": "Not enough alcohol for ALD.",
+          "D": "Has metabolic risk factors."
+        },
+        "references": [
+          {
+            "source": "Multisociety Delphi consensus on steatotic liver disease nomenclature (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ald",
+        "nomenclature",
+        "metald"
+      ],
+      "teaches": [
+        "b-ald-amounts"
+      ]
+    },
+    {
+      "id": "q-ald-ratio",
+      "stem": "A 52-year-old man who drinks heavily has AST 168 U/L, ALT 70 U/L, GGT 410 U/L and MCV 104 fL. Which statement about this pattern is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An AST:ALT ratio above 2 with AST under 400 supports alcohol as the cause"
+        },
+        {
+          "key": "B",
+          "text": "The ratio proves alcohol-associated hepatitis"
+        },
+        {
+          "key": "C",
+          "text": "A ratio above 2 rules out cirrhosis of another cause"
+        },
+        {
+          "key": "D",
+          "text": "GGT is specific enough to confirm drinking"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The ratio fits AH, but AH also needs recent jaundice and a bilirubin above 3 mg/dL.",
+          "C": "An AST above ALT also appears in cirrhosis of most causes, so it cannot exclude them.",
+          "D": "GGT is raised by alcohol, but also by obesity, drugs and cholestasis."
+        },
+        "whyRight": "In alcohol injury AST typically exceeds ALT by 2 or more, and both stay below about 300 to 400 U/L, partly because pyridoxal phosphate deficiency lowers ALT activity.",
+        "memoryCues": [
+          "Alcohol: AST twice ALT, both under 400."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs jaundice and bilirubin.",
+          "C": "Advanced fibrosis of any cause raises AST.",
+          "D": "Not specific; PEth is."
+        },
+        "references": [
+          {
+            "source": "AASLD practice guidance: alcohol-associated liver disease (2019)"
+          },
+          {
+            "source": "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ald",
+        "laboratory"
+      ],
+      "teaches": [
+        "b-ald-labs"
+      ]
+    },
+    {
+      "id": "q-ald-histo",
+      "stem": "A liver biopsy shows zone 3 steatosis, ballooned hepatocytes with ropy eosinophilic cytoplasmic inclusions, neutrophils clustered around damaged cells and pericellular fibrosis. What are the inclusions made of?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aggregated keratin 8 and 18 (Mallory-Denk bodies)"
+        },
+        {
+          "key": "B",
+          "text": "Apoptotic hepatocytes (Councilman bodies)"
+        },
+        {
+          "key": "C",
+          "text": "Alpha-1 antitrypsin globules"
+        },
+        {
+          "key": "D",
+          "text": "Megamitochondria"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Councilman bodies are round, shrunken eosinophilic cells typical of acute viral hepatitis, not ropy inclusions in ballooned cells.",
+          "C": "A1AT globules are PAS-positive, diastase-resistant and sit in periportal cells, not in ballooned zone 3 cells.",
+          "D": "Megamitochondria also occur in alcohol injury, but they are round or needle-shaped globules, not ropy clumps."
+        },
+        "whyRight": "Mallory-Denk bodies are aggregates of keratin 8 and 18 with ubiquitin in ballooned hepatocytes; they occur in alcohol and metabolic steatohepatitis, Wilson disease and amiodarone injury.",
+        "memoryCues": [
+          "Mallory-Denk: ropy pink keratin in a ballooned cell."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Acute viral hepatitis.",
+          "C": "A1AT deficiency.",
+          "D": "Also seen in alcohol, but different shape."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ald",
+        "histology"
+      ],
+      "teaches": [
+        "b-ald-histo"
+      ]
+    },
+    {
+      "id": "q-ald-mdf",
+      "stem": "A man with jaundice for 2 weeks and heavy drinking has bilirubin 10 mg/dL and PT 22 s with a control of 12 s. What is his Maddrey discriminant function and what does it mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "56: severe"
+        },
+        {
+          "key": "B",
+          "text": "56: not severe"
+        },
+        {
+          "key": "C",
+          "text": "26: not severe"
+        },
+        {
+          "key": "D",
+          "text": "10: needs MELD instead"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The number is right, but the threshold for severe is 32, and 56 is well above it.",
+          "C": "Using the PT difference without multiplying by 4.6 gives about 20 plus 6; the formula multiplies the difference by 4.6.",
+          "D": "MDF can always be calculated from PT and bilirubin; MELD is an alternative, not a requirement."
+        },
+        "whyRight": "MDF = 4.6 x (22 minus 12) + 10 = 46 + 10 = 56. A score of 32 or more is severe AH.",
+        "memoryCues": [
+          "4.6 times the PT gap, plus bilirubin; 32 is the line."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong threshold.",
+          "C": "Forgot the 4.6.",
+          "D": "MDF is calculable."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: alcohol-associated liver disease (2024)"
+          },
+          {
+            "source": "AASLD practice guidance: alcohol-associated liver disease (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ald",
+        "alcoholic-hepatitis",
+        "mdf"
+      ],
+      "teaches": [
+        "b-ald-scores"
+      ]
+    },
+    {
+      "id": "q-ald-lille",
+      "stem": "A woman with severe alcohol-associated hepatitis has received prednisolone 40 mg for 7 days. Her Lille score is 0.62. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop prednisolone and consider early transplant assessment if she is a candidate"
+        },
+        {
+          "key": "B",
+          "text": "Continue prednisolone to complete 28 days"
+        },
+        {
+          "key": "C",
+          "text": "Add pentoxifylline to prednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Increase prednisolone to 60 mg"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The standard course is 28 days, but only for responders; a non-responder gains nothing and risks infection.",
+          "C": "Pentoxifylline was once used as an add-on or switch, but STOPAH showed no benefit.",
+          "D": "Non-response does not reflect too low a dose; higher doses have no evidence."
+        },
+        "whyRight": "A Lille score of 0.45 or more at day 7 is non-response. Steroids are stopped; selected patients can be assessed for early liver transplant.",
+        "memoryCues": [
+          "Lille: 0.45 at day 7, stop."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only for responders.",
+          "C": "No benefit.",
+          "D": "No evidence."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: alcohol-associated liver disease (2024)"
+          },
+          {
+            "source": "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)"
+          },
+          {
+            "source": "STOPAH trial (Thursz et al., N Engl J Med 2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ald",
+        "alcoholic-hepatitis",
+        "lille"
+      ],
+      "teaches": [
+        "b-ald-lille-pearl"
+      ]
+    },
+    {
+      "id": "q-ald-aud",
+      "stem": "A man with alcohol-related cirrhosis, ascites and a creatinine of 0.8 mg/dL wants help to stop drinking. Which drug is best suited?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Baclofen"
+        },
+        {
+          "key": "B",
+          "text": "Disulfiram"
+        },
+        {
+          "key": "C",
+          "text": "Naltrexone"
+        },
+        {
+          "key": "D",
+          "text": "Chlordiazepoxide for 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Disulfiram is the classic deterrent, but it is hepatotoxic and avoided in liver disease.",
+          "C": "Naltrexone is a first-line AUD drug in people with healthy livers, but it is avoided in decompensated cirrhosis.",
+          "D": "Chlordiazepoxide treats withdrawal for days, not alcohol use disorder for months, and accumulates in cirrhosis."
+        },
+        "whyRight": "Baclofen has been studied in cirrhosis and is renally cleared, so it suits decompensated disease with normal kidneys; acamprosate is the other option.",
+        "memoryCues": [
+          "Liver failing, use the kidney-cleared drugs: baclofen, acamprosate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Hepatotoxic.",
+          "C": "Avoid in decompensation.",
+          "D": "Withdrawal only; accumulates."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)"
+          },
+          {
+            "source": "ACG clinical guideline: alcohol-associated liver disease (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ald",
+        "alcohol-use-disorder"
+      ],
+      "teaches": [
+        "b-ald-aud"
+      ]
+    },
+    {
+      "id": "q-ald-withdraw",
+      "stem": "A man with decompensated alcohol-related cirrhosis is admitted 24 hours after his last drink, tremulous and sweating, CIWA-Ar 18. Which approach is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lorazepam given according to symptom scores"
+        },
+        {
+          "key": "B",
+          "text": "Diazepam 20 mg every 6 hours on a fixed schedule"
+        },
+        {
+          "key": "C",
+          "text": "Chlordiazepoxide loading"
+        },
+        {
+          "key": "D",
+          "text": "Haloperidol alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Diazepam is a standard withdrawal drug, but its long-acting metabolites accumulate in liver failure, and fixed dosing gives more drug than needed.",
+          "C": "Chlordiazepoxide is widely used in India for withdrawal, but it relies on hepatic oxidation and accumulates in cirrhosis.",
+          "D": "Haloperidol can help agitation but does not prevent seizures or delirium tremens."
+        },
+        "whyRight": "Lorazepam and oxazepam are conjugated without active metabolites, so they suit liver disease; symptom-triggered dosing uses less drug and avoids precipitating encephalopathy.",
+        "memoryCues": [
+          "LOT: lorazepam, oxazepam, temazepam are safe in the liver."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Accumulates.",
+          "C": "Accumulates.",
+          "D": "No seizure protection."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)"
+          },
+          {
+            "source": "AASLD practice guidance: alcohol-associated liver disease (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ald",
+        "withdrawal"
+      ],
+      "teaches": [
+        "b-ald-withdraw"
+      ]
+    },
+    {
+      "id": "q-ald-steroid-infect",
+      "stem": "A man with severe alcohol-associated hepatitis (MELD 27) has a fever; ascitic fluid shows 600 neutrophils/mm3. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat the SBP first, then start prednisolone once the infection is controlled"
+        },
+        {
+          "key": "B",
+          "text": "Start prednisolone at once, since fever is part of AH"
+        },
+        {
+          "key": "C",
+          "text": "Never give steroids once infection has occurred"
+        },
+        {
+          "key": "D",
+          "text": "Give pentoxifylline instead of steroids"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fever and leucocytosis do occur in AH itself, but here there is proven SBP, which steroids would worsen.",
+          "C": "Infection delays steroids but does not rule them out; once it is controlled, they can be started.",
+          "D": "Pentoxifylline seems a safe alternative, but it does not improve survival."
+        },
+        "whyRight": "Infection is common in AH and must be treated first; once it is controlled, prednisolone can be started if the patient is still severe.",
+        "memoryCues": [
+          "Cultures before cortisone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treat SBP first.",
+          "C": "Controlled infection allows steroids.",
+          "D": "No benefit."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: alcohol-associated liver disease (2024)"
+          },
+          {
+            "source": "EASL clinical practice guidelines on the management of alcohol-related liver disease (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ald",
+        "alcoholic-hepatitis",
+        "infection"
+      ],
+      "teaches": [
+        "b-ald-steroid-no"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ald-spectrum",
+      "front": "ALD spectrum?",
+      "back": "Steatosis (most heavy drinkers), steatohepatitis, fibrosis, cirrhosis; alcohol hepatitis can flare at any stage.",
+      "sourceBlockId": "b-ald-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-metald",
+      "front": "MetALD alcohol range?",
+      "back": "Women 140 to 350 g a week; men 210 to 420 g a week, with a cardiometabolic risk factor.",
+      "sourceBlockId": "b-ald-amounts",
+      "kind": "manual",
+      "sourcePart": "r-am-mid"
+    },
+    {
+      "id": "c-ald-grams",
+      "front": "Grams of alcohol formula?",
+      "back": "Volume (mL) x strength (%) x 0.8.",
+      "sourceBlockId": "b-ald-grams",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-female",
+      "front": "Why women are more susceptible to alcohol?",
+      "back": "Less gastric alcohol dehydrogenase and smaller body water: higher blood levels for the same dose.",
+      "sourceBlockId": "b-ald-risk",
+      "kind": "manual",
+      "sourcePart": "i-rk-sex"
+    },
+    {
+      "id": "c-ald-lps",
+      "front": "Gut-liver axis in ALD?",
+      "back": "Leaky gut lets endotoxin reach Kupffer cells, which release TNF-alpha and activate stellate cells.",
+      "sourceBlockId": "b-ald-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-ratio",
+      "front": "Alcohol transaminase pattern?",
+      "back": "AST:ALT 2 or more, both under about 400 U/L.",
+      "sourceBlockId": "b-ald-labs",
+      "kind": "manual",
+      "sourcePart": "r-lb-ratio"
+    },
+    {
+      "id": "c-ald-peth",
+      "front": "PEth?",
+      "back": "Blood phosphatidylethanol: direct marker of drinking in the past 2 to 4 weeks.",
+      "sourceBlockId": "b-ald-labs",
+      "kind": "manual",
+      "sourcePart": "r-lb-peth"
+    },
+    {
+      "id": "c-ald-histo",
+      "front": "Histology of alcoholic steatohepatitis?",
+      "back": "Zone 3 steatosis, ballooning, Mallory-Denk bodies, neutrophils, chicken-wire pericellular fibrosis.",
+      "sourceBlockId": "b-ald-histo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-stiff",
+      "front": "Liver stiffness during heavy drinking?",
+      "back": "Falsely high; repeat after a few weeks of abstinence.",
+      "sourceBlockId": "b-ald-stiff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-niaaa",
+      "front": "NIAAA criteria for AH?",
+      "back": "Jaundice within 8 weeks, heavy drinking 6 months with under 60 days abstinence, bilirubin above 3, AST above 50, AST:ALT above 1.5, both under 400.",
+      "sourceBlockId": "b-ald-niaaa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-mdf",
+      "front": "Maddrey discriminant function?",
+      "back": "4.6 x (PT minus control, seconds) + bilirubin (mg/dL); 32 or more is severe.",
+      "sourceBlockId": "b-ald-scores",
+      "kind": "manual",
+      "sourcePart": "r-sc-mdf"
+    },
+    {
+      "id": "c-ald-steroid",
+      "front": "Steroid regimen for severe AH?",
+      "back": "Prednisolone 40 mg a day for 28 days; benefit at 28 days only (STOPAH).",
+      "sourceBlockId": "b-ald-steroids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-before",
+      "front": "Before steroids in AH?",
+      "back": "Exclude or control infection, GI bleeding and AKI.",
+      "sourceBlockId": "b-ald-steroid-no",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-lille",
+      "front": "Lille non-response?",
+      "back": "0.45 or more at day 7: stop steroids.",
+      "sourceBlockId": "b-ald-lille-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-aud",
+      "front": "AUD drugs in cirrhosis?",
+      "back": "Baclofen or acamprosate; avoid disulfiram, and naltrexone in decompensation.",
+      "sourceBlockId": "b-ald-aud",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-bzd",
+      "front": "Benzodiazepine for withdrawal in cirrhosis?",
+      "back": "Lorazepam or oxazepam, symptom-triggered.",
+      "sourceBlockId": "b-ald-withdraw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ald-tx",
+      "front": "6-month abstinence rule for transplant?",
+      "back": "No longer required on its own; relapse risk judged by addiction history and support.",
+      "sourceBlockId": "b-ald-tx",
+      "kind": "manual"
+    }
+  ]
+}

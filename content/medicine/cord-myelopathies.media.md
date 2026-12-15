@@ -42,3 +42,22 @@ no video, no active lesson (the chapter's one lesson is in `cord-syndromes-compr
 9. Fluorosis states and the national programme name (NPPCF). "Indian Journal of Medical Research: fluorosis in India"
    is generic and needs a named article.
 10. HTLV-1 endemic regions listed.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. TMCWG 2002 criteria: confirmed as listed.
+2. AAN 2011 (Scott et al.): plasma exchange possibly effective (Level C) after steroid failure; confirmed.
+3. NMOSD-worsening drugs (interferon beta, natalizumab, fingolimod): confirmed; unchanged.
+4. Spinal dural AVF facts: standard; steroid worsening from case series; unchanged.
+5. Copper deficiency causes: standard; unchanged.
+6. Fixed (error): AO Spine/WFNS 2017 (Fehlings, Global Spine J 2017;7(3S):70S-83S, PMC5684840). Non-myelopathic
+   compression with radiculopathy: "offering either surgical intervention or nonoperative treatment" with close serial
+   follow-up (the note had "not prophylactic surgery"). Without radiculopathy: no prophylactic surgery; counsel and
+   follow clinically. Moderate and severe: surgery; mild: surgery or supervised structured rehabilitation (confirmed).
+7. mJOA bands confirmed (mild 15-17, moderate 12-14, severe 0-11).
+8. Neurolathyrism: generic ICMR source replaced by Dwivedi MP, "Epidemiological aspects of lathyrism in India: a
+   changing scenario", in The grasspea: threat and promise (Third World Medical Research Foundation, 1989).
+9. Fluorosis: generic IJMR source replaced by Susheela AK, Current Science 1999;77(10):1250-6. NPPCF wording changed
+   from "tests water and provides defluoridation" to surveys, diagnosis, treatment and rehabilitation (its stated scope).
+10. HTLV-1 regions: standard; unchanged.
+SACD block cross-checked against `mega-causes-clinical` and `mega-diagnosis-treatment`: consistent (titles match).

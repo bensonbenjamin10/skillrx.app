@@ -32,3 +32,16 @@ placed, no video, no active lesson (the chapter's one lesson is in `cranial-faci
 5. The 34-year-old in `q-crt-hla` is of Han Chinese descent so the answer does not depend on Indian prevalence.
 6. TN in MS: "many times commoner" (published relative risk about 20); bilateral more often.
 7. SUNCT/SUNA attack duration 1 to 600 seconds (ICHD-3); PIFP more than 2 hours a day.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 1, 7: confirmed against ICHD-3 (2018): 13.1 paroxysms a fraction of a second to 2 min; classical/secondary/idiopathic
+  definitions; SUNCT/SUNA 1 to 600 s; PIFP over 2 h a day for over 3 months.
+- 2, 3: confirmed against EAN 2019 (Bendtsen et al., Eur J Neurol 2019;26:831-849): MRI (3D T2, 3D TOF MRA, 3D T1
+  gadolinium) in work-up; CBZ 200 to 1,200 mg and OXC 300 to 1,800 mg a day first line; lamotrigine, gabapentin,
+  pregabalin, botulinum toxin A, baclofen, phenytoin as add-on or alone; IV fosphenytoin or lidocaine for
+  exacerbations; MVD first-line surgery in classical TN.
+- 4: citation confirmed (Mehta TY et al., IJDVL 2009;75(6):579-582; most Indian CBZ-SJS cases carried HLA-B*1502).
+  CPIC 2017: positive and drug-naive, avoid CBZ, and avoid OXC.
+- 5, 6: accepted (MS relative risk about 20 in published series; "many times commoner" kept vague on purpose).
+- No errors found in this topic; no changes made. No contradiction with `cranial-facial`.

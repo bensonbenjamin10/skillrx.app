@@ -68,3 +68,20 @@ brand. Neither is used by any other note (sha256 grep, 15 Dec 2026).
     generic pointer and needs a named document, or should be removed.
 14. India snakebite block: MoHFW Standard Treatment Guidelines on snakebite (neostigmine trial with atropine in
     neurotoxic envenoming); krait responding poorly to neostigmine.
+
+## Reviewer (15 Dec 2026)
+
+Confirmed against the 2020 international consensus (Narayanaswami 2021), MGTX and the CDC 2021 botulism guideline:
+items 1-5, 7, 9-12 and 14. Biologics (item 8): zilucoplan, eculizumab and ravulizumab are for AChR-positive patients
+only. Efgartigimod is for AChR-positive patients, given IV or subcutaneously. Rozanolixizumab (subcutaneous) and
+nipocalimab (IV, FDA 29 Apr 2025, age 12 and over) are for AChR- or MuSK-positive patients.
+Fixed:
+- Pyridostigmine onset changed to 15 to 30 minutes, in the text and on the card.
+- LRP4 share is now "a minority, estimates vary widely" instead of "a few percent".
+- The steroid dip figure is now "a substantial minority". Item 6: the quoted figures vary.
+- Removed the "500 mg" rituximab specific.
+- Item 13: no named Indian Academy of Neurology MG statement was found, so it was dropped and replaced by Shivaram et
+  al., Neurol India 2022 (NIMHANS rituximab series).
+- German guideline reference strings were made consistent.
+- Doxycycline rationale reworded.
+Still uncertain: "several lakh rupees a month" for complement and FcRn drugs in India.

@@ -1,0 +1,2260 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "oesoph-dysphagia-motility",
+  "title": "Dysphagia, achalasia and oesophageal motility disorders",
+  "book": "harrisons-21e",
+  "chapter": 323,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 27
+   },
+   {
+    "segment": "pg",
+    "minutes": 22
+   },
+   {
+    "segment": "mbbs",
+    "minutes": 15
+   }
+  ],
+  "aliases": [
+   "Achalasia cardia",
+   "Dysphagia",
+   "POEM",
+   "Chicago classification",
+   "High-resolution manometry",
+   "Zenker's diverticulum",
+   "Schatzki ring",
+   "Distal oesophageal spasm",
+   "Esophageal dysphagia",
+   "Plummer-Vinson syndrome"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 2423,
+   "to": 2433
+  },
+  "guidelines": [
+   "Chicago Classification of esophageal motility disorders v4.0, 2021",
+   "ACG clinical guidelines: diagnosis and management of achalasia, 2020",
+   "ESNM/UEG guidelines on achalasia, 2020"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-15T10:00:00Z"
+ },
+ "warmup": [
+  "q-odm-level",
+  "q-odm-first-test"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-odm-approach",
+   "level": 1,
+   "text": "Dysphagia: is it the throat or the gullet?",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-odm-two-kinds",
+   "content": [
+    {
+     "text": "Dysphagia is difficulty moving food or drink from the mouth to the stomach. The first question splits it in two. "
+    },
+    {
+     "text": "Oropharyngeal dysphagia",
+     "bold": true
+    },
+    {
+     "text": " is trouble starting a swallow: the patient coughs or chokes as they swallow, food comes back through the nose, or the voice turns wet. "
+    },
+    {
+     "text": "Oesophageal dysphagia",
+     "bold": true
+    },
+    {
+     "text": " is a sense that food sticks after the swallow has begun, somewhere behind the sternum. The causes, the tests and the specialists differ, so sort the patient before you order anything."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-odm-sort-table",
+   "caption": "Reading the history of oesophageal dysphagia",
+   "rowHeaders": true,
+   "columns": [
+    "Pattern",
+    "Think of",
+    "Clue that clinches it"
+   ],
+   "rows": [
+    {
+     "id": "r-int-sol",
+     "cells": [
+      [
+       {
+        "text": "Solids only, "
+       },
+       {
+        "text": "intermittent",
+        "bold": true
+       },
+       {
+        "text": ", non-progressive"
+       }
+      ],
+      [
+       {
+        "text": "Schatzki ring",
+        "bold": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "eosinophilic oesophagitis",
+        "bold": true
+       },
+       {
+        "text": " (EoE)"
+       }
+      ],
+      [
+       {
+        "text": "A bolus of meat sticks, then passes; EoE in a young atopic man"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-prog-sol",
+     "cells": [
+      [
+       {
+        "text": "Solids only, "
+       },
+       {
+        "text": "progressive",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Peptic stricture",
+        "bold": true
+       },
+       {
+        "text": " or "
+       },
+       {
+        "text": "cancer",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Years of heartburn favour stricture; weeks to months, age over 50 and weight loss favour cancer"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-both-prog",
+     "cells": [
+      [
+       {
+        "text": "Solids "
+       },
+       {
+        "text": "and liquids from the start",
+        "bold": true
+       },
+       {
+        "text": ", progressive"
+       }
+      ],
+      [
+       {
+        "text": "Achalasia",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Regurgitation of undigested food, weight loss, night cough"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-both-int",
+     "cells": [
+      [
+       {
+        "text": "Solids and liquids, intermittent, with chest pain"
+       }
+      ],
+      [
+       {
+        "text": "Distal oesophageal spasm",
+        "bold": true
+       },
+       {
+        "text": ", hypercontractile oesophagus"
+       }
+      ],
+      [
+       {
+        "text": "Pain with hot or cold drinks, normal ECG and troponin"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-scl",
+     "cells": [
+      [
+       {
+        "text": "Solids and liquids, with heartburn"
+       }
+      ],
+      [
+       {
+        "text": "Absent contractility",
+        "bold": true
+       },
+       {
+        "text": " of systemic sclerosis"
+       }
+      ],
+      [
+       {
+        "text": "Raynaud's, tight skin of the fingers"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-odm-point-trap",
+   "title": "Where people go wrong: trusting where the patient points",
+   "content": [
+    {
+     "text": "It feels natural to take the patient's finger as the site of the block. It is not reliable. A lesion at the cardia is often felt "
+    },
+    {
+     "text": "referred up to the suprasternal notch",
+     "bold": true
+    },
+    {
+     "text": ". A patient who points to the throat may still have a distal cause, so the oesophagus is examined from top to bottom. Only a point low behind the sternum is usually accurate."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-oro",
+   "content": [
+    {
+     "text": "Oropharyngeal dysphagia is mostly "
+    },
+    {
+     "text": "neuromuscular",
+     "bold": true
+    },
+    {
+     "text": ": stroke, Parkinson's disease, motor neurone disease, myasthenia gravis and myopathies. Structural causes are fewer: "
+    },
+    {
+     "text": "Zenker's diverticulum",
+     "bold": true
+    },
+    {
+     "text": ", a cricopharyngeal bar, head and neck cancer and the late effects of radiotherapy. The test is a "
+    },
+    {
+     "text": "videofluoroscopic swallow",
+     "bold": true
+    },
+    {
+     "text": " (modified barium swallow) with a speech and swallow therapist, or a fibreoptic endoscopic evaluation of swallowing. Aspiration pneumonia is the danger."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-level",
+   "questionId": "q-odm-level"
+  },
+  {
+   "type": "text",
+   "id": "b-odm-zenker",
+   "content": [
+    {
+     "text": "Zenker's diverticulum",
+     "bold": true
+    },
+    {
+     "text": " is a pouch of mucosa pushed out through "
+    },
+    {
+     "text": "Killian's dehiscence",
+     "bold": true
+    },
+    {
+     "text": ", the weak point between the thyropharyngeus and cricopharyngeus, above a cricopharyngeus that does not relax well. It affects older adults. The story is gurgling in the neck, "
+    },
+    {
+     "text": "regurgitation of food eaten hours earlier",
+     "bold": true
+    },
+    {
+     "text": ", halitosis and aspiration. A barium swallow shows it. Treatment divides the cricopharyngeus: endoscopic septotomy or open myotomy with diverticulectomy. Blind passage of an endoscope or tube can perforate the pouch."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-odm-alarm",
+   "content": [
+    {
+     "text": "Dysphagia is an alarm symptom at any age.",
+     "bold": true
+    },
+    {
+     "text": " Every adult with new oesophageal dysphagia needs an upper GI endoscopy, and quickly when there is weight loss, anaemia, bleeding, or age over 50."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-zenker",
+   "questionId": "q-odm-zenker"
+  },
+  {
+   "type": "heading",
+   "id": "h-odm-tests",
+   "level": 1,
+   "text": "The tests: endoscopy first, then the swallow in pressure",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-odm-endo-first",
+   "content": [
+    {
+     "text": "Endoscopy comes first",
+     "bold": true
+    },
+    {
+     "text": " for oesophageal dysphagia. It finds cancer, peptic stricture, rings, webs and EoE, allows biopsy and can dilate in the same sitting. Take "
+    },
+    {
+     "text": "biopsies from the proximal and distal oesophagus",
+     "bold": true
+    },
+    {
+     "text": " even if the mucosa looks normal: EoE can hide behind normal-looking mucosa. A "
+    },
+    {
+     "text": "barium swallow",
+     "bold": true
+    },
+    {
+     "text": " helps when a proximal lesion or Zenker's pouch is suspected, and a "
+    },
+    {
+     "text": "timed barium oesophagram",
+     "bold": true
+    },
+    {
+     "text": " (the column height at 1 and 5 minutes after a fixed volume) measures how well the oesophagus empties in achalasia."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-hrm",
+   "content": [
+    {
+     "text": "When endoscopy is normal or shows only a tight, puckered cardia, "
+    },
+    {
+     "text": "high-resolution manometry",
+     "bold": true
+    },
+    {
+     "text": " (HRM) explains the symptom. A catheter with closely spaced sensors records pressure from the pharynx to the stomach, drawn as a colour topography plot. Two numbers carry most of the reading: the "
+    },
+    {
+     "text": "integrated relaxation pressure",
+     "bold": true
+    },
+    {
+     "text": " (IRP), how well the oesophagogastric junction (EGJ) opens; and the "
+    },
+    {
+     "text": "distal contractile integral",
+     "bold": true
+    },
+    {
+     "text": " (DCI), how vigorous each contraction is. A third, the "
+    },
+    {
+     "text": "distal latency",
+     "bold": true
+    },
+    {
+     "text": ", says whether a contraction arrives too early."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-odm-chicago",
+   "caption": "Chicago Classification 4.0, simplified",
+   "rowHeaders": true,
+   "columns": [
+    "Diagnosis",
+    "IRP (EGJ outflow)",
+    "Body of the oesophagus"
+   ],
+   "rows": [
+    {
+     "id": "r-ach1",
+     "cells": [
+      [
+       {
+        "text": "Achalasia type I",
+        "bold": true
+       },
+       {
+        "text": " (classic)"
+       }
+      ],
+      [
+       {
+        "text": "Raised"
+       }
+      ],
+      [
+       {
+        "text": "100% failed peristalsis, no pressurisation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ach2",
+     "cells": [
+      [
+       {
+        "text": "Achalasia type II",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Raised"
+       }
+      ],
+      [
+       {
+        "text": "100% failed peristalsis, "
+       },
+       {
+        "text": "panoesophageal pressurisation",
+        "bold": true
+       },
+       {
+        "text": " in 20% or more of swallows"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ach3",
+     "cells": [
+      [
+       {
+        "text": "Achalasia type III",
+        "bold": true
+       },
+       {
+        "text": " (spastic)"
+       }
+      ],
+      [
+       {
+        "text": "Raised"
+       }
+      ],
+      [
+       {
+        "text": "No normal peristalsis, "
+       },
+       {
+        "text": "premature (spastic) contractions",
+        "bold": true
+       },
+       {
+        "text": " in 20% or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-egjoo",
+     "cells": [
+      [
+       {
+        "text": "EGJ outflow obstruction",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Raised, supine and upright"
+       }
+      ],
+      [
+       {
+        "text": "Some peristalsis preserved; needs symptoms and a supportive test (timed barium or FLIP)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-abs",
+     "cells": [
+      [
+       {
+        "text": "Absent contractility",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Normal"
+       }
+      ],
+      [
+       {
+        "text": "100% failed peristalsis"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-des",
+     "cells": [
+      [
+       {
+        "text": "Distal oesophageal spasm",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Normal"
+       }
+      ],
+      [
+       {
+        "text": "Premature contractions (distal latency under 4.5 s) in 20% or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hyper",
+     "cells": [
+      [
+       {
+        "text": "Hypercontractile (jackhammer) oesophagus",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Normal"
+       }
+      ],
+      [
+       {
+        "text": "DCI above 8000 mmHg·s·cm in 20% or more"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-iem",
+     "cells": [
+      [
+       {
+        "text": "Ineffective oesophageal motility",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "Normal"
+       }
+      ],
+      [
+       {
+        "text": "More than 70% ineffective swallows, or 50% or more failed"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-odm-chicago-pearl",
+   "content": [
+    {
+     "text": "Read HRM in a fixed order: "
+    },
+    {
+     "text": "first the EGJ (IRP), then the body",
+     "bold": true
+    },
+    {
+     "text": ". A raised IRP with no normal peristalsis is achalasia, and the pattern in the body gives its type."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-protocol",
+   "content": [
+    {
+     "text": "Chicago 4.0 changed the protocol: "
+    },
+    {
+     "text": "10 swallows lying down and 5 sitting up",
+     "bold": true
+    },
+    {
+     "text": ", plus provocative tests (multiple rapid swallows and a rapid drink challenge). A raised IRP must hold in both positions to call EGJ outflow obstruction, and EGJ outflow obstruction, spasm and hypercontractile oesophagus count as "
+    },
+    {
+     "text": "clinically relevant only with matching symptoms",
+     "bold": true
+    },
+    {
+     "text": ", because the patterns are common in people without complaints. "
+    },
+    {
+     "text": "FLIP",
+     "bold": true
+    },
+    {
+     "text": " (functional lumen imaging probe), a balloon that measures how the EGJ distends, supports the diagnosis when HRM and symptoms disagree."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-first-test",
+   "questionId": "q-odm-first-test"
+  },
+  {
+   "type": "trap",
+   "id": "b-odm-opioid-trap",
+   "title": "Where people go wrong: the opioid manometry",
+   "content": [
+    {
+     "text": "A raised IRP with spastic contractions looks like type III achalasia or EGJ outflow obstruction. Before calling it, ask about "
+    },
+    {
+     "text": "opioids",
+     "bold": true
+    },
+    {
+     "text": ": morphine, tramadol and codeine produce the same pattern (opioid-induced oesophageal dysfunction). Repeat the study off opioids where possible before any myotomy."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-chicago",
+   "questionId": "q-odm-chicago"
+  },
+  {
+   "type": "heading",
+   "id": "h-odm-achalasia",
+   "level": 1,
+   "text": "Achalasia: when the gate will not open",
+   "minutes": 9
+  },
+  {
+   "type": "text",
+   "id": "b-odm-ach-path",
+   "content": [
+    {
+     "text": "In achalasia the "
+    },
+    {
+     "text": "inhibitory neurons of the myenteric plexus",
+     "bold": true
+    },
+    {
+     "text": " are lost, probably from an autoimmune attack triggered by a virus in a susceptible host. Without nitric oxide and VIP, the lower oesophageal sphincter (LOS) "
+    },
+    {
+     "text": "does not relax",
+     "bold": true
+    },
+    {
+     "text": " on swallowing and the body loses peristalsis. Food and fluid pool above a closed gate, and the oesophagus slowly widens. In South America, "
+    },
+    {
+     "text": "Chagas disease",
+     "bold": true
+    },
+    {
+     "text": " (Trypanosoma cruzi) destroys the same neurons and also involves the colon, heart and ureters."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-ach-clin",
+   "content": [
+    {
+     "text": "The patient is usually 25 to 60. "
+    },
+    {
+     "text": "Dysphagia to solids and liquids",
+     "bold": true
+    },
+    {
+     "text": " begins together and progresses over years. They "
+    },
+    {
+     "text": "regurgitate undigested food",
+     "bold": true
+    },
+    {
+     "text": ", often lying down, cough at night, and lose weight. Chest pain is common in type III. Many are treated for GERD for years because the regurgitation is mistaken for reflux. On barium the oesophagus is dilated with an air-fluid level and tapers smoothly to a "
+    },
+    {
+     "text": "'bird's beak'",
+     "bold": true
+    },
+    {
+     "text": " at the EGJ. Endoscopy shows retained food and a tight cardia that the scope passes with gentle pressure."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-odm-ach-image",
+   "kind": "scan",
+   "asset": {
+    "sha256": "8866362bb598a2b909a06b1793e21ff83d66634d2b54fac8b84afd25faaeba6f",
+    "width": 1600,
+    "height": 728
+   },
+   "alt": "Eight panels from one patient with long-standing achalasia: endoscopy of a dilated oesophagus with retained food, contraction rings and a tight cardia; coronal and axial CT of a wide, food-filled oesophagus; a barium swallow tapering to a narrow beak at the junction with the stomach; and two endoscopic views from a myotomy, the cut muscle and the clipped mucosal entry.",
+   "caption": "Achalasia in one patient. A to C: endoscopy with retained food and a tight cardia. D and E: CT, a wide food-filled oesophagus. F: barium tapering to a 'bird's beak' with slow emptying. G and H: POEM, the circular muscle cut and the mucosal entry closed with clips.",
+   "source": {
+    "origin": "open-licence",
+    "title": "Achalasia: endoscopy, CT, barium 'bird's beak' and POEM in one patient (Figure 1)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13745273/",
+    "licence": "cc-by-4.0",
+    "credit": "Images: Front Med (Lausanne) 2026;13:1994033, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-15"
+   }
+  },
+  {
+   "type": "trap",
+   "id": "b-odm-pseudo-trap",
+   "title": "Where people go wrong: pseudoachalasia",
+   "content": [
+    {
+     "text": "Manometry cannot tell achalasia from a "
+    },
+    {
+     "text": "cancer at the cardia",
+     "bold": true
+    },
+    {
+     "text": " that infiltrates the plexus or narrows the junction: both give a raised IRP and failed peristalsis. Suspect "
+    },
+    {
+     "text": "pseudoachalasia",
+     "bold": true
+    },
+    {
+     "text": " when the patient is "
+    },
+    {
+     "text": "older (over about 55), the history is short (under a year) and weight loss is marked",
+     "bold": true
+    },
+    {
+     "text": ", or when the scope meets firm resistance at the cardia. Look again with retroflexion, take deep biopsies, and get a CT or endoscopic ultrasound before any dilation or myotomy."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-odm-ach-rx",
+   "caption": "Treating achalasia (ACG 2020, ESGE/UEG 2020)",
+   "rowHeaders": true,
+   "columns": [
+    "Option",
+    "What it does",
+    "Best for",
+    "Main drawback"
+   ],
+   "rows": [
+    {
+     "id": "r-pd",
+     "cells": [
+      [
+       {
+        "text": "Pneumatic dilation",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "A 30, 35 then 40 mm balloon tears the LOS fibres"
+       }
+      ],
+      [
+       {
+        "text": "Types I and II; avoids surgery"
+       }
+      ],
+      [
+       {
+        "text": "Perforation about 1 to 2%; often needs repeat dilation"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-lhm",
+     "cells": [
+      [
+       {
+        "text": "Laparoscopic Heller myotomy",
+        "bold": true
+       },
+       {
+        "text": " with partial fundoplication (Dor or Toupet)"
+       }
+      ],
+      [
+       {
+        "text": "Cuts the LOS from outside; the wrap limits reflux"
+       }
+      ],
+      [
+       {
+        "text": "Types I and II"
+       }
+      ],
+      [
+       {
+        "text": "An operation; less suited to a long spastic segment"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-poem",
+     "cells": [
+      [
+       {
+        "text": "POEM",
+        "bold": true
+       },
+       {
+        "text": " (peroral endoscopic myotomy)"
+       }
+      ],
+      [
+       {
+        "text": "An endoscopic submucosal tunnel; the circular muscle is cut from inside"
+       }
+      ],
+      [
+       {
+        "text": "All types; "
+       },
+       {
+        "text": "first choice for type III",
+        "bold": true
+       },
+       {
+        "text": ", where the myotomy can be made as long as the spastic segment"
+       }
+      ],
+      [
+       {
+        "text": "Reflux",
+        "bold": true
+       },
+       {
+        "text": " after POEM is common (no wrap)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-botox",
+     "cells": [
+      [
+       {
+        "text": "Botulinum toxin",
+        "bold": true
+       },
+       {
+        "text": " into the LOS"
+       }
+      ],
+      [
+       {
+        "text": "Blocks acetylcholine release, so the sphincter relaxes"
+       }
+      ],
+      [
+       {
+        "text": "Frail or very old patients, or as a bridge"
+       }
+      ],
+      [
+       {
+        "text": "Wears off in months"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-pseudo",
+   "questionId": "q-odm-pseudo"
+  },
+  {
+   "type": "pearl",
+   "id": "b-odm-type-pearl",
+   "content": [
+    {
+     "text": "Manometric type predicts response. "
+    },
+    {
+     "text": "Type II responds best",
+     "bold": true
+    },
+    {
+     "text": " to any treatment; "
+    },
+    {
+     "text": "type III responds best to POEM",
+     "bold": true
+    },
+    {
+     "text": "; type I does well but the widened oesophagus empties less with time."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-after",
+   "content": [
+    {
+     "text": "After any treatment, follow "
+    },
+    {
+     "text": "symptoms (the Eckardt score) and emptying on timed barium",
+     "bold": true
+    },
+    {
+     "text": ". Treat the reflux that follows POEM with a PPI and look for erosive oesophagitis at endoscopy. Long-standing achalasia carries a higher risk of "
+    },
+    {
+     "text": "squamous cell carcinoma",
+     "bold": true
+    },
+    {
+     "text": "; there is no agreed surveillance schedule, but a low threshold for endoscopy is wise. A "
+    },
+    {
+     "text": "sigmoid, end-stage oesophagus",
+     "bold": true
+    },
+    {
+     "text": " that fails these treatments may need oesophagectomy. Calcium channel blockers and nitrates relax the LOS but help little and are rarely used."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-odm-india",
+   "content": [
+    {
+     "text": "India has one of the largest POEM experiences in the world: the "
+    },
+    {
+     "text": "Asian Institute of Gastroenterology, Hyderabad",
+     "bold": true
+    },
+    {
+     "text": ", has reported outcomes in hundreds of patients, including children and sigmoid achalasia, and the procedure is now done in many Indian centres. The local trap is the reverse of the West's: achalasia is often treated as 'acidity' for years before anyone asks about liquids. And in an older Indian adult with dysphagia, "
+    },
+    {
+     "text": "oesophageal cancer is the first thing to exclude",
+     "bold": true
+    },
+    {
+     "text": ": the National Cancer Registry Programme finds some of the highest oesophageal cancer rates in the country in the "
+    },
+    {
+     "text": "north-eastern states",
+     "bold": true
+    },
+    {
+     "text": ", linked to tobacco, betel quid, alcohol and very hot drinks."
+    }
+   ],
+   "sources": [
+    "Nabi Z et al. POEM for achalasia: outcomes in over 400 patients. Endosc Int Open 2017;5:E331-9",
+    "ICMR-NCDIR. Report of National Cancer Registry Programme 2020, Bengaluru",
+    "Vaezi MF et al. ACG clinical guidelines: diagnosis and management of achalasia. Am J Gastroenterol 2020"
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-odm-lesson",
+   "title": "Twelve years of 'acidity' that was not acid",
+   "minutes": 6,
+   "reason": "Achalasia is diagnosed by a sequence: sort the history, pick the first test, read the manometry, then match the treatment to the type. Doing each step in order teaches the workup that a table only lists.",
+   "intro": "Walk one patient from the first complaint to the right myotomy.",
+   "case": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "34-year-old schoolteacher",
+     "bold": true
+    },
+    {
+     "text": " has taken pantoprazole on and off for 12 years for 'acidity'. Food and water now stick behind her sternum, she brings up undigested rice at night, and she has lost 6 kg in a year."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "sort",
+     "id": "st-o-sort",
+     "prompt": "Sort each finding: does it point to a motility disorder or to a mechanical block?",
+     "why": [
+      {
+       "text": "Solids and liquids from the start, with regurgitation of undigested food, point to a motility problem.",
+       "bold": true
+      },
+      {
+       "text": " A mechanical block starts with solids and reaches liquids only late."
+      }
+     ],
+     "bins": [
+      {
+       "id": "bin-mot",
+       "label": "Motility disorder"
+      },
+      {
+       "id": "bin-mech",
+       "label": "Mechanical block"
+      }
+     ],
+     "items": [
+      {
+       "id": "it-o-both",
+       "text": "Trouble with water as well as food from the start",
+       "bin": "bin-mot",
+       "why": "Liquids from the first day means the oesophagus is not pushing, not that the lumen is narrow."
+      },
+      {
+       "id": "it-o-regurg",
+       "text": "Undigested rice coming up at night",
+       "bin": "bin-mot",
+       "why": "Food that never reached the stomach pools above a closed LOS and returns undigested."
+      },
+      {
+       "id": "it-o-meat",
+       "text": "Only meat sticks, and only now and then",
+       "bin": "bin-mech",
+       "why": "Intermittent solid-only dysphagia is a ring or EoE, a mechanical narrowing."
+      },
+      {
+       "id": "it-o-weeks",
+       "text": "Solids only, worse each week, with 10 kg weight loss in 3 months",
+       "bin": "bin-mech",
+       "why": "Fast progression to solids with marked weight loss is the story of cancer, a mechanical block."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-o-first",
+     "prompt": "What is the first test?",
+     "why": [
+      {
+       "text": "Upper GI endoscopy",
+       "bold": true
+      },
+      {
+       "text": " first: it excludes cancer and stricture, and a careful look at the cardia is the first guard against pseudoachalasia. Manometry comes next."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-o-egd",
+       "text": "Upper GI endoscopy with a careful look at the cardia",
+       "right": true
+      },
+      {
+       "id": "op-o-hrm",
+       "text": "High-resolution manometry straight away",
+       "why": "Manometry cannot see a tumour; a cancer at the cardia can mimic achalasia on HRM."
+      },
+      {
+       "id": "op-o-ppi",
+       "text": "Double the PPI for 8 weeks",
+       "why": "Twelve years of PPI failure and liquid dysphagia are not GERD; more acid suppression only delays the diagnosis."
+      },
+      {
+       "id": "op-o-ct",
+       "text": "CT chest as the first test",
+       "why": "CT may show a wide oesophagus but cannot sample mucosa or show the junction well; endoscopy first."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-o-hrm",
+     "prompt": "Endoscopy shows retained food and a tight cardia that the scope passes with gentle pressure; biopsies are normal. HRM: median IRP 28 mmHg (normal under 15), every swallow failed, and 60% of swallows pressurise the whole oesophagus. What is it?",
+     "adds": [
+      {
+       "text": "HRM: IRP 28 mmHg, 100% failed peristalsis, panoesophageal pressurisation in 60% of swallows."
+      }
+     ],
+     "why": [
+      {
+       "text": "A raised IRP with 100% failed peristalsis is achalasia; "
+      },
+      {
+       "text": "panoesophageal pressurisation in 20% or more makes it type II",
+       "bold": true
+      },
+      {
+       "text": ", the type that responds best to every treatment."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-o-t2",
+       "text": "Achalasia type II",
+       "right": true
+      },
+      {
+       "id": "op-o-t1",
+       "text": "Achalasia type I",
+       "why": "Type I has no pressurisation; this tracing pressurises in 60% of swallows."
+      },
+      {
+       "id": "op-o-t3",
+       "text": "Achalasia type III",
+       "why": "Type III needs premature (spastic) contractions, not pressurisation."
+      },
+      {
+       "id": "op-o-egj",
+       "text": "EGJ outflow obstruction",
+       "why": "EGJ outflow obstruction keeps some peristalsis; here every swallow failed."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-o-rx",
+     "prompt": "She is fit and wants one definitive treatment. Which advice is correct?",
+     "why": [
+      {
+       "text": "For type II achalasia, "
+      },
+      {
+       "text": "pneumatic dilation, laparoscopic Heller myotomy with partial fundoplication and POEM work about equally well",
+       "bold": true
+      },
+      {
+       "text": "; the choice rests on local expertise and her view of reflux and repeat procedures. Botulinum toxin is for those who cannot have the others."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-o-any",
+       "text": "Pneumatic dilation, Heller myotomy with fundoplication or POEM are all reasonable; choose by local expertise",
+       "right": true
+      },
+      {
+       "id": "op-o-botox",
+       "text": "Botulinum toxin, because it is the safest",
+       "why": "It wears off in months; it is for frail patients or as a bridge."
+      },
+      {
+       "id": "op-o-ccb",
+       "text": "Nifedipine before meals for life",
+       "why": "Calcium channel blockers help little and have side effects; they are a last resort."
+      },
+      {
+       "id": "op-o-oeso",
+       "text": "Oesophagectomy",
+       "why": "Reserved for an end-stage, sigmoid oesophagus that fails other treatment."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-o-after",
+     "prompt": "She chooses POEM and swallows well. A year later she has heartburn most nights. What explains it, and what do you do?",
+     "why": [
+      {
+       "text": "POEM cuts the LOS without adding a wrap, so "
+      },
+      {
+       "text": "reflux is common afterwards",
+       "bold": true
+      },
+      {
+       "text": ". Treat it, and check for erosive oesophagitis."
+      }
+     ],
+     "answer": [
+      {
+       "text": "Reflux after POEM.",
+       "bold": true
+      },
+      {
+       "text": " Start a PPI, and do an endoscopy (with pH monitoring if unclear) to look for erosive oesophagitis."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "Liquids and solids from the start, with regurgitation of undigested food, point to a motility disorder; a mechanical block begins with solids. Endoscopy comes first, to exclude cancer at the cardia (pseudoachalasia), then high-resolution manometry. A raised IRP with 100% failed peristalsis is achalasia: no pressurisation is type I, panoesophageal pressurisation in 20% or more is type II, premature contractions in 20% or more is type III. Types I and II do well with pneumatic dilation, Heller myotomy with partial fundoplication or POEM; type III does best with POEM. After POEM, watch for reflux and treat it with a PPI."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-type3",
+   "questionId": "q-odm-type3"
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-poem-gerd",
+   "questionId": "q-odm-poem-gerd"
+  },
+  {
+   "type": "heading",
+   "id": "h-odm-other",
+   "level": 1,
+   "text": "Spasm, scleroderma and the structural causes",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-odm-spasm",
+   "content": [
+    {
+     "text": "Distal oesophageal spasm",
+     "bold": true
+    },
+    {
+     "text": " and the "
+    },
+    {
+     "text": "hypercontractile (jackhammer) oesophagus",
+     "bold": true
+    },
+    {
+     "text": " give intermittent dysphagia and "
+    },
+    {
+     "text": "chest pain that can be mistaken for angina",
+     "bold": true
+    },
+    {
+     "text": ". Both need matching symptoms to count. Treatment is modest: treat any reflux, then try smooth-muscle relaxants or a low-dose tricyclic as a pain modulator; POEM is reserved for severe, disabling spasm."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-odm-heart-trap",
+   "title": "Where people go wrong: oesophageal chest pain first",
+   "content": [
+    {
+     "text": "Oesophageal spasm can mimic angina, even easing with nitroglycerin, because nitrates relax smooth muscle in both places. "
+    },
+    {
+     "text": "Exclude cardiac disease first",
+     "bold": true
+    },
+    {
+     "text": ": ECG, troponin, and functional testing as needed. Relief with a nitrate proves nothing about the source."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-ssc",
+   "content": [
+    {
+     "text": "In "
+    },
+    {
+     "text": "systemic sclerosis",
+     "bold": true
+    },
+    {
+     "text": ", smooth muscle of the distal two-thirds is replaced by fibrosis. Manometry shows "
+    },
+    {
+     "text": "absent contractility with a weak LOS",
+     "bold": true
+    },
+    {
+     "text": ", the opposite of achalasia, so acid refluxes freely and is cleared poorly. The result is severe erosive oesophagitis, peptic stricture and Barrett's oesophagus. Treat with high-dose PPI; antireflux surgery is avoided because the weak body cannot push past a wrap."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-des",
+   "questionId": "q-odm-des"
+  },
+  {
+   "type": "text",
+   "id": "b-odm-rings",
+   "content": [
+    {
+     "text": "Schatzki ring",
+     "bold": true
+    },
+    {
+     "text": ": a thin mucosal ring at the squamocolumnar junction. Above about 13 mm diameter it rarely causes symptoms; below that, a bolus of meat sticks ('steakhouse syndrome'). One dilation with a large bougie or balloon breaks it, and a PPI lowers recurrence. "
+    },
+    {
+     "text": "Webs",
+     "bold": true
+    },
+    {
+     "text": " are thin membranes in the upper oesophagus. The "
+    },
+    {
+     "text": "Plummer-Vinson",
+     "bold": true
+    },
+    {
+     "text": " (Paterson-Kelly) syndrome joins a post-cricoid web with "
+    },
+    {
+     "text": "iron deficiency anaemia",
+     "bold": true
+    },
+    {
+     "text": ", usually in middle-aged women, and carries a risk of post-cricoid squamous cell cancer; iron replacement and dilation relieve it."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-odm-bolus",
+   "content": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "food bolus impaction",
+     "bold": true
+    },
+    {
+     "text": " that does not pass needs endoscopy within 24 hours, and as an emergency if the patient cannot swallow saliva. Push it gently into the stomach or retrieve it. Then "
+    },
+    {
+     "text": "biopsy the oesophagus",
+     "bold": true
+    },
+    {
+     "text": ": EoE is the commonest cause in young adults."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-odm-other-causes",
+   "content": [
+    {
+     "text": "Other mechanical causes to remember: "
+    },
+    {
+     "text": "extrinsic compression",
+     "bold": true
+    },
+    {
+     "text": " by lymph nodes, a mediastinal mass or an aberrant right subclavian artery ("
+    },
+    {
+     "text": "dysphagia lusoria",
+     "bold": true
+    },
+    {
+     "text": "), a large left atrium, and cervical osteophytes. Infective, pill and caustic oesophagitis cause painful swallowing (odynophagia) more than dysphagia, and are covered with GERD and EoE in the next topic."
+    }
+   ],
+   "segments": [
+    "resident",
+    "pg"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-scl",
+   "questionId": "q-odm-scl"
+  },
+  {
+   "type": "question",
+   "id": "b-odm-q-ring",
+   "questionId": "q-odm-ring"
+  },
+  {
+   "type": "summary",
+   "id": "b-odm-summary",
+   "points": [
+    {
+     "id": "p-split",
+     "text": [
+      {
+       "text": "First split oropharyngeal (starting the swallow) from oesophageal (food sticks after). Then ask: solids only or liquids too, intermittent or progressive."
+      }
+     ]
+    },
+    {
+     "id": "p-endo",
+     "text": [
+      {
+       "text": "New oesophageal dysphagia needs endoscopy, with biopsies from two levels even if the mucosa looks normal."
+      }
+     ]
+    },
+    {
+     "id": "p-hrm",
+     "text": [
+      {
+       "text": "HRM: read the EGJ (IRP) first, then the body. Raised IRP with 100% failed peristalsis is achalasia; type I none, type II pressurisation, type III spastic."
+      }
+     ]
+    },
+    {
+     "id": "p-pseudo",
+     "text": [
+      {
+       "text": "Older, short history, weight loss: suspect cancer at the cardia (pseudoachalasia) before treating achalasia."
+      }
+     ]
+    },
+    {
+     "id": "p-rx",
+     "text": [
+      {
+       "text": "Types I and II: dilation, Heller myotomy with partial fundoplication or POEM. Type III: POEM. Botulinum toxin for the frail. Reflux follows POEM."
+      }
+     ]
+    },
+    {
+     "id": "p-other",
+     "text": [
+      {
+       "text": "Spasm mimics angina: heart first. Scleroderma: absent contractility, weak LOS, severe reflux. Schatzki ring: steakhouse dysphagia, one dilation. Plummer-Vinson: web plus iron deficiency."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-odm-level",
+   "stem": "A 40-year-old man has had difficulty swallowing both rice and water for 18 months, worse each month. He wakes coughing with food in his mouth. Which kind of problem is most likely?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A motility disorder of the oesophagus"
+    },
+    {
+     "key": "B",
+     "text": "A peptic stricture"
+    },
+    {
+     "key": "C",
+     "text": "Oropharyngeal dysphagia from a neuromuscular disease"
+    },
+    {
+     "key": "D",
+     "text": "A Schatzki ring"
+    },
+    {
+     "key": "E",
+     "text": "Cancer of the oesophagus"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Strictures are common and cause progressive dysphagia, but they start with solids; liquids are affected only when the lumen is very tight.",
+     "C": "Night cough suggests aspiration, which sounds oropharyngeal; but his food sticks after the swallow and returns undigested, an oesophageal story.",
+     "D": "A ring causes dysphagia, but intermittently and for solids only.",
+     "E": "Progression and weight loss suggest cancer, but cancer starts with solids and moves faster."
+    },
+    "whyRight": "Dysphagia to solids and liquids from the onset means the oesophagus is not propelling the bolus: a motility disorder, and with regurgitation of undigested food, most likely achalasia.",
+    "memoryCues": [
+     "Solids first: mechanical. Solids and liquids together: motility."
+    ],
+    "allOptions": {
+     "A": "Correct: liquids and solids from the start.",
+     "B": "Solids first, heartburn history.",
+     "C": "Trouble starting the swallow, nasal regurgitation.",
+     "D": "Intermittent solids only.",
+     "E": "Rapid, solids first, older patient."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     },
+     {
+      "source": "Vaezi MF et al. ACG clinical guidelines: achalasia. Am J Gastroenterol 2020;115:1393-411"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dysphagia",
+    "achalasia"
+   ],
+   "teaches": [
+    "b-odm-sort-table"
+   ]
+  },
+  {
+   "id": "q-odm-zenker",
+   "stem": "A 76-year-old man has gurgling in his neck when he swallows, bad breath, and brings up food he ate the previous evening. He has had two chest infections this year. What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Zenker's diverticulum"
+    },
+    {
+     "key": "B",
+     "text": "Achalasia"
+    },
+    {
+     "key": "C",
+     "text": "Gastric outlet obstruction"
+    },
+    {
+     "key": "D",
+     "text": "Plummer-Vinson syndrome"
+    },
+    {
+     "key": "E",
+     "text": "Parkinson's disease"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Regurgitation of old food is classic for achalasia too, but the neck gurgling and his age point to a pharyngeal pouch.",
+     "C": "Vomiting of food eaten hours ago is a pyloric story, but that is vomiting of digested, sour food, without neck gurgling.",
+     "D": "A web is high up, but it occurs with iron deficiency, usually in women, and does not cause regurgitation of old food.",
+     "E": "Parkinson's disease causes oropharyngeal dysphagia and aspiration, but not halitosis or a gurgling pouch."
+    },
+    "whyRight": "Zenker's diverticulum is a posterior pharyngeal pouch above the cricopharyngeus in older adults: gurgling, halitosis, regurgitation of food eaten hours earlier and aspiration.",
+    "memoryCues": [
+     "Old man, old food, bad breath, gurgle: Zenker's."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Younger, liquids and solids, no neck gurgle.",
+     "C": "Vomiting, succussion splash.",
+     "D": "Post-cricoid web with iron deficiency.",
+     "E": "Neuromuscular oropharyngeal dysphagia."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "zenker",
+    "oropharyngeal dysphagia"
+   ],
+   "teaches": [
+    "b-odm-zenker"
+   ]
+  },
+  {
+   "id": "q-odm-first-test",
+   "stem": "A 48-year-old woman has had dysphagia to solids for 4 months. She has no weight loss. What is the best first investigation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Upper GI endoscopy with biopsies"
+    },
+    {
+     "key": "B",
+     "text": "High-resolution manometry"
+    },
+    {
+     "key": "C",
+     "text": "A 4-week trial of a PPI"
+    },
+    {
+     "key": "D",
+     "text": "CT of the chest"
+    },
+    {
+     "key": "E",
+     "text": "24-hour pH monitoring"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Manometry is the test for motility, but it cannot see a stricture, tumour or EoE; it follows a normal endoscopy.",
+     "C": "A PPI trial suits typical heartburn, not dysphagia, which is an alarm symptom.",
+     "D": "CT stages a known cancer and shows extrinsic compression, but misses mucosal disease and cannot biopsy.",
+     "E": "pH monitoring tests reflux, not the cause of a block."
+    },
+    "whyRight": "New oesophageal dysphagia is an alarm symptom: endoscopy first, with biopsies from the proximal and distal oesophagus even if it looks normal, to find cancer, stricture, rings or EoE.",
+    "memoryCues": [
+     "Dysphagia: scope first, pressure second."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "After a normal endoscopy.",
+     "C": "Not for dysphagia.",
+     "D": "For staging or compression.",
+     "E": "For reflux, not obstruction."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     },
+     {
+      "source": "Vaezi MF et al. ACG clinical guidelines: achalasia. Am J Gastroenterol 2020;115:1393-411"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "dysphagia",
+    "endoscopy"
+   ],
+   "teaches": [
+    "b-odm-endo-first",
+    "b-odm-alarm"
+   ]
+  },
+  {
+   "id": "q-odm-chicago",
+   "stem": "High-resolution manometry in a woman with dysphagia shows a median IRP of 25 mmHg (normal under 15). No swallow shows normal peristalsis; 40% of swallows are premature, with a distal latency under 4.5 s. What is the Chicago 4.0 diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Achalasia type III"
+    },
+    {
+     "key": "B",
+     "text": "Distal oesophageal spasm"
+    },
+    {
+     "key": "C",
+     "text": "Achalasia type II"
+    },
+    {
+     "key": "D",
+     "text": "Hypercontractile oesophagus"
+    },
+    {
+     "key": "E",
+     "text": "EGJ outflow obstruction"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Premature contractions are the mark of spasm, but spasm has a normal IRP; here the EGJ does not relax.",
+     "C": "It is achalasia, but type II is defined by panoesophageal pressurisation, not premature contractions.",
+     "D": "Vigorous contractions come to mind, but that diagnosis rests on a DCI above 8000 with a normal IRP.",
+     "E": "The IRP is raised, but EGJ outflow obstruction keeps some normal peristalsis."
+    },
+    "whyRight": "A raised IRP with no normal peristalsis is achalasia; premature (spastic) contractions in 20% or more of swallows make it type III.",
+    "memoryCues": [
+     "EGJ first, then the body.",
+     "Type III: spastic."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Normal IRP.",
+     "C": "Pressurisation, not spasm.",
+     "D": "DCI over 8000, normal IRP.",
+     "E": "Peristalsis partly kept."
+    },
+    "references": [
+     {
+      "source": "Yadlapati R et al. Esophageal motility disorders on HRM: Chicago Classification v4.0. Neurogastroenterol Motil 2021;33:e14058"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "manometry",
+    "chicago 4.0"
+   ],
+   "teaches": [
+    "b-odm-chicago",
+    "b-odm-chicago-pearl"
+   ]
+  },
+  {
+   "id": "q-odm-pseudo",
+   "stem": "A 68-year-old man has had dysphagia to solids and liquids for 5 months and has lost 12 kg. Manometry shows a raised IRP and 100% failed peristalsis. Endoscopy notes firm resistance at the cardia but normal-looking mucosa. What next?",
+   "options": [
+    {
+     "key": "A",
+     "text": "CT or endoscopic ultrasound, and deep biopsies of the cardia"
+    },
+    {
+     "key": "B",
+     "text": "Pneumatic dilation"
+    },
+    {
+     "key": "C",
+     "text": "POEM"
+    },
+    {
+     "key": "D",
+     "text": "Botulinum toxin, given his age"
+    },
+    {
+     "key": "E",
+     "text": "Repeat manometry in 3 months"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The manometry reads as achalasia, so dilation feels like the next step; but dilating a cancer delays diagnosis and risks perforation.",
+     "C": "POEM treats achalasia well, but this may not be achalasia.",
+     "D": "Botulinum toxin is offered to older patients with achalasia, which makes it tempting; but the first job is to exclude cancer.",
+     "E": "Waiting suits an equivocal tracing, not a man losing 12 kg."
+    },
+    "whyRight": "Older age, a short history, marked weight loss and resistance at the cardia point to pseudoachalasia from cancer at the cardia. Manometry cannot tell them apart; CT or EUS and deep biopsies can.",
+    "memoryCues": [
+     "Old, quick, thin: pseudoachalasia until proved otherwise."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not before cancer is excluded.",
+     "C": "Not before cancer is excluded.",
+     "D": "Not before cancer is excluded.",
+     "E": "Delay is unsafe."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     },
+     {
+      "source": "Vaezi MF et al. ACG clinical guidelines: achalasia. Am J Gastroenterol 2020;115:1393-411"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "pseudoachalasia",
+    "achalasia"
+   ],
+   "teaches": [
+    "b-odm-pseudo-trap"
+   ]
+  },
+  {
+   "id": "q-odm-type3",
+   "stem": "A 45-year-old woman has type III (spastic) achalasia with chest pain and dysphagia. The spastic segment is 12 cm long. Which treatment gives the best chance of relief?",
+   "options": [
+    {
+     "key": "A",
+     "text": "POEM with a long myotomy"
+    },
+    {
+     "key": "B",
+     "text": "Pneumatic dilation"
+    },
+    {
+     "key": "C",
+     "text": "Laparoscopic Heller myotomy"
+    },
+    {
+     "key": "D",
+     "text": "Botulinum toxin"
+    },
+    {
+     "key": "E",
+     "text": "Nifedipine before meals"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Dilation works well for types I and II, so it feels like the standard; it does nothing for the spastic body in type III.",
+     "C": "Heller myotomy is a definitive operation, but from the abdomen it cannot easily extend up a 12 cm spastic segment.",
+     "D": "Toxin relaxes muscle, but it is short-lived and for the frail.",
+     "E": "Smooth-muscle relaxants make sense for spasm, but they help little."
+    },
+    "whyRight": "POEM lets the endoscopist cut the circular muscle as far up as the spastic segment goes, so it gives the best results in type III achalasia.",
+    "memoryCues": [
+     "Type III: POEM, as long as the spasm."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Types I and II.",
+     "C": "Types I and II; short myotomy.",
+     "D": "Frail or bridge.",
+     "E": "Little benefit."
+    },
+    "references": [
+     {
+      "source": "Vaezi MF et al. ACG clinical guidelines: achalasia. Am J Gastroenterol 2020;115:1393-411"
+     },
+     {
+      "source": "Oude Nijhuis RAB et al. ESNM/UEG guidelines on achalasia. United European Gastroenterol J 2020;8:13-33"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "achalasia",
+    "POEM"
+   ],
+   "teaches": [
+    "b-odm-ach-rx",
+    "b-odm-type-pearl"
+   ]
+  },
+  {
+   "id": "q-odm-poem-gerd",
+   "stem": "Compared with laparoscopic Heller myotomy with Dor fundoplication, what is the main drawback of POEM for type II achalasia?",
+   "options": [
+    {
+     "key": "A",
+     "text": "More reflux and reflux oesophagitis afterwards"
+    },
+    {
+     "key": "B",
+     "text": "Much lower relief of dysphagia"
+    },
+    {
+     "key": "C",
+     "text": "A higher risk of oesophageal perforation at 1 year"
+    },
+    {
+     "key": "D",
+     "text": "It cannot be done after a failed dilation"
+    },
+    {
+     "key": "E",
+     "text": "It requires a neck incision"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "An endoscopic procedure sounds less thorough, but relief of dysphagia is similar.",
+     "C": "Cutting from inside sounds riskier, but serious perforation is uncommon with both.",
+     "D": "Earlier treatment can make surgery harder, but POEM can be done after dilation or failed Heller.",
+     "E": "POEM is incision-free: it goes through the mouth."
+    },
+    "whyRight": "POEM and Heller myotomy relieve dysphagia about equally, but POEM adds no antireflux wrap, so reflux and erosive oesophagitis are more common after it.",
+    "memoryCues": [
+     "POEM: no wrap, more reflux."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Similar success.",
+     "C": "Uncommon with both.",
+     "D": "Possible after other treatments.",
+     "E": "No incision."
+    },
+    "references": [
+     {
+      "source": "Werner YB et al. Endoscopic or surgical myotomy for achalasia. N Engl J Med 2019;381:2219-29"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "POEM",
+    "GERD"
+   ],
+   "teaches": [
+    "b-odm-ach-rx",
+    "b-odm-after"
+   ]
+  },
+  {
+   "id": "q-odm-des",
+   "stem": "A 52-year-old man has episodes of crushing retrosternal pain with hot tea, sometimes with dysphagia. The pain eased once with sublingual nitroglycerin. What should come first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Exclude cardiac ischaemia: ECG, troponin and functional testing"
+    },
+    {
+     "key": "B",
+     "text": "High-resolution manometry"
+    },
+    {
+     "key": "C",
+     "text": "Start a calcium channel blocker for oesophageal spasm"
+    },
+    {
+     "key": "D",
+     "text": "Upper GI endoscopy"
+    },
+    {
+     "key": "E",
+     "text": "Reassure: relief with nitrates proves oesophageal spasm"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The story fits oesophageal spasm and manometry would show it, but ischaemia must be excluded first.",
+     "C": "Treating spasm is logical once it is proved, not before the heart is cleared.",
+     "D": "Endoscopy is part of the oesophageal workup, but after the heart.",
+     "E": "Nitrates relax both coronary and oesophageal smooth muscle; relief points to neither."
+    },
+    "whyRight": "Chest pain of oesophageal origin can mimic angina and respond to nitrates; cardiac disease is excluded first.",
+    "memoryCues": [
+     "Chest pain: heart first, gullet second."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "After cardiac causes are excluded.",
+     "C": "Only once spasm is shown.",
+     "D": "After the heart.",
+     "E": "Nitrate relief is not diagnostic."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "oesophageal spasm",
+    "chest pain"
+   ],
+   "teaches": [
+    "b-odm-spasm",
+    "b-odm-heart-trap"
+   ]
+  },
+  {
+   "id": "q-odm-scl",
+   "stem": "A 44-year-old woman with Raynaud's phenomenon and tight finger skin has heartburn and dysphagia. What would manometry most likely show?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Absent contractility with a weak LOS"
+    },
+    {
+     "key": "B",
+     "text": "Raised IRP with 100% failed peristalsis"
+    },
+    {
+     "key": "C",
+     "text": "Hypercontractile swallows with DCI over 8000"
+    },
+    {
+     "key": "D",
+     "text": "Premature contractions with a normal IRP"
+    },
+    {
+     "key": "E",
+     "text": "A normal study"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Failed peristalsis is right, but a raised IRP is achalasia; in scleroderma the sphincter is weak.",
+     "C": "Dysphagia with chest symptoms suggests spasm, but fibrosis weakens contractions.",
+     "D": "Spasm causes dysphagia, but not the fibrosis of systemic sclerosis.",
+     "E": "Heartburn may seem like plain GERD, but the systemic disease involves the oesophagus."
+    },
+    "whyRight": "Systemic sclerosis replaces the smooth muscle with fibrosis: absent contractility in the distal oesophagus and a hypotensive LOS, so reflux is severe and cleared poorly.",
+    "memoryCues": [
+     "Scleroderma: weak body, weak gate, lots of acid."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Achalasia.",
+     "C": "Jackhammer.",
+     "D": "Distal spasm.",
+     "E": "Unlikely with symptoms."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     },
+     {
+      "source": "Yadlapati R et al. Chicago Classification v4.0. Neurogastroenterol Motil 2021;33:e14058"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "systemic sclerosis",
+    "manometry"
+   ],
+   "teaches": [
+    "b-odm-ssc"
+   ]
+  },
+  {
+   "id": "q-odm-ring",
+   "stem": "A 50-year-old man has had three episodes in 2 years of a piece of mutton sticking at a wedding feast, each passing after an hour. Between episodes he eats normally. Endoscopy shows a thin ring at the squamocolumnar junction, about 11 mm across. What is the best treatment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A single dilation with a large bougie or balloon, then a PPI"
+    },
+    {
+     "key": "B",
+     "text": "Surgical resection of the ring"
+    },
+    {
+     "key": "C",
+     "text": "POEM"
+    },
+    {
+     "key": "D",
+     "text": "Swallowed topical steroids alone"
+    },
+    {
+     "key": "E",
+     "text": "No treatment: rings never cause symptoms"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A structural lesion invites a surgical fix, but rings respond to dilation.",
+     "C": "POEM treats motility disorders, not a mucosal ring.",
+     "D": "Steroids treat EoE, which also causes bolus impaction; but here the cause is a ring (biopsies would still be taken).",
+     "E": "Wide rings are often silent, but one under about 13 mm causes impaction."
+    },
+    "whyRight": "A Schatzki ring narrower than about 13 mm causes intermittent solid-food impaction; one large-diameter dilation breaks it, and a PPI reduces recurrence.",
+    "memoryCues": [
+     "Steakhouse ring: one big dilation."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not needed.",
+     "C": "For motility disorders.",
+     "D": "For EoE.",
+     "E": "Narrow rings cause symptoms."
+    },
+    "references": [
+     {
+      "source": "Harrison's Principles of Internal Medicine 21e, ch. 323"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "schatzki ring"
+   ],
+   "teaches": [
+    "b-odm-rings"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-odm-split",
+   "front": "Two kinds of dysphagia and how to tell them apart?",
+   "back": "Oropharyngeal: trouble starting the swallow, cough, nasal regurgitation. Oesophageal: food sticks after the swallow.",
+   "sourceBlockId": "b-odm-two-kinds",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-solids",
+   "front": "Dysphagia to solids and liquids from the start suggests what?",
+   "back": "A motility disorder, classically achalasia.",
+   "sourceBlockId": "b-odm-sort-table",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-point",
+   "front": "Is the site the patient points to reliable in dysphagia?",
+   "back": "No: a distal lesion is often referred to the suprasternal notch. Only a low retrosternal point is fairly reliable.",
+   "sourceBlockId": "b-odm-point-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-zenker",
+   "front": "Where does Zenker's diverticulum arise?",
+   "back": "Killian's dehiscence, between thyropharyngeus and cricopharyngeus; posterior.",
+   "sourceBlockId": "b-odm-zenker",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-biopsy",
+   "front": "Endoscopy for dysphagia with normal mucosa: what else?",
+   "back": "Biopsies from the proximal and distal oesophagus, to find EoE.",
+   "sourceBlockId": "b-odm-endo-first",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-irp",
+   "front": "Which HRM number measures EGJ relaxation?",
+   "back": "The integrated relaxation pressure (IRP).",
+   "sourceBlockId": "b-odm-hrm",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-types",
+   "front": "Achalasia types on HRM?",
+   "back": "All: raised IRP, 100% failed peristalsis. I: no pressurisation. II: panoesophageal pressurisation in 20% or more. III: premature contractions in 20% or more.",
+   "sourceBlockId": "b-odm-chicago",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-jack",
+   "front": "Jackhammer oesophagus on HRM?",
+   "back": "DCI above 8000 mmHg·s·cm in 20% or more of swallows, normal IRP.",
+   "sourceBlockId": "b-odm-chicago",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-opioid",
+   "front": "Drug that mimics type III achalasia on manometry?",
+   "back": "Opioids (opioid-induced oesophageal dysfunction).",
+   "sourceBlockId": "b-odm-opioid-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-path",
+   "front": "What is lost in achalasia?",
+   "back": "Inhibitory (nitric oxide, VIP) neurons of the myenteric plexus.",
+   "sourceBlockId": "b-odm-ach-path",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-beak",
+   "front": "Barium sign of achalasia?",
+   "back": "Dilated oesophagus tapering smoothly to a 'bird's beak' at the EGJ.",
+   "sourceBlockId": "b-odm-ach-clin",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-pseudo",
+   "front": "Three clues to pseudoachalasia?",
+   "back": "Age over about 55, history under a year, marked weight loss.",
+   "sourceBlockId": "b-odm-pseudo-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-type3",
+   "front": "Best treatment for type III achalasia?",
+   "back": "POEM, with a myotomy as long as the spastic segment.",
+   "sourceBlockId": "b-odm-type-pearl",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-poem",
+   "front": "Main drawback of POEM?",
+   "back": "Post-procedure reflux (no fundoplication).",
+   "sourceBlockId": "b-odm-ach-rx",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-ssc",
+   "front": "Oesophagus in systemic sclerosis on HRM?",
+   "back": "Absent contractility with a weak LOS: severe reflux.",
+   "sourceBlockId": "b-odm-ssc",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-pv",
+   "front": "Plummer-Vinson syndrome?",
+   "back": "Post-cricoid web plus iron deficiency anaemia; risk of squamous cancer.",
+   "sourceBlockId": "b-odm-rings",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-bolus",
+   "front": "After clearing a food bolus impaction, what is always done?",
+   "back": "Biopsies of the oesophagus for EoE.",
+   "sourceBlockId": "b-odm-bolus",
+   "kind": "manual"
+  },
+  {
+   "id": "c-odm-lusoria",
+   "front": "Dysphagia lusoria?",
+   "back": "Compression of the oesophagus by an aberrant right subclavian artery.",
+   "sourceBlockId": "b-odm-other-causes",
+   "kind": "manual"
+  }
+ ]
+}

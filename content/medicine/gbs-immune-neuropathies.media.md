@@ -69,3 +69,22 @@ other note (sha256 grep, 15 Dec 2026).
 14. Nodopathy: IgG4 against NF155, CNTN1, Caspr1, NF140/186; rituximab response.
 15. India CIDP block: steroids as usual first line in India on cost, azathioprine as sparer (practice statement, no
     Indian guideline named); NLEP as the source for leprosy neuritis.
+
+## Reviewer (15 Dec 2026)
+
+Confirmed against EAN/PNS 2023 GBS and EAN/PNS 2021 CIDP: items 1-9 (EGRIS bands per Walgaard 2010; lesson EGRIS 1+1+2 = 4 correct), 12-14.
+Fixed:
+- Item 10: the Pune outbreak was about 230 cases and 12 deaths, January to March 2025. The NIV investigation linked it mainly
+  to C. jejuni, and norovirus was also found. Of 208 water samples, 1 had Campylobacter, and 24 of 66 poultry samples had
+  it. No single source was proved, so "traced to contaminated water" was removed and the source was renamed to the NIV
+  investigation.
+- Item 11: Bihariesingh-Sanchit et al., J Glob Health 2025;15:04214 is real. It covers TPE in critically ill patients
+  in LMICs and describes SVPE as used in India and Bangladesh, so it was kept with its correct title. "Indian centres
+  report similar experience" was replaced by the Indian 25-patient SVPE series (1990, indexed in IMSEAR). Its authors and
+  journal are not confirmed, so the source names only the title and year.
+- ADHERE: the patients had responded to open-label efgartigimod (stage A), not specifically to IVIg. The relapse hazard
+  ratio was 0.39. FDA approval came in June 2024.
+- CIDP is defined as progression over "at least 8 weeks", not "more than 8 weeks".
+- Typhoid distractor: changed from "not a recognised trigger" to "rarely reported".
+Still uncertain: IVIg price range in India (kept as "several lakh"); PM-JAY package coverage, which is stated only in
+general terms.

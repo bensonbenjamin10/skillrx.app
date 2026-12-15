@@ -53,3 +53,18 @@ face or brand.
 8. Diphtheritic neuropathy timing: palatal palsy in weeks 1 to 3; accommodation paralysis; limb neuropathy weeks
    later (about 5 to 8 weeks). IAP Guidebook as the India source.
 9. hATTR treatments named (tafamidis, patisiran, vutrisiran); check India availability is not implied.
+
+### Reviewer checks (15 Dec 2026)
+
+- 1: WHO 2018 doses, durations and MB definition confirmed. NLEP: DGHS letter (6 Mar 2025) moved PB patients to the
+  3-drug regimen for 6 months from 1 April 2025; added to the India block. NLEP's revised PB/MB classification
+  annexure was not read, so the note keeps the WHO definition.
+- 2: prednisolone 40 mg tapered over at least 12 weeks (WHO 2018/ILEP) kept; longer courses for neuritis not stated.
+- 3: WHO WER 2024: India over half of new cases confirmed. "Rising share of grade 2 disability" removed: MoHFW (PIB
+  Oct 2025) reports G2D per million falling (4.68 to 1.88, 2014-15 to 2024-25).
+- 4: NLEP PEP is still single-dose rifampicin (PIB 2025). Single-dose rifapentine (PEP++, China trial) is not
+  programme policy, so not mentioned.
+- 5: EGPA neuropathy over half, ANCA about 30 to 40%; ACR/VF 2021 cyclophosphamide or rituximab: confirmed.
+- 6, 7: PNS 2010 confirmed. `q-npl-biopsy` said perivascular inflammation alone is "probable"; PNS requires extra
+  markers for probable, so reworded to "suggestive" (explanation and memory cue).
+- 8: diphtheria sequence confirmed. 9: hATTR drugs named without implying Indian availability.

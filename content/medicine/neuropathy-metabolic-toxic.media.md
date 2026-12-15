@@ -44,3 +44,17 @@ Licence read from the S3 `.json` (`license_code` "CC BY"). Size 659 x 244 (long 
 5. OPIDN 1 to 3 weeks after organophosphate poisoning (neuropathy target esterase).
 6. Thallium: alopecia 2 to 3 weeks after the neuropathy begins.
 7. POEMS: lambda light chain in most, high VEGF; anti-MAG in IgM MGUS with very prolonged distal latencies.
+
+### Reviewer checks (15 Dec 2026)
+
+- 1: confirmed (Gibbons and Freeman, Brain 2015: HbA1c fall over 2 points in 3 months).
+- 2: ADA Standards 2025 list gabapentinoids, SNRIs, TCAs and sodium channel blockers as initial drugs; added the
+  sodium channel blockers to `b-npm-dm-pain`.
+- 3: CNNS 2016-18: B12 deficiency in about a third of adolescents (same figure as `mega-causes-clinical`); added.
+  Yajnik et al. JAPI 2006 is the community adult study.
+- 4: acute arsenic neuropathy usually 1 to 3 weeks after ingestion (changed from "2 to 3" in block and card);
+  WHO guideline 10 micrograms/L and BIS 10500:2012 0.01 mg/L with no relaxation confirmed; states (CGWB) confirmed.
+- 5: OPIDN 1 to 3 weeks confirmed.
+- 6: thallium alopecia is about 2 to 3 weeks after the poisoning, not after the neuropathy; reworded.
+- 7: POEMS lambda in most, VEGF; anti-MAG with long distal latencies: confirmed.
+- Consistent with `mega-*` (nitrous oxide, folate alone, metformin) and `dmc-nerve-foot-heart`.

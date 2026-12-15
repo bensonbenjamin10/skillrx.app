@@ -58,3 +58,23 @@ arrows are the authors'.
    without neurological deficit).
 8. "Pott's spine is the most common form of skeletal TB in India": commonly quoted as about half of skeletal TB.
 9. Cord segment versus vertebra offset ("about two levels in the lower thoracic spine") and cord end "L1 to L2".
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Confirmed, NICE NG234 1.8.1, 1.8.2, 1.8.6 to 1.8.8: 16 mg oral dexamethasone (or parenteral equivalent) as soon as
+   possible for neurological symptoms or signs, 16 mg daily until surgery or radiotherapy, then gradual reduction; stop
+   if MSCC ruled out; PPI and glucose monitoring; haematology advice before steroids for suspected lymphoma or myeloma
+   without neurology; not routine without neurology. Fixed: the 10 mg then 4 mg 6-hourly regimen is no longer called
+   "equivalent" (it is not NICE); lymphoma line reworded to NG234.
+2. Fixed (error): MRI timing. NG234 1.5.2/1.5.3: within 24 hours with neurological symptoms or signs; within 1 week for
+   suspected spinal metastases without them. The note had "24 hours for pain alone, immediately with neurology".
+3. Epidemiology: "about 5%" changed to "3 to 5%"; other figures standard (Harrison's, reviews). Not re-verified line by line.
+4. Patchell 2005 (84% vs 57% ambulatory): direction only in the note; confirmed.
+5. SCORAD III: "close to" kept (non-inferiority margin narrowly missed). Added NG234 1.10.5: 8 Gy single fraction is the
+   usual dose for MSCC. Lesson step 2 option B explanation reworded (no longer "single fractions suit short survival").
+   NG234 1.11.5 (no time limit after paraplegia as sole factor) added to the radiotherapy-alone sentence.
+6. Epidural abscess figures: standard; unchanged.
+7. Spinal TB duration: 12 months confirmed in ICMR Standard Treatment Workflow, adult musculoskeletal TB (March 2022):
+   stop at 12 months when clinical, ESR/CRP and MRI show healing. "NTEP Training Modules 2021" (could not confirm as a
+   named document) replaced by this STW. Consistent with `tb-treatment-prevention` (continuation lengthened for spinal TB).
+8, 9. Standard teaching; unchanged. Still uncertain: none material.
