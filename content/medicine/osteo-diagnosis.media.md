@@ -35,3 +35,9 @@ lesson is in osteo-treatment).
    Indian Menopause Society 2019-2020 update citation (J Midlife Health 2020) and its advice on thresholds and
    Caucasian reference data; Khadilkar and Mandlik 2015 title.
 10. ISCD 2023 official positions named in source.guidelines: confirm the year of the latest adult positions.
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: NBHA 2014 clinical diagnosis; ISCD VFA height-loss triggers (4 cm historical, 2 cm measured) and Genant grades; FRAX age 40-90 and glucocorticoid adjustment (x1.15 major, x1.2 hip, as also used in ACR 2022); AACE 2020 very-high-risk list (T below -3.0, FRAX major above 30%, hip above 4.5%); Endocrine Society 2019/2020 anabolic-first wording; ISCD 2023 adult positions; IMS update 2019-2020 (J Midlife Health 2020).
+- Fixed: men's secondary-cause share now "roughly 30 to 60%" (was "half or more"); least significant change now about 3% spine, 5% total hip (ISCD precision minima); Dhanwal 2013 and Khadilkar 2015 titles corrected.
+- Still uncertain: "hip fractures about a decade earlier" in India (widely cited, review-level evidence only).

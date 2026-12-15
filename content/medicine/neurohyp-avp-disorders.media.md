@@ -35,3 +35,7 @@ placed, no video, 1 active lesson (the chapter's only lesson).
    monitoring on lithium.
 8. Inpatient desmopressin omission harm: NHS England Patient Safety Alert (2016) as the basis of `b-nh-omit` (not
    cited in the block).
+
+### Reviewer (15 Dec 2026)
+- Confirmed: 2022 renaming (AVP deficiency / AVP resistance); Fenske NEJM 2018 saline copeptin >4.9 pmol/L, 96.5% vs 76.6%; Refardt NEJM 2023 (CARGOx) saline superior to arginine; Winzeler 2019 arginine 3.8 pmol/L at 60 min; Timper 2015 baseline ≥21.4 pmol/L; AVPR2 ~90%; gestational AVP deficiency with pre-eclampsia/AFLP. Glucagon-stimulated copeptin (Atila et al) is not mentioned in the note, so nothing to check against it. Consistent with lytes-volume-water.
+- Fixed: "isolated hyponatraemia around day 7 is the commonest pattern" softened to "more common than the full triphasic pattern" (series vary; transient polyuria is at least as common).

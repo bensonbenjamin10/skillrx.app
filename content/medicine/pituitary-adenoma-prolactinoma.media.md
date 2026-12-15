@@ -44,3 +44,8 @@ caption here uses it only to show a macroadenoma's size and upward growth.
    J Endocrinol Metab or JAPI, or remove the source line); cabergoline generic cost.
 7. Resistance definition kept general ("several months at usual doses"); temozolomide first-line for aggressive
    tumours (ESE 2018).
+
+### Reviewer (15 Dec 2026)
+- Confirmed: prolactin >250 ng/mL usually prolactinoma, >500 macroprolactinoma; Pituitary Society 2023 (Petersenn) surgery as a first-line option for micro or well-circumscribed macro in expert centres; withdrawal after ≥2 years; micro growth in pregnancy under ~3%; incidentaloma MRI at 6 / 12 months (ES 2011); temozolomide first-line for aggressive tumours (ESE 2018).
+- Fixed: vague India source replaced with Kuchay MS, Mithal A. Indian J Endocrinol Metab 2017;21(2):355-8 (levosulpiride and prolactin).
+- Uncertain: adenoma type shares vary widely between series; kept as approximate ranges.

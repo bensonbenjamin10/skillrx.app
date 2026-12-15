@@ -46,3 +46,9 @@ French side marker "D COUCHE" only). Not used by any other note (sha256 grep, 15
     30 days or high cumulative dose); anabolic preference at very high risk; oral bisphosphonate first for moderate.
 11. Treatment failure definition (IOF working group 2012) and CTX / P1NP behaviour.
 12. Teriparatide price in India ("several thousand rupees a month") and biosimilar availability.
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: Sanders JAMA 2010; ibandronate dosing and no hip evidence; zoledronic acid CrCl 35; ONJ 1 in 10,000-100,000 patient-years (ASBMR task force); AFF higher in Asian women; ASBMR 2016 holiday rules; FREEDOM (68% vertebral, 40% hip); ECTS 2021 zoledronic acid 6 months after last denosumab; teriparatide 20 mcg, abaloparatide 80 mcg, romosozumab 210 mg x12 and MI/stroke within a year; DATA-Switch; Aparna 2018.
+- Fixed (ACR 2022 GIOP full text, Table 1): very high risk is T-score -3.5 or lower (not -3.0), also FRAX major 30% or hip 4.5%, GC 30 mg/day for over 30 days or 5 g/year; high risk FRAX 20-29% / hip 3-4.4% / T -2.5 to above -3.5; moderate includes T -1.0 to -2.4; moderate-risk drugs are conditional with no preferred order (removed "oral bisphosphonate first choice"); high risk: denosumab or PTH analogue conditionally preferred over bisphosphonates; reassessment interval removed. Question 7 option C changed to raloxifene (teriparatide had become a defensible answer).
+- Still uncertain: Indian teriparatide price wording; ICMR-NIN 2020 postmenopausal calcium figure.

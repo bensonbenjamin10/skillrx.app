@@ -42,3 +42,13 @@ Not used by any other note (sha256 grep, 15 Dec 2026).
 7. ATA 2015 benign follow-up intervals; growth definition 20% in two dimensions with minimum 2 mm, or over 50% volume.
 8. RFA requires two benign cytology results (European and Korean consensus; check wording).
 9. India block: Thiruvananthapuram registry: thyroid cancer among the leading cancers in women (NCRP 2020).
+
+## Reviewer verification (15 Dec 2026)
+
+- 1, 4, 7: confirmed against ATA 2015 (Haugen, Thyroid 2016): prevalence, 7 to 15% malignancy, pattern risks and FNA cut-offs, benign follow-up intervals and growth definition.
+- 2: focal FDG uptake 1 to 2%, about one third malignant (ATA 2015): confirmed.
+- 3: ACR TI-RADS points, levels and FNA/follow thresholds (Tessler, JACR 2017): confirmed; worked scores in the lesson and questions re-added correctly.
+- 5: Bethesda 2023 (Ali, Thyroid 2023) ROMs 13/4/22/30/74/97%, FLUS dropped, AUS-nuclear vs other, oncocytic subtype: confirmed.
+- 6: molecular rule-out tests: kept qualitative ("a few per cent"); no specific NPV stated in the note.
+- 8: thermal ablation: consensus wording is usually two benign FNAs (one may suffice for very low-risk ultrasound). Softened to "usually after benign cytology on two separate FNAs".
+- 9: NCRP 2020: Thiruvananthapuram has India's highest thyroid cancer rate in women; kept.

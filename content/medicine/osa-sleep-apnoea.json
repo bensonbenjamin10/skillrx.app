@@ -1,0 +1,1771 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "osa-sleep-apnoea",
+    "title": "Obstructive sleep apnoea: screen, test and treat",
+    "book": "harrisons-21e",
+    "chapter": 297,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "OSA",
+      "Obstructive sleep apnea",
+      "STOP-BANG",
+      "CPAP",
+      "Polysomnography",
+      "Snoring",
+      "Obesity hypoventilation syndrome",
+      "Central sleep apnoea"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2204,
+      "to": 2208
+    },
+    "guidelines": [
+      "AASM clinical practice guideline: diagnostic testing for adult obstructive sleep apnea, 2017",
+      "AASM clinical practice guideline: treatment of adult OSA with positive airway pressure, 2019",
+      "AASM International Classification of Sleep Disorders, 3rd edition (ICSD-3)",
+      "AASM/AADSM guideline: oral appliance therapy for OSA and snoring, 2015",
+      "ATS clinical practice guideline: evaluation and management of obesity hypoventilation syndrome, 2019",
+      "Malhotra et al. Tirzepatide for obstructive sleep apnea and obesity (SURMOUNT-OSA), NEJM 2024",
+      "INOSA guidelines 2014 (Indian Initiative on Obstructive Sleep Apnoea), Indian J Med Res 2015"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-osa-test",
+    "q-osa-cpap"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-osa-airway",
+      "level": 1,
+      "text": "What happens in the airway at night",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-osa-mechanism",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "obstructive sleep apnoea (OSA)",
+          "bold": true
+        },
+        {
+          "text": " the throat collapses again and again during sleep. Awake, the dilator muscles of the pharynx (genioglossus most of all) hold a floppy airway open. With sleep their tone falls, and a narrow airway closes: partly ("
+        },
+        {
+          "text": "hypopnoea",
+          "bold": true
+        },
+        {
+          "text": ") or fully ("
+        },
+        {
+          "text": "apnoea",
+          "bold": true
+        },
+        {
+          "text": ") while the chest keeps trying to breathe. Oxygen falls and CO2 rises until the brain arouses briefly, the muscles reopen the airway with a snort, and the person falls asleep again, often hundreds of times a night without knowing it. Anatomy sets the stage (fat around the airway, a small or set-back jaw, big tonsils, a large tongue), and a low arousal threshold and an unstable breathing control system keep the cycle going."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-risk",
+      "content": [
+        {
+          "text": "Risk rises with "
+        },
+        {
+          "text": "obesity, especially a thick neck",
+          "bold": true
+        },
+        {
+          "text": ", male sex, age, and in women after menopause. Other causes to look for: "
+        },
+        {
+          "text": "hypothyroidism, acromegaly",
+          "bold": true
+        },
+        {
+          "text": ", Down syndrome, nasal obstruction, pregnancy, and alcohol, sedatives or opioids at night. In children the usual cause is "
+        },
+        {
+          "text": "enlarged tonsils and adenoids",
+          "bold": true
+        },
+        {
+          "text": ", and removing them is the first treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-harm",
+      "content": [
+        {
+          "text": "Each obstructed breath brings a fall in oxygen, a surge of sympathetic activity and a large swing of negative pressure in the chest. Over years these drive "
+        },
+        {
+          "text": "hypertension (especially resistant hypertension)",
+          "bold": true
+        },
+        {
+          "text": ", atrial fibrillation that keeps coming back, heart failure, stroke and insulin resistance. The broken sleep brings daytime sleepiness, poor concentration, low mood and road crashes: a sleepy driver with untreated OSA has a higher risk of a crash."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-osa-asian-pearl",
+      "content": [
+        {
+          "text": "Asians get OSA at a lower BMI than Europeans",
+          "bold": true
+        },
+        {
+          "text": ", because a shorter, set-back jaw narrows the airway with less fat. A slim Indian man who snores and is sleepy can still have severe OSA."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-htn",
+      "questionId": "q-osa-htn"
+    },
+    {
+      "type": "heading",
+      "id": "h-osa-diagnosis",
+      "level": 1,
+      "text": "Screening and the sleep study",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-osa-symptoms",
+      "content": [
+        {
+          "text": "The bed partner often knows first: "
+        },
+        {
+          "text": "loud snoring, pauses in breathing and gasping",
+          "bold": true
+        },
+        {
+          "text": ". The patient reports unrefreshing sleep, morning headache, a dry mouth, getting up to pass urine at night, and "
+        },
+        {
+          "text": "sleepiness by day",
+          "bold": true
+        },
+        {
+          "text": ", often measured with the "
+        },
+        {
+          "text": "Epworth Sleepiness Scale",
+          "bold": true
+        },
+        {
+          "text": " (above 10 of 24 is excessive). Many people with OSA, especially women and older adults, are not sleepy at all and complain only of fatigue or insomnia. Examination looks at BMI, neck size, the jaw, the nose, the tonsils and the crowding of the throat (Mallampati class)."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-osa-stopbang",
+      "mnemonic": "STOP-BANG",
+      "expansion": [
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "noring loudly; "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "ired or sleepy by day; "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "bserved stopping of breathing; high blood "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ressure; "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "MI over 35; "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ge over 50; "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "eck over 40 cm; "
+        },
+        {
+          "text": "G",
+          "bold": true
+        },
+        {
+          "text": "ender male. One point each: 0 to 2 low risk, 3 to 4 intermediate, "
+        },
+        {
+          "text": "5 to 8 high risk",
+          "bold": true
+        },
+        {
+          "text": " of moderate to severe OSA."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-aasm",
+      "content": [
+        {
+          "text": "AASM 2017 sets the rules for testing. "
+        },
+        {
+          "text": "A questionnaire screens; it never diagnoses.",
+          "bold": true
+        },
+        {
+          "text": " An adult who has the symptoms and an increased risk of moderate to severe OSA, and no complicating illness, can be tested at home with a "
+        },
+        {
+          "text": "home sleep apnoea test (HSAT)",
+          "bold": true
+        },
+        {
+          "text": ": airflow, effort, oximetry and pulse, but no brain waves. If the home test is negative, unclear or technically poor, the next step is "
+        },
+        {
+          "text": "in-laboratory polysomnography (PSG)",
+          "bold": true
+        },
+        {
+          "text": ". PSG comes first when the home test would mislead: significant heart or lung disease, neuromuscular weakness, suspected hypoventilation, long-term opioids, a past stroke, or severe insomnia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-osa-terms",
+      "caption": "Reading a sleep study",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-apnoea",
+          "cells": [
+            [
+              {
+                "text": "Apnoea"
+              }
+            ],
+            [
+              {
+                "text": "Airflow falls by 90% or more for at least 10 seconds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hypopnoea",
+          "cells": [
+            [
+              {
+                "text": "Hypopnoea (AASM recommended rule)"
+              }
+            ],
+            [
+              {
+                "text": "Airflow falls by 30% or more for at least 10 seconds, with a 3% oxygen desaturation or an arousal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-obstructive",
+          "cells": [
+            [
+              {
+                "text": "Obstructive or central"
+              }
+            ],
+            [
+              {
+                "text": "Obstructive: the chest keeps trying to breathe. Central: no effort at all"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ahi",
+          "cells": [
+            [
+              {
+                "text": "AHI"
+              }
+            ],
+            [
+              {
+                "text": "Apnoeas plus hypopnoeas per hour of sleep (per hour of recording on a home test)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-severity",
+          "cells": [
+            [
+              {
+                "text": "Severity by AHI"
+              }
+            ],
+            [
+              {
+                "text": "5 to 14 mild, 15 to 29 moderate, 30 or more severe",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dx",
+          "cells": [
+            [
+              {
+                "text": "Diagnosis (ICSD-3)"
+              }
+            ],
+            [
+              {
+                "text": "AHI 15 or more on its own, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " AHI 5 or more with symptoms (sleepiness, unrefreshing sleep, gasping, witnessed apnoeas) or a linked illness (hypertension, AF, heart failure, stroke, diabetes, mood or memory problems)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-osa-hsat-trap",
+      "title": "Where people go wrong: a negative home test that rules nothing out",
+      "content": [
+        {
+          "text": "A home test counts events per hour of "
+        },
+        {
+          "text": "recording",
+          "bold": true
+        },
+        {
+          "text": ", not of sleep, because it cannot tell sleep from lying awake. A poor sleeper therefore gets an AHI that is too low, and hypopnoeas that end in an arousal without a desaturation are missed. "
+        },
+        {
+          "text": "A negative or doubtful home test in a patient you still suspect calls for a full PSG",
+          "bold": true
+        },
+        {
+          "text": ", not reassurance. Oximetry alone is not a sleep study."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-stopbang",
+      "questionId": "q-osa-stopbang"
+    },
+    {
+      "type": "india",
+      "id": "b-osa-india",
+      "content": [
+        {
+          "text": "In a Delhi community study, about "
+        },
+        {
+          "text": "one adult in seven had an AHI of 5 or more",
+          "bold": true
+        },
+        {
+          "text": ", and about 4% of men and 2% of women had OSA with daytime sleepiness. Most were never diagnosed. The Indian INOSA guidelines advise "
+        },
+        {
+          "text": "lower thresholds for suspicion",
+          "bold": true
+        },
+        {
+          "text": " because Indians develop OSA at lower BMI, using Asian obesity cut-offs (BMI 23 overweight, 25 obese). Sleep laboratories are few outside large cities, so a home test is often the practical first step; full PSG is kept for the patients the AASM rules name."
+        }
+      ],
+      "sources": [
+        "Sharma SK et al. Prevalence of OSA in Delhi, Chest 2006",
+        "INOSA guidelines 2014 (Indian Initiative on Obstructive Sleep Apnoea), Indian J Med Res 2015"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-test",
+      "questionId": "q-osa-test"
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-severity",
+      "questionId": "q-osa-severity"
+    },
+    {
+      "type": "heading",
+      "id": "h-osa-treat",
+      "level": 1,
+      "text": "Treatment: CPAP, weight, devices and nerves",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-osa-cpap",
+      "content": [
+        {
+          "text": "CPAP is the first treatment for moderate to severe OSA.",
+          "bold": true
+        },
+        {
+          "text": " Air under pressure through a nasal or full face mask splints the throat open all night. It abolishes the events, and it improves sleepiness, quality of life and blood pressure. AASM 2019 recommends PAP for OSA with excessive sleepiness (strong), and suggests it for impaired sleep-related quality of life and for OSA with hypertension (conditional). In adults without major comorbidity, an "
+        },
+        {
+          "text": "auto-adjusting machine (APAP) at home",
+          "bold": true
+        },
+        {
+          "text": " is as good a start as a laboratory titration. Education, a well-fitting mask, heated humidification and follow-up of the machine's data keep patients using it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-osa-adherence-pearl",
+      "content": [
+        {
+          "text": "CPAP works only while it is on.",
+          "bold": true
+        },
+        {
+          "text": " Usual adherence is counted as at least 4 hours a night on 70% of nights; benefits keep growing with more hours. Check the device download at every visit, and fix the mask, the dry nose or the leak before giving up."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-osa-save-trap",
+      "title": "Where people go wrong: CPAP to prevent heart attacks",
+      "content": [
+        {
+          "text": "It is tempting to promise that CPAP prevents cardiovascular events. In the "
+        },
+        {
+          "text": "SAVE trial",
+          "bold": true
+        },
+        {
+          "text": ", CPAP in people with moderate to severe OSA and established heart or brain vascular disease did "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " reduce heart attacks, strokes or deaths, although sleepiness, mood and quality of life improved. Average use was only about 3 hours a night. Treat OSA for "
+        },
+        {
+          "text": "symptoms, quality of life, blood pressure and road safety",
+          "bold": true
+        },
+        {
+          "text": "; whether it protects the heart in well-adherent patients is not proven."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-weight",
+      "content": [
+        {
+          "text": "Weight loss",
+          "bold": true
+        },
+        {
+          "text": " reduces OSA severity, and it is advised for everyone with obesity. In "
+        },
+        {
+          "text": "SURMOUNT-OSA",
+          "bold": true
+        },
+        {
+          "text": " (two 52-week trials in adults with obesity and moderate to severe OSA), weekly "
+        },
+        {
+          "text": "tirzepatide",
+          "bold": true
+        },
+        {
+          "text": " lowered the AHI by about 25 to 29 events an hour against about 5 with placebo, roughly halving it, with large weight loss, lower blood pressure and better symptoms. In December 2024 the US FDA approved it for moderate to severe OSA with obesity; it adds to, but does not replace, CPAP for most patients. Bariatric surgery also lowers the AHI, though many still have OSA after it. The obesity note covers these drugs and surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-alternatives",
+      "content": [
+        {
+          "text": "For those who cannot use CPAP, or have milder disease: a "
+        },
+        {
+          "text": "custom, adjustable mandibular advancement device",
+          "bold": true
+        },
+        {
+          "text": " made by a dentist moves the jaw and tongue forward (AASM 2015 for CPAP-intolerant adults or those who prefer it). "
+        },
+        {
+          "text": "Positional therapy",
+          "bold": true
+        },
+        {
+          "text": " helps when events happen only on the back. Avoid alcohol and sedatives at night. Surgery to the palate and tonsils helps selected adults; "
+        },
+        {
+          "text": "maxillomandibular advancement",
+          "bold": true
+        },
+        {
+          "text": " is the most effective operation for those with a small jaw. Drugs such as modafinil or solriamfetol treat sleepiness that remains despite good CPAP use; they do not treat the apnoea."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-hgns",
+      "content": [
+        {
+          "text": "Hypoglossal nerve stimulation",
+          "bold": true
+        },
+        {
+          "text": " is an implanted pacemaker for the tongue: a lead senses breathing and stimulates the hypoglossal nerve to push the tongue forward with each breath. In the STAR trial the AHI fell by about two-thirds at a year. It suits a carefully chosen patient: "
+        },
+        {
+          "text": "moderate to severe OSA (AHI about 15 to 100) after CPAP has failed or not been tolerated",
+          "bold": true
+        },
+        {
+          "text": ", BMI up to about 32 to 40 by device and payer rules, few central apnoeas, and "
+        },
+        {
+          "text": "no complete concentric collapse at the palate",
+          "bold": true
+        },
+        {
+          "text": " on drug-induced sleep endoscopy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-cpap",
+      "questionId": "q-osa-cpap"
+    },
+    {
+      "type": "table",
+      "id": "b-osa-options",
+      "caption": "Choosing the treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Option",
+        "Best for",
+        "Key point"
+      ],
+      "rows": [
+        {
+          "id": "r-cpap",
+          "cells": [
+            [
+              {
+                "text": "CPAP or APAP"
+              }
+            ],
+            [
+              {
+                "text": "Moderate to severe OSA; any OSA with sleepiness"
+              }
+            ],
+            [
+              {
+                "text": "First line; benefit depends on hours of use"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-weight",
+          "cells": [
+            [
+              {
+                "text": "Weight loss, tirzepatide, bariatric surgery"
+              }
+            ],
+            [
+              {
+                "text": "Everyone with obesity"
+              }
+            ],
+            [
+              {
+                "text": "Tirzepatide roughly halved the AHI in SURMOUNT-OSA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mad",
+          "cells": [
+            [
+              {
+                "text": "Mandibular advancement device"
+              }
+            ],
+            [
+              {
+                "text": "Mild to moderate OSA, or CPAP intolerance"
+              }
+            ],
+            [
+              {
+                "text": "Custom-made and adjustable; needs enough healthy teeth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-position",
+          "cells": [
+            [
+              {
+                "text": "Positional therapy"
+              }
+            ],
+            [
+              {
+                "text": "Events only when lying on the back"
+              }
+            ],
+            [
+              {
+                "text": "Confirm with a study"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hgns",
+          "cells": [
+            [
+              {
+                "text": "Hypoglossal nerve stimulation"
+              }
+            ],
+            [
+              {
+                "text": "Moderate to severe OSA after CPAP failure"
+              }
+            ],
+            [
+              {
+                "text": "No complete concentric palatal collapse on sleep endoscopy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-surgery",
+          "cells": [
+            [
+              {
+                "text": "Upper airway surgery"
+              }
+            ],
+            [
+              {
+                "text": "Big tonsils (children: adenotonsillectomy first), small jaw (maxillomandibular advancement)"
+              }
+            ],
+            [
+              {
+                "text": "Results vary in adults"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-tirz",
+      "questionId": "q-osa-tirz"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-osa-lesson",
+      "title": "From snoring to a working treatment",
+      "minutes": 5,
+      "reason": "OSA care is a sequence: score the risk, pick the right test, read the AHI, then match the treatment to the patient. Doing it once on a patient fixes the order better than the rules alone.",
+      "intro": "Take one man from his wife's complaint to a treatment that works.",
+      "case": [
+        {
+          "text": "A 52-year-old man, "
+        },
+        {
+          "text": "BMI 33, neck 43 cm, on two drugs for hypertension",
+          "bold": true
+        },
+        {
+          "text": ", comes because his wife cannot sleep for his snoring. He nods off in meetings. He has no heart, lung or nerve disease."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "His STOP-BANG is 6. What next?",
+          "hint": "Is he complicated, or uncomplicated, by AASM 2017?",
+          "why": [
+            {
+              "text": "High risk and uncomplicated: a "
+            },
+            {
+              "text": "home sleep apnoea test",
+              "bold": true
+            },
+            {
+              "text": " is enough as the first test. A score never diagnoses."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-hsat",
+              "text": "Home sleep apnoea test",
+              "right": true
+            },
+            {
+              "id": "op-cpap",
+              "text": "Start CPAP on the score alone",
+              "why": "Questionnaires screen; they do not diagnose."
+            },
+            {
+              "id": "op-oxi",
+              "text": "Overnight oximetry only",
+              "why": "Oximetry is not a sleep study."
+            },
+            {
+              "id": "op-ent",
+              "text": "Refer for palate surgery",
+              "why": "Nothing is treated before the diagnosis and its severity are known."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-read",
+          "prompt": "The home test shows an AHI of 38, mostly obstructive, lowest SpO2 78%. How do you read it?",
+          "adds": [
+            {
+              "text": "Home test: AHI 38, obstructive, nadir SpO2 78%."
+            }
+          ],
+          "hint": "5, 15, 30.",
+          "why": [
+            {
+              "text": "AHI 30 or more is "
+            },
+            {
+              "text": "severe OSA",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-severe",
+              "text": "Severe OSA",
+              "right": true
+            },
+            {
+              "id": "op-mod",
+              "text": "Moderate OSA",
+              "why": "Moderate is 15 to 29."
+            },
+            {
+              "id": "op-repeat",
+              "text": "Unreliable: repeat as a PSG",
+              "why": "A clearly positive home test in an uncomplicated patient is accepted; PSG is for negative or doubtful results."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-plan",
+          "prompt": "Sort the plan: do now, or not for him now?",
+          "hint": "First line, then add-ons, then later options.",
+          "why": [
+            {
+              "text": "CPAP now, with weight loss and safe-driving advice. Nerve stimulation and sedatives are not for him now."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-now",
+              "label": "Do now"
+            },
+            {
+              "id": "bin-not",
+              "label": "Not now"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-cpap",
+              "text": "Auto-adjusting CPAP at home with a mask fitting",
+              "bin": "bin-now",
+              "why": "First-line for severe OSA with sleepiness."
+            },
+            {
+              "id": "it-weight",
+              "text": "Weight loss, including a GLP-1 based drug if eligible",
+              "bin": "bin-now",
+              "why": "Lowers the AHI; tirzepatide halved it in SURMOUNT-OSA."
+            },
+            {
+              "id": "it-drive",
+              "text": "Advice not to drive while sleepy",
+              "bin": "bin-now",
+              "why": "Untreated OSA raises crash risk."
+            },
+            {
+              "id": "it-hgns",
+              "text": "Hypoglossal nerve stimulation",
+              "bin": "bin-not",
+              "why": "Only after CPAP has failed or not been tolerated."
+            },
+            {
+              "id": "it-zolp",
+              "text": "Zolpidem to help him sleep with the mask",
+              "bin": "bin-not",
+              "why": "Sedatives at night can deepen apnoeas; fix the mask instead."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-review",
+          "prompt": "At 6 weeks the download shows 2.5 hours a night and a large leak. He says the mask dries his mouth. What now?",
+          "adds": [
+            {
+              "text": "6 weeks: 2.5 h a night, large leak, dry mouth."
+            }
+          ],
+          "why": [
+            {
+              "text": "Low use with a leak and a dry mouth is a fixable problem, not CPAP failure."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Troubleshoot before you abandon CPAP",
+              "bold": true
+            },
+            {
+              "text": ": a better-fitting or full face mask or a chin strap for mouth leak, heated humidification, education and close follow-up of the download. Alternatives come only if he still cannot use it."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A STOP-BANG of 5 or more means high risk, but a score never diagnoses. In an uncomplicated adult, a home sleep apnoea test is the first test; PSG follows a negative or doubtful result, or comes first in heart failure, stroke, neuromuscular disease, hypoventilation, opioids or severe insomnia. AHI 5 to 14 is mild, 15 to 29 moderate, 30 or more severe. Treat severe OSA with sleepiness with CPAP (auto-adjusting at home is fine), add weight loss and driving advice, and troubleshoot leaks, dryness and mask fit before calling CPAP a failure. Nerve stimulation and other options are for those who still cannot use it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-hgns",
+      "questionId": "q-osa-hgns"
+    },
+    {
+      "type": "heading",
+      "id": "h-osa-beyond",
+      "level": 1,
+      "text": "Central apnoea, obesity hypoventilation and surgery",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-osa-central",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "central sleep apnoea",
+          "bold": true
+        },
+        {
+          "text": " the drive to breathe stops, so the chest does not move at all. Its commonest form is "
+        },
+        {
+          "text": "Cheyne-Stokes breathing in heart failure",
+          "bold": true
+        },
+        {
+          "text": ": breaths wax and wane in long cycles because a slow circulation and a sensitive CO2 response keep overshooting. Other causes are "
+        },
+        {
+          "text": "opioids",
+          "bold": true
+        },
+        {
+          "text": ", high altitude, stroke, and the central apnoeas that sometimes appear when CPAP is started (treatment-emergent). Treatment starts with the cause: optimise heart failure, reduce opioids."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-osa-asv-trap",
+      "title": "Where people go wrong: a smart ventilator for heart failure apnoea",
+      "content": [
+        {
+          "text": "Adaptive servo-ventilation (ASV) smooths Cheyne-Stokes breathing beautifully. But in "
+        },
+        {
+          "text": "SERVE-HF",
+          "bold": true
+        },
+        {
+          "text": ", ASV in heart failure with "
+        },
+        {
+          "text": "reduced ejection fraction (45% or less)",
+          "bold": true
+        },
+        {
+          "text": " and mostly central apnoea "
+        },
+        {
+          "text": "increased cardiovascular and all-cause deaths",
+          "bold": true
+        },
+        {
+          "text": ". ASV is contraindicated in that group. Optimise heart failure therapy first; CPAP or oxygen can be tried for symptoms."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-osa-ohs",
+      "content": [
+        {
+          "text": "Obesity hypoventilation syndrome (OHS)",
+          "bold": true
+        },
+        {
+          "text": " is a BMI of 30 or more with an "
+        },
+        {
+          "text": "awake PaCO2 of 45 mmHg or more",
+          "bold": true
+        },
+        {
+          "text": ", once lung, muscle and other causes are excluded. Most patients also have OSA. A "
+        },
+        {
+          "text": "serum bicarbonate of 27 mmol/L or more",
+          "bold": true
+        },
+        {
+          "text": " is a useful screen in an obese patient with sleep apnoea. OHS is easily missed until a respiratory infection or a sedative tips the patient into acute hypercapnic failure. ATS 2019 advises PAP: CPAP first for stable outpatients with severe OSA, bilevel NIV for those without much OSA or who stay hypercapnic, NIV at discharge after an acute admission, and weight loss of 25 to 30% as the long-term aim."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-asv",
+      "questionId": "q-osa-asv"
+    },
+    {
+      "type": "text",
+      "id": "b-osa-periop",
+      "content": [
+        {
+          "text": "Before surgery",
+          "bold": true
+        },
+        {
+          "text": ", STOP-BANG flags undiagnosed OSA. These patients are harder to bag and intubate, and more sensitive to opioids and sedatives after the operation. Patients who already use CPAP bring it and use it in recovery. Regional anaesthesia, opioid-sparing analgesia, recovery sitting up and oximetry overnight lower the risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-osa-q-ohs",
+      "questionId": "q-osa-ohs"
+    },
+    {
+      "type": "summary",
+      "id": "b-osa-summary",
+      "points": [
+        {
+          "id": "p-mech",
+          "text": [
+            {
+              "text": "OSA is repeated collapse of the throat in sleep; obesity, a thick neck, a small jaw and male sex raise the risk. Asians get it at lower BMI."
+            }
+          ]
+        },
+        {
+          "id": "p-harm",
+          "text": [
+            {
+              "text": "It drives resistant hypertension, AF, stroke and crashes; ask every resistant hypertensive about snoring."
+            }
+          ]
+        },
+        {
+          "id": "p-screen",
+          "text": [
+            {
+              "text": "STOP-BANG 5 to 8 is high risk, but no questionnaire diagnoses OSA."
+            }
+          ]
+        },
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "Uncomplicated adult: home test; negative or doubtful: PSG. Heart failure, stroke, neuromuscular disease, hypoventilation, opioids, severe insomnia: PSG first."
+            }
+          ]
+        },
+        {
+          "id": "p-ahi",
+          "text": [
+            {
+              "text": "AHI 5, 15, 30 mark mild, moderate, severe; 15 or more diagnoses on its own."
+            }
+          ]
+        },
+        {
+          "id": "p-cpap",
+          "text": [
+            {
+              "text": "CPAP is first line; aim for 4 hours or more on most nights. It treats symptoms and blood pressure; SAVE showed no fall in cardiovascular events."
+            }
+          ]
+        },
+        {
+          "id": "p-other",
+          "text": [
+            {
+              "text": "Weight loss (tirzepatide roughly halved the AHI), oral devices, positional therapy, and nerve stimulation after CPAP failure."
+            }
+          ]
+        },
+        {
+          "id": "p-beyond",
+          "text": [
+            {
+              "text": "No ASV in HFrEF with central apnoea; OHS is obesity with awake PaCO2 45 or more."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-osa-htn",
+      "stem": "A 48-year-old man takes amlodipine, telmisartan and chlorthalidone at full doses, yet his clinic and home pressures stay at 160/100 mmHg. He takes them reliably. His wife says he snores loudly and he dozes at traffic lights. Which test is most likely to change his management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A sleep study for obstructive sleep apnoea"
+        },
+        {
+          "key": "B",
+          "text": "Renal artery Doppler as the first test"
+        },
+        {
+          "key": "C",
+          "text": "24-hour urinary catecholamines"
+        },
+        {
+          "key": "D",
+          "text": "Echocardiography for left ventricular hypertrophy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Renovascular disease is a classic cause of resistant hypertension, but it is far less common, and nothing here points to it.",
+          "C": "Phaeochromocytoma comes to mind with hard-to-control pressure, but he has no spells, and it is rare.",
+          "D": "Echo describes the damage the pressure has done; it does not find the cause."
+        },
+        "whyRight": "OSA is among the commonest secondary causes of resistant hypertension, and he has loud snoring and sleepiness. A sleep study is the test most likely to find a treatable cause. (Primary aldosteronism is the other common one to screen for.)",
+        "memoryCues": [
+          "Resistant hypertension: ask about snoring and sleepiness.",
+          "OSA and aldosterone: the two common hidden causes."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Less common; no clue here.",
+          "C": "Rare; no spells.",
+          "D": "Shows damage, not cause."
+        },
+        "references": [
+          {
+            "source": "ESC/ESH guidelines on hypertension, 2024"
+          },
+          {
+            "source": "AASM clinical practice guideline: diagnostic testing for adult obstructive sleep apnea, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "osa",
+        "hypertension"
+      ],
+      "teaches": [
+        "b-osa-harm"
+      ]
+    },
+    {
+      "id": "q-osa-stopbang",
+      "stem": "A 54-year-old man snores loudly and is tired by day. His wife has not seen him stop breathing. He is on treatment for hypertension, his BMI is 29 and his neck measures 42 cm. What is his STOP-BANG score?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "7"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Four points is what you get if you count only the questionnaire items and forget the measurements.",
+          "C": "Five comes from dropping one of the measured items, usually the neck or the sex.",
+          "D": "Seven counts BMI, but 29 is under the cut-off of 35."
+        },
+        "whyRight": "Snoring 1, tired 1, observed apnoea 0, pressure 1, BMI over 35: 0, age over 50: 1, neck over 40 cm: 1, male: 1. Total 6: high risk of moderate to severe OSA. He needs a sleep study, not a diagnosis from the score.",
+        "memoryCues": [
+          "STOP is asked; BANG is measured.",
+          "5 or more: high risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Missed the BANG items.",
+          "C": "Missed one item.",
+          "D": "BMI 29 scores 0."
+        },
+        "references": [
+          {
+            "source": "Chung et al. STOP-Bang questionnaire, Chest 2016"
+          },
+          {
+            "source": "AASM clinical practice guideline: diagnostic testing for adult obstructive sleep apnea, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "osa",
+        "screening"
+      ],
+      "teaches": [
+        "b-osa-stopbang"
+      ]
+    },
+    {
+      "id": "q-osa-test",
+      "stem": "A 61-year-old woman with heart failure (ejection fraction 30%) and a past stroke is referred for snoring and witnessed pauses. Which test should come first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In-laboratory polysomnography"
+        },
+        {
+          "key": "B",
+          "text": "A home sleep apnoea test"
+        },
+        {
+          "key": "C",
+          "text": "Overnight oximetry"
+        },
+        {
+          "key": "D",
+          "text": "The Epworth score, treating with CPAP if it is above 10"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A home test is the usual first test, but AASM 2017 sets it aside for significant heart disease and stroke, which may cause central apnoea it cannot read well.",
+          "C": "Oximetry is cheap and easy, but it cannot separate obstructive from central events and is not a sleep study.",
+          "D": "A sleepiness score feels like a quick triage, but questionnaires never diagnose OSA."
+        },
+        "whyRight": "Heart failure and stroke raise the chance of central apnoea and of hypoventilation, which a home test misses or confuses. AASM 2017 recommends full PSG first for these patients.",
+        "memoryCues": [
+          "Complicated patient, full study.",
+          "Heart failure, stroke, neuromuscular, opioids, hypoventilation, severe insomnia: PSG."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For uncomplicated adults only.",
+          "C": "Not a diagnostic study.",
+          "D": "Questionnaires do not diagnose."
+        },
+        "references": [
+          {
+            "source": "AASM clinical practice guideline: diagnostic testing for adult obstructive sleep apnea, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osa",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-osa-aasm"
+      ]
+    },
+    {
+      "id": "q-osa-severity",
+      "stem": "A 45-year-old man has an AHI of 22 events per hour on PSG. He has no symptoms and no other illness. How is this classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Moderate OSA, which meets the diagnosis without symptoms"
+        },
+        {
+          "key": "B",
+          "text": "Mild OSA, which needs symptoms to be diagnosed"
+        },
+        {
+          "key": "C",
+          "text": "Severe OSA"
+        },
+        {
+          "key": "D",
+          "text": "Not OSA, since he is not sleepy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Many remember that mild disease needs symptoms; 22 is above the mild band.",
+          "C": "Twenty-two feels high, but severe begins at 30.",
+          "D": "Sleepiness feels essential to the diagnosis, but an AHI of 15 or more is enough on its own."
+        },
+        "whyRight": "AHI 15 to 29 is moderate. Under ICSD-3, an AHI of 15 or more diagnoses OSA with or without symptoms; between 5 and 14 it needs symptoms or a linked illness.",
+        "memoryCues": [
+          "5, 15, 30: mild, moderate, severe.",
+          "15 or more diagnoses on its own."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong band.",
+          "C": "Severe is 30 or more.",
+          "D": "Symptoms not needed at 15 or more."
+        },
+        "references": [
+          {
+            "source": "AASM International Classification of Sleep Disorders, 3rd edition (ICSD-3)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "osa",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-osa-terms"
+      ]
+    },
+    {
+      "id": "q-osa-cpap",
+      "stem": "A 50-year-old bus driver has an AHI of 34 with an Epworth score of 15. His BMI is 31. What is the best first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CPAP (auto-adjusting at home is acceptable), with weight loss and advice on driving"
+        },
+        {
+          "key": "B",
+          "text": "A mandibular advancement device as first choice"
+        },
+        {
+          "key": "C",
+          "text": "Modafinil for his sleepiness"
+        },
+        {
+          "key": "D",
+          "text": "Hypoglossal nerve stimulation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Oral devices are a real option, so they can seem a gentler first step, but they are for milder disease or those who cannot use CPAP.",
+          "C": "Modafinil treats sleepiness, which is his main complaint, but it leaves the apnoeas and their harm untouched.",
+          "D": "Nerve stimulation is newer and does not need a mask, but it is only for those who have failed or not tolerated CPAP."
+        },
+        "whyRight": "Severe OSA with marked sleepiness in a professional driver calls for CPAP now (AASM 2019, strong for sleepiness). Weight loss is added, and he should not drive while sleepy until treatment works.",
+        "memoryCues": [
+          "Severe and sleepy: CPAP first.",
+          "Drugs for sleepiness only after CPAP is working."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For CPAP failure or milder disease.",
+          "C": "Symptom treatment only.",
+          "D": "Only after CPAP failure."
+        },
+        "references": [
+          {
+            "source": "AASM clinical practice guideline: treatment of adult OSA with positive airway pressure, 2019"
+          },
+          {
+            "source": "AASM/AADSM guideline: oral appliance therapy for OSA and snoring, 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "osa",
+        "treatment"
+      ],
+      "teaches": [
+        "b-osa-cpap"
+      ]
+    },
+    {
+      "id": "q-osa-tirz",
+      "stem": "A 44-year-old woman with a BMI of 36 and moderate OSA (AHI 26) uses CPAP 5 hours a night. She asks about tirzepatide. Which statement is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In SURMOUNT-OSA it roughly halved the AHI in adults with obesity, alongside weight loss"
+        },
+        {
+          "key": "B",
+          "text": "It cures OSA, so she can stop CPAP once she starts"
+        },
+        {
+          "key": "C",
+          "text": "It was tested only in people without obesity"
+        },
+        {
+          "key": "D",
+          "text": "It works by increasing tone in the genioglossus muscle"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The large fall in AHI makes cure sound likely, but most patients still had OSA at a year; stopping CPAP needs a repeat study.",
+          "C": "Weight-neutral drugs for OSA are an active search, so this can sound right, but SURMOUNT-OSA enrolled adults with obesity.",
+          "D": "Muscle tone is a real target in OSA drug research, but tirzepatide works mainly through weight loss."
+        },
+        "whyRight": "SURMOUNT-OSA tested weekly tirzepatide for 52 weeks in adults with obesity and moderate to severe OSA, with and without PAP. The AHI fell by about 25 to 29 events an hour against about 5 with placebo. It adds to CPAP; a repeat study guides whether CPAP can stop.",
+        "memoryCues": [
+          "Tirzepatide: weight first, AHI follows.",
+          "Repeat the study before stopping CPAP."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a cure; recheck first.",
+          "C": "Obesity was required.",
+          "D": "Weight loss is the mechanism."
+        },
+        "references": [
+          {
+            "source": "Malhotra et al. Tirzepatide for obstructive sleep apnea and obesity (SURMOUNT-OSA), NEJM 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osa",
+        "tirzepatide"
+      ],
+      "teaches": [
+        "b-osa-weight"
+      ]
+    },
+    {
+      "id": "q-osa-hgns",
+      "stem": "A 47-year-old man with an AHI of 41 and a BMI of 29 cannot tolerate CPAP despite mask changes and humidification. Drug-induced sleep endoscopy shows complete concentric collapse at the soft palate. Is he a candidate for hypoglossal nerve stimulation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: complete concentric collapse at the palate predicts that it will not work"
+        },
+        {
+          "key": "B",
+          "text": "Yes: he has failed CPAP and has severe OSA"
+        },
+        {
+          "key": "C",
+          "text": "No: his AHI is too high for the device"
+        },
+        {
+          "key": "D",
+          "text": "Yes, but only if his BMI is first lowered below 25"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He does meet two of the main criteria, so yes feels right, but the pattern of collapse excludes him.",
+          "C": "Device limits on AHI exist, but an AHI of 41 is well within them.",
+          "D": "BMI limits exist too, but 29 is within them; no device needs a BMI under 25."
+        },
+        "whyRight": "Tongue stimulation opens the airway from the front. When the palate collapses in a complete ring, pushing the tongue forward does not open it, so complete concentric collapse at the velum on sleep endoscopy excludes the patient.",
+        "memoryCues": [
+          "Sleep endoscopy first: no complete concentric collapse."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses the exclusion.",
+          "C": "AHI is within range.",
+          "D": "BMI is within range."
+        },
+        "references": [
+          {
+            "source": "Strollo et al. STAR trial, NEJM 2014"
+          },
+          {
+            "source": "US FDA approval labelling for hypoglossal nerve stimulation, 2023 update"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "osa",
+        "hgns"
+      ],
+      "teaches": [
+        "b-osa-hgns"
+      ]
+    },
+    {
+      "id": "q-osa-asv",
+      "stem": "A 66-year-old man with heart failure (ejection fraction 30%) on full therapy has PSG showing an AHI of 40, mostly central with Cheyne-Stokes breathing. Which treatment should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adaptive servo-ventilation"
+        },
+        {
+          "key": "B",
+          "text": "Optimising heart failure drugs and devices"
+        },
+        {
+          "key": "C",
+          "text": "CPAP for symptoms"
+        },
+        {
+          "key": "D",
+          "text": "Nocturnal oxygen"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Better heart failure care is safe and is the first step.",
+          "C": "CPAP is not proven to save lives here, but it was not shown to harm and can be tried for symptoms.",
+          "D": "Oxygen may smooth central apnoea; it is not the one shown to harm."
+        },
+        "whyRight": "SERVE-HF found more deaths with ASV in HFrEF (ejection fraction 45% or less) with predominantly central sleep apnoea. ASV is contraindicated in that group.",
+        "memoryCues": [
+          "HFrEF plus central apnoea: no ASV."
+        ],
+        "allOptions": {
+          "A": "Correct: increased mortality in SERVE-HF.",
+          "B": "First step.",
+          "C": "May be tried.",
+          "D": "May be tried."
+        },
+        "references": [
+          {
+            "source": "Cowie et al. SERVE-HF, NEJM 2015"
+          },
+          {
+            "source": "AASM updated adaptive servo-ventilation recommendations for central sleep apnea in adults, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osa",
+        "central-apnoea"
+      ],
+      "teaches": [
+        "b-osa-asv-trap"
+      ]
+    },
+    {
+      "id": "q-osa-ohs",
+      "stem": "A 58-year-old woman with a BMI of 44 is admitted with drowsiness after a chest infection. Gas: pH 7.30, PaCO2 70 mmHg, bicarbonate 34 mmol/L. Her lung function and chest X-ray show no lung disease. What is the most likely diagnosis behind her failure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Obesity hypoventilation syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Simple obstructive sleep apnoea"
+        },
+        {
+          "key": "C",
+          "text": "COPD"
+        },
+        {
+          "key": "D",
+          "text": "Central sleep apnoea from heart failure"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Most of these patients do have OSA, so it is not wrong to think of it, but OSA alone does not raise the daytime CO2.",
+          "C": "Hypercapnia makes one think of COPD first, but her lungs are normal.",
+          "D": "Central apnoea in heart failure tends to lower the CO2, not raise it."
+        },
+        "whyRight": "A high bicarbonate shows that the CO2 has been high for days or longer. With obesity and no other cause, that is obesity hypoventilation syndrome, decompensated by infection. She needs NIV now and on discharge until studied.",
+        "memoryCues": [
+          "Obese and hypercapnic awake, no other cause: OHS.",
+          "Bicarbonate 27 or more: screen for it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not raise awake CO2.",
+          "C": "Lungs normal.",
+          "D": "Usually low CO2."
+        },
+        "references": [
+          {
+            "source": "ATS clinical practice guideline: evaluation and management of obesity hypoventilation syndrome, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osa",
+        "ohs"
+      ],
+      "teaches": [
+        "b-osa-ohs"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-osa-mech",
+      "front": "What closes the airway in OSA?",
+      "back": "Loss of pharyngeal dilator (genioglossus) tone in sleep on a narrow airway.",
+      "sourceBlockId": "b-osa-mechanism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-causes",
+      "front": "Secondary causes of OSA to look for?",
+      "back": "Hypothyroidism, acromegaly, Down syndrome, nasal obstruction, alcohol and sedatives; tonsils in children.",
+      "sourceBlockId": "b-osa-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-asian",
+      "front": "Why do Asians get OSA at lower BMI?",
+      "back": "Craniofacial structure: a shorter, set-back jaw narrows the airway.",
+      "sourceBlockId": "b-osa-asian-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-htn",
+      "front": "Which hypertension should prompt a sleep study?",
+      "back": "Resistant hypertension, especially with snoring or sleepiness.",
+      "sourceBlockId": "b-osa-harm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-stopbang",
+      "front": "STOP-BANG items and high-risk score?",
+      "back": "Snoring, Tired, Observed apnoea, Pressure, BMI over 35, Age over 50, Neck over 40 cm, Gender male; 5 to 8 high risk.",
+      "sourceBlockId": "b-osa-stopbang",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-aasm",
+      "front": "When is PSG, not a home test, the first test?",
+      "back": "Significant heart or lung disease, neuromuscular weakness, hypoventilation, chronic opioids, stroke, severe insomnia.",
+      "sourceBlockId": "b-osa-aasm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-ahi",
+      "front": "AHI severity bands?",
+      "back": "5 to 14 mild, 15 to 29 moderate, 30 or more severe.",
+      "sourceBlockId": "b-osa-terms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-hypopnoea",
+      "front": "AASM hypopnoea rule?",
+      "back": "Flow down 30% or more for 10 seconds with a 3% desaturation or an arousal.",
+      "sourceBlockId": "b-osa-terms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-hsat",
+      "front": "Why can a home test under-read the AHI?",
+      "back": "It divides by recording time, not sleep time, and misses arousal-only hypopnoeas.",
+      "sourceBlockId": "b-osa-hsat-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-adherence",
+      "front": "CPAP adherence target?",
+      "back": "At least 4 hours a night on 70% of nights.",
+      "sourceBlockId": "b-osa-adherence-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-save",
+      "front": "SAVE trial result?",
+      "back": "CPAP did not reduce cardiovascular events in OSA with vascular disease; it improved sleepiness and quality of life.",
+      "sourceBlockId": "b-osa-save-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-tirz",
+      "front": "SURMOUNT-OSA?",
+      "back": "Tirzepatide for 52 weeks in obesity with moderate to severe OSA: AHI down about 25 to 29 an hour, roughly half.",
+      "sourceBlockId": "b-osa-weight",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-mad",
+      "front": "Who gets a mandibular advancement device?",
+      "back": "Mild to moderate OSA, or CPAP intolerance; custom-made and adjustable.",
+      "sourceBlockId": "b-osa-alternatives",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-hgns",
+      "front": "Hypoglossal nerve stimulation: who?",
+      "back": "Moderate to severe OSA after CPAP failure, BMI within device limits, no complete concentric palatal collapse on sleep endoscopy.",
+      "sourceBlockId": "b-osa-hgns",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-serve",
+      "front": "SERVE-HF?",
+      "back": "ASV in HFrEF (EF 45% or less) with central apnoea increased deaths: contraindicated.",
+      "sourceBlockId": "b-osa-asv-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-ohs",
+      "front": "Obesity hypoventilation syndrome definition?",
+      "back": "BMI 30 or more, awake PaCO2 45 mmHg or more, no other cause; bicarbonate 27 or more screens.",
+      "sourceBlockId": "b-osa-ohs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-osa-central",
+      "front": "Commonest form of central sleep apnoea?",
+      "back": "Cheyne-Stokes breathing in heart failure; also opioids, altitude, stroke.",
+      "sourceBlockId": "b-osa-central",
+      "kind": "manual"
+    }
+  ]
+}

@@ -30,3 +30,8 @@ placed, no video, no lesson (the chapter's lesson is in `pituitary-adenoma-prola
 5. TSH-oma: share under 1%; SRL control "most"; alpha-subunit/TSH ratio not stated numerically.
 6. India block: PM-JAY neurosurgery package includes transsphenoidal pituitary surgery (confirm package name in
    HBP 2.0 or 2022); SRL and pegvisomant affordability stated generally.
+
+### Reviewer (15 Dec 2026)
+- Fixed against Giustina et al, Pituitary 2024 (14th Acromegaly Consensus, PMC10837217): IGF-1 >1.3 × ULN with features confirms; OGTT only when baseline unclear, GH nadir cut-off now about 0.4 µg/L (0.2 µg/L if BMI ≥25) on sensitive assays, 1 µg/L kept as the classic value; control judged by IGF-1, random GH <1 µg/L no longer a target; IGF-1 at 12 weeks after surgery confirmed.
+- PM-JAY: a named transsphenoidal package could not be verified (HBP documents unreachable); the block now says only that PM-JAY covers many neurosurgical procedures.
+- Cushing disease thresholds (10 mm; 6-9 mm; <6 mm), BIPSS ratios and Nelson wording consistent with adrenal-cushing.

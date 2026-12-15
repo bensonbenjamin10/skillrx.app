@@ -48,3 +48,13 @@ Not used by any other note (sha256 grep, 15 Dec 2026).
 10. Drug table: SELECT (lenvatinib), DECISION (sorafenib), COSMIC-311 (cabozantinib after VEGFR), vandetanib (ZETA),
     selpercatinib (LIBRETTO-531) for MTC.
 11. India block: NCRP 2020 thyroid cancer highest in Kerala.
+
+## Reviewer verification (15 Dec 2026)
+
+- 1: ATA 2025 confirmed: Ringel MD, Sosa JA et al, Thyroid 2025;35(8):841-985 (PMC13090833; executive summary doi 10.1177/10507256251390877). Fixed: risk table rewritten to the four 2025 tiers (low under 10%, low-intermediate 10 to 15%, intermediate-high 16 to 30%, high over 30%; high now includes poorly differentiated/high-grade cancer and extranodal extension; microscopic ETE carries less weight; limited vascular invasion under 4 vessels is low-intermediate). Other tier examples are illustrative. Fixed: lobectomy under 2 cm, 2 to 4 cm "may be appropriate". Fixed: RAI individualised for the two intermediate tiers; rhTSH preferred. Fixed: numeric TSH targets (0.5 to 2, 0.1 to 0.5, under 0.1) dropped in ATA 2025; now within normal range (excellent, indeterminate) or below normal (incomplete). Tg thresholds (suppressed under 0.2, stimulated under 1) unchanged.
+- 6: ATA 2025: contrast iodine cleared within 4 to 6 weeks in most; changed from "one to two months". Pregnancy 6 months after RAI within ATA's 6 to 12 months; kept.
+- 7: germline RET in apparently sporadic MTC: series report about 1 to 10% (ATA 2015 1 to 7%); "a sixth" changed to "roughly 5 to 10%".
+- 8: ATA 2015 MTC timing (M918T year 1; C634/A883F at or before 5; pheo screening from 11 and 16): confirmed.
+- 10: pralsetinib removed from the drug table (US MTC indication withdrawn June 2023); selpercatinib (LIBRETTO-531) kept.
+- 2, 3, 4, 5, 9, 11: confirmed (Ahn NEJM 2014 fifteen-fold; AJCC 8th age 55; anaplastic median survival about 5 months, BRAF V600E 20 to 50%).
+- Still uncertain: exact feature-to-tier assignment in the ATA 2025 four-tier figure (not read in full).

@@ -34,3 +34,8 @@ hereditary cause, treat post-operative hypotension and hypoglycaemia). It is the
 9. Open surgery above about 6 cm; cortical-sparing surgery in MEN2/VHL.
 10. Follow-up: 2 to 6 weeks, then yearly for at least 10 years (ESE 2016), lifelong in high risk.
 11. Belzutifan approval for advanced PPGL (FDA 2025): confirm.
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: Endocrine Society 2014 (metanephrines first, supine sampling, alpha-blockade 7-14 days, BP/HR targets, genetic testing for all); clonidine test criteria; unenhanced CT above 10 HU; DOTATATE for SDHx/metastatic; SDHD paternal transmission; ESE 2016 follow-up (at least 10 years, lifelong if high risk); FDA approval of belzutifan for advanced PPGL (May 2025). No adult ESE/Endocrine Society PPGL guideline from 2025 found; the 2025 EXPeRT guidance (Eur J Endocrinol 2025;193(6):G13-G126) is paediatric and agrees with the note.
+- Fixed: Pandit 2016 (150 patients, 32.7% germline) commonest genes were VHL, then RET, then SDHB (note said VHL and SDHx); full citation added. PRESCRIPT wording corrected (phenoxybenzamine slightly less intraoperative instability, no difference in complications).

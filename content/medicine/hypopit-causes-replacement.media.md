@@ -51,3 +51,7 @@ hyperintensity (yellow arrow), suggestive of pituitary apoplexy."
 8. Sick-day rule wording (double, triple for high fever; 100 mg IM) against the Society for Endocrinology
    emergency card.
 9. Levothyroxine about 1.6 µg/kg; FT4 target upper half of normal (ES 2016).
+
+### Reviewer (15 Dec 2026)
+- Confirmed: ES 2016 (Fleseriu) morning cortisol <3 / >15 µg/dL, GH deficiency assumed with ≥3 other deficits and low IGF-1, FT4 upper half, levothyroxine ~1.6 µg/kg, hydrocortisone 15-20 mg; UK 2011 apoplexy steroid dosing and surgical indications; Synacthen falsely normal early after acute ACTH loss; consistent with adrenal-insufficiency and lytes-hyponatraemia.
+- Fixed: Zargar et al Fertil Steril 2005;84:523-8 reports about 3% of women over 20 (not "who had given birth"). Snakebite source corrected to NCDC/MoHFW STG Management of Snake Bite, August 2017, which lists pituitary insufficiency after Russell's viper bite as a long-term sequela.
