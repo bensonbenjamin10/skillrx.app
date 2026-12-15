@@ -15,7 +15,9 @@ import { LIT_MS, markRows, tabName, type MarkRow } from './markRows';
 import { placeNotes, sectionInView, withNotes } from '../notes/noteRows';
 import { useNoteField } from '../notes/useNoteField';
 import { useSectionNotes } from '../notes/useSectionNotes';
+import { WatchLaterList } from '../listen/WatchLaterList';
 import { NoteField } from './NoteField';
+import { useWaiting } from './useWaiting';
 import { MY_MARKS_ID, MyMarks, type MarksFrame } from './MyMarks';
 
 const WEB = Platform.OS === 'web';
@@ -226,13 +228,23 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     },
     [frame, close, go],
   );
+  const shownIds = useMemo(() => blocks.map((b) => b.id), [blocks]);
+  const { items: waiting, again: waitingAgain } = useWaiting(note.slug, shownIds, isOpen);
+  const openWaiting = useCallback(
+    (block: string) => {
+      if (frame !== 'panel') close();
+      go({ block });
+    },
+    [frame, close, go],
+  );
   const { refresh: notesAgain } = notes;
   const retry = useCallback(() => {
     list.refresh();
     notesAgain();
-  }, [list, notesAgain]);
+    waitingAgain();
+  }, [list, notesAgain, waitingAgain]);
   const surface = isOpen ? (
-    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} />
+    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} watchLater={<WatchLaterList card items={waiting} onOpen={openWaiting} />} />
   ) : null;
   const door = useMemo<MarksDoor>(() => ({ open, nameOf: (key, byRx) => tabName(now.current.rows.find((r) => r.key === key), byRx) }), [open]);
 
