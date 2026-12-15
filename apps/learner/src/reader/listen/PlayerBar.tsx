@@ -28,6 +28,8 @@ interface Props {
   onRate: (r: number) => void;
   /** Rx's line over the player (the five-minute warning, how a check went, the answer shown); null: none. */
   say?: string | null;
+  /** Undo beside Rx's line ("Added to Watch later." · Undo, board ListenMedia; R1-163); null: none. */
+  undo?: (() => void) | null;
   /** Rx's own voice is on (a phrase, a verdict): the bar shows pause, and pause stops Rx (UX U4). */
   talking?: boolean;
 }
@@ -43,7 +45,7 @@ const HELD = { check: 'Paused for a quick check. Answer it, or press play to go 
  * here only: the note does not draw again as it does. Its slot keeps the width of "Paused · N min left", so pausing
  * never wraps or moves the row (review U6).
  */
-export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate, say, talking = false }: Props) {
+export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate, say, undo = null, talking = false }: Props) {
   const t = useReaderTheme();
   const { layoutClass, contentWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
@@ -114,7 +116,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
       {state.held ? HELD[state.held.kind] : ''}
     </Text>
   );
-  const rx = say ? <RxSays line={say} /> : null;
+  const rx = say ? <RxSays line={say} action={undo ? { label: 'Undo', onPress: undo } : undefined} /> : null;
   const line = (
     <View style={[LISTEN_CHROME.line, { backgroundColor: t.floatLit }]}>
       <View style={[LISTEN_CHROME.line, { width: `${Math.round(clock.share * 100)}%`, backgroundColor: t.tealLine }]} />

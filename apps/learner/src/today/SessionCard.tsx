@@ -2,7 +2,9 @@ import type { Today } from '@skillrx/contracts';
 import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, type LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
+import { HeadphonesIcon } from '../reader/listen/HeadphonesIcon';
 import type { SkipOffer } from '../meter/model';
+import type { ListeningLine } from './listening';
 import { topicLine } from './labels';
 import { RxLine } from './RxLine';
 import { SessionStep } from './SessionStep';
@@ -27,6 +29,12 @@ interface Props {
   startingRecall: boolean;
   /** The way past recall: offered when the note can be opened now; its room kept while that is not yet known. */
   skip: SkipOffer;
+  /**
+   * Today's listening note is this session's note (`foldedListening`, design ruling 15 Dec): Start reads "Resume
+   * listening" and plays from her place, with the section under it and a quiet "Read instead" that opens the same
+   * place with no voice.
+   */
+  listening?: { line: ListeningLine; onListen: () => void; onRead: () => void } | null;
 }
 
 /**
@@ -38,7 +46,7 @@ interface Props {
  * note" (boards TodaySkip*, D-52), opens the note at once; the cards stay due. The steps are never tappable: the two
  * doors are Start and the link.
  */
-export function SessionCard({ session, kicker, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall, skip }: Props) {
+export function SessionCard({ session, kicker, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall, skip, listening }: Props) {
   const large = layoutClass !== 'phone';
   const t = session.topic;
   const doneRecall = !session.recall && !!recall && recall.answered > 0;
@@ -53,14 +61,17 @@ export function SessionCard({ session, kicker, recall, firstDay, layoutClass, on
   // neither, so a one-step session says "14 min" once.
   const start = session.recall
     ? { label: startingRecall ? 'Starting…' : 'Start with recall', press: onStartRecall }
-    : { label: t.taster ? 'Read my first topic' : 'Start the topic', press: onStart };
+    : listening
+      ? { label: 'Resume listening', press: listening.onListen }
+      : { label: t.taster ? 'Read my first topic' : 'Start the topic', press: onStart };
+  const listens = !session.recall && listening ? listening : null;
   // Phones show the first three of the note's sections and how many more, so the card stays one screen tall.
   const shownSections = large ? t.sections : t.sections.slice(0, PHONE_SECTIONS);
   const moreSections = t.sections.length - shownSections.length;
   // There is something to skip, and somewhere to go (or that is not yet known, and the link's room is kept).
   const skips = !!session.recall && skip !== 'none';
   return (
-    <View style={[styles.card, large && styles.cardLarge, skips && styles.cardSkip]}>
+    <View style={[styles.card, large && styles.cardLarge, (skips || !!listens) && styles.cardSkip]}>
       <View style={styles.head}>
         <Text style={[styles.kicker, large && styles.kickerLarge]} accessibilityLabel={kicker.spoken}>{kicker.text}</Text>
         {steps.length > 1 ? <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text> : null}
@@ -87,7 +98,21 @@ export function SessionCard({ session, kicker, recall, firstDay, layoutClass, on
         ) : null}
         <RxLine text={session.reason} large={large} />
       </View>
-      <Button variant="onDark" label={start.label} busy={startingRecall && !!session.recall} onPress={start.press} />
+      <Button
+        variant="onDark"
+        label={start.label}
+        busy={startingRecall && !!session.recall}
+        onPress={start.press}
+        icon={listens ? <HeadphonesIcon color={color.onAccent} /> : undefined}
+        accessibilityLabel={listens?.line.label}
+        accessibilityHint={listens ? 'Opens the note and plays from there' : undefined}
+      />
+      {listens ? (
+        <>
+          <Text numberOfLines={2} style={styles.listenLine}>{listens.line.section}</Text>
+          <SkipToNoteLink label="Read instead" hint="Opens the note at the same place, without the voice." onPress={listens.onRead} disabled={false} />
+        </>
+      ) : null}
       {skips && skip === 'offered' ? <SkipToNoteLink onPress={onStart} disabled={startingRecall} /> : null}
       {skips && skip === 'waiting' ? <View style={styles.skipRoom} /> : null}
     </View>
@@ -105,6 +130,7 @@ const styles = StyleSheet.create({
   kickerLarge: { fontSize: type.label.size },
   minutes: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideText },
   minutesLarge: { fontSize: type.label.size },
+  listenLine: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideText, textAlign: 'center' },
   noRecall: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideText, paddingBottom: space.xs },
   foot: { borderTopWidth: 1, borderTopColor: color.sessionLine, paddingTop: 10, gap: 10 },
   sections: { gap: 6 },

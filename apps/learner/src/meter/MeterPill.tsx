@@ -2,15 +2,18 @@ import { font, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../reader/theme';
 import { minutesLeftOf } from './model';
+import { pillLine } from './stopWord';
+import { usePillWord, type PillPlace } from './usePillWord';
 
 /**
  * The meter in the reader (board "Last 5 free minutes"): a quiet, neutral pill under the top bar, only in the last
- * free minutes. Never amber; it promises the doctor they finish the block they are in.
+ * free minutes. Never amber; it promises the doctor they finish the block they are in, named by its word (`stopWord`; only
+ * this pill follows the voice, so the note does not draw again at each block).
  */
-export function MeterPill({ remainingSeconds }: { remainingSeconds: number }) {
+export function MeterPill({ remainingSeconds, place }: { remainingSeconds: number; place: PillPlace }) {
   const t = useReaderTheme();
   const min = minutesLeftOf(remainingSeconds);
-  const label = `${min} min of free reading left · enough to finish this section`;
+  const label = pillLine(min, usePillWord(place));
   return (
     <View style={[styles.wrap, { backgroundColor: t.page }]} pointerEvents="none">
       <View accessibilityRole="text" accessibilityLiveRegion="polite" accessibilityLabel={label} style={[styles.pill, { backgroundColor: t.meter }]}>
