@@ -40,3 +40,15 @@ placed, no video, no active lesson (the chapter's one lesson is in `gn-rpgn`).
 10. India PSGN block: skin infection as the dominant antecedent and the monsoon clustering are from memory of Indian
     paediatric series; the IAP textbook source is generic. Reviewer to name a specific study or soften.
 11. IgAV: follow urine and BP for 6 months in children (KDIGO 2025 / SHARE).
+
+## Reviewer (15 Dec 2026)
+
+Confirmed: KDIGO 2025 IgAN/IgAV executive summary (kdigo.org): goal proteinuria below 0.5, ideally below 0.3 g/d;
+optimised RASi for all; sparsentan in place of RASi; SGLT2i; Nefecon 9 months; TESTING dose 0.4 mg/kg/d (max 32)
+tapered over 6 to 9 months with PCP prophylaxis; steroid cautions; RP-IgAN with cyclophosphamide per KDIGO 2024 AAV.
+Item 6: BP target in KDIGO 2025 is at or below 120/70; trap text changed to that. Item 11: IPNA 2025 IgAV
+(Pediatr Nephrol 2025) monthly follow-up for 6 months: confirmed. Item 9: Indian series now cited (Ganesh K, Indian J
+Nephrol 2018;28:28-34, IgAN 21.6% of biopsies); unverified "pre-employment urine test" line removed; "South Asia"
+dropped from geography. Item 10: cited Bhat IA, Cureus 2024;16:e63902 (pyoderma 76%, anti-DNase B > ASO); monsoon
+clustering removed (not supported). TESTING citation completed (JAMA 2022;327:1888-98). Items 1 to 5, 7, 8 accepted
+as standard teaching.

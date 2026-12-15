@@ -1,0 +1,1301 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "chc-hepatitis-c-cure",
+    "title": "Chronic hepatitis C: diagnosis and cure",
+    "book": "harrisons-21e",
+    "chapter": 341,
+    "order": 3,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Chronic HCV",
+      "Hepatitis C treatment",
+      "DAA",
+      "Direct-acting antivirals",
+      "Sofosbuvir",
+      "SVR12",
+      "NVHCP"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2591,
+      "to": 2616
+    },
+    "guidelines": [
+      "WHO guidelines: hepatitis C, simplified service delivery, diagnostics and treatment (2022)",
+      "WHO guidelines for the care and treatment of persons diagnosed with chronic HCV infection (2018)",
+      "AASLD-IDSA HCV guidance: recommendations for testing, managing and treating hepatitis C",
+      "EASL recommendations on treatment of hepatitis C (2020)",
+      "INASL guidelines: hepatitis C in India",
+      "National Viral Hepatitis Control Programme (NVHCP), India"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-chc-test",
+    "q-chc-regimen"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-chc-virus",
+      "level": 1,
+      "text": "Why hepatitis C becomes chronic and what it does",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-chc-virus",
+      "content": [
+        {
+          "text": "Hepatitis C virus (HCV) is an RNA virus of the flavivirus family. Its polymerase makes many errors, so each patient carries a swarm of slightly different viruses (quasispecies) that keep ahead of the antibody response. That is why "
+        },
+        {
+          "text": "most infections become chronic",
+          "bold": true
+        },
+        {
+          "text": ", about 70% in WHO's estimate (range 55 to 85%), why there is no vaccine, and why a cured person can be infected again. Unlike HBV, HCV has no DNA form and no reservoir in the nucleus: once the RNA is cleared from the liver, the virus is gone. This is what makes a true cure possible. There are at least seven genotypes; "
+        },
+        {
+          "text": "genotype 3 is the commonest in India",
+          "bold": true
+        },
+        {
+          "text": ", followed by genotype 1."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chc-natural",
+      "content": [
+        {
+          "text": "Chronic HCV is slow and silent. Over about 20 years, "
+        },
+        {
+          "text": "15 to 30% develop cirrhosis",
+          "bold": true
+        },
+        {
+          "text": "; once cirrhosis is present, the risk of hepatocellular carcinoma is "
+        },
+        {
+          "text": "1 to 4% a year",
+          "bold": true
+        },
+        {
+          "text": " and decompensation follows in a similar proportion. Progression is faster with alcohol, HIV or HBV coinfection, obesity, diabetes and fatty liver, male sex and infection after the age of 40. ALT can be normal for long periods despite advancing fibrosis, so a normal ALT does not mean mild disease. Acute HCV and its course are covered with acute viral hepatitis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chc-extra",
+      "caption": "Extrahepatic diseases of HCV",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Clue",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-e-cryo",
+          "cells": [
+            "Mixed cryoglobulinaemia (type II)",
+            "Palpable purpura on the legs, arthralgia, weakness, neuropathy, low C4",
+            "The commonest; cryoglobulins are found in up to half, symptoms in a few per cent"
+          ]
+        },
+        {
+          "id": "r-e-gn",
+          "cells": [
+            "Membranoproliferative glomerulonephritis",
+            "Proteinuria, haematuria, low complement",
+            "Usually with cryoglobulinaemia"
+          ]
+        },
+        {
+          "id": "r-e-pct",
+          "cells": [
+            "Porphyria cutanea tarda",
+            "Blisters and fragile skin on sun-exposed hands",
+            "Iron and HCV both drive it"
+          ]
+        },
+        {
+          "id": "r-e-lp",
+          "cells": [
+            "Lichen planus",
+            "Itchy violaceous papules, oral white lace",
+            "Test HCV in lichen planus"
+          ]
+        },
+        {
+          "id": "r-e-nhl",
+          "cells": [
+            "B-cell non-Hodgkin lymphoma",
+            "Splenic marginal zone lymphoma",
+            "Low-grade lymphomas may regress after the virus is cured"
+          ]
+        },
+        {
+          "id": "r-e-dm",
+          "cells": [
+            "Insulin resistance and type 2 diabetes",
+            "Diabetes in a patient with HCV",
+            "Glucose control often improves after cure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-chc-cryo-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "a9191560d8b4436a7c9831c5b4827a226b1f4e6527b287d7c750178f31204446",
+        "width": 1600,
+        "height": 2093
+      },
+      "alt": "Lower leg and ankle seen from the front: many small red-purple dots over the shin merge into a large, irregular dark red patch above the ankle, marked by an arrow, with mild swelling.",
+      "caption": "Cryoglobulinaemic vasculitis in chronic HCV: purpura on the lower leg, scattered dots merging into a confluent patch above the ankle. It was first mistaken for cellulitis; this patient had mixed (type III) cryoglobulins.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Lower-leg purpura in hepatitis C-associated mixed cryoglobulinaemic vasculitis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500091/",
+        "licence": "cc-by-4.0",
+        "credit": "Photograph: Cureus 2026;18(7):e113306, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-chc-cryo-pearl",
+      "content": [
+        {
+          "text": "Extrahepatic HCV is treated by "
+        },
+        {
+          "text": "curing the virus",
+          "bold": true
+        },
+        {
+          "text": ". DAAs improve most cryoglobulinaemic vasculitis; rituximab is added for severe disease, such as rapidly progressive kidney involvement or neuropathy. Any patient with purpura, low C4 and glomerulonephritis should have an HCV test."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-chc-india-epi",
+      "content": [
+        {
+          "text": "India has an estimated "
+        },
+        {
+          "text": "6 to 12 million people with chronic HCV",
+          "bold": true
+        },
+        {
+          "text": ", a prevalence around 0.5 to 1%, with hot spots: "
+        },
+        {
+          "text": "Punjab",
+          "bold": true
+        },
+        {
+          "text": " and Haryana (linked to unsafe injections and re-used equipment), the North-East and other areas with "
+        },
+        {
+          "text": "people who inject drugs",
+          "bold": true
+        },
+        {
+          "text": ", and patients on "
+        },
+        {
+          "text": "dialysis",
+          "bold": true
+        },
+        {
+          "text": " or with thalassaemia and haemophilia who were transfused before screening. Unsafe therapeutic injections by informal providers remain a route. Screen these groups actively; HCV in India is rarely found by symptoms."
+        }
+      ],
+      "sources": [
+        "National Viral Hepatitis Control Programme (NVHCP), MoHFW, operational guidelines",
+        "INASL guidelines: hepatitis C in India",
+        "WHO guidelines: hepatitis C, simplified service delivery, diagnostics and treatment (2022)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chc-q-extra",
+      "questionId": "q-chc-extra"
+    },
+    {
+      "type": "heading",
+      "id": "h-chc-diagnose",
+      "level": 1,
+      "text": "Testing and the work-up before treatment",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-chc-test",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-t-anti",
+          "text": [
+            {
+              "text": "Anti-HCV",
+              "bold": true
+            },
+            {
+              "text": " (a rapid test or a laboratory assay) to screen. It shows exposure, past or present."
+            }
+          ]
+        },
+        {
+          "id": "i-t-rna",
+          "text": [
+            {
+              "text": "HCV RNA",
+              "bold": true
+            },
+            {
+              "text": " (or HCV core antigen) to confirm viraemia, ideally on the same sample (reflex testing) or at the same visit with a point-of-care test. About a quarter to a third of anti-HCV-positive people have cleared the virus."
+            }
+          ]
+        },
+        {
+          "id": "i-t-genotype",
+          "text": "Genotype is not needed when a pan-genotypic regimen is used, which is the WHO default."
+        },
+        {
+          "id": "i-t-reinf",
+          "text": [
+            {
+              "text": "After cure or spontaneous clearance anti-HCV stays positive for years, so "
+            },
+            {
+              "text": "a new infection is diagnosed by HCV RNA",
+              "bold": true
+            },
+            {
+              "text": ", not by antibody."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-chc-anti-trap",
+      "title": "Where people go wrong: treating the antibody",
+      "content": [
+        {
+          "text": "A positive anti-HCV is not a diagnosis of hepatitis C. A blood donor or dialysis patient with a positive antibody may have cleared the virus long ago, and treating without HCV RNA wastes drugs and misses the point. The reverse also happens: in "
+        },
+        {
+          "text": "dialysis patients and the severely immunosuppressed, antibody can be negative",
+          "bold": true
+        },
+        {
+          "text": " despite viraemia, so test RNA when suspicion is high. And a cured patient retested with an antibody will always look positive."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-chc-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-w-cirr",
+          "text": [
+            {
+              "text": "Is there cirrhosis?",
+              "bold": true
+            },
+            {
+              "text": " APRI (above 2) or FIB-4 (above 3.25) or liver stiffness (above 12.5 kPa), with examination and platelets. Cirrhosis changes the follow-up, and sometimes the regimen."
+            }
+          ]
+        },
+        {
+          "id": "i-w-decomp",
+          "text": "If cirrhosis, is it decompensated? Child-Pugh B or C rules out protease-inhibitor regimens."
+        },
+        {
+          "id": "i-w-hbv",
+          "text": [
+            {
+              "text": "HBsAg",
+              "bold": true
+            },
+            {
+              "text": " (and anti-HBc): HBV can reactivate when HCV is cleared."
+            }
+          ]
+        },
+        {
+          "id": "i-w-hiv",
+          "text": "HIV test; eGFR; pregnancy test in women who could be pregnant."
+        },
+        {
+          "id": "i-w-drugs",
+          "text": [
+            {
+              "text": "Every current drug and supplement",
+              "bold": true
+            },
+            {
+              "text": ", checked for interactions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chc-ddi",
+      "caption": "Interactions that matter with DAAs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Problem",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-d-amio",
+          "cells": [
+            "Amiodarone",
+            "Severe, sometimes fatal bradycardia with sofosbuvir",
+            "Do not combine; if unavoidable, admit and monitor"
+          ]
+        },
+        {
+          "id": "r-d-induce",
+          "cells": [
+            "Rifampicin, carbamazepine, phenytoin, St John's wort",
+            "Strong inducers cut DAA levels and cause failure",
+            "Do not combine; switch the other drug if possible"
+          ]
+        },
+        {
+          "id": "r-d-ppi",
+          "cells": [
+            "Proton pump inhibitors and H2 blockers",
+            "Reduce absorption of velpatasvir (and ledipasvir)",
+            "Stop if possible, or take the DAA with food 4 hours before a low PPI dose"
+          ]
+        },
+        {
+          "id": "r-d-statin",
+          "cells": [
+            "Statins",
+            "Levels rise with glecaprevir-pibrentasvir and voxilaprevir",
+            "Lower the dose or pause the statin"
+          ]
+        },
+        {
+          "id": "r-d-ee",
+          "cells": [
+            "Ethinylestradiol pills",
+            "ALT rises with glecaprevir-pibrentasvir",
+            "Use a progestogen-only or non-hormonal method during treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chc-q-test",
+      "questionId": "q-chc-test"
+    },
+    {
+      "type": "pearl",
+      "id": "b-chc-simple",
+      "content": [
+        {
+          "text": "WHO's message is "
+        },
+        {
+          "text": "simplify",
+          "bold": true
+        },
+        {
+          "text": ": an antibody test, a viral load, an APRI and an HBsAg are enough to start most people on treatment, in primary care or a district hospital, by a trained doctor or nurse, on the same day where possible. Genotyping, biopsy and repeated viral loads on treatment are not needed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chc-q-ddi",
+      "questionId": "q-chc-ddi"
+    },
+    {
+      "type": "heading",
+      "id": "h-chc-treat",
+      "level": 1,
+      "text": "Pan-genotypic DAAs",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-chc-daa",
+      "content": [
+        {
+          "text": "Direct-acting antivirals (DAAs) hit three HCV proteins: the "
+        },
+        {
+          "text": "NS5B polymerase",
+          "bold": true
+        },
+        {
+          "text": " (sofosbuvir, a nucleotide analogue with a high barrier to resistance), the "
+        },
+        {
+          "text": "NS5A",
+          "bold": true
+        },
+        {
+          "text": " replication complex (velpatasvir, daclatasvir, pibrentasvir, ledipasvir) and the "
+        },
+        {
+          "text": "NS3/4A protease",
+          "bold": true
+        },
+        {
+          "text": " (glecaprevir, voxilaprevir, grazoprevir). A combination of two or three classes, taken by mouth for "
+        },
+        {
+          "text": "8 to 12 weeks",
+          "bold": true
+        },
+        {
+          "text": ", cures more than 95% of patients of all genotypes. Interferon and, mostly, ribavirin are history. WHO 2022 recommends treating "
+        },
+        {
+          "text": "everyone with chronic HCV aged 3 years or more",
+          "bold": true
+        },
+        {
+          "text": ", whatever the stage of fibrosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chc-regimens",
+      "caption": "Pan-genotypic regimens (WHO 2022, AASLD/EASL)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "Without cirrhosis",
+        "Compensated cirrhosis",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-sv",
+          "cells": [
+            "Sofosbuvir-velpatasvir (400/100 mg, one tablet)",
+            "12 weeks",
+            "12 weeks",
+            "Genotype 3 cirrhosis: some add ribavirin or test for NS5A resistance (Y93H)"
+          ]
+        },
+        {
+          "id": "r-gp",
+          "cells": [
+            "Glecaprevir-pibrentasvir (three 100/40 mg tablets with food)",
+            "8 weeks",
+            "8 weeks if treatment-naive",
+            "Protease inhibitor: not in Child-Pugh B or C; fine in kidney failure"
+          ]
+        },
+        {
+          "id": "r-sd",
+          "cells": [
+            "Sofosbuvir plus daclatasvir (400 mg plus 60 mg)",
+            "12 weeks",
+            "24 weeks (WHO)",
+            "Cheapest generic option; daclatasvir dose changes with interacting drugs"
+          ]
+        },
+        {
+          "id": "r-svv",
+          "cells": [
+            "Sofosbuvir-velpatasvir-voxilaprevir",
+            "12 weeks",
+            "12 weeks",
+            "Retreatment after DAA failure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-chc-special",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-s-decomp",
+          "text": [
+            {
+              "text": "Decompensated cirrhosis",
+              "bold": true
+            },
+            {
+              "text": ": sofosbuvir-velpatasvir with weight-based ribavirin for 12 weeks (24 weeks without ribavirin if it cannot be taken). Never a protease inhibitor. Refer for transplant; treat in a centre."
+            }
+          ]
+        },
+        {
+          "id": "i-s-ckd",
+          "text": [
+            {
+              "text": "Kidney failure and dialysis",
+              "bold": true
+            },
+            {
+              "text": ": glecaprevir-pibrentasvir, or sofosbuvir-based regimens, which are now considered safe at any eGFR. No dose change."
+            }
+          ]
+        },
+        {
+          "id": "i-s-child",
+          "text": [
+            {
+              "text": "Children 3 years and older and adolescents",
+              "bold": true
+            },
+            {
+              "text": ": the same pan-genotypic regimens with weight-based doses (WHO 2022)."
+            }
+          ]
+        },
+        {
+          "id": "i-s-hiv",
+          "text": [
+            {
+              "text": "HIV",
+              "bold": true
+            },
+            {
+              "text": ": the same regimens and cure rates; check antiretroviral interactions (efavirenz lowers velpatasvir)."
+            }
+          ]
+        },
+        {
+          "id": "i-s-acute",
+          "text": [
+            {
+              "text": "Acute HCV",
+              "bold": true
+            },
+            {
+              "text": ": treat at once with the usual regimen rather than waiting for chronicity, especially in those at risk of passing it on."
+            }
+          ]
+        },
+        {
+          "id": "i-s-preg",
+          "text": [
+            {
+              "text": "Pregnancy",
+              "bold": true
+            },
+            {
+              "text": ": DAAs are not yet routinely recommended; test, then treat after delivery. Breastfeeding is allowed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-chc-pi-trap",
+      "title": "Where people go wrong: the protease inhibitor in decompensation",
+      "content": [
+        {
+          "text": "Glecaprevir and voxilaprevir are cleared by the liver. In "
+        },
+        {
+          "text": "Child-Pugh B or C cirrhosis",
+          "bold": true
+        },
+        {
+          "text": " their levels rise and they can cause liver failure. A patient with ascites, jaundice or encephalopathy gets sofosbuvir-velpatasvir with ribavirin, not glecaprevir-pibrentasvir, however convenient its 8 weeks. Recheck the Child-Pugh score just before prescribing: patients decompensate while waiting."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chc-q-regimen",
+      "questionId": "q-chc-regimen"
+    },
+    {
+      "type": "text",
+      "id": "b-chc-adherence",
+      "content": [
+        {
+          "text": "On treatment, little monitoring is needed with simplified care: one visit for adherence and side effects (headache and tiredness are the commonest), and an ALT if the patient has cirrhosis or HBV. HCV RNA during treatment is not needed. "
+        },
+        {
+          "text": "Adherence matters more than any test",
+          "bold": true
+        },
+        {
+          "text": ": missing doses for more than a week risks failure. A failure is retreated with sofosbuvir-velpatasvir-voxilaprevir for 12 weeks in a specialist centre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chc-q-decomp",
+      "questionId": "q-chc-decomp"
+    },
+    {
+      "type": "heading",
+      "id": "h-chc-after",
+      "level": 1,
+      "text": "Cure, after the cure, and elimination",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-chc-svr",
+      "content": [
+        {
+          "text": "Cure is the "
+        },
+        {
+          "text": "sustained virological response (SVR12): HCV RNA undetectable 12 weeks after the end of treatment",
+          "bold": true
+        },
+        {
+          "text": ". It is durable: late relapse is rare, and SVR cuts liver deaths, decompensation, liver cancer and all-cause mortality, and improves many extrahepatic diseases. Fibrosis often regresses. But SVR does not undo cirrhosis or remove the cancer risk that cirrhosis carries, and it gives no immunity."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-chc-after-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a-nocirr",
+          "text": "No cirrhosis and no ongoing risk: discharge after SVR12, with advice on alcohol and weight."
+        },
+        {
+          "id": "i-a-cirr",
+          "text": [
+            {
+              "text": "Cirrhosis: HCC surveillance with ultrasound every 6 months for life",
+              "bold": true
+            },
+            {
+              "text": ", and variceal screening as for any cirrhosis."
+            }
+          ]
+        },
+        {
+          "id": "i-a-risk",
+          "text": "Ongoing risk (injecting drugs, dialysis, men who have sex with men with HIV): HCV RNA at least yearly to catch reinfection, which is treated again."
+        },
+        {
+          "id": "i-a-harm",
+          "text": "Prevention: needle and syringe programmes and opioid agonist therapy for people who inject drugs, safe injections and blood safety in health care."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-chc-svr-trap",
+      "title": "Where people go wrong: cured, so discharged",
+      "content": [
+        {
+          "text": "A patient with cirrhosis who reaches SVR feels cured and often stops coming. Yet years later hepatocellular carcinoma still appears in about 1 to 2% a year. "
+        },
+        {
+          "text": "The cure removes the virus, not the cirrhosis.",
+          "bold": true
+        },
+        {
+          "text": " Book the 6-monthly ultrasound before the patient leaves the final visit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-chc-q-svr",
+      "questionId": "q-chc-svr"
+    },
+    {
+      "type": "india",
+      "id": "b-chc-india-nvhcp",
+      "content": [
+        {
+          "text": "India's "
+        },
+        {
+          "text": "National Viral Hepatitis Control Programme",
+          "bold": true
+        },
+        {
+          "text": " was launched on 28 July 2018 (World Hepatitis Day), under the National Health Mission, with the goal of eliminating hepatitis C as a public health threat by 2030, in line with Sustainable Development Goal 3.3. It provides free anti-HCV and HCV RNA testing and "
+        },
+        {
+          "text": "free generic DAAs",
+          "bold": true
+        },
+        {
+          "text": " (sofosbuvir with daclatasvir, or sofosbuvir-velpatasvir for cirrhosis) through model treatment centres in medical colleges and treatment centres in district hospitals. Punjab's earlier programme (2016) showed that treatment run largely by trained doctors outside specialist clinics works at scale. Indian generic DAAs are among the cheapest in the world; the gaps are finding the undiagnosed and getting HCV RNA done."
+        }
+      ],
+      "sources": [
+        "National Viral Hepatitis Control Programme (NVHCP), MoHFW, operational guidelines",
+        "INASL guidelines: hepatitis C in India",
+        "WHO guidelines: hepatitis C, simplified service delivery, diagnostics and treatment (2022)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-chc-summary",
+      "points": [
+        {
+          "id": "p-chronic",
+          "text": "HCV is an RNA virus with no nuclear reservoir: about 70% become chronic, but it can be cured. Genotype 3 commonest in India."
+        },
+        {
+          "id": "p-natural",
+          "text": "Cirrhosis in 15 to 30% over 20 years; then HCC 1 to 4% a year. Alcohol, HIV, HBV and fatty liver accelerate it."
+        },
+        {
+          "id": "p-extra",
+          "text": "Cryoglobulinaemia, MPGN, porphyria cutanea tarda, lichen planus, B-cell lymphoma: test HCV, cure the virus."
+        },
+        {
+          "id": "p-test",
+          "text": "Anti-HCV screens; HCV RNA (or core antigen) confirms. Reinfection is diagnosed by RNA."
+        },
+        {
+          "id": "p-workup",
+          "text": "Before treatment: APRI or FIB-4 for cirrhosis, HBsAg, HIV, pregnancy, interactions (amiodarone, inducers, PPIs)."
+        },
+        {
+          "id": "p-regimen",
+          "text": "Sofosbuvir-velpatasvir 12 weeks or glecaprevir-pibrentasvir 8 weeks; sofosbuvir-daclatasvir 12 (24 in cirrhosis). Treat everyone aged 3 or more."
+        },
+        {
+          "id": "p-decomp",
+          "text": "Decompensated: sofosbuvir-velpatasvir with ribavirin; never a protease inhibitor."
+        },
+        {
+          "id": "p-svr",
+          "text": "SVR12 = cure. Cirrhosis still needs 6-monthly HCC surveillance. NVHCP (2018): free testing and DAAs."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-chc-extra",
+      "stem": "A 52-year-old man has palpable purpura on both legs, joint pains, proteinuria of 2 g a day with haematuria and a low C4. Which test is most likely to give the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HCV RNA (after anti-HCV)"
+        },
+        {
+          "key": "B",
+          "text": "Anti-neutrophil cytoplasmic antibodies"
+        },
+        {
+          "key": "C",
+          "text": "Anti-GBM antibodies"
+        },
+        {
+          "key": "D",
+          "text": "Skin biopsy for IgA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Purpura with nephritis suggests small-vessel vasculitis, and ANCA is the reflex. But ANCA vasculitis does not lower complement.",
+          "C": "Anti-GBM causes rapidly progressive nephritis, but not purpura or low complement.",
+          "D": "IgA vasculitis causes purpura and nephritis, but complement is normal and it is commoner in children."
+        },
+        "whyRight": "Purpura, arthralgia, glomerulonephritis and a low C4 point to mixed cryoglobulinaemia, and most cases are driven by HCV. Curing HCV treats it.",
+        "memoryCues": [
+          "Purpura plus low C4 plus nephritis: cryoglobulins, think HCV."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Complement normal in ANCA.",
+          "C": "No purpura.",
+          "D": "Complement normal in IgA vasculitis."
+        },
+        "references": [
+          {
+            "source": "AASLD-IDSA HCV guidance: recommendations for testing, managing and treating hepatitis C"
+          },
+          {
+            "source": "Harrison's 21e, Chronic Hepatitis (ch. 341)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcv",
+        "cryoglobulinaemia"
+      ],
+      "teaches": [
+        "b-chc-extra"
+      ]
+    },
+    {
+      "id": "q-chc-test",
+      "stem": "A 34-year-old blood donor is anti-HCV positive. HCV RNA is undetectable. ALT is normal. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Past infection that has cleared (or a false-positive antibody): no treatment"
+        },
+        {
+          "key": "B",
+          "text": "Chronic HCV with low viral load: treat"
+        },
+        {
+          "key": "C",
+          "text": "Occult HCV: start DAAs"
+        },
+        {
+          "key": "D",
+          "text": "Early acute HCV: repeat antibody in 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A positive antibody feels like infection, but treatment needs detectable RNA.",
+          "C": "Occult HCV is not a clinical category that justifies treatment.",
+          "D": "In acute HCV, RNA is positive before antibody; antibody with no RNA is the opposite pattern."
+        },
+        "whyRight": "Antibody shows exposure. With undetectable RNA and no risk of very recent exposure, she has cleared the virus (or the antibody is false). She needs no treatment; if exposed again, test RNA.",
+        "memoryCues": [
+          "Antibody: ever met it. RNA: has it now."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No RNA, no treatment.",
+          "C": "Not a thing to treat.",
+          "D": "Wrong pattern."
+        },
+        "references": [
+          {
+            "source": "WHO guidelines: hepatitis C, simplified service delivery, diagnostics and treatment (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcv",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-chc-test"
+      ]
+    },
+    {
+      "id": "q-chc-ddi",
+      "stem": "A 68-year-old man with chronic HCV takes amiodarone for atrial fibrillation, omeprazole and atorvastatin. Which combination must be avoided above all?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sofosbuvir with amiodarone"
+        },
+        {
+          "key": "B",
+          "text": "Velpatasvir with omeprazole"
+        },
+        {
+          "key": "C",
+          "text": "Glecaprevir with atorvastatin"
+        },
+        {
+          "key": "D",
+          "text": "Daclatasvir with atorvastatin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This interaction is real (acid lowers velpatasvir absorption), but it is managed by timing or stopping the PPI, not fatal.",
+          "C": "Statin levels rise with glecaprevir, which needs a lower dose or a pause, but is not dangerous if managed.",
+          "D": "Daclatasvir has few statin issues; this is the least relevant pairing."
+        },
+        "whyRight": "Sofosbuvir with amiodarone can cause severe, even fatal, bradycardia. The combination is avoided; if no alternative exists, treatment starts in hospital with monitoring.",
+        "memoryCues": [
+          "Sofosbuvir and amiodarone: the heart stops."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Manageable.",
+          "C": "Manageable.",
+          "D": "Minor."
+        },
+        "references": [
+          {
+            "source": "AASLD-IDSA HCV guidance: recommendations for testing, managing and treating hepatitis C"
+          },
+          {
+            "source": "EASL recommendations on treatment of hepatitis C (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcv",
+        "interactions"
+      ],
+      "teaches": [
+        "b-chc-ddi"
+      ]
+    },
+    {
+      "id": "q-chc-regimen",
+      "stem": "A 40-year-old woman with chronic HCV, treatment-naive, has APRI 0.8, no cirrhosis, HBsAg negative, and takes no other drugs. Genotyping is not available. Which is appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sofosbuvir-velpatasvir for 12 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Wait for genotype before choosing"
+        },
+        {
+          "key": "C",
+          "text": "Peginterferon with ribavirin for 48 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Treat only if a biopsy shows at least F2 fibrosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Genotype once decided the regimen, but pan-genotypic regimens work for all genotypes.",
+          "C": "This was the standard before 2014; DAAs cure more with fewer side effects.",
+          "D": "Older rules rationed treatment by fibrosis; WHO now treats everyone with chronic HCV."
+        },
+        "whyRight": "A pan-genotypic regimen without genotyping or biopsy is the WHO-simplified approach: sofosbuvir-velpatasvir for 12 weeks (or glecaprevir-pibrentasvir for 8, or sofosbuvir with daclatasvir for 12).",
+        "memoryCues": [
+          "Pan-genotypic: no genotype, no biopsy, just treat."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed.",
+          "C": "Obsolete.",
+          "D": "Treat all."
+        },
+        "references": [
+          {
+            "source": "WHO guidelines: hepatitis C, simplified service delivery, diagnostics and treatment (2022)"
+          },
+          {
+            "source": "WHO guidelines for the care and treatment of persons diagnosed with chronic HCV infection (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcv",
+        "daa"
+      ],
+      "teaches": [
+        "b-chc-daa",
+        "b-chc-regimens"
+      ]
+    },
+    {
+      "id": "q-chc-decomp",
+      "stem": "A 58-year-old man with HCV cirrhosis has ascites and a bilirubin of 3.1 mg/dL (Child-Pugh B9). Which DAA regimen is appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sofosbuvir-velpatasvir with ribavirin for 12 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Glecaprevir-pibrentasvir for 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Sofosbuvir-velpatasvir-voxilaprevir for 12 weeks"
+        },
+        {
+          "key": "D",
+          "text": "No treatment; DAAs are useless in decompensation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The 8-week course is attractive, but glecaprevir is a protease inhibitor and is contraindicated in Child-Pugh B or C.",
+          "C": "This is a retreatment regimen and contains voxilaprevir, a protease inhibitor.",
+          "D": "Decompensated patients do benefit: many improve their Child-Pugh and MELD after cure, and some leave the transplant list."
+        },
+        "whyRight": "In decompensated cirrhosis, use sofosbuvir-velpatasvir with weight-based ribavirin for 12 weeks, in a centre, alongside transplant referral. Protease inhibitors are avoided.",
+        "memoryCues": [
+          "Decompensated: no protease inhibitors."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Protease inhibitor.",
+          "C": "Protease inhibitor.",
+          "D": "Treatment helps."
+        },
+        "references": [
+          {
+            "source": "AASLD-IDSA HCV guidance: recommendations for testing, managing and treating hepatitis C"
+          },
+          {
+            "source": "EASL recommendations on treatment of hepatitis C (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcv",
+        "cirrhosis",
+        "daa"
+      ],
+      "teaches": [
+        "b-chc-special",
+        "b-chc-pi-trap"
+      ]
+    },
+    {
+      "id": "q-chc-svr",
+      "stem": "A 49-year-old man with compensated HCV cirrhosis has HCV RNA undetectable 12 weeks after finishing sofosbuvir-velpatasvir. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound every 6 months for liver cancer, for life"
+        },
+        {
+          "key": "B",
+          "text": "Discharge: he is cured"
+        },
+        {
+          "key": "C",
+          "text": "Repeat anti-HCV yearly to check for relapse"
+        },
+        {
+          "key": "D",
+          "text": "Continue sofosbuvir-velpatasvir for another 12 weeks"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "SVR is a cure of the virus, which makes discharge feel right; but cirrhosis remains, and so does the cancer risk.",
+          "C": "Anti-HCV stays positive after cure, so it cannot detect relapse or reinfection.",
+          "D": "SVR12 is the end point; there is nothing left to treat."
+        },
+        "whyRight": "SVR12 is cure. Because he had cirrhosis, he still needs HCC surveillance every 6 months (and variceal care) for life.",
+        "memoryCues": [
+          "Cured virus, same cirrhosis: keep scanning."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses HCC risk.",
+          "C": "Antibody stays positive.",
+          "D": "Already cured."
+        },
+        "references": [
+          {
+            "source": "AASLD-IDSA HCV guidance: recommendations for testing, managing and treating hepatitis C"
+          },
+          {
+            "source": "EASL recommendations on treatment of hepatitis C (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcv",
+        "svr",
+        "hcc"
+      ],
+      "teaches": [
+        "b-chc-svr",
+        "b-chc-after-list"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-chc-chronic",
+      "front": "Why is HCV curable but HBV not?",
+      "back": "HCV has no DNA form or nuclear reservoir; clearing RNA ends infection. (Commonest genotype in India: 3.)",
+      "sourceBlockId": "b-chc-virus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-natural",
+      "front": "HCV: cirrhosis and HCC rates?",
+      "back": "Cirrhosis in 15 to 30% over 20 years; HCC 1 to 4% a year once cirrhotic.",
+      "sourceBlockId": "b-chc-natural",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-cryo",
+      "front": "Purpura, arthralgia, MPGN, low C4?",
+      "back": "Mixed cryoglobulinaemia: test HCV, cure it; rituximab if severe.",
+      "sourceBlockId": "b-chc-extra",
+      "kind": "manual",
+      "sourcePart": "r-e-cryo"
+    },
+    {
+      "id": "c-chc-pct",
+      "front": "Skin blisters on sun-exposed hands with HCV?",
+      "back": "Porphyria cutanea tarda.",
+      "sourceBlockId": "b-chc-extra",
+      "kind": "manual",
+      "sourcePart": "r-e-pct"
+    },
+    {
+      "id": "c-chc-india",
+      "front": "HCV hot spots in India?",
+      "back": "Punjab and Haryana, North-East (injecting drugs), dialysis, thalassaemia and haemophilia.",
+      "sourceBlockId": "b-chc-india-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-test",
+      "front": "HCV testing pathway?",
+      "back": "Anti-HCV to screen, HCV RNA or core antigen to confirm; genotype not needed.",
+      "sourceBlockId": "b-chc-test",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-reinf",
+      "front": "How to diagnose HCV reinfection after cure?",
+      "back": "HCV RNA; anti-HCV stays positive.",
+      "sourceBlockId": "b-chc-test",
+      "kind": "manual",
+      "sourcePart": "i-t-reinf"
+    },
+    {
+      "id": "c-chc-workup",
+      "front": "Simplified work-up before DAAs?",
+      "back": "APRI or FIB-4 for cirrhosis, HBsAg, HIV, pregnancy, interactions.",
+      "sourceBlockId": "b-chc-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-amio",
+      "front": "Sofosbuvir and amiodarone?",
+      "back": "Severe bradycardia: do not combine.",
+      "sourceBlockId": "b-chc-ddi",
+      "kind": "manual",
+      "sourcePart": "r-d-amio"
+    },
+    {
+      "id": "c-chc-ppi",
+      "front": "PPI with velpatasvir?",
+      "back": "Reduces absorption: stop, or DAA with food 4 h before a low PPI dose.",
+      "sourceBlockId": "b-chc-ddi",
+      "kind": "manual",
+      "sourcePart": "r-d-ppi"
+    },
+    {
+      "id": "c-chc-classes",
+      "front": "DAA targets and examples?",
+      "back": "NS5B: sofosbuvir. NS5A: velpatasvir, daclatasvir, pibrentasvir. NS3/4A protease: glecaprevir, voxilaprevir.",
+      "sourceBlockId": "b-chc-daa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-sv",
+      "front": "Sofosbuvir-velpatasvir duration?",
+      "back": "12 weeks, with or without compensated cirrhosis.",
+      "sourceBlockId": "b-chc-regimens",
+      "kind": "manual",
+      "sourcePart": "r-sv"
+    },
+    {
+      "id": "c-chc-gp",
+      "front": "Glecaprevir-pibrentasvir duration?",
+      "back": "8 weeks in treatment-naive, with or without compensated cirrhosis; not in Child-Pugh B or C.",
+      "sourceBlockId": "b-chc-regimens",
+      "kind": "manual",
+      "sourcePart": "r-gp"
+    },
+    {
+      "id": "c-chc-decomp",
+      "front": "HCV with decompensated cirrhosis?",
+      "back": "Sofosbuvir-velpatasvir plus ribavirin 12 weeks (24 without ribavirin); no protease inhibitor.",
+      "sourceBlockId": "b-chc-special",
+      "kind": "manual",
+      "sourcePart": "i-s-decomp"
+    },
+    {
+      "id": "c-chc-retreat",
+      "front": "DAA failure: retreatment?",
+      "back": "Sofosbuvir-velpatasvir-voxilaprevir for 12 weeks.",
+      "sourceBlockId": "b-chc-adherence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-svr",
+      "front": "Definition of HCV cure?",
+      "back": "SVR12: HCV RNA undetectable 12 weeks after the end of treatment.",
+      "sourceBlockId": "b-chc-svr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chc-after",
+      "front": "After SVR in cirrhosis?",
+      "back": "Ultrasound every 6 months for HCC for life; variceal care.",
+      "sourceBlockId": "b-chc-after-list",
+      "kind": "manual",
+      "sourcePart": "i-a-cirr"
+    },
+    {
+      "id": "c-chc-nvhcp",
+      "front": "NVHCP: launched when, aim?",
+      "back": "28 July 2018; eliminate HCV as a public health threat by 2030; free tests and DAAs.",
+      "sourceBlockId": "b-chc-india-nvhcp",
+      "kind": "manual"
+    }
+  ]
+}

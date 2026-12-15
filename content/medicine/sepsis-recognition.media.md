@@ -48,3 +48,11 @@ Licence checked on the PMC open-data JSON: `license_code` "CC BY". Size 709 x 47
    INDICAPS (Divatia, Crit Care Med 2016) stated qualitatively, no figures.
 10. ICMR 2019 lists doxycycline in the empirical sepsis regimen (read in the ICMR PDF, Table 3.1).
 11. Activated protein C withdrawn 2011 after PROWESS-SHOCK.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed SOFA cut-offs (Vincent 1996), q-sep-qsofa scoring (platelets 80,000 and creatinine 2.4 each 2 points),
+Sepsis-3 shock criteria, GBD 2017 figures, procalcitonin use (SSC 2026: not to start, conditional; to stop with
+clinical evaluation, conditional). SSC 2026 qSOFA statement: sources disagree on strength (strong vs conditional,
+moderate certainty), so "(strong)" was removed from the text. SOFA-2 not referenced on the SSC 2026 page; still
+uncertain whether the guideline adopts it.

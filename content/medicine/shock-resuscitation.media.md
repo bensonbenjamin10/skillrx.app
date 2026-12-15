@@ -37,3 +37,15 @@ lesson here (the chapter's one lesson is in `shock-recognition`). 0 pictures pla
 10. ATLS 10th ed classes incl. base deficit bands; 1 L crystalloid limit; permissive SBP 80-90; TBI MAP 80 or more
     (European trauma guideline 2023).
 11. TXA 1 g over 10 min then 1 g over 8 h within 3 h (CRASH-2); WOMAN trial for PPH.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against SSC 2026 (SCCM guideline page and summaries; full text not reachable), ESICM 2025, WAO 2020, ATLS 10.
+Fixed: albumin now "not routine; SSC 2026 suggests crystalloid alone (conditional, moderate); may be considered after
+very large volumes or in cirrhosis", matching `sepsis-management` (block, q-shr-fluid, summary). Vasopressin added as
+noradrenaline escalates (2026 gives no threshold; 0.25-0.5 µg/kg/min kept as the 2021 practice threshold); adrenaline
+is now the third agent after vasopressin (SSC 2026). Hydrocortisone: SSC 2026 suggests IV corticosteroids in septic
+shock (conditional, low), no vasopressor-dose condition. MAP 60-65 for age 65+ (SSC 2026, conditional) added.
+Tryptase timing now 15 min to 3 h after onset (WAO). Steroids and biphasic reactions softened to "no good evidence".
+ATLS class IV heart rate "markedly raised". Confirmed: items 1, 3-6, 8 (adrenaline), 10, 11 as written.
+Still uncertain: 2026 strength wording for balanced crystalloids (conditional, moderate per SCCM page).

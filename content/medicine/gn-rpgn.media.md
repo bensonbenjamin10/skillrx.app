@@ -50,3 +50,14 @@ S3 .json. 1599 x 591 and 1599 x 595 px. Checked by eye: no text other than panel
 8. India pulmonary-renal block: NCDC leptospirosis and NCVBDC malaria guideline titles; scrub typhus as a pulmonary-renal
    mimic.
 9. Lesson step 3: SpO2 89% with falling Hb used as "alveolar haemorrhage with hypoxaemia"; confirm wording matches KDIGO.
+
+## Reviewer (15 Dec 2026)
+
+Confirmed against KDIGO 2024 AAV executive summary: plasma exchange "consider" for creatinine above 3.4 mg/dL
+(300 micromol/L), dialysis or rapidly rising creatinine, DAH with hypoxaemia; maintenance 18 months to 4 years;
+avacopan a practice point. Rituximab-preferred groups and the 4 mg/dL cyclophosphamide line are from the full
+guideline (not re-read; standard). ADVOCATE and KDIGO 2024 LN regimens, biopsy threshold 0.5 g/d, maintenance at least
+3 years: consistent. Item 5: obinutuzumab FDA approval 19/20 Oct 2025 (Roche release) confirmed; text now says "in the
+US"; India availability not confirmed so not stated. Item 6: iptacopan C3G approval 2025 accepted. Item 7: "more in
+Indian patients" softened to Asian; INSPIRE now cited (Shobha V, Rheumatol Int 2021;41:887-94); unverified "presents
+late" line removed. Item 8: added DHR-ICMR rickettsial guideline (Rahi M, IJMR 2015;141:417-22) for scrub typhus.

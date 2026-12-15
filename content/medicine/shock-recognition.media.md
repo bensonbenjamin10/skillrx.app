@@ -5,25 +5,23 @@ profiles, bedside assessment, lactate, POCUS/RUSH) and `shock-resuscitation` (ta
 vasopressors and inotropes, anaphylaxis, haemorrhagic shock). Septic shock specifics are left to ch. 304 (pointer
 only); cardiogenic shock management to `hfm-acute` and `stemi-complications-secondary` (pointer only). This topic
 holds the chapter's one active lesson (`b-shk-lesson`, undifferentiated shock: sort the signs, scan, read, treat),
-closing the RUSH section. 2 pictures placed.
+closing the RUSH section. 1 picture placed (the RV-dilatation echo was dropped at review).
 
 - `h-shk-what`: none. Definitions and oxygen-delivery physiology read better as text and one formula.
 - `h-shk-types`: none. The haemodynamic profile is a table; a curve or schematic would repeat it.
 - `h-shk-bedside`: none placed. A photo of knee mottling (mottling score) would teach; searched, none found with an
   open licence in the time cap.
-- `h-shk-rush`: two pictures, both after `b-shk-pump`.
+- `h-shk-rush`: one picture, after `b-shk-pump`.
   1. `b-shk-effusion-image`: subxiphoid POCUS, large pericardial effusion (Cureus 2026, PMC13625755, Fig 4).
-  2. `b-shk-rv-image`: apical four-chamber echo, RV/LV ratio above 1 in acute PE (Cureus 2026, PMC13710945, Fig 4).
-     Shows the institution's name in a corner (no patient identifiers, no brand). A clearer labelled McConnell image
-     (PMC13624069) was rejected for a manufacturer logo; tamponade images with RV collapse (PMC13754503) were under
-     640 px.
+  Dropped at review (15 Dec 2026): `b-shk-rv-image` (PMC13710945, Fig 4), because a hospital's name shows in a
+  corner. A clearer labelled McConnell image (PMC13624069) was rejected for a manufacturer logo; tamponade images
+  with RV collapse (PMC13754503) were under 640 px.
 
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 |---|---|---|---|---|
 | shock-pocus-large-effusion | https://pmc-oa-opendata.s3.amazonaws.com/PMC13625755.1/cureus-0018-00000117215-i04.webp | Subxiphoid point-of-care ultrasound: large pericardial effusion surrounding the heart (Figure 4) | Ultrasound: Cureus 2026;18(9):e117215, CC BY 4.0, via PMC | da41734ea5edcdba6ad19c1d01f7a5080d76b6267f87aa46d4af8bd8639317e2 |
-| shock-echo-rv-dilated-pe | https://pmc-oa-opendata.s3.amazonaws.com/PMC13710945.1/cureus-0018-00000116979-i04.webp | Apical four-chamber echocardiogram: right ventricular dilatation, RV/LV ratio above 1 (Figure 4) | Echo: Cureus 2026;18(9):e116979, CC BY 4.0, via PMC | f0dc981a605bb7cfdce70ee5f9c02a0ad232785ac4d3c45ac703cf05e8a42265 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 
@@ -47,3 +45,12 @@ closing the RUSH section. 2 pictures placed.
 9. India block: dengue pulse pressure 20 mmHg or less (NVBDCP 2014); prazosin for red scorpion sting (Bawaskar BMJ
    2011, prazosin plus antivenom faster recovery); Russell's viper shock mechanisms.
 10. Neurogenic shock level "above about T6".
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed: 1 (ESICM 2014; ESICM 2025 guideline also names echocardiography first-line for shock type); 2 (SOAP II
+62/16/16%); 3 (shock index above about 1 kept); 4 (ANDROMEDA-SHOCK CRT 3 s); 5 updated to SSC 2026 (serial lactate to
+guide resuscitation, conditional, low; do not chase to normal; CRT as adjunct, conditional) per SCCM 2026 guideline
+page; 6 (Hernandez 2013, about a third hypotensive without hyperlactataemia); 7, 8 (ASE 2015), 10 kept as textbook.
+9: NVBDCP pulse pressure 20 mmHg or less; Bawaskar BMJ 2011 kept qualitative. Image `b-shk-rv-image` removed (hospital
+name visible) and marked dropped in the image register.

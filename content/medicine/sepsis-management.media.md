@@ -45,3 +45,16 @@ and hydrocortisone, source control), closing the fluids, vasopressors and steroi
    (fludrocortisone 50 µg); 6S, CHEST; MERINO; BLING III; VITAMINS; LOVIT 2022; EUPHRATES; TRISS; BICAR-ICU.
 8. Lesson: meropenem chosen over piperacillin-tazobactam for urosepsis in shock with prior quinolone use (ICMR
    reasoning); check that this reads as intended for the reviewer.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed on the SCCM SSC 2026 guideline page: vasopressin added on escalating noradrenaline (conditional, moderate;
+no dose threshold, so the table now names 0.25-0.5 as the 2021 threshold); adrenaline added if MAP inadequate on
+noradrenaline plus vasopressin; IV corticosteroids in septic shock (conditional, low; no dose given, 200 mg/day kept
+from 2021); against IV vitamin C (conditional, low), IVIG (conditional, low), haemoperfusion, high-dose haemofiltration
+and plasma exchange (conditional, very low) and polymyxin B haemoperfusion (conditional, low); crystalloid alone over
+albumin (conditional, moderate; albumin may fit after large volumes or cirrhosis, added to the table); antibiotic
+timing, 30 mL/kg, MAP 65 and 60-65 for age 65+, peripheral start, starch, gelatin, balanced crystalloids, active fluid
+removal, source control within 6 h, prolonged beta-lactam infusion (strong), procalcitonin, antifungals, anaerobes,
+bicarbonate (pH 7.2 or below with AKIN 2-3), restrictive transfusion (strong). Noradrenaline first-line strong over
+dopamine and adrenaline (SCCM page). `shock-resuscitation` aligned to this note on albumin, vasopressin and adrenaline.

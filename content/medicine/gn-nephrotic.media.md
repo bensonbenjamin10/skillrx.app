@@ -46,3 +46,14 @@ Licence_code "CC BY" from the S3 .json; 681 x 397 px; checked by eye (one red ar
 8. AA amyloid in India mostly from TB: from Indian series, reviewer to confirm.
 9. Anti-HBc-positive, HBsAg-negative before rituximab: prophylaxis or monitoring (AASLD/EASL; KDIGO 2021).
 10. Diabetic kidney disease red flags (type 1 under 5 years; no retinopathy) per KDIGO 2022 diabetes in CKD.
+
+## Reviewer (15 Dec 2026)
+
+Fixed: child nephrotic albumin cut-off now below 3 g/dL (KDIGO 2021/IPNA, 30 g/L); steroid-dependent now "two
+consecutive relapses" during taper or within 14 days; MN high-risk row now requires proteinuria not halved after 6
+months with albumin below 2.5 or high titre (KDIGO 2021). Item 7: Jha V JASN 2007;18:1899-1904 confirmed; "Kerala"
+removed (not supported); NELL1 mercury now cited: Amar Sultan DM, Clin Toxicol 2023;61:387-91 (skin creams) and
+Srinivas BH, Indian J Nephrol 2024;34:482-86 (traditional medicines); "settles when the cream stops" softened. Item 8:
+AA amyloid "mostly TB" softened to "often" (Dixit R, Lung India 2009;26:41-45: TB the commonest secondary cause in
+India). HBV MN "common in Indian adults and children" softened to "exclude it". Items 1 to 6, 9, 10 consistent with
+KDIGO 2021 GD, MENTOR and KDIGO 2022 diabetes in CKD.

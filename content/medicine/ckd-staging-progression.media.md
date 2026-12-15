@@ -42,3 +42,22 @@ finerenone for residual albuminuria): 4 steps, 5 minutes.
 9. Dipstick threshold "about 300 mg/L" for albumin: standard dipsticks detect total protein from about 150 to 300 mg/L
    (mostly albumin); check the phrasing.
 10. Nephrotic-range albuminuria "above about 2,200 mg/g" (KDIGO 2024 table) is from memory.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed or fixed against named sources:
+
+- 1: Indian CKD Registry (Rajapurkar 2012, BMC Nephrol 13:10): diabetic nephropathy about 31%, unknown cause about 16%;
+  SEEK-India (Singh 2013, BMC Nephrol 14:114) prevalence 17.2%. Confirmed; volume numbers added to sources.
+- 2: Uddanam paper confirmed: Tatapudi RR et al, Kidney Int Rep 2019;4:380-389. "Coastal Odisha" was wrong (Odisha
+  hotspots include inland Nuapada, Cuttack, Koraput); now "Odisha, Goa (Canacona), Chhattisgarh (Supebeda)" per John O
+  et al, Kidney Int Rep 2021;6:2743-2751. Palasa kidney research centre and hospital opened December 2023 (news reports).
+- 3, 5, 6: KDIGO 2024 SGLT2i wording, KDIGO 2022 finerenone potassium rules (start at 4.8 or less, label up to 5.0,
+  hold above 5.5) and FLOW (24% reduction, stopped early for efficacy, semaglutide 1 mg) confirmed.
+- 4: KDIGO 2024 referral list and KFRE 5-year 3 to 5% confirmed; the 25% fall with category change kept as teaching.
+- 7: Trimethoprim "10 to 20%" could not be verified; number removed ("rises modestly"). Pregnancy "about half" kept.
+- 8: NP-NCD screens 30 and over at Ayushman Arogya Mandirs; generic dapagliflozin and empagliflozin launched in India
+  in 2025. Kept.
+- 9: Dipstick fixed: a standard protein dipstick turns positive at roughly 150 to 300 mg/L and misses most, not all, of A2.
+- 10: KDIGO nephrotic-range footnote (ACR above about 2,200 mg/g) kept.
+- Metformin by eGFR matches topic 2 and KDIGO 2022.

@@ -1,0 +1,2463 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pud-h-pylori",
+    "title": "H. pylori: testing, eradication and gastritis",
+    "book": "harrisons-21e",
+    "chapter": 324,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Helicobacter pylori",
+      "H pylori eradication",
+      "Bismuth quadruple therapy",
+      "Urea breath test",
+      "Gastritis",
+      "Autoimmune gastritis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2434,
+      "to": 2457
+    },
+    "guidelines": [
+      "Maastricht VI/Florence consensus report (2022)",
+      "ACG clinical guideline: treatment of H. pylori infection (2024)",
+      "Indian Society of Gastroenterology consensus on H. pylori",
+      "Kyoto global consensus on H. pylori gastritis (2015)",
+      "MAPS II: management of precancerous conditions of the stomach (2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-hp-first",
+    "q-hp-onppi"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hp-bug",
+      "level": 1,
+      "text": "The organism and who carries it",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hp-bug",
+      "content": [
+        {
+          "text": "H. pylori is a spiral, flagellated, microaerophilic gram-negative rod that lives under the gastric mucus, on the surface of the epithelium. Its "
+        },
+        {
+          "text": "urease",
+          "bold": true
+        },
+        {
+          "text": " splits urea into ammonia, which buffers acid around it; the same enzyme is what the breath test and the rapid urease test detect. Strains carrying "
+        },
+        {
+          "text": "CagA",
+          "bold": true
+        },
+        {
+          "text": " (injected into cells) and an active "
+        },
+        {
+          "text": "VacA",
+          "bold": true
+        },
+        {
+          "text": " toxin cause more inflammation, ulcer and cancer. It is caught in childhood, mainly within the household by the oral-oral or faecal-oral route, and it stays for life unless treated. Everyone infected has chronic active gastritis; a minority get an ulcer, and a few per cent get gastric cancer. WHO's cancer agency classes it as a group 1 carcinogen."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-outcomes",
+      "caption": "Where the gastritis sits decides the disease",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Acid",
+        "What it leads to"
+      ],
+      "rows": [
+        {
+          "id": "r-antral",
+          "cells": [
+            [
+              {
+                "text": "Antrum-predominant gastritis"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Duodenal ulcer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-body",
+          "cells": [
+            [
+              {
+                "text": "Body-predominant or pangastritis"
+              }
+            ],
+            [
+              {
+                "text": "Low"
+              }
+            ],
+            [
+              {
+                "text": "Gastric ulcer, atrophy, intestinal metaplasia, gastric adenocarcinoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-malt",
+          "cells": [
+            [
+              {
+                "text": "Lymphoid follicles in the mucosa"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ],
+            [
+              {
+                "text": "Gastric MALT lymphoma, which often regresses after eradication"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-extra",
+          "cells": [
+            [
+              {
+                "text": "Outside the stomach"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ],
+            [
+              {
+                "text": "Unexplained iron-deficiency anaemia, adult immune thrombocytopenia, vitamin B12 deficiency"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hp-india",
+      "content": [
+        {
+          "text": "H. pylori is caught early in India: most children in crowded homes are infected by school age, and most adults carry it. Yet gastric cancer is less common here than in East Asia, the so-called "
+        },
+        {
+          "text": "Indian enigma",
+          "bold": true
+        },
+        {
+          "text": ", put down to strain, diet and host differences; pockets such as Mizoram and the northeast have high rates. What matters at the bedside is resistance: Indian series report "
+        },
+        {
+          "text": "very high metronidazole resistance and substantial clarithromycin and levofloxacin resistance",
+          "bold": true
+        },
+        {
+          "text": ", while amoxicillin and tetracycline resistance stay low. That is why a 7-day clarithromycin kit fails so often here."
+        }
+      ],
+      "sources": [
+        "Indian Society of Gastroenterology consensus on H. pylori",
+        "Thyagarajan SP et al, multicentric Indian H. pylori resistance study, J Gastroenterol Hepatol 2003",
+        "ICMR-NCDIR National Cancer Registry Programme report (2020)"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-disease-pearl",
+      "content": [
+        {
+          "text": "H. pylori gastritis is an "
+        },
+        {
+          "text": "infectious disease",
+          "bold": true
+        },
+        {
+          "text": ", even without symptoms (Kyoto 2015, Maastricht VI). If you test, you treat; so only test when you mean to treat."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-outcome",
+      "questionId": "q-hp-outcome"
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-test",
+      "level": 1,
+      "text": "Who to test, and how",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-hp-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pud",
+          "text": [
+            {
+              "text": "Active or past peptic ulcer, unless cure was documented"
+            }
+          ]
+        },
+        {
+          "id": "i-malt",
+          "text": [
+            {
+              "text": "Gastric MALT lymphoma, and after endoscopic resection of early gastric cancer"
+            }
+          ]
+        },
+        {
+          "id": "i-dysp",
+          "text": [
+            {
+              "text": "Uninvestigated dyspepsia without alarm features (test and treat)"
+            }
+          ]
+        },
+        {
+          "id": "i-nsaid",
+          "text": [
+            {
+              "text": "Before long-term NSAIDs; aspirin users with an ulcer history"
+            }
+          ]
+        },
+        {
+          "id": "i-ida",
+          "text": [
+            {
+              "text": "Unexplained iron-deficiency anaemia, adult ITP, vitamin B12 deficiency"
+            }
+          ]
+        },
+        {
+          "id": "i-fdr",
+          "text": [
+            {
+              "text": "First-degree relatives of people with gastric cancer"
+            }
+          ]
+        },
+        {
+          "id": "i-ppi",
+          "text": [
+            {
+              "text": "People starting long-term PPI therapy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-tests",
+      "caption": "The tests, and what fools them",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "How it works",
+        "Use",
+        "Fooled by"
+      ],
+      "rows": [
+        {
+          "id": "r-ubt",
+          "cells": [
+            [
+              {
+                "text": "Urea breath test (13C)"
+              }
+            ],
+            [
+              {
+                "text": "Swallowed labelled urea is split by urease; labelled CO2 is breathed out"
+              }
+            ],
+            [
+              {
+                "text": "Diagnosis and test of cure; about 95% accurate"
+              }
+            ],
+            [
+              {
+                "text": "PPI in the last 2 weeks; antibiotics or bismuth in the last 4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sat",
+          "cells": [
+            [
+              {
+                "text": "Stool antigen (monoclonal)"
+              }
+            ],
+            [
+              {
+                "text": "Detects H. pylori antigen in stool"
+              }
+            ],
+            [
+              {
+                "text": "Diagnosis and test of cure; as good as the breath test"
+              }
+            ],
+            [
+              {
+                "text": "The same drugs; unformed stool"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sero",
+          "cells": [
+            [
+              {
+                "text": "Serology (IgG)"
+              }
+            ],
+            [
+              {
+                "text": "Antibody to the organism"
+              }
+            ],
+            [
+              {
+                "text": "Only first diagnosis; useful in bleeding, atrophy, MALT lymphoma or when a PPI cannot stop"
+              }
+            ],
+            [
+              {
+                "text": "Stays positive for months to years after cure: never a test of cure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rut",
+          "cells": [
+            [
+              {
+                "text": "Rapid urease test (biopsy)"
+              }
+            ],
+            [
+              {
+                "text": "Biopsy in a urea gel; urease turns the indicator"
+              }
+            ],
+            [
+              {
+                "text": "Quick, cheap, at endoscopy"
+              }
+            ],
+            [
+              {
+                "text": "PPI, bleeding, atrophy: false negatives"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-histo",
+          "cells": [
+            [
+              {
+                "text": "Histology"
+              }
+            ],
+            [
+              {
+                "text": "Biopsies from antrum, incisura and body (updated Sydney protocol)"
+              }
+            ],
+            [
+              {
+                "text": "Shows the organism and the gastritis, atrophy and metaplasia"
+              }
+            ],
+            [
+              {
+                "text": "Too few biopsies; PPI pushes the bacteria up into the body"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-culture",
+          "cells": [
+            [
+              {
+                "text": "Culture or molecular test (PCR)"
+              }
+            ],
+            [
+              {
+                "text": "Grows the organism or reads resistance genes, from biopsy or stool"
+              }
+            ],
+            [
+              {
+                "text": "Susceptibility to clarithromycin and levofloxacin"
+              }
+            ],
+            [
+              {
+                "text": "Needs a lab; culture is slow"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-stop-pearl",
+      "content": [
+        {
+          "text": "Before any test except serology: "
+        },
+        {
+          "text": "PPI off for 2 weeks, antibiotics and bismuth off for 4 weeks",
+          "bold": true
+        },
+        {
+          "text": ". Antacids are fine; an H2 blocker can cover symptoms in the meantime."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hp-bleed",
+      "content": [
+        {
+          "text": "In an actively bleeding ulcer, blood in the stomach and the IV PPI make biopsy tests less sensitive. Take biopsies at the first endoscopy anyway. "
+        },
+        {
+          "text": "A positive result counts; a negative one does not",
+          "bold": true
+        },
+        {
+          "text": ": repeat the test later, off PPI, or use serology. Missing H. pylori after a bleed means the ulcer, and the bleed, can come back."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hp-sero-trap",
+      "title": "Where people go wrong: serology after treatment",
+      "content": [
+        {
+          "text": "Antibodies fall slowly over months and may last years after cure. A positive serology after eradication proves nothing, and treating it again exposes the patient to antibiotics for an infection already gone. "
+        },
+        {
+          "text": "Confirm cure with a breath test, stool antigen or biopsy, never serology.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-onppi",
+      "questionId": "q-hp-onppi"
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-bleed",
+      "questionId": "q-hp-bleed"
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-rx",
+      "level": 1,
+      "text": "Choosing an eradication regimen",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hp-principles",
+      "content": [
+        {
+          "text": "Cure depends on resistance, and resistance is local. "
+        },
+        {
+          "text": "Clarithromycin",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "levofloxacin",
+          "bold": true
+        },
+        {
+          "text": " resistance cannot be overcome by a higher dose; "
+        },
+        {
+          "text": "metronidazole",
+          "bold": true
+        },
+        {
+          "text": " resistance can be partly overcome by full dose and 14 days; resistance to "
+        },
+        {
+          "text": "amoxicillin, tetracycline and rifabutin",
+          "bold": true
+        },
+        {
+          "text": " is rare. Maastricht VI sets the rule: where clarithromycin resistance is above 15%, or unknown, do not use clarithromycin triple therapy unless the strain is shown to be susceptible. Treat for "
+        },
+        {
+          "text": "14 days",
+          "bold": true
+        },
+        {
+          "text": ", with a high-dose PPI twice daily or vonoprazan, because acid suppression keeps amoxicillin and clarithromycin working. Use susceptibility testing, by culture or by molecular tests on biopsy or stool, when you can. Aim for a cure rate of 90% or more."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-regimens",
+      "caption": "Eradication regimens (all for 14 days)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "Drugs",
+        "When to use"
+      ],
+      "rows": [
+        {
+          "id": "r-bqt",
+          "cells": [
+            [
+              {
+                "text": "Bismuth quadruple"
+              }
+            ],
+            [
+              {
+                "text": "PPI twice daily, bismuth four times daily, tetracycline 500 mg four times daily, metronidazole 400 to 500 mg three or four times daily"
+              }
+            ],
+            [
+              {
+                "text": "First line when clarithromycin susceptibility is unknown or resistance is high (Maastricht VI, ACG 2024). Also first line in penicillin allergy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-conc",
+          "cells": [
+            [
+              {
+                "text": "Concomitant (non-bismuth quadruple)"
+              }
+            ],
+            [
+              {
+                "text": "PPI, amoxicillin 1 g, clarithromycin 500 mg, metronidazole 500 mg, all twice daily"
+              }
+            ],
+            [
+              {
+                "text": "Where bismuth is not available and dual clarithromycin-metronidazole resistance is low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vad",
+          "cells": [
+            [
+              {
+                "text": "Vonoprazan-amoxicillin dual"
+              }
+            ],
+            [
+              {
+                "text": "Vonoprazan 20 mg twice daily, amoxicillin 1 g three times daily"
+              }
+            ],
+            [
+              {
+                "text": "An ACG 2024 first-line option in people without penicillin allergy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rif",
+          "cells": [
+            [
+              {
+                "text": "Rifabutin triple"
+              }
+            ],
+            [
+              {
+                "text": "PPI, amoxicillin, rifabutin"
+              }
+            ],
+            [
+              {
+                "text": "ACG 2024 first-line option; elsewhere a rescue regimen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-levo",
+          "cells": [
+            [
+              {
+                "text": "Levofloxacin-based (triple or with bismuth)"
+              }
+            ],
+            [
+              {
+                "text": "PPI, amoxicillin 1 g twice daily, levofloxacin 500 mg daily, with or without bismuth"
+              }
+            ],
+            [
+              {
+                "text": "Second line after bismuth quadruple fails, ideally when susceptibility is shown"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-clari",
+          "cells": [
+            [
+              {
+                "text": "Clarithromycin triple"
+              }
+            ],
+            [
+              {
+                "text": "PPI or vonoprazan, amoxicillin, clarithromycin"
+              }
+            ],
+            [
+              {
+                "text": "Only when the strain is known to be clarithromycin-susceptible"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hp-sequence",
+      "title": "Picking the regimen, first to third attempt",
+      "nodes": [
+        {
+          "id": "n-susc",
+          "text": "Is clarithromycin susceptibility known?",
+          "branches": [
+            {
+              "label": "Yes, susceptible",
+              "outcome": "Clarithromycin triple for 14 days with high-dose PPI or vonoprazan, then test of cure."
+            },
+            {
+              "label": "Unknown or resistant",
+              "to": "n-first"
+            }
+          ]
+        },
+        {
+          "id": "n-first",
+          "text": "First line: bismuth quadruple for 14 days. Test of cure at 4 weeks or more.",
+          "branches": [
+            {
+              "label": "Cured",
+              "outcome": "Done. Nothing more for an uncomplicated ulcer."
+            },
+            {
+              "label": "Not cured",
+              "to": "n-second"
+            }
+          ]
+        },
+        {
+          "id": "n-second",
+          "text": "Second line: levofloxacin-based regimen for 14 days, if the strain is susceptible or the drug has not been used before.",
+          "branches": [
+            {
+              "label": "Cured",
+              "outcome": "Done."
+            },
+            {
+              "label": "Not cured",
+              "outcome": "Susceptibility testing by culture or molecular test; rifabutin-based or high-dose dual therapy. Never repeat clarithromycin or levofloxacin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-reuse-pearl",
+      "content": [
+        {
+          "text": "After a failure, "
+        },
+        {
+          "text": "never reuse clarithromycin or levofloxacin",
+          "bold": true
+        },
+        {
+          "text": ": resistance appears after one exposure. Amoxicillin, tetracycline and, at full dose in bismuth quadruple, metronidazole can be used again."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hp-india-kits",
+      "content": [
+        {
+          "text": "Ready-made kits of a PPI, amoxicillin and clarithromycin for 7 days are still among the commonest prescriptions in Indian practice. With clarithromycin resistance above 15% in most Indian series, both Maastricht VI and Indian expert opinion point instead to a "
+        },
+        {
+          "text": "14-day bismuth quadruple",
+          "bold": true
+        },
+        {
+          "text": " regimen; colloidal bismuth subcitrate, tetracycline and metronidazole are all sold in India. Avoid empirical levofloxacin as a first choice: fluoroquinolone resistance is high here, partly from widespread use for typhoid and tuberculosis."
+        }
+      ],
+      "sources": [
+        "Indian Society of Gastroenterology consensus on H. pylori",
+        "Maastricht VI/Florence consensus report (2022)",
+        "Thyagarajan SP et al, multicentric Indian H. pylori resistance study, J Gastroenterol Hepatol 2003"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-first",
+      "questionId": "q-hp-first"
+    },
+    {
+      "type": "trap",
+      "id": "b-hp-kit-trap",
+      "title": "Where people go wrong: short courses and weak acid suppression",
+      "content": [
+        {
+          "text": "Seven or ten days cures fewer patients than fourteen. A once-daily standard PPI lets the stomach stay acid, and amoxicillin and clarithromycin lose much of their effect. "
+        },
+        {
+          "text": "14 days, PPI twice daily",
+          "bold": true
+        },
+        {
+          "text": " (or vonoprazan), and tell the patient that the black stools from bismuth are expected."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-second",
+      "questionId": "q-hp-second"
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-cure",
+      "level": 1,
+      "text": "Confirming cure",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-hp-toc",
+      "content": [
+        {
+          "text": "Every treated patient gets a "
+        },
+        {
+          "text": "test of cure",
+          "bold": true
+        },
+        {
+          "text": " (Maastricht VI, ACG 2024). Do it at least "
+        },
+        {
+          "text": "4 weeks after the last antibiotic dose",
+          "bold": true
+        },
+        {
+          "text": ", with the PPI stopped for 2 weeks before. Use a urea breath test or monoclonal stool antigen. If endoscopy is needed anyway, for example to see a gastric ulcer heal, biopsy tests do the job. Serology cannot. Reinfection in adults is uncommon but happens more where infection is common, so a later positive test may be a new infection or a relapse."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-toc-pearl",
+      "content": [
+        {
+          "text": "Test of cure: "
+        },
+        {
+          "text": "4 weeks off antibiotics and bismuth, 2 weeks off PPI, then a breath or stool test.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hp-after",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-du",
+          "text": [
+            {
+              "text": "Uncomplicated duodenal ulcer, cure confirmed: no maintenance PPI"
+            }
+          ]
+        },
+        {
+          "id": "i-compl",
+          "text": [
+            {
+              "text": "Complicated ulcer: keep the PPI until cure is confirmed"
+            }
+          ]
+        },
+        {
+          "id": "i-malt2",
+          "text": [
+            {
+              "text": "Localised low-grade gastric MALT lymphoma: eradication alone puts most into remission; follow with endoscopy"
+            }
+          ]
+        },
+        {
+          "id": "i-cancer",
+          "text": [
+            {
+              "text": "Cure early, before atrophy and metaplasia set in, gives the most protection against gastric cancer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-toc",
+      "questionId": "q-hp-toc"
+    },
+    {
+      "type": "heading",
+      "id": "h-hp-gastritis",
+      "level": 1,
+      "text": "Gastritis: the types that matter",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hp-gast-def",
+      "content": [
+        {
+          "text": "Gastritis is a "
+        },
+        {
+          "text": "histological",
+          "bold": true
+        },
+        {
+          "text": " word: inflammation in a biopsy. The red, patchy antrum called \"gastritis\" at endoscopy matches the histology poorly, and neither matches symptoms well. Acute gastritis follows a sudden insult (NSAIDs, alcohol, critical illness, a new H. pylori infection). Chronic gastritis is graded by its cause and where it sits; the two big ones are H. pylori (type B) and autoimmune (type A)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hp-gast-types",
+      "caption": "Types of gastritis and gastropathy",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Where",
+        "Cause",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-erosive",
+          "cells": [
+            [
+              {
+                "text": "Acute erosive"
+              }
+            ],
+            [
+              {
+                "text": "Anywhere"
+              }
+            ],
+            [
+              {
+                "text": "NSAIDs, alcohol, critical illness"
+              }
+            ],
+            [
+              {
+                "text": "Erosions and bleeding; stress-related mucosal disease in the ICU"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-typeb",
+          "cells": [
+            [
+              {
+                "text": "Chronic H. pylori (type B)"
+              }
+            ],
+            [
+              {
+                "text": "Antrum first, spreading to the body"
+              }
+            ],
+            [
+              {
+                "text": "H. pylori"
+              }
+            ],
+            [
+              {
+                "text": "The commonest; can progress to atrophy, metaplasia and cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-typea",
+          "cells": [
+            [
+              {
+                "text": "Autoimmune (type A)"
+              }
+            ],
+            [
+              {
+                "text": "Body and fundus; antrum spared"
+              }
+            ],
+            [
+              {
+                "text": "Antibodies to parietal cells (H+/K+-ATPase) and intrinsic factor"
+              }
+            ],
+            [
+              {
+                "text": "Achlorhydria, high gastrin, B12 deficiency (pernicious anaemia), iron deficiency; type 1 gastric neuroendocrine tumours; thyroid disease, type 1 diabetes, vitiligo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-reactive",
+          "cells": [
+            [
+              {
+                "text": "Reactive (chemical) gastropathy"
+              }
+            ],
+            [
+              {
+                "text": "Antrum"
+              }
+            ],
+            [
+              {
+                "text": "Bile reflux, NSAIDs"
+              }
+            ],
+            [
+              {
+                "text": "Foveolar hyperplasia with little inflammation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lymph",
+          "cells": [
+            [
+              {
+                "text": "Lymphocytic"
+              }
+            ],
+            [
+              {
+                "text": "Body"
+              }
+            ],
+            [
+              {
+                "text": "Coeliac disease, H. pylori"
+              }
+            ],
+            [
+              {
+                "text": "Many intraepithelial lymphocytes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gran",
+          "cells": [
+            [
+              {
+                "text": "Granulomatous"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ],
+            [
+              {
+                "text": "Crohn disease, tuberculosis, sarcoidosis"
+              }
+            ],
+            [
+              {
+                "text": "Look for disease elsewhere"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-menetrier",
+          "cells": [
+            [
+              {
+                "text": "Menetrier disease"
+              }
+            ],
+            [
+              {
+                "text": "Body"
+              }
+            ],
+            [
+              {
+                "text": "Excess TGF-alpha signalling through EGFR"
+              }
+            ],
+            [
+              {
+                "text": "Giant folds, protein loss, low albumin, low acid; cetuximab can help"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hp-aig-pearl",
+      "content": [
+        {
+          "text": "Autoimmune gastritis: "
+        },
+        {
+          "text": "high gastrin, low acid, low B12",
+          "bold": true
+        },
+        {
+          "text": ". The gastrin is high because there is no acid to switch it off, not because of a gastrinoma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hp-iim",
+      "content": [
+        {
+          "text": "Long-standing gastritis can walk the "
+        },
+        {
+          "text": "Correa cascade",
+          "bold": true
+        },
+        {
+          "text": ": chronic gastritis, atrophy, intestinal metaplasia, dysplasia, adenocarcinoma. Stage it from mapped biopsies (OLGA for atrophy, OLGIM for metaplasia). Eradicating H. pylori stops atrophy getting worse and lowers cancer risk, though established metaplasia may persist. People with "
+        },
+        {
+          "text": "extensive",
+          "bold": true
+        },
+        {
+          "text": " atrophy or metaplasia (antrum and body), or with incomplete-type metaplasia or a family history of gastric cancer, should have surveillance endoscopy about every 3 years (MAPS II)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hp-gastrin-trap",
+      "title": "Where people go wrong: a high gastrin",
+      "content": [
+        {
+          "text": "A gastrin ten times the upper limit looks like Zollinger-Ellison syndrome. Check the gastric pH first. "
+        },
+        {
+          "text": "If the stomach is not acid, the gastrin is a response, not a tumour",
+          "bold": true
+        },
+        {
+          "text": ": autoimmune gastritis, a PPI, or atrophic H. pylori gastritis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-aig",
+      "questionId": "q-hp-aig"
+    },
+    {
+      "type": "question",
+      "id": "b-hp-q-im",
+      "questionId": "q-hp-im"
+    },
+    {
+      "type": "summary",
+      "id": "b-hp-summary",
+      "points": [
+        {
+          "id": "p-bug",
+          "text": [
+            {
+              "text": "Urease, CagA, VacA; caught in childhood; group 1 carcinogen. Antral pattern gives duodenal ulcer, body pattern gives gastric ulcer and cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "Test: ulcer, MALT lymphoma, dyspepsia without alarm features, long-term NSAID or PPI, unexplained IDA, ITP, gastric cancer relatives."
+            }
+          ]
+        },
+        {
+          "id": "p-tests",
+          "text": [
+            {
+              "text": "Breath test or stool antigen for diagnosis and cure. Serology never for cure. Off PPI 2 weeks, antibiotics and bismuth 4."
+            }
+          ]
+        },
+        {
+          "id": "p-bleed",
+          "text": [
+            {
+              "text": "In a bleed, a negative biopsy test does not count: re-test later."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "14 days. Unknown or high clarithromycin resistance (India): bismuth quadruple first."
+            }
+          ]
+        },
+        {
+          "id": "p-second",
+          "text": [
+            {
+              "text": "After failure: levofloxacin-based if susceptible, then rifabutin or susceptibility-guided. Never repeat clarithromycin or levofloxacin."
+            }
+          ]
+        },
+        {
+          "id": "p-toc",
+          "text": [
+            {
+              "text": "Test of cure for all, 4 weeks after treatment."
+            }
+          ]
+        },
+        {
+          "id": "p-gast",
+          "text": [
+            {
+              "text": "Autoimmune gastritis: body, achlorhydria, high gastrin, B12 deficiency, carcinoid. Extensive metaplasia: scope every 3 years."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hp-outcome",
+      "stem": [
+        {
+          "text": "A 60-year-old woman with long-standing H. pylori infection has biopsies showing inflammation and atrophy throughout the gastric body, with low acid output. Which outcome is she most at risk of?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Duodenal ulcer"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Gastric adenocarcinoma"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Zollinger-Ellison syndrome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Reflux oesophagitis"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "H. pylori is the classic cause of duodenal ulcer, but that needs antral gastritis with high acid; her acid is low."
+            }
+          ],
+          "C": [
+            {
+              "text": "Atrophy raises gastrin, which looks like gastrinoma, but the gastrin is secondary to low acid."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low acid makes acid reflux damage less likely, not more."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Body-predominant gastritis destroys parietal cells, lowers acid and sets off the atrophy and metaplasia cascade, which ends in intestinal-type gastric adenocarcinoma."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Body gastritis: low acid, gastric ulcer and cancer."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Needs antral pattern, high acid."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Secondary hypergastrinaemia, not a tumour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low acid protects the oesophagus."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "Kyoto global consensus on H. pylori gastritis (2015)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "h-pylori",
+        "gastric-cancer"
+      ],
+      "teaches": [
+        "b-hp-outcomes"
+      ]
+    },
+    {
+      "id": "q-hp-onppi",
+      "stem": [
+        {
+          "text": "A 32-year-old with dyspepsia has taken omeprazole 20 mg daily for a month. A stool antigen test is negative. What is the best interpretation?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "H. pylori is excluded"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "The result may be falsely negative; repeat after 2 weeks off the PPI"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Check serology to confirm the negative result"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Do a rapid urease test now instead"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A negative test feels final, but PPIs suppress the bacterial load and cause false negatives."
+            }
+          ],
+          "C": [
+            {
+              "text": "Serology is not affected by a PPI, but a positive result cannot separate past from present infection; the better plan is a valid stool or breath test off the PPI."
+            }
+          ],
+          "D": [
+            {
+              "text": "A rapid urease test is fooled by PPIs in the same way."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "PPIs lower the number and urease activity of H. pylori, so breath tests, stool antigen and biopsy urease tests turn falsely negative. Stop the PPI for 2 weeks (an antacid or H2 blocker can cover) and repeat."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Off PPI 2 weeks, off antibiotics and bismuth 4, then test."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not on a PPI."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Can't tell past from present."
+            }
+          ],
+          "D": [
+            {
+              "text": "Same false negatives."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "ACG clinical guideline: treatment of H. pylori infection (2024)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "h-pylori",
+        "testing",
+        "ppi"
+      ],
+      "teaches": [
+        "b-hp-tests",
+        "b-hp-stop-pearl"
+      ]
+    },
+    {
+      "id": "q-hp-bleed",
+      "stem": [
+        {
+          "text": "A 50-year-old man had a bleeding duodenal ulcer treated endoscopically on IV pantoprazole. A rapid urease test on an antral biopsy that day was negative. What should happen about H. pylori?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Nothing: he is H. pylori negative"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Treat empirically for H. pylori without testing"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Re-test later off PPI (breath or stool test), or check serology"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Repeat endoscopy tomorrow for more biopsies"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A negative result feels reassuring, but in bleeding and on IV PPI biopsy tests often miss the infection."
+            }
+          ],
+          "B": [
+            {
+              "text": "Empirical treatment skips the step that makes the result trustworthy and exposes some patients to antibiotics they do not need."
+            }
+          ],
+          "D": [
+            {
+              "text": "Re-scoping a recently bleeding ulcer for biopsies adds risk; non-invasive tests or serology answer the question."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In ulcer bleeding, a positive biopsy test is reliable, a negative one is not. Re-test after the PPI can be stopped for 2 weeks, or use serology, which a PPI does not affect."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "In a bleed: positive counts, negative does not."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "False negatives are common."
+            }
+          ],
+          "B": [
+            {
+              "text": "Test first."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unneeded risk."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESGE guideline: non-variceal upper GI haemorrhage (2021)"
+          },
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "h-pylori",
+        "ulcer-bleeding"
+      ],
+      "teaches": [
+        "b-hp-bleed"
+      ]
+    },
+    {
+      "id": "q-hp-first",
+      "stem": [
+        {
+          "text": "A 38-year-old man in Pune has a duodenal ulcer and a positive urease test. He has never had H. pylori treatment and has no drug allergy. Susceptibility testing is not available. Which regimen is best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "PPI, amoxicillin and clarithromycin for 7 days"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Bismuth quadruple therapy for 14 days"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "PPI, amoxicillin and levofloxacin for 10 days"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "PPI and metronidazole for 14 days"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "This is the commonest kit, but clarithromycin resistance in India is above 15%, and 7 days is too short."
+            }
+          ],
+          "C": [
+            {
+              "text": "Levofloxacin is a second-line drug, and fluoroquinolone resistance is high in India."
+            }
+          ],
+          "D": [
+            {
+              "text": "Dual therapy with metronidazole fails where metronidazole resistance is very high."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Where clarithromycin resistance is above 15% or unknown, Maastricht VI and ACG 2024 advise 14-day bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole). Metronidazole resistance is partly overcome by full dose and duration."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Resistance high or unknown: bismuth quadruple, 14 days."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Resistance and short course."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Second line; resistance."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a recommended regimen."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "ACG clinical guideline: treatment of H. pylori infection (2024)"
+          },
+          {
+            "source": "Indian Society of Gastroenterology consensus on H. pylori"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "h-pylori",
+        "eradication",
+        "india"
+      ],
+      "teaches": [
+        "b-hp-principles",
+        "b-hp-regimens"
+      ]
+    },
+    {
+      "id": "q-hp-second",
+      "stem": [
+        {
+          "text": "A 45-year-old woman is still H. pylori positive on breath test 6 weeks after 14 days of bismuth quadruple therapy, which she took fully. What is the best next regimen?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat bismuth quadruple for 14 days"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "PPI, amoxicillin and clarithromycin for 14 days"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Levofloxacin-based regimen for 14 days, ideally after susceptibility testing"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop and accept the infection"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Repeating the same regimen feels like giving it a fair second chance, but guidelines move to a different combination after failure."
+            }
+          ],
+          "B": [
+            {
+              "text": "Clarithromycin triple needs proven susceptibility; empirically it fails often."
+            }
+          ],
+          "D": [
+            {
+              "text": "H. pylori infection should be cured; there are effective rescue regimens."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After bismuth quadruple fails, Maastricht VI suggests a levofloxacin-containing regimen (triple or with bismuth) for 14 days, best guided by susceptibility testing. If that fails, test susceptibility and use rifabutin-based or high-dose dual therapy."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Second line: levofloxacin if susceptible. Third: test, then rifabutin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Change the regimen."
+            }
+          ],
+          "B": [
+            {
+              "text": "Needs proven susceptibility."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cure is the goal."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "h-pylori",
+        "rescue-therapy"
+      ],
+      "teaches": [
+        "b-hp-sequence",
+        "b-hp-reuse-pearl"
+      ]
+    },
+    {
+      "id": "q-hp-toc",
+      "stem": [
+        {
+          "text": "A 40-year-old man finished 14 days of bismuth quadruple therapy for a duodenal ulcer 1 week ago and is still on pantoprazole. When and how should cure be checked?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Serology now"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Urea breath test now"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Urea breath test at least 4 weeks after finishing treatment, with the PPI stopped 2 weeks before"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No test needed if symptoms have gone"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Serology is easy, but antibodies persist for months after cure, so it cannot show cure."
+            }
+          ],
+          "B": [
+            {
+              "text": "The breath test is right, but done now, on a PPI and within 4 weeks of antibiotics, it can be falsely negative."
+            }
+          ],
+          "D": [
+            {
+              "text": "Symptom relief feels like cure, but symptoms do not track infection; guidelines test everyone."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Test of cure is for every treated patient, at least 4 weeks after the last antibiotic dose, with the PPI stopped 2 weeks before, by breath test or stool antigen."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "4 weeks after, 2 weeks off PPI, breath or stool."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Never for cure."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too early and on PPI."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Everyone is tested."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "ACG clinical guideline: treatment of H. pylori infection (2024)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "h-pylori",
+        "test-of-cure"
+      ],
+      "teaches": [
+        "b-hp-toc",
+        "b-hp-toc-pearl"
+      ]
+    },
+    {
+      "id": "q-hp-aig",
+      "stem": [
+        {
+          "text": "A 52-year-old woman with hypothyroidism has a macrocytic anaemia and low vitamin B12. Fasting gastrin is 12 times the upper limit; gastric pH is 7. Endoscopy shows a thin body mucosa with a normal antrum. What is the diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Zollinger-Ellison syndrome"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Autoimmune gastritis"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "H. pylori antral gastritis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Menetrier disease"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The gastrin is very high, which suggests gastrinoma, but gastrinoma makes the stomach very acid; her pH is 7."
+            }
+          ],
+          "C": [
+            {
+              "text": "H. pylori starts in the antrum; her antrum is normal and the body is atrophic."
+            }
+          ],
+          "D": [
+            {
+              "text": "Menetrier disease gives giant thick folds and protein loss, not a thin body mucosa."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Antibodies destroy body parietal cells: no acid and no intrinsic factor. Lack of acid releases gastrin from the spared antrum, and B12 is not absorbed. Autoimmune thyroid disease is a frequent companion."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "High gastrin, high pH: autoimmune gastritis, not gastrinoma."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Needs acid pH."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Antrum-first pattern."
+            }
+          ],
+          "D": [
+            {
+              "text": "Giant folds."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "MAPS II: management of precancerous conditions of the stomach (2019)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gastritis",
+        "autoimmune",
+        "b12"
+      ],
+      "teaches": [
+        "b-hp-gast-types",
+        "b-hp-aig-pearl"
+      ]
+    },
+    {
+      "id": "q-hp-im",
+      "stem": [
+        {
+          "text": "Mapped biopsies in a 55-year-old H. pylori-positive man show intestinal metaplasia in both the antrum and the body. Which plan is right?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Eradicate H. pylori; no follow-up needed"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Eradicate H. pylori and offer surveillance endoscopy about every 3 years"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Gastrectomy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Long-term PPI to reverse the metaplasia"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Eradication is right, but extensive metaplasia often persists after cure, and cancer risk remains."
+            }
+          ],
+          "C": [
+            {
+              "text": "Metaplasia without dysplasia is not treated with surgery."
+            }
+          ],
+          "D": [
+            {
+              "text": "PPIs do not reverse metaplasia."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Extensive (antrum and body) intestinal metaplasia carries a higher gastric cancer risk. MAPS II advises eradication and surveillance endoscopy about every 3 years."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Correa: gastritis, atrophy, metaplasia, dysplasia, cancer."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Cancer risk persists."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Over-treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "No effect on metaplasia."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "MAPS II: management of precancerous conditions of the stomach (2019)"
+          },
+          {
+            "source": "Maastricht VI/Florence consensus report (2022)"
+          },
+          {
+            "source": "Harrison's 21e, Peptic Ulcer Disease and Related Disorders (ch. 324)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "intestinal-metaplasia",
+        "gastric-cancer",
+        "surveillance"
+      ],
+      "teaches": [
+        "b-hp-iim"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hp-urease",
+      "front": [
+        {
+          "text": "Which H. pylori enzyme underlies the breath and rapid urease tests?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Urease: splits urea to ammonia and CO2."
+        }
+      ],
+      "sourceBlockId": "b-hp-bug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-malt",
+      "front": [
+        {
+          "text": "H. pylori and MALT lymphoma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Localised low-grade gastric MALT lymphoma often regresses after eradication alone."
+        }
+      ],
+      "sourceBlockId": "b-hp-outcomes",
+      "kind": "manual",
+      "sourcePart": "r-malt"
+    },
+    {
+      "id": "c-hp-extra",
+      "front": [
+        {
+          "text": "Extra-gastric reasons to test for H. pylori?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Unexplained iron-deficiency anaemia, adult ITP, B12 deficiency."
+        }
+      ],
+      "sourceBlockId": "b-hp-outcomes",
+      "kind": "manual",
+      "sourcePart": "r-extra"
+    },
+    {
+      "id": "c-hp-india",
+      "front": [
+        {
+          "text": "Why do clarithromycin kits fail in India?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Clarithromycin resistance above 15%; metronidazole resistance very high; 7 days too short."
+        }
+      ],
+      "sourceBlockId": "b-hp-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-stop",
+      "front": [
+        {
+          "text": "Drug washout before H. pylori tests?"
+        }
+      ],
+      "back": [
+        {
+          "text": "PPI 2 weeks; antibiotics and bismuth 4 weeks. Not needed for serology."
+        }
+      ],
+      "sourceBlockId": "b-hp-stop-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-sero",
+      "front": [
+        {
+          "text": "Can serology confirm H. pylori cure?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: antibodies persist for months to years."
+        }
+      ],
+      "sourceBlockId": "b-hp-sero-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-bleed",
+      "front": [
+        {
+          "text": "Negative biopsy urease test during ulcer bleeding?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Not reliable: re-test later off PPI, or serology."
+        }
+      ],
+      "sourceBlockId": "b-hp-bleed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-15",
+      "front": [
+        {
+          "text": "Maastricht VI clarithromycin rule?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Above 15% resistance or unknown: no empirical clarithromycin triple."
+        }
+      ],
+      "sourceBlockId": "b-hp-principles",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-bqt",
+      "front": [
+        {
+          "text": "Bismuth quadruple therapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "PPI twice daily, bismuth, tetracycline 500 mg four times daily, metronidazole, for 14 days."
+        }
+      ],
+      "sourceBlockId": "b-hp-regimens",
+      "kind": "manual",
+      "sourcePart": "r-bqt"
+    },
+    {
+      "id": "c-hp-allergy",
+      "front": [
+        {
+          "text": "H. pylori with penicillin allergy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Bismuth quadruple (no amoxicillin)."
+        }
+      ],
+      "sourceBlockId": "b-hp-regimens",
+      "kind": "manual",
+      "sourcePart": "r-bqt"
+    },
+    {
+      "id": "c-hp-second",
+      "front": [
+        {
+          "text": "Second line after bismuth quadruple fails?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Levofloxacin-based regimen, 14 days, ideally guided by susceptibility."
+        }
+      ],
+      "sourceBlockId": "b-hp-sequence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-reuse",
+      "front": [
+        {
+          "text": "Antibiotics never reused after H. pylori failure?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Clarithromycin and levofloxacin."
+        }
+      ],
+      "sourceBlockId": "b-hp-reuse-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-toc",
+      "front": [
+        {
+          "text": "Test of cure timing?"
+        }
+      ],
+      "back": [
+        {
+          "text": "At least 4 weeks after treatment, 2 weeks off PPI; breath test or stool antigen."
+        }
+      ],
+      "sourceBlockId": "b-hp-toc-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-aig",
+      "front": [
+        {
+          "text": "Autoimmune gastritis in one line?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Body and fundus, achlorhydria, high gastrin, B12 deficiency, type 1 gastric NET."
+        }
+      ],
+      "sourceBlockId": "b-hp-gast-types",
+      "kind": "manual",
+      "sourcePart": "r-typea"
+    },
+    {
+      "id": "c-hp-menetrier",
+      "front": [
+        {
+          "text": "Menetrier disease?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Giant body folds, protein loss with low albumin, low acid; TGF-alpha and EGFR."
+        }
+      ],
+      "sourceBlockId": "b-hp-gast-types",
+      "kind": "manual",
+      "sourcePart": "r-menetrier"
+    },
+    {
+      "id": "c-hp-correa",
+      "front": [
+        {
+          "text": "Correa cascade?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Chronic gastritis, atrophy, intestinal metaplasia, dysplasia, adenocarcinoma."
+        }
+      ],
+      "sourceBlockId": "b-hp-iim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-maps",
+      "front": [
+        {
+          "text": "Surveillance for extensive intestinal metaplasia?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Endoscopy about every 3 years (MAPS II)."
+        }
+      ],
+      "sourceBlockId": "b-hp-iim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hp-gastrin",
+      "front": [
+        {
+          "text": "High gastrin: first check?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Gastric pH. Not acid means a secondary rise (AIG, PPI, atrophy), not gastrinoma."
+        }
+      ],
+      "sourceBlockId": "b-hp-gastrin-trap",
+      "kind": "manual"
+    }
+  ]
+}

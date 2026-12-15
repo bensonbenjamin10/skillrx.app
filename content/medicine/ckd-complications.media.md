@@ -52,3 +52,21 @@ the source caption). No text other than orientation letters; no face. The source
 10. Saper RB et al, JAMA 2008 (heavy metals in Ayurvedic medicines bought online, US- and Indian-made).
 11. TREAT "doubled stroke" (HR about 1.9) and the 4D/AURORA/SHARP summary.
 12. SADMANS restart "24 to 48 hours after eating and drinking normally" (UK Think Kidneys wording).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- 2 FIXED: KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in CKD is published (executive summary
+  Kidney Int 2026;109(1):44-56; central illustrations on kdigo.org). Notes, question q-ckdc-esa, cards and summary moved
+  to it: off dialysis, iron when ferritin under 100 with TSAT under 40%, or ferritin 100 to 300 with TSAT under 25%;
+  on haemodialysis ferritin 500 or less and TSAT 30% or less; ferritin under 45 severe; hold iron at ferritin above 700
+  or TSAT 40% or more; ESA considered at Hb about 8.5 to 10 (9 to 10 on dialysis), never to keep Hb at 11.5 or above;
+  HIF-PHI an alternative (tablet preference, ESA intolerance, no refrigeration), not with active cancer or recent
+  CV/thrombotic events; screening yearly G3, twice yearly G4, every 3 months G5.
+- 1 confirmed: KDIGO 2024 practice point, consider treatment at bicarbonate below 18 mmol/L, not above normal.
+- 3 confirmed: desidustat (Oxemia) approved by DCGI in 2022 for anaemia of CKD on and off dialysis.
+- 4, 5, 6, 9, 12 confirmed as written (practical reading; binder onsets; KFRE 3-5% / 10% / 40%; enoxaparin, dabigatran,
+  ACR/NKF 2021 group II gadolinium; SADMANS restart 24 to 48 hours).
+- 7 kept as "about 6 months" (KDOQI 2006 wording; KDOQI 2019 individualises).
+- 8 confirmed: PMNDP 2016 under NHM, PD guidelines 2019; THOTA 1994.
+- 10 confirmed: Saper RB et al, JAMA 2008;300:915-923.
+- 11: TREAT stroke HR about 1.9 confirmed; CHOIR wording fixed (more CV events with the higher target, not just "no benefit").
