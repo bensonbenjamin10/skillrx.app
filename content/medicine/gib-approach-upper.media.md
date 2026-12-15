@@ -59,3 +59,22 @@ gastric body, so the alt text and caption say only what is visible.
 15. Endoscopic therapy at INR up to about 2.5 (ESGE 2021); no need to correct fully before endoscopy.
 16. Observational data that restarting anticoagulation lowers thromboembolism and mortality with a small rise in
     rebleeding (e.g. Qureshi, Am J Cardiol 2014; meta-analyses).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Checked against ESGE 2021 NVUGIH full text (Gralnek et al, Endoscopy 2021;53:300-332), ACG 2021 UGIB (Laine et al),
+ACG-CAG 2022 antithrombotics (Abraham/Barkun et al), Baveno VIII as cited in `cirrhosis-complications`.
+
+- CONFIRMED: GBS <=1 outpatient (ESGE, ACG rec 1); transfusion 7 g/dL, 8 with CV disease (ESGE; ACG rec 2 text);
+  endoscopy <=24 h (ESGE rec 3, ACG rec 5); ESGE against routine NG aspiration/lavage; DAPT: P2Y12 restart within 5
+  days (ESGE); anticoagulant restart "within or soon after 7 days" (ESGE); AIMS65 items; Oakland-style items n/a.
+- FIXED: "INR up to about 2.5" removed (ESGE 2021: no predetermined INR cut-off should guide endoscopy timing; the 2.5
+  figure is from ESGE 2015) in b-ga-inr, q-ga-warf, card. Aspirin restart "by day 3" changed to "preferably within
+  3 to 5 days" (ESGE 2021 rec 2). NG "(ESGE, ACG)" now ESGE only (ACG 2021 has no NG recommendation). Pre-endoscopy
+  PPI now "ESGE suggests considering; ACG no recommendation". Warfarin reversal attributed to ESGE (PCC plus low-dose
+  vitamin K); ACG-CAG 2022 suggests against FFP and vitamin K and makes no PCC recommendation. DOAC reversal: ESGE
+  "consider in severe ongoing bleeding", ACG-CAG suggests against. Baveno VII -> Baveno VIII (matches cirrhosis note),
+  transfusion below 7 g/dL added to variceal line.
+- UNCERTAIN, kept: India series figures (Anand 2014) from abstract only; "upper commoner than lower" (LGIB rising).
+- CROSS-NOTE: `pud-complications` still says aspirin back "by day 3" after high-risk stigmata; ESGE 2021 says
+  "preferably within 3-5 days". Not edited (other chapter); flag to its owner.

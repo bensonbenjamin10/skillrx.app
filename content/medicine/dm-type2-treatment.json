@@ -1,0 +1,1889 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "dm-type2-treatment",
+    "title": "Treating type 2 diabetes: targets, drugs and insulin",
+    "book": "harrisons-21e",
+    "chapter": 403,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Type 2 diabetes treatment",
+      "Metformin",
+      "SGLT2 inhibitors",
+      "GLP-1 receptor agonists",
+      "Tirzepatide",
+      "Basal insulin",
+      "Hypoglycaemia",
+      "Sick day rules",
+      "HbA1c target"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3094,
+      "to": 3103
+    },
+    "guidelines": [
+      "ADA Standards of Care in Diabetes 2026",
+      "ADA/EASD consensus report: management of hyperglycaemia in type 2 diabetes, 2022",
+      "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes 2022",
+      "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in CKD",
+      "IDF-DAR Diabetes and Ramadan Practical Guidelines 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-dmt-hf",
+    "q-dmt-hypo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dmt-goals",
+      "level": 1,
+      "text": "Goals, targets and the first steps",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-goals",
+      "content": [
+        {
+          "text": "Treatment of type 2 diabetes aims to "
+        },
+        {
+          "text": "prevent complications and keep quality of life",
+          "bold": true
+        },
+        {
+          "text": ", not just to lower a number. ADA puts four things first: diabetes self-management education, medical nutrition therapy, physical activity, and care of weight, sleep, smoking and mental health. Activity: "
+        },
+        {
+          "text": "150 minutes a week of moderate exercise",
+          "bold": true
+        },
+        {
+          "text": " over at least 3 days, resistance training twice or thrice a week, and breaking up long sitting every 30 minutes. A "
+        },
+        {
+          "text": "weight loss of 5% or more improves glucose, blood pressure and lipids; 15% or more can put diabetes into remission",
+          "bold": true
+        },
+        {
+          "text": ". Blood pressure, lipids and the kidneys are treated with the same urgency as glucose."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dmt-targets",
+      "caption": "Targets for most non-pregnant adults (ADA 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Target",
+        "Comment"
+      ],
+      "rows": [
+        {
+          "id": "r-a1c",
+          "cells": [
+            "HbA1c",
+            "**Below 7%** for most",
+            "Below 6.5% if reached safely; below 8% if frail, with limited life expectancy or a history of severe hypoglycaemia"
+          ]
+        },
+        {
+          "id": "r-smbg",
+          "cells": [
+            "Capillary glucose",
+            "Before meals 80 to 130 mg/dL; peak after meals below 180",
+            "Set the self-titration of basal insulin to the fasting value"
+          ]
+        },
+        {
+          "id": "r-cgm",
+          "cells": [
+            "CGM",
+            "Time in range (70 to 180) **over 70%**; below 70 under 4%; below 54 under 1%",
+            "Older or high-risk patients: over 50% in range, under 1% below 70"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "Blood pressure",
+            "**Below 130/80 mmHg**",
+            "ACE inhibitor or ARB first if there is albuminuria"
+          ]
+        },
+        {
+          "id": "r-ldl",
+          "cells": [
+            "LDL cholesterol",
+            "**Below 70 mg/dL** (40 to 75 years with risk factors); **below 55** with ASCVD",
+            "Statin for everyone with diabetes aged 40 to 75"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmt-target-pearl",
+      "content": [
+        {
+          "text": "The HbA1c target fits the patient, not the other way round.",
+          "bold": true
+        },
+        {
+          "text": " Tight control early in a young patient leaves a lasting \"legacy\" of fewer complications (UKPDS follow-up); in an old, frail patient on insulin or a sulfonylurea, chasing 7% buys hypoglycaemia, falls and fractures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-remission",
+      "content": [
+        {
+          "text": "Remission",
+          "bold": true
+        },
+        {
+          "text": " is an HbA1c below 6.5% at least 3 months after stopping glucose-lowering drugs (international consensus, 2021). In the "
+        },
+        {
+          "text": "DiRECT",
+          "bold": true
+        },
+        {
+          "text": " trial, a low-calorie total diet replacement (about 850 kcal a day for 12 to 20 weeks) put almost half of people with recent type 2 diabetes into remission at a year, and most of those who lost 15 kg or more. Remission is likeliest early in the disease and needs the weight to stay off. Metabolic surgery is considered for people with diabetes and a BMI of 30 or more (27.5 or more in Asian people) when other measures fail."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dmt-tight-trap",
+      "title": "Where people go wrong: \"lower is always better\"",
+      "content": [
+        {
+          "text": "ACCORD drove HbA1c below 6% in people with long-standing diabetes and high cardiovascular risk: "
+        },
+        {
+          "text": "deaths rose",
+          "bold": true
+        },
+        {
+          "text": ", and severe hypoglycaemia was the clearest harm. Lower HbA1c helps only if it is reached without hypoglycaemia. Today SGLT2 inhibitors and GLP-1 RAs lower glucose with little hypoglycaemia; insulin and sulfonylureas do not."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-remission",
+      "questionId": "q-dmt-remission"
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-target",
+      "questionId": "q-dmt-target"
+    },
+    {
+      "type": "heading",
+      "id": "h-dmt-drugs",
+      "level": 1,
+      "text": "Choosing glucose-lowering drugs",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-framework",
+      "content": [
+        {
+          "text": "ADA 2026 chooses drugs by "
+        },
+        {
+          "text": "the person's heart, kidneys and weight first, and glucose second",
+          "bold": true
+        },
+        {
+          "text": ". Ask three questions before looking at the HbA1c. Established atherosclerotic disease or high cardiovascular risk? Heart failure? Chronic kidney disease? If yes, an "
+        },
+        {
+          "text": "SGLT2 inhibitor and/or a GLP-1 RA with proven benefit is used regardless of HbA1c and regardless of metformin",
+          "bold": true
+        },
+        {
+          "text": ". Where weight loss is a goal, choose an agent with high efficacy for weight: semaglutide or tirzepatide. Otherwise, metformin remains an effective, cheap, safe start. If HbA1c is 1.5% or more above target, start with a combination; if there are catabolic features, start insulin."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-dmt-algorithm",
+      "title": "Choosing the next drug in type 2 diabetes (ADA 2026)",
+      "nodes": [
+        {
+          "id": "n-catabolic",
+          "text": "Weight loss, ketosis, HbA1c above 10% or glucose 300 mg/dL or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Start insulin, with or without other agents; reconsider type 1 or LADA. Simplify once glucose is controlled."
+            },
+            {
+              "label": "No",
+              "to": "n-hf"
+            }
+          ]
+        },
+        {
+          "id": "n-hf",
+          "text": "Heart failure (reduced or preserved ejection fraction)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "SGLT2 inhibitor. Add a GLP-1 RA for obesity-related HFpEF, ASCVD or glucose. Avoid pioglitazone and saxagliptin."
+            },
+            {
+              "label": "No",
+              "to": "n-ckd"
+            }
+          ]
+        },
+        {
+          "id": "n-ckd",
+          "text": "CKD: eGFR below 60 or albumin-creatinine ratio 30 mg/g or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "SGLT2 inhibitor if eGFR is 20 or more, with ACE inhibitor or ARB at maximal tolerated dose. Add a GLP-1 RA with kidney benefit (semaglutide) for glucose or more protection; consider finerenone if albuminuria persists."
+            },
+            {
+              "label": "No",
+              "to": "n-ascvd"
+            }
+          ]
+        },
+        {
+          "id": "n-ascvd",
+          "text": "Established ASCVD or high cardiovascular risk?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "GLP-1 RA or SGLT2 inhibitor with proven cardiovascular benefit, whatever the HbA1c."
+            },
+            {
+              "label": "No",
+              "to": "n-weight"
+            }
+          ]
+        },
+        {
+          "id": "n-weight",
+          "text": "Is weight loss a main goal?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Semaglutide or tirzepatide; add metformin if needed."
+            },
+            {
+              "label": "No",
+              "outcome": "Metformin, then add by efficacy, hypoglycaemia risk, weight effect, cost and access."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dmt-drugs",
+      "caption": "Glucose-lowering drug classes",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Examples",
+        "HbA1c and weight",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-met",
+          "cells": [
+            "Biguanide",
+            "Metformin",
+            "High efficacy; weight neutral",
+            "GI upset (start low, use extended release); **vitamin B12 deficiency**; do not start if eGFR is below 45, stop below 30; lactic acidosis is rare"
+          ]
+        },
+        {
+          "id": "r-su",
+          "cells": [
+            "Sulfonylureas",
+            "Gliclazide, glimepiride, glibenclamide",
+            "High efficacy; weight gain",
+            "**Hypoglycaemia**, worst with glibenclamide and in CKD and old age; effect wanes"
+          ]
+        },
+        {
+          "id": "r-dpp4",
+          "cells": [
+            "DPP-4 inhibitors",
+            "Sitagliptin, vildagliptin, linagliptin, teneligliptin",
+            "Modest; weight neutral",
+            "Well tolerated; saxagliptin raised heart failure admissions; rare pancreatitis and bullous pemphigoid"
+          ]
+        },
+        {
+          "id": "r-tzd",
+          "cells": [
+            "Thiazolidinedione",
+            "Pioglitazone",
+            "High; weight gain",
+            "**Fluid retention: avoid in heart failure**; fractures; helps MASH"
+          ]
+        },
+        {
+          "id": "r-sglt2",
+          "cells": [
+            "SGLT2 inhibitors",
+            "Empagliflozin, dapagliflozin, canagliflozin",
+            "Moderate (less at low eGFR); weight loss",
+            "Genital fungal infection, volume depletion, **euglycaemic DKA**"
+          ]
+        },
+        {
+          "id": "r-glp1",
+          "cells": [
+            "GLP-1 receptor agonists",
+            "Semaglutide (weekly or oral), dulaglutide, liraglutide",
+            "High to very high; weight loss",
+            "Nausea and vomiting, gallstones; avoid with personal or family history of medullary thyroid cancer or MEN2"
+          ]
+        },
+        {
+          "id": "r-tirz",
+          "cells": [
+            "Dual GIP and GLP-1 agonist",
+            "Tirzepatide",
+            "Very high; the most weight loss",
+            "As for GLP-1 RA"
+          ]
+        },
+        {
+          "id": "r-agi",
+          "cells": [
+            "Alpha-glucosidase inhibitors",
+            "Acarbose, voglibose",
+            "Modest; lowers the after-meal peak",
+            "Flatulence; treat a low with glucose, not sugar"
+          ]
+        },
+        {
+          "id": "r-ins",
+          "cells": [
+            "Insulin",
+            "Basal, premixed, prandial",
+            "Highest; weight gain",
+            "Hypoglycaemia; needs teaching and monitoring"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmt-metformin-pearl",
+      "content": [
+        {
+          "text": "Metformin and the kidney:",
+          "bold": true
+        },
+        {
+          "text": " do not start it below an eGFR of 45, reduce to at most 1 g a day between 30 and 45, and stop below 30. Hold it on the day of iodinated contrast if eGFR is 30 to 60 or the patient is unwell. Check "
+        },
+        {
+          "text": "vitamin B12",
+          "bold": true
+        },
+        {
+          "text": " periodically on long-term metformin, especially with neuropathy or anaemia."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-hf",
+      "questionId": "q-dmt-hf"
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-sglt2",
+      "content": [
+        {
+          "text": "SGLT2 inhibitors",
+          "bold": true
+        },
+        {
+          "text": " block glucose and sodium reabsorption in the proximal tubule. Their glucose-lowering effect fades as eGFR falls below about 45, "
+        },
+        {
+          "text": "but their heart and kidney protection does not",
+          "bold": true
+        },
+        {
+          "text": ": start them for kidney protection down to an eGFR of 20, and continue until dialysis or transplant. An early dip in eGFR of up to about 30% after starting is expected (the pressure inside the glomerulus falls) and is not a reason to stop. They can cause "
+        },
+        {
+          "text": "euglycaemic DKA",
+          "bold": true
+        },
+        {
+          "text": ": stop them "
+        },
+        {
+          "text": "3 days before planned surgery",
+          "bold": true
+        },
+        {
+          "text": " (4 days for ertugliflozin) and during acute illness, and check ketones in an unwell patient even if glucose is normal. The Diabetic ketoacidosis note covers its treatment."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dmt-egfr-trap",
+      "title": "Where people go wrong: stopping the SGLT2 inhibitor too soon",
+      "content": [
+        {
+          "text": "Two common errors. Stopping it because eGFR fell from 50 to 42 after starting: "
+        },
+        {
+          "text": "that dip is expected and protective",
+          "bold": true
+        },
+        {
+          "text": "; recheck, and stop only if the fall exceeds about 30% or there is volume depletion. Stopping it because \"it no longer lowers sugar\" once eGFR is below 45: "
+        },
+        {
+          "text": "the kidney and heart benefit is independent of glucose",
+          "bold": true
+        },
+        {
+          "text": ". Add another agent for glucose; keep the SGLT2 inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-ckd",
+      "questionId": "q-dmt-ckd"
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-glp1",
+      "content": [
+        {
+          "text": "GLP-1 receptor agonists",
+          "bold": true
+        },
+        {
+          "text": " (semaglutide, dulaglutide, liraglutide) and "
+        },
+        {
+          "text": "tirzepatide",
+          "bold": true
+        },
+        {
+          "text": " give the largest falls in HbA1c and weight of any non-insulin drug: tirzepatide often 10% to 15% of body weight in type 2 diabetes. Several cut major cardiovascular events (LEADER, SUSTAIN-6, REWIND); injectable semaglutide slowed kidney disease (FLOW) and oral semaglutide cut cardiovascular events (SOUL). Titrate slowly to limit nausea. Stop if pancreatitis is suspected. Rapid HbA1c falls can worsen established diabetic retinopathy, so "
+        },
+        {
+          "text": "examine the eyes before starting",
+          "bold": true
+        },
+        {
+          "text": " in patients with retinopathy. They slow gastric emptying: tell the anaesthetist before surgery. Do not combine them with a DPP-4 inhibitor, which adds nothing."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmt-injectable-pearl",
+      "content": [
+        {
+          "text": "When an injectable is needed, try a GLP-1 RA or tirzepatide before insulin",
+          "bold": true
+        },
+        {
+          "text": " in most people with type 2 diabetes: a similar fall in HbA1c, weight loss instead of gain, and little hypoglycaemia."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-glp1",
+      "questionId": "q-dmt-glp1"
+    },
+    {
+      "type": "heading",
+      "id": "h-dmt-insulin",
+      "level": 1,
+      "text": "Insulin, hypoglycaemia and sick days",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-when-insulin",
+      "content": [
+        {
+          "text": "When to start insulin in type 2 diabetes:",
+          "bold": true
+        },
+        {
+          "text": " at diagnosis if there is weight loss, ketosis, HbA1c above 10% or glucose of 300 mg/dL or more; when the HbA1c stays above target on other agents; in pregnancy; in hospital and acute illness; and when kidney or liver failure rules out oral drugs. When an injectable is needed, ADA prefers a "
+        },
+        {
+          "text": "GLP-1 RA before insulin",
+          "bold": true
+        },
+        {
+          "text": " in most people. "
+        },
+        {
+          "text": "Basal insulin first",
+          "bold": true
+        },
+        {
+          "text": ": 10 units a day, or 0.1 to 0.2 units/kg, of glargine or degludec at any fixed time, or NPH at bedtime. Keep metformin, the SGLT2 inhibitor and the GLP-1 RA; reduce or stop a sulfonylurea. "
+        },
+        {
+          "text": "Raise by 2 units every 3 days",
+          "bold": true
+        },
+        {
+          "text": " to a fasting glucose of 80 to 130 mg/dL; if any reading is below 70, cut the dose by 10% to 20%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-overbasal",
+      "content": [
+        {
+          "text": "Over-basalisation",
+          "bold": true
+        },
+        {
+          "text": ": pushing basal insulin to fix a high HbA1c driven by after-meal peaks. Suspect it when basal insulin is "
+        },
+        {
+          "text": "above about 0.5 units/kg a day",
+          "bold": true
+        },
+        {
+          "text": ", the bedtime-to-morning glucose difference is 50 mg/dL or more, or there are night-time lows. The fix is not more basal insulin but "
+        },
+        {
+          "text": "adding a GLP-1 RA (or a fixed basal-GLP-1 combination), or one prandial dose before the largest meal",
+          "bold": true
+        },
+        {
+          "text": " (4 units or 10% of the basal dose), building up to basal-bolus if needed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-hypo",
+      "content": [
+        {
+          "text": "Hypoglycaemia levels",
+          "bold": true
+        },
+        {
+          "text": ": level 1 is glucose below 70 mg/dL; level 2 below 54 mg/dL; level 3 is any severe event with altered mental or physical state needing help from another person. An alert patient takes "
+        },
+        {
+          "text": "15 to 20 g of fast glucose, rechecks in 15 minutes, repeats if still below 70",
+          "bold": true
+        },
+        {
+          "text": ", then eats. A patient who cannot swallow gets "
+        },
+        {
+          "text": "glucagon",
+          "bold": true
+        },
+        {
+          "text": " (1 mg intramuscular or subcutaneous, or 3 mg intranasal) or "
+        },
+        {
+          "text": "intravenous glucose",
+          "bold": true
+        },
+        {
+          "text": " (for example 100 to 200 mL of 10% dextrose, or 25 to 50 mL of 50%). Every level 2 or 3 event means the regimen is reviewed. Repeated lows blunt the warning symptoms (hypoglycaemia unawareness); strict avoidance of lows for 2 to 3 weeks restores them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-overbasal",
+      "questionId": "q-dmt-overbasal"
+    },
+    {
+      "type": "trap",
+      "id": "b-dmt-su-trap",
+      "title": "Where people go wrong: sending home a sulfonylurea hypoglycaemia",
+      "content": [
+        {
+          "text": "An old man with CKD on glibenclamide is found drowsy with a glucose of 40 mg/dL and wakes with intravenous dextrose. Sending him home is the mistake. "
+        },
+        {
+          "text": "Sulfonylurea hypoglycaemia recurs for 24 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": ", longer in CKD, as the drug and its active metabolites linger. Admit, run a dextrose infusion with frequent checks, and use "
+        },
+        {
+          "text": "octreotide",
+          "bold": true
+        },
+        {
+          "text": " for recurrent lows. Then stop glibenclamide for good; gliclazide or a non-sulfonylurea is safer in older and kidney patients."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-dmt-sadmans",
+      "mnemonic": "SADMANS",
+      "expansion": [
+        {
+          "text": "Drugs to pause on a sick day with vomiting, diarrhoea or fever and poor intake: "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "ulfonylureas, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "CE inhibitors, "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "iuretics, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "etformin, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "RBs, "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "SAIDs, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "GLT2 inhibitors. Restart once eating and drinking for 24 to 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-hypo",
+      "questionId": "q-dmt-hypo"
+    },
+    {
+      "type": "pearl",
+      "id": "b-dmt-sick-pearl",
+      "content": [
+        {
+          "text": "Never stop basal insulin on a sick day.",
+          "bold": true
+        },
+        {
+          "text": " Illness raises insulin needs; check glucose every 2 to 4 hours and ketones if glucose is high or the patient is on an SGLT2 inhibitor; keep drinking; seek help early for vomiting, ketones or drowsiness."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-dmt-lesson",
+      "title": "Type 2 diabetes after a heart attack",
+      "minutes": 6,
+      "reason": "Choosing diabetes drugs is a sequence of decisions: which drugs protect this patient, which to add, how to start and titrate insulin, and what to do with a low. Making each call teaches the order better than reading it.",
+      "intro": "Walk one patient through a year of treatment decisions, from the clinic visit to his first hypoglycaemia.",
+      "case": [
+        {
+          "text": "A 52-year-old bank manager in Bengaluru has had type 2 diabetes for 7 years. He takes "
+        },
+        {
+          "text": "metformin 1 g twice daily and glimepiride 2 mg",
+          "bold": true
+        },
+        {
+          "text": ". HbA1c "
+        },
+        {
+          "text": "9.1%",
+          "bold": true
+        },
+        {
+          "text": ", BMI 27 kg/m2, "
+        },
+        {
+          "text": "an MI 18 months ago",
+          "bold": true
+        },
+        {
+          "text": ", eGFR 68 mL/min/1.73 m2, urine albumin-creatinine ratio "
+        },
+        {
+          "text": "120 mg/g",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort these drugs: proven to cut his cardiovascular or kidney risk, or lowers glucose without that proof?",
+          "hint": "Think of the outcome trials, not the HbA1c fall.",
+          "why": [
+            {
+              "text": "SGLT2 inhibitors (EMPA-REG OUTCOME, DECLARE, CREDENCE, DAPA-CKD) and GLP-1 receptor agonists (LEADER, SUSTAIN-6, REWIND, FLOW) cut cardiovascular or kidney events. Sulfonylureas, DPP-4 inhibitors and acarbose lower glucose but have no such benefit."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-protect",
+              "label": "Proven heart or kidney benefit"
+            },
+            {
+              "id": "bin-glucose",
+              "label": "Glucose only"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-empa",
+              "text": "Empagliflozin",
+              "bin": "bin-protect",
+              "why": "An SGLT2 inhibitor: fewer cardiovascular deaths, less heart failure and slower kidney decline."
+            },
+            {
+              "id": "it-dapa",
+              "text": "Dapagliflozin",
+              "bin": "bin-protect",
+              "why": "An SGLT2 inhibitor with heart failure and kidney outcome benefit (DAPA-HF, DAPA-CKD)."
+            },
+            {
+              "id": "it-sema",
+              "text": "Weekly injectable semaglutide",
+              "bin": "bin-protect",
+              "why": "A GLP-1 RA that cut major cardiovascular events (SUSTAIN-6) and kidney events (FLOW)."
+            },
+            {
+              "id": "it-glim",
+              "text": "Glimepiride",
+              "bin": "bin-glucose",
+              "why": "Lowers glucose cheaply, with hypoglycaemia and weight gain; no outcome benefit."
+            },
+            {
+              "id": "it-sita",
+              "text": "Sitagliptin",
+              "bin": "bin-glucose",
+              "why": "Cardiovascularly neutral in TECOS: safe, but no benefit."
+            },
+            {
+              "id": "it-acarbose",
+              "text": "Acarbose",
+              "bin": "bin-glucose",
+              "why": "Lowers the after-meal peak; no proven cardiovascular or kidney benefit."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-add",
+          "prompt": "What should be added now?",
+          "hint": "His MI and albuminuria decide, not his HbA1c.",
+          "why": [
+            {
+              "text": "With established ASCVD and albuminuric CKD, ADA advises an "
+            },
+            {
+              "text": "SGLT2 inhibitor and/or a GLP-1 RA with proven benefit, whatever the HbA1c",
+              "bold": true
+            },
+            {
+              "text": ". Here an SGLT2 inhibitor covers both heart and kidney; a GLP-1 RA can be added for glucose, weight and further protection."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-sglt2",
+              "text": "Add an SGLT2 inhibitor such as empagliflozin or dapagliflozin",
+              "right": true
+            },
+            {
+              "id": "op-glim",
+              "text": "Increase glimepiride to 4 mg",
+              "why": "Lowers glucose but adds hypoglycaemia and weight, and protects neither heart nor kidney."
+            },
+            {
+              "id": "op-sita",
+              "text": "Add sitagliptin",
+              "why": "Safe but neutral for the heart and kidney; it wastes the chance to protect them."
+            },
+            {
+              "id": "op-wait",
+              "text": "Reinforce diet and recheck in 3 months",
+              "why": "His HbA1c is 2% above target and he has had an MI: waiting adds risk."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-insulin",
+          "prompt": "A year later, on metformin, empagliflozin and weekly semaglutide, his HbA1c is 8.2% and fasting glucose about 170 mg/dL. Put the start of basal insulin in order.",
+          "hint": "Start low, test daily, titrate, then judge.",
+          "why": [
+            {
+              "text": "Start basal insulin at "
+            },
+            {
+              "text": "10 units (or 0.1 to 0.2 units/kg) once daily",
+              "bold": true
+            },
+            {
+              "text": ", keep the other drugs, and teach self-titration: "
+            },
+            {
+              "text": "raise by 2 units every 3 days",
+              "bold": true
+            },
+            {
+              "text": " until the fasting glucose is 80 to 130 mg/dL. Judge the result on HbA1c after about 3 months."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-start",
+              "text": "Start insulin glargine 10 units once daily, keeping metformin, empagliflozin and semaglutide"
+            },
+            {
+              "id": "o-check",
+              "text": "Check fasting capillary glucose every morning"
+            },
+            {
+              "id": "o-titrate",
+              "text": "Add 2 units every 3 days while fasting glucose stays above 130 mg/dL"
+            },
+            {
+              "id": "o-review",
+              "text": "Recheck HbA1c after about 3 months"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-hypo",
+          "prompt": "Six weeks later, on 26 units and still on glimepiride, he wakes sweaty and shaky with a meter reading of 58 mg/dL. What does he do now, and what do you change?",
+          "adds": [
+            {
+              "text": "Fasting glucose 58 mg/dL at 6 am, sweating and tremor, fully alert."
+            }
+          ],
+          "why": [
+            {
+              "text": "A reading below 70 is level 1 hypoglycaemia and below 54 is level 2. He can swallow, so oral glucose is enough. The cause is a sulfonylurea on top of titrated basal insulin."
+            }
+          ],
+          "answer": [
+            {
+              "text": "15 g of fast glucose",
+              "bold": true
+            },
+            {
+              "text": " (3 to 4 glucose tablets or about 150 mL of juice), recheck in 15 minutes and repeat if still below 70, then eat. Then "
+            },
+            {
+              "text": "stop glimepiride",
+              "bold": true
+            },
+            {
+              "text": " and cut the insulin dose by 10% to 20%."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "In type 2 diabetes with established cardiovascular disease, heart failure or CKD, add an SGLT2 inhibitor or a GLP-1 RA with proven benefit whatever the HbA1c; sulfonylureas, DPP-4 inhibitors and acarbose lower glucose without that benefit. If HbA1c stays above target, start basal insulin at 10 units or 0.1 to 0.2 units/kg, keep metformin, the SGLT2 inhibitor and the GLP-1 RA, and raise the dose by 2 units every 3 days to a fasting glucose of 80 to 130 mg/dL. For a glucose below 70 mg/dL in an alert patient, give 15 g of fast glucose and recheck in 15 minutes; stop the sulfonylurea and reduce the insulin by 10% to 20%."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-sickday",
+      "questionId": "q-dmt-sickday"
+    },
+    {
+      "type": "heading",
+      "id": "h-dmt-india",
+      "level": 1,
+      "text": "India: cost, practice and the whole patient",
+      "minutes": 5
+    },
+    {
+      "type": "india",
+      "id": "b-dmt-india-rssdi",
+      "content": [
+        {
+          "text": "RSSDI 2022",
+          "bold": true
+        },
+        {
+          "text": " broadly matches ADA, with Indian realities. Metformin is first line for most; "
+        },
+        {
+          "text": "early combination therapy",
+          "bold": true
+        },
+        {
+          "text": " is encouraged because many Indians present with high HbA1c; sulfonylureas remain acceptable low-cost options, with gliclazide or glimepiride preferred to glibenclamide; DPP-4 inhibitors, including teneligliptin and vildagliptin, are widely used and cheap; SGLT2 inhibitors and GLP-1 RAs for heart, kidney and weight. "
+        },
+        {
+          "text": "Premixed insulin twice daily",
+          "bold": true
+        },
+        {
+          "text": " is common in Indian practice and acceptable where meals are regular; basal-first suits most new starters."
+        }
+      ],
+      "sources": [
+        "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes 2022",
+        "RSSDI-ESI Clinical Practice Recommendations for the Management of Type 2 Diabetes Mellitus 2020"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dmt-india-cost",
+      "content": [
+        {
+          "text": "Cost decides adherence. Under the "
+        },
+        {
+          "text": "national NCD programme, metformin, glimepiride and insulin are free",
+          "bold": true
+        },
+        {
+          "text": " at Ayushman Arogya Mandirs and district NCD clinics, and Jan Aushadhi stores sell generics cheaply. Generic sitagliptin, dapagliflozin and empagliflozin have brought "
+        },
+        {
+          "text": "SGLT2 inhibitors and DPP-4 inhibitors within reach",
+          "bold": true
+        },
+        {
+          "text": " of many patients, and generic semaglutide is arriving as its Indian patent ends. Human NPH and premixed insulin cost far less than analogues. Ask what the patient can afford every month, not just this month."
+        }
+      ],
+      "sources": [
+        "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD) operational guidelines",
+        "Pradhan Mantri Bhartiya Janaushadhi Pariyojana"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dmt-fasting",
+      "content": [
+        {
+          "text": "Religious fasting",
+          "bold": true
+        },
+        {
+          "text": " (Ramadan, Navratri, Ekadashi, Karva Chauth) is common. Assess risk before the fast (the IDF-DAR risk score): those on insulin with recent hypoglycaemia or poor control are at high risk. Move a sulfonylurea to the main meal and prefer gliclazide; reduce basal insulin by about 15% to 30%; continue metformin with meals; take care with SGLT2 inhibitors because of dehydration. "
+        },
+        {
+          "text": "Break the fast",
+          "bold": true
+        },
+        {
+          "text": " for glucose below 70 or above 300 mg/dL, or for symptoms."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dmt-bundle",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-statin",
+          "text": [
+            {
+              "text": "Statin",
+              "bold": true
+            },
+            {
+              "text": " for everyone 40 to 75; high intensity with ASCVD or high risk."
+            }
+          ]
+        },
+        {
+          "id": "i-aspirin",
+          "text": [
+            {
+              "text": "Aspirin",
+              "bold": true
+            },
+            {
+              "text": " for secondary prevention; in primary prevention only after weighing bleeding risk."
+            }
+          ]
+        },
+        {
+          "id": "i-kidney",
+          "text": [
+            {
+              "text": "eGFR and urine albumin-creatinine ratio",
+              "bold": true
+            },
+            {
+              "text": " every year; ACE inhibitor or ARB for albuminuria."
+            }
+          ]
+        },
+        {
+          "id": "i-eye",
+          "text": [
+            {
+              "text": "Dilated eye examination or retinal photograph",
+              "bold": true
+            },
+            {
+              "text": " at diagnosis, then every 1 to 2 years."
+            }
+          ]
+        },
+        {
+          "id": "i-feet",
+          "text": [
+            {
+              "text": "Foot check",
+              "bold": true
+            },
+            {
+              "text": " every visit for high-risk feet, and a monofilament test at least yearly."
+            }
+          ]
+        },
+        {
+          "id": "i-b12",
+          "text": [
+            {
+              "text": "Vitamin B12",
+              "bold": true
+            },
+            {
+              "text": " periodically on metformin, earlier with neuropathy or anaemia."
+            }
+          ]
+        },
+        {
+          "id": "i-vaccines",
+          "text": [
+            {
+              "text": "Vaccines",
+              "bold": true
+            },
+            {
+              "text": ": influenza yearly, pneumococcal, hepatitis B, and others as advised."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dmt-india-trap",
+      "title": "Where people go wrong: myths that stop treatment",
+      "content": [
+        {
+          "text": "\"Metformin damages the kidneys\", \"insulin means the end stage\", and \"a herbal powder can replace tablets\" all lead patients to stop effective treatment. "
+        },
+        {
+          "text": "Metformin does not harm the kidneys; it is only reduced or stopped when the kidneys fail for other reasons.",
+          "bold": true
+        },
+        {
+          "text": " Insulin is a hormone the body is short of, not a last resort. Say this plainly at diagnosis, and ask at every visit what the patient actually takes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-dmt-q-b12",
+      "questionId": "q-dmt-b12"
+    },
+    {
+      "type": "summary",
+      "id": "b-dmt-summary",
+      "points": [
+        {
+          "id": "p-target",
+          "text": [
+            {
+              "text": "HbA1c below 7% for most; below 8% for the frail; time in range over 70%."
+            }
+          ]
+        },
+        {
+          "id": "p-lifestyle",
+          "text": [
+            {
+              "text": "5% weight loss helps; 15% can bring remission (HbA1c below 6.5% for 3 months off drugs)."
+            }
+          ]
+        },
+        {
+          "id": "p-cardiorenal",
+          "text": [
+            {
+              "text": "ASCVD, heart failure or CKD: SGLT2 inhibitor and/or GLP-1 RA with proven benefit, whatever the HbA1c."
+            }
+          ]
+        },
+        {
+          "id": "p-metformin",
+          "text": [
+            {
+              "text": "Metformin: do not start below eGFR 45, stop below 30, check B12."
+            }
+          ]
+        },
+        {
+          "id": "p-sglt2",
+          "text": [
+            {
+              "text": "SGLT2 inhibitors protect kidneys down to eGFR 20; expect an early dip; stop 3 days before surgery for euglycaemic DKA."
+            }
+          ]
+        },
+        {
+          "id": "p-glp1",
+          "text": [
+            {
+              "text": "GLP-1 RA and tirzepatide: most HbA1c and weight loss; not with medullary thyroid cancer or MEN2."
+            }
+          ]
+        },
+        {
+          "id": "p-insulin",
+          "text": [
+            {
+              "text": "Basal insulin 10 units or 0.1 to 0.2 units/kg, up 2 units every 3 days to fasting 80 to 130; above 0.5 units/kg, add a GLP-1 RA or prandial dose."
+            }
+          ]
+        },
+        {
+          "id": "p-hypo",
+          "text": [
+            {
+              "text": "Low: 15 g glucose, recheck in 15 minutes. Sulfonylurea lows recur: admit."
+            }
+          ]
+        },
+        {
+          "id": "p-sick",
+          "text": [
+            {
+              "text": "Sick day: pause SADMANS drugs, never stop basal insulin, check ketones."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: early combinations, low-cost generics and free drugs under NP-NCD; address the myths."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dmt-target",
+      "stem": "An 82-year-old woman with type 2 diabetes, moderate dementia and two falls this year takes gliclazide and basal insulin. Her HbA1c is 7.4%. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intensify insulin to reach an HbA1c below 7%"
+        },
+        {
+          "key": "B",
+          "text": "Accept an HbA1c below 8% and simplify to avoid hypoglycaemia"
+        },
+        {
+          "key": "C",
+          "text": "Add a DPP-4 inhibitor to reach 6.5%"
+        },
+        {
+          "key": "D",
+          "text": "Stop all glucose-lowering drugs"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "7% is the usual target, but in a frail patient with falls it costs hypoglycaemia and fractures.",
+          "C": "A DPP-4 inhibitor does not cause lows, but 6.5% is the wrong goal for her.",
+          "D": "Stopping everything risks symptomatic hyperglycaemia and hyperosmolar states."
+        },
+        "whyRight": "For frail older adults with limited life expectancy, ADA accepts an HbA1c below 8% and asks for de-intensification of drugs that cause hypoglycaemia, such as sulfonylureas and insulin.",
+        "memoryCues": [
+          "Frail and falling: below 8%, and stop the lows."
+        ],
+        "allOptions": {
+          "A": "Harms through hypoglycaemia.",
+          "B": "Correct.",
+          "C": "Wrong target.",
+          "D": "Too far."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "type 2 diabetes",
+        "targets",
+        "older adults"
+      ],
+      "teaches": [
+        "b-dmt-targets",
+        "b-dmt-target-pearl"
+      ]
+    },
+    {
+      "id": "q-dmt-remission",
+      "stem": "A 44-year-old man diagnosed with type 2 diabetes 18 months ago lost 16 kg on a supervised low-calorie diet. Metformin was stopped 4 months ago and his HbA1c is now 6.1%. How should his status be described?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cured: no follow-up needed"
+        },
+        {
+          "key": "B",
+          "text": "Diabetes in remission"
+        },
+        {
+          "key": "C",
+          "text": "Prediabetes"
+        },
+        {
+          "key": "D",
+          "text": "Controlled diabetes on diet"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cure feels right after normal results, but beta-cell function and risk remain and diabetes often returns if weight is regained.",
+          "C": "His HbA1c is in the prediabetes range, but the consensus term for someone with diagnosed diabetes is remission.",
+          "D": "Diet control describes ongoing disease; HbA1c below 6.5% for 3 months off drugs is remission."
+        },
+        "whyRight": "Remission means HbA1c below 6.5% at least 3 months after stopping glucose-lowering drugs. He still needs yearly HbA1c and screening for complications.",
+        "memoryCues": [
+          "Below 6.5, three months, no drugs: remission."
+        ],
+        "allOptions": {
+          "A": "Not cured; keep checking.",
+          "B": "Correct.",
+          "C": "Not the term used.",
+          "D": "Remission is the defined state."
+        },
+        "references": [
+          {
+            "source": "Riddle MC et al. Consensus report: definition and interpretation of remission in type 2 diabetes. Diabetes Care 2021"
+          },
+          {
+            "source": "Lean MEJ et al. DiRECT. Lancet 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "remission",
+        "type 2 diabetes"
+      ],
+      "teaches": [
+        "b-dmt-remission"
+      ]
+    },
+    {
+      "id": "q-dmt-hf",
+      "stem": "A 63-year-old man with type 2 diabetes and heart failure with an ejection fraction of 30% takes metformin. His HbA1c is 7.6% and eGFR 58. Which drug should be added?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pioglitazone"
+        },
+        {
+          "key": "B",
+          "text": "Saxagliptin"
+        },
+        {
+          "key": "C",
+          "text": "Dapagliflozin"
+        },
+        {
+          "key": "D",
+          "text": "Glimepiride"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pioglitazone lowers HbA1c well, but it retains fluid and worsens heart failure.",
+          "B": "A DPP-4 inhibitor seems gentle, but saxagliptin raised heart failure admissions.",
+          "D": "A sulfonylurea is cheap and effective, but has no heart failure benefit and adds hypoglycaemia."
+        },
+        "whyRight": "In heart failure, an SGLT2 inhibitor reduces heart failure admissions and cardiovascular death whatever the HbA1c, and lowers glucose too.",
+        "memoryCues": [
+          "Heart failure: SGLT2 inhibitor; never pioglitazone."
+        ],
+        "allOptions": {
+          "A": "Worsens heart failure.",
+          "B": "Heart failure signal.",
+          "C": "Correct.",
+          "D": "No heart benefit."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "DAPA-HF. McMurray JJV et al. N Engl J Med 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "heart failure",
+        "sglt2 inhibitors"
+      ],
+      "teaches": [
+        "b-dmt-algorithm",
+        "b-dmt-drugs"
+      ]
+    },
+    {
+      "id": "q-dmt-ckd",
+      "stem": "A 58-year-old woman with type 2 diabetes has an eGFR of 34 mL/min/1.73 m2 and a urine albumin-creatinine ratio of 480 mg/g. She takes telmisartan at full dose and metformin 500 mg twice daily. HbA1c is 7.2%. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop metformin and start glimepiride"
+        },
+        {
+          "key": "B",
+          "text": "Add an SGLT2 inhibitor"
+        },
+        {
+          "key": "C",
+          "text": "Add a second ARB"
+        },
+        {
+          "key": "D",
+          "text": "No change: her HbA1c is near target"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Metformin at 1 g a day is allowed at eGFR 30 to 45, and a sulfonylurea in CKD adds hypoglycaemia without kidney benefit.",
+          "C": "Dual renin-angiotensin blockade raises potassium and AKI without benefit.",
+          "D": "Her HbA1c is fine, but kidney protection is given regardless of HbA1c."
+        },
+        "whyRight": "With albuminuric CKD and eGFR 20 or more, an SGLT2 inhibitor slows progression and cuts cardiovascular events, whatever the HbA1c. Keep the ARB and metformin at a reduced dose.",
+        "memoryCues": [
+          "CKD with albuminuria: ARB plus SGLT2 inhibitor down to eGFR 20."
+        ],
+        "allOptions": {
+          "A": "Wrong on both counts.",
+          "B": "Correct.",
+          "C": "Harmful combination.",
+          "D": "Misses kidney protection."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in CKD"
+          },
+          {
+            "source": "DAPA-CKD. Heerspink HJL et al. N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ckd",
+        "sglt2 inhibitors"
+      ],
+      "teaches": [
+        "b-dmt-sglt2"
+      ]
+    },
+    {
+      "id": "q-dmt-glp1",
+      "stem": "A 47-year-old woman with type 2 diabetes and a BMI of 34 is being considered for weekly semaglutide. Which history rules it out?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gallstones removed 5 years ago"
+        },
+        {
+          "key": "B",
+          "text": "Her brother had medullary thyroid carcinoma with MEN2"
+        },
+        {
+          "key": "C",
+          "text": "Hypothyroidism on levothyroxine"
+        },
+        {
+          "key": "D",
+          "text": "eGFR of 40 mL/min/1.73 m2"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "GLP-1 RAs raise the risk of gallstones, but past cholecystectomy is no contraindication.",
+          "C": "Any thyroid disease can sound like a bar, but only medullary carcinoma or MEN2 is.",
+          "D": "Kidney disease is no bar; semaglutide slowed kidney disease in FLOW."
+        },
+        "whyRight": "GLP-1 RAs and tirzepatide are contraindicated with a personal or family history of medullary thyroid carcinoma or MEN2, from C-cell tumours seen in rodents.",
+        "memoryCues": [
+          "GLP-1 RA: no MTC, no MEN2."
+        ],
+        "allOptions": {
+          "A": "Not a contraindication.",
+          "B": "Correct.",
+          "C": "Not a contraindication.",
+          "D": "Not a contraindication."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "glp-1 receptor agonists",
+        "safety"
+      ],
+      "teaches": [
+        "b-dmt-drugs",
+        "b-dmt-glp1"
+      ]
+    },
+    {
+      "id": "q-dmt-overbasal",
+      "stem": "A 60-year-old man weighing 70 kg takes 55 units of insulin glargine daily with metformin. Fasting glucose is 100 to 120 mg/dL, but HbA1c is 8.6% and he has had two night-time lows. What is the best change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase glargine by 10%"
+        },
+        {
+          "key": "B",
+          "text": "Add a GLP-1 RA, or a prandial dose before the largest meal, and reduce glargine"
+        },
+        {
+          "key": "C",
+          "text": "Switch glargine to NPH twice daily"
+        },
+        {
+          "key": "D",
+          "text": "Add glimepiride"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high HbA1c tempts more basal insulin, but his fasting value is already at target and he is having lows.",
+          "C": "Changing the basal insulin does not address the after-meal peaks.",
+          "D": "A sulfonylurea adds more hypoglycaemia on top of night-time lows."
+        },
+        "whyRight": "At almost 0.8 units/kg with a normal fasting glucose and lows, he is over-basalised. The high HbA1c comes from after-meal glucose: add a GLP-1 RA or a prandial dose, and lower the basal dose.",
+        "memoryCues": [
+          "Fasting fine, HbA1c high, basal over 0.5 units/kg: treat the meals."
+        ],
+        "allOptions": {
+          "A": "Worsens lows.",
+          "B": "Correct.",
+          "C": "Wrong target.",
+          "D": "More lows."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "ADA/EASD consensus report: management of hyperglycaemia in type 2 diabetes, 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "insulin",
+        "type 2 diabetes"
+      ],
+      "teaches": [
+        "b-dmt-overbasal"
+      ]
+    },
+    {
+      "id": "q-dmt-hypo",
+      "stem": "A 76-year-old man with CKD on glibenclamide is brought in drowsy with a glucose of 38 mg/dL. He wakes fully after 50 mL of 50% dextrose. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discharge with advice to eat regularly"
+        },
+        {
+          "key": "B",
+          "text": "Admit for a dextrose infusion and frequent glucose checks for at least 24 hours"
+        },
+        {
+          "key": "C",
+          "text": "Give glucagon and discharge"
+        },
+        {
+          "key": "D",
+          "text": "Halve the glibenclamide dose and review in a week"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He looks well now, but sulfonylurea lows recur for a day or more, longer with CKD.",
+          "C": "Glucagon works briefly and also stimulates insulin release in sulfonylurea poisoning; it does not prevent recurrence.",
+          "D": "Halving the dose keeps a dangerous drug in a kidney patient."
+        },
+        "whyRight": "Sulfonylurea hypoglycaemia recurs as the drug persists. Admit, infuse dextrose with frequent checks, use octreotide for recurrent lows, and stop glibenclamide.",
+        "memoryCues": [
+          "Sulfonylurea low: admit, it comes back."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Short-acting; unsafe.",
+          "D": "Keeps the culprit."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoglycaemia",
+        "sulfonylureas"
+      ],
+      "teaches": [
+        "b-dmt-hypo",
+        "b-dmt-su-trap"
+      ]
+    },
+    {
+      "id": "q-dmt-sickday",
+      "stem": "A 50-year-old woman on metformin, empagliflozin and basal insulin has gastroenteritis with vomiting for a day. Her glucose is 190 mg/dL. Which advice is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop all diabetes medicines until she can eat"
+        },
+        {
+          "key": "B",
+          "text": "Pause metformin and empagliflozin, keep basal insulin, check ketones and drink fluids"
+        },
+        {
+          "key": "C",
+          "text": "Continue all medicines unchanged"
+        },
+        {
+          "key": "D",
+          "text": "Stop insulin because she is not eating"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stopping everything seems safe when not eating, but without insulin she can develop ketoacidosis.",
+          "C": "Continuing metformin and the SGLT2 inhibitor during dehydration risks lactic acidosis, AKI and euglycaemic DKA.",
+          "D": "Stopping insulin is the classic route to DKA; illness raises insulin needs."
+        },
+        "whyRight": "Sick-day rules: pause metformin and SGLT2 inhibitors (SADMANS), never stop basal insulin, test glucose and ketones often, and seek help if vomiting persists or ketones rise. A modest glucose does not exclude DKA on an SGLT2 inhibitor.",
+        "memoryCues": [
+          "SADMANS pause; basal insulin stays."
+        ],
+        "allOptions": {
+          "A": "Risks DKA.",
+          "B": "Correct.",
+          "C": "Risks AKI and DKA.",
+          "D": "Risks DKA."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          },
+          {
+            "source": "2024 ADA/EASD/JBDS/AACE/DTS consensus on hyperglycaemic crises in adults"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sick day",
+        "dka"
+      ],
+      "teaches": [
+        "b-dmt-sadmans"
+      ]
+    },
+    {
+      "id": "q-dmt-b12",
+      "stem": "A 64-year-old man has taken metformin for 12 years. He has numb feet, a sore tongue and an MCV of 108 fL. What should be checked first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum vitamin B12"
+        },
+        {
+          "key": "B",
+          "text": "Nerve conduction studies only"
+        },
+        {
+          "key": "C",
+          "text": "Serum lactate"
+        },
+        {
+          "key": "D",
+          "text": "Thyroid antibodies"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Diabetic neuropathy is the obvious label, but macrocytosis and glossitis point to a treatable cause.",
+          "C": "Lactic acidosis is the feared metformin effect, but it causes acute illness, not numb feet over months.",
+          "D": "Autoimmune thyroid disease can cause macrocytosis, but long-term metformin makes B12 deficiency far likelier."
+        },
+        "whyRight": "Long-term metformin lowers B12 absorption. Neuropathy, glossitis and macrocytosis call for a B12 level; ADA advises periodic B12 checks on metformin.",
+        "memoryCues": [
+          "Metformin years plus numb feet: check B12."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses the treatable cause.",
+          "C": "Wrong clinical picture.",
+          "D": "Less likely."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "metformin",
+        "vitamin b12"
+      ],
+      "teaches": [
+        "b-dmt-bundle"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dmt-a1c-target",
+      "front": "HbA1c targets (ADA)?",
+      "back": "Below 7% for most; below 6.5% if safe; below 8% if frail, limited life expectancy or severe hypoglycaemia.",
+      "sourceBlockId": "b-dmt-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-tir",
+      "front": "CGM targets?",
+      "back": "Time in range 70 to 180 over 70%; below 70 under 4%; below 54 under 1%.",
+      "sourceBlockId": "b-dmt-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-ldl",
+      "front": "LDL targets in diabetes?",
+      "back": "Below 70 mg/dL (40 to 75 with risk factors); below 55 with ASCVD.",
+      "sourceBlockId": "b-dmt-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-remission",
+      "front": "Definition of type 2 diabetes remission?",
+      "back": "HbA1c below 6.5% at least 3 months after stopping glucose-lowering drugs.",
+      "sourceBlockId": "b-dmt-remission",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-cardiorenal",
+      "front": "Diabetes with ASCVD, heart failure or CKD: which drugs?",
+      "back": "SGLT2 inhibitor and/or GLP-1 RA with proven benefit, whatever the HbA1c and metformin use.",
+      "sourceBlockId": "b-dmt-framework",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-metformin-egfr",
+      "front": "Metformin eGFR rules?",
+      "back": "Do not start below 45; at most 1 g a day at 30 to 45; stop below 30.",
+      "sourceBlockId": "b-dmt-metformin-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-sglt2-egfr",
+      "front": "SGLT2 inhibitors for kidney protection: from what eGFR, and the early dip?",
+      "back": "Start down to eGFR 20; continue to dialysis; an early dip of up to about 30% is expected.",
+      "sourceBlockId": "b-dmt-sglt2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-sglt2-surgery",
+      "front": "When to stop an SGLT2 inhibitor before surgery?",
+      "back": "3 days before (4 for ertugliflozin): euglycaemic DKA.",
+      "sourceBlockId": "b-dmt-sglt2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-glp1-ci",
+      "front": "Contraindication to GLP-1 RA and tirzepatide?",
+      "back": "Personal or family history of medullary thyroid carcinoma or MEN2.",
+      "sourceBlockId": "b-dmt-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-basal-start",
+      "front": "Starting basal insulin in type 2 diabetes?",
+      "back": "10 units or 0.1 to 0.2 units/kg once daily; up 2 units every 3 days to fasting 80 to 130 mg/dL.",
+      "sourceBlockId": "b-dmt-when-insulin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-overbasal",
+      "front": "Signs of over-basalisation?",
+      "back": "Basal above 0.5 units/kg, bedtime-to-morning drop of 50 mg/dL or more, night lows.",
+      "sourceBlockId": "b-dmt-overbasal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-hypo-levels",
+      "front": "Hypoglycaemia levels?",
+      "back": "1: below 70 mg/dL. 2: below 54. 3: severe, needs another person's help.",
+      "sourceBlockId": "b-dmt-hypo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-rule15",
+      "front": "Treating a low in an alert patient?",
+      "back": "15 to 20 g fast glucose, recheck in 15 minutes, repeat if below 70, then eat.",
+      "sourceBlockId": "b-dmt-hypo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-su-hypo",
+      "front": "Sulfonylurea hypoglycaemia: why admit, and what drug for recurrence?",
+      "back": "It recurs for 24 to 72 hours; octreotide.",
+      "sourceBlockId": "b-dmt-su-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-rssdi",
+      "front": "RSSDI on starting treatment?",
+      "back": "Metformin first for most, early combination for high HbA1c; prefer gliclazide or glimepiride to glibenclamide.",
+      "sourceBlockId": "b-dmt-india-rssdi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-np-ncd",
+      "front": "Diabetes drugs free under India's NCD programme?",
+      "back": "Metformin, glimepiride and insulin.",
+      "sourceBlockId": "b-dmt-india-cost",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dmt-fast-break",
+      "front": "When to break a religious fast in diabetes?",
+      "back": "Glucose below 70 or above 300 mg/dL, or symptoms.",
+      "sourceBlockId": "b-dmt-fasting",
+      "kind": "manual"
+    }
+  ]
+}

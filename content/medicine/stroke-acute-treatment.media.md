@@ -37,3 +37,20 @@ steps, 6 minutes), closing the thrombolysis section; only its question follows.
    general; the "Pandian JD et al." review source should be pinned to one paper by the reviewer.
 8. "About one in three treated patients less disabled" for EVT (HERMES, NNT about 2.6 for one-point mRS shift).
 9. Hemicraniectomy over 60 (DESTINY II): survival with mostly severe disability.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed against the 2026 AHA/ASA guideline (Prabhakaran et al., Stroke 2026; AHA "Top things to know"; EVToday
+  June 2026 summary): tenecteplase 0.25 mg/kg max 25 mg, 0.4 mg/kg not recommended; non-disabling deficits no IVT,
+  DAPT instead; 4.5 to 9 h IVT with perfusion penumbra (2a); EVT ICA/M1 0 to 6 h NIHSS 6+, ASPECTS 3 to 10; 6 to 24 h
+  ASPECTS 3 to 5 age under 80, no mass effect (1); ASPECTS 0 to 2 within 6 h (2a); basilar NIHSS 10+, PC-ASPECTS 6+
+  within 24 h (1); SBP under 140 for 72 h after successful EVT harmful; glucose 140 to 180, intensive control not
+  recommended; glibenclamide not recommended; sICH: CBC, INR, aPTT, fibrinogen, CT, cryoprecipitate or TXA.
+- FIXED: India block now states the CDSCO-approved Indian tenecteplase dose (0.2 mg/kg; CDSCO SEC Neurology and
+  Psychiatry minutes 2024, reported by Medical Dialogues) and that it differs from the guideline 0.25 mg/kg. Sources
+  pinned (Pandian JD et al. Lancet 2020 on stroke systems in LMICs). The unverified "Indian Stroke Association
+  guidelines" source removed.
+- FIXED: BP table, thrombectomy row: at or below 185/110 before EVT, 180/105 for 24 h after (was 180/105 before).
+- Still uncertain (left hedged, not quoted as a class): exact 2026 wording on DOAC within 48 h (quick references
+  call it relative, see guideline Table 8); TRACE-III LVO 4.5 to 24 h class; post-lysis neuro-check schedule
+  (2019 protocol); cryoprecipitate 10 units and TXA 1 g (2019 wording).

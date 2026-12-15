@@ -27,3 +27,14 @@ rescue on day 3.
 9. Latent TB: start preventive treatment a few weeks (3 to 4) before the biologic; NTEP TPT guideline 2021 regimens.
 10. NUDT15 variants commoner than TPMT variants in South Asians.
 11. Existence and titles: ECCO reproduction and pregnancy guideline (2022), ECCO infections (2021), STRIDE-II (2021).
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: Oxford day-3 rule (Travis, Gut 1996); methylprednisolone 60 mg/hydrocortisone 400 mg a day; infliximab
+  5 mg/kg or ciclosporin 2 mg/kg/day, response judged at 4 to 7 days (ECCO UC 2022); steroid dependence definition (ECCO);
+  allopurinol with azathioprine at 25 to 33%; NUDT15 commoner than TPMT variants in Indians (BMC Gastroenterol 2021);
+  balloon dilatation of strictures 5 cm or less; live vaccines deferred 6 months after in-utero anti-TNF (ECCO 2022);
+  methotrexate stop at least 3 months before conception; NTEP TPT guideline 2021; STRIDE-II 2021; ECCO infections 2021.
+- Fixed: "Kedia S et al, Intest Res 2020" could not be confirmed; replaced by the confirmed Indian study "Risk of
+  tuberculosis with anti-TNF therapy in Indian patients with IBD despite negative screening" (2024, PMID 38383265).
+  BSG 2025 title corrected.

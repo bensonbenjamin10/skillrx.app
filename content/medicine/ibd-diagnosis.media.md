@@ -35,3 +35,12 @@
    fewer extraintestinal and familial cases in Indian series.
 8. Existence and titles: BSG consensus guidelines on IBD in adults (2025); ISG consensus on UC (2012); Kedia and Ahuja,
    Inflamm Intest Dis 2017.
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: Truelove and Witts thresholds; Montreal A/L/B and E; Mayo subscore; calprotectin 50 microgram/g (NICE DG11);
+  twin concordance, loci, distribution and serology figures within textbook ranges; Sood, Gut 2003 (UC prevalence
+  44.3/100,000, Punjab); Kedia and Ahuja, Inflamm Intest Dis 2017; ISG UC consensus (Indian J Gastroenterol 2012).
+- Fixed: BSG 2025 is titled "BSG guidelines on inflammatory bowel disease in adults: 2025" (Gut 2025), not "consensus".
+  ECCO-ESGAR 2019 diagnostic guideline replaced by its successor, ECCO-ESGAR-ESP-IBUS guideline on diagnostics and
+  monitoring (JCC 2025, parts 1 and 2).

@@ -36,3 +36,12 @@
 7. Toxic megacolon: transverse colon above 6 cm; colectomy if no improvement in 24 to 72 hours.
 8. VTE risk "triples"; LMWH in all inpatient flares despite bleeding.
 9. Existence and titles: ISG consensus on Crohn's disease in India (Indian J Gastroenterol 2015).
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: ISG Crohn's consensus (Indian J Gastroenterol 2015); Makharia, Am J Gastroenterol 2015 (6 vs 9 months ATT,
+  AIIMS); ICMR INDEX-TB 2016 (6 months abdominal TB); Kedia, World J Gastroenterol 2019 (CD vs ITB); ATT trial judged by
+  mucosal healing at 2 to 3 months; toxic megacolon above 6 cm; BSG surveillance from 8 years, yearly with PSC; ECCO EIM 2016.
+- Fixed: BSG 2025 title; ECCO-ESGAR 2019 replaced by ECCO-ESGAR-ESP-IBUS 2025; softened the unsourced claim that VTE
+  kills more colitis patients than bleeding.
+- Still approximate: "8 or more biopsies" (common Indian practice, not a fixed guideline number).

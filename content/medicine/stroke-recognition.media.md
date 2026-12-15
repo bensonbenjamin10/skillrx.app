@@ -45,3 +45,14 @@ the CT evolution, which is what the picture shows.
    wording for unknown-onset IVT (DWI lesion under one third of MCA territory).
 6. ASPECTS 3 to 5 as "large core"; ASPECTS 6 or more as small core.
 7. Lacunar syndrome sites (dysarthria-clumsy hand: basis pontis or genu of internal capsule).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: tissue-based TIA (AHA/ASA 2009); 1.9 million neurons a minute (Saver 2006); DWI-FLAIR mismatch and
+  unknown-onset IVT (WAKE-UP; 2026 AHA/ASA 4.5 to 9 h / unknown onset with DWI-FLAIR or perfusion mismatch); glucose
+  the only test needed before IVT; CTA without waiting for creatinine; ASPECTS 3 to 5 large core (2026 EVT criteria);
+  lacunar sites and brainstem syndromes standard.
+- FIXED: NIHSS "11 items" changed to 11 areas (15 scored items); the posterior-stroke example corrected (gait is not
+  tested, so truncal ataxia may score 0 or 1; limb ataxia scores at most 2).
+- Not further verified, left as general statements: flow thresholds (about 20 and 10 mL/100 g/min); ICMR-NCDIR
+  population-based stroke registry naming.

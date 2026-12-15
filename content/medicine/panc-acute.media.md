@@ -53,3 +53,17 @@ names; the Cullen photo shows the abdomen and a belt with no legible brand. Cons
     Indian series; the Garg 2010 AIIMS conservative-treatment finding as worded; plastic stents and percutaneous
     drainage as common practice where LAMS cost is a barrier (no source cited for this line).
 12. Early oral feeding within 24 hours (ACG 2024: within 24 to 48 hours?).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed or fixed against sources:
+1. Confirmed: ACG 2024 (Tenner, Am J Gastroenterol 2024;119:419) moderately aggressive, goal-directed LR; WATERFALL arms (10 mL/kg if hypovolaemic then 1.5 mL/kg/h vs 20 then 3), halted for overload. IAP 2025 revised guidelines: LR 1.5 mL/kg/h with bolus for hypovolaemia. Added IAP 2025 to sources and question references.
+2-3. ALT >150 and TG >1,000 / target <500 kept (IAP 2025 states TG <500 after discharge).
+4. Fixed: severe AP mortality now "36 to 50% in the Atlanta source data" (Banks, Gut 2013); creatinine 171 µmol/L (Marshall score 2 = 171-299).
+5. Kept; IAP 2025 notes BUN and haematocrit are not standalone predictors (list is framed as risk markers, consistent).
+6. Confirmed (ACG 2024, IAP 2025: no routine FNA; delay intervention about 3-4 weeks).
+7. Confirmed: ACS = sustained IAP >20 mmHg with new organ dysfunction (IAP 2025, WSACS).
+8, 10. Confirmed (PONCHO; ESGE 2020 and ACG 2024 rectal indomethacin, PD stent in high risk).
+11. India: reworded the Garg 2010 finding (conservative treatment, mortality comparable to surgery); early-surgery harm attributed to trials generally.
+12. Fixed: ACG 2024 says early oral feeding within 24-48 h; text and card changed from "within 24 hours".
+Still uncertain: "about a third" infected necrosis (range 20-40% in literature); SpO2 target above 95% (older AGA/Harrison's wording, not restated in 2024-2025 guidelines).

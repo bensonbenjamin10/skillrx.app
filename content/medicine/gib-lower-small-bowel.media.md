@@ -51,3 +51,15 @@ arrows; no face, no brand, no patient identifiers. Alt text and caption follow t
     albendazole deworming.
 12. Ischaemic colitis watershed areas, course; diverticular bleeding "most stop on their own; a minority rebleed".
 13. Post-polypectomy bleeding up to about 2 weeks.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- CONFIRMED: Oakland items, points, range 0-35 and arithmetic in q-gl-oakland and the lesson (15); <=8 discharge
+  (BSG 2019); shock index >1 to CTA, embolisation within 60 min with 24/7 IR, negative CTA to upper endoscopy;
+  ACG 2023 non-urgent inpatient colonoscopy and CTA first when unstable; transfusion 7/8 g/dL; small-bowel 5-10%
+  (ACG 2015); NFHS-5 57.0% / 25.0%; India LGIB series percentages and title from the DOAJ record (Clinical Spectrum
+  of Chronic Lower GI Bleeding in Sub-Himalayas, 138 patients; diverticular disease not listed).
+- FIXED: q-gl-oakland distractor C rationale (4 = haemoglobin points only); anticoagulant restart wording aligned with
+  ESGE "within or soon after 7 days"; India source title.
+- UNCERTAIN, kept as general statements: OCEAN octreotide trial citation (published Gastroenterology 2024, not Lancet
+  Gastroenterol Hepatol as in Verify 9; the note names no journal); ESGE 2022 "within 48 hours" capsule timing.

@@ -52,3 +52,14 @@ PMC13748112 Fig 3 (coronal CT, burned-in scanner text).
     with IBD and rare relapse (ICDC 2011, international consensus on treatment 2017).
 13. Pancreatic ascites: fluid amylase above 1,000 U/L, high protein, low SAAG.
 14. Cancer risk wording for hereditary and tropical pancreatitis (no figures given on purpose).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+1. Confirmed: Balakrishnan 2008, 1,086 patients, about 60% idiopathic, about 39% alcohol.
+2. Confirmed: Midha, Gut 2010 (AIIMS), SPINK1 and CFTR in idiopathic CP.
+3, 4, 6. Confirmed (DiMagno 90%; NAPS2 five drinks a day; faecal elastase 200 and 100 µg/g).
+7. Confirmed: AGA 2023 EPI update starts at least 40,000 USP units lipase per meal and 20,000 per snack; UEG 2017 40,000-50,000. Text consistent.
+8. Confirmed: ESGE 2019 ESWL for obstructive MPD stones over 5 mm in head/body; ESCAPE (Issa, JAMA 2020) early surgery gave lower pain scores than endoscopy first.
+9-13. Consistent with Bhardwaj 2009, ANTICIPATE 2012, Olesen 2011, ICDC 2011 and the 2017 AIP treatment consensus.
+Fixed: tropical pancreatitis was first described in Indonesia (Zuidema, 1950s); Kerala (Geevarghese) made it known. Fixed: Tandan ESWL source is Indian J Gastroenterol 2010;29:143-8 (1,006 patients), not Gastrointest Endosc.
+Still uncertain: metformin first in mild type 3c (expert opinion, not a guideline recommendation).

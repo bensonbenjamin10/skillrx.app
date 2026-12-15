@@ -30,3 +30,17 @@ no video, no active lesson (the chapter's lesson is in `stroke-acute-treatment`)
 8. India blocks: INVICTUS enrolment "many Indian patients"; CYP2C19 loss-of-function common in South Asians; IHCI
    outcome stated only as "improved control"; NP-NCD screening over 30 at Ayushman Arogya Mandirs.
 9. Diabetes: GLP-1 RA and SGLT2i preference is from cardiology/diabetes guidance, not stroke-specific trials.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Confirmed: CHANCE (24 h, clopidogrel 300 mg load, 21 days), POINT (12 h, 600 mg load, 90 days, more major
+  bleeding), THALES (30 days ticagrelor), CHANCE-2 (CYP2C19 LoF carriers), INSPIRES (NIHSS 5 or less or high-risk
+  TIA, presumed atherosclerotic, within 72 h, 21 days DAPT); 2026 AHA/ASA DAPT 21 days then SAPT (2a) and early
+  oral anticoagulation in AF reasonable (2a). ELAN early arm within 48 h for minor/moderate and day 6 or 7 for major,
+  stroke size defined on imaging; OPTIMAS within 4 days non-inferior to 7 to 14 days. 2021 AHA/ASA: BP under 130/80,
+  LDL under 70 (TST), ICAD DAPT 90 days for 70 to 99% with SBP under 140, PFO closure 18 to 60 with high-risk PFO,
+  dissection antiplatelet or anticoagulant 3 to 6 months (CADISS), CEA within 2 weeks.
+- FIXED: ELAN sentence now says size was judged on imaging and gives the result plainly (no more bleeding, small
+  reduction in early recurrence) instead of "at least as safe".
+- Consistent with af-stroke-prevention: DOAC first except mechanical valve or moderate-severe mitral stenosis
+  (INVICTUS), aspirin not stroke prevention in AF; no contradiction found.
