@@ -36,3 +36,9 @@ effusion." The article is tuberculous cervical lymphadenitis with a massive effu
 4. Cytology yield about 60%; second sample adds a little.
 5. Chylothorax TG 110 mg/dL; pseudochylothorax cholesterol 200 mg/dL; haemothorax haematocrit half of blood.
 6. 200 mL on PA and 50 mL on lateral film.
+
+## Reviewer (15 Dec 2026)
+
+- 1-6 consistent with Light's criteria literature and BTS 2023 pleural guideline (pH below 7.2 drain; ultrasound
+  guidance; IPC or talc by patient choice; IPC for non-expandable lung). ADA 40 U/L matches tb-diagnosis.json and
+  INDEX-TB. No changes.

@@ -48,3 +48,15 @@ sha256 appears in any other note (grep of content/medicine, 15 Dec 2026).
     poisoning after clams on the south-west coast; ciguatera on the Karnataka coast (Mangaluru, around 2015). Remove
     any that cannot be sourced.
 12. Pictures: caption and alt text match the panels (lionfish A to G; stingray barb fragments with arrow).
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed (standard references): vinegar 30 seconds for box jellyfish, seawater rinse and hot water about 45°C for
+  20 minutes for bluebottle, no pressure immobilisation (Australian Resuscitation Council 9.4.5); hot water 30 to 90
+  minutes for fish spines; Vibrio vulnificus doxycycline plus ceftazidime (IDSA 2014); mannitol no better than saline
+  in ciguatera (Schnorf et al, Neurology 2002); no sea snake antivenom in India.
+- Fixed: pufferfish poisoning location list (four named states not all sourceable) reduced to "India's southern
+  coasts".
+- Uncertain: the ciguatera report from the Karnataka coast and PSP after clams on the south-west coast are kept from
+  memory of published Indian reports (Mangaluru 2015; Kerala and Karnataka clam outbreaks) without a citation in the
+  block.

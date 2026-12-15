@@ -37,3 +37,15 @@ from a case of metformin-associated lactic acidosis with pulmonary oedema; the c
    *Mesobuthus tamulus*; atropine to be avoided.
 9. TRALI within 6 hours; TACO features as in the table (ISBT 2018 criteria).
 10. Leh altitude about 3,500 m.
+
+### Reviewer check (15 Dec 2026)
+
+Confirmed: ESC 2021/2023 HF (oxygen below SpO2 90%, nitrate if SBP above 110, furosemide 20 to 40 mg if naive, no
+routine morphine; matches hfm-acute); Berlin 2012 grading and 2023 global ARDS definition; LUS consensus 2012
+(Volpicelli); WMS 2019 HAPE (descent, oxygen to SpO2 90%+, nifedipine; tadalafil/sildenafil prevention); TRALI 2019
+redefinition (Vlaar, Transfusion 2019: onset within 6 h) and ISBT 2018 TACO criteria; Bawaskar BMJ 2011 (Mahad,
+Maharashtra: antivenom plus prazosin faster recovery than prazosin alone; atropine avoided); Leh about 3,500 m.
+Fixed: MIMO is Eur J Heart Fail 2019 (not Eur Heart J; not cited in the JSON). Protein ratio for permeability oedema
+now "usually above 0.7" (Ware and Matthay use below 0.65 vs above 0.7 to 0.75). TACO fever "less common, but can occur"
+(ISBT 2018). TRALI mechanism now "mostly" antibody-mediated (non-antibody TRALI exists).
+Still uncertain: exact permeability cut-off (0.7 vs 0.75).

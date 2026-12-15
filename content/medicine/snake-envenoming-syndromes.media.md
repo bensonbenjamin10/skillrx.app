@@ -54,3 +54,14 @@ Cureus 2026. The article does not name the snake, so the caption does not either
 9. 20WBCT repeat schedule: half-hourly for the first 3 hours, then hourly (for how long), and 6 hours after ASV.
 10. Neutrophil leucocytosis as a marker of significant envenoming.
 11. Picture: that the caption and alt text match what the photograph shows (blistered dorsum, bite between knuckles).
+
+## Reviewer checks (15 Dec 2026)
+
+- Confirmed: NAPSE launched by MoHFW in March 2024, target to halve deaths by 2030 (PIB release PRID 2013803; NCDC
+  NAPSE PDF); Centre's advisory of November 2024 to make snakebite notifiable. Million Death Study about 58,000 a year
+  (Suraweera et al, eLife 2020). WHO NTD listing June 2017 and 2019 strategy. Venom mechanisms and 20WBCT technique.
+- Fixed: "Do it RIGHT" G is "Get to Hospital" (mnemonic and card).
+- Fixed: 20WBCT repeat schedule. The MoHFW STG (2016) says hourly for 3 hours then 6-hourly for 24 hours; other Indian
+  and WHO texts say half-hourly then hourly. Text now states that guidance varies; question 6 explanation softened.
+- Not changed: pressure immobilisation not routine in India (STG allows it only by trained personnel in a narrow
+  window).

@@ -41,3 +41,11 @@ attenuation." The case (Cureus 2026) is acute HP from a domestic exposure; the c
    slate-pencil and Khambhat agate as named exposures; "TB risk several-fold".
 6. SSc-ILD options (mycophenolate first line; tocilizumab, rituximab, nintedanib) against ACR/CHEST 2023.
 7. Radiation pneumonitis timing 1 to 6 months after radiotherapy.
+
+## Reviewer (15 Dec 2026)
+
+- 1 confirmed: 1,084 patients; HP 47.3%, CTD-ILD 13.9%, IPF 13.7% (Singh S et al. AJRCCM 2017;195(6):801-813, as cited in
+  PMC5805254); air-cooler exposure recorded in about 48% of HP (causality debated).
+- 2, 3, 6, 7 consistent with the 2020 HP guideline, ATS/JRS LAM guideline (VEGF-D 800 pg/mL) and ACR/CHEST 2023.
+- 4 left unnamed (molgramostim regulatory status not confirmed); 5 consistent with Factories Act Third Schedule,
+  Rajasthan policy 2019, NTEP TPT 2021 (silicosis a TPT risk group).

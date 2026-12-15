@@ -34,3 +34,10 @@ demonstrating a right-sided pneumothorax with a visible visceral pleural line an
 5. PSP recurrence "about a third"; Brown et al. NEJM 2020 conservative-care trial.
 6. India block source: Indian case series naming TB and COPD as leading SSP causes; find a specific citation or
    reword the source line.
+
+## Reviewer (15 Dec 2026)
+
+- 1, 2, 4, 5 consistent with BTS 2023 algorithm, ATLS 10th and Brown NEJM 2020.
+- 3 softened: UK CAA advises about 2 weeks after successful drainage; text now says "many advise waiting 1 to 2 weeks"
+  after radiological resolution.
+- 6 fixed: source now Dhua A et al. Lung India 2015;32(2):132-136 (SSP: COPD 42%, TB 30%); text says TB is second to COPD.

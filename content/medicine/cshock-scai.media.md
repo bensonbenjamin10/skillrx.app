@@ -31,3 +31,16 @@ notes (noradrenaline first; IABP-SHOCK II, ECLS-SHOCK, DanGer Shock as stated th
 11. India block: Kerala ACS Registry (Mohanan, Eur Heart J 2013) and CREATE findings written qualitatively ("low use
     of primary PCI", "long delays").
 12. "Decompensated chronic HF now as common as MI in cardiac ICUs" (CCCTN registry, stated without a figure).
+
+### Reviewer check (15 Dec 2026)
+
+Confirmed: SCAI 2022 stage criteria and arrest/coma modifier (Naidu et al., JACC/JSCAI 2022); SHOCK trial 6-month
+death 50.3% vs 63.1% (Hochman, NEJM 1999); CULPRIT-SHOCK (Thiele, NEJM 2017); SOAP II cardiogenic subgroup (De Backer,
+NEJM 2010); DOREMI (Mathew, NEJM 2021); OptimaCC (Levy, JACC 2018); DanGer Shock 45.8% vs 58.5% at 180 days, lactate
+2.5 or more, LVEF below 45%, comatose OHCA excluded, more RRT (Møller, NEJM 2024); ECLS-SHOCK 47.8% vs 49.0% (Thiele,
+NEJM 2023); IABP-SHOCK II to 6 years; ESC 2023 ACS and ACC/AHA 2025 ACS (immediate angiography regardless of time,
+culprit-only, no routine IABP, microaxial pump for selected STEMI shock). Agrees with hfm-acute, shock-* and
+stemi-complications-secondary.
+Fixed: CPO wording. Fincke (JACC 2004) found CPO the strongest predictor with a cut-off near 0.53 W; text now says CPO was
+strongest and "below about 0.6 W" marks high risk. HF-CS wording now "at least as common as MI" (CCCTN registry).
+Still uncertain: none material.

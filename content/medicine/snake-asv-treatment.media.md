@@ -40,3 +40,21 @@ one active lesson (`b-snake-lesson`: a Russell's viper bite from the casualty do
 10. Fasciotomy threshold: compartment pressure above about 40 mmHg, after coagulopathy corrected.
 11. No role for heparin, antifibrinolytics or vitamin K; FFP and cryoprecipitate only for severe bleeding with ASV.
 12. Peritoneal dialysis acceptable for snakebite AKI; PMNDP units taking acute cases varies by state.
+
+## Reviewer checks (15 Dec 2026)
+
+Sources: MoHFW Standard Treatment Guidelines, Management of Snake Bite (2016, ncdc.mohfw.gov.in and
+clinicalestablishments.mohfw.gov.in); WHO SEARO 2016; de Silva et al, PLoS Med 2011; Indian dosing review PMC5713751.
+
+- Confirmed: neutralising capacity (each vial about 6 mg Russell's viper venom, consistent with 0.6 mg/mL); no test dose;
+  neurotoxic second 10 vials after about 1 hour, ceiling 20; haemotoxic re-dose 6-hourly while unclotted, reconsider
+  near 30 vials; adrenaline 0.5 mg IM (0.01 mg/kg child); local criteria (WHO SEARO); 5 to 10 mL/kg infusion; fasciotomy
+  above 40 mmHg with coagulopathy corrected; de Silva trial result.
+- Fixed: premedication. The MoHFW STG suggests low-dose SC adrenaline 0.25 mg (not in hypertension or heart disease);
+  text now says Indian guidance is not uniform instead of "not advised".
+- Fixed: serum sickness timing 5 to 24 days changed to 1 to 12 days (mean about 7), per WHO SEARO and the STG.
+- Fixed: neostigmine test now 1.5 mg IV (STG) or 1.5 to 2 mg IM; positive test defined as at least half recovery of
+  ptosis within an hour. Paediatric 0.04 mg/kg neostigmine, 0.05 mg/kg atropine confirmed.
+- Uncertain: the repeat-dose size for haemotoxic envenoming differs between Indian documents (2 vials 6-hourly
+  low-dose, 5 to 10 or 6 vials 6-hourly); the note gives no fixed repeat size. The STG also lists prophylactic
+  antibiotics after ASV while WHO SEARO advises against routine use; the note follows WHO.

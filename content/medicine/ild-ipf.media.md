@@ -39,3 +39,13 @@ demonstrating bilateral, subpleural-predominant fibrotic interstitial changes. (
 5. AE-IPF in-hospital mortality "about half".
 6. ICS/NCCP(I) ILD guideline citation (Lung India 2020): confirm title and year.
 7. Inhaled treprostinil in PH-ILD (INCREASE) and its availability in India.
+
+## Reviewer (15 Dec 2026)
+
+- 1 fixed: nerandomilast (Jascayd) FDA approved for IPF Oct 2025 and PPF 19 Dec 2025 (fda.gov; AJMC 19 Dec 2025); EU
+  authorisation 15 Jul 2026 for IPF and PPF (EMA EPAR). India: a CDSCO SEC (Pulmonary) meeting on 17 Feb 2026 listed
+  it, but no approval found; text says Indian approval not confirmed. Text, PPF paragraph and card updated.
+- 3 confirmed against ATS/ERS/JRS/ALAT 2022 (probable UIP = UIP; PPF FVC 5%/DLCO 10% absolute in 1 year; nintedanib
+  for PPF; pirfenidone research only; against anti-reflux treatment). 2, 4, 5 consistent with labels and literature.
+- 6 fixed: citation is "Management of ILDs: a consensus statement of the ICS and NCCP(I)", Lung India 2020;37(4):359-378.
+- 7 left as written (no India availability claim made).
