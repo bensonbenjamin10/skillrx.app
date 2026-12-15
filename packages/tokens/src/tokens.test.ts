@@ -41,6 +41,11 @@ describe('reader themes', () => {
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 
+  // Her handwriting reads on the page and on a card (R1-166): each pen colour 3:1 or more, as a mark that carries meaning.
+  it.each(Object.entries(readerTheme))('%s: the pen’s colours are 3:1 on the page, a card and a trap’s box', (_name, t) => {
+    for (const pen of [t.penInk, t.penRed, t.penBlue]) for (const bg of [t.page, t.surface, t.amberTint]) expect(contrast(pen, bg)).toBeGreaterThanOrEqual(3);
+  });
+
   // The doctor's tab on a kept whole thing is told from the page by its edge, not by its yellow (Decision Log D-59).
   it.each(Object.entries(readerTheme))('%s: the kept tab’s edge is 3:1 on the page and on a card', (_name, t) => {
     for (const bg of [t.page, t.surface]) expect(contrast(t.keptEdge, bg)).toBeGreaterThanOrEqual(3);

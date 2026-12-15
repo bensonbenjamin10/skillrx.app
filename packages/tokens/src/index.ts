@@ -98,6 +98,10 @@ const paper = {
   keptTab: '#FFD54A', // the tab on a kept whole thing, and the disc under Rx's number on one
   keptEdge: '#B8860B', // their 1 px edge: 3:1 on the page
   onKept: '#0F1B2D',
+  // The doctor's own handwriting (boards PenTablet, PenStates; R1-166): the pen's three colours, 3:1 or more on the page.
+  penInk: '#0F1B2D',
+  penRed: '#C2410C',
+  penBlue: '#1D4ED8',
   scrim: 'rgba(15,27,45,0.32)',
   meter: '#EEF0F3', // the neutral meter pill in the last free minutes (never amber)
 } as const;
@@ -149,6 +153,9 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     keptTab: '#D9B23A',
     keptEdge: '#F0D36B',
     onKept: '#0F1B2D',
+    penInk: '#EDE8DF',
+    penRed: '#F2875E',
+    penBlue: '#8DB0FF',
     scrim: 'rgba(0,0,0,0.5)',
     meter: '#2E2C29',
     linkLit: '#4A4237',
