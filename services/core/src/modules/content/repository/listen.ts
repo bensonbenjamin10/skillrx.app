@@ -140,6 +140,8 @@ export interface ListenStore {
   recordings(keys: readonly string[]): Promise<Map<string, RecordingFacts>>;
   /** The file of a ready recording; null when it is not ready. */
   readyFile(key: string): Promise<string | null>;
+  /** The file of the most recently recorded ready recording, any note; null when none is ready (R1-182's range probe). */
+  latestReadyFile(): Promise<string | null>;
   /** Per live note (or one): its script and its rows under its queued voice key (a missing row counts as pending). */
   status(slug: string | null, now: Date): Promise<NoteCounts[]>;
   /**

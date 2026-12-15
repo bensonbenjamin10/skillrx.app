@@ -1,6 +1,6 @@
 import type { Provider } from '@nestjs/common';
 import { ENV, type Env } from '../config/env';
-import { IMAGE_TOOLS, type ObjectStore, OBJECT_STORE, REMOTE_FILES, VIDEO_HOSTS, type VideoHosts } from '../modules/content';
+import { BUCKET_SETUP, type BucketSetup, IMAGE_TOOLS, type ObjectStore, OBJECT_STORE, REMOTE_FILES, VIDEO_HOSTS, type VideoHosts } from '../modules/content';
 import { StreamVideoHost } from './cloudflare-stream/stream-video.adapter';
 import { MemoryStore } from './dev/memory-store.adapter';
 import { S3Store } from './s3/s3-store.adapter';
@@ -27,6 +27,9 @@ export const objectStoreFor = (env: Env): ObjectStore | null => {
 };
 
 export const objectStoreProvider: Provider = { provide: OBJECT_STORE, inject: [ENV], useFactory: objectStoreFor };
+/** The bucket's own setup (R1-182): the S3 store itself when one is bound; null for the in-memory bucket or none. */
+export const bucketSetupFor = (store: ObjectStore | null): BucketSetup | null => (store instanceof S3Store ? store : null);
+export const bucketSetupProvider: Provider = { provide: BUCKET_SETUP, inject: [OBJECT_STORE], useFactory: bucketSetupFor };
 export const imageToolsProvider: Provider = { provide: IMAGE_TOOLS, useValue: new SharpImages() };
 export const remoteFilesProvider: Provider = { provide: REMOTE_FILES, useValue: new FetchRemoteFiles() };
 

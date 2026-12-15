@@ -123,3 +123,35 @@ Watch later).
 - **Server speech recognition:** cost, and uploading a doctor's voice, for a five-way choice. Rejected.
 - **An outbox row in the publish transaction:** after-commit plus backfill needs no write in the publish path at all.
 - **Serving the previous version's audio for a changed section:** its anchors no longer match the live note. Rejected.
+
+## Addendum (R1-182, 15 Dec 2026): core keeps the bucket's CORS rule and checks seeking at start
+
+The web player plays MP3s straight from the bucket by presigned link and must seek, so two owner actions of the P2b
+gate (`docs/domains/content.md`, actions 3 and 4) become core's own job. Nobody can set a Railway bucket's CORS by
+hand from our tools, but core already holds read-write keys for it.
+
+- **Port.** `BucketSetup` (`BUCKET_SETUP`, content's `service/bucket-ports.ts`) beside `ObjectStore`: `ensureCors(rule)`
+  and `rangeProbe(key, origin)`. Only `S3Store` has it (hand-written SigV4, no SDK); the in-memory bucket and no bucket
+  bind null, so the check never runs locally or in tests.
+- **The rule** (`domain/bucket-cors.ts`): `AllowedOrigin` = this environment's own `CORS_ORIGINS` and `LEARNER_WEB_URL`,
+  each reduced to its origin, https only, no `*`, deduplicated; `AllowedMethod` GET, HEAD; `AllowedHeader` Range;
+  `ExposeHeader` Content-Range, Accept-Ranges, Content-Length, Content-Type, ETag; `MaxAgeSeconds` 3600. So staging
+  and production each get their own origins with no extra step. With no https origin nothing is written (an empty rule
+  would only remove the bucket's CORS).
+- **Idempotent write.** GetBucketCors (404 `NoSuchCORSConfiguration` is "none"), compared as sets (methods upper-case,
+  header names lower-case); PutBucketCors only when the configuration is not exactly that one rule, with the
+  `Content-MD5` S3 requires on this call (base64 MD5 of the body), signed. **Core owns the bucket's whole CORS
+  configuration:** a rule added by hand is replaced at the next boot.
+- **Range probe.** A presigned GET (60 s) of the newest ready Listen recording's file (`ListenStore.latestReadyFile`,
+  content's own repository) with `Range: bytes=0-1` and the first allowed origin as `Origin`. OK is 206 with
+  `Content-Range: bytes 0-1/<size>`; a 200 means the bucket ignored Range, a 403 that it refused the link.
+- **When.** 3 s after boot, in the background, each call bounded at 10 s; never throws and never fails boot. Switch:
+  `STORAGE_CORS_ENSURE` (default true). Logs: `STORAGE_CORS_SET` (with origins), `STORAGE_CORS_OK`,
+  `STORAGE_CORS_SKIPPED`, `STORAGE_CORS_FAILED` (`reason` the store's typed code), `STORAGE_RANGE_OK` (key, status,
+  Content-Range, whether the origin was allowed), `STORAGE_RANGE_FAILED` (status or `reason`), `STORAGE_RANGE_SKIPPED`,
+  `STORAGE_CHECK_FAILED`. Never a key secret or a link.
+- **Found on the way:** the signer encoded an empty query value as `/` (`?cors` signed as `cors=/`), so any bucket
+  subresource call would have been refused. Fixed, and tested against AWS's GET Bucket Lifecycle example.
+
+The P2b gate's action 4 is now read from a staging deploy's logs (`STORAGE_RANGE_OK`) once one pilot note is recorded;
+the egress price is still to be noted by hand.

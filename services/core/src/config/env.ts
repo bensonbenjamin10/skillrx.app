@@ -87,6 +87,11 @@ const Env = z.object({
   /** How the bucket is addressed: `virtual-host` (https://<bucket>.<endpoint host>, Railway and R2) or `path`. */
   STORAGE_S3_URL_STYLE: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['virtual-host', 'path']).default('virtual-host')),
   /**
+   * With a real bucket bound, each boot keeps its CORS rule for Listen's web player (origins from CORS_ORIGINS and
+   * LEARNER_WEB_URL, https only) and checks one recording answers Range with 206 (R1-182). Off: neither runs.
+   */
+  STORAGE_CORS_ENSURE: flagOn,
+  /**
    * The admin connector for Claude and ChatGPT (ADR-0004). Off: /mcp, /oauth/* and the discovery documents are 404.
    * Writes is a second switch: off, the connector reads only (write tools are neither listed nor callable).
    */

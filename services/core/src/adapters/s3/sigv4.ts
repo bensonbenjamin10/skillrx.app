@@ -20,10 +20,11 @@ export const sha256Hex = (data: Uint8Array | string): string => createHash('sha2
 const hmac = (key: Buffer | string, data: string): Buffer => createHmac('sha256', key).update(data).digest();
 
 /** RFC 3986 encoding as SigV4 wants it: everything but unreserved characters, and `/` kept in a path. */
-const encode = (s: string, keepSlash: boolean): string =>
-  encodeURIComponent(s)
-    .replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)
-    .replace(keepSlash ? /%2F/g : /$^/, '/');
+const encode = (s: string, keepSlash: boolean): string => {
+  const e = encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  // Not a `/$^/` no-op pattern: it matches an empty string, which turned an empty value (`?cors`) into `/`.
+  return keepSlash ? e.replace(/%2F/g, '/') : e;
+};
 
 const amzDateOf = (now: Date): string => now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
