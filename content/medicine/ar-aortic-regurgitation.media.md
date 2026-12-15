@@ -56,3 +56,18 @@ reversal; 600x595, below 640 px).
    Association ... case series") and should be replaced with a specific Indian series (e.g. AIIMS or CMC Vellore).
 8. Vasodilators do not delay surgery in normotensive asymptomatic AR (Evangelista NEJM 2005); ACC/AHA 2020 class 1 for
    treating hypertension with dihydropyridine CCB, ACEi or ARB.
+
+## Reviewer checks (15 Dec 2026, separate agent)
+
+- ESC/EACTS 2025 AR (item 1): confirmed from the Rev Esp Cardiol 2026 summary (class I B symptoms, LVEF ≤50%,
+  LVESD >50 mm, LVESDi >25; IIb at LVESDi >22, LVESVi >45, LVEF ≤55%; repair IIa B; TAVI IIb B if ineligible for
+  surgery). Full text not reached.
+- ACC/AHA 2020 (item 2): C1/C2 and class 1 LVEF ≤55%, 2a LVESD >50 / LVESDi >25 confirmed (ACC "Ten points").
+  The "3: Harm" class for TAVI in isolated AR could not be confirmed; the table cell now states no class.
+- ASE 2017 cut-offs (item 3) match the standard table.
+- Takayasu source (item 7) replaced with Goel R, Danda D et al., Semin Arthritis Rheum 2018 (251 patients, CMC
+  Vellore) and Subramanyan R et al., Circulation 1989;80:429-37 (Trivandrum natural history).
+- TEE picture: the frame shows "X7-2t" (transducer model), "Adult Echo" preset and probe/patient temperatures only.
+  No hospital name, patient name, ID or date, and no maker's name. Acceptable. Captions checked against both
+  articles (vegetation on the non-coronary cusp; SSN CW Doppler with holodiastolic reversal).
+- Consistent with ms-diagnosis, ms-management and mr-mitral-regurgitation (Austin Flint, BPG, durations).

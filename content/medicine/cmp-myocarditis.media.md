@@ -42,3 +42,18 @@ One line per level-1 section: what media it has, or none and why (`docs/agents/c
       severe carditis do not prevent valve disease; "myocarditis without valvulitis unlikely rheumatic".
 - Tuning: 4 sections, 36 blocks, 9 questions (1, 3, 3, 2), 18 cards (4, 4, 5, 5), 1 picture, no lesson.
   Warm-up `q-cmpm-acs`, `q-cmpm-diphtheria`. Aliases avoid the printed chapter title.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Fixed: ESC 2025 allows paracetamol, aspirin or an NSAID (IIa) for chest pain in non-fulminant myocarditis; the
+  blanket "NSAIDs are avoided" was softened in the text, two distractor explanations and the card (Rev Esp Cardiol
+  2025 commentary on ESC 2025).
+- Fixed: ESC 2025 exercise restriction is about 1 month at first, then individualised (same source); the "shorter
+  break for low-risk" line replaced.
+- Fixed: Chagas "vector lives only in the Americas" was wrong (Triatoma rubrofasciata occurs in India); now "T. cruzi
+  is transmitted only in the Americas" (text, question, card).
+- Fixed: ICI myocarditis incidence "up to about 1%".
+- Confirmed: item 1 (ESC 2025 joint guideline; IMPS umbrella term exists, left out), 3 (EMB strongly for AHF/shock;
+  also arrhythmia, block, no response), 5 to 10 (Bawaskar BMJ 2011; Td under UIP; 2015 Jones).
+- Still uncertain: whether ESC 2025 gives a fixed repeat-MRI time (text says "about 6 months"); no AHA 2025
+  myocarditis statement found to cite.

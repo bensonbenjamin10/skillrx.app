@@ -35,3 +35,19 @@ None.
 10. India: no stand-alone national RF/RHD programme; RBSK list includes RHD; BPG stock-outs in late 2010s.
 11. IE prophylaxis not advised for native-valve RHD alone (AHA 2007/2021, ESC 2023); non-penicillin choice if on BPG.
 12. Erythromycin 250 mg twice daily for allergy; penicillin V 250 mg twice daily oral prophylaxis.
+
+## Reviewer checks (15 Dec 2026, separate agent)
+
+- WHO 2024 (Guideline Central summary of WHO 9789240100077): BPG preferred for secondary prophylaxis (strong), no
+  interval stated; penicillin first line for GAS pharyngitis (conditional); treat suspected GAS pharyngitis in
+  high-risk children without testing (strong); no allergy testing without an allergy history (good practice);
+  lidocaine diluent (conditional); no recommendation for or against aspirin, NSAIDs, steroids or IVIG.
+  Fixed: duration table and q-arfm-duration no longer attributed to WHO 2024; WHO reference on the steroid question
+  replaced by the Cochrane review (Cilliers, CD003176); lidocaine wording "conditional".
+- IAP 2008 (Indian Pediatrics 2008;45:565-73) confirmed: 5 y/18, 10 y/25 (mild to moderate or healed carditis),
+  lifelong for severe disease or after intervention; BPG every 21 days (15 days under 27 kg) after a sensitivity
+  test. India block updated.
+- Fixed: anaphylaxis "well under 1 in 10,000" was wrong. Pooled severe reactions about 1.1 per 10,000 injections;
+  all deaths in severe RHD (systematic review, PMC12057857).
+- Confirmed from AHA 2009: eradication doses, 27 kg cut-off, AHA durations. Steroid and chorea drugs match IAP 2008.
+- Not separately verified: BPG stock-out years (item 10), erythromycin 250 mg twice daily (item 12).

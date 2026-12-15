@@ -51,3 +51,16 @@ steps, 5 minutes, after the treatment algorithm): murmur manoeuvres, first drug,
       MoHFW 2016 haemoglobinopathy guideline title; deferiprone made in India; tafamidis cost and access in India.
 - Tuning: 4 sections, 42 blocks, 9 questions (2, 2, 2, 3), 18 cards (5, 3, 5, 5), 2 pictures, 1 lesson.
   Warm-up `q-cmph-murmur`, `q-cmph-amyloid-dx`. Aliases avoid the printed chapter title.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Fixed: mavacamten wording now matches ESC 2023 (IIa added to beta-blocker or verapamil/diltiazem; IIb alone when
+  those cannot be used). ACC/AHA 2024 class 1 add-on confirmed.
+- Fixed: algorithm "No" branch now "below 50 mmHg even on provocation" (left a gap at 30 to 49 mmHg before).
+- Fixed: athlete wording ("African or Afro-Caribbean descent").
+- Confirmed: items 1, 2, 3 (Risk-SCD bands; ACC/AHA 2024 major markers; LGE 15% and NSVT as modifiers), 5, 6, 7, 8
+  (Gillmore 2016 rule; ATTR-ACT; acoramidis ATTRibute-CM; vutrisiran HELIOS-B), 9, 10 (Valiathan and Kartha,
+  Int J Cardiol 1990, magnesium and cerium).
+- Note: AHA lists a 2026 AHA/ACC HCM guideline that replaces the 2024 one with recommendations unchanged and the
+  myosin inhibitor class added to the take-home messages (professional.heart.org). Citation left as 2024; the content
+  head may want to update it. Aficamten approval status not stated in the text.

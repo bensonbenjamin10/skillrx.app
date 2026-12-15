@@ -51,3 +51,23 @@ visible (an implanted device shows at the edge, unlabelled). Not used by any oth
    function testing in ANOCA/INOCA.
 10. NPPA stent price cap date (February 2017) and PM-JAY coverage of PTCA and CABG, stated generally.
 11. Glyceryl trinitrate dosing (0.3 to 0.5 mg tablet, 0.4 mg spray) and the "three doses or 15 minutes" rule.
+
+### Reviewer (15 Dec 2026, separate agent)
+
+- Item 1: ESC 2024 DAPT 1 to 6 months by bleeding risk (6 low, 1 to 3 months high, class I A); clopidogrel 75 mg a
+  safe alternative to aspirin after MI or PCI (class I A). Fixed: AF after elective PCI is OAC plus clopidogrel up to
+  6 months (12 if high ischaemic risk), aspirin stopped within about a week, then OAC alone; the note said 12 months
+  (that is the ACS rule, as in `nste-acs` and `stemi-complications-secondary`). Sources: ESC Essential Messages 2024
+  CCS; Selvarajah et al. review of ESC 2024.
+- Item 2: ticagrelor 60 mg (PEGASUS) and rivaroxaban 2.5 mg bid plus aspirin (class IIa) confirmed.
+- Item 3: ACC/AHA 2023 threshold 70 mg/dL kept; 55 mg/dL is the 2022 ACC ECDP and the ACC/AHA 2025 ACS figure, as the
+  STEMI note says.
+- Item 4: LAI 2023 Consensus Statement IV: LDL below 50 mg/dL very high risk, 30 mg/dL or less extreme risk (Global
+  Heart 2024 review of South Asian guidelines). Wording changed to "extreme-risk group". Group membership left general.
+- Item 5 confirmed (ESC 2024 IIa; ACC/AHA 2023 2b, Clin Cardiol 2024 review).
+- Item 7 confirmed (ISCHEMIA 5,179, median 3.2 years; REVIVED-BCIS2 2022; STICHES 10-year). ORBITA-2 (NEJM 2023)
+  added: PCI relieved angina better than placebo in patients off anti-anginals.
+- Item 9: ESC 2024 recommends invasive coronary functional testing for persistent ANOCA/INOCA (Essential Messages).
+- Item 11: nitrate advice changed to the ACC/AHA instruction (call for help if not better 5 minutes after the first
+  dose; repeat every 5 minutes up to three).
+- Items 6, 8, 10 left as written (standard; NPPA cap 13 Feb 2017).

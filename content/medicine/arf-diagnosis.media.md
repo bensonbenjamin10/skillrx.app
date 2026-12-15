@@ -48,3 +48,20 @@ Not used in any other note (sha256 grep clean, 15 Dec 2026).
    recommendation for prophylaxis in latent RHD.
 9. Chorea latency 1-6 months; chorea alone sufficient (Jones 2015); WHO 2024 endorsement of Jones 2015.
 10. Post-streptococcal reactive arthritis onset about 10 days after infection.
+
+## Reviewer checks (15 Dec 2026, separate agent)
+
+- Confirmed: Jones 2015 low-risk definition, thresholds (38.5/38.0 °C; ESR 60/30; CRP 3.0 mg/dL), recurrence 3 minor
+  (only after excluding likelier causes), strep evidence list, chorea and indolent carditis may be diagnosed without
+  strep evidence (Gewitz, Circulation 2015; CDC ARF clinical guidance). WHO 2024 recommends the Jones criteria
+  (strong) and prophylaxis for children and adolescents with latent RHD (strong; adults conditional).
+- Fixed: WHF 2023 (Rwebembera, Nat Rev Cardiol 2024) MR jet length is 1.5 cm under 30 kg, 2 cm at 30 kg or more
+  (table, card, summary, q-arfd-doppler). Stage text rewritten to Box 7: A = pathological MR/AR without morphology,
+  age 20 or under only; B = mild regurgitation plus 1 (≤20 y) or 2 (>20 y) morphological features, or mild MR + AR;
+  C = moderate/severe regurgitation, any stenosis, PH or LV dysfunction; D = C plus clinical complications. AMVL
+  3/4/5 mm by age confirmed. WHF 2023 drops the term "latent"; text now says WHO 2024 uses it.
+- Fixed: q-arfd-recurrence mixed risk columns (polyarthralgia is a high-risk major; 38.4 °C misses the low-risk fever
+  cut-off). Now set in Patna with monoarthralgia, fever and CRP = 3 minor.
+- Image: caption checked against the article (jet 30 mm, pansystolic, >4 m/s); caption reworded.
+- Confirmed: Saxena Heart 2011 20.4 vs 0.8 per 1,000; GOAL (Beaton NEJM 2022) design.
+- Not re-checked beyond textbook values: frequency column (item 3), PSRA latency (item 10).

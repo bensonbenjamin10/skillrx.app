@@ -42,3 +42,12 @@ a face or a brand. The films are from a postpartum aspiration case; the microgra
 8. INTREST (Varghese, NEJM 2023): IV doxycycline plus IV azithromycin better than either alone in severe scrub typhus.
 9. Malaria ARDS can develop after starting treatment, as parasites clear; leptospirosis pulmonary haemorrhage features.
 10. Risk modifiers: chronic alcohol misuse, active smoking, many transfusions.
+
+### Reviewer check (15 Dec 2026)
+
+- 1 confirmed: Matthay et al., AJRCCM 2024 (non-intubated HFNO 30 L/min or more or NIV/CPAP EEP 5 or more; S/F 315/235/148 with SpO2 97% or less; resource-limited version; coexisting heart failure allowed). Grades also agree with cshock-pulmonary-oedema (201 to 300 / 101 to 200 / 100 or below).
+- 2 confirmed: LUNG SAFE (Bellani, JAMA 2016): 10.4% of ICU admissions, 23.4% of ventilated, recognition 60.2%, mortality 34.9/40.3/46.1%.
+- 3, 4, 6, 9, 10 confirmed against standard sources (Berlin 2012; Harrison's phases).
+- 5 corrected: acute cor pulmonale about 22% in moderate to severe ARDS (Mekontso Dessap, ICM 2016); text and card said "severe".
+- 7: ISCCM "Tropical fevers: management guidelines" (Singhi et al., IJCCM 2014, PMC3943129) uses a syndromic approach with early empirical therapy; fever with ARDS lists scrub typhus, falciparum, H1N1, leptospirosis. The exact empirical combination is in its flow chart (not text-searchable); wording kept general. Artesunate wording changed to "when malaria is confirmed or cannot be excluded quickly" (WHO practice).
+- 8 confirmed: INTREST (Varghese, NEJM 2023): IV doxycycline plus IV azithromycin beat either alone on the composite outcome.

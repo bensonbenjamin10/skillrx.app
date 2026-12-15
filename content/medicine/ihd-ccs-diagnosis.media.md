@@ -54,3 +54,16 @@ visible (labels are German software legends). Not used by any other note (sha256
 7. Heart-rate target "about 60 to 65" for CTCA; caffeine abstinence of 12 to 24 hours before vasodilator stress.
 8. Exercise ECG ST criterion measured at 60 to 80 ms after the J point.
 9. CCS angina class definitions paraphrased from Campeau 1976.
+
+### Reviewer (15 Dec 2026, separate agent)
+
+- Item 1 confirmed: ESC 2024 names the bands very low (5% or less), low (above 5 to 15%), moderate (above 15 to
+  50%), high (above 50 to 85%), very high (above 85%); CCTA class I for low or moderate (above 5 to 50%), functional
+  imaging for moderate or high (above 15 to 85%), ICA for very high (ESC Essential Messages 2024 CCS; PCRonline ESC
+  2024 CCS summary). Fixed: table labels said "low to moderate" and "moderate to high" for the 15–50% and 50–85% bands.
+- Item 2: not found in the ESC 2024 CCS summaries; attribution changed to the ESC/EAS consensus and the CSI 2023
+  dyslipidaemia guideline (Indian Heart J 2023;76 Suppl 1:S6-19), which says "at least once in a lifetime".
+- Items 3, 4, 7, 8, 9: consistent with the ESC 2019/2024 risk table, Duke score literature, ASNC practice and
+  Campeau; left as written. Item 5 confirmed (ACC/AHA 2023, class 3: no benefit). Item 6 confirmed (INTERHEART South
+  Asia, median 53 vs 58 years).
+- Consistency with `nste-acs` (unstable patterns, ACS pathway) and `stemi` (PDE5 gaps) checked: no conflict.

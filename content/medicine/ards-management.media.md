@@ -50,3 +50,11 @@ None.
     (Herridge, NEJM 2003 and 2011). Mortality 30 to 45%.
 14. Strongyloides: empirical ivermectin before steroids in endemic areas (source wording to confirm).
 15. India ECMO availability "limited number of centres, mainly in large cities".
+
+### Reviewer check (15 Dec 2026)
+
+- 4 confirmed from the ATS 2024 abstract (Qadir, AJRCCM 2024, PMC10870893): steroids, VV-ECMO in selected severe, NMBA in early severe, higher PEEP without recruitment in moderate to severe (all conditional); against prolonged recruitment (strong). Tidal volume and prone are 2017 ATS/ESICM/SCCM recommendations; text now says so.
+- 5 confirmed from ESICM 2023 full text (Grasselli, ICM 2023, PMC10354163): no recommendation on higher vs lower PEEP/FiO2 (6.1); against prolonged high-pressure RM, strong (6.3); prone for P/F below 150, 16 h or more, strong (7.1, 7.2); awake prone in COVID, weak (7.3); against routine continuous NMBA infusion, strong (8.1); ECMO for EOLIA criteria in an ECMO centre, strong (9.1). Steroids not addressed: text corrected from "did not cover drugs" (it covers NMBA).
+- 1, 2, 3, 6, 7, 8, 9, 10, 12, 13 confirmed against the trial reports as cited (ARMA 31.0 vs 39.8%; PROSEVA 16.0 vs 32.8%; EOLIA 35 vs 46%; DEXA-ARDS 20 mg x5 then 10 mg x5; LaSRS day 14; FACTT; BALTI-2; ART).
+- 11 and 14 consistent with sources (Roca 2019 ROX 4.88; Ehrmann 2021; Kang 2015; empirical ivermectin before steroids for patients from endemic areas, as in COVID-19 guidance). Kept as "consider".
+- Consistency: sepsis-management ventilation (6 mL/kg PBW, plateau below 30) and septic-shock hydrocortisone 50 mg 6-hourly agree.

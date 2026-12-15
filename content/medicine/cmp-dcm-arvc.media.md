@@ -43,3 +43,15 @@ One line per level-1 section: what media it has, or none and why (`docs/agents/c
       source for Indian HF context (check it supports the block, or replace).
 - Tuning: 4 sections, 38 blocks, 8 questions (2, 2, 2, 2), 18 cards (4, 5, 5, 4), 1 picture, no lesson.
   Warm-up `q-cmpd-lmna`, `q-cmpd-arvc-ecg`. Aliases avoid the printed chapter title.
+
+## Review (reviewer agent, 15 Dec 2026)
+
+- Fixed: PPCM now cites the ESC 2025 pregnancy guideline (replaces 2018). Bromocriptine "may be considered" to aid LV
+  recovery is class IIb (B); at least prophylactic LMWH with bromocriptine is IIa (C) (ESC 2025, as quoted in the NVVC
+  endorsement statement, PMC13694674). Table rows updated.
+- Fixed: TRED-HF relapse stated as 44% (nearly half) within 6 months, matching `hfm-chronic`.
+- Fixed: ICD above 35% now reads "and below 50%" with risk markers adding up (ESC 2022 VA: LVEF below 50% with two or
+  more risk factors). DSP kept in the high-risk gene list (ESC 2023 lists it for DCM/NDLVC).
+- Confirmed from guideline knowledge: items 1, 2, 3, 4, 8 (2010 TFC cells correct), 9, 10 (Trivandrum HF Registry,
+  Eur J Heart Fail 2015, supports Indian HF context). PPCM definition and 16 kDa prolactin agree with `hf-pathophysiology`.
+- Still uncertain: exact ESC 2023 class for ARVC beta-blockers in all patients (text gives no class).
