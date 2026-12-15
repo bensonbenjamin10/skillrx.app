@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
   // With "Remove" at its right (R1-165): the row opens, and the word stands apart, as on a mark row.
   line: { flexDirection: 'row', alignItems: 'center' },
   rowOpen: { flex: 1, minWidth: 0 },
-  // A 44 px target whose word ends at the card's inner edge (MarkRowView's "Remove").
-  remove: { minHeight: touchTarget, minWidth: touchTarget, paddingLeft: space.md, marginRight: -6, paddingRight: 6, alignItems: 'center', justifyContent: 'center' },
+  // A 44 px target whose word ends 14 in from the card's edge, as MarkRowView's "Remove" (review L6).
+  remove: { minHeight: touchTarget, minWidth: touchTarget, paddingLeft: space.md, marginRight: -4, paddingRight: 6, alignItems: 'center', justifyContent: 'center' },
   removeText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   pressed: { opacity: 0.6 },
   item: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },

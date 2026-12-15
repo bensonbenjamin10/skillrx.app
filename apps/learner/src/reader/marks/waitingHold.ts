@@ -16,6 +16,8 @@ export interface WaitingHold {
   flush: () => void;
   /** The block whose removal is held, or null. */
   held: () => string | null;
+  /** What the card hides: the held removal and every one still on its way (review M1), so no row comes back meanwhile. */
+  hidden: () => ReadonlySet<string>;
 }
 
 export interface HoldEnds {
@@ -25,15 +27,25 @@ export interface HoldEnds {
   back: (block: string) => void;
 }
 
-export function createWaitingHold(send: (block: string) => Promise<unknown>, ends: HoldEnds): WaitingHold {
+export function createWaitingHold(send: (block: string) => Promise<unknown>, ends: HoldEnds, changed: () => void = () => {}): WaitingHold {
   let held: string | null = null;
+  const sending = new Set<string>();
   const flush = () => {
     const b = held;
     held = null;
     if (b === null) return;
+    sending.add(b);
     send(b).then(
-      () => ends.gone(b),
-      () => ends.back(b),
+      () => {
+        ends.gone(b);
+        sending.delete(b);
+        changed();
+      },
+      () => {
+        sending.delete(b);
+        changed();
+        ends.back(b);
+      },
     );
   };
   return {
@@ -48,11 +60,12 @@ export function createWaitingHold(send: (block: string) => Promise<unknown>, end
     },
     flush,
     held: () => held,
+    hidden: () => new Set(held === null ? sending : [...sending, held]),
   };
 }
 
-/** What the card lists: what waits, less the item whose removal is held (it left the card at once). */
-export const shownWaiting = (items: readonly WatchLaterItem[], held: string | null): readonly WatchLaterItem[] => (held === null ? items : items.filter((i) => i.blockId !== held));
+/** What the card lists: what waits, less the items whose removal is held or on its way (they left the card at once). */
+export const shownWaiting = (items: readonly WatchLaterItem[], hidden: ReadonlySet<string>): readonly WatchLaterItem[] => (hidden.size ? items.filter((i) => !hidden.has(i.blockId)) : items);
 
 /** The item is out of her list (removed, or watched to its end). */
 export const withoutItem = (items: readonly WatchLaterItem[], block: string): WatchLaterItem[] => items.filter((i) => i.blockId !== block);

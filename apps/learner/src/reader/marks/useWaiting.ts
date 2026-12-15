@@ -5,7 +5,7 @@ import { useOnline } from '../../network/useOnline';
 import { useSession } from '../../session/context';
 import { LISTEN_ON } from '../listen/flag';
 import { endList } from '../listen/media';
-import { createWaitingHold, notRemovedLine, shownWaiting, withoutItem } from './waitingHold';
+import { createWaitingHold, notRemovedLine, shownWaiting, withoutItem, type WaitingHold } from './waitingHold';
 
 /**
  * What waits in Watch later in this note, for My marks (board PenStates "My marks, nothing yet"; design pass W1 on
@@ -18,12 +18,15 @@ import { createWaitingHold, notRemovedLine, shownWaiting, withoutItem } from './
  * `flush` sends it (`waitingHold.ts`); one that does not get through is back in the card, and `onFail` says so. Leaving
  * the note sends what is held. `done`: a video or lesson played to its end is marked watched, and leaves the card.
  */
+/** A watched call to try again at the next end: the network, the server, or the rate limit. */
+const watchedAgain = (e: unknown) => !(e instanceof ApiCallError) || e.status >= 500 || e.status === 429;
+
 export function useWaiting(slug: string, ids: readonly string[], open: boolean, onFail: (line: { lead: string; text: string }) => void) {
   const { client } = useSession();
   const online = useOnline();
   const [items, setItems] = useState<WatchLaterItem[]>([]);
   const [asked, setAsked] = useState(0);
-  const [held, setHeld] = useState<string | null>(null);
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const order = useRef(ids);
   order.current = ids;
   const now = useRef({ client, slug, online, onFail });
@@ -41,15 +44,15 @@ export function useWaiting(slug: string, ids: readonly string[], open: boolean, 
   }, [client, slug, open, asked]);
   const again = useCallback(() => setAsked((n) => n + 1), []);
 
-  const hold = useMemo(
-    () =>
-      createWaitingHold((blockId) => now.current.client.watchLater.remove({ slug: now.current.slug, blockId }), {
-        gone: (b) => setItems((all) => withoutItem(all, b)),
-        back: () => now.current.onFail(notRemovedLine(now.current.online)),
-      }),
-    [],
-  );
-  const sync = useCallback(() => setHeld(hold.held()), [hold]);
+  const hold = useMemo(() => {
+    const h: WaitingHold = createWaitingHold(
+      (blockId) => now.current.client.watchLater.remove({ slug: now.current.slug, blockId }),
+      { gone: (b) => setItems((all) => withoutItem(all, b)), back: () => now.current.onFail(notRemovedLine(now.current.online)) },
+      () => setHidden(h.hidden()),
+    );
+    return h;
+  }, []);
+  const sync = useCallback(() => setHidden(hold.hidden()), [hold]);
   const remove = useCallback(
     (block: string) => {
       hold.hold(block);
@@ -69,20 +72,24 @@ export function useWaiting(slug: string, ids: readonly string[], open: boolean, 
   // Leaving the note sends what is held.
   useEffect(() => () => hold.flush(), [hold]);
 
-  /** Each video or lesson is marked once a visit; one not in her list answers 404, which changes nothing. */
+  /**
+   * Each video or lesson is marked once a visit, and only when it waits in her list (the list is read first, so one
+   * not in it asks nothing more: review L2). A refusal stays marked; a failure of the network or the rate limit is
+   * tried at the next end (L3).
+   */
   const marked = useRef(new Set<string>());
   const done = useCallback(
     (block: string) => {
       if (!LISTEN_ON || marked.current.has(block)) return;
       marked.current.add(block);
-      now.current.client.watchLater.watched({ slug: now.current.slug, blockId: block }).then(
-        () => setItems((all) => withoutItem(all, block)),
-        // Not in her list (404) stays marked; a failure of the network is tried at the next end.
-        (e: unknown) => void (e instanceof ApiCallError && e.status < 500 ? undefined : marked.current.delete(block)),
-      );
+      const { client: api, slug: note } = now.current;
+      api.watchLater
+        .list({ slug: note })
+        .then((r) => (r.items.some((i) => i.blockId === block && i.state === 'waiting') ? api.watchLater.watched({ slug: note, blockId: block }).then(() => setItems((all) => withoutItem(all, block))) : undefined))
+        .catch((e: unknown) => void (watchedAgain(e) ? marked.current.delete(block) : undefined));
     },
     [],
   );
 
-  return { items: shownWaiting(items, held), again, remove, undo, flush, holding, done };
+  return { items: shownWaiting(items, hidden), again, remove, undo, flush, holding, done };
 }

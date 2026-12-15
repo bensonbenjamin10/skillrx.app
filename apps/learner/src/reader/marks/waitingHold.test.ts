@@ -38,7 +38,7 @@ describe('holding a Watch later removal', () => {
     hold.hold('v1');
     expect(sent).toEqual([]);
     expect(hold.held()).toBe('v1');
-    expect(shownWaiting([item('v1'), item('v2')], hold.held()).map((i) => i.blockId)).toEqual(['v2']);
+    expect(shownWaiting([item('v1'), item('v2')], hold.hidden()).map((i) => i.blockId)).toEqual(['v2']);
   });
 
   it('Undo drops the removal without the server, and the item is back', () => {
@@ -47,7 +47,7 @@ describe('holding a Watch later removal', () => {
     expect(hold.undo()).toBe('v1');
     hold.flush();
     expect(sent).toEqual([]);
-    expect(shownWaiting([item('v1')], hold.held()).map((i) => i.blockId)).toEqual(['v1']);
+    expect(shownWaiting([item('v1')], hold.hidden()).map((i) => i.blockId)).toEqual(['v1']);
     expect(hold.undo()).toBeNull();
   });
 
@@ -73,6 +73,20 @@ describe('holding a Watch later removal', () => {
     expect(sent).toEqual(['v1', 'l1']);
   });
 
+  it('keeps the item off the card while its removal is on its way, and lets it back only when it fails (review M1)', async () => {
+    let fail: (e: Error) => void = () => {};
+    let changes = 0;
+    const hold = createWaitingHold(() => new Promise((_, no) => (fail = no)), { gone: () => {}, back: () => {} }, () => void changes++);
+    hold.hold('v1');
+    hold.flush();
+    expect(hold.held()).toBeNull();
+    expect(shownWaiting([item('v1'), item('v2')], hold.hidden()).map((i) => i.blockId)).toEqual(['v2']);
+    fail(new Error('down'));
+    await tick();
+    expect(changes).toBe(1);
+    expect(shownWaiting([item('v1'), item('v2')], hold.hidden()).map((i) => i.blockId)).toEqual(['v1', 'v2']);
+  });
+
   it('a removal that does not get through puts the item back', async () => {
     const { hold, gone, back } = harness(new Set(['v1']));
     hold.hold('v1');
@@ -85,7 +99,7 @@ describe('holding a Watch later removal', () => {
 
 describe('the Watch later card', () => {
   it('goes when its last row goes', () => {
-    expect(shownWaiting([item('v1')], 'v1')).toEqual([]);
+    expect(shownWaiting([item('v1')], new Set(['v1']))).toEqual([]);
     expect(withoutItem([item('v1')], 'v1')).toEqual([]);
   });
 
