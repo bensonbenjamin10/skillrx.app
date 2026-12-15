@@ -56,3 +56,24 @@ already used in content/medicine.
 14. HAPE onset 2 to 4 days; nifedipine as adjunct when descent/oxygen delayed; tadalafil as prophylaxis alternative
     (WMS 2024). Singh I et al, Lancet 1965 citation details. Leh altitude about 3,500 m.
 15. Chronic mountain sickness improves with descent.
+
+### Reviewer check (15 Dec 2026)
+
+- 1, 2: three- and four-strata cut-offs and scoring match ESC/ERS 2022 (and the four-strata worked example: 3, 2, 2,
+  mean 2.33, intermediate-low).
+- 3, 4, 5, 6, 7 (AMBITION HR 0.50), 10 (riociguat label washout), 12, 13: confirmed; no change.
+- 8: 7th WSPH treatment algorithm (Chin KM et al, Eur Respir J 2024;64:2401325, via PMC11525349): intermediate-low:
+  add sotatercept, an oral or inhaled prostacyclin-pathway drug, or switch PDE5i to riociguat; intermediate-high:
+  parenteral prostacyclin or add-on sotatercept; highest risk: parenteral prostacyclin. Algorithm node reworded to match.
+- 9: STELLAR (6MWD +40.8 m, HR 0.16) and ZENITH (HR 0.24) confirmed; label checks Hb and platelets before each of the
+  first 5 doses.
+- 11: India block rewritten with Indian sources: PRO-KERALA one-year outcomes (Indian Heart J 2022;74:34-39: 31% of
+  PAH on PAH drugs, sildenafil 84% of them, combination 4.4%, mean drug spend about INR 1,350/month, cost and
+  non-availability the barriers); Bobhate et al (Natl Med J India 2022;35:338-43: prostacyclins not marketed in India,
+  iloprost imported for personal use, about INR 20,000 to 150,000/month); CDSCO SEC (Cardiovascular) 10 July 2025
+  label change for MSD's sotatercept (so it is approved in India). "Macitentan, riociguat, selexipag cost more" and
+  "inhaled iloprost may be the only prostacyclin to hand" removed or softened. Sotatercept Indian price not found.
+- 14: WMS onset wording changed to 2 to 5 days; nifedipine (or PDE5i) adjunct and prophylaxis per CDC Yellow Book /
+  WMS. Singh I et al, Lancet 1965;1:229-34 correct. Leh about 3,500 m correct. 15: correct.
+- Consistency: V/Q pearl now says echo then V/Q, matching vte-treatment; q-pht-group3 now cites GOLD 2027, matching
+  copd-management (LTOT at PaO2 55 mmHg or less).

@@ -1,0 +1,1995 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "msclerosis-diagnosis",
+    "title": "Multiple sclerosis: recognise it and make the diagnosis",
+    "book": "harrisons-21e",
+    "chapter": 444,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "McDonald criteria",
+      "Demyelinating disease",
+      "Optic neuritis",
+      "Clinically isolated syndrome",
+      "Dawson's fingers",
+      "Oligoclonal bands",
+      "Internuclear ophthalmoplegia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3462,
+      "to": 3476
+    },
+    "guidelines": [
+      "2024 revisions of the McDonald criteria (Montalban et al., Lancet Neurology 2025)",
+      "2017 McDonald criteria (Thompson et al., Lancet Neurology 2018)",
+      "MAGNIMS-CMSC-NAIMS 2021 consensus on MRI in multiple sclerosis",
+      "Lublin 2013 revised clinical course descriptors (Neurology 2014)",
+      "International consensus diagnostic criteria for NMOSD (Wingerchuk et al., Neurology 2015)",
+      "International MOGAD Panel proposed criteria (Banwell et al., Lancet Neurology 2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-mscd-dis",
+    "q-mscd-nmo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mscd-what",
+      "level": 1,
+      "text": "What MS is, who gets it, and how it runs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-what",
+      "content": [
+        {
+          "text": "Multiple sclerosis (MS) is a "
+        },
+        {
+          "text": "chronic immune-mediated disease of the central nervous system",
+          "bold": true
+        },
+        {
+          "text": " in which focal plaques of inflammation, demyelination and axonal loss appear in the brain, spinal cord and optic nerves. Autoreactive T cells and B cells cross the blood-brain barrier and attack myelin. Remyelination is partial, and axons are lost along the way. Axonal loss, not demyelination, is what turns into permanent disability. The peripheral nerves are spared, because their myelin is made by Schwann cells, not oligodendrocytes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-who",
+      "content": [
+        {
+          "text": "MS is the commonest non-traumatic cause of neurological disability in young adults. It usually begins "
+        },
+        {
+          "text": "between 20 and 40 years",
+          "bold": true
+        },
+        {
+          "text": ", and women are affected "
+        },
+        {
+          "text": "two to three times as often as men",
+          "bold": true
+        },
+        {
+          "text": ". Risk rises with distance from the equator. The risk factors that matter: "
+        },
+        {
+          "text": "Epstein-Barr virus infection",
+          "bold": true
+        },
+        {
+          "text": " (MS is very rare in people who never had it, and infectious mononucleosis raises the risk), "
+        },
+        {
+          "text": "low vitamin D",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "smoking",
+          "bold": true
+        },
+        {
+          "text": ", adolescent obesity, and the "
+        },
+        {
+          "text": "HLA-DRB1*15:01",
+          "bold": true
+        },
+        {
+          "text": " allele, the strongest genetic risk. A first-degree relative of a patient carries a risk of about 2 to 4%, many times the general population's."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mscd-ebv-pearl",
+      "content": [
+        {
+          "text": "No EBV, almost no MS.",
+          "bold": true
+        },
+        {
+          "text": " In a large cohort of US military recruits, EBV infection raised the later risk of MS about 32-fold, and neurofilament light (a marker of axonal damage) rose only after infection. EBV is now seen as a necessary first step for most cases, though not a sufficient one."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mscd-course",
+      "caption": "The clinical courses of MS (Lublin 2013)",
+      "rowHeaders": true,
+      "columns": [
+        "Course",
+        "What happens",
+        "Share"
+      ],
+      "rows": [
+        {
+          "id": "r-cis",
+          "cells": [
+            "Clinically isolated syndrome (CIS)",
+            "A first attack typical of demyelination, not yet meeting MS criteria",
+            "The usual first presentation"
+          ]
+        },
+        {
+          "id": "r-rr",
+          "cells": [
+            "Relapsing-remitting MS (RRMS)",
+            "Attacks that recover fully or partly, with stable function between them",
+            "About 85% at onset"
+          ]
+        },
+        {
+          "id": "r-sp",
+          "cells": [
+            "Secondary progressive MS (SPMS)",
+            "After years of RRMS, a steady worsening independent of relapses",
+            "Many untreated RRMS patients after 10 to 20 years"
+          ]
+        },
+        {
+          "id": "r-pp",
+          "cells": [
+            "Primary progressive MS (PPMS)",
+            "Steady worsening from onset, often a spastic paraparesis; onset later, sexes nearly equal",
+            "About 10 to 15%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-modifiers",
+      "content": [
+        {
+          "text": "Each course is qualified as "
+        },
+        {
+          "text": "active or not active",
+          "bold": true
+        },
+        {
+          "text": " (a relapse or a new or enlarging MRI lesion in the period) and, for progressive disease, "
+        },
+        {
+          "text": "progressing or not",
+          "bold": true
+        },
+        {
+          "text": ". The old split between relapsing and progressive MS is softening. "
+        },
+        {
+          "text": "Progression independent of relapse activity (PIRA)",
+          "bold": true
+        },
+        {
+          "text": " is now known to start early, even in relapsing MS, and it drives most long-term disability. A "
+        },
+        {
+          "text": "radiologically isolated syndrome (RIS)",
+          "bold": true
+        },
+        {
+          "text": " is an MRI typical of MS in a person with no symptoms, found on a scan done for something else, such as a headache."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-course",
+      "questionId": "q-mscd-course"
+    },
+    {
+      "type": "trap",
+      "id": "b-mscd-axon-trap",
+      "title": "Where people go wrong: calling MS a disease of myelin only",
+      "content": [
+        {
+          "text": "Demyelination explains the attack: conduction slows or blocks, and recovery follows as inflammation settles and sodium channels spread along the bare axon. But "
+        },
+        {
+          "text": "axons are cut in acute plaques too",
+          "bold": true
+        },
+        {
+          "text": ", and the brain atrophies from the start. That is why disability builds even when relapses are few, and why treatment aims to stop inflammation early rather than waiting for a second attack."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-risk",
+      "questionId": "q-mscd-risk"
+    },
+    {
+      "type": "heading",
+      "id": "h-mscd-clinical",
+      "level": 1,
+      "text": "The attack: symptoms, signs and pseudo-relapses",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-attack",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "relapse (attack)",
+          "bold": true
+        },
+        {
+          "text": " is a new or returning neurological deficit typical of demyelination, lasting "
+        },
+        {
+          "text": "at least 24 hours",
+          "bold": true
+        },
+        {
+          "text": ", in the absence of fever or infection, and separated from the previous attack by "
+        },
+        {
+          "text": "at least 30 days",
+          "bold": true
+        },
+        {
+          "text": ". It comes on over hours to days, plateaus, then recovers over weeks to months. Recovery is often fuller early in the disease than later."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mscd-syndromes",
+      "caption": "The typical attacks, and what makes each one atypical",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Typical of MS",
+        "Atypical: think of another disease"
+      ],
+      "rows": [
+        {
+          "id": "r-on",
+          "cells": [
+            "Optic neuritis",
+            "**Unilateral**, painful on eye movement, reduced acuity and colour vision, relative afferent pupillary defect; disc normal or mildly swollen; recovers over weeks",
+            "Bilateral or severe (no light perception), no pain, marked disc swelling with haemorrhage, no recovery by 3 weeks: NMOSD, MOGAD, LHON, compression"
+          ]
+        },
+        {
+          "id": "r-myel",
+          "cells": [
+            "Myelitis",
+            "**Partial**: asymmetric sensory loss, a band, Lhermitte sign; short lesion",
+            "Complete transverse myelitis with paraplegia and a sensory level, lesion 3 or more segments long: NMOSD, MOGAD, infection, compression"
+          ]
+        },
+        {
+          "id": "r-bs",
+          "cells": [
+            "Brainstem and cerebellum",
+            "**Internuclear ophthalmoplegia** (often bilateral in the young), sixth nerve palsy, facial numbness, vertigo, ataxia, trigeminal neuralgia in a young adult",
+            "Intractable hiccups or vomiting (area postrema), complete gaze palsy, fluctuating ptosis"
+          ]
+        },
+        {
+          "id": "r-hemi",
+          "cells": [
+            "Cerebral hemispheres",
+            "Sensory or motor deficit of gradual onset",
+            "Seizures, encephalopathy, aphasia or hemianopia at onset: ADEM, tumour, stroke"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mscd-symptoms",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-lhermitte",
+          "text": [
+            {
+              "text": "Lhermitte sign:",
+              "bold": true
+            },
+            {
+              "text": " an electric shock down the spine or limbs on bending the neck; a cervical cord lesion."
+            }
+          ]
+        },
+        {
+          "id": "i-uhthoff",
+          "text": [
+            {
+              "text": "Uhthoff phenomenon:",
+              "bold": true
+            },
+            {
+              "text": " symptoms worsen with heat, a hot bath or exercise, because heat blocks conduction in demyelinated fibres. It passes as the body cools."
+            }
+          ]
+        },
+        {
+          "id": "i-fatigue",
+          "text": [
+            {
+              "text": "Fatigue",
+              "bold": true
+            },
+            {
+              "text": ", the commonest symptom, often out of proportion to the deficit."
+            }
+          ]
+        },
+        {
+          "id": "i-bladder",
+          "text": [
+            {
+              "text": "Bladder:",
+              "bold": true
+            },
+            {
+              "text": " urgency and urge incontinence (detrusor overactivity), and incomplete emptying from detrusor-sphincter dyssynergia."
+            }
+          ]
+        },
+        {
+          "id": "i-cog",
+          "text": [
+            {
+              "text": "Cognition and mood:",
+              "bold": true
+            },
+            {
+              "text": " slowed processing speed, depression in up to half over a lifetime."
+            }
+          ]
+        },
+        {
+          "id": "i-paroxysmal",
+          "text": [
+            {
+              "text": "Paroxysmal symptoms:",
+              "bold": true
+            },
+            {
+              "text": " tonic spasms, trigeminal neuralgia; brief, stereotyped, often many a day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-ino",
+      "questionId": "q-mscd-ino"
+    },
+    {
+      "type": "trap",
+      "id": "b-mscd-pseudo-trap",
+      "title": "Where people go wrong: the pseudo-relapse",
+      "content": [
+        {
+          "text": "Old symptoms flare whenever conduction in a scarred pathway is stressed: "
+        },
+        {
+          "text": "fever, a urinary tract infection, heat or exhaustion",
+          "bold": true
+        },
+        {
+          "text": ". That is a pseudo-relapse. It lasts hours, not days, and nothing new appears on MRI. Check temperature, urine and blood counts before calling a relapse, because "
+        },
+        {
+          "text": "giving high-dose steroids to an untreated UTI",
+          "bold": true
+        },
+        {
+          "text": " helps nothing and harms the patient."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mscd-on-pearl",
+      "content": [
+        {
+          "text": "Optic neuritis in MS: "
+        },
+        {
+          "text": "pain on eye movement, a central scotoma, poor colour vision and an RAPD, with a normal-looking disc",
+          "bold": true
+        },
+        {
+          "text": ". \"The patient sees nothing and the doctor sees nothing\" is retrobulbar neuritis. Months later the disc may show temporal pallor."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-pseudo",
+      "questionId": "q-mscd-pseudo"
+    },
+    {
+      "type": "heading",
+      "id": "h-mscd-diagnosis",
+      "level": 1,
+      "text": "MRI, CSF and the McDonald 2024 criteria",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-principle",
+      "content": [
+        {
+          "text": "MS is a "
+        },
+        {
+          "text": "clinical diagnosis supported by tests",
+          "bold": true
+        },
+        {
+          "text": ", built on two ideas: lesions "
+        },
+        {
+          "text": "disseminated in space (DIS)",
+          "bold": true
+        },
+        {
+          "text": ", in more than one part of the CNS, and "
+        },
+        {
+          "text": "disseminated in time (DIT)",
+          "bold": true
+        },
+        {
+          "text": ", appearing at different times. And always: "
+        },
+        {
+          "text": "no better explanation",
+          "bold": true
+        },
+        {
+          "text": ". The McDonald criteria let MRI and CSF stand in for a second attack, so treatment can start at the first. They apply to people with a typical presentation; they were not built to sort an atypical one."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mscd-mri",
+      "caption": "What MS lesions look like on MRI",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Typical MS lesion"
+      ],
+      "rows": [
+        {
+          "id": "r-pv",
+          "cells": [
+            "Periventricular",
+            "Ovoid lesions touching the ventricles, long axis **perpendicular to the ventricles**: Dawson's fingers along the callosal-septal border on sagittal FLAIR"
+          ]
+        },
+        {
+          "id": "r-jc",
+          "cells": [
+            "Cortical or juxtacortical",
+            "Touching or within the cortex, including the U-fibres"
+          ]
+        },
+        {
+          "id": "r-it",
+          "cells": [
+            "Infratentorial",
+            "Pons surface, middle cerebellar peduncles, floor of the fourth ventricle"
+          ]
+        },
+        {
+          "id": "r-sc",
+          "cells": [
+            "Spinal cord",
+            "**Short, under two vertebral segments**, peripheral (dorsal or lateral columns), less than half the cord's cross-section; cervical commonest"
+          ]
+        },
+        {
+          "id": "r-onv",
+          "cells": [
+            "Optic nerve",
+            "T2 signal or enhancement of the nerve on fat-suppressed orbital MRI; usually short and anterior to the chiasm"
+          ]
+        },
+        {
+          "id": "r-enh",
+          "cells": [
+            "Enhancement",
+            "Active lesions enhance with gadolinium for about 4 to 6 weeks, often as an **open ring**"
+          ]
+        },
+        {
+          "id": "r-new",
+          "cells": [
+            "Newer signs",
+            "**Central vein sign** (a vein running through the lesion on susceptibility imaging) and **paramagnetic rim lesions** (an iron rim marking chronic active inflammation)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-mcd2024",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "2024 McDonald revision",
+          "bold": true
+        },
+        {
+          "text": " made four big changes. "
+        },
+        {
+          "text": "The optic nerve is a fifth region",
+          "bold": true
+        },
+        {
+          "text": " for DIS, beside periventricular, cortical or juxtacortical, infratentorial and spinal cord; it can be shown by MRI, by optical coherence tomography (a difference between the eyes) or by visual evoked potentials. "
+        },
+        {
+          "text": "DIS in four or more regions is enough",
+          "bold": true
+        },
+        {
+          "text": " on its own. With "
+        },
+        {
+          "text": "DIS in two or three regions",
+          "bold": true
+        },
+        {
+          "text": ", MS is diagnosed when there is also DIT, or a positive CSF (oligoclonal bands or a raised kappa free light chain index), or the central vein sign in enough lesions. "
+        },
+        {
+          "text": "The kappa free light chain index",
+          "bold": true
+        },
+        {
+          "text": " counts as an alternative to oligoclonal bands. And "
+        },
+        {
+          "text": "MS can be diagnosed in a radiologically isolated syndrome",
+          "bold": true
+        },
+        {
+          "text": " when the same evidence is met, without waiting for symptoms. People over 50, or with vascular risk factors or migraine, need more support before their white-matter spots are called MS."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-dit",
+      "content": [
+        {
+          "text": "DIT",
+          "bold": true
+        },
+        {
+          "text": " is shown by gadolinium-enhancing and non-enhancing lesions on the same scan, or by a new T2 or enhancing lesion on a later scan compared with a baseline, or by a second attack. "
+        },
+        {
+          "text": "CSF-specific oligoclonal bands",
+          "bold": true
+        },
+        {
+          "text": " (bands in CSF and not in paired serum) show intrathecal IgG synthesis. Since 2017 they may substitute for DIT, and symptomatic lesions count toward DIS and DIT just as silent ones do."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mscd-ppms",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pp-1",
+          "text": [
+            {
+              "text": "At least one year of disability progression",
+              "bold": true
+            },
+            {
+              "text": ", judged back in time or followed forward, without another cause;"
+            }
+          ]
+        },
+        {
+          "id": "i-pp-2",
+          "text": [
+            {
+              "text": "plus "
+            },
+            {
+              "text": "two of three",
+              "bold": true
+            },
+            {
+              "text": ": one or more T2 lesions in a typical brain region (periventricular, cortical or juxtacortical, infratentorial); "
+            },
+            {
+              "text": "two or more T2 lesions in the spinal cord",
+              "bold": true
+            },
+            {
+              "text": "; positive CSF (oligoclonal bands)."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-dis",
+      "questionId": "q-mscd-dis"
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-csf",
+      "content": [
+        {
+          "text": "CSF",
+          "bold": true
+        },
+        {
+          "text": " in MS is a quiet fluid: cells normal or a mild lymphocytosis (rarely above 50 per microlitre), protein normal or mildly raised (rarely above 100 mg/dL). The finding that matters is "
+        },
+        {
+          "text": "CSF-specific oligoclonal bands",
+          "bold": true
+        },
+        {
+          "text": ", present in over 90% of MS in Western series. "
+        },
+        {
+          "text": "Cells above 50, neutrophils, or a high protein point away from MS",
+          "bold": true
+        },
+        {
+          "text": ": to NMOSD, MOGAD, infection or lymphoma. "
+        },
+        {
+          "text": "Evoked potentials",
+          "bold": true
+        },
+        {
+          "text": " (a delayed visual P100) and "
+        },
+        {
+          "text": "OCT",
+          "bold": true
+        },
+        {
+          "text": " (thinning of the retinal nerve fibre and ganglion cell layers) show silent optic nerve damage."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mscd-tests-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "5125e3968956a5b5a015104771787a61f915442b86ed3f58ae5ca6d9dab077d4",
+        "width": 1600,
+        "height": 1496
+      },
+      "alt": "Three panels. A: an isoelectric focusing gel with paired serum and CSF lanes; one pair circled in green shows dark bands in the CSF lane that are absent from the serum lane. B: a visual evoked potential trace with the P100 peak labelled at about 124 ms. C: two fundus photographs, each with a pale optic disc.",
+      "caption": "The tests behind an MS diagnosis, from one patient. A: oligoclonal bands in CSF and not in the paired serum (circled), showing IgG made inside the CNS. B: a visual evoked potential with a delayed P100 (about 123 ms): slowed conduction in the optic pathway. C: pale optic discs after optic neuritis.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CSF oligoclonal bands, delayed visual evoked potential and optic disc pallor in multiple sclerosis (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844143/",
+        "licence": "cc-by-4.0",
+        "credit": "Investigations: Medicine (Baltimore) 2026;105(49):e51805, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-mscd-overdx-trap",
+      "title": "Where people go wrong: diagnosing MS from a scan report",
+      "content": [
+        {
+          "text": "Misdiagnosis of MS is common",
+          "bold": true
+        },
+        {
+          "text": ", and the commonest route is a report of \"white matter hyperintensities, demyelination?\" in someone with migraine, headache, vascular risk or vague symptoms. Small dots in the deep white matter, not touching the ventricles or cortex, are usually small-vessel or migraine-related. The McDonald criteria are applied to "
+        },
+        {
+          "text": "a typical clinical syndrome",
+          "bold": true
+        },
+        {
+          "text": " with typical lesions, never to a scan alone in an atypical story (RIS is the one defined exception, and it needs typical lesions). An MS label brings years of costly, risky drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-csf",
+      "questionId": "q-mscd-csf"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-mscd-lesson",
+      "title": "A first attack of optic neuritis: is it MS?",
+      "minutes": 6,
+      "reason": "Diagnosing MS is a run of decisions: is the attack typical, which regions are involved, is there DIT or a positive CSF, and is there a better explanation. Doing each step on one patient teaches the criteria better than reading them.",
+      "intro": "Take one young woman from her first eye symptoms to a diagnosis, deciding each step.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "27-year-old teacher",
+          "bold": true
+        },
+        {
+          "text": " has had blurred vision in her "
+        },
+        {
+          "text": "right eye for 4 days",
+          "bold": true
+        },
+        {
+          "text": ", with pain when she moves the eye. Acuity is 6/36 on the right; she misreads colour plates; there is a right RAPD. The disc looks normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-mscd-typical",
+          "prompt": "Sort these features of optic neuritis: typical of MS, or a red flag for another disease?",
+          "hint": "Think of NMOSD and MOGAD: severe, bilateral, swollen.",
+          "why": [
+            {
+              "text": "MS optic neuritis is unilateral, painful, moderate and recovers. "
+            },
+            {
+              "text": "Bilateral, painless, very severe or swollen-disc neuritis, or one that does not recover, points to NMOSD, MOGAD or another cause.",
+              "bold": true
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-typ",
+              "label": "Typical of MS"
+            },
+            {
+              "id": "bin-red",
+              "label": "Red flag: look for another cause"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-pain",
+              "text": "Pain on moving the eye",
+              "bin": "bin-typ",
+              "why": "Pain on eye movement occurs in about 90% of demyelinating optic neuritis."
+            },
+            {
+              "id": "it-unil",
+              "text": "One eye affected",
+              "bin": "bin-typ",
+              "why": "Unilateral is the MS pattern; simultaneous bilateral neuritis is a red flag."
+            },
+            {
+              "id": "it-bilat",
+              "text": "Both eyes lose vision within a week",
+              "bin": "bin-red",
+              "why": "Bilateral neuritis suggests NMOSD or MOGAD."
+            },
+            {
+              "id": "it-npl",
+              "text": "No perception of light",
+              "bin": "bin-red",
+              "why": "Such severe loss is more typical of NMOSD."
+            },
+            {
+              "id": "it-swollen",
+              "text": "Marked disc swelling with haemorrhages",
+              "bin": "bin-red",
+              "why": "Florid swelling suggests MOGAD, or a non-demyelinating cause."
+            },
+            {
+              "id": "it-recover",
+              "text": "Vision recovering by week 3",
+              "bin": "bin-typ",
+              "why": "Most MS optic neuritis starts to improve within 2 to 3 weeks."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-mscd-regions",
+          "prompt": "Her brain MRI shows two periventricular ovoid lesions and one juxtacortical lesion, none enhancing. Orbital MRI shows an enhancing right optic nerve. How many McDonald 2024 regions are involved?",
+          "adds": [
+            {
+              "text": "MRI: 2 periventricular lesions, 1 juxtacortical lesion, no enhancement; right optic nerve enhancing."
+            }
+          ],
+          "hint": "Count regions, not lesions, and remember the 2024 addition.",
+          "why": [
+            {
+              "text": "Periventricular, juxtacortical and optic nerve: "
+            },
+            {
+              "text": "three regions",
+              "bold": true
+            },
+            {
+              "text": ". The optic nerve became the fifth region in 2024, and a symptomatic lesion counts."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-two",
+              "text": "Two",
+              "why": "That counts only the brain regions; the 2024 revision adds the optic nerve."
+            },
+            {
+              "id": "op-three",
+              "text": "Three",
+              "right": true
+            },
+            {
+              "id": "op-four",
+              "text": "Four",
+              "why": "Counting lesions instead of regions; two periventricular lesions are one region."
+            },
+            {
+              "id": "op-none",
+              "text": "None; the symptomatic lesion is excluded",
+              "why": "Since 2017 symptomatic lesions count, and since 2024 the optic nerve is a region."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-mscd-next",
+          "prompt": "DIS is met in three regions, but no lesion enhances except the optic nerve, and there is no old scan. What settles the diagnosis now?",
+          "hint": "With two or three regions, one more piece is needed.",
+          "why": [
+            {
+              "text": "With DIS in two or three regions, MS needs "
+            },
+            {
+              "text": "DIT, a positive CSF, or the central vein sign",
+              "bold": true
+            },
+            {
+              "text": ". Here the enhancing optic nerve with non-enhancing brain lesions already shows DIT; a CSF for oligoclonal bands both supports MS and looks for a mimic."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-csf",
+              "text": "CSF for oligoclonal bands, alongside AQP4 and MOG antibodies",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait for a second attack before calling it MS",
+              "why": "Waiting is what the McDonald criteria were written to avoid; treatment at the first attack saves axons."
+            },
+            {
+              "id": "op-vep",
+              "text": "Visual evoked potentials",
+              "why": "VEP would show the optic nerve, which is already known to be involved; it adds no new region or DIT."
+            },
+            {
+              "id": "op-ana",
+              "text": "ANA, and treat as lupus if positive",
+              "why": "A low-titre ANA is common in young women and is not a better explanation by itself."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-mscd-result",
+          "prompt": "CSF: 4 cells, protein 38 mg/dL, oligoclonal bands present in CSF and absent in serum. AQP4-IgG and MOG-IgG negative. What is the diagnosis?",
+          "adds": [
+            {
+              "text": "CSF: oligoclonal bands positive; AQP4-IgG and MOG-IgG negative."
+            }
+          ],
+          "why": [
+            {
+              "text": "Typical attack, DIS in three regions, DIT and a positive CSF, with no better explanation."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Relapsing-remitting MS",
+              "bold": true
+            },
+            {
+              "text": ", diagnosed at the first attack. Treat the attack if vision needs it, and start a disease-modifying drug after screening."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Check the attack is typical: unilateral painful optic neuritis that recovers is the MS pattern; bilateral, very severe, swollen-disc or non-recovering neuritis needs AQP4 and MOG antibodies. Count regions, not lesions, among periventricular, cortical or juxtacortical, infratentorial, spinal cord and optic nerve. Four or more regions are enough; two or three need DIT, a positive CSF (oligoclonal bands or kappa free light chain index) or the central vein sign. Here three regions, DIT and CSF-specific bands, with negative antibodies, make relapsing-remitting MS at the first attack."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mscd-mimics",
+      "level": 1,
+      "text": "Mimics: NMOSD, MOGAD and the rest",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mscd-mimics-intro",
+      "content": [
+        {
+          "text": "Before calling it MS, ask what else makes lesions in time and space. In India this list matters more than in Europe, because "
+        },
+        {
+          "text": "NMOSD and MOGAD make up a larger share of demyelinating disease",
+          "bold": true
+        },
+        {
+          "text": " and infections that mimic MS are common. The two antibody diseases must be found first: some MS drugs make them worse."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mscd-nmo-table",
+      "caption": "MS, NMOSD and MOGAD side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "MS",
+        "AQP4-IgG NMOSD",
+        "MOGAD"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Who",
+            "Women 20 to 40",
+            "Women far more than men (about 9 to 1), often 30s to 40s; other autoimmunity common",
+            "Children and young adults, both sexes; ADEM in children"
+          ]
+        },
+        {
+          "id": "r-target",
+          "cells": [
+            "Target",
+            "Myelin, many antigens",
+            "**Aquaporin-4 water channel on astrocytes**: an astrocytopathy",
+            "Myelin oligodendrocyte glycoprotein"
+          ]
+        },
+        {
+          "id": "r-on",
+          "cells": [
+            "Optic neuritis",
+            "Unilateral, moderate, short lesion",
+            "Severe, often bilateral, long lesion reaching the **chiasm**; poor recovery",
+            "Bilateral, **anterior with disc swelling** and perineural enhancement; good recovery"
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            "Myelitis",
+            "Short, peripheral, partial",
+            "**Longitudinally extensive (3 or more vertebral segments)**, central grey matter",
+            "Long, or **conus**; grey-matter H sign on axial images"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Brain MRI",
+            "Periventricular ovoid, juxtacortical, Dawson's fingers",
+            "Often normal; area postrema, around the third and fourth ventricles",
+            "Fluffy ill-defined lesions, ADEM pattern, cortical encephalitis"
+          ]
+        },
+        {
+          "id": "r-csf",
+          "cells": [
+            "CSF",
+            "Oligoclonal bands in over 90%",
+            "Bands in under 30%; cells may exceed 50, neutrophils",
+            "Bands uncommon; cells may be raised"
+          ]
+        },
+        {
+          "id": "r-course",
+          "cells": [
+            "Course",
+            "Relapses plus progression",
+            "Relapsing, **disability from attacks**, rarely progressive",
+            "Monophasic in about half; disability from attacks"
+          ]
+        },
+        {
+          "id": "r-ms-drugs",
+          "cells": [
+            "MS drugs",
+            "Help",
+            "**Interferon-beta, natalizumab and fingolimod can worsen it**",
+            "Most MS drugs do not help"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mscd-letm-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "fa9114119d9b403e23354211a323d83072db64b7ab5921bf0211010283c3145e",
+        "width": 1600,
+        "height": 1493
+      },
+      "alt": "Sagittal T2-weighted MRI of the thoracic spine. A bright signal runs inside the spinal cord over about nine vertebral bodies, from an upper yellow arrow to a lower yellow arrow.",
+      "caption": "Longitudinally extensive myelitis: T2 signal running through the cord over many vertebral segments (between the arrows). An MS cord lesion is usually under two segments. A lesion three or more segments long points to NMOSD or MOGAD, or to infection, a tumour or, as in this patient, a paraneoplastic cause.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sagittal T2 MRI showing longitudinally extensive thoracic myelitis (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13688586/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(9):e116743, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-mscd-aqp4-pearl",
+      "content": [
+        {
+          "text": "Three syndromes say \"test AQP4\"",
+          "bold": true
+        },
+        {
+          "text": ": severe or bilateral optic neuritis, a longitudinally extensive transverse myelitis, and "
+        },
+        {
+          "text": "intractable hiccups, nausea or vomiting",
+          "bold": true
+        },
+        {
+          "text": " from an area postrema lesion. Test AQP4-IgG and MOG-IgG by a "
+        },
+        {
+          "text": "live or fixed cell-based assay",
+          "bold": true
+        },
+        {
+          "text": "; ELISA gives false results, especially for MOG."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mscd-others",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-b12",
+          "text": [
+            {
+              "text": "Vitamin B12 deficiency (subacute combined degeneration):",
+              "bold": true
+            },
+            {
+              "text": " dorsal columns and pyramidal tracts, long T2 signal in the posterior cord; check B12 and homocysteine in every myelopathy. Nitrous oxide abuse does the same."
+            }
+          ]
+        },
+        {
+          "id": "i-inf",
+          "text": [
+            {
+              "text": "Infections:",
+              "bold": true
+            },
+            {
+              "text": " tuberculosis (tuberculomas, arachnoiditis, myelitis), HIV, syphilis, HTLV-1 (tropical spastic paraparesis), Lyme disease where it occurs."
+            }
+          ]
+        },
+        {
+          "id": "i-inflam",
+          "text": [
+            {
+              "text": "Systemic inflammation:",
+              "bold": true
+            },
+            {
+              "text": " neurosarcoidosis (leptomeningeal enhancement, low CSF glucose), lupus and Sjogren syndrome (often with AQP4-IgG), Behcet disease (brainstem, with oral and genital ulcers), CNS vasculitis."
+            }
+          ]
+        },
+        {
+          "id": "i-adem",
+          "text": [
+            {
+              "text": "ADEM:",
+              "bold": true
+            },
+            {
+              "text": " a monophasic illness after an infection or vaccine, with "
+            },
+            {
+              "text": "encephalopathy",
+              "bold": true
+            },
+            {
+              "text": ", large fluffy bilateral lesions all of the same age; children more than adults."
+            }
+          ]
+        },
+        {
+          "id": "i-vasc",
+          "text": [
+            {
+              "text": "Vascular and genetic:",
+              "bold": true
+            },
+            {
+              "text": " small-vessel disease, migraine, CADASIL, mitochondrial disease, leukodystrophies, Leber hereditary optic neuropathy."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-nmo",
+      "questionId": "q-mscd-nmo"
+    },
+    {
+      "type": "india",
+      "id": "b-mscd-india",
+      "content": [
+        {
+          "text": "In India, NMOSD and MOGAD are a larger fraction of CNS demyelination",
+          "bold": true
+        },
+        {
+          "text": " than in Europe or North America, and MS itself is less common, though Indian clinics see more of it each year. "
+        },
+        {
+          "text": "Oligoclonal bands are found less often in Indian MS",
+          "bold": true
+        },
+        {
+          "text": " than in Western series, so a negative band test weighs less here. Two practical habits follow. "
+        },
+        {
+          "text": "Send AQP4-IgG and MOG-IgG (cell-based assay) at the first demyelinating event",
+          "bold": true
+        },
+        {
+          "text": ", especially with optic neuritis or myelitis, before any MS drug is chosen. And "
+        },
+        {
+          "text": "exclude TB and B12 deficiency",
+          "bold": true
+        },
+        {
+          "text": " in every myelopathy, because both are common and treatable."
+        }
+      ],
+      "sources": [
+        "Pandit L, et al. Demographic and clinical features of neuromyelitis optica: a review. Multiple Sclerosis Journal 2015",
+        "Annals of Indian Academy of Neurology 2015, supplement on multiple sclerosis in India",
+        "Indian Academy of Neurology: NMOSD and MS practice statements"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mscd-nmo-trap",
+      "title": "Where people go wrong: an MS drug for NMOSD",
+      "content": [
+        {
+          "text": "A young woman with optic neuritis and a myelitis is given interferon-beta or fingolimod for \"MS\", and her attacks get worse. "
+        },
+        {
+          "text": "Interferon-beta, natalizumab and fingolimod can trigger severe NMOSD relapses",
+          "bold": true
+        },
+        {
+          "text": ", and NMOSD attacks leave blindness and paraplegia behind. A long cord lesion, a lesion at the area postrema, bilateral neuritis or a CSF with many cells means: "
+        },
+        {
+          "text": "AQP4 and MOG antibodies before any MS drug",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-mog",
+      "questionId": "q-mscd-mog"
+    },
+    {
+      "type": "question",
+      "id": "bq-mscd-b12",
+      "questionId": "q-mscd-b12"
+    },
+    {
+      "type": "summary",
+      "id": "b-mscd-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": [
+            {
+              "text": "MS: immune-mediated demyelination and axonal loss in the CNS; women 20 to 40; risks EBV, low vitamin D, smoking, HLA-DRB1*15:01."
+            }
+          ]
+        },
+        {
+          "id": "p-course",
+          "text": [
+            {
+              "text": "Courses: CIS, RRMS (85% at onset), SPMS, PPMS; each active or not. PIRA drives disability from early on."
+            }
+          ]
+        },
+        {
+          "id": "p-attack",
+          "text": [
+            {
+              "text": "A relapse lasts 24 hours or more without fever or infection; check for UTI before calling one."
+            }
+          ]
+        },
+        {
+          "id": "p-typical",
+          "text": [
+            {
+              "text": "Typical attacks: unilateral painful optic neuritis, partial myelitis, INO."
+            }
+          ]
+        },
+        {
+          "id": "p-mcd",
+          "text": [
+            {
+              "text": "McDonald 2024: five regions including the optic nerve; DIS in 4 or more is enough; 2 or 3 need DIT, positive CSF (bands or kFLC index) or the central vein sign."
+            }
+          ]
+        },
+        {
+          "id": "p-mri",
+          "text": [
+            {
+              "text": "MRI: ovoid periventricular lesions perpendicular to the ventricles, juxtacortical, infratentorial, short peripheral cord lesions."
+            }
+          ]
+        },
+        {
+          "id": "p-mimic",
+          "text": [
+            {
+              "text": "Long cord lesion, area postrema syndrome, severe bilateral neuritis: test AQP4-IgG and MOG-IgG before any MS drug."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mscd-course",
+      "stem": "A 45-year-old man has had slowly worsening stiffness and weakness of both legs for 2 years. He has never had a discrete attack. MRI shows three short cervical cord lesions and two periventricular lesions; CSF shows oligoclonal bands. What is the course of his disease?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primary progressive MS"
+        },
+        {
+          "key": "B",
+          "text": "Secondary progressive MS"
+        },
+        {
+          "key": "C",
+          "text": "Relapsing-remitting MS"
+        },
+        {
+          "key": "D",
+          "text": "Clinically isolated syndrome"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Progression is common to both, but secondary progressive MS follows years of relapses, and he has had none.",
+          "C": "MS in a young adult is usually relapsing, but he has never had an attack.",
+          "D": "CIS is a single attack; he has had steady progression for two years, not an attack."
+        },
+        "whyRight": "Steady worsening from onset for more than a year, with cord and brain lesions and positive CSF, is primary progressive MS. It begins later than relapsing MS, often as a spastic paraparesis, with men and women nearly equal.",
+        "memoryCues": [
+          "Primary progressive: worse from day one, no attacks.",
+          "Secondary progressive: worse after years of attacks."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs a relapsing phase first.",
+          "C": "Needs attacks.",
+          "D": "A single attack."
+        },
+        "references": [
+          {
+            "source": "Lublin 2013 revised clinical course descriptors (Neurology 2014)"
+          },
+          {
+            "source": "2017 McDonald criteria (Thompson et al., Lancet Neurology 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "multiple sclerosis",
+        "clinical course"
+      ],
+      "teaches": [
+        "b-mscd-course"
+      ]
+    },
+    {
+      "id": "q-mscd-risk",
+      "stem": "Which factor has the strongest evidence as a necessary trigger for most cases of multiple sclerosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Epstein-Barr virus infection"
+        },
+        {
+          "key": "B",
+          "text": "Measles virus infection"
+        },
+        {
+          "key": "C",
+          "text": "HLA-B27"
+        },
+        {
+          "key": "D",
+          "text": "Childhood BCG vaccination"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Measles antibodies are raised in MS CSF, which once suggested a cause, but this is part of a broad intrathecal response.",
+          "C": "HLA-B27 is a famous HLA risk allele, but for spondyloarthritis; the MS allele is HLA-DRB1*15:01.",
+          "D": "Vaccines are often blamed; no link between BCG and MS has been shown."
+        },
+        "whyRight": "In a large cohort of military recruits, EBV infection raised the later risk of MS about 32-fold and came before the first rise in neurofilament light. MS is very rare in people who never had EBV.",
+        "memoryCues": [
+          "No EBV, almost no MS.",
+          "MS allele: DRB1*15:01, not B27."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Part of the polyspecific intrathecal response.",
+          "C": "Spondyloarthritis, not MS.",
+          "D": "No association."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Multiple sclerosis"
+          },
+          {
+            "source": "Bjornevik K, et al. Science 2022;375:296-301"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "multiple sclerosis",
+        "epidemiology"
+      ],
+      "teaches": [
+        "b-mscd-who"
+      ]
+    },
+    {
+      "id": "q-mscd-ino",
+      "stem": "A 24-year-old woman cannot adduct her left eye on looking right; the right eye shows nystagmus on abduction. Convergence is preserved. Where is the lesion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left medial longitudinal fasciculus"
+        },
+        {
+          "key": "B",
+          "text": "Right medial longitudinal fasciculus"
+        },
+        {
+          "key": "C",
+          "text": "Left oculomotor nerve"
+        },
+        {
+          "key": "D",
+          "text": "Right paramedian pontine reticular formation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The nystagmus is in the right eye, so the right side feels involved; but an INO is named for the eye that fails to adduct.",
+          "C": "Failure to adduct suggests a third nerve palsy, but preserved convergence and no ptosis or pupil change rule it out.",
+          "D": "A PPRF lesion gives a gaze palsy to its own side, with neither eye moving that way."
+        },
+        "whyRight": "An internuclear ophthalmoplegia is a lesion of the medial longitudinal fasciculus on the side of the eye that fails to adduct. Convergence is spared because it does not use the MLF. In a young adult, especially bilateral, it is a classic MS sign.",
+        "memoryCues": [
+          "INO: named for the lazy adducting eye.",
+          "Young and bilateral INO: think MS."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong side.",
+          "C": "Convergence and pupil would be affected.",
+          "D": "Horizontal gaze palsy."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Multiple sclerosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "multiple sclerosis",
+        "neuro-ophthalmology"
+      ],
+      "teaches": [
+        "b-mscd-syndromes"
+      ]
+    },
+    {
+      "id": "q-mscd-pseudo",
+      "stem": "A 34-year-old woman with relapsing-remitting MS has had worse numbness and weakness of her left leg, the leg affected in an attack 2 years ago, since yesterday. Her temperature is 38.2 C and she has dysuria. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat the urinary infection and reassess"
+        },
+        {
+          "key": "B",
+          "text": "IV methylprednisolone 1 g daily for 3 days"
+        },
+        {
+          "key": "C",
+          "text": "Switch her disease-modifying drug"
+        },
+        {
+          "key": "D",
+          "text": "Plasma exchange"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "New weakness in an MS patient looks like a relapse, but an old deficit returning with fever is a pseudo-relapse; steroids would worsen the infection.",
+          "C": "A relapse on treatment can mean switching drugs, but this is not a relapse.",
+          "D": "Plasma exchange is for a severe relapse that fails steroids; there is no true relapse here."
+        },
+        "whyRight": "An old symptom flaring with fever and a urinary infection is a pseudo-relapse: heat and infection block conduction in old lesions. Treat the infection and the fever; the symptoms settle. A true relapse needs 24 hours of symptoms without fever or infection.",
+        "memoryCues": [
+          "Fever plus old symptom: pseudo-relapse.",
+          "Check the urine before the steroid."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not without excluding infection.",
+          "C": "Not a relapse.",
+          "D": "For severe steroid-refractory attacks."
+        },
+        "references": [
+          {
+            "source": "2017 McDonald criteria (Thompson et al., Lancet Neurology 2018)"
+          },
+          {
+            "source": "Harrison's 21e, Multiple sclerosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "multiple sclerosis",
+        "relapse"
+      ],
+      "teaches": [
+        "b-mscd-attack",
+        "b-mscd-pseudo-trap"
+      ]
+    },
+    {
+      "id": "q-mscd-dis",
+      "stem": "Under the 2024 McDonald revision, which is now a fifth anatomical region for dissemination in space?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The optic nerve"
+        },
+        {
+          "key": "B",
+          "text": "The deep grey matter"
+        },
+        {
+          "key": "C",
+          "text": "The corpus callosum alone"
+        },
+        {
+          "key": "D",
+          "text": "The peripheral nerves"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Deep grey matter is damaged in MS and atrophies, but deep grey lesions are not a McDonald region.",
+          "C": "Callosal lesions are typical, but they count as periventricular, not as a region of their own.",
+          "D": "Some patients have neuropathy, but MS spares peripheral myelin; it is not a region."
+        },
+        "whyRight": "The 2024 revision added the optic nerve to periventricular, cortical or juxtacortical, infratentorial and spinal cord regions. It can be shown on MRI, by OCT or by visual evoked potentials.",
+        "memoryCues": [
+          "Five regions: P, C, I, S and O (optic nerve).",
+          "2024 brought the eye in."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a region.",
+          "C": "Counts as periventricular.",
+          "D": "Not CNS."
+        },
+        "references": [
+          {
+            "source": "2024 revisions of the McDonald criteria (Montalban et al., Lancet Neurology 2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "multiple sclerosis",
+        "McDonald criteria"
+      ],
+      "teaches": [
+        "b-mscd-mcd2024"
+      ]
+    },
+    {
+      "id": "q-mscd-csf",
+      "stem": "A 30-year-old with a first episode of myelitis has CSF with 120 white cells per microlitre, mostly neutrophils, and protein 140 mg/dL. Oligoclonal bands are absent. What does this CSF suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A diagnosis other than MS, such as NMOSD or infection"
+        },
+        {
+          "key": "B",
+          "text": "Typical MS CSF"
+        },
+        {
+          "key": "C",
+          "text": "Primary progressive MS"
+        },
+        {
+          "key": "D",
+          "text": "A pseudo-relapse"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Raised cells and protein feel like inflammation, and MS is inflammatory, but MS CSF is nearly normal apart from oligoclonal bands.",
+          "C": "Progressive MS is still MS: the CSF is quiet, with bands in most.",
+          "D": "A pseudo-relapse does not change the CSF at all."
+        },
+        "whyRight": "MS CSF has fewer than 50 cells, lymphocytes, normal or mildly raised protein, and oligoclonal bands. Over 50 cells, neutrophils or protein above 100 point to NMOSD, MOGAD, infection or another cause.",
+        "memoryCues": [
+          "MS CSF: quiet fluid, loud bands.",
+          "Over 50 cells: think again."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "MS CSF is near normal.",
+          "C": "Same quiet CSF.",
+          "D": "No CSF change."
+        },
+        "references": [
+          {
+            "source": "2017 McDonald criteria (Thompson et al., Lancet Neurology 2018)"
+          },
+          {
+            "source": "Harrison's 21e, Multiple sclerosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "multiple sclerosis",
+        "CSF"
+      ],
+      "teaches": [
+        "b-mscd-csf"
+      ]
+    },
+    {
+      "id": "q-mscd-nmo",
+      "stem": "A 32-year-old woman has 10 days of intractable hiccups and vomiting, followed by paraplegia. MRI shows a cord lesion from T2 to T9. Which test is the most important next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum AQP4-IgG by cell-based assay"
+        },
+        {
+          "key": "B",
+          "text": "CSF oligoclonal bands"
+        },
+        {
+          "key": "C",
+          "text": "Visual evoked potentials"
+        },
+        {
+          "key": "D",
+          "text": "Upper GI endoscopy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bands are the classic MS test, but they are usually absent in NMOSD and cannot confirm it.",
+          "C": "VEP looks for silent optic neuritis, which fits demyelination, but cannot make this diagnosis.",
+          "D": "Hiccups and vomiting send the mind to the gut, but here they come from the area postrema."
+        },
+        "whyRight": "Area postrema syndrome followed by a longitudinally extensive transverse myelitis is classic AQP4-IgG NMOSD. A cell-based assay for AQP4-IgG confirms it, and the result changes treatment: MS drugs can worsen NMOSD.",
+        "memoryCues": [
+          "Hiccups plus long cord lesion: AQP4.",
+          "Area postrema: the vomiting centre."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Usually negative in NMOSD.",
+          "C": "Not diagnostic.",
+          "D": "The cause is central."
+        },
+        "references": [
+          {
+            "source": "International consensus diagnostic criteria for NMOSD (Wingerchuk et al., Neurology 2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NMOSD",
+        "myelitis"
+      ],
+      "teaches": [
+        "b-mscd-nmo-table",
+        "b-mscd-aqp4-pearl"
+      ]
+    },
+    {
+      "id": "q-mscd-mog",
+      "stem": "A 9-year-old boy develops fever, drowsiness and weakness 2 weeks after a viral illness. MRI shows large, fluffy, bilateral white-matter lesions. Which antibody is most often found in this picture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MOG-IgG"
+        },
+        {
+          "key": "B",
+          "text": "AQP4-IgG"
+        },
+        {
+          "key": "C",
+          "text": "Anti-NMDA receptor"
+        },
+        {
+          "key": "D",
+          "text": "Anti-GAD65"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "AQP4 is the antibody of NMOSD, which feels close, but it is rare in children with ADEM.",
+          "C": "Encephalopathy brings anti-NMDA encephalitis to mind, but that causes psychiatric change, dyskinesia and seizures with a normal or subtle MRI.",
+          "D": "Anti-GAD65 causes stiff-person syndrome, cerebellar ataxia and limbic encephalitis, not ADEM."
+        },
+        "whyRight": "ADEM is an encephalopathy with large fluffy demyelinating lesions after an infection. In children, a large share of ADEM is MOG-IgG positive, and MOGAD may relapse as optic neuritis or myelitis.",
+        "memoryCues": [
+          "Child, ADEM: test MOG.",
+          "MOGAD: ADEM, swollen discs, conus."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Rare in paediatric ADEM.",
+          "C": "Autoimmune encephalitis.",
+          "D": "Stiff-person spectrum."
+        },
+        "references": [
+          {
+            "source": "International MOGAD Panel proposed criteria (Banwell et al., Lancet Neurology 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MOGAD",
+        "ADEM"
+      ],
+      "teaches": [
+        "b-mscd-nmo-table"
+      ]
+    },
+    {
+      "id": "q-mscd-b12",
+      "stem": "A 52-year-old vegetarian has tingling feet, unsteady gait worse in the dark, and brisk knees with absent ankle jerks. MRI shows a long T2 signal in the dorsal columns of the cervical cord. What should be checked first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitamin B12 and homocysteine"
+        },
+        {
+          "key": "B",
+          "text": "CSF oligoclonal bands"
+        },
+        {
+          "key": "C",
+          "text": "AQP4-IgG"
+        },
+        {
+          "key": "D",
+          "text": "JC virus antibody"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A cord lesion makes one think of MS, but a long symmetric dorsal-column lesion at 52 with absent ankle jerks is not MS.",
+          "C": "A long cord lesion suggests NMOSD, but dorsal-column symmetry and neuropathy fit B12 deficiency.",
+          "D": "JC virus matters before natalizumab, not here."
+        },
+        "whyRight": "Subacute combined degeneration affects dorsal columns and pyramidal tracts and often the nerves: brisk knees with absent ankles. A vegetarian diet and long dorsal-column signal fit. B12 and homocysteine (or methylmalonic acid) make the diagnosis, and treatment reverses much of it.",
+        "memoryCues": [
+          "Brisk knees, absent ankles, dorsal columns: B12.",
+          "Every myelopathy gets a B12."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the pattern of MS.",
+          "C": "Less likely here.",
+          "D": "Irrelevant."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Multiple sclerosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "myelopathy",
+        "mimics"
+      ],
+      "teaches": [
+        "b-mscd-others"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mscd-axon",
+      "front": "What causes permanent disability in MS: demyelination or axonal loss?",
+      "back": "Axonal loss, which begins in acute plaques early in the disease.",
+      "sourceBlockId": "b-mscd-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-hla",
+      "front": "The main genetic risk allele for MS?",
+      "back": "HLA-DRB1*15:01.",
+      "sourceBlockId": "b-mscd-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-ebv",
+      "front": "Which virus is thought necessary for most MS?",
+      "back": "Epstein-Barr virus: infection raises later MS risk about 32-fold.",
+      "sourceBlockId": "b-mscd-ebv-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-ppms",
+      "front": "Primary progressive MS: share and features?",
+      "back": "About 10 to 15%; progressive from onset, later age, sexes equal, often spastic paraparesis.",
+      "sourceBlockId": "b-mscd-course",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-pira",
+      "front": "What is PIRA?",
+      "back": "Progression independent of relapse activity: disability rising without relapses, present even early in relapsing MS.",
+      "sourceBlockId": "b-mscd-modifiers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-relapse",
+      "front": "Definition of an MS relapse?",
+      "back": "A typical deficit lasting 24 hours or more, without fever or infection, at least 30 days after the last.",
+      "sourceBlockId": "b-mscd-attack",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-uhthoff",
+      "front": "Uhthoff phenomenon?",
+      "back": "Worsening of MS symptoms with heat or exercise; heat blocks conduction in demyelinated fibres.",
+      "sourceBlockId": "b-mscd-symptoms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-lhermitte",
+      "front": "Lhermitte sign?",
+      "back": "An electric shock down the spine or limbs on neck flexion: a cervical cord lesion.",
+      "sourceBlockId": "b-mscd-symptoms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-pseudo",
+      "front": "Pseudo-relapse: what causes it and what to do?",
+      "back": "Old symptoms flaring with fever, UTI, heat or fatigue. Treat the cause; no steroids.",
+      "sourceBlockId": "b-mscd-pseudo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-on",
+      "front": "Typical MS optic neuritis?",
+      "back": "Unilateral, painful on eye movement, poor acuity and colour vision, RAPD, normal or mildly swollen disc; recovers over weeks.",
+      "sourceBlockId": "b-mscd-on-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-regions",
+      "front": "The five McDonald 2024 regions for DIS?",
+      "back": "Periventricular, cortical or juxtacortical, infratentorial, spinal cord, optic nerve.",
+      "sourceBlockId": "b-mscd-mcd2024",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-dis4",
+      "front": "McDonald 2024: DIS in how many regions is enough alone?",
+      "back": "Four or more. Two or three need DIT, positive CSF or the central vein sign.",
+      "sourceBlockId": "b-mscd-mcd2024",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-kflc",
+      "front": "What can stand in for oligoclonal bands in McDonald 2024?",
+      "back": "A raised kappa free light chain index.",
+      "sourceBlockId": "b-mscd-mcd2024",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-dawson",
+      "front": "Dawson's fingers?",
+      "back": "Ovoid periventricular lesions perpendicular to the ventricles, seen on sagittal FLAIR.",
+      "sourceBlockId": "b-mscd-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-csf",
+      "front": "Features of MS CSF?",
+      "back": "Cells under 50 (lymphocytes), protein under 100 mg/dL, CSF-specific oligoclonal bands in over 90% (Western series).",
+      "sourceBlockId": "b-mscd-csf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-aqp4",
+      "front": "Three syndromes that say test AQP4-IgG?",
+      "back": "Severe or bilateral optic neuritis, LETM (3 or more segments), intractable hiccups or vomiting (area postrema).",
+      "sourceBlockId": "b-mscd-aqp4-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-mog",
+      "front": "MOGAD hallmarks?",
+      "back": "ADEM in children, bilateral anterior optic neuritis with disc swelling, conus myelitis, often monophasic.",
+      "sourceBlockId": "b-mscd-nmo-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-nmo-drugs",
+      "front": "Which MS drugs can worsen NMOSD?",
+      "back": "Interferon-beta, natalizumab and fingolimod.",
+      "sourceBlockId": "b-mscd-nmo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mscd-india",
+      "front": "Two habits at a first demyelinating event in India?",
+      "back": "Send AQP4-IgG and MOG-IgG by cell-based assay; exclude TB and B12 deficiency.",
+      "sourceBlockId": "b-mscd-india",
+      "kind": "manual"
+    }
+  ]
+}

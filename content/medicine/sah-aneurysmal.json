@@ -1,0 +1,2755 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sah-aneurysmal",
+    "title": "Aneurysmal subarachnoid haemorrhage: thunderclap to day 21",
+    "book": "harrisons-21e",
+    "chapter": 429,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "SAH",
+      "Aneurysmal SAH",
+      "Thunderclap headache",
+      "Berry aneurysm",
+      "Ruptured aneurysm",
+      "Nimodipine",
+      "Delayed cerebral ischaemia",
+      "Vasospasm",
+      "Xanthochromia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3353,
+      "to": 3356
+    },
+    "guidelines": [
+      "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage",
+      "Perry JJ et al. Ottawa SAH rule. JAMA 2013",
+      "Molyneux AJ et al. International Subarachnoid Aneurysm Trial (ISAT). Lancet 2002",
+      "Post R et al. ULTRA: ultra-early tranexamic acid after SAH. Lancet 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-sah-lp",
+    "q-sah-nimo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sah-recognise",
+      "level": 1,
+      "text": "Thunderclap: recognising the bleed",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sah-what",
+      "content": [
+        {
+          "text": "Subarachnoid haemorrhage (SAH) is bleeding into the CSF spaces around the brain. Leaving out trauma, about "
+        },
+        {
+          "text": "85% comes from a ruptured saccular (berry) aneurysm",
+          "bold": true
+        },
+        {
+          "text": ". It causes only about 5% of strokes but strikes younger people, peak age 50 to 60 and more often women, and roughly "
+        },
+        {
+          "text": "a quarter to a third die",
+          "bold": true
+        },
+        {
+          "text": ", many before reaching hospital. Most survivors who reach good care early do well, which is why the diagnosis must not be missed."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sah-causes",
+      "caption": "Where non-traumatic SAH comes from",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Share",
+        "What marks it"
+      ],
+      "rows": [
+        {
+          "id": "r-aneu",
+          "cells": [
+            [
+              {
+                "text": "Saccular aneurysm",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 85%"
+              }
+            ],
+            [
+              {
+                "text": "Thick blood in the basal cisterns and fissures; aneurysm on CTA. Commonest sites: anterior communicating, posterior communicating, middle cerebral bifurcation, basilar tip"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm",
+          "cells": [
+            [
+              {
+                "text": "Perimesencephalic non-aneurysmal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 10%"
+              }
+            ],
+            [
+              {
+                "text": "Blood centred in front of the midbrain or pons; angiography normal; benign course, rarely rebleeds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rare",
+          "cells": [
+            [
+              {
+                "text": "Others",
+                "bold": true
+              },
+              {
+                "text": ": dissection, AVM, RCVS, cortical vein thrombosis, cocaine"
+              }
+            ],
+            [
+              {
+                "text": "About 5%"
+              }
+            ],
+            [
+              {
+                "text": "Convexity blood, young patients, triggers such as postpartum or vasoactive drugs"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sah-clinical",
+      "content": [
+        {
+          "text": "The classic story is a "
+        },
+        {
+          "text": "thunderclap headache",
+          "bold": true
+        },
+        {
+          "text": ": sudden, severe, and at its worst "
+        },
+        {
+          "text": "within a minute",
+          "bold": true
+        },
+        {
+          "text": ", often with vomiting, a brief loss of consciousness, neck stiffness or a seizure. Neck stiffness takes hours to appear and may be absent early. Some patients had a smaller "
+        },
+        {
+          "text": "warning (sentinel) headache",
+          "bold": true
+        },
+        {
+          "text": " days or weeks before. Look for a "
+        },
+        {
+          "text": "third nerve palsy with a dilated pupil",
+          "bold": true
+        },
+        {
+          "text": " (a posterior communicating aneurysm pressing on the nerve) and for "
+        },
+        {
+          "text": "subhyaloid or vitreous haemorrhage",
+          "bold": true
+        },
+        {
+          "text": " on fundoscopy (Terson syndrome)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sah-third-pearl",
+      "content": [
+        {
+          "text": "A painful third nerve palsy with a blown pupil is an aneurysm until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " The parasympathetic fibres run on the outside of the nerve, so compression dilates the pupil early; a diabetic third nerve palsy usually spares it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sah-ottawa",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ott-age",
+          "text": [
+            {
+              "text": "Age "
+            },
+            {
+              "text": "40 or over",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-ott-neck",
+          "text": [
+            {
+              "text": "Neck pain or stiffness"
+            }
+          ]
+        },
+        {
+          "id": "i-ott-loc",
+          "text": [
+            {
+              "text": "Witnessed loss of consciousness"
+            }
+          ]
+        },
+        {
+          "id": "i-ott-ex",
+          "text": [
+            {
+              "text": "Onset during "
+            },
+            {
+              "text": "exertion",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-ott-tc",
+          "text": [
+            {
+              "text": "Thunderclap: instantly peaking pain"
+            }
+          ]
+        },
+        {
+          "id": "i-ott-flex",
+          "text": [
+            {
+              "text": "Limited neck flexion on examination"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sah-ottawa-use",
+      "content": [
+        {
+          "text": "Those six items are the "
+        },
+        {
+          "text": "Ottawa SAH rule",
+          "bold": true
+        },
+        {
+          "text": ". It applies to alert adults with a new severe non-traumatic headache that peaked within an hour. If "
+        },
+        {
+          "text": "any one",
+          "bold": true
+        },
+        {
+          "text": " is present, investigate for SAH. It almost never misses a bleed, but it flags many patients who turn out not to have one, so it is a rule for ruling out, not in."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-third",
+      "questionId": "q-sah-third"
+    },
+    {
+      "type": "trap",
+      "id": "b-sah-migraine-trap",
+      "title": "Where people go wrong: the 'worst migraine'",
+      "content": [
+        {
+          "text": "The commonest error is labelling a sudden headache as migraine, tension or 'hypertensive headache' because the patient looks well, has a migraine history, or the pain eased with an analgesic. "
+        },
+        {
+          "text": "Response to painkillers does not exclude SAH",
+          "bold": true
+        },
+        {
+          "text": ", and high blood pressure is often the result of the bleed, not its cause. Ask one question: "
+        },
+        {
+          "text": "how fast did it reach its worst?",
+          "bold": true
+        },
+        {
+          "text": " Seconds to a minute means investigate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-ottawa",
+      "questionId": "q-sah-ottawa"
+    },
+    {
+      "type": "heading",
+      "id": "h-sah-prove",
+      "level": 1,
+      "text": "Proving it: CT, lumbar puncture and grading",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sah-ct",
+      "content": [
+        {
+          "text": "Non-contrast CT",
+          "bold": true
+        },
+        {
+          "text": " is the first test. Done within "
+        },
+        {
+          "text": "6 hours",
+          "bold": true
+        },
+        {
+          "text": " of onset on a modern scanner and read by an experienced radiologist, it detects almost every SAH, and the 2023 AHA/ASA guideline accepts a normal scan in that window, with a normal neurological examination, as excluding it. After 6 hours sensitivity falls steadily as the blood is cleared, to about half by a week."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sah-ct-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f7ba976810c39cea6cea199cc5a64488000f49c1fa74eb0bde3807fc32135c80",
+        "width": 1600,
+        "height": 1815
+      },
+      "alt": "Axial non-contrast CT of the head at the level of the midbrain. Bright blood fills the star-shaped basal cisterns around the midbrain and runs out into both Sylvian fissures; a red arrow points to blood in the suprasellar cistern. Both temporal horns of the lateral ventricles are enlarged.",
+      "caption": "Diffuse subarachnoid blood on plain CT: the basal cisterns, normally dark CSF, are bright and outline the midbrain, and blood tracks into both Sylvian fissures. The enlarged temporal horns show early acute hydrocephalus. In this patient angiography found no aneurysm; a diffuse pattern like this with a negative first angiogram is the one to repeat.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Non-contrast CT showing diffuse subarachnoid haemorrhage in the basal cisterns with acute hydrocephalus (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13766403/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(10):e117936, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sah-lp",
+      "content": [
+        {
+          "text": "When the CT is normal but the scan was done "
+        },
+        {
+          "text": "after 6 hours",
+          "bold": true
+        },
+        {
+          "text": " (or the reading is doubtful), do a "
+        },
+        {
+          "text": "lumbar puncture",
+          "bold": true
+        },
+        {
+          "text": ", ideally "
+        },
+        {
+          "text": "12 hours or more",
+          "bold": true
+        },
+        {
+          "text": " after onset. Look for "
+        },
+        {
+          "text": "xanthochromia",
+          "bold": true
+        },
+        {
+          "text": ", the yellow colour of bilirubin made from red cells broken down in the CSF: it takes about 12 hours to form and lasts about two weeks, which separates it from a traumatic tap. A falling red cell count from tube 1 to tube 4 suggests a traumatic tap but does not exclude SAH. "
+        },
+        {
+          "text": "CT angiography",
+          "bold": true
+        },
+        {
+          "text": " is an alternative when LP is not possible, at the cost of finding small incidental aneurysms."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sah-grades",
+      "caption": "Grading: how sick, and how much blood",
+      "rowHeaders": true,
+      "columns": [
+        "Scale",
+        "What it measures",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-wfns",
+          "cells": [
+            [
+              {
+                "text": "WFNS",
+                "bold": true
+              },
+              {
+                "text": " (I to V)"
+              }
+            ],
+            [
+              {
+                "text": "GCS, plus whether there is a motor deficit"
+              }
+            ],
+            [
+              {
+                "text": "Predicts outcome; grades IV and V (GCS 12 or less) are poor-grade"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hh",
+          "cells": [
+            [
+              {
+                "text": "Hunt and Hess",
+                "bold": true
+              },
+              {
+                "text": " (I to V)"
+              }
+            ],
+            [
+              {
+                "text": "Headache and neck stiffness (I, II), drowsiness (III), stupor (IV), coma (V)"
+              }
+            ],
+            [
+              {
+                "text": "Bedside grade, still widely used"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fisher",
+          "cells": [
+            [
+              {
+                "text": "Modified Fisher",
+                "bold": true
+              },
+              {
+                "text": " (0 to 4)"
+              }
+            ],
+            [
+              {
+                "text": "Thickness of subarachnoid blood and whether the ventricles hold blood"
+              }
+            ],
+            [
+              {
+                "text": "Predicts "
+              },
+              {
+                "text": "vasospasm",
+                "bold": true
+              },
+              {
+                "text": " and delayed ischaemia: thick blood with ventricular blood (grade 4) carries the highest risk"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-lp",
+      "questionId": "q-sah-lp"
+    },
+    {
+      "type": "pearl",
+      "id": "b-sah-pm-pearl",
+      "content": [
+        {
+          "text": "Perimesencephalic SAH is the good-news bleed.",
+          "bold": true
+        },
+        {
+          "text": " Blood confined to the cisterns in front of the midbrain, a well patient and a normal CTA (with a catheter angiogram if the CTA is uncertain) mean a venous bleed that rarely rebleeds or causes vasospasm. Diffuse blood with a negative first angiogram is different: repeat the angiogram in about a week."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sah-angio",
+      "content": [
+        {
+          "text": "Once SAH is proved, image the vessels. "
+        },
+        {
+          "text": "CT angiography",
+          "bold": true
+        },
+        {
+          "text": " finds most aneurysms of 3 mm or more and plans treatment. "
+        },
+        {
+          "text": "Digital subtraction angiography",
+          "bold": true
+        },
+        {
+          "text": " remains the reference standard: use it when CTA is negative in a diffuse, aneurysmal-pattern bleed, and when planning coiling."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-pm",
+      "questionId": "q-sah-pm"
+    },
+    {
+      "type": "heading",
+      "id": "h-sah-firstday",
+      "level": 1,
+      "text": "The first day: secure the aneurysm, give nimodipine",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sah-rebleed",
+      "content": [
+        {
+          "text": "An unsecured aneurysm can "
+        },
+        {
+          "text": "rebleed",
+          "bold": true
+        },
+        {
+          "text": ", and a rebleed kills about half of those it strikes. The risk is highest in the "
+        },
+        {
+          "text": "first hours",
+          "bold": true
+        },
+        {
+          "text": ", so the 2023 AHA/ASA guideline asks for the aneurysm to be treated "
+        },
+        {
+          "text": "as early as feasible, preferably within 24 hours",
+          "bold": true
+        },
+        {
+          "text": ", at a centre that treats many cases. Until then: bed rest, analgesia (headache is severe), anti-emetics, stool softeners, and control of blood pressure while avoiding low pressure; many centres keep the systolic below about 160 mmHg."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sah-secure",
+      "caption": "Coiling or clipping",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How",
+        "When it is chosen"
+      ],
+      "rows": [
+        {
+          "id": "r-coil",
+          "cells": [
+            [
+              {
+                "text": "Endovascular coiling",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Platinum coils packed into the aneurysm through a catheter from the groin or wrist"
+              }
+            ],
+            [
+              {
+                "text": "Preferred when both are feasible",
+                "bold": true
+              },
+              {
+                "text": ": ISAT showed more patients alive and independent at one year after coiling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-clip",
+          "cells": [
+            [
+              {
+                "text": "Surgical clipping",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Craniotomy and a clip across the aneurysm neck"
+              }
+            ],
+            [
+              {
+                "text": "Wide-necked or MCA aneurysms poorly suited to coils, and a large haematoma that needs removing anyway"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sah-nimo",
+      "content": [
+        {
+          "text": "Nimodipine 60 mg by mouth or nasogastric tube every 4 hours for 21 days",
+          "bold": true
+        },
+        {
+          "text": ", started on day one, is the only drug proven to improve outcome after aneurysmal SAH. It does not open narrowed arteries on angiography; it is thought to protect the brain itself. If it drops the blood pressure, give "
+        },
+        {
+          "text": "30 mg every 2 hours",
+          "bold": true
+        },
+        {
+          "text": " instead of stopping it."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sah-txa-trap",
+      "title": "Where people go wrong: tranexamic acid to stop a rebleed",
+      "content": [
+        {
+          "text": "Antifibrinolytics do cut rebleeding, so they sound like the bridge to coiling. In "
+        },
+        {
+          "text": "ULTRA",
+          "bold": true
+        },
+        {
+          "text": " (2021), ultra-early tranexamic acid did "
+        },
+        {
+          "text": "not improve",
+          "bold": true
+        },
+        {
+          "text": " functional outcome, and older trials found the fewer rebleeds were offset by more delayed ischaemia. The 2023 guideline does not support them to improve outcome. The real bridge is to secure the aneurysm fast."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-secure",
+      "questionId": "q-sah-secure"
+    },
+    {
+      "type": "india",
+      "id": "b-sah-india",
+      "content": [
+        {
+          "text": "In India the gap is time. Many patients with a thunderclap headache first see a general practitioner or a local hospital without CT, are treated for migraine or 'BP', and reach a neurosurgical centre days later, when rebleeding and vasospasm have already taken their toll. "
+        },
+        {
+          "text": "Nimodipine tablets are cheap and widely available",
+          "bold": true
+        },
+        {
+          "text": ", so no patient should miss them while waiting for transfer. Most laboratories here read "
+        },
+        {
+          "text": "xanthochromia by eye",
+          "bold": true
+        },
+        {
+          "text": " against a white background rather than by spectrophotometry; visual inspection misses some positives, so a strong clinical suspicion with a 'clear' CSF still needs CT angiography. Coiling and clipping are covered for eligible families under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": " at empanelled hospitals."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflows: Stroke, 2019",
+        "Pandian JD, Sudhan P. Stroke epidemiology and stroke care services in India. J Stroke 2013",
+        "National Health Authority. Ayushman Bharat PM-JAY Health Benefit Packages"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sah-lesson",
+      "title": "Sudden headache in the emergency room",
+      "minutes": 6,
+      "reason": "The SAH work-up is a fixed chain where each result decides the next test: CT timing, then LP timing, then angiography, then the first-day orders. Making each call shows why the order matters better than reading it.",
+      "intro": "Take one patient from the triage desk to the neuro-ICU, making each call yourself.",
+      "case": [
+        {
+          "text": "A 46-year-old woman had a sudden severe occipital headache while lifting a gas cylinder "
+        },
+        {
+          "text": "9 hours ago",
+          "bold": true
+        },
+        {
+          "text": ", peaking within seconds, with one episode of vomiting. GCS 15, no focal deficit, mild neck stiffness. BP 168/96 mmHg."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-ct",
+          "prompt": "Non-contrast CT, done now, is normal. What next?",
+          "hint": "How long ago did it start?",
+          "adds": [
+            {
+              "text": "CT head at 9 hours: normal."
+            }
+          ],
+          "why": [
+            {
+              "text": "A normal CT "
+            },
+            {
+              "text": "after 6 hours",
+              "bold": true
+            },
+            {
+              "text": " does not exclude SAH. Do a "
+            },
+            {
+              "text": "lumbar puncture at least 12 hours after onset",
+              "bold": true
+            },
+            {
+              "text": " to look for xanthochromia, or CT angiography if LP is not possible."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-lp",
+              "text": "Lumbar puncture, at least 12 hours from onset, for xanthochromia",
+              "right": true
+            },
+            {
+              "id": "o-home",
+              "text": "Discharge with analgesics: the CT is normal",
+              "why": "CT sensitivity falls after 6 hours; this sudden exertional headache needs the next test."
+            },
+            {
+              "id": "o-mri",
+              "text": "MRI brain next week as an outpatient",
+              "why": "A missed aneurysm can rebleed in days; the work-up is urgent."
+            },
+            {
+              "id": "o-lpnow",
+              "text": "Lumbar puncture immediately, now",
+              "why": "At 9 hours xanthochromia may not have formed yet; waiting until 12 hours makes a negative result reliable."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-csf",
+          "prompt": "At 13 hours the CSF is yellow after centrifuging, with red cells similar in tubes 1 and 4. What next?",
+          "hint": "The bleed is proved; now find its source.",
+          "adds": [
+            {
+              "text": "CSF: xanthochromia, red cells not clearing."
+            }
+          ],
+          "why": [
+            {
+              "text": "Xanthochromia proves SAH. Next is "
+            },
+            {
+              "text": "CT angiography",
+              "bold": true
+            },
+            {
+              "text": " to find the aneurysm (catheter angiography if CTA is negative)."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-cta",
+              "text": "CT angiography of the intracranial vessels",
+              "right": true
+            },
+            {
+              "id": "o-trauma",
+              "text": "Repeat the LP at a higher level: it was probably traumatic",
+              "why": "A traumatic tap does not cause xanthochromia, and the count did not clear."
+            },
+            {
+              "id": "o-abx",
+              "text": "Start ceftriaxone for meningitis",
+              "why": "Yellow CSF with persisting red cells after a thunderclap is SAH, not infection."
+            },
+            {
+              "id": "o-eeg",
+              "text": "EEG for a seizure",
+              "why": "There is no seizure history, and it does not find the aneurysm."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-orders",
+          "prompt": "CTA shows a 6 mm anterior communicating aneurysm. Sort her first-day orders: give or not?",
+          "hint": "One drug is proven; several sound right but are not.",
+          "adds": [
+            {
+              "text": "CTA: 6 mm anterior communicating aneurysm."
+            }
+          ],
+          "why": [
+            {
+              "text": "Give "
+            },
+            {
+              "text": "nimodipine 60 mg every 4 hours",
+              "bold": true
+            },
+            {
+              "text": ", keep her "
+            },
+            {
+              "text": "euvolaemic",
+              "bold": true
+            },
+            {
+              "text": ", and book the aneurysm for treatment "
+            },
+            {
+              "text": "within 24 hours",
+              "bold": true
+            },
+            {
+              "text": ", coiling if both options are feasible. Tranexamic acid, routine phenytoin and prophylactic hypervolaemia do not improve outcome."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-give",
+              "label": "Give or do"
+            },
+            {
+              "id": "bin-not",
+              "label": "Do not"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-nimo",
+              "text": "Nimodipine 60 mg every 4 hours for 21 days",
+              "bin": "bin-give",
+              "why": "The one drug that improves outcome after aneurysmal SAH."
+            },
+            {
+              "id": "it-secure",
+              "text": "Coiling or clipping within 24 hours",
+              "bin": "bin-give",
+              "why": "Early securing prevents the rebleed that kills half of those it strikes."
+            },
+            {
+              "id": "it-euvol",
+              "text": "Isotonic fluids to keep her euvolaemic",
+              "bin": "bin-give",
+              "why": "Low volume raises the risk of delayed ischaemia."
+            },
+            {
+              "id": "it-txa",
+              "text": "Tranexamic acid until the coiling",
+              "bin": "bin-not",
+              "why": "ULTRA showed no improvement in outcome."
+            },
+            {
+              "id": "it-phen",
+              "text": "Phenytoin to prevent seizures",
+              "bin": "bin-not",
+              "why": "Routine phenytoin prophylaxis is linked to worse outcome."
+            },
+            {
+              "id": "it-hhh",
+              "text": "Extra fluids and pressors to raise volume and pressure from day one",
+              "bin": "bin-not",
+              "why": "Prophylactic hypervolaemia and hypertension do not prevent ischaemia and add complications."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-bp",
+          "prompt": "While she waits for the coiling list, her BP rises to 190/100 mmHg with pain. What do you do?",
+          "hint": "Think of rebleeding, and of the brain's perfusion.",
+          "why": [
+            {
+              "text": "Treat the "
+            },
+            {
+              "text": "pain",
+              "bold": true
+            },
+            {
+              "text": " and bring the pressure down with a titratable drug such as "
+            },
+            {
+              "text": "labetalol or nicardipine",
+              "bold": true
+            },
+            {
+              "text": ", keeping the systolic below about 160 mmHg while avoiding low pressure."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-titrate",
+              "text": "Analgesia and IV labetalol or nicardipine, systolic below about 160, avoiding hypotension",
+              "right": true
+            },
+            {
+              "id": "o-ignore",
+              "text": "Leave it: high pressure protects the brain from vasospasm",
+              "why": "Before the aneurysm is secured, a very high pressure adds to the rebleed risk."
+            },
+            {
+              "id": "o-ntg",
+              "text": "Sublingual nifedipine to drop it quickly",
+              "why": "Fast, uncontrolled falls risk ischaemia; use a titratable IV drug."
+            },
+            {
+              "id": "o-stopnimo",
+              "text": "Stop the nimodipine",
+              "why": "Nimodipine is the outcome drug; if it lowers pressure, change to 30 mg every 2 hours."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A normal CT after 6 hours does not exclude SAH: do a lumbar puncture at least 12 hours from onset for xanthochromia, or CT angiography. Xanthochromia with red cells that do not clear proves SAH; then CTA to find the aneurysm. On day one give nimodipine 60 mg every 4 hours for 21 days, keep the patient euvolaemic and secure the aneurysm within 24 hours, coiling if both options are feasible. Do not give tranexamic acid, routine phenytoin or prophylactic hypervolaemia. Before securing, treat pain and keep the systolic below about 160 mmHg with a titratable IV drug, avoiding hypotension."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-nimo",
+      "questionId": "q-sah-nimo"
+    },
+    {
+      "type": "heading",
+      "id": "h-sah-later",
+      "level": 1,
+      "text": "Days 3 to 14: delayed ischaemia and the other complications",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sah-dci",
+      "content": [
+        {
+          "text": "Delayed cerebral ischaemia (DCI)",
+          "bold": true
+        },
+        {
+          "text": " is the main cause of death and disability in those who survive the first day. It comes from "
+        },
+        {
+          "text": "days 3 to 14, peaking at days 7 to 10",
+          "bold": true
+        },
+        {
+          "text": ", as blood breaking down in the cisterns narrows the arteries (vasospasm) and harms small vessels. It shows as new confusion, drowsiness or a focal deficit. Watch with "
+        },
+        {
+          "text": "frequent neurological checks",
+          "bold": true
+        },
+        {
+          "text": ", plus transcranial Doppler or CT perfusion where available, and first exclude hydrocephalus, rebleeding, low sodium, fever and seizures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sah-dci-rx",
+      "content": [
+        {
+          "text": "Prevent DCI with "
+        },
+        {
+          "text": "nimodipine",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "euvolaemia",
+          "bold": true
+        },
+        {
+          "text": ". Treat established DCI by raising the blood pressure (induced hypertension, used widely though the trial evidence is weak) and, for severe spasm of a large artery, by "
+        },
+        {
+          "text": "intra-arterial vasodilators or balloon angioplasty",
+          "bold": true
+        },
+        {
+          "text": ". Statins, magnesium and clazosentan were tested and did not improve outcome."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sah-hhh-trap",
+      "title": "Where people go wrong: triple-H for everyone",
+      "content": [
+        {
+          "text": "'Triple-H' (hypervolaemia, hypertension, haemodilution) given from day one to prevent vasospasm was once routine. It "
+        },
+        {
+          "text": "does not prevent",
+          "bold": true
+        },
+        {
+          "text": " DCI and causes pulmonary oedema, heart failure and low sodium. Keep the patient "
+        },
+        {
+          "text": "euvolaemic",
+          "bold": true
+        },
+        {
+          "text": "; raise the pressure only to treat DCI that has appeared."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-dci",
+      "questionId": "q-sah-dci"
+    },
+    {
+      "type": "table",
+      "id": "b-sah-complications",
+      "caption": "The other complications",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "When and why",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-hydro",
+          "cells": [
+            [
+              {
+                "text": "Hydrocephalus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Acute in the first days, from blood blocking CSF flow; later from scarred absorption"
+              }
+            ],
+            [
+              {
+                "text": "External ventricular drain",
+                "bold": true
+              },
+              {
+                "text": " for acute hydrocephalus with falling consciousness; a shunt for chronic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-na",
+          "cells": [
+            [
+              {
+                "text": "Hyponatraemia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Days 3 to 10; often cerebral salt wasting (salt and water loss), sometimes SIADH"
+              }
+            ],
+            [
+              {
+                "text": "Never fluid-restrict",
+                "bold": true
+              },
+              {
+                "text": "; isotonic or hypertonic saline; fludrocortisone or hydrocortisone to limit salt loss"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart and lungs",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Catecholamine surge: deep T-wave inversion, long QT, raised troponin, stress cardiomyopathy, neurogenic pulmonary oedema"
+              }
+            ],
+            [
+              {
+                "text": "Echo; supportive care; usually recovers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-seiz",
+          "cells": [
+            [
+              {
+                "text": "Seizures",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At onset or later"
+              }
+            ],
+            [
+              {
+                "text": "Treat seizures; no routine long-term prophylaxis, and avoid phenytoin for it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sah-na-pearl",
+      "content": [
+        {
+          "text": "Low sodium after SAH: give salt, not restriction.",
+          "bold": true
+        },
+        {
+          "text": " Cerebral salt wasting drains volume, and fluid restriction on top of it shrinks the circulation just when DCI threatens."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sah-unruptured",
+      "content": [
+        {
+          "text": "Unruptured aneurysms",
+          "bold": true
+        },
+        {
+          "text": " are found in about 3% of adults. Risk factors for having one and for its rupture: "
+        },
+        {
+          "text": "smoking, hypertension",
+          "bold": true
+        },
+        {
+          "text": ", a family history (two or more first-degree relatives), "
+        },
+        {
+          "text": "autosomal dominant polycystic kidney disease",
+          "bold": true
+        },
+        {
+          "text": ", vascular Ehlers-Danlos syndrome and coarctation of the aorta. Size, site (posterior circulation is worse), growth and a past SAH raise the rupture risk; stopping smoking and controlling pressure lower it. Screening is offered to people with two or more affected first-degree relatives and, in some centres, to those with polycystic kidneys and a family history of aneurysm."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-na",
+      "questionId": "q-sah-na"
+    },
+    {
+      "type": "text",
+      "id": "b-sah-crossref",
+      "content": [
+        {
+          "text": "Bleeding into the brain substance is in the note "
+        },
+        {
+          "text": "ich-intracerebral-haemorrhage",
+          "bold": true
+        },
+        {
+          "text": "; ischaemic stroke is in "
+        },
+        {
+          "text": "stroke-recognition",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "stroke-acute-treatment",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "stroke-secondary-prevention",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sah-q-adpkd",
+      "questionId": "q-sah-adpkd"
+    },
+    {
+      "type": "summary",
+      "id": "b-sah-summary",
+      "points": [
+        {
+          "id": "p-cause",
+          "text": [
+            {
+              "text": "85% of non-traumatic SAH is a ruptured saccular aneurysm; 10% is benign perimesencephalic."
+            }
+          ]
+        },
+        {
+          "id": "p-tc",
+          "text": [
+            {
+              "text": "Thunderclap: worst within a minute. Painful third nerve palsy with a blown pupil means a posterior communicating aneurysm."
+            }
+          ]
+        },
+        {
+          "id": "p-ottawa",
+          "text": [
+            {
+              "text": "Ottawa rule: age 40 or over, neck pain, loss of consciousness, exertion, thunderclap, limited neck flexion; any one means investigate."
+            }
+          ]
+        },
+        {
+          "id": "p-ct",
+          "text": [
+            {
+              "text": "CT within 6 hours, read by an expert, with a normal exam, excludes SAH. After 6 hours: LP at 12 hours or more for xanthochromia, or CTA."
+            }
+          ]
+        },
+        {
+          "id": "p-grade",
+          "text": [
+            {
+              "text": "WFNS and Hunt-Hess grade the patient; modified Fisher grades the blood and predicts vasospasm."
+            }
+          ]
+        },
+        {
+          "id": "p-secure",
+          "text": [
+            {
+              "text": "Secure the aneurysm within 24 hours; coiling if both feasible (ISAT)."
+            }
+          ]
+        },
+        {
+          "id": "p-nimo",
+          "text": [
+            {
+              "text": "Nimodipine 60 mg every 4 hours for 21 days; 30 mg every 2 hours if BP falls."
+            }
+          ]
+        },
+        {
+          "id": "p-no",
+          "text": [
+            {
+              "text": "No tranexamic acid, statins, magnesium or routine phenytoin for outcome; no prophylactic triple-H."
+            }
+          ]
+        },
+        {
+          "id": "p-dci",
+          "text": [
+            {
+              "text": "DCI peaks days 7 to 10: euvolaemia; induced hypertension and endovascular rescue for established DCI."
+            }
+          ]
+        },
+        {
+          "id": "p-comp",
+          "text": [
+            {
+              "text": "Hydrocephalus: EVD. Hyponatraemia: salt, never fluid restriction. ECG and troponin changes are common."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sah-third",
+      "stem": [
+        {
+          "text": "A 52-year-old woman has a sudden severe headache and a drooping right eyelid. The right eye is down and out, and the right pupil is 7 mm and unreactive. Which aneurysm is most likely?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Anterior communicating artery"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Posterior communicating artery"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Middle cerebral artery bifurcation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ophthalmic artery"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is the commonest aneurysm site overall, but it sits in the midline far from the third nerve."
+            }
+          ],
+          "C": [
+            {
+              "text": "MCA aneurysms bleed into the Sylvian fissure and temporal lobe, giving hemiparesis or aphasia rather than a third nerve palsy."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ophthalmic segment aneurysms compress the optic nerve and cause visual loss."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "posterior communicating",
+            "bold": true
+          },
+          {
+            "text": " artery runs beside the oculomotor nerve. Compression affects the outer "
+          },
+          {
+            "text": "pupillomotor fibres",
+            "bold": true
+          },
+          {
+            "text": " first, so the pupil dilates. A painful pupil-involving third nerve palsy needs CTA now."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "PCom presses on three: the pupil blows first."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: midline, commonest overall."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: Sylvian fissure."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: optic nerve."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 429"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "clinical",
+        "aneurysm site"
+      ],
+      "teaches": [
+        "b-sah-clinical",
+        "b-sah-third-pearl"
+      ]
+    },
+    {
+      "id": "q-sah-ottawa",
+      "stem": [
+        {
+          "text": "A 32-year-old man has a severe headache that built up over 2 hours during a stressful day. He is alert, his neck moves freely, he did not lose consciousness, and it was not during exertion. Under the Ottawa SAH rule, does he need investigation for SAH?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Yes: any severe headache needs CT"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "No: none of the six criteria is present"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Yes: because he is under 40"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Only if his BP is high"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It feels safest to scan every severe headache, but the rule exists to target testing, and this headache did not peak within an hour."
+            }
+          ],
+          "C": [
+            {
+              "text": "Age is a criterion only at 40 or over."
+            }
+          ],
+          "D": [
+            {
+              "text": "Blood pressure is not one of the criteria, and high pressure is often a result of the pain."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The rule applies to alert adults with a new severe headache "
+          },
+          {
+            "text": "peaking within an hour",
+            "bold": true
+          },
+          {
+            "text": ". His headache built over 2 hours, and he has "
+          },
+          {
+            "text": "none of the six criteria",
+            "bold": true
+          },
+          {
+            "text": ", so the rule does not call for SAH investigation; assess for other causes."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Ottawa: forty, neck, faint, effort, thunder, flexion."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: 40 or over."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: not a criterion."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perry JJ et al. Ottawa SAH rule. JAMA 2013"
+          },
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Ottawa rule"
+      ],
+      "teaches": [
+        "b-sah-ottawa",
+        "b-sah-ottawa-use"
+      ]
+    },
+    {
+      "id": "q-sah-lp",
+      "stem": [
+        {
+          "text": "A patient's thunderclap headache began 16 hours ago. A modern CT is normal. What is the best next test?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "None: a normal CT excludes SAH"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Lumbar puncture for xanthochromia"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "MRI with diffusion-weighted imaging"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Repeat CT in 24 hours"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "That holds only within 6 hours of onset with an expert reading; at 16 hours sensitivity has fallen."
+            }
+          ],
+          "C": [
+            {
+              "text": "MRI can show blood on FLAIR and susceptibility sequences, but DWI is for infarcts, and MRI is not the standard next step."
+            }
+          ],
+          "D": [
+            {
+              "text": "Blood is cleared over time; a later CT is less sensitive, not more."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After 6 hours, a normal CT is followed by "
+          },
+          {
+            "text": "lumbar puncture",
+            "bold": true
+          },
+          {
+            "text": " (at least 12 hours from onset) for "
+          },
+          {
+            "text": "xanthochromia",
+            "bold": true
+          },
+          {
+            "text": ", or by CTA."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Six hours for CT alone; twelve hours for the yellow."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: beyond 6 hours."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: less sensitive."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Perry JJ et al. Sensitivity of CT within six hours. BMJ 2011"
+          },
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnosis",
+        "LP"
+      ],
+      "teaches": [
+        "b-sah-ct",
+        "b-sah-lp"
+      ]
+    },
+    {
+      "id": "q-sah-pm",
+      "stem": [
+        {
+          "text": "A 55-year-old man has a sudden headache. CT shows blood confined to the cistern in front of the pons and midbrain. CTA and catheter angiography are normal. What is the outlook?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "High risk of rebleeding in the first month"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Usually benign: rebleeding and vasospasm are rare"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Needs a repeat angiogram every week for a month"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Needs lifelong anticoagulation"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Most SAH is aneurysmal and dangerous, but this pattern with normal angiography is a perimesencephalic, probably venous, bleed."
+            }
+          ],
+          "C": [
+            {
+              "text": "A repeat angiogram is advised for diffuse aneurysmal-pattern blood with a negative first study, not for this pattern."
+            }
+          ],
+          "D": [
+            {
+              "text": "Anticoagulation has no place; this is a bleed."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Perimesencephalic non-aneurysmal SAH",
+            "bold": true
+          },
+          {
+            "text": ": blood in front of the brainstem and normal angiography. The course is benign; rebleeding and vasospasm are rare."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Blood in front of the midbrain, angiogram clean: good news."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: that is for diffuse blood."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "perimesencephalic"
+      ],
+      "teaches": [
+        "b-sah-pm-pearl",
+        "b-sah-causes"
+      ]
+    },
+    {
+      "id": "q-sah-secure",
+      "stem": [
+        {
+          "text": "A 49-year-old has a WFNS grade II SAH from a 7 mm anterior communicating aneurysm that is suitable for both coiling and clipping. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Coiling within 24 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Clipping after 2 weeks, once vasospasm is over"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Tranexamic acid and treat the aneurysm next week"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Coiling after day 14"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Late surgery was once practised to avoid operating during spasm, but waiting leaves the patient exposed to rebleeding."
+            }
+          ],
+          "C": [
+            {
+              "text": "Tranexamic acid reduces rebleeding, which makes it feel like a safe bridge, but it did not improve outcome in ULTRA."
+            }
+          ],
+          "D": [
+            {
+              "text": "Delay exposes the patient to rebleeding without benefit."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Secure the aneurysm "
+          },
+          {
+            "text": "as early as feasible, ideally within 24 hours",
+            "bold": true
+          },
+          {
+            "text": ". When both methods are possible, "
+          },
+          {
+            "text": "coiling",
+            "bold": true
+          },
+          {
+            "text": " gave better independent survival in "
+          },
+          {
+            "text": "ISAT",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Coil it, and coil it today."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong: too late."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: no outcome benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: too late."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          },
+          {
+            "source": "Molyneux AJ et al. ISAT. Lancet 2002"
+          },
+          {
+            "source": "Post R et al. ULTRA. Lancet 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aneurysm treatment"
+      ],
+      "teaches": [
+        "b-sah-rebleed",
+        "b-sah-secure"
+      ]
+    },
+    {
+      "id": "q-sah-nimo",
+      "stem": [
+        {
+          "text": "Which statement about nimodipine after aneurysmal SAH is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It is given IV for 7 days to reverse angiographic vasospasm"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60 mg orally every 4 hours for 21 days improves outcome"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It is stopped if the systolic falls below 140 mmHg"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It is started only once vasospasm appears on Doppler"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Being a calcium channel blocker, it feels like an arterial dilator, but it improves outcome without reversing angiographic spasm, and the course is 21 days."
+            }
+          ],
+          "C": [
+            {
+              "text": "When it lowers the pressure, the dose is split (30 mg every 2 hours), not stopped."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is preventive, started on day one."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Nimodipine 60 mg every 4 hours for 21 days",
+            "bold": true
+          },
+          {
+            "text": ", from day one, improves outcome. It does not reliably reverse vasospasm; its benefit is thought to be neuroprotective."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Sixty every four for twenty-one."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: split the dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong: preventive."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          },
+          {
+            "source": "Dorhout Mees SM et al. Calcium antagonists for aneurysmal SAH. Cochrane Database Syst Rev 2007"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nimodipine"
+      ],
+      "teaches": [
+        "b-sah-nimo"
+      ]
+    },
+    {
+      "id": "q-sah-dci",
+      "stem": [
+        {
+          "text": "On day 7 after a coiled aneurysmal SAH, a patient becomes drowsy and develops new left arm weakness. CT shows no new blood or hydrocephalus; sodium is 138 mmol/L. What is the most appropriate next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Restrict fluids to 1 litre a day"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Keep euvolaemic and induce hypertension, with angiography for endovascular rescue if she does not improve"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Start a statin and magnesium"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop the nimodipine"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Restriction feels right if you suspect SIADH, but it worsens ischaemia; and her sodium is normal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Both are logical vasodilators but did not improve outcome in trials."
+            }
+          ],
+          "D": [
+            {
+              "text": "Nimodipine is the outcome drug; stopping it removes protection."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Days 3 to 14 with a new deficit and no other cause is "
+          },
+          {
+            "text": "delayed cerebral ischaemia",
+            "bold": true
+          },
+          {
+            "text": ". Keep euvolaemic, "
+          },
+          {
+            "text": "raise the pressure",
+            "bold": true
+          },
+          {
+            "text": ", and move to "
+          },
+          {
+            "text": "intra-arterial vasodilators or angioplasty",
+            "bold": true
+          },
+          {
+            "text": " if she does not respond."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Day seven, new deficit, nothing on CT: think DCI."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: harmful."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong: no benefit."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "DCI"
+      ],
+      "teaches": [
+        "b-sah-dci",
+        "b-sah-dci-rx"
+      ]
+    },
+    {
+      "id": "q-sah-na",
+      "stem": [
+        {
+          "text": "On day 5 after SAH, sodium is 127 mmol/L. Urine output is high, urine sodium is high, and she looks dry with a rising haematocrit. What is the best treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Fluid restriction"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Isotonic or hypertonic saline, with fludrocortisone"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Tolvaptan"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Furosemide"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Low sodium with high urine sodium looks like SIADH, but she is volume depleted; restriction would worsen ischaemia risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "A vasopressin antagonist removes free water from a patient already short of volume."
+            }
+          ],
+          "D": [
+            {
+              "text": "A diuretic deepens the volume loss."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "cerebral salt wasting",
+            "bold": true
+          },
+          {
+            "text": ": salt and water loss with low volume. Replace with "
+          },
+          {
+            "text": "saline",
+            "bold": true
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "fludrocortisone",
+            "bold": true
+          },
+          {
+            "text": " limits salt loss. "
+          },
+          {
+            "text": "Never fluid-restrict",
+            "bold": true
+          },
+          {
+            "text": " after SAH."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "After SAH, low sodium gets salt."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong: harmful."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hyponatraemia"
+      ],
+      "teaches": [
+        "b-sah-complications",
+        "b-sah-na-pearl"
+      ]
+    },
+    {
+      "id": "q-sah-adpkd",
+      "stem": [
+        {
+          "text": "Which condition is associated with intracranial saccular aneurysms?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Autosomal dominant polycystic kidney disease"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Marfan syndrome is the strongest association"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Sickle cell trait"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Hypothyroidism"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Marfan syndrome is a connective tissue disease that causes aortic aneurysms, so it feels like the answer; its link with intracranial aneurysms is weak."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sickle cell disease causes moyamoya and stroke, not saccular aneurysms through the trait."
+            }
+          ],
+          "D": [
+            {
+              "text": "No link."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ADPKD",
+            "bold": true
+          },
+          {
+            "text": " carries a clear excess of intracranial aneurysms, along with vascular Ehlers-Danlos syndrome, coarctation of the aorta and a family history."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Kidney cysts and berry aneurysms travel together."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong: weak link."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "2023 AHA/ASA Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 429"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "risk factors"
+      ],
+      "teaches": [
+        "b-sah-unruptured"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sah-cause",
+      "front": [
+        {
+          "text": "Commonest cause of non-traumatic SAH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ruptured saccular aneurysm, about 85%."
+        }
+      ],
+      "sourceBlockId": "b-sah-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-tc",
+      "front": [
+        {
+          "text": "Thunderclap headache?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Severe headache at its worst within a minute."
+        }
+      ],
+      "sourceBlockId": "b-sah-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-pcom",
+      "front": [
+        {
+          "text": "Painful third nerve palsy with a dilated pupil?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Posterior communicating artery aneurysm until proved otherwise."
+        }
+      ],
+      "sourceBlockId": "b-sah-third-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-ottawa",
+      "front": [
+        {
+          "text": "Ottawa SAH rule items?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Age 40 or over, neck pain or stiffness, witnessed loss of consciousness, onset with exertion, thunderclap, limited neck flexion."
+        }
+      ],
+      "sourceBlockId": "b-sah-ottawa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-ct6",
+      "front": [
+        {
+          "text": "When does a normal CT exclude SAH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Within 6 hours of onset, modern scanner, expert reading, normal neurological exam."
+        }
+      ],
+      "sourceBlockId": "b-sah-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-xantho",
+      "front": [
+        {
+          "text": "Xanthochromia: when and why?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Yellow CSF from bilirubin; forms by about 12 hours, lasts about 2 weeks; absent in a traumatic tap."
+        }
+      ],
+      "sourceBlockId": "b-sah-lp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-fisher",
+      "front": [
+        {
+          "text": "What does the modified Fisher scale predict?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Vasospasm and delayed ischaemia, from the thickness of cisternal blood and ventricular blood."
+        }
+      ],
+      "sourceBlockId": "b-sah-grades",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-pm",
+      "front": [
+        {
+          "text": "Perimesencephalic SAH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Blood in front of the midbrain or pons, normal angiography; benign, rarely rebleeds."
+        }
+      ],
+      "sourceBlockId": "b-sah-pm-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-24h",
+      "front": [
+        {
+          "text": "When should the aneurysm be secured?"
+        }
+      ],
+      "back": [
+        {
+          "text": "As early as feasible, ideally within 24 hours."
+        }
+      ],
+      "sourceBlockId": "b-sah-rebleed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-isat",
+      "front": [
+        {
+          "text": "Coiling or clipping when both are feasible?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Coiling (ISAT: more alive and independent at one year)."
+        }
+      ],
+      "sourceBlockId": "b-sah-secure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-nimo",
+      "front": [
+        {
+          "text": "Nimodipine regimen after SAH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "60 mg every 4 hours for 21 days; 30 mg every 2 hours if BP falls."
+        }
+      ],
+      "sourceBlockId": "b-sah-nimo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-txa",
+      "front": [
+        {
+          "text": "Tranexamic acid to prevent rebleeding?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Not for outcome: ULTRA showed no improvement."
+        }
+      ],
+      "sourceBlockId": "b-sah-txa-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-dci",
+      "front": [
+        {
+          "text": "When does delayed cerebral ischaemia occur?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Days 3 to 14, peak days 7 to 10."
+        }
+      ],
+      "sourceBlockId": "b-sah-dci",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-hhh",
+      "front": [
+        {
+          "text": "Prophylactic triple-H therapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No: it does not prevent DCI and adds complications; keep euvolaemic."
+        }
+      ],
+      "sourceBlockId": "b-sah-hhh-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-na",
+      "front": [
+        {
+          "text": "Hyponatraemia after SAH: treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Saline and fludrocortisone; never fluid restriction."
+        }
+      ],
+      "sourceBlockId": "b-sah-complications",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sah-adpkd",
+      "front": [
+        {
+          "text": "Conditions linked to intracranial aneurysms?"
+        }
+      ],
+      "back": [
+        {
+          "text": "ADPKD, vascular Ehlers-Danlos, coarctation, family history; plus smoking and hypertension."
+        }
+      ],
+      "sourceBlockId": "b-sah-unruptured",
+      "kind": "manual"
+    }
+  ]
+}

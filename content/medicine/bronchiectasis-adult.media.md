@@ -66,3 +66,33 @@ no brand names. The CT is a phone photo of a monitor (slight glare), still clear
 13. Lung transplant referral example (FEV1 below 30% with frequent admissions): wording from ERS/ISHLT referral
     criteria; check.
 14. PCD: "about half have situs inversus"; nasal NO as screen (ERS 2017 PCD diagnostic guideline).
+
+## Review (reviewer agent, 15 Dec 2026)
+
+Confirmed, with sources:
+- 1. EMBARC-India (Dhar R, Lancet Glob Health 2019;7(9):e1269-79, abstract via DOAJ): 2,195 patients; post-TB 35.5%;
+  P. aeruginosa commonest (13.7%); median age 56, younger; more severe disease.
+- 2. Corrected. EMBARC Europe (Chalmers JD, Lancet Respir Med 2023;11:637-49): 16,963 patients, median age 67;
+  P. aeruginosa 25.1% vs H. influenzae 23.6% overall; H. influenzae leads in northern and western Europe only. Text and
+  organism table changed.
+- 4. ISHAM-AWG 2024 (Agarwal R, Eur Respir J 2024;63:2400061): essential sIgE >=0.35 kUA/L and total IgE >=500 IU/mL
+  (lower IgE accepted if all else met, now stated); two of IgG, eosinophils >=500/microlitre, CT; prednisolone
+  0.5 mg/kg for 2-4 weeks tapered over about 4 months, or itraconazole 4 months; HAM pathognomonic.
+- 6/11. Corrected. ERS 2025 update (Chalmers JD et al., Eur Respir J 2025;66(6):2501126) supersedes ERS 2017: long-term
+  macrolide (strong) and inhaled antibiotic for chronic Pseudomonas (strong) are for patients at high risk, defined as
+  2 or more exacerbations a year, or 1 severe (admission or IV antibiotics), or 1 plus severe daily symptoms; macrolide
+  and inhaled antibiotic are both first line in chronic Pseudomonas. Long-term section, algorithm, lesson step 3,
+  q-bx-clearance, q-bx-longabx (option C replaced), card and key point updated. Eradication: conditional, no fixed
+  regimen in 2025; the 2017 regimen kept and labelled ERS 2017. 14 days kept as standard; ICS and rhDNase conditional
+  against; airway clearance strong. Macrolide pooled effect about half (Chalmers IPD meta-analysis, rate ratio ~0.5).
+- 7. Corrected. ASPEN (NEJM 2025): rate ratios 0.79 (10 mg), 0.81 (25 mg); FEV1 decline 24 vs 62 mL with 25 mg;
+  hyperkeratosis more common; 1,680 adults plus 41 adolescents (adolescent entry wording removed). FDA approval
+  12 Aug 2025, age 12 and over. CHMP positive opinion 16 Oct 2025 (12 and over, 2 or more exacerbations). ERS 2025
+  made no recommendation (not approved when written); now stated.
+- 9, 10, 8: Hill 2017 definition, Finch 2015 (OR death ~2.95, admission ~6.6), O'Donnell 1998 confirmed from
+  knowledge of the primary papers.
+- 12. Corrected: massive haemoptysis volume cut-offs in use range 100 to 1,000 mL a day.
+- Work-up table: mycobacterial culture "at each exacerbation" removed (bacterial culture only).
+
+Still uncertain: whether BTS has published an update after 2019 (none found); ISHLT transplant-referral wording (kept
+as an example); exact itraconazole adverse-effect wording not added.

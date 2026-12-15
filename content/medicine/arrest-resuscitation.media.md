@@ -40,3 +40,18 @@ shock, after the shock, drug after the third shock, ROSC on capnography), closin
     study (Krishna CK et al., World J Emerg Med 2017): check authors and that bystander CPR was low. IRC formed under
     the Indian Society of Anaesthesiologists. Emergency numbers 108 and 112.
 14. Three-phase model of VF (Weisfeldt and Becker): electrical 0-4/5 min, circulatory 4-10 min, metabolic after 10.
+
+### Reviewer (15 Dec 2026)
+Checked against AHA 2025 Part 9 (ALS) and Part 11 (post-arrest care), cpr.heart.org, and the RCUK page built on
+ERC-ESICM 2025 post-resuscitation care.
+- 3, 4, 8: confirmed (IV first class 1, IO if IV fails 2a; epinephrine after initial shocks fail / as soon as feasible
+  for non-shockable; ETCO2 above 10 mmHg not reached after 20 min in intubated patients, 2b, never alone).
+- 6: fixed. AHA 2025 rates vector change and DSED after 3 or more shocks as usefulness not established (2b); text now
+  says so alongside DOSE-VF. ECPR "within an hour" removed (not verified).
+- 9: fixed. AHA dropped the SBP target (MAP at least 65 mmHg); AHA SpO2 90-98%, ERC-ESICM 94-98%: now 94-98% with the
+  AHA range noted. Glucose: AHA avoid below 70 and above 180 mg/dL.
+- 10: fixed. AHA: constant 32-37.5 °C for at least 36 h. ERC-ESICM 2025: keep 37.5 °C or lower, prevent fever 36-72 h
+  (the 37.7 °C / 72 h figure was the 2022 ERC-ESICM statement). TTM2 numbers left as written.
+- 11, 12: confirmed (no emergency angiography without ST elevation, shock or electrical instability; prognosis at
+  72 h or later, two or more of the ERC-ESICM signs).
+- Still unverified by search: 1, 2 (choking cycles), 5 (doses are standard), 7, 13, 14.

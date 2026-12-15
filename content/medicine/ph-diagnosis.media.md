@@ -54,3 +54,15 @@ content/medicine. The X-ray patient had an ASD with Eisenmenger physiology; the 
 12. Screening: SSc yearly (DETECT), BMPR2 carriers/relatives yearly, liver transplant candidates by echo, HIV not
     routinely.
 13. Clubbing "does not belong to idiopathic PAH".
+
+### Reviewer check (15 Dec 2026)
+
+- 1, 7, 10, 11, 12: confirmed against ESC/ERS 2022 (definitions, echo probability table, DLCO under 45%, vasoreactivity
+  criteria, screening of SSc, BMPR2 carriers, liver transplant candidates; HIV not routine); 7th WSPH 2024 kept the
+  mPAP above 20 / PVR above 2 WU definitions and the exercise slope above 3 mmHg/L/min.
+- 2 (Kovacs 2009: 14 ± 3 mmHg), 3, 4 (subset of the ESC/ERS 2022 "definite" list, which also has toxic rapeseed oil),
+  5 (5 to 12%), 8, 9, 13: consistent with standard sources; no change.
+- 6: India block now cites an Indian source: PRO-KERALA (Int J Cardiol 2018: group 2 59%, valvular 27%, group 1 21%).
+  Sickle cell wording widened to central, western and southern tribal communities, sourced to the National Sickle Cell
+  Anaemia Elimination Mission (2023).
+- Consistent with vte-treatment (CTEPH follow-up at 3 to 6 months, V/Q screen) and copd notes.

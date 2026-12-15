@@ -34,3 +34,13 @@ lesson here: the chapter's one lesson is in `arrest-resuscitation`, where a step
    risk; past COVID hospitalisation, family history of sudden death, binge drinking and recreational drug use within
    48 hours, and vigorous activity within 48 hours associated with higher risk. Check citation and wording.
 9. Prabhakaran D et al., Circulation 2016 as the source for India's premature CAD burden.
+
+### Reviewer (15 Dec 2026)
+- 4: fixed. ESC 2022 diagnoses LQTS at QTc 480 ms or more on repeated ECGs (or risk score above 3), 460 ms or more with
+  arrhythmic syncope; table now says so. Short QT 320 ms or less confirmed.
+- 8: confirmed and fixed against the paper (Ponnaiah M et al. Indian J Med Res 2023;158(4):351-362, PMC10793826):
+  vaccination lowered, not raised, the odds; risk factors are past COVID admission, family history of sudden death,
+  binge drinking and recreational drug use, and vigorous-intensity activity within 48 hours ("unaccustomed" removed;
+  citation corrected).
+- 5, 6, 7: consistent with ESC 2022 VA/SCD, ACC/AHA/HRS 2017 and ESC 2023 cardiomyopathy guidance (ESC words the
+  post-MI wait as 6 weeks; AHA as 40 days). 1-3 and 9: textbook-level shares and classic figures, left as round numbers.
