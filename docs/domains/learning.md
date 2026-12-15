@@ -875,6 +875,26 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `READER_INK_SETTLE_DROPPED`), and the buttons stay off until the list is loaded again. Focus then goes to the next
   card in the section, else its heading. A list judged on another version than the one on screen shows every stroke
   in its section's card, without buttons.
+- **App: writing with the pen (R1-167, iOS and Android, behind `EXPO_PUBLIC_PEN`; saving is R1-168).** Pen or finger
+  is decided per touch from Gesture Handler's pointer type (`reader/ink/pen/input.ts`, pure; `PenArea.native.tsx`, the
+  input adapter, the only file besides the app root's `GestureRoot.native.tsx` that imports Gesture Handler): a pen
+  always writes (with the tools closed, once it moves 2 px, so a pen's tap still presses an option, and its first
+  stroke opens the tools: board PenStates); a finger scrolls, zooms and selects as before, unless the Aa menu's "Draw
+  with a finger" is on (one finger draws once it moves 4 px, two scroll, links wait until Done). A touch the pen takes
+  holds the whole touch: the page does not move and other fingers do nothing until the pen lifts. A hovering pen
+  shows a dot where it will land. The live line is painted by Skia over the reader (`LiveInk.native.tsx`); on lift the
+  stroke is smoothed and simplified (0.5 px), belongs to the block under its first point (else the nearest text block,
+  never a picture from outside its frame), is measured from that block's ink origin (`px`, or `box` shares of a
+  picture's frame), cut into pieces of at most 2,000 points, encoded inside the codec's bounds, and written in a frame
+  from `useInkHere()` (column width, text scale, platform, `INK_LAYOUT`) with the device from the layout seam and
+  `blockWidths` only for a table drawn as a grid. The eraser takes whole strokes over the words, one sweep one change
+  ("3 strokes erased." with Undo). The highlighter draws a see-through yellow stroke (`tool: 'highlighter'`): the apps
+  have no word geometry to make a word mark from a stroke. Undo and Redo step the session's changes (`pen/steps.ts`:
+  the same change again with the next `step`, Undo as `applied: false`). Every change is kept, in the contract's
+  shape, in the note's `PenStore` (`pen/store.ts`), the one place R1-168 sends and queues from; until then strokes
+  live only in the session, drawn with her saved ink (a saved line a local change added is drawn once). The bar
+  (pen, highlighter, eraser, three colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks
+  under the note on a phone, with how it works. The web shows no bar and writes nothing.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
