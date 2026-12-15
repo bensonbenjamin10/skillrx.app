@@ -42,6 +42,38 @@
     "q-fuo-stills",
     "q-fuo-next-step"
   ],
+  "concepts": [
+    {
+      "slug": "scrub-typhus",
+      "name": "Scrub typhus",
+      "block": "b-fuo-india-tropical",
+      "definition": [
+        {
+          "text": "Mite-borne rickettsial fever (Orientia tsutsugamushi). Search for the eschar where it hides (axilla, groin, under the breasts, waistline); IgM ELISA confirms; doxycycline treats."
+        }
+      ]
+    },
+    {
+      "slug": "leptospirosis",
+      "name": "Leptospirosis",
+      "block": "b-fuo-india-tropical",
+      "definition": [
+        {
+          "text": "Leptospira infection: fever after rain, floods, paddy fields or animal contact, with conjunctival suffusion and calf tenderness; severe disease brings jaundice with kidney injury, or lung bleeding."
+        }
+      ]
+    },
+    {
+      "slug": "tb-naat",
+      "name": "TB NAAT",
+      "block": "b-fuo-india-tb",
+      "definition": [
+        {
+          "text": "A nucleic acid test for M. tuberculosis (CBNAAT or Truenat) on sputum, fluid or tissue; it also reports rifampicin resistance. Send samples before any trial of treatment."
+        }
+      ]
+    }
+  ],
   "blocks": [
     {
       "type": "heading",
@@ -189,7 +221,18 @@
           "id": "r1",
           "cells": [
             "Infection",
-            "Extrapulmonary or miliary TB; abdominal, pelvic or dental abscess; culture-negative endocarditis; enteric fever; brucellosis; CMV or EBV",
+            [
+              {
+                "text": "Extrapulmonary or miliary TB; abdominal, pelvic or dental abscess; "
+              },
+              {
+                "text": "culture-negative endocarditis",
+                "concept": "culture-negative-endocarditis"
+              },
+              {
+                "text": "; enteric fever; brucellosis; CMV or EBV"
+              }
+            ],
             "Weight loss, night sweats, choroid tubercles; new murmur; recent abdominal surgery; raw milk or livestock contact"
           ]
         },
@@ -329,7 +372,8 @@
         },
         {
           "text": "Melioidosis",
-          "bold": true
+          "bold": true,
+          "concept": "melioidosis"
         },
         {
           "text": ": diabetes, farming, the monsoon; abscesses in spleen, liver or prostate; warn the lab, because the organism can be dismissed as a contaminant. "

@@ -26,7 +26,8 @@ const book = `meter-book-${run}`;
 const slug = `meter-topic-${run}`;
 const TASTER = 'fever-of-unknown-origin';
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
-const pack = JSON.parse(readFileSync(new URL('../../../content/medicine/fever-of-unknown-origin.json', import.meta.url), 'utf8')) as Json;
+// The taster less the concepts it declares: a concept has one live home, and other suites publish the same pack.
+const { concepts: _concepts, ...pack } = JSON.parse(readFileSync(new URL('../../../content/medicine/fever-of-unknown-origin.json', import.meta.url), 'utf8')) as Json;
 const A = '/v1/admin/content';
 const L = `/v1/learning/topics/${slug}`;
 
