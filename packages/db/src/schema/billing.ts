@@ -237,3 +237,27 @@ export const paymentEvents = billing.table(
   },
   (t) => [uniqueIndex('payment_events_provider_event_uq').on(t.provider, t.eventId), index('payment_events_ref_idx').on(t.ref)],
 );
+
+/**
+ * An admin's grant of a plan, or the end of one, with who did it, when and why (R1-185): billing's own admin audit,
+ * written in the transaction that writes the entitlement. `entitlement_id` is the grant's row in `entitlements`
+ * (source 'grant'); a revoke writes one row per grant it ended. `reason` is the admin's words, so the doctor's rows go
+ * with their account (the eraser); the entitlement itself stays, as every plan does.
+ */
+export const grantAudit = billing.table(
+  'grant_audit',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+    action: text('action').notNull(),
+    doctorId: uuid('doctor_id').notNull(),
+    adminId: uuid('admin_id').notNull(),
+    entitlementId: uuid('entitlement_id').notNull(),
+    plan: text('plan').notNull(),
+    periodStart: timestamp('period_start', { withTimezone: true }).notNull(),
+    periodEnd: timestamp('period_end', { withTimezone: true }).notNull(),
+    reason: text('reason').notNull(),
+    traceId: text('trace_id').notNull(),
+  },
+  (t) => [index('grant_audit_doctor_idx').on(t.doctorId, t.at), check('grant_audit_action_ck', sql`${t.action} in ('grant', 'revoke')`)],
+);

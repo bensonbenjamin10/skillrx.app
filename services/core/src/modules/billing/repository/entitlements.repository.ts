@@ -9,12 +9,12 @@ import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type
 import type { Applied, Entitlements, RecordedEvent, Reversal, StoredCheckout, WebGrant } from './entitlements';
 import { LOCKS } from '../../../platform/locks';
 
-type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Conn = Db | Tx;
 /** Advisory-lock namespace for a doctor's plans (the meter uses 1101). */
 const PLAN_LOCK = LOCKS.billingPlan;
 
-const lock = (tx: Tx, doctorId: string) => tx.execute(sql`select pg_advisory_xact_lock(${PLAN_LOCK}, hashtext(${doctorId}))`);
+export const lock = (tx: Tx, doctorId: string) => tx.execute(sql`select pg_advisory_xact_lock(${PLAN_LOCK}, hashtext(${doctorId}))`);
 
 /** Records the event once; false when it was recorded before (a redelivery). */
 async function firstTime(tx: Tx, e: RecordedEvent | undefined, outcome: string): Promise<boolean> {
@@ -50,7 +50,7 @@ async function tail(c: Conn, doctorId: string, now: Date): Promise<PlanTail | nu
  * M1, L4). A plan after a gap (another source's plan between them) stays where it is, and the chain never moves into
  * a store or support plan's period: it starts no earlier than the end of an open one that covers the cut time.
  */
-async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd: Date, oldEnd: Date, now: Date): Promise<void> {
+export async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd: Date, oldEnd: Date, now: Date): Promise<void> {
   const [cover] = await tx
     .select({ end: sql<Date>`max(${entitlements.periodEnd})`.mapWith(entitlements.periodEnd) })
     .from(entitlements)

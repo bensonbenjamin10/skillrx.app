@@ -79,6 +79,9 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `set_doctor_credentials` | draft | `GET` then `PUT /v1/admin/doctors/:id/credentials`; the preview names the doctor and shows their current credentials |
 | `keep_doctor_account` | live | `POST /v1/admin/account-deletions/preview` (the account behind the number), then `POST /v1/admin/doctors/:id/deletion/keep`: withdraws a request **an admin made** that is still waiting. Refused before any card when there is none (`MCP_NOT_ASKED`) or when the doctor made it themselves in the app (`MCP_DOCTORS_OWN_REQUEST`: only they keep the account). Confirmed only from the card, like the deletion |
 | `delete_doctor_account` | live; irreversible when `ACCOUNT_DELETION_WINDOW_DAYS` is 0 | The same preview read, then `POST /v1/admin/doctors/:id/deletion`: the doctor's own ask, made for them and recorded as the admin's (`identity.md`, "Account deletion"). Takes the number as the admin has it (10 digits, or `+` or `00` and the country code); the card names the doctor, the date, their plan and what is kept, and warns that it is only for a doctor who asked from that number. Refused before any card for an admin's account (`MCP_ADMIN_ACCOUNT`), a request that already stands (`MCP_ALREADY_ASKED`), no account (`MCP_NO_ACCOUNT`) or a number that is not one (`MCP_BAD_PHONE`). Confirmed only from the card; with no wait, only by the card's typed code |
+| `show_doctor_plan` | read | `POST /v1/admin/plan-grants/preview` (R1-185): the plan the account with this number has now (free, paid, or granted), its open grants, and whether this server allows grants. Names the account by display name and the number's last four digits |
+| `grant_plan` | live | The same preview read, then `POST /v1/admin/doctors/:id/plan-grants` (`billing.md`, "Admin plan grants"): a configured plan (`plan`: `yearly`, `monthly`) for its period from the confirm, or `days` (1 to 731) or `until` (a date, the end of that day in India), with a required `reason`. The card names the account (number ending NNNN), the plan before → after, the dates, the reason, and warns of a paid plan or a grant already held. Refused before any card where grants are off (`MCP_GRANTS_OFF`), for an account set to be deleted (`MCP_ACCOUNT_CLOSING`), an unknown plan (`MCP_UNKNOWN_PLAN`), a bad end (`MCP_BAD_END`), no account (`MCP_NO_ACCOUNT`: none is created) or a number that is not one (`MCP_BAD_PHONE`). Confirmed only from the card |
+| `revoke_grant` | live | The same preview read, then `POST /v1/admin/doctors/:id/plan-grants/revoke` with a required `reason`: ends every open grant of the account now; paid plans go on. Refused before any card when there is none (`MCP_NO_GRANT`). Confirmed only from the card |
 | `publish_topic` | live | sign-off: reviewer is the connected doctor, by the draft's content hash; confirmed only from the card (its key) or the card's code |
 | `publish_topics` | live | bulk sign-off (R1-184): up to 50 waiting drafts in book order (`book`, `slugs`, `limit`, `except` to set aside a draft the route refused), one card, one `POST …/topics/:slug/publish` step per topic by the hash on the card; drafts that need their own decision (dropped blocks, concepts given up, media not live, a concept taken by a live note or by an earlier draft in the batch) are left out and named. Confirmed only from the card, like `publish_topic`. A step refused at confirm stops the batch: the card says "Stopped after N of M" and names the step (any change of many steps names its failed step) |
 | `withdraw_topic` | irreversible | withdraw; needs the card's 4-digit code, typed |
@@ -96,7 +99,7 @@ What a confirm needs, by tier:
 | Tier | Needs | Where the proof lives |
 | --- | --- | --- |
 | draft | the confirmation id | the model may confirm after the admin's "yes" in chat |
-| live (`publish_topic`, `publish_topics`, `delete_doctor_account` with a wait, `keep_doctor_account`) | the id **and** `cardKey` or `typedCode` | `_meta['skillrx/cardKey']` (sent by the card's Publish button, no typing) and `_meta['skillrx/typedCode']` (shown on the card as a fallback, for hosts whose card cannot call tools; the admin types it to the chat). Neither is in `content` or `structuredContent`. Model-only confirm → `MCP_CONFIRM_ON_CARD`. |
+| live (`publish_topic`, `publish_topics`, `delete_doctor_account` with a wait, `keep_doctor_account`, `grant_plan`, `revoke_grant`) | the id **and** `cardKey` or `typedCode` | `_meta['skillrx/cardKey']` (sent by the card's Publish button, no typing) and `_meta['skillrx/typedCode']` (shown on the card as a fallback, for hosts whose card cannot call tools; the admin types it to the chat). Neither is in `content` or `structuredContent`. Model-only confirm → `MCP_CONFIRM_ON_CARD`. |
 | irreversible (`withdraw_topic`, `delete_doctor_account` with no wait) | the id **and** `typedCode` | `_meta['skillrx/typedCode']`, typed by the admin into the card. Missing → `MCP_TYPED_CODE_NEEDED`. |
 
 A change may give the card its own line under the title (`PreparedChange.tierLabel`) in place of the tier's usual
@@ -158,7 +161,7 @@ does not serve.
 - **Account deletion.** `OpsEraser` (`platform/erasure.ts`) deletes what the connector holds for a doctor who once
   connected it: their confirmations, grants (the database deletes a grant's retired refresh tokens with it) and
   sign-in requests; and any admin's confirmation whose steps or result name the doctor (a `set_doctor_credentials`,
-  `delete_doctor_account` or `keep_doctor_account` preview holds their name and id, and the sweep below runs only
+  `delete_doctor_account`, `keep_doctor_account`, `grant_plan` or `revoke_grant` preview holds their name and id, and the sweep below runs only
   when an admin previews something). A confirmation that is running at that moment (claimed, not finished) is
   emptied, not deleted: its steps lose their paths and bodies and its headline the name. With no wait, the confirm
   of `delete_doctor_account` is itself the one that started the erasure; emptied, it records its outcome, and the
@@ -181,7 +184,8 @@ does not serve.
   still gets `BAD_RESPONSE`. The learner app does not send these anywhere yet: a release build on a phone keeps
   them on the device (R1-75).
 - Admin audit: until ops has its platform audit log, each context records its own admin writes in its own schema and
-  serves them on its own admin route (`content.audit`, `GET /v1/admin/content/audit`). Ops will gather them through
+  serves them on its own admin route (`content.audit`, `GET /v1/admin/content/audit`; billing's plan grants in
+  `billing.grant_audit`, R1-185, not served on a route yet). Ops will gather them through
   those services, never by reading their tables.
 - Connector: a write happens only through `confirm_change` with an unexpired, unused token issued to the same
   doctor on the same grant; a change learners will see or cannot get back also needs a secret only the card holds;
