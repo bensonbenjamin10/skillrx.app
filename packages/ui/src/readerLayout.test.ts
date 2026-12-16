@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { READER_TABLE, readerLayoutFor, READER_PILL, readerMoveStep, readerPillBottom } from './readerLayout';
+import { READER_TABLE, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, topShift } from './readerLayout';
 
 describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
@@ -198,6 +198,35 @@ describe('a moving length of the frame (R1-176): it moves only with a panel or t
     expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), false, true)).toBe('arrive');
     expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), false, false)).toBe('set');
     expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), true, true)).toBe('set');
+  });
+  it('is the plain number at rest and the animated value only while it moves (review L3: the fix itself)', () => {
+    expect(readerMoveRests('set', false)).toBe(true);
+    expect(readerMoveRests('set', true)).toBe(false);
+    expect(readerMoveRests('move', false)).toBe(false);
+    expect(readerMoveRests('arrive', true)).toBe(false);
+  });
+});
+
+describe('the docked top (the pen’s bar) and the note (R1-167 L7, R1-176 review H1)', () => {
+  it('does nothing at its first layout, or when its height has not changed', () => {
+    expect(topShift(null, 74, 300, Infinity, 0)).toEqual({ y: null, shifted: 0 });
+    expect(topShift(74, 74, 300, Infinity, 74)).toEqual({ y: null, shifted: 74 });
+  });
+  it('opened by a pen with room above it: scrolled by the bar’s height, so the words under her pen stay still; back as it goes', () => {
+    expect(topShift(0, 74, 300, 400, 0)).toEqual({ y: 374, shifted: 74 });
+    expect(topShift(74, 0, 374, 0, 74)).toEqual({ y: 300, shifted: 0 });
+  });
+  it('opened by a pen near the view’s top: only what was above her pen goes under; the rest pushes the note down', () => {
+    expect(topShift(0, 74, 300, 30, 0)).toEqual({ y: 330, shifted: 30 });
+    expect(topShift(74, 0, 330, 0, 30)).toEqual({ y: 300, shifted: 0 });
+  });
+  it('opened from a button: the note is pushed down and never scrolled, so nothing at its top goes under (the Tab S9 screenshot)', () => {
+    expect(topShift(0, 74, 300, 0, 0)).toEqual({ y: null, shifted: 0 });
+    expect(topShift(74, 0, 300, 0, 0)).toEqual({ y: null, shifted: 0 });
+  });
+  it('grows within what is left of its room, and never scrolls above the top of the note', () => {
+    expect(topShift(74, 90, 374, 80, 74)).toEqual({ y: 380, shifted: 80 });
+    expect(topShift(74, 0, 20, 0, 74)).toEqual({ y: 0, shifted: 0 });
   });
 });
 

@@ -4,6 +4,7 @@ export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontSca
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type Scroller } from './ReaderScreen';
 export { READER_MOVE, useReaderMoved } from './readerMove';
+export type { ReaderLog } from './SideSlot';
 export { useReducedMotion } from './useReducedMotion';
 export { ContentsDrawer, CONTENTS_DRAWER_WIDTH, ReaderContents, useReaderContents, type ContentsDrawerProps, type ReaderContentsValue } from './ContentsDrawer';
 export { SideDrawer, type SideDrawerProps } from './SideDrawer';

@@ -1,6 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { Animated, Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Platform, StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { READER_MOVE, useReaderCut, useReaderMoved } from './readerMove';
+import { useWindowShape } from './useLayout';
+
+/** The app's release log for a typed code and its detail (the learner's `logCode`): `packages/ui` writes no log itself. */
+export type ReaderLog = (code: string, detail: Readonly<Record<string, string | number>>) => void;
 
 export interface SideSlotProps {
   /** The slot's width now, from the layout seam; 0 while what it holds is away. */
@@ -11,6 +15,8 @@ export interface SideSlotProps {
   children: ReactNode;
   /** The held view's own style (its line against the note). */
   style?: StyleProp<ViewStyle>;
+  /** The apps: once each settle, the slot's measured width against what it was given (`READER_SLOT_WIDTH`, R1-176 review M2). */
+  log?: ReaderLog;
 }
 
 const WEB = Platform.OS === 'web' && typeof document !== 'undefined';
@@ -21,7 +27,7 @@ const WEB = Platform.OS === 'web' && typeof document !== 'undefined';
  * nothing in it is laid out again on the way. While it slides away it takes no touch and no key, and a screen reader
  * skips it; the keyboard goes back to what opened it. Where the frame cuts (`useReaderCut`) it is gone at once.
  */
-export function SideSlot({ width, side, children, style }: SideSlotProps) {
+export function SideSlot({ width, side, children, style, log }: SideSlotProps) {
   const cut = useReaderCut();
   const moved = useReaderMoved(width);
   const held = useRef<{ node: ReactNode; width: number } | null>(null);
@@ -40,6 +46,7 @@ export function SideSlot({ width, side, children, style }: SideSlotProps) {
   }, [open, cut]);
   const slot = useRef<ComponentRef<typeof View>>(null);
   useLeavingKeyboard(slot, open);
+  const measured = useSettledWidth(log, side, width, held.current?.width ?? 0, typeof moved === 'number');
   // The render in which it closes comes before that effect: it is leaving from then on, or it would blink out.
   const shown = open || (!cut && (leaving || was.current));
   if (!shown || !held.current) {
@@ -47,10 +54,36 @@ export function SideSlot({ width, side, children, style }: SideSlotProps) {
     return null;
   }
   return (
-    <Animated.View ref={slot} style={[styles.slot, side === 'left' ? styles.left : null, { width: moved }]} pointerEvents={open ? 'auto' : 'none'} importantForAccessibility={open ? 'auto' : 'no-hide-descendants'} aria-hidden={open ? undefined : true}>
-      <View style={[styles.held, style, { width: held.current.width }]}>{held.current.node}</View>
+    <Animated.View ref={slot} onLayout={measured.slot} style={[styles.slot, side === 'left' ? styles.left : null, { width: moved }]} pointerEvents={open ? 'auto' : 'none'} importantForAccessibility={open ? 'auto' : 'no-hide-descendants'} aria-hidden={open ? undefined : true}>
+      <View onLayout={measured.held} style={[styles.held, style, { width: held.current.width }]}>{held.current.node}</View>
     </Animated.View>
   );
+}
+
+/** How long after a slot comes to rest its widths are logged: the last layout of the movement or the cut is in by then. */
+const SETTLE_LOG_MS = READER_MOVE * 2;
+const NATIVE = Platform.OS !== 'web';
+
+/**
+ * R1-176 review M2: on the apps, once each time a slot comes to rest open (after it opens, closes, the window turns or
+ * Contents changes), logs `READER_SLOT_WIDTH` with the width the seam gave the slot, the slot's and the held view's
+ * widths as laid out, and the window, so one tablet build proves or disproves a slot left at an older width.
+ */
+function useSettledWidth(log: ReaderLog | undefined, side: string, width: number, heldWidth: number, resting: boolean) {
+  const shape = useWindowShape();
+  const seen = useRef<{ slot: number | null; held: number | null }>({ slot: null, held: null });
+  useEffect(() => {
+    if (!log || !NATIVE || !resting || width <= 0) return;
+    const t = setTimeout(() => {
+      const { slot, held } = seen.current;
+      log('READER_SLOT_WIDTH', { side, expected: width, slot: slot === null ? 'none' : Math.round(slot), held: held === null ? 'none' : Math.round(held), heldExpected: heldWidth, window: shape });
+    }, SETTLE_LOG_MS);
+    return () => clearTimeout(t);
+  }, [log, side, width, heldWidth, resting, shape]);
+  return {
+    slot: log && NATIVE ? (e: LayoutChangeEvent) => void (seen.current.slot = e.nativeEvent.layout.width) : undefined,
+    held: log && NATIVE ? (e: LayoutChangeEvent) => void (seen.current.held = e.nativeEvent.layout.width) : undefined,
+  };
 }
 
 /**

@@ -1,6 +1,6 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
-import { readerMoveStep } from './readerLayout';
+import { readerMoveRests, readerMoveStep } from './readerLayout';
 import { ReaderListHidden, ReaderPanelOpen, useWindowShape } from './useLayout';
 import { useReducedMotion } from './useReducedMotion';
 
@@ -29,9 +29,12 @@ export function useReaderCut(): boolean {
  * ({@link useReaderCut}), made before the frame is painted.
  *
  * Only while it moves is it the animated value; at rest it is the plain number, drawn by React's own commit (R1-176,
- * Benson's Tab S9: the section list's words and the right of My marks cut off). A layout length driven by JS-side
- * `Animated` reaches the native view without a React commit, and on Android's new architecture the frame around it
- * can be left laid out at an older width; a number in the last render cannot be.
+ * Benson's Tab S9: the section list's words and the right of My marks cut off). The likely cause, suspected and not
+ * shown: a layout length driven by JS-side `Animated` reaches the native view through `setNativeProps` each frame, and
+ * RN 0.88 commits the resting value through React only by a debounced update after the last frame; a desync there could
+ * leave the frame on Android's new architecture laid out at an older width. At rest no `Animated` path remains, so that
+ * whole class is gone; `SideSlot` logs each slot's measured width once it settles (`READER_SLOT_WIDTH`) to prove or
+ * disprove it on the tablet.
  */
 export function useReaderMoved(to: number): Animated.Value | number {
   // What the doctor opens, closes, shows or puts away inside the frame: a panel, and the list.
@@ -67,5 +70,5 @@ export function useReaderMoved(to: number): Animated.Value | number {
     setMoving(false);
   }, [to, panel, cut, value]);
   useEffect(() => () => move.current?.stop(), []);
-  return step === 'set' && !moving ? to : value;
+  return readerMoveRests(step, moving) ? to : value;
 }
