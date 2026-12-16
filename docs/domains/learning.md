@@ -1122,6 +1122,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   dimmed with "Written on an earlier version of this paragraph. Open it to see it as written." under it. A screen
   reader hears the words under the ink ("Your ink on: two separate blood cultures"). Other blocks keep the ink-alone
   preview. Ink is painted (and a picture loaded) only for rows near the list's view.
+  Review fixes: the row shows the part of the lines her ink is on (`cropX`), faded where words are cut; the type size is
+  the reader's layout class (`readerColumnIsPhone`), not the frame's device; the words are the reader's runs (play chip,
+  missed-concept dot, page ref: `pageRuns`, `blocks/runText.ts`); a crop is drawn only where the reader's own as-written
+  test says this device lays the words out as she saw them (`inkRowView`), else her ink alone (the web shows px ink
+  alone); ink from other frames shows alone under the crop; changed ink is read out as on an earlier version. Rows are
+  memoized and canvases far from the view are let go.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
