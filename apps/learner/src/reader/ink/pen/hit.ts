@@ -12,7 +12,7 @@ export interface OriginRect {
   space: InkSpace;
 }
 
-const contains = (r: OriginRect, p: InkPoint): boolean => p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
+export const contains = (r: OriginRect, p: InkPoint): boolean => p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
 const distance = (r: OriginRect, p: InkPoint): number => Math.hypot(Math.max(r.x - p.x, 0, p.x - r.x - r.width), Math.max(r.y - p.y, 0, p.y - r.y - r.height));
 
 /**

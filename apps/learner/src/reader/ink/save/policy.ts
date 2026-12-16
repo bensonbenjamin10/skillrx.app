@@ -71,3 +71,10 @@ export function judgeAnswer(body: InkChangeBody | null, r: Pick<InkChangeRespons
   }
   return { refused, full: r.dropped.some((d) => d.why === 'limit'), taken: r.dropped.every((d) => d.why === 'already'), why };
 }
+
+/**
+ * A change with margin notes refused as a bad body (R1-174): what a core from before R1-183 answers to a stroke's `side`
+ * (its strict body has no such field). Like any refusal it is final, so the queue never blocks on it (`failureOf`); this
+ * says why, for the log (`READER_PEN_MARGIN_REFUSED`). Deploy the core with R1-183 before an app that sends `side`.
+ */
+export const marginRefused = (code: string, body: InkChangeBody | undefined): boolean => code === 'VALIDATION_FAILED' && !!body?.add?.some((a) => a.side);

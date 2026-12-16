@@ -37,6 +37,8 @@ export interface NoteInkSource {
   settle: (ids: readonly string[], how: InkSettle) => Promise<SettleResult>;
   /** Each block's ink origin (`InkOrigin`): the pen (R1-167) writes from it. */
   origins: Registry<InkOrigin>;
+  /** Each block's row (R1-174, `MarginInk`): the block's view in the column, where its margin notes are measured from. */
+  rows: Registry<InkOrigin>;
   /** Where focus may go after Delete or Keep it: a block's first ink card, or a section's heading. */
   targets: Registry<unknown>;
   /** The pen (R1-167, the apps only): its strokes join `lines` where the ink is planned (`usePenLines`). */
@@ -141,11 +143,12 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
 
   const [origins] = useState(() => createRegistry<InkOrigin>());
   const [targets] = useState(() => createRegistry<unknown>());
+  const [rows] = useState(() => createRegistry<InkOrigin>());
   const everyIds = useMemo(() => new Set(every.map((b) => b.id)), [every]);
   const { merge, pen: penSent, hidden } = waiting;
   const source = useMemo<NoteInkSource>(
-    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, targets, penSent, hidden }),
-    [lines, merge, version, blocks, everyIds, settle, origins, targets, penSent, hidden],
+    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, rows, targets, penSent, hidden }),
+    [lines, merge, version, blocks, everyIds, settle, origins, rows, targets, penSent, hidden],
   );
   return { source, ready };
 }

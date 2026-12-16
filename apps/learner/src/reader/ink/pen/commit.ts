@@ -2,6 +2,7 @@ import type { Block, InkPoint } from '@skillrx/contracts';
 import { placeLine, writtenWidth, type InkHere, type InkLine } from '../engine';
 import { penFrame, type InkDevice } from './frame';
 import { blockAt, type HitLine, type OriginRect } from './hit';
+import { marginOf, marginRect } from './margin';
 import { addChange, type LocalChange } from './steps';
 import { buildStrokes, type Drawn } from './stroke';
 import { logCode } from '../log';
@@ -19,6 +20,11 @@ export interface Writing {
   here: InkHere;
   device: InkDevice;
   newId: () => string;
+  /**
+   * The blocks' rows around a point (R1-174, `margin.ts`): on a tablet a stroke that starts in the margin beside a block
+   * is a margin note. Absent, or on a phone (phones have no margin, board rule 5): column ink, as before.
+   */
+  rowsNear?: RectsNear;
 }
 
 /**
@@ -29,7 +35,16 @@ export interface Writing {
 export async function strokeChange(drawn: Drawn, near: RectsNear, w: Writing): Promise<LocalChange | null> {
   const first = drawn.points[0];
   if (!first) return null;
-  const rect = blockAt(first, await near(first));
+  const rects = await near(first);
+  const margin = w.rowsNear && w.device === 'tablet' ? marginOf(first, rects, await w.rowsNear(first)) : null;
+  if (margin) {
+    // No `blockWidths` entry: a margin note's bounds come from the column's width and its side, never its block's.
+    const frame = penFrame(w.here, w.device);
+    if (!frame) return warn('READER_PEN_NO_FRAME');
+    const built = buildStrokes(drawn, marginRect(margin), frame.width, w.newId, margin.side);
+    return built.length ? addChange(w.newId(), w.topic, w.version, frame, built, w.blocks) : null;
+  }
+  const rect = blockAt(first, rects);
   if (!rect) return warn('READER_PEN_NO_BLOCK');
   // Every `px` block's drawn width is recorded (R1-167 device check): the plan compares it with the block's width now.
   const frame = penFrame(w.here, w.device, rect.space === 'px' ? { block: rect.block, width: rect.width } : undefined);

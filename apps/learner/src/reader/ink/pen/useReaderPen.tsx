@@ -3,6 +3,7 @@ import { useReaderLayout } from '@skillrx/ui';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../../NoteToast';
+import { MARGIN_HINT } from '../margin';
 import { EMPTY_PLAN } from '../plan';
 import { createRegistry, type InkOrigin } from '../registry';
 import type { LassoHooks } from '../lasso/control';
@@ -19,7 +20,7 @@ import { PenArea } from './PenArea';
 import { PenBar } from './PenBar';
 import { PenDock } from './PenDock';
 import { createPenStore, createSignal } from './store';
-import type { PenWiring } from './wiring';
+import type { MarginWriting, PenWiring } from './wiring';
 
 interface Args {
   slug: string;
@@ -73,6 +74,8 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const [live] = useState(createPenLive);
   const [hiding] = useState(() => createSignal(EMPTY));
   const [over] = useState(() => ({ current: EMPTY_PLAN.over }));
+  const [inPlace] = useState(() => ({ current: EMPTY_PLAN.margin }));
+  const [writing] = useState(() => createSignal<MarginWriting | null>(null));
   const layout = useReaderLayout();
   // A phone's reader (no Contents button: a phone, also on its side) docks the bar under the note and writes `phone`.
   const phone = layout.contents === 'none';
@@ -137,11 +140,14 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const inkOff = !!ink?.off;
   const showInk = ink?.show;
   const origins = ink?.origins;
+  const rows = ink?.rows;
+  // Margin notes (R1-174): written on a tablet only; the eraser and the lasso meet those standing in place.
+  const margin = useMemo(() => (rows && !phone ? { rows, inPlace, writing } : undefined), [rows, phone, inPlace, writing]);
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
-  const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, settled: saving.settled, hooks });
+  const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, margin, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
-    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, inkOff, showInk, lasso: lasso.wiring, penUsed } : null),
-    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, inkOff, showInk, lasso.wiring, penUsed],
+    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, margin, inkOff, showInk, lasso: lasso.wiring, penUsed } : null),
+    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, margin, inkOff, showInk, lasso.wiring, penUsed],
   );
   const source = useMemo(() => (ink && wiring ? { ...ink, pen: wiring } : ink), [ink, wiring]);
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
@@ -174,7 +180,7 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
         ) : null}
       </>
     ),
-    top: bar && !phone ? <PenDock live={live} width={layout.contentWidth}>{bar}</PenDock> : null,
+    top: bar && !phone ? <PenDock live={live} width={layout.contentWidth} hint={MARGIN_HINT}>{bar}</PenDock> : null,
     foot: under && phone ? under : null,
     overlay: <LiveInk live={live} mode={mode} />,
     surface,

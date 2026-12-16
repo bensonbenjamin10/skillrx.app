@@ -1056,9 +1056,42 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   the switch comes off: one per-doctor call for every note with ink (for example `GET /v1/learning/ink/topics` →
   `{ topics: [{ topic, blocks }] }`, from `ink_strokes` grouped by topic and block, counting what shows), so a part of
   many read notes is one call. Today shows no ink (checked by the narrative test). Search for handwriting waits on the
-  handwriting-to-text decision. Margin notes (their rows, chips and the card's margin note) come with the margin item.
+  handwriting-to-text decision. Margin notes (their rows, chips and the card's margin note): R1-174, below.
   Tests: `ink/pen/touch.test.ts`, `ink/pen/input.test.ts`, `marks/filter.test.ts`, `recall/cardInk.test.ts`,
   `library/inkCounts.test.ts`, narrative `ink/acrossFlow.test.ts`.
+- **App: margin notes (R1-174, behind `EXPO_PUBLIC_PEN`; pen margin boards Main, MarginPortrait, MarginPhone,
+  MarginPhoneOpen, MarginWeb, Decision Log D-86; server R1-183).** *Writing* (a tablet only; phones have no margin): a
+  pen or highlighter stroke that starts outside the column, beside a block and on no block's ink origin (a wide table
+  running into the margin keeps its own ink), is a margin note: its block is the block whose ROW holds the start's
+  height (a row is the block's whole view in the column, the space under it included, so a gap is the block above's;
+  above the first block, the first), x from that column edge, y from the row's top, `side` set, bounds
+  `inkMarginBounds(side, column width)`, no `blockWidths` entry (`ink/pen/margin.ts` `marginOf`, `commit.ts`,
+  `stroke.ts`). A stroke starting in the column is column ink as before. While the tools are out the margins show faint
+  lines (every 27 px, 40 from the view's edge to 24 short of the column, where at least 48 px are left), one hint line
+  under the docked bar ("Write anywhere, the margins too. A margin note sticks to the paragraph beside it."), and the
+  block a margin stroke is being written beside shows a thin teal line at its edge. *Reading* (phone, tablet, web): the
+  plan puts a fitting stroke with a side in `margin` by block, never in a card or over the words, at any frame and on
+  the web (`inkFrameMatters`; a changed block dims it with Delete and Keep it, as any ink; a stale list cards it). Each
+  block's row layer (`ink/MarginInk.tsx`, laid over `BlockView`) draws a side's notes at their distance from the column
+  edge and the block's top where the seam's margin (`ReaderLayout.marginLeft`, `marginRight`, the room beside the
+  column inside the note's view) holds the side's whole reach plus 8 px; else that side folds into a tab at the
+  paragraph's right edge, beside its first line (`ink/margin.ts` `foldMargin`); a phone folds all. The tab opens, on a
+  tablet and the web, a card under it: "Margin note", the ink as written, why it is folded (upright: "Written on this
+  tablet held sideways. Turn it to see it in the margin."), Edit with the pen (a tablet: opens the tools) and Close; on
+  a phone, the sheet: the paragraph's first words, the ink, "Written on your tablet, <day>. Phones show margin notes
+  here; the pen writes margin notes on a tablet.", Next note (the next folded note in the note's order, round) and Done.
+  The web shows notes in place read-only, with "Written on your tablet" under the pointer. *Across*: the eraser and the
+  lasso meet the notes standing in place (never a folded one: `marginInPlace`); My marks lists a block's margin notes as
+  their own row, "Margin note · <section>" (`ink:margin:<block>`), after its ink on the page and in the Ink chip; a
+  recall card's back and every as-written preview place a note beside the column it was written at (`placeLine` →
+  `placeMargin` at `frame.width`); the Library's count is of parts with ink (the summary's `strokes` already include
+  `margin`). *Saving*: a 400 on a change is final as any 4xx (the queue never blocks); one carrying a side is logged
+  `READER_PEN_MARGIN_REFUSED` too: what a core from before R1-183 answers. Deploy the core with R1-183 first; **no pen-on
+  app build from before R1-174 goes past staging** (it reads a margin note as column ink and would draw a right note
+  over the paragraph's words at the same frame). Tests: `ink/margin.test.ts`, `ink/pen/margin.test.ts`,
+  `marks/inkRows.test.ts`, `packages/ui` `readerLayout.test.ts`, narrative `ink/marginFlow.test.ts` (write in the
+  right margin → saved with its side → beside its block upright, folded, on a phone and the web → My marks → erased;
+  and an older core's 400).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

@@ -54,6 +54,13 @@ export interface ReaderLayout extends Layout {
   rx: 'sheet' | 'panel' | 'dock';
   /** The docked card's width where `rx` is `dock`; 0 otherwise. */
   rxWidth: number;
+  /**
+   * The room beside the column inside the note's view (its scroll content, between the section list and an open panel):
+   * from the view's left edge to the column, and from the column to the view's right edge. Margin notes (pen margin
+   * boards, D-86) stand here where they fit, and fold into a tab where they do not; the pen writes here on a tablet.
+   */
+  marginLeft: number;
+  marginRight: number;
 }
 
 /** The reader's top bar on tablet and web: its side padding, a button, and the gap between its parts. */
@@ -123,7 +130,7 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contents: 'none', contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth, rx: 'sheet', rxWidth: 0 };
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contents: 'none', contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth, rx: 'sheet', rxWidth: 0, marginLeft: gutter + 14, marginRight: gutter };
   }
   // In the apps a tablet reads at the tablet's measure however it is held, split or zoomed (R1-167 device check and its
   // review, M1 and M2): a Galaxy Tab S9 Ultra on its side is 1,690 wide (desktop by width) and was given 680, upright
@@ -137,7 +144,7 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
     const contentWidth = Math.min(cap, available);
     const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
     const columnLeft = gutter + (available - contentWidth) / 2;
-    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available) };
+    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available), marginLeft: columnLeft, marginRight: width - columnLeft - contentWidth };
   }
   const sizes = READER_ASIDES[layoutClass];
   // What the full column leaves beside it: a panel is never given more, so the note keeps its width (rule 3).
@@ -160,5 +167,5 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   // A phone on its side (under 600 tall) keeps the phone's reader: no Contents (ADR-0013 §2).
   const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'none' : room ? 'toggle' : 'drawer';
   const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth, contents !== 'none'), rx, rxWidth: 0 };
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth, contents !== 'none'), rx, rxWidth: 0, marginLeft: columnLeft - sectionsWidth, marginRight: width - (open ? panelWidth : 0) - columnLeft - contentWidth };
 }

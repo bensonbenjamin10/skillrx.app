@@ -4,8 +4,7 @@ import { newAttemptId } from '../../model';
 import type { InkLine } from '../engine';
 import { announce } from '../focus';
 import type { InkOrigin, Registry } from '../registry';
-import { hitLinesOf } from '../pen/commit';
-import { measureOrigins } from '../pen/measure';
+import { inkHitLines, type MarginSeen } from '../pen/measure';
 import type { PenMode } from '../pen/mode';
 import { createSignal, type PenStore } from '../pen/store';
 import type { SendOutcome } from '../save/saver';
@@ -42,6 +41,8 @@ interface Args {
   blocks: readonly Block[];
   origins: Registry<InkOrigin>;
   over: { current: ReadonlyMap<string, readonly InkLine[]> };
+  /** Margin notes standing beside the column (R1-174): a loop round one catches it too. */
+  margin?: MarginSeen;
   /** The line over the foot of the note, with Undo while change `id` is the last done. */
   say: (text: string, id: string) => void;
   /** What became of a change's send (`usePenSaving`): a Delete's hidden marks follow the server's answer. */
@@ -109,8 +110,8 @@ export function useLasso(args: Args): { wiring: LassoWiring; pill: ReactNode } {
     () => (loop: readonly InkPoint[], surface: unknown, done: () => void) => {
       const a = now.current;
       const over = a.over.current;
-      const measured = Promise.all([measureOrigins(surface, a.origins, a.blocks)([...over.keys()]), a.hooks ? placeTexts(texts.all(), surface, loop) : Promise.resolve([]), a.hooks ? windowOf(surface) : Promise.resolve(null)]).then(
-        ([rects, placed, window]): Measured => ({ lines: hitLinesOf(over, rects), placed, window }),
+      const measured = Promise.all([inkHitLines(surface, a.origins, a.blocks, over, a.margin), a.hooks ? placeTexts(texts.all(), surface, loop) : Promise.resolve([]), a.hooks ? windowOf(surface) : Promise.resolve(null)]).then(
+        ([lines, placed, window]): Measured => ({ lines, placed, window }),
       );
       void control.closed(loop, measured, done);
     },

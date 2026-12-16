@@ -9,10 +9,11 @@ import { isTap } from '../lasso/loop';
 import { LassoTextsContext } from '../lasso/texts';
 import { inkColour } from '../paint';
 import { useInkHere } from '../useInkHere';
-import { hitLinesOf, strokeChange } from './commit';
+import { strokeChange } from './commit';
 import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
 import { nearHover, penHovering, restsAt, type HoverMark, type Pointer } from './input';
-import { measureOrigins, originsNear } from './measure';
+import { inkHitLines, measureOrigins, originsNear } from './measure';
+import { marginOf } from './margin';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
 import { eraseChange } from './steps';
@@ -63,7 +64,12 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   const hoverOn = useRef(false);
 
   const origins = useMemo(() => originsNear((ids) => measureOrigins(surface.current, now.current.pen.origins, now.current.pen.blocks)(ids), () => now.current.pen.blocks.map((b) => b.id)), []);
-  useEffect(() => origins.clear(), [origins, pen.blocks, here]);
+  // The blocks' rows (R1-174): a stroke starting in the margin beside one is a margin note.
+  const rows = useMemo(() => originsNear((ids) => measureOrigins(surface.current, now.current.pen.margin?.rows ?? now.current.pen.origins, now.current.pen.blocks)(ids), () => now.current.pen.blocks.map((b) => b.id)), []);
+  useEffect(() => {
+    origins.clear();
+    rows.clear();
+  }, [origins, rows, pen.blocks, here]);
 
   const handlers = useMemo(() => {
     const sweep = (s: Stroke) => {
@@ -81,8 +87,18 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       if (fresh) now.current.pen.hiding.set(new Set(e.hits));
     };
     const endLive = (s: Stroke) => {
-      const { live } = now.current.pen;
+      const { live, margin } = now.current.pen;
       if (s.live && live.get().stroke?.points === s.live) live.end();
+      margin?.writing.set(null);
+    };
+    /** A pen stroke starting in the margin beside a block lights that block's edge while she writes (board rule 2). */
+    const besideOf = (s: Stroke, at: InkPoint) => {
+      const { margin, device } = now.current.pen;
+      if (!margin || device !== 'tablet') return;
+      void Promise.all([origins.near(at), rows.near(at)]).then(([r, w]) => {
+        const t = stroke.current === s ? marginOf(at, r, w) : null;
+        if (t) margin.writing.set({ block: t.block, side: t.side });
+      });
     };
     const draw = (from: Touch) => {
       const { pen: p, t: theme } = now.current;
@@ -107,11 +123,10 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       p.live.start(tool, tool === 'highlighter' ? theme.penHighlighter : inkColour(theme, p.mode.colour), [from.abs]);
       const s: Stroke = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: tool === 'eraser' ? { lines: null, hits: new Set(), from: 0 } : null };
       stroke.current = s;
-      if (!s.eraser) return;
-      const over = p.over.current;
-      void measureOrigins(surface.current, p.origins, p.blocks)([...over.keys()]).then((rects) => {
+      if (!s.eraser) return besideOf(s, from.at);
+      void inkHitLines(surface.current, p.origins, p.blocks, p.over.current, p.margin).then((lines) => {
         if (stroke.current !== s || !s.eraser) return;
-        s.eraser.lines = hitLinesOf(over, rects);
+        s.eraser.lines = lines;
         sweep(s);
       });
     };
@@ -145,7 +160,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
         return;
       }
       const drawn = { tool: s.tool, colour: s.tool === 'highlighter' ? ('yellow' as const) : p.mode.colour, points: s.points };
-      const writing = { topic: p.topic, version: p.version, blocks: p.blocks, here: now.current.here, device: p.device, newId: newAttemptId };
+      const writing = { topic: p.topic, version: p.version, blocks: p.blocks, here: now.current.here, device: p.device, newId: newAttemptId, rowsNear: p.margin ? rows.near : undefined };
       void strokeChange(drawn, origins.near, writing)
         .then((c) => c && p.store.make(c))
         .catch((err: unknown) => logCode('READER_PEN_STROKE_FAILED', err instanceof Error ? err.name : 'UNKNOWN'))
@@ -208,7 +223,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
        */
       rests: (e: GestureResponderEvent) => restsAt(hover.current, hoverOn.current, { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }, Date.now()),
     };
-  }, [origins]);
+  }, [origins, rows]);
 
   const open = pen.mode.open;
   const draw = useManualGesture(
@@ -265,7 +280,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   };
   return (
     <GestureDetector gesture={both}>
-      <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : handlers.rests} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
+      <View ref={surface} collapsable={false} style={styles.surface} onLayout={() => (origins.clear(), rows.clear())} onStartShouldSetResponderCapture={fingerDraws ? yes : handlers.rests} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
         <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
         {pen.lasso?.overlay}
       </View>

@@ -11,18 +11,24 @@ import type { MarkRow } from './markRows';
  * ink still waiting on the device and this visit's strokes), so offline ink is listed as it is drawn. Pure.
  */
 
-/** A block with ink on it, as My marks lists it. `changed`: some of its ink was written before the block changed. */
+/**
+ * A block with ink on it, as My marks lists it. `changed`: some of its ink was written before the block changed.
+ * `margin`: its margin notes (R1-174; board PenAcrossApp, "Margin note · Duke criteria"), a row of their own beside the
+ * block's ink on the page.
+ */
 export interface InkSpot {
   block: string;
   changed: boolean;
+  margin?: boolean;
 }
 
-/** Each block with ink, once, in the order its ink first comes (the rows are put in the note's order after). */
+/** Each block with ink, once (its margin notes once more), in the order its ink first comes (the rows are put in the note's order after). */
 export function inkSpots(lines: readonly InkLine[] | null): InkSpot[] {
   const at = new Map<string, InkSpot>();
   for (const l of lines ?? []) {
-    const s = at.get(l.block);
-    if (!s) at.set(l.block, { block: l.block, changed: !l.fits });
+    const key = l.side ? `m:${l.block}` : l.block;
+    const s = at.get(key);
+    if (!s) at.set(key, l.side ? { block: l.block, changed: !l.fits, margin: true } : { block: l.block, changed: !l.fits });
     else if (!l.fits) s.changed = true;
   }
   return [...at.values()];
@@ -32,11 +38,19 @@ export function inkSpots(lines: readonly InkLine[] | null): InkSpot[] {
  * The spots as one string, so the reader is drawn again only when the blocks with ink change, never at each stroke
  * (`useSyncExternalStore` compares it by value; review M2 of R1-167). `spotsOf` reads it back.
  */
-export const spotsKey = (spots: readonly InkSpot[]): string => spots.map((s) => `${s.changed ? '~' : ''}${s.block}`).join('\n');
-export const spotsOf = (key: string): InkSpot[] => (key ? key.split('\n').map((k) => (k.startsWith('~') ? { block: k.slice(1), changed: true } : { block: k, changed: false })) : []);
+export const spotsKey = (spots: readonly InkSpot[]): string => spots.map((s) => `${s.margin ? '^' : ''}${s.changed ? '~' : ''}${s.block}`).join('\n');
+export const spotsOf = (key: string): InkSpot[] =>
+  key
+    ? key.split('\n').map((k) => {
+        const margin = k.startsWith('^');
+        const rest = margin ? k.slice(1) : k;
+        const changed = rest.startsWith('~');
+        return { block: changed ? rest.slice(1) : rest, changed, ...(margin ? { margin } : {}) };
+      })
+    : [];
 
-/** The key of an ink row: never a highlight's (`markKey`) or a typed note's (`note:`). */
-export const inkKey = (block: string): string => `ink:${block}`;
+/** The key of an ink row (a margin notes' row: `ink:margin:`): never a highlight's (`markKey`) or a typed note's (`note:`). */
+export const inkKey = (block: string, margin = false): string => (margin ? `ink:margin:${block}` : `ink:${block}`);
 export const isInkKey = (key: string): boolean => key.startsWith('ink:');
 
 /**
@@ -45,7 +59,7 @@ export const isInkKey = (key: string): boolean => key.startsWith('ink:');
  * highlight there is ("not in your note").
  */
 export function inkRows(spots: readonly InkSpot[], blocks: readonly Block[], sections: readonly Section[], every: ReadonlySet<string>, lines: ReadonlyMap<string, Pick<InkLine, 'after' | 'section'>>): MarkRow[] {
-  return spots.map(({ block, changed }) => {
+  return spots.map(({ block, changed, margin = false }) => {
     const i = blocks.findIndex((b) => b.id === block);
     const gone = i < 0 && !every.has(block);
     const elsewhere = i < 0 && !gone;
@@ -53,11 +67,11 @@ export function inkRows(spots: readonly InkSpot[], blocks: readonly Block[], sec
     const line = lines.get(block);
     const opens = i >= 0 ? block : gone && line ? removedAnchor(line, blocks, sections) : undefined;
     return {
-      id: inkKey(block),
-      key: inkKey(block),
+      id: inkKey(block, margin),
+      key: inkKey(block, margin),
       rx: false,
-      heading: `Your ink${where ? ` · ${where}` : ''}`,
-      body: { kind: 'ink', block, changed: changed || gone },
+      heading: `${margin ? 'Margin note' : 'Your ink'}${where ? ` · ${where}` : ''}`,
+      body: { kind: 'ink', block, changed: changed || gone, ...(margin ? { margin } : {}) },
       rxLine: null,
       opens: opens ? { block: opens } : null,
     };

@@ -87,7 +87,7 @@ describe('a doctor writes with her pen, and finds it everywhere she looks back',
     const asked: string[] = [];
     const counts = createInkCounts(async (slug) => {
       asked.push(slug);
-      return inkCountOf({ blocks: inkSpots(lines).map((s) => ({ block: s.block, section: '', strokes: 1, dimmed: 0 })) });
+      return inkCountOf({ blocks: inkSpots(lines).map((s) => ({ block: s.block, section: '', strokes: 1, dimmed: 0, margin: 0 })) });
     });
     counts.ask(asksFor([{ slug: 'fuo', state: 'continue' }, { slug: 'ie', state: 'new' }]));
     await new Promise((r) => setTimeout(r, 0));

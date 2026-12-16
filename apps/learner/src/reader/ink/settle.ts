@@ -48,6 +48,6 @@ export const isStale = (liveVersion: number, version: number): boolean => liveVe
  */
 export function shownKey(lines: readonly InkLine[] | null, stale: boolean): string {
   if (!lines?.length) return '';
-  const each = lines.map((l) => [l.id, l.block, l.section, l.after ?? '', l.fits, l.space, l.frame.id].join(':'));
+  const each = lines.map((l) => [l.id, l.block, l.section, l.after ?? '', l.fits, l.space, l.side ?? '', l.frame.id].join(':'));
   return `${stale}|${each.sort().join(',')}`;
 }

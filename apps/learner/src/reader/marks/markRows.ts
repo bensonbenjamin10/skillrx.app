@@ -23,7 +23,7 @@ export type MarkBody =
   /** A typed note on a section (R1-158, `notes/noteRows`): her words in the ink colour, no wash. `fits`: false when written on an earlier version. `section`: its section ('' before the first heading). */
   | { kind: 'note'; text: string; fits: boolean; section: string }
   /** Her handwriting on a block (R1-170, `inkRows`): drawn small from the reader's ink. `changed`: written before the block changed, or the block is gone. */
-  | { kind: 'ink'; block: string; changed: boolean };
+  | { kind: 'ink'; block: string; changed: boolean; margin?: boolean };
 
 export interface MarkRow {
   /** The highlight's id. */
@@ -210,9 +210,9 @@ export const doorLabel = (n: number): string => (n > 0 ? `My marks (${n})` : 'My
 
 const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note for where you stand.' } as const;
 /** An ink row as a screen reader says it: handwriting cannot be read out (no handwriting vendor yet). */
-const inkLine = (changed: boolean): string => (changed ? 'Handwriting, written before the note changed here' : 'Handwriting');
+const inkLine = (changed: boolean, margin = false): string => `Handwriting${margin ? ' in the margin' : ''}${changed ? ', written before the note changed here' : ''}`;
 /** The row's own line: its words, its name, or why it is not shown. */
-export const bodyLine = (b: MarkBody): string => (b.kind === 'words' || b.kind === 'note' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : b.kind === 'ink' ? inkLine(b.changed) : NOT_SHOWN[b.kind]);
+export const bodyLine = (b: MarkBody): string => (b.kind === 'words' || b.kind === 'note' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : b.kind === 'ink' ? inkLine(b.changed, b.margin) : NOT_SHOWN[b.kind]);
 
 /** The tab's name in the note (rule 8): "Kept from Rx: Row, Inflammatory. Opens in My marks". */
 export function tabName(row: MarkRow | undefined, rx: boolean): string {

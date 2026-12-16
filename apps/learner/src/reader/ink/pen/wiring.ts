@@ -1,11 +1,18 @@
-import type { Block } from '@skillrx/contracts';
+import type { Block, InkSide } from '@skillrx/contracts';
 import type { InkLine } from '../engine';
 import type { LassoWiring } from '../lasso/useLasso';
 import type { InkOrigin, Registry } from '../registry';
 import type { InkDevice } from './frame';
+import type { MarginSeen } from './measure';
 import type { PenLive } from './live';
 import type { PenAct, PenMode } from './mode';
 import type { PenStore, Signal } from './store';
+
+/** The block a margin stroke is being written beside, and on which side. */
+export interface MarginWriting {
+  block: string;
+  side: InkSide;
+}
 
 /**
  * What the pen's surface (`PenArea`, over the whole of the note's scroll content) and the note's ink (`InkProvider`) are
@@ -38,6 +45,11 @@ export interface PenWiring {
   showInk?: (on: boolean) => void;
   /** The lasso (R1-169): what a loop caught, its pill and its drawing. Absent: no lasso. */
   lasso?: LassoWiring;
+  /**
+   * Margin notes (R1-174): each block's row, the notes standing in place (what the eraser and the lasso meet), and the
+   * block a margin stroke is being written beside now (its thin teal line, board rule 2). Absent: no margin writing.
+   */
+  margin?: MarginSeen & { writing: Signal<MarginWriting | null> };
   /** The pen landed on the note (board PenTouch): on a tablet "Draw with a finger" turns off, and the device remembers a pen. */
   penUsed?: () => void;
 }

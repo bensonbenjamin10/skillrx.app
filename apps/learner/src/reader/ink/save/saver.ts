@@ -1,5 +1,5 @@
 import { INK_SYNC_CHANGES_MAX, type InkChangeBody, type InkChangeResponse, type InkSyncBody, type InkSyncResponse } from '@skillrx/contracts';
-import { codeOf, failureOf, judgeAnswer, MAX_TRIES, tooBig, waitMs } from './policy';
+import { codeOf, failureOf, judgeAnswer, marginRefused, MAX_TRIES, tooBig, waitMs } from './policy';
 import { batchOf, EMPTY_QUEUE, enqueue, unsendable, without, wireOf, type InkQueue, type Send } from './queue';
 
 /**
@@ -127,6 +127,8 @@ export function createInkSaver(deps: SaverDeps, first: InkQueue = EMPTY_QUEUE): 
   /** Refused for good by its own answer: a note never published (`NOT_FOUND`) takes all its sends. */
   function letGo(s: Send, code: string) {
     deps.log('READER_PEN_SAVE_REFUSED', { code });
+    // A core from before R1-183 refuses a margin note's `side` whole (400): the change is dropped, never retried (R1-174).
+    if (marginRefused(code, q.bodies.get(s.id))) deps.log('READER_PEN_MARGIN_REFUSED', { code });
     const also = code === 'NOT_FOUND' ? q.sends.filter((w) => w.topic === s.topic && !flying.has(w)) : [];
     for (const w of [s, ...also]) {
       refuse(w.topic, (q.bodies.get(w.id)?.add ?? []).map((a) => a.id));

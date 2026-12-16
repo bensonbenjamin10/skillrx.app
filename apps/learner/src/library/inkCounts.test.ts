@@ -5,7 +5,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 
 describe('the Library’s pen mark (board PenAcrossApp, "Library: where you wrote")', () => {
   it('counts the parts of a note that carry her ink, as My marks lists them', () => {
-    expect(inkCountOf({ blocks: [{ block: 'b1', section: 's', strokes: 4, dimmed: 0 }, { block: 'b2', section: 's', strokes: 1, dimmed: 1 }] })).toBe(2);
+    expect(inkCountOf({ blocks: [{ block: 'b1', section: 's', strokes: 4, dimmed: 0, margin: 0 }, { block: 'b2', section: 's', strokes: 1, dimmed: 1, margin: 1 }] })).toBe(2);
     expect(inkCountOf({ blocks: [] })).toBe(0);
     expect(inkCountLabel(1)).toBe('Your ink on 1 part of this note');
     expect(inkCountLabel(3)).toBe('Your ink on 3 parts of this note');

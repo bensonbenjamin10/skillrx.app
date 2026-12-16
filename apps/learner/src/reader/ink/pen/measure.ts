@@ -1,7 +1,9 @@
 import type { Block, InkPoint, InkSpace } from '@skillrx/contracts';
 import type { InkOrigin, Registry } from '../registry';
-import type { MeasureOrigins, RectsNear } from './commit';
-import type { OriginRect } from './hit';
+import type { InkLine } from '../engine';
+import { hitLinesOf, type MeasureOrigins, type RectsNear } from './commit';
+import type { HitLine, OriginRect } from './hit';
+import { marginHitLines } from './margin';
 
 type Measurable = { measureLayout?: (relativeTo: unknown, ok: (x: number, y: number, width: number, height: number) => void, fail?: () => void) => void };
 
@@ -56,4 +58,22 @@ export function originsNear(measure: MeasureOrigins, ids: () => readonly string[
       kept = null;
     },
   };
+}
+
+/**
+ * Margin notes for the eraser and the lasso (R1-174): each block's row (`MarginInk`'s layer, the block's view in the
+ * column) and the notes standing in place beside it now, folded ones left out (a tab's note cannot be met).
+ */
+export interface MarginSeen {
+  rows: Registry<InkOrigin>;
+  inPlace: { current: ReadonlyMap<string, readonly InkLine[]> };
+}
+
+/** Everything of hers the eraser and the lasso can meet now, in the pen surface's px: ink over the words, and margin notes. */
+export function inkHitLines(surface: unknown, origins: Registry<InkOrigin>, blocks: readonly Block[], over: ReadonlyMap<string, readonly InkLine[]>, margin?: MarginSeen): Promise<HitLine[]> {
+  const beside = margin?.inPlace.current;
+  return Promise.all([
+    measureOrigins(surface, origins, blocks)([...over.keys()]).then((rects) => hitLinesOf(over, rects)),
+    beside?.size ? measureOrigins(surface, margin!.rows, blocks)([...beside.keys()]).then((rows) => marginHitLines(beside, rows)) : Promise.resolve([]),
+  ]).then(([a, b]) => [...a, ...b]);
 }

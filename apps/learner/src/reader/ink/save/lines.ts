@@ -82,7 +82,7 @@ export function waitingInk(q: InkQueue, topic: string, version: number, blocks: 
     frames.push({ ...b.frame, id: s.id });
     for (const a of b.add) {
       const at = placeOf(blocks, a.block);
-      strokes.push({ id: a.id, block: a.block, ...at, tool: a.tool, colour: a.colour, size: a.size, space: a.space, points: a.points, frame: s.id, version: b.version ?? version, fits: (b.version ?? version) === version, at: '' });
+      strokes.push({ id: a.id, block: a.block, ...at, tool: a.tool, colour: a.colour, size: a.size, space: a.space, ...(a.side ? { side: a.side } : {}), points: a.points, frame: s.id, version: b.version ?? version, fits: (b.version ?? version) === version, at: '' });
     }
   }
   return strokes.length || erased.size || keeps.size || hidden.size ? { lines: decodeInk(strokes, frames).lines, erased, keeps, hidden } : NO_WAITING;

@@ -2,7 +2,7 @@ import type { MarkRow } from './markRows';
 
 /**
  * My marks' filter (board PenAcrossApp, "My marks: every stroke, findable"; R1-173): All, Ink, Highlights, Notes, one
- * at a time. Ink is her handwriting's rows (and, with the margin item, her margin notes'); Notes her typed notes;
+ * at a time. Ink is her handwriting's rows and her margin notes' (R1-174); Notes her typed notes;
  * Highlights every other mark (her highlighter's and what she kept from Rx). Pure.
  */
 export type MarkFilter = 'all' | 'ink' | 'highlights' | 'notes';

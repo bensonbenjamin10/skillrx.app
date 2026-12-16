@@ -75,7 +75,7 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
           </Text>
         </View>
       ) : body.kind === 'ink' ? (
-        <InkRowPreview block={body.block} changed={body.changed} />
+        <InkRowPreview block={body.block} changed={body.changed} margin={body.margin} />
       ) : (
         <Text style={[styles.line, { color: t.ink }]}>{bodyLine(body)}</Text>
       )}

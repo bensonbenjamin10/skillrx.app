@@ -45,7 +45,7 @@ export function placeOf(blocks: readonly Block[], block: string): { section: str
 /** A change that adds the strokes of one lift, all on one block, in one frame. */
 export function addChange(id: string, topic: string, version: number, frame: InkFrame, built: readonly BuiltStroke[], blocks: readonly Block[]): LocalChange {
   const at = built[0] ? placeOf(blocks, built[0].stroke.block) : { section: '', after: null };
-  const lines: InkLine[] = built.map((b) => ({ id: b.stroke.id, block: b.stroke.block, ...at, tool: b.stroke.tool, colour: b.stroke.colour, space: b.stroke.space, fits: true, frame: { ...frame, id }, points: b.points, width: b.width }));
+  const lines: InkLine[] = built.map((b) => ({ id: b.stroke.id, block: b.stroke.block, ...at, tool: b.stroke.tool, colour: b.stroke.colour, space: b.stroke.space, ...(b.stroke.side ? { side: b.stroke.side } : {}), fits: true, frame: { ...frame, id }, points: b.points, width: b.width }));
   return { id, step: 1, applied: true, body: { topic, version, step: 1, frame, add: built.map((b) => b.stroke) }, lines };
 }
 

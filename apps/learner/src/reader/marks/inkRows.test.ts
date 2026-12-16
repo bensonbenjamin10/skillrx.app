@@ -88,3 +88,15 @@ describe('My marks: her ink as rows (R1-170, boards PenMarks)', () => {
     expect(spokenRow(rows[0]!)).toBe('Your ink · One. Handwriting');
   });
 });
+
+describe('margin notes in My marks (R1-174; board PenAcrossApp)', () => {
+  it('a block’s margin notes are a row of their own, "Margin note · <section>", after its ink on the page, in the Ink chip', () => {
+    const ls = lines(stroke({ block: 'b-a' }), stroke({ block: 'b-a', side: 'right' }), stroke({ block: 'b-a', side: 'left', fits: false }));
+    const spots = inkSpots(ls);
+    expect(spots).toEqual([{ block: 'b-a', changed: false }, { block: 'b-a', changed: true, margin: true }]);
+    expect(spotsOf(spotsKey(spots))).toEqual(spots);
+    const rows = rowsOf(ls);
+    expect(rows.map((r) => [r.heading, r.key, isInkKey(r.key)])).toEqual([['Your ink · One', inkKey('b-a'), true], ['Margin note · One', inkKey('b-a', true), true]]);
+    expect(bodyLine(rows[1]!.body)).toBe('Handwriting in the margin, written before the note changed here');
+  });
+});

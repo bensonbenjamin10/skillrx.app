@@ -32,7 +32,7 @@ describe('ink waiting on the device', () => {
     q = enqueue(q, { id: e.id, topic: 'fuo', step: 1, applied: true }, e.body);
     const w = waitingInk(q, 'fuo', 1, BLOCKS);
     // The same line the pen drew (same place, frame and points as decoded), so taking it from the store draws nothing new.
-    expect(w.lines).toEqual(decodeInk([{ ...stroke(), id: a.lines[0]!.id, block: 'b-b', section: 'h-1', after: 'b-a', points: a.body.add![0]!.points, size: a.body.add![0]!.size, frame: a.id }], [{ ...frame, id: a.id }]).lines);
+    expect(w.lines).toEqual(decodeInk([{ ...stroke(), id: a.lines[0]!.id, block: 'b-b', section: 'h-1', after: 'b-a', points: a.body.add![0]!.points, size: a.body.add![0]!.size, frame: a.id, at: '' }], [{ ...frame, id: a.id }]).lines);
     expect(withWaiting(saved, w)!.map((l) => l.id)).toEqual([a.lines[0]!.id]);
     expect(w.lines[0]!.points).toEqual(a.lines[0]!.points);
     expect(w.lines[0]!.width).toEqual(a.lines[0]!.width);

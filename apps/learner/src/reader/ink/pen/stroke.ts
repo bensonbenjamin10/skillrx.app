@@ -1,4 +1,4 @@
-import { encodeInkPoints, INK_CHANGE_ADDS_MAX, INK_CHANGE_POINTS_MAX, INK_POINTS_MAX, inkBounds, type HighlightColour, type InkPoint, type InkSpace, type NewInkStroke } from '@skillrx/contracts';
+import { encodeInkPoints, INK_CHANGE_ADDS_MAX, INK_CHANGE_POINTS_MAX, INK_POINTS_MAX, inkBounds, inkMarginBounds, type HighlightColour, type InkBounds, type InkPoint, type InkSide, type InkSpace, type NewInkStroke } from '@skillrx/contracts';
 import { BOX_UNIT, PX_UNIT, simplify, smooth } from '../engine';
 import type { OriginRect } from './hit';
 
@@ -47,9 +47,8 @@ export function splitPoints(points: readonly InkPoint[], max = INK_POINTS_MAX): 
  * dropped. `boundsWidth`: the width the block is drawn at (`writtenWidth`: a wide table's own, else the column's), the
  * width the server bounds it by.
  */
-export function toUnits(points: readonly InkPoint[], space: InkSpace, boundsWidth: number): InkPoint[] {
+export function toUnits(points: readonly InkPoint[], space: InkSpace, boundsWidth: number, b: InkBounds = inkBounds(space, boundsWidth)): InkPoint[] {
   const unit = space === 'box' ? BOX_UNIT : PX_UNIT;
-  const b = inkBounds(space, boundsWidth);
   const out: InkPoint[] = [];
   for (const p of points) {
     const q = { x: Math.min(b.maxX, Math.max(b.minX, Math.round(p.x * unit))), y: Math.min(b.maxY, Math.max(b.minY, Math.round(p.y * unit))) };
@@ -76,17 +75,20 @@ export interface BuiltStroke {
  * One drawn stroke as strokes to add on its block (`rect`): smoothed and simplified in px, put in the block's space,
  * cut into pieces of at most 2,000 points, each encoded inside its bounds so the server never drops it as `invalid`.
  * A stroke past the change's 20,000 points is cut there (nobody draws that much in one go). `boundsWidth`: as `toUnits`.
+ * `side`: a margin note (R1-174): `rect` is its row at that column edge, `boundsWidth` the column's width, and its
+ * bounds the contract's margin bounds (`inkMarginBounds`), as the server checks them.
  */
-export function buildStrokes(drawn: Drawn, rect: OriginRect, boundsWidth: number, newId: () => string): BuiltStroke[] {
+export function buildStrokes(drawn: Drawn, rect: OriginRect, boundsWidth: number, newId: () => string, side?: InkSide): BuiltStroke[] {
   if (!drawn.points.length) return [];
+  const bounds = side ? inkMarginBounds(side, boundsWidth) : inkBounds(rect.space, boundsWidth);
   const simple = simplify(smooth(drawn.points, SMOOTH_PASSES), SIMPLIFY_PX);
-  const units = toUnits(toSpace(simple, rect), rect.space, boundsWidth).slice(0, INK_CHANGE_POINTS_MAX - INK_CHANGE_POINTS_MAX / INK_POINTS_MAX);
+  const units = toUnits(toSpace(simple, rect), rect.space, boundsWidth, bounds).slice(0, INK_CHANGE_POINTS_MAX - INK_CHANGE_POINTS_MAX / INK_POINTS_MAX);
   const unit = rect.space === 'box' ? BOX_UNIT : PX_UNIT;
   const size = sizeIn(rect.space, widthPx(drawn.tool), rect);
   return splitPoints(units)
     .slice(0, INK_CHANGE_ADDS_MAX)
     .map((pts) => ({
-      stroke: { id: newId(), block: rect.block, tool: drawn.tool, colour: drawn.colour, size, space: rect.space, points: encodeInkPoints(pts, inkBounds(rect.space, boundsWidth)) },
+      stroke: { id: newId(), block: rect.block, tool: drawn.tool, colour: drawn.colour, size, space: rect.space, ...(side ? { side } : {}), points: encodeInkPoints(pts, bounds) },
       points: pts.map((p) => ({ x: p.x / unit, y: p.y / unit })),
       width: size / unit,
     }));

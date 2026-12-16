@@ -197,3 +197,30 @@ describe('the docked top (the pen’s bar) keeps the words on screen in place (R
     expect(topShift(74, 0, 20)).toBe(0);
   });
 });
+
+describe('the margins beside the column (pen margin boards, D-86)', () => {
+  it('a Tab S9 Ultra on its side, the list put away: the room either side of the 600 column', () => {
+    const l = readerLayoutFor(1690, false, 1058, false, true);
+    expect(l.marginLeft + l.contentWidth + l.marginRight).toBe(1690);
+    expect(l.marginLeft).toBe(545);
+    expect(l.marginRight).toBe(545);
+  });
+  it('with the section list beside the note, the left margin starts at the list', () => {
+    const l = readerLayoutFor(1690, false, 1058, false);
+    expect(l.marginLeft).toBe(l.columnLeft - l.sectionsWidth);
+    expect(l.sectionsWidth).toBeGreaterThan(0);
+    expect(l.sectionsWidth + l.marginLeft + l.contentWidth + l.marginRight).toBe(1690);
+  });
+  it('an open panel takes its room from the right margin', () => {
+    const l = readerLayoutFor(1690, true, 1058, false);
+    expect(l.sectionsWidth + l.marginLeft + l.contentWidth + l.marginRight + l.panelWidth).toBe(1690);
+  });
+  it('held upright, the column is centred and the margins are what is left', () => {
+    const l = readerLayoutFor(1058, false, 1690, false);
+    expect(l.marginLeft).toBe(l.marginRight);
+    expect(l.marginLeft * 2 + l.contentWidth).toBe(1058);
+  });
+  it('a phone has its gutters and the mark lane, no more', () => {
+    expect(readerLayoutFor(390)).toMatchObject({ marginLeft: 34, marginRight: 20 });
+  });
+});

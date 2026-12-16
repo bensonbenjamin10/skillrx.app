@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import type { PenWiring } from './pen/wiring';
 import type { InkPlan, InkSize } from './plan';
 import type { InkOrigin, Registry } from './registry';
 import type { InkSettle, SettleResult } from './settle';
@@ -14,6 +15,14 @@ export interface NoteInk {
   /** Each block's ink origin: where its `px` ink is measured from, and where the pen (R1-167) writes from. */
   origins: Registry<InkOrigin>;
   targets: Registry<unknown>;
+  /** Each block's row (R1-174): the block's view in the column, its margin notes' origin and where the pen measures them. */
+  rows: Registry<InkOrigin>;
+  /** The pen (the apps, flag on): its tools being out show the margins' lines, a margin stroke lights its block's edge. */
+  pen?: PenWiring;
+  /** Opens a block's folded margin notes from its tab (`view`: the tab, the card stands under it on tablet and web). */
+  openMargin: (block: string, view: unknown) => void;
+  /** The block whose folded notes are open now (its tab is drawn filled). */
+  opened: string | null;
 }
 
 export const InkContext = createContext<NoteInk | null>(null);
