@@ -21,9 +21,20 @@ const transport = isWeb ? { headers: { [CLIENT_HEADER]: WEB_CLIENT }, credential
  * failed says why in the device log, release builds too (`NET_FAIL`, `NET_STATUS`).
  */
 const observed = network.observe(loggedFetch((input, init) => fetch(input, init), logCode));
-/** An answer that was not ours or did not match its contract, in the device log: route, status, trace id, issue count. */
+/**
+ * An answer that was not ours or did not match its contract, in the device log: declared route, status, trace id, and
+ * the first three issues' field paths and messages (contract words, never the server's values).
+ */
 const onBadResponse = (r: BadResponseReport) =>
-  logCode('BAD_RESPONSE', { method: r.method, path: r.path, status: r.status, trace: r.traceId, json: r.json, issues: r.issues.length });
+  logCode('BAD_RESPONSE', {
+    method: r.method,
+    path: r.path,
+    status: r.status,
+    trace: r.traceId,
+    json: r.json,
+    issues: r.issues.length,
+    first: r.issues.slice(0, 3).map((i) => `${i.path}: ${i.message}`).join('; '),
+  });
 /** Which code this build is (EXPO_PUBLIC_COMMIT, set when the build is cut), so an install can be checked against main. */
 logCode('APP_BUILD', { commit: process.env.EXPO_PUBLIC_COMMIT ?? 'unknown', api: API_URL });
 
@@ -34,7 +45,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0);
 
   const { manager, client } = useMemo(() => {
-    const m = new SessionManager({ baseUrl: API_URL, ...transport, fetch: observed, webCookie: isWeb }, sessionStore, () => {
+    const m = new SessionManager({ baseUrl: API_URL, ...transport, fetch: observed, webCookie: isWeb, onBadResponse }, sessionStore, () => {
       forgetSignedOutDoctor({ kind: 'ended' });
       setDoctor(null);
       setStatus('signedOut');
