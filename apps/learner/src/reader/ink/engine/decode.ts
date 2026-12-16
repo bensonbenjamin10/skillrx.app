@@ -1,4 +1,5 @@
-import { decodeInkPoints, inkBounds, type InkFrameEntry, type InkPoint, type InkStroke } from '@skillrx/contracts';
+import { decodeInkPoints, inkBounds, inkMarginBounds, type InkBounds, type InkFrameEntry, type InkPoint, type InkSide, type InkStroke } from '@skillrx/contracts';
+import { writtenWidth } from './place';
 
 /** `px` numbers are tenths of a px; `box` numbers are ten-thousandths of the picture's drawn width and height (contracts' ink.ts). */
 export const PX_UNIT = 10;
@@ -18,12 +19,26 @@ export interface InkLine {
   tool: InkStroke['tool'];
   colour: InkStroke['colour'];
   space: InkStroke['space'];
+  /**
+   * A margin note (R1-183/R1-174, D-86): written beside the column, `left` or `right`. Its x is from that column edge
+   * (growing right, as on the column), its y from its block's top; it is placed by those alone, at any frame.
+   */
+  side?: InkSide;
+  /** When it was written (the list's `at`); absent for this visit's strokes and ink waiting on the device. */
+  at?: string;
   /** False: the block changed since she wrote (or is gone): drawn dimmed beside it, never over the words. */
   fits: boolean;
   frame: InkFrameEntry;
   points: InkPoint[];
   width: number;
 }
+
+/**
+ * A stroke's bounds, as the server checks them: a margin note's from the column's width and its side; other `px` ink
+ * from the width its block was drawn at (a wide table's own, else the column's, M1); `box` ink the picture's shares.
+ */
+export const boundsOf = (s: Pick<InkStroke, 'space' | 'block'> & { side?: InkSide | null }, frame: Pick<InkFrameEntry, 'width' | 'blockWidths'>): InkBounds =>
+  s.side ? inkMarginBounds(s.side, frame.width) : inkBounds(s.space, writtenWidth(frame, s.block));
 
 /**
  * The strokes of the list as lines. A stroke whose frame is not on the list, or whose points do not decode within its
@@ -35,7 +50,7 @@ export function decodeInk(strokes: readonly InkStroke[], frames: readonly InkFra
   let skipped = 0;
   for (const s of strokes) {
     const frame = byId.get(s.frame);
-    const read = frame ? decodeInkPoints(s.points, inkBounds(s.space, frame.width)) : null;
+    const read = frame ? decodeInkPoints(s.points, boundsOf(s, frame)) : null;
     if (!frame || !read?.ok) {
       skipped++;
       continue;
@@ -49,6 +64,8 @@ export function decodeInk(strokes: readonly InkStroke[], frames: readonly InkFra
       tool: s.tool,
       colour: s.colour,
       space: s.space,
+      ...(s.side ? { side: s.side } : {}),
+      ...(s.at ? { at: s.at } : {}),
       fits: s.fits,
       frame,
       points: read.points.map((p) => ({ x: p.x / unit, y: p.y / unit })),

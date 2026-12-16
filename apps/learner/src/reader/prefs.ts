@@ -150,3 +150,73 @@ export async function saveListenedMs(slug: string, ms: number): Promise<void> {
     // Not kept: the card counts this visit only.
   }
 }
+
+/**
+ * "Show my ink" (R1-170, boards PenMarks and PenStates "Ink hidden"): whether her ink is drawn on the note, a preference
+ * of each doctor on this device (two doctors who share a tablet each keep their own). Read once per doctor and kept
+ * here, so a note opened again knows it at once; on the web it is read at once (localStorage).
+ */
+const inkKey = (doctorId: string) => `skillrx.reader.inkhidden.v1.${doctorId.replace(/[^A-Za-z0-9._-]/g, '_')}`;
+const inkHidden = new Map<string, boolean>();
+
+/** Null on phone and tablet until `loadInkHidden` has read it. */
+export function inkHiddenNow(doctorId: string): boolean | null {
+  const known = inkHidden.get(doctorId);
+  if (known !== undefined || Platform.OS !== 'web') return known ?? null;
+  try {
+    inkHidden.set(doctorId, globalThis.localStorage?.getItem(inkKey(doctorId)) === 'hidden');
+  } catch {
+    inkHidden.set(doctorId, false);
+  }
+  return inkHidden.get(doctorId)!;
+}
+
+export async function loadInkHidden(doctorId: string): Promise<boolean> {
+  const now = inkHiddenNow(doctorId);
+  if (now !== null) return now;
+  let hidden = false;
+  try {
+    hidden = (await SecureStore.getItemAsync(inkKey(doctorId))) === 'hidden';
+  } catch {
+    // Unreadable: her ink shows.
+  }
+  if (!inkHidden.has(doctorId)) inkHidden.set(doctorId, hidden);
+  return inkHidden.get(doctorId)!;
+}
+
+export async function saveInkHidden(doctorId: string, hidden: boolean): Promise<void> {
+  inkHidden.set(doctorId, hidden);
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(inkKey(doctorId), hidden ? 'hidden' : 'shown');
+    else await SecureStore.setItemAsync(inkKey(doctorId), hidden ? 'hidden' : 'shown');
+  } catch {
+    // A preference that cannot be kept still applies for this visit.
+  }
+}
+
+/**
+ * A pen has been used on this device (board PenTouch, R1-173): a device fact, not a doctor's (two doctors who share a
+ * tablet share its pen). On a tablet it says why "Draw with a finger" is off. The apps only: the web has no pen.
+ */
+const PEN_SEEN_KEY = 'skillrx.reader.penseen.v1';
+let penSeen: boolean | null = null;
+
+export async function loadPenSeen(): Promise<boolean> {
+  if (penSeen !== null) return penSeen;
+  try {
+    penSeen = (await SecureStore.getItemAsync(PEN_SEEN_KEY)) === 'yes';
+  } catch {
+    penSeen = false;
+  }
+  return penSeen;
+}
+
+export async function savePenSeen(): Promise<void> {
+  if (penSeen) return;
+  penSeen = true;
+  try {
+    await SecureStore.setItemAsync(PEN_SEEN_KEY, 'yes');
+  } catch {
+    // Not kept: the next pen touch on this tablet says it again.
+  }
+}

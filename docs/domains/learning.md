@@ -884,9 +884,14 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   origin, the `InkLayer` view registered in the ink context (`origins`, where the pen writes from in R1-167): the
   block's drawn view in `BlockView`, a table's scroll content (so ink moves with the columns), a picture's frame. It
   shows over the words only where the platform, the reader's layout version (`INK_LAYOUT`) and the text scale are the
-  frame's and the width (the column's, or the block's own where `blockWidths` lists it: only a table drawn as a grid;
-  column-bound blocks have no entry) is within 1 px of it; a block with its own width is decided once measured, with
-  no card first. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
+  frame's and the width (the block's drawn width where `blockWidths` lists it, else the column's) is within 1 px of
+  it; a block with an entry is decided once measured, with no card first. Since the R1-167 device check the pen lists
+  every `px` block's drawn width, measured from its ink origin, so a stroke is judged on the very view it was drawn
+  over (frames before it list only a table drawn as a grid). In the apps a tablet reads at the tablet's 600 measure on
+  its side too (the Galaxy Tab S9 Ultra on its side is 1,690 wide and read at 680, upright 600: every line moved when
+  it turned and her fresh ink went into a card), upright too at any width (a smaller Screen zoom or DeX passes 1,200), and
+  a wide table runs to the tablet's 760 however it is held; the web keeps 680 (and 900 for a table) from 1,200 wide.
+  Below a 664 dp window (split screen, pop-up) the column itself narrows and such ink goes to its card, as it should. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
   ("Your ink · Written on your tablet", "See it as written"; stacked on a phone). `box` ink scales over its picture. A
   stroke with `fits: false` on a block the note has is a dimmed card after that block with Delete (one change,
   `erase`) and Keep it (one change, `keep`); on a block the note no longer has, a dimmed card after `after` (else the
@@ -895,6 +900,207 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `READER_INK_SETTLE_DROPPED`), and the buttons stay off until the list is loaded again. Focus then goes to the next
   card in the section, else its heading. A list judged on another version than the one on screen shows every stroke
   in its section's card, without buttons.
+- **App: writing with the pen (R1-167, iOS and Android, behind `EXPO_PUBLIC_PEN`; saving is R1-168).** Pen or finger
+  is decided per pointer by a pure touch machine (`reader/ink/pen/touch.ts`, with `input.ts`), fed by the input
+  adapter (`PenSurface.native.tsx`, which with the app root's `GestureRoot.native.tsx` is the only code that loads
+  Gesture Handler, and only when the build flag is on: with it off neither is bundled). Gesture Handler reports one
+  pointer type per gesture (on Android the first touch's), so a pen that lands beside a resting thumb or palm is known
+  by its hover: a pointer that lands where the stylus hovered a moment ago (48 px, 500 ms) is the pen, and one that
+  lands while the pen is down is a finger. A finger first never decides for the pen. A pen always writes: with the
+  tools open from the moment it lands (a tap is a dot); with them closed it holds the page at once (the page never
+  moves under it) and draws once it moves 2 px (in window px, so a page moving under it is not a stroke), and a tap
+  that never moved is let go so the option or link under it is pressed; its first stroke opens the tools (board
+  PenStates) and a screen reader hears "Pen tools open". A finger scrolls, zooms, presses and selects as before,
+  unless the Aa menu's "Draw with a finger" is on (one finger draws once it moves 4 px, two scroll, links wait until
+  Done; a pen landing on a waiting finger takes over). While something draws, the touch is held: the page does not
+  move and other pointers do nothing until it lifts. With the tools closed a pen cannot select text (selection is a
+  finger's). The pen's surface is the whole of the note's scroll content (`ReaderScreen`'s `surface`: the column, its
+  gutters, the mark lane and the room below the note), so a stroke may start in a margin and goes to the nearest text
+  block. A hovering pen shows a dot where it will land. The live line is painted by one see-through Skia canvas over
+  the reader (`LiveInk.native.tsx`), made when a pen first comes near or the tools open and kept until Done; it stays a
+  few frames after the lift until the block's layer has drawn the stroke. On lift the stroke is smoothed and simplified
+  (0.5 px), belongs to the block under its first point (else the nearest text block, never a picture from outside its
+  frame; the blocks are measured once and those near the stroke afresh, `measure.ts` `originsNear`), is measured from
+  that block's ink origin (`px`, or `box` shares of a picture's frame), cut into pieces of at most 2,000 points,
+  encoded inside the codec's bounds for the width the block is drawn at (`blockWidths[block] ?? width`, as the server
+  checks them; part 1's decode reads them the same way), and written in a frame from `useInkHere()` (column width,
+  text scale, platform, `INK_LAYOUT`) with the device from the layout seam and `blockWidths` with the block's drawn
+  width for every `px` block (none for a picture). A stroke that cannot be placed logs `READER_PEN_NO_BLOCK`, `READER_PEN_NO_FRAME` or
+  `READER_PEN_STROKE_FAILED`. The eraser takes whole strokes over the words, one sweep one change ("3 strokes erased."
+  with Undo; the line goes once another change is made). The highlighter draws a see-through yellow stroke
+  (`tool: 'highlighter'`), not a word mark (a deviation from board PenStates pending Benson's decision, LEDGER
+  R1-167). Undo and Redo step the session's changes (`pen/steps.ts`: the same change again with the next `step`, Undo
+  as `applied: false`). Every change is kept, in the contract's shape, in the note's `PenStore` (`pen/store.ts`), the
+  one place R1-168 sends and queues from (below), drawn with her saved ink (a
+  saved line a local change added is drawn once). The strokes are read where the ink is planned (`usePenLines`) and by
+  the bar (`PenBar`), so a lift redraws the ink and the bar, not the reader. The bar (pen, highlighter, eraser, three
+  colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks under the note on a phone, with
+  how it works, stacked over Listen's player or Rx's bar (never in their place). Done, Android's Back, or turning
+  "Draw with a finger" off closes the tools. The web shows no bar and writes nothing.
+- **App: saving the pen's ink (R1-168, behind `EXPO_PUBLIC_PEN`).** Every change of the note's `PenStore` is handed,
+  at each new step, to the doctor's one ink queue (`reader/ink/save/`: `queue.ts` `newSends`), in the order made for
+  every note, and sent at once: one change by `PUT …/ink/changes/:id` (an Undo as `{topic, step, applied: false}`, a
+  Redo or a resend as the first body with only `step` changed), several by `POST …/ink/sync` (at most 100 and the body
+  limit a call). A later step of a change still waiting takes its place (only the highest step matters; one on its way
+  is followed, never replaced). Retries: no network, 408, 429 (never sooner than its `retryAfterSeconds`) and 5xx are
+  sent again unchanged after 1, 2, 4… 30 s (the server holds each change by its id); offline tries are not counted.
+  Order holds per note: a change that gets no answer five times in a row online stops its note ("Couldn’t save your
+  last strokes." with Try again; its changes stay queued) and the other notes go on. Only a change's own refusal lets
+  it go: its PUT's 4xx from the core (`READER_PEN_SAVE_REFUSED`; the core's `NOT_FOUND` takes the note's) or its own
+  result in a sync. A sync that fails as a whole never lets go of ink: a refusal (400, 403, 404) sends one change at a
+  time, a 413 halves the batch, five failed tries fall back to PUTs; an answer that is not the core's (`BAD_RESPONSE`,
+  a proxy page) is tried again. `resumeAt` is sent on after its wait. Drops per id (`policy.ts` `judgeAnswer`): an
+  added stroke not kept (`limit`, `invalid`,
+  `space`, `place`, `noteChanged`) or one that cannot come back (`gone`) stops showing; `limit` makes the note full ("This
+  note is full of ink. Erase some to write more."): no stroke is made until she erases or undoes one (`gate.ts`; the
+  server stays the judge, and the pen draws no live stroke meanwhile); a `limit` answer to a send queued before her last
+  erase is ignored; a dropped erase or keep changes nothing; all logged as counts (`READER_PEN_DROPPED`). The queue is
+  kept on the device per doctor (`shelf.ts` behind the `InkDisk` port: on the apps `expo-file-system`, a folder
+  `skillrx-ink/<doctorId>/` with `index.json` rewritten whole through a temp file and one `b.<id>.json` per change; on
+  the web localStorage). A change counts as kept only once the write succeeded (`keeper.ts`): a failed write is logged
+  (`READER_PEN_KEEP_FAILED`) and tried again with every body; nothing is written until the kept queue has been read; a
+  read tidies files no index names. The queue stays when the server ends her session and when she signs in again; it
+  is deleted when she signs out herself, and another doctor signing in deletes every other doctor's (`whoseInk.ts`). It
+  is sent again when the network is back, the app comes to the front, a note opens, Done, or the note is left. A note
+  opened with changes waiting shows them as they will be (`lines.ts` `waitingInk`), held until a list asked for after
+  they were taken comes in (`afterList`: a list asked before is not trusted, and is asked again), so a stroke never
+  blinks, vanishes or draws twice; the open note's own changes are drawn by its store. Offline with changes of this
+  note waiting, the bar says "You’re offline. Your ink is saved on this device. It syncs when you’re back online." (with
+  the tools closed too). Delete and Keep it on a dimmed card go through the same queue: a Delete made offline shows at
+  once; a Keep it made offline says the offline line on its card (Delete stays on) and is announced only once taken; the
+  list is read again when it syncs.
+- **App: the pen's lasso (R1-169, iOS and Android, behind `EXPO_PUBLIC_PEN`; Decision Log D-78).** The fourth tool on
+  the pen's bar ("Circle ink or marks to act on" on a phone). She draws a free loop; on lift it is closed and tested
+  (`reader/ink/lasso/`, pure: `loop.ts` point-in-polygon, a stroke is caught when 60% of its points are inside; `words.ts`
+  a word or a word mark is caught when more than half of its sample points are inside, its place on screen estimated
+  from the part's `Text` lines (`onTextLayout`, characters shared evenly along a line; the characters the app draws
+  but the note does not store, a play link's ' ► ' and a missed concept's ' •', are skipped: `drawnPlaces`), registered
+  by `Rich` through `useLassoText` only round the pen's surface). Only ink over the words is caught (not ink in a card).
+  The live loop stays until the kept loop is drawn, so nothing blinks at the lift. What it caught decides the pill
+  (`caught.ts` `pillFor`), docked at the foot of the note like the selection pill: her ink alone → Delete alone; her
+  word marks, with or without ink → Ask Rx and Delete; printed words alone → those whole words are put in the note's
+  selection, **only those words are tinted** (`useSelectedWords`; a long press still tints the whole part), and the
+  selection pill comes (Ask Rx, Highlight, Save); nothing → the loop fades out after a second. Screen readers hear
+  "Circled on the note. Delete is ready." (or "…Ask Rx and Delete are ready."), "Words selected." or "Nothing circled."
+  **Word marks today are highlights only** (the selection pill's Highlight, and Rx's kept marks): a pen ring or
+  underline is free ink, like the highlighter (R1-167 M4), so a loop round it offers Delete alone, not Ask Rx; "ring
+  plus handwriting → Ask Rx" (PenLassoStates) waits for Benson's answer on the word match. Ask Rx asks about one place
+  through the reader's own Ask Rx start (the anchor is sent, never words): marks caught in one part are asked about
+  together (the range from the first to the last, `askAbout`); marks in several parts ask about the first. Delete is one
+  ink change (`erase` the strokes, `hide` the marks) through the same store and queue as an eraser sweep, with one
+  Undo: "1 stroke and a highlight deleted." (`deletedWords`); her hidden marks are held off the screen while it is
+  applied, come back on its Undo and go again on Redo (`HighlightList.hold/back`, `control.ts`). Once the server takes
+  the hide, the mark is off for good and counts as room made for "Keep them" (the server does not count a hidden
+  highlight); a hide it refuses brings the marks back and the list is read again (`READER_LASSO_HIDE_DROPPED`). A hide
+  waiting on the device keeps the mark off the note and out of My marks when the note is opened again before it syncs
+  (`WaitingInk.hidden`). Only one pill at a time: a new loop clears the note's selection, and a new selection lets go of
+  the loop. The loop is let go by a new loop, a pen or finger tap (not a scroll), a new selection, another tool, Done or
+  Back; Done puts the lasso down (the next pen touch writes). **Left out, not greyed (D-78):** Make a card
+  (`MAKE_A_CARD`: no route makes a card from a place in a note; R1-172) and Turn into text (`TURN_INTO_TEXT`: waits for a
+  handwriting vendor). Not yet: whole-thing marks (a ringed table row, a picture's label) are not caught.
+- **App: her ink in My marks, and "Show my ink" (R1-170, phone, tablet and web, behind `EXPO_PUBLIC_PEN`; boards
+  PenMarksPhone, PenMarksPortrait, PenMarksTablet, PenWeb2, PenStates "Ink hidden").** One row per block she wrote on,
+  "Your ink · <section>" over a small picture of the ink as written (`InkRowPreview`, part 1's `asWritten` and
+  `InkPreview`, at most 64 high), among her highlights and typed notes in the note's order: after the marks on its block,
+  before the typed notes at its section's end (`marks/inkRows.ts` `withInk`, which never moves her other rows: a note
+  before the first heading stays first, a highlight on a removed part stays at its block). A tap opens the block (My marks' `go`).
+  The rows come from the ink the reader already holds, **not a new call**: the list loaded when the note opened
+  (`GET …/ink`), the ink still waiting on the device (`useWaitingInk`, so offline ink is listed) and this visit's
+  strokes (the pen's store). The summary route (`GET …/ink/summary`) is not used: it has no points, so it cannot draw
+  the rows' pictures, and everything it counts is already in the loaded list. The reader is drawn again only when the
+  set of blocks with ink changes (`useInkMarks`: `useSyncExternalStore` over a string of the blocks), never at each
+  stroke. Ink written before its block changed is a dimmed, dashed row; ink on a block the note no longer has is "Your
+  ink · no longer in the note" and opens where its card stands; at another depth, "not in your note", opening nothing.
+  An ink row has **no Remove**: ink is erased on the note (eraser or lasso). The doors and the count count the rows
+  ("My marks (5)", "5 marks, in reading order"), the doors only once the list has loaded (`doorCount`). On the web a line over the list says "On the web you can read your
+  ink, highlight and write notes. Drawing needs the app on a phone or tablet." **"Show my ink"** is a switch at the foot
+  of My marks over the typed-note field, shown while she has ink in the note (or it is off): off, the note draws none
+  of her ink, cards included (`shownPlan`), and her highlights and typed notes stay; My marks still lists the rows. A
+  pen touching the note, or "Draw with a finger" turned on, turns it on again (`ink/pen/showInk.ts`): an event, never
+  the tools being open, so she can hide her ink with the tools open beside My marks. With the ink hidden, an eraser or
+  lasso touch only shows it (it acts on the next touch, on ink she can see); a pen or highlighter touch writes at once.
+  The switch reports its state on the web (`aria-checked`) and Space toggles it; its hint while off names only what
+  shows the ink on that platform (none on the web). It is each doctor's preference on the device
+  (`prefs.ts`, `skillrx.reader.inkhidden.v1.<doctorId>`; SecureStore in the apps, localStorage on the web), read before
+  the note shows so ink never flashes on and off; turning it holds her reading place. Not a server change. Not built:
+  Rx's line under an ink row ("You wrote a question. This trap answers it") needs handwriting read (no vendor yet).
+  Tests: `marks/inkRows.test.ts`, `ink/pen/showInk.test.ts`, narrative `marks/inkFlow.test.ts`.
+- **App: pen and touch, and the pen across the app (R1-173, behind `EXPO_PUBLIC_PEN`; boards PenTouch and PenAcrossApp,
+  Decision Log D-86).** *Touch* (iOS and Android; the touch machine `ink/pen/touch.ts` and `input.ts`, pure): while the
+  pen hovers over the glass (its hover has begun, not ended, and was heard of within 500 ms: `penHovering`), any other
+  touch that lands is held and does nothing (no ink, no scroll, no press) until it lifts; while the pen is down, the same,
+  as before. "When unsure, scroll": without the device's per-pointer answer (iOS, the web, an older build) a pointer is
+  the pen only by its own report (it landed alone) or the pen's hover where it lands; a pointer reported as the pen
+  beside others is a finger. That rule is on only once the pen's hover has been heard on the note (review H1): where the
+  device gives no per-pointer answer and no hover is heard (an iPad without Pencil hover, Android without the
+  `PointerTool` module), the reported type decides as before R1-173, so a pen beside a resting palm still writes; a
+  touch that starts where the pen was hovering is the pen's own landing and is not taken as a resting hand (`restsAt`,
+  review M2). A finger's stroke under 3 mm (19 dp) across and down, with the pen or highlighter in hand,
+  is thrown away, not saved (`strayDot`). Each time the pen is followed the machine says so (`pen`): on a tablet "Draw
+  with a finger" turns off (`penUsed`; the tools stay open), and the device remembers a pen was used
+  (`prefs.ts`, `skillrx.reader.penseen.v1`, device-wide, SecureStore), so the Aa row reads "Off on this tablet: a pen has
+  been used here. Turn on to draw without one." (`fingerLine`). A phone, or a tablet that has never seen a pen, keeps
+  "One finger draws, two scroll". *Across the app* (phone, tablet and web; the web reads, never writes): My marks has
+  chips All, Ink, Highlights, Notes over the list (`marks/filter.ts`; a lit row puts it back to All); a recall card's
+  back shows her ink on the card's source block under the answer, read-only and as written, "From the note:
+  <section>" (`recall/cardInk.ts`, `inkReads.ts`, `useCardInk`: the note's `GET …/ink` once per topic while recall is
+  open, asked by the recall screen as the card shows; whether a card shows ink is decided at the reveal, so ink that
+  arrives later never pushes the rating buttons down (review M3); with the pen on the source block is read at every
+  size, `useCardSource`), with the card's own "Open in note" going to that
+  paragraph; nothing when the card has no source block or no ink there. A Library part's note rows show a pen and the
+  number of parts of the note with her ink (`library/inkCounts.ts`, `useInkCounts`): today from each opened note's
+  `GET …/ink/summary` (`blocks.length`), three at a time, kept a minute per doctor, asked again when the Library comes
+  back into view, and at once for a note whose ink the server has just kept (the ink saver says so, `save/saved.ts`;
+  review M4: the old count shows until the new one lands, and a note she wrote in is asked about even if a cached list
+  still calls it new); **server change wanted** before
+  the switch comes off: one per-doctor call for every note with ink (for example `GET /v1/learning/ink/topics` →
+  `{ topics: [{ topic, blocks }] }`, from `ink_strokes` grouped by topic and block, counting what shows), so a part of
+  many read notes is one call. Today shows no ink (checked by the narrative test). Search for handwriting waits on the
+  handwriting-to-text decision. Margin notes (their rows, chips and the card's margin note): R1-174, below.
+  Tests: `ink/pen/touch.test.ts`, `ink/pen/input.test.ts`, `marks/filter.test.ts`, `recall/cardInk.test.ts`,
+  `library/inkCounts.test.ts`, narrative `ink/acrossFlow.test.ts`.
+- **App: margin notes (R1-174, behind `EXPO_PUBLIC_PEN`; pen margin boards Main, MarginPortrait, MarginPhone,
+  MarginPhoneOpen, MarginWeb, Decision Log D-86; server R1-183).** *Writing* (a tablet only; phones have no margin): a
+  pen or highlighter stroke that starts outside the column, beside a block and on no block's ink origin (a wide table
+  running into the margin keeps its own ink), is a margin note: its block is the block whose ROW holds the start's
+  height (a row is the block's whole view in the column, the space under it included, so a gap is the block above's;
+  above the first block, the first), x from that column edge, y from the row's top, `side` set, bounds
+  `inkMarginBounds(side, column width)`, no `blockWidths` entry (`ink/pen/margin.ts` `marginOf`, `commit.ts`,
+  `stroke.ts`). A stroke starting in the column is column ink as before. While the tools are out the margins show faint
+  lines (every 27 px of the note, 40 from the view's edge to 24 short of the column, where at least 48 px are left;
+  `pen/MarginRules.tsx`: one strip per side in the pen's surface, plain one-pixel views, only round the screen, never a
+  canvas or a strip per block), one hint line under the docked bar where a margin is wide enough to write in ("Write anywhere, the margins too. A margin note sticks to the paragraph beside it."), and the
+  block a margin stroke is being written beside shows a thin teal line at its edge. *Reading* (phone, tablet, web): the
+  plan puts a fitting stroke with a side in `margin` by block, never in a card or over the words, at any frame and on
+  the web (`inkFrameMatters`; a changed block dims it with Delete and Keep it, as any ink; a stale list cards it). Each
+  block's row layer (`ink/MarginInk.tsx`, laid over `BlockView`) draws a side's notes at their distance from the column
+  edge and the block's top where the seam's margin (`ReaderLayout.marginLeft`, `marginRight`, the room beside the
+  column inside the note's view) holds the side's whole reach (a note that runs across the column also needs the far
+  margin to hold its part there); else that side folds into a tab at the paragraph's right edge, beside its first line
+  (at the left edge when only the left side folds beside a right note in place) (`ink/margin.ts` `foldMargin`); a phone
+  folds all. The tab opens, on a
+  tablet and the web, a card under it: "Margin note", the ink as written, why it is folded (upright: "Written on this
+  tablet held sideways. Turn it to see it in the margin." only for ink written on a tablet of this platform, else the
+  other-frames tablet line), Edit with the pen (a tablet: opens the tools and shows that block's notes in place,
+  unfolded and moved just onto the screen with the page behind them, while the tools are out, so the eraser and the
+  lasso reach them; they fold again when the tools close) and Close (focus goes back to the tab); on
+  a phone, the sheet: the paragraph's first words, the ink, "Written on your tablet, <day>. Phones show margin notes
+  here; the pen writes margin notes on a tablet.", Next note (the next folded note in the note's order, round) and Done.
+  The web shows notes in place read-only, with "Written on your tablet" under the pointer or the keyboard's focus; only
+  the note's part in the margin takes the pointer, so words under an arrow stay clickable. A screen reader hears a note
+  in place as "Your margin note. Written on your tablet". With the tools out, a pen tap on a tab opens it. An open note
+  that unfolds (the tablet turned) closes. *Across*: the eraser and the lasso meet the notes standing in place (never
+  a folded one, except the block opened with Edit with the pen: `marginInPlace`); My marks lists a block's margin notes as
+  their own row, "Margin note · <section>" (`ink:margin:<block>`), after its ink on the page and in the Ink chip; a
+  recall card's back and every as-written preview place a note beside the column it was written at (`placeLine` →
+  `placeMargin` at `frame.width`); the Library's count is of parts with ink (the summary's `strokes` already include
+  `margin`). *Saving*: a 400 on a change is final as any 4xx (the queue never blocks); one carrying a side is logged
+  `READER_PEN_MARGIN_REFUSED` too: what a core from before R1-183 answers. Deploy the core with R1-183 first; **no pen-on
+  app build from before R1-174 goes past staging** (it reads a margin note as column ink and would draw a right note
+  over the paragraph's words at the same frame). Tests: `ink/margin.test.ts`, `ink/pen/margin.test.ts`,
+  `marks/inkRows.test.ts`, `packages/ui` `readerLayout.test.ts`, narrative `ink/marginFlow.test.ts` (write in the
+  right margin → saved with its side → beside its block upright, folded, on a phone and the web → My marks → erased;
+  and an older core's 400).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

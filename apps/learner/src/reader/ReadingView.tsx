@@ -8,7 +8,9 @@ import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-n
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
+import { doorCount } from './marks/inkRows';
 import { useMyMarks } from './marks/useMyMarks';
+import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
@@ -35,6 +37,7 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useReaderInk } from './ink/useReaderInk';
+import { stackFoot, useReaderPen } from './ink/pen/useReaderPen';
 import { noteQuestion } from './noteQuestion';
 import { useListenInReader } from './listen/useListenInReader';
 import { LISTEN_ON } from './listen/flag';
@@ -130,6 +133,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     m.moved();
     const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
     listen.onScroll({ y: contentOffset.y, view: layoutMeasurement.height, content: contentSize.height });
+    pen.scrolled?.({ y: contentOffset.y, height: layoutMeasurement.height });
     selection.reread();
   };
 
@@ -145,7 +149,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
     [questions, answers, answer, retry],
   );
-  const mine = useHighlights(slug, topic.version.number, blocks);
+  const mine = useHighlights(slug, topic.version.number, blocks, ink.source?.hidden);
   const { dispatcher } = actions;
   const { current } = pos;
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
@@ -165,13 +169,17 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
+  const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say, lasso: { ask: rx.asking.onAsk, selection: selection.store, all: mine.all, list: mine.list } });
   const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left, listenNow: listenNow === 'play' });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
   // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
   const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);
   const shown = upTo === null ? blocks : blocks.slice(0, upTo + 1);
   const cut = upTo !== null && upTo < ids.length - 1;
-  const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
+  // Her ink in My marks (R1-170): a row per block she wrote on; the doors count them with her other marks.
+  const inkMarks = useInkMarks(pen.source, blocks, sections, topic.blocks);
+  const marksCount = doorCount(myMarks, inkMarks?.rows.length ?? 0);
+  const marksDoor = { label: doorLabel(marksCount), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
@@ -220,12 +228,13 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
 
   return (
     <VideoLinksProvider topic={slug} links={videoLinks}>
+    <InkMarksContext.Provider value={inkMarks}>
     <ReaderScreen
       background={t.page}
       edge={t.bar}
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
-      onViewHeight={pos.onViewHeight}
+      onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
       header={
         <>
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
@@ -233,16 +242,18 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
       strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
+      top={pen.top}
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: myMarks.count, onOpen: () => { close(); myMarks.open(); } }} />}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: marksCount, onOpen: () => { close(); myMarks.open(); } }} />}
       listHidden={listHidden} onListHidden={(hidden) => { if (current) keepInView(current); setListHidden(hidden); }}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
-      foot={rx.foot ?? listen.foot}
-      pill={<>{picked.pill}{concepts.pill}{listen.pill}</>}
+      foot={stackFoot(pen.foot, rx.foot ?? listen.foot)}
+      pill={<>{picked.pill}{concepts.pill}{listen.pill}{pen.pill}</>}
       cover={cover}
+      surface={pen.surface}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -251,16 +262,17 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
               {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
             </ExplanationSheet>
           )}
-          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} />
+          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} pen={pen.aa} />
           {rx.overlay}
           {picked.overlay}
           {concepts.overlay}
           {myMarks.overlay}
+          {pen.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
-      <View {...openingHidden(ink.shown)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={ink.source}>
+      <View {...openingHidden(ink.shown)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={pen.source}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}
@@ -279,6 +291,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       </View>
       </NoteContexts></View>
     </ReaderScreen>
+    </InkMarksContext.Provider>
     </VideoLinksProvider>
   );
 }

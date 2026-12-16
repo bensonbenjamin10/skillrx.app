@@ -1,4 +1,4 @@
-import type { Block } from '@skillrx/contracts';
+import { inkFrameMatters, type Block } from '@skillrx/contracts';
 import { sectionIndexAt, sectionsOf, type Section } from '../model';
 import { fitsAsWritten, type InkHere, type InkLine } from './engine';
 
@@ -15,6 +15,11 @@ export interface InkSize {
 export interface InkPlan {
   /** Over a block's words or picture, by block. */
   over: ReadonlyMap<string, readonly InkLine[]>;
+  /**
+   * Margin notes beside a block (R1-174), by block: placed by the block's top and the column edge at any frame, the web
+   * too. Where the margin has no room for one it folds into the block's tab (`margin.ts`, `foldMargin`).
+   */
+  margin: ReadonlyMap<string, readonly InkLine[]>;
   /** Dimmed after a block that changed since she wrote on it: Delete and Keep it. */
   dimmed: ReadonlyMap<string, readonly InkLine[]>;
   /** Dimmed after the block where a block the note no longer has stood: Delete only (a keep has no block to keep it on). */
@@ -29,7 +34,7 @@ export interface InkPlan {
   stale: boolean;
 }
 
-export const EMPTY_PLAN: InkPlan = { over: new Map(), dimmed: new Map(), removed: new Map(), cards: new Map(), inked: new Set(), ratios: new Map(), stale: false };
+export const EMPTY_PLAN: InkPlan = { over: new Map(), margin: new Map(), dimmed: new Map(), removed: new Map(), cards: new Map(), inked: new Set(), ratios: new Map(), stale: false };
 
 export interface PlanInput {
   lines: readonly InkLine[];
@@ -75,14 +80,18 @@ const push = (m: Map<string, InkLine[]>, key: string | undefined, l: InkLine) =>
 
 /**
  * Sorts her lines into the plan. A line on a block the note no longer has is `removed`, after where the block stood.
- * Stale: every line in its section's card. `fits: false`: dimmed after its block. `box`: over its picture. `px`: over
+ * Stale: every line in its section's card. `fits: false`: dimmed after its block. `box`: over its picture. A margin
+ * note (`side`): beside its block, at any frame (contracts `inkFrameMatters`, R1-174). Column `px`: over
  * the words where it was written at this frame, else in its section's card. A `px` line whose frame lists the block's
- * own drawn width (a wide table) waits until the block is measured, so no card shows that then vanishes (M1).
+ * drawn width (every stroke the pen writes since the R1-167 device check; a wide table before it) is judged on that
+ * block's drawn width now, and waits until the block is measured, so no card shows that then vanishes (M1). Older
+ * frames without an entry are judged on the column's width.
  */
 export function planInk({ lines, blocks, every, here, sizes, stale }: PlanInput): InkPlan {
   const sections = sectionsOf(blocks);
   const at = new Map(blocks.map((b, i) => [b.id, i] as const));
   const over = new Map<string, InkLine[]>();
+  const margin = new Map<string, InkLine[]>();
   const dimmed = new Map<string, InkLine[]>();
   const removed = new Map<string, InkLine[]>();
   const cards = new Map<string, InkLine[]>();
@@ -97,7 +106,7 @@ export function planInk({ lines, blocks, every, here, sizes, stale }: PlanInput)
     inked.add(l.block);
     if (stale) push(cards, sectionEnd(blocks, sections, i), l);
     else if (!l.fits) push(dimmed, l.block, l);
-    else if (l.space === 'box') push(over, l.block, l);
+    else if (!inkFrameMatters(l)) push(l.side ? margin : over, l.block, l);
     else {
       const own = l.frame.blockWidths?.[l.block] !== undefined;
       const size = sizes.get(l.block);
@@ -106,8 +115,11 @@ export function planInk({ lines, blocks, every, here, sizes, stale }: PlanInput)
       else push(cards, sectionEnd(blocks, sections, i), l);
     }
   }
-  return { over, dimmed, removed, cards, inked, ratios: pictureRatios(blocks), stale };
+  return { over, margin, dimmed, removed, cards, inked, ratios: pictureRatios(blocks), stale };
 }
+
+/** The plan the note draws: none of her ink while "Show my ink" is off (R1-170), cards included. */
+export const shownPlan = (input: PlanInput | null, off: boolean): InkPlan => (input && !off ? planInk(input) : EMPTY_PLAN);
 
 /** Picture blocks' height over width, from their assets. */
 export function pictureRatios(blocks: readonly Block[]): Map<string, number> {

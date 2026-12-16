@@ -1,4 +1,4 @@
-import type { InkFrameEntry, InkPoint } from '@skillrx/contracts';
+import { inkFrameMatters, type InkFrameEntry, type InkPoint } from '@skillrx/contracts';
 import type { InkLine } from './decode';
 
 /** Where the note is read now: what decides whether `px` ink can sit over the same words it was written on. */
@@ -27,15 +27,14 @@ const SCALE_SLACK = 0.005;
 
 /**
  * The width the block was drawn at when she wrote: its own entry, else the column's. Which blocks get an entry
- * (`blockWidths`, M1): only a block whose ink origin (`InkOrigin.own`) is not bound to the column, today a table drawn
- * as a grid (its scroll content's width). Column-bound blocks (text, lists, a callout running into the lane on a phone,
- * a table as row cards) have none: their width follows from the column's.
+ * (`blockWidths`): every `px` block the pen writes on since the R1-167 device check, its ink origin's measured width;
+ * before it only a table drawn as a grid (M1). Frames without an entry are judged on the column's width.
  */
-export const writtenWidth = (frame: InkFrameEntry, block: string): number => frame.blockWidths?.[block] ?? frame.width;
+export const writtenWidth = (frame: Pick<InkFrameEntry, 'width' | 'blockWidths'>, block: string): number => frame.blockWidths?.[block] ?? frame.width;
 
 /**
  * Whether ink written in `frame` sits over the same words here. `blockWidth`: the block's drawn width now, needed
- * only when the frame lists the block's own width (unknown yet: not in place, so nothing jumps onto the words late).
+ * only when the frame lists the block's width (unknown yet: not in place, so nothing jumps onto the words late).
  */
 export function fitsAsWritten(frame: InkFrameEntry, block: string, here: InkHere, blockWidth?: number): boolean {
   if (here.platform !== frame.platform || here.layout !== frame.layout) return false;
@@ -45,13 +44,19 @@ export function fitsAsWritten(frame: InkFrameEntry, block: string, here: InkHere
   return now !== undefined && Math.abs(now - (own ?? frame.width)) <= INK_WIDTH_SLACK_PX;
 }
 
-/** How a line shows: `over` the block, in a `card` after it ("Your ink · Written on your tablet"), or `dimmed` (its block changed). */
-export type InkShow = 'over' | 'card' | 'dimmed';
+/**
+ * How a line shows: `over` the block, in a `card` after it ("Your ink · Written on your tablet"), `dimmed` (its block
+ * changed), or in the `margin` beside it (a margin note, R1-174).
+ */
+export type InkShow = 'over' | 'card' | 'dimmed' | 'margin';
 
-/** `box` ink scales with its picture, so it is always over it while the picture fits. */
+/**
+ * Only column `px` ink is judged by its frame (contracts `inkFrameMatters`): `box` ink scales with its picture, so it is
+ * always over it while the picture fits, and a margin note stands beside its block at any frame, the web too.
+ */
 export function showAs(line: InkLine, here: InkHere, blockWidth?: number): InkShow {
   if (!line.fits) return 'dimmed';
-  if (line.space === 'box') return 'over';
+  if (!inkFrameMatters(line)) return line.side ? 'margin' : 'over';
   return fitsAsWritten(line.frame, line.block, here, blockWidth) ? 'over' : 'card';
 }
 
@@ -59,11 +64,12 @@ export interface SortedInk {
   over: InkLine[];
   card: InkLine[];
   dimmed: InkLine[];
+  margin: InkLine[];
 }
 
 /** One block's lines, sorted by how they show. */
 export function sortInk(lines: readonly InkLine[], here: InkHere, blockWidth?: number): SortedInk {
-  const out: SortedInk = { over: [], card: [], dimmed: [] };
+  const out: SortedInk = { over: [], card: [], dimmed: [], margin: [] };
   for (const l of lines) out[showAs(l, here, blockWidth)].push(l);
   return out;
 }
@@ -80,8 +86,20 @@ export interface PlacedLine {
  * its written width, so no scaling); `box` ink is scaled to the picture's drawn size, its width with the picture's width.
  */
 export function placeLine(line: InkLine, rect: { width: number; height: number }): PlacedLine {
+  if (line.side) return placeMargin(line, line.frame.width);
   if (line.space === 'px') return { line, points: line.points, width: line.width };
   return { line, points: line.points.map((p) => ({ x: p.x * rect.width, y: p.y * rect.height })), width: line.width * rect.width };
+}
+
+/**
+ * A margin note (R1-174) placed beside a column `columnWidth` px wide, in px from the column's top left at its block's
+ * top: a left note's x is from the left edge already; a right note's is from the right edge, so it moves with it. Its
+ * distance from the edge and from the block's top are kept whatever the width (board rule 3). As written (a card, My
+ * marks, a recall card) it is placed beside the column it was written at (`frame.width`).
+ */
+export function placeMargin(line: InkLine, columnWidth: number): PlacedLine {
+  const dx = line.side === 'right' ? columnWidth : 0;
+  return { line, points: dx ? line.points.map((p) => ({ x: p.x + dx, y: p.y })) : line.points, width: line.width };
 }
 
 export interface InkExtent {

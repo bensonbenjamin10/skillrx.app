@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readerLayoutFor, READER_PILL, readerPillBottom } from './readerLayout';
+import { READER_TABLE, readerLayoutFor, READER_PILL, readerPillBottom, topShift } from './readerLayout';
 
 describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
@@ -155,7 +155,72 @@ describe('the reader’s pill over the foot of the note (board ReaderMeetings; D
     expect(readerPillBottom(true, 34)).toBe(12);
   });
 
+  it('in the apps a tablet reads at one measure however it is held, so her lines (and her ink) stay put (R1-167 device check)', () => {
+    // Galaxy Tab S9 Ultra: about 1,056 × 1,690 upright. On the web a 1,690 window is a desktop and keeps 680.
+    const upright = readerLayoutFor(1056, false, 1690, false).contentWidth;
+    expect(upright).toBe(600);
+    for (const panel of [false, true, 'rx'] as const) expect(readerLayoutFor(1690, panel, 1056, false).contentWidth).toBe(upright);
+    expect(readerLayoutFor(1690, false, 1056, true).contentWidth).toBe(680);
+  });
+  it('in the apps an upright window 1,200 wide or more keeps the tablet’s measure too (review M1: a smaller Screen zoom, DeX)', () => {
+    expect(readerLayoutFor(1232, false, 1970, false).contentWidth).toBe(600);
+    expect(readerLayoutFor(1970, false, 1232, false).contentWidth).toBe(600);
+    for (const panel of [false, true, 'rx'] as const) expect(readerLayoutFor(1970, panel, 1232, false).contentWidth).toBe(600);
+    // The web is unchanged: 680 from 1,200 wide, upright or not.
+    expect(readerLayoutFor(1232, false, 1970, true).contentWidth).toBe(680);
+    expect(readerLayoutFor(1970, false, 1232, true).contentWidth).toBe(680);
+  });
+  it('in the apps a wide table runs to one width however the tablet is held, so ink on it stays put (review M2)', () => {
+    for (const [w, h] of [[1056, 1690], [1690, 1056], [1232, 1970], [1970, 1232]] as const) {
+      expect(readerLayoutFor(w, false, h, false).wideWidth).toBe(READER_TABLE.maxWidth.tablet);
+    }
+    for (const panel of [true, 'rx'] as const) expect(readerLayoutFor(1690, panel, 1056, false).wideWidth).toBe(READER_TABLE.maxWidth.tablet);
+    // The web keeps the desktop's 900 from 1,200 wide.
+    expect(readerLayoutFor(1690, false, 1056, true).wideWidth).toBe(READER_TABLE.maxWidth.desktop);
+    expect(readerLayoutFor(1232, false, 1970, true).wideWidth).toBe(READER_TABLE.maxWidth.desktop);
+  });
   it('keeps room under the note’s last line for the pill at rest and a gap over it', () => {
     expect(READER_PILL.noteEnd).toBe(READER_PILL.rest + 52 + READER_PILL.overSlot);
+  });
+});
+
+describe('the docked top (the pen’s bar) keeps the words on screen in place (R1-167 review L7)', () => {
+  it('does nothing at its first layout, or when its height has not changed', () => {
+    expect(topShift(null, 74, 300)).toBeNull();
+    expect(topShift(74, 74, 300)).toBeNull();
+  });
+  it('scrolls the note down by the bar’s height when it docks, and back when it goes', () => {
+    expect(topShift(0, 74, 300)).toBe(374);
+    expect(topShift(74, 0, 374)).toBe(300);
+  });
+  it('never scrolls above the top of the note', () => {
+    expect(topShift(74, 0, 20)).toBe(0);
+  });
+});
+
+describe('the margins beside the column (pen margin boards, D-86)', () => {
+  it('a Tab S9 Ultra on its side, the list put away: the room either side of the 600 column', () => {
+    const l = readerLayoutFor(1690, false, 1058, false, true);
+    expect(l.marginLeft + l.contentWidth + l.marginRight).toBe(1690);
+    expect(l.marginLeft).toBe(545);
+    expect(l.marginRight).toBe(545);
+  });
+  it('with the section list beside the note, the left margin starts at the list', () => {
+    const l = readerLayoutFor(1690, false, 1058, false);
+    expect(l.marginLeft).toBe(l.columnLeft - l.sectionsWidth);
+    expect(l.sectionsWidth).toBeGreaterThan(0);
+    expect(l.sectionsWidth + l.marginLeft + l.contentWidth + l.marginRight).toBe(1690);
+  });
+  it('an open panel takes its room from the right margin', () => {
+    const l = readerLayoutFor(1690, true, 1058, false);
+    expect(l.sectionsWidth + l.marginLeft + l.contentWidth + l.marginRight + l.panelWidth).toBe(1690);
+  });
+  it('held upright, the column is centred and the margins are what is left', () => {
+    const l = readerLayoutFor(1058, false, 1690, false);
+    expect(l.marginLeft).toBe(l.marginRight);
+    expect(l.marginLeft * 2 + l.contentWidth).toBe(1058);
+  });
+  it('a phone has its gutters and the mark lane, no more', () => {
+    expect(readerLayoutFor(390)).toMatchObject({ marginLeft: 34, marginRight: 20 });
   });
 });

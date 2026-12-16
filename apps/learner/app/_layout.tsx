@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { usePushOpen } from '../src/push/usePushOpen';
 import { usePushRegistration } from '../src/push/usePushRegistration';
 import { SessionProvider } from '../src/session/SessionProvider';
+import { GestureRoot } from '../src/reader/ink/pen/GestureRoot';
 
 // Exactly the families named in @skillrx/tokens `font`.
 const FONTS = {
@@ -30,6 +31,7 @@ export default function RootLayout() {
   // Render with system fonts if a font file fails, rather than a blank app. Until the fonts arrive, the app frame colour.
   if (!loaded && !error) return <View style={{ flex: 1, backgroundColor: color.frame }} />;
   return (
+    <GestureRoot>
     <SafeAreaProvider>
       <SessionProvider>
         <PushOnStart />
@@ -42,5 +44,6 @@ export default function RootLayout() {
         </Stack>
       </SessionProvider>
     </SafeAreaProvider>
+    </GestureRoot>
   );
 }

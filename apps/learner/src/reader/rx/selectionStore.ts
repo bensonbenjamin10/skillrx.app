@@ -1,4 +1,4 @@
-import type { Picked } from './anchor';
+import { anchorKey, type Picked } from './anchor';
 
 /** A selection in the note and where it is in the window, so the bar can sit above it. */
 export interface SelectionAt {
@@ -31,4 +31,14 @@ export function createSelectionStore(): SelectionStore {
       return () => void fns.delete(fn);
     },
   };
+}
+
+/**
+ * How much of the part `key` is selected now, as one string (so a part draws again only when its own share changes):
+ * '' none, 'all' the whole part, 'from-to' a word range of it (the pen's lasso selects the words it caught, R1-169).
+ */
+export function selectedOn(s: SelectionAt | null, key: string): string {
+  if (!s || anchorKey(s.picked.anchor) !== key) return '';
+  const r = s.picked.anchor.range;
+  return r ? `${r[0]}-${r[1]}` : 'all';
 }

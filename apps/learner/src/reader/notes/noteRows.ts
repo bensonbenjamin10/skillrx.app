@@ -32,7 +32,7 @@ export function noteRow(note: SectionNote, blocks: readonly Block[], sections: r
   const parts = ['Your note', i === null ? null : titleOf(sections, i, noteTitle), note.fits && i !== null ? null : EARLIER].filter(Boolean);
   // A row opens its section's heading, or the note's first block for the part before the first heading.
   const block = i === null ? undefined : i < 0 ? blocks[0]?.id : sections[i]!.blockId;
-  return { id: note.id, key: noteKey(note.id), rx: false, heading: parts.join(' · '), body: { kind: 'note', text: note.text, fits: note.fits && i !== null }, rxLine: null, opens: block ? { block } : null };
+  return { id: note.id, key: noteKey(note.id), rx: false, heading: parts.join(' · '), body: { kind: 'note', text: note.text, fits: note.fits && i !== null, section: note.section }, rxLine: null, opens: block ? { block } : null };
 }
 
 /** The section a row stands in, for the order: -1 before the first heading; a row that opens nothing goes last. */

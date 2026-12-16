@@ -6,8 +6,12 @@ import { useSession } from '../../session/context';
 import { newAttemptId } from '../model';
 import { decodeInk, type InkLine } from './engine';
 import { PEN_ON } from './flag';
+import type { PenWiring } from './pen/wiring';
 import { createRegistry, type InkOrigin, type Registry } from './registry';
-import { isStale, retriesLoad, settleBody, settleTaken, shownKey, withoutErased, type InkSettle } from './settle';
+import { useInkSaver } from './save/useInkSaver';
+import { useWaitingInk, type InkListIn } from './save/useWaitingInk';
+import { isStale, retriesLoad, settleBody, shownKey, withoutErased, type InkSettle, type SettleResult } from './settle';
+import { logCode } from './log';
 
 /**
  * The opening waits this long at most for the ink list (H2): cards in the first layout never push the line she
@@ -24,14 +28,29 @@ export interface NoteInkSource {
   blocks: readonly Block[];
   every: ReadonlySet<string>;
   /**
-   * One Delete or Keep it, sent once (no queue: R1-168 brings it). True once the server took it and the list has been
-   * asked again (so the card's buttons stay off until the reload lands); false when it did not go through.
+   * One Delete or Keep it, one change through the ink queue (R1-168, `save/`): in order with her pen changes, sent
+   * again when it gets no answer, kept on the device offline. `done` once the server took it and the list has been
+   * asked again (so the card's buttons stay off until the reload lands), or once a Delete is kept on the device (it
+   * shows at once from the queue); `waiting` for a Keep it kept on the device offline (it shows once synced, when the
+   * list is read again); `failed` when the server refused it or its note's saving stopped.
    */
-  settle: (ids: readonly string[], how: InkSettle) => Promise<boolean>;
+  settle: (ids: readonly string[], how: InkSettle) => Promise<SettleResult>;
   /** Each block's ink origin (`InkOrigin`): the pen (R1-167) writes from it. */
   origins: Registry<InkOrigin>;
+  /** Each block's row (R1-174, `MarginInk`): the block's view in the column, where its margin notes are measured from. */
+  rows: Registry<InkOrigin>;
   /** Where focus may go after Delete or Keep it: a block's first ink card, or a section's heading. */
   targets: Registry<unknown>;
+  /** The pen (R1-167, the apps only): its strokes join `lines` where the ink is planned (`usePenLines`). */
+  pen?: PenWiring;
+  /** Ids of the changes the open note's pen sent (R1-168): drawn by its store, so never from the queue's waiting ink. */
+  penSent: Set<string>;
+  /** Her highlights that a change waiting on the device hides (an offline lasso Delete): not drawn or listed (review M6). */
+  hidden: ReadonlySet<string>;
+  /** "Show my ink" is off (R1-170): the note draws none of her ink; My marks still lists it. */
+  off?: boolean;
+  /** Turns "Show my ink" on or off, her reading place held through it. */
+  show?: (on: boolean) => void;
 }
 
 const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UNKNOWN');
@@ -49,6 +68,11 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const [lines, setLines] = useState<{ all: readonly InkLine[]; live: number } | null>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
+  /** Lists that came in, each with when it was asked: the waiting ink taken before that lets go (`useWaitingInk`). */
+  const [loaded, setLoaded] = useState<InkListIn>({ n: 0, askedAt: 0 });
+  const saver = useInkSaver();
+  const saverNow = useRef(saver);
+  saverNow.current = saver;
   const holding = useRef(hold);
   holding.current = hold;
   const versionNow = useRef(version);
@@ -65,19 +89,21 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const asked = useRef(0);
   const load = useCallback((): Promise<void> => {
     const at = ++asked.current;
+    const askedAt = saverNow.current?.taken(slug) ?? 0;
     setFailed(false);
     return client.ink.list({ slug }).then(
       (r) => {
         if (asked.current !== at) return;
         const { lines: all, skipped } = decodeInk(r.strokes, r.frames);
-        if (skipped) console.warn('READER_INK_SKIPPED', skipped);
+        if (skipped) logCode('READER_INK_SKIPPED', skipped);
         show(all, r.liveVersion);
+        setLoaded((l) => ({ n: l.n + 1, askedAt }));
         setReady(true);
       },
       (e: unknown) => {
         if (asked.current !== at) return;
         const code = codeOf(e);
-        console.warn('READER_INK_LOAD_FAILED', code);
+        logCode('READER_INK_LOAD_FAILED', code);
         if (retriesLoad(code)) setFailed(true);
         setReady(true);
       },
@@ -89,35 +115,40 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
     return () => clearTimeout(t);
   }, []);
   useWhenBackOnline(load, failed);
+  const reload = useCallback(() => void load(), [load]);
+  const waiting = useWaitingInk(saver, slug, version, every, loaded, reload);
 
   const settle = useCallback(
-    async (ids: readonly string[], how: InkSettle): Promise<boolean> => {
-      if (!ids.length) return true;
-      try {
-        const r = await client.ink.change({ changeId: newAttemptId() }, settleBody(slug, version, ids, how));
-        if (!settleTaken(r)) {
-          console.warn('READER_INK_SETTLE_DROPPED', r.dropped.map((d) => d.why).join(','));
-          return false;
-        }
-      } catch (e) {
-        console.warn('READER_INK_SETTLE_FAILED', codeOf(e));
-        return false;
+    async (ids: readonly string[], how: InkSettle): Promise<SettleResult> => {
+      if (!ids.length) return 'done';
+      if (!saver) return 'failed';
+      const send = { id: newAttemptId(), topic: slug, step: 1, applied: true };
+      saver.add(send, settleBody(slug, version, ids, how));
+      if (how === 'erase') saver.roomMade(slug);
+      const o = await saver.outcome(send);
+      if (o === 'dropped') {
+        logCode('READER_INK_SETTLE_DROPPED');
+        return 'failed';
       }
+      // Kept on the device: a Delete shows at once from the queue; a Keep it waits to sync (offline), or its note stopped.
+      if (o === 'kept') return how === 'erase' ? 'done' : saver.stuck(slug) ? 'failed' : 'waiting';
       // An erase is off the screen at once; the list is asked again either way (a kept stroke has a new anchor).
       const was = onScreen.current;
       if (how === 'erase') show(withoutErased(was.all, ids), was.live);
       await load();
-      return true;
+      return 'done';
     },
-    [client, slug, version, load, show],
+    [saver, slug, version, load, show],
   );
 
   const [origins] = useState(() => createRegistry<InkOrigin>());
   const [targets] = useState(() => createRegistry<unknown>());
+  const [rows] = useState(() => createRegistry<InkOrigin>());
   const everyIds = useMemo(() => new Set(every.map((b) => b.id)), [every]);
+  const { merge, pen: penSent, hidden } = waiting;
   const source = useMemo<NoteInkSource>(
-    () => ({ lines: lines?.all ?? null, stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, targets }),
-    [lines, version, blocks, everyIds, settle, origins, targets],
+    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, rows, targets, penSent, hidden }),
+    [lines, merge, version, blocks, everyIds, settle, origins, rows, targets, penSent, hidden],
   );
   return { source, ready };
 }

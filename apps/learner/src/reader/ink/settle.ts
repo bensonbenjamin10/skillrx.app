@@ -4,6 +4,13 @@ import type { InkLine } from './engine';
 /** What a dimmed stroke's buttons send: "Delete" erases it, "Keep it" keeps it where the section is now. */
 export type InkSettle = 'erase' | 'keep';
 
+/**
+ * What became of a Delete or Keep it, for its card: `done` (taken and the list read again, or a Delete kept on the
+ * device, which hides the ink at once); `waiting` (a Keep it kept on the device while offline: it moves once it syncs,
+ * review M4); `failed` (refused, or its note's saving stopped: "Couldn't save. Try again.").
+ */
+export type SettleResult = 'done' | 'waiting' | 'failed';
+
 /** Said on the card when a Delete or Keep it did not go through (the app's line for a change not saved). */
 export const SETTLE_FAILED_LINE = 'Couldn’t save. Try again.';
 /** Said to a screen reader once the cards have changed. */
@@ -41,6 +48,6 @@ export const isStale = (liveVersion: number, version: number): boolean => liveVe
  */
 export function shownKey(lines: readonly InkLine[] | null, stale: boolean): string {
   if (!lines?.length) return '';
-  const each = lines.map((l) => [l.id, l.block, l.section, l.after ?? '', l.fits, l.space, l.frame.id].join(':'));
+  const each = lines.map((l) => [l.id, l.block, l.section, l.after ?? '', l.fits, l.space, l.side ?? '', l.frame.id].join(':'));
   return `${stale}|${each.sort().join(',')}`;
 }

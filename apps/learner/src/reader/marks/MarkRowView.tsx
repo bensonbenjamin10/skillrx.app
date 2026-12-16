@@ -4,6 +4,7 @@ import { useEffect, useRef, type ComponentRef } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { KeptTab } from '../rx/KeptTab';
 import { useReaderTheme } from '../theme';
+import { InkRowPreview } from './InkRowPreview';
 import { bodyLine, LIT_FADE, spokenRow, type MarkRow } from './markRows';
 
 const WEB = Platform.OS === 'web';
@@ -23,14 +24,17 @@ interface Props {
  * One row of My marks (boards PenMarksPhone and KeepLook, rules 10 to 12): where the mark came from and its section,
  * then the mark itself. Words stand on the highlight's yellow; a whole thing is named by what it is, after the yellow
  * tab it wears in the note, with Rx's line for it under the name. A highlight the note no longer has is a dashed row
- * that says so; a typed note is "Your note · <section>" over her words (R1-158). The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
+ * that says so; a typed note is "Your note · <section>" over her words (R1-158); her ink is "Your ink · <section>" over
+ * a small picture of it, with no Remove (R1-170). The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
  * the row's.
  */
 export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   const t = useReaderTheme();
   const { body } = row;
   // A typed note is her words in the ink colour (the last branch below); one from an earlier version is dashed, as a changed mark.
-  const gone = body.kind === 'note' ? !body.fits : body.kind !== 'words' && body.kind !== 'thing';
+  const gone = body.kind === 'note' ? !body.fits : body.kind === 'ink' ? body.changed : body.kind !== 'words' && body.kind !== 'thing';
+  // Her ink is taken away on the note, with the eraser or the lasso, not here (R1-170): its row has no Remove.
+  const removable = body.kind !== 'ink';
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;
@@ -70,6 +74,8 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
             <Text style={styles.what}>{body.what}</Text> · {body.name}
           </Text>
         </View>
+      ) : body.kind === 'ink' ? (
+        <InkRowPreview block={body.block} changed={body.changed} margin={body.margin} />
       ) : (
         <Text style={[styles.line, { color: t.ink }]}>{bodyLine(body)}</Text>
       )}
@@ -88,15 +94,17 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
           {inside}
         </View>
       )}
-      <Pressable
-        ref={removeRef}
-        accessibilityRole="button"
-        accessibilityLabel={`Remove: ${bodyLine(body)}`}
-        onPress={() => onRemove(WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
-        style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
-      >
-        <Text style={[styles.removeText, { color: t.tealText }]}>Remove</Text>
-      </Pressable>
+      {removable ? (
+        <Pressable
+          ref={removeRef}
+          accessibilityRole="button"
+          accessibilityLabel={`Remove: ${bodyLine(body)}`}
+          onPress={() => onRemove(WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
+          style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+        >
+          <Text style={[styles.removeText, { color: t.tealText }]}>Remove</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents, type ReaderContentsValue } from './ContentsDrawer';
-import { READER_PILL, readerPillBottom } from './readerLayout';
+import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
 import { SideSlot } from './SideSlot';
 import { ReaderListHidden, ReaderPanelOpen, useReaderLayout } from './useLayout';
 
@@ -28,6 +28,12 @@ export interface ReaderScreenProps {
    * the panel keep their place when it comes and goes (round 4, R4-06).
    */
   strip?: ReactNode;
+  /**
+   * Docked at the top of the note's view, under the strip, centred on the column: the pen's bar on a tablet (R1-167
+   * device check: floating over the note it hid the top of a picture). It takes its own room, so it covers nothing, and
+   * as it comes and goes the note is scrolled by its height, so the words on screen do not move.
+   */
+  top?: ReactNode;
   /**
    * The section list, left of the column where the window has room (width from the seam). While an open panel needs
    * its room it gives way, and Contents opens it as a drawer over the note, from the left; given as a function, it is
@@ -66,6 +72,11 @@ export interface ReaderScreenProps {
   cover?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
+  /**
+   * Wraps the whole of the scroll content: the column with its gutters, the mark lane and the space below the note (the
+   * pen's surface, R1-167: ink may start in a margin). Its view is laid out as the content, so nothing moves.
+   */
+  surface?: (content: ReactNode) => ReactNode;
   /** Colour of the lines between the column and its side panels. */
   edge?: string;
   /** The reading theme's scrim, behind the contents drawer. */
@@ -93,7 +104,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, top, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, contents: button, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
@@ -113,7 +124,21 @@ function ReaderFrame({ children, background, header, strip, sections, listHidden
     () => (drawer ? { kind: 'drawer', open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : toggle ? { kind: 'toggle', open: () => onListHidden?.(!listHidden), expanded: !listHidden, anchor } : null),
     [drawer, drawerOpen, toggle, listHidden, onListHidden],
   );
+  const scroller = useRef<Scroller | null>(null);
+  const scrolled = useRef(0);
+  const topHeight = useRef<number | null>(null);
+  // The docked top came or went: the note moves by its height, so what was on screen stays where it was.
+  const onTopLayout = (h: number) => {
+    const y = topShift(topHeight.current, h, scrolled.current);
+    topHeight.current = h;
+    if (y !== null) scroller.current?.scrollTo({ y, animated: false });
+  };
   const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
+  const page = (
+    <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}>
+      <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
+    </View>
+  );
   return (
     <ReaderContents.Provider value={contents}>
       <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
@@ -128,19 +153,26 @@ function ReaderFrame({ children, background, header, strip, sections, listHidden
             </SideSlot>
             <View style={styles.fill}>
               {strip}
+              <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => onTopLayout(e.nativeEvent.layout.height)}>
+                {top}
+              </View>
               <View style={styles.fill}>
                 <ScrollView
                   ref={(r) => {
+                    scroller.current = r;
                     if (scrollRef) scrollRef.current = r;
                   }}
                   style={styles.fill}
-                  onScroll={onScroll}
+                  onScroll={(e) => {
+                    scrolled.current = e.nativeEvent.contentOffset.y;
+                    onScroll?.(e);
+                  }}
                   onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
                   scrollEventThrottle={64}
                   keyboardShouldPersistTaps="handled"
-                  contentContainerStyle={[styles.scroll, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
+                  contentContainerStyle={styles.scroll}
                 >
-                  <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
+                  {surface ? surface(page) : page}
                 </ScrollView>
                 {cover ? (
                   <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingLeft: gutter + markLane, paddingRight: gutter }]}>
@@ -182,11 +214,14 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   row: { flex: 1, flexDirection: 'row', minHeight: 0 },
   fill: { flex: 1 },
-  scroll: { flexGrow: 1, paddingBottom: 48 },
+  scroll: { flexGrow: 1 },
+  // The scroll content: the column with its gutters and the room below the note (the pen's surface wraps it whole).
+  page: { flexGrow: 1, paddingBottom: 48 },
   // With a pill over the foot, the note's last control can be scrolled clear of it.
   clearOfPill: { paddingBottom: READER_PILL.noteEnd },
   // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
   pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  top: { alignItems: 'center' },
   cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
   docked: { flexShrink: 1, minHeight: 0 },

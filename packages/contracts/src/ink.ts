@@ -61,10 +61,11 @@ export type InkSpace = z.infer<typeof InkSpace>;
  * ink on a `px` block shows in place only where every field but `device` is the same; elsewhere it is a card beside
  * its section ("Written on your tablet · Open as written"). The web never writes ink, so it always shows the card.
  * Margin notes (`side`) are exempt: they show beside their block at any frame, the web too ({@link inkFrameMatters}).
- * `blockWidths`: the drawn width in px of a block in this change that is not drawn at the column's width (a wide table
- * or algorithm that scrolls, or narrows when a panel opens); ink on such a block is in place only where its entry is
- * the same too. At most one entry per block, only for blocks the change adds strokes to. A margin note's bounds come
- * from the column's width and its side (`inkMarginBounds` in ./ink-codec), never its block's entry.
+ * `blockWidths`: the drawn width in px of a block in this change (a wide table or algorithm that scrolls, or narrows
+ * when a panel opens; since R1-167's device check the apps list every `px` block they write on); ink on such a block is
+ * in place only where its entry is the same too. At most one entry per block, only for blocks the change adds strokes to.
+ * A margin note's bounds come from the column's width and its side (`inkMarginBounds` in ./ink-codec), never its
+ * block's entry.
  */
 const FRAME_FIELDS = {
   width: z.number().int().min(200).max(4000),

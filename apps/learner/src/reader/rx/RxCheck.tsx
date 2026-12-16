@@ -24,7 +24,8 @@ function focusOn(node: TextNode | null): void {
 }
 /** A line that takes the keyboard only by script, and shows no ring for it. */
 const TAKES_FOCUS = WEB ? { tabIndex: -1 as const } : null;
-const NO_RING = { outlineStyle: 'none' } as object;
+// The web's focus ring only: Android cannot parse `outlineStyle: none` (R1-167 device check).
+const NO_RING = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 /** A card opened this long ago or less was opened by the tap just made: the keyboard follows it. */
 const JUST_OPENED_MS = 1500;
 

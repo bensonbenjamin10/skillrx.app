@@ -25,7 +25,7 @@ describe('noteRow', () => {
   it('reads "Your note · <section>" over her words, and opens the section', () => {
     const r = noteRow(note('h-work'), BLOCKS, SECTIONS, TITLE);
     expect(r.heading).toBe('Your note · The work-up, step by step');
-    expect(r.body).toEqual({ kind: 'note', text: 'Ask about raw milk in every FUO history.', fits: true });
+    expect(r.body).toEqual({ kind: 'note', text: 'Ask about raw milk in every FUO history.', fits: true, section: 'h-work' });
     expect(bodyLine(r.body)).toBe('Ask about raw milk in every FUO history.');
     expect(r.opens).toEqual({ block: 'h-work' });
     expect(isNoteKey(r.key)).toBe(true);

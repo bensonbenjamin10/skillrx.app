@@ -5,7 +5,7 @@ import type { Measure } from '../useReaderActions';
 import { anchorKey, pickedFrom, type PartAnchor } from './anchor';
 import { keptOn, type KeptMarks } from './kept';
 import { marksOn, ringsOn, type PartMark, type RingMark } from './noteMarks';
-import { createSelectionStore, type SelectionStore } from './selectionStore';
+import { createSelectionStore, selectedOn, type SelectionStore } from './selectionStore';
 
 /** Selecting in the note for Ask Rx: where the selection is kept, the part Ask Rx is open on, and the tint both wear. */
 export interface RxSelect {
@@ -55,18 +55,14 @@ const FINGER = 28;
 /**
  * What makes a text a part Ask Rx can be asked about (`anchor`, with its stored `text`). On the web: the marks the
  * browser's selection is read by (`domSelection.ts`). In the apps: a long press selects the whole part, which is
- * tinted while it is selected (word ranges come with the highlighter). Everywhere the part Ask Rx is open on is
+ * tinted while it is selected (a word range, from the pen's lasso, is tinted by `useSelectedWords`). Everywhere the part Ask Rx is open on is
  * tinted. Null outside a note: spread it on the `Text` that holds exactly the part's runs.
  */
 export function useAnchorProps(anchor: PartAnchor | undefined, text: string): TextProps | null {
   const c = useContext(RxSelectContext);
+  const selected = useSelectedOn(anchor) === 'all';
   const store = c?.store ?? NONE;
   const key = anchor ? anchorKey(anchor) : '';
-  const selected = useSyncExternalStore(
-    store.subscribe,
-    () => !WEB && !!anchor && store.get() !== null && anchorKey(store.get()!.picked.anchor) === key,
-    () => false,
-  );
   if (!anchor || !c) return null;
   const style = selected || c.asked === key ? { backgroundColor: c.tint } : undefined;
   if (WEB) return { dataSet: { rxb: anchor.block, rxp: anchor.part ?? '', rxc: anchor.cell === undefined ? '' : String(anchor.cell) }, style } as TextProps;
@@ -79,6 +75,26 @@ export function useAnchorProps(anchor: PartAnchor | undefined, text: string): Te
     },
     style,
   };
+}
+
+function useSelectedOn(anchor: PartAnchor | undefined): string {
+  const c = useContext(RxSelectContext);
+  const store = c?.store ?? NONE;
+  const key = anchor ? anchorKey(anchor) : '';
+  return useSyncExternalStore(store.subscribe, () => (!WEB && anchor ? selectedOn(store.get(), key) : ''), () => '');
+}
+
+/**
+ * The words of the part at `anchor` that are selected, when a range of it is (in the apps): the runs are tinted there
+ * only, so what the doctor sees is what Highlight and Ask Rx act on (R1-169 review M1). Null for none, or the whole part
+ * (`useAnchorProps` tints that).
+ */
+export function useSelectedWords(anchor: PartAnchor | undefined): { range: [number, number]; tint: string } | null {
+  const on = useSelectedOn(anchor);
+  const tint = useContext(RxSelectContext)?.tint;
+  if (!tint || !on || on === 'all') return null;
+  const [from, to] = on.split('-').map(Number) as [number, number];
+  return { range: [from, to], tint };
 }
 
 const NO_MARKS: readonly PartMark[] = [];
