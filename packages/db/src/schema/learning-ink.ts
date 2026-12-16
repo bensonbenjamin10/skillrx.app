@@ -36,7 +36,8 @@ export const inkChanges = learning.table(
  * One stroke (R1-24b). `block` it belongs to, its `section` (nearest level-1 heading, '' before the first) and `after`
  * (the block before) when written, so ink of a block since removed can still be placed. `topic_version` and
  * `block_print` (content's `b1:` print) are where it was written. `tool` pen or highlighter, `colour`, `size` and
- * `space` as the contract has them. `points`: the codec's bytes, cleared (null) when the stroke has been erased for 30
+ * `space` as the contract has them. `side` (R1-183): a margin note's side, `left` or `right`, its x from that column
+ * edge (`px` only); null on the column. `points`: the codec's bytes, cleared (null) when the stroke has been erased for 30
  * days; the row stays so its records hold. `change_id`: the change that added it.
  */
 export const inkStrokes = learning.table(
@@ -54,6 +55,7 @@ export const inkStrokes = learning.table(
     colour: text('colour').notNull(),
     size: integer('size').notNull(),
     space: text('space').notNull(),
+    side: text('side'),
     points: bytea('points'),
     pointCount: integer('point_count').notNull(),
     changeId: uuid('change_id').notNull(),
@@ -64,6 +66,7 @@ export const inkStrokes = learning.table(
     index('ink_strokes_note_idx').on(t.doctorId, t.topicSlug),
     check('ink_strokes_tool_ck', sql`${t.tool} in ('pen', 'highlighter')`),
     check('ink_strokes_space_ck', sql`${t.space} in ('px', 'box')`),
+    check('ink_strokes_side_ck', sql`${t.side} is null or (${t.side} in ('left', 'right') and ${t.space} = 'px')`),
     check('ink_strokes_count_ck', sql`${t.pointCount} between 1 and 2000`),
   ],
 );

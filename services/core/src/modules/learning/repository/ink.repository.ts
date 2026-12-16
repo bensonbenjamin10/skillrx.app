@@ -15,7 +15,7 @@ export const INK_LOCK = LOCKS.learningInk;
 
 const { doctorId: _doctor, points: _points, ...headColumns } = getTableColumns(inkStrokes);
 type HeadRow = Omit<typeof inkStrokes.$inferSelect, 'doctorId' | 'points'> & { cleared: boolean };
-const toHead = (r: HeadRow): StrokeHead => ({ ...r, tool: r.tool as StrokeHead['tool'], colour: r.colour as StrokeHead['colour'], space: r.space as StrokeHead['space'] });
+const toHead = (r: HeadRow): StrokeHead => ({ ...r, tool: r.tool as StrokeHead['tool'], colour: r.colour as StrokeHead['colour'], space: r.space as StrokeHead['space'], side: r.side as StrokeHead['side'] });
 const toChange = ({ doctorId: _d, changedAt: _c, ...r }: typeof inkChanges.$inferSelect): StoredChange => ({ ...r, frame: r.frame as InkFrame | null, outcome: r.outcome as Dropped[] | null });
 const toItem = (r: typeof inkItems.$inferSelect): StoredItem => ({ changeId: r.changeId, targetId: r.targetId, kind: r.kind as StoredItem['kind'], version: r.version, print: r.print });
 

@@ -48,7 +48,8 @@ export type InkTool = z.infer<typeof InkTool>;
  * Where a stroke's numbers are measured. `box`: shares of a picture's drawn frame (not its title, caption, credit or
  * legend: ink may not start there), in ten-thousandths, with a twentieth of a margin; only on `image` and
  * `labelled-image`, so ink on a picture scales with it. `px`: tenths of a px
- * from the block's top left, at the frame it was written in; every other block (text, tables, algorithms).
+ * from the block's top left, at the frame it was written in; every other block (text, tables, algorithms). A margin
+ * note (`side`) is `px` measured from the column edge instead (see {@link InkSide}).
  */
 export const INK_SPACES = ['px', 'box'] as const;
 export const InkSpace = z.enum(INK_SPACES);
@@ -59,9 +60,11 @@ export type InkSpace = z.infer<typeof InkSpace>;
  * the platform, the app's reader typography version (`layout`, bumped when line metrics change) and the device. Free
  * ink on a `px` block shows in place only where every field but `device` is the same; elsewhere it is a card beside
  * its section ("Written on your tablet · Open as written"). The web never writes ink, so it always shows the card.
+ * Margin notes (`side`) are exempt: they show beside their block at any frame, the web too ({@link inkFrameMatters}).
  * `blockWidths`: the drawn width in px of a block in this change that is not drawn at the column's width (a wide table
  * or algorithm that scrolls, or narrows when a panel opens); ink on such a block is in place only where its entry is
- * the same too. At most one entry per block, only for blocks the change adds strokes to.
+ * the same too. At most one entry per block, only for blocks the change adds strokes to. A margin note's bounds are
+ * the column's width, never its block's entry.
  */
 const FRAME_FIELDS = {
   width: z.number().int().min(200).max(4000),
@@ -77,16 +80,42 @@ export type InkFrame = z.infer<typeof InkFrame>;
 /** The codec's string (./ink-codec). Shape only here; a string that does not decode drops its stroke with `invalid`. */
 export const InkPointsText = z.string().min(2).max(INK_POINTS_TEXT_MAX).regex(/^[A-Za-z0-9_-]+$/, 'points are base64url');
 
-/** A stroke as the app adds it. `size`: the line's width, in the space's own units (tenths of a px; ten-thousandths of the picture's width). */
-export const NewInkStroke = z.strictObject({
-  id: AppId,
-  block: ContentId,
-  tool: InkTool,
-  colour: HighlightColour,
-  size: z.number().int().min(1).max(2000),
-  space: InkSpace,
-  points: InkPointsText,
-});
+/**
+ * A margin note (R1-183, pen margin boards, D-86): ink written in the side margin beside the column, `left` or `right`.
+ * Its block is the one beside where the stroke starts (the one above, in a gap); the app picks it. It is always `px`
+ * (a picture's margin note too: it is beside the picture, not on it), and its x is measured from that column edge
+ * instead of the block's left, in the same tenths of a px, growing to the right as on the column (so a left note's x is
+ * mostly negative, a right note's mostly positive); y from the block's top as always. It is placed by the block's top
+ * and the column edge only, so it follows the paragraph through rotation, text size and reflow: it skips the frame
+ * match ({@link inkFrameMatters}) and never shows as "Written on your tablet" for its frame. Absent: on the column.
+ */
+export const INK_SIDES = ['left', 'right'] as const;
+export const InkSide = z.enum(INK_SIDES);
+export type InkSide = z.infer<typeof InkSide>;
+
+/**
+ * Whether a stroke shows over the words only at the frame it was written in (the frame match): column `px` ink does;
+ * `box` ink scales with its picture and a margin note (`side`) is placed by its block's top and the column edge, so
+ * neither does. The app's one test for it, so the margin exemption is not remembered per screen.
+ */
+export const inkFrameMatters = (s: { space: InkSpace; side?: InkSide | null }): boolean => s.space === 'px' && !s.side;
+
+/**
+ * A stroke as the app adds it. `size`: the line's width, in the space's own units (tenths of a px; ten-thousandths of
+ * the picture's width). `side`: a margin note (above); only with `px` (a `box` stroke with a side is refused).
+ */
+export const NewInkStroke = z
+  .strictObject({
+    id: AppId,
+    block: ContentId,
+    tool: InkTool,
+    colour: HighlightColour,
+    size: z.number().int().min(1).max(2000),
+    space: InkSpace,
+    side: InkSide.optional(),
+    points: InkPointsText,
+  })
+  .refine((s) => !s.side || s.space === 'px', { path: ['side'], message: 'a margin note is px ink; picture ink has no side' });
 export type NewInkStroke = z.infer<typeof NewInkStroke>;
 
 const unique = (ids: readonly string[] | undefined) => !ids || new Set(ids).size === ids.length;
@@ -177,6 +206,8 @@ export const InkStroke = z.object({
   colour: HighlightColour.catch('ink'),
   size: z.number().int(),
   space: InkSpace,
+  /** A margin note's side (absent on the column). A side this build does not know leaves the stroke out (M7). */
+  side: InkSide.optional(),
   points: z.string(),
   frame: z.uuid(),
   version: z.number().int(),
@@ -205,13 +236,13 @@ export const InkResponse = z.object({
 export type InkResponse = z.infer<typeof InkResponse>;
 
 /**
- * For "My marks (n)" without points: per block with ink, the strokes that show and how many of them are dimmed (do
- * not fit), and the typed notes counted. No ETag (typed notes have their own counter).
+ * For "My marks (n)" without points: per block with ink, the strokes that show, how many of them are dimmed (do
+ * not fit) and how many are margin notes (`margin`, R1-183; 0 from a server before it), and the typed notes counted. No ETag (typed notes have their own counter).
  */
 export const InkSummaryResponse = z.object({
   topic: Slug,
   rev: z.number().int().nonnegative(),
-  blocks: z.array(z.object({ block: ContentId, section: z.string(), strokes: z.number().int().positive(), dimmed: z.number().int().nonnegative() })),
+  blocks: z.array(z.object({ block: ContentId, section: z.string(), strokes: z.number().int().positive(), dimmed: z.number().int().nonnegative(), margin: z.number().int().nonnegative().default(0) })),
   notes: z.number().int().nonnegative(),
 });
 export type InkSummaryResponse = z.infer<typeof InkSummaryResponse>;
