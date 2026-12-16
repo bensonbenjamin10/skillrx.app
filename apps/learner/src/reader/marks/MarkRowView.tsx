@@ -1,6 +1,6 @@
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useReducedMotion } from '@skillrx/ui';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { memo, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { KeptTab } from '../rx/KeptTab';
 import { useReaderTheme } from '../theme';
@@ -14,10 +14,10 @@ interface Props {
   row: MarkRow;
   /** The tab in the note opened My marks at this row, it is a note just sent, or its Remove was undone: it lights teal and fades. `keys`: the keyboard is put on it (the web). */
   lit?: { keys: boolean } | null;
-  /** Opens the row's place in the note. */
-  onOpen: () => void;
+  /** Opens the row's place in the note (the same function for every row, so a row redraws only when it changes: review M4). */
+  onOpen: (row: MarkRow) => void;
   /** `byKeys`: pressed from the keyboard (the web). */
-  onRemove: (byKeys: boolean) => void;
+  onRemove: (row: MarkRow, byKeys: boolean) => void;
   /** The row is near the list's view: an ink row paints its ink and loads its picture (R1-178). */
   near?: boolean;
 }
@@ -28,9 +28,9 @@ interface Props {
  * tab it wears in the note, with Rx's line for it under the name. A highlight the note no longer has is a dashed row
  * that says so; a typed note is "Your note · <section>" over her words (R1-158); her ink is "Your ink · <section>" over
  * a crop of the page, the words with her ink on them, read out by those words (R1-170, R1-178), with no Remove. The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
- * the row's.
+ * the row's. Memoized: the list redraws as rows come near its view, and only the rows whose props changed draw again.
  */
-export function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) {
+export const MarkRowView = memo(function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) {
   const t = useReaderTheme();
   const { body } = row;
   // A typed note is her words in the ink colour (the last branch below); one from an earlier version is dashed, as a changed mark.
@@ -39,7 +39,11 @@ export function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) 
   const removable = body.kind !== 'ink';
   // An ink row is read out by the words her ink is on, once they are laid out (R1-178); until then by its heading.
   const [said, setSaid] = useState<string | null>(null);
-  const spoken = said ?? spokenRow(row);
+  const ink = body.kind === 'ink';
+  useEffect(() => {
+    if (!ink) setSaid(null);
+  }, [ink]);
+  const spoken = (ink ? said : null) ?? spokenRow(row);
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;
@@ -91,7 +95,7 @@ export function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) 
     <View style={[styles.card, { backgroundColor: t.sheet, borderColor: t.sheetBorder }, gone && styles.dashed]}>
       <Animated.View pointerEvents="none" style={[styles.lit, { backgroundColor: t.tealTint, borderColor: t.tealLine, opacity: glow }]} />
       {row.opens ? (
-        <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spoken}. Opens in the note`} onPress={onOpen} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
+        <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spoken}. Opens in the note`} onPress={() => onOpen(row)} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
           {inside}
         </Pressable>
       ) : (
@@ -104,7 +108,7 @@ export function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) 
           ref={removeRef}
           accessibilityRole="button"
           accessibilityLabel={`Remove: ${bodyLine(body)}`}
-          onPress={() => onRemove(WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
+          onPress={() => onRemove(row, WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
           style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
         >
           <Text style={[styles.removeText, { color: t.tealText }]}>Remove</Text>
@@ -112,7 +116,7 @@ export function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) 
       ) : null}
     </View>
   );
-}
+});
 
 /** The card's padding, 12 above and below and 14 at the sides; "Remove" is a 44 px target whose word ends at the side's. */
 const PAD = 14;

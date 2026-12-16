@@ -35,7 +35,8 @@ export function PictureCrop({ block, lines, dimmed, draw, onWords }: Props) {
   const t = useReaderTheme();
   const access = usePicturePass();
   const [boxW, setBoxW] = useState(0);
-  const [failed, setFailed] = useState(false);
+  // The address that failed to load: a new one (another width or scale) is tried (review L6).
+  const [failed, setFailed] = useState<string | null>(null);
   const ratio = block.asset.height / block.asset.width;
   // The ink with the picture 1 wide (`box` ink is shares of the picture's drawn frame).
   const unit = useMemo(() => lines.map((l) => placeLine(l, { width: 1, height: ratio })), [lines, ratio]);
@@ -44,16 +45,17 @@ export function PictureCrop({ block, lines, dimmed, draw, onWords }: Props) {
     return e && boxW > 0 ? pictureCrop(e, ratio, { width: boxW, height: PICTURE_H }) : null;
   }, [unit, ratio, boxW]);
   useEffect(() => onWords(block.alt), [block.alt, onWords]);
+  const url = crop && draw && access.pass ? pictureUrl(block.asset, crop.scale, PixelRatio.get(), access.pass) : null;
   const ink = crop && draw ? unit.map((l) => ({ line: l.line, width: l.width * crop.scale, points: l.points.map((p) => ({ x: crop.left + p.x * crop.scale, y: crop.top + p.y * crop.scale })) })) : null;
   return (
     <View pointerEvents="none" onLayout={(e) => setBoxW(e.nativeEvent.layout.width)} style={[styles.box, { backgroundColor: t.panel }]}>
-      {crop && draw && access.pass && !failed ? (
+      {crop && url && url !== failed ? (
         <Image
-          source={{ uri: pictureUrl(block.asset, crop.scale, PixelRatio.get(), access.pass) }}
+          source={{ uri: url }}
           style={[styles.picture, { left: crop.left, top: crop.top, width: crop.scale, height: crop.scale * ratio }]}
           resizeMode="cover"
           accessible={false}
-          onError={() => setFailed(true)}
+          onError={() => setFailed(url)}
         />
       ) : null}
       {ink ? <InkPainter lines={paintLines(ink, t)} width={Math.ceil(boxW)} height={PICTURE_H} opacity={dimmed ? DIMMED_OPACITY : undefined} /> : null}

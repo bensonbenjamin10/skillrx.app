@@ -1,6 +1,6 @@
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, CloseButton, Skeleton, type Bone } from '@skillrx/ui';
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../NoteToast';
 import type { HighlightsStatus } from '../rx/useHighlights';
@@ -105,9 +105,30 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
     }, 120);
     return () => clearTimeout(id);
   }, [filter]);
-  // The rows near the view: an ink row paints its ink only then (R1-178).
+  // The rows near the view: an ink row paints its ink only then (R1-178). Worked out once a frame, after the rows'
+  // layouts and scrolls of that frame, so opening My marks redraws the list once, not once per row (review M4).
   const [near, setNear] = useState<ReadonlySet<string>>(() => new Set());
-  const look = () => setNear((had) => nearRows(spans.current, view.current, had) ?? had);
+  const frameId = useRef<number | null>(null);
+  const look = () => {
+    if (frameId.current !== null) return;
+    frameId.current = requestAnimationFrame(() => {
+      frameId.current = null;
+      setNear((had) => nearRows(spans.current, view.current, had) ?? had);
+    });
+  };
+  useEffect(
+    () => () => {
+      if (frameId.current !== null) cancelAnimationFrame(frameId.current);
+    },
+    [],
+  );
+  // One function for every row, so a memoized row draws again only when its own props change (review M4).
+  const opened = useRef(onOpen);
+  opened.current = onOpen;
+  const removed = useRef(onRemove);
+  removed.current = onRemove;
+  const openRow = useCallback((r: MarkRow) => opened.current(r), []);
+  const removeRow = useCallback((r: MarkRow, byKeys: boolean) => removed.current(r, byKeys), []);
   const laidOut = (rowId: string, y: number, h: number) => {
     spans.current.set(rowId, { y, h });
     look();
@@ -165,7 +186,7 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
             {filter !== 'all' && shown.length === 0 ? <Text style={[styles.none, { color: t.muted }]}>{emptyLine(filter)}</Text> : null}
             {shown.map((r) => (
               <View key={r.id} onLayout={(e) => laidOut(r.id, e.nativeEvent.layout.y, e.nativeEvent.layout.height)}>
-                <MarkRowView row={r} near={near.has(r.id)} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
+                <MarkRowView row={r} near={near.has(r.id)} lit={lit?.id === r.id ? lit : null} onOpen={openRow} onRemove={removeRow} />
               </View>
             ))}
           </>

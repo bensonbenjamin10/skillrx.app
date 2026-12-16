@@ -27,14 +27,47 @@ export const GAP_SHARE = 0.2;
 /** How the block's words stood when she wrote: the reader's note face at her text size, in the width she wrote at. */
 export interface PageText {
   width: number;
+  /** The note face as `Prose` set it (17/27 or 18/29), before her text size. */
+  base: { size: number; line: number };
+  textScale: number;
+  /** The face times her text size: the page's px. */
   size: number;
   line: number;
 }
 
-/** The page as written in `frame`: Prose is 17/27 on a phone and 18/29 on a tablet, times her text size then. */
-export function pageText(frame: InkFrameEntry, block: string): PageText {
-  const base = frame.device === 'phone' ? typeScale.note : typeScale.noteLarge;
-  return { width: writtenWidth(frame, block), size: base.size * frame.textScale, line: base.line * frame.textScale };
+/**
+ * The page as written in `frame`. `Prose` sets 17/27 in the reader's phone layout class and 18/29 otherwise, and that
+ * class is the window's (a phone on its side is the tablet's class, review M1), which a frame does not record. A frame
+ * from a reader with Contents (`device: 'tablet'`) was never in the phone's class; for the rest, the column's width says
+ * which (`phoneColumn`: the layout seam's `readerColumnIsPhone`).
+ */
+export function pageText(frame: InkFrameEntry, block: string, phoneColumn: (width: number) => boolean): PageText {
+  const base = frame.device === 'phone' && phoneColumn(frame.width) ? typeScale.note : typeScale.noteLarge;
+  return { width: writtenWidth(frame, block), base, textScale: frame.textScale, size: base.size * frame.textScale, line: base.line * frame.textScale };
+}
+
+/** A guess at the paragraph's line count before it is laid out (review L1): `chars` at about half an em each. */
+export function guessLines(chars: number, page: Pick<PageText, 'width' | 'size'>): number {
+  return page.width > 0 ? Math.max(1, Math.ceil((chars * AVERAGE_ADVANCE * page.size) / page.width)) : 1;
+}
+const AVERAGE_ADVANCE = 0.5;
+
+/** Which part of the page's width a row shows (`x0`, page px), and whether words are cut at its left or right edge. */
+export interface CropX {
+  x0: number;
+  fadeLeft: boolean;
+  fadeRight: boolean;
+}
+
+/**
+ * Across (review H1): a row shows `room` page px of a page `pageWidth` wide, at the board's scale. It starts at the
+ * line's start where the ink and `pad` past it fit there; otherwise it is moved right just enough to show them, and
+ * ink wider than the row is shown from its left edge (`pad` before it). It never runs past the page's end.
+ */
+export function cropX(ink: { minX: number; maxX: number } | null, pageWidth: number, room: number, pad: number): CropX {
+  const most = Math.max(0, pageWidth - room);
+  const x0 = !ink || most === 0 ? 0 : Math.min(most, Math.max(0, Math.min(ink.maxX + pad - room, ink.minX - pad)));
+  return { x0, fadeLeft: x0 > 0, fadeRight: x0 + room < pageWidth - 0.5 };
 }
 
 /** The frame the row lays the words out in: the one most of the block's lines were written in (ties: the later one). */
@@ -50,10 +83,10 @@ export function cropFrame(lines: readonly InkLine[]): InkFrameEntry | null {
 }
 
 /** Lines written at the same page as `frame` (width, text size, device, platform, typography): drawn on its words. */
-export function sameLayout(lines: readonly InkLine[], frame: InkFrameEntry, block: string): InkLine[] {
-  const page = pageText(frame, block);
+export function sameLayout(lines: readonly InkLine[], frame: InkFrameEntry, block: string, phoneColumn: (width: number) => boolean): InkLine[] {
+  const page = pageText(frame, block, phoneColumn);
   return lines.filter((l) => {
-    const p = pageText(l.frame, block);
+    const p = pageText(l.frame, block, phoneColumn);
     return l.frame.platform === frame.platform && l.frame.layout === frame.layout && Math.abs(p.width - page.width) <= 1 && p.size === page.size && p.line === page.line;
   });
 }
@@ -181,10 +214,16 @@ export function wordsUnder(words: readonly WordBox[], strokes: readonly { points
   return picked.length > MOST_WORDS ? `${picked.slice(0, MOST_WORDS).join(' ')}…` : picked.join(' ');
 }
 
-/** What a screen reader hears for an ink row (board: "Your ink on: two separate blood cultures"), with where it is. */
+/**
+ * What a screen reader hears for an ink row (board: "Your ink on: two separate blood cultures"), with where it is. Ink
+ * written on an earlier version is not read by today's words, which it was never on (review L3): it is said to be on
+ * the earlier version. A picture row's heading names the picture first ("Your ink · Picture · Echocardiography").
+ */
 export function inkSaid(what: { kind: 'words' | 'margin' | 'picture'; words: string }, heading: string, changed: boolean): string | null {
+  const parts = heading.split(' · ').slice(1);
+  const where = what.kind === 'picture' && parts[0] === PICTURE ? parts.slice(1) : parts;
+  if (changed && what.kind !== 'picture') return [what.kind === 'margin' ? 'Margin note beside an earlier version of this paragraph' : 'Your ink on an earlier version of this paragraph', ...where].join(' · ') + `. ${EARLIER_OPEN}`;
   if (!what.words) return null;
-  const where = heading.split(' · ').slice(1).filter((p) => p !== PICTURE);
   const said = what.kind === 'margin' ? `Margin note beside: ${what.words}` : what.kind === 'picture' ? `Your ink on the picture: ${what.words}` : `Your ink on: ${what.words}`;
   return [said, ...where].join(' · ') + (changed ? `. ${EARLIER}` : '');
 }
@@ -193,3 +232,5 @@ export function inkSaid(what: { kind: 'words' | 'margin' | 'picture'; words: str
 export const PICTURE = 'Picture';
 /** The line under changed ink (board MarksInk, the last row). */
 export const EARLIER = 'Written on an earlier version of this paragraph. Open it to see it as written.';
+/** Its second sentence, said after a changed row's own line. */
+export const EARLIER_OPEN = 'Open it to see it as written.';

@@ -1,4 +1,4 @@
-import { GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type Layout } from './layout';
+import { BREAKPOINTS, GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type Layout } from './layout';
 
 /**
  * The note reader's frame (boards "Reader, tablet", "Reader, web" and ReaderLayout): a section list on the left and a
@@ -189,4 +189,17 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'none' : room ? 'toggle' : 'drawer';
   const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
   return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth, contents !== 'none'), rx, rxWidth: 0, marginLeft: columnLeft - sectionsWidth, marginRight: width - (open ? panelWidth : 0) - columnLeft - contentWidth };
+}
+
+/**
+ * Whether a reader column `columnWidth` wide was drawn in the phone's layout class, from the column alone (R1-178 M1:
+ * My marks lays an ink frame's words out again, and a frame records the column's width, not the window's). A phone's
+ * column is its window less the gutters and the mark lane, so a column is a phone's only where the window it implies
+ * is under the tablet breakpoint: up to 545 wide. A window 600 to 609 wide (a narrow split, a small phone on its side)
+ * gives a column of 536 to 545 in the tablet's class, which this reads as a phone's: the frame's `device: 'tablet'`
+ * (the reader had Contents, so it was never the phone's class) settles those it can.
+ */
+export function readerColumnIsPhone(columnWidth: number): boolean {
+  const probe = BREAKPOINTS.tablet - 1;
+  return layoutClassFor(columnWidth + probe - readerLayoutFor(probe).contentWidth) === 'phone';
 }

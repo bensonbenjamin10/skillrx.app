@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { READER_TABLE, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, topShift } from './readerLayout';
+import { READER_TABLE, readerColumnIsPhone, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, topShift } from './readerLayout';
 
 describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
@@ -256,3 +256,17 @@ describe('the margins beside the column (pen margin boards, D-86)', () => {
     expect(readerLayoutFor(390)).toMatchObject({ marginLeft: 34, marginRight: 20 });
   });
 });
+
+describe('the layout class a reader column was drawn in, from its width alone (R1-178 M1)', () => {
+  it('is a phone’s only where the window it implies is under the tablet breakpoint', () => {
+    expect(readerColumnIsPhone(readerLayoutFor(390).contentWidth)).toBe(true);
+    expect(readerColumnIsPhone(readerLayoutFor(599).contentWidth)).toBe(true);
+    // A phone on its side (844 × 390) and a tablet upright draw the tablet's column, 600.
+    expect(readerLayoutFor(844, false, 390, false)).toMatchObject({ layoutClass: 'tablet', contents: 'none', contentWidth: 600 });
+    expect(readerColumnIsPhone(readerLayoutFor(844, false, 390, false).contentWidth)).toBe(false);
+    expect(readerColumnIsPhone(readerLayoutFor(800, false, 1280, false).contentWidth)).toBe(false);
+    // A small phone on its side, 640 wide: 576, the tablet's class.
+    expect(readerColumnIsPhone(readerLayoutFor(640, false, 360, false).contentWidth)).toBe(false);
+  });
+});
+

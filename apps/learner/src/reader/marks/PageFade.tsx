@@ -6,18 +6,18 @@ const WEB = Platform.OS === 'web';
 const STEPS = 6;
 
 /**
- * The page's colour fading in over what runs on under it (board MarksInk: long lines fade out at the right, the crop's
- * foot fades out). `side`: the edge it fades towards. On the web a CSS gradient; in the apps stepped bands. Takes no touch.
+ * The page's colour fading in over what runs on under it (board MarksInk: long lines fade out where they are cut, the
+ * crop's foot fades out). `side`: the edge it fades towards. On the web a CSS gradient; in the apps stepped bands. Takes no touch.
  */
-export function PageFade({ side, color, style }: { side: 'right' | 'bottom'; color: string; style: StyleProp<ViewStyle> }) {
+export function PageFade({ side, color, style }: { side: 'left' | 'right' | 'bottom'; color: string; style: StyleProp<ViewStyle> }) {
   if (WEB) {
     const image = { backgroundImage: `linear-gradient(to ${side}, ${withAlpha(color, 0)}, ${color})` } as object;
     return <View pointerEvents="none" style={[style, image]} />;
   }
   return (
-    <View pointerEvents="none" style={[style, { flexDirection: side === 'right' ? 'row' : 'column' }]}>
+    <View pointerEvents="none" style={[style, { flexDirection: side === 'bottom' ? 'column' : 'row' }]}>
       {Array.from({ length: STEPS }, (_, i) => (
-        <View key={i} style={{ flex: 1, backgroundColor: color, opacity: (i + 1) / STEPS }} />
+        <View key={i} style={{ flex: 1, backgroundColor: color, opacity: (side === 'left' ? STEPS - i : i + 1) / STEPS }} />
       ))}
     </View>
   );
