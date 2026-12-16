@@ -13,7 +13,7 @@ import type { NoteInkSource } from '../useNoteInk';
 import { LiveInk } from './LiveInk';
 import { createPenLive } from './live';
 import { loadPenSeen, savePenSeen } from '../../prefs';
-import { erasedWords, fingerLine, PEN_START, penMode } from './mode';
+import { erasedWords, fingerLine, fingerOffSaid, PEN_START, penMode } from './mode';
 import { shownAfter } from './showInk';
 import { PenArea } from './PenArea';
 import { PenBar } from './PenBar';
@@ -53,6 +53,8 @@ export interface ReaderPen {
 const EMPTY: ReadonlySet<string> = new Set();
 const NO_ORIGINS = createRegistry<InkOrigin>();
 const noop = () => {};
+/** "Draw with a finger is off" has been said this session (review L1): once is enough. */
+let fingerOffTold = false;
 
 /**
  * The pen in the reader (R1-167; boards PenTablet, PenPortrait, PenPhone, PenStates). The tools open when a pen first
@@ -108,14 +110,22 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     });
     return () => void (live = false);
   }, []);
+  const modeNow = useRef(mode);
+  modeNow.current = mode;
   const penUsed = useCallback(() => {
     if (phone) return;
+    // The switch turning off is said, once a session, on the reader's line (which a screen reader hears too): review L1.
+    const said = fingerOffTold ? null : fingerOffSaid(modeNow.current);
+    if (said) {
+      fingerOffTold = true;
+      say({ kind: 'toast', text: said });
+    }
     act({ kind: 'penUsed' });
     if (seen.current) return;
     seen.current = true;
     setPenSeen(true);
     void savePenSeen();
-  }, [phone]);
+  }, [phone, say]);
   // Android's Back puts the pen away first (UX exit guards); the note is left with the next Back.
   useEffect(() => {
     if (!mode.open) return;

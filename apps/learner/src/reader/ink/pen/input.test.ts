@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HOVER_HOLD_MS, HOVER_NEAR_MS, nearHover, penHovering, pointerOf, restsAt, STRAY_DOT_PX, strayDot } from './input';
-import { FINGER_HINT, FINGER_OFF_HERE, fingerLine, PEN_START, penHint, penMode } from './mode';
+import { FINGER_HINT, FINGER_OFF_HERE, FINGER_OFF_SAID, fingerLine, fingerOffSaid, PEN_START, penHint, penMode } from './mode';
 import { toolOf } from './toolPort';
 
 describe('pen or finger, per pointer (H1)', () => {
@@ -121,6 +121,12 @@ describe('PenTouch (R1-173): hovering, when unsure, stray dots, and the finger s
     expect(penMode(on, { kind: 'penUsed' })).toMatchObject({ open: true, finger: false });
     const off = penMode(PEN_START, { kind: 'penTouched' });
     expect(penMode(off, { kind: 'penUsed' })).toBe(off);
+  });
+
+  it('says so when a pen turns the switch off, and says nothing when it was off already (review L1)', () => {
+    expect(fingerOffSaid(penMode(PEN_START, { kind: 'finger', on: true }))).toBe(FINGER_OFF_SAID);
+    expect(FINGER_OFF_SAID).toBe('Draw with a finger is off: a pen is in use.');
+    expect(fingerOffSaid(penMode(PEN_START, { kind: 'penTouched' }))).toBeNull();
   });
 
   it('the Aa row says why it is off on a tablet that has seen a pen, and how it works everywhere else', () => {

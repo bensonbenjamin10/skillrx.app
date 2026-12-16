@@ -68,3 +68,9 @@ export const FINGER_OFF_HERE = 'Off on this tablet: a pen has been used here. Tu
  * switch is off and says why, until she turns it on. A phone, or a tablet that has never seen a pen, says how it works.
  */
 export const fingerLine = (a: { tablet: boolean; penSeen: boolean; on: boolean }): string => (a.tablet && a.penSeen && !a.on ? FINGER_OFF_HERE : FINGER_HINT);
+
+/** Said once a session when a pen turns "Draw with a finger" off (review L1): the switch never flips without a word. */
+export const FINGER_OFF_SAID = 'Draw with a finger is off: a pen is in use.';
+
+/** What a pen's use says about the finger switch: the line when it turns it off, null when it was off already. */
+export const fingerOffSaid = (m: Pick<PenMode, 'finger'>): string | null => (m.finger ? FINGER_OFF_SAID : null);

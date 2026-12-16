@@ -36,8 +36,9 @@ export function MarkFilterChips({ on, onPick }: { on: MarkFilter; onPick: (f: Ma
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  // 32 tall, its touch 44 with the slop above and below (the board's chips are small pills over the list).
-  chip: { minHeight: touchTarget - 12, justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.pill },
+  // 32 tall, its touch 44 with the slop above and below (the board's chips are small pills over the list); at least 44
+  // wide, so the narrowest ("All") is a full touch target too (review L4).
+  chip: { minHeight: touchTarget - 12, minWidth: touchTarget, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.pill },
   pressed: { opacity: 0.7 },
   text: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   chosen: { fontFamily: font.uiSemibold },

@@ -75,16 +75,41 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
   const spans = useRef(new Map<string, { y: number; h: number }>());
   const view = useRef({ y: 0, h: 0 });
   const litId = lit?.id;
+  /** A lit row waiting for the list to be laid out again with every row (review L5). */
+  const pending = useRef<string | null>(null);
+  const scrollToRow = (rowId: string) => {
+    const row = spans.current.get(rowId);
+    const y = row ? nudge(row, view.current) : null;
+    if (y !== null) scroller.current?.scrollTo({ y, animated: true });
+  };
   useEffect(() => {
     if (!litId) return;
-    setFilter('all');
-    const id = setTimeout(() => {
-      const row = spans.current.get(litId);
-      const y = row ? nudge(row, view.current) : null;
-      if (y !== null) scroller.current?.scrollTo({ y, animated: true });
-    }, 60);
+    // A chip on: the list goes back to All first, and the row is scrolled to once it is laid out there (its `onLayout`),
+    // never from where it stood before (review L5).
+    if (filter !== 'all') {
+      pending.current = litId;
+      setFilter('all');
+      return;
+    }
+    const id = setTimeout(() => scrollToRow(litId), 60);
     return () => clearTimeout(id);
   }, [litId]);
+  useEffect(() => {
+    // A row whose place did not move under All gets no new layout: it is scrolled to after a moment instead.
+    if (filter !== 'all' || !pending.current) return;
+    const id = setTimeout(() => {
+      const rowId = pending.current;
+      pending.current = null;
+      if (rowId) scrollToRow(rowId);
+    }, 120);
+    return () => clearTimeout(id);
+  }, [filter]);
+  const laidOut = (rowId: string, y: number, h: number) => {
+    spans.current.set(rowId, { y, h });
+    if (pending.current !== rowId || filter !== 'all') return;
+    pending.current = null;
+    scrollToRow(rowId);
+  };
   // One card for the list's three states with nothing to list (board PenStates, "My marks, nothing yet").
   const said = (title: string, body: string, action?: { label: string; onPress: () => void }) => (
     <View style={[styles.state, { backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
@@ -128,7 +153,7 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
             {chips ? <MarkFilterChips on={filter} onPick={setFilter} /> : null}
             {filter !== 'all' && shown.length === 0 ? <Text style={[styles.none, { color: t.muted }]}>{emptyLine(filter)}</Text> : null}
             {shown.map((r) => (
-              <View key={r.id} onLayout={(e) => spans.current.set(r.id, { y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
+              <View key={r.id} onLayout={(e) => laidOut(r.id, e.nativeEvent.layout.y, e.nativeEvent.layout.height)}>
                 <MarkRowView row={r} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
               </View>
             ))}
