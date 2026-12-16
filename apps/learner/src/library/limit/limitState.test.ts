@@ -80,3 +80,16 @@ describe('a tap on a note (rule 3, the gate)', () => {
     expect(gateMove(ready(limit), 'mitral', at + RESET_GRACE_MS + 1)).toBe('limit');
   });
 });
+
+describe('a tap at the limit waits for the plans read ahead (R1-179 follow-up)', () => {
+  it('holds a held note until the plans are back, then opens the limit sheet', () => {
+    const s = { phase: 'ready', meter: limit, day } as LimitState;
+    expect(gateMove(s, 'dka', now, false)).toBe('hold');
+    expect(gateMove(s, 'dka', now, true)).toBe('limit');
+  });
+  it('never holds a note that opens: the taster, free reading, or just past the reset', () => {
+    expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'fuo', now, false)).toBe('open');
+    expect(gateMove({ phase: 'ready', meter: free, day: null } as LimitState, 'dka', now, false)).toBe('open');
+    expect(gateMove({ phase: 'ready', meter: limit, day } as LimitState, 'dka', Date.parse(reset) + 1000, false)).toBe('open');
+  });
+});

@@ -63,9 +63,16 @@ export const shownLimit = (s: LimitState): LibraryLimit | null => (s.phase === '
 /**
  * What a tap on a note does (rule 3): `hold` until the list is known, `limit` (the limit sheet, never the note) for a
  * held note, else `open`. Just past the reset (`RESET_GRACE_MS`) the note opens and the reader asks the server; later,
- * a limit the server still says (this device's clock ahead, review L1) holds again.
+ * a limit the server still says (this device's clock ahead, review L1) holds again. `plansReady`: the plans read ahead
+ * at the limit are back; until then a tap that would open the limit sheet is held too, so the sheet opens whole (a tap
+ * on Library Home's Continue card can come before the limit is known, R1-179 follow-up).
  */
-export function gateMove(s: LimitState, slug: string, now: number): 'open' | 'limit' | 'hold' {
+export function gateMove(s: LimitState, slug: string, now: number, plansReady = true): 'open' | 'limit' | 'hold' {
+  const move = gateOf(s, slug, now);
+  return move === 'limit' && !plansReady ? 'hold' : move;
+}
+
+function gateOf(s: LimitState, slug: string, now: number): 'open' | 'limit' | 'hold' {
   if (s.phase !== 'ready') return 'hold';
   const limit = libraryLimitOf(s.meter);
   if (!limit) return 'open';

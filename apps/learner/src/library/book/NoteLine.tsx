@@ -26,13 +26,14 @@ export const NOTE_ROW = 80;
 export function NoteLine({ note, hideHighYield, onPress, selected }: { note: LibraryNoteRow; hideHighYield: boolean; onPress: () => void; selected?: boolean }) {
   const tag = note.highYield && !hideHighYield;
   const phone = useAppLayout().layoutClass === 'phone';
-  const meta = noteMetaRuns(note, tag && phone);
   // Beside the pane (two columns) a row chooses what the pane shows; the chosen row pressed again opens the note.
   const picks = selected !== undefined;
   const ink = useInkCount(note.slug);
   const label = ink ? `${noteLabel(note, tag)} ${inkCountLabel(ink)}.` : noteLabel(note, tag);
   // At the daily limit (R1-179, rule 2): a clock chip with the reset time in place of the chevron; a tap shows the limit.
   const until = useRowLimit(note.slug);
+  // On a phone the chip takes the room of the checks count (design pass L1); a screen reader still hears it all.
+  const meta = noteMetaRuns(note, tag && phone, !!until && phone);
   const hint = until && (!picks || selected) ? `Opens at ${until}. Shows today’s free minutes` : !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
   return (
     <Pressable

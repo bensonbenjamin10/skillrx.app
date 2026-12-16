@@ -72,7 +72,9 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   const limit = useMemo(() => (on ? { minutes, resetsAt: resetAt } : null), [on, minutes, resetAt]);
   const due = state.day?.due ?? 0;
   const taster = state.day?.taster ?? null;
-  useWarmPlans(limit !== null);
+  const plansReady = useWarmPlans(limit !== null);
+  const warm = useRef(plansReady);
+  warm.current = plansReady;
   // Free time comes back at the reset: the meter is read again then, and again with a backoff while the server still
   // says limit past it (this device's clock ahead, review L1).
   const [tries, setTries] = useState({ at: resetAt, n: 0 });
@@ -92,19 +94,20 @@ export function useLibraryLimit(openLimit: (m: Meter, due: number) => void) {
   /** Opens a note, or the limit sheet when the note is held at the limit; before the list is known, the tap waits. */
   const gate: Gate = useCallback(
     (slug, open) => {
-      const move = gateMove(now.current, slug, Date.now());
+      const move = gateMove(now.current, slug, Date.now(), warm.current);
       if (move === 'hold') pending.current = { slug, open };
       else if (move === 'limit') openAt(now.current.meter);
       else open();
     },
     [openAt],
   );
+  // A held tap runs once the list is known (and, at the limit, the plans are back).
   useEffect(() => {
     const p = pending.current;
     if (state.phase !== 'ready' || !p) return;
     pending.current = null;
     gate(p.slug, p.open);
-  }, [state.phase, gate]);
+  }, [state.phase, gate, plansReady]);
   const plans = useCallback(() => openAt(now.current.meter), [openAt]);
   const preview = useCallback(
     (slug: string): ReactNode => (limit && heldAtLimit(slug, limit, taster) ? <PreviewLimit limit={limit} due={due} onPlans={plans} /> : null),

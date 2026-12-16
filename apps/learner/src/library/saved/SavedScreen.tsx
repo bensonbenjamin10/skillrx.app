@@ -19,6 +19,7 @@ import { LibraryHead } from "../LibraryHead";
 import { LibrarySwitch } from "../LibrarySwitch";
 import { useMeanwhileSubject } from "../useMeanwhileSubject";
 import { useTabBack } from "../useTabBack";
+import { useLibraryLimit } from "../limit/useLibraryLimit";
 import { filterFrom, labelOf, shownItems, type SavedKindPick } from "./model";
 import { SavedList } from "./SavedList";
 import { SavedOpen } from "./SavedOpen";
@@ -52,9 +53,11 @@ export function SavedScreen() {
   const [finding, setFinding] = useState(false);
   const [opened, setOpened] = useState<string | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
-  const { nav, sheets, banner } = useAppChrome("library", null, () =>
-    router.replace("/library"),
-  );
+  // A note opened from Saved goes through the Library's daily-limit gate (R1-179 follow-up), read again on subscribing.
+  const reloadLimit = useRef<() => void>(() => undefined);
+  const { nav, sheets, banner, openLimit } = useAppChrome("library", null, () => router.replace("/library"), () => reloadLimit.current());
+  const { gate, reload } = useLibraryLimit(openLimit);
+  reloadLimit.current = reload;
   usePageTitle("Saved");
   useTabBack();
   const cancel = useCallback(() => {
@@ -135,7 +138,7 @@ export function SavedScreen() {
       onOpen={() => {
         // The sheet (a modal) goes before the reader comes (review H3).
         setOpened(null);
-        setTimeout(() => openNote(i), !two && Platform.OS === "ios" ? 400 : 0);
+        setTimeout(() => gate(i.topic.slug, () => openNote(i)), !two && Platform.OS === "ios" ? 400 : 0);
       }}
       onRemove={() => removal.remove(i)}
       onChange={change}
@@ -242,10 +245,9 @@ export function SavedScreen() {
             onToday={
               today
                 ? () =>
-                    router.push({
-                      pathname: "/topic/[slug]",
-                      params: { slug: today.slug },
-                    })
+                    gate(today.slug, () =>
+                      router.push({ pathname: "/topic/[slug]", params: { slug: today.slug } }),
+                    )
                 : null
             }
           />

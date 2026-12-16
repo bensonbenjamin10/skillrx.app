@@ -351,8 +351,12 @@ client guesses (review of R1-179, recorded):** the app decides which notes the L
 but a taster it knows from Today (M2; waiting on a server field on `LibraryNoteRow`, `taster` or a per-row `meterFree`,
 requested from the server thread). The server opens more than that: the taster always, and in every note the part the
 doctor already reached (`TopicMeter`), while the Library holds a note already read or part-read too, as the boards draw
-it (deviation 2, D-89; Benson to confirm). Home's Continue card and Library-wide Find still open the note, which stops at
-once (a recorded follow-up, a gap on spine step 12).
+it (deviation 2, D-89; Benson to confirm). Every way into a note from the Library tab goes through the same gate: a part's
+rows, preview and Find, and also Library Home's Continue card, Find (rows, hits, the chapter card, the two-column
+preview's Open), the stand pane's notes and the empty view's "today's note", and Saved's "Open in note" (R1-179
+follow-up). At the limit the sheet opens at once and the note never loads; a tap made before the meter, Today's count
+and the plans read ahead have answered waits for them (at most `LIMIT_HOLD_MS` for the plans). Home lists parts, so it
+draws no panel.
 
 ## Not here yet
 

@@ -12,8 +12,8 @@ const openNote = (slug: string) => router.push({ pathname: '/topic/[slug]', para
 /**
  * A note found by Find, previewed beside the results on two columns (board LibFindWeb, design pass M3): its part is
  * read (the same read as the part's own page, so going there costs nothing more) and the note's preview stands where
- * the pane is. Find stays as it was; ✕ puts the pane back. At the daily limit, inside a part, its Open goes through the
- * part's gate and its foot is the limit's (rules 3 and 4; review M1).
+ * the pane is. Find stays as it was; ✕ puts the pane back. At the daily limit its Open goes through the screen's gate
+ * and its foot is the limit's (rules 3 and 4; review M1, and on Library Home the R1-179 follow-up).
  */
 export function FoundNote({ subject, part, slug, onClose }: { subject: string | null; part: number; slug: string; onClose: () => void }) {
   const { load, retry } = useLibraryPart(subject, part);

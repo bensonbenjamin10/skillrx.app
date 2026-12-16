@@ -6,8 +6,9 @@ export type Gate = (slug: string, open: () => void) => void;
 
 /**
  * The daily limit as a part's notes see it (R1-179): the server's limit and the taster, which always opens, the gate
- * every note opening in the part goes through (its rows, its preview, and Find inside it, review M1), and the preview's
- * foot at the limit (rule 4). Outside a part (Library-wide Find) nothing is held: the note opens and the reader stops.
+ * every note opening goes through (a part's rows, its preview and Find inside it, review M1; Library Home's Continue
+ * card, Find and pane, and Saved, the R1-179 follow-up), and the preview's foot at the limit (rule 4). The default, with
+ * no screen's limit around it, holds nothing.
  */
 export interface RowsLimit {
   limit: LibraryLimit | null;

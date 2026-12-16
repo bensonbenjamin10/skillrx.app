@@ -5,6 +5,7 @@ import { useWhenBackOnline } from '../network/useOnline';
 import { useSession } from '../session/context';
 import { loadFailureOf } from '../states/failure';
 import { keepLoad, lastLoad } from '../states/lastLoad';
+import { LIMIT_HOLD_MS } from './limitView';
 
 const KEY = 'plans';
 
@@ -48,12 +49,25 @@ export function usePlans(open: boolean) {
   return { load, retry };
 }
 
-/** At the limit, the plans are read ahead, so the limit sheet opens on them (review H1). */
-export function useWarmPlans(active: boolean): void {
+/**
+ * At the limit, the plans are read ahead, so the limit sheet opens on them (review H1). True once that read is done
+ * (held, or failed: the sheet then offers Try again), not needed, or after `LIMIT_HOLD_MS`; a tap at the limit waits for it.
+ */
+export function useWarmPlans(active: boolean): boolean {
   const { client, doctor } = useSession();
   const who = doctor?.id;
+  const [done, setDone] = useState(0);
   useEffect(() => {
     if (!active || lastLoad<PlansResponse>(KEY, who)) return;
-    client.billing.plans().then((data) => keepLoad(KEY, who, data), () => undefined);
+    let live = true;
+    const settle = () => live && setDone((n) => n + 1);
+    client.billing.plans().then((data) => keepLoad(KEY, who, data), () => undefined).then(settle);
+    // A slow read holds a tap no longer than the limit's own hold; the sheet then loads its plans itself.
+    const cap = setTimeout(settle, LIMIT_HOLD_MS);
+    return () => {
+      live = false;
+      clearTimeout(cap);
+    };
   }, [client, who, active]);
+  return !active || done > 0 || !!lastLoad<PlansResponse>(KEY, who);
 }
