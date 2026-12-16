@@ -10,7 +10,7 @@ export function NextSteps({ freeMinutes }: { freeMinutes: number | null }) {
   const steps = [
     { title: 'Tell us your exam', text: 'Where you stand, your exam and how long you have each night.' },
     { title: 'Read tonight’s note', text: free },
-    { title: 'Keep the path', text: 'Come back tomorrow and the next note is waiting. A plan removes the daily limit.' },
+    { title: 'Keep the path', text: 'Come back tomorrow and the next note is waiting. A plan removes the daily reading limit.' },
   ];
   return (
     <section aria-labelledby="next-title" className={`${ui.section} ${styles.section}`}>

@@ -10,7 +10,7 @@ import ui from './ui.module.css';
 export function StandDoors({ doors }: { doors: readonly Door[] }) {
   if (!doors.length) return null;
   return (
-    <section id="where-you-stand" aria-labelledby="stand-title" className={ui.section}>
+    <section id="where-you-stand" aria-labelledby="stand-title" className={`${ui.section} ${styles.section}`}>
       <div className={ui.wrap}>
         <div className={styles.head}>
           <p className={ui.kicker}>Where you stand</p>

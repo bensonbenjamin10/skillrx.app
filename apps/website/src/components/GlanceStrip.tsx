@@ -13,14 +13,13 @@ export function GlanceStrip({ live }: { live: { value: string; label: string } |
   ];
   return (
     <div className={styles.band}>
-      <dl className={styles.grid}>
+      <ul role="list" className={styles.grid}>
         {facts.map((f) => (
-          <div key={f.value} className={styles.fact}>
-            <dt className={styles.value}>{f.value}</dt>
-            <dd className={styles.label}>{f.label}</dd>
-          </div>
+          <li key={f.value} className={styles.fact}>
+            <span className={styles.value}>{f.value}</span> <span className={styles.label}>{f.label}</span>
+          </li>
         ))}
-      </dl>
+      </ul>
     </div>
   );
 }

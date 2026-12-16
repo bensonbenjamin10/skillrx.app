@@ -1,7 +1,7 @@
 .band { background: var(--surface); border-bottom: 1px solid var(--page-border); }
 /* The column of ui.wrap, written out: the facts are the grid's own cells. */
 .grid {
-  margin: 0 auto; padding-inline: var(--gutter-phone);
+  margin: 0 auto; padding-block: 0; padding-inline: var(--gutter-phone); list-style: none;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (min-width: 600px) { .grid { padding-inline: var(--gutter-portrait); grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -14,7 +14,7 @@
   .fact:first-child { padding-left: 0; border-left: 0; }
 }
 @media (min-width: 1024px) { .fact, .fact:nth-child(odd) { padding: 28px 24px; } .fact:first-child { padding-left: 0; } }
-.value { font-family: var(--font-head), sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--ink); }
+.value { display: block; font-family: var(--font-head), sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--ink); }
 @media (min-width: 1024px) { .value { font-size: 24px; } }
-.label { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text); }
+.label { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--text); }
 @media (min-width: 600px) { .label { font-size: 14px; } }

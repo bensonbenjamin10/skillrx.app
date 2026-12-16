@@ -42,6 +42,8 @@ export function PlanPlanner({ initial, opening = initial, start, freeMinutes, wa
   useEffect(() => () => inflight.current?.abort(), []);
   // A door names a stage; the card asks for that stage's plan as if it were picked under "I am a".
   const latest = useRef({ choice, change });
+  // Doors hand a click to the card only once it listens; before that they follow their address.
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     latest.current = { choice, change };
   });
@@ -52,6 +54,7 @@ export function PlanPlanner({ initial, opening = initial, start, freeMinutes, wa
       if (typeof segment === 'string' && segment !== now.segment) void go({ ...now, segment });
     };
     window.addEventListener(STAGE_EVENT, onStage);
+    setReady(true);
     return () => window.removeEventListener(STAGE_EVENT, onStage);
   }, []);
 
@@ -81,9 +84,9 @@ export function PlanPlanner({ initial, opening = initial, start, freeMinutes, wa
   const plan = toPlanView(closed ? shown : preview);
   const heard = closed ? `${closed.picked.name} isn’t open yet.` : `${plan.headline} ${plan.toExam}.`;
   return (
-    <div className={styles.card}>
+    <div id="plan-card" className={styles.card} data-plan-ready={ready ? '' : undefined}>
       <div className={styles.headTight}>
-        <h2 className={styles.title}>Your plan</h2>
+        <h2 id="plan-card-title" tabIndex={-1} className={styles.title}>Your plan</h2>
         <p className={failed ? styles.error : styles.sub} role={failed ? 'alert' : undefined}>
           {failed ? 'That change didn’t load, so your plan is as it was.' : 'Change any answer and it updates.'}
         </p>

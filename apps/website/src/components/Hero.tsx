@@ -2,7 +2,6 @@ import type { PublicPathPreview } from '@skillrx/contracts';
 import type { AppLinks } from '../config';
 import { EXAMPLE_PLAN } from '../data/examples';
 import { footFor } from '../data/plan-view';
-import { BrandName } from './BrandName';
 import styles from './Hero.module.css';
 import { PenMark } from './PenMark';
 import { PlanCard } from './PlanCard';
@@ -35,7 +34,7 @@ export function Hero({ preview, opening, freeMinutes, links, waitlist = false }:
             Tell us your exam. <span className={styles.line}>We’ll plan <PenMark>every night</PenMark> <span className={styles.keep}>until it.</span></span>
           </h1>
           <p className={styles.lede}>
-            <BrandName /> lays the standard textbook of your specialty across the days you have left, one short note a
+            SkillRx lays the standard textbook of your specialty across the days you have left, one short note a
             night. Rx reads it with you and answers only from your notes.
           </p>
           <p className={styles.signoff}>

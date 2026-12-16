@@ -157,8 +157,8 @@ describe('the restyled home (boards of 17 Dec 2026)', () => {
     expect(t).toContain('Start from where you are.');
     expect(t).toContain('exit exam, paced to your year of residency.');
     expect(t).toContain('NEET PG, to your exam date.');
-    expect(html).toContain('href="/?stage=resident#plan"');
-    expect(html).toContain('href="/?stage=mbbs#plan"');
+    expect(html).toContain('href="/?stage=resident#plan-card"');
+    expect(html).toContain('href="/?stage=mbbs#plan-card"');
     expect(t).not.toMatch(/\bcoming\b|Surgery and O&amp;G/i);
   });
 

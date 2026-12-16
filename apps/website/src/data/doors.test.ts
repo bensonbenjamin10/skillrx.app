@@ -55,4 +55,9 @@ describe('the Rx slip’s Sig line', () => {
     expect(sigFor({ tonightMinutes: 12, upNext: next('21 Dec') })).toBe('one note tonight, 12 min. Then GI bleeding on 21 Dec.');
     expect(sigFor({ tonightMinutes: null, upNext: [] })).toBe('one note tonight.');
   });
+  it('counts the notes laid tonight and names the first one after them (30 minutes and up)', () => {
+    const upNext = [{ title: 'Community-acquired pneumonia', day: 'Tonight' }, { title: 'Infective endocarditis', day: 'Tue' }];
+    expect(sigFor({ tonightMinutes: 12, upNext })).toBe('two notes tonight. Then Infective endocarditis on Tuesday.');
+    expect(sigFor({ tonightMinutes: 12, upNext: upNext.slice(0, 1) })).toBe('two notes tonight.');
+  });
 });

@@ -41,6 +41,9 @@ export const siteColor = {
   pageBorder: '#EBE5DE', // card and band edges on paper
   ruleStrong: '#D0D5DD', // the Rx slip's edge and its dashed tear line, the plan rail
   sessionLine: '#2C3B52', // dividers between "The SkillRx way" points
+  amber: '#B45309', // the sample note's trap strip
+  amberText: '#9A4508',
+  amberTint: '#FFF7ED',
 } as const;
 
 /** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `nav`: the header's links fit from here. */

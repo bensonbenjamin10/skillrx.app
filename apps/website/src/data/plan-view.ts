@@ -81,6 +81,8 @@ export function slipLabel(p: PublicPathPreview): string {
   return [stage?.title, subject].filter(Boolean).join(' · ');
 }
 
+const COUNT: Record<number, string> = { 2: 'two', 3: 'three', 4: 'four' };
+
 const WEEKDAYS: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
 
 /**
@@ -88,8 +90,16 @@ const WEEKDAYS: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: '
  * The next topic is named by its title up to the colon; its day is the server's ("Thu", or "21 Dec" from a week on).
  */
 export function sigFor(plan: Pick<PlanView, 'tonightMinutes' | 'upNext'>): string {
-  const now = plan.tonightMinutes ? `one note tonight, ${plan.tonightMinutes}\u00a0min.` : 'one note tonight.';
-  const next = plan.upNext[0];
+  // From 30 minutes a night the server lays more than one note tonight: those lead Up next with day "Tonight".
+  const more = plan.upNext.findIndex((t) => t.day !== 'Tonight');
+  const extra = more === -1 ? plan.upNext.length : more;
+  const now =
+    extra > 0
+      ? `${COUNT[extra + 1] ?? extra + 1} notes tonight.`
+      : plan.tonightMinutes
+        ? `one note tonight, ${plan.tonightMinutes}\u00a0min.`
+        : 'one note tonight.';
+  const next = plan.upNext[extra];
   if (!next) return now;
   const name = next.title.split(':')[0]!.trim();
   const when = WEEKDAYS[next.day] ? `on ${WEEKDAYS[next.day]}` : /^\d/.test(next.day) ? `on ${next.day}` : next.day.toLowerCase();

@@ -97,6 +97,7 @@ describe('site tokens', () => {
     ['white on teal', '#FFFFFF', siteColor.teal],
     ['trap text on its tint', siteColor.trapText, siteColor.trapTint],
     ['muted on warm paper', siteColor.muted, siteColor.paperWarm],
+    ['amber text on its tint', siteColor.amberText, siteColor.amberTint],
     ['white on ink (the header button)', '#FFFFFF', siteColor.ink],
   ])('%s meets AA 4.5:1', (_n, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
