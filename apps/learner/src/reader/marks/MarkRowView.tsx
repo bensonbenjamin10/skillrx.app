@@ -1,6 +1,6 @@
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useReducedMotion } from '@skillrx/ui';
-import { useEffect, useRef, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { KeptTab } from '../rx/KeptTab';
 import { useReaderTheme } from '../theme';
@@ -18,6 +18,8 @@ interface Props {
   onOpen: () => void;
   /** `byKeys`: pressed from the keyboard (the web). */
   onRemove: (byKeys: boolean) => void;
+  /** The row is near the list's view: an ink row paints its ink and loads its picture (R1-178). */
+  near?: boolean;
 }
 
 /**
@@ -25,16 +27,19 @@ interface Props {
  * then the mark itself. Words stand on the highlight's yellow; a whole thing is named by what it is, after the yellow
  * tab it wears in the note, with Rx's line for it under the name. A highlight the note no longer has is a dashed row
  * that says so; a typed note is "Your note · <section>" over her words (R1-158); her ink is "Your ink · <section>" over
- * a small picture of it, with no Remove (R1-170). The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
+ * a crop of the page, the words with her ink on them, read out by those words (R1-170, R1-178), with no Remove. The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
  * the row's.
  */
-export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
+export function MarkRowView({ row, lit, onOpen, onRemove, near = true }: Props) {
   const t = useReaderTheme();
   const { body } = row;
   // A typed note is her words in the ink colour (the last branch below); one from an earlier version is dashed, as a changed mark.
   const gone = body.kind === 'note' ? !body.fits : body.kind === 'ink' ? body.changed : body.kind !== 'words' && body.kind !== 'thing';
   // Her ink is taken away on the note, with the eraser or the lasso, not here (R1-170): its row has no Remove.
   const removable = body.kind !== 'ink';
+  // An ink row is read out by the words her ink is on, once they are laid out (R1-178); until then by its heading.
+  const [said, setSaid] = useState<string | null>(null);
+  const spoken = said ?? spokenRow(row);
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;
@@ -75,7 +80,7 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
           </Text>
         </View>
       ) : body.kind === 'ink' ? (
-        <InkRowPreview block={body.block} changed={body.changed} margin={body.margin} />
+        <InkRowPreview block={body.block} changed={body.changed} margin={body.margin} heading={row.heading} draw={near} onSaid={setSaid} />
       ) : (
         <Text style={[styles.line, { color: t.ink }]}>{bodyLine(body)}</Text>
       )}
@@ -86,11 +91,11 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
     <View style={[styles.card, { backgroundColor: t.sheet, borderColor: t.sheetBorder }, gone && styles.dashed]}>
       <Animated.View pointerEvents="none" style={[styles.lit, { backgroundColor: t.tealTint, borderColor: t.tealLine, opacity: glow }]} />
       {row.opens ? (
-        <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spokenRow(row)}. Opens in the note`} onPress={onOpen} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
+        <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spoken}. Opens in the note`} onPress={onOpen} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
           {inside}
         </Pressable>
       ) : (
-        <View accessible accessibilityLabel={spokenRow(row)} style={styles.open}>
+        <View accessible accessibilityLabel={spoken} style={styles.open}>
           {inside}
         </View>
       )}

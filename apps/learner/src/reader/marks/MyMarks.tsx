@@ -8,6 +8,7 @@ import { readerButtons, useReaderTheme } from '../theme';
 import { emptyLine, filterRows, type MarkFilter } from './filter';
 import { MarkFilterChips } from './MarkFilterChips';
 import { countLine, nudge, type MarkRow } from './markRows';
+import { nearRows } from './near';
 import { MarkRowView } from './MarkRowView';
 import { ShowMyInk } from './ShowMyInk';
 import { useInkMarksHere } from './useInkMarks';
@@ -104,8 +105,12 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
     }, 120);
     return () => clearTimeout(id);
   }, [filter]);
+  // The rows near the view: an ink row paints its ink only then (R1-178).
+  const [near, setNear] = useState<ReadonlySet<string>>(() => new Set());
+  const look = () => setNear((had) => nearRows(spans.current, view.current, had) ?? had);
   const laidOut = (rowId: string, y: number, h: number) => {
     spans.current.set(rowId, { y, h });
+    look();
     if (pending.current !== rowId || filter !== 'all') return;
     pending.current = null;
     scrollToRow(rowId);
@@ -136,8 +141,14 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
         // While a toast stands over the list's foot, the last row can be scrolled clear of it.
         contentContainerStyle={[styles.list, { paddingHorizontal: pad }, toast ? styles.listUnderToast : null]}
         scrollEventThrottle={64}
-        onScroll={(e) => void (view.current.y = e.nativeEvent.contentOffset.y)}
-        onLayout={(e) => void (view.current.h = e.nativeEvent.layout.height)}
+        onScroll={(e) => {
+          view.current.y = e.nativeEvent.contentOffset.y;
+          look();
+        }}
+        onLayout={(e) => {
+          view.current.h = e.nativeEvent.layout.height;
+          look();
+        }}
       >
         {ink && WEB && status === 'ready' ? <Text style={[styles.web, { backgroundColor: t.meter, color: t.secondary }]}>{WEB_INK_LINE}</Text> : null}
         {status === 'loading' ? (
@@ -154,7 +165,7 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
             {filter !== 'all' && shown.length === 0 ? <Text style={[styles.none, { color: t.muted }]}>{emptyLine(filter)}</Text> : null}
             {shown.map((r) => (
               <View key={r.id} onLayout={(e) => laidOut(r.id, e.nativeEvent.layout.y, e.nativeEvent.layout.height)}>
-                <MarkRowView row={r} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
+                <MarkRowView row={r} near={near.has(r.id)} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
               </View>
             ))}
           </>

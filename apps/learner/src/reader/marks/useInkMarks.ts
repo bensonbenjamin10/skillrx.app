@@ -18,6 +18,8 @@ export interface InkMarks {
   /** Where each row's picture is drawn from (read by the rows themselves, only while My marks is open). */
   source: NoteInkSource;
   ratios: ReadonlyMap<string, number>;
+  /** Every block of the note on screen, by id: a row draws its block's words or picture (R1-178). */
+  blocks: ReadonlyMap<string, Block>;
   /** "Show my ink" is on. */
   shown: boolean;
   show: (on: boolean) => void;
@@ -82,10 +84,11 @@ function useInkMarksOn(source: NoteInkSource | null, blocks: readonly Block[], s
   const places = useMemo(() => placesOf(saved), [saved]);
   const rows = useMemo(() => inkRows(spotsOf(key), blocks, sections, everyIds, places), [key, blocks, sections, everyIds, places]);
   const ratios = useMemo(() => pictureRatios(every), [every]);
+  const byId = useMemo(() => new Map(every.map((b) => [b.id, b] as const)), [every]);
   const merge = useCallback((marks: readonly MarkRow[]) => withInk(marks, rows, blocks, sections), [rows, blocks, sections]);
   const off = !!source?.off;
   const show = source?.show ?? noop;
-  return useMemo(() => (source ? { rows, merge, source, ratios, shown: !off, show } : null), [source, rows, merge, ratios, off, show]);
+  return useMemo(() => (source ? { rows, merge, source, ratios, blocks: byId, shown: !off, show } : null), [source, rows, merge, ratios, byId, off, show]);
 }
 
 const useInkMarksOff = (_source: NoteInkSource | null, _blocks: readonly Block[], _sections: readonly Section[], _every: readonly Block[]): InkMarks | null => null;
