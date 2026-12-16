@@ -5,8 +5,7 @@ import { InkPreview } from '../reader/ink/InkPreview';
 import { DIMMED_OPACITY } from '../reader/ink/paint';
 import { asWritten } from '../reader/ink/preview';
 import { cardInkLabel } from './cardInk';
-import type { CardSource } from './source';
-import { useCardInk } from './useCardInk';
+import type { ShownInk } from './inkReads';
 
 /** The tallest her ink stands on a card's back: a line or two of handwriting. */
 const CARD_INK_MAX = 72;
@@ -16,13 +15,13 @@ const CARD_INK_MAX = 72;
  * card was made from, read-only and as written, on the note's cream with "From the note: <section>". The card's own
  * "Open in note" (under it on a phone; beside the card on a wide tablet and the web) goes to that paragraph. Nothing
  * when the card has no source block or she wrote nothing there. Phones, tablets and the web alike: the web reads ink.
+ * The recall screen reads the ink and decides it at the reveal (`useCardInk`); this only draws it.
  */
-export function CardInk({ slug, source }: { slug: string; source: CardSource }) {
-  const view = source.state === 'ready' ? source.view : null;
-  const ink = useCardInk(view ? slug : null, view?.block ?? null);
-  const placed = useMemo(() => (ink ? asWritten(ink.lines) : []), [ink]);
-  if (!view || !ink || !placed.length) return null;
-  const label = cardInkLabel(view.section);
+export function CardInk({ shown }: { shown: ShownInk }) {
+  const { ink, section } = shown;
+  const placed = useMemo(() => asWritten(ink.lines), [ink]);
+  if (!placed.length) return null;
+  const label = cardInkLabel(section);
   return (
     <View accessible accessibilityLabel={`Your ink. ${label}`} style={styles.box}>
       <Text style={styles.label}>{label}</Text>

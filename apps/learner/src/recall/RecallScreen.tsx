@@ -26,6 +26,7 @@ import { RxWhy } from './RxWhy';
 import { useCardMenu } from './useCardMenu';
 import { useCardSource } from './useCardSource';
 import { CardInk } from './CardInk';
+import { useCardInk } from './useCardInk';
 import { PEN_ON } from '../reader/ink/flag';
 import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
@@ -88,6 +89,8 @@ export function RecallScreen() {
   // With the pen (R1-173) the source block is read at every size: the card's back shows her ink on it.
   const source = useCardSource(card, split || side || PEN_ON);
   const turnKey = run && card ? `${card.id}:${run.answered}:${run.aside.length}` : '';
+  // Her ink on the card's source block (R1-173): read once per topic as the card shows, decided at the reveal (review M3).
+  const ink = useCardInk(PEN_ON && card ? card.topicSlug : null, source, turnKey, run?.revealed ?? false);
   const rx = useRx(run, card, turnKey, reveal);
   // Rx's slips are read once every rating has reached the server (and again when the line empties after being offline).
   const slips = useSessionRx(run?.sessionId ?? null, done && waiting === 0);
@@ -168,7 +171,7 @@ export function RecallScreen() {
       field={field}
       checked={checked}
       verdict={<RxWhy turn={rx.turn} onReport={onReportCheck} />}
-      ink={PEN_ON && run.revealed ? <CardInk slug={card!.topicSlug} source={source} /> : null}
+      ink={ink ? <CardInk shown={ink} /> : null}
     />
   );
   const cardMenu = <CardMenu open={menu.open} place={layout.menu} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;

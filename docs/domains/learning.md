@@ -1023,8 +1023,10 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   "One finger draws, two scroll". *Across the app* (phone, tablet and web; the web reads, never writes): My marks has
   chips All, Ink, Highlights, Notes over the list (`marks/filter.ts`; a lit row puts it back to All); a recall card's
   back shows her ink on the card's source block under the answer, read-only and as written, "From the note:
-  <section>" (`recall/cardInk.ts`, `useCardInk`: the note's `GET …/ink` once per topic while recall is open; with the
-  pen on the source block is read at every size, `useCardSource`), with the card's own "Open in note" going to that
+  <section>" (`recall/cardInk.ts`, `inkReads.ts`, `useCardInk`: the note's `GET …/ink` once per topic while recall is
+  open, asked by the recall screen as the card shows; whether a card shows ink is decided at the reveal, so ink that
+  arrives later never pushes the rating buttons down (review M3); with the pen on the source block is read at every
+  size, `useCardSource`), with the card's own "Open in note" going to that
   paragraph; nothing when the card has no source block or no ink there. A Library part's note rows show a pen and the
   number of parts of the note with her ink (`library/inkCounts.ts`, `useInkCounts`): today from each opened note's
   `GET …/ink/summary` (`blocks.length`), three at a time, kept a minute per doctor; **server change wanted** before
