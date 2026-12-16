@@ -32,10 +32,11 @@ const SIZES = new Map(RECTS.map((r) => [r.block, { width: r.width, height: r.hei
 const plan = (lines: Parameters<typeof planInk>[0]['lines']) => planInk({ lines, blocks: BLOCKS, every: EVERY, here: TABLET_HERE, sizes: SIZES, stale: false });
 
 /**
- * Narrative (R1-167): a doctor reading on her tablet takes her pen to the note. The tools open by themselves; she rings
- * three words and underlines two lines; one eraser sweep takes all three strokes ("3 strokes erased.", one Undo); Undo
- * brings them back, Redo takes them again; Done puts the pen away and a finger scrolls as before. Each step is a change
- * in the note's store, as part 3 will send it.
+ * Narrative (R1-167): a doctor reading on her tablet takes her pen to the note. The tools open by themselves, and a
+ * finger that scrolls right where the pen just hovered draws nothing; she rings three words and underlines two lines; one
+ * eraser sweep takes all three strokes ("3 strokes erased.", one Undo); Undo brings them back, Redo takes them again;
+ * Done puts the pen away and a finger scrolls as before. Each step is a change in the note's store, as part 3 will send
+ * it.
  */
 describe('a doctor writes on the note with her pen', () => {
   it('enter → draw → erase (one undo step) → undo → redo → Done', async () => {
@@ -47,6 +48,8 @@ describe('a doctor writes on the note with her pen', () => {
     mode = penMode(mode, { kind: 'penTouched' });
     expect(mode.open).toBe(true);
     expect(kinds([{ kind: 'down', touch: pt(100), reported: 'touch', near: false }, { kind: 'move', touches: [pt(200)] }, { kind: 'up', ids: [1], left: 0 }], mode)).toEqual(['fail']);
+    // She lifts the pen and scrolls with a finger right where it hovered: the tablet says it is a finger, so no ink.
+    expect(kinds([{ kind: 'down', touch: pt(100), reported: 'stylus', near: true, tool: 'finger' }, { kind: 'move', touches: [pt(200)] }, { kind: 'up', ids: [1], left: 0 }], mode)).toEqual(['fail']);
 
     // 2. She rings words in b-a and underlines two lines of b-b: three strokes, three changes, drawn over the words.
     const strokes = [

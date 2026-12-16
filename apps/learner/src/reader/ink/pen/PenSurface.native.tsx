@@ -16,6 +16,7 @@ import { measureOrigins, originsNear } from './measure';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
 import { eraseChange } from './steps';
+import { tools } from './toolAdapter';
 import { TOUCH_IDLE, touchStep, type Touch, type TouchEffect, type TouchEvent } from './touch';
 import type { PenWiring } from './wiring';
 import { logCode } from '../log';
@@ -41,8 +42,9 @@ const afterFrames = (n: number, run: () => void): void => void requestAnimationF
  * The pen's input adapter (R1-167, iOS and Android): with `GestureRoot`, the only code that loads Gesture Handler, and
  * only with the pen on (`PenArea.native.tsx`). It lies over the whole of the note's scroll content (the column, its
  * margins and the mark lane: H2), and feeds each touch to the touch machine (`touch.ts`), doing what it says: hold the
- * touch, give it to the page, draw. A hovering pen shows a dot where it will land, and tells a pen that lands next to a
- * resting finger from the finger (H1).
+ * touch, give it to the page, draw. Each pointer's tool comes from the device where it can say (`toolAdapter`: Android's
+ * per-pointer tool type). A hovering pen shows a dot where it will land, and, where the device cannot say, tells a pen
+ * that lands next to a resting finger from the finger (H1).
  *
  * With the tools closed the gesture does not cancel the note's own presses when it holds a pen's touch (so a pen's tap on
  * an option still presses it); once the pen draws, the surface takes the touch from them. With the tools open a pen
@@ -182,7 +184,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       down(e: GestureTouchEvent) {
         for (const x of e.changedTouches) {
           const touch = touchOf(x);
-          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, Date.now()) });
+          // The device's own answer for this pointer first (Android), Gesture Handler's and the hover's only without it.
+          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, Date.now()), tool: tools.toolAt(touch.abs) });
         }
       },
       move: (e: GestureTouchEvent) => run(e.handlerTag, { kind: 'move', touches: e.changedTouches.map(touchOf) }),

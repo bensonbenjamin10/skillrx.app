@@ -1,5 +1,6 @@
 import type { InkPoint } from '@skillrx/contracts';
 import { FINGER_SLOP, PEN_SLOP, pointerOf, type Pointer } from './input';
+import type { PointerTool } from './toolPort';
 
 /**
  * The pen's touch machine (R1-167, review M6): what one gesture over the note does with each pointer. Pure: the native
@@ -30,8 +31,11 @@ export interface TouchMode {
 }
 
 export type TouchEvent =
-  /** One pointer landed. `reported`: Gesture Handler's type for the event; `near`: it landed where the pen hovered. */
-  | { kind: 'down'; touch: Touch; reported: Pointer; near: boolean }
+  /**
+   * One pointer landed. `tool`: the device's own answer for it (`toolPort.ts`; none is `unknown`); `reported`: Gesture
+   * Handler's type for the event; `near`: it landed where the pen hovered.
+   */
+  | { kind: 'down'; touch: Touch; reported: Pointer; near: boolean; tool?: PointerTool }
   | { kind: 'move'; touches: readonly Touch[] }
   /** Pointers lifted; `left`: how many the gesture still has down. */
   | { kind: 'up'; ids: readonly number[]; left: number }
@@ -77,7 +81,7 @@ const moved = (a: InkPoint, b: InkPoint): number => Math.hypot(b.x - a.x, b.y - 
 export function touchStep(s: TouchState, e: TouchEvent, m: TouchMode): TouchStep {
   switch (e.kind) {
     case 'down':
-      return landed(s, e.touch, e.reported, e.near, m);
+      return landed(s, e, m);
     case 'move':
       return movedTo(s, e.touches);
     case 'up':
@@ -87,15 +91,16 @@ export function touchStep(s: TouchState, e: TouchEvent, m: TouchMode): TouchStep
   }
 }
 
-function landed(s: TouchState, t: Touch, reported: Pointer, near: boolean, m: TouchMode): TouchStep {
+function landed(s: TouchState, e: Extract<TouchEvent, { kind: 'down' }>, m: TouchMode): TouchStep {
+  const t = e.touch;
   const stylusDown = [...s.down].some(([id, p]) => p === 'stylus' && id !== t.id);
-  const pointer = pointerOf(reported, stylusDown, near);
+  const pointer = pointerOf(e.reported, stylusDown, e.near, e.tool);
   // The same id landing again (a new device's stream reuses it) is a new pointer.
   const down = new Map(s.down).set(t.id, pointer);
   const f = s.follow;
   if (f && f.id === t.id && f.drawing) {
     // The pointer that drew landed again (a new stream reusing its id): that stroke is over, and this starts afresh.
-    const next = landed({ ...s, follow: null }, t, reported, near, m);
+    const next = landed({ ...s, follow: null }, e, m);
     return { state: next.state, effects: [{ kind: 'drop' }, ...next.effects] };
   }
   if (f && f.id !== t.id) {
@@ -109,7 +114,7 @@ function landed(s: TouchState, t: Touch, reported: Pointer, near: boolean, m: To
     return step({ down, follow: { id: t.id, pointer, from: t, drawing: false }, held: true }, { kind: 'activate' });
   }
   if (pointer === 'touch' && m.open && m.finger && down.size === 1) return step({ down, follow: { id: t.id, pointer, from: t, drawing: false }, held: false });
-  // A finger, or a mouse: the page's. The gesture keeps listening, for a pen that lands while it is down.
+  // A finger, a palm or a mouse: the page's. The gesture keeps listening, for a pen that lands while it is down.
   return step({ ...s, down, follow: f && f.id === t.id ? null : f });
 }
 

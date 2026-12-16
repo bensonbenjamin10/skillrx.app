@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Pointer } from './input';
+import type { PointerTool } from './toolPort';
 import { TOUCH_IDLE, touchStep, type Touch, type TouchEffect, type TouchEvent, type TouchMode, type TouchState } from './touch';
 
 const CLOSED: TouchMode = { open: false, finger: false };
@@ -7,7 +8,7 @@ const OPEN: TouchMode = { open: true, finger: false };
 const FINGER: TouchMode = { open: true, finger: true };
 
 const at = (id: number, x: number, y = 100): Touch => ({ id, at: { x, y }, abs: { x, y: y + 200 } });
-const down = (id: number, x: number, reported: Pointer, near = false): TouchEvent => ({ kind: 'down', touch: at(id, x), reported, near });
+const down = (id: number, x: number, reported: Pointer, near = false, tool?: PointerTool): TouchEvent => ({ kind: 'down', touch: at(id, x), reported, near, tool });
 const move = (...touches: Touch[]): TouchEvent => ({ kind: 'move', touches });
 const up = (ids: number[], left = 0): TouchEvent => ({ kind: 'up', ids, left });
 
@@ -94,6 +95,36 @@ describe('the pen, tools closed', () => {
 
   it('a second finger without a hover is a finger', () => {
     expect(run([down(1, 0, 'touch'), down(2, 300, 'touch'), move(at(2, 340)), up([2], 1), up([1])], CLOSED).did).toEqual(['fail']);
+  });
+});
+
+describe('the device says what touched (Android)', () => {
+  it('a finger tapping right where the pen just hovered is a finger: no ink, the page has it (the device check)', () => {
+    expect(run([down(1, 10, 'stylus', true, 'finger'), move(at(1, 60)), up([1])], OPEN).did).toEqual(['fail']);
+    expect(run([down(1, 10, 'touch', true, 'finger'), move(at(1, 60)), up([1])], CLOSED).did).toEqual(['fail']);
+  });
+
+  it('a palm never draws: not alone, not near the hover, not with "Draw with a finger" on', () => {
+    expect(run([down(1, 10, 'touch', true, 'palm'), move(at(1, 60)), up([1])], OPEN).did).toEqual(['fail']);
+    expect(run([down(1, 10, 'touch', false, 'palm'), move(at(1, 60)), up([1])], FINGER).did).toEqual(['fail']);
+  });
+
+  it('a pen landing while a palm is down writes, reported as the finger and with no hover', () => {
+    const { did, state } = run([down(5, 500, 'touch', false, 'palm'), down(1, 10, 'touch', false, 'stylus'), move(at(1, 30), at(5, 505)), up([1], 1)], OPEN);
+    expect(did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+    expect(state).toEqual(TOUCH_IDLE);
+  });
+
+  it('with the tools closed, the same pen under a palm takes the touch and draws once it moves', () => {
+    expect(run([down(5, 500, 'touch', false, 'palm'), down(1, 10, 'touch', false, 'stylus'), move(at(1, 20)), up([1], 1)], CLOSED).did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+  });
+
+  it('a finger landing while the pen draws does nothing, even reported as the pen', () => {
+    expect(run([down(1, 10, 'stylus', false, 'stylus'), down(2, 300, 'stylus', false, 'finger'), move(at(2, 400), at(1, 20)), up([2], 1), up([1])], OPEN).did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+  });
+
+  it('a palm on a finger waiting to draw does not take the page from it', () => {
+    expect(run([down(1, 10, 'touch', false, 'finger'), down(5, 500, 'touch', false, 'palm'), move(at(1, 20))], FINGER).did).toEqual(['activate', 'draw:1', 'point:1']);
   });
 });
 
