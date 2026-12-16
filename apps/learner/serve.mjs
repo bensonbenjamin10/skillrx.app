@@ -69,6 +69,8 @@ function answer(req, res) {
     ...SECURITY,
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
+    // The legal text is indexed once, on the website (skillrx.app), which reads this HTML and not this header.
+    ...(legal ? { 'X-Robots-Tag': 'noindex' } : {}),
     Vary: 'Accept-Encoding',
     ...(body ? { 'Content-Encoding': 'gzip', 'Content-Length': body.length } : {}),
   });

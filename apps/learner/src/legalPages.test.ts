@@ -103,6 +103,7 @@ describe('the web server (serve.mjs)', () => {
       expect(r.headers.get('content-type'), path).toBe('text/html; charset=utf-8');
       expect(r.headers.get('cache-control'), path).toBe('no-cache');
       expect(r.headers.get('x-frame-options'), path).toBe('DENY');
+      expect(r.headers.get('x-robots-tag'), path).toBe('noindex'); // indexed on the website, not on the app's host
       expect(html, path).toContain(`<h1>${title}</h1>`);
       expect(html, path).not.toContain('id="root"');
     }
