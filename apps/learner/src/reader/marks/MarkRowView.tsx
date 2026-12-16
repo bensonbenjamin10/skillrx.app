@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   thing: { flexDirection: 'row', gap: 8 },
   // The tab stands on the name's first line.
   tab: { height: type.label.line, justifyContent: 'center' },
-  name: { flex: 1 },
+  name: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   what: { fontFamily: font.uiSemibold },
   rx: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   remove: { position: 'absolute', top: PAD_TOP + type.small.line / 2 - touchTarget / 2, right: 0, height: touchTarget, minWidth: touchTarget, paddingHorizontal: PAD, alignItems: 'center', justifyContent: 'center' },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { READER_TABLE, readerLayoutFor, READER_PILL, readerPillBottom, topShift } from './readerLayout';
+import { READER_TABLE, readerLayoutFor, READER_PILL, readerMoveStep, readerPillBottom } from './readerLayout';
 
 describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
@@ -184,17 +184,20 @@ describe('the reader’s pill over the foot of the note (board ReaderMeetings; D
   });
 });
 
-describe('the docked top (the pen’s bar) keeps the words on screen in place (R1-167 review L7)', () => {
-  it('does nothing at its first layout, or when its height has not changed', () => {
-    expect(topShift(null, 74, 300)).toBeNull();
-    expect(topShift(74, 74, 300)).toBeNull();
+describe('a moving length of the frame (R1-176): it moves only with a panel or the list, and rests as a number', () => {
+  const at = (to: number, panel = 'false|false') => ({ to, panel });
+  it('moves when a panel opens or closes, or the list is shown or put away, and its length changes', () => {
+    expect(readerMoveStep(at(0), at(440, 'rx|false'), false, false)).toBe('move');
+    expect(readerMoveStep(at(280, 'false|false'), at(0, 'false|true'), false, false)).toBe('move');
   });
-  it('scrolls the note down by the bar’s height when it docks, and back when it goes', () => {
-    expect(topShift(0, 74, 300)).toBe(374);
-    expect(topShift(74, 0, 374)).toBe(300);
+  it('stands at its value at once for a cut (the window turned, less motion) or a change with no panel moving', () => {
+    expect(readerMoveStep(at(0), at(280, 'rx|false'), true, false)).toBe('set');
+    expect(readerMoveStep(at(220), at(280), false, false)).toBe('set');
   });
-  it('never scrolls above the top of the note', () => {
-    expect(topShift(74, 0, 20)).toBe(0);
+  it('lets a running movement arrive, and rests once nothing runs', () => {
+    expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), false, true)).toBe('arrive');
+    expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), false, false)).toBe('set');
+    expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), true, true)).toBe('set');
   });
 });
 

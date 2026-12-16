@@ -102,13 +102,14 @@ export const READER_PILL = { rest: 30, overSlot: 12, noteEnd: 94 } as const;
 export const readerPillBottom = (docked: boolean, inset: number): number => (docked ? READER_PILL.overSlot : Math.max(READER_PILL.rest - inset, READER_PILL.overSlot));
 
 /**
- * Where the note scrolls to when the docked top (the pen's bar) comes, goes or changes height, so the words on screen
- * stay where they were: by the change in its height, never above the top. `was`: its height before, null before its
- * first layout (nothing has moved yet); `scrolled`: the note's offset now. Null: leave the note where it is.
+ * What a moving length of the reader's frame (`useReaderMoved`) does when its value or the frame changes: `move` (a panel
+ * opened or closed, or the list was shown or put away, and the length changed, with no cut), `arrive` (a movement to
+ * this value is still running: it goes on), or `set` (anything else: it stands at its value at once). Pure.
  */
-export function topShift(was: number | null, height: number, scrolled: number): number | null {
-  if (was === null || height === was) return null;
-  return Math.max(0, scrolled + height - was);
+export function readerMoveStep(was: { to: number; panel: string }, now: { to: number; panel: string }, cut: boolean, running: boolean): 'move' | 'arrive' | 'set' {
+  if (!cut && was.panel !== now.panel && was.to !== now.to) return 'move';
+  if (running && was.to === now.to && !cut) return 'arrive';
+  return 'set';
 }
 
 /**

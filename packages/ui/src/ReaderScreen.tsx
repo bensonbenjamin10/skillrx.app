@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode
 import { Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents, type ReaderContentsValue } from './ContentsDrawer';
-import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
+import { READER_PILL, readerPillBottom } from './readerLayout';
 import { SideSlot } from './SideSlot';
 import { ReaderListHidden, ReaderPanelOpen, useReaderLayout } from './useLayout';
 
@@ -37,8 +37,11 @@ export interface ReaderScreenProps {
   strip?: ReactNode;
   /**
    * Docked at the top of the note's view, under the strip, centred on the column: the pen's bar on a tablet (R1-167
-   * device check: floating over the note it hid the top of a picture). It takes its own room, so it covers nothing, and
-   * as it comes and goes the note is scrolled by its height, so the words on screen do not move.
+   * device check: floating over the note it hid the top of a picture). It takes its own room and covers nothing: as it
+   * comes the note's view starts under it and what was at the view's top is pushed down by its height, and as it goes
+   * it comes back up. The note is never scrolled for it (R1-176, Benson's Tab S9: scrolled by the bar's height, the
+   * lines that had been at the top, an option she was answering, went up behind the bar), so the block at the top of the
+   * view, her place, stays the first one under the bar.
    */
   top?: ReactNode;
   /**
@@ -131,15 +134,6 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
     () => (drawer ? { kind: 'drawer', open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : toggle ? { kind: 'toggle', open: () => onListHidden?.(!listHidden), expanded: !listHidden, anchor } : null),
     [drawer, drawerOpen, toggle, listHidden, onListHidden],
   );
-  const scroller = useRef<Scroller | null>(null);
-  const scrolled = useRef(0);
-  const topHeight = useRef<number | null>(null);
-  // The docked top came or went: the note moves by its height, so what was on screen stays where it was.
-  const onTopLayout = (h: number) => {
-    const y = topShift(topHeight.current, h, scrolled.current);
-    topHeight.current = h;
-    if (y !== null) scroller.current?.scrollTo({ y, animated: false });
-  };
   const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
   const page = (
     <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}>
@@ -160,20 +154,16 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
             </SideSlot>
             <View style={styles.fill}>
               {strip}
-              <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => onTopLayout(e.nativeEvent.layout.height)}>
+              <View style={[styles.top, { paddingLeft: markLane }]}>
                 {top}
               </View>
               <View style={styles.fill}>
                 <ScrollView
                   ref={(r) => {
-                    scroller.current = r;
                     if (scrollRef) scrollRef.current = r;
                   }}
                   style={[styles.fill, NO_BROWSER_ANCHOR]}
-                  onScroll={(e) => {
-                    scrolled.current = e.nativeEvent.contentOffset.y;
-                    onScroll?.(e);
-                  }}
+                  onScroll={onScroll}
                   onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
                   scrollEventThrottle={64}
                   keyboardShouldPersistTaps="handled"
