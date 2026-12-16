@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { InkPainter } from '../InkPainter';
 
 export type GlyphKind = 'pen' | 'highlighter' | 'eraser' | 'lasso' | 'undo' | 'redo';
@@ -31,7 +32,11 @@ const GLYPHS: Record<GlyphKind, readonly (readonly [string, number])[]> = {
   ],
 };
 
-/** One of the pen bar's drawings, in `colour`. Decorative: its button's name says what it does. */
-export function PenGlyph({ kind, colour }: { kind: GlyphKind; colour: string }) {
+/**
+ * One of the pen bar's drawings, in `colour`. Decorative: its button's name says what it does. Memoised (R1-167 device
+ * check): the bar redraws at every stroke (Undo and Redo follow it), and a glyph only when its tool or colour changes.
+ * The colour dots are plain views; six small canvases a bar is the cost of the glyphs, drawn once each while it is open.
+ */
+export const PenGlyph = memo(function PenGlyph({ kind, colour }: { kind: GlyphKind; colour: string }) {
   return <InkPainter lines={GLYPHS[kind].map(([d, width], i) => ({ key: `${kind}${i}`, d, colour, width, highlighter: false }))} width={20} height={20} />;
-}
+});

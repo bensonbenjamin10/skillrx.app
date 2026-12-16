@@ -7,11 +7,12 @@ import { createKeeper } from './keeper';
 import { createInkSaver, type InkSaver } from './saver';
 import { inkShelf } from './shelf';
 import { whoseInk } from './whoseInk';
+import { logCode, type LogDetail } from '../log';
 
 let line: { doctorId: string; saver: InkSaver; stop: () => void } | null = null;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const warn = (code: string, detail?: Record<string, unknown>) => console.warn(code, detail ?? '');
+const warn = (code: string, detail?: Record<string, unknown>) => logCode(code, detail as LogDetail | undefined);
 
 /**
  * The signed-in doctor's ink saver (R1-168), one for the app, so a change keeps going after its note is left: every

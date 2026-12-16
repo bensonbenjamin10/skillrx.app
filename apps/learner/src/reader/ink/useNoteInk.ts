@@ -11,6 +11,7 @@ import { createRegistry, type InkOrigin, type Registry } from './registry';
 import { useInkSaver } from './save/useInkSaver';
 import { useWaitingInk, type InkListIn } from './save/useWaitingInk';
 import { isStale, retriesLoad, settleBody, shownKey, withoutErased, type InkSettle, type SettleResult } from './settle';
+import { logCode } from './log';
 
 /**
  * The opening waits this long at most for the ink list (H2): cards in the first layout never push the line she
@@ -92,7 +93,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
       (r) => {
         if (asked.current !== at) return;
         const { lines: all, skipped } = decodeInk(r.strokes, r.frames);
-        if (skipped) console.warn('READER_INK_SKIPPED', skipped);
+        if (skipped) logCode('READER_INK_SKIPPED', skipped);
         show(all, r.liveVersion);
         setLoaded((l) => ({ n: l.n + 1, askedAt }));
         setReady(true);
@@ -100,7 +101,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
       (e: unknown) => {
         if (asked.current !== at) return;
         const code = codeOf(e);
-        console.warn('READER_INK_LOAD_FAILED', code);
+        logCode('READER_INK_LOAD_FAILED', code);
         if (retriesLoad(code)) setFailed(true);
         setReady(true);
       },
@@ -124,7 +125,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
       if (how === 'erase') saver.roomMade(slug);
       const o = await saver.outcome(send);
       if (o === 'dropped') {
-        console.warn('READER_INK_SETTLE_DROPPED');
+        logCode('READER_INK_SETTLE_DROPPED');
         return 'failed';
       }
       // Kept on the device: a Delete shows at once from the queue; a Keep it waits to sync (offline), or its note stopped.

@@ -4,6 +4,7 @@ import { penFrame, type InkDevice } from './frame';
 import { blockAt, type HitLine, type OriginRect } from './hit';
 import { addChange, type LocalChange } from './steps';
 import { buildStrokes, type Drawn } from './stroke';
+import { logCode } from '../log';
 
 /** Measures the ink origins of these blocks from the pen's surface (those not on screen are left out). */
 export type MeasureOrigins = (blocks: readonly string[]) => Promise<OriginRect[]>;
@@ -39,7 +40,7 @@ export async function strokeChange(drawn: Drawn, near: RectsNear, w: Writing): P
 }
 
 function warn(code: string): null {
-  console.warn(code);
+  logCode(code);
   return null;
 }
 

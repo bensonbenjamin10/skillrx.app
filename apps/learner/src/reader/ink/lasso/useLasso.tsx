@@ -15,6 +15,7 @@ import { LassoPillView } from './LassoPillView';
 import { boundsOf } from './loop';
 import { createLassoTexts, type LassoText, type LassoTexts } from './texts';
 import type { PlacedText } from './words';
+import { logCode } from '../log';
 
 export type { LassoHooks, LassoShown } from './control';
 
@@ -99,7 +100,7 @@ export function useLasso(args: Args): { wiring: LassoWiring; pill: ReactNode } {
       now: () => now.current,
       newId: newAttemptId,
       announce,
-      log: (code) => console.warn(code),
+      log: (code) => logCode(code),
       timers,
     }),
   );
