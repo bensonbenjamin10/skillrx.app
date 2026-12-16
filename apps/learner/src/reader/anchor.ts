@@ -15,44 +15,54 @@ export interface PlaceAnchor {
   into: number;
   /** The block's height when the anchor was taken; null when it was not measured. */
   height: number | null;
+  /** The column's width when the anchor was taken; null when it was not known. */
+  width: number | null;
 }
 
 /**
  * The anchor at the top of the view (scrolled to `y`, the column of blocks starting at `base` in the scroll content):
  * the block the view's top edge cuts, or the first block below it, and how far into it the edge is. Null while the view's
  * top is above the first block (the note's title and trust line are on screen: the page stays at its top) or nothing
- * under it is measured yet.
+ * under it is measured yet. `width` is the column's width now.
  */
-export function anchorAtTop(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, y: number): PlaceAnchor | null {
+export function anchorAtTop(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, y: number, width: number | null = null): PlaceAnchor | null {
   if (y < base + 1) return null;
   let top = base;
   for (const id of ids) {
     const h = heights.get(id);
     if (h === undefined) return null;
-    if (y < top + h) return { id, into: y - top, height: h };
+    if (y < top + h) return { id, into: y - top, height: h, width };
     top += h;
   }
   return null;
 }
 
-/** The anchor that holds block `id` where it stands on the screen now (scrolled to `y`); null while it is not measured. */
-export function anchorOfBlock(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, y: number, id: string): PlaceAnchor | null {
+/**
+ * The anchor that holds block `id` where it stands on the screen now (scrolled to `y`, the column `width` wide); null
+ * while it is not measured.
+ */
+export function anchorOfBlock(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, y: number, id: string, width: number | null = null): PlaceAnchor | null {
   const top = blockTop(ids, heights, id);
   if (top === undefined) return null;
-  return { id, into: y - (base + top), height: heights.get(id) ?? null };
+  return { id, into: y - (base + top), height: heights.get(id) ?? null, width };
 }
 
 /**
  * Where to scroll so the anchor stands where it stood, with the blocks as measured now; undefined while its block or one
- * above it is not measured. A block re-wrapped to another height keeps the same share of it above the view's top
- * (never past its foot), so the words she was reading stay at the top; a block below the view's top keeps its distance.
+ * above it is not measured. With the column now `width` wide: a block re-wrapped to another height by a change of width
+ * keeps the same share of it above the view's top (never past its foot), so the words she was reading stay at the top;
+ * a block that only grew or shrank at its foot (the width unchanged or unknown) keeps the distance, so its first lines
+ * stay put (review M2); a block below the view's top keeps its distance.
  */
-export function anchoredY(anchor: PlaceAnchor, ids: readonly string[], heights: ReadonlyMap<string, number>, base: number): number | undefined {
+export function anchoredY(anchor: PlaceAnchor, ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, width: number | null = null): number | undefined {
   const top = blockTop(ids, heights, anchor.id);
   if (top === undefined) return undefined;
   const now = heights.get(anchor.id);
+  const rewrapped = anchor.width !== null && width !== null && width !== anchor.width;
   let into = anchor.into;
-  if (into > 0 && anchor.height && now !== undefined && now !== anchor.height) into = Math.min(Math.round((into * now) / anchor.height), Math.max(0, now - 1));
+  if (rewrapped && into > 0 && anchor.height && now !== undefined && now !== anchor.height) {
+    into = Math.min(Math.round((into * now) / anchor.height), Math.max(0, now - 1));
+  }
   return Math.max(0, base + top + into);
 }
 

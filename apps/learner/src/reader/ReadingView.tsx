@@ -3,7 +3,7 @@ import { readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
@@ -139,7 +139,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
 
   // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
   // screen through that, so the doctor's line does not jump (review M4). A sheet over the note moves nothing.
-  const { keepInView } = pos;
+  const { keepInView, columnWidth } = pos;
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
   const videoLinks = useVideoLinkState(pos.showPlayer);
@@ -222,6 +222,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
   const rxBeside = myMarks.panel ?? (explains ? null : rx.panel);
   const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation, listHidden);
+  useLayoutEffect(() => columnWidth(layout.contentWidth), [columnWidth, layout.contentWidth]);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));

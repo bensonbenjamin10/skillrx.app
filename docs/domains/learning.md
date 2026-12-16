@@ -1391,12 +1391,18 @@ over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on
 phone has no button (`none`). **Turning the tablet or resizing the window holds her place (R1-175):** before the
 note is laid out again, the reader takes the block at the top of the view and how far into it the view's top is
 (`reader/anchor.ts`, pure, tested), and puts the view back there as the head and the blocks report their new layouts
-(the trust line comes into the note upright and leaves it on its side; a re-wrapped block keeps the same share of it
-above the top), for 2 s or until she scrolls (`usePosition`, through the seam's `useWindowShape`). With the head at the
+(the trust line comes into the note upright and leaves it on its side; a block re-wrapped by a change of the column's
+width keeps the same share of it above the top, while a block that grew or shrank at its foot at the same width, an
+answer revealed under its stem, keeps the distance), for 2 s or until she scrolls (`usePosition`, through the seam's
+`useWindowShape`; the column width is recorded in the anchor). Which scroll is hers, and when a hold starts, runs on
+or ends, are pure decisions in `reader/hold.ts` (tested): a scroll event is hers only when it matches none of the
+reader's last three own offsets, so a late native event for an earlier `scrollTo` does not end the hold. With the head at the
 top of the view nothing moves; before she has moved, the opening place is put back as before. Her ink is not drawn
 again when its layers come back the same size (the tablet reads at one 600 measure either way); where a window change
 gives the column another width, the layers on screen and a screen either side are planned first and the rest a frame
-later (`ink/sizes.ts`). The web takes the same path on a browser resize. Readings the board does not draw are the design thread's of 14 Dec 2026, not Benson's
+later (`ink/sizes.ts`). The web takes the same path on a browser resize: the reader's scroll view turns the browser's
+own scroll anchoring off there (`overflow-anchor: none`, `ReaderScreen`), so the hold, not Chromium, keeps her place,
+and Safari (which has no anchoring) behaves the same. Readings the board does not draw are the design thread's of 14 Dec 2026, not Benson's
 (`reviews/links-pen-listen-clip-plan-v2.md`, foot). Under an answer of Rx's, "Ask next" keeps its chips beside the
 label where they all fit; where they do not, the label takes its own line and the chips start at the left edge under
 it (`rx/AskNext.tsx`). Known: the foot's rows have no pen or book picture (the app has no icon set; not required);

@@ -1,6 +1,6 @@
 import { color } from '@skillrx/tokens';
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents, type ReaderContentsValue } from './ContentsDrawer';
 import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
@@ -9,6 +9,13 @@ import { ReaderListHidden, ReaderPanelOpen, useReaderLayout } from './useLayout'
 
 /** The most of the column's height a docked card takes: the note keeps the rest. */
 const DOCK_SHARE = '62%';
+
+/**
+ * On the web the browser's own scroll anchoring is off: Chromium would move the note itself when the head above the
+ * column grows, with a scroll event that ends the reader's hold, and Safari has none. The reader's hold keeps her place,
+ * one way everywhere (R1-175, review L1). RN-Web passes the style through as `overflow-anchor: none`.
+ */
+const NO_BROWSER_ANCHOR = Platform.OS === 'web' ? ({ overflowAnchor: 'none' } as unknown as ViewStyle) : null;
 
 /** What the reader needs of its scroll view: to scroll to a place in the note, and to say how tall it is on screen now. */
 export interface Scroller {
@@ -162,7 +169,7 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
                     scroller.current = r;
                     if (scrollRef) scrollRef.current = r;
                   }}
-                  style={styles.fill}
+                  style={[styles.fill, NO_BROWSER_ANCHOR]}
                   onScroll={(e) => {
                     scrolled.current = e.nativeEvent.contentOffset.y;
                     onScroll?.(e);

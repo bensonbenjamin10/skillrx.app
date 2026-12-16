@@ -12,9 +12,9 @@ const heights = new Map([
 describe('her place held through a window change (R1-175)', () => {
   it('takes the block the view’s top cuts and how far into it the top is', () => {
     // Column from 100: a 100–220, b 220–520, c 520–600, d 600–1100.
-    expect(anchorAtTop(ids, heights, 100, 300)).toEqual({ id: 'b', into: 80, height: 300 });
-    expect(anchorAtTop(ids, heights, 100, 220)).toEqual({ id: 'b', into: 0, height: 300 });
-    expect(anchorAtTop(ids, heights, 100, 1099)).toEqual({ id: 'd', into: 499, height: 500 });
+    expect(anchorAtTop(ids, heights, 100, 300)).toEqual({ id: 'b', into: 80, height: 300, width: null });
+    expect(anchorAtTop(ids, heights, 100, 220)).toEqual({ id: 'b', into: 0, height: 300, width: null });
+    expect(anchorAtTop(ids, heights, 100, 1099)).toEqual({ id: 'd', into: 499, height: 500, width: null });
   });
 
   it('takes none while the note’s head is at the top of the view, or a block above is unmeasured', () => {
@@ -34,31 +34,39 @@ describe('her place held through a window change (R1-175)', () => {
 
   it('blocks above re-wrapped to other heights: the anchor block’s new top carries the place', () => {
     const a = anchorAtTop(ids, heights, 0, 460)!;
-    expect(a).toEqual({ id: 'c', into: 40, height: 80 });
+    expect(a).toEqual({ id: 'c', into: 40, height: 80, width: null });
     const rewrapped = new Map([...heights, ['a', 200], ['b', 400]]);
     expect(anchoredY(a, ids, rewrapped, 0)).toBe(640);
   });
 
-  it('the anchor block itself re-wrapped: the same share of it stays above the view’s top, never past its foot', () => {
-    const a = anchorAtTop(ids, heights, 0, 270)!;
-    expect(a).toEqual({ id: 'b', into: 150, height: 300 });
-    expect(anchoredY(a, ids, new Map([...heights, ['b', 600]]), 0)).toBe(120 + 300);
-    expect(anchoredY({ id: 'b', into: 299, height: 300 }, ids, new Map([...heights, ['b', 100]]), 0)).toBe(120 + 99);
+  it('the anchor block itself re-wrapped by a narrower column: the same share of it stays above the view’s top, never past its foot', () => {
+    const a = anchorAtTop(ids, heights, 0, 270, 600)!;
+    expect(a).toEqual({ id: 'b', into: 150, height: 300, width: 600 });
+    expect(anchoredY(a, ids, new Map([...heights, ['b', 600]]), 0, 320)).toBe(120 + 300);
+    expect(anchoredY({ id: 'b', into: 299, height: 300, width: 320 }, ids, new Map([...heights, ['b', 100]]), 0, 600)).toBe(120 + 99);
+  });
+
+  it('the anchor block grew at its foot at the same width (an answer revealed under the stem, M2): the distance stands', () => {
+    const a = anchorAtTop(ids, heights, 0, 270, 600)!;
+    expect(anchoredY(a, ids, new Map([...heights, ['b', 600]]), 0, 600)).toBe(270);
+    // A width not known on either side counts as unchanged.
+    expect(anchoredY({ ...a, width: null }, ids, new Map([...heights, ['b', 600]]), 0, 600)).toBe(270);
+    expect(anchoredY(a, ids, new Map([...heights, ['b', 600]]), 0)).toBe(270);
   });
 
   it('waits while the anchor block or one above it is not measured again', () => {
-    expect(anchoredY({ id: 'c', into: 10, height: 80 }, ids, new Map([['a', 120]]), 0)).toBeUndefined();
+    expect(anchoredY({ id: 'c', into: 10, height: 80, width: null }, ids, new Map([['a', 120]]), 0)).toBeUndefined();
   });
 
   it('a block held below the view’s top (a panel opening, M4) keeps its distance from it, whatever its height', () => {
-    const a = anchorOfBlock(ids, heights, 0, 300, 'c')!;
-    expect(a).toEqual({ id: 'c', into: -120, height: 80 });
-    expect(anchoredY(a, ids, new Map([...heights, ['b', 360], ['c', 160]]), 0)).toBe(480 + -120);
+    const a = anchorOfBlock(ids, heights, 0, 300, 'c', 600)!;
+    expect(a).toEqual({ id: 'c', into: -120, height: 80, width: 600 });
+    expect(anchoredY(a, ids, new Map([...heights, ['b', 360], ['c', 160]]), 0, 420)).toBe(480 + -120);
     expect(anchorOfBlock(ids, new Map(), 0, 300, 'c')).toBeNull();
   });
 
   it('never scrolls above the top', () => {
-    expect(anchoredY({ id: 'a', into: -400, height: 120 }, ids, heights, 0)).toBe(0);
+    expect(anchoredY({ id: 'a', into: -400, height: 120, width: null }, ids, heights, 0)).toBe(0);
   });
 
   it('draws the blocks on screen and a screen either side first; unknown counts as near', () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { anchorAtTop, anchoredY, nearView } from './anchor';
+import { endsHold, holdOnShape, isHerScroll, rememberOffset } from './hold';
 import { takeSizes } from './ink/sizes';
 import { blockAtLine } from './position';
 
@@ -25,16 +26,31 @@ describe('she turns the tablet', () => {
     const landscapeBase = 110;
     const y = 980;
     const was = blockAtLine(ids, heights, landscapeBase, y);
-    const anchor = anchorAtTop(ids, heights, landscapeBase, y)!;
-    expect(anchor).toEqual({ id: 'p3', into: 150, height: 520 });
+    // She has read on since the note opened, and no hold is running: the place at the top is taken.
+    expect(holdOnShape(true, false, null, 0)).toBe('take');
+    const anchor = anchorAtTop(ids, heights, landscapeBase, y, 600)!;
+    expect(anchor).toEqual({ id: 'p3', into: 150, height: 520, width: 600 });
 
     // Upright: the head gains the trust line (44). The first layouts come in before all the blocks have reported.
     const uprightBase = 154;
     const partial = new Map([['h1', 60]]);
     expect(anchoredY(anchor, ids, partial, uprightBase)).toBeUndefined();
-    const to = anchoredY(anchor, ids, heights, uprightBase)!;
+    const to = anchoredY(anchor, ids, heights, uprightBase, 600)!;
     expect(to).toBe(y + 44);
     expect(blockAtLine(ids, heights, uprightBase, to)).toBe(was);
+
+    // The reader scrolled to 1000 on an early layout, then to `to`; the event for 1000 arrives late. It is not hers,
+    // so the hold runs on (review M1).
+    const recent = rememberOffset(rememberOffset([], 1000), to);
+    const late = isHerScroll(1000, recent, 4000, 1600);
+    expect(endsHold({ applied: true }, 1000, to, late)).toBe(false);
+
+    // Within the hold she answers the question at the top: p3 grows at its foot at the same width, and the stem she was
+    // reading stays where it is (review M2).
+    expect(anchoredY(anchor, ids, new Map([...heights, ['p3', 820]]), uprightBase, 600)).toBe(to);
+
+    // Then she scrolls: hers, and the hold ends.
+    expect(endsHold({ applied: true }, to + 40, to, isHerScroll(to + 40, recent, 4000, 1600))).toBe(true);
 
     // Every ink layer reports the same size again: nothing is planned or drawn again, so no canvas is made anew.
     const same = takeSizes(inkSizes, new Map(inkSizes), (b) => nearView(ids, heights, uprightBase, to, 1600, b));

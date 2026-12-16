@@ -5,13 +5,15 @@ import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent }
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
 import { anchorAtTop, anchoredY, anchorOfBlock, nearView, type PlaceAnchor } from './anchor';
-import { blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
+import { endsHold, holdOnShape, isHerScroll, rememberOffset } from './hold';
+import { blockAtLine, blockTop, firstBlockInView, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 /** The note shows anyway if its place cannot be put back by then (its block is past the limit's cut, say). */
 const PLACE_WITHIN_MS = 800;
-/** How long her place is held after the panel opens or closes (the column re-wraps), and after the window changes. */
+/** How long her place is held after the panel opens or closes (the column re-wraps). */
 const HOLD_PANEL_MS = 1200;
+/** How long her place is held after the window turns or is resized (R1-175). */
 const HOLD_WINDOW_MS = 2000;
 
 /**
@@ -44,8 +46,13 @@ export function usePosition(
   const target = useRef(saved && blockIds.includes(saved.blockId) ? saved.blockId : null);
   /** The doctor has scrolled or jumped since the note opened: the restore stops and saving starts. */
   const moved = useRef(false);
-  /** The offset the reader itself last scrolled to; a scroll event anywhere else is the doctor's. */
-  const expected = useRef(0);
+  /**
+   * The offsets the reader itself last scrolled to, newest last (`hold.ts`): a scroll event at none of them is the
+   * doctor's. More than one, because an event for an earlier one can arrive after a later one was made (review M1).
+   */
+  const recent = useRef<number[]>([]);
+  /** The column's width as last committed (`columnWidth`): a hold re-scales a block only when it changed (review M2). */
+  const width = useRef<number | null>(null);
   const frame = useRef<number | null>(null);
   const pending = useRef<{ blockId: string; at: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -125,9 +132,10 @@ export function usePosition(
       frame.current = null;
       const top = target.current ? blockTop(blockIds, heights.current, target.current) : undefined;
       if (moved.current || base.current === null || top === undefined) return;
-      expected.current = restoreOffset(base.current, top);
-      y.current = expected.current;
-      scrollRef.current?.scrollTo({ y: expected.current, animated: false });
+      const to = restoreOffset(base.current, top);
+      recent.current = rememberOffset(recent.current, to);
+      y.current = to;
+      scrollRef.current?.scrollTo({ y: to, animated: false });
       setPlaced(true);
     });
   }, [blockIds]);
@@ -143,10 +151,10 @@ export function usePosition(
     if (anchorFrame.current !== null) cancelAnimationFrame(anchorFrame.current);
     anchorFrame.current = requestAnimationFrame(() => {
       anchorFrame.current = null;
-      const to = base.current === null ? undefined : anchoredY(a, blockIds, heights.current, base.current);
+      const to = base.current === null ? undefined : anchoredY(a, blockIds, heights.current, base.current, width.current);
       if (anchor.current !== a || to === undefined) return;
       a.applied = true;
-      expected.current = to;
+      recent.current = rememberOffset(recent.current, to);
       y.current = to;
       scrollRef.current?.scrollTo({ y: to, animated: false });
     });
@@ -157,7 +165,7 @@ export function usePosition(
    * closing the side panel), so the doctor's line does not jump: the question they answered stays in view, in place.
    */
   const keepInView = useCallback((id: string) => {
-    const a = base.current === null ? null : anchorOfBlock(blockIds, heights.current, base.current, y.current, id);
+    const a = base.current === null ? null : anchorOfBlock(blockIds, heights.current, base.current, y.current, id, width.current);
     if (!a) return;
     // The saved place is not put back over it: the doctor is working here now.
     target.current = null;
@@ -176,12 +184,23 @@ export function usePosition(
   useLayoutEffect(() => {
     if (shapeWas.current === shape) return;
     shapeWas.current = shape;
-    if (!moved.current && target.current) return;
+    const now = Date.now();
     const held = anchor.current;
-    if (held && Date.now() <= held.until) return void (held.until = Date.now() + HOLD_WINDOW_MS);
-    const a = base.current === null ? null : anchorAtTop(blockIds, heights.current, base.current, y.current);
-    anchor.current = a ? { ...a, until: Date.now() + HOLD_WINDOW_MS, applied: false } : null;
+    const decision = holdOnShape(moved.current, target.current !== null, held, now);
+    if (decision === 'restore') return;
+    if (decision === 'extend' && held) {
+      held.until = now + HOLD_WINDOW_MS;
+      return;
+    }
+    const a = base.current === null ? null : anchorAtTop(blockIds, heights.current, base.current, y.current, width.current);
+    anchor.current = a ? { ...a, until: now + HOLD_WINDOW_MS, applied: false } : null;
   }, [shape, blockIds]);
+
+  /**
+   * The column's width, from the caller's layout effect after this hook's own (so a hold taken on a window change records
+   * the width before it, and the layouts that follow read the width after it).
+   */
+  const columnWidth = useCallback((w: number) => void (width.current = w), []);
 
   // Leaving saves at once: closing the reader, hiding or leaving the tab, sending the app to the background.
   useEffect(() => {
@@ -237,10 +256,10 @@ export function usePosition(
       view.current = layoutMeasurement.height;
       // The doctor scrolling while her place is held (after the reader put it back, or before: a turned window that
       // moved nothing): the hold ends there, so nothing later pulls her back to it.
-      const hers = isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height);
-      if (anchor.current && hers && (anchor.current.applied || Math.abs(contentOffset.y - was) > 2)) anchor.current = null;
+      const hers = isHerScroll(contentOffset.y, recent.current, contentSize.height, layoutMeasurement.height);
+      if (endsHold(anchor.current, contentOffset.y, was, hers)) anchor.current = null;
       if (!moved.current) {
-        if (!isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) return;
+        if (!hers) return;
         moved.current = true;
         setPlaced(true);
       }
@@ -344,5 +363,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere, nearView: nearViewNow };
+  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, columnWidth, saveAt, saveHere, nearView: nearViewNow };
 }
