@@ -34,7 +34,7 @@ export function MarginNoteSheet({ lines, block, line, onNext, onClose }: Props) 
   const shown = kept.current;
   return (
     <Sheet open={lines.length > 0} onClose={onClose} ownClose closeLabel="Close the margin note" accessibilityLabel="Your margin note" colors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}>
-      <Text accessibilityRole="header" style={[styles.title, { color: t.muted }]}>{MARGIN_NOTE_TITLE.toUpperCase()}</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: t.muted }]}>{MARGIN_NOTE_TITLE}</Text>
       {shown.words ? <Text style={[styles.words, { color: t.secondary }]}>{shown.words}</Text> : null}
       <View accessible accessibilityLabel="Handwriting" style={[styles.paper, { backgroundColor: t.page }]}>
         <InkPreview lines={asWritten(shown.lines)} maxHeight={INK_MAX} />
@@ -49,7 +49,7 @@ export function MarginNoteSheet({ lines, block, line, onNext, onClose }: Props) 
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.6 },
+  title: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.6, textTransform: 'uppercase' },
   words: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, marginTop: 6 },
   paper: { borderRadius: radius.md, padding: 16, marginTop: 12 },
   line: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, marginTop: 12 },

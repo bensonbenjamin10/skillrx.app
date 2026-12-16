@@ -1,4 +1,4 @@
-import type { Block, InkSide } from '@skillrx/contracts';
+import type { Block, InkPoint, InkSide } from '@skillrx/contracts';
 import type { InkLine } from '../engine';
 import type { LassoWiring } from '../lasso/useLasso';
 import type { InkOrigin, Registry } from '../registry';
@@ -49,7 +49,13 @@ export interface PenWiring {
    * Margin notes (R1-174): each block's row, the notes standing in place (what the eraser and the lasso meet), and the
    * block a margin stroke is being written beside now (its thin teal line, board rule 2). Absent: no margin writing.
    */
-  margin?: MarginSeen & { writing: Signal<MarginWriting | null> };
+  margin?: MarginSeen & {
+    writing: Signal<MarginWriting | null>;
+    /** The note's scroll offset and its view's height (`useReaderPen`'s `scrolled`): the margins are ruled only round what is on screen (H1). */
+    scroll: Signal<{ y: number; height: number }>;
+    /** A pen tap at `at` (the surface's px) on a folded note's tab opens the note (`InkProvider`): true when it did (L2). */
+    tabAt: { current: ((at: InkPoint, surface: unknown) => Promise<boolean>) | null };
+  };
   /** The pen landed on the note (board PenTouch): on a tablet "Draw with a finger" turns off, and the device remembers a pen. */
   penUsed?: () => void;
 }

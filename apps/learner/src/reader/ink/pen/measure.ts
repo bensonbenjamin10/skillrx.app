@@ -77,3 +77,24 @@ export function inkHitLines(surface: unknown, origins: Registry<InkOrigin>, bloc
     beside?.size ? measureOrigins(surface, margin!.rows, blocks)([...beside.keys()]).then((rows) => marginHitLines(beside, rows)) : Promise.resolve([]),
   ]).then(([a, b]) => [...a, ...b]);
 }
+
+/** How far round a tab a touch still opens it (its target reaches 44, `MarginTab`). */
+export const TAB_REACH_PX = 10;
+
+/** The tab under `at` (the pen surface's px), of the blocks given, measured against the surface now; null for none (L2). */
+export function tabAtPoint(at: InkPoint, surface: unknown, blocks: readonly string[], tabs: Registry<unknown>): Promise<{ block: string; view: unknown } | null> {
+  return Promise.all(
+    blocks.map(
+      (block) =>
+        new Promise<{ block: string; view: unknown } | null>((resolve) => {
+          const view = tabs.get(block) as Measurable | undefined;
+          if (!view?.measureLayout || !surface) return resolve(null);
+          view.measureLayout(
+            surface,
+            (x, y, width, height) => resolve(at.x >= x - TAB_REACH_PX && at.x <= x + width + TAB_REACH_PX && at.y >= y - TAB_REACH_PX && at.y <= y + height + TAB_REACH_PX ? { block, view } : null),
+            () => resolve(null),
+          );
+        }),
+    ),
+  ).then((hits) => hits.find((h) => h !== null) ?? null);
+}

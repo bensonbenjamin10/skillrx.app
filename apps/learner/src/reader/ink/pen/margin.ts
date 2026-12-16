@@ -1,5 +1,6 @@
 import type { InkPoint, InkSide } from '@skillrx/contracts';
 import { placeMargin, type InkLine } from '../engine';
+import { isTap } from '../lasso/loop';
 import { contains, type HitLine, type OriginRect } from './hit';
 
 /**
@@ -54,4 +55,16 @@ export function marginHitLines(margin: ReadonlyMap<string, readonly InkLine[]>, 
     }
   }
   return out;
+}
+
+/**
+ * Whether a pen stroke was a tap on a folded note's tab (review L2): with the tools out a pen tap on the tab opens the
+ * note, as a finger's does, and leaves no dot in the margin. `since`: when the pen went down; `tabAt`: `InkProvider`'s
+ * test, which opens the tab it hits.
+ */
+export async function tapsTab(points: readonly InkPoint[], since: number, surface: unknown, tabAt: ((at: InkPoint, surface: unknown) => Promise<boolean>) | null | undefined, now = Date.now()): Promise<boolean> {
+  const a = points[0];
+  const b = points[points.length - 1];
+  if (!a || !b || !tabAt || !isTap({ ...a, t: since }, { ...b, t: now })) return false;
+  return tabAt(a, surface);
 }

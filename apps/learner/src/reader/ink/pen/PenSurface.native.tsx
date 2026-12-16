@@ -13,7 +13,8 @@ import { strokeChange } from './commit';
 import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
 import { nearHover, penHovering, restsAt, type HoverMark, type Pointer } from './input';
 import { inkHitLines, measureOrigins, originsNear } from './measure';
-import { marginOf } from './margin';
+import { marginOf, tapsTab } from './margin';
+import { MarginRules } from './MarginRules';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
 import { eraseChange } from './steps';
@@ -28,6 +29,8 @@ interface Stroke {
   points: InkPoint[];
   live: readonly InkPoint[] | null;
   eraser: { lines: HitLine[] | null; hits: Set<string>; from: number } | null;
+  /** When the pen went down (a tap on a margin tab opens it, L2). */
+  t?: number;
 }
 
 const EMPTY: ReadonlySet<string> = new Set();
@@ -121,7 +124,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       // A full note takes no stroke: none is drawn, and the note-full line says why (R1-168, review L6).
       if (tool !== 'eraser' && p.store.full?.()) return;
       p.live.start(tool, tool === 'highlighter' ? theme.penHighlighter : inkColour(theme, p.mode.colour), [from.abs]);
-      const s: Stroke = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: tool === 'eraser' ? { lines: null, hits: new Set(), from: 0 } : null };
+      const s: Stroke = { tool, points: [from.at], live: p.live.get().stroke?.points ?? null, eraser: tool === 'eraser' ? { lines: null, hits: new Set(), from: 0 } : null, t: Date.now() };
       stroke.current = s;
       if (!s.eraser) return besideOf(s, from.at);
       void inkHitLines(surface.current, p.origins, p.blocks, p.over.current, p.margin).then((lines) => {
@@ -161,7 +164,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       }
       const drawn = { tool: s.tool, colour: s.tool === 'highlighter' ? ('yellow' as const) : p.mode.colour, points: s.points };
       const writing = { topic: p.topic, version: p.version, blocks: p.blocks, here: now.current.here, device: p.device, newId: newAttemptId, rowsNear: p.margin ? rows.near : undefined };
-      void strokeChange(drawn, origins.near, writing)
+      void tapsTab(s.points, s.t ?? 0, surface.current, p.margin?.tabAt.current)
+        .then((tab) => (tab ? null : strokeChange(drawn, origins.near, writing)))
         .then((c) => c && p.store.make(c))
         .catch((err: unknown) => logCode('READER_PEN_STROKE_FAILED', err instanceof Error ? err.name : 'UNKNOWN'))
         // The live line stays until the block's layer has drawn the stroke, so nothing blinks between the two (L3).
@@ -281,6 +285,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   return (
     <GestureDetector gesture={both}>
       <View ref={surface} collapsable={false} style={styles.surface} onLayout={() => (origins.clear(), rows.clear())} onStartShouldSetResponderCapture={fingerDraws ? yes : handlers.rests} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
+        <MarginRules pen={pen} />
         <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
         {pen.lasso?.overlay}
       </View>

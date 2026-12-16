@@ -49,7 +49,7 @@ export function MarginNoteCard({ lines, at, line, onEdit, onClose }: Props) {
             onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
             style={[styles.card, { left, top, width, backgroundColor: t.sheet, borderColor: t.sheetBorder, shadowColor: t.floatShadow }]}
           >
-            <Text accessibilityRole="header" style={[styles.title, { color: t.muted }]}>{MARGIN_NOTE_TITLE.toUpperCase()}</Text>
+            <Text accessibilityRole="header" style={[styles.title, { color: t.muted }]}>{MARGIN_NOTE_TITLE}</Text>
             <View accessible accessibilityLabel="Handwriting" style={[styles.paper, { backgroundColor: t.page }]}>
               <InkPreview lines={asWritten(kept.current.lines)} maxHeight={INK_MAX} />
             </View>
@@ -68,7 +68,7 @@ export function MarginNoteCard({ lines, at, line, onEdit, onClose }: Props) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   card: { position: 'absolute', borderWidth: 1, borderRadius: radius.lg, padding: 18, shadowOffset: { width: 0, height: 6 }, shadowOpacity: 1, shadowRadius: 20, elevation: 6 },
-  title: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.6 },
+  title: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.6, textTransform: 'uppercase' },
   paper: { borderRadius: radius.md, padding: 12, marginTop: 10 },
   line: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, marginTop: 12 },
   row: { flexDirection: 'row', justifyContent: 'flex-end', gap: 20, marginTop: 8 },

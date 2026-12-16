@@ -10,9 +10,6 @@ import { inkExtent, placeMargin, type InkLine, type PlacedLine } from './engine'
  * into a tab at the block's edge, and a phone always folds them (rule 5). Pure.
  */
 
-/** The room a margin note keeps from the far edge of the note's view (the screen's edge, the section list, a panel). */
-export const MARGIN_EDGE_PX = 8;
-
 /** The room beside the column, from the layout seam (`marginLeft`, `marginRight`). */
 export interface MarginRoom {
   left: number;
@@ -30,31 +27,66 @@ export interface MarginFold {
  * A note that runs back over the column (an arrow to a word) needs only its part outside.
  */
 export function marginReach(lines: readonly InkLine[], columnWidth: number): number {
-  const e = inkExtent(lines.map((l) => placeMargin(l, columnWidth)));
-  if (!e) return 0;
-  return lines[0]?.side === 'left' ? Math.max(0, -e.minX) : Math.max(0, e.maxX - columnWidth);
+  return reachOf(lines, columnWidth).near;
 }
 
 /**
- * A block's margin notes, side by side: each side's notes together stand in the margin where they fit in it, else all
- * of that side fold into the tab (a note is never cut, and never half in a tab). `fold`: fold everything (a phone).
+ * One side's notes: how far past their own column edge they reach (`near`), and how far past the other edge a note that
+ * runs right across the column reaches into the far margin (`far`, review L6), both in px with line widths included.
+ */
+export function reachOf(lines: readonly InkLine[], columnWidth: number): { near: number; far: number } {
+  const e = inkExtent(lines.map((l) => placeMargin(l, columnWidth)));
+  if (!e) return { near: 0, far: 0 };
+  const outLeft = Math.max(0, -e.minX);
+  const outRight = Math.max(0, e.maxX - columnWidth);
+  return lines[0]?.side === 'left' ? { near: outLeft, far: outRight } : { near: outRight, far: outLeft };
+}
+
+const other = (side: 'left' | 'right'): 'left' | 'right' => (side === 'left' ? 'right' : 'left');
+
+/**
+ * A block's margin notes, side by side: each side's notes together stand in the margin where they fit in it (and, for
+ * a note that runs across the column, in the far margin too), else all of that side fold into the tab (a note is never
+ * cut, and never half in a tab). A note folds only when it is wider than the margin: one written up to the view's edge
+ * stays where she wrote it (review M2). `fold`: fold everything (a phone).
  */
 export function foldMargin(lines: readonly InkLine[], room: MarginRoom, columnWidth: number, fold = false): MarginFold {
   const out: MarginFold = { shown: [], folded: [] };
   for (const side of ['left', 'right'] as const) {
     const mine = lines.filter((l) => l.side === side);
     if (!mine.length) continue;
-    const fits = !fold && marginReach(mine, columnWidth) + MARGIN_EDGE_PX <= room[side];
+    const r = reachOf(mine, columnWidth);
+    const fits = !fold && r.near <= room[side] && r.far <= room[other(side)];
     out[fits ? 'shown' : 'folded'].push(...mine);
   }
   return out;
 }
 
-/** The margin notes that stand in place now, by block: what the eraser and the lasso can meet. */
-export function marginInPlace(margin: ReadonlyMap<string, readonly InkLine[]>, room: MarginRoom, columnWidth: number, fold: boolean): Map<string, readonly InkLine[]> {
+/**
+ * A folded block opened with "Edit with the pen" (review M1): all its notes stand in place while the tools are out, each
+ * side moved in just far enough to be on screen (its outer edge at the view's edge), so the eraser and the lasso meet
+ * them where they are drawn. The lines keep their ids: what she erases is the note itself. Nothing is saved moved.
+ */
+export function unfoldMargin(lines: readonly InkLine[], room: MarginRoom, columnWidth: number): InkLine[] {
+  const out: InkLine[] = [];
+  for (const side of ['left', 'right'] as const) {
+    const mine = lines.filter((l) => l.side === side);
+    if (!mine.length) continue;
+    const over = Math.max(0, reachOf(mine, columnWidth).near - Math.max(0, room[side]));
+    const dx = side === 'left' ? over : -over;
+    out.push(...(dx ? mine.map((l) => ({ ...l, points: l.points.map((p) => ({ x: p.x + dx, y: p.y })) })) : mine));
+  }
+  return out;
+}
+
+/**
+ * The margin notes that stand in place now, by block: what the eraser and the lasso can meet. `editing`: the block
+ * opened with "Edit with the pen", whose notes all stand in place (moved on screen) while the tools are out (M1).
+ */
+export function marginInPlace(margin: ReadonlyMap<string, readonly InkLine[]>, room: MarginRoom, columnWidth: number, fold: boolean, editing: string | null = null): Map<string, readonly InkLine[]> {
   const out = new Map<string, readonly InkLine[]>();
   for (const [block, lines] of margin) {
-    const { shown } = foldMargin(lines, room, columnWidth, fold);
+    const shown = block === editing ? unfoldMargin(lines, room, columnWidth) : foldMargin(lines, room, columnWidth, fold).shown;
     if (shown.length) out.set(block, shown);
   }
   return out;
@@ -79,6 +111,8 @@ export function nextFolded(order: readonly string[], block: string): string | nu
 export const MARGIN_NOTE_TITLE = 'Margin note';
 export const MARGIN_HINT = 'Write anywhere, the margins too. A margin note sticks to the paragraph beside it.';
 export const MARGIN_WEB_LABEL = 'Written on your tablet';
+/** A margin note in place, for a screen reader (review L9): the hover label's words, said. */
+export const MARGIN_IN_PLACE_LABEL = 'Your margin note. Written on your tablet';
 
 /** Where a folded note is opened: a tablet held upright (MarginPortrait), another tablet frame, the web, or a phone (MarginPhoneOpen). */
 export type FoldedWhere = 'upright' | 'tablet' | 'web' | 'phone';
@@ -95,6 +129,16 @@ export function foldedLine(where: FoldedWhere, at?: string): string {
     case 'phone':
       return `Written on your tablet${at ? `, ${formatDayMonth(indiaToday(new Date(at)))}` : ''}. Phones show margin notes here; the pen writes margin notes on a tablet.`;
   }
+}
+
+/**
+ * Which line an upright tablet shows (review L3): "Written on this tablet held sideways" only where every line was
+ * written on a tablet of this platform (it is the same kind of tablet, which shows it in the margin on its side), else the
+ * plain tablet line, which promises no turn.
+ */
+export function foldedWhereOf(where: FoldedWhere, lines: readonly InkLine[], platform: string): FoldedWhere {
+  if (where !== 'upright') return where;
+  return lines.length > 0 && lines.every((l) => l.frame.device === 'tablet' && l.frame.platform === platform) ? 'upright' : 'tablet';
 }
 
 /** The newest `at` of a note's lines (this visit's strokes have none). */
@@ -125,13 +169,14 @@ export function boxOf(placed: readonly PlacedLine[]): { left: number; top: numbe
   };
 }
 
-/** The faint lines in a margin while the pen's tools are out (board Main): one every `RULE_GAP_PX`, as one path. */
+/** The faint lines in a margin while the pen's tools are out (board Main): one every `RULE_GAP_PX`. */
 export const RULE_GAP_PX = 27;
-export function rulesPath(width: number, height: number, gap = RULE_GAP_PX): string {
-  if (width <= 0 || height <= 0) return '';
-  const out: string[] = [];
-  for (let y = gap; y < height; y += gap) out.push(`M0 ${y}H${Math.round(width)}`);
-  return out.join('');
+
+/** The rules in a window of the note (`ruledWindow`), in px from the window's top: every whole rule of the note in it. */
+export function ruleYs(top: number, height: number, gap = RULE_GAP_PX): number[] {
+  const out: number[] = [];
+  for (let y = Math.max(gap, Math.ceil(top / gap) * gap); y < top + height; y += gap) out.push(y - top);
+  return out;
 }
 
 /**
@@ -143,4 +188,20 @@ export function ruleStrip(side: 'left' | 'right', room: MarginRoom, columnWidth:
   const width = room[side] - RULE_INSET.edge - RULE_INSET.column;
   if (width < RULE_INSET.least) return null;
   return { left: side === 'left' ? -room.left + RULE_INSET.edge : columnWidth + RULE_INSET.column, width };
+}
+
+/** Whether either margin is wide enough to write in (a ruled strip): the hint under the bar promises margins only then (L12). */
+export const marginsToWrite = (room: MarginRoom, columnWidth: number): boolean => !!ruleStrip('left', room, columnWidth) || !!ruleStrip('right', room, columnWidth);
+
+/**
+ * The ruled window (H1): rules are drawn only round what is on screen, one strip per side for the whole note, never one
+ * per block. `y`: the note's scroll offset, `height`: its view's height. The window starts at least half a view above the
+ * screen and ends at least half a view below it, on a whole rule (so a line never moves when the window does), and moves
+ * on in steps of half a view, so a scroll redraws it a few times a screen and not on every frame.
+ */
+export function ruledWindow(y: number, height: number, gap = RULE_GAP_PX): { top: number; height: number } | null {
+  if (height <= 0) return null;
+  const step = Math.max(gap, Math.round(height / 2 / gap) * gap);
+  const top = Math.max(0, Math.floor((y - height / 2) / step) * step);
+  return { top, height: Math.ceil((height * 2 + step) / gap) * gap };
 }

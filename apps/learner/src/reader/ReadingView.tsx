@@ -133,6 +133,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
     m.moved();
     const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
     listen.onScroll({ y: contentOffset.y, view: layoutMeasurement.height, content: contentSize.height });
+    pen.scrolled?.({ y: contentOffset.y, height: layoutMeasurement.height });
     selection.reread();
   };
 
@@ -233,7 +234,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       edge={t.bar}
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
-      onViewHeight={pos.onViewHeight}
+      onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
       header={
         <>
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />

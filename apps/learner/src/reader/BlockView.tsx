@@ -88,7 +88,9 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
         <RxLaneNumbers numbers={rx.numbers} edge={shift} />
         {PEN_ON ? <InkCards block={b.id} /> : null}
         <SectionNoteCard notes={notes?.after.get(b.id)} spaced />
-        {/* Her margin notes beside the block, over its whole view: its row in the column (R1-174). */}
+        {/* Her margin notes beside the block, over its whole view: its row in the column (R1-174). No `overflow: 'hidden'`
+            on this view or any view above it up to the ScrollView: the notes and their tabs stand outside it, in the margin
+            (R1-174 review L1; the tab's touch outside the row is on R1-171's device list). */}
         {PEN_ON ? <MarginInk block={b.id} /> : null}
       </View>
     </RxLaneContext.Provider>

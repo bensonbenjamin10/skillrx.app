@@ -23,6 +23,10 @@ export interface NoteInk {
   openMargin: (block: string, view: unknown) => void;
   /** The block whose folded notes are open now (its tab is drawn filled). */
   opened: string | null;
+  /** The block opened with "Edit with the pen" (review M1): its notes stand in place, unfolded, while the tools are out. */
+  editing: string | null;
+  /** Each block's tab while it is shown: focus goes back to it when its note closes, and a pen tap on it opens it (L2, L9). */
+  tabs: Registry<unknown>;
 }
 
 export const InkContext = createContext<NoteInk | null>(null);

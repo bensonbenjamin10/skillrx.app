@@ -130,4 +130,45 @@ describe('a doctor writes a margin note on her tablet and finds it everywhere', 
     expect(saver.refused('ie').has(margin.lines[0]!.id)).toBe(true);
     expect(server.shown()).toEqual([onColumn.lines[0]!.id]);
   });
+
+  it('a left note, and one beside a picture, come back where the pen wrote them; one at the screen edge stays (L11, M2)', async () => {
+    const columnLeft = WIDE.marginLeft;
+    const ROWS = [r('b-a', columnLeft, 54, 600, 140), r('b-photo', columnLeft, 194, 600, 400)];
+    // The picture's ink origin (box ink) is its frame in the column; a stroke starting beside it is outside it.
+    const RECTS = [{ ...ROWS[0]!, height: 126 }, { ...ROWS[1]!, height: 386, space: 'box' as const }];
+    const writing = { topic: 'ie', version: 2, blocks: BLOCKS, here: { ...TABLET_HERE, columnWidth: 600 }, device: 'tablet' as const, newId, rowsNear: async () => ROWS };
+    const pen = [{ x: 120, y: 80 }, { x: 300, y: 120 }];
+    const besidePicture = [{ x: 1300, y: 260 }, { x: 1400, y: 300 }];
+    // 4 px from the right edge of the 1,690 window (the column ends at 1,145: 545 of margin).
+    const atEdge = [{ x: 1500, y: 100 }, { x: 1686, y: 130 }];
+    const changes = [];
+    for (const points of [pen, besidePicture, atEdge]) changes.push((await strokeChange({ tool: 'pen', colour: 'red', points }, async () => RECTS, writing))!);
+    const adds = changes.map((c) => c.body.add![0]!);
+    expect(adds.map((a) => [a.block, a.side, a.space])).toEqual([['b-a', 'left', 'px'], ['b-photo', 'right', 'px'], ['b-a', 'right', 'px']]);
+    // A margin note carries no block width, beside a picture too: its bounds come from the column and its side.
+    expect(changes.map((c) => c.body.frame?.blockWidths)).toEqual([undefined, undefined, undefined]);
+    for (const c of changes) expect(InkChangeBody.safeParse(wire(c)).success).toBe(true);
+
+    const list = listOf(changes.map((c) => ({ id: c.id, body: c.body })));
+    const lines = decodeInk(list.strokes, list.frames).lines;
+    const [left, picture, edge] = lines as [(typeof lines)[0], (typeof lines)[0], (typeof lines)[0]];
+    // Drawn where the pen was: the row's x plus the placed point is the pen's point (to the codec's tenth of a px).
+    const drawn = (l: typeof left, row: OriginRect, width: number) => {
+      const p = placeMargin(l, width).points[0]!;
+      return { x: p.x + row.x, y: p.y + row.y };
+    };
+    expect(drawn(left, ROWS[0]!, 600).x).toBeCloseTo(120, 0);
+    expect(drawn(left, ROWS[0]!, 600).y).toBeCloseTo(80, 0);
+    expect(drawn(picture, ROWS[1]!, 600).x).toBeCloseTo(1300, 0);
+    expect(drawn(picture, ROWS[1]!, 600).y).toBeCloseTo(260, 0);
+    // On the web (a 680 column at 380 from the window's left), the left note keeps its distance from the left edge.
+    const webRow = r('b-a', 380, 54, 680, 140);
+    expect(drawn(left, webRow, 680).x - webRow.x).toBeCloseTo(120 - columnLeft, 0);
+
+    // The note written up to the screen's edge stands in place: it does not fold the moment the pen lifts.
+    const plan = planInk({ lines, blocks: BLOCKS, every: EVERY, here: writing.here, sizes: new Map(), stale: false });
+    expect(foldMargin(plan.margin.get('b-a')!, { left: WIDE.marginLeft, right: WIDE.marginRight }, 600).folded).toEqual([]);
+    expect(edge.side).toBe('right');
+  });
 });
+

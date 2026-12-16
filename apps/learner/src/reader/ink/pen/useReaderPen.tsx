@@ -3,7 +3,7 @@ import { useReaderLayout } from '@skillrx/ui';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../../NoteToast';
-import { MARGIN_HINT } from '../margin';
+import { MARGIN_HINT, marginsToWrite } from '../margin';
 import { EMPTY_PLAN } from '../plan';
 import { createRegistry, type InkOrigin } from '../registry';
 import type { LassoHooks } from '../lasso/control';
@@ -49,6 +49,8 @@ export interface ReaderPen {
   surface?: (content: ReactNode) => ReactNode;
   /** "Draw with a finger" in the Aa menu; none where nothing can be written (the web, the pen off). */
   aa?: { on: boolean; onChange: (on: boolean) => void; sub?: string };
+  /** The note scrolled, or its view changed height (`ReaderScreen`'s `onScroll`, `onViewHeight`): the margins' rules follow (H1). */
+  scrolled?: (at: { y?: number; height?: number }) => void;
 }
 
 const EMPTY: ReadonlySet<string> = new Set();
@@ -76,6 +78,12 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const [over] = useState(() => ({ current: EMPTY_PLAN.over }));
   const [inPlace] = useState(() => ({ current: EMPTY_PLAN.margin }));
   const [writing] = useState(() => createSignal<MarginWriting | null>(null));
+  const [scroll] = useState(() => createSignal({ y: 0, height: 0 }));
+  const [tabAt] = useState<NonNullable<PenWiring['margin']>['tabAt']>(() => ({ current: null }));
+  const scrolled = useCallback((at: { y?: number; height?: number }) => {
+    const was = scroll.get();
+    scroll.set({ y: at.y ?? was.y, height: at.height ?? was.height });
+  }, [scroll]);
   const layout = useReaderLayout();
   // A phone's reader (no Contents button: a phone, also on its side) docks the bar under the note and writes `phone`.
   const phone = layout.contents === 'none';
@@ -142,7 +150,7 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const origins = ink?.origins;
   const rows = ink?.rows;
   // Margin notes (R1-174): written on a tablet only; the eraser and the lasso meet those standing in place.
-  const margin = useMemo(() => (rows && !phone ? { rows, inPlace, writing } : undefined), [rows, phone, inPlace, writing]);
+  const margin = useMemo(() => (rows && !phone ? { rows, inPlace, writing, scroll, tabAt } : undefined), [rows, phone, inPlace, writing, scroll, tabAt]);
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
   const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, margin, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
@@ -180,11 +188,13 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
         ) : null}
       </>
     ),
-    top: bar && !phone ? <PenDock live={live} width={layout.contentWidth} hint={MARGIN_HINT}>{bar}</PenDock> : null,
+    // The hint promises margins only where there is one to write in (review L12: not in a narrow split window).
+    top: bar && !phone ? <PenDock live={live} width={layout.contentWidth} hint={marginsToWrite({ left: layout.marginLeft, right: layout.marginRight }, layout.contentWidth) ? MARGIN_HINT : undefined}>{bar}</PenDock> : null,
     foot: under && phone ? under : null,
     overlay: <LiveInk live={live} mode={mode} />,
     surface,
     aa: { on: mode.finger, onChange: onFinger, sub: fingerLine({ tablet: !phone, penSeen, on: mode.finger }) },
+    scrolled,
   };
 }
 
