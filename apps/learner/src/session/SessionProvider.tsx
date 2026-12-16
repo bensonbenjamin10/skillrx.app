@@ -1,10 +1,12 @@
-import { ApiCallError, createClient, SessionManager } from '@skillrx/api-client';
+import { ApiCallError, createClient, SessionManager, type BadResponseReport } from '@skillrx/api-client';
 import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
 import { store } from '../checkout/store/store';
+import { loggedFetch } from '../network/netLog';
 import { network } from '../network/status';
 import { push } from '../push/device';
+import { logCode } from '../reader/ink/log';
 import { carry } from '../reader/rx/carry';
 import { forgetLoads } from '../states/lastLoad';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
@@ -14,8 +16,16 @@ import { isWeb, sessionStore } from './store';
 
 /** On the web every call says it is the web app and carries the httpOnly refresh cookie (sent only to /v1/auth). */
 const transport = isWeb ? { headers: { [CLIENT_HEADER]: WEB_CLIENT }, credentials: 'include' as const } : {};
-/** Every call tells the network status what it found (native infers offline from the app's own calls). */
-const observed = network.observe((input, init) => fetch(input, init));
+/**
+ * Every call tells the network status what it found (native infers offline from the app's own calls), and one that
+ * failed says why in the device log, release builds too (`NET_FAIL`, `NET_STATUS`).
+ */
+const observed = network.observe(loggedFetch((input, init) => fetch(input, init), logCode));
+/** An answer that was not ours or did not match its contract, in the device log: route, status, trace id, issue count. */
+const onBadResponse = (r: BadResponseReport) =>
+  logCode('BAD_RESPONSE', { method: r.method, path: r.path, status: r.status, trace: r.traceId, json: r.json, issues: r.issues.length });
+/** Which code this build is (EXPO_PUBLIC_COMMIT, set when the build is cut), so an install can be checked against main. */
+logCode('APP_BUILD', { commit: process.env.EXPO_PUBLIC_COMMIT ?? 'unknown', api: API_URL });
 
 /** Holds the one client and session manager for the app, and whether the doctor is signed in. */
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -29,7 +39,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setDoctor(null);
       setStatus('signedOut');
     });
-    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken });
+    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken, onBadResponse });
     // While offline, the health check is how an inferred status notices the way back.
     network.setProbe(() => c.ops.health());
     return { manager: m, client: c };
