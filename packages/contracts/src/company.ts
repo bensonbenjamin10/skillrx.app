@@ -4,9 +4,8 @@
  * apps/learner/src/legalPages.test.ts fails if a page and this file disagree.
  *
  * Taken from Medico (themedico.app, `apps/web/src/lib/company.ts`), the same team's running app, at Benson's ask
- * (13 Dec 2026: "copy from themedico.app"). The support inbox is the one the team reads today. LEDGER R1-58 records
- * what Benson still has to confirm for SkillRx: the entity, the grievance officer, and whether SkillRx gets its own
- * address (support@skillrx.app needs a mailbox first).
+ * (13 Dec 2026: "copy from themedico.app"). Benson chose Medico's support inbox (13 Dec) and confirmed the entity and
+ * Dr Safiya Salam as grievance officer for SkillRx (17 Dec 2026; LEDGER R1-58).
  */
 export const COMPANY = {
   legalName: 'THRISSUR MEDPG PRIVATE LIMITED',
@@ -17,7 +16,7 @@ export const SUPPORT_EMAIL = 'support@medpgbasics.com';
 
 /** Required in India (Consumer Protection (E-Commerce) Rules 2020; IT Rules 2021): a named officer with a commitment. */
 export const GRIEVANCE_OFFICER = {
-  name: 'Safiya Salam',
+  name: 'Dr Safiya Salam',
   email: 'safiya@medpg.org',
   hours: 'Monday to Saturday, 10 am to 6 pm IST',
   acknowledgeWithin: '48 hours',

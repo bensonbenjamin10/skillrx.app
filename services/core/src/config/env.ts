@@ -57,6 +57,12 @@ const Env = z.object({
    */
   DEV_CHECKOUT: flag,
   /**
+   * An admin may give a plan to an account through the connector (`grant_plan`, R1-185), for testing where no gateway
+   * is configured. Unset: on everywhere but APP_ENV=production. Set true or false to say so outright (production only
+   * with true). Off: the grant routes answer GRANTS_OFF and nothing is granted; ending a grant always works.
+   */
+  ADMIN_GRANTS_ENABLED: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['true', 'false']).transform((v) => v === 'true').optional()),
+  /**
    * Who is an admin: a comma-separated list of E.164 phones. A doctor signed in with a listed phone gets role
    * `admin`, checked on every request, so removing a phone (and redeploying) demotes at once. Empty: no admins.
    */
@@ -261,3 +267,6 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
 }
 
 export const ENV = Symbol('ENV');
+
+/** Whether admins may grant plans here (ADMIN_GRANTS_ENABLED; unset: everywhere but production). */
+export const grantsEnabled = (env: Pick<Env, 'ADMIN_GRANTS_ENABLED' | 'APP_ENV'>): boolean => env.ADMIN_GRANTS_ENABLED ?? env.APP_ENV !== 'production';

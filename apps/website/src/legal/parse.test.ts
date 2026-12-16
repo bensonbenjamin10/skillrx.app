@@ -14,7 +14,7 @@ describe('reading the app’s legal pages', () => {
       const h2 = (app(f).match(/<h2>/g) ?? []).length;
       expect(d!.sections).toHaveLength(h2);
       expect(d!.meta).toMatch(/THRISSUR MEDPG PRIVATE LIMITED/);
-      expect(d!.noindex).toBe(true);
+      expect(d!.noindex, f).toBe(false); // confirmed by Benson 17 Dec 2026 (R1-58): open to search
     }
     expect(parseLegal(app('terms-2026-12-10.html'))!.lead[0]!.kind).toBe('note');
   });
