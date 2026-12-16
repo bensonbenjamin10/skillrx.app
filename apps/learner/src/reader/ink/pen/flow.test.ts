@@ -44,7 +44,7 @@ describe('a doctor writes on the note with her pen', () => {
     let mode = PEN_START;
 
     // 1. Her pen touches the note: it writes, and the tools open by themselves. Her finger still scrolls.
-    expect(kinds([{ kind: 'down', touch: pt(100), reported: 'stylus', near: true }, { kind: 'move', touches: [pt(103)] }], mode)).toEqual(['activate', 'draw', 'point']);
+    expect(kinds([{ kind: 'down', touch: pt(100), reported: 'stylus', near: true }, { kind: 'move', touches: [pt(103)] }], mode)).toEqual(['activate', 'pen', 'draw', 'point']);
     mode = penMode(mode, { kind: 'penTouched' });
     expect(mode.open).toBe(true);
     expect(kinds([{ kind: 'down', touch: pt(100), reported: 'touch', near: false }, { kind: 'move', touches: [pt(200)] }, { kind: 'up', ids: [1], left: 0 }], mode)).toEqual(['fail']);

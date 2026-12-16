@@ -23,8 +23,9 @@ const WEB_CLICK = (onClick: () => void): object => ({ onClick });
  * themes, the door to My marks (board AaMenuPhone): "My marks (5)", the one way to them on a phone. The menu closes
  * first; My marks opens once it has gone. In the apps with the pen (boards AaMenuTablet, AaMenuPhone, PenStates), "Draw
  * with a finger" at every size: on, the pen's tools open and one finger draws, two scroll; off, a finger scrolls again.
+ * On a tablet where a pen has been used, its line says why it is off (board PenTouch, `fingerLine`).
  */
-export function ThemePicker({ open, pref, onPick, onClose, marks, pen }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void; marks?: { label: string; onOpen: () => void }; pen?: { on: boolean; onChange: (on: boolean) => void } }) {
+export function ThemePicker({ open, pref, onPick, onClose, marks, pen }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void; marks?: { label: string; onOpen: () => void }; pen?: { on: boolean; onChange: (on: boolean) => void; sub?: string } }) {
   const t = useReaderTheme();
   const { top } = useSafeAreaInsets();
   // My marks opens once this menu has gone. iOS drops a modal presented while another is still dismissing (a phone's
@@ -88,10 +89,10 @@ export function ThemePicker({ open, pref, onPick, onClose, marks, pen }: { open:
           </Pressable>
         ) : null}
         {pen ? (
-          <Pressable accessibilityRole="switch" accessibilityState={{ checked: pen.on }} accessibilityLabel="Draw with a finger" accessibilityHint="One finger draws, two scroll" onPress={() => pen.onChange(!pen.on)} style={({ pressed }) => [styles.door, { borderTopColor: t.sheetBorder }, pressed && styles.pressed]}>
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: pen.on }} accessibilityLabel="Draw with a finger" accessibilityHint={pen.sub ?? 'One finger draws, two scroll'} onPress={() => pen.onChange(!pen.on)} style={({ pressed }) => [styles.door, { borderTopColor: t.sheetBorder }, pressed && styles.pressed]}>
             <View style={styles.grow}>
               <Text style={[styles.doorText, { color: t.ink }]}>Draw with a finger</Text>
-              <Text style={[styles.sub, { color: t.muted }]}>One finger draws, two scroll</Text>
+              <Text style={[styles.sub, { color: t.muted }]}>{pen.sub ?? 'One finger draws, two scroll'}</Text>
             </View>
             <Switch value={pen.on} colors={{ on: t.teal, off: t.muted, thumb: t.surface }} />
           </Pressable>

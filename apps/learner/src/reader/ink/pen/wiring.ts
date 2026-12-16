@@ -38,4 +38,6 @@ export interface PenWiring {
   showInk?: (on: boolean) => void;
   /** The lasso (R1-169): what a loop caught, its pill and its drawing. Absent: no lasso. */
   lasso?: LassoWiring;
+  /** The pen landed on the note (board PenTouch): on a tablet "Draw with a finger" turns off, and the device remembers a pen. */
+  penUsed?: () => void;
 }

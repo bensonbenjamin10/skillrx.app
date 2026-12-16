@@ -11,7 +11,7 @@ import { inkColour } from '../paint';
 import { useInkHere } from '../useInkHere';
 import { hitLinesOf, strokeChange } from './commit';
 import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
-import { nearHover, type HoverMark, type Pointer } from './input';
+import { nearHover, penHovering, type HoverMark, type Pointer } from './input';
 import { measureOrigins, originsNear } from './measure';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
@@ -59,6 +59,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   const state = useRef(TOUCH_IDLE);
   const stroke = useRef<Stroke | null>(null);
   const hover = useRef<HoverMark | null>(null);
+  /** The pen's hover has begun and not ended (board PenTouch: a resting hand does nothing while it hovers). */
+  const hoverOn = useRef(false);
 
   const origins = useMemo(() => originsNear((ids) => measureOrigins(surface.current, now.current.pen.origins, now.current.pen.blocks)(ids), () => now.current.pen.blocks.map((b) => b.id)), []);
   useEffect(() => origins.clear(), [origins, pen.blocks, here]);
@@ -173,6 +175,8 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
           return lift();
         case 'drop':
           return drop();
+        case 'pen':
+          return now.current.pen.penUsed?.();
       }
     };
     const run = (tag: number, e: TouchEvent) => {
@@ -185,7 +189,9 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
         for (const x of e.changedTouches) {
           const touch = touchOf(x);
           // The device's own answer for this pointer first (Android), Gesture Handler's and the hover's only without it.
-          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, Date.now()), tool: tools.toolAt(touch.abs) });
+          const at = Date.now();
+          const others = e.allTouches.filter((a) => a.id !== x.id).length;
+          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, at), tool: tools.toolAt(touch.abs), hovering: penHovering(hover.current, hoverOn.current, at), others });
         }
       },
       move: (e: GestureTouchEvent) => run(e.handlerTag, { kind: 'move', touches: e.changedTouches.map(touchOf) }),
@@ -194,8 +200,10 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
         run(e.handlerTag, { kind: 'up', ids, left: e.allTouches.filter((x) => !ids.includes(x.id)).length });
       },
       cancel: (e: { handlerTag: number }) => run(e.handlerTag, { kind: 'cancel' }),
-      /** While a stroke is drawn, the surface takes the touch from the press under it (with the tools closed). */
-      holds: () => !!state.current.follow?.drawing,
+      /** While a stroke is drawn, or a hand rests while the pen hovers, the surface takes the touch from the press under it. */
+      holds: () => !!state.current.follow?.drawing || (state.current.held && !state.current.follow),
+      /** A touch starting while the pen hovers is a resting hand: the surface takes it at once, so nothing under it is pressed. */
+      rests: () => penHovering(hover.current, hoverOn.current, Date.now()),
     };
   }, [origins]);
 
@@ -231,9 +239,13 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
           const stylus = e.pointerType === PointerType.STYLUS;
           const at = { x: e.absoluteX, y: e.absoluteY };
           if (stylus) hover.current = { at, t: Date.now() };
+          hoverOn.current = stylus;
           now.current.pen.live.hoverAt(stylus ? at : null);
         },
-        onFinalize: () => now.current.pen.live.hoverAt(null),
+        onFinalize: () => {
+          hoverOn.current = false;
+          now.current.pen.live.hoverAt(null);
+        },
       }),
       [],
     ),
@@ -250,7 +262,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
   };
   return (
     <GestureDetector gesture={both}>
-      <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : undefined} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
+      <View ref={surface} collapsable={false} style={styles.surface} onLayout={origins.clear} onStartShouldSetResponderCapture={fingerDraws ? yes : handlers.rests} onMoveShouldSetResponderCapture={handlers.holds} onTouchStart={pen.lasso ? touchStart : undefined} onTouchEnd={pen.lasso ? touchEnd : undefined}>
         <LassoTextsContext.Provider value={pen.lasso?.texts ?? null}>{children}</LassoTextsContext.Provider>
         {pen.lasso?.overlay}
       </View>

@@ -193,3 +193,30 @@ export async function saveInkHidden(doctorId: string, hidden: boolean): Promise<
     // A preference that cannot be kept still applies for this visit.
   }
 }
+
+/**
+ * A pen has been used on this device (board PenTouch, R1-173): a device fact, not a doctor's (two doctors who share a
+ * tablet share its pen). On a tablet it says why "Draw with a finger" is off. The apps only: the web has no pen.
+ */
+const PEN_SEEN_KEY = 'skillrx.reader.penseen.v1';
+let penSeen: boolean | null = null;
+
+export async function loadPenSeen(): Promise<boolean> {
+  if (penSeen !== null) return penSeen;
+  try {
+    penSeen = (await SecureStore.getItemAsync(PEN_SEEN_KEY)) === 'yes';
+  } catch {
+    penSeen = false;
+  }
+  return penSeen;
+}
+
+export async function savePenSeen(): Promise<void> {
+  if (penSeen) return;
+  penSeen = true;
+  try {
+    await SecureStore.setItemAsync(PEN_SEEN_KEY, 'yes');
+  } catch {
+    // Not kept: the next pen touch on this tablet says it again.
+  }
+}

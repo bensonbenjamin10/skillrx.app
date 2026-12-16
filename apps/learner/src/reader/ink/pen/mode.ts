@@ -29,7 +29,9 @@ export type PenAct =
   | { kind: 'tool'; tool: PenTool }
   /** A colour is the pen's: picking one with the highlighter or the eraser in hand takes the pen up again. */
   | { kind: 'colour'; colour: PenColour }
-  | { kind: 'done' };
+  | { kind: 'done' }
+  /** A pen was used on this tablet (board PenTouch): "Draw with a finger" turns off; the tools stay as they are. */
+  | { kind: 'penUsed' };
 
 export function penMode(m: PenMode, a: PenAct): PenMode {
   switch (a.kind) {
@@ -43,6 +45,8 @@ export function penMode(m: PenMode, a: PenAct): PenMode {
       return { ...m, colour: a.colour, tool: 'pen' };
     case 'done':
       return { ...m, open: false, finger: false, tool: putAway(m.tool) };
+    case 'penUsed':
+      return m.finger ? { ...m, finger: false } : m;
   }
 }
 
@@ -54,3 +58,13 @@ export const penHint = (m: Pick<PenMode, 'finger'> & { tool?: PenTool }): string
 
 /** What one eraser sweep says (PenStates, "Eraser: whole strokes"), with Undo. */
 export const erasedWords = (n: number): string => (n === 1 ? '1 stroke erased.' : `${n} strokes erased.`);
+
+/** The Aa row's line under "Draw with a finger" (boards AaMenuTablet, AaMenuPhone, PenTouch). */
+export const FINGER_HINT = 'One finger draws, two scroll';
+export const FINGER_OFF_HERE = 'Off on this tablet: a pen has been used here. Turn on to draw without one.';
+
+/**
+ * What the Aa row says (board PenTouch, "Reader settings (Aa), on a tablet"): on a tablet where a pen has been used, the
+ * switch is off and says why, until she turns it on. A phone, or a tablet that has never seen a pen, says how it works.
+ */
+export const fingerLine = (a: { tablet: boolean; penSeen: boolean; on: boolean }): string => (a.tablet && a.penSeen && !a.on ? FINGER_OFF_HERE : FINGER_HINT);

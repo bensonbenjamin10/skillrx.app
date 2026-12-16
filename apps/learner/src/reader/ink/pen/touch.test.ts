@@ -20,7 +20,7 @@ function run(events: TouchEvent[], mode: TouchMode | ((i: number) => TouchMode),
   events.forEach((e, i) => {
     const r = touchStep(state, e, typeof mode === 'function' ? mode(i) : mode);
     state = r.state;
-    did.push(...r.effects.map(name));
+    did.push(...r.effects.filter((f) => f.kind !== 'pen').map(name));
   });
   return { state, did };
 }
@@ -42,8 +42,8 @@ describe('the pen, tools open', () => {
     expect(run([down(1, 10, 'touch'), move(at(1, 60))], OPEN).did).toEqual([]);
   });
 
-  it('a pen reported as itself after a finger (iOS, or a new stream on Android) writes too', () => {
-    expect(run([down(1, 10, 'touch'), down(2, 300, 'stylus')], OPEN).did).toEqual(['activate', 'draw:2']);
+  it('when unsure, it scrolls: a pointer reported as the pen beside a finger, with no hover and no device answer, never draws (PenTouch)', () => {
+    expect(run([down(1, 10, 'touch'), down(2, 300, 'stylus'), move(at(2, 360))], OPEN).did).toEqual([]);
   });
 
   it('while the pen is down a finger does nothing, even reported as a pen (Android repeats the first type)', () => {
@@ -130,7 +130,7 @@ describe('the device says what touched (Android)', () => {
 
 describe('Draw with a finger', () => {
   it('one finger draws once it has moved 4 px', () => {
-    expect(run([down(1, 10, 'touch'), move(at(1, 13)), move(at(1, 15)), up([1])], FINGER).did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+    expect(run([down(1, 10, 'touch'), move(at(1, 13)), move(at(1, 15)), move(at(1, 40)), up([1])], FINGER).did).toEqual(['activate', 'draw:1', 'point:1', 'point:1', 'lift', 'end']);
   });
 
   it('a finger tap is the page’s (links and options wait until Done, by the surface)', () => {
@@ -149,8 +149,9 @@ describe('Draw with a finger', () => {
     expect(run([down(1, 10, 'touch'), move(at(1, 20)), down(2, 80, 'touch'), move(at(2, 120), at(1, 30)), up([1], 1)], FINGER).did).toEqual(['activate', 'draw:1', 'point:1', 'point:1', 'lift', 'end']);
   });
 
-  it('a pen landing on a waiting finger takes over and writes', () => {
-    expect(run([down(1, 10, 'touch'), down(2, 300, 'stylus'), move(at(2, 310)), up([2], 1)], FINGER).did).toEqual(['activate', 'draw:2', 'point:2', 'lift', 'end']);
+  it('a pen landing on a waiting finger takes over and writes (known by the device, or by its hover)', () => {
+    expect(run([down(1, 10, 'touch'), down(2, 300, 'stylus', false, 'stylus'), move(at(2, 310)), up([2], 1)], FINGER).did).toEqual(['activate', 'draw:2', 'point:2', 'lift', 'end']);
+    expect(run([down(1, 10, 'touch'), down(2, 300, 'touch', true), move(at(2, 310)), up([2], 1)], FINGER).did).toEqual(['activate', 'draw:2', 'point:2', 'lift', 'end']);
   });
 });
 
@@ -161,6 +162,78 @@ describe('the tools change under a touch', () => {
   });
 
   it('the drawing pointer landing again starts a new stroke and drops the old one', () => {
-    expect(run([down(1, 10, 'stylus'), down(1, 50, 'stylus')], OPEN).did).toEqual(['activate', 'draw:1', 'drop', 'activate', 'draw:1']);
+    expect(run([down(1, 10, 'stylus'), down(1, 50, 'stylus')], OPEN).did).toEqual(['activate', 'draw:1', 'drop', 'draw:1']);
+  });
+});
+
+/** Board PenTouch (R1-173, D-86): the four rules, and the stray dot. */
+describe('PenTouch: the pen writes, fingers move the page, never both', () => {
+  const resting = (id: number, x: number, tool?: PointerTool): TouchEvent => ({ kind: 'down', touch: at(id, x), reported: 'touch', near: false, tool, hovering: true });
+  const effects = (events: TouchEvent[], mode: TouchMode) => {
+    let state = TOUCH_IDLE;
+    const all: TouchEffect['kind'][] = [];
+    for (const e of events) {
+      const r = touchStep(state, e, mode);
+      state = r.state;
+      all.push(...r.effects.map((f) => f.kind));
+    }
+    return { all, state };
+  };
+
+  it('a resting hand while the pen hovers is held: no ink, no scroll, no press, until it lifts', () => {
+    for (const mode of [CLOSED, OPEN, FINGER]) {
+      const { did, state } = run([resting(5, 500), move(at(5, 560)), move(at(5, 640)), up([5])], mode);
+      expect(did).toEqual(['activate', 'end']);
+      expect(state).toEqual(TOUCH_IDLE);
+    }
+    // The device's own answer changes nothing: a finger or a palm landing while the pen hovers is held.
+    expect(run([resting(5, 500, 'finger'), move(at(5, 600)), up([5])], FINGER).did).toEqual(['activate', 'end']);
+    expect(run([resting(5, 500, 'palm'), move(at(5, 600)), up([5])], OPEN).did).toEqual(['activate', 'end']);
+  });
+
+  it('then the pen lands beside the resting hand and writes; the hand still does nothing', () => {
+    const pen: TouchEvent = { kind: 'down', touch: at(1, 10), reported: 'touch', near: true, hovering: true };
+    const { did } = run([resting(5, 500), pen, move(at(1, 40), at(5, 520)), up([1], 1), move(at(5, 600)), up([5])], OPEN);
+    expect(did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+  });
+
+  it('with the tools closed, a pen tap beside the resting hand is let go once', () => {
+    const pen: TouchEvent = { kind: 'down', touch: at(1, 10), reported: 'touch', near: false, tool: 'stylus', hovering: true };
+    expect(run([resting(5, 500), pen, up([1], 1)], CLOSED).did).toEqual(['activate', 'end']);
+  });
+
+  it('while the pen is down every other touch does nothing (as built), whatever is reported', () => {
+    const { did } = run([down(1, 10, 'stylus'), down(2, 300, 'touch'), down(3, 400, 'stylus'), move(at(2, 500), at(3, 600), at(1, 30)), up([2, 3], 1), up([1])], OPEN);
+    expect(did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+  });
+
+  it('when unsure, it scrolls: with no device answer, only the pointer’s own report or the pen’s hover makes it the pen', () => {
+    // Alone and reported as the pen: its own report.
+    expect(run([down(1, 10, 'stylus'), up([1])], OPEN).did).toEqual(['activate', 'draw:1', 'lift', 'end']);
+    // Two pointers landing together, the one report repeated: neither is sure to be the pen.
+    const together = (id: number, x: number): TouchEvent => ({ kind: 'down', touch: at(id, x), reported: 'stylus', near: false, tool: 'unknown', others: 1 });
+    expect(run([together(1, 10), together(2, 300), move(at(1, 60), at(2, 360))], OPEN).did).toEqual([]);
+    // A finger, a palm, a mouse or an unknown touch reported as a finger never inks.
+    for (const tool of ['finger', 'palm', 'mouse', 'unknown'] as const) {
+      expect(run([down(1, 10, 'touch', false, tool), move(at(1, 200)), up([1])], OPEN).did).toEqual(['fail']);
+    }
+  });
+
+  it('a tiny dot or dash from a finger while the pen is away is not saved; a longer stroke is', () => {
+    expect(run([down(1, 10, 'touch'), move(at(1, 16)), move(at(1, 22)), up([1])], FINGER).did).toEqual(['activate', 'draw:1', 'point:1', 'point:1', 'drop', 'end']);
+    expect(run([down(1, 10, 'touch'), move(at(1, 16)), move(at(1, 40)), up([1])], FINGER).did).toEqual(['activate', 'draw:1', 'point:1', 'point:1', 'lift', 'end']);
+  });
+
+  it('the pen’s own dot is kept, and a finger’s small eraser or lasso stroke is not thrown away', () => {
+    expect(run([down(1, 10, 'stylus'), up([1])], OPEN).did).toEqual(['activate', 'draw:1', 'lift', 'end']);
+    expect(run([down(1, 10, 'touch'), move(at(1, 16)), up([1])], { ...FINGER, tool: 'eraser' }).did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+    expect(run([down(1, 10, 'touch'), move(at(1, 16)), up([1])], { ...FINGER, tool: 'lasso' }).did).toEqual(['activate', 'draw:1', 'point:1', 'lift', 'end']);
+  });
+
+  it('says when the pen is followed, so a tablet turns "Draw with a finger" off; a finger never says it', () => {
+    expect(effects([down(1, 10, 'stylus')], FINGER).all).toEqual(['activate', 'pen', 'draw']);
+    expect(effects([down(1, 10, 'stylus')], CLOSED).all).toEqual(['activate', 'pen']);
+    expect(effects([down(1, 10, 'touch'), move(at(1, 60))], FINGER).all).not.toContain('pen');
+    expect(effects([resting(5, 500)], FINGER).all).not.toContain('pen');
   });
 });

@@ -12,7 +12,8 @@ import { PEN_ON } from '../flag';
 import type { NoteInkSource } from '../useNoteInk';
 import { LiveInk } from './LiveInk';
 import { createPenLive } from './live';
-import { erasedWords, PEN_START, penMode } from './mode';
+import { loadPenSeen, savePenSeen } from '../../prefs';
+import { erasedWords, fingerLine, PEN_START, penMode } from './mode';
 import { shownAfter } from './showInk';
 import { PenArea } from './PenArea';
 import { PenBar } from './PenBar';
@@ -46,7 +47,7 @@ export interface ReaderPen {
   /** Round the whole of the note's scroll content (`ReaderScreen`'s `surface`): where the pen writes, margins too (H2). */
   surface?: (content: ReactNode) => ReactNode;
   /** "Draw with a finger" in the Aa menu; none where nothing can be written (the web, the pen off). */
-  aa?: { on: boolean; onChange: (on: boolean) => void };
+  aa?: { on: boolean; onChange: (on: boolean) => void; sub?: string };
 }
 
 const EMPTY: ReadonlySet<string> = new Set();
@@ -95,6 +96,26 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     [say, store],
   );
   const erased = useCallback((n: number, id: string) => undoable(erasedWords(n), id), [undoable]);
+  // Board PenTouch (R1-173): once a pen is used on a tablet, "Draw with a finger" turns off, and the Aa row says why.
+  const [penSeen, setPenSeen] = useState(false);
+  const seen = useRef(false);
+  useEffect(() => {
+    let live = true;
+    void loadPenSeen().then((was) => {
+      if (!live || !was) return;
+      seen.current = true;
+      setPenSeen(true);
+    });
+    return () => void (live = false);
+  }, []);
+  const penUsed = useCallback(() => {
+    if (phone) return;
+    act({ kind: 'penUsed' });
+    if (seen.current) return;
+    seen.current = true;
+    setPenSeen(true);
+    void savePenSeen();
+  }, [phone]);
   // Android's Back puts the pen away first (UX exit guards); the note is left with the next Back.
   useEffect(() => {
     if (!mode.open) return;
@@ -109,8 +130,8 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
   const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
-    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, inkOff, showInk, lasso: lasso.wiring } : null),
-    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, inkOff, showInk, lasso.wiring],
+    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, inkOff, showInk, lasso: lasso.wiring, penUsed } : null),
+    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, inkOff, showInk, lasso.wiring, penUsed],
   );
   const source = useMemo(() => (ink && wiring ? { ...ink, pen: wiring } : ink), [ink, wiring]);
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
@@ -147,7 +168,7 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     foot: under && phone ? under : null,
     overlay: <LiveInk live={live} mode={mode} />,
     surface,
-    aa: { on: mode.finger, onChange: onFinger },
+    aa: { on: mode.finger, onChange: onFinger, sub: fingerLine({ tablet: !phone, penSeen, on: mode.finger }) },
   };
 }
 

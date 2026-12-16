@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { nearHover, pointerOf } from './input';
-import { PEN_START, penHint, penMode } from './mode';
+import { HOVER_HOLD_MS, nearHover, penHovering, pointerOf, STRAY_DOT_PX, strayDot } from './input';
+import { FINGER_HINT, FINGER_OFF_HERE, fingerLine, PEN_START, penHint, penMode } from './mode';
 import { toolOf } from './toolPort';
 
 describe('pen or finger, per pointer (H1)', () => {
@@ -75,5 +75,49 @@ describe('the tools', () => {
   it('a colour takes the pen up again', () => {
     const erasing = penMode(PEN_START, { kind: 'tool', tool: 'eraser' });
     expect(penMode(erasing, { kind: 'colour', colour: 'blue' })).toMatchObject({ tool: 'pen', colour: 'blue' });
+  });
+});
+
+describe('PenTouch (R1-173): hovering, when unsure, stray dots, and the finger switch', () => {
+  const hover = { at: { x: 100, y: 100 }, t: 1000 };
+
+  it('the pen hovers while its hover has begun, has not ended, and was heard of a moment ago', () => {
+    expect(penHovering(hover, true, 1000 + HOVER_HOLD_MS)).toBe(true);
+    expect(penHovering(hover, true, 1001 + HOVER_HOLD_MS)).toBe(false);
+    expect(penHovering(hover, false, 1100)).toBe(false);
+    expect(penHovering(null, true, 1100)).toBe(false);
+  });
+
+  it('when unsure, scroll: without the device, a pointer reported as the pen is the pen only alone or at the hover', () => {
+    expect(pointerOf('stylus', false, false, 'unknown', true)).toBe('stylus');
+    expect(pointerOf('stylus', false, false, 'unknown', false)).toBe('touch');
+    expect(pointerOf('stylus', false, true, 'unknown', false)).toBe('stylus');
+    // The device's answer is never second-guessed: the pen beside a palm is the pen.
+    expect(pointerOf('touch', false, false, 'stylus', false)).toBe('stylus');
+    // Nothing else is ever the pen.
+    for (const reported of ['touch', 'other'] as const) for (const alone of [true, false]) expect(pointerOf(reported, false, false, 'unknown', alone)).not.toBe('stylus');
+    for (const tool of ['finger', 'palm', 'mouse'] as const) for (const reported of ['stylus', 'touch', 'other'] as const) expect(pointerOf(reported, false, true, tool, true)).not.toBe('stylus');
+  });
+
+  it('a stray dot is under 3 mm (19 dp) across and down', () => {
+    expect(STRAY_DOT_PX).toBe(19);
+    expect(strayDot({ x0: 0, y0: 0, x1: 18, y1: 18 })).toBe(true);
+    expect(strayDot({ x0: 0, y0: 0, x1: 19, y1: 2 })).toBe(false);
+    expect(strayDot({ x0: 0, y0: 0, x1: 2, y1: 25 })).toBe(false);
+  });
+
+  it('a pen used on the tablet turns Draw with a finger off; the tools stay open', () => {
+    const on = penMode(PEN_START, { kind: 'finger', on: true });
+    expect(penMode(on, { kind: 'penUsed' })).toMatchObject({ open: true, finger: false });
+    const off = penMode(PEN_START, { kind: 'penTouched' });
+    expect(penMode(off, { kind: 'penUsed' })).toBe(off);
+  });
+
+  it('the Aa row says why it is off on a tablet that has seen a pen, and how it works everywhere else', () => {
+    expect(fingerLine({ tablet: true, penSeen: true, on: false })).toBe(FINGER_OFF_HERE);
+    expect(FINGER_OFF_HERE).toBe('Off on this tablet: a pen has been used here. Turn on to draw without one.');
+    expect(fingerLine({ tablet: true, penSeen: true, on: true })).toBe(FINGER_HINT);
+    expect(fingerLine({ tablet: true, penSeen: false, on: false })).toBe(FINGER_HINT);
+    expect(fingerLine({ tablet: false, penSeen: true, on: false })).toBe(FINGER_HINT);
   });
 });
