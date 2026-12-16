@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadEnv } from './env';
+import { grantsEnabled, loadEnv } from './env';
 
 const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_ENV: 'local' };
 const twilio = { TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 't', TWILIO_VERIFY_SERVICE_SID: 'VA1' };
@@ -68,6 +68,12 @@ describe('loadEnv', () => {
     expect(paymentsFor(loadEnv({ ...base, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }))?.constructor.name).toBe('RazorpayPaymentsAdapter');
     expect(paymentsFor(loadEnv({ ...base, DEV_CHECKOUT: 'true' }))?.constructor.name).toBe('DevPaymentsAdapter');
     expect(() => loadEnv({ ...base, APP_ENV: 'staging', ...twilio, DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
+  });
+  it('plan grants (R1-185): on everywhere but production unless ADMIN_GRANTS_ENABLED says so outright', () => {
+    const on = (extra: Record<string, string>) => grantsEnabled(loadEnv({ ...base, ...twilio, ...extra }));
+    expect([on({}), on({ APP_ENV: 'staging' }), on({ APP_ENV: 'production' })]).toEqual([true, true, false]);
+    expect([on({ APP_ENV: 'staging', ADMIN_GRANTS_ENABLED: 'false' }), on({ APP_ENV: 'production', ADMIN_GRANTS_ENABLED: 'true' }), on({ APP_ENV: 'production', ADMIN_GRANTS_ENABLED: '' })]).toEqual([false, true, false]);
+    expect(() => loadEnv({ ...base, ADMIN_GRANTS_ENABLED: 'yes' })).toThrow(/ADMIN_GRANTS_ENABLED/);
   });
   it('Listen: the recorder is on by default; the dev voice binds only locally and is refused elsewhere', async () => {
     const { voicesFor } = await import('../adapters/voice.provider');

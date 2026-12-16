@@ -89,6 +89,11 @@ export const ErrorCode = z.enum([
   'WEEKS_STALE',
   /** Your weeks: a day was raised above what free reading allows. Nothing was written. The app shows the plans. */
   'NEEDS_SUBSCRIPTION',
+  /**
+   * An admin's grant of a plan (R1-185) on a server where grants are off (production, unless ADMIN_GRANTS_ENABLED
+   * says otherwise). Nothing was granted. The connector says so; no learner screen calls these routes.
+   */
+  'GRANTS_OFF',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);

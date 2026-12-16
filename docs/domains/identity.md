@@ -78,6 +78,11 @@ E.164 phone (for WhatsApp) and the first word of their display name (null before
 Billing asks `DirectoryService.exists(id)` before it makes an order, captures a payment or opens a plan: false for an
 id that is no doctor, which is what a deleted account's id is (`billing.md`, "An account that is gone").
 
+Billing's admin plan grants (R1-185) find the account behind a number an admin typed through
+`DirectoryService.findByTypedPhone(typed)`: `{ doctorId, displayName, phoneLast4 }`, VALIDATION_FAILED for a number
+that is not a mobile one, NOT_FOUND when no account has it (none is created). The typed number is read by
+`typedPhoneToE164` (`service/phone.ts`), the same rule as the admin's account deletion preview.
+
 Where Rx names a doctor to others (a note's trust line, `content.md`), it uses `DirectoryService.publicName(id)` from
 identity's index, never identity's tables: the display name the doctor chose, then `, ` and the credentials, if any
 ("A. Rao, MD"); `null` until they have a display name. Credentials are set **only by an admin**, through the admin

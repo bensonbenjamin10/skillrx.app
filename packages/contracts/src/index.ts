@@ -30,6 +30,7 @@ export * from './recall-rx';
 export * from './messaging';
 export * from './billing';
 export * from './checkout';
+export * from './admin-grants';
 export * from './dates';
 export * from './warmup';
 export * from './ai';

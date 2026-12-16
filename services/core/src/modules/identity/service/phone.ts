@@ -1,3 +1,4 @@
+import { indianMobileToE164 } from '@skillrx/contracts';
 import { parsePhoneNumberFromString } from 'libphonenumber-js/max';
 
 /**
@@ -17,4 +18,15 @@ export function normalisePhone(e164: string): string | null {
   const type = p.getType();
   if (type !== 'MOBILE' && type !== 'FIXED_LINE_OR_MOBILE') return null;
   return p.format('E.164');
+}
+
+/**
+ * A number as an admin types it (any spacing; India's 10 digits, or + or 00 and the country code), as canonical E.164;
+ * null when it is not a mobile number. The admin's tools find an account by it (account deletion, plan grants).
+ */
+export function typedPhoneToE164(typed: string): string | null {
+  // With a country code the number starts with + (or 00, as it is dialled); without one it is India's ten digits.
+  const t = typed.trim().replace(/^00(?=[1-9])/, '+');
+  if (t.length > 24) return null;
+  return normalisePhone(t.startsWith('+') ? t.replace(/[\s\-().]/g, '') : (indianMobileToE164(t) ?? ''));
 }

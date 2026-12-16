@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
+import { adminGrantRoutes } from './admin-grants';
 import { checkoutRoutes } from './checkout';
 import { route } from './route';
 
@@ -186,4 +187,5 @@ export const billingRoutes = {
   /** No sign-in: for the public website. May be cached for five minutes. */
   publicPlans: route({ method: 'GET', path: '/v1/public/plans', response: PublicPlansResponse }),
   ...checkoutRoutes,
+  ...adminGrantRoutes,
 } as const;
