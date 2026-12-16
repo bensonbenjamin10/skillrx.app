@@ -5,6 +5,7 @@ import { log } from '../../../platform/log';
 import { firstNameOf, publicNameOf } from '../domain/public-name';
 import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
 import { ERASURES, type Erasures } from '../repository/erasures';
+import { typedPhoneToE164 } from './phone';
 
 /**
  * Who a doctor is in public. Other contexts ask here (never identity's tables): content names a note's reviewer from
@@ -53,6 +54,18 @@ export class DirectoryService {
     const d = await this.accounts.findById(doctorId);
     if (!d) return null;
     return { phone: d.phoneE164, firstName: firstNameOf(d.displayName) };
+  }
+
+  /**
+   * Admin: the account behind a number as an admin typed it (billing's plan grants, R1-185). Not a mobile number:
+   * VALIDATION_FAILED; no account has it: NOT_FOUND. Never creates an account. Gives the last four digits only.
+   */
+  async findByTypedPhone(typed: string): Promise<{ doctorId: string; displayName: string | null; phoneLast4: string }> {
+    const phone = typedPhoneToE164(typed);
+    if (!phone) throw new AppError('VALIDATION_FAILED', 'That is not a mobile number.');
+    const d = await this.accounts.findByPhone(phone);
+    if (!d) throw new AppError('NOT_FOUND', 'No SkillRx account has this number.');
+    return { doctorId: d.id, displayName: d.displayName, phoneLast4: phone.slice(-4) };
   }
 
   /** Admin: a doctor's name and credentials. No such doctor: NOT_FOUND. */

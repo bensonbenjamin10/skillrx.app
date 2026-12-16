@@ -11,8 +11,9 @@ import type { DoctorEraser } from '../../../platform/erasure';
  * **Kept on purpose:** `mcp_tool_calls`, the record of what an admin did through the connector, as content keeps its
  * audit trail; its link to the grant is cleared by the database.
  *
- * Also any admin's confirmation that names this doctor (`set_doctor_credentials`, `delete_doctor_account` or
- * `keep_doctor_account` on them: the card's headline holds their name, its step their id). It is a preview of a change
+ * Also any admin's confirmation that names this doctor (`set_doctor_credentials`, `delete_doctor_account`,
+ * `keep_doctor_account`, `grant_plan` or `revoke_grant` on them: the card's headline holds their name, its step their
+ * id, and a grant's step the admin's reason). It is a preview of a change
  * to an account that no longer exists, and the connector's own sweep runs only when an admin previews something
  * (PR 72 review, L1).
  *
