@@ -1110,6 +1110,15 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   Delete (`NoteInkSource.erase`), and Undo sends that change again undone at step 2 (the contract's Undo; offline it
   takes the waiting erase's place). Ink on the page is still erased with the pen. `ink/useMarginDelete.ts`,
   `ink/marginDelete.ts`; tests `ink/marginDelete.test.ts`.
+  *Ink rows show the words under the ink* (R1-178, D-88; boards MarksInkTablet, MarksInkPhone, MarksInkWeb): an ink row
+  on a paragraph is a crop of the page, the block's words laid out at the width, size and text scale she wrote at (so
+  they break as they did) and drawn at the row's 14 (13 on a phone) with her ink at the same scale: the lines the ink
+  touches plus one faded line of context, at most three, long lines fading out at the right (`marks/inkCrop.ts`,
+  `marks/InkCrop.tsx`). A margin note row is the paragraph's first lines on the left 66% and the note on the right 34%;
+  picture ink is the picture cropped round the ink ("Your ink · Picture · <section>", `PictureCrop`); changed ink is
+  dimmed with "Written on an earlier version of this paragraph. Open it to see it as written." under it. A screen
+  reader hears the words under the ink ("Your ink on: two separate blood cultures"). Other blocks keep the ink-alone
+  preview. Ink is painted (and a picture loaded) only for rows near the list's view.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
