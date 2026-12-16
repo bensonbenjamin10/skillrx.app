@@ -47,6 +47,25 @@ export function inkBounds(space: 'px' | 'box', frameWidth: number): InkBounds {
   return { minX: -w, maxX: 2 * w, minY: -20_000, maxY: 200_000 };
 }
 
+/** How far a margin may reach past the column edge, in the column's widths (R1-183 review m2). */
+export const INK_MARGIN_WIDTHS = 2;
+/** And at most this many px, whatever the column: a frame's width is at most 4,000 px, so no window's margin is wider. */
+export const INK_MARGIN_PX_MAX = 4000;
+
+/**
+ * Where a margin note's points may be (R1-183): x from its own column edge (tenths of a px, growing to the right), y as
+ * any `px` stroke. The reader caps the column (600 or 680 px), so a wide window has margins wider than the column: a
+ * 2,560 px window with a 680 px column has a 940 px margin, 1.4 columns, past the column bounds' −w. So the margin's own
+ * reach is m = min(2w, 4,000 px) beyond the edge (a window up to five columns wide, 3,400 px at 680), and the stroke may
+ * also cross the column into the far margin: a left note x ∈ [−m, w + m], a right note x ∈ [−(w + m), m]. The bounds
+ * still catch garbage: nothing lands farther than one window from the column.
+ */
+export function inkMarginBounds(side: 'left' | 'right', columnWidth: number): InkBounds {
+  const w = Math.round(columnWidth * 10);
+  const m = Math.min(INK_MARGIN_WIDTHS * w, INK_MARGIN_PX_MAX * 10);
+  return side === 'left' ? { minX: -m, maxX: w + m, minY: -20_000, maxY: 200_000 } : { minX: -(w + m), maxX: m, minY: -20_000, maxY: 200_000 };
+}
+
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const VALUE: Record<string, number> = Object.fromEntries([...ALPHABET].map((c, i) => [c, i]));
 /** A varint longer than this is never needed (deltas stay under 2^28) and is refused. */

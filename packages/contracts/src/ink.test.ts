@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds } from './ink-codec';
+import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds, inkMarginBounds } from './ink-codec';
 import { InkChangeBody, InkChangeResponse, InkFrame, InkFrameEntry, inkFrameMatters, InkResponse, InkSummaryResponse, InkSyncBody, NewInkStroke } from './ink';
 import { SectionNoteBody } from './section-notes';
 
@@ -69,6 +69,16 @@ describe('the ink points codec', () => {
     expect(decodeInkPoints(encodeInkPoints([{ x: -500, y: 10_500 }]), box).ok).toBe(true);
     expect(decodeInkPoints(encodeInkPoints([{ x: 10_501, y: 0 }]), box)).toEqual({ ok: false, why: 'bounds' });
     expect(decodeInkPoints(encodeInkPoints([{ x: 0, y: -501 }]), box)).toEqual({ ok: false, why: 'bounds' });
+  });
+  it('a margin note reaches a wide window’s margin: two columns past its edge, at most 4,000 px, and across the column (R1-183 m2)', () => {
+    expect(inkMarginBounds('left', 600)).toEqual({ minX: -12_000, maxX: 18_000, minY: -20_000, maxY: 200_000 });
+    expect(inkMarginBounds('right', 600)).toEqual({ minX: -18_000, maxX: 12_000, minY: -20_000, maxY: 200_000 });
+    // A 2,560 px window with a 680 px column: its 940 px margin is inside (the column bounds stop at −680 px).
+    expect(decodeInkPoints(encodeInkPoints([{ x: -9_400, y: 0 }]), inkMarginBounds('left', 680)).ok).toBe(true);
+    expect(decodeInkPoints(encodeInkPoints([{ x: -9_400, y: 0 }]), inkBounds('px', 680)).ok).toBe(false);
+    // The cap: a 3,000 px column reaches 4,000 px, not 6,000.
+    expect(inkMarginBounds('left', 3000).minX).toBe(-40_000);
+    expect(inkMarginBounds('right', 3000).maxX).toBe(40_000);
   });
 });
 

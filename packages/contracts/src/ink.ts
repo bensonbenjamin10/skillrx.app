@@ -63,8 +63,8 @@ export type InkSpace = z.infer<typeof InkSpace>;
  * Margin notes (`side`) are exempt: they show beside their block at any frame, the web too ({@link inkFrameMatters}).
  * `blockWidths`: the drawn width in px of a block in this change that is not drawn at the column's width (a wide table
  * or algorithm that scrolls, or narrows when a panel opens); ink on such a block is in place only where its entry is
- * the same too. At most one entry per block, only for blocks the change adds strokes to. A margin note's bounds are
- * the column's width, never its block's entry.
+ * the same too. At most one entry per block, only for blocks the change adds strokes to. A margin note's bounds come
+ * from the column's width and its side (`inkMarginBounds` in ./ink-codec), never its block's entry.
  */
 const FRAME_FIELDS = {
   width: z.number().int().min(200).max(4000),
@@ -158,7 +158,8 @@ export type InkChangeBody = z.infer<typeof InkChangeBody>;
  * Why one stroke or id of a change was not taken, in `dropped`. Judged on the change's first arrival (a replay answers
  * the same), except `gone`, which an Undo or Redo can add:
  * - `invalid`: its points do not decode, are outside the bounds, or are too many for the change;
- * - `space`: `box` on a block that is not a picture, or `px` on a picture;
+ * - `space`: `box` on a block that is not a picture, or `px` on a picture without a side (a margin note's `px` is
+ *   allowed beside any block, a picture too);
  * - `place`: the version she wrote on has no such block;
  * - `noteChanged`: `version` was never published (a draft, or no such version); every stroke of the change drops;
  * - `limit`: the note is full of ink ("This note is full of ink. Erase some to write more."); the stroke is not kept
@@ -237,7 +238,9 @@ export type InkResponse = z.infer<typeof InkResponse>;
 
 /**
  * For "My marks (n)" without points: per block with ink, the strokes that show, how many of them are dimmed (do
- * not fit) and how many are margin notes (`margin`, R1-183; 0 from a server before it), and the typed notes counted. No ETag (typed notes have their own counter).
+ * not fit) and how many are margin notes (`margin`, R1-183; 0 from a server before it), and the typed notes counted.
+ * `margin` is part of `strokes`, not beside it: show `strokes` as the count, never `strokes + margin`. No ETag (typed
+ * notes have their own counter).
  */
 export const InkSummaryResponse = z.object({
   topic: Slug,

@@ -813,7 +813,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `service/section-notes.scheduler.test.ts`. A send refused for its note or section is not charged to the rate.
 - **Ink, served (R1-24b part 4; ADR-0026).** Tables `learning.ink_changes` (one per change: app id with the doctor in
   the key, note, version, body hash, frame, first-arrival outcome, `applied`, `step`), `ink_strokes` (one per stroke:
-  block, section, block before, version and block print written on, tool, colour, size, space, points as bytes,
+  block, section, block before, version and block print written on, tool, colour, size, space, `side` (a margin
+  note's, R1-183; null on the column), points as bytes,
   point count, the change that added it), `ink_items` (erase, hide, keep, each naming the change), `ink_revs` (her
   counter per note: the list's ETag). Every write takes the doctor's INK lock (after HIGHLIGHT's where both are
   needed). A change's first arrival is judged once (`domain/ink.ts` `judgeChange`: noteChanged, already, place,
@@ -862,7 +863,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   is beside the picture, not on it); a `box` stroke with a side is refused by the contract (400 `VALIDATION_FAILED`),
   so picture ink is unchanged. Its x is measured from that column edge instead of the block's left, in the same tenths
   of a px growing to the right (a left note mostly negative, a right note mostly positive); y from the block's top.
-  Bounds are the usual `px` bounds at the column's width (−w to 2w), never a wide block's `blockWidths` entry. It is
+  Bounds are its own, from the column's width w (never a wide block's `blockWidths` entry) and its side
+  (`inkMarginBounds` in `contracts/src/ink-codec.ts`): the margin reaches m = min(2w, 4,000 px) past the edge, and a
+  stroke may cross the column into the far margin, so a left note's x is in [−m, w + m] and a right note's in
+  [−(w + m), m]. Why: the reader caps the column at 600 or 680 px, so a wide window (2,560 px with a 680 px column: a
+  940 px margin) has margins wider than the column, past the plain `px` bound of −w; 2w covers a window five columns
+  wide, and the 4,000 px cap (the frame's own width cap) keeps the bound a garbage check. It is
   placed by the block's top and the column edge only, so it is exempt from the frame match: it never shows as a
   "Written on your tablet" card for its frame, the web included (`inkFrameMatters` in `contracts/src/ink.ts`, the
   shared test; the server never decides the frame match, it lists each change's frame). `fits` still holds (a changed

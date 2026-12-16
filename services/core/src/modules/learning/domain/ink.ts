@@ -1,4 +1,4 @@
-import { decodeInkPoints, encodeInkPoints, INK_CHANGE_POINTS_MAX, INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, inkBounds, type InkChangeBody, type InkDrop, type InkFrame, type InkStroke } from '@skillrx/contracts';
+import { decodeInkPoints, encodeInkPoints, INK_CHANGE_POINTS_MAX, INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, inkBounds, inkMarginBounds, type InkChangeBody, type InkDrop, type InkFrame, type InkStroke } from '@skillrx/contracts';
 
 /**
  * A doctor's ink on a note (R1-24b, Pen plan v2.1), as pure rules: what shows, where each stroke is anchored, and what
@@ -157,8 +157,13 @@ const PICTURES = new Set(['image', 'labelled-image']);
  */
 const spaceFits = (s: { space: InkStroke['space']; side?: InkStroke['side'] }, type: string): boolean => (s.side ? s.space === 'px' : (s.space === 'box') === PICTURES.has(type));
 
-/** The x bounds come from the column for a margin note (measured from its edge), else from the block's drawn width. */
-const boundsWidth = (s: { block: string; side?: InkStroke['side'] }, frame: InkFrame): number => (s.side ? frame.width : (frame.blockWidths?.[s.block] ?? frame.width));
+/**
+ * A stroke's bounds. A margin note's come from the column (`frame.width`) and its side, measured from that edge and
+ * reaching a wide window's margin ({@link inkMarginBounds}, review m2), never a wide block's `blockWidths` entry; any
+ * other stroke's from its space and the block's drawn width.
+ */
+const strokeBounds = (s: { block: string; space: InkStroke['space']; side?: InkStroke['side'] }, frame: InkFrame) =>
+  s.side ? inkMarginBounds(s.side, frame.width) : inkBounds(s.space, frame.blockWidths?.[s.block] ?? frame.width);
 
 /**
  * A change's first arrival (never again: a replay answers its stored outcome). Strokes in order: `noteChanged` (the
@@ -184,7 +189,7 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
     else if (!block) drop(s.id, 'place');
     else if (!spaceFits(s, block.type)) drop(s.id, 'space');
     else {
-      const read = decodeInkPoints(s.points, inkBounds(s.space, boundsWidth(s, body.frame!)));
+      const read = decodeInkPoints(s.points, strokeBounds(s, body.frame!));
       if (!read.ok || changePoints + read.points.length > INK_CHANGE_POINTS_MAX) drop(s.id, 'invalid');
       else if (strokes + 1 > INK_STROKES_SHOWN_MAX || points + read.points.length > INK_POINTS_SHOWN_MAX || stored + 1 > INK_STROKES_STORED_MAX) drop(s.id, 'limit');
       else {

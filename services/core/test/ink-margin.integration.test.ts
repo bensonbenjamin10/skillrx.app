@@ -4,6 +4,7 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { encodeInkPoints, routes, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
+import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp } from '../src/test-app';
 
@@ -18,9 +19,13 @@ const run = String(Date.now()).slice(-8);
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const book = `margin-book-${run}`;
 const slug = `margin-topic-${run}`;
+const source = { origin: 'open-licence', title: 'A margin picture', licence: 'cc-by-4.0', credit: 'A. Author, CC BY 4.0', retrievedAt: '2026-12-12' };
+let photo: Json = {};
 const doc = (edit: (d: Json) => void = () => undefined): Json => {
   const d = structuredClone(fixture);
   Object.assign(d.topic, { slug, book, order: 1 });
+  // A picture, so a margin note can be written beside it.
+  d.blocks.push({ type: 'image', id: 'b-photo', kind: 'photo', asset: { sha256: photo.sha256, width: 1600, height: 1200 }, alt: 'A margin picture', source });
   edit(d);
   return d;
 };
@@ -63,6 +68,8 @@ beforeAll(async () => {
   await call('PATCH', '/v1/me', { displayName: 'Margin Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Margin Textbook', edition: '1e', shortLabel: 'MG1', specialtyId: 'general-medicine' }, admin);
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Margins', pages: { from: 1, to: 50 } }, admin);
+  const png = (await sharp({ create: { width: 1600, height: 1200, channels: 3, background: { r: Number(run) % 250, g: 60, b: 120 } } }).png().toBuffer()).toString('base64');
+  photo = (await call('PUT', `/v1/admin/media/images/margin-${run}`, { data: png, source }, admin)).json;
   await publish(doc());
   Object.assign(asha, await signIn(`+91958${run.slice(1)}`));
 });
@@ -106,6 +113,21 @@ describe('Margin notes (R1-183): a doctor writes beside a paragraph on her table
     expect((await put(randomUUID(), { version: 1, step: 1, frame, add: [stroke('b-definition', { side: 'top' })] })).json.error.code).toBe('VALIDATION_FAILED');
     const far = stroke('b-kinds', { side: 'right', points: encodeInkPoints([{ x: 12_001, y: 0 }]) });
     expect((await put(randomUUID(), { version: 1, step: 1, frame: { ...frame, blockWidths: { 'b-kinds': 1240 } }, add: [far] })).json.dropped).toEqual([{ id: far.id, why: 'invalid' }]);
+    // A wide window's left margin (review m2): just past the column bounds' −w is kept; past two columns is invalid.
+    const wideMargin = stroke('b-cycle', { side: 'left', points: encodeInkPoints([{ x: -6_001, y: 0 }]) });
+    const pastReach = stroke('b-cycle', { side: 'left', points: encodeInkPoints([{ x: -12_001, y: 0 }]) });
+    expect((await put(randomUUID(), { version: 1, step: 1, frame, add: [wideMargin, pastReach] })).json.dropped).toEqual([{ id: pastReach.id, why: 'invalid' }]);
+    expect(byId(await list(), wideMargin.id).side).toBe('left');
+  });
+
+  it('3b. a margin note beside a picture is px and kept; the same change id resent without its side is a conflict', async () => {
+    const beside = stroke('b-photo', { side: 'right', points: at(200) });
+    const c = randomUUID();
+    expect((await put(c, { version: 1, step: 1, frame, add: [beside] })).json.dropped).toEqual([]);
+    expect(byId(await list(), beside.id)).toMatchObject({ block: 'b-photo', space: 'px', side: 'right' });
+    // An older build resending the change without `side` is another body under the same id, never a silent other change.
+    const again = await put(c, { version: 1, step: 1, frame, add: [{ ...beside, side: undefined }] });
+    expect([again.status, again.json.error.code]).toEqual([409, 'CONFLICT']);
   });
 
   it('4. Undo and Redo bring a margin note back with its side; the daily housekeeping keeps it', async () => {

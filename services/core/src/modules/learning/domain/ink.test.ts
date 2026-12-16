@@ -99,8 +99,19 @@ describe('a change’s first arrival', () => {
     const boxSide = add(4, { block: 'b-img', space: 'box', side: 'left' });
     const j = judgeChange(id(100), body({ frame: wide, add: [right, besidePicture, pastColumn, boxSide, add(5)] }), blocks, empty, T0);
     expect(j.add.map((s) => [s.id, s.block, s.space, s.side])).toEqual([[id(1), 'b-t', 'px', 'right'], [id(2), 'b-img', 'px', 'left'], [id(5), 'b-t', 'px', null]]);
-    // Past twice the column is out even on a block drawn wider: a margin note is measured from the column edge.
+    // Past two columns beyond its edge is out even on a block drawn wider: a margin note is measured from the column edge.
     expect(j.dropped).toEqual([{ id: id(3), why: 'invalid' }, { id: id(4), why: 'space' }]);
+  });
+  it('a left note in a wide window’s margin, past the column bounds’ −w, is kept; past two columns it is invalid (R1-183 m2)', () => {
+    const justPast = add(1, { side: 'left', points: encodeInkPoints([{ x: -6_001, y: 0 }]) });
+    const atReach = add(2, { side: 'left', points: encodeInkPoints([{ x: -12_000, y: 0 }, { x: 18_000, y: 10 }]) });
+    const pastReach = add(3, { side: 'left', points: encodeInkPoints([{ x: -12_001, y: 0 }]) });
+    const rightAcross = add(4, { side: 'right', points: encodeInkPoints([{ x: -18_000, y: 0 }]) });
+    const rightPast = add(5, { side: 'right', points: encodeInkPoints([{ x: -18_001, y: 0 }]) });
+    const columnPast = add(6, { points: encodeInkPoints([{ x: -6_001, y: 0 }]) });
+    const j = judgeChange(id(100), body({ add: [justPast, atReach, pastReach, rightAcross, rightPast, columnPast] }), blocks, empty, T0);
+    expect(j.add.map((s) => s.id)).toEqual([id(1), id(2), id(4)]);
+    expect(j.dropped).toEqual([{ id: id(3), why: 'invalid' }, { id: id(5), why: 'invalid' }, { id: id(6), why: 'invalid' }]);
   });
   it('a change from an app that sends no side is the same change as before (its body names no side)', () => {
     expect(changeBodyKey(body({ add: [add(1)] }))).not.toContain('side');
