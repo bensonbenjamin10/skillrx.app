@@ -63,7 +63,9 @@ export const LibraryNoteRow = LibraryNote.extend({
    * Defaults to true when a reply leaves it out (a server older than R1-186): the app then never promises free
    * reading the server may refuse. That costs nothing a doctor can see, because the limit screens follow the meter's
    * state too, and a doctor with a plan never reaches `limit`; the worst case is the taster drawn behind the limit for
-   * a free doctor who has none left, which a tap still opens.
+   * a free doctor who has none left, which a tap still opens. So the app shows the limit mark only when the meter's
+   * state is `lastFive` or `limit`, never from `metered` alone (an older server's rows all read true, a plan holder's
+   * too).
    */
   metered: z.boolean().default(true),
 });

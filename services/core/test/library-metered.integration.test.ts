@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { LibraryHome, LibraryPart, TERMS_VERSION } from '@skillrx/contracts';
@@ -35,6 +36,7 @@ let admin = '';
 let free = '';
 let paid = '';
 let paidId = '';
+let freeId = '';
 
 const call = async (method: Method, path: string, body: unknown, token: string) => {
   const res = await app.getHttpAdapter().getInstance().inject({ method, url: path, payload: body as object | undefined, headers: token ? { authorization: `Bearer ${token}` } : {} });
@@ -78,6 +80,7 @@ beforeAll(async () => {
   free = await signIn(freePhone);
   paid = await signIn(paidPhone);
   paidId = (await call('GET', '/v1/me', undefined, paid)).json.id as string;
+  freeId = (await call('GET', '/v1/me', undefined, free)).json.id as string;
   await call('PATCH', '/v1/me', { displayName: 'Meter Library Admin' }, admin);
   expect((await call('PUT', `${A}/books/${book}`, { title: 'Metered book', edition: '1e', shortLabel: 'MB1', specialtyId: 'obgyn' }, admin)).status).toBe(200);
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } }, admin);
@@ -108,15 +111,45 @@ describe('the Library says which notes the daily limit stops, so the app never g
     expect(home.stand.first.map((n) => [n.slug, n.metered])).toEqual([[NOTE, true]]);
   });
 
-  it('a doctor with a plan (here a grant): nothing is metered, the taster included; once it ends, the limit is back', async () => {
+  it('a doctor with a plan (here an admin grant): nothing is metered, the taster included; once it is revoked, the limit is back', async () => {
     expect(await meteredRows(paid)).toEqual({ [TASTER]: false, [NOTE]: true });
-    // Test-only: a grant written as support writes one (meter.integration does the same).
-    await sql`insert into billing.entitlements (doctor_id, plan, status, period_end, source) values (${paidId}, 'yearly', 'active', now() + interval '365 days', 'grant')`;
+    // Granted and revoked the way an admin does it (R1-185's route, the connector card's confirm step).
+    const until = new Date(Date.now() + 365 * 86_400_000).toISOString();
+    const granted = await call('POST', `/v1/admin/doctors/${paidId}/plan-grants`, { grantId: randomUUID(), plan: 'yearly', endsAt: until, reason: 'R1-186 test' }, admin);
+    expect(granted.json.outcome, JSON.stringify(granted.json)).toBe('granted');
     expect(await meteredRows(paid)).toEqual({ [TASTER]: false, [NOTE]: false });
     // The free doctor's answer is hers alone.
     expect(await meteredRows(free)).toEqual({ [TASTER]: false, [NOTE]: true });
-    // "Right now": a plan that has run out meters her again.
-    await sql`update billing.entitlements set period_end = now() - interval '1 minute', period_start = now() - interval '2 days' where doctor_id = ${paidId}`;
+    // "Right now": a plan ended (revoke cuts it to now) meters her again.
+    expect((await call('POST', `/v1/admin/doctors/${paidId}/plan-grants/revoke`, { reason: 'R1-186 test done' }, admin)).json).toMatchObject({ outcome: 'revoked', ended: 1 });
     expect(await meteredRows(paid)).toEqual({ [TASTER]: false, [NOTE]: true });
+  });
+
+  it('the rows keep their promise at the gate: free minutes used up, a metered note is refused past its stop, the taster still saves (review m3)', async () => {
+    const put = (topicSlug: string, blockId: string) => {
+      const now = new Date().toISOString();
+      return call('PUT', `/v1/learning/topics/${topicSlug}/position`, { blockId, at: now, sentAt: now }, free);
+    };
+    expect((await put(NOTE, 'b-definition')).status).toBe(200);
+    // Uses up the day's free reading in 30 s beats, each 30 s of server time after the one before (as meter.integration).
+    // Test-only: the rewind writes the meter's clock by hand; production code never does.
+    let meter: Json = {};
+    for (let i = 0; i < 40 && meter.state !== 'limit'; i++) {
+      await sql`update billing.meter_days set last_beat_at = now() - interval '30 seconds', starts_at = least(starts_at, now() - interval '30 seconds')
+        where doctor_id = ${freeId} and last_beat_at is not null and starts_at <= now() and ends_at > now()`;
+      const r = await call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug: NOTE, blockId: 'b-definition', seconds: 30 }, free);
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+      meter = r.json.meter as Json;
+    }
+    expect(meter).toMatchObject({ state: 'limit', remainingSeconds: 0 });
+    // What the rows said still holds now that the limit is reached.
+    const rows = await meteredRows(free);
+    expect(rows).toEqual({ [TASTER]: false, [NOTE]: true });
+    // metered: true → past the stop is refused.
+    const past = await put(NOTE, 'b-trap');
+    expect(past.status).toBe(402);
+    expect(past.json.error.code).toBe('METER_LIMIT');
+    // metered: false → the taster still saves.
+    expect((await put(TASTER, 'b-fuo-definition')).status).toBe(200);
   });
 });

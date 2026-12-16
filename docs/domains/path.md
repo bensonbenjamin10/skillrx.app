@@ -915,6 +915,16 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
   through the `READING_ALLOWANCE` port's `metering` (beside the shelf), and `lay` maps every row over it, so Home's
   `continue` and `stand.first` and a part's rows agree. The app never works the taster out for itself. Absent in an
   older server's reply, the contract reads it as true (never promise free reading the server may refuse).
+  - **Only Home and a part carry it**, as the app asked for its daily-limit screens (D-89, app R1-179). Find's
+    `contents`, `/v1/library` (`LibraryNote`), Today's rows and the states rows have no `metered`; the states route
+    does not ask billing.
+  - **The app shows the limit mark only when the meter's state (`GET /v1/meter`) is `lastFive` or `limit`**, and
+    then on rows with `metered: true`; never from `metered` alone (on an older server every row reads true, and a
+    plan holder would see every note marked).
+  - **The value is a snapshot**: the app refetches Library Home and part after any plan or meter change (checkout
+    success, a grant or its end, the meter turning `unlimited` or back), so the marks follow the plan.
+  - **If billing cannot answer**, the rows all say true and `LIBRARY_METERING_UNAVAILABLE` is logged; the Library
+    still answers (the same choice as `WEEKS_ALLOWANCE_UNAVAILABLE`).
 - **Pages** (`ChapterPages`): `to` equals `from` for a chapter one page long (Harrison's has eight) and is null only
   for the book's last chapter, whose last page is not known and which then holds every page from its first.
 - **The part switcher** needs no second request: a part's answer lists every part with its `notes` and `read`.

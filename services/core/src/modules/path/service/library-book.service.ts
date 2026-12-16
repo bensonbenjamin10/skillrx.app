@@ -2,12 +2,16 @@ import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { type BookMap, canonicalLibraryContents, LIBRARY_OWN_SUBJECT, type LibraryContentsResponse, type LibraryHomeResponse, type LibraryPartResponse, type LibraryStatesResponse, tocOfBook } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
 import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ShelfService } from '../../learning';
 import { type BookInput, contentsFrom, emptyHome, homeFrom, partFrom, statesFrom } from '../domain/library-book';
 import { LaidPlanService, type SavedGoal } from './laid-plan.service';
 import { PlanSources, topicsOf } from './plan-sources.service';
+
+/** Every note metered: the contract's default, for the states route and when billing cannot answer. */
+const everyNote = (): boolean => true;
 
 /**
  * The Library at full-book scale (R1-95): Home, one part, the book's contents for Find, and the doctor's states.
@@ -31,13 +35,13 @@ export class LibraryBookService {
     if (!at) return { home: null };
     const book = await this.sources.book(at.subject.id);
     if (!book) return { home: emptyHome(at.subject, at.own, await this.elsewhere(at.subject.id)) };
-    return { home: homeFrom(await this.input(doctorId, at, book), this.hashOf(book)) };
+    return { home: homeFrom(await this.input(doctorId, at, book, true), this.hashOf(book)) };
   }
 
   async part(doctorId: string, subjectParam: string, number: number, now = new Date()): Promise<LibraryPartResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { part: null };
-    const part = partFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id)), number);
+    const part = partFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id), true), number);
     if (!part) throw new AppError('NOT_FOUND', 'No such part in this book.');
     return { part };
   }
@@ -53,7 +57,8 @@ export class LibraryBookService {
   async states(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryStatesResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { states: null };
-    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id))) };
+    // States rows carry no `metered`, so billing is not asked (review m2).
+    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id), false)) };
   }
 
   /** The doctor's goal and the subject asked for: `own`, or a specialty id. Null: no plan yet. */
@@ -73,16 +78,28 @@ export class LibraryBookService {
   }
 
   /**
-   * The plan laid over the book just read, the doctor's shelf for this book's notes only, and which notes billing
-   * meters for them now (asked once, beside the shelf, whatever the number of rows: R1-186).
+   * The plan laid over the book just read, the doctor's shelf for this book's notes only, and, when `metering` (Home
+   * and a part, whose rows carry `metered`), which notes billing meters for them now (asked once, beside the shelf,
+   * whatever the number of rows: R1-186). Otherwise every note reads as metered, the contract's safe default.
    */
-  private async input(doctorId: string, at: { mine: SavedGoal; subject: BookInput['subject']; own: boolean }, book: BookMap): Promise<BookInput> {
+  private async input(doctorId: string, at: { mine: SavedGoal; subject: BookInput['subject']; own: boolean }, book: BookMap, metering: boolean): Promise<BookInput> {
     const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: tocOfBook(book) });
     const [shelf, metered] = await Promise.all([
       this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished }),
-      this.reading.metering(doctorId, at.mine.when.at),
+      metering ? this.metering(doctorId, at.mine.when.at) : everyNote,
     ]);
     return { subject: at.subject, own: at.own, book, plan: laid.plan, shelf, metered };
+  }
+
+  /**
+   * Billing's answer, or, if it cannot give one, every note metered (review m1): the Library stays up and never
+   * promises free reading the server may refuse. The same choice `LaidPlanService.lay` makes for the allowance.
+   */
+  private metering(doctorId: string, now: Date): Promise<(topicSlug: string) => boolean> {
+    return this.reading.metering(doctorId, now).catch((e: unknown) => {
+      log.error('LIBRARY_METERING_UNAVAILABLE', 'which notes are metered could not be read; every Library row says metered', { error: e instanceof Error ? e.message : String(e) });
+      return everyNote;
+    });
   }
 
   private hashOf(book: BookMap): string {
