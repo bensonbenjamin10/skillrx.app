@@ -1,0 +1,21 @@
+.head { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+.doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px; }
+@media (min-width: 600px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; } }
+@media (min-width: 1024px) { .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.door {
+  min-width: 0; background: var(--surface); border: 1px solid var(--page-border); border-radius: 16px; padding: 22px;
+  display: flex; flex-direction: column;
+}
+@media (min-width: 600px) { .door { min-height: 236px; } }
+.n { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--muted); }
+.title { margin-top: 10px; font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.line { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.live { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink); }
+.live::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.go {
+  margin-top: 14px; min-height: 44px; display: flex; align-items: center; gap: 6px; padding-top: 2px;
+  border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none;
+}
+.go:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* Without a live line the link still sits at the foot of the door. */
+.line + .go { margin-top: auto; }

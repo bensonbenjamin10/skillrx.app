@@ -19,6 +19,10 @@ export interface PlanView {
   facts: ReadonlyArray<{ label: string; value: string }>;
   /** Null while nothing is live for the subject: the card then shows no Tonight and no Up next. */
   tonight: string | null;
+  /** Tonight's note's length, for the slip's "Sig:" line; null when not known (the stored example). */
+  tonightMinutes: number | null;
+  /** The slip's corner: the stage, and the subject where the stage has one ("Resident · Medicine"). */
+  label: string;
   upNext: ReadonlyArray<{ title: string; day: string }>;
   live: string; // "5 Medicine notes are live now. Your plan uses the full course."
 }
@@ -32,6 +36,8 @@ export const EXAMPLE_PLAN: PlanView = {
     { label: 'First mock', value: 'Sun 3 Jan' },
   ],
   tonight: 'Fever of unknown origin',
+  tonightMinutes: null,
+  label: 'Resident · Medicine',
   upNext: [
     { title: 'Community-acquired pneumonia', day: 'Mon' },
     { title: 'Infective endocarditis', day: 'Tue' },

@@ -17,6 +17,8 @@ export const toPlanView = (p: PublicPathPreview): PlanView => ({
   toExam: p.toExam,
   facts: p.facts,
   tonight: p.tonight?.title ?? null,
+  tonightMinutes: p.tonight?.minutes ?? null,
+  label: slipLabel(p),
   upNext: p.upNext.map(({ title, day }) => ({ title, day })),
   live: p.live.line,
 });
@@ -70,4 +72,26 @@ export function closedSpecialty(initial: PublicPathPreview, current: PublicPathP
   const picked = current.options.specialties.find((s) => s.id === current.chosen.specialtyId);
   if (!open || !picked || !stage?.hasSpecialty || current.live.count > 0 || picked.id === open.id) return null;
   return { picked, open };
+}
+
+/** The Rx slip's corner: "Resident · Medicine", or the stage alone where it has no subject ("PG aspirant"). */
+export function slipLabel(p: PublicPathPreview): string {
+  const stage = p.options.segments.find((s) => s.id === p.chosen.segment);
+  const subject = stage?.hasSpecialty ? p.options.specialties.find((s) => s.id === p.chosen.specialtyId)?.short : undefined;
+  return [stage?.title, subject].filter(Boolean).join(' · ');
+}
+
+const WEEKDAYS: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+
+/**
+ * The slip's "Sig:" line (home restyle boards, 17 Dec 2026): "one note tonight, 12 min. Then GI bleeding on Thursday."
+ * The next topic is named by its title up to the colon; its day is the server's ("Thu", or "21 Dec" from a week on).
+ */
+export function sigFor(plan: Pick<PlanView, 'tonightMinutes' | 'upNext'>): string {
+  const now = plan.tonightMinutes ? `one note tonight, ${plan.tonightMinutes}\u00a0min.` : 'one note tonight.';
+  const next = plan.upNext[0];
+  if (!next) return now;
+  const name = next.title.split(':')[0]!.trim();
+  const when = WEEKDAYS[next.day] ? `on ${WEEKDAYS[next.day]}` : /^\d/.test(next.day) ? `on ${next.day}` : next.day.toLowerCase();
+  return `${now} Then ${name} ${when}.`;
 }

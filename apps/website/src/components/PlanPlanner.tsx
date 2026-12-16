@@ -2,6 +2,7 @@
 
 import type { PublicPathPreview } from '@skillrx/contracts';
 import { useEffect, useRef, useState } from 'react';
+import { STAGE_EVENT } from '../data/doors';
 import { choiceOf, closedSpecialty, footFor, paramsFor, toPlanView, unbroken, type PlanChoice } from '../data/plan-view';
 import { loadPreview } from '../data/preview-client';
 import styles from './PlanCard.module.css';
@@ -11,7 +12,10 @@ import { PlanSoon } from './PlanSoon';
 import { PlanTail } from './PlanTail';
 
 interface Props {
+  /** The default plan: its subject is the one that is open (see closedSpecialty). */
   initial: PublicPathPreview;
+  /** The plan to open on when the address named a stage (`/?stage=pg`, a "Where you stand" door); else `initial`. */
+  opening?: PublicPathPreview;
   start: string;
   freeMinutes: number | null;
   /** "Tell me when it opens" is switched on (SKILLRX_WAITLIST, ADR-0022). */
@@ -24,18 +28,32 @@ interface Props {
  * browser adapter (ADR-0020 §2). While it loads, everything under the answers dims (after a short delay) and the old
  * plan stays; if it fails, the old plan and answers come back and the line under the title says so. "Not open yet"
  * sits in the same place as the plan, over it, so the card keeps its height. On a phone the answers fold under the
- * summary and "Change" opens them in place.
+ * summary and "Change" opens them in place. A "Where you stand" door changes the stage in place (STAGE_EVENT).
  */
-export function PlanPlanner({ initial, start, freeMinutes, waitlist = false }: Props) {
-  const [preview, setPreview] = useState(initial);
+export function PlanPlanner({ initial, opening = initial, start, freeMinutes, waitlist = false }: Props) {
+  const [preview, setPreview] = useState(opening);
   // The last plan that is open: it stays, hidden, under "not open yet", so the card keeps that plan's height.
-  const [shown, setShown] = useState(initial);
-  const [choice, setChoice] = useState<PlanChoice>(() => choiceOf(initial));
+  const [shown, setShown] = useState(opening);
+  const [choice, setChoice] = useState<PlanChoice>(() => choiceOf(opening));
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
   const inflight = useRef<AbortController | null>(null);
   useEffect(() => () => inflight.current?.abort(), []);
+  // A door names a stage; the card asks for that stage's plan as if it were picked under "I am a".
+  const latest = useRef({ choice, change });
+  useEffect(() => {
+    latest.current = { choice, change };
+  });
+  useEffect(() => {
+    const onStage = (e: Event) => {
+      const segment = (e as CustomEvent<string>).detail;
+      const { choice: now, change: go } = latest.current;
+      if (typeof segment === 'string' && segment !== now.segment) void go({ ...now, segment });
+    };
+    window.addEventListener(STAGE_EVENT, onStage);
+    return () => window.removeEventListener(STAGE_EVENT, onStage);
+  }, []);
 
   async function change(next: PlanChoice) {
     setChoice(next);

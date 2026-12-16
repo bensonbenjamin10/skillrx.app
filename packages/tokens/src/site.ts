@@ -33,6 +33,14 @@ export const siteColor = {
   skeleton: '#D9DDE3', // the bars while Rx reads
   tealTrack: 'rgba(11,122,107,.15)', // the track under the mark's reading arc
   scrim: 'rgba(15,27,45,.45)', // behind the Cookie choices panel (consent boards, version 1797189715-a151)
+  // Brand board v1 ("Take as prescribed", Benson 16 Dec 2026) and the home restyle boards (approved 17 Dec 2026).
+  pen: '#C2410C', // the one pen-ink loop or underline on paper
+  penNight: '#FB923C', // the pen mark on ink
+  marginRule: '#E3D3C4', // the paper's margin rule down the hero and the sample note
+  paperWarm: '#F5F1EA', // the Ask Rx band
+  pageBorder: '#EBE5DE', // card and band edges on paper
+  ruleStrong: '#D0D5DD', // the Rx slip's edge and its dashed tear line, the plan rail
+  sessionLine: '#2C3B52', // dividers between "The SkillRx way" points
 } as const;
 
 /** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `nav`: the header's links fit from here. */
