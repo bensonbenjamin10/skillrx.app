@@ -38,7 +38,8 @@ export interface MyMarksProps {
 }
 
 /** My marks takes the keyboard as a whole when it opens beside the note: no ring round the panel for that, and a name for what the keyboard is now in. */
-const NO_RING = { outlineStyle: 'none' } as object;
+// The web's focus ring only: Android cannot parse `outlineStyle: none` (R1-167 device check).
+const NO_RING = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 const REGION = Platform.OS === 'web' ? ({ role: 'region', 'aria-label': 'My marks' } as const) : {};
 const BONES: readonly Bone[] = [{ h: 84, r: 16 }, { h: 64, r: 16 }, { h: 84, r: 16 }];
 const PAD = { panel: 20, drawer: 20, sheet: 0 } as const;

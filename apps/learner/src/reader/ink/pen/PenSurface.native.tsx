@@ -18,6 +18,7 @@ import { penDown } from './showInk';
 import { eraseChange } from './steps';
 import { TOUCH_IDLE, touchStep, type Touch, type TouchEffect, type TouchEvent } from './touch';
 import type { PenWiring } from './wiring';
+import { logCode } from '../log';
 
 /** The stroke being drawn: its points in the surface's px, and the live line it paints (taken off only if still its own). */
 interface Stroke {
@@ -143,7 +144,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       const writing = { topic: p.topic, version: p.version, blocks: p.blocks, here: now.current.here, device: p.device, newId: newAttemptId };
       void strokeChange(drawn, origins.near, writing)
         .then((c) => c && p.store.make(c))
-        .catch((err: unknown) => console.warn('READER_PEN_STROKE_FAILED', err instanceof Error ? err.name : 'UNKNOWN'))
+        .catch((err: unknown) => logCode('READER_PEN_STROKE_FAILED', err instanceof Error ? err.name : 'UNKNOWN'))
         // The live line stays until the block's layer has drawn the stroke, so nothing blinks between the two (L3).
         .finally(() => afterFrames(KEEP_FRAMES, () => endLive(s)));
     };
@@ -218,6 +219,11 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       () => ({
         runOnJS: true,
         disableReanimated: true,
+        // A hover is not a touch: activating it must not cancel the note's touch. With the default (true) every hover
+        // of the pen asked Android to cancel a touch that had already ended ("Can't cancel already finished gesture",
+        // 26 times in the R1-167 device check). Nor does it cancel touches in the views under it.
+        cancelsJSResponder: false,
+        cancelsTouchesInView: false,
         onUpdate: (e: { pointerType: PointerType; absoluteX: number; absoluteY: number }) => {
           const stylus = e.pointerType === PointerType.STYLUS;
           const at = { x: e.absoluteX, y: e.absoluteY };

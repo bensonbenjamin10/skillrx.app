@@ -32,7 +32,8 @@ const boxOf = (node: ViewNode | null): Promise<Box> =>
 /** The web finds the open panel or card by this, for Esc (`domSelection.ts`). */
 export const ASK_RX_ID = 'ask-rx';
 /** The surface takes the keyboard only by script, and shows no ring for it. */
-const NO_RING = { outlineStyle: 'none' } as object;
+// The web's focus ring only: Android cannot parse `outlineStyle: none` (R1-167 device check).
+const NO_RING = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null;
 
 export interface AskRxProps {
   /** Where it is drawn (the layout seam's `rx`): in the one Sheet, as the side panel, or as the card docked under the note. */

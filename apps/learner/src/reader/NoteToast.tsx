@@ -140,7 +140,9 @@ const styles = StyleSheet.create({
   toast: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 4, borderWidth: 1, borderRadius: radius.lg, elevation: 10 },
   amber: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 12, paddingRight: 4, borderWidth: 1, borderRadius: radius.md - 2 },
   /** Nothing showing: the live region stays, takes no room and draws nothing. */
-  idle: { width: 1, height: 1, overflow: 'hidden', opacity: 0 },
+  // A radius of 0, never none: a toast that hides would otherwise send Android a null radius ("Unsupported type for
+  // radius property: Null", R1-167 device check).
+  idle: { width: 1, height: 1, overflow: 'hidden', opacity: 0, borderRadius: 0, borderWidth: 0 },
   words: { flex: 1, minWidth: 0, paddingVertical: 4 },
   toastText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   amberText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
