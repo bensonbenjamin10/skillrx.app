@@ -10,8 +10,13 @@ import type { InkSummaryResponse, LibraryNoteRow } from '@skillrx/contracts';
  */
 export const inkCountOf = (s: Pick<InkSummaryResponse, 'blocks'>): number => s.blocks.length;
 
-/** The notes worth asking about: those she has opened (a new note has no ink), each once. */
-export const asksFor = (notes: readonly Pick<LibraryNoteRow, 'slug' | 'state'>[]): string[] => [...new Set(notes.filter((n) => n.state !== 'new').map((n) => n.slug))];
+/**
+ * The notes worth asking about: those she has opened (a new note has no ink), each once, and any she has written in
+ * since the list was read (`written`: a cached Library list may still say `new`; review M4).
+ */
+export const asksFor = (notes: readonly Pick<LibraryNoteRow, 'slug' | 'state'>[], written: (slug: string) => boolean = () => false): string[] => [
+  ...new Set(notes.filter((n) => n.state !== 'new' || written(n.slug)).map((n) => n.slug)),
+];
 
 /** What the mark says to a screen reader: "Your ink on 3 parts of this note". */
 export const inkCountLabel = (n: number): string => `Your ink on ${n} ${n === 1 ? 'part' : 'parts'} of this note`;
@@ -22,8 +27,15 @@ export interface InkCounts {
   /** Asks for each note not known, or known longer than `keepMs` ago, `limit` at a time. */
   ask: (slugs: readonly string[]) => void;
   subscribe: (changed: () => void) => () => void;
-  /** Moves on each time a count lands (for `useSyncExternalStore`). */
+  /** Moves on each time a count lands, or one is marked stale (for `useSyncExternalStore`). */
   version: () => number;
+  /**
+   * Her ink on this note was saved (review M4): its count is stale and is asked again at the next `ask`, whatever
+   * `keepMs` says; the old count shows until the new one lands. A count on its way is asked again once it lands.
+   */
+  invalidate: (slug: string) => void;
+  /** She has written in this note while the app ran (`invalidate`), whatever the Library list says. */
+  written: (slug: string) => boolean;
 }
 
 export interface InkCountsOptions {
@@ -38,6 +50,9 @@ export function createInkCounts(fetch: (slug: string) => Promise<number>, { limi
   const asking = new Set<string>();
   const queue: string[] = [];
   const listeners = new Set<() => void>();
+  /** Saved while its count was on its way: that count may predate the save. */
+  const again = new Set<string>();
+  const wrote = new Set<string>();
   let v = 0;
   const changed = () => {
     v += 1;
@@ -49,13 +64,14 @@ export function createInkCounts(fetch: (slug: string) => Promise<number>, { limi
       asking.add(slug);
       void fetch(slug).then(
         (n) => {
-          counts.set(slug, { n, at: now() });
+          counts.set(slug, { n, at: again.delete(slug) ? -Infinity : now() });
           asking.delete(slug);
           changed();
           next();
         },
         () => {
           asking.delete(slug);
+          again.delete(slug);
           next();
         },
       );
@@ -76,5 +92,13 @@ export function createInkCounts(fetch: (slug: string) => Promise<number>, { limi
       return () => void listeners.delete(l);
     },
     version: () => v,
+    invalidate: (slug) => {
+      wrote.add(slug);
+      if (asking.has(slug)) again.add(slug);
+      const c = counts.get(slug);
+      if (c) counts.set(slug, { n: c.n, at: -Infinity });
+      changed();
+    },
+    written: (slug) => wrote.has(slug),
   };
 }

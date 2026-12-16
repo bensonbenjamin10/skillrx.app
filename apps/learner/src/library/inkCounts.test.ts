@@ -42,4 +42,40 @@ describe('the Library’s pen mark (board PenAcrossApp, "Library: where you wrot
     store.ask(['a']);
     expect(asked.slice(5)).toEqual(['a']);
   });
+
+  it('her ink saved on a note marks its count stale: asked again at once, the old count showing until the new lands (review M4)', async () => {
+    const answers: Record<string, number> = { a: 1, b: 0 };
+    const asked: string[] = [];
+    const store = createInkCounts((slug) => (asked.push(slug), Promise.resolve(answers[slug]!)), { keepMs: 60_000, now: () => 0 });
+    store.ask(['a', 'b']);
+    await tick();
+    answers.a = 2;
+    store.invalidate('a');
+    expect(store.known('a')).toBe(1);
+    store.ask(['a', 'b']);
+    expect(asked).toEqual(['a', 'b', 'a']);
+    await tick();
+    expect(store.known('a')).toBe(2);
+    // Fresh again: kept for the minute.
+    store.ask(['a']);
+    expect(asked).toEqual(['a', 'b', 'a']);
+  });
+
+  it('a count on its way when her ink is saved is asked again once it lands', async () => {
+    const asked: string[] = [];
+    const store = createInkCounts((slug) => (asked.push(slug), Promise.resolve(asked.length)), { now: () => 0 });
+    store.ask(['a']);
+    store.invalidate('a');
+    await tick();
+    store.ask(['a']);
+    expect(asked).toEqual(['a', 'a']);
+  });
+
+  it('a note she wrote in is asked about though the Library list still says new', () => {
+    const store = createInkCounts(() => Promise.resolve(1));
+    const notes = [{ slug: 'a', state: 'new' as const }, { slug: 'b', state: 'new' as const }];
+    expect(asksFor(notes, store.written)).toEqual([]);
+    store.invalidate('a');
+    expect(asksFor(notes, store.written)).toEqual(['a']);
+  });
 });

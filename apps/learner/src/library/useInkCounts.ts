@@ -1,6 +1,8 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
-import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from 'react';
 import { PEN_ON } from '../reader/ink/flag';
+import { onInkSaved } from '../reader/ink/save/saved';
 import { useSession } from '../session/context';
 import { asksFor, createInkCounts, inkCountOf, type InkCounts } from './inkCounts';
 
@@ -12,7 +14,7 @@ const EMPTY: ReadonlyMap<string, number> = new Map();
 export const InkCountsContext = createContext<ReadonlyMap<string, number>>(EMPTY);
 export const useInkCount = (slug: string): number => useContext(InkCountsContext).get(slug) ?? 0;
 
-const noStore: InkCounts = { known: () => undefined, ask: () => {}, subscribe: () => () => {}, version: () => 0 };
+const noStore: InkCounts = { known: () => undefined, ask: () => {}, subscribe: () => () => {}, version: () => 0, invalidate: () => {}, written: () => false };
 
 /** R1-173, with the pen on: her ink counts for these notes, asked as they show (`inkCounts.ts`). The web reads them too. */
 function useInkCountsOn(notes: readonly LibraryNoteRow[]): ReadonlyMap<string, number> {
@@ -27,9 +29,14 @@ function useInkCountsOn(notes: readonly LibraryNoteRow[]): ReadonlyMap<string, n
     }
     return s;
   }, [client, id]);
-  const slugs = useMemo(() => asksFor(notes), [notes]);
-  useEffect(() => store.ask(slugs), [store, slugs]);
   const v = useSyncExternalStore(store.subscribe, store.version, store.version);
+  // Her ink saved on a note marks its count stale (review M4); `v` moves, so the notes on screen are asked again.
+  useEffect(() => onInkSaved(store.invalidate), [store]);
+  // `v`: a note written in since the list was read joins the asks.
+  const slugs = useMemo(() => (void v, asksFor(notes, store.written)), [notes, store, v]);
+  useEffect(() => store.ask(slugs), [store, slugs]);
+  // Back on the Library (from the note she wrote in): counts older than a minute are asked again.
+  useFocusEffect(useCallback(() => store.ask(slugs), [store, slugs]));
   return useMemo(() => {
     void v;
     const out = new Map<string, number>();

@@ -1029,7 +1029,10 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   size, `useCardSource`), with the card's own "Open in note" going to that
   paragraph; nothing when the card has no source block or no ink there. A Library part's note rows show a pen and the
   number of parts of the note with her ink (`library/inkCounts.ts`, `useInkCounts`): today from each opened note's
-  `GET …/ink/summary` (`blocks.length`), three at a time, kept a minute per doctor; **server change wanted** before
+  `GET …/ink/summary` (`blocks.length`), three at a time, kept a minute per doctor, asked again when the Library comes
+  back into view, and at once for a note whose ink the server has just kept (the ink saver says so, `save/saved.ts`;
+  review M4: the old count shows until the new one lands, and a note she wrote in is asked about even if a cached list
+  still calls it new); **server change wanted** before
   the switch comes off: one per-doctor call for every note with ink (for example `GET /v1/learning/ink/topics` →
   `{ topics: [{ topic, blocks }] }`, from `ink_strokes` grouped by topic and block, counting what shows), so a part of
   many read notes is one call. Today shows no ink (checked by the narrative test). Search for handwriting waits on the

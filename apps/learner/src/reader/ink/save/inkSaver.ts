@@ -5,6 +5,7 @@ import { forgetOnSignOut, type SignOutWhy } from '../../../session/signedOut';
 import { PEN_ON } from '../flag';
 import { createKeeper } from './keeper';
 import { createInkSaver, type InkSaver } from './saver';
+import { inkSaved } from './saved';
 import { inkShelf } from './shelf';
 import { whoseInk } from './whoseInk';
 import { logCode, type LogDetail } from '../log';
@@ -26,8 +27,13 @@ export function inkSaverFor(client: SkillRxClient, doctorId: string): InkSaver {
   line?.stop();
   const keeper = createKeeper({ shelf: inkShelf, doctorId, wait: sleep, log: warn });
   const saver = createInkSaver({
-    change: (changeId, body) => client.ink.change({ changeId }, body),
-    sync: (body) => client.ink.sync(body),
+    // Once the server keeps a change, counts of her ink on that note are asked again (the Library's pen: review M4).
+    change: (changeId, body) => client.ink.change({ changeId }, body).then((r) => (inkSaved(body.topic), r)),
+    sync: (body) =>
+      client.ink.sync(body).then((r) => {
+        for (const t of new Set(body.changes.map((c) => c.change.topic))) inkSaved(t);
+        return r;
+      }),
     keep: keeper.keep,
     online: network.online,
     wait: sleep,
