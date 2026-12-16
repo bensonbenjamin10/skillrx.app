@@ -35,6 +35,8 @@ const onBadResponse = (r: BadResponseReport) =>
     issues: r.issues.length,
     first: r.issues.slice(0, 3).map((i) => `${i.path}: ${i.message}`).join('; '),
   });
+/** A read tried again after a dropped, slow or cut reply (RCA 16 Dec), in the device log, so a test sees retries work. */
+const onRetry = (r: { method: string; path: string; nextTry: number; reason: string }) => logCode('NET_RETRY', r);
 /** Which code this build is (EXPO_PUBLIC_COMMIT, set when the build is cut), so an install can be checked against main. */
 logCode('APP_BUILD', { commit: process.env.EXPO_PUBLIC_COMMIT ?? 'unknown', api: API_URL });
 
@@ -50,9 +52,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setDoctor(null);
       setStatus('signedOut');
     });
-    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken, onBadResponse });
-    // While offline, the health check is how an inferred status notices the way back.
-    network.setProbe(() => c.ops.health());
+    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken, onBadResponse, onRetry });
+    // While offline, the health check is how an inferred status notices the way back: one try each time, so a probe
+    // never outlasts the next one's turn.
+    const probe = createClient({ baseUrl: API_URL, ...transport, fetch: observed, onBadResponse, readRetries: 0 });
+    network.setProbe(() => probe.ops.health());
     return { manager: m, client: c };
   }, []);
 

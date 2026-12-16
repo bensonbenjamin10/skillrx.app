@@ -172,6 +172,37 @@ describe('retrying a read (RCA 16 Dec: weak Wi-Fi turned slowness into errors)',
     expect(c.tries()).toBe(3);
     expect(reports).toHaveLength(1);
   });
+  it('says each extra try, with why the last one failed', async () => {
+    const seen: unknown[] = [];
+    const s = steps('drop', 'cut', 'ok');
+    await createClient({ ...fast, fetch: s.f, onRetry: (r) => seen.push(r) }).ops.health();
+    expect(seen).toEqual([
+      { method: 'GET', path: '/v1/health', nextTry: 2, reason: 'NETWORK' },
+      { method: 'GET', path: '/v1/health', nextTry: 3, reason: 'CUT_BODY' },
+    ]);
+  });
+  it('stops trying at the overall deadline', async () => {
+    const t = steps('timeout');
+    const started = Date.now();
+    const c = createClient({ ...fast, fetch: t.f, timeoutMs: 50, readDeadlineMs: 60 });
+    await expect(c.ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
+    expect(t.tries()).toBe(1);
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+  it('calls a body lost on the way (a timeout mid-body) TIMEOUT, not a bad response', async () => {
+    const lost = (async () => ({
+      ok: true,
+      status: 200,
+      headers: new Headers({ 'x-trace-id': 't-5' }),
+      json: async () => {
+        throw Object.assign(new Error('Aborted'), { name: 'AbortError' });
+      },
+    })) as unknown as typeof fetch;
+    const reports: BadResponseReport[] = [];
+    const c = createClient({ baseUrl: 'http://x', fetch: lost, readRetries: 0, onBadResponse: (r) => reports.push(r) });
+    await expect(c.ops.health()).rejects.toMatchObject({ code: 'TIMEOUT', traceId: 't-5' });
+    expect(reports).toHaveLength(0);
+  });
   it("never repeats a server's own answer, or a write", async () => {
     const e = steps('error503', 'ok');
     await expect(createClient({ ...fast, fetch: e.f }).ops.health()).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });

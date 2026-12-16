@@ -206,6 +206,17 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     if (pendingVia === 'web' && !order.current) return;
     const orderId = order.current;
     let last = pendingVia === 'restoreSlow' ? Date.now() : 0;
+    // One check at a time: a read on a slow line can now take up to 30 s with its retries, longer than a tick.
+    let busy = false;
+    const once = (run: () => Promise<unknown>) => {
+      if (busy) return;
+      busy = true;
+      void run()
+        .catch(() => undefined)
+        .finally(() => {
+          busy = false;
+        });
+    };
     const timer = setInterval(() => {
       // A found plan the server has not opened in time: say so, with Try again (M2); keep checking slowly.
       if (pendingVia === 'restore' && Date.now() - pendingSince > RESTORE_CONFIRM_MS) {
@@ -217,12 +228,14 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
       if (pendingVia !== 'web') {
         if (late && Date.now() - last < SLOW_POLL_MS) return;
         last = Date.now();
-        return void checkStore();
+        return once(checkStore);
       }
       if (late) return clearInterval(timer);
-      void check(orderId as string).then((s) => {
-        if (s === 'failed' && live.current) setPhase({ kind: 'failed' });
-      });
+      once(() =>
+        check(orderId as string).then((s) => {
+          if (s === 'failed' && live.current) setPhase({ kind: 'failed' });
+        }),
+      );
     }, POLL_MS);
     return () => clearInterval(timer);
   }, [pendingSince, pendingVia, check, checkStore]);

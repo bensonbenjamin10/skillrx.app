@@ -40,6 +40,13 @@ export interface ClientOptions {
   readRetries?: number;
   /** Waits before each extra try. Default 0.5 s, then 1.5 s. */
   retryDelaysMs?: readonly number[];
+  /**
+   * The most a read waits in all, tries and waits together. Default 30 s: a later try gets only what is left (and is
+   * not started with under 2 s left), so a read never waits much past 30 s, against 15 s with one try.
+   */
+  readDeadlineMs?: number;
+  /** Told of each extra try, before its wait: the route, the try about to start, and why the last one failed. */
+  onRetry?: (retry: { method: string; path: string; nextTry: number; reason: 'NETWORK' | 'TIMEOUT' | 'CUT_BODY' }) => void;
   /** Sent on every call: the web app's `x-skillrx-client: web` (contracts' CLIENT_HEADER). */
   headers?: Record<string, string>;
   /** `include` on the web, so the browser sends and keeps the httpOnly refresh cookie (path /v1/auth only). */
@@ -148,11 +155,17 @@ export async function call<R extends AnyRoute>(
   };
   const extra = r.method === 'GET' ? (opts.readRetries ?? 2) : 0;
   const delays = opts.retryDelaysMs ?? RETRY_DELAYS_MS;
+  const timeoutMs = opts.timeoutMs ?? 15_000;
+  const deadline = Date.now() + (opts.readDeadlineMs ?? READ_DEADLINE_MS);
   for (let tryNo = 0; ; tryNo++) {
-    const got = await attempt(f, url, init, opts.timeoutMs ?? 15_000);
-    const again = tryNo < extra && (got.kind === 'none' || (got.kind === 'answer' && got.res.ok && got.res.status !== 204 && !got.isJson));
-    if (again) {
-      await sleep(delays[Math.min(tryNo, delays.length - 1)] ?? 0);
+    const got = await attempt(f, url, init, tryNo === 0 ? timeoutMs : Math.min(timeoutMs, deadline - Date.now()));
+    const cut = got.kind === 'answer' && got.res.ok && got.res.status !== 204 && !got.isJson;
+    const wait = delays[Math.min(tryNo, delays.length - 1)] ?? 0;
+    const room = deadline - Date.now() - wait >= MIN_TRY_MS;
+    if (tryNo < extra && room && (got.kind === 'none' || cut)) {
+      const reason = got.kind === 'none' ? (got.error.code as 'NETWORK' | 'TIMEOUT') : 'CUT_BODY';
+      tell(() => opts.onRetry?.({ method: r.method, path: r.path, nextTry: tryNo + 2, reason }));
+      await sleep(wait);
       continue;
     }
     if (got.kind === 'none') throw got.error;
@@ -161,6 +174,17 @@ export async function call<R extends AnyRoute>(
 }
 
 const RETRY_DELAYS_MS: readonly number[] = [500, 1500];
+const READ_DEADLINE_MS = 30_000;
+/** A try with less than this left is not started: it could only time out. */
+const MIN_TRY_MS = 2_000;
+/** A host's hook that throws changes nothing about the call. */
+const tell = (fn: () => void) => {
+  try {
+    fn();
+  } catch {
+    // ignored
+  }
+};
 const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
 type Attempt = { kind: 'none'; error: ApiCallError } | { kind: 'answer'; res: Response; json: unknown; isJson: boolean };
@@ -175,10 +199,18 @@ async function attempt(f: typeof fetch, url: string, init: RequestInit, timeoutM
     return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null) };
   }
   let isJson = true;
-  const json: unknown = await res.json().catch(() => {
+  let lost: unknown = null;
+  const json: unknown = await res.json().catch((e: unknown) => {
     isJson = false;
+    // Not JSON at all is a SyntaxError; anything else is the body itself lost on the way (the timeout, a dropped line).
+    if (!(e instanceof SyntaxError)) lost = e;
     return null;
   });
+  if (lost !== null) {
+    const timedOut = lost instanceof Error && (lost.name === 'TimeoutError' || lost.name === 'AbortError');
+    const why = lost instanceof Error ? lost.message : 'body lost';
+    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', why, res.status, res.headers.get(TRACE_HEADER)) };
+  }
   return { kind: 'answer', res, json, isJson };
 }
 
