@@ -5,7 +5,7 @@ import { REFUSED, type PublicSource } from './source';
 
 /** Next keeps a public read for five minutes (the route says it may be cached that long), then fetches it again. */
 const REVALIDATE_SECONDS = 300;
-/** A page never waits longer than this for the API: past it, the section's last good answer or its fallback. */
+/** A page never waits longer than this for the API (one try, no retries): past it, the section's last good answer or its fallback. */
 const TIMEOUT_MS = 2_500;
 /**
  * The default plan's words name days ("Tonight", "Mon") and a time left: a stored copy is served in an outage only
@@ -29,7 +29,7 @@ const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in 
  */
 export function apiSource(
   apiUrl: string | null,
-  client = apiUrl ? createClient({ baseUrl: apiUrl, fetch: cachedFetch, timeoutMs: TIMEOUT_MS }) : null,
+  client = apiUrl ? createClient({ baseUrl: apiUrl, fetch: cachedFetch, timeoutMs: TIMEOUT_MS, readRetries: 0 }) : null,
   websiteKey: string | null = null,
 ): PublicSource {
   return {

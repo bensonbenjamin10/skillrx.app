@@ -9,7 +9,9 @@ import { createRegistry } from './registry';
 import { MarginNoteOpen, type OpenedMargin } from './MarginNoteOpen';
 import { focusAfterSettle, shownPlan, type InkSize } from './plan';
 import { SETTLED_WORDS, type InkSettle } from './settle';
+import { takeSizes } from './sizes';
 import { useInkHere } from './useInkHere';
+import { useMarginDelete } from './useMarginDelete';
 import type { NoteInkSource } from './useNoteInk';
 
 /** How long after the cards change focus moves (the reloaded cards are drawn by then). */
@@ -25,12 +27,30 @@ const FOCUS_BACK_MS = 350;
 export function InkProvider({ source, children }: { source: NoteInkSource; children: ReactNode }) {
   const here = useInkHere();
   const [sizes, setSizes] = useState<ReadonlyMap<string, InkSize>>(() => new Map());
+  // Ink layers measured again (R1-175): those on screen at once, the rest a frame later, so she sees hers first.
+  const held = useRef(sizes);
+  const waiting = useRef(new Map<string, InkSize>());
+  const frame = useRef<number | null>(null);
+  const nearRef = useRef(source.near);
+  nearRef.current = source.near;
   const measure = useCallback((block: string, s: InkSize) => {
-    setSizes((m) => {
-      const was = m.get(block);
-      return was && was.width === s.width && was.height === s.height ? m : new Map(m).set(block, s);
+    const take = (measured: ReadonlyMap<string, InkSize>, near?: (b: string) => boolean) => {
+      const r = takeSizes(held.current, measured, near);
+      if (r.sizes !== held.current) setSizes((held.current = r.sizes));
+      return r.rest;
+    };
+    waiting.current.delete(block);
+    const rest = take(new Map([[block, s]]), nearRef.current);
+    for (const [b, x] of rest) waiting.current.set(b, x);
+    if (!waiting.current.size || frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      const all = waiting.current;
+      waiting.current = new Map();
+      take(all);
     });
   }, []);
+  useEffect(() => () => void (frame.current !== null && cancelAnimationFrame(frame.current)), []);
   const { blocks, every, stale, settle: send, origins, rows, targets, pen } = source;
   // With the pen, this session's strokes join her saved ink here, so a stroke redraws the ink and not the reader (M2).
   const lines = usePenLines(source.lines, pen);
@@ -84,6 +104,23 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
     } : undefined),
     [pen],
   );
+  // Delete on the open note's card or sheet (R1-177): the note goes, the card closes, the reader's line offers Undo.
+  // Its tab is gone with it, so focus does not go back there (review L2): from the keyboard it goes to the line's Undo,
+  // otherwise to where a card's Delete sends it (a card on the same or the next block, else the section's heading).
+  const erase = useMarginDelete(source);
+  const remove = useMemo(
+    () => (erase ? (lines: Parameters<typeof erase>[0], byKeys: boolean) => {
+      const was = openedNow.current?.block;
+      erase(lines, byKeys);
+      setOpened(null);
+      if (!was || byKeys) return;
+      setTimeout(() => {
+        const to = focusAfterSettle(latest.current, blocks, was);
+        moveFocusTo(to ? targets.get(to) : null);
+      }, FOCUS_BACK_MS);
+    } : undefined),
+    [erase, blocks, targets],
+  );
   // With the tools out, a pen tap on a tab opens its note instead of leaving a dot in the margin (review L2).
   const margin = pen?.margin;
   useEffect(() => {
@@ -129,7 +166,7 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
   return (
     <InkContext.Provider value={value}>
       {children}
-      <MarginNoteOpen opened={opened} margin={plan.margin} blocks={blocks} onEdit={edit} onOpen={setOpened} onClose={closeMargin} />
+      <MarginNoteOpen opened={opened} margin={plan.margin} blocks={blocks} onEdit={edit} onDelete={remove} onOpen={setOpened} onClose={closeMargin} />
     </InkContext.Provider>
   );
 }

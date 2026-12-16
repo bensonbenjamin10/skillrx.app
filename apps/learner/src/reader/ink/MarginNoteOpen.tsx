@@ -18,16 +18,19 @@ interface Props {
   blocks: readonly Block[];
   /** "Edit with the pen": where the pen writes (a tablet); it shows the note in place while the tools are out (M1). */
   onEdit?: () => void;
+  /** Delete (R1-177, D-87): erases the note's strokes, as shown; absent where nothing can erase them. */
+  onDelete?: (lines: readonly InkLine[], byKeys: boolean) => void;
   onOpen: (next: OpenedMargin) => void;
   onClose: () => void;
 }
 
 /**
  * A folded margin note, opened (R1-174). On a tablet and the web, a card under its tab with the ink as written, why it
- * is folded, and Close, with "Edit with the pen" where the pen writes (board MarginPortrait; the web is read-only). On a
- * phone, the sheet with the paragraph's first words, the ink, Next note and Done (MarginPhoneOpen).
+ * is folded, Delete, and Close, with "Edit with the pen" where the pen writes (boards MarginPortrait, DeleteCard; the web
+ * writes no ink, but its Delete erases). On a phone, the sheet with the paragraph's first words, Delete, the ink, Next
+ * note and Done (MarginPhoneOpen, DeletePhone).
  */
-export function MarginNoteOpen({ opened, margin, blocks, onEdit, onOpen, onClose }: Props) {
+export function MarginNoteOpen({ opened, margin, blocks, onEdit, onDelete, onOpen, onClose }: Props) {
   const layout = useReaderLayout();
   const phone = layout.layoutClass === 'phone';
   const room = { left: layout.marginLeft, right: layout.marginRight };
@@ -36,7 +39,7 @@ export function MarginNoteOpen({ opened, margin, blocks, onEdit, onOpen, onClose
   const line = foldedLine(foldedWhereOf(where, lines, Platform.OS), writtenAt(lines));
   if (phone) {
     const next = opened ? nextFolded(foldedBlocks(margin, blocks, room, layout.contentWidth, true), opened.block) : null;
-    return <MarginNoteSheet lines={lines} block={blocks.find((b) => b.id === opened?.block)} line={line} onNext={next ? () => onOpen({ block: next, at: null }) : undefined} onClose={onClose} />;
+    return <MarginNoteSheet lines={lines} block={blocks.find((b) => b.id === opened?.block)} line={line} onDelete={onDelete && ((byKeys) => onDelete(lines, byKeys))} onNext={next ? () => onOpen({ block: next, at: null }) : undefined} onClose={onClose} />;
   }
-  return <MarginNoteCard lines={lines} at={opened?.at ?? null} line={line} onEdit={onEdit} onClose={onClose} />;
+  return <MarginNoteCard lines={lines} at={opened?.at ?? null} line={line} onEdit={onEdit} onDelete={onDelete && ((byKeys) => onDelete(lines, byKeys))} onClose={onClose} />;
 }

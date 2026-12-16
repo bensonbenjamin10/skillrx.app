@@ -26,6 +26,9 @@ import { LibrarySwitch } from './LibrarySwitch';
 import { LibraryStates } from './LibraryStates';
 import { useMeanwhileSubject } from './useMeanwhileSubject';
 import { useTabBack } from './useTabBack';
+import { LimitContext } from './limit/LimitContext';
+import { useLibraryLimit } from './limit/useLibraryLimit';
+import { homeWay } from './book/noteWays';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
@@ -51,16 +54,23 @@ export function LibraryScreen() {
   // Two columns: the note found that previews beside Find's results (design pass M3).
   const [peek, setPeek] = useState<{ slug: string; part: number } | null>(null);
   // Tapped again, the previewed note opens, as a chosen row does in a part (rule 8).
-  const onPeek = (slug: string, part: number) => (peek?.slug === slug ? open(slug) : setPeek({ slug, part }));
+  const onPeek = (slug: string, part: number) => (peek?.slug === slug ? go(slug) : setPeek({ slug, part }));
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const loaded = load.state === 'ready' ? load.data.home : null;
   const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null, finding, !!loaded?.book);
   // Web: "/" focuses Find (rule 9).
   useSlashFind(() => field.current?.focus());
-  const { nav, sheets, banner } = useAppChrome('library', name, () => {
+  // The daily limit (R1-179 follow-up): Home lists parts, so it draws no panel, but every way into a note from it
+  // (Continue reading, Find's rows, hits and chapter card, the pane's notes) goes through a part's gate: at the limit
+  // the limit sheet opens at once and the note never loads; until the meter and Today have answered, a tap waits.
+  const reloadLimit = useRef<() => void>(() => undefined);
+  const { nav, sheets, banner, openLimit } = useAppChrome('library', name, () => {
     setSubject(null);
     retry();
-  });
+  }, () => reloadLimit.current());
+  const limit = useLibraryLimit(openLimit);
+  reloadLimit.current = limit.reload;
+  const go = (slug: string) => limit.gate(slug, () => open(slug));
   useTabBack();
   // Android's Back closes Find before it leaves the Library (rule 8); added after the tab's own, so it runs first.
   useBackCloses(finding || query.trim().length > 0, () => cancel());
@@ -107,6 +117,11 @@ export function LibraryScreen() {
   const wide = layout.layoutClass !== 'phone';
   // On two columns a note opens in its part, chosen beside the list (rule 8: the part's URL names it).
   const choose = (slug: string, part: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(part), note: slug } });
+  const toNote = (slug: string, part: number | null) => {
+    const way = homeWay(slug, part, two);
+    if (way.to === 'choose') choose(way.slug, way.part);
+    else go(slug);
+  };
   const more = (slugs: string[]): StandRow[] => {
     const c = find.contents;
     if (!c) return [];
@@ -125,13 +140,13 @@ export function LibraryScreen() {
     if (params.q) router.setParams({ q: undefined });
     field.current?.blur();
   }
-  const submit = () => submitFind(find, query, setChapter, two, undefined, onPeek);
+  const submit = () => submitFind(find, query, setChapter, two, undefined, onPeek, limit.gate);
   const searching = query.trim().length > 0;
   const matching = home.parts.filter((p) => countOf(p.counts, show) > 0).length;
   const empty = filterEmpty(c, show, null, null, !!home.today);
   const carry = home.continue;
   return (
-    <>
+    <LimitContext.Provider value={limit.rows}>
       <AppScreen
         nav={nav}
         header={header}
@@ -145,11 +160,7 @@ export function LibraryScreen() {
             <StandPane
               home={home}
               more={more}
-              onNote={(slug) => {
-                const part = partOfNote(slug);
-                if (part === null) open(slug);
-                else choose(slug, part);
-              }}
+              onNote={(slug) => toNote(slug, partOfNote(slug))}
             />
           ) : undefined
         }
@@ -161,7 +172,7 @@ export function LibraryScreen() {
                   setPeek(null);
                 }} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
           {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} wide={two} peeked={two ? (peek?.slug ?? null) : null} onPeek={onPeek} /> : null}
-          {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => open(carry.slug)} /> : null}
+          {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => toNote(carry.slug, null)} /> : null}
           {searching ? null : <ShowChips show={show} onShow={setShow} counts={wide ? c : undefined} />}
           {searching ? null : empty ? (
             <StatePanel
@@ -169,7 +180,7 @@ export function LibraryScreen() {
               announce="status"
               title={empty.title}
               body={empty.body ?? undefined}
-              actions={[{ label: empty.action.label, onPress: () => (empty.action.today && home.today ? open(home.today.slug) : setShow(empty.action.show)), kind: 'secondary' }]}
+              actions={[{ label: empty.action.label, onPress: () => (empty.action.today && home.today ? toNote(home.today.slug, null) : setShow(empty.action.show)), kind: 'secondary' }]}
             />
           ) : (
             <View style={styles.parts}>
@@ -183,7 +194,7 @@ export function LibraryScreen() {
         </View>
       </AppScreen>
       {sheets}
-    </>
+    </LimitContext.Provider>
   );
 }
 

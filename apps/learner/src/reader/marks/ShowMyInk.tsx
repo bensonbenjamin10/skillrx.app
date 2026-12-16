@@ -32,7 +32,8 @@ export function ShowMyInk({ on, onChange }: { on: boolean; onChange: (on: boolea
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  label: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  // The words wrap before the switch is pushed out of a narrow panel (R1-176): the switch keeps its size.
+  row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  label: { flexShrink: 1, minWidth: 0, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   pressed: { opacity: 0.6 },
 });

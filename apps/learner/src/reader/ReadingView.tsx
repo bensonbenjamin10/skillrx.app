@@ -3,7 +3,7 @@ import { readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
@@ -37,6 +37,7 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useReaderInk } from './ink/useReaderInk';
+import { logCode } from './ink/log';
 import { stackFoot, useReaderPen } from './ink/pen/useReaderPen';
 import { noteQuestion } from './noteQuestion';
 import { useListenInReader } from './listen/useListenInReader';
@@ -48,6 +49,7 @@ import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
 import { PlansSheet } from '../meter/PlansSheet';
+import { backAtLabel } from '../meter/limitView';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
 import { useOnline, useWhenBackOnline } from '../network/useOnline';
@@ -139,7 +141,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
 
   // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
   // screen through that, so the doctor's line does not jump (review M4). A sheet over the note moves nothing.
-  const { keepInView } = pos;
+  const { keepInView, columnWidth } = pos;
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
   const videoLinks = useVideoLinkState(pos.showPlayer);
@@ -177,10 +179,10 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const shown = upTo === null ? blocks : blocks.slice(0, upTo + 1);
   const cut = upTo !== null && upTo < ids.length - 1;
   // Her ink in My marks (R1-170): a row per block she wrote on; the doors count them with her other marks.
-  const inkMarks = useInkMarks(pen.source, blocks, sections, topic.blocks);
+  const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
+  const inkMarks = useInkMarks(pen.source, blocks, sections, topic.blocks, { book: topic.trust.book.shortLabel, look: concepts.links.look });
   const marksCount = doorCount(myMarks, inkMarks?.rows.length ?? 0);
   const marksDoor = { label: doorLabel(marksCount), onOpen: () => myMarks.open() };
-  const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
@@ -222,6 +224,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
   const rxBeside = myMarks.panel ?? (explains ? null : rx.panel);
   const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation, listHidden);
+  useLayoutEffect(() => columnWidth(layout.contentWidth), [columnWidth, layout.contentWidth]);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
@@ -237,12 +240,12 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} backAt={m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
       strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
-      top={pen.top}
+      top={pen.top} topRoom={pen.topRoom} log={logCode}
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: marksCount, onOpen: () => { close(); myMarks.open(); } }} />}
@@ -268,7 +271,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
           {concepts.overlay}
           {myMarks.overlay}
           {pen.overlay}
-          <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
+          <PlansSheet open={m.plansOpen && m.day !== null} reason="limit" meter={m.meter} due={m.day?.due ?? null} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
@@ -287,7 +290,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
-      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
+      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} due={m.day?.due ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
       </NoteContexts></View>
     </ReaderScreen>

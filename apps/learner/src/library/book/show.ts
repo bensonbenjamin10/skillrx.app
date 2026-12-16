@@ -90,20 +90,22 @@ export function emptySections(numbers: number[], s: Show): string {
 /**
  * A note row's meta line in its three runs (rule 1: ONE line, "Ch 128 · 11 min · 4 checks", the state's word first when
  * it has one; "Today" and "Continue" are drawn teal). `short`: a phone row beside its High yield tag drops "left", so the
- * line never ends in an ellipsis (design pass F2).
+ * line never ends in an ellipsis (design pass F2). `chip`: a phone row at the daily limit, whose clock chip takes the
+ * checks' room ("Ch 405 · 14 min", R1-179 design pass L1).
  */
-export function noteMetaRuns(n: LibraryNoteRow, short = false): { ch: string; word: 'Today' | 'Continue' | 'Read' | null; rest: string } {
+export function noteMetaRuns(n: LibraryNoteRow, short = false, chip = false): { ch: string; word: 'Today' | 'Continue' | 'Read' | null; rest: string } {
   const ch = `Ch ${n.chapter.number}`;
   const left = short ? '' : ' left';
-  if (n.state === 'read') return { ch, word: 'Read', rest: n.checksAnswered > 0 ? `${n.checksRight} of ${n.checksAnswered} right` : '' };
+  // `chip`: a phone row with the limit's clock chip (R1-179 design pass L1) drops the checks, so the line stays whole.
+  if (n.state === 'read') return { ch, word: 'Read', rest: n.checksAnswered > 0 && !chip ? `${n.checksRight} of ${n.checksAnswered} right` : '' };
   if (n.state === 'today') return { ch, word: 'Today', rest: `${n.minutesLeft ?? n.minutes} min${n.minutesLeft ? left : ''}` };
   if (n.state === 'continue') return { ch, word: 'Continue', rest: `${n.minutesLeft ?? n.minutes} min${left}` };
-  return { ch, word: null, rest: n.checks > 0 ? `${n.minutes} min · ${plural(n.checks, 'check')}` : `${n.minutes} min` };
+  return { ch, word: null, rest: n.checks > 0 && !chip ? `${n.minutes} min · ${plural(n.checks, 'check')}` : `${n.minutes} min` };
 }
 
 /** The meta line as one string (what a screen reader hears, and the tests). */
-export function noteMeta(n: LibraryNoteRow, short = false): string {
-  const r = noteMetaRuns(n, short);
+export function noteMeta(n: LibraryNoteRow, short = false, chip = false): string {
+  const r = noteMetaRuns(n, short, chip);
   return [r.ch, r.word, r.rest].filter(Boolean).join(' · ');
 }
 

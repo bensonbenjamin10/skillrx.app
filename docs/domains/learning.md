@@ -1101,6 +1101,33 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `marks/inkRows.test.ts`, `packages/ui` `readerLayout.test.ts`, narrative `ink/marginFlow.test.ts` (write in the
   right margin → saved with its side → beside its block upright, folded, on a phone and the web → My marks → erased;
   and an older core's 400).
+  *Delete* (R1-177, D-87; boards DeleteCard, DeletePhone, DeletePhoneDone): the tablet's folded card and the web's card
+  carry Delete in red at the left of their foot, the phone's sheet at the right of its title. It takes the whole note (the
+  card's strokes) at once, with no question first, closes the card, and the reader's line says "Margin note deleted"
+  with Undo for about 6 s, as Remove in My marks. In the apps it is one erase in the note's `PenStore`, as an eraser
+  sweep (saved by the pen's saving, drawn gone at once with this session's strokes too; Undo is the store's while
+  nothing newer was done). On the web, which never writes ink, it is one erase through the same ink queue as a card's
+  Delete (`NoteInkSource.erase`), and Undo sends that change again undone at step 2 (the contract's Undo; offline it
+  takes the waiting erase's place, and the note is drawn again at once: the undone erase is forgotten from the held
+  waiting ink, `forgetErased`). Undo pressed before a failed Delete has settled sends nothing (the note was never
+  deleted). After Delete, focus goes to the line's Undo when it was pressed from the keyboard, else where a card's
+  Delete sends it (its tab is gone). Ink on the page is still erased with the pen. `ink/useMarginDelete.ts`,
+  `ink/marginDelete.ts`; tests `ink/marginDelete.test.ts`.
+  *Ink rows show the words under the ink* (R1-178, D-88; boards MarksInkTablet, MarksInkPhone, MarksInkWeb): an ink row
+  on a paragraph is a crop of the page, the block's words laid out at the width, size and text scale she wrote at (so
+  they break as they did) and drawn at the row's 14 (13 on a phone) with her ink at the same scale: the lines the ink
+  touches plus one faded line of context, at most three, long lines fading out at the right (`marks/inkCrop.ts`,
+  `marks/InkCrop.tsx`). A margin note row is the paragraph's first lines on the left 66% and the note on the right 34%;
+  picture ink is the picture cropped round the ink ("Your ink · Picture · <section>", `PictureCrop`); changed ink is
+  dimmed with "Written on an earlier version of this paragraph. Open it to see it as written." under it. A screen
+  reader hears the words under the ink ("Your ink on: two separate blood cultures"). Other blocks keep the ink-alone
+  preview. Ink is painted (and a picture loaded) only for rows near the list's view.
+  Review fixes: the row shows the part of the lines her ink is on (`cropX`), faded where words are cut; the type size is
+  the reader's layout class (`readerColumnIsPhone`), not the frame's device; the words are the reader's runs (play chip,
+  missed-concept dot, page ref: `pageRuns`, `blocks/runText.ts`); a crop is drawn only where the reader's own as-written
+  test says this device lays the words out as she saw them (`inkRowView`), else her ink alone (the web shows px ink
+  alone); ink from other frames shows alone under the crop; changed ink is read out as on an earlier version. Rows are
+  memoized and canvases far from the view are let go.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
@@ -1388,7 +1415,34 @@ as a panel (a cut with reduced motion), and the choice is kept on the device (`p
 she is reading stays where it is (`keepInView`). Where it cannot (`drawer`: a tablet held upright, or while an open
 panel has the list's room) it opens the same rows as the Contents drawer: from the right when upright, from the left
 over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. A
-phone has no button (`none`). Readings the board does not draw are the design thread's of 14 Dec 2026, not Benson's
+phone has no button (`none`). **The side slots and the pen's bar (R1-176, Benson's Tab S9):** the list's and the
+panel's slots, and the top bar's title, move as `Animated` values only while the 250 ms movement runs and rest as plain
+numbers in React's own render (`useReaderMoved`, `readerMoveStep`, `readerMoveRests` in the seam, tested). The
+likely cause of the list's foot showing only its counts and My marks cut at the right, suspected and not shown: a
+JS-driven layout length reaches the native view by `setNativeProps` each frame and RN 0.88 commits the resting value
+only by a debounced update, and a desync there could leave Android's new-architecture frame at an older width. On the
+apps each side slot logs `READER_SLOT_WIDTH` once it settles (the seam's width, the slot's and the held view's laid-out
+widths, the window), so one tablet build proves or disproves it. The pen's bar docked at the top of the note's view
+(R1-176 review H1, `topShift` with `topRoom`): opened by a pen touching the note, the note is scrolled by the bar's
+height so the words under her pen stay still (R1-167 L7), but only by the room above her pen less one line
+(`roomAbovePen`), so what goes under the bar is what was above her pen, never her stroke; opened from a button ("Draw
+with a finger", "Edit with the pen"), the note is pushed down and never scrolled, so what was at the view's top (the
+option she was answering in the Tab S9 screenshot) stays the first thing under the bar. As the bar goes, the scroll
+made for it is undone. **Turning the tablet or resizing the window holds her place (R1-175):** before the
+note is laid out again, the reader takes the block at the top of the view and how far into it the view's top is
+(`reader/anchor.ts`, pure, tested), and puts the view back there as the head and the blocks report their new layouts
+(the trust line comes into the note upright and leaves it on its side; a block re-wrapped by a change of the column's
+width keeps the same share of it above the top, while a block that grew or shrank at its foot at the same width, an
+answer revealed under its stem, keeps the distance), for 2 s or until she scrolls (`usePosition`, through the seam's
+`useWindowShape`; the column width is recorded in the anchor). Which scroll is hers, and when a hold starts, runs on
+or ends, are pure decisions in `reader/hold.ts` (tested): a scroll event is hers only when it matches none of the
+reader's last three own offsets, so a late native event for an earlier `scrollTo` does not end the hold. With the head at the
+top of the view nothing moves; before she has moved, the opening place is put back as before. Her ink is not drawn
+again when its layers come back the same size (the tablet reads at one 600 measure either way); where a window change
+gives the column another width, the layers on screen and a screen either side are planned first and the rest a frame
+later (`ink/sizes.ts`). The web takes the same path on a browser resize: the reader's scroll view turns the browser's
+own scroll anchoring off there (`overflow-anchor: none`, `ReaderScreen`), so the hold, not Chromium, keeps her place,
+and Safari (which has no anchoring) behaves the same. Readings the board does not draw are the design thread's of 14 Dec 2026, not Benson's
 (`reviews/links-pen-listen-clip-plan-v2.md`, foot). Under an answer of Rx's, "Ask next" keeps its chips beside the
 label where they all fit; where they do not, the label takes its own line and the chips start at the left edge under
 it (`rx/AskNext.tsx`). Known: the foot's rows have no pen or book picture (the app has no icon set; not required);
@@ -1837,7 +1891,8 @@ offline and error with Try again (loads again by itself when back), reopening a 
 session's counts). Start waits for the session (up to 2.5 s) and then opens recall only if its screen is still in front.
 Phones pin the buttons under the screen; tablet and web centre a 680 card with the buttons under it, and the web adds the
 keys and "Today's recall" beside the card (`recallLayoutFor` in the layout seam). With no topic left today, Today's
-card offers "Do your N due cards"; the limit sheet offers "Do your N due cards now · free" (recall is never metered). The
+card offers "Do your N due cards"; the limit sheet, the Library's limit panel and the note's stop lead with "Recall N cards now · free" (recall is never
+metered; R1-179, `docs/domains/billing.md`). The
 first win shows "N cards made" (`GET /v1/cards/count`) and that recall starts tomorrow from them.
 
 **Skipping recall** (R1-46, D-52; boards TodaySkip*; `src/today/SkipToNoteLink.tsx`, `SessionCard.tsx`, `skipOffer` in

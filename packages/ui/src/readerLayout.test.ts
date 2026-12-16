@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { READER_TABLE, readerLayoutFor, READER_PILL, readerPillBottom, topShift } from './readerLayout';
+import { READER_TABLE, readerColumnIsPhone, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, sideHeldWidth, topShift } from './readerLayout';
 
 describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
@@ -184,17 +184,49 @@ describe('the reader’s pill over the foot of the note (board ReaderMeetings; D
   });
 });
 
-describe('the docked top (the pen’s bar) keeps the words on screen in place (R1-167 review L7)', () => {
+describe('a moving length of the frame (R1-176): it moves only with a panel or the list, and rests as a number', () => {
+  const at = (to: number, panel = 'false|false') => ({ to, panel });
+  it('moves when a panel opens or closes, or the list is shown or put away, and its length changes', () => {
+    expect(readerMoveStep(at(0), at(440, 'rx|false'), false, false)).toBe('move');
+    expect(readerMoveStep(at(280, 'false|false'), at(0, 'false|true'), false, false)).toBe('move');
+  });
+  it('stands at its value at once for a cut (the window turned, less motion) or a change with no panel moving', () => {
+    expect(readerMoveStep(at(0), at(280, 'rx|false'), true, false)).toBe('set');
+    expect(readerMoveStep(at(220), at(280), false, false)).toBe('set');
+  });
+  it('lets a running movement arrive, and rests once nothing runs', () => {
+    expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), false, true)).toBe('arrive');
+    expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), false, false)).toBe('set');
+    expect(readerMoveStep(at(440, 'rx|false'), at(440, 'rx|false'), true, true)).toBe('set');
+  });
+  it('is the plain number at rest and the animated value only while it moves (review L3: the fix itself)', () => {
+    expect(readerMoveRests('set', false)).toBe(true);
+    expect(readerMoveRests('set', true)).toBe(false);
+    expect(readerMoveRests('move', false)).toBe(false);
+    expect(readerMoveRests('arrive', true)).toBe(false);
+  });
+});
+
+describe('the docked top (the pen’s bar) and the note (R1-167 L7, R1-176 review H1)', () => {
   it('does nothing at its first layout, or when its height has not changed', () => {
-    expect(topShift(null, 74, 300)).toBeNull();
-    expect(topShift(74, 74, 300)).toBeNull();
+    expect(topShift(null, 74, 300, Infinity, 0)).toEqual({ y: null, shifted: 0 });
+    expect(topShift(74, 74, 300, Infinity, 74)).toEqual({ y: null, shifted: 74 });
   });
-  it('scrolls the note down by the bar’s height when it docks, and back when it goes', () => {
-    expect(topShift(0, 74, 300)).toBe(374);
-    expect(topShift(74, 0, 374)).toBe(300);
+  it('opened by a pen with room above it: scrolled by the bar’s height, so the words under her pen stay still; back as it goes', () => {
+    expect(topShift(0, 74, 300, 400, 0)).toEqual({ y: 374, shifted: 74 });
+    expect(topShift(74, 0, 374, 0, 74)).toEqual({ y: 300, shifted: 0 });
   });
-  it('never scrolls above the top of the note', () => {
-    expect(topShift(74, 0, 20)).toBe(0);
+  it('opened by a pen near the view’s top: only what was above her pen goes under; the rest pushes the note down', () => {
+    expect(topShift(0, 74, 300, 30, 0)).toEqual({ y: 330, shifted: 30 });
+    expect(topShift(74, 0, 330, 0, 30)).toEqual({ y: 300, shifted: 0 });
+  });
+  it('opened from a button: the note is pushed down and never scrolled, so nothing at its top goes under (the Tab S9 screenshot)', () => {
+    expect(topShift(0, 74, 300, 0, 0)).toEqual({ y: null, shifted: 0 });
+    expect(topShift(74, 0, 300, 0, 0)).toEqual({ y: null, shifted: 0 });
+  });
+  it('grows within what is left of its room, and never scrolls above the top of the note', () => {
+    expect(topShift(74, 90, 374, 80, 74)).toEqual({ y: 380, shifted: 80 });
+    expect(topShift(74, 0, 20, 0, 74)).toEqual({ y: 0, shifted: 0 });
   });
 });
 
@@ -222,5 +254,36 @@ describe('the margins beside the column (pen margin boards, D-86)', () => {
   });
   it('a phone has its gutters and the mark lane, no more', () => {
     expect(readerLayoutFor(390)).toMatchObject({ marginLeft: 34, marginRight: 20 });
+  });
+});
+
+describe('the layout class a reader column was drawn in, from its width alone (R1-178 M1)', () => {
+  it('is a phone’s only where the window it implies is under the tablet breakpoint', () => {
+    expect(readerColumnIsPhone(readerLayoutFor(390).contentWidth)).toBe(true);
+    expect(readerColumnIsPhone(readerLayoutFor(599).contentWidth)).toBe(true);
+    // A phone on its side (844 × 390) and a tablet upright draw the tablet's column, 600.
+    expect(readerLayoutFor(844, false, 390, false)).toMatchObject({ layoutClass: 'tablet', contents: 'none', contentWidth: 600 });
+    expect(readerColumnIsPhone(readerLayoutFor(844, false, 390, false).contentWidth)).toBe(false);
+    expect(readerColumnIsPhone(readerLayoutFor(800, false, 1280, false).contentWidth)).toBe(false);
+    // A small phone on its side, 640 wide: 576, the tablet's class.
+    expect(readerColumnIsPhone(readerLayoutFor(640, false, 360, false).contentWidth)).toBe(false);
+  });
+});
+
+describe('a side slot’s held view is laid out at a number, the width it was given (R1-176 follow-up, Tab S9 1691 in 280)', () => {
+  it('at rest is the slot’s own width, whatever the window: the list 280, My marks 440', () => {
+    expect(sideHeldWidth(280, { from: 280, to: 280 }, false)).toBe(280);
+    expect(sideHeldWidth(280, { from: 0, to: 280 }, false)).toBe(280);
+    expect(sideHeldWidth(440, { from: 0, to: 440 }, false)).toBe(440);
+    expect(sideHeldWidth(readerLayoutFor(1691, false, 1056).sectionsWidth, { from: 0, to: 280 }, false)).toBe(readerLayoutFor(1691, false, 1056).sectionsWidth);
+  });
+  it('keeps its open width while the slot opens or closes, so nothing in it is laid out again', () => {
+    expect(sideHeldWidth(280, { from: 0, to: 280 }, true)).toBe(280);
+    expect(sideHeldWidth(280, { from: 280, to: 0 }, true)).toBe(280);
+  });
+  it('fills the wider slot while one panel takes another’s place, then rests at its own', () => {
+    expect(sideHeldWidth(280, { from: 440, to: 280 }, true)).toBe(440);
+    expect(sideHeldWidth(440, { from: 280, to: 440 }, true)).toBe(440);
+    expect(sideHeldWidth(280, { from: 440, to: 280 }, false)).toBe(280);
   });
 });

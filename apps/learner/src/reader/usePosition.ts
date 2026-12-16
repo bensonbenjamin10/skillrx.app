@@ -1,14 +1,20 @@
 import type { ReadingPosition } from '@skillrx/contracts';
-import type { Scroller } from '@skillrx/ui';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useWindowShape, type Scroller } from '@skillrx/ui';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
+import { anchorAtTop, anchoredY, anchorOfBlock, nearView, type PlaceAnchor } from './anchor';
+import { endsHold, holdOnShape, isHerScroll, rememberOffset } from './hold';
+import { blockAtLine, blockTop, firstBlockInView, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 /** The note shows anyway if its place cannot be put back by then (its block is past the limit's cut, say). */
 const PLACE_WITHIN_MS = 800;
+/** How long her place is held after the panel opens or closes (the column re-wraps). */
+const HOLD_PANEL_MS = 1200;
+/** How long her place is held after the window turns or is resized (R1-175). */
+const HOLD_WINDOW_MS = 2000;
 
 /**
  * Where the doctor is in the note. On open it scrolls back to the place the server holds (which may have been saved on
@@ -40,8 +46,13 @@ export function usePosition(
   const target = useRef(saved && blockIds.includes(saved.blockId) ? saved.blockId : null);
   /** The doctor has scrolled or jumped since the note opened: the restore stops and saving starts. */
   const moved = useRef(false);
-  /** The offset the reader itself last scrolled to; a scroll event anywhere else is the doctor's. */
-  const expected = useRef(0);
+  /**
+   * The offsets the reader itself last scrolled to, newest last (`hold.ts`): a scroll event at none of them is the
+   * doctor's. More than one, because an event for an earlier one can arrive after a later one was made (review M1).
+   */
+  const recent = useRef<number[]>([]);
+  /** The column's width as last committed (`columnWidth`): a hold re-scales a block only when it changed (review M2). */
+  const width = useRef<number | null>(null);
   const frame = useRef<number | null>(null);
   const pending = useRef<{ blockId: string; at: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -57,10 +68,11 @@ export function usePosition(
   /** The scroll view's visible height, from its last scroll (0 until the doctor scrolls). */
   const view = useRef(0);
   /**
-   * A block held at its place on the screen while the column reflows (the explanation panel opening or closing moves
-   * the column and re-wraps its lines): where its top was on screen, and until when to hold it (review M4).
+   * Her place held on the screen while the column reflows (the explanation panel opening or closing moves the column and
+   * re-wraps its lines, review M4; the window turned or resized, R1-175): a block and how far the view's top is into it
+   * (`anchor.ts`), and until when to hold it.
    */
-  const anchor = useRef<{ id: string; screen: number; until: number; applied: boolean } | null>(null);
+  const anchor = useRef<(PlaceAnchor & { until: number; applied: boolean }) | null>(null);
   const anchorFrame = useRef<number | null>(null);
   /** Opened at a recall card: blocks up to this index are not saved (the doctor's stored place is further on). */
   const hold = useRef(holdUntilPast ? blockIds.indexOf(holdUntilPast) : -1);
@@ -120,9 +132,10 @@ export function usePosition(
       frame.current = null;
       const top = target.current ? blockTop(blockIds, heights.current, target.current) : undefined;
       if (moved.current || base.current === null || top === undefined) return;
-      expected.current = restoreOffset(base.current, top);
-      y.current = expected.current;
-      scrollRef.current?.scrollTo({ y: expected.current, animated: false });
+      const to = restoreOffset(base.current, top);
+      recent.current = rememberOffset(recent.current, to);
+      y.current = to;
+      scrollRef.current?.scrollTo({ y: to, animated: false });
       setPlaced(true);
     });
   }, [blockIds]);
@@ -138,11 +151,10 @@ export function usePosition(
     if (anchorFrame.current !== null) cancelAnimationFrame(anchorFrame.current);
     anchorFrame.current = requestAnimationFrame(() => {
       anchorFrame.current = null;
-      const top = blockTop(blockIds, heights.current, a.id);
-      if (anchor.current !== a || base.current === null || top === undefined) return;
-      const to = Math.max(0, base.current + top - a.screen);
+      const to = base.current === null ? undefined : anchoredY(a, blockIds, heights.current, base.current, width.current);
+      if (anchor.current !== a || to === undefined) return;
       a.applied = true;
-      expected.current = to;
+      recent.current = rememberOffset(recent.current, to);
       y.current = to;
       scrollRef.current?.scrollTo({ y: to, animated: false });
     });
@@ -153,12 +165,42 @@ export function usePosition(
    * closing the side panel), so the doctor's line does not jump: the question they answered stays in view, in place.
    */
   const keepInView = useCallback((id: string) => {
-    const top = blockTop(blockIds, heights.current, id);
-    if (top === undefined || base.current === null) return;
+    const a = base.current === null ? null : anchorOfBlock(blockIds, heights.current, base.current, y.current, id, width.current);
+    if (!a) return;
     // The saved place is not put back over it: the doctor is working here now.
     target.current = null;
-    anchor.current = { id, screen: base.current + top - y.current, until: Date.now() + 1200, applied: false };
+    anchor.current = { ...a, until: Date.now() + HOLD_PANEL_MS, applied: false };
   }, [blockIds]);
+
+  /**
+   * The window turned or was resized (R1-175): the words at the top of the view are held there while the note is laid
+   * out again (the trust line comes into the note or leaves it, a re-wrapped column), from the place before the change,
+   * so the page does not jump. Taken in a layout effect, before any block reports its new height. A hold already running
+   * (a browser window dragged wider) keeps its place and runs on. Before she has moved, the opening place is put back
+   * as the blocks settle instead (`restore`).
+   */
+  const shape = useWindowShape();
+  const shapeWas = useRef(shape);
+  useLayoutEffect(() => {
+    if (shapeWas.current === shape) return;
+    shapeWas.current = shape;
+    const now = Date.now();
+    const held = anchor.current;
+    const decision = holdOnShape(moved.current, target.current !== null, held, now);
+    if (decision === 'restore') return;
+    if (decision === 'extend' && held) {
+      held.until = now + HOLD_WINDOW_MS;
+      return;
+    }
+    const a = base.current === null ? null : anchorAtTop(blockIds, heights.current, base.current, y.current, width.current);
+    anchor.current = a ? { ...a, until: now + HOLD_WINDOW_MS, applied: false } : null;
+  }, [shape, blockIds]);
+
+  /**
+   * The column's width, from the caller's layout effect after this hook's own (so a hold taken on a window change records
+   * the width before it, and the layouts that follow read the width after it).
+   */
+  const columnWidth = useCallback((w: number) => void (width.current = w), []);
 
   // Leaving saves at once: closing the reader, hiding or leaving the tab, sending the app to the background.
   useEffect(() => {
@@ -209,12 +251,15 @@ export function usePosition(
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+      const was = y.current;
       y.current = contentOffset.y;
       view.current = layoutMeasurement.height;
-      // The doctor scrolling after the reader put the held block back: the hold ends there.
-      if (anchor.current?.applied && isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) anchor.current = null;
+      // The doctor scrolling while her place is held (after the reader put it back, or before: a turned window that
+      // moved nothing): the hold ends there, so nothing later pulls her back to it.
+      const hers = isHerScroll(contentOffset.y, recent.current, contentSize.height, layoutMeasurement.height);
+      if (endsHold(anchor.current, contentOffset.y, was, hers)) anchor.current = null;
       if (!moved.current) {
-        if (!isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) return;
+        if (!hers) return;
         moved.current = true;
         setPlaced(true);
       }
@@ -241,6 +286,9 @@ export function usePosition(
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated });
     setPlaced(true);
   }, [blockIds]);
+
+  /** Whether a block is on screen or within a screen of it now: her ink is drawn there first when the window changes. */
+  const nearViewNow = useCallback((id: string) => nearView(blockIds, heights.current, base.current ?? 0, y.current, view.current, id), [blockIds]);
 
   /** The first block whose top is in the reading area now (Listen's door). */
   const firstInView = useCallback(() => firstBlockInView(blockIds, heights.current, base.current ?? 0, y.current, view.current) ?? null, [blockIds]);
@@ -315,5 +363,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, columnWidth, saveAt, saveHere, nearView: nearViewNow };
 }

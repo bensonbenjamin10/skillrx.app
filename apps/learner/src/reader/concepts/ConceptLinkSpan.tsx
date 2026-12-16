@@ -1,10 +1,10 @@
-import { font, type } from '@skillrx/tokens';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Platform, Text, type GestureResponderEvent, type StyleProp, type TextStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { TermBlockContext, useConceptLinks } from './ConceptLinks';
 import type { LinkPiece } from './linkPieces';
 import { termRect } from './termRect';
+import { MISSED_DOT, MISSED_DOT_FACE, MISSED_DOT_WEB } from '../blocks/runText';
 
 const web = Platform.OS === 'web';
 /** A click waits this long on the web, so a double-click selects the term for Ask Rx instead of opening its peek. */
@@ -83,7 +83,7 @@ export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: P
       >
         <Text style={missed ? { textDecorationLine: 'underline', textDecorationStyle: 'double', textDecorationColor: t.ink } : { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: t.ring }}>{text}</Text>
       </Text>
-      {missed && (piece?.last ?? true) ? <Text aria-hidden style={[style, { color: t.amber }, web ? DOT_WEB : DOT]} {...NOT_TEXT}>{' •'}</Text> : null}
+      {missed && (piece?.last ?? true) ? <Text aria-hidden style={[style, { color: t.amber }, web ? DOT_WEB : DOT]} {...NOT_TEXT}>{MISSED_DOT}</Text> : null}
     </>
   );
 }
@@ -96,5 +96,5 @@ const CURSOR = { cursor: 'pointer' } as object;
 // The focused link on the web (board LinkStates, "Web"): a teal rounded ring, not the browser's 1 px outline.
 const RING = { outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2, borderRadius: 4 } as object;
 // The amber dot sits small and high after the term, as drawn; the apps cannot raise a run, so it is only smaller there.
-const DOT = { fontSize: type.small.size, fontFamily: font.uiSemibold };
-const DOT_WEB = { ...DOT, verticalAlign: 'super', lineHeight: 0 } as object;
+const DOT = MISSED_DOT_FACE;
+const DOT_WEB = MISSED_DOT_WEB;

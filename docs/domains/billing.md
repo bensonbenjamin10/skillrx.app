@@ -339,8 +339,9 @@ per-month line is the store's own per-month string; only without one is it worke
 whole units from 100). In the apps the plans also read `GET /v1/billing/entitlement`: a doctor whose open plan is a web
 plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's buy button (the store cannot be refused,
 and its plan would start at once over the year already paid; review H1 of R1-160). With no store keys, no store product, or
-`storeAvailable: false`, the main button reads "Checkout opens soon" at the server's prices, with a line saying plans
-can't be bought in the app yet. **Me, "Your plan"** (first row, board MePlan): "Free · 15 minutes a day · see plans"
+`storeAvailable: false`, the plans show at the server's prices with no buy button, only a line saying plans can't be
+bought in the app yet ("Buying a plan in the app opens soon." at the limit; "Checkout opens soon" is never a button,
+R1-179, D-89). **Me, "Your plan"** (first row, board MePlan): "Free · 15 minutes a day · see plans"
 (opens the plans), "Yearly · renews 11 Dec 2027 · App Store" or "open until …" once cancelled (opens the store's
 subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
 "Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's
@@ -352,9 +353,32 @@ reads `GET /v1/plans`, for the free minutes. `GET /v1/account/deletion` is the d
 **Store listing** (App Store Connect and Play Console, D-83): product names "SkillRx Yearly", "SkillRx Monthly";
 descriptions "Unlimited reading on phone, tablet and web, for a year." and "Unlimited reading on phone, tablet and web,
 month by month." (the repo keeps no store metadata files; these are entered in the consoles). Today shows "Free reading today · N of 15 min left ·
-Plans" (board "Today"), hidden with a plan. At the limit the sheet also offers "Do your N due cards now · free" (board
-"Limit", R1-07: `src/recall/DueCardsButton.tsx`) when Today's `recall` has cards still to rate; it closes the sheet and
-opens recall, which never asks the meter.
+Plans" (board "Today"), hidden with a plan. At the limit (R1-179, boards "Daily limit", D-89) the sheet leads with "Recall N cards now · free" (filled, with
+"Recall never uses your free minutes." and "or read on with a plan" above the plans; `src/meter/LimitRecall.tsx`) when
+Today's `recall` has cards still to rate, and the plan button is outlined; with none due the plan button leads where
+the store sells; the benefits checklist is left out; "Back to Today" stays the foot link. Recall closes the sheet and
+opens recall, which never asks the meter. **The app at the limit** (all from `GET /v1/meter`, state `limit` and
+`resetsAt`, `src/meter/limitView.ts`): a part's notes list says it once in a grey panel ("Today’s 15 free minutes are
+used. Notes open again at 4 am. Your place is saved." with "Recall N cards · free" and "See plans"), each note row's
+chevron becomes a grey clock chip with the reset time on the device's clock, and a tap on a note opens the limit sheet
+over the list without loading the note (two columns: the preview's Open becomes "Opens at 4 am. Today’s 15 free minutes
+are used." with Recall filled and See plans outlined). The taster always opens (the Library's rows do not say which
+note it is: the app knows it while Today offers it). In the note, the top bar's time slot reads "Back at 4 am" with a
+clock, and the stop reads "You finished this section. Free reading is back at 4 am." with Recall and See plans. The list
+reads the meter and Today's count together each time it comes into focus and changes once both have answered (its
+first frame starts from the last meter any screen read while it still holds, kept in memory per doctor; until then it
+shows its loading shapes and a tap waits), so no chip is drawn and then taken away; the callers hand the sheet the count
+they already have, so its first frame is final (review H1, H2). The web says "Buying a plan here opens soon.". **Known
+client guesses (review of R1-179, recorded):** the app decides which notes the Library holds at the limit: every note
+but a taster it knows from Today (M2; waiting on a server field on `LibraryNoteRow`, `taster` or a per-row `meterFree`,
+requested from the server thread). The server opens more than that: the taster always, and in every note the part the
+doctor already reached (`TopicMeter`), while the Library holds a note already read or part-read too, as the boards draw
+it (deviation 2, D-89; Benson to confirm). Every way into a note from the Library tab goes through the same gate: a part's
+rows, preview and Find, and also Library Home's Continue card, Find (rows, hits, the chapter card, the two-column
+preview's Open), the stand pane's notes and the empty view's "today's note", and Saved's "Open in note" (R1-179
+follow-up). At the limit the sheet opens at once and the note never loads; a tap made before the meter, Today's count
+and the plans read ahead have answered waits for them (at most `LIMIT_HOLD_MS` for the plans). Home lists parts, so it
+draws no panel.
 
 ## Not here yet
 

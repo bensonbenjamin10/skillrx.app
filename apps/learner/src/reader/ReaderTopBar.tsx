@@ -1,6 +1,8 @@
-import { font, touchTarget, type } from '@skillrx/tokens';
+import { font, space, touchTarget, type } from '@skillrx/tokens';
 import { READER_BAR, useReaderContents, useReaderLayout, useReaderMoved, type ReaderContentsValue } from '@skillrx/ui';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ClockGlyph } from '../meter/ClockGlyph';
+import { barSlot } from '../meter/limitView';
 import { HeadphonesIcon } from './listen/HeadphonesIcon';
 import { useReaderTheme } from './theme';
 
@@ -9,6 +11,8 @@ const WEB = Platform.OS === 'web';
 interface Props {
   title: string;
   minutesLeft: number;
+  /** At the limit (rule 9, D-89): "Back at 4 am" with a clock takes the slot instead of the note's time. Null: not at it. */
+  backAt?: string | null;
   /** 0–1: how far through the note's blocks. */
   progress: number;
   onClose: () => void;
@@ -29,19 +33,21 @@ function contentsState(c: ReaderContentsValue) {
   return WEB ? { 'aria-pressed': c.expanded } : { accessibilityState: { selected: c.expanded } };
 }
 
-/** The time slot's width: "14 min left" in tabular figures, so the title never re-truncates as the minutes change (A21). */
-const TIME_SLOT = 76;
-
+/**
+ * The time slot (`barSlot`): "14 min left" in tabular figures in a fixed 76, so the title never re-truncates as the
+ * minutes change (A21); at the limit "Back at 4 am" and its clock in one fixed width ("Back at 12:30 am" at caption
+ * size), so the title and the progress line never change with its words (review L5). It is set once, as the limit arrives.
+ */
 /**
  * The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"), one bar on every size: close, the topic's title
  * over the progress line, the note's time left, and Aa. On tablet and web the title and bar span the reading column
- * (from the layout seam), with the time at the column's right edge, and one Contents button beside Aa. The slot always holds the note's time; free
- * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading. Board ReaderBarSizes:
+ * (from the layout seam), with the time at the column's right edge, and one Contents button beside Aa. The slot holds the note's time; free reading
+ * is the banner's (A22), except at the limit, where it reads "Back at 4 am" with a clock (R1-179, rule 9). It never tucks away: close and Aa stay one tap away while reading. Board ReaderBarSizes:
  * the buttons run Listen · Contents · Aa, and the title column stops 12 short of them (the layout seam keeps room for
  * all three); on the phone the time moves to the end of the progress line, so the title keeps the whole first line.
  * Listen starts from the block in view; while listening it is lit and the slot reads "Listening" (or "Paused").
  */
-export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, listen }: Props) {
+export function ReaderTopBar({ title, minutesLeft, backAt, progress, onClose, onTheme, listen }: Props) {
   const t = useReaderTheme();
   const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
@@ -51,17 +57,21 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme, l
   // The title follows the note's column, and moves with it when a panel opens or closes (the reader's one movement).
   const left = useReaderMoved(barLeft);
   const width = useReaderMoved(barWidth);
-  const slot = listen?.on ? (
-    <Text numberOfLines={1} style={[styles.meta, styles.listening, { color: t.tealText }]}>{listen.paused ? 'Paused' : 'Listening'}</Text>
+  const s = barSlot({ listening: !!listen?.on, paused: !!listen?.paused, backAt: backAt ?? null, minutesLeft });
+  const slot = s.clock ? (
+    <View style={[styles.back, { width: s.width }]}>
+      <ClockGlyph color={t.muted} />
+      <Text numberOfLines={1} style={[styles.meta, styles.backText, { color: t.muted }]}>{s.text}</Text>
+    </View>
   ) : (
-    <Text numberOfLines={1} style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
+    <Text numberOfLines={1} style={[styles.meta, { width: s.width, color: s.lit ? t.tealText : t.muted }, s.lit && styles.listening]}>{s.text}</Text>
   );
   const track = <View style={[styles.track, phone ? styles.flex : null, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>;
   const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left, width };
   return (
     <View
       style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}
-      accessibilityLabel={`${title}, about ${minutesLeft} minutes left`}
+      accessibilityLabel={backAt ? `${title}, ${backAt}` : `${title}, about ${minutesLeft} minutes left`}
     >
       <Pressable accessibilityRole="button" accessibilityLabel="Close topic" onPress={onClose} style={styles.icon}>
         <Text style={[styles.x, { color: t.ink }]}>✕</Text>
@@ -119,8 +129,10 @@ const styles = StyleSheet.create({
   progressLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   flex: { flex: 1 },
-  meta: { width: TIME_SLOT, textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  meta: { textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   listening: { fontFamily: font.uiSemibold },
+  back: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: space.xs },
+  backText: { width: 'auto', flexShrink: 1 },
   track: { height: 3, borderRadius: 2 },
   // Lit while the list is showing beside the note: a 36 disc inside the 44 target.
   lit: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
