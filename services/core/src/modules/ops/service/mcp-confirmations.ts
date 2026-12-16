@@ -123,6 +123,8 @@ export class ChangeExecutor {
         error = { code: 'MCP_STEP_FAILED', message: e instanceof Error ? e.message : String(e) };
       }
       if (error) {
+        // In a change of many steps, name the one that failed ("Publish gout v1: ...").
+        if (row.steps.length > 1) error = { ...error, message: `${step.label}: ${error.message}` };
         await this.store.finish(row.id, 'failed', { done, error }, this.now());
         return outcome('failed', done, error, false);
       }
