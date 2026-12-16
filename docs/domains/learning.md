@@ -869,7 +869,9 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   every `px` block's drawn width, measured from its ink origin, so a stroke is judged on the very view it was drawn
   over (frames before it list only a table drawn as a grid). In the apps a tablet reads at the tablet's 600 measure on
   its side too (the Galaxy Tab S9 Ultra on its side is 1,690 wide and read at 680, upright 600: every line moved when
-  it turned and her fresh ink went into a card); the web keeps 680 from 1,200 wide. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
+  it turned and her fresh ink went into a card), upright too at any width (a smaller Screen zoom or DeX passes 1,200), and
+  a wide table runs to the tablet's 760 however it is held; the web keeps 680 (and 900 for a table) from 1,200 wide.
+  Below a 664 dp window (split screen, pop-up) the column itself narrows and such ink goes to its card, as it should. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
   ("Your ink · Written on your tablet", "See it as written"; stacked on a phone). `box` ink scales over its picture. A
   stroke with `fits: false` on a block the note has is a dimmed card after that block with Delete (one change,
   `erase`) and Keep it (one change, `keep`); on a block the note no longer has, a dimmed card after `after` (else the
