@@ -2,7 +2,7 @@ import type { LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
 import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
 import { router } from 'expo-router';
-import type { ComponentRef } from 'react';
+import { useMemo, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { noAnswerCopy } from '../../states/failure';
 import type { TabLoad } from '../../states/useTabLoad';
@@ -14,6 +14,7 @@ import { PartHead } from './PartHead';
 import { PartList } from './PartList';
 import { ShowChips } from './ShowChips';
 import type { Show } from './show';
+import { InkCountsContext, useInkCounts } from '../useInkCounts';
 
 interface Props {
   number: number | null;
@@ -41,9 +42,12 @@ interface Props {
 
 /**
  * A part's page under its tools, in every state (board LibStates): loading shapes, not found, couldn't load, a part
- * with no notes yet, a filter with nothing in it, and the list with the parts on either side.
+ * with no notes yet, a filter with nothing in it, and the list with the parts on either side. With the pen, each note
+ * she wrote in shows a pen mark and a count (board PenAcrossApp, R1-173; `useInkCounts`).
  */
 export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, onListLayout, stick, two, selected }: Props) {
+  const loaded = load.state === 'ready' ? load.data : null;
+  const inkCounts = useInkCounts(useMemo(() => loaded?.chapters.flatMap((c) => c.notes) ?? [], [loaded]));
   if (number === null || (load.state === 'failed' && load.failure.kind === 'notFound'))
     return <StatePanel title="This part isn’t in the Library" body="It may have moved when the book’s contents were updated." actions={[{ label: 'Back to the Library', onPress: () => router.replace('/library') }]} />;
   if (load.state === 'loading') return <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} />;
@@ -72,7 +76,11 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
         <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
       ) : null}
       {/* A filter with nothing in it shows its panel alone (LibStates). */}
-      {empty ? null : <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />}
+      {empty ? null : (
+        <InkCountsContext.Provider value={inkCounts}>
+          <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />
+        </InkCountsContext.Provider>
+      )}
       <PartFoot part={part} onPart={onPart} />
       <ChapterSheet
         part={part.number}

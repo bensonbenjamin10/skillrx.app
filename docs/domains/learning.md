@@ -1005,6 +1005,31 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   the note shows so ink never flashes on and off; turning it holds her reading place. Not a server change. Not built:
   Rx's line under an ink row ("You wrote a question. This trap answers it") needs handwriting read (no vendor yet).
   Tests: `marks/inkRows.test.ts`, `ink/pen/showInk.test.ts`, narrative `marks/inkFlow.test.ts`.
+- **App: pen and touch, and the pen across the app (R1-173, behind `EXPO_PUBLIC_PEN`; boards PenTouch and PenAcrossApp,
+  Decision Log D-86).** *Touch* (iOS and Android; the touch machine `ink/pen/touch.ts` and `input.ts`, pure): while the
+  pen hovers over the glass (its hover has begun, not ended, and was heard of within 500 ms: `penHovering`), any other
+  touch that lands is held and does nothing (no ink, no scroll, no press) until it lifts; while the pen is down, the same,
+  as before. "When unsure, scroll": without the device's per-pointer answer (iOS, the web, an older build) a pointer is
+  the pen only by its own report (it landed alone) or the pen's hover where it lands; a pointer reported as the pen
+  beside others is a finger. A finger's stroke under 3 mm (19 dp) across and down, with the pen or highlighter in hand,
+  is thrown away, not saved (`strayDot`). Each time the pen is followed the machine says so (`pen`): on a tablet "Draw
+  with a finger" turns off (`penUsed`; the tools stay open), and the device remembers a pen was used
+  (`prefs.ts`, `skillrx.reader.penseen.v1`, device-wide, SecureStore), so the Aa row reads "Off on this tablet: a pen has
+  been used here. Turn on to draw without one." (`fingerLine`). A phone, or a tablet that has never seen a pen, keeps
+  "One finger draws, two scroll". *Across the app* (phone, tablet and web; the web reads, never writes): My marks has
+  chips All, Ink, Highlights, Notes over the list (`marks/filter.ts`; a lit row puts it back to All); a recall card's
+  back shows her ink on the card's source block under the answer, read-only and as written, "From the note:
+  <section>" (`recall/cardInk.ts`, `useCardInk`: the note's `GET …/ink` once per topic while recall is open; with the
+  pen on the source block is read at every size, `useCardSource`), with the card's own "Open in note" going to that
+  paragraph; nothing when the card has no source block or no ink there. A Library part's note rows show a pen and the
+  number of parts of the note with her ink (`library/inkCounts.ts`, `useInkCounts`): today from each opened note's
+  `GET …/ink/summary` (`blocks.length`), three at a time, kept a minute per doctor; **server change wanted** before
+  the switch comes off: one per-doctor call for every note with ink (for example `GET /v1/learning/ink/topics` →
+  `{ topics: [{ topic, blocks }] }`, from `ink_strokes` grouped by topic and block, counting what shows), so a part of
+  many read notes is one call. Today shows no ink (checked by the narrative test). Search for handwriting waits on the
+  handwriting-to-text decision. Margin notes (their rows, chips and the card's margin note) come with the margin item.
+  Tests: `ink/pen/touch.test.ts`, `ink/pen/input.test.ts`, `marks/filter.test.ts`, `recall/cardInk.test.ts`,
+  `library/inkCounts.test.ts`, narrative `ink/acrossFlow.test.ts`.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

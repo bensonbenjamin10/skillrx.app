@@ -1,10 +1,12 @@
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, CloseButton, Skeleton, type Bone } from '@skillrx/ui';
-import { useEffect, useRef, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../NoteToast';
 import type { HighlightsStatus } from '../rx/useHighlights';
 import { readerButtons, useReaderTheme } from '../theme';
+import { emptyLine, filterRows, type MarkFilter } from './filter';
+import { MarkFilterChips } from './MarkFilterChips';
 import { countLine, nudge, type MarkRow } from './markRows';
 import { MarkRowView } from './MarkRowView';
 import { ShowMyInk } from './ShowMyInk';
@@ -54,6 +56,7 @@ const WEB_INK_LINE = 'On the web you can read your ink, highlight and write note
  * a Remove stands over the foot of the list, where the doctor is looking. What is not built yet has no row here and no
  * control. Her handwriting is a row per block she wrote on, with "Show my ink" at the foot (R1-170, behind the pen's switch). Typed notes are rows among the marks, and the foot holds the field that
  * writes one (R1-158). What waits in Watch later in this note has its own card under the marks (board PenStates).
+ * With the pen, chips over the list choose All, Ink, Highlights or Notes (board PenAcrossApp, R1-173).
  */
 export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, field, watchLater, titleRef }: MyMarksProps) {
   const t = useReaderTheme();
@@ -61,6 +64,10 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
   const ink = useInkMarksHere();
   const rows = ink ? ink.merge(marks) : marks;
   const inkSwitch = ink && (ink.rows.length > 0 || !ink.shown) ? <ShowMyInk on={ink.shown} onChange={ink.show} /> : null;
+  // The chips (R1-173): with the pen only. A row the note's tab lights is always shown: the chips go back to All.
+  const [filter, setFilter] = useState<MarkFilter>('all');
+  const chips = ink && status === 'ready' && rows.length > 0;
+  const shown = chips ? filterRows(rows, filter) : rows;
   const pad = PAD[frame];
   const edge = { borderColor: t.sheetBorder };
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -70,6 +77,7 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
   const litId = lit?.id;
   useEffect(() => {
     if (!litId) return;
+    setFilter('all');
     const id = setTimeout(() => {
       const row = spans.current.get(litId);
       const y = row ? nudge(row, view.current) : null;
@@ -116,11 +124,15 @@ export function MyMarks({ frame, rows: marks, status, lit, toast, onToastDone, o
         ) : rows.length === 0 ? (
           said('No marks in this note yet', ink ? 'Highlights, your pen, typed notes and what you keep from Rx collect here.' : 'Highlights, typed notes and what you keep from Rx collect here.')
         ) : (
-          rows.map((r) => (
-            <View key={r.id} onLayout={(e) => spans.current.set(r.id, { y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
-              <MarkRowView row={r} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
-            </View>
-          ))
+          <>
+            {chips ? <MarkFilterChips on={filter} onPick={setFilter} /> : null}
+            {filter !== 'all' && shown.length === 0 ? <Text style={[styles.none, { color: t.muted }]}>{emptyLine(filter)}</Text> : null}
+            {shown.map((r) => (
+              <View key={r.id} onLayout={(e) => spans.current.set(r.id, { y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
+                <MarkRowView row={r} lit={lit?.id === r.id ? lit : null} onOpen={() => onOpen(r)} onRemove={(byKeys) => onRemove(r, byKeys)} />
+              </View>
+            ))}
+          </>
         )}
         {status === 'loading' || status === 'stale' ? null : watchLater}
       </ScrollView>
@@ -165,5 +177,6 @@ const styles = StyleSheet.create({
   foot: { borderTopWidth: 1, paddingTop: 12, gap: 10 },
   footBeside: { paddingBottom: 16 },
   web: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, borderRadius: radius.md, paddingVertical: 10, paddingHorizontal: 12 },
+  none: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, paddingVertical: 8 },
   privacy: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
 });

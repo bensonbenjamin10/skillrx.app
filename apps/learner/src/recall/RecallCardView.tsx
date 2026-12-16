@@ -28,6 +28,8 @@ interface Props {
   checked?: ReactNode;
   /** Under the answer: why it slips for this doctor, and reporting the check. */
   verdict?: ReactNode;
+  /** Under the answer: her ink on the card's source block, read-only (R1-173, board PenAcrossApp; the pen on only). */
+  ink?: ReactNode;
 }
 
 /**
@@ -35,7 +37,7 @@ interface Props {
  * a miss, and the prompt), then, after a tap on the card or "Show answer", the answer, what the doctor picked when it
  * was a quick check, and where it comes from with "Open in note" (which keeps recall's place).
  */
-export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote, withSource = true, angle = null, field = null, checked = null, verdict = null }: Props) {
+export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote, withSource = true, angle = null, field = null, checked = null, verdict = null, ink = null }: Props) {
   const prompt = useFocusWhen<ComponentRef<typeof View>>(focus);
   const chip = angle ? { label: RX_COPY.angleChip, kind: RX_COPY.angleKind, tone: 'miss' as const } : chipOf(card);
   const front = angle ? [{ text: angle.stem }] : card.front;
@@ -64,6 +66,7 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
               {card.youPicked.sure ? ' · you were sure' : ''}
             </Text>
           ) : null}
+          {ink}
           {verdict}
         </View>
       ) : field ? null : (

@@ -3,6 +3,8 @@ import { blockFor, pageLabel } from '../reader/model';
 
 /** The block of the note a card came from, as the tablet shows it beside the card (board "Recall, tablet"). */
 export interface SourceView {
+  /** The block's id: whose ink the card's back shows (R1-173). */
+  block: string;
   /** "Pearl · Infective endocarditis": the block's kind and its section. */
   label: string;
   /** The section it sits in ("What counts as FUO"): the panel's heading (round 3, A3-16). */
@@ -88,7 +90,7 @@ export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source' | 'co
   const heading = topic.blocks.slice(0, at).reverse().find((x): x is Extract<Block, { type: 'heading' }> => x.type === 'heading' && x.level === 1);
   const section = heading ? heading.text.replace(/^\d+\s*·\s*/, '') : topic.topic.title;
   const kind = b.type === 'text' ? null : (KIND[b.type] ?? null);
-  return { label: `${KIND[b.type] ?? 'From your note'} · ${section}`, section, kind, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
+  return { block: b.id, label: `${KIND[b.type] ?? 'From your note'} · ${section}`, section, kind, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
 }
 
 /** What the source block shows: still loading, the block, or none (the note no longer has it, or it could not be read). */

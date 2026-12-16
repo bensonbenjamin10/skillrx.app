@@ -25,6 +25,8 @@ import { hasVerdict, RxVerdict } from './RxVerdict';
 import { RxWhy } from './RxWhy';
 import { useCardMenu } from './useCardMenu';
 import { useCardSource } from './useCardSource';
+import { CardInk } from './CardInk';
+import { PEN_ON } from '../reader/ink/flag';
 import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
 import { useRx } from './useRx';
@@ -83,7 +85,8 @@ export function RecallScreen() {
   const finished = useMemo(() => (run && done ? summary(run) : null), [run, done]);
   // The note's source block beside the card: in the wide tablet's split, and in the web's side column.
   const side = layout.noteWidth > 0;
-  const source = useCardSource(card, split || side);
+  // With the pen (R1-173) the source block is read at every size: the card's back shows her ink on it.
+  const source = useCardSource(card, split || side || PEN_ON);
   const turnKey = run && card ? `${card.id}:${run.answered}:${run.aside.length}` : '';
   const rx = useRx(run, card, turnKey, reveal);
   // Rx's slips are read once every rating has reached the server (and again when the line empties after being offline).
@@ -165,6 +168,7 @@ export function RecallScreen() {
       field={field}
       checked={checked}
       verdict={<RxWhy turn={rx.turn} onReport={onReportCheck} />}
+      ink={PEN_ON && run.revealed ? <CardInk slug={card!.topicSlug} source={source} /> : null}
     />
   );
   const cardMenu = <CardMenu open={menu.open} place={layout.menu} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;
