@@ -11,6 +11,7 @@ import { focusAfterSettle, shownPlan, type InkSize } from './plan';
 import { SETTLED_WORDS, type InkSettle } from './settle';
 import { takeSizes } from './sizes';
 import { useInkHere } from './useInkHere';
+import { useMarginDelete } from './useMarginDelete';
 import type { NoteInkSource } from './useNoteInk';
 
 /** How long after the cards change focus moves (the reloaded cards are drawn by then). */
@@ -103,6 +104,15 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
     } : undefined),
     [pen],
   );
+  // Delete on the open note's card or sheet (R1-177): the note goes, the card closes, the reader's line offers Undo.
+  const erase = useMarginDelete(source);
+  const remove = useMemo(
+    () => (erase ? (lines: Parameters<typeof erase>[0]) => {
+      erase(lines);
+      setOpened(null);
+    } : undefined),
+    [erase],
+  );
   // With the tools out, a pen tap on a tab opens its note instead of leaving a dot in the margin (review L2).
   const margin = pen?.margin;
   useEffect(() => {
@@ -148,7 +158,7 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
   return (
     <InkContext.Provider value={value}>
       {children}
-      <MarginNoteOpen opened={opened} margin={plan.margin} blocks={blocks} onEdit={edit} onOpen={setOpened} onClose={closeMargin} />
+      <MarginNoteOpen opened={opened} margin={plan.margin} blocks={blocks} onEdit={edit} onDelete={remove} onOpen={setOpened} onClose={closeMargin} />
     </InkContext.Provider>
   );
 }

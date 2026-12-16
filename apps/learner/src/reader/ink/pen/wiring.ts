@@ -31,6 +31,8 @@ export interface PenWiring {
   refused: Signal<ReadonlySet<string>>;
   /** An eraser sweep took `n` strokes away in change `id`: "3 strokes erased." with Undo. */
   erased: (n: number, id: string) => void;
+  /** Change `id` was made outside the pen's strokes (a margin note's Delete, R1-177): `text` on the reader's line with Undo, while Undo would undo it. */
+  undoable: (text: string, id: string) => void;
   topic: string;
   version: number;
   /** The blocks shown, in order. */

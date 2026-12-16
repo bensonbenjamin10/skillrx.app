@@ -1101,6 +1101,15 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `marks/inkRows.test.ts`, `packages/ui` `readerLayout.test.ts`, narrative `ink/marginFlow.test.ts` (write in the
   right margin → saved with its side → beside its block upright, folded, on a phone and the web → My marks → erased;
   and an older core's 400).
+  *Delete* (R1-177, D-87; boards DeleteCard, DeletePhone, DeletePhoneDone): the tablet's folded card and the web's card
+  carry Delete in red at the left of their foot, the phone's sheet at the right of its title. It takes the whole note (the
+  card's strokes) at once, with no question first, closes the card, and the reader's line says "Margin note deleted"
+  with Undo for about 6 s, as Remove in My marks. In the apps it is one erase in the note's `PenStore`, as an eraser
+  sweep (saved by the pen's saving, drawn gone at once with this session's strokes too; Undo is the store's while
+  nothing newer was done). On the web, which never writes ink, it is one erase through the same ink queue as a card's
+  Delete (`NoteInkSource.erase`), and Undo sends that change again undone at step 2 (the contract's Undo; offline it
+  takes the waiting erase's place). Ink on the page is still erased with the pen. `ink/useMarginDelete.ts`,
+  `ink/marginDelete.ts`; tests `ink/marginDelete.test.ts`.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

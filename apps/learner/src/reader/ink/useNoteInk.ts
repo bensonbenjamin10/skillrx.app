@@ -12,6 +12,7 @@ import { useInkSaver } from './save/useInkSaver';
 import { useWaitingInk, type InkListIn } from './save/useWaitingInk';
 import { isStale, retriesLoad, settleBody, shownKey, withoutErased, type InkSettle, type SettleResult } from './settle';
 import { logCode } from './log';
+import type { NoteToastLine } from '../NoteToast';
 
 /**
  * The opening waits this long at most for the ink list (H2): cards in the first layout never push the line she
@@ -35,6 +36,13 @@ export interface NoteInkSource {
    * list is read again); `failed` when the server refused it or its note's saving stopped.
    */
   settle: (ids: readonly string[], how: InkSettle) => Promise<SettleResult>;
+  /**
+   * One erase through the same queue, with its Undo (R1-177, a margin note's Delete where there is no pen to make it:
+   * the web). `undo` sends the same change again, undone, at its next step, and reads the list again once taken.
+   */
+  erase?: (ids: readonly string[]) => { done: Promise<SettleResult>; undo: () => Promise<SettleResult> };
+  /** The reader's line over the foot of the note (a margin note's "Margin note deleted" with Undo, R1-177). */
+  say?: (line: NoteToastLine | null) => void;
   /** Each block's ink origin (`InkOrigin`): the pen (R1-167) writes from it. */
   origins: Registry<InkOrigin>;
   /** Each block's row (R1-174, `MarginInk`): the block's view in the column, where its margin notes are measured from. */
@@ -120,11 +128,12 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const reload = useCallback(() => void load(), [load]);
   const waiting = useWaitingInk(saver, slug, version, every, loaded, reload);
 
-  const settle = useCallback(
-    async (ids: readonly string[], how: InkSettle): Promise<SettleResult> => {
+  /** Sends one Delete or Keep it as change `id` and follows it to its result (`settle`). */
+  const sendSettle = useCallback(
+    async (id: string, ids: readonly string[], how: InkSettle): Promise<SettleResult> => {
       if (!ids.length) return 'done';
       if (!saver) return 'failed';
-      const send = { id: newAttemptId(), topic: slug, step: 1, applied: true };
+      const send = { id, topic: slug, step: 1, applied: true };
       saver.add(send, settleBody(slug, version, ids, how));
       if (how === 'erase') saver.roomMade(slug);
       const o = await saver.outcome(send);
@@ -142,6 +151,29 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
     },
     [saver, slug, version, load, show],
   );
+  const settle = useCallback((ids: readonly string[], how: InkSettle) => sendSettle(newAttemptId(), ids, how), [sendSettle]);
+  const erase = useCallback(
+    (ids: readonly string[]) => {
+      const id = newAttemptId();
+      const done = sendSettle(id, ids, 'erase');
+      const undo = async (): Promise<SettleResult> => {
+        if (!saver || !ids.length) return 'failed';
+        await done;
+        const send = { id, topic: slug, step: 2, applied: false };
+        saver.add(send);
+        const o = await saver.outcome(send);
+        if (o === 'dropped') {
+          logCode('READER_INK_UNDO_DROPPED');
+          return 'failed';
+        }
+        // Taken: the list is read again with the strokes back. Kept on the device: they come back once it syncs.
+        if (o === 'taken') await load();
+        return 'done';
+      };
+      return { done, undo };
+    },
+    [sendSettle, saver, slug, load],
+  );
 
   const [origins] = useState(() => createRegistry<InkOrigin>());
   const [targets] = useState(() => createRegistry<unknown>());
@@ -149,8 +181,8 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const everyIds = useMemo(() => new Set(every.map((b) => b.id)), [every]);
   const { merge, pen: penSent, hidden } = waiting;
   const source = useMemo<NoteInkSource>(
-    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, origins, rows, targets, penSent, hidden }),
-    [lines, merge, version, blocks, everyIds, settle, origins, rows, targets, penSent, hidden],
+    () => ({ lines: merge(lines?.all ?? null), stale: !!lines && isStale(lines.live, version), blocks, every: everyIds, settle, erase, origins, rows, targets, penSent, hidden }),
+    [lines, merge, version, blocks, everyIds, settle, erase, origins, rows, targets, penSent, hidden],
   );
   return { source, ready };
 }

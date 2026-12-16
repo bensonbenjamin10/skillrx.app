@@ -154,10 +154,10 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   // The lasso (R1-169): "3 strokes and a ring deleted." takes the same line and Undo as the eraser's.
   const lasso = useLasso({ mode, store, topic: slug, version, blocks, origins: origins ?? NO_ORIGINS, over, margin, say: undoable, settled: saving.settled, hooks });
   const wiring = useMemo<PenWiring | null>(
-    () => (origins ? { mode, act, store, live, hiding, refused, erased, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, margin, inkOff, showInk, lasso: lasso.wiring, penUsed } : null),
-    [mode, store, live, hiding, refused, erased, slug, version, blocks, phone, origins, over, margin, inkOff, showInk, lasso.wiring, penUsed],
+    () => (origins ? { mode, act, store, live, hiding, refused, erased, undoable, topic: slug, version, blocks, device: phone ? 'phone' : 'tablet', origins, over, margin, inkOff, showInk, lasso: lasso.wiring, penUsed } : null),
+    [mode, store, live, hiding, refused, erased, undoable, slug, version, blocks, phone, origins, over, margin, inkOff, showInk, lasso.wiring, penUsed],
   );
-  const source = useMemo(() => (ink && wiring ? { ...ink, pen: wiring } : ink), [ink, wiring]);
+  const source = useMemo(() => (ink && wiring ? { ...ink, pen: wiring, say } : ink && { ...ink, say }), [ink, wiring, say]);
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
   // Saving's line (board PenStates) with the bar, and alone once the tools are closed: offline, it says her ink is kept.
   const said = saving.line ? <NoteToast line={saving.line} onDone={noop} /> : null;
@@ -210,7 +210,11 @@ export const stackFoot = (pen: ReactNode, other: ReactNode): ReactNode =>
     </>
   ) : (pen ?? other ?? null);
 
-const useReaderPenOff = ({ ink }: Args): ReaderPen => ({ source: ink, pill: null, top: null, foot: null, overlay: null });
+/** The pen off (the web, or the switch off): her ink as loaded, with the reader's line for a margin note's Delete (R1-177). */
+function useReaderPenOff({ ink, say }: Args): ReaderPen {
+  const source = useMemo(() => ink && { ...ink, say }, [ink, say]);
+  return { source, pill: null, top: null, foot: null, overlay: null };
+}
 
 /** The pen in the reader: the apps with the pen on; elsewhere her ink as loaded, and nothing more. */
 export const useReaderPen: (args: Args) => ReaderPen = PEN_ON && Platform.OS !== 'web' ? useReaderPenOn : useReaderPenOff;
