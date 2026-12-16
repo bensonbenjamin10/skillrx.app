@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { type BookMap, canonicalLibraryContents, LIBRARY_OWN_SUBJECT, type LibraryContentsResponse, type LibraryHomeResponse, type LibraryPartResponse, type LibraryStatesResponse, tocOfBook } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
+import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ShelfService } from '../../learning';
 import { type BookInput, contentsFrom, emptyHome, homeFrom, partFrom, statesFrom } from '../domain/library-book';
@@ -22,6 +23,7 @@ export class LibraryBookService {
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(PlanSources) private readonly sources: PlanSources,
     @Inject(ShelfService) private readonly shelves: ShelfService,
+    @Inject(READING_ALLOWANCE) private readonly reading: ReadingAllowance,
   ) {}
 
   async home(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryHomeResponse> {
@@ -70,11 +72,17 @@ export class LibraryBookService {
     return book;
   }
 
-  /** The plan laid over the book just read, and the doctor's shelf for this book's notes only. */
+  /**
+   * The plan laid over the book just read, the doctor's shelf for this book's notes only, and which notes billing
+   * meters for them now (asked once, beside the shelf, whatever the number of rows: R1-186).
+   */
   private async input(doctorId: string, at: { mine: SavedGoal; subject: BookInput['subject']; own: boolean }, book: BookMap): Promise<BookInput> {
     const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: tocOfBook(book) });
-    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
-    return { subject: at.subject, own: at.own, book, plan: laid.plan, shelf };
+    const [shelf, metered] = await Promise.all([
+      this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished }),
+      this.reading.metering(doctorId, at.mine.when.at),
+    ]);
+    return { subject: at.subject, own: at.own, book, plan: laid.plan, shelf, metered };
   }
 
   private hashOf(book: BookMap): string {

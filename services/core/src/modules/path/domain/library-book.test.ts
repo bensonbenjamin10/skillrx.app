@@ -41,7 +41,7 @@ const book = (edit: (b: BookMap) => void = () => undefined): BookMap => {
 const subject = { id: 'general-medicine', name: 'General Medicine', textbook: "Harrison's 21e" };
 const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
 type Finish = { slug: string; date: string; readingSeconds: number | null };
-const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[]; off?: string[] } = {}): BookInput => {
+const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[]; off?: string[]; metered?: (slug: string) => boolean } = {}): BookInput => {
   const b = o.book ?? book();
   return {
     subject,
@@ -55,6 +55,7 @@ const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; bo
       ...(o.off ? { set: new Map(o.off.map((date) => [date, 0] as const)) } : {}),
     }),
     shelf: o.shelf ?? [],
+    metered: o.metered ?? (() => true),
   };
 };
 const HASH = 'a'.repeat(64);
@@ -271,5 +272,28 @@ describe('the Library at full-book scale: the contents Find reads, and the docto
     ]);
     const rows = [1, 2, 3].flatMap((n) => partFrom(i, n)!.chapters.flatMap((c) => c.notes));
     expect(rows.map((n) => ({ slug: n.slug, state: n.state, minutes: n.minutes, minutesLeft: n.minutesLeft, checksAnswered: n.checksAnswered, checksRight: n.checksRight }))).toEqual(s.notes);
+  });
+});
+
+describe('whether a row is metered: billing’s answer on every row, asked once (R1-186)', () => {
+  it('a free doctor: every row metered but the taster, on Home’s rows and a part’s alike', () => {
+    let asked = 0;
+    const metered = (slug: string) => (asked++, slug !== 'cap');
+    const h = homeFrom(input({ metered, shelf: [entry('hap', { readFraction: 0.5, placedAt: at })] }), HASH);
+    // Once per note of the book (four), whatever the screen: billing's one read, mapped over the rows.
+    expect(asked).toBe(4);
+    expect(h.continue).toMatchObject({ slug: 'hap', metered: true });
+    // cap is today's (not `new`), so "Where you stand" holds aki alone.
+    expect(h.stand.first.map((r) => [r.slug, r.metered])).toEqual([['aki', true]]);
+    // The taster carried on with is not metered.
+    expect(homeFrom(input({ metered, shelf: [entry('cap', { readFraction: 0.5, placedAt: at })] }), HASH).continue).toMatchObject({ slug: 'cap', metered: false });
+    const p = partFrom(input({ metered }), 1)!;
+    expect(p.chapters.flatMap((c) => c.notes.map((n) => [n.slug, n.metered]))).toEqual([['approach', true], ['cap', false], ['hap', true]]);
+  });
+
+  it('a doctor with a plan: nothing is metered', () => {
+    const p = partFrom(input({ metered: () => false }), 1)!;
+    expect(p.chapters.flatMap((c) => c.notes.map((n) => n.metered))).toEqual([false, false, false]);
+    expect(homeFrom(input({ metered: () => false }), HASH).stand.first.every((r) => !r.metered)).toBe(true);
   });
 });
