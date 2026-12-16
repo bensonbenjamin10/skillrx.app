@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Animated, Platform, StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { sideHeldWidth } from './readerLayout';
 import { READER_MOVE, useReaderCut, useReaderMoved } from './readerMove';
 import { useWindowShape } from './useLayout';
 
@@ -32,6 +33,9 @@ export function SideSlot({ width, side, children, style, log }: SideSlotProps) {
   const moved = useReaderMoved(width);
   const held = useRef<{ node: ReactNode; width: number } | null>(null);
   if (width > 0 && children) held.current = { node: children, width };
+  // The slot's last two widths: a move between two open widths (one panel taking another's place) fills the wider.
+  const span = useRef({ from: width, to: width });
+  if (span.current.to !== width) span.current = { from: span.current.to, to: width };
   const open = width > 0 && !!children;
   // Away, but still sliding: kept for the length of the movement, then let go.
   const [leaving, setLeaving] = useState(false);
@@ -46,7 +50,8 @@ export function SideSlot({ width, side, children, style, log }: SideSlotProps) {
   }, [open, cut]);
   const slot = useRef<ComponentRef<typeof View>>(null);
   useLeavingKeyboard(slot, open);
-  const measured = useSettledWidth(log, side, width, held.current?.width ?? 0, typeof moved === 'number');
+  const resting = typeof moved === 'number';
+  const measured = useSettledWidth(log, side, width, held.current?.width ?? 0, resting);
   // The render in which it closes comes before that effect: it is leaving from then on, or it would blink out.
   const shown = open || (!cut && (leaving || was.current));
   if (!shown || !held.current) {
@@ -55,7 +60,7 @@ export function SideSlot({ width, side, children, style, log }: SideSlotProps) {
   }
   return (
     <Animated.View ref={slot} onLayout={measured.slot} style={[styles.slot, side === 'left' ? styles.left : null, { width: moved }]} pointerEvents={open ? 'auto' : 'none'} importantForAccessibility={open ? 'auto' : 'no-hide-descendants'} aria-hidden={open ? undefined : true}>
-      <View onLayout={measured.held} style={[styles.held, style, { width: held.current.width }]}>{held.current.node}</View>
+      <View onLayout={measured.held} style={[styles.held, style, { width: sideHeldWidth(held.current.width, span.current, !resting) }]}>{held.current.node}</View>
     </Animated.View>
   );
 }
@@ -80,10 +85,15 @@ function useSettledWidth(log: ReaderLog | undefined, side: string, width: number
     }, SETTLE_LOG_MS);
     return () => clearTimeout(t);
   }, [log, side, width, heldWidth, resting, shape]);
-  return {
-    slot: log && NATIVE ? (e: LayoutChangeEvent) => void (seen.current.slot = e.nativeEvent.layout.width) : undefined,
-    held: log && NATIVE ? (e: LayoutChangeEvent) => void (seen.current.held = e.nativeEvent.layout.width) : undefined,
-  };
+  // The same two functions every render: a new `onLayout` on the moving slot would re-attach its animated props each frame.
+  const on = !!log && NATIVE;
+  return useMemo(
+    () => ({
+      slot: on ? (e: LayoutChangeEvent) => void (seen.current.slot = e.nativeEvent.layout.width) : undefined,
+      held: on ? (e: LayoutChangeEvent) => void (seen.current.held = e.nativeEvent.layout.width) : undefined,
+    }),
+    [on],
+  );
 }
 
 /**
@@ -135,6 +145,7 @@ const styles = StyleSheet.create({
   // The held view is as wide as the open slot: it stays against the slot's inner edge and is cut at the outer one.
   slot: { overflow: 'hidden', flexDirection: 'row' },
   left: { justifyContent: 'flex-end' },
-  // Never narrower than the slot: when one panel takes another's place and the slot is still the wider one's, it fills it.
-  held: { flexShrink: 0, minWidth: '100%' },
+  // Its width is a number (`sideHeldWidth`), never a share of the slot: Android resolved `minWidth: '100%'` against the
+  // window (Tab S9, `READER_SLOT_WIDTH` held 1691 in a 280 slot). It keeps that width as the slot narrows round it.
+  held: { flexShrink: 0 },
 });

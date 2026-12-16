@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { READER_TABLE, readerColumnIsPhone, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, topShift } from './readerLayout';
+import { READER_TABLE, readerColumnIsPhone, readerLayoutFor, READER_PILL, readerMoveRests, readerMoveStep, readerPillBottom, sideHeldWidth, topShift } from './readerLayout';
 
 describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
@@ -270,3 +270,20 @@ describe('the layout class a reader column was drawn in, from its width alone (R
   });
 });
 
+describe('a side slot’s held view is laid out at a number, the width it was given (R1-176 follow-up, Tab S9 1691 in 280)', () => {
+  it('at rest is the slot’s own width, whatever the window: the list 280, My marks 440', () => {
+    expect(sideHeldWidth(280, { from: 280, to: 280 }, false)).toBe(280);
+    expect(sideHeldWidth(280, { from: 0, to: 280 }, false)).toBe(280);
+    expect(sideHeldWidth(440, { from: 0, to: 440 }, false)).toBe(440);
+    expect(sideHeldWidth(readerLayoutFor(1691, false, 1056).sectionsWidth, { from: 0, to: 280 }, false)).toBe(readerLayoutFor(1691, false, 1056).sectionsWidth);
+  });
+  it('keeps its open width while the slot opens or closes, so nothing in it is laid out again', () => {
+    expect(sideHeldWidth(280, { from: 0, to: 280 }, true)).toBe(280);
+    expect(sideHeldWidth(280, { from: 280, to: 0 }, true)).toBe(280);
+  });
+  it('fills the wider slot while one panel takes another’s place, then rests at its own', () => {
+    expect(sideHeldWidth(280, { from: 440, to: 280 }, true)).toBe(440);
+    expect(sideHeldWidth(440, { from: 280, to: 440 }, true)).toBe(440);
+    expect(sideHeldWidth(280, { from: 440, to: 280 }, false)).toBe(280);
+  });
+});

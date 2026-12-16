@@ -203,3 +203,17 @@ export function readerColumnIsPhone(columnWidth: number): boolean {
   const probe = BREAKPOINTS.tablet - 1;
   return layoutClassFor(columnWidth + probe - readerLayoutFor(probe).contentWidth) === 'phone';
 }
+
+/**
+ * The width a side slot's held view (the section list, a panel) is laid out at, as a number (R1-176 follow-up, Benson's
+ * Tab S9: `READER_SLOT_WIDTH` logged the 280-wide list's held view at 1691, the window). At rest, and while the slot
+ * opens or closes, it is the width it was given open (`held`), so nothing in it is laid out again on the way. While one
+ * panel takes another's place and the slot still moves from a wider one, it is the widest the slot is in that move, so
+ * it fills the slot. Never a share of the slot: the held view's old `minWidth: '100%'` was resolved against the window
+ * on Android, and the list stood against the slot's inner edge with its left part cut off. Pure.
+ */
+export function sideHeldWidth(held: number, move: { from: number; to: number }, moving: boolean): number {
+  if (!moving) return held;
+  // Opening or closing (one end is 0): the held width. A swap: the wider of the two widths, as the slot is at its start.
+  return move.from > 0 && move.to > 0 ? Math.max(held, move.from, move.to) : held;
+}
