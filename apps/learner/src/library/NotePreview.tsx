@@ -1,7 +1,7 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, CloseButton, RxMark } from '@skillrx/ui';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { bookLine, previewOf } from './view';
 
@@ -21,9 +21,9 @@ const reach = { tabIndex: 0 as const, role: 'group' as const, 'aria-label': 'Mor
  * sits ("Part 5 · Section 2"), the book's chapter as printed ("From the book: Ch 128 · Infective Endocarditis · pp
  * 1022–1033"), its time and checks with High yield, its sections, who reviewed it, Rx's line when it is today's topic,
  * and the one button that opens it, which stays in view however short the window. ✕ (or Esc) goes back to the
- * overview. On the web it is a named region whose title is read out when another row is chosen.
+ * overview. At the daily limit `limit` (R1-179, rule 4) stands where Open was. On the web it is a named region whose title is read out when another row is chosen.
  */
-export function NotePreview({ note, onOpen, onClose }: { note: LibraryNoteRow; onOpen: () => void; onClose: () => void }) {
+export function NotePreview({ note, onOpen, onClose, limit }: { note: LibraryNoteRow; onOpen: () => void; onClose: () => void; limit?: ReactNode }) {
   const p = previewOf(note, null);
   const [box, setBox] = useState(0);
   const [held, setHeld] = useState(0);
@@ -68,7 +68,7 @@ export function NotePreview({ note, onOpen, onClose }: { note: LibraryNoteRow; o
           ) : null}
         </View>
       </View>
-      <Button label={p.action} onPress={onOpen} accessibilityLabel={`${p.action}: ${note.title}`} />
+      {limit ?? <Button label={p.action} onPress={onOpen} accessibilityLabel={`${p.action}: ${note.title}`} />}
     </View>
   );
 }

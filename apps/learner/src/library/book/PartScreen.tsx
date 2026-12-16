@@ -8,6 +8,9 @@ import { usePageTitle } from '../../nav/usePageTitle';
 import { useOnline } from '../../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../../states/copy';
 import { useAppChrome } from '../../today/useAppChrome';
+import { useTodayMeter } from '../../meter/useTodayMeter';
+import { LimitContext } from '../limit/LimitContext';
+import { useLibraryLimit } from '../limit/useLibraryLimit';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
 import { LibraryHead } from '../LibraryHead';
 import { NotePreview } from '../NotePreview';
@@ -62,14 +65,18 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [query, setQuery] = useState('');
   // Two columns: a note found previews beside Find's results, whichever part it is in (design pass M3).
   const [peek, setPeek] = useState<{ slug: string; part: number } | null>(null);
-  const onPeek = (slug: string, p: number) => (peek?.slug === slug ? openNote(slug) : setPeek({ slug, part: p }));
+  const onPeek = (slug: string, p: number) => (peek?.slug === slug ? go(slug) : setPeek({ slug, part: p }));
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
   const compactTools = useRef<ComponentRef<typeof View>>(null);
   // The Sections button that opened the drawer: focus goes back to it.
   const [opener, setOpener] = useState<typeof tools>(tools);
   const [headH, setHeadH] = useState(0);
-  const { nav, sheets, banner } = useAppChrome('library', null, () => router.replace('/library'));
+  // The daily limit (R1-179): the server's meter, read as the part comes into focus; a held note opens the limit sheet.
+  const meter = useTodayMeter();
+  const { nav, sheets, banner, openLimit } = useAppChrome('library', null, () => router.replace('/library'), meter.reload);
+  const limit = useLibraryLimit(meter.meter, openLimit, meter.reload);
+  const go = (slug: string) => limit.gate(slug, () => openNote(slug));
   const part = load.state === 'ready' ? load.data : null;
   const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding, !!part);
   usePageTitle(part ? partTitle(part) : 'Library');
@@ -144,7 +151,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
     setTimeout(() => void jumper.jump(n), 50);
   };
   // Two columns: a row chooses the note the pane shows, replacing the history entry (rule 8); pressed again, it opens.
-  const onNote = (n: LibraryNoteRow) => (!two || chosen === n.slug ? openNote(n.slug) : router.setParams({ note: n.slug }));
+  const onNote = (n: LibraryNoteRow) => (!two || chosen === n.slug ? go(n.slug) : router.setParams({ note: n.slug }));
   const unchoose = () => router.setParams({ note: undefined });
   const note = two && part && chosen ? (part.chapters.flatMap((c) => c.notes).find((n) => n.slug === chosen) ?? null) : null;
   const toggleRun = (from: number) =>
@@ -172,7 +179,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
         },
       }
     : undefined;
-  const pane = searching && peek ? <FoundNote subject={subject?.id ?? null} part={peek.part} slug={peek.slug} onClose={() => setPeek(null)} /> : part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
+  const pane = searching && peek ? <FoundNote subject={subject?.id ?? null} part={peek.part} slug={peek.slug} onClose={() => setPeek(null)} /> : part ? note ? <NotePreview note={note} onOpen={() => go(note.slug)} onClose={unchoose} limit={limit.preview(note.slug)} /> : <PartOverview part={part} onToday={go} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
   // The list's column: the whole column on one, the left pane on two, whose top in the apps is under the page's head.
   const column = two ? (layout.contentWidth - space.xxl) / 2 : layout.contentWidth;
   const columnTop = two && !web ? layout.top + headH + space.xl : 0;
@@ -235,6 +242,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
             </View>
           ) : null}
           {searching ? null : (
+            <LimitContext.Provider value={limit.rows}>
             <PartBody
               number={number}
               load={load}
@@ -246,7 +254,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
               opened={opened}
               onRun={toggleRun}
               onNote={onNote}
-              onToday={openNote}
+              onToday={go}
               chapter={searching ? null : chapterOpen}
               onChapter={setChapterOpen}
               onPart={toPart}
@@ -255,7 +263,9 @@ export function PartScreen({ wide }: { wide: boolean }) {
               stick={jumper.under}
               two={two}
               selected={chosen}
+              banner={limit.banner(two || layout.layoutClass === 'phone')}
             />
+            </LimitContext.Provider>
           )}
         </View>
       </AppScreen>

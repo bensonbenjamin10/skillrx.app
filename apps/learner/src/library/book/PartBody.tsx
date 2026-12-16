@@ -2,7 +2,7 @@ import type { LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
 import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { useMemo, type ComponentRef } from 'react';
+import { useMemo, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { noAnswerCopy } from '../../states/failure';
 import type { TabLoad } from '../../states/useTabLoad';
@@ -38,6 +38,8 @@ interface Props {
   /** Two columns: the part's head is in the pane, and rows choose (`selected`). */
   two: boolean;
   selected: string | null;
+  /** The daily limit's panel, said once at the top of the list (R1-179, rule 1); null when free reading is left. */
+  banner?: ReactNode;
 }
 
 /**
@@ -45,7 +47,7 @@ interface Props {
  * with no notes yet, a filter with nothing in it, and the list with the parts on either side. With the pen, each note
  * she wrote in shows a pen mark and a count (board PenAcrossApp, R1-173; `useInkCounts`).
  */
-export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, onListLayout, stick, two, selected }: Props) {
+export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, onListLayout, stick, two, selected, banner }: Props) {
   const loaded = load.state === 'ready' ? load.data : null;
   const inkCounts = useInkCounts(useMemo(() => loaded?.chapters.flatMap((c) => c.notes) ?? [], [loaded]));
   if (number === null || (load.state === 'failed' && load.failure.kind === 'notFound'))
@@ -69,6 +71,7 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
   return (
     <View style={styles.body}>
       {two ? null : <PartHead part={part} onToday={onToday} />}
+      {banner}
       {part.counts.notes > 0 ? <ShowChips show={show} onShow={setShow} counts={wide ? part.counts : undefined} /> : null}
       {part.counts.notes === 0 ? (
         <StatePanel level={2} fill announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />

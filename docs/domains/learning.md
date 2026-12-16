@@ -1891,7 +1891,8 @@ offline and error with Try again (loads again by itself when back), reopening a 
 session's counts). Start waits for the session (up to 2.5 s) and then opens recall only if its screen is still in front.
 Phones pin the buttons under the screen; tablet and web centre a 680 card with the buttons under it, and the web adds the
 keys and "Today's recall" beside the card (`recallLayoutFor` in the layout seam). With no topic left today, Today's
-card offers "Do your N due cards"; the limit sheet offers "Do your N due cards now · free" (recall is never metered). The
+card offers "Do your N due cards"; the limit sheet, the Library's limit panel and the note's stop lead with "Recall N cards now · free" (recall is never
+metered; R1-179, `docs/domains/billing.md`). The
 first win shows "N cards made" (`GET /v1/cards/count`) and that recall starts tomorrow from them.
 
 **Skipping recall** (R1-46, D-52; boards TodaySkip*; `src/today/SkipToNoteLink.tsx`, `SessionCard.tsx`, `skipOffer` in

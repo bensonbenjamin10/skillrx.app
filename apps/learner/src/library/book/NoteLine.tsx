@@ -7,6 +7,8 @@ import { StateMark } from '../StateMark';
 import { inkCountLabel } from '../inkCounts';
 import { useInkCount } from '../useInkCounts';
 import { InkCountMark } from './InkCountMark';
+import { ResetChip } from '../limit/ResetChip';
+import { useRowLimit } from '../limit/LimitContext';
 import { noteLabel, noteMetaRuns } from './show';
 
 const web = Platform.OS === 'web';
@@ -18,7 +20,8 @@ export const NOTE_ROW = 80;
  * A note in a part (boards LibPart*, rule 1): its mark, its title on two lines at most, then ONE meta line ("Ch 128 ·
  * 11 min · 4 checks", the state's word first when it has one) with a quiet High yield tag beside it, hidden in the
  * High yield view itself (rule 7). One fixed height; a larger text size grows it. With the pen, a note she wrote in
- * shows a pen and how many parts carry her ink before the chevron (board PenAcrossApp, R1-173).
+ * shows a pen and how many parts carry her ink before the chevron (board PenAcrossApp, R1-173). At the daily limit the
+ * chevron becomes a grey clock chip with the reset time (board Main, R1-179).
  */
 export function NoteLine({ note, hideHighYield, onPress, selected }: { note: LibraryNoteRow; hideHighYield: boolean; onPress: () => void; selected?: boolean }) {
   const tag = note.highYield && !hideHighYield;
@@ -28,7 +31,9 @@ export function NoteLine({ note, hideHighYield, onPress, selected }: { note: Lib
   const picks = selected !== undefined;
   const ink = useInkCount(note.slug);
   const label = ink ? `${noteLabel(note, tag)} ${inkCountLabel(ink)}.` : noteLabel(note, tag);
-  const hint = !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
+  // At the daily limit (R1-179, rule 2): a clock chip with the reset time in place of the chevron; a tap shows the limit.
+  const until = useRowLimit(note.slug);
+  const hint = until && (!picks || selected) ? `Opens at ${until}. Shows today’s free minutes` : !picks ? 'Opens the note' : selected ? 'Chosen. Press again to open the note' : 'Shows this note beside the list';
   return (
     <Pressable
       accessibilityRole="button"
@@ -59,7 +64,7 @@ export function NoteLine({ note, hideHighYield, onPress, selected }: { note: Lib
         </View>
       </View>
       {ink ? <InkCountMark n={ink} /> : null}
-      <RowChevron />
+      {until ? <ResetChip label={until} /> : <RowChevron />}
     </Pressable>
   );
 }

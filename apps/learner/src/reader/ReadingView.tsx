@@ -49,6 +49,7 @@ import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
 import { PlansSheet } from '../meter/PlansSheet';
+import { backAtLabel } from '../meter/limitView';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
 import { useOnline, useWhenBackOnline } from '../network/useOnline';
@@ -239,7 +240,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} backAt={m.limit ? backAtLabel(m.meter?.resetsAt ?? null) : null} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
