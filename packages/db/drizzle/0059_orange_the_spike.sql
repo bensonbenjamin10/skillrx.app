@@ -1,0 +1,2 @@
+ALTER TABLE "learning"."ink_strokes" ADD COLUMN "side" text;--> statement-breakpoint
+ALTER TABLE "learning"."ink_strokes" ADD CONSTRAINT "ink_strokes_side_ck" CHECK ("learning"."ink_strokes"."side" is null or ("learning"."ink_strokes"."side" in ('left', 'right') and "learning"."ink_strokes"."space" = 'px'));

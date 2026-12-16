@@ -813,7 +813,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `service/section-notes.scheduler.test.ts`. A send refused for its note or section is not charged to the rate.
 - **Ink, served (R1-24b part 4; ADR-0026).** Tables `learning.ink_changes` (one per change: app id with the doctor in
   the key, note, version, body hash, frame, first-arrival outcome, `applied`, `step`), `ink_strokes` (one per stroke:
-  block, section, block before, version and block print written on, tool, colour, size, space, points as bytes,
+  block, section, block before, version and block print written on, tool, colour, size, space, `side` (a margin
+  note's, R1-183; null on the column), points as bytes,
   point count, the change that added it), `ink_items` (erase, hide, keep, each naming the change), `ink_revs` (her
   counter per note: the list's ETag). Every write takes the doctor's INK lock (after HIGHLIGHT's where both are
   needed). A change's first arrival is judged once (`domain/ink.ts` `judgeChange`: noteChanged, already, place,
@@ -856,6 +857,25 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `test/ink.integration.test.ts` (narrative, order-free erase, Undo first, republish and Keep here, withdrawn note,
   ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound, a queue in
   order with errors in place, the guard stopping a queue, room made on a full note, the 30-day cleanup).
+- **Margin notes (R1-183; pen margin boards, D-86).** A stroke may carry `side` (`left` or `right`): ink written in
+  the side margin beside the column. Its block is the paragraph beside where it starts (the one above, in a gap); the
+  app picks it and the server takes it as any stroke's block. It is always `px` (a margin note beside a picture too: it
+  is beside the picture, not on it); a `box` stroke with a side is refused by the contract (400 `VALIDATION_FAILED`),
+  so picture ink is unchanged. Its x is measured from that column edge instead of the block's left, in the same tenths
+  of a px growing to the right (a left note mostly negative, a right note mostly positive); y from the block's top.
+  Bounds are its own, from the column's width w (never a wide block's `blockWidths` entry) and its side
+  (`inkMarginBounds` in `contracts/src/ink-codec.ts`): the margin reaches m = min(2w, 4,000 px) past the edge, and a
+  stroke may cross the column into the far margin, so a left note's x is in [−m, w + m] and a right note's in
+  [−(w + m), m]. Why: the reader caps the column at 600 or 680 px, so a wide window (2,560 px with a 680 px column: a
+  940 px margin) has margins wider than the column, past the plain `px` bound of −w; 2w covers a window five columns
+  wide, and the 4,000 px cap (the frame's own width cap) keeps the bound a garbage check. It is
+  placed by the block's top and the column edge only, so it is exempt from the frame match: it never shows as a
+  "Written on your tablet" card for its frame, the web included (`inkFrameMatters` in `contracts/src/ink.ts`, the
+  shared test; the server never decides the frame match, it lists each change's frame). `fits` still holds (a changed
+  paragraph dims its margin notes; Keep here keeps the side). Stored in `ink_strokes.side` (nullable, migration 0059,
+  check: left or right, and only on `px`); the list returns `side` on margin notes only, the summary counts `margin`
+  per block (0 from an older server). Compaction clears points and never rewrites a stroke, so the side stays. A
+  change with no `side` hashes as before. Test: `test/ink-margin.integration.test.ts`.
 - **App: showing ink (R1-166, behind `EXPO_PUBLIC_PEN`).** The reader lists a note's ink once when it opens
   (`useNoteInk`; a failed load logs `READER_INK_LOAD_FAILED` and never blocks reading). The opening cover waits for
   the answer, at most 800 ms, so cards are in the first layout; a later answer (or a reload) holds the block she is
