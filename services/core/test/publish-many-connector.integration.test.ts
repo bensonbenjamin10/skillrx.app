@@ -114,7 +114,7 @@ describe('an admin publishes the drafts waiting in bulk through the connector', 
 
     const next = await tool('publish_topics', { book, note: 'Read in full' });
     expect(next.structuredContent.view.title).toBe('Sign off and publish 1 topic');
-    expect(next.structuredContent.view.notes).toEqual([expect.stringMatching(new RegExp(`^Left out ${media}: media not live yet`))]);
+    expect(next.structuredContent.view.notes).toEqual([expect.stringMatching(new RegExp(`^Left out ${media}: media not live yet`)), expect.stringMatching(/in except/)]);
     expect((await press(next)).structuredContent.view.title).toBe('Done');
     expect((await api('GET', `/v1/topics/${ready[2]}`, undefined, doctorJwt)).status).toBe(200);
     expect((await api('GET', `/v1/topics/${media}`, undefined, doctorJwt)).status).toBe(404);
@@ -137,5 +137,10 @@ describe('an admin publishes the drafts waiting in bulk through the connector', 
     expect(out.content[0].text).toMatch(new RegExp(`^Stopped after 1 of 2: Publish ${late[1]} v\\d+: `));
     expect((await api('GET', `/v1/topics/${late[0]}`, undefined, doctorJwt)).status).toBe(200);
     expect((await api('GET', `/v1/topics/${late[1]}`, undefined, doctorJwt)).status).toBe(404);
+    // Set aside, the rest of the queue goes on; a slug with no draft waiting is named, not dropped silently.
+    const aside = await tool('publish_topics', { slugs: [...late, 'no-such-topic'], except: [late[1]!], note: 'Read in full' });
+    expect([aside.isError, aside.structuredContent.view.code]).toEqual([true, 'MCP_NOTHING_WAITING']);
+    const named = await tool('publish_topics', { slugs: [late[1]!, 'no-such-topic'], note: 'Read in full' });
+    expect(named.structuredContent.view.notes).toEqual(expect.arrayContaining([`No draft waiting for no-such-topic.`]));
   });
 });

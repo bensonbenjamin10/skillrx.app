@@ -1,6 +1,6 @@
 import type { AdminDraft, AdminTopicSummary } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { type Candidate, planBatch, waiting } from './publish-many.tools';
+import { type Candidate, capList, planBatch, unmatched, waiting } from './publish-many.tools';
 
 const topic = (slug: string, over: Partial<AdminTopicSummary> = {}): AdminTopicSummary => ({
   slug,
@@ -73,5 +73,18 @@ describe('the drafts waiting', () => {
     expect(waiting(all).map((t) => t.slug)).toEqual(['other-book', 'early', 'late']);
     expect(waiting(all, 'harrisons-21e').map((t) => t.slug)).toEqual(['early', 'late']);
     expect(waiting(all, undefined, ['late', 'no-draft']).map((t) => t.slug)).toEqual(['late']);
+    expect(waiting(all, undefined, undefined, ['early', 'other-book']).map((t) => t.slug)).toEqual(['late']);
+    expect(unmatched(all, ['late', 'no-draft', 'nowhere'])).toEqual(['no-draft', 'nowhere']);
+  });
+
+  it('caps a long list with a count of the rest', () => {
+    expect(capList(['a', 'b', 'c'], 2)).toEqual(['a', 'b', '…and 1 more.']);
+    expect(capList(['a'], 2)).toEqual(['a']);
+  });
+
+  it('a draft giving up a concept nothing links is not held back for it', () => {
+    const c = candidate('quiet');
+    c.draft.concepts!.noLongerDeclared = [{ slug: 'unlinked', linkedBy: 0 }];
+    expect(planBatch([c], 5).picked).toHaveLength(1);
   });
 });
