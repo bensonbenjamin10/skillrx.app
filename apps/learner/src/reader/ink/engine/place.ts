@@ -27,15 +27,14 @@ const SCALE_SLACK = 0.005;
 
 /**
  * The width the block was drawn at when she wrote: its own entry, else the column's. Which blocks get an entry
- * (`blockWidths`, M1): only a block whose ink origin (`InkOrigin.own`) is not bound to the column, today a table drawn
- * as a grid (its scroll content's width). Column-bound blocks (text, lists, a callout running into the lane on a phone,
- * a table as row cards) have none: their width follows from the column's.
+ * (`blockWidths`): every `px` block the pen writes on since the R1-167 device check, its ink origin's measured width;
+ * before it only a table drawn as a grid (M1). Frames without an entry are judged on the column's width.
  */
 export const writtenWidth = (frame: Pick<InkFrameEntry, 'width' | 'blockWidths'>, block: string): number => frame.blockWidths?.[block] ?? frame.width;
 
 /**
  * Whether ink written in `frame` sits over the same words here. `blockWidth`: the block's drawn width now, needed
- * only when the frame lists the block's own width (unknown yet: not in place, so nothing jumps onto the words late).
+ * only when the frame lists the block's width (unknown yet: not in place, so nothing jumps onto the words late).
  */
 export function fitsAsWritten(frame: InkFrameEntry, block: string, here: InkHere, blockWidth?: number): boolean {
   if (here.platform !== frame.platform || here.layout !== frame.layout) return false;

@@ -77,7 +77,9 @@ const push = (m: Map<string, InkLine[]>, key: string | undefined, l: InkLine) =>
  * Sorts her lines into the plan. A line on a block the note no longer has is `removed`, after where the block stood.
  * Stale: every line in its section's card. `fits: false`: dimmed after its block. `box`: over its picture. `px`: over
  * the words where it was written at this frame, else in its section's card. A `px` line whose frame lists the block's
- * own drawn width (a wide table) waits until the block is measured, so no card shows that then vanishes (M1).
+ * drawn width (every stroke the pen writes since the R1-167 device check; a wide table before it) is judged on that
+ * block's drawn width now, and waits until the block is measured, so no card shows that then vanishes (M1). Older
+ * frames without an entry are judged on the column's width.
  */
 export function planInk({ lines, blocks, every, here, sizes, stale }: PlanInput): InkPlan {
   const sections = sectionsOf(blocks);

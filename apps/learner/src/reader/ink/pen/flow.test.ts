@@ -27,7 +27,9 @@ const kinds = (events: TouchEvent[], m: TouchMode) => {
 };
 const pt = (x: number) => ({ id: 1, at: { x, y: 60 }, abs: { x, y: 260 } });
 const writing = { topic: 'fuo', version: 2, blocks: BLOCKS, here: TABLET_HERE, device: 'tablet' as const, newId };
-const plan = (lines: Parameters<typeof planInk>[0]['lines']) => planInk({ lines, blocks: BLOCKS, every: EVERY, here: TABLET_HERE, sizes: new Map(), stale: false });
+/** The blocks' ink layers as measured (`InkLayer`): the pen records each block's drawn width, judged against these. */
+const SIZES = new Map(RECTS.map((r) => [r.block, { width: r.width, height: r.height }] as const));
+const plan = (lines: Parameters<typeof planInk>[0]['lines']) => planInk({ lines, blocks: BLOCKS, every: EVERY, here: TABLET_HERE, sizes: SIZES, stale: false });
 
 /**
  * Narrative (R1-167): a doctor reading on her tablet takes her pen to the note. The tools open by themselves; she rings

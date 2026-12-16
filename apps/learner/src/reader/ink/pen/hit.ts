@@ -7,7 +7,7 @@ export interface OriginRect {
   y: number;
   width: number;
   height: number;
-  /** Its width is the block's own drawn width (a table drawn as a grid): recorded in the frame's `blockWidths`. */
+  /** Its width is the block's own drawn width (a table drawn as a grid), not the column's. */
   own: boolean;
   space: InkSpace;
 }

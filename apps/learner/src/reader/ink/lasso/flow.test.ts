@@ -19,7 +19,9 @@ const RECTS: OriginRect[] = [
   { block: 'b-b', x: 0, y: 180, width: 680, height: 120, own: false, space: 'px' },
 ];
 const writing = { topic: 'fuo', version: 2, blocks: BLOCKS, here: TABLET_HERE, device: 'tablet' as const, newId };
-const plan = (lines: Parameters<typeof planInk>[0]['lines']) => planInk({ lines, blocks: BLOCKS, every: EVERY, here: TABLET_HERE, sizes: new Map(), stale: false });
+/** The blocks' ink layers as measured (`InkLayer`): the pen records each block's drawn width, judged against these. */
+const SIZES = new Map(RECTS.map((r) => [r.block, { width: r.width, height: r.height }] as const));
+const plan = (lines: Parameters<typeof planInk>[0]['lines']) => planInk({ lines, blocks: BLOCKS, every: EVERY, here: TABLET_HERE, sizes: SIZES, stale: false });
 const box = (x0: number, y0: number, x1: number, y1: number) => [{ x: x0, y: y0 }, { x: (x0 + x1) / 2, y: y0 - 4 }, { x: x1, y: y0 }, { x: x1 + 3, y: y1 }, { x: x0, y: y1 + 2 }];
 
 // b-b's text, laid out from y 180 at 10 px a character: one line.

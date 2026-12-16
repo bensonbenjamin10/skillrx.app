@@ -30,7 +30,8 @@ export async function strokeChange(drawn: Drawn, near: RectsNear, w: Writing): P
   if (!first) return null;
   const rect = blockAt(first, await near(first));
   if (!rect) return warn('READER_PEN_NO_BLOCK');
-  const frame = penFrame(w.here, w.device, rect.own ? { block: rect.block, width: rect.width } : undefined);
+  // Every `px` block's drawn width is recorded (R1-167 device check): the plan compares it with the block's width now.
+  const frame = penFrame(w.here, w.device, rect.space === 'px' ? { block: rect.block, width: rect.width } : undefined);
   if (!frame) return warn('READER_PEN_NO_FRAME');
   // Bounds by the width the block is drawn at (a wide table's own), exactly as the server checks them (M1).
   const built = buildStrokes(drawn, rect, writtenWidth(frame, rect.block), w.newId);
