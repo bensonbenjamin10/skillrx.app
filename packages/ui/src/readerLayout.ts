@@ -124,7 +124,11 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
     return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available) };
   }
   const sizes = READER_ASIDES[layoutClass];
-  const cap = MAX_WIDTH.reader[layoutClass]!;
+  // In the apps a tablet reads at the tablet's measure however it is held or split (R1-167 device check): a Galaxy Tab
+  // S9 Ultra on its side is 1,690 wide (desktop by width) and was given 680, upright or in split screen 600, so every
+  // line moved when the window changed and the ink she had just written went into a card. One measure keeps the lines,
+  // and her ink over them. The web keeps 680 from 1,200 wide (it writes no ink).
+  const cap = MAX_WIDTH.reader[web ? layoutClass : 'tablet']!;
   // What the full column leaves beside it: a panel is never given more, so the note keeps its width (rule 3).
   const beside = width - cap - gutter * 2;
   // One line for the list and every panel: a window with nothing beside the note opens explanations and Ask Rx as the sheet.

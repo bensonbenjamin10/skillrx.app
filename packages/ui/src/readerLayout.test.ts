@@ -155,6 +155,13 @@ describe('the reader’s pill over the foot of the note (board ReaderMeetings; D
     expect(readerPillBottom(true, 34)).toBe(12);
   });
 
+  it('in the apps a tablet reads at one measure however it is held, so her lines (and her ink) stay put (R1-167 device check)', () => {
+    // Galaxy Tab S9 Ultra: about 1,056 × 1,690 upright. On the web a 1,690 window is a desktop and keeps 680.
+    const upright = readerLayoutFor(1056, false, 1690, false).contentWidth;
+    expect(upright).toBe(600);
+    for (const panel of [false, true, 'rx'] as const) expect(readerLayoutFor(1690, panel, 1056, false).contentWidth).toBe(upright);
+    expect(readerLayoutFor(1690, false, 1056, true).contentWidth).toBe(680);
+  });
   it('keeps room under the note’s last line for the pill at rest and a gap over it', () => {
     expect(READER_PILL.noteEnd).toBe(READER_PILL.rest + 52 + READER_PILL.overSlot);
   });
