@@ -367,10 +367,10 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   page whenever it cannot read the file whole. A change to these files must still pass
   `apps/website/src/legal/parse.test.ts` (the site's reader takes only the tags and links it knows). Installed apps
   keep these addresses for good, so an address in that list never moves and an old terms version keeps its
-  page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). **Both pages are
-  placeholders today** (R1-45): they say the text is not published yet, and are marked `noindex`. The text comes from
-  Benson or a reviewed draft (website plan v2, section 9); until it is in, a doctor who signs up accepts terms they
-  cannot read, which must be closed before any doctor outside the preview is invited.
+  page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). The text is in
+  (R1-58, adapted from Medico's; the operator, grievance officer, 7-day refund and 18+ confirmed by Benson on 17 Dec
+  2026). The pages carry no robots line, so the website's copies are indexed (it follows the app page's line); the
+  app's host sends `X-Robots-Tag: noindex` on them so the text is indexed once, at skillrx.app.
 - Access token: HS256 JWT, 15 minutes, signed with `JWT_SECRET`. Refresh token: 256 random bits, 30 days, one use.
 - A refresh token's successor is derived from it with an HMAC under the server key, so a retry can be answered with
   the same successor while that one is unspent and its family live.
