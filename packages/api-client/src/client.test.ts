@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { ApiCallError, badResponseIssues, createClient, type BadResponseReport } from './index';
+import { ApiCallError, badResponseIssues, call, createClient, type BadResponseReport } from './index';
 
 const fakeFetch = (status: number, body: unknown, headers: Record<string, string> = {}) =>
   (async () => new Response(JSON.stringify(body), { status, headers })) as typeof fetch;
@@ -132,7 +132,54 @@ describe('client shape', () => {
   it('reports a timeout as TIMEOUT', async () => {
     const slow = ((_u: string, init: RequestInit) =>
       new Promise((_r, rej) => init.signal?.addEventListener('abort', () => rej(init.signal?.reason)))) as unknown as typeof fetch;
-    await expect(createClient({ baseUrl: 'http://x', fetch: slow, timeoutMs: 20 }).ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
+    await expect(createClient({ baseUrl: 'http://x', fetch: slow, timeoutMs: 20, readRetries: 0 }).ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
+  });
+});
+
+describe('retrying a read (RCA 16 Dec: weak Wi-Fi turned slowness into errors)', () => {
+  const ok = { status: 'ok', database: 'up', version: '1' };
+  const fast = { baseUrl: 'http://x', retryDelaysMs: [0, 0] };
+  /** Answers with each step in turn: a thrown error, a cut body, or a JSON body. */
+  const steps = (...seq: Array<'drop' | 'cut' | 'timeout' | 'ok' | 'error503'>) => {
+    let n = 0;
+    const f = (async (_u: string, init: RequestInit) => {
+      const step = seq[Math.min(n++, seq.length - 1)];
+      if (step === 'drop') throw new TypeError('Network request failed');
+      if (step === 'timeout') return new Promise((_r, rej) => init.signal?.addEventListener('abort', () => rej(init.signal?.reason)));
+      if (step === 'cut') return new Response('{"status":"o', { status: 200 });
+      if (step === 'error503') return new Response(JSON.stringify({ error: { code: 'DEPENDENCY_UNAVAILABLE', message: 'db', traceId: 't' } }), { status: 503 });
+      return new Response(JSON.stringify(ok), { status: 200 });
+    }) as unknown as typeof fetch;
+    return { f, tries: () => n };
+  };
+  it('tries a GET again after a dropped connection, a timeout or a cut body, and returns the answer', async () => {
+    for (const first of ['drop', 'cut'] as const) {
+      const s = steps(first, 'ok');
+      await expect(createClient({ ...fast, fetch: s.f }).ops.health()).resolves.toEqual(ok);
+      expect(s.tries()).toBe(2);
+    }
+    const t = steps('timeout', 'timeout', 'ok');
+    await expect(createClient({ ...fast, fetch: t.f, timeoutMs: 10 }).ops.health()).resolves.toEqual(ok);
+    expect(t.tries()).toBe(3);
+  });
+  it('gives up after two extra tries with the last failure, and reports a cut body only once', async () => {
+    const d = steps('drop');
+    await expect(createClient({ ...fast, fetch: d.f }).ops.health()).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(d.tries()).toBe(3);
+    const reports: BadResponseReport[] = [];
+    const c = steps('cut');
+    await expect(createClient({ ...fast, fetch: c.f, onBadResponse: (r) => reports.push(r) }).ops.health()).rejects.toMatchObject({ code: 'BAD_RESPONSE' });
+    expect(c.tries()).toBe(3);
+    expect(reports).toHaveLength(1);
+  });
+  it("never repeats a server's own answer, or a write", async () => {
+    const e = steps('error503', 'ok');
+    await expect(createClient({ ...fast, fetch: e.f }).ops.health()).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(e.tries()).toBe(1);
+    const w = steps('drop', 'ok');
+    const post = { method: 'POST', path: '/v1/x', response: z.object({ status: z.string() }) } as const;
+    await expect(call({ ...fast, fetch: w.f }, post)).rejects.toMatchObject({ code: 'NETWORK' });
+    expect(w.tries()).toBe(1);
   });
 });
 

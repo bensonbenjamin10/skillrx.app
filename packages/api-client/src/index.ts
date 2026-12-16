@@ -31,8 +31,15 @@ export interface ClientOptions {
   /** Returns the current access token, if signed in. */
   getToken?: () => string | null | Promise<string | null>;
   fetch?: typeof fetch;
-  /** Per-call timeout. Default 15 s. */
+  /** Per-try timeout, covering the body as well as the headers. Default 15 s. */
   timeoutMs?: number;
+  /**
+   * Extra tries for a read (GET) that got no answer, timed out, or whose 2xx body was cut off. Default 2, after waits
+   * of `retryDelaysMs`. Writes are never retried here: a repeat could do the thing twice.
+   */
+  readRetries?: number;
+  /** Waits before each extra try. Default 0.5 s, then 1.5 s. */
+  retryDelaysMs?: readonly number[];
   /** Sent on every call: the web app's `x-skillrx-client: web` (contracts' CLIENT_HEADER). */
   headers?: Record<string, string>;
   /** `include` on the web, so the browser sends and keeps the httpOnly refresh cookie (path /v1/auth only). */
@@ -127,30 +134,57 @@ export async function call<R extends AnyRoute>(
 ): Promise<ResOf<R>> {
   const f = opts.fetch ?? fetch;
   const token = (await opts.getToken?.()) ?? null;
+  const url = opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined) + fillQuery(query as Record<string, string | number | undefined> | undefined);
+  const init: RequestInit = {
+    method: r.method,
+    headers: {
+      accept: 'application/json',
+      ...opts.headers,
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    ...(opts.credentials ? { credentials: opts.credentials } : {}),
+  };
+  const extra = r.method === 'GET' ? (opts.readRetries ?? 2) : 0;
+  const delays = opts.retryDelaysMs ?? RETRY_DELAYS_MS;
+  for (let tryNo = 0; ; tryNo++) {
+    const got = await attempt(f, url, init, opts.timeoutMs ?? 15_000);
+    const again = tryNo < extra && (got.kind === 'none' || (got.kind === 'answer' && got.res.ok && got.res.status !== 204 && !got.isJson));
+    if (again) {
+      await sleep(delays[Math.min(tryNo, delays.length - 1)] ?? 0);
+      continue;
+    }
+    if (got.kind === 'none') throw got.error;
+    return settle(opts, r, got.res, got.json, got.isJson);
+  }
+}
+
+const RETRY_DELAYS_MS: readonly number[] = [500, 1500];
+const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+
+type Attempt = { kind: 'none'; error: ApiCallError } | { kind: 'answer'; res: Response; json: unknown; isJson: boolean };
+
+/** One try: the request and its body under one timeout. A body cut off mid-read is an answer that is not JSON. */
+async function attempt(f: typeof fetch, url: string, init: RequestInit, timeoutMs: number): Promise<Attempt> {
   let res: Response;
   try {
-    res = await f(opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined) + fillQuery(query as Record<string, string | number | undefined> | undefined), {
-      method: r.method,
-      headers: {
-        accept: 'application/json',
-        ...opts.headers,
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      ...(opts.credentials ? { credentials: opts.credentials } : {}),
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 15_000),
-    });
+    res = await f(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   } catch (e) {
     const timedOut = e instanceof Error && e.name === 'TimeoutError';
-    throw new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null);
+    return { kind: 'none', error: new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null) };
   }
-  const traceId = res.headers.get(TRACE_HEADER);
   let isJson = true;
   const json: unknown = await res.json().catch(() => {
     isJson = false;
     return null;
   });
+  return { kind: 'answer', res, json, isJson };
+}
+
+/** Turns an answer into the route's typed result, or its typed error. */
+function settle<R extends AnyRoute>(opts: ClientOptions, r: R, res: Response, json: unknown, isJson: boolean): ResOf<R> {
+  const traceId = res.headers.get(TRACE_HEADER);
   if (!res.ok) {
     const err = ApiError.safeParse(json);
     if (err.success) {
