@@ -9,7 +9,7 @@ const frame = { width: 600, textScale: 1, platform: 'ios', layout: 1, device: 't
 const pts = (n = 3) => encodeInkPoints(Array.from({ length: n }, (_, i) => ({ x: i * 10, y: i })));
 
 const stroke = (n: number, change: number, extra: Partial<StrokeHead> = {}): StrokeHead => ({
-  id: id(n), topicSlug: 'fuo', block: 'b-t', section: 'h', after: 'h', topicVersion: 3, blockPrint: 'b1:old', tool: 'pen', colour: 'ink', size: 20, space: 'px', cleared: false, pointCount: 3, changeId: id(change), createdAt: T0, ...extra,
+  id: id(n), topicSlug: 'fuo', block: 'b-t', section: 'h', after: 'h', topicVersion: 3, blockPrint: 'b1:old', tool: 'pen', colour: 'ink', size: 20, space: 'px', side: null, cleared: false, pointCount: 3, changeId: id(change), createdAt: T0, ...extra,
 });
 const change = (n: number, applied: boolean, min = 0): [string, StoredChange] => [id(n), { id: id(n), topicSlug: 'fuo', topicVersion: 3, bodyHash: 'h', frame, outcome: [], applied, step: 1, createdAt: at(min) }];
 const item = (change: number, target: number, kind: StoredItem['kind'], version: number | null = null, print: string | null = null): StoredItem => ({ changeId: id(change), targetId: id(target), kind, version, print });
@@ -90,6 +90,32 @@ describe('a change’s first arrival', () => {
     expect(judgeChange(id(100), body({ frame: wide, add: [far] }), blocks, empty, T0).dropped).toEqual([]);
     const img = add(2, { block: 'b-img', space: 'box', points: encodeInkPoints([{ x: 99_999, y: 0 }]) });
     expect(judgeChange(id(100), body({ frame: wide, add: [img] }), blocks, empty, T0).dropped).toEqual([{ id: id(2), why: 'invalid' }]);
+  });
+  it('keeps a margin note with its side, beside any block (a picture too, in px); its x judged against the column’s width (R1-183)', () => {
+    const wide = { ...frame, blockWidths: { 'b-t': 6000 } };
+    const right = add(1, { side: 'right', points: encodeInkPoints([{ x: 900, y: 0 }]) });
+    const besidePicture = add(2, { block: 'b-img', side: 'left', points: encodeInkPoints([{ x: -5000, y: 40 }]) });
+    const pastColumn = add(3, { side: 'right', points: encodeInkPoints([{ x: 12_001, y: 0 }]) });
+    const boxSide = add(4, { block: 'b-img', space: 'box', side: 'left' });
+    const j = judgeChange(id(100), body({ frame: wide, add: [right, besidePicture, pastColumn, boxSide, add(5)] }), blocks, empty, T0);
+    expect(j.add.map((s) => [s.id, s.block, s.space, s.side])).toEqual([[id(1), 'b-t', 'px', 'right'], [id(2), 'b-img', 'px', 'left'], [id(5), 'b-t', 'px', null]]);
+    // Past two columns beyond its edge is out even on a block drawn wider: a margin note is measured from the column edge.
+    expect(j.dropped).toEqual([{ id: id(3), why: 'invalid' }, { id: id(4), why: 'space' }]);
+  });
+  it('a left note in a wide window’s margin, past the column bounds’ −w, is kept; past two columns it is invalid (R1-183 m2)', () => {
+    const justPast = add(1, { side: 'left', points: encodeInkPoints([{ x: -6_001, y: 0 }]) });
+    const atReach = add(2, { side: 'left', points: encodeInkPoints([{ x: -12_000, y: 0 }, { x: 18_000, y: 10 }]) });
+    const pastReach = add(3, { side: 'left', points: encodeInkPoints([{ x: -12_001, y: 0 }]) });
+    const rightAcross = add(4, { side: 'right', points: encodeInkPoints([{ x: -18_000, y: 0 }]) });
+    const rightPast = add(5, { side: 'right', points: encodeInkPoints([{ x: -18_001, y: 0 }]) });
+    const columnPast = add(6, { points: encodeInkPoints([{ x: -6_001, y: 0 }]) });
+    const j = judgeChange(id(100), body({ add: [justPast, atReach, pastReach, rightAcross, rightPast, columnPast] }), blocks, empty, T0);
+    expect(j.add.map((s) => s.id)).toEqual([id(1), id(2), id(4)]);
+    expect(j.dropped).toEqual([{ id: id(3), why: 'invalid' }, { id: id(5), why: 'invalid' }, { id: id(6), why: 'invalid' }]);
+  });
+  it('a change from an app that sends no side is the same change as before (its body names no side)', () => {
+    expect(changeBodyKey(body({ add: [add(1)] }))).not.toContain('side');
+    expect(changeBodyKey(body({ add: [add(1, { side: 'left' })] }))).not.toBe(changeBodyKey(body({ add: [add(1)] })));
   });
   it('the note’s limits: shown strokes, shown points and stored strokes; the change’s own points', () => {
     const near = (s: Partial<InkState>) => judgeChange(id(100), body({ add: [add(1), add(2)] }), blocks, { ...empty, ...s }, T0).dropped;

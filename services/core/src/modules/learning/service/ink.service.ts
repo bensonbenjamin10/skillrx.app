@@ -67,6 +67,7 @@ export class InkService {
       colour: s.colour,
       size: s.size,
       space: s.space,
+      ...(s.side ? { side: s.side } : {}),
       points,
       frame: s.changeId,
       version: anchor.version,
@@ -78,15 +79,16 @@ export class InkService {
     return { etag, body };
   }
 
-  /** For "My marks": per block with ink, the strokes that show and how many are dimmed, and her typed notes counted (R1-24c). */
+  /** For "My marks": per block with ink, the strokes that show, how many are dimmed and how many are margin notes (R1-183), and her typed notes counted (R1-24c). */
   async summary(doctorId: string, slug: string): Promise<InkSummaryResponse> {
     const rev = await this.ink.rev(doctorId, slug);
     const { shown, fits } = await this.view(doctorId, slug);
-    const blocks = new Map<string, { block: string; section: string; strokes: number; dimmed: number }>();
+    const blocks = new Map<string, { block: string; section: string; strokes: number; dimmed: number; margin: number }>();
     shown.forEach(({ stroke: s }, i) => {
-      const b = blocks.get(s.block) ?? { block: s.block, section: s.section, strokes: 0, dimmed: 0 };
+      const b = blocks.get(s.block) ?? { block: s.block, section: s.section, strokes: 0, dimmed: 0, margin: 0 };
       b.strokes += 1;
       if (!fits[i]) b.dimmed += 1;
+      if (s.side) b.margin += 1;
       blocks.set(s.block, b);
     });
     return { topic: slug, rev, blocks: [...blocks.values()], notes: await this.typed.count(doctorId, slug) };

@@ -1,4 +1,4 @@
-import { decodeInkPoints, encodeInkPoints, INK_CHANGE_POINTS_MAX, INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, inkBounds, type InkChangeBody, type InkDrop, type InkFrame, type InkStroke } from '@skillrx/contracts';
+import { decodeInkPoints, encodeInkPoints, INK_CHANGE_POINTS_MAX, INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, inkBounds, inkMarginBounds, type InkChangeBody, type InkDrop, type InkFrame, type InkStroke } from '@skillrx/contracts';
 
 /**
  * A doctor's ink on a note (R1-24b, Pen plan v2.1), as pure rules: what shows, where each stroke is anchored, and what
@@ -35,6 +35,8 @@ export interface StoredStroke {
   colour: InkStroke['colour'];
   size: number;
   space: InkStroke['space'];
+  /** A margin note's side (R1-183), its x from that column edge; null on the column. */
+  side: NonNullable<InkStroke['side']> | null;
   /** base64url as the codec spells it; null once cleared. */
   points: string | null;
   pointCount: number;
@@ -150,6 +152,20 @@ export interface JudgedChange {
 const PICTURES = new Set(['image', 'labelled-image']);
 
 /**
+ * Whether a stroke's space suits its block: `box` on a picture and `px` elsewhere; a margin note (`side`, always `px` by
+ * the contract) beside any block, a picture too, since it is written beside the block, not on it (R1-183).
+ */
+const spaceFits = (s: { space: InkStroke['space']; side?: InkStroke['side'] }, type: string): boolean => (s.side ? s.space === 'px' : (s.space === 'box') === PICTURES.has(type));
+
+/**
+ * A stroke's bounds. A margin note's come from the column (`frame.width`) and its side, measured from that edge and
+ * reaching a wide window's margin ({@link inkMarginBounds}, review m2), never a wide block's `blockWidths` entry; any
+ * other stroke's from its space and the block's drawn width.
+ */
+const strokeBounds = (s: { block: string; space: InkStroke['space']; side?: InkStroke['side'] }, frame: InkFrame) =>
+  s.side ? inkMarginBounds(s.side, frame.width) : inkBounds(s.space, frame.blockWidths?.[s.block] ?? frame.width);
+
+/**
  * A change's first arrival (never again: a replay answers its stored outcome). Strokes in order: `noteChanged` (the
  * version was never published), `already`, `place`, `space`, `invalid` (points, or past the change's points), `limit`
  * (the note's shown strokes or points, or its stored strokes). Erase and hide name ids of hers on this note or not seen
@@ -171,9 +187,9 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
     if (!at.known) drop(s.id, 'noteChanged');
     else if (state.strokeIds.has(s.id)) drop(s.id, 'already');
     else if (!block) drop(s.id, 'place');
-    else if ((s.space === 'box') !== PICTURES.has(block.type)) drop(s.id, 'space');
+    else if (!spaceFits(s, block.type)) drop(s.id, 'space');
     else {
-      const read = decodeInkPoints(s.points, inkBounds(s.space, body.frame!.blockWidths?.[s.block] ?? body.frame!.width));
+      const read = decodeInkPoints(s.points, strokeBounds(s, body.frame!));
       if (!read.ok || changePoints + read.points.length > INK_CHANGE_POINTS_MAX) drop(s.id, 'invalid');
       else if (strokes + 1 > INK_STROKES_SHOWN_MAX || points + read.points.length > INK_POINTS_SHOWN_MAX || stored + 1 > INK_STROKES_STORED_MAX) drop(s.id, 'limit');
       else {
@@ -182,7 +198,7 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
         points += read.points.length;
         stored += 1;
         const { id, tool, colour, size, space } = s;
-        add.push({ id, topicSlug: body.topic, block: s.block, section: block.section, after: block.after, topicVersion: body.version!, blockPrint: block.print, tool, colour, size, space, points: encodeInkPoints(read.points), pointCount: read.points.length, changeId, createdAt: now });
+        add.push({ id, topicSlug: body.topic, block: s.block, section: block.section, after: block.after, topicVersion: body.version!, blockPrint: block.print, tool, colour, size, space, side: s.side ?? null, points: encodeInkPoints(read.points), pointCount: read.points.length, changeId, createdAt: now });
       }
     }
   }

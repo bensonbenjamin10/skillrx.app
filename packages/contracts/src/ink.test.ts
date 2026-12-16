@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds } from './ink-codec';
-import { InkChangeBody, InkChangeResponse, InkFrame, InkFrameEntry, InkResponse, InkSyncBody, NewInkStroke } from './ink';
+import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds, inkMarginBounds } from './ink-codec';
+import { InkChangeBody, InkChangeResponse, InkFrame, InkFrameEntry, inkFrameMatters, InkResponse, InkSummaryResponse, InkSyncBody, NewInkStroke } from './ink';
 import { SectionNoteBody } from './section-notes';
 
 const PX = inkBounds('px', 600);
@@ -70,6 +70,16 @@ describe('the ink points codec', () => {
     expect(decodeInkPoints(encodeInkPoints([{ x: 10_501, y: 0 }]), box)).toEqual({ ok: false, why: 'bounds' });
     expect(decodeInkPoints(encodeInkPoints([{ x: 0, y: -501 }]), box)).toEqual({ ok: false, why: 'bounds' });
   });
+  it('a margin note reaches a wide window’s margin: two columns past its edge, at most 4,000 px, and across the column (R1-183 m2)', () => {
+    expect(inkMarginBounds('left', 600)).toEqual({ minX: -12_000, maxX: 18_000, minY: -20_000, maxY: 200_000 });
+    expect(inkMarginBounds('right', 600)).toEqual({ minX: -18_000, maxX: 12_000, minY: -20_000, maxY: 200_000 });
+    // A 2,560 px window with a 680 px column: its 940 px margin is inside (the column bounds stop at −680 px).
+    expect(decodeInkPoints(encodeInkPoints([{ x: -9_400, y: 0 }]), inkMarginBounds('left', 680)).ok).toBe(true);
+    expect(decodeInkPoints(encodeInkPoints([{ x: -9_400, y: 0 }]), inkBounds('px', 680)).ok).toBe(false);
+    // The cap: a 3,000 px column reaches 4,000 px, not 6,000.
+    expect(inkMarginBounds('left', 3000).minX).toBe(-40_000);
+    expect(inkMarginBounds('right', 3000).maxX).toBe(40_000);
+  });
 });
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -121,6 +131,20 @@ describe('the ink change', () => {
     expect(NewInkStroke.safeParse({ ...stroke(1), tool: 'lasso' }).success).toBe(false);
     expect(NewInkStroke.safeParse({ ...stroke(1), colour: 'green' }).success).toBe(false);
   });
+  it('a margin note is a stroke with a side, left or right, only in px; absent is on the column (R1-183)', () => {
+    for (const side of ['left', 'right'] as const) expect(NewInkStroke.parse({ ...stroke(1), side }).side).toBe(side);
+    expect(NewInkStroke.parse(stroke(1))).not.toHaveProperty('side');
+    for (const side of ['top', 'LEFT', '', null, 1]) expect(NewInkStroke.safeParse({ ...stroke(1), side }).success, String(side)).toBe(false);
+    expect(NewInkStroke.safeParse({ ...stroke(1), space: 'box', side: 'left' }).success).toBe(false);
+    expect(InkChangeBody.safeParse({ topic: 'fuo', version: 3, step: 1, frame, add: [{ ...stroke(1), side: 'right' }] }).success).toBe(true);
+  });
+  it('only column px ink waits for its frame: a margin note and picture ink show at any frame (R1-183)', () => {
+    expect(inkFrameMatters({ space: 'px' })).toBe(true);
+    expect(inkFrameMatters({ space: 'px', side: null })).toBe(true);
+    expect(inkFrameMatters({ space: 'px', side: 'left' })).toBe(false);
+    expect(inkFrameMatters({ space: 'px', side: 'right' })).toBe(false);
+    expect(inkFrameMatters({ space: 'box' })).toBe(false);
+  });
   it('a sync carries 1 to 100 changes, each with its id', () => {
     const change = { topic: 'fuo', version: 3, step: 1, erase: [id(1)] };
     expect(InkSyncBody.safeParse({ changes: [{ id: id(9), change }] }).success).toBe(true);
@@ -135,6 +159,12 @@ describe('ink replies, read by an older build of her other device', () => {
     const list = InkResponse.parse({ topic: 'fuo', rev: 4, liveVersion: 3, limit: { strokes: 1500, points: 300000 }, used: { strokes: 3, points: 9 }, frames: [], strokes: [s, { ...s, id: id(3), tool: 'brush' }, { ...s, id: id(4), space: 'page' }, { ...s, id: id(5), colour: 'green' }] });
     expect(list.strokes.map((x) => [x.id, x.colour])).toEqual([[id(1), 'ink'], [id(5), 'ink']]);
     expect(InkChangeResponse.parse({ applied: true, step: 1, rev: 4, dropped: [{ id: id(1), why: 'tooLate' }] }).dropped[0]!.why).toBe('invalid');
+  });
+  it('reads a margin note’s side, leaves out one with a side it does not know, and counts margin notes as 0 from an older server', () => {
+    const list = InkResponse.parse({ topic: 'fuo', rev: 4, liveVersion: 3, limit: { strokes: 1500, points: 300000 }, used: { strokes: 2, points: 6 }, frames: [], strokes: [{ ...s, side: 'left' }, { ...s, id: id(3), side: 'top' }, { ...s, id: id(4) }] });
+    expect(list.strokes.map((x) => [x.id, x.side])).toEqual([[id(1), 'left'], [id(4), undefined]]);
+    const summary = InkSummaryResponse.parse({ topic: 'fuo', rev: 4, blocks: [{ block: 'b-t', section: 'h', strokes: 2, dimmed: 0 }], notes: 0 });
+    expect(summary.blocks[0]!.margin).toBe(0);
   });
 });
 
