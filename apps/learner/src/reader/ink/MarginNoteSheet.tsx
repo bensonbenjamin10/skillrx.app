@@ -7,6 +7,7 @@ import type { InkLine } from './engine';
 import { InkPreview } from './InkPreview';
 import { blockWords, MARGIN_NOTE_TITLE } from './margin';
 import { asWritten } from './preview';
+import { pressedByKeys } from './focus';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 
 /** The tallest the ink stands in the sheet; taller is shrunk to fit. */
@@ -18,7 +19,8 @@ interface Props {
   block: Block | undefined;
   line: string;
   /** Delete (R1-177, board DeletePhone): red, on the title's line at its right, with no question first. */
-  onDelete?: () => void;
+  /** `byKeys`: pressed from the keyboard (the web): the reader's line puts the keyboard on its Undo (review L2). */
+  onDelete?: (byKeys: boolean) => void;
   /** Opens the next folded note in the note's order; absent when this is the only one. */
   onNext?: () => void;
   onClose: () => void;
@@ -31,6 +33,7 @@ interface Props {
  */
 export function MarginNoteSheet({ lines, block, line, onDelete, onNext, onClose }: Props) {
   const t = useReaderTheme();
+  const del = useRef<unknown>(null);
   const kept = useRef<{ lines: readonly InkLine[]; words: string | null; line: string }>({ lines: [], words: null, line: '' });
   if (lines.length) kept.current = { lines, words: blockWords(block), line };
   const shown = kept.current;
@@ -38,7 +41,7 @@ export function MarginNoteSheet({ lines, block, line, onDelete, onNext, onClose 
     <Sheet open={lines.length > 0} onClose={onClose} ownClose closeLabel="Close the margin note" accessibilityLabel="Your margin note" colors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}>
       <View style={styles.head}>
         <Text accessibilityRole="header" style={[styles.title, styles.grow, { color: t.muted }]}>{MARGIN_NOTE_TITLE}</Text>
-        {onDelete ? <Button variant="link" size="md" label="Delete" accessibilityLabel="Delete the margin note" onPress={onDelete} destructive colors={readerButtons(t)} /> : null}
+        {onDelete ? <Button variant="link" size="md" label="Delete" accessibilityLabel="Delete the margin note" ref={del as never} onPress={() => onDelete(pressedByKeys(del.current))} destructive colors={readerButtons(t)} /> : null}
       </View>
       {shown.words ? <Text style={[styles.words, { color: t.secondary }]}>{shown.words}</Text> : null}
       <View accessible accessibilityLabel="Handwriting" style={[styles.paper, { backgroundColor: t.page }]}>

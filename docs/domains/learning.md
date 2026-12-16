@@ -1108,7 +1108,10 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   sweep (saved by the pen's saving, drawn gone at once with this session's strokes too; Undo is the store's while
   nothing newer was done). On the web, which never writes ink, it is one erase through the same ink queue as a card's
   Delete (`NoteInkSource.erase`), and Undo sends that change again undone at step 2 (the contract's Undo; offline it
-  takes the waiting erase's place). Ink on the page is still erased with the pen. `ink/useMarginDelete.ts`,
+  takes the waiting erase's place, and the note is drawn again at once: the undone erase is forgotten from the held
+  waiting ink, `forgetErased`). Undo pressed before a failed Delete has settled sends nothing (the note was never
+  deleted). After Delete, focus goes to the line's Undo when it was pressed from the keyboard, else where a card's
+  Delete sends it (its tab is gone). Ink on the page is still erased with the pen. `ink/useMarginDelete.ts`,
   `ink/marginDelete.ts`; tests `ink/marginDelete.test.ts`.
   *Ink rows show the words under the ink* (R1-178, D-88; boards MarksInkTablet, MarksInkPhone, MarksInkWeb): an ink row
   on a paragraph is a crop of the page, the block's words laid out at the width, size and text scale she wrote at (so
@@ -1408,12 +1411,18 @@ panel has the list's room) it opens the same rows as the Contents drawer: from t
 over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. A
 phone has no button (`none`). **The side slots and the pen's bar (R1-176, Benson's Tab S9):** the list's and the
 panel's slots, and the top bar's title, move as `Animated` values only while the 250 ms movement runs and rest as plain
-numbers in React's own render (`useReaderMoved`, `readerMoveStep` in the seam, tested): a JS-driven layout length
-reaches Android's new-architecture views without a commit, and was the likeliest cause of the list's foot showing only
-its counts and My marks cut at the right. The pen's bar docked at the top of the note's view pushes the note down by
-its height (bar and hint line) and never scrolls it: what was at the top of the view stays the first thing under the
-bar, where before the note was scrolled by the bar's height and those lines (an option she was answering) went up
-behind it. **Turning the tablet or resizing the window holds her place (R1-175):** before the
+numbers in React's own render (`useReaderMoved`, `readerMoveStep`, `readerMoveRests` in the seam, tested). The
+likely cause of the list's foot showing only its counts and My marks cut at the right, suspected and not shown: a
+JS-driven layout length reaches the native view by `setNativeProps` each frame and RN 0.88 commits the resting value
+only by a debounced update, and a desync there could leave Android's new-architecture frame at an older width. On the
+apps each side slot logs `READER_SLOT_WIDTH` once it settles (the seam's width, the slot's and the held view's laid-out
+widths, the window), so one tablet build proves or disproves it. The pen's bar docked at the top of the note's view
+(R1-176 review H1, `topShift` with `topRoom`): opened by a pen touching the note, the note is scrolled by the bar's
+height so the words under her pen stay still (R1-167 L7), but only by the room above her pen less one line
+(`roomAbovePen`), so what goes under the bar is what was above her pen, never her stroke; opened from a button ("Draw
+with a finger", "Edit with the pen"), the note is pushed down and never scrolled, so what was at the view's top (the
+option she was answering in the Tab S9 screenshot) stays the first thing under the bar. As the bar goes, the scroll
+made for it is undone. **Turning the tablet or resizing the window holds her place (R1-175):** before the
 note is laid out again, the reader takes the block at the top of the view and how far into it the view's top is
 (`reader/anchor.ts`, pure, tested), and puts the view back there as the head and the blocks report their new layouts
 (the trust line comes into the note upright and leaves it on its side; a block re-wrapped by a change of the column's

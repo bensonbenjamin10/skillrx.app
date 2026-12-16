@@ -6,6 +6,7 @@ import type { InkLine } from './engine';
 import { InkPreview } from './InkPreview';
 import { MARGIN_NOTE_TITLE } from './margin';
 import { asWritten } from './preview';
+import { pressedByKeys } from './focus';
 import { readerButtons, useReaderTheme } from '../theme';
 
 /** The card's width as drawn (board MarginPortrait), at most the window less its edges; the tallest the ink stands. */
@@ -20,7 +21,8 @@ interface Props {
   /** "Edit with the pen": where the pen writes (a tablet); absent on the web, which is read-only. */
   onEdit?: () => void;
   /** Delete (R1-177, board DeleteCard): red, at the left of the card's foot, with no question first. */
-  onDelete?: () => void;
+  /** `byKeys`: pressed from the keyboard (the web): the reader's line puts the keyboard on its Undo (review L2). */
+  onDelete?: (byKeys: boolean) => void;
   onClose: () => void;
 }
 
@@ -34,6 +36,7 @@ export function MarginNoteCard({ lines, at, line, onEdit, onDelete, onClose }: P
   const t = useReaderTheme();
   const [win, setWin] = useState({ width: 0, height: 0 });
   const [height, setHeight] = useState(0);
+  const del = useRef<unknown>(null);
   const kept = useRef<{ lines: readonly InkLine[]; line: string }>({ lines: [], line: '' });
   if (lines.length) kept.current = { lines, line };
   const width = Math.max(0, Math.min(CARD.width, win.width - CARD.edge * 2));
@@ -58,7 +61,7 @@ export function MarginNoteCard({ lines, at, line, onEdit, onDelete, onClose }: P
             </View>
             <Text style={[styles.line, { color: t.muted }]}>{kept.current.line}</Text>
             <View style={styles.row}>
-              {onDelete ? <Button variant="link" size="md" label="Delete" accessibilityLabel="Delete the margin note" onPress={onDelete} destructive colors={readerButtons(t)} style={styles.delete} /> : null}
+              {onDelete ? <Button variant="link" size="md" label="Delete" accessibilityLabel="Delete the margin note" ref={del as never} onPress={() => onDelete(pressedByKeys(del.current))} destructive colors={readerButtons(t)} style={styles.delete} /> : null}
               {onEdit ? <Button variant="link" size="md" label="Edit with the pen" onPress={onEdit} colors={readerButtons(t)} /> : null}
               <Button variant="link" size="md" label="Close" onPress={onClose} colors={readerButtons(t)} />
             </View>

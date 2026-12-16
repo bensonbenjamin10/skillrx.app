@@ -19,7 +19,7 @@ interface Props {
   /** "Edit with the pen": where the pen writes (a tablet); it shows the note in place while the tools are out (M1). */
   onEdit?: () => void;
   /** Delete (R1-177, D-87): erases the note's strokes, as shown; absent where nothing can erase them. */
-  onDelete?: (lines: readonly InkLine[]) => void;
+  onDelete?: (lines: readonly InkLine[], byKeys: boolean) => void;
   onOpen: (next: OpenedMargin) => void;
   onClose: () => void;
 }
@@ -39,7 +39,7 @@ export function MarginNoteOpen({ opened, margin, blocks, onEdit, onDelete, onOpe
   const line = foldedLine(foldedWhereOf(where, lines, Platform.OS), writtenAt(lines));
   if (phone) {
     const next = opened ? nextFolded(foldedBlocks(margin, blocks, room, layout.contentWidth, true), opened.block) : null;
-    return <MarginNoteSheet lines={lines} block={blocks.find((b) => b.id === opened?.block)} line={line} onDelete={onDelete && (() => onDelete(lines))} onNext={next ? () => onOpen({ block: next, at: null }) : undefined} onClose={onClose} />;
+    return <MarginNoteSheet lines={lines} block={blocks.find((b) => b.id === opened?.block)} line={line} onDelete={onDelete && ((byKeys) => onDelete(lines, byKeys))} onNext={next ? () => onOpen({ block: next, at: null }) : undefined} onClose={onClose} />;
   }
-  return <MarginNoteCard lines={lines} at={opened?.at ?? null} line={line} onEdit={onEdit} onDelete={onDelete && (() => onDelete(lines))} onClose={onClose} />;
+  return <MarginNoteCard lines={lines} at={opened?.at ?? null} line={line} onEdit={onEdit} onDelete={onDelete && ((byKeys) => onDelete(lines, byKeys))} onClose={onClose} />;
 }

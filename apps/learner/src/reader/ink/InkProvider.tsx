@@ -105,13 +105,21 @@ export function InkProvider({ source, children }: { source: NoteInkSource; child
     [pen],
   );
   // Delete on the open note's card or sheet (R1-177): the note goes, the card closes, the reader's line offers Undo.
+  // Its tab is gone with it, so focus does not go back there (review L2): from the keyboard it goes to the line's Undo,
+  // otherwise to where a card's Delete sends it (a card on the same or the next block, else the section's heading).
   const erase = useMarginDelete(source);
   const remove = useMemo(
-    () => (erase ? (lines: Parameters<typeof erase>[0]) => {
-      erase(lines);
+    () => (erase ? (lines: Parameters<typeof erase>[0], byKeys: boolean) => {
+      const was = openedNow.current?.block;
+      erase(lines, byKeys);
       setOpened(null);
+      if (!was || byKeys) return;
+      setTimeout(() => {
+        const to = focusAfterSettle(latest.current, blocks, was);
+        moveFocusTo(to ? targets.get(to) : null);
+      }, FOCUS_BACK_MS);
     } : undefined),
-    [erase],
+    [erase, blocks, targets],
   );
   // With the tools out, a pen tap on a tab opens its note instead of leaving a dot in the margin (review L2).
   const margin = pen?.margin;

@@ -127,6 +127,7 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   useWhenBackOnline(load, failed);
   const reload = useCallback(() => void load(), [load]);
   const waiting = useWaitingInk(saver, slug, version, every, loaded, reload);
+  const { forget } = waiting;
 
   /** Sends one Delete or Keep it as change `id` and follows it to its result (`settle`). */
   const sendSettle = useCallback(
@@ -155,10 +156,13 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
   const erase = useCallback(
     (ids: readonly string[]) => {
       const id = newAttemptId();
+      // What the Delete takes off the screen: drawn again at once by an Undo kept on the device (review M1).
+      const gone = onScreen.current.all.filter((l) => ids.includes(l.id));
       const done = sendSettle(id, ids, 'erase');
       const undo = async (): Promise<SettleResult> => {
         if (!saver || !ids.length) return 'failed';
-        await done;
+        // The Delete never went through (review L1): the note is still there, so there is nothing to undo.
+        if ((await done) === 'failed') return 'done';
         const send = { id, topic: slug, step: 2, applied: false };
         saver.add(send);
         const o = await saver.outcome(send);
@@ -166,13 +170,20 @@ function useNoteInkOn(slug: string, version: number, blocks: readonly Block[], e
           logCode('READER_INK_UNDO_DROPPED');
           return 'failed';
         }
-        // Taken: the list is read again with the strokes back. Kept on the device: they come back once it syncs.
+        // Taken: the list is read again with the strokes back. Kept on the device (offline): drawn again at once, from
+        // what was held hidden and, if the Delete had already been taken, from what it took off the screen (M1).
         if (o === 'taken') await load();
+        else {
+          forget(ids);
+          const was = onScreen.current;
+          const back = gone.filter((l) => !was.all.some((x) => x.id === l.id));
+          if (back.length) show([...was.all, ...back], was.live);
+        }
         return 'done';
       };
       return { done, undo };
     },
-    [sendSettle, saver, slug, load],
+    [sendSettle, saver, slug, load, forget, show],
   );
 
   const [origins] = useState(() => createRegistry<InkOrigin>());
