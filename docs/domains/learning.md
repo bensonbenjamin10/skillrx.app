@@ -1067,21 +1067,30 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   above the first block, the first), x from that column edge, y from the row's top, `side` set, bounds
   `inkMarginBounds(side, column width)`, no `blockWidths` entry (`ink/pen/margin.ts` `marginOf`, `commit.ts`,
   `stroke.ts`). A stroke starting in the column is column ink as before. While the tools are out the margins show faint
-  lines (every 27 px, 40 from the view's edge to 24 short of the column, where at least 48 px are left), one hint line
-  under the docked bar ("Write anywhere, the margins too. A margin note sticks to the paragraph beside it."), and the
+  lines (every 27 px of the note, 40 from the view's edge to 24 short of the column, where at least 48 px are left;
+  `pen/MarginRules.tsx`: one strip per side in the pen's surface, plain one-pixel views, only round the screen, never a
+  canvas or a strip per block), one hint line under the docked bar where a margin is wide enough to write in ("Write anywhere, the margins too. A margin note sticks to the paragraph beside it."), and the
   block a margin stroke is being written beside shows a thin teal line at its edge. *Reading* (phone, tablet, web): the
   plan puts a fitting stroke with a side in `margin` by block, never in a card or over the words, at any frame and on
   the web (`inkFrameMatters`; a changed block dims it with Delete and Keep it, as any ink; a stale list cards it). Each
   block's row layer (`ink/MarginInk.tsx`, laid over `BlockView`) draws a side's notes at their distance from the column
   edge and the block's top where the seam's margin (`ReaderLayout.marginLeft`, `marginRight`, the room beside the
-  column inside the note's view) holds the side's whole reach plus 8 px; else that side folds into a tab at the
-  paragraph's right edge, beside its first line (`ink/margin.ts` `foldMargin`); a phone folds all. The tab opens, on a
+  column inside the note's view) holds the side's whole reach (a note that runs across the column also needs the far
+  margin to hold its part there); else that side folds into a tab at the paragraph's right edge, beside its first line
+  (at the left edge when only the left side folds beside a right note in place) (`ink/margin.ts` `foldMargin`); a phone
+  folds all. The tab opens, on a
   tablet and the web, a card under it: "Margin note", the ink as written, why it is folded (upright: "Written on this
-  tablet held sideways. Turn it to see it in the margin."), Edit with the pen (a tablet: opens the tools) and Close; on
+  tablet held sideways. Turn it to see it in the margin." only for ink written on a tablet of this platform, else the
+  other-frames tablet line), Edit with the pen (a tablet: opens the tools and shows that block's notes in place,
+  unfolded and moved just onto the screen with the page behind them, while the tools are out, so the eraser and the
+  lasso reach them; they fold again when the tools close) and Close (focus goes back to the tab); on
   a phone, the sheet: the paragraph's first words, the ink, "Written on your tablet, <day>. Phones show margin notes
   here; the pen writes margin notes on a tablet.", Next note (the next folded note in the note's order, round) and Done.
-  The web shows notes in place read-only, with "Written on your tablet" under the pointer. *Across*: the eraser and the
-  lasso meet the notes standing in place (never a folded one: `marginInPlace`); My marks lists a block's margin notes as
+  The web shows notes in place read-only, with "Written on your tablet" under the pointer or the keyboard's focus; only
+  the note's part in the margin takes the pointer, so words under an arrow stay clickable. A screen reader hears a note
+  in place as "Your margin note. Written on your tablet". With the tools out, a pen tap on a tab opens it. An open note
+  that unfolds (the tablet turned) closes. *Across*: the eraser and the lasso meet the notes standing in place (never
+  a folded one, except the block opened with Edit with the pen: `marginInPlace`); My marks lists a block's margin notes as
   their own row, "Margin note · <section>" (`ink:margin:<block>`), after its ink on the page and in the Ink chip; a
   recall card's back and every as-written preview place a note beside the column it was written at (`placeLine` →
   `placeMargin` at `frame.width`); the Library's count is of parts with ink (the summary's `strokes` already include
