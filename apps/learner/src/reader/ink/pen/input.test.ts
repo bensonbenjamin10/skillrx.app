@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOVER_HOLD_MS, nearHover, penHovering, pointerOf, STRAY_DOT_PX, strayDot } from './input';
+import { HOVER_HOLD_MS, HOVER_NEAR_MS, nearHover, penHovering, pointerOf, restsAt, STRAY_DOT_PX, strayDot } from './input';
 import { FINGER_HINT, FINGER_OFF_HERE, fingerLine, PEN_START, penHint, penMode } from './mode';
 import { toolOf } from './toolPort';
 
@@ -97,6 +97,16 @@ describe('PenTouch (R1-173): hovering, when unsure, stray dots, and the finger s
     // Nothing else is ever the pen.
     for (const reported of ['touch', 'other'] as const) for (const alone of [true, false]) expect(pointerOf(reported, false, false, 'unknown', alone)).not.toBe('stylus');
     for (const tool of ['finger', 'palm', 'mouse'] as const) for (const reported of ['stylus', 'touch', 'other'] as const) expect(pointerOf(reported, false, true, tool, true)).not.toBe('stylus');
+  });
+
+  it('a touch starting while the pen hovers rests, except where the pen hovered: that is the pen landing, whose tap presses (review M2)', () => {
+    expect(restsAt(hover, true, { x: 400, y: 600 }, 1100)).toBe(true);
+    expect(restsAt(hover, true, { x: 104, y: 98 }, 1100)).toBe(false);
+    expect(restsAt(hover, true, { x: 100, y: 100 }, 1000 + HOVER_NEAR_MS)).toBe(false);
+    // Past the near window the hover still holds, and a touch even at the old spot is a resting hand.
+    expect(restsAt(hover, true, { x: 100, y: 100 }, 1001 + HOVER_NEAR_MS)).toBe(true);
+    expect(restsAt(hover, false, { x: 400, y: 600 }, 1100)).toBe(false);
+    expect(restsAt(null, true, { x: 400, y: 600 }, 1100)).toBe(false);
   });
 
   it('a stray dot is under 3 mm (19 dp) across and down', () => {

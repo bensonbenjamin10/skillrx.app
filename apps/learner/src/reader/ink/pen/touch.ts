@@ -54,6 +54,12 @@ export type TouchEvent =
       hovering?: boolean;
       /** How many other pointers the system has on the glass as this one lands (none: its reported type is its own). */
       others?: number;
+      /**
+       * The pen's hover has been heard on this surface (review H1). Without it and without the device's answer (iOS
+       * without Pencil hover, Android without the `PointerTool` module) the "when unsure, scroll" rule is off and the
+       * reported type decides as before R1-173, so a pen that lands beside a resting palm still writes.
+       */
+      heard?: boolean;
     }
   | { kind: 'move'; touches: readonly Touch[] }
   /** Pointers lifted; `left`: how many the gesture still has down. */
@@ -132,13 +138,15 @@ function landed(s: TouchState, e: Extract<TouchEvent, { kind: 'down' }>, m: Touc
   const t = e.touch;
   const others = [...s.down.keys()].some((id) => id !== t.id);
   const stylusDown = [...s.down].some(([id, p]) => p === 'stylus' && id !== t.id);
-  const pointer = pointerOf(e.reported, stylusDown, e.near, e.tool, !others && !e.others);
+  // "Alone" only counts where the pen can be told apart some other way: its hover was heard (review H1).
+  const pointer = pointerOf(e.reported, stylusDown, e.near, e.tool, !e.heard || (!others && !e.others));
   // The same id landing again (a new device's stream reuses it) is a new pointer.
   const down = new Map(s.down).set(t.id, pointer);
   const f = s.follow;
   if (f && f.id === t.id && f.drawing) {
     // The pointer that drew landed again (a new stream reusing its id): that stroke is over, and this starts afresh.
-    const next = landed({ ...s, follow: null }, e, m);
+    // A new stream is a new gesture: it is not held yet, so it is activated again (review M1).
+    const next = landed({ ...s, follow: null, held: false }, e, m);
     return { state: next.state, effects: [{ kind: 'drop' }, ...next.effects] };
   }
   if (f && f.id !== t.id && (f.drawing || f.pointer === 'stylus')) return step({ ...s, down });

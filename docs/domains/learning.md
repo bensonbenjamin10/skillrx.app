@@ -1011,7 +1011,11 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   touch that lands is held and does nothing (no ink, no scroll, no press) until it lifts; while the pen is down, the same,
   as before. "When unsure, scroll": without the device's per-pointer answer (iOS, the web, an older build) a pointer is
   the pen only by its own report (it landed alone) or the pen's hover where it lands; a pointer reported as the pen
-  beside others is a finger. A finger's stroke under 3 mm (19 dp) across and down, with the pen or highlighter in hand,
+  beside others is a finger. That rule is on only once the pen's hover has been heard on the note (review H1): where the
+  device gives no per-pointer answer and no hover is heard (an iPad without Pencil hover, Android without the
+  `PointerTool` module), the reported type decides as before R1-173, so a pen beside a resting palm still writes; a
+  touch that starts where the pen was hovering is the pen's own landing and is not taken as a resting hand (`restsAt`,
+  review M2). A finger's stroke under 3 mm (19 dp) across and down, with the pen or highlighter in hand,
   is thrown away, not saved (`strayDot`). Each time the pen is followed the machine says so (`pen`): on a tablet "Draw
   with a finger" turns off (`penUsed`; the tools stay open), and the device remembers a pen was used
   (`prefs.ts`, `skillrx.reader.penseen.v1`, device-wide, SecureStore), so the Aa row reads "Off on this tablet: a pen has

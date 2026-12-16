@@ -42,8 +42,16 @@ describe('the pen, tools open', () => {
     expect(run([down(1, 10, 'touch'), move(at(1, 60))], OPEN).did).toEqual([]);
   });
 
-  it('when unsure, it scrolls: a pointer reported as the pen beside a finger, with no hover and no device answer, never draws (PenTouch)', () => {
-    expect(run([down(1, 10, 'touch'), down(2, 300, 'stylus'), move(at(2, 360))], OPEN).did).toEqual([]);
+  it('when unsure, it scrolls: once the pen’s hover was heard, a pointer reported as the pen beside a finger, not at the hover and with no device answer, never draws (PenTouch)', () => {
+    const heard: TouchEvent = { ...down(2, 300, 'stylus'), heard: true } as TouchEvent;
+    expect(run([down(1, 10, 'touch'), heard, move(at(2, 360))], OPEN).did).toEqual([]);
+  });
+
+  it('where no hover was ever heard and the device cannot say (iPad without Pencil hover), a pen reported as itself after a finger writes, as before R1-173 (review H1)', () => {
+    expect(run([down(1, 10, 'touch'), down(2, 300, 'stylus')], OPEN).did).toEqual(['activate', 'draw:2']);
+    // The palm rests first, then the pen lands: every stroke writes, not only a second try.
+    const pen: TouchEvent = { kind: 'down', touch: at(2, 300), reported: 'stylus', near: false, tool: 'unknown', others: 1, heard: false };
+    expect(run([down(1, 10, 'touch'), pen, move(at(2, 330)), up([2], 1)], OPEN).did).toEqual(['activate', 'draw:2', 'point:2', 'lift', 'end']);
   });
 
   it('while the pen is down a finger does nothing, even reported as a pen (Android repeats the first type)', () => {
@@ -162,7 +170,16 @@ describe('the tools change under a touch', () => {
   });
 
   it('the drawing pointer landing again starts a new stroke and drops the old one', () => {
-    expect(run([down(1, 10, 'stylus'), down(1, 50, 'stylus')], OPEN).did).toEqual(['activate', 'draw:1', 'drop', 'draw:1']);
+    expect(run([down(1, 10, 'stylus'), down(1, 50, 'stylus')], OPEN).did).toEqual(['activate', 'draw:1', 'drop', 'activate', 'draw:1']);
+  });
+
+  it('a re-landing is a new gesture: it is activated again, held, and its stroke ends once (review M1)', () => {
+    const { did, state } = run([down(1, 10, 'stylus'), move(at(1, 30)), down(1, 50, 'stylus'), move(at(1, 80)), up([1])], OPEN);
+    expect(did).toEqual(['activate', 'draw:1', 'point:1', 'drop', 'activate', 'draw:1', 'point:1', 'lift', 'end']);
+    expect(state).toEqual(TOUCH_IDLE);
+    const mid = run([down(1, 10, 'stylus'), down(1, 50, 'stylus')], OPEN).state;
+    expect(mid.held).toBe(true);
+    expect(mid.follow?.drawing).toBe(true);
   });
 });
 
@@ -211,8 +228,10 @@ describe('PenTouch: the pen writes, fingers move the page, never both', () => {
     // Alone and reported as the pen: its own report.
     expect(run([down(1, 10, 'stylus'), up([1])], OPEN).did).toEqual(['activate', 'draw:1', 'lift', 'end']);
     // Two pointers landing together, the one report repeated: neither is sure to be the pen.
-    const together = (id: number, x: number): TouchEvent => ({ kind: 'down', touch: at(id, x), reported: 'stylus', near: false, tool: 'unknown', others: 1 });
+    const together = (id: number, x: number, heard = true): TouchEvent => ({ kind: 'down', touch: at(id, x), reported: 'stylus', near: false, tool: 'unknown', others: 1, heard });
     expect(run([together(1, 10), together(2, 300), move(at(1, 60), at(2, 360))], OPEN).did).toEqual([]);
+    // Where the pen's hover was never heard, the rule is off and the report decides, as before R1-173 (review H1).
+    expect(run([together(1, 10, false), move(at(1, 60))], OPEN).did).toEqual(['activate', 'draw:1', 'point:1']);
     // A finger, a palm, a mouse or an unknown touch reported as a finger never inks.
     for (const tool of ['finger', 'palm', 'mouse', 'unknown'] as const) {
       expect(run([down(1, 10, 'touch', false, tool), move(at(1, 200)), up([1])], OPEN).did).toEqual(['fail']);

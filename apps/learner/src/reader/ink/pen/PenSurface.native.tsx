@@ -11,7 +11,7 @@ import { inkColour } from '../paint';
 import { useInkHere } from '../useInkHere';
 import { hitLinesOf, strokeChange } from './commit';
 import { ERASER_RADIUS, sweepHits, type HitLine } from './hit';
-import { nearHover, penHovering, type HoverMark, type Pointer } from './input';
+import { nearHover, penHovering, restsAt, type HoverMark, type Pointer } from './input';
 import { measureOrigins, originsNear } from './measure';
 import type { PenTool } from './mode';
 import { penDown } from './showInk';
@@ -191,7 +191,7 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
           // The device's own answer for this pointer first (Android), Gesture Handler's and the hover's only without it.
           const at = Date.now();
           const others = e.allTouches.filter((a) => a.id !== x.id).length;
-          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, at), tool: tools.toolAt(touch.abs), hovering: penHovering(hover.current, hoverOn.current, at), others });
+          run(e.handlerTag, { kind: 'down', touch, reported: reportedOf(e.pointerType), near: nearHover(hover.current, touch.abs, at), tool: tools.toolAt(touch.abs), hovering: penHovering(hover.current, hoverOn.current, at), others, heard: hover.current !== null });
         }
       },
       move: (e: GestureTouchEvent) => run(e.handlerTag, { kind: 'move', touches: e.changedTouches.map(touchOf) }),
@@ -202,8 +202,11 @@ export function PenSurface({ pen, children }: { pen: PenWiring; children: ReactN
       cancel: (e: { handlerTag: number }) => run(e.handlerTag, { kind: 'cancel' }),
       /** While a stroke is drawn, or a hand rests while the pen hovers, the surface takes the touch from the press under it. */
       holds: () => !!state.current.follow?.drawing || (state.current.held && !state.current.follow),
-      /** A touch starting while the pen hovers is a resting hand: the surface takes it at once, so nothing under it is pressed. */
-      rests: () => penHovering(hover.current, hoverOn.current, Date.now()),
+      /**
+       * A touch starting while the pen hovers is a resting hand: the surface takes it at once, so nothing under it is
+       * pressed. Not where the pen hovered: that is the pen landing, and its tap still presses (review M2).
+       */
+      rests: (e: GestureResponderEvent) => restsAt(hover.current, hoverOn.current, { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }, Date.now()),
     };
   }, [origins]);
 

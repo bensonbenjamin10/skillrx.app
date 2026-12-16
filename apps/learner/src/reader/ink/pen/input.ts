@@ -59,6 +59,14 @@ export function penHovering(hover: HoverMark | null, on: boolean, now: number): 
 }
 
 /**
+ * A touch starting at `abs` while the pen hovers is a resting hand, unless it lands where the pen was hovering: that is
+ * the pen's own landing (review M2), whose tap must still press the option or link under it.
+ */
+export function restsAt(hover: HoverMark | null, on: boolean, abs: InkPoint, now: number): boolean {
+  return penHovering(hover, on, now) && !nearHover(hover, abs, now);
+}
+
+/**
  * The largest a finger's stroke may be and still be a stray dot (board PenTouch, "If stray ink still lands": a dot or
  * dash under 3 mm that a finger-sized touch left while the pen was away is not saved). 3 mm in dp (160 to the inch).
  */
@@ -76,7 +84,9 @@ export const strayDot = (box: { x0: number; y0: number; x1: number; y1: number }
  * "When unsure, scroll" (board PenTouch): without the device's answer, a pointer is the pen only when the system says so
  * for it: its own report (it landed alone) or the pen's hover where it lands. A pointer that lands beside others and is
  * reported as the pen may be the gesture's type repeated (Android) or another touch's (iOS): it is a finger, and
- * scrolls. A missed stroke costs a second try; stray ink costs trust.
+ * scrolls. A missed stroke costs a second try; stray ink costs trust. The touch machine passes `alone` true when the
+ * pen's hover has never been heard (review H1: on an iPad without Pencil hover the pen always lands beside the palm, and
+ * the rule would lose every stroke), so there the reported type decides, as before R1-173.
  */
 export function pointerOf(reported: Pointer, stylusDown: boolean, near: boolean, tool: PointerTool = 'unknown', alone = true): Pointer {
   switch (tool) {
