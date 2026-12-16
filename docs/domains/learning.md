@@ -864,9 +864,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   origin, the `InkLayer` view registered in the ink context (`origins`, where the pen writes from in R1-167): the
   block's drawn view in `BlockView`, a table's scroll content (so ink moves with the columns), a picture's frame. It
   shows over the words only where the platform, the reader's layout version (`INK_LAYOUT`) and the text scale are the
-  frame's and the width (the column's, or the block's own where `blockWidths` lists it: only a table drawn as a grid;
-  column-bound blocks have no entry) is within 1 px of it; a block with its own width is decided once measured, with
-  no card first. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
+  frame's and the width (the block's drawn width where `blockWidths` lists it, else the column's) is within 1 px of
+  it; a block with an entry is decided once measured, with no card first. Since the R1-167 device check the pen lists
+  every `px` block's drawn width, measured from its ink origin, so a stroke is judged on the very view it was drawn
+  over (frames before it list only a table drawn as a grid). In the apps a tablet reads at the tablet's 600 measure on
+  its side too (the Galaxy Tab S9 Ultra on its side is 1,690 wide and read at 680, upright 600: every line moved when
+  it turned and her fresh ink went into a card); the web keeps 680 from 1,200 wide. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
   ("Your ink · Written on your tablet", "See it as written"; stacked on a phone). `box` ink scales over its picture. A
   stroke with `fits: false` on a block the note has is a dimmed card after that block with Delete (one change,
   `erase`) and Keep it (one change, `keep`); on a block the note no longer has, a dimmed card after `after` (else the
@@ -899,8 +902,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   that block's ink origin (`px`, or `box` shares of a picture's frame), cut into pieces of at most 2,000 points,
   encoded inside the codec's bounds for the width the block is drawn at (`blockWidths[block] ?? width`, as the server
   checks them; part 1's decode reads them the same way), and written in a frame from `useInkHere()` (column width,
-  text scale, platform, `INK_LAYOUT`) with the device from the layout seam and `blockWidths` only for a table drawn as
-  a grid. A stroke that cannot be placed logs `READER_PEN_NO_BLOCK`, `READER_PEN_NO_FRAME` or
+  text scale, platform, `INK_LAYOUT`) with the device from the layout seam and `blockWidths` with the block's drawn
+  width for every `px` block (none for a picture). A stroke that cannot be placed logs `READER_PEN_NO_BLOCK`, `READER_PEN_NO_FRAME` or
   `READER_PEN_STROKE_FAILED`. The eraser takes whole strokes over the words, one sweep one change ("3 strokes erased."
   with Undo; the line goes once another change is made). The highlighter draws a see-through yellow stroke
   (`tool: 'highlighter'`), not a word mark (a deviation from board PenStates pending Benson's decision, LEDGER
