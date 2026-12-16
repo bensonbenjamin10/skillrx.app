@@ -26,19 +26,19 @@ export const PEN_SLOP = 2;
 export const FINGER_SLOP = 4;
 
 /**
- * How near (window px) and how soon (ms) after the pen's last hover a landing pointer counts as the pen, when the device
+ * How near (dp, Gesture Handler's `absoluteX/Y`) and how soon (ms) after the pen's last hover a landing pointer counts as the pen, when the device
  * does not say. A pen lands where it hovered, the instant its hover ends; a finger near where the pen was is not it.
  */
 export const HOVER_NEAR_PX = 16;
 export const HOVER_NEAR_MS = 200;
 
-/** Where a stylus last hovered (window px), and when (ms). */
+/** Where a stylus last hovered (dp), and when (ms). */
 export interface HoverMark {
   at: InkPoint;
   t: number;
 }
 
-/** A pointer landing at `abs` (window px) at time `now` lands where the pen was just hovering. */
+/** A pointer landing at `abs` (dp) at time `now` lands where the pen was just hovering. */
 export function nearHover(hover: HoverMark | null, abs: InkPoint, now: number): boolean {
   if (!hover || now - hover.t > HOVER_NEAR_MS || now < hover.t - HOVER_NEAR_MS) return false;
   return Math.hypot(abs.x - hover.at.x, abs.y - hover.at.y) <= HOVER_NEAR_PX;

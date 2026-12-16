@@ -95,6 +95,16 @@ export const READER_PILL = { rest: 30, overSlot: 12, noteEnd: 94 } as const;
 export const readerPillBottom = (docked: boolean, inset: number): number => (docked ? READER_PILL.overSlot : Math.max(READER_PILL.rest - inset, READER_PILL.overSlot));
 
 /**
+ * Where the note scrolls to when the docked top (the pen's bar) comes, goes or changes height, so the words on screen
+ * stay where they were: by the change in its height, never above the top. `was`: its height before, null before its
+ * first layout (nothing has moved yet); `scrolled`: the note's offset now. Null: leave the note where it is.
+ */
+export function topShift(was: number | null, height: number, scrolled: number): number | null {
+  if (was === null || height === was) return null;
+  return Math.max(0, scrolled + height - was);
+}
+
+/**
  * A note's table (rounds 2 and 3, A15): its columns are sized by their words in the reader (no word is broken
  * mid-word); on a phone a table of `cardsFrom` columns or more, or one whose words need more than the column, is drawn
  * as one card per row instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
@@ -115,20 +125,21 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
     return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contents: 'none', contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth, rx: 'sheet', rxWidth: 0 };
   }
+  // In the apps a tablet reads at the tablet's measure however it is held, split or zoomed (R1-167 device check and its
+  // review, M1 and M2): a Galaxy Tab S9 Ultra on its side is 1,690 wide (desktop by width) and was given 680, upright
+  // 600, and with a smaller Screen zoom (or in DeX, or a desktop window) an upright window passes 1,200 too. So every
+  // line moved when the window changed and the ink she had just written went into a card. One measure, and one widest
+  // table, keep the lines and her ink over them. The web keeps 680 (and 900 for a table) from 1,200 wide: it writes no ink.
+  const cap = MAX_WIDTH.reader[web ? layoutClass : 'tablet']!;
+  const tableMax = READER_TABLE.maxWidth[web ? layoutClass : 'tablet'];
   if (height > width) {
-    const cap = MAX_WIDTH.reader[layoutClass]!;
     const available = Math.max(0, width - gutter * 2);
     const contentWidth = Math.min(cap, available);
-    const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
+    const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
     const columnLeft = gutter + (available - contentWidth) / 2;
     return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, listBeside: false, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contents: 'drawer', contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available) };
   }
   const sizes = READER_ASIDES[layoutClass];
-  // In the apps a tablet reads at the tablet's measure however it is held or split (R1-167 device check): a Galaxy Tab
-  // S9 Ultra on its side is 1,690 wide (desktop by width) and was given 680, upright or in split screen 600, so every
-  // line moved when the window changed and the ink she had just written went into a card. One measure keeps the lines,
-  // and her ink over them. The web keeps 680 from 1,200 wide (it writes no ink).
-  const cap = MAX_WIDTH.reader[web ? layoutClass : 'tablet']!;
   // What the full column leaves beside it: a panel is never given more, so the note keeps its width (rule 3).
   const beside = width - cap - gutter * 2;
   // One line for the list and every panel: a window with nothing beside the note opens explanations and Ask Rx as the sheet.
@@ -148,6 +159,6 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);
   // A phone on its side (under 600 tall) keeps the phone's reader: no Contents (ADR-0013 §2).
   const contents = !web && height > 0 && height < TABLET_MIN_SIDE ? 'none' : room ? 'toggle' : 'drawer';
-  const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
+  const wideWidth = Math.max(contentWidth, Math.min(tableMax, available));
   return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides && !listHidden, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contents, contentsDrawer: contents === 'drawer', ...readerBar(width, columnLeft, contentWidth, contents !== 'none'), rx, rxWidth: 0 };
 }

@@ -24,7 +24,7 @@ class PointerToolModule : Module() {
 
     /** `x`, `y`: Gesture Handler's absolute point (dp from the content view); `withinMs`: how far back to look. */
     Function("toolAt") { x: Double, y: Double, withinMs: Double ->
-      Downs.toolAt(x.toFloat(), y.toFloat(), withinMs.toLong())
+      runCatching { Downs.toolAt(x.toFloat(), y.toFloat(), withinMs.toLong()) }.getOrDefault("unknown")
     }
 
     // A new or re-created activity has a new window: record its touches too.
@@ -34,7 +34,10 @@ class PointerToolModule : Module() {
   }
 
   private fun attach() {
-    val activity = appContext.currentActivity ?: return
-    activity.runOnUiThread { ToolCallback.attach(activity.window) }
+    // Never throws (R1-167 review M3): without the wrapper the pen answers `unknown` and falls back to its rules.
+    runCatching {
+      val activity = appContext.currentActivity ?: return
+      activity.runOnUiThread { ToolCallback.attach(activity.window) }
+    }
   }
 }

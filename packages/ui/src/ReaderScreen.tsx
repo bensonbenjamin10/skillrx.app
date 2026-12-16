@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents, type ReaderContentsValue } from './ContentsDrawer';
-import { READER_PILL, readerPillBottom } from './readerLayout';
+import { READER_PILL, readerPillBottom, topShift } from './readerLayout';
 import { SideSlot } from './SideSlot';
 import { ReaderListHidden, ReaderPanelOpen, useReaderLayout } from './useLayout';
 
@@ -129,9 +129,9 @@ function ReaderFrame({ children, background, header, strip, top, sections, listH
   const topHeight = useRef<number | null>(null);
   // The docked top came or went: the note moves by its height, so what was on screen stays where it was.
   const onTopLayout = (h: number) => {
-    const was = topHeight.current;
+    const y = topShift(topHeight.current, h, scrolled.current);
     topHeight.current = h;
-    if (was !== null && h !== was) scroller.current?.scrollTo({ y: Math.max(0, scrolled.current + h - was), animated: false });
+    if (y !== null) scroller.current?.scrollTo({ y, animated: false });
   };
   const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
   const page = (

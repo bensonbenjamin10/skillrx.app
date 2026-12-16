@@ -12,7 +12,7 @@ import type { InkPoint } from '@skillrx/contracts';
 export type PointerTool = 'stylus' | 'eraser' | 'finger' | 'palm' | 'mouse' | 'unknown';
 
 export interface ToolPort {
-  /** What landed at `abs` (window px, as Gesture Handler gives it) a moment ago. */
+  /** What landed at `abs` (dp from the content view, Gesture Handler's `absoluteX/Y`) a moment ago. */
   toolAt(abs: InkPoint): PointerTool;
 }
 
@@ -25,3 +25,37 @@ export const toolOf = (s: unknown): PointerTool => (typeof s === 'string' && TOO
 
 /** Nothing knows: iOS (Gesture Handler's type there is the touches' own), the web, a build without the module. */
 export const UNKNOWN_TOOLS: ToolPort = { toolAt: () => 'unknown' };
+
+/** The device module's two calls (Android's `modules/pointer-tool`). */
+export interface ToolModule {
+  install(): void;
+  toolAt(x: number, y: number, withinMs: number): string;
+}
+
+/**
+ * The port over the device module, unable to throw (R1-167 review M3): `install` runs at the module's first require and
+ * `toolAt` inside a gesture callback, where an uncaught error is fatal in a release build. A failure answers `unknown`,
+ * the pen's safe fallback, and is reported once (`fail`) with the error's name only. No module: `unknown` always.
+ */
+export function toolsOf(module: ToolModule | null, fail: (code: string, detail: string) => void): ToolPort {
+  if (!module) return UNKNOWN_TOOLS;
+  const name = (err: unknown) => (err instanceof Error ? err.name : 'UNKNOWN');
+  try {
+    module.install();
+  } catch (err) {
+    fail('READER_PEN_TOOL_INSTALL_FAILED', name(err));
+    return UNKNOWN_TOOLS;
+  }
+  let told = false;
+  return {
+    toolAt: (abs) => {
+      try {
+        return toolOf(module.toolAt(abs.x, abs.y, TOOL_WITHIN_MS));
+      } catch (err) {
+        if (!told) fail('READER_PEN_TOOL_FAILED', name(err));
+        told = true;
+        return 'unknown';
+      }
+    },
+  };
+}
