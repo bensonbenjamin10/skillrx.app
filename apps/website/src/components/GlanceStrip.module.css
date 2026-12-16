@@ -5,6 +5,9 @@
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (min-width: 600px) { .grid { padding-inline: var(--gutter-portrait); grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* With no live count (the API is down or nothing is live) three facts fill the row; on a phone the last spans it. */
+.three .fact:last-child { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--line); }
+@media (min-width: 600px) { .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .three .fact:last-child { grid-column: auto; border-top: 0; border-left: 1px solid var(--line); } }
 @media (min-width: 1024px) { .grid { padding-inline: max(var(--gutter-tablet), calc((100% - var(--content)) / 2)); } }
 .fact { min-width: 0; padding: 18px 14px; border-top: 1px solid var(--line); }
 .fact:nth-child(-n + 2) { border-top: 0; }

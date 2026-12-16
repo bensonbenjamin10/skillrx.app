@@ -13,7 +13,7 @@ export function GlanceStrip({ live }: { live: { value: string; label: string } |
   ];
   return (
     <div className={styles.band}>
-      <ul role="list" className={styles.grid}>
+      <ul role="list" className={facts.length === 3 ? `${styles.grid} ${styles.three}` : styles.grid}>
         {facts.map((f) => (
           <li key={f.value} className={styles.fact}>
             <span className={styles.value}>{f.value}</span> <span className={styles.label}>{f.label}</span>
