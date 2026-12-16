@@ -1,6 +1,9 @@
 import type { Entitlement, TopicMeter } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSubscribe } from '../checkout/useSubscribe';
+import { useSession } from '../session/context';
+import { keepMeter } from './lastMeter';
+import { useLimitDay } from './useLimitDay';
 import { readableIndex, showsMeter } from './model';
 import { useReadingMeter } from './useReadingMeter';
 
@@ -24,8 +27,16 @@ export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: 
   const quiet = useCallback((to: (() => void) | null) => {
     quietTo.current = to;
   }, []);
+  // The meter the reader last had is the Library's and Today's first frame when she goes back (review H2).
+  const who = useSession().doctor?.id;
+  useEffect(() => {
+    if (meter) keepMeter(who, meter);
+  }, [meter, who]);
   const readable = readableIndex(ids, meter, [furthest]);
   const [plansOpen, setPlansOpen] = useState(false);
+  // At the limit (or a refusal that opens the plans), Today's cards due, read once as it starts and given to the sheet
+  // and the stop, so neither grows (H1); the plans wait for it (`day` null), at most `LIMIT_HOLD_MS`.
+  const day = useLimitDay(meter?.state === 'limit' || plansOpen);
   const shown = useRef(false);
   const here = ids.indexOf(current ?? '');
   useEffect(() => {
@@ -65,5 +76,5 @@ export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: 
       reading.current = false;
     });
   }, [refresh]);
-  return { meter, moved, listening, quiet, furthest, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit, subscribe, subscribed, seenSubscribed };
+  return { meter, day, moved, listening, quiet, furthest, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit, subscribe, subscribed, seenSubscribed };
 }

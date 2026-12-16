@@ -271,7 +271,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
           {concepts.overlay}
           {myMarks.overlay}
           {pen.overlay}
-          <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
+          <PlansSheet open={m.plansOpen && m.day !== null} reason="limit" meter={m.meter} due={m.day?.due ?? null} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
@@ -290,7 +290,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
-      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
+      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} due={m.day?.due ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
       </NoteContexts></View>
     </ReaderScreen>

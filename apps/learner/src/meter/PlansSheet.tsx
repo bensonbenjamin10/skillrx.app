@@ -1,7 +1,7 @@
 import type { Meter, Plan } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Sheet, StatePanel, useSheetLayout } from '@skillrx/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { restoreLink } from '../checkout/restore';
 import { PlansNotice } from '../checkout/PlansNotice';
@@ -10,9 +10,8 @@ import { useHeldPlan } from '../checkout/useHeldPlan';
 import { useStorePrices } from '../checkout/useStorePrices';
 import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
-import { BUY_SOON, backLine, limitLead } from './limitView';
+import { backLine, buySoonLine, sheetLook, untilReset } from './limitView';
 import { LimitRecall } from './LimitRecall';
-import { useLimitDay } from './useLimitDay';
 import { PlanOption } from './PlanOption';
 import { PlansAction } from './PlansAction';
 import { usePlans } from './usePlans';
@@ -22,6 +21,11 @@ interface Props {
   /** `limit`: free time ran out in the reader (board "Limit"); `browse`: opened from Today's "Plans". */
   reason: 'limit' | 'browse';
   meter: Meter | null;
+  /**
+   * At the limit, today's cards due, from the caller that already read them (the Library's list, the reader), so the
+   * sheet's first frame is its last (review H1). Null: not known, and the sheet's middle is one skeleton until it is.
+   */
+  due?: number | null;
   onClose: () => void;
   /** At the limit, "Back to Today": leave the reader. "Not now" only ever closes the sheet. */
   onLeave?: () => void;
@@ -43,7 +47,7 @@ interface Props {
  * grant is shown that plan's line in place of the store's buy button (review H1: a store purchase would start a second
  * plan over it). Restore purchases is not offered to a doctor with an open plan of any kind (design pass F2).
  */
-export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
+export function PlansSheet({ open, reason, meter, due = null, onClose, onLeave, subscribe }: Props) {
   const d = useSheetLayout();
   const { load, retry } = usePlans(open);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -80,17 +84,25 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   // At the limit, which button leads (rules 5 to 7, D-89): Recall when cards are due, else the plan button where the
   // store sells; where it does not sell yet, a line and no button ("Checkout opens soon" is never a button).
   const limit = reason === 'limit';
-  const day = useLimitDay(open && limit);
-  const lead = limitLead(limit ? (day?.due ?? null) : 0, canBuy || waiting);
+  const look = sheetLook({ limit, due, canBuy, waiting, unreachable, held: !!heldLine });
   const label = waiting
     ? words.gettingPrices
     : busy
       ? subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…'
       : `Continue with ${plan?.name ?? 'a plan'}`;
   const renewal = storePrices && plan && planFigures ? renewalLine(plan.name, plan.period, planFigures.price, os) : null;
-  const foot = unreachable || heldLine || lead.buy === 'wait' ? null : waiting ? waitingFoot(Platform.OS, wide) : limit && !canBuy ? { lines: [BUY_SOON], links: false } : footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal });
+  const foot = look.foot === 'waiting' ? waitingFoot(Platform.OS, wide) : look.foot === 'buySoon' ? { lines: [buySoonLine(Platform.OS === 'web')], links: false } : look.foot === 'lines' ? footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal }) : null;
   // No Restore purchases over an open plan of any kind (design pass F2); "Not now" stays.
   const restore = subscribe.canRestore && !!data?.storeAvailable && !planOpen(held) ? restoreLink(phase, os) : null;
+  // The reset passing while the limit sheet is open: free reading is back, so the sheet goes (review L7).
+  const close = useRef(onClose);
+  close.current = onClose;
+  const resetsAt = limit && open ? (meter?.resetsAt ?? null) : null;
+  useEffect(() => {
+    if (!resetsAt) return;
+    const t = setTimeout(() => close.current(), untilReset(resetsAt, Date.now()));
+    return () => clearTimeout(t);
+  }, [resetsAt]);
 
   return (
     <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={title}>
@@ -98,13 +110,15 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
       <ScrollView contentContainerStyle={styles.content} bounces={false}>
         <Text accessibilityRole="header" style={[styles.title, limit && styles.titleLimit]}>{title}</Text>
         <Text style={[styles.body, wide && styles.bodyWide, limit && styles.centred]}>{body}</Text>
-        {limit && lead.recall && day ? <LimitRecall due={day.due} onLeave={onClose} /> : null}
-        {unreachable ? (
+        {look.recall === 'show' && due ? <LimitRecall due={due} onLeave={onClose} /> : null}
+        {look.recall === 'wait' ? (
+          <Plans load={{ state: 'loading' }} plans={[]} figures={{}} chosen={null} wide={wide} onChoose={setChosen} onRetry={retry} />
+        ) : unreachable ? (
           <PlansNotice announce="alert" title={words.unreachable.title} body={words.unreachable.body} action={{ label: 'Try again', onPress: prices.retry }} />
         ) : (
           <Plans load={load} plans={offered} figures={figures} chosen={choice} wide={wide} onChoose={setChosen} onRetry={retry} />
         )}
-        {data ? (
+        {data && look.recall !== 'wait' ? (
           <>
             {/* What a plan opens, as a checklist (never a run-on line): two columns on tablet and web, one on phones. */}
             {unreachable || limit ? null : (
@@ -123,9 +137,9 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
               label={label}
               canPress={canBuy && !!plan && !!planFigures && !waiting}
               onBuy={() => plan && subscribe.start(plan)}
-              showButton={!unreachable && (lead.buy === 'filled' || lead.buy === 'outlined')}
-              outlined={lead.buy === 'outlined'}
-              held={heldLine}
+              showButton={look.button !== null}
+              outlined={look.button === 'outlined'}
+              held={look.held ? heldLine : null}
               foot={foot}
             />
           </>

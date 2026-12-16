@@ -62,13 +62,16 @@ export function recallLabel(due: number, now: boolean): string {
 export const RECALL_FREE = 'Recall never uses your free minutes.';
 /** Rule 5's divider between Recall and the plans. */
 export const READ_ON = 'or read on with a plan';
-/** Rule 7: where the store does not sell yet, this line and no button ("Checkout opens soon" is never a button). */
-export const BUY_SOON = 'Buying a plan in the app opens soon.';
+/**
+ * Rule 7: where the store does not sell yet, this line and no button ("Checkout opens soon" is never a button). The
+ * spec's words are the app's; the web says "here", since it is not the app (review L4).
+ */
+export const buySoonLine = (web: boolean): string => (web ? 'Buying a plan here opens soon.' : 'Buying a plan in the app opens soon.');
 
 /**
  * Which button leads on the limit sheet (rules 5 to 7). Cards due: Recall leads (filled) and the plan button is
  * outlined. None due: the plan button leads (filled) where the store sells. Wherever it does not sell yet: no plan
- * button, only `BUY_SOON`. `due` null: the count is still coming, so nothing is drawn yet that might change.
+ * button, only `buySoonLine`. `due` null: the count is still coming, so nothing is drawn yet that might change.
  */
 export type BuyLook = 'filled' | 'outlined' | 'line' | 'wait';
 export function limitLead(due: number | null, canBuy: boolean): { recall: boolean; buy: BuyLook } {
@@ -82,7 +85,11 @@ export function limitLead(due: number | null, canBuy: boolean): { recall: boolea
  * and always opens (spine step 8). The Library's rows do not say which note is the taster, so it is known only while
  * Today offers it (the session's topic or the next one).
  */
-export function limitDayOf(t: Pick<Today, 'recall' | 'session' | 'next'> | null): { due: number; taster: string | null } {
+export interface LimitDay {
+  due: number;
+  taster: string | null;
+}
+export function limitDayOf(t: Pick<Today, 'recall' | 'session' | 'next'> | null): LimitDay {
   const topic = [t?.session?.topic, t?.next].find((x) => x?.taster) ?? null;
   return { due: t?.recall?.cards ?? 0, taster: topic?.slug ?? null };
 }
@@ -103,4 +110,63 @@ export function backLine(resetsAt: string | null): string {
 export function stopLine(nothingOpen: boolean, resetsAt: string | null): string {
   const back = backLine(resetsAt);
   return nothingOpen ? `${back}. This note opens then.` : `You finished this section. ${back}.`;
+}
+
+/**
+ * What the plans sheet draws in its middle and foot (rules 5 to 7, and the plans' own states). `recall`: Recall leads
+ * (`show`), or the count is not known yet (`wait`: the middle is one skeleton, so nothing is drawn that could change).
+ * `button`: the plan button and how it looks, or none. `held`: the doctor's open web plan or grant is said in the
+ * button's place, in browse and at the limit (review M3). `foot`: the lines under it.
+ */
+export interface SheetLook {
+  recall: 'show' | 'none' | 'wait';
+  button: 'filled' | 'outlined' | null;
+  held: boolean;
+  foot: 'waiting' | 'buySoon' | 'lines' | null;
+}
+export function sheetLook(o: { limit: boolean; due: number | null; canBuy: boolean; waiting: boolean; unreachable: boolean; held: boolean }): SheetLook {
+  if (o.limit && o.due === null) return { recall: 'wait', button: null, held: false, foot: null };
+  const lead = limitLead(o.limit ? o.due : 0, o.canBuy || o.waiting);
+  const recall = lead.recall ? 'show' : 'none';
+  if (o.unreachable) return { recall, button: null, held: false, foot: null };
+  if (o.held) return { recall, button: null, held: true, foot: null };
+  const button = lead.buy === 'filled' || lead.buy === 'outlined' ? lead.buy : null;
+  return { recall, button, held: false, foot: o.waiting ? 'waiting' : o.limit && !o.canBuy ? 'buySoon' : 'lines' };
+}
+
+/** Taps within this long past the reset open the note (the reader asks the server); later, a limit still said holds. */
+export const RESET_GRACE_MS = 60_000;
+/** How long the list waits for the meter and Today before it draws what it knows (the api-client retries for 30 s). */
+export const LIMIT_HOLD_MS = 4_000;
+const MAX_TIMER = 2_147_000_000;
+
+/** Milliseconds until the reset, at least 0 (the limit sheet closes then, review L7). */
+export const untilReset = (resetsAt: string, now: number): number => Math.min(MAX_TIMER, Math.max(0, Date.parse(resetsAt) - now));
+
+/**
+ * When the Library reads the meter again at the limit (review L1): a second past the reset; once it has passed and
+ * the server still says limit (this device's clock is ahead), again after 30 s, 60 s, 120 s and so on, at most 10 min.
+ * `tries`: reads made past this reset.
+ */
+export function nextReadIn(resetsAt: string, now: number, tries: number): number {
+  const ahead = Date.parse(resetsAt) - now;
+  if (ahead > 0) return Math.min(MAX_TIMER, ahead + 1000);
+  return Math.min(600_000, 30_000 * 2 ** Math.max(0, tries - 1));
+}
+
+/**
+ * The stop's buttons at the limit (rule 11): Recall (when cards are due) and See plans, drawn together once the count
+ * is known, so Recall is never put in above See plans (review H1). Null: the count is still coming.
+ */
+export function stopButtons(due: number | null): { recall: boolean; plans: true } | null {
+  return due === null ? null : { recall: due > 0, plans: true };
+}
+
+/** The top bar's time slot: "14 min left" in 76 (A21); at the limit "Back at 4 am" with a clock in one fixed width (L5). */
+export const TIME_SLOT = 76;
+export const BACK_SLOT = 112;
+export function barSlot(o: { listening: boolean; paused: boolean; backAt: string | null; minutesLeft: number }): { text: string; clock: boolean; width: number; lit: boolean } {
+  if (o.listening) return { text: o.paused ? 'Paused' : 'Listening', clock: false, width: TIME_SLOT, lit: true };
+  if (o.backAt) return { text: o.backAt, clock: true, width: BACK_SLOT, lit: false };
+  return { text: `${o.minutesLeft} min left`, clock: false, width: TIME_SLOT, lit: false };
 }

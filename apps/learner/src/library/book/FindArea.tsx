@@ -1,8 +1,9 @@
 import type { LibraryHome } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { LimitContext, type Gate } from '../limit/LimitContext';
 import { ChapterSheet } from './ChapterSheet';
 import { handWords } from '../../search/handoff';
 import { FindCard } from './FindCard';
@@ -22,14 +23,16 @@ export interface InPart {
   onTop: () => void;
 }
 
-/** A row, opened as a tap opens it. */
-export function openRow(row: FindRow, onChapter: (n: number) => void, wide = false, here?: InPart, onPeek?: (slug: string, part: number) => void): void {
+const ungated: Gate = (_slug, open) => open();
+
+/** A row, opened as a tap opens it; a note through `gate` (inside a part at the daily limit, the limit sheet; M1). */
+export function openRow(row: FindRow, onChapter: (n: number) => void, wide = false, here?: InPart, onPeek?: (slug: string, part: number) => void, gate: Gate = ungated): void {
   if (row.kind === 'section' && here && row.part === here.number) return here.onSection(row.number);
   // On two columns a note found previews beside the results, and Find stays (design pass M3, board LibFindWeb).
   if (row.kind === 'note' && wide && onPeek) return onPeek(row.slug, row.part);
   // On two columns a note is chosen in its part, beside the list (rule 8).
   if (row.kind === 'note' && wide && !onPeek) router.push({ pathname: '/library/part/[number]', params: { number: String(row.part), note: row.slug } });
-  else if (row.kind === 'note') openNote(row.slug);
+  else if (row.kind === 'note') gate(row.slug, () => openNote(row.slug));
   else if (row.kind === 'chapter') onChapter(row.number);
   else if (row.kind === 'section') openPart(row.part, row.number);
   else if (here && row.number === here.number) here.onTop();
@@ -37,15 +40,16 @@ export function openRow(row: FindRow, onChapter: (n: number) => void, wide = fal
 }
 
 /** What Enter (or Search on the keyboard) opens: the first result, as a tap would (rule 11, LibFindMore). */
-export function submitFind(find: ReturnType<typeof useFind>, query: string, onChapter: (n: number) => void, wide: boolean, here?: InPart, onPeek?: (slug: string, part: number) => void): void {
+export function submitFind(find: ReturnType<typeof useFind>, query: string, onChapter: (n: number) => void, wide: boolean, here?: InPart, onPeek?: (slug: string, part: number) => void, gate?: Gate): void {
   const first = find.contents && find.found ? findBlocks(find.contents, find.found, query, find.stateOf, new Set(), here?.number ?? null).find((b) => b.kind === 'row') : undefined;
-  if (first?.kind === 'row') openRow(first.row, onChapter, wide, here, onPeek);
+  if (first?.kind === 'row') openRow(first.row, onChapter, wide, here, onPeek, gate);
 }
 
 /**
  * Find's results under the field (boards LibFindPhone, LibFindTablet, LibFindMore): "Results for … in Harrison's 21e",
  * then the card. A note opens, a chapter with no note opens its card, a section opens its part at that section, a part
- * opens its page, a hit inside a note opens the note at that passage.
+ * opens its page, a hit inside a note opens the note at that passage. Inside a part every note opening goes through
+ * the part's daily-limit gate (`LimitContext`, review M1); Library-wide Find has none yet (a recorded follow-up).
  */
 export function FindArea({ query, book, parts, find, chapter, onChapter, here, wide = false, peeked = null, onPeek }: {
   query: string;
@@ -63,6 +67,7 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
   onPeek?: (slug: string, part: number) => void;
 }) {
   const inPart = here?.number ?? null;
+  const { gate } = useContext(LimitContext);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const { contents, found, stateOf } = find;
   const blocks = useMemo(() => (contents && found ? findBlocks(contents, found, query, stateOf, open, inPart) : []), [contents, found, query, stateOf, open, inPart]);
@@ -86,10 +91,10 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
         onRetry={find.retry}
         notes={find.notes}
         parts={parts}
-        onRow={(r) => openRow(r, onChapter, wide, here, onPeek)}
+        onRow={(r) => openRow(r, onChapter, wide, here, onPeek, gate)}
         lit={peeked}
         onMore={onMore}
-        onHit={(h) => openNote(h.topic.slug, h.anchor.block)}
+        onHit={(h) => gate(h.topic.slug, () => openNote(h.topic.slug, h.anchor.block))}
         onSeeAll={() => {
           handWords(query.trim());
           router.push({ pathname: '/search', params: { scope: 'notes' } });
@@ -105,7 +110,7 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
         onClose={() => onChapter(null)}
         onNote={(slug) => {
           onChapter(null);
-          openNote(slug);
+          gate(slug, () => openNote(slug));
         }}
         onShowInPart={card ? () => {
           onChapter(null);

@@ -1,7 +1,9 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Button, Skeleton } from '@skillrx/ui';
 import { router } from 'expo-router';
+import { useContext } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { LimitContext } from '../limit/LimitContext';
 import { NotePreview } from '../NotePreview';
 import { useLibraryPart } from './useBook';
 
@@ -10,17 +12,20 @@ const openNote = (slug: string) => router.push({ pathname: '/topic/[slug]', para
 /**
  * A note found by Find, previewed beside the results on two columns (board LibFindWeb, design pass M3): its part is
  * read (the same read as the part's own page, so going there costs nothing more) and the note's preview stands where
- * the pane is. Find stays as it was; ✕ puts the pane back.
+ * the pane is. Find stays as it was; ✕ puts the pane back. At the daily limit, inside a part, its Open goes through the
+ * part's gate and its foot is the limit's (rules 3 and 4; review M1).
  */
 export function FoundNote({ subject, part, slug, onClose }: { subject: string | null; part: number; slug: string; onClose: () => void }) {
   const { load, retry } = useLibraryPart(subject, part);
+  const { gate, preview } = useContext(LimitContext);
+  const open = () => gate(slug, () => openNote(slug));
   const note = load.state === 'ready' ? (load.data?.chapters.flatMap((c) => c.notes).find((n) => n.slug === slug) ?? null) : null;
-  if (note) return <NotePreview note={note} onOpen={() => openNote(slug)} onClose={onClose} />;
+  if (note) return <NotePreview note={note} onOpen={open} onClose={onClose} limit={preview(slug)} />;
   if (load.state === 'failed' || (load.state === 'ready' && !note))
     return (
       <View style={styles.quiet}>
         <Text style={styles.muted}>Couldn’t show this note here just now.</Text>
-        <Button variant="link" label="Open the note" onPress={() => openNote(slug)} />
+        <Button variant="link" label="Open the note" onPress={open} />
         {load.state === 'failed' ? <Button variant="link" label="Try again" onPress={retry} /> : null}
       </View>
     );

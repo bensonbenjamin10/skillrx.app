@@ -9,6 +9,8 @@ interface Props {
   cut: boolean;
   upTo: number | null;
   resetsAt: string | null;
+  /** At the limit, today's cards due; null while the count is still coming. */
+  due: number | null;
   onPlans: () => void;
   finish: FinishState;
   finishedBefore: boolean;
@@ -22,10 +24,10 @@ interface Props {
  * The reader's own end of the note: where it stops at the limit, or "That's the note" and Finish topic. While Listen's
  * card stands it steps aside but keeps its room, so the page does not move when the card arrives (re-walk N1).
  */
-export function ReaderEnd({ cut, upTo, resetsAt, onPlans, finish, finishedBefore, onFinish, note, away }: Props) {
+export function ReaderEnd({ cut, upTo, resetsAt, due, onPlans, finish, finishedBefore, onFinish, note, away }: Props) {
   return (
     <Reserved away={away}>
-      {cut ? <LimitEnd nothingOpen={(upTo ?? -1) < 0} resetsAt={resetsAt} onPlans={onPlans} /> : <NoteEnd finish={finish} finishedBefore={finishedBefore} onFinish={onFinish} note={note} />}
+      {cut ? <LimitEnd nothingOpen={(upTo ?? -1) < 0} resetsAt={resetsAt} due={due} onPlans={onPlans} /> : <NoteEnd finish={finish} finishedBefore={finishedBefore} onFinish={onFinish} note={note} />}
     </Reserved>
   );
 }

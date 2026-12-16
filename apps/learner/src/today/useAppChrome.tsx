@@ -23,20 +23,21 @@ export function useAppChrome(
   name: string | null,
   onSwitched: () => void,
   onSubscribed?: () => void,
-): { nav: (kind: NavKind) => ReactNode; sheets: ReactNode; banner: ReactNode; openSwitch: () => void; openLimit: (meter: Meter) => void } {
+): { nav: (kind: NavKind) => ReactNode; sheets: ReactNode; banner: ReactNode; openSwitch: () => void; openLimit: (meter: Meter, due: number) => void } {
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [plans, setPlans] = useState(false);
   const [subscribed, setSubscribed] = useState<Entitlement | null>(null);
   const openSwitch = useCallback(() => setSwitching(true), []);
-  // At the daily limit the same sheet opens as the limit sheet (R1-179, D-89), with the server's meter; else as the plans.
-  const [limit, setLimit] = useState<Meter | null>(null);
+  // At the daily limit the same sheet opens as the limit sheet (R1-179, D-89), with the server's meter and the cards due
+  // the page already read (so its first frame is final, review H1); else as the plans.
+  const [limit, setLimit] = useState<{ meter: Meter; due: number } | null>(null);
   const openPlans = useCallback(() => {
     setLimit(null);
     setPlans(true);
   }, []);
-  const openLimit = useCallback((m: Meter) => {
-    setLimit(m);
+  const openLimit = useCallback((meter: Meter, due: number) => {
+    setLimit({ meter, due });
     setPlans(true);
   }, []);
   const reload = useRef(onSubscribed);
@@ -57,7 +58,8 @@ export function useAppChrome(
       <PlansSheet
         open={plans}
         reason={limit ? 'limit' : 'browse'}
-        meter={limit}
+        meter={limit?.meter ?? null}
+        due={limit?.due ?? null}
         onClose={() => setPlans(false)}
         onLeave={limit ? () => {
           setPlans(false);

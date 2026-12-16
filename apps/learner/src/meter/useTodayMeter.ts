@@ -2,6 +2,7 @@ import type { Meter } from '@skillrx/contracts';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useSession } from '../session/context';
+import { heldMeter, keepMeter } from './lastMeter';
 import { meterHolds, readTodayMeter } from './model';
 
 /**
@@ -13,9 +14,11 @@ import { meterHolds, readTodayMeter } from './model';
  * true. It is a hint on Today; the reader and the server decide. Only the latest read may set it.
  */
 export function useTodayMeter(): { meter: Meter | null; settled: boolean; reload: () => void } {
-  const { client } = useSession();
-  const [meter, setMeter] = useState<Meter | null>(null);
-  const [settled, setSettled] = useState(false);
+  const { client, doctor } = useSession();
+  const who = doctor?.id;
+  // The first frame starts from the last meter any screen read, while it still holds (shared, review H2).
+  const [meter, setMeter] = useState<Meter | null>(() => heldMeter(who));
+  const [settled, setSettled] = useState(() => meter !== null);
   const seq = useRef(0);
   /** The last answer and when it came. */
   const last = useRef<{ meter: Meter | null; at: number } | null>(null);
@@ -23,10 +26,11 @@ export function useTodayMeter(): { meter: Meter | null; settled: boolean; reload
     const mine = ++seq.current;
     void readTodayMeter(() => client.billing.meter(), () => seq.current === mine, (m) => {
       last.current = { meter: m, at: Date.now() };
+      if (m) keepMeter(who, m);
       setMeter(m);
       setSettled(true);
     });
-  }, [client]);
+  }, [client, who]);
   useFocusEffect(
     useCallback(() => {
       const now = Date.now();

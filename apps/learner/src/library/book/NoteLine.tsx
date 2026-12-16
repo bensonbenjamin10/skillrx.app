@@ -37,7 +37,8 @@ export function NoteLine({ note, hideHighYield, onPress, selected }: { note: Lib
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={web && picks ? `${label} ${hint}.` : label}
+      // The reset time is in the label whenever the chip shows: the chip is hidden, and the web reads no hint (L6).
+      accessibilityLabel={web && picks ? `${label}${until && !hint.startsWith('Opens') ? ` Opens at ${until}.` : ''} ${hint}.` : until && web ? `${label} Opens at ${until}.` : label}
       accessibilityHint={hint}
       accessibilityState={web ? undefined : { selected: !!selected }}
       {...(web && picks ? { 'aria-controls': PREVIEW_ID } : null)}

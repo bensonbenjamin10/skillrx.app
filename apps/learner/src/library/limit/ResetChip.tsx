@@ -16,6 +16,6 @@ export function ResetChip({ label }: { label: string }) {
 }
 
 const styles = StyleSheet.create({
-  chip: { flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingVertical: 3, paddingHorizontal: space.sm, borderRadius: radius.pill, backgroundColor: color.meterTint },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingVertical: space.xs, paddingHorizontal: space.sm, borderRadius: radius.pill, backgroundColor: color.meterTint },
   text: { fontFamily: font.uiMedium, fontSize: type.small.size, lineHeight: type.small.line, color: color.textSecondary },
 });

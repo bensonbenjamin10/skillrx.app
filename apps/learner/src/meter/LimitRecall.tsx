@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
   box: { gap: space.md },
   recall: { gap: space.xs },
   small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, textAlign: 'center' },
-  split: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  split: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   rule: { flex: 1, height: 1, backgroundColor: color.border },
 });
