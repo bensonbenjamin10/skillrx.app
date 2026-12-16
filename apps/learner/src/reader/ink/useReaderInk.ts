@@ -8,6 +8,8 @@ interface Place {
   placed: boolean;
   current: string | null;
   keepInView: (id: string) => void;
+  /** Whether a block is on screen or near it: its ink is drawn first when the window changes (R1-175). */
+  nearView?: (id: string) => boolean;
 }
 
 /**
@@ -32,6 +34,7 @@ export function useReaderInk(slug: string, version: number, blocks: readonly Blo
     [set],
   );
   const off = pref.shown === false;
-  const source = useMemo(() => (ink.source ? { ...ink.source, off, show } : null), [ink.source, off, show]);
+  const near = useCallback((id: string) => place.current.nearView?.(id) ?? true, []);
+  const source = useMemo(() => (ink.source ? { ...ink.source, off, show, near } : null), [ink.source, off, show, near]);
   return { source, shown: pos.placed && ink.ready && pref.shown !== null };
 }

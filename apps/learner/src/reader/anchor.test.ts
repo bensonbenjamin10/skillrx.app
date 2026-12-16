@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { anchorAtTop, anchoredY, anchorOfBlock, nearView } from './anchor';
+
+const ids = ['a', 'b', 'c', 'd'];
+const heights = new Map([
+  ['a', 120],
+  ['b', 300],
+  ['c', 80],
+  ['d', 500],
+]);
+
+describe('her place held through a window change (R1-175)', () => {
+  it('takes the block the view’s top cuts and how far into it the top is', () => {
+    // Column from 100: a 100–220, b 220–520, c 520–600, d 600–1100.
+    expect(anchorAtTop(ids, heights, 100, 300)).toEqual({ id: 'b', into: 80, height: 300 });
+    expect(anchorAtTop(ids, heights, 100, 220)).toEqual({ id: 'b', into: 0, height: 300 });
+    expect(anchorAtTop(ids, heights, 100, 1099)).toEqual({ id: 'd', into: 499, height: 500 });
+  });
+
+  it('takes none while the note’s head is at the top of the view, or a block above is unmeasured', () => {
+    expect(anchorAtTop(ids, heights, 100, 0)).toBeNull();
+    expect(anchorAtTop(ids, heights, 100, 60)).toBeNull();
+    expect(anchorAtTop(ids, new Map([['a', 120]]), 100, 300)).toBeNull();
+    expect(anchorAtTop(ids, heights, 100, 5000)).toBeNull();
+  });
+
+  it('the tablet turned: the head above the column grew (the trust line came into the note), the same words stay at the top', () => {
+    const a = anchorAtTop(ids, heights, 100, 300)!;
+    // The trust line adds 44 above the column; no block re-wraps (one measure both ways).
+    expect(anchoredY(a, ids, heights, 144)).toBe(344);
+    // And back.
+    expect(anchoredY(anchorAtTop(ids, heights, 144, 344)!, ids, heights, 100)).toBe(300);
+  });
+
+  it('blocks above re-wrapped to other heights: the anchor block’s new top carries the place', () => {
+    const a = anchorAtTop(ids, heights, 0, 460)!;
+    expect(a).toEqual({ id: 'c', into: 40, height: 80 });
+    const rewrapped = new Map([...heights, ['a', 200], ['b', 400]]);
+    expect(anchoredY(a, ids, rewrapped, 0)).toBe(640);
+  });
+
+  it('the anchor block itself re-wrapped: the same share of it stays above the view’s top, never past its foot', () => {
+    const a = anchorAtTop(ids, heights, 0, 270)!;
+    expect(a).toEqual({ id: 'b', into: 150, height: 300 });
+    expect(anchoredY(a, ids, new Map([...heights, ['b', 600]]), 0)).toBe(120 + 300);
+    expect(anchoredY({ id: 'b', into: 299, height: 300 }, ids, new Map([...heights, ['b', 100]]), 0)).toBe(120 + 99);
+  });
+
+  it('waits while the anchor block or one above it is not measured again', () => {
+    expect(anchoredY({ id: 'c', into: 10, height: 80 }, ids, new Map([['a', 120]]), 0)).toBeUndefined();
+  });
+
+  it('a block held below the view’s top (a panel opening, M4) keeps its distance from it, whatever its height', () => {
+    const a = anchorOfBlock(ids, heights, 0, 300, 'c')!;
+    expect(a).toEqual({ id: 'c', into: -120, height: 80 });
+    expect(anchoredY(a, ids, new Map([...heights, ['b', 360], ['c', 160]]), 0)).toBe(480 + -120);
+    expect(anchorOfBlock(ids, new Map(), 0, 300, 'c')).toBeNull();
+  });
+
+  it('never scrolls above the top', () => {
+    expect(anchoredY({ id: 'a', into: -400, height: 120 }, ids, heights, 0)).toBe(0);
+  });
+
+  it('draws the blocks on screen and a screen either side first; unknown counts as near', () => {
+    // View 400 tall at 1000 on a long column: near is 600–1800.
+    const long = ['a', 'b', 'c', 'd', 'e', 'f'];
+    const h = new Map(long.map((id) => [id, 400] as const));
+    expect(long.filter((id) => nearView(long, h, 0, 1000, 400, id))).toEqual(['b', 'c', 'd', 'e']);
+    expect(nearView(long, h, 0, 1000, 0, 'a')).toBe(true);
+    expect(nearView(long, new Map(), 0, 1000, 400, 'f')).toBe(true);
+  });
+});

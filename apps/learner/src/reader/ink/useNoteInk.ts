@@ -51,6 +51,8 @@ export interface NoteInkSource {
   off?: boolean;
   /** Turns "Show my ink" on or off, her reading place held through it. */
   show?: (on: boolean) => void;
+  /** Whether a block is on screen or near it now (R1-175): a re-measured ink layer there is drawn first. */
+  near?: (block: string) => boolean;
 }
 
 const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'UNKNOWN');

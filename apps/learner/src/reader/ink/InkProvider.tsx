@@ -9,6 +9,7 @@ import { createRegistry } from './registry';
 import { MarginNoteOpen, type OpenedMargin } from './MarginNoteOpen';
 import { focusAfterSettle, shownPlan, type InkSize } from './plan';
 import { SETTLED_WORDS, type InkSettle } from './settle';
+import { takeSizes } from './sizes';
 import { useInkHere } from './useInkHere';
 import type { NoteInkSource } from './useNoteInk';
 
@@ -25,12 +26,30 @@ const FOCUS_BACK_MS = 350;
 export function InkProvider({ source, children }: { source: NoteInkSource; children: ReactNode }) {
   const here = useInkHere();
   const [sizes, setSizes] = useState<ReadonlyMap<string, InkSize>>(() => new Map());
+  // Ink layers measured again (R1-175): those on screen at once, the rest a frame later, so she sees hers first.
+  const held = useRef(sizes);
+  const waiting = useRef(new Map<string, InkSize>());
+  const frame = useRef<number | null>(null);
+  const nearRef = useRef(source.near);
+  nearRef.current = source.near;
   const measure = useCallback((block: string, s: InkSize) => {
-    setSizes((m) => {
-      const was = m.get(block);
-      return was && was.width === s.width && was.height === s.height ? m : new Map(m).set(block, s);
+    const take = (measured: ReadonlyMap<string, InkSize>, near?: (b: string) => boolean) => {
+      const r = takeSizes(held.current, measured, near);
+      if (r.sizes !== held.current) setSizes((held.current = r.sizes));
+      return r.rest;
+    };
+    waiting.current.delete(block);
+    const rest = take(new Map([[block, s]]), nearRef.current);
+    for (const [b, x] of rest) waiting.current.set(b, x);
+    if (!waiting.current.size || frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      const all = waiting.current;
+      waiting.current = new Map();
+      take(all);
     });
   }, []);
+  useEffect(() => () => void (frame.current !== null && cancelAnimationFrame(frame.current)), []);
   const { blocks, every, stale, settle: send, origins, rows, targets, pen } = source;
   // With the pen, this session's strokes join her saved ink here, so a stroke redraws the ink and not the reader (M2).
   const lines = usePenLines(source.lines, pen);
