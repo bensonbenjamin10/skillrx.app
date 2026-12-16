@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ENV, grantsEnabled, type Env } from '../../config/env';
+import { log } from '../../platform/log';
 import { ContentModule } from '../content';
 import { PathCoreModule } from '../path';
 import { BILLING_CONFIG, billingConfig } from './service/config';
@@ -23,6 +24,14 @@ import { ReadingAccessService } from './service/reading-access.service';
 import { WebhooksService } from './service/webhooks.service';
 import { BillingEraser } from './repository/eraser.repository';
 
+/** Whether admins may grant plans here; switched on in production, it says so once at boot (PR 217 review, m3). */
+function grantsSwitch(env: Env): boolean {
+  const on = grantsEnabled(env);
+  if (on && env.APP_ENV === 'production')
+    log.warn('BILLING_GRANTS_ON_IN_PRODUCTION', 'admins can grant plans without payment on this production server (ADMIN_GRANTS_ENABLED=true)');
+  return on;
+}
+
 /**
  * Owns plans, the reading meter and its credit ledger, and entitlements. Reads the doctor's zone and the taster through
  * path's core module and the live note's blocks through content's service. Learning asks ReadingAccessService before
@@ -44,7 +53,7 @@ import { BillingEraser } from './repository/eraser.repository';
     { provide: METER_STORE, useClass: DrizzleMeterStore },
     { provide: ENTITLEMENTS, useClass: DrizzleEntitlements },
     { provide: PLAN_GRANTS, useClass: DrizzlePlanGrants },
-    { provide: GRANTS_ENABLED, inject: [ENV], useFactory: (env: Env) => grantsEnabled(env) },
+    { provide: GRANTS_ENABLED, inject: [ENV], useFactory: grantsSwitch },
     AdminGrantsService,
     BillingEraser,
     AccountPlanService,

@@ -48,7 +48,10 @@ async function tail(c: Conn, doctorId: string, now: Date): Promise<PlanTail | nu
  * After a web plan is cut from `oldEnd` back to `newEnd`, the web plans queued after it without a gap (each starting
  * where the one before ended) move earlier by what was cut, and take the day of their new end as their anchor (review
  * M1, L4). A plan after a gap (another source's plan between them) stays where it is, and the chain never moves into
- * a store or support plan's period: it starts no earlier than the end of an open one that covers the cut time.
+ * another open plan's period: it starts no earlier than the end of any open plan but the cut one that covers the cut
+ * time. Any source counts: a grant runs beside a web plan already running, so after a grant is revoked the web plan
+ * queued after it moves to the end of that running web plan, not on top of it (PR 217 review, M1). For a refund this
+ * changes nothing: the web plans before the cut one in its chain end at or before its new end.
  */
 export async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd: Date, oldEnd: Date, now: Date): Promise<void> {
   const [cover] = await tx
@@ -57,7 +60,7 @@ export async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd
     .where(
       and(
         eq(entitlements.doctorId, doctorId),
-        ne(entitlements.source, 'web'),
+        ne(entitlements.id, cutId),
         inArray(entitlements.status, [...OPEN_STATUSES]),
         lt(entitlements.periodStart, oldEnd),
         gt(entitlements.periodEnd, newEnd),

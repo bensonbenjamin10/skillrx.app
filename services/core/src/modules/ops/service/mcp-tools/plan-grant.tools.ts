@@ -79,7 +79,7 @@ const grant = writeTool({
   name: 'grant_plan',
   title: 'Give an account a plan',
   description:
-    'Gives the account with this number a plan (e.g. yearly or monthly) without payment, for testing: from the moment the admin confirms, for the plan’s period unless `days` or `until` (a date, YYYY-MM-DD, India time) says otherwise. Needs a reason. The app treats it as a paid plan; revoke_grant ends it. Refused where the server does not allow grants (production). The admin confirms on the card.',
+    'Gives the account with this number a plan (e.g. yearly or monthly) without payment, for testing: from the moment the admin confirms until the end date shown on the card (the plan’s period from when the card is made, unless `days` or `until`, a date, YYYY-MM-DD, India time, says otherwise). Needs a reason. The app treats it as a paid plan; revoke_grant ends it. Refused where the server does not allow grants (production). The admin confirms on the card.',
   capability: 'doctors.write',
   tier: 'live',
   input: z.object({
@@ -108,9 +108,9 @@ const grant = writeTool({
         { label: 'Until', value: when(end.toISOString()) },
         { label: 'Reason', value: input.reason },
       ],
-      impact: 'They read without the daily limit until the end date, on every device, as with a paid plan. No money is taken and nothing renews.',
+      impact: 'They read without the daily limit until the end date, on every device, as with a paid plan. No money is taken and nothing renews. A plan they buy on the web meanwhile starts only after the grant ends.',
       warnings: [
-        'Only for testing or support: this plan is not paid for.',
+        'Only for testing or support: this plan is not paid for. Check the name and the last four digits are the person you mean.',
         ...(paid ? [`They already have ${planNow(p)}. The grant runs beside it; a later purchase starts after the grant ends.`] : []),
         ...(p.grants.length ? [`They already have ${p.grants.length} open grant${p.grants.length === 1 ? '' : 's'}; revoke_grant ends all of them.`] : []),
       ],

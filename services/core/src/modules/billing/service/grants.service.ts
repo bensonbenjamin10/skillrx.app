@@ -58,6 +58,10 @@ export class AdminGrantsService {
     if (!(await this.directory.exists(doctorId))) throw new AppError('NOT_FOUND', 'No such doctor.');
     if (await this.directory.closing(doctorId)) throw new AppError('ACCOUNT_CLOSING', 'This account is set to be deleted. Nothing is granted to it.');
     const outcome = await this.grants.grant({ grantId: body.grantId, doctorId, plan: plan.id, end, now, by: { adminId, reason: body.reason, traceId: currentTraceId() } });
+    if (outcome === 'conflict') {
+      log.warn('BILLING_GRANT_ID_REUSED', 'a plan grant reused the id of another grant; nothing was granted', { doctorId, adminId });
+      throw new AppError('CONFLICT', 'This grantId was already used for another account or plan. Nothing was granted.', [{ path: 'grantId', message: 'already used' }]);
+    }
     if (outcome === 'granted') log.info('BILLING_GRANT_CREATED', 'an admin granted a plan', { doctorId, adminId, plan: plan.id, periodEnd: end.toISOString(), phoneLast4: await this.last4(doctorId) });
     return this.result(doctorId, outcome, 0, now);
   }

@@ -5,7 +5,9 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Env } from '../src/config/env';
+import type { StoreEvent } from '../src/modules/billing/domain/subscription';
 import { ENTITLEMENTS, type Entitlements } from '../src/modules/billing/repository/entitlements';
+import { DOCTOR_ERASERS, type DoctorEraser } from '../src/platform/erasure';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -21,7 +23,7 @@ type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-ex
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const phone = (n: number) => `+9170${n}${run.slice(1)}`;
+const phone = (n: number) => (n < 10 ? `+9170${n}${run.slice(1)}` : `+9198${n - 10}${run.slice(1)}`);
 const ADMIN = phone(0);
 const NOBODY = `+9170${9}${run.slice(1)}`; // never signs in
 const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
@@ -234,5 +236,77 @@ describe('grant_plan and revoke_grant, through the connector', () => {
     expect(code(await call('POST', `/v1/admin/doctors/${randomUUID()}/plan-grants`, { grantId: randomUUID(), plan: 'yearly', endsAt: at(5), reason: 'testing' }, admin.access))).toEqual([404, 'NOT_FOUND']);
     expect(refused(await tool('grant_plan', { phone: d.phone, plan: 'lifetime', reason: 'testing premium' }))).toEqual([true, 'MCP_UNKNOWN_PLAN']);
     expect(await sql`select 1 from billing.entitlements where doctor_id = ${d.id}`).toHaveLength(0);
+  });
+});
+
+describe('grants beside other plans, reuse of a grantId, and erasure (PR 217 review, M1, m1, m4)', () => {
+  const grantVia = (doctorId: string, b: Json) =>
+    call('POST', `/v1/admin/doctors/${doctorId}/plan-grants`, { grantId: randomUUID(), plan: 'yearly', endsAt: new Date(Date.now() + 365 * DAY).toISOString(), reason: 'support', ...b }, admin.access);
+  const revokeVia = (doctorId: string) => call('POST', `/v1/admin/doctors/${doctorId}/plan-grants/revoke`, { reason: 'support done' }, admin.access);
+  const buyWeb = async (doctorId: string) => {
+    const store = app.get<Entitlements>(ENTITLEMENTS);
+    const orderId = `order_${randomUUID()}`;
+    await store.createCheckout({ orderId, doctorId, plan: 'monthly', amountPaise: 49_900, currency: 'INR', provider: 'dev' });
+    expect(await store.grantWeb({ orderId, paymentId: `pay_${randomUUID()}`, period: 'month', now: new Date() })).toBe('granted');
+    return orderId;
+  };
+  const period = async (ref: string) => {
+    const [r] = await sql`select status, period_start, period_end from billing.entitlements where external_ref = ${ref}`;
+    return { status: r!.status as string, start: (r!.period_start as Date).getTime(), end: (r!.period_end as Date).getTime() };
+  };
+
+  it('M1: a web plan bought after a grant that ran beside a paid web plan moves to that paid plan’s end on revoke, not on top of it', async () => {
+    const d = await doctor(7, 'Paid Then Granted');
+    const w1 = await buyWeb(d.id);
+    expect((await grantVia(d.id, {})).json.outcome).toBe('granted');
+    const w2 = await buyWeb(d.id);
+    const [grant] = await sql`select period_end from billing.entitlements where doctor_id = ${d.id} and source = 'grant'`;
+    expect((await period(w2)).start).toBe((grant!.period_end as Date).getTime());
+    expect((await revokeVia(d.id)).json).toMatchObject({ outcome: 'revoked', ended: 1 });
+    const [a, b] = [await period(w1), await period(w2)];
+    expect(b.start).toBe(a.end); // no paid time lost: W2 follows W1
+    expect(b.end - b.start).toBeGreaterThan(27 * DAY);
+    expect(await seen(d.access)).toMatchObject({ active: true, source: 'web', meter: 'unlimited' });
+  });
+
+  it('a grant beside a running store plan: on revoke, a web plan queued after the grant moves to the store plan’s end, and the store plan is untouched', async () => {
+    const d = await doctor(8, 'Store Then Granted');
+    const repo = app.get<Entitlements>(ENTITLEMENTS);
+    const ref = `otx-${randomUUID()}`;
+    const now = new Date();
+    const storeEnd = new Date(now.getTime() + 10 * DAY);
+    const e: StoreEvent = { eventId: randomUUID(), type: 'INITIAL_PURCHASE', kind: 'purchase', doctorId: d.id, productId: 'skillrx_monthly', ref, periodEnd: storeEnd, at: now, sandbox: false, transferredFrom: [], transferredTo: [], store: null, summary: {} };
+    expect(await repo.applyStore(e, 'monthly', now, { provider: 'revenuecat', eventId: e.eventId, type: 'test', doctorId: d.id, ref, payload: {} })).toBe('granted');
+    const before = await period(ref);
+    expect((await grantVia(d.id, { endsAt: new Date(now.getTime() + 30 * DAY).toISOString() })).json.outcome).toBe('granted');
+    const w = await buyWeb(d.id);
+    expect((await revokeVia(d.id)).json).toMatchObject({ outcome: 'revoked', ended: 1 });
+    expect(await period(ref)).toEqual(before);
+    expect((await period(w)).start).toBe(storeEnd.getTime());
+    expect(await seen(d.access)).toMatchObject({ active: true, source: 'store' });
+  });
+
+  it('m1: a grantId used for one account is refused for another account or another plan (409 CONFLICT); a true repeat is `already`', async () => {
+    const [a, b] = [await doctor(10, 'First Holder'), await doctor(11, 'Second Asker')];
+    const grantId = randomUUID();
+    expect((await grantVia(a.id, { grantId })).json.outcome).toBe('granted');
+    const other = await grantVia(b.id, { grantId });
+    expect(code(other)).toEqual([409, 'CONFLICT']);
+    expect(await sql`select 1 from billing.entitlements where doctor_id = ${b.id}`).toHaveLength(0);
+    expect(await sql`select 1 from billing.grant_audit where doctor_id = ${b.id}`).toHaveLength(0);
+    expect(code(await grantVia(a.id, { grantId, plan: 'monthly' }))).toEqual([409, 'CONFLICT']);
+    expect((await grantVia(a.id, { grantId })).json.outcome).toBe('already');
+    expect(await sql`select 1 from billing.grant_audit where doctor_id = ${a.id}`).toHaveLength(1);
+  });
+
+  it('erasure removes the doctor’s grant_audit rows (with the admin’s reason) and keeps the grant’s entitlement row', async () => {
+    const d = await doctor(12, 'Erased Later');
+    expect((await grantVia(d.id, { reason: 'a reason that names them' })).json.outcome).toBe('granted');
+    expect((await revokeVia(d.id)).json.outcome).toBe('revoked');
+    expect(await sql`select reason from billing.grant_audit where doctor_id = ${d.id}`).toHaveLength(2);
+    const billing = app.get<DoctorEraser[]>(DOCTOR_ERASERS).find((x) => x.context === 'billing')!;
+    expect(await billing.erase(d.id)).toBeGreaterThanOrEqual(2);
+    expect(await sql`select 1 from billing.grant_audit where doctor_id = ${d.id}`).toHaveLength(0);
+    expect((await sql`select source, status from billing.entitlements where doctor_id = ${d.id}`).map((r) => [r.source, r.status])).toEqual([['grant', 'expired']]);
   });
 });

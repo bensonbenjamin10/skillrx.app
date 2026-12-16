@@ -10,7 +10,7 @@ const NOW = new Date('2026-12-16T06:00:00Z');
 const DAY = 86_400_000;
 const free: EntitlementResponse = { entitlement: { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false, yourPlan: null };
 
-function setup(o: { enabled?: boolean; exists?: boolean; closing?: boolean; outcome?: 'granted' | 'already'; ended?: number } = {}) {
+function setup(o: { enabled?: boolean; exists?: boolean; closing?: boolean; outcome?: 'granted' | 'already' | 'conflict'; ended?: number } = {}) {
   const calls: string[] = [];
   const grants: PlanGrants = {
     open: async () => [{ id: 'g1', plan: 'yearly', periodStart: NOW, periodEnd: new Date(NOW.getTime() + 365 * DAY) }],
@@ -42,6 +42,12 @@ describe('AdminGrantsService', () => {
     const r = await svc.grant('admin', DOCTOR, body(), NOW);
     expect([r.outcome, r.ended, calls]).toEqual(['granted', 0, [`grant:yearly:${body().endsAt}:testing`]]);
     expect((await setup({ outcome: 'already' }).svc.grant('admin', DOCTOR, body(), NOW)).outcome).toBe('already');
+  });
+
+  it('refuses a grantId already used for another account or plan with CONFLICT (PR 217 review, m1)', async () => {
+    const err = await setup({ outcome: 'conflict' }).svc.grant('admin', DOCTOR, body(), NOW).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(AppError);
+    expect([(err as AppError).code, (err as AppError).issues?.[0]?.path]).toEqual(['CONFLICT', 'grantId']);
   });
 
   it('refuses with grants off, an unknown plan or account, a closing account, or an end out of range; writes nothing', async () => {

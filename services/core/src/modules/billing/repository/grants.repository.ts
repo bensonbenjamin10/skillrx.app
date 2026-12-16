@@ -24,7 +24,7 @@ export class DrizzlePlanGrants implements PlanGrants {
       .orderBy(asc(entitlements.periodStart));
   }
 
-  grant(input: { grantId: string; doctorId: string; plan: string; end: Date; now: Date; by: GrantActor }): Promise<'granted' | 'already'> {
+  grant(input: { grantId: string; doctorId: string; plan: string; end: Date; now: Date; by: GrantActor }): Promise<'granted' | 'already' | 'conflict'> {
     return this.handle.db.transaction(async (tx) => {
       await lock(tx, input.doctorId);
       const [row] = await tx
@@ -43,7 +43,15 @@ export class DrizzlePlanGrants implements PlanGrants {
         })
         .onConflictDoNothing()
         .returning({ id: entitlements.id });
-      if (!row) return 'already';
+      if (!row) {
+        // The grantId was used before: the same grant sent again, or another grant under its id (PR 217 review, m1).
+        const [was] = await tx
+          .select({ doctorId: entitlements.doctorId, plan: entitlements.plan })
+          .from(entitlements)
+          .where(and(eq(entitlements.source, 'grant'), eq(entitlements.externalRef, input.grantId)))
+          .limit(1);
+        return was && was.doctorId === input.doctorId && was.plan === input.plan ? 'already' : 'conflict';
+      }
       await tx.insert(grantAudit).values({ at: input.now, action: 'grant', doctorId: input.doctorId, entitlementId: row.id, plan: input.plan, periodStart: input.now, periodEnd: input.end, ...audit(input.by) });
       return 'granted';
     });

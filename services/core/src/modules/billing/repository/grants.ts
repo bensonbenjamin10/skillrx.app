@@ -22,9 +22,10 @@ export interface PlanGrants {
   open(doctorId: string, now: Date): Promise<OpenGrant[]>;
   /**
    * Writes an entitlement (source 'grant', external_ref = `grantId`) from `now` to `end`. `already` when this grantId
-   * was granted before: nothing changes.
+   * was granted before to the same doctor and plan; `conflict` when it was used for another doctor or plan. Either
+   * way nothing changes.
    */
-  grant(input: { grantId: string; doctorId: string; plan: string; end: Date; now: Date; by: GrantActor }): Promise<'granted' | 'already'>;
+  grant(input: { grantId: string; doctorId: string; plan: string; end: Date; now: Date; by: GrantActor }): Promise<'granted' | 'already' | 'conflict'>;
   /**
    * Ends every open grant of the doctor now (status 'expired', its end cut to now; one set to start later ends before
    * it starts), and moves web plans queued on from it earlier, as a refund does. Returns how many it ended.

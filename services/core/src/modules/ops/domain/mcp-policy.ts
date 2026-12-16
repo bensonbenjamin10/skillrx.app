@@ -23,7 +23,7 @@ export function abilitiesFor(writesEnabled: boolean): string[] {
     'Prepare changes to books, chapters, topic drafts and the picture library, which you confirm before anything is saved',
     'Prepare a sign-off (publish) or a withdrawal, which only you can confirm, on the card in the chat: the AI cannot confirm them for you',
     'Prepare the deletion of a doctor’s account when that doctor asked the team for it, which only you can confirm, on the card in the chat',
-    'Prepare giving an account a plan without payment, for testing, or ending one given, which only you can confirm, on the card in the chat (off in production)',
+    'Prepare giving an account a plan without payment, for testing, or ending one given, which only you can confirm, on the card in the chat (off in production unless the server sets ADMIN_GRANTS_ENABLED)',
     'Try Rx as you would in the app: each test question it asks Rx uses one of your own answers for the day',
   ];
 }
