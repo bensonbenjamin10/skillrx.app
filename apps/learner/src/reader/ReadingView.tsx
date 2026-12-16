@@ -241,6 +241,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
       strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
+      top={pen.top}
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: marksCount, onOpen: () => { close(); myMarks.open(); } }} />}

@@ -16,6 +16,7 @@ import { erasedWords, PEN_START, penMode } from './mode';
 import { shownAfter } from './showInk';
 import { PenArea } from './PenArea';
 import { PenBar } from './PenBar';
+import { PenDock } from './PenDock';
 import { createPenStore, createSignal } from './store';
 import type { PenWiring } from './wiring';
 
@@ -37,6 +38,8 @@ interface Args {
 export interface ReaderPen {
   source: NoteInkSource | null;
   pill: ReactNode;
+  /** A tablet's bar, docked at the top of the note's view (`ReaderScreen`'s `top`): it covers nothing of the note. */
+  top: ReactNode;
   /** A phone's bar, docked under the note: the reader stacks it over Listen's player or Rx's bar, never in place of them (M5). */
   foot: ReactNode;
   overlay: ReactNode;
@@ -113,7 +116,8 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
   const bar = mode.open ? <PenBar mode={mode} act={act} store={store} compact={phone} /> : null;
   // Saving's line (board PenStates) with the bar, and alone once the tools are closed: offline, it says her ink is kept.
   const said = saving.line ? <NoteToast line={saving.line} onDone={noop} /> : null;
-  const top = bar || said ? (
+  // A phone docks both under the note; a tablet docks the bar over the note's view and floats the line at its top.
+  const under = bar || said ? (
     <View style={styles.stack}>
       {bar}
       {said}
@@ -132,14 +136,15 @@ function useReaderPenOn({ slug, version, blocks, ink, say, lasso: hooks }: Args)
     pill: (
       <>
         {lasso.pill}
-        {top && !phone ? (
+        {said && !phone ? (
           <View pointerEvents="box-none" style={styles.top}>
-            <View pointerEvents="box-none" style={{ width: layout.contentWidth }}>{top}</View>
+            <View pointerEvents="box-none" style={{ width: layout.contentWidth }}>{said}</View>
           </View>
         ) : null}
       </>
     ),
-    foot: top && phone ? top : null,
+    top: bar && !phone ? <PenDock live={live} width={layout.contentWidth}>{bar}</PenDock> : null,
+    foot: under && phone ? under : null,
     overlay: <LiveInk live={live} mode={mode} />,
     surface,
     aa: { on: mode.finger, onChange: onFinger },
@@ -158,13 +163,13 @@ export const stackFoot = (pen: ReactNode, other: ReactNode): ReactNode =>
     </>
   ) : (pen ?? other ?? null);
 
-const useReaderPenOff = ({ ink }: Args): ReaderPen => ({ source: ink, pill: null, foot: null, overlay: null });
+const useReaderPenOff = ({ ink }: Args): ReaderPen => ({ source: ink, pill: null, top: null, foot: null, overlay: null });
 
 /** The pen in the reader: the apps with the pen on; elsewhere her ink as loaded, and nothing more. */
 export const useReaderPen: (args: Args) => ReaderPen = PEN_ON && Platform.OS !== 'web' ? useReaderPenOn : useReaderPenOff;
 
 const styles = StyleSheet.create({
-  // Over the top of the column, in the pill's layer (which covers the note's view and takes no touch but its own).
+  // Saving's line over the top of the column, in the pill's layer (which covers the note's view and takes no touch but its own).
   top: { position: 'absolute', top: 10, left: 0, right: 0, alignItems: 'center' },
   stack: { gap: space.sm },
 });

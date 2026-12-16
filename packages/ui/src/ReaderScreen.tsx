@@ -29,6 +29,12 @@ export interface ReaderScreenProps {
    */
   strip?: ReactNode;
   /**
+   * Docked at the top of the note's view, under the strip, centred on the column: the pen's bar on a tablet (R1-167
+   * device check: floating over the note it hid the top of a picture). It takes its own room, so it covers nothing, and
+   * as it comes and goes the note is scrolled by its height, so the words on screen do not move.
+   */
+  top?: ReactNode;
+  /**
    * The section list, left of the column where the window has room (width from the seam). While an open panel needs
    * its room it gives way, and Contents opens it as a drawer over the note, from the left; given as a function, it is
    * told how to close that drawer (a pick).
@@ -98,7 +104,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, top, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, surface, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, contents: button, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
@@ -118,6 +124,15 @@ function ReaderFrame({ children, background, header, strip, sections, listHidden
     () => (drawer ? { kind: 'drawer', open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : toggle ? { kind: 'toggle', open: () => onListHidden?.(!listHidden), expanded: !listHidden, anchor } : null),
     [drawer, drawerOpen, toggle, listHidden, onListHidden],
   );
+  const scroller = useRef<Scroller | null>(null);
+  const scrolled = useRef(0);
+  const topHeight = useRef<number | null>(null);
+  // The docked top came or went: the note moves by its height, so what was on screen stays where it was.
+  const onTopLayout = (h: number) => {
+    const was = topHeight.current;
+    topHeight.current = h;
+    if (was !== null && h !== was) scroller.current?.scrollTo({ y: Math.max(0, scrolled.current + h - was), animated: false });
+  };
   const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
   const page = (
     <View style={[styles.page, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}>
@@ -138,13 +153,20 @@ function ReaderFrame({ children, background, header, strip, sections, listHidden
             </SideSlot>
             <View style={styles.fill}>
               {strip}
+              <View style={[styles.top, { paddingLeft: markLane }]} onLayout={(e) => onTopLayout(e.nativeEvent.layout.height)}>
+                {top}
+              </View>
               <View style={styles.fill}>
                 <ScrollView
                   ref={(r) => {
+                    scroller.current = r;
                     if (scrollRef) scrollRef.current = r;
                   }}
                   style={styles.fill}
-                  onScroll={onScroll}
+                  onScroll={(e) => {
+                    scrolled.current = e.nativeEvent.contentOffset.y;
+                    onScroll?.(e);
+                  }}
                   onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
                   scrollEventThrottle={64}
                   keyboardShouldPersistTaps="handled"
@@ -199,6 +221,7 @@ const styles = StyleSheet.create({
   clearOfPill: { paddingBottom: READER_PILL.noteEnd },
   // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
   pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  top: { alignItems: 'center' },
   cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
   docked: { flexShrink: 1, minHeight: 0 },
