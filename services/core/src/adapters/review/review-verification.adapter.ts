@@ -32,7 +32,7 @@ export class ReviewVerificationAdapter implements VerificationPort {
     const typed = Buffer.from(code);
     const right = typed.length === this.code.length && timingSafeEqual(typed, this.code);
     if (right) log.warn('REVIEW_SIGN_IN_APPROVED', 'reviewer number signed in with the fixed review code');
-    else log.warn('REVIEW_SIGN_IN_WRONG', 'reviewer number typed a wrong code');
+    else log.error('REVIEW_SIGN_IN_WRONG', 'reviewer number typed a wrong code: a run of these is someone guessing');
     return right ? 'approved' : 'wrong';
   }
 }

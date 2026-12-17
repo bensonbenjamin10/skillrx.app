@@ -416,7 +416,13 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   number (`adapters/review`, wrapping the real sender). Everything in front of the vendor still applies: a code must be
   asked for first, and wrong tries lock the number as for a doctor. Each use logs `REVIEW_SIGN_IN_START`,
   `REVIEW_SIGN_IN_APPROVED` or `REVIEW_SIGN_IN_WRONG` (never the code); boot logs `REVIEW_SIGN_IN_ON`. Unset: off. The
-  number should be one the owner holds and uses for nothing else, since it can never get a real code while set.
+  number should be one the owner holds and uses for nothing else, since it can never get a real code while set. Boot
+  refuses a number that sign-in would rewrite or refuse (`normalisePhone` must return it unchanged: a mobile, canonical
+  E.164). Because the code does not change per send, wrong guesses add up (about 75 a day at the send and try caps), so
+  `REVIEW_SIGN_IN_WRONG` logs at error level, the code is rotated after each store review, and both keys are unset
+  between reviews. Anyone who learns the number can lock it with wrong tries, as for any doctor; the fix during a
+  review is a new `REVIEW_SIGN_IN_PHONE`. The reviewer's account is an ordinary doctor account (onboarding, reminders
+  go to the number if turned on). `start` still logs `CODE_SENT` beside `REVIEW_SIGN_IN_START` for that number.
 
 ## Clients
 

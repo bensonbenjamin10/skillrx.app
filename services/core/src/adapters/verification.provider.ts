@@ -1,6 +1,6 @@
 import type { Provider } from '@nestjs/common';
 import { ENV, type Env } from '../config/env';
-import { VERIFICATION, type VerificationPort } from '../modules/identity';
+import { normalisePhone, VERIFICATION, type VerificationPort } from '../modules/identity';
 import { log } from '../platform/log';
 import { DevVerificationAdapter } from './dev/dev-verification.adapter';
 import { ReviewVerificationAdapter } from './review/review-verification.adapter';
@@ -16,6 +16,9 @@ export const LOCAL_DEV_CODE = '000000';
 export function verificationFor(env: Env): VerificationPort {
   const sender = senderFor(env);
   if (!env.REVIEW_SIGN_IN_PHONE || !env.REVIEW_SIGN_IN_CODE) return sender;
+  // The route normalises every number first; a configured number it would rewrite or refuse could never match.
+  if (normalisePhone(env.REVIEW_SIGN_IN_PHONE) !== env.REVIEW_SIGN_IN_PHONE)
+    throw new Error('Invalid environment: REVIEW_SIGN_IN_PHONE (not a mobile number in canonical E.164, as sign-in reads it)');
   log.warn('REVIEW_SIGN_IN_ON', 'the store review sign-in is on for one configured number');
   return new ReviewVerificationAdapter(sender, env.REVIEW_SIGN_IN_PHONE, env.REVIEW_SIGN_IN_CODE);
 }

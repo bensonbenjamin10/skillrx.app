@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { grantsEnabled, loadEnv } from './env';
+import { ReviewVerificationAdapter } from '../adapters/review/review-verification.adapter';
 import { verificationFor } from '../adapters/verification.provider';
 
 const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_ENV: 'local' };
@@ -36,7 +37,10 @@ describe('loadEnv', () => {
     for (const easy of ['000000', '111111', '123456', '654321', '890123']) expect(() => loadEnv({ ...base, ...review, REVIEW_SIGN_IN_CODE: easy })).toThrow(/too easy/);
     expect(() => loadEnv({ ...base, ...review, APP_ENV: 'staging' })).toThrow(/required in staging/);
     const on = loadEnv({ ...base, ...twilio, ...review, APP_ENV: 'production' });
-    expect(verificationFor(on).constructor.name).toBe('ReviewVerificationAdapter');
+    expect(verificationFor(on)).toBeInstanceOf(ReviewVerificationAdapter);
+    // A number sign-in would rewrite (a leading 0) or refuse (not a mobile) could never match: boot refuses it.
+    for (const n of ['+9109400000001', '+15555550100', '+447700900123'])
+      expect(() => verificationFor(loadEnv({ ...base, ...twilio, ...review, REVIEW_SIGN_IN_PHONE: n, APP_ENV: 'production' }))).toThrow(/REVIEW_SIGN_IN_PHONE/);
     expect(verificationFor(loadEnv({ ...base, ...twilio, APP_ENV: 'production' })).constructor.name).toBe('TwilioVerifyAdapter');
     expect(verificationFor(loadEnv({ ...base, REVIEW_SIGN_IN_PHONE: '', REVIEW_SIGN_IN_CODE: '' })).constructor.name).toBe('DevVerificationAdapter');
   });
