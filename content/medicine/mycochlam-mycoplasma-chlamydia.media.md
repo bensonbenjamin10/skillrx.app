@@ -27,3 +27,16 @@ Cross-refers by exact title: 'Community-acquired pneumonia'; 'STIs: the syndromi
 7. Check that the NACO syndromic kit wording matches the sti- notes.
 8. India trachoma: National Trachoma Survey 2014-17; declared free of infective trachoma 2017; WHO validation October 2024.
 9. WHO simplified grading TF, TI, TS, TT, CO (2020 revision kept the five signs).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. FIXED: macrolide resistance now "over 80% in China and parts of East Asia, but under 10% in Europe and the Americas" (global meta-analysis, Wang et al 2022, PMC9274321: Americas about 8%, Europe about 5%). Indian data remain scarce (small single-centre studies only).
+2. Confirmed: large post-COVID M. pneumoniae wave 2023-24.
+3. Confirmed: switch at 48-72 h of persisting fever; AAP Red Book allows short doxycycline courses (21 days or less) at any age.
+4. Confirmed CDC 2021: M. genitalium doxycycline 7 days then moxifloxacin 400 mg 7 days without resistance testing.
+5. Confirmed CDC 2021: doxycycline 100 mg BD 7 days preferred; azithromycin 1 g in pregnancy with test of cure 4 weeks; retest 3 months; LGV doxycycline 21 days (matches sti-pid-ulcers-prevention).
+6. Confirmed: neonatal conjunctivitis 5-14 days; pneumonia 1-3 months with eosinophilia; erythromycin 14 days or azithromycin 3 days.
+7. Confirmed: NACO wording ("syndromic kit" covering chlamydia and gonorrhoea) matches sti-syndromes-discharge Kit 1 (cefixime plus azithromycin).
+8. Confirmed: National Trachoma Survey 2014-17; India declared free of infective trachoma 2017; WHO validation 8 October 2024.
+9. Confirmed: simplified grading (TF, TI, TS, TT, CO), amended 2020.
+Also FIXED: "the smallest free-living bacterium" to "among the smallest"; MIRM "mainly in children and young adults". No pictures.

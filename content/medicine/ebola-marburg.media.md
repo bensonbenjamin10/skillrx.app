@@ -39,3 +39,31 @@ None for this topic.
 9. WHO advice on semen (12 months or two negative tests) and on breastfeeding survivors (stop until milk tests
    negative; WHO says two negative tests).
 10. Remdesivir and antibodies for Marburg are trial-only; no licensed vaccine for Sudan virus or Marburg at drafting.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Verify 1: West Africa 28,600+ cases/11,300 deaths; North Kivu about 3,470 cases; Uganda Sudan virus 2022 and 2025
+  (2025 over 26 April 2025); Rwanda Marburg 2024, 66 cases/15 deaths: confirmed (WHO DONs). Tanzania Marburg 2025 over
+  13 March 2025. Ethiopia's first Marburg outbreak declared 14 Nov 2025, over 26 Jan 2026: 14 confirmed (9 deaths) plus
+  5 probable (WHO DON592). MAJOR UPDATE: Bundibugyo virus disease, DRC from May 2026 (plus Uganda, since ended), PHEIC
+  17 May 2026; WHO DON618 (25 Sep 2026): 7,890 confirmed, 3,799 deaths; ECDC 26 Nov 2026: about 12,000 confirmed and
+  5,900 deaths in DRC, ongoing; exported cases to Kenya, Nigeria and France (CDC via Healio, 29 Nov 2026). No approved
+  vaccine or treatment (WHO DON618); PARTNERS treatment trial from July 2026; Tumaini ring-vaccination trial (ChAdOx1 BDBV
+  with Serum Institute, Ervebo, Moderna mRNA-1469) from Dec 2026. No licensed Sudan or Marburg vaccine in 2026 (Sabin cAd3
+  vaccines still in phase 2). FIXED: added Marburg 2025-26 and Bundibugyo 2026 rows to the outbreak table; Bundibugyo
+  named in the vaccine/antibody rows, summary and q-ebo-mab; alias "Bundibugyo virus disease" added.
+- Verify 2: 42 days, two incubation periods: confirmed (WHO).
+- Verify 3, 4: incubation 2 to 21 days; PCR may be negative before 72 hours, repeat: confirmed (CDC, WHO).
+- Verify 5: PALM 33.5/35.1/49.7/53.1%; low viral load 11.2% (REGN-EB3) and 9.9% (mAb114). FIXED "under a tenth" to "about a tenth".
+- Verify 6: WHO 2022 strong recommendations for both; both licensed for children incl. neonates of infected mothers. Confirmed.
+- Verify 7: Ervebo single dose, Zaire only; Zabdeno + Mvabea two-dose preventive: confirmed.
+- Verify 8: Nov 2014 Delhi airport isolation (semen positive): confirmed. ADDED May 2026 DGHS advisory (DRC, Uganda,
+  South Sudan; report to airport health officers; seek care within 21 days) and the negative suspects in Bengaluru and
+  Jaipur; India has had no confirmed case. Source added.
+- Verify 9: semen 12 months or two negative tests: confirmed. FIXED breastfeeding: WHO 2020 says resume after two
+  consecutive negative breast milk tests 24 hours apart.
+- Verify 10: Marburg remdesivir/antibodies trial or MEURI only: confirmed.
+- Also fixed: Reston "not people" changed to "only symptomless infection in people"; added the exact-title cross-reference
+  to "Kyasanur Forest disease, CCHF, hantavirus and other viral haemorrhagic fevers".
+- Still uncertain: Bundibugyo counts move weekly; the table says "over 12,000 ... by late November 2026" and needs a
+  refresh at publish if the outbreak grows or ends.

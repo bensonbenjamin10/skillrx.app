@@ -35,3 +35,23 @@ active lesson.
 7. India block: Indian donor testing list (Drugs and Cosmetics Rules Schedule F Part XII-B: HIV 1/2, HBsAg, HCV,
    syphilis, malaria); "uncommon in India, small surveys and case reports" wording.
 8. WHO technical report title and year (2021).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Picture checked: original re-downloaded from S3, sha256 matches, 800 x 747 px; PMC OA JSON licence_code "CC BY"
+  (Medicine (Baltimore) 2021;100(28):e26236, Figure 2, "abnormal lymphocytes with occasional flower cell morphology",
+  acute ATLL case). Looked at it: three panels of pale red cells with multilobed, petal-shaped lymphocyte nuclei; alt and
+  caption match. No faces or brands. Image register row present.
+- Verify 1: WHO technical report on HTLV-1 (2021): at least 5 to 10 million carriers; endemic areas incl. Romania and
+  central Australia. Confirmed.
+- Verify 2: lifetime ATLL about 5% (range 2 to 5%), HAM/TSP about 1 to 2% (range 0.25 to 3%): within published ranges. Kept.
+- Verify 3: breastfeeding beyond about 6 months raises transmission; FFP/fractionated products not infectious. Confirmed.
+- Verify 4, 5: Shimoyama subtypes and survival; AZT/IFN for leukaemic subtypes (meta-analysis 2023), mogamulizumab
+  (anti-CCR4; approved for ATLL in Japan 2012, not FDA-approved for ATLL), allo-HSCT only curative option (Cook LB et al.,
+  J Clin Oncol 2019 consensus). FIXED: added "approved for ATLL in Japan". Newer Japan-only agents for relapsed ATLL
+  (lenalidomide, tucidinostat, valemetostat) left out as beyond a light note.
+- Verify 6: corticosteroids for early, rapidly progressive HAM/TSP (Araujo et al. consensus): confirmed.
+- Verify 7: Drugs and Cosmetics Rules Schedule F Part XII-B donor tests (HIV 1/2, HBsAg, HCV, syphilis, malaria): no HTLV.
+  Confirmed.
+- Verify 8: WHO. Human T-lymphotropic virus type 1: technical report, 2021: confirmed.
+- Still uncertain: none material.

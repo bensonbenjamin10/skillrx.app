@@ -27,3 +27,18 @@ Cross-refers: TB diagnosis and NTEP testing are in 'Diagnosing tuberculosis, act
 7. Vijayaraghavan R et al, J Hosp Infect 2006 (Bangalore port-site outbreak); Sharma SK and Upadhyay V, IJMR 2020 review: confirm citations.
 8. Rapid-grower skin infections: 4 to 6 months of at least two drugs with debridement.
 9. MAC culture conversion about two thirds; M. abscessus cure under half.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against ATS/ERS/ESCMID/IDSA 2020 (Daley et al, Clin Infect Dis 2020) and BTS 2017.
+
+1. Confirmed: microbiological criteria (two sputum cultures, one BAL/wash, or biopsy) carried over from ATS/IDSA 2007 into 2020.
+2. Confirmed: 2020 suggests treatment over watchful waiting, especially with smear-positive sputum or cavities.
+3. Confirmed: TIW azithromycin-rifampicin-ethambutol for nodular-bronchiectatic; daily plus IV amikacin or streptomycin for cavitary/severe; ALIS added when culture-positive after 6 months; at least 12 months after conversion.
+4. Confirmed: M. kansasii rifampicin, ethambutol and isoniazid or macrolide, 12 months total.
+5. Confirmed erm(41), 14-day incubation, massiliense truncated erm(41). FIXED: M. abscessus table row said "a macrolide only if erm(41) is not working"; 2020 includes a macrolide even with inducible resistance (immunomodulatory) but does not count it as active. Reworded.
+6. Confirmed: anti-IFN-gamma autoantibodies mainly in East/South-East Asian adults.
+7. Confirmed citations: Vijayaraghavan R, Chandrashekhar R, Sujatha Y, Belagavi CS, J Hosp Infect 2006 (OpenAlex); Sharma SK, Upadhyay V, "Epidemiology, diagnosis & treatment of non-tuberculous mycobacterial diseases", Indian J Med Res 2020.
+8. Confirmed: rapid-grower skin disease, at least two active drugs for at least 4 months (6 for bone) with debridement.
+9. Approximate but acceptable: MAC conversion roughly 60-65%; M. abscessus success under half in meta-analyses.
+Consistency: no clash with tb-diagnosis or antimyco-drugs-toxicity. No pictures to check.

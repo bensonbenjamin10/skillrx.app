@@ -35,3 +35,22 @@ active lesson.
    screening (Drugs and Cosmetics Rules list HIV, HBV, HCV, syphilis, malaria).
 6. ACOG Practice Bulletin 151 (2015) title.
 7. Human bocavirus and PARV4 statements.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Picture checked: original file re-downloaded from S3, sha256 matches, 750 x 673 px; PMC OA JSON licence_code "CC BY"
+  (Cureus 2026;18(6):e111355, Figure 2: "giant pronormoblast ... parvovirus B19-associated pure red cell aplasia",
+  Wright-Giemsa). Looked at it: one large deep-blue round cell with an arrow, faint red cells around; alt and caption match.
+  No faces or brand names. Image register row present.
+- Verify 1, 4: IgM for about 2 to 3 months, crisis recovery in 1 to 2 weeks: consistent with standard texts. Kept.
+- Verify 2, 6: ACOG Practice Bulletin 151 (2015), "Cytomegalovirus, parvovirus B19, varicella zoster, and toxoplasmosis
+  in pregnancy": serial MCA-PSV Doppler for 8 to 12 weeks after maternal infection; not teratogenic; risk mainly before
+  20 weeks. Confirmed.
+- Verify 3: IVIG 0.4 g/kg daily for 5 days is the commonly cited regimen; wording "commonly" kept.
+- Verify 5: Kishore J, Kapoor A. Erythrovirus B19 infection in humans. Indian J Med Res 2000;112:149-64: exists
+  (IMSEAR/BVS index). NSCAEM launched 1 July 2023, screening 7 crore people aged up to 40 in 17 states: confirmed.
+  Indian donor testing list (HIV, HBV, HCV, syphilis, malaria) confirmed; B19 not in it.
+- Verify 7: bocavirus and PARV4 statements match current reviews. Kept.
+- Fixed: added the exact-title cross-references to "Haemoglobin and sickle cell disease" and "Thalassaemias, HbE and
+  methaemoglobinaemia" in the India block (the drafting notes named them but the text did not).
+- Still uncertain: none material.
