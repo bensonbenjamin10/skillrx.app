@@ -32,3 +32,21 @@ active lesson: a basic-science note framed by bedside questions, where the table
    alone and that overall survival improved.
 7. Saxena A et al., Heart 2011;97:2018-22, RHEUMATIC study citation.
 8. Epitope spreading, AIRE, FOXP3/IPEX, Fas/ALPS: standard immunology.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Trimmed to 24 blocks: the eculizumab pearl `b-is-ecul` is folded into the complement row of `b-is-defects`
+(vaccinate before eculizumab or ravulizumab). Fixes and confirmations against the Verify list:
+
+1. Confirmed: ANA 1:80 in about 13% of healthy people (Tan 1997, Arthritis Rheum).
+2. Confirmed: lupus about 9:1 female to male.
+3. Fixed: grade 3 irAE is "hold, admit, IV methylprednisolone 1-2 mg/kg"; permanent stop is for grade 4 (ASCO 2021,
+   ESMO 2022). Block, card and summary now agree with the colitis question (which says hold). Doses and 48-72 h
+   second agent and 4-6 week taper confirmed.
+4. Confirmed: CTCAE grade 3 diarrhoea = 7 or more stools a day over baseline; the stem (8) is grade 3.
+5. Confirmed: hypophysitis mainly with ipilimumab; ICI diabetes often presents in DKA (about half or more).
+6. Confirmed and fixed: Patil VM et al., J Clin Oncol 2023;41(2):222-32 (DOI 10.1200/JCO.22.01015). Comparator was
+   triple oral metronomic chemotherapy alone (methotrexate, celecoxib, erlotinib); nivolumab 20 mg every 3 weeks;
+   1-year OS 43.4% vs 16.3%, HR 0.545. Text now says "added to oral metronomic chemotherapy" (ASCO Post, Nov 2022).
+7. Confirmed: Saxena A et al., Heart 2011;97(24):2018-22 (RHEUMATIC study).
+8. Confirmed: AIRE/APS-1, FOXP3/IPEX, Fas/ALPS, epitope spreading, Campylobacter LOS-ganglioside mimicry.

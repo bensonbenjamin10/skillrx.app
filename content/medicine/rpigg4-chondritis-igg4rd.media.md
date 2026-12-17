@@ -34,3 +34,27 @@ None for this topic.
 - India block: named Indian AIP and IgG4-RD series (AIIMS, PGIMER) not checked; ICMR G6PD data source wording.
 - Consistency: AIP statements match `panc-chronic` (IgG4 above twice normal, EUS tissue before steroids, re-image
   at 2 weeks).
+
+### Reviewer check (17 Dec 2026, separate agent)
+
+- Trimmed 26 to 24 blocks: the VEXAS pearl was folded into `b-rpi-rp-treat` and the serum IgG4 pearl into
+  `b-rpi-criteria` (cards re-pointed). The question spacing rule still holds (q-rpi-airway sits under
+  `b-rpi-rp-treat`, which it does not teach; q-rpi-gland under `b-rpi-criteria`, likewise). The steroid pearl could
+  not go: q-rpi-relapse would then sit under `b-rpi-treat`, which it teaches.
+- Fixed: VEXAS share. Ferrada et al. (Arthritis Rheumatol 2021) and the French/NIH VEXAS-RP comparison (PMC9315905:
+  96% male, median age 66, versus 30% male, 44 years in idiopathic RP) support "a minority of RP, nearly all men
+  with onset after about 50", not "a large share".
+- Fixed: steroid taper. The pooled review (PMC4937924) cites 0.6 mg/kg for 2 to 4 weeks, North American taper to stop
+  over 2 to 3 months, Japanese low-dose maintenance; relapse 33% pooled, up to half in longer series ("a third to a
+  half").
+- Fixed: serum IgG4 "normal in about a third" was not confirmable as one figure (Carruthers, Ann Rheum Dis 2015: 10%
+  normal in that cohort; other series up to half); now "a substantial share". Above 5 times normal scores highest in
+  the 2019 criteria (confirmed).
+- Confirmed: 2019 ACR/EULAR threshold 20 points, entry, exclusions as listed (Wallace, Ann Rheum Dis 2020).
+- Confirmed: inebilizumab, MITIGATE (Stone, NEJM 2025;392:1168-77), flare 10% versus 60% at 1 year (HR 0.13); FDA
+  approval 3 April 2025. Rituximab 1 g twice (Carruthers trial).
+- Confirmed: McAdam 1976 (3 of 6); lobule sparing; association in up to a third; airway the classic cause of death.
+- Fixed: "cholangiocarcinoma common in north India" (only gallbladder cancer is); India sources now Noor et al., JOP
+  2010 (PGIMER, 5 AIP patients, 4 men, 48 to 60 years) and Mukherjee et al., IJMR 2015 (ICMR-NIIH G6PD data).
+- Consistency: AIP statements agree with `panc-chronic` (IgG4 above twice normal, EUS tissue before steroids) and
+  `pancca-adenocarcinoma`.

@@ -40,3 +40,28 @@ Licence checked in PMC12423731.1.json: license_code "CC BY". 750 x 422 px. Not u
 8. India block: Kulkarni P et al., Cureus 2025;17(8):e89797 (Bharati Vidyapeeth, Pune): 3-year-old boy, Darier
    positive, tryptase 40 ng/mL (read in the article, 17 Dec 2026). The guidelines line "ECNM / AIM consensus" and
    "NCCN 2024": check exact titles.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: re-downloaded from S3; sha256 3d018dd4...8b8c matches; 750 x 422; PMC12423731.1.json license_code "CC BY".
+Looked at it: neck (panel A, only the underside of the chin at the top edge, no face, no eyes, mouth or nose) and
+outstretched arm on a green drape (panel B); oval brown macules. No brand names. Alt text and caption match.
+
+1. Confirmed: KIT D816V in about 90-95% of adult SM.
+2. Confirmed: paediatric onset mostly before age 2, often regresses by adolescence.
+3. Confirmed: 20% + 2 ng/mL rule (Valent 2012 consensus); 30 min to 2 h sampling. Consistent with
+   "Anaphylaxis: recognition, IM adrenaline and what comes after" (samples now, 1-2 h, baseline later; 1.2 x + 2).
+4. Confirmed: HαT about 5%, baseline usually above 8 ng/mL; WHO 2022 and ICC both allow HαT adjustment.
+5. Confirmed WHO 2022: major = aggregates of 15 or more mast cells; minors = 25% or more atypical/spindle, KIT
+   D816V or other activating KIT, CD25/CD2/CD30, tryptase above 20 (not valid with AHN); major + 1 or 3 minors.
+   Added: ICC 2022 accepts the major criterion alone (review PMC12052678, "Harmonization ... WHO vs ICC vs AIM/ECNM").
+   The q-mc-who answer holds under both systems (no major criterion, 2 minors).
+6. Confirmed WHO 2022 B findings; "over 30%" corrected to "30% or more". BMM: no skin lesions, tryptase under 125.
+   ICC differs (no VAF B finding; lymph node 1 cm): not taught.
+7. Confirmed: avapritinib FDA June 2021 advanced SM 200 mg; May 2023 indolent SM 25 mg; not recommended with
+   platelets below 50 x 10^9/L. Indian approval not stated.
+8. Fixed: Kulkarni case was a 3-year-old boy with lesions for two and a half years (not 2 years); Darier positive,
+   tryptase 40 ng/mL (article text). Source title shortened to fit the 120-character limit. Guidelines list now names
+   ICC 2022, the Valent 2012 activation consensus and NCCN Systemic Mastocytosis (no year).
+Consistency with "Rarer blood cancers: hairy cell and LGL leukaemia, mastocytosis, histiocytoses and BPDCN": no
+contradictions (D816V, tryptase above 20, midostaurin/avapritinib, low-dose avapritinib for indolent disease).

@@ -45,3 +45,27 @@ found through OpenAlex. sha256 not used by any other note.
 6. Frozen shoulder: course 1 to 3 years; "several times commoner" in diabetes; early intra-articular steroid;
    hydrodilatation. Guideline name "British Elbow and Shoulder Society guidance on frozen shoulder (2015)": confirm.
 7. ICMR-INDIAB 2023: 101 million with diabetes; citation Lancet Diabetes Endocrinol 2023;11(7):474-89.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture checked by eye (sha256 a751be76... re-downloaded and matches; licence CC BY in PMC10811431.1.json; 750 x 746).
+The blue arrows point to the forearms, wrists and hands, not the thigh shafts; uptake is subtle. Alt text and caption
+corrected to what is visible; "cavitating lung mass" made specific (article: cavitating lung adenocarcinoma). Kept: it
+does show the symmetric limb pattern of HOA, though a plain film of periosteal new bone would teach more if found later.
+
+Verify list, checked:
+1. Haemochromatosis: 2nd/3rd MCP, hook-like osteophytes, chondrocalcinosis; venesection does not improve joints.
+   Confirmed (Harrison; EASL 2022) and matches "Haemochromatosis: HFE iron overload..." note.
+2. HOA: lung cancer (NSCLC) commonest adult cause; resolves with tumour treatment; NSAIDs, bisphosphonates, octreotide.
+   Confirmed (Harrison; the Cureus case shows regression with cancer therapy).
+3. Haemophilia (WFH 2020): factor first; aspirate tense joints under factor cover; COX-2 inhibitors may be used with
+   caution; emicizumab prophylaxis. Confirmed. Wording of the NSAID sentence clarified.
+4. Painful arc 60-120 degrees; septic olecranon bursitis mostly S. aureus; fluoroquinolone Achilles risk. Confirmed.
+5. Trigger finger: steroid injection less effective in diabetes. Confirmed (lower success rates in diabetic cohorts).
+6. Frozen shoulder 1-3 year course, several times commoner in diabetes, early intra-articular steroid, hydrodilatation:
+   consistent with the BESS pathway. Guideline title corrected: "British Elbow and Shoulder Society patient care
+   pathway: frozen shoulder" (Rangan A et al., Shoulder Elbow 2015;7(4):299-307).
+7. ICMR-INDIAB 2023: 101 million with diabetes; Lancet Diabetes Endocrinol 2023;11(7):474-89 confirmed; full title is
+   "Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study
+   (ICMR-INDIAB-17)" (source string shortened to fit 120 characters).
+Löfgren and the sarcoid cross-reference agree with the sarcoidosis note.

@@ -33,3 +33,24 @@ infant photographs risk identifiable faces.
    CGD and Wiskott-Aldrich syndrome in Group 1 (disorders amenable to one-time curative treatment such as HSCT): check
    the group and the support amount. No national TREC newborn screening in India as of Dec 2026: check for pilots.
 10. Chronic enteroviral meningoencephalitis in XLA; DHR has replaced NBT.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Fixed: IUIS 2024 update (Poli MC et al., J Hum Immun 2025;1(1):e20250003) lists 508 genes plus 17 phenocopies;
+   text now "more than 500", guideline line now "2024 update".
+2. Confirmed: warning signs paraphrase the Jeffrey Modell ten signs (no copied wording).
+3. Confirmed: Pai SY et al., NEJM 2014 (PIDTC): HCT at or before 3.5 months, about 94% 5-year survival.
+4. Confirmed: 2,000/µL is below the infant age range.
+5. Fixed against ESID 2014/2019 working definitions: CVID needs low IgG AND low IgA (IgM low or normal), age 4 or
+   more, poor vaccine response or low switched memory B cells, no profound T defect. Table, card and summary changed
+   (previously "low IgA and/or IgM"). Complication rates and peak age kept as general statements.
+6. Fixed: selective IgA deficiency IgA under 7 mg/dL applies after age 4 (ESID).
+7. Confirmed: IVIG 400-600 mg/kg every 3-4 weeks; trough at least about 7-8 g/L, higher with bronchiectasis.
+8. Confirmed: Rawat A, Singh S, Suri D et al., J Clin Immunol 2014;34:58-67, "... from a tertiary care centre in
+   North West India": 17 children, 10 autosomal recessive, 7 X-linked. Source title corrected and the AR-majority
+   point added to the india block. Cotrimoxazole plus itraconazole, IFN-gamma optional: standard.
+9. NPRD 2021: SCID, CGD, Wiskott-Aldrich syndrome and XLA are on the notified list (state health department list of
+   NPRD disorders); support at Centres of Excellence raised to up to Rs 50 lakh per patient (MoHFW/PIB 2023). The
+   exact sub-group (1a, HSCT-amenable) could not be read from the policy PDF (site unreachable), so the text names
+   no group. No national TREC newborn screening in India found as of Dec 2026; only research pilots.
+10. Confirmed: chronic enteroviral meningoencephalitis in XLA; DHR has replaced NBT.

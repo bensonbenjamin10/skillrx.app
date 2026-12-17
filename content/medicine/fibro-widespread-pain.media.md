@@ -29,3 +29,23 @@ active lesson.
 5. "Modest benefit in a third to a half" of patients on drugs; stop by 3 months if no benefit (practice point).
 6. Amitriptyline on NLEM 2022; COPCORD India finding lower prevalence than Western surveys; Chopra and Abdel-Nasser
    2008 citation.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+1. Prevalence 2 to 4%, female predominance: consistent with ACR patient information and Harrison (2-5%). Kept.
+2. ACR 2016 (Wolfe F et al., Semin Arthritis Rheum 2016;46:319-29): WPI 7+ and SSS 5+, or WPI 4-6 and SSS 9+;
+   generalised pain in 4 of 5 regions; 3 months; valid irrespective of other diagnoses; SSS 0-12 (three items 0-3 plus
+   headache, lower abdominal pain or cramps, depression 0-1); 19 WPI areas. All confirmed.
+3. EULAR revised recommendations (Macfarlane GJ et al., Ann Rheum Dis 2017;76:318-28): exercise the only "strong for";
+   strong against growth hormone, sodium oxybate, strong opioids, corticosteroids; NSAIDs weak against; amitriptyline,
+   duloxetine/milnacipran, pregabalin, tramadol, cyclobenzaprine weak for. Confirmed.
+4. Doses (amitriptyline 10-50 mg, duloxetine 60 mg, pregabalin 300-450 mg/day) are standard labelled/guideline doses.
+   Kept.
+5. "Modest benefit in a third to a half" and "stop by 3 months": could not verify; removed. Now "benefit is modest and
+   comes to a minority; stop a drug that has not helped after a fair trial".
+6. Amitriptyline on NLEM 2022: kept. The claim that Indian COPCORD surveys find fibromyalgia less often than Western
+   surveys could not be verified; reworded to the COPCORD programme documenting musculoskeletal pain burden. Source
+   title corrected: Chopra A, Abdel-Nasser A. Epidemiology of rheumatic musculoskeletal disorders in the developing
+   world. Best Pract Res Clin Rheumatol 2008;22(4):583-604 (PMID 18783739); shortened in the block to fit 120 chars.
+Consistency: ANA advice matches "SLE" diagnosis note; fibromyalgia as SpA mimic matches the axial SpA note.
