@@ -35,3 +35,16 @@ RLS, which MSLT result) are taught by the question cases.
    Indian J Psychiatry 2017;59(Suppl 1):S116-S138. Confirm.
 10. India block statements (benzodiazepines obtained without prescription; RLS in pregnancy and CKD in Indian studies;
     MSLT mainly in larger centres) are general; confirm or soften.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Trimmed 25 to 24 blocks: the benzodiazepine trap is folded into the drug table (tolerance, rebound, falls, taper);
+a new row says sedating antihistamines and trazodone are not advised (AASM 2017 pharmacologic guideline, Sateia),
+and melatonin is "not advised for chronic insomnia" per AASM 2017. FIXED: literal markdown `**HLA-DQB1*06:02**` in
+b-sleep-narco turned into a bold run. Confirmed: 1-3, 5, 6 (AASM 2021 hypersomnolence guideline: modafinil,
+pitolisant, sodium oxybate, solriamfetol strong; oxybate and pitolisant help cataplexy; low-sodium oxybate added),
+7 (AASM 2024 RLS: iron if ferritin 75 ng/mL or less or TSAT under 20%, IV ferric carboxymaltose strong, gabapentinoids
+strong, dopamine agonists conditional against standard use; wording now says so), 8 (Postuma 2019 multicentre:
+about 74% at 12 years). 9: citation confirmed via Europe PMC (Indian J Psychiatry 2017;59 Suppl 1:S116-S138),
+page range added. 4: "double the risk" removed with the trap. 10: "widely" softened to "often"; other India
+statements left general.

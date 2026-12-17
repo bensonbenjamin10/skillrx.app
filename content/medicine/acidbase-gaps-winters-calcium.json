@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "acidbase-gaps-winters-calcium",
+    "title": "Acid-base at the bedside: anion gap, delta ratio, Winter's formula and osmolar gap, with calcium in brief",
+    "book": "harrisons-21e",
+    "chapter": 54,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "ABG interpretation",
+      "Arterial blood gas",
+      "Anion gap",
+      "Delta ratio",
+      "Winter's formula",
+      "Osmolar gap",
+      "Metabolic acidosis",
+      "Metabolic alkalosis",
+      "Renal tubular acidosis",
+      "Urine anion gap",
+      "Corrected calcium"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 356,
+      "to": 358
+    },
+    "guidelines": [
+      "Harrison's 21e chapters 54 and 55"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T18:00:00Z"
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ab-ca",
+      "level": 1,
+      "text": "Calcium first: correct it, then sort it by PTH",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-ab-ca",
+      "content": [
+        {
+          "text": "A calcium result means little until it is corrected: "
+        },
+        {
+          "text": "add 0.8 mg/dL for each 1 g/dL of albumin below 4",
+          "bold": true
+        },
+        {
+          "text": ", or better, measure ionised calcium. Then sort by the PTH. "
+        },
+        {
+          "text": "High calcium with a high or inappropriately normal PTH",
+          "bold": true
+        },
+        {
+          "text": " is primary hyperparathyroidism (or familial hypocalciuric hypercalcaemia, with a low urine calcium, or lithium); "
+        },
+        {
+          "text": "with a suppressed PTH",
+          "bold": true
+        },
+        {
+          "text": " it is cancer, vitamin D excess, granulomas (TB and sarcoid in India), myeloma, thyrotoxicosis or milk-alkali. "
+        },
+        {
+          "text": "Low calcium",
+          "bold": true
+        },
+        {
+          "text": ": check magnesium first, then PTH; a low PTH means hypoparathyroidism, a high PTH with low phosphate means vitamin D deficiency, and with high phosphate means CKD, rhabdomyolysis or tumour lysis. The details are in \"Hypercalcaemia: approach, causes and emergency treatment\" and \"Hypocalcaemia, hypoparathyroidism and vitamin D deficiency\". One laboratory trap belongs here: "
+        },
+        {
+          "text": "a calcium of 4 mg/dL with a potassium of 9 mmol/L in a well patient is EDTA contamination",
+          "bold": true
+        },
+        {
+          "text": " from a blood-count tube; repeat the sample before giving anything."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-ca-ph",
+      "content": [
+        {
+          "text": "Calcium and acid-base are linked. "
+        },
+        {
+          "text": "Alkalosis makes albumin bind more calcium, so ionised calcium falls",
+          "bold": true
+        },
+        {
+          "text": ": that is why hyperventilation brings perioral tingling and carpopedal spasm with a normal total calcium. Acidosis does the reverse. Correcting a CKD patient's acidosis quickly with bicarbonate can tip a low calcium into tetany."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ab-q-ca",
+      "questionId": "q-ab-ca"
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-gas",
+      "level": 1,
+      "text": "Read the gas in four steps",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ab-steps",
+      "content": [
+        {
+          "text": "Read every blood gas in the same order. "
+        },
+        {
+          "text": "1. The pH",
+          "bold": true
+        },
+        {
+          "text": ": below 7.35 is acidaemia, above 7.45 alkalaemia. "
+        },
+        {
+          "text": "2. The primary change",
+          "bold": true
+        },
+        {
+          "text": ": which of bicarbonate or PaCO2 moved the pH that way. A low bicarbonate in acidaemia is metabolic acidosis; a high PaCO2 is respiratory acidosis. "
+        },
+        {
+          "text": "3. The compensation",
+          "bold": true
+        },
+        {
+          "text": ": work out what the other value should be; if it is outside the range, a second disorder is present. "
+        },
+        {
+          "text": "4. In a metabolic acidosis, the anion gap",
+          "bold": true
+        },
+        {
+          "text": ", and if it is high, the delta ratio. A venous gas gives pH and bicarbonate close enough for steps 1, 2 and 4; use an arterial sample when PaCO2 or oxygenation matters."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-comp",
+      "caption": "Expected compensation (mmHg and mmol/L)",
+      "rowHeaders": true,
+      "columns": [
+        "Primary disorder",
+        "Expected response"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Metabolic acidosis",
+            [
+              {
+                "text": "Winter's formula: PaCO2 = 1.5 × HCO3 + 8 ± 2",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Metabolic alkalosis",
+            "PaCO2 rises about 0.7 for each 1 mmol/L rise in HCO3"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Respiratory acidosis",
+            "HCO3 rises 1 per 10 mmHg rise in PaCO2 (acute); about 3.5 to 4 per 10 (chronic, after 3 to 5 days)"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Respiratory alkalosis",
+            "HCO3 falls 2 per 10 mmHg fall in PaCO2 (acute); about 4 to 5 per 10 (chronic)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-quick",
+      "content": [
+        {
+          "text": "Compensation never brings the pH back to normal, and never overshoots.",
+          "bold": true
+        },
+        {
+          "text": " A normal pH with an abnormal bicarbonate and PaCO2 means two disorders pulling against each other (chronic respiratory alkalosis is the one exception that can come close). A quick check in metabolic acidosis: the PaCO2 is roughly the last two digits of the pH (pH 7.25, PaCO2 about 25)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ab-q-winter",
+      "questionId": "q-ab-winter"
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-acidosis",
+      "level": 1,
+      "text": "Metabolic acidosis: anion gap, delta ratio and osmolar gap",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ab-ag",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "anion gap = Na − (Cl + HCO3)",
+          "bold": true
+        },
+        {
+          "text": ", normally about 10 to 12 mmol/L (lower on some modern analysers: know your laboratory's range). It is mostly albumin. "
+        },
+        {
+          "text": "For each 1 g/dL fall in albumin below 4, add 2.5 to the gap",
+          "bold": true
+        },
+        {
+          "text": "; otherwise a lactic acidosis in a septic patient with an albumin of 2 can hide behind a 'normal' gap. A high gap means an unmeasured acid has been added; a normal gap means bicarbonate has been lost (or chloride gained), so the chloride rises."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-causes",
+      "caption": "The two kinds of metabolic acidosis",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Causes"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "High anion gap",
+                "bold": true
+              },
+              {
+                "text": " (GOLDMARK)"
+              }
+            ],
+            "Glycols (ethylene, propylene), 5-Oxoproline (chronic paracetamol), L-lactate (shock, sepsis, metformin), D-lactate (short bowel), Methanol, Aspirin, Renal failure, Ketoacidosis (diabetic, alcoholic, starvation)"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Normal anion gap",
+                "bold": true
+              },
+              {
+                "text": " (hyperchloraemic)"
+              }
+            ],
+            "Diarrhoea, ileostomy and pancreatic fistula; large volumes of 0.9% saline; renal tubular acidosis; acetazolamide; ureteric diversion into bowel; early CKD"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-delta",
+      "content": [
+        {
+          "text": "When the gap is high, check whether the bicarbonate fell by as much as the gap rose. "
+        },
+        {
+          "text": "Delta ratio = (AG − 12) ÷ (24 − HCO3).",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Below 0.4",
+          "bold": true
+        },
+        {
+          "text": ": a normal-gap acidosis. "
+        },
+        {
+          "text": "0.4 to 0.8",
+          "bold": true
+        },
+        {
+          "text": ": a high-gap and a normal-gap acidosis together (as in diarrhoea plus lactic acidosis, or renal failure). "
+        },
+        {
+          "text": "1 to 2",
+          "bold": true
+        },
+        {
+          "text": ": a pure high-gap acidosis; DKA sits near 1 because ketones are lost in the urine, lactic acidosis nearer 1.6. "
+        },
+        {
+          "text": "Above 2",
+          "bold": true
+        },
+        {
+          "text": ": something has added bicarbonate, a coexisting metabolic alkalosis (vomiting, diuretics) or a compensated chronic respiratory acidosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-nagma",
+      "content": [
+        {
+          "text": "For a normal-gap acidosis, ask whether the kidney is excreting acid. The "
+        },
+        {
+          "text": "urine anion gap = (urine Na + urine K) − urine Cl",
+          "bold": true
+        },
+        {
+          "text": " stands in for urine ammonium. "
+        },
+        {
+          "text": "Negative means plenty of ammonium: the gut is losing bicarbonate",
+          "bold": true
+        },
+        {
+          "text": " (diarrhoea). "
+        },
+        {
+          "text": "Positive means the kidney cannot excrete acid: renal tubular acidosis.",
+          "bold": true
+        },
+        {
+          "text": " It misleads when urine sodium is below about 20 or other anions (ketones) are in the urine. Distal (type 1) RTA keeps the urine pH above 5.5 despite acidosis, with low potassium, stones and nephrocalcinosis (Sjögren's, amphotericin). Proximal (type 2) RTA leaks bicarbonate, often with Fanconi features: glycosuria, phosphaturia, aminoaciduria (myeloma, tenofovir, ifosfamide). Type 4 brings a high potassium from low aldosterone effect (diabetes, ACE inhibitors, trimethoprim, heparin)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-osm",
+      "content": [
+        {
+          "text": "Add an "
+        },
+        {
+          "text": "osmolar gap",
+          "bold": true
+        },
+        {
+          "text": " when the anion gap is high without an obvious cause, or the patient is drunk, blind or fitting: measured osmolality − (2 × Na + glucose/18 + urea/6, in mg/dL; with BUN use BUN/2.8). A gap above about 10 points to methanol, ethylene glycol or another alcohol. Early in a poisoning the osmolar gap is high and the anion gap normal; late, the reverse, so "
+        },
+        {
+          "text": "a normal osmolar gap never excludes a toxic alcohol",
+          "bold": true
+        },
+        {
+          "text": ". Management is in \"The poisoned patient: first hour, toxidromes, decontamination and antidotes\" and \"Poisonings that fill Indian wards: organophosphates, phosphide, paraquat, methanol and oleander\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ab-q-uag",
+      "questionId": "q-ab-uag"
+    },
+    {
+      "type": "question",
+      "id": "b-ab-q-delta",
+      "questionId": "q-ab-delta"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-ab-lesson",
+      "title": "Read one gas, four steps",
+      "minutes": 5,
+      "reason": "Reading a mixed acid-base disorder is a sequence of small calculations; doing each step on one patient teaches the order and the delta ratio better than a table.",
+      "intro": "Walk one blood gas from the pH to a second hidden disorder, in the order the four steps run.",
+      "case": "24-year-old with type 1 diabetes, three days of vomiting and no insulin. pH 7.32, PaCO2 28 mmHg, HCO3 14 mmol/L, Na 138, Cl 88 mmol/L, albumin 4.0 g/dL, glucose 420 mg/dL, blood ketones 5.2 mmol/L.",
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-ab-primary",
+          "prompt": "Step 1 and 2: what is the primary disorder?",
+          "hint": "Is the pH low or high, and which value moved the same way?",
+          "why": "The pH is low (acidaemia) and the bicarbonate is low, which moves pH the same way. A low PaCO2 would raise the pH, so it is the response, not the cause.",
+          "options": [
+            {
+              "id": "op-ab-metacid",
+              "text": "Metabolic acidosis",
+              "right": true
+            },
+            {
+              "id": "op-ab-respalk",
+              "text": "Respiratory alkalosis",
+              "why": "The PaCO2 is low, but a primary respiratory alkalosis would give a high pH, not 7.32."
+            },
+            {
+              "id": "op-ab-respacid",
+              "text": "Respiratory acidosis",
+              "why": "Respiratory acidosis needs a high PaCO2; his is low."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ab-winter",
+          "prompt": "Step 3: is the breathing response what you would expect?",
+          "adds": "Winter's formula: expected PaCO2 = 1.5 × HCO3 + 8 ± 2.",
+          "hint": "1.5 × 14 + 8.",
+          "why": "Expected PaCO2 is 1.5 × 14 + 8 = 29, range 27 to 31. His 28 is in range, so there is no separate respiratory disorder.",
+          "options": [
+            {
+              "id": "op-ab-appropriate",
+              "text": "Yes: expected 27 to 31, measured 28",
+              "right": true
+            },
+            {
+              "id": "op-ab-respacid2",
+              "text": "No: a coexisting respiratory acidosis",
+              "why": "That would need a PaCO2 above 31, as in a tiring patient."
+            },
+            {
+              "id": "op-ab-respalk2",
+              "text": "No: a coexisting respiratory alkalosis",
+              "why": "That would need a PaCO2 below 27, as in sepsis or salicylate poisoning."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ab-gap",
+          "prompt": "Step 4a: what is the anion gap?",
+          "hint": "Na − (Cl + HCO3); albumin is normal, so no correction.",
+          "why": "138 − (88 + 14) = 36 mmol/L, far above about 12. A high anion gap acidosis: here the ketoacids.",
+          "options": [
+            {
+              "id": "op-ab-36",
+              "text": "36: high anion gap",
+              "right": true
+            },
+            {
+              "id": "op-ab-12",
+              "text": "12: normal anion gap",
+              "why": "That would need a chloride near 112; his chloride is low, not high."
+            },
+            {
+              "id": "op-ab-50",
+              "text": "50: adding potassium makes it larger",
+              "why": "Some formulas add potassium, but the usual one leaves it out, and the answer still is not 50."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-ab-delta",
+          "prompt": "Step 4b: the delta ratio. Is there something else?",
+          "adds": "Delta ratio = (AG − 12) ÷ (24 − HCO3).",
+          "why": "(36 − 12) ÷ (24 − 14) = 24 ÷ 10 = 2.4. The gap rose far more than the bicarbonate fell, so something has been adding bicarbonate: three days of vomiting.",
+          "answer": "A delta ratio above 2 means a second disorder: metabolic alkalosis from vomiting on top of diabetic ketoacidosis. The bicarbonate of 14 understates how much acid he has made. Give saline and potassium as well as insulin, and expect the bicarbonate to fall less than the ketones suggest."
+        }
+      ],
+      "fallback": "Read every gas in the same order. First, the pH: 7.32 is acidaemia. Second, the primary change: a low bicarbonate, so metabolic acidosis. Third, the compensation: Winter's formula gives 1.5 × 14 + 8 = 29 ± 2; a PaCO2 of 28 fits, so no separate respiratory disorder. Fourth, the anion gap: 138 − (88 + 14) = 36, high, from ketoacids. Then the delta ratio: (36 − 12) ÷ (24 − 14) = 2.4. Above 2 means a coexisting metabolic alkalosis, here from three days of vomiting."
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-alk",
+      "level": 1,
+      "text": "Metabolic alkalosis, the respiratory disorders and India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ab-metalk",
+      "content": [
+        {
+          "text": "A metabolic alkalosis needs a cause that adds bicarbonate or removes acid, and a reason the kidney does not excrete it: low volume, low chloride, low potassium or mineralocorticoid excess. "
+        },
+        {
+          "text": "Sort it by the urine chloride.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Below 20 mmol/L, chloride-responsive",
+          "bold": true
+        },
+        {
+          "text": ": vomiting, nasogastric suction, diuretics taken in the past, and after a high PaCO2 is corrected; treat with 0.9% saline and potassium chloride. "
+        },
+        {
+          "text": "Above 20 mmol/L",
+          "bold": true
+        },
+        {
+          "text": ": with high blood pressure, mineralocorticoid excess (see \"Aldosterone excess and other mineralocorticoid states\"); with normal blood pressure, current diuretics, Bartter or Gitelman syndrome, or severe potassium or magnesium depletion. In a fluid-overloaded patient, acetazolamide removes bicarbonate without adding volume."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-resp",
+      "content": [
+        {
+          "text": "Respiratory acidosis",
+          "bold": true
+        },
+        {
+          "text": " is hypoventilation: COPD, opioids and sedatives, neuromuscular weakness, obesity hypoventilation; treat the ventilation (see \"Mechanical ventilation: modes, settings, NIV and weaning\"). "
+        },
+        {
+          "text": "Respiratory alkalosis",
+          "bold": true
+        },
+        {
+          "text": " is hyperventilation: anxiety and pain, but first exclude hypoxaemia, pulmonary embolism, early sepsis, liver failure, pregnancy and "
+        },
+        {
+          "text": "salicylate poisoning, which classically adds a high-gap metabolic acidosis to a respiratory alkalosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ab-trap-post",
+      "title": "Where people go wrong: ventilating a chronic retainer to a 'normal' PaCO2",
+      "content": [
+        {
+          "text": "A COPD patient with a chronic PaCO2 of 70 has a bicarbonate of about 38 from renal compensation. Ventilated down to a PaCO2 of 40, his bicarbonate stays high for days and "
+        },
+        {
+          "text": "his pH climbs to dangerous alkalaemia",
+          "bold": true
+        },
+        {
+          "text": ", with arrhythmias and seizures. Aim for his usual PaCO2 and a pH in range, not a textbook number."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ab-india",
+      "content": [
+        {
+          "text": "In Indian emergency rooms the high-gap acidoses often come from "
+        },
+        {
+          "text": "poisoning",
+          "bold": true
+        },
+        {
+          "text": ": aluminium phosphide (severe, refractory acidosis with shock, a marker of poor survival), methanol in illicit liquor outbreaks, where many patients arrive late with a large anion gap, a normal osmolar gap and visual loss, and paracetamol or salicylate less often. DKA from missed insulin is common, as is the normal-gap acidosis of diarrhoea and cholera in summer. "
+        },
+        {
+          "text": "Distal RTA, often from Sjögren's syndrome, is a leading cause of hypokalaemic paralysis",
+          "bold": true
+        },
+        {
+          "text": " in Indian series (see \"Potassium disorders, with calcium, magnesium and phosphate in brief\"): check the pH, bicarbonate and urine pH before calling it periodic paralysis."
+        }
+      ],
+      "sources": [
+        "Mathai A, Bhanu MS. Acute aluminium phosphide poisoning: can we predict mortality? Indian J Anaesth 2010",
+        "WHO information note: Methanol poisoning outbreaks, 2014"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ab-q-alk",
+      "questionId": "q-ab-alk"
+    },
+    {
+      "type": "summary",
+      "id": "b-ab-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Correct calcium for albumin (add 0.8 per 1 g/dL below 4), then sort by PTH. Very low calcium with high potassium in a well patient: EDTA contamination."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Alkalosis lowers ionised calcium: hyperventilation tetany."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Four steps: pH, primary change, compensation, anion gap (and delta ratio)."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Winter's: expected PaCO2 = 1.5 × HCO3 + 8 ± 2. Compensation never overshoots."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Anion gap = Na − (Cl + HCO3); add 2.5 for each 1 g/dL fall in albumin. GOLDMARK for high gap."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Delta ratio (AG − 12) ÷ (24 − HCO3): under 0.4 normal-gap; 0.4 to 0.8 mixed; 1 to 2 pure high-gap; over 2 plus metabolic alkalosis."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Urine anion gap negative: gut loss. Positive: RTA."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Osmolar gap over 10: toxic alcohol; a normal gap does not exclude it late."
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "text": [
+            {
+              "text": "Metabolic alkalosis: urine chloride below 20 responds to saline and KCl; above 20, check BP for mineralocorticoid excess."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ab-ca",
+      "stem": "A well 45-year-old's routine blood test shows calcium 4.1 mg/dL, potassium 8.9 mmol/L and a normal ECG. She has no tingling and no Chvostek sign. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV calcium gluconate at once"
+        },
+        {
+          "key": "B",
+          "text": "Treat hyperkalaemia with insulin and glucose"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the sample, drawn correctly"
+        },
+        {
+          "key": "D",
+          "text": "Measure PTH and magnesium"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A calcium of 4 would be dangerous if real, but she has no symptoms or signs at all.",
+          "B": "A potassium of 8.9 is an emergency if true, but her ECG is normal and the calcium is impossibly low with it.",
+          "D": "PTH and magnesium are the next tests for true hypocalcaemia, but this pattern is not true."
+        },
+        "whyRight": "A very low calcium with a very high potassium in a well patient with a normal ECG is EDTA contamination: potassium EDTA from a blood-count tube binds calcium and adds potassium. Repeat the sample before treating anything.",
+        "memoryCues": [
+          "Low calcium plus high potassium in a well patient: EDTA tube."
+        ],
+        "allOptions": {
+          "A": "Treats an artefact.",
+          "B": "Treats an artefact.",
+          "C": "Correct.",
+          "D": "Only once true hypocalcaemia is shown."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypercalcemia and Hypocalcemia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calcium",
+        "laboratory-artefact"
+      ],
+      "teaches": [
+        "b-ab-ca"
+      ]
+    },
+    {
+      "id": "q-ab-winter",
+      "stem": "A patient with severe diarrhoea has pH 7.12, HCO3 10 mmol/L and PaCO2 32 mmHg. What does the PaCO2 tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Appropriate respiratory compensation"
+        },
+        {
+          "key": "B",
+          "text": "A coexisting respiratory acidosis"
+        },
+        {
+          "key": "C",
+          "text": "A coexisting respiratory alkalosis"
+        },
+        {
+          "key": "D",
+          "text": "A primary respiratory acidosis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A PaCO2 below 40 looks like compensation, but it is not low enough for this bicarbonate.",
+          "C": "Respiratory alkalosis would need a PaCO2 below 21.",
+          "D": "The bicarbonate is the primary change; a primary respiratory acidosis needs a PaCO2 above 45."
+        },
+        "whyRight": "Winter's formula: 1.5 × 10 + 8 = 23, range 21 to 25. A PaCO2 of 32 is higher than expected, so the patient is not breathing off enough CO2: a respiratory acidosis is added, perhaps from exhaustion or weakness from low potassium.",
+        "memoryCues": [
+          "Measured PaCO2 above Winter's range: respiratory acidosis too."
+        ],
+        "allOptions": {
+          "A": "Not low enough.",
+          "B": "Correct.",
+          "C": "Would need under 21.",
+          "D": "Bicarbonate is primary."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acidosis and Alkalosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "winters-formula",
+        "abg"
+      ],
+      "teaches": [
+        "b-ab-comp",
+        "b-ab-steps"
+      ]
+    },
+    {
+      "id": "q-ab-uag",
+      "stem": "A 30-year-old woman with dry eyes has pH 7.30, HCO3 15, Cl 115, Na 138 mmol/L, potassium 2.6 mmol/L. Urine pH 6.5; urine Na 40, K 30, Cl 50 mmol/L. Most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chronic diarrhoea"
+        },
+        {
+          "key": "B",
+          "text": "Distal renal tubular acidosis"
+        },
+        {
+          "key": "C",
+          "text": "Diabetic ketoacidosis"
+        },
+        {
+          "key": "D",
+          "text": "Primary aldosteronism"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Diarrhoea causes a normal-gap acidosis with low potassium too, but the urine anion gap would be negative and the urine pH low.",
+          "C": "DKA causes a high anion gap; hers is 138 − (115 + 15) = 8, normal.",
+          "D": "Aldosteronism lowers potassium but causes an alkalosis, not an acidosis."
+        },
+        "whyRight": "Normal anion gap acidosis, a positive urine anion gap (40 + 30 − 50 = +20), a urine pH above 5.5 despite acidosis and low potassium: distal (type 1) RTA. Dry eyes point to Sjögren's syndrome as the cause.",
+        "memoryCues": [
+          "Positive urine anion gap: the kidney is the problem."
+        ],
+        "allOptions": {
+          "A": "UAG would be negative.",
+          "B": "Correct.",
+          "C": "Gap is normal.",
+          "D": "Alkalosis, not acidosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acidosis and Alkalosis"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "rta",
+        "urine-anion-gap"
+      ],
+      "teaches": [
+        "b-ab-nagma",
+        "b-ab-ag"
+      ]
+    },
+    {
+      "id": "q-ab-delta",
+      "stem": "A patient in septic shock has Na 136, Cl 106, HCO3 10 mmol/L, albumin 4.0 g/dL and lactate 6 mmol/L after 6 L of 0.9% saline. What is the acid-base picture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pure lactic acidosis"
+        },
+        {
+          "key": "B",
+          "text": "Lactic acidosis with a normal-gap (hyperchloraemic) acidosis"
+        },
+        {
+          "key": "C",
+          "text": "Lactic acidosis with a metabolic alkalosis"
+        },
+        {
+          "key": "D",
+          "text": "Normal-gap acidosis only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lactate 6 makes a pure lactic acidosis tempting, but the gap has risen less than the bicarbonate has fallen.",
+          "C": "A coexisting alkalosis would push the delta ratio above 2, not below 1.",
+          "D": "The anion gap of 20 is raised, so there is a high-gap acidosis as well."
+        },
+        "whyRight": "Anion gap = 136 − (106 + 10) = 20. Delta ratio = (20 − 12) ÷ (24 − 10) = 8 ÷ 14, about 0.6. The bicarbonate has fallen far more than the gap explains: a hyperchloraemic acidosis from large volumes of saline sits on top of the lactic acidosis.",
+        "memoryCues": [
+          "Delta ratio under 1: a normal-gap acidosis is hiding too."
+        ],
+        "allOptions": {
+          "A": "Ratio too low.",
+          "B": "Correct.",
+          "C": "Ratio would be over 2.",
+          "D": "Gap is raised."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acidosis and Alkalosis"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "delta-ratio",
+        "lactic-acidosis"
+      ],
+      "teaches": [
+        "b-ab-delta",
+        "b-ab-causes"
+      ]
+    },
+    {
+      "id": "q-ab-alk",
+      "stem": "A 26-year-old woman has a metabolic alkalosis (HCO3 34 mmol/L) and potassium 2.9 mmol/L. BP is 104/66. Urine chloride is 8 mmol/L. She denies vomiting. Most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gitelman syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Primary aldosteronism"
+        },
+        {
+          "key": "C",
+          "text": "Self-induced vomiting"
+        },
+        {
+          "key": "D",
+          "text": "Current diuretic use"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gitelman causes alkalosis and low potassium with normal BP, but the urine chloride would be high.",
+          "B": "Aldosteronism comes with high blood pressure and a high urine chloride.",
+          "D": "Diuretics cause the same picture, but while they are being taken the urine chloride is high."
+        },
+        "whyRight": "Low urine chloride (below 20) with metabolic alkalosis and normal BP means chloride loss outside the kidney: hidden vomiting. Bulimia or self-induced vomiting is the usual story when vomiting is denied.",
+        "memoryCues": [
+          "Alkalosis with a urine chloride under 20: vomiting until proved otherwise."
+        ],
+        "allOptions": {
+          "A": "Urine Cl would be high.",
+          "B": "BP high, urine Cl high.",
+          "C": "Correct.",
+          "D": "Urine Cl high while taking them."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acidosis and Alkalosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metabolic-alkalosis",
+        "urine-chloride"
+      ],
+      "teaches": [
+        "b-ab-metalk"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ab-corr",
+      "front": "Correct total calcium for albumin?",
+      "back": "Add 0.8 mg/dL for each 1 g/dL of albumin below 4.",
+      "sourceBlockId": "b-ab-ca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-edta",
+      "front": "Very low calcium with very high potassium in a well patient?",
+      "back": "EDTA contamination of the sample; repeat it.",
+      "sourceBlockId": "b-ab-ca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-ion",
+      "front": "Why does hyperventilation cause tetany?",
+      "back": "Alkalosis increases albumin binding, so ionised calcium falls.",
+      "sourceBlockId": "b-ab-ca-ph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-winter",
+      "front": "Winter's formula?",
+      "back": "Expected PaCO2 = 1.5 × HCO3 + 8 ± 2.",
+      "sourceBlockId": "b-ab-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-chronic",
+      "front": "Chronic respiratory acidosis: expected HCO3 rise?",
+      "back": "About 3.5 to 4 mmol/L per 10 mmHg rise in PaCO2 (acute: 1 per 10).",
+      "sourceBlockId": "b-ab-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-albgap",
+      "front": "Albumin correction for the anion gap?",
+      "back": "Add 2.5 for each 1 g/dL fall in albumin below 4.",
+      "sourceBlockId": "b-ab-ag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-goldmark",
+      "front": "GOLDMARK?",
+      "back": "Glycols, Oxoproline, L-lactate, D-lactate, Methanol, Aspirin, Renal failure, Ketoacidosis.",
+      "sourceBlockId": "b-ab-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-delta",
+      "front": "Delta ratio above 2 means?",
+      "back": "A coexisting metabolic alkalosis (or compensated chronic respiratory acidosis).",
+      "sourceBlockId": "b-ab-delta",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-uag",
+      "front": "Urine anion gap: negative versus positive?",
+      "back": "Negative: gut bicarbonate loss (diarrhoea). Positive: renal tubular acidosis.",
+      "sourceBlockId": "b-ab-nagma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-osm",
+      "front": "Can a normal osmolar gap exclude methanol poisoning?",
+      "back": "No: late in the course the alcohol is metabolised to acid and the gap closes.",
+      "sourceBlockId": "b-ab-osm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-ucl",
+      "front": "Metabolic alkalosis with urine chloride under 20?",
+      "back": "Chloride-responsive: vomiting, NG suction, past diuretics; saline and KCl.",
+      "sourceBlockId": "b-ab-metalk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ab-asa",
+      "front": "Salicylate poisoning acid-base pattern?",
+      "back": "Respiratory alkalosis plus high anion gap metabolic acidosis.",
+      "sourceBlockId": "b-ab-resp",
+      "kind": "manual"
+    }
+  ],
+  "warmup": [
+    "q-ab-winter",
+    "q-ab-alk"
+  ]
+}

@@ -48,3 +48,18 @@ PMC4764311 (grey angiograms, too small), PMC10031973 (fundus plus lab table), PM
    about 66% of blindness.
 10. WHO validated India's elimination of trachoma as a public health problem: October 2024.
 11. NPCB renamed NPCBVI (2017); its listed components.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture checked: re-downloaded, sha256 matches, 730 x 550, licence CC BY (PMC open-data JSON). FIXED alt text: panel b
+is a red-free photograph per the article legend, not autofluorescence. The cherry-red spot and cilioretinal sparing
+are visible in panel a; no names, faces or brands.
+1: FIXED. Thrombolysis is no longer "settling": THEIA (alteplase, Lancet Neurol 2025;24:909-919) and TenCRAOS
+(tenecteplase vs aspirin, N Engl J Med 2026: 20% vs 24% vision recovery, P = 0.69) were both negative. Text now says
+thrombolysis is not routine; the stroke pathway (AHA 2021, AAO PPP) is kept for the source work-up. Question
+explanation updated and TenCRAOS added as a reference.
+2: confirmed (EULAR 2018 40-60 mg; IV pulse with visual loss; ultrasound first-line, EULAR 2023 imaging;
+ACR/EULAR 2022 classification not needed here). 3: pilocarpine moved to "once the pressure starts to fall".
+4: FIXED, ADA allows every 1-2 years when repeatedly normal. 5-8, 10 confirmed (trachoma validated by WHO, 8 Oct
+2024). 9: NBVIS 2015-19, blindness 1.99% at 50+, cataract 66.2%, confirmed. 11: renamed NPCBVI 2017, components as
+listed.

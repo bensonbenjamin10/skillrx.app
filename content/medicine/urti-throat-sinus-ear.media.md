@@ -46,3 +46,16 @@ Licence checked in PMC13573547.1.json: `license_code` "CC BY". 1500 x 351 px. No
 8. CSOM prevalence in India high (WHO 2004 lists India among countries with prevalence over 4%).
 9. Delayed prescribing reduces use without worse outcomes (Cochrane, Spurling 2017).
 10. Sinus CT abnormal in most people with a common cold (Gwaltney JM, NEJM 1994;330:25-30: 87% maxillary sinus abnormality).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture checked: re-downloaded, sha256 and 1500 x 351 match; PMC13573547.1.json licence "CC BY". Five drums labelled AOM, AOM, OME, AOM, Normal; alt and caption match what is visible.
+
+Confirmed, with sources:
+- Item 1, 4: IDSA GAS pharyngitis 2012 and IDSA ABRS 2012 (three patterns, 5 to 7 days in adults); NICE NG79 (sinusitis) and NG84 (sore throat) expected durations of 1 week, 2 to 3 weeks, 3 weeks.
+- Item 2: ICMR-DHR Standard Treatment Workflow, pharyngitis and sore throat (Oct 2019): Centor 0 to 1 no antibiotic, 2 to 3 test, 4 treat without waiting; amoxicillin 10 days. It does not say "treat a high score where no test exists"; India block, Centor table, question and card reworded to match, and source changed.
+- Item 5: AAP 2013 AOM: observation option for non-severe unilateral AOM at 6 to 23 months and non-severe uni- or bilateral at 24 months or more; severe = moderate or severe otalgia, otalgia 48 hours or more, or 39 °C. Block and question corrected (the note had limited observation to over-2 unilateral and did not mention 6 to 23 months).
+- Item 7: NAP-AMR 2.0 launched 18 Nov 2025 (MoHFW; newsonair).
+- Diphtheria: Td operational guidelines (MoHFW, supplies from Nov 2018): 69 to 77% of cases aged 5 or more in 2017 to 2018; Kerala 2016 outbreak mostly over 10. Gavi 2025: child deaths in Deeg, Rajasthan, ages 5 to 10. Block now says "children over 5, adolescents and adults", adds Rajasthan 2025, and "rolled out from late 2018".
+
+Still uncertain: items 3, 6, 8, 9, 10 kept as general statements (no numbers in the note).

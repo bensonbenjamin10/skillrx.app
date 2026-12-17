@@ -45,3 +45,14 @@ Licence checked in PMC7815462.1.json: `license_code` "CC BY". 752 x 464 px. No f
 9. C7 the commonest cervical radiculopathy, then C6.
 10. India: ISLE / GBD India Lancet 2017 ranking of low back pain among leading causes of YLDs; Index-TB 2016 wording on
     spinal TB biopsy.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Picture viewed (downloaded from S3, sha256 matches af20f830...e27706, 752 x 464). Three sagittal T2 images a-c, orange arrow at L4-L5 on b; alt and caption accurate. PMC7815462.1.json license_code "CC BY"; citation Int J Surg Case Rep 2021;79:119-22 matches the credit. Patient was an adolescent; caption does not claim otherwise. Only note using this sha256.
+- 1-4, 9: standard teaching, consistent with Harrison's ch. 17; root table and SLR range accepted.
+- 5. FIXED: ACP 2017 (Qaseem) covers treatment only; the no-routine-imaging advice is ACP high-value care (Chou R et al., Ann Intern Med 2011;154:181-9). NICE NG59 says no routine imaging in non-specialist settings and gives no 6-week figure. Block reworded; q-bp-image reference and source.guidelines corrected. NICE NG59 confirmed: no paracetamol alone; no gabapentinoids, other antiepileptics, oral steroids or benzodiazepines for sciatica; consider epidural local anaesthetic plus steroid in acute severe sciatica.
+- 6, 7, 8: confirmed (Mathieson NEJM 2017;376:1111-20; Brinjikji AJNR 2015;36:811-6, bulge 30% at 20 to 84% at 80, degeneration 37% to 96%; Peul NEJM 2007).
+- Cauda equina, FIXED against the GIRFT/BASS National Suspected CES Pathway (Feb 2023): MRI within 4 hours of request; bladder scan not to be used alone or as a discriminator (PVR over 200 mL makes CES about 20 times more likely; 60% of decompressed patients had PVR under 200 mL); DRE not required, record perianal sensation. Block now says this. Bilateral sciatica alone is an urgent (2-week) pathway in GIRFT; kept as a warning sign, emergency when combined with CES symptoms.
+- FIXED q-bp-ces option D explanation, which said gabapentin was "fine for ordinary sciatica" (contradicted the block and NICE).
+- 10. India: GBD India (Nations within a nation, Lancet 2017) kept; removed the unverified "ICMR Standard Treatment Workflow, Musculoskeletal TB" source and the unsourced two-wheeler causal claim.
+- Consistent with cord-syndromes-compression (conus vs cauda equina) and osteomyelitis notes.

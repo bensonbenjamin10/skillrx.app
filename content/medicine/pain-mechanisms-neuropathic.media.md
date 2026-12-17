@@ -36,3 +36,20 @@ Wave 3 light note. No pictures, no video, no active lesson (opioid titration alr
    confirm number and date.
 10. India source: Rajagopal MR, Cancer Control 2015 (title "The current status of palliative care in India") to confirm.
 11. Acute pain: three days or fewer of opioid often enough (CDC 2022 wording "no greater quantity than needed").
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed / fixed against sources:
+- 1. Confirmed: nociplastic added to IASP terminology 2017. Added the IASP 2020 revised definition of pain (Raja SN et al., Pain 2020) to the case block.
+- 2. FIXED: NeuPSIG update (Soliman N, Moisset X, Ferraro MC et al., Lancet Neurol 2025;24:413-28; IASP NeuPSIG fact sheet). First line unchanged (TCAs, SNRIs, gabapentinoids). Second line now topical only (lidocaine plaster, capsaicin 8% patch, capsaicin cream; localised peripheral pain). Third line: botulinum toxin A, opioids **including tramadol**, rTMS. Table, q-pn-neuro D, references and source.guidelines updated from Finnerup 2015.
+- 3. Doses consistent with SmPCs. FIXED trap: pregabalin start 25-50 mg/day at CrCl 15-30 (SmPC), replacing "25 to 75 mg a day in CKD".
+- 4. FIXED: duloxetine label says avoid in any hepatic insufficiency and heavy alcohol use, not only "severe" liver disease.
+- 5. Confirmed: FDA Drug Safety Communication 19 Dec 2019 (gabapentinoid respiratory depression).
+- 6, 7. Confirmed (standard labelling; CNT Collaboration, Lancet 2013).
+- 8, 11. CDC 2022 (Dowell, MMWR RR 2022;71(3)): nonopioid preferred for chronic pain; taper of 10% a month or slower for long-term users; abrupt stop avoided. FIXED acute duration "three or fewer" (2016 wording) to "a few days or less".
+- 9. Confirmed: S.O. 1761(E), 26 April 2018 (narcoticsindia.nic.in; later amended S.O. 3448(E), 13 July 2018). Source string now names it.
+- 10. Confirmed: Rajagopal MR, Cancer Control 2015 (palliumindia.org).
+- Added: suzetrigine (Journavx), oral NaV1.8 blocker, FDA approval 30 Jan 2025 for moderate-to-severe acute pain in adults (FDA press release).
+- FIXED: "TCAs and SNRIs work below antidepressant doses" (true of TCAs only; duloxetine 60 mg is the antidepressant dose). Nociplastic "opioids make it worse" softened to "do not help and can make it worse".
+- Consistency: added a line that gabapentinoids do not help sciatica, matching the back pain note (Mathieson NEJM 2017, NICE NG59). Palliative note consistent. Note for the content head: "Peripheral neuropathy: the approach..." (neuropathy-approach) still cites NeuPSIG 2015 with "tramadol next" (second line); under the 2025 update tramadol is third line. Not edited (other note).
+- No pictures in this note; none needed.

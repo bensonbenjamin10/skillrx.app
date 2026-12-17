@@ -36,3 +36,13 @@ cause, which aphasia) are taught by tables and question cases.
 10. EASI: Fillenbaum GG et al., J Am Geriatr Soc 1999 (Everyday Abilities Scale for India). Confirm.
 11. Aphasia table localisations (conduction: arcuate fasciculus or supramarginal gyrus; transcortical motor: anterior
     ACA-MCA watershed or medial frontal; transcortical sensory: posterior MCA-PCA watershed).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1-6 and 11 against standard sources (MoCA education point, Nasreddine 2005; NPH tap 30-50 mL and DESH;
+TGA under 24 h, hippocampal DWI dots at 24-72 h; LGI1 hyponatraemia; aphasia localisations). 7: HMSE citation
+confirmed (Int J Geriatr Psychiatry 1995;10:367-377), page range added to the source. 8: ICMR-NCTB validated across
+five Indian languages (Front Neurol 2021;12:661269), source updated; the note keeps "several Indian languages".
+10: FIXED, EASI is Age Ageing 1999;28:161-168 (Europe PMC), not J Am Geriatr Soc. 9: kept as "languages such as".
+Lancet 2024 (14 risk factors) and LASI-DAD prevalence are not restated here; they sit in the Alzheimer's note
+(LASI-DAD, Alzheimers Dement 2023), no contradiction. Cross-referred titles all exist; no alias equals a book title.

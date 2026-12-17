@@ -35,3 +35,15 @@ Disorders, Imbalance, and Falls, 173-177). Only ch. 24 is in book.json.
 7. Indian hypokalaemic paralysis series: Maurya PK et al. Ann Indian Acad Neurol 2010;13(3):199-204 (confirm), with
    secondary causes (RTA, thyrotoxicosis, Gitelman) common.
 8. MoHFW Standard Treatment Guidelines: Management of Snake Bite, 2017 (krait neurotoxicity).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- 1. FIXED internal contradiction: pearl said fingertips at "mid-calf" while its own lead and the table said knees. Now "about the knees", matching "Peripheral neuropathy: the approach and nerve conduction patterns".
+- 2. Confirmed: 20/30/40 rule (VC under 20 mL/kg, MIP weaker than -30, MEP under 40 cmH2O); matches the GBS note. Leonhard Nat Rev Neurol 2019 confirmed.
+- 3, 4: standard (Harrison's ch. 25, 26). Tap test wording kept as a positive predictor.
+- 5. Lathyrism: ICMR panel cleared grass pea consumption in 2016 (Scroll, Down to Earth); continued consumption documented in Chhattisgarh (FAO AGRIS record). FIXED wording to "now uncommon but still reported ... parts of Chhattisgarh".
+- 6. NPPCF exists (MoHFW); kept as a general statement.
+- 7. FIXED: Maurya et al. Ann Indian Acad Neurol 2010 could not be found. Replaced with Kayal AK et al. Ann Indian Acad Neurol 2013;16:211-7 (PMC3724076): 43% secondary; dRTA, Gitelman, thyrotoxic periodic paralysis. Also supports: Chandramohan G et al. Indian J Nephrol 2018;28:365-9.
+- 8. Confirmed: MoHFW/NCDC Standard Treatment Guidelines, Management of Snake Bite.
+- Falls: added the World Falls Guidelines 2022 high-risk features (injury, two or more falls a year, frailty, long lie, suspected blackout), matching the wording in "The older patient: comprehensive geriatric assessment, frailty and falls".
+- No pictures; none needed.

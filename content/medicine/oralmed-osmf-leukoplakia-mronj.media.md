@@ -51,3 +51,19 @@ identifiable face, no brand names.
 11. AAOMS 2022: drug holiday before extraction in osteoporosis patients not routinely supported; dental clearance
     before cancer-dose therapy.
 12. Fluconazole 7 to 14 days for moderate to severe oropharyngeal candidiasis (IDSA 2016).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Validate tuning note fixed: `h-orl-pmd` had 6 cards; `c-orl-wipe` now sources from `b-orl-candida` (pmd 5, ulcers 3).
+
+Picture checked: re-downloaded, sha256 and 1064 x 428 match; PMC13732105.1.json licence "CC BY" (Clin Case Rep 2026, MRONJ after high-dose denosumab in Paget disease). Lips and stubble only, no face. Alt corrected: panel B shows an extraction gap between two lower teeth, not "behind the molars".
+
+Confirmed, with sources:
+- Item 1: Murthy V et al. J Clin Med 2022;11:1793, pooled OSMF transformation 6% (16 cohorts); Kujan 2021 gives 4%. Note changed from "4 to 8%" to "about 4 to 6%".
+- Item 10, 11: AAOMS 2022 position paper (Ruggiero et al., J Oral Maxillofac Surg 2022): definition includes no metastatic disease to the jaws (added to block and card); osteoporosis risk 0.02 to 0.05% bisphosphonates, 0.04 to 0.3% denosumab (the note's "per patient-year" figures replaced); cancer doses generally under 5% (zoledronate), 0 to 6.9% (denosumab). Drug holidays: no consensus, special concern about stopping denosumab (rebound vertebral fractures); trap reworded to "do not routinely stop".
+- Item 5: gutka bans from 2012 under FSS regulation 2.3.4 (MP first, April 2012); twin packs and later court rulings (BMJ 2012 feature; tobaccocontrollaws.org).
+- Item 4: GATS-2 smokeless tobacco 21.4%. Item 12: IDSA 2016 fluconazole 7 to 14 days.
+
+Fixed: fluorosis programme source no longer cites an unconfirmed 2014 revision year.
+
+Still uncertain: items 6, 7, 8, 9 kept as written (widely cited; not re-checked line by line).
