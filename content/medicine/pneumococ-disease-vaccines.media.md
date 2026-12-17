@@ -52,3 +52,21 @@ smear showing Howell-Jolly bodies (red arrows), Wright-Giemsa, ×400.
 7. Indian adult guidance line ("Indian society guidance advises... older adults and risk conditions") is general:
    confirm against ICS/NCCP 2012 or API adult immunisation recommendations, or remove.
 8. MALDI-TOF misidentification of S. mitis/oralis as pneumococcus: stated generally.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Pictures: Howell-Jolly smear looked at against its caption and alt text; they match the source figure (arrowed
+single dark inclusions in red cells). Kept.
+
+Confirmed: 1. ACIP Oct 2024 (Kobayashi, MMWR 2025;74(1):1-8): age 50, PCV20 or PCV21 alone, PCV15 then PPSV23
+(1 year; 8 weeks for immunocompromise, CSF leak, cochlear implant). Fixed: PPSV23-only adults may get any PCV
+(15, 20 or 21) 1 year later; PCV13-only get PCV20 or PCV21. The PCV13+PPSV23 shared-decision rule is not stated,
+so nothing contradicts it. 2. Fixed PCV21 wording: 11 serotypes not in PCV20 (9N, 15A, 15C, 16F, 17F, 20A, 23A,
+23B, 24F, 31, 35B), 8 of them in no earlier vaccine (MMWR 2024;73(36)). 3. CLSI M100 breakpoints as tabled:
+correct (non-meningitis revision 2008). 4. Urinary antigen and blood-culture yields: in range of ATS/IDSA 2019 and
+Harrison's. 5. UIP: launched 2017 (HP, parts of Bihar and UP), nationwide 2021, 6 wk/14 wk/9 mo; Pneumosil WHO PQ
+Dec 2019. Fixed: the second-phase state list (unverified) replaced by "then in more states". 6. Vellore ~15%
+matches `mening-bacterial`; ASIP citation correct. 7. Indian adult guidance line kept general. 8. MALDI-TOF
+caveat: correct.
+Consistent with `mening-bacterial` (ceftriaxone plus vancomycin, 10 to 14 days, UIP dates) and CAP note pointer.
+Still uncertain: no new IDSA bacterial meningitis guideline confirmed; IDSA 2004 reference kept.

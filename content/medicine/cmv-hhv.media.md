@@ -35,3 +35,21 @@ Already in the library from `hiv-opportunistic-infections` (761 x 421, CC BY). R
 7. CMV retinitis maintenance stop rule (CD4 above 100 for 3 to 6 months).
 8. ciHHV-6 about 1%; load threshold wording.
 9. Indian CMV seroprevalence above 90% (no single named study cited); RBSK newborn hearing screening; NACO advice on eye examination at low CD4; Kaposi sarcoma rarity in India.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Sources: Third consensus (2018) replaced by Kotton CN et al., Fourth International Consensus Guidelines on CMV in SOT, Transplantation 2025 (PubMed 40200403); AST IDCOP 2019 (Razonable and Humar, Clin Transplant 2019) added.
+- India block: the "NACO advises an eye examination" claim could not be sourced; replaced with "a dilated eye examination is advised for anyone with a CD4 count below 50/microL" (NIH OI, consistent with block `b-cmv-retinitis`).
+
+Verify list, confirmed:
+1. Valganciclovir prophylaxis 3 to 6 months, 6 months (200 days) D+/R- kidney; pre-emptive weekly PCR about 12 weeks: confirmed (AST 2019, Fourth consensus).
+2. Letermovir: HSCT to day 100, extended to day 200 in high risk (FDA 2023); D+/R- kidney to day 200 (FDA 2023, non-inferior to valganciclovir with less leukopenia); 480 mg halved to 240 mg with ciclosporin; no HSV/VZV activity: confirmed.
+3. Maribavir: refractory or resistant post-transplant CMV, age 12 and over and 35 kg or more; antagonises ganciclovir; poor eye and CNS penetration: confirmed.
+4. Transmission 30 to 40% after primary infection; 85 to 90% asymptomatic at birth: confirmed.
+5. Valaciclovir 8 g/day for first-trimester or periconception primary infection; amniocentesis at 20 weeks or later and 8 weeks or more after maternal infection (Leruez-Ville 2024 consensus): confirmed.
+6. Valganciclovir 16 mg/kg BD for 6 months, within the first month (Kimberlin 2015): confirmed.
+7. Retinitis maintenance stop: CD4 above 100 for 3 to 6 months with inactive lesions (NIH OI): confirmed.
+8. ciHHV-6 about 1% (range 0.2 to 1%); persistently high whole-blood load: accepted.
+9. Indian seroprevalence above 90%, RBSK hearing screening, KS rarity: accepted (no single study named). NACO eye advice removed (see above).
+Consistency with hiv-opportunistic-infections (retinitis CD4 below 50, treatment, ART within 2 weeks): consistent.

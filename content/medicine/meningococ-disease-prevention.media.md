@@ -58,3 +58,22 @@ and patches in a reticular pattern, hospital day 1; Fig 2, necrosis of the digit
 9. India outbreaks: Delhi 2005 to 2006 (serogroup A), Meghalaya and Tripura 2008 to 2009. NCDC "CD Alert" source line
    is a best guess at title: confirm or replace. NmCV-5 (MenFive) WHO prequalification July 2023.
 10. IAP ACVIP stance (high-risk, travel, outbreaks only): confirm current IAP guidebook wording.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Pictures: both Cureus figures looked at against captions; retiform purpura over trunk and limbs (day 1) and
+digital and foot necrosis (days 18 to 19) match. No face, no legible brand. Kept.
+
+Confirmed: 1. CDC: complement inhibitor risk 1,000 to 2,000-fold; MenACWY and MenB at least 2 weeks before the
+first dose, antibiotic cover if not (ACIP 2020). 2. CDC 2024 ciprofloxacin-resistance threshold (2 or more
+resistant cases and 20% or more in 12 months); azithromycin 500 mg alternative. 3. Ceftriaxone 125 mg under 15
+years, rifampicin 10 mg/kg (5 mg/kg under 1 month), flights of 8 hours or more: CDC. Fixed: UKHSA ciprofloxacin
+doses for children are by age, not weight. 4. NICE NG240 benzylpenicillin 1.2 g / 600 mg / 300 mg; 7 days.
+5. Thompson, Lancet 2006. 7. ACIP schedules; Penbraya Oct 2023, Penmenvy Feb 2025. 8. Saudi MoH: MenACWY from age
+1, at least 10 days before arrival, conjugate 5 years, polysaccharide 3 years; CDC HAN 2024 serogroup W after
+Umrah. 9. Delhi 2005 (serogroup A), Meghalaya/Tripura 2008 to 2009; MenFive WHO PQ July 2023. Fixed: the
+guessed "CD Alert" source title replaced by a plain outbreak-investigation source. 10. IAP stance: general,
+kept.
+Consistent with `mening-bacterial` doses (ciprofloxacin 500 mg, rifampicin 600 mg 12-hourly x2 days,
+ceftriaxone 250 mg IM); duration "usually 7 days" sits within its 5 to 7 days.
+Still uncertain: none material.

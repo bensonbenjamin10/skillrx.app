@@ -52,3 +52,21 @@ diffuse pseudomembrane formation; A and B transverse colon, C and D ascending co
 9. India block: "ribotype 027 rarely reported in India"; "licensed live biotherapeutics not available in India";
    "FMT in a few centres under ethics approval"; ICMR AMSP 2018 naming CDI. Confirm each or soften.
 10. Antibiotic risk list includes carbapenems; tetracyclines low risk (q-cdi-risk distractor).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: colonoscopy panels A to D looked at against caption; yellow-white plaques on inflamed mucosa match.
+Kept.
+
+Confirmed: 1. IDSA/SHEA 2021 (Johnson, CID 2021;73:e1029-44): fidaxomicin preferred, extended-pulsed schedule,
+bezlotoxumab criteria and heart-failure caution. 2. Merck discontinued bezlotoxumab 31 Jan 2025 (business
+reasons). 3. IDSA 2017 severity cut-offs. 4. Recurrence ~25% vs ~15% (trials). 5. Rebyota 30 Nov 2022, Vowst 26
+Apr 2023, adults after antibiotics for recurrent CDI. 6. FMT 80 to 90%. Fixed: FDA June 2019 alert reported two
+ESBL E. coli infections and one death, not "deaths". 7. Fulminant regimen and rectal vancomycin as stated
+(IDSA 2017). 8. Testing exclusions (IDSA 2017). Fixed: recurrence defined from the start of the previous episode
+(within 8 weeks), not its end; metronidazole fallback is 10 days (IDSA 2017). 9. India: ribotype 027 rare (kept,
+soft). Fixed: "under ethics approval" and the claim that the ICMR AMSP names CDI removed as unverified; LBPs
+described as not marketed in India. 10. Antibiotic risk list correct; tetracyclines low risk.
+Consistent with `hai-hospital-infections` CDI table (same regimens, severity, testing rules); ESCMID 2021 agrees
+on fidaxomicin first and on FMT for multiple recurrences.
+Still uncertain: Indian availability of fidaxomicin and LBPs changes; worded softly.

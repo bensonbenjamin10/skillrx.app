@@ -38,3 +38,22 @@ Already in the library from `hiv-opportunistic-infections` (1600 x 866, CC BY). 
 8. NACO 2021 co-trimoxazole preventive therapy criteria (CD4 350 or below, WHO stage 3 or 4) and stopping rule.
 9. Name of an ICMR source on G6PD deficiency prevalence (cited generically).
 10. Dapsone plus pyrimethamine plus leucovorin for toxoplasma-positive, CD4 below 100.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Lesson step `st-pjp-dose`: "so 2 DS three times a day" did not follow from 1050 to 1400 mg (2 DS TDS is 960 mg). Reworded: 2 DS TDS is the standard adult oral regimen (NIH OI), close to the bottom of the range; IV by weight.
+- India block: "malaria-like febrile illnesses" changed to "malaria" (WHO rationale for CPT).
+
+Verify list, confirmed (NIH/CDC/IDSA OI guidelines, ECIL-5 2016, AST IDCOP 2019, EULAR 2022):
+1. Mortality 10 to 20% HIV, 30 to 50% non-HIV: accepted.
+2. Film normal in up to a quarter early: accepted.
+3. Beta-D-glucan high sensitivity, false positives (IVIG, albumin, cellulose dialysis membranes, gauze): confirmed.
+4. TMP-SMX 15 to 20 mg/kg/day TMP; 21 days HIV; ECIL-5 allows shorter (14 days) in non-HIV; lower-dose evidence (about 10 mg/kg/day) from meta-analyses, stated as suggestive. Accepted.
+5. Steroids PaO2 below 70 or A-a 35 or more, within 72 h, 40 BD x5, 40 OD x5, 20 OD x11: confirmed. Non-HIV: not proven, ECIL-5 does not recommend routinely; consistent.
+6. Prophylaxis: prednisolone 20 mg or more for 4 weeks or more; EULAR 2022 above 15 to 30 mg for more than 2 to 4 weeks; SOT 6 to 12 months (AST 2019): confirmed.
+7. Stopping: CD4 above 200 for 3 months; 100 to 200 with undetectable load for 3 to 6 months (NIH): confirmed.
+8. NACO CPT at CD4 350 or below or WHO stage 3/4: widely cited; the 2021 PDF section could not be read in full here. Still uncertain on the exact NACO stop rule wording.
+9. G6PD source cited generically; no specific study named. Accepted.
+10. Dapsone plus pyrimethamine plus leucovorin for toxoplasma IgG positive with CD4 below 100: confirmed.
+Consistency: thresholds and doses match hiv-opportunistic-infections and caninfx-defects-prophylaxis.

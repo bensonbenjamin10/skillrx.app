@@ -17,7 +17,14 @@ could be found or licence-checked); 1 active lesson (`b-gnb-lesson`, CRE in the 
 
 ## Pictures to import
 
-None.
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| klebsiella-string-test | https://pmc-oa-opendata.s3.amazonaws.com/PMC12228582.1/cureus-0017-00000085438-i02.jpg | Positive string test of hypermucoviscous Klebsiella pneumoniae on blood agar (Figure 2) | Photo: Cureus 2025;17(6):e85438, CC BY 4.0, via PMC | 5eacdc8bbb61613260b783033ef1857dbd466135940231df244a863b0fac3378 |
+
+Added by the reviewer (17 Dec 2026), block `b-gnb-string-image` after `b-gnb-hvkp`. Europe PMC still 503; found via
+OpenAlex. Licence "CC BY" read from PMC12228582.1.json; 750 x 1107 px; looked at: gloved fingers, no faces, no brand
+names. Rejected: a liver CT from the same paper (abscess subtle at 750 px), BMC Infect Dis 2018 string test (596 px,
+under 640), Open Med 2023 CT montage (tiny panels, hospital name burned in).
 
 ## Drafting notes (builder, 17 Dec 2026)
 
@@ -58,3 +65,36 @@ None.
 11. ETEC described as "a major cause of childhood diarrhoea in India": confirm with an Indian source or soften.
 12. Lesson: "about 7 days" for uncomplicated gram-negative bacteraemia with source control (Yahav et al., CID 2019,
     7 vs 14 days); confirm it is fair to apply to CRE.
+
+## Reviewer (17 Dec 2026, a different agent from the builder)
+
+Fixes made: India AMRSN block rewritten on the 2024 report with figures; ICMR block rewritten on ICMR's
+carbapenem-resistant-organism guidance (was a loose paraphrase attributed to the 2022 syndromes book); newer agents
+added (aztreonam-avibactam, cefepime-enmetazobactam, cefepime-zidebactam); cefiderocol "costly and not widely
+available" corrected to "not yet sold in India"; vague Veeraraghavan citation removed; NDM row notes aztreonam-avibactam;
+picture added. Checked with hai-hospital-infections (carbapenemase table) and uti-* notes: no contradictions.
+
+Verify list, outcome:
+1. Confirmed and updated: ICMR AMRSN Annual Report 2024 (icmr.gov.in): K. pneumoniae imipenem 31.2%, meropenem 35.1%
+   susceptible (58.5% and 48.1% in 2017); cefotaxime 20.3%; E. coli ceftazidime 27.5%. K. pneumoniae genes: OXA-48
+   25.6%, NDM-1 14.9%, VIM 13.8%, KPC small. Report advises ceftazidime-avibactam alone for OXA-48-only, and
+   aztreonam-avibactam or polymyxin combinations for MBL with or without OXA-48. Note now cites 2024.
+2-4. Confirmed against IDSA 2024 guidance (Tamma et al., CID 2024): ESBL carbapenem outside urine, meropenem or
+   imipenem over ertapenem in critical illness/hypoalbuminaemia, nitrofurantoin or TMP-SMX for cystitis; AmpC
+   organisms and cefepime MIC 2 or less; KPC, NDM, OXA-48 rows; enzyme-unknown row is consistent with IDSA.
+5. Confirmed: MERINO 12.3% vs 3.7%.
+6. String test over 5 mm, aerobactin/rmpA markers: standard (Russo and Marr 2019). Indian convergent hvKp-CRKP: not
+   checked to a specific citation; the note names no strain, so left general.
+7. 4 to 6 weeks: standard practice, left.
+8. Replaced: ICMR CRO guidance (amrtg.icmr.org.in) puts ceftazidime-avibactam plus aztreonam, prolonged infusion,
+   after synergy testing, first for NDM and NDM plus OXA-48; ceftazidime-avibactam for OXA-48-like; polymyxin plus a
+   second agent as alternative. Exact document title/year on that site not stated; cited by description.
+9. Corrected: cefiderocol not marketed in India; Orchid Pharma (GARDP/CHAI sublicence) targets launch Sept-Oct 2027
+   (Nov 2026 report). Aztreonam-avibactam: EMA 2024, FDA 7 Feb 2025 (AbbVie); CDSCO SEC recommended Pfizer import
+   (Sept 2024 report); Indian launch date not confirmed. Cefepime-enmetazobactam: DCGI approval June 2024 (Orchid).
+   Cefepime-zidebactam: DCGI 27 May 2026, FDA cUTI 2026 (Wockhardt). Cefepime-taniborbactam: FDA complete response
+   letter Feb 2024; later status not confirmed, so not named in the note.
+10. Left as written (subset of CLSI/EUCAST intrinsic lists).
+11. Not confirmed with an Indian source; left as a general statement (ETEC is a leading cause of childhood diarrhoea
+    in LMICs). Uncertain.
+12. 7 days for controlled-source gram-negative bacteraemia (Yahav 2019) kept; trials had few CRE.
