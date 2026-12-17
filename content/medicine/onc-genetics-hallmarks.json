@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "onc-genetics-hallmarks",
+    "title": "Cancer genetics for the clinician: hallmarks, oncogenes, tumour suppressors and inherited cancer",
+    "book": "harrisons-21e",
+    "chapter": 71,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Hallmarks of cancer",
+      "Oncogenes and tumour suppressor genes",
+      "Knudson two-hit hypothesis",
+      "Hereditary cancer syndromes",
+      "Germline genetic testing in cancer",
+      "Synthetic lethality",
+      "PARP inhibitors and BRCA",
+      "Variant of uncertain significance",
+      "Microsatellite instability",
+      "Li-Fraumeni syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 498,
+      "to": 507
+    },
+    "guidelines": [
+      "NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic and Prostate",
+      "NCCN Genetic/Familial High-Risk Assessment: Colorectal, Endometrial and Gastric",
+      "ACMG/AMP standards for interpretation of sequence variants, 2015",
+      "Hanahan D. Hallmarks of cancer: new dimensions. Cancer Discov 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-oncgen-twohit",
+    "q-oncgen-whotest"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oncgen-hallmarks",
+      "level": 1,
+      "text": "Why a cell turns malignant: the hallmarks, read as drug targets",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-oncgen-intro",
+      "content": [
+        {
+          "text": "Cancer is a "
+        },
+        {
+          "text": "genetic disease of cells",
+          "bold": true
+        },
+        {
+          "text": ". A clone gathers changes, one after another, that free it from the body's controls; colorectal cancer stepping from normal mucosa to adenoma to carcinoma is the classic model. Most of these changes are "
+        },
+        {
+          "text": "somatic",
+          "bold": true
+        },
+        {
+          "text": ", acquired in the tumour only. A minority of patients, roughly 5 to 10%, also carry a "
+        },
+        {
+          "text": "germline",
+          "bold": true
+        },
+        {
+          "text": " variant present in every cell from birth, which loads the dice and can be passed to children. For a clinician the biology matters because "
+        },
+        {
+          "text": "almost every modern cancer drug is aimed at one of the hallmarks",
+          "bold": true
+        },
+        {
+          "text": " below."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oncgen-hallmark-table",
+      "caption": "The hallmarks of cancer (Hanahan and Weinberg) and the drugs that exploit them",
+      "rowHeaders": true,
+      "columns": [
+        "Hallmark",
+        "Example in a tumour",
+        "Drug or test that uses it"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Sustained growth signalling",
+            "EGFR, HER2, KRAS, BRAF V600E",
+            "EGFR inhibitors, trastuzumab, KRAS G12C and BRAF inhibitors"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Evading growth suppressors",
+            "Cyclin D–CDK4/6 drives past the RB brake",
+            "**CDK4/6 inhibitors** (palbociclib, ribociclib)"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Resisting cell death",
+            "BCL-2 overexpressed, as in t(14;18)",
+            "**Venetoclax**"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Replicative immortality",
+            "Telomerase switched back on",
+            "None in routine use"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Angiogenesis",
+            "VEGF excess, VHL loss in renal cancer",
+            "**Bevacizumab**, VEGF receptor TKIs"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Invasion and metastasis",
+            "Loss of E-cadherin",
+            "None directly"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Altered metabolism",
+            "Glucose hunger (Warburg effect); IDH mutation",
+            "**FDG-PET** imaging; IDH inhibitors"
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            "Evading immune destruction",
+            "PD-L1 on tumour cells",
+            "**Checkpoint inhibitors**"
+          ]
+        },
+        {
+          "id": "r9",
+          "cells": [
+            "Genome instability",
+            "BRCA loss, mismatch repair loss",
+            "**PARP inhibitors**; checkpoint inhibitors in MSI-high tumours"
+          ]
+        },
+        {
+          "id": "r10",
+          "cells": [
+            "Tumour-promoting inflammation",
+            "Hepatitis B, H. pylori, ulcerative colitis",
+            "Prevent or treat the cause"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oncgen-hallmark-pearl",
+      "content": [
+        {
+          "text": "Name the hallmark and you can predict the drug class.",
+          "bold": true
+        },
+        {
+          "text": " A drug ending in -tinib usually blocks a growth-signalling kinase, -ciclib blocks the cell cycle, -clax restores cell death, -parib exploits broken DNA repair, and -mab against PD-1, PD-L1 or CTLA-4 releases the immune brake."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncgen-hallmark",
+      "questionId": "q-oncgen-hallmark"
+    },
+    {
+      "type": "heading",
+      "id": "h-oncgen-genes",
+      "level": 1,
+      "text": "Oncogenes and tumour suppressor genes",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oncgen-knudson",
+      "content": [
+        {
+          "text": "Knudson's "
+        },
+        {
+          "text": "two-hit",
+          "bold": true
+        },
+        {
+          "text": " model came from retinoblastoma. A child born with one faulty RB1 copy in every cell needs only "
+        },
+        {
+          "text": "one more somatic hit",
+          "bold": true
+        },
+        {
+          "text": " in a retinal cell, so tumours come early, often in both eyes and in several places. A child born with two normal copies needs two hits in the same cell, so the tumour is late, single and one-sided. The second hit is often loss of the remaining normal allele, called "
+        },
+        {
+          "text": "loss of heterozygosity",
+          "bold": true
+        },
+        {
+          "text": ". Mismatch repair genes add a twist: when both copies are lost the tumour piles up mutations ("
+        },
+        {
+          "text": "microsatellite instability",
+          "bold": true
+        },
+        {
+          "text": ", MSI-high), which makes it visible to the immune system and "
+        },
+        {
+          "text": "responsive to checkpoint inhibitors",
+          "bold": true
+        },
+        {
+          "text": " whatever its organ."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oncgen-compare",
+      "caption": "Oncogene and tumour suppressor gene compared",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Oncogene",
+        "Tumour suppressor gene"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Normal job",
+            "Accelerator: growth signals",
+            "Brake or caretaker: cell cycle, apoptosis, DNA repair"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Change",
+            "**Gain** of function",
+            "**Loss** of function"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Alleles hit",
+            "**One** is enough",
+            "**Both** (two hits)"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "How",
+            "Point mutation (KRAS), **amplification** (HER2, MYCN), **translocation** (BCR-ABL1; MYC in t(8;14))",
+            "Deletion, inactivating mutation, promoter methylation (MLH1)"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Inherited?",
+            "Rarely: **RET** (MEN2), MET, CDK4",
+            "Usually: RB1, **TP53**, **BRCA1/2**, **APC**, mismatch repair genes"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "How we drug it",
+            "Block the overactive protein (imatinib, osimertinib, trastuzumab)",
+            "Cannot restore it; exploit the loss (**synthetic lethality**: PARP inhibitors in BRCA)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oncgen-dominant-trap",
+      "title": "Where people go wrong: 'recessive' genes in a dominant family",
+      "content": [
+        {
+          "text": "Students think a gene that needs two hits must be inherited as a recessive. In families, hereditary breast, colon and Li-Fraumeni syndromes pass as "
+        },
+        {
+          "text": "autosomal dominant",
+          "bold": true
+        },
+        {
+          "text": ", because the first hit is inherited and the second is almost certain to happen in some cell over a lifetime. Recessive at the level of the cell, "
+        },
+        {
+          "text": "dominant at the level of the family",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncgen-twohit",
+      "questionId": "q-oncgen-twohit"
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncgen-parp",
+      "questionId": "q-oncgen-parp"
+    },
+    {
+      "type": "heading",
+      "id": "h-oncgen-syndromes",
+      "level": 1,
+      "text": "Hereditary cancer syndromes: who to suspect and who to test",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-oncgen-syndrome-table",
+      "caption": "Hereditary cancer syndromes a physician meets",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Gene",
+        "Main cancers",
+        "Clue or action"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**Hereditary breast and ovarian cancer**",
+            "BRCA1, BRCA2 (also PALB2)",
+            "Breast, ovary, prostate, pancreas",
+            "Any epithelial ovarian cancer; male breast cancer (BRCA2)"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Lynch syndrome**",
+            "MLH1, MSH2, MSH6, PMS2, EPCAM",
+            "Colorectal (often right-sided), **endometrium**, ovary, stomach, urinary tract",
+            "Mismatch repair-deficient tumour"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Familial adenomatous polyposis",
+            "APC",
+            "Hundreds of colonic polyps, cancer by the 40s if untreated; duodenum",
+            "Prophylactic colectomy"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "**Li-Fraumeni**",
+            "TP53",
+            "Sarcoma, early breast, brain, **adrenocortical**, leukaemia",
+            "Childhood adrenocortical cancer; limit radiation"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "MEN2",
+            "**RET** (an oncogene)",
+            "Medullary thyroid, phaeochromocytoma",
+            "Prophylactic thyroidectomy timed by RET variant"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Von Hippel-Lindau",
+            "VHL",
+            "Clear cell renal cancer, haemangioblastoma, phaeochromocytoma",
+            "Imaging surveillance"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Hereditary diffuse gastric cancer",
+            "CDH1",
+            "Diffuse gastric, lobular breast",
+            "Consider prophylactic gastrectomy"
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            "Cowden (PTEN hamartoma)",
+            "PTEN",
+            "Breast, thyroid, endometrium",
+            "Macrocephaly, skin hamartomas"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oncgen-test-all-pearl",
+      "content": [
+        {
+          "text": "Some cancers earn a germline test on their own, family history or not",
+          "bold": true
+        },
+        {
+          "text": ": every epithelial ovarian cancer, every pancreatic adenocarcinoma, metastatic or high-risk prostate cancer, and breast cancer at a young age or triple-negative. Every colorectal and endometrial cancer should have its tumour checked for mismatch repair deficiency."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oncgen-redflags",
+      "content": [
+        {
+          "text": "Otherwise, suspect an inherited syndrome from the "
+        },
+        {
+          "text": "pattern",
+          "bold": true
+        },
+        {
+          "text": ": cancer at a young age (often under 50), "
+        },
+        {
+          "text": "two or more primaries",
+          "bold": true
+        },
+        {
+          "text": " in one person, bilateral cancer in paired organs, a rare tumour (male breast, adrenocortical, medullary thyroid), and the same or related cancers in "
+        },
+        {
+          "text": "several relatives across generations",
+          "bold": true
+        },
+        {
+          "text": " on one side of the family. Read more in Breast cancer: risk, BRCA, screening and the breast lump, Colorectal cancer: polyps, inherited syndromes and screening, and Thyroid cancer: differentiated, medullary and anaplastic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncgen-whotest",
+      "questionId": "q-oncgen-whotest"
+    },
+    {
+      "type": "heading",
+      "id": "h-oncgen-testing",
+      "level": 1,
+      "text": "Germline testing in practice, and India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-oncgen-practice",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "tumour (somatic) test",
+          "bold": true
+        },
+        {
+          "text": " looks for drug targets; a "
+        },
+        {
+          "text": "germline test",
+          "bold": true
+        },
+        {
+          "text": " on blood or saliva looks for inherited risk. A tumour test can reveal a germline variant, so say so when you consent. Before a germline test, explain what a result could mean for the patient and the family. Results come in three kinds: "
+        },
+        {
+          "text": "pathogenic",
+          "bold": true
+        },
+        {
+          "text": " (act on it), "
+        },
+        {
+          "text": "variant of uncertain significance",
+          "bold": true
+        },
+        {
+          "text": " (VUS) and negative. A pathogenic result opens "
+        },
+        {
+          "text": "cascade testing",
+          "bold": true
+        },
+        {
+          "text": " of relatives for that one variant, and changes care: for BRCA1, risk-reducing salpingo-oophorectomy at 35 to 40 (BRCA2 at 40 to 45) and breast MRI from 25 to 30; for Lynch syndrome, colonoscopy every 1 to 2 years from 20 to 25 and daily aspirin. A BRCA variant also makes a cancer eligible for PARP inhibitors."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oncgen-vus-trap",
+      "title": "Where people go wrong: acting on a VUS",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "variant of uncertain significance is not a diagnosis.",
+          "bold": true
+        },
+        {
+          "text": " Do not offer risk-reducing surgery or test relatives for it. Manage the patient on personal and family history, and recontact when the laboratory reclassifies it; most VUS are later called benign."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-oncgen-india",
+      "content": [
+        {
+          "text": "Germline testing is now offered by many Indian laboratories, and multigene panels cost far less than a decade ago, but "
+        },
+        {
+          "text": "genetic counsellors are few",
+          "bold": true
+        },
+        {
+          "text": " and testing is often paid out of pocket. Indian series of selected breast and ovarian cancer patients find BRCA variants in a substantial minority, and ICMR consensus documents advise offering BRCA testing to women with ovarian cancer and to high-risk breast cancer patients. In communities where consanguineous marriage is common, "
+        },
+        {
+          "text": "recessive",
+          "bold": true
+        },
+        {
+          "text": " cancer-prone conditions such as Fanconi anaemia appear more often. Ask the family history with a pedigree, and refer to a genetics clinic or the National Cancer Grid centre nearest the patient."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR. Consensus document for management of epithelial ovarian cancer",
+        "ICMR-NCDIR. Consensus document for management of breast cancer",
+        "National Cancer Grid. Resource-stratified guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncgen-vus",
+      "questionId": "q-oncgen-vus"
+    },
+    {
+      "type": "summary",
+      "id": "b-oncgen-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Cancer is clonal and genetic; most changes are somatic, about 5 to 10% of patients carry a germline variant."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Each hallmark is a drug target: CDK4/6 inhibitors, venetoclax, bevacizumab, checkpoint inhibitors, PARP inhibitors."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Oncogenes: gain of function, one allele, by point mutation, amplification or translocation. Tumour suppressors: loss, both alleles."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Two hits: inherited first hit gives early, bilateral, multifocal cancer; families show autosomal dominant inheritance."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Test germline in every epithelial ovarian and pancreatic cancer, metastatic prostate cancer, young or triple-negative breast cancer; test every colorectal and endometrial tumour for mismatch repair loss."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Pathogenic variant: cascade testing and risk-reducing care. VUS: do not act on it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oncgen-hallmark",
+      "stem": "A 54-year-old woman with ER-positive, HER2-negative metastatic breast cancer starts letrozole with palbociclib. Which hallmark of cancer does palbociclib target?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evading growth suppressors"
+        },
+        {
+          "key": "B",
+          "text": "Resisting cell death"
+        },
+        {
+          "key": "C",
+          "text": "Inducing angiogenesis"
+        },
+        {
+          "key": "D",
+          "text": "Evading immune destruction"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Many drugs kill cancer cells, so cell death feels right, but the drug for the apoptosis hallmark is venetoclax, which blocks BCL-2.",
+          "C": "Bevacizumab, often used in breast cancer trials, targets angiogenesis, not palbociclib.",
+          "D": "Immune evasion is the target of checkpoint inhibitors."
+        },
+        "whyRight": "Palbociclib blocks **CDK4/6**, which phosphorylates RB and lets the cell pass the G1 checkpoint. Blocking it puts the RB brake back on: the hallmark of **evading growth suppressors**.",
+        "memoryCues": [
+          "-ciclib = cell cycle."
+        ],
+        "allOptions": {
+          "A": "Correct: CDK4/6 and RB.",
+          "B": "Venetoclax.",
+          "C": "Bevacizumab.",
+          "D": "Checkpoint inhibitors."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cancer Cell Biology"
+          },
+          {
+            "source": "Hanahan D. Cancer Discov 2022;12:31-46"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hallmarks",
+        "targeted-therapy"
+      ],
+      "teaches": [
+        "b-oncgen-hallmark-table"
+      ]
+    },
+    {
+      "id": "q-oncgen-twohit",
+      "stem": "An 8-month-old girl has retinoblastoma in both eyes, with three separate tumours. Her father had an eye removed for retinoblastoma as a baby. Why did her tumours appear so early and in both eyes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She inherited one faulty RB1 copy, so each tumour needed only one somatic hit"
+        },
+        {
+          "key": "B",
+          "text": "She inherited an activated oncogene, which needs no further change"
+        },
+        {
+          "key": "C",
+          "text": "She inherited two faulty RB1 copies, one from each parent"
+        },
+        {
+          "key": "D",
+          "text": "A virus transmitted from her father inactivated RB1"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Early, inherited cancer sounds like a dominant oncogene, but RB1 is a tumour suppressor; a single inherited hit is not enough.",
+          "C": "Two germline faults would be expected to be lethal or present in all cells; only her father is affected, and one inherited hit explains the pattern.",
+          "D": "Viral proteins such as HPV E7 do inactivate RB, but that is in cervical cancer, not inherited retinoblastoma."
+        },
+        "whyRight": "Knudson's two-hit model: she was born with **one hit in every cell**, so a single somatic hit in any retinal cell starts a tumour. That makes tumours **early, bilateral and multifocal**.",
+        "memoryCues": [
+          "Born with one hit: early, both sides, many tumours."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "RB1 is a suppressor.",
+          "C": "One germline hit.",
+          "D": "Not viral."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cancer Genetics"
+          },
+          {
+            "source": "Knudson AG. Proc Natl Acad Sci USA 1971;68:820-3"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tumour-suppressor",
+        "two-hit"
+      ],
+      "teaches": [
+        "b-oncgen-knudson",
+        "b-oncgen-compare"
+      ]
+    },
+    {
+      "id": "q-oncgen-parp",
+      "stem": "A 46-year-old woman with high-grade serous ovarian cancer and a germline BRCA2 pathogenic variant responds to platinum chemotherapy and starts olaparib maintenance. Why does a PARP inhibitor kill her cancer cells but largely spare her normal cells?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tumour cells have lost both BRCA2 copies, so blocking PARP leaves them no way to repair DNA (synthetic lethality)"
+        },
+        {
+          "key": "B",
+          "text": "Olaparib directly restores BRCA2 function"
+        },
+        {
+          "key": "C",
+          "text": "Olaparib blocks the overactive BRCA2 protein"
+        },
+        {
+          "key": "D",
+          "text": "Normal cells do not express PARP"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Restoring a lost tumour suppressor is the intuitive fix, but no drug can yet do it.",
+          "C": "Blocking an overactive protein is how we drug oncogenes; BRCA2 is a lost brake, not a stuck accelerator.",
+          "D": "PARP is present in normal cells; they survive because they still have one working BRCA2 copy."
+        },
+        "whyRight": "Her normal cells keep one working BRCA2 copy and can repair breaks by homologous recombination; the tumour has lost both. Blocking PARP adds a second repair failure that only the tumour cannot survive: **synthetic lethality**.",
+        "memoryCues": [
+          "Two broken repair routes = cell death; one = survival."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cannot restore.",
+          "C": "BRCA2 is a suppressor.",
+          "D": "PARP is everywhere."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cancer Genetics"
+          },
+          {
+            "source": "Lord CJ, Ashworth A. Science 2017;355:1152-8"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "synthetic-lethality",
+        "brca"
+      ],
+      "teaches": [
+        "b-oncgen-compare"
+      ]
+    },
+    {
+      "id": "q-oncgen-whotest",
+      "stem": "Which of these patients should be offered germline genetic testing even without any family history of cancer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 48-year-old woman with high-grade serous ovarian cancer"
+        },
+        {
+          "key": "B",
+          "text": "A 72-year-old woman with ER-positive breast cancer"
+        },
+        {
+          "key": "C",
+          "text": "A 68-year-old smoker with squamous cell lung cancer"
+        },
+        {
+          "key": "D",
+          "text": "A 70-year-old man with a mismatch repair-proficient sigmoid cancer"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Breast cancer brings BRCA to mind, but ER-positive cancer at 72 with no family history does not by itself meet testing criteria.",
+          "C": "Lung cancer in a smoker is overwhelmingly caused by tobacco, not an inherited variant.",
+          "D": "A colorectal cancer prompts thought of Lynch syndrome, but a mismatch repair-proficient tumour at 70 makes Lynch unlikely."
+        },
+        "whyRight": "**Every epithelial ovarian cancer** earns a germline BRCA test, because many carriers have no telling family history and a positive result changes her treatment (PARP inhibitor) and her relatives' care.",
+        "memoryCues": [
+          "Ovarian cancer = germline test, always."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not without other features.",
+          "C": "Tobacco.",
+          "D": "MMR-proficient, older."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cancer Genetics"
+          },
+          {
+            "source": "NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic and Prostate"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "germline-testing",
+        "ovarian"
+      ],
+      "teaches": [
+        "b-oncgen-test-all-pearl",
+        "b-oncgen-syndrome-table"
+      ]
+    },
+    {
+      "id": "q-oncgen-vus",
+      "stem": "A 40-year-old woman with breast cancer has germline panel testing. The report shows a BRCA2 variant of uncertain significance. Her mother and aunt are well. What is the right advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plan her care on her personal and family history, and do not act on the variant until it is reclassified"
+        },
+        {
+          "key": "B",
+          "text": "Offer risk-reducing salpingo-oophorectomy now"
+        },
+        {
+          "key": "C",
+          "text": "Test her sisters for the variant"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the test in another laboratory until it is called pathogenic"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "BRCA2 brings risk-reducing surgery to mind, but surgery for an uncertain variant may remove organs for nothing.",
+          "C": "Cascade testing is right for a pathogenic variant; for a VUS it gives relatives a result no one can interpret.",
+          "D": "Shopping for a laboratory does not change what the evidence knows about the variant."
+        },
+        "whyRight": "A **VUS is not a diagnosis.** Manage on her history, tell her the lab may reclassify it (most become benign), and do not offer surgery or cascade testing on the strength of it.",
+        "memoryCues": [
+          "VUS: note it, do not act on it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not on a VUS.",
+          "C": "Only for pathogenic variants.",
+          "D": "Not useful."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cancer Genetics"
+          },
+          {
+            "source": "Richards S et al. Genet Med 2015;17:405-24 (ACMG/AMP variant classification)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vus",
+        "germline-testing"
+      ],
+      "teaches": [
+        "b-oncgen-vus-trap",
+        "b-oncgen-practice"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oncgen-hallmark-drug",
+      "front": "Match the hallmark to the drug: resisting cell death, angiogenesis, genome instability.",
+      "back": "Venetoclax (BCL-2); bevacizumab (VEGF); PARP inhibitors (BRCA).",
+      "sourceBlockId": "b-oncgen-hallmark-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-suffix",
+      "front": "What do -ciclib, -clax and -parib drugs target?",
+      "back": "-ciclib: CDK4/6 (cell cycle); -clax: BCL-2 (apoptosis); -parib: PARP (DNA repair).",
+      "sourceBlockId": "b-oncgen-hallmark-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-alleles",
+      "front": "How many alleles must be hit for an oncogene and for a tumour suppressor?",
+      "back": "Oncogene: one (gain of function). Tumour suppressor: both (loss of function, two hits).",
+      "sourceBlockId": "b-oncgen-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-activation",
+      "front": "Three ways an oncogene is activated, with an example of each.",
+      "back": "Point mutation (KRAS), amplification (HER2, MYCN), translocation (BCR-ABL1).",
+      "sourceBlockId": "b-oncgen-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-msi",
+      "front": "Why do MSI-high tumours respond to checkpoint inhibitors?",
+      "back": "Lost mismatch repair makes many mutations and neoantigens, so the immune system can see the tumour.",
+      "sourceBlockId": "b-oncgen-knudson",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-inherited-onco",
+      "front": "Name an inherited cancer syndrome caused by an oncogene.",
+      "back": "MEN2 (RET).",
+      "sourceBlockId": "b-oncgen-dominant-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-lynch",
+      "front": "Lynch syndrome: genes and the two commonest cancers?",
+      "back": "MLH1, MSH2, MSH6, PMS2, EPCAM; colorectal and endometrial cancer.",
+      "sourceBlockId": "b-oncgen-syndrome-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-lfs",
+      "front": "Which childhood tumour points to Li-Fraumeni syndrome?",
+      "back": "Adrenocortical carcinoma (TP53).",
+      "sourceBlockId": "b-oncgen-syndrome-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-testall",
+      "front": "Which cancers earn a germline test whatever the family history?",
+      "back": "Epithelial ovarian, pancreatic adenocarcinoma, metastatic prostate, young-onset or triple-negative breast cancer.",
+      "sourceBlockId": "b-oncgen-test-all-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-redflags",
+      "front": "Name four red flags for a hereditary cancer syndrome.",
+      "back": "Young age, multiple primaries, bilateral cancer, rare tumour, several relatives across generations.",
+      "sourceBlockId": "b-oncgen-redflags",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-vus",
+      "front": "What do you do with a variant of uncertain significance?",
+      "back": "Do not act on it: manage on history, no surgery or cascade testing, await reclassification.",
+      "sourceBlockId": "b-oncgen-vus-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncgen-rrso",
+      "front": "When is risk-reducing salpingo-oophorectomy advised for BRCA1 and BRCA2 carriers?",
+      "back": "BRCA1 at 35 to 40; BRCA2 at 40 to 45.",
+      "sourceBlockId": "b-oncgen-practice",
+      "kind": "manual"
+    }
+  ]
+}

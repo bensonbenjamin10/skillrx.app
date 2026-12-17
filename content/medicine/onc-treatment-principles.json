@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "onc-treatment-principles",
+    "title": "Principles of cancer treatment: response, chemotherapy toxicity, immunotherapy and radiotherapy",
+    "book": "harrisons-21e",
+    "chapter": 73,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "RECIST 1.1",
+      "Chemotherapy toxicity",
+      "Immune-related adverse events",
+      "Checkpoint inhibitor toxicity",
+      "Pseudoprogression",
+      "Targeted therapy in cancer",
+      "Chemotherapy-induced nausea and vomiting",
+      "Cytokine release syndrome",
+      "Hand-foot syndrome",
+      "Radiotherapy basics"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 529,
+      "to": 555
+    },
+    "guidelines": [
+      "RECIST 1.1 (Eisenhauer 2009) and iRECIST (Seymour 2017)",
+      "ASCO guideline: management of immune-related adverse events, 2021",
+      "ESMO guideline: management of toxicities from immunotherapy, 2022",
+      "ASCO antiemetics guideline update, 2020",
+      "National Cancer Grid resource-stratified guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-onctx-recist",
+    "q-onctx-colitis"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-onctx-intent",
+      "level": 1,
+      "text": "Intent and response: cure, control and RECIST",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-onctx-intent",
+      "content": [
+        {
+          "text": "Decide the "
+        },
+        {
+          "text": "intent",
+          "bold": true
+        },
+        {
+          "text": " before the drug. "
+        },
+        {
+          "text": "Curative",
+          "bold": true
+        },
+        {
+          "text": " treatment accepts more toxicity for a chance of cure: surgery or radiotherapy for the primary, with "
+        },
+        {
+          "text": "adjuvant",
+          "bold": true
+        },
+        {
+          "text": " treatment after it to kill micrometastases, or "
+        },
+        {
+          "text": "neoadjuvant",
+          "bold": true
+        },
+        {
+          "text": " treatment before it to shrink the tumour and test its sensitivity. "
+        },
+        {
+          "text": "Palliative",
+          "bold": true
+        },
+        {
+          "text": " treatment aims at longer and better life when cure is not possible, so toxicity weighs more. A multidisciplinary tumour board sets the plan. Trials judge benefit by overall survival, progression-free survival and quality of life; response rate alone is a weak guide."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onctx-recist",
+      "caption": "RECIST 1.1: measuring solid tumour response on CT",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Target lesions",
+            "Up to **5** in total (2 per organ), each at least 10 mm long; lymph nodes at least 15 mm in short axis. Add their diameters."
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Complete response",
+            "All target lesions gone; any node under 10 mm short axis"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Partial response",
+            "Sum falls by **at least 30%** from baseline"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Progressive disease",
+            "Sum rises by **at least 20% from the smallest sum** (nadir) and by at least 5 mm, **or any new lesion**"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Stable disease",
+            "Neither partial response nor progression"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-onctx-pseudo-trap",
+      "title": "Where people go wrong: calling progression too early on immunotherapy",
+      "content": [
+        {
+          "text": "On checkpoint inhibitors a tumour can grow, or new lesions appear, before it shrinks, as T cells flood in: "
+        },
+        {
+          "text": "pseudoprogression",
+          "bold": true
+        },
+        {
+          "text": ". It is uncommon (under 10% in most series) but real. iRECIST labels the first progression 'unconfirmed' and asks for a repeat scan 4 to 8 weeks later. If the patient is well, "
+        },
+        {
+          "text": "confirm before you stop",
+          "bold": true
+        },
+        {
+          "text": " the drug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onctx-recist",
+      "questionId": "q-onctx-recist"
+    },
+    {
+      "type": "heading",
+      "id": "h-onctx-chemo",
+      "level": 1,
+      "text": "Chemotherapy: how it works and how it harms",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-onctx-chemo",
+      "content": [
+        {
+          "text": "Cytotoxic drugs hit dividing cells, so they also hit the marrow, gut lining, hair follicles and gonads. Drugs are combined to attack different targets and limit resistance, dosed by body surface area and adjusted for kidney and liver function. The white cell count usually reaches its lowest point, the "
+        },
+        {
+          "text": "nadir",
+          "bold": true
+        },
+        {
+          "text": ", about "
+        },
+        {
+          "text": "7 to 14 days",
+          "bold": true
+        },
+        {
+          "text": " after a dose. Prevent vomiting by the drug's emetic risk: for highly emetogenic regimens such as cisplatin, give "
+        },
+        {
+          "text": "four drugs",
+          "bold": true
+        },
+        {
+          "text": ": an NK1 antagonist (aprepitant), a 5-HT3 antagonist (ondansetron or palonosetron), dexamethasone and olanzapine."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onctx-tox",
+      "caption": "Signature toxicities worth knowing by name",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Signature toxicity",
+        "Prevent or treat"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**Doxorubicin** and other anthracyclines",
+            "**Cardiomyopathy**, rising with cumulative dose",
+            "Track the cumulative dose, echo, dexrazoxane"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Bleomycin**",
+            "**Pulmonary fibrosis**",
+            "Limit total dose; check lung function"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "**Cisplatin**",
+            "Kidney injury, deafness, neuropathy, severe vomiting, low magnesium",
+            "Hydration, magnesium, audiometry"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "**Cyclophosphamide, ifosfamide**",
+            "**Haemorrhagic cystitis**; ifosfamide encephalopathy",
+            "**Mesna** and hydration; methylene blue for encephalopathy"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "**Methotrexate** (high dose)",
+            "Mucositis, marrow failure, kidney injury",
+            "**Leucovorin** rescue, alkaline urine, glucarpidase"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "**Vincristine**",
+            "Neuropathy, constipation; **fatal if given intrathecally**",
+            "Cap the dose; label and give separately from intrathecal drugs"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "**5-FU, capecitabine**",
+            "**Hand-foot syndrome**, mucositis, diarrhoea, coronary spasm; severe toxicity in DPD deficiency",
+            "Test for **DPYD** variants before starting where available"
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            "**Irinotecan**",
+            "Early cholinergic and late diarrhoea; worse with UGT1A1*28",
+            "Atropine early, loperamide late"
+          ]
+        },
+        {
+          "id": "r9",
+          "cells": [
+            "**Oxaliplatin**",
+            "**Cold-triggered** acute neuropathy; chronic neuropathy",
+            "Avoid cold drinks; stop before disability"
+          ]
+        },
+        {
+          "id": "r10",
+          "cells": [
+            "**Paclitaxel**",
+            "Hypersensitivity, neuropathy",
+            "Steroid and antihistamine premedication"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-onctx-hfs-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "2fb3676b02d66a7f8546fbbe011291bf96c082b7722397a7fdc72e4f0cef8ac8",
+        "width": 750,
+        "height": 622
+      },
+      "alt": "Two hands held palms up above two soles, resting on a purple bed sheet. The palms, fingers and soles are darkly pigmented, dry and cracked, with fine peeling over the creases and the pressure areas of the heels and the balls of the feet. An intravenous line is taped to one wrist.",
+      "caption": [
+        {
+          "text": "Hand-foot syndrome",
+          "bold": true
+        },
+        {
+          "text": " from capecitabine in a man treated for rectosigmoid cancer: dark, dry, peeling palms and soles. In darker skin the first sign is often "
+        },
+        {
+          "text": "hyperpigmentation",
+          "bold": true
+        },
+        {
+          "text": " rather than redness."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Capecitabine hand-foot syndrome with hyperpigmented palms and soles (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11341071/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2024;16(7):e65151, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-onctx-fn-pearl",
+      "content": [
+        {
+          "text": "Fever with neutrophils below 0.5 × 10⁹/L is an emergency",
+          "bold": true
+        },
+        {
+          "text": ": cultures and a broad-spectrum antipseudomonal antibiotic within an hour. See Oncologic emergencies: febrile neutropenia, hyperviscosity and metabolic crises."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onctx-dpd",
+      "questionId": "q-onctx-dpd"
+    },
+    {
+      "type": "question",
+      "id": "b-q-onctx-emesis",
+      "questionId": "q-onctx-emesis"
+    },
+    {
+      "type": "heading",
+      "id": "h-onctx-targeted",
+      "level": 1,
+      "text": "Targeted therapy, immunotherapy and immune-related adverse events",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-onctx-targeted",
+      "content": [
+        {
+          "text": "Targeted drugs need a "
+        },
+        {
+          "text": "target",
+          "bold": true
+        },
+        {
+          "text": ", so test the tumour first (EGFR, ALK, HER2, BRAF V600E, BCR-ABL1). Small molecules ("
+        },
+        {
+          "text": "-tinib",
+          "bold": true
+        },
+        {
+          "text": ") enter the cell and block a kinase; monoclonal antibodies ("
+        },
+        {
+          "text": "-mab",
+          "bold": true
+        },
+        {
+          "text": ") act at the surface. Each class has its own toxicities. EGFR inhibitors cause an "
+        },
+        {
+          "text": "acneiform rash",
+          "bold": true
+        },
+        {
+          "text": ", which tends to go with response, and diarrhoea. VEGF inhibitors cause "
+        },
+        {
+          "text": "hypertension",
+          "bold": true
+        },
+        {
+          "text": ", proteinuria, bleeding and poor wound healing. Trastuzumab lowers the ejection fraction in a way that is "
+        },
+        {
+          "text": "not dose-related and usually reversible",
+          "bold": true
+        },
+        {
+          "text": ", so LVEF is checked during treatment. Read more in Lung cancer: driver genes, targeted therapy, immunotherapy and small cell."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onctx-immuno",
+      "content": [
+        {
+          "text": "Checkpoint inhibitors",
+          "bold": true
+        },
+        {
+          "text": " release the brakes on T cells: anti-PD-1 (nivolumab, pembrolizumab), anti-PD-L1 (atezolizumab, durvalumab) and anti-CTLA-4 (ipilimumab). Responses can last years. The price is "
+        },
+        {
+          "text": "immune-related adverse events (irAEs)",
+          "bold": true
+        },
+        {
+          "text": ": autoimmune inflammation of almost any organ, at any time, even months after the last dose, and more often with combined anti-CTLA-4 and anti-PD-1. "
+        },
+        {
+          "text": "CAR T cells",
+          "bold": true
+        },
+        {
+          "text": ", made from the patient's own T cells, can cure some refractory B-cell lymphomas and leukaemias; they cause "
+        },
+        {
+          "text": "cytokine release syndrome",
+          "bold": true
+        },
+        {
+          "text": " (fever, hypotension, hypoxia; treated with "
+        },
+        {
+          "text": "tocilizumab",
+          "bold": true
+        },
+        {
+          "text": ") and neurotoxicity (ICANS; treated with steroids)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onctx-irae",
+      "caption": "Immune-related adverse events by organ",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "How it shows",
+        "First test"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Skin",
+            "Itchy rash; vitiligo in melanoma; rarely SJS or TEN",
+            "Examine the whole skin and mucosa"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Gut",
+            "**Diarrhoea, colitis**",
+            "Stool for infection including C. difficile; colonoscopy if severe"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Liver",
+            "Rising ALT, usually silent",
+            "Liver tests before every dose"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Lung",
+            "Cough, breathlessness, ground-glass change",
+            "CT chest; exclude infection"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Thyroid",
+            "**Thyroiditis**: brief hyperthyroid phase, then hypothyroidism",
+            "TSH and free T4 every cycle"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Pituitary",
+            "Headache, fatigue, low sodium; **mostly with ipilimumab**",
+            "Morning cortisol, ACTH, TSH with free T4, MRI"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Pancreas",
+            "Sudden **insulin-deficient diabetes**, can present as DKA",
+            "Glucose, ketones"
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            "Heart",
+            "**Myocarditis**, often with myositis or myasthenia; rare but often fatal",
+            "Troponin and ECG"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-onctx-grade-pearl",
+      "content": [
+        {
+          "text": "Grade decides the response",
+          "bold": true
+        },
+        {
+          "text": " (ASCO 2021, ESMO 2022). Grade 1: continue and watch. Grade 2: hold the drug and give prednisolone 0.5 to 1 mg/kg a day. Grade 3 or 4: stop, give methylprednisolone 1 to 2 mg/kg a day, and taper over at least 4 to 6 weeks. If colitis does not improve within about 3 days of steroids, add "
+        },
+        {
+          "text": "infliximab",
+          "bold": true
+        },
+        {
+          "text": " or vedolizumab. Myocarditis needs high-dose steroids at once and ends the drug for good."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-onctx-endo-trap",
+      "title": "Where people go wrong: thyroxine before cortisol",
+      "content": [
+        {
+          "text": "Endocrine irAEs behave differently: they are usually "
+        },
+        {
+          "text": "permanent",
+          "bold": true
+        },
+        {
+          "text": ", they are treated by "
+        },
+        {
+          "text": "replacing the hormone",
+          "bold": true
+        },
+        {
+          "text": ", and the checkpoint inhibitor can usually continue. In a patient with fatigue, headache, low sodium and low TSH with low free T4, think "
+        },
+        {
+          "text": "hypophysitis",
+          "bold": true
+        },
+        {
+          "text": ", check cortisol and "
+        },
+        {
+          "text": "start hydrocortisone before levothyroxine",
+          "bold": true
+        },
+        {
+          "text": "; thyroxine first can tip a patient with cortisol deficiency into adrenal crisis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onctx-colitis",
+      "questionId": "q-onctx-colitis"
+    },
+    {
+      "type": "question",
+      "id": "b-q-onctx-pit",
+      "questionId": "q-onctx-pit"
+    },
+    {
+      "type": "heading",
+      "id": "h-onctx-rt",
+      "level": 1,
+      "text": "Radiotherapy basics, and India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-onctx-rt",
+      "content": [
+        {
+          "text": "Radiation kills mainly by "
+        },
+        {
+          "text": "double-strand DNA breaks",
+          "bold": true
+        },
+        {
+          "text": ", largely through oxygen free radicals, so "
+        },
+        {
+          "text": "well-oxygenated tumours respond better",
+          "bold": true
+        },
+        {
+          "text": " and hypoxic ones resist. Dose is in "
+        },
+        {
+          "text": "gray (Gy)",
+          "bold": true
+        },
+        {
+          "text": ". Giving it in daily "
+        },
+        {
+          "text": "fractions",
+          "bold": true
+        },
+        {
+          "text": " lets normal tissue repair between doses while the tumour falls behind. External beam techniques such as IMRT shape the dose around normal organs; "
+        },
+        {
+          "text": "stereotactic",
+          "bold": true
+        },
+        {
+          "text": " radiotherapy gives a few large, precise doses to small targets such as early lung cancer or brain metastases. "
+        },
+        {
+          "text": "Brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " places the source inside or next to the tumour and is essential to cure cervical cancer. Cisplatin given with radiotherapy ("
+        },
+        {
+          "text": "chemoradiation",
+          "bold": true
+        },
+        {
+          "text": ") sensitises cervical and head and neck cancers. Acute effects (skin reaction, mucositis, diarrhoea, fatigue) come within weeks in the field and heal; late effects (fibrosis, hypothyroidism, coronary disease, second cancers) come months to years later: see Cancer survivorship: late effects, cardio-oncology and second cancers. For painful bone metastases, a "
+        },
+        {
+          "text": "single 8 Gy fraction",
+          "bold": true
+        },
+        {
+          "text": " relieves pain as well as longer courses."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-onctx-india",
+      "content": [
+        {
+          "text": "Most Indian patients pay for cancer care themselves or through "
+        },
+        {
+          "text": "PM-JAY",
+          "bold": true
+        },
+        {
+          "text": ", whose packages cover chemotherapy, radiotherapy and surgery for eligible families. The "
+        },
+        {
+          "text": "National Cancer Grid",
+          "bold": true
+        },
+        {
+          "text": ", a network of cancer centres coordinated by Tata Memorial Centre, publishes resource-stratified treatment guidelines and pools drug purchase. "
+        },
+        {
+          "text": "Biosimilars",
+          "bold": true
+        },
+        {
+          "text": " of trastuzumab, rituximab and bevacizumab have cut costs, and many cytotoxic drugs are on the National List of Essential Medicines. Indian trials have tested cheaper ways to give expensive drugs: adding "
+        },
+        {
+          "text": "low-dose nivolumab",
+          "bold": true
+        },
+        {
+          "text": " to metronomic chemotherapy improved survival in advanced head and neck cancer in a Tata Memorial trial. Radiotherapy machines remain fewer than the population needs, so waits are long in many states."
+        }
+      ],
+      "sources": [
+        "National Health Authority. PM-JAY health benefit packages, oncology",
+        "National Cancer Grid. Resource-stratified guidelines",
+        "MoHFW. National List of Essential Medicines, 2022",
+        "Patil VM et al. J Clin Oncol 2023 (low-dose nivolumab, head and neck cancer)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-onctx-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Set intent first: curative (adjuvant, neoadjuvant) or palliative. Judge benefit by survival and quality of life."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "RECIST 1.1: partial response is a 30% fall from baseline; progression is a 20% and 5 mm rise from the nadir, or any new lesion."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "On immunotherapy, confirm progression on a repeat scan if the patient is well (pseudoprogression)."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Signature toxicities: doxorubicin heart, bleomycin lung, cisplatin kidney and ear, ifosfamide bladder (mesna), vincristine never intrathecal, 5-FU and DPD deficiency."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Highly emetogenic chemotherapy: NK1 antagonist, 5-HT3 antagonist, dexamethasone and olanzapine."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "irAEs: grade 2 hold and prednisolone; grade 3 to 4 stop and methylprednisolone; infliximab for refractory colitis. Endocrine irAEs: replace the hormone, cortisol before thyroxine."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Radiotherapy needs oxygen, is fractionated to spare normal tissue, and a single 8 Gy fraction palliates bone pain."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-onctx-recist",
+      "stem": "A woman with metastatic colorectal cancer has three target lesions with a sum of 80 mm at baseline. After 2 months of chemotherapy the sum is 50 mm. After 4 months it is 62 mm, with no new lesions. What is her RECIST 1.1 response at 4 months?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Partial response"
+        },
+        {
+          "key": "B",
+          "text": "Stable disease"
+        },
+        {
+          "key": "C",
+          "text": "Progressive disease"
+        },
+        {
+          "key": "D",
+          "text": "Complete response"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The sum is still well below baseline, which feels like response, but progression is measured from the smallest sum, not from baseline.",
+          "B": "Compared with baseline (80 to 62 mm, a 22% fall) it looks stable, but the comparison for progression is the nadir of 50 mm.",
+          "D": "The tumour shrank a lot at 2 months, which may feel like a complete response, but measurable lesions remain."
+        },
+        "whyRight": "Progression is a rise of **at least 20% from the nadir** and at least 5 mm. From 50 to 62 mm is a 24% and 12 mm rise: **progressive disease**, even though the tumour is still smaller than at baseline.",
+        "memoryCues": [
+          "Response from baseline, progression from the nadir."
+        ],
+        "allOptions": {
+          "A": "Measured against the wrong reference.",
+          "B": "Measured against the wrong reference.",
+          "C": "Correct.",
+          "D": "Lesions remain."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Cancer Treatment"
+          },
+          {
+            "source": "Eisenhauer EA et al. Eur J Cancer 2009;45:228-47 (RECIST 1.1)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recist",
+        "response"
+      ],
+      "teaches": [
+        "b-onctx-recist"
+      ]
+    },
+    {
+      "id": "q-onctx-dpd",
+      "stem": "A 48-year-old man starts capecitabine and oxaliplatin after surgery for rectal cancer. Within 10 days he has severe mouth ulcers, profuse diarrhoea and a neutrophil count of 0.2 × 10⁹/L. Which inherited enzyme deficiency best explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dihydropyrimidine dehydrogenase (DPD)"
+        },
+        {
+          "key": "B",
+          "text": "UGT1A1"
+        },
+        {
+          "key": "C",
+          "text": "Thiopurine methyltransferase (TPMT)"
+        },
+        {
+          "key": "D",
+          "text": "G6PD"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "UGT1A1*28 does cause severe diarrhoea and neutropenia, but with irinotecan, which he is not taking.",
+          "C": "TPMT deficiency causes marrow toxicity with mercaptopurine and azathioprine, not fluoropyrimidines.",
+          "D": "G6PD deficiency causes haemolysis with oxidant drugs such as rasburicase or dapsone, not mucositis and neutropenia."
+        },
+        "whyRight": "**DPD** breaks down most of a dose of 5-FU. Patients with DPYD variants build up the drug and get **severe, sometimes fatal** mucositis, diarrhoea and marrow failure in the first cycle. Testing before starting is advised where available.",
+        "memoryCues": [
+          "Fluoropyrimidine + early severe toxicity = DPD."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Irinotecan.",
+          "C": "Thiopurines.",
+          "D": "Haemolysis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Cancer Treatment"
+          },
+          {
+            "source": "European Medicines Agency 2020: DPD testing before fluoropyrimidines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chemotherapy",
+        "pharmacogenomics"
+      ],
+      "teaches": [
+        "b-onctx-tox"
+      ]
+    },
+    {
+      "id": "q-onctx-emesis",
+      "stem": "A 50-year-old man is to receive cisplatin 75 mg/m² for head and neck cancer. Which antiemetic plan is recommended for the first day?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ondansetron alone"
+        },
+        {
+          "key": "B",
+          "text": "Aprepitant, a 5-HT3 antagonist, dexamethasone and olanzapine"
+        },
+        {
+          "key": "C",
+          "text": "Metoclopramide and lorazepam"
+        },
+        {
+          "key": "D",
+          "text": "Dexamethasone alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ondansetron is the antiemetic everyone knows, but alone it is far too little for cisplatin.",
+          "C": "These help breakthrough or anticipatory nausea, not prevention for a highly emetogenic drug.",
+          "D": "Dexamethasone is part of the plan but not enough by itself."
+        },
+        "whyRight": "Cisplatin is **highly emetogenic**. Guidelines recommend **four drugs**: an NK1 antagonist, a 5-HT3 antagonist, dexamethasone and olanzapine, with dexamethasone and olanzapine continued for delayed nausea.",
+        "memoryCues": [
+          "Cisplatin: four drugs, not one."
+        ],
+        "allOptions": {
+          "A": "Too little.",
+          "B": "Correct.",
+          "C": "Breakthrough use.",
+          "D": "Too little."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Cancer Treatment"
+          },
+          {
+            "source": "Hesketh PJ et al. ASCO antiemetics guideline update, J Clin Oncol 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "antiemetic",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-onctx-chemo"
+      ]
+    },
+    {
+      "id": "q-onctx-colitis",
+      "stem": "A 58-year-old man with melanoma is on nivolumab with ipilimumab. He now passes 8 more stools a day than usual, with cramping pain. Stool tests for infection, including C. difficile, are negative. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Loperamide and continue immunotherapy"
+        },
+        {
+          "key": "B",
+          "text": "Withhold immunotherapy and give IV methylprednisolone 1 to 2 mg/kg a day"
+        },
+        {
+          "key": "C",
+          "text": "Start infliximab without steroids"
+        },
+        {
+          "key": "D",
+          "text": "Permanently stop immunotherapy and observe without treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Loperamide treats chemotherapy diarrhoea, but here it hides an immune colitis that can perforate.",
+          "C": "Infliximab is the step for colitis that does not settle on steroids, usually after about 3 days, not the first step.",
+          "D": "Stopping is part of it, but grade 3 colitis needs treatment, not observation."
+        },
+        "whyRight": "Seven or more stools a day above baseline is **grade 3 colitis**. Stop the checkpoint inhibitors and give **IV methylprednisolone 1 to 2 mg/kg a day**; add infliximab or vedolizumab if there is no improvement in about 3 days.",
+        "memoryCues": [
+          "Grade 3 irAE: stop and high-dose steroid."
+        ],
+        "allOptions": {
+          "A": "Dangerous.",
+          "B": "Correct.",
+          "C": "Second line.",
+          "D": "Untreated colitis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Cancer Treatment"
+          },
+          {
+            "source": "Schneider BJ et al. J Clin Oncol 2021;39:4073-126 (ASCO irAE guideline)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "irae",
+        "colitis"
+      ],
+      "teaches": [
+        "b-onctx-grade-pearl",
+        "b-onctx-irae"
+      ]
+    },
+    {
+      "id": "q-onctx-pit",
+      "stem": "A 61-year-old woman on ipilimumab has headache and fatigue. Her sodium is 128 mmol/L, TSH is low and free T4 is low. What should be done first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start levothyroxine"
+        },
+        {
+          "key": "B",
+          "text": "Check morning cortisol and start hydrocortisone before levothyroxine"
+        },
+        {
+          "key": "C",
+          "text": "Fluid restriction for SIADH"
+        },
+        {
+          "key": "D",
+          "text": "Stop immunotherapy permanently and give lifelong high-dose prednisolone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low free T4 calls for thyroxine, but with a low TSH this is central, and the pituitary may also be failing to drive the adrenals. Thyroxine first can precipitate adrenal crisis.",
+          "C": "Low sodium suggests SIADH, but cortisol deficiency also causes it and must be excluded first.",
+          "D": "Endocrine irAEs are treated by replacing the hormone; high-dose steroids for life are not needed and the drug can often continue."
+        },
+        "whyRight": "Low TSH with low free T4 on ipilimumab points to **hypophysitis**. Check cortisol, then **replace hydrocortisone before thyroxine**. The deficit is usually permanent, but immunotherapy can often continue once replacement is in place.",
+        "memoryCues": [
+          "Pituitary down: steroid first, thyroid second."
+        ],
+        "allOptions": {
+          "A": "Risks adrenal crisis.",
+          "B": "Correct.",
+          "C": "Exclude cortisol deficiency first.",
+          "D": "Replace, not suppress."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Principles of Cancer Treatment"
+          },
+          {
+            "source": "Schneider BJ et al. J Clin Oncol 2021;39:4073-126 (ASCO irAE guideline)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "irae",
+        "hypophysitis"
+      ],
+      "teaches": [
+        "b-onctx-endo-trap",
+        "b-onctx-irae"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-onctx-recist",
+      "front": "RECIST 1.1: partial response and progression?",
+      "back": "Partial: 30% fall in the sum from baseline. Progression: 20% and 5 mm rise from the nadir, or any new lesion.",
+      "sourceBlockId": "b-onctx-recist",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-pseudo",
+      "front": "What is pseudoprogression and what do you do?",
+      "back": "Apparent growth on immunotherapy from immune infiltration; if well, repeat the scan in 4 to 8 weeks before stopping.",
+      "sourceBlockId": "b-onctx-pseudo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-adjuvant",
+      "front": "Adjuvant versus neoadjuvant?",
+      "back": "Adjuvant: after local treatment, to kill micrometastases. Neoadjuvant: before it, to shrink the tumour and test sensitivity.",
+      "sourceBlockId": "b-onctx-intent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-mesna",
+      "front": "Which drug prevents haemorrhagic cystitis from ifosfamide or cyclophosphamide?",
+      "back": "Mesna (with hydration).",
+      "sourceBlockId": "b-onctx-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-dpd",
+      "front": "Severe mucositis and neutropenia in the first cycle of capecitabine suggests what?",
+      "back": "DPD deficiency (DPYD variant); test before starting where available.",
+      "sourceBlockId": "b-onctx-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-hec",
+      "front": "Antiemetics for cisplatin?",
+      "back": "NK1 antagonist, 5-HT3 antagonist, dexamethasone and olanzapine.",
+      "sourceBlockId": "b-onctx-chemo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-trastuzumab",
+      "front": "How does trastuzumab cardiotoxicity differ from anthracycline cardiotoxicity?",
+      "back": "Trastuzumab: not dose-related, usually reversible. Anthracycline: cumulative dose-related, often lasting.",
+      "sourceBlockId": "b-onctx-targeted",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-crs",
+      "front": "How is cytokine release syndrome after CAR T cells treated?",
+      "back": "Tocilizumab (IL-6 receptor antibody), with steroids if severe.",
+      "sourceBlockId": "b-onctx-immuno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-grade",
+      "front": "irAE grade 2 versus grade 3 to 4?",
+      "back": "Grade 2: hold, prednisolone 0.5 to 1 mg/kg. Grade 3 to 4: stop, methylprednisolone 1 to 2 mg/kg; infliximab for refractory colitis.",
+      "sourceBlockId": "b-onctx-grade-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-endo",
+      "front": "Suspected hypophysitis on ipilimumab: which hormone first?",
+      "back": "Hydrocortisone before levothyroxine.",
+      "sourceBlockId": "b-onctx-endo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-oxygen",
+      "front": "Why do hypoxic tumours resist radiotherapy?",
+      "back": "Radiation kills largely through oxygen free radicals that break DNA.",
+      "sourceBlockId": "b-onctx-rt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onctx-8gy",
+      "front": "What dose of radiotherapy relieves a painful bone metastasis?",
+      "back": "A single 8 Gy fraction, as effective for pain as longer courses.",
+      "sourceBlockId": "b-onctx-rt",
+      "kind": "manual"
+    }
+  ]
+}

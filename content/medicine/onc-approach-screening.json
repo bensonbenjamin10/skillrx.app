@@ -1,0 +1,963 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "onc-approach-screening",
+    "title": "Approach to cancer and screening: performance status, staging logic and screening biases",
+    "book": "harrisons-21e",
+    "chapter": 69,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "ECOG performance status",
+      "Karnofsky performance status",
+      "Cancer staging logic",
+      "Cancer screening principles",
+      "Lead-time bias",
+      "Length-time bias",
+      "Overdiagnosis in cancer screening",
+      "NP-NCD cancer screening",
+      "Cancer prevention",
+      "Tumour markers"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 481,
+      "to": 489
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition",
+      "USPSTF: colorectal (2021), lung (2021), breast (2024), prostate (2018) and ovarian (2018) cancer screening",
+      "WHO guideline for screening and treatment of cervical pre-cancer lesions, 2nd edition, 2021",
+      "MoHFW NP-NCD operational guidelines, 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-oncapp-ecog",
+    "q-oncapp-leadtime"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-oncapp-first",
+      "level": 1,
+      "text": "The patient with suspected cancer: tissue, stage, fitness",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oncapp-three",
+      "content": [
+        {
+          "text": "Before any cancer treatment, answer four questions. "
+        },
+        {
+          "text": "What is it?",
+          "bold": true
+        },
+        {
+          "text": " A tissue diagnosis, histology plus the molecular markers that now decide treatment (ER, HER2, EGFR, ALK, PD-L1, MSI). "
+        },
+        {
+          "text": "How far has it spread?",
+          "bold": true
+        },
+        {
+          "text": " The stage. "
+        },
+        {
+          "text": "How fit is the patient?",
+          "bold": true
+        },
+        {
+          "text": " Performance status and comorbidity. "
+        },
+        {
+          "text": "What does the patient want?",
+          "bold": true
+        },
+        {
+          "text": " Goals, values and what treatment will cost them. A scan that looks like cancer is not a diagnosis: get tissue, ideally the least invasive biopsy that also stages, such as an EBUS sample of a mediastinal node."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oncapp-ecog",
+      "caption": "ECOG performance status, with the approximate Karnofsky (KPS) equivalent",
+      "rowHeaders": true,
+      "columns": [
+        "ECOG",
+        "What the patient can do",
+        "KPS"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "0",
+            "**Fully active**, no restriction",
+            "100"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "1",
+            "Restricted in strenuous activity; walks and does **light or desk work**",
+            "80 to 90"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "2",
+            "Walks and cares for self but **cannot work**; up and about **more than half** the waking day",
+            "60 to 70"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "3",
+            "Limited self-care; in bed or chair **more than half** the waking day",
+            "40 to 50"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "4",
+            "Completely disabled, **bedbound**, no self-care",
+            "10 to 30"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "5",
+            "Dead",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oncapp-ps-pearl",
+      "content": [
+        {
+          "text": "ECOG 3 or 4 usually means chemotherapy will harm more than help.",
+          "bold": true
+        },
+        {
+          "text": " The exceptions are tumours that melt fast (lymphoma, germ cell tumours, small cell lung cancer) and cancers with a targetable driver, where poor fitness comes from the tumour itself and can lift within weeks of an EGFR or ALK inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oncapp-stage",
+      "content": [
+        {
+          "text": "Staging follows one logic: size and local invasion ("
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "), regional nodes ("
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": ") and distant spread ("
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "), grouped into stages I to IV (AJCC 8th edition and UICC). The stage sets the "
+        },
+        {
+          "text": "intent",
+          "bold": true
+        },
+        {
+          "text": ": localised disease is treated to cure, with surgery or radiotherapy and often adjuvant or neoadjuvant drugs; most stage IV solid cancers are treated to control disease and symptoms. Some cancers use their own systems: Lugano for lymphoma, FIGO for gynaecological cancers, BCLC for hepatocellular carcinoma, ISS for myeloma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncapp-ecog",
+      "questionId": "q-oncapp-ecog"
+    },
+    {
+      "type": "trap",
+      "id": "b-oncapp-marker-trap",
+      "title": "Where people go wrong: tumour markers as a diagnosis",
+      "content": [
+        {
+          "text": "A raised CEA or CA-125 in a well person is not cancer. CEA rises in smokers, cirrhosis and inflammatory bowel disease; CA-125 in endometriosis, pregnancy, ascites and any peritoneal irritation. "
+        },
+        {
+          "text": "Markers follow a known cancer; they rarely find one.",
+          "bold": true
+        },
+        {
+          "text": " The few that help with diagnosis are AFP in hepatocellular carcinoma, AFP and hCG in germ cell tumours, and PSA in prostate cancer, each in the right setting."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-oncapp-screen",
+      "level": 1,
+      "text": "Screening: what makes a good test, and the biases that fool us",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-oncapp-principles",
+      "content": [
+        {
+          "text": "Screening tests people "
+        },
+        {
+          "text": "without symptoms",
+          "bold": true
+        },
+        {
+          "text": ". It is worth doing only when the cancer is common or serious, has a long detectable preclinical phase, treatment early works better than treatment late, and the test is safe, acceptable and affordable (the Wilson and Jungner principles). Every programme has harms: false positives, biopsies, anxiety and the treatment of cancers that would never have mattered. The positive predictive value of a test falls as the cancer becomes rarer in the screened group."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-oncapp-bias",
+      "caption": "Four biases that make screening look better than it is",
+      "rowHeaders": true,
+      "columns": [
+        "Bias",
+        "What happens",
+        "The illusion"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**Lead-time**",
+            "Cancer is found earlier, but death comes at the same time",
+            "Survival from diagnosis lengthens though no life is gained"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Length-time**",
+            "Screening finds slow tumours, which sit longer in the preclinical phase",
+            "Screen-detected cancers look kinder than those that present"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "**Overdiagnosis**",
+            "Finds cancers that would never have caused symptoms or death",
+            "Incidence rises, mortality does not; people are treated for nothing (prostate, thyroid, some DCIS)"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "**Selection (healthy volunteer)**",
+            "People who come for screening are healthier and more careful",
+            "They do better whatever the test does"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-oncapp-rct-pearl",
+      "content": [
+        {
+          "text": "Only a randomised trial showing fewer deaths from the cancer proves that screening works.",
+          "bold": true
+        },
+        {
+          "text": " Better five-year survival in screened people proves nothing: lead-time, length-time and overdiagnosis all raise it on their own."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncapp-overdx",
+      "questionId": "q-oncapp-overdx"
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncapp-leadtime",
+      "questionId": "q-oncapp-leadtime"
+    },
+    {
+      "type": "heading",
+      "id": "h-oncapp-which",
+      "level": 1,
+      "text": "Prevention, and which screens work",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-oncapp-screens",
+      "caption": "The cancer screens in brief (detail lives in each cancer's note)",
+      "rowHeaders": true,
+      "columns": [
+        "Cancer",
+        "Test and who",
+        "Evidence",
+        "Read more"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Cervix",
+            "**HPV DNA test** from 30 (WHO 2021), or VIA where HPV testing is not available",
+            "Fewer deaths in randomised trials, including a single round of HPV testing in Osmanabad",
+            "Cervical, ovarian and endometrial cancer"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Breast",
+            "Mammography from 40 to 74 (USPSTF 2024); clinical breast examination in India",
+            "Mammography lowers deaths; CBE downstaged cancers in a Mumbai trial",
+            "Breast cancer: risk, BRCA, screening and the breast lump"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Colorectal",
+            "Yearly FIT or colonoscopy every 10 years, 45 to 75 (USPSTF 2021)",
+            "Fewer deaths and, with polypectomy, fewer cancers",
+            "Colorectal cancer: polyps, inherited syndromes and screening"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Lung",
+            "Yearly low-dose CT, 50 to 80 with 20 pack-years (USPSTF 2021)",
+            "Fewer lung cancer deaths (NLST, NELSON)",
+            "Lung cancer: risk, screening, the nodule and staging"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Oral",
+            "Visual inspection by trained health workers",
+            "Fewer oral cancer deaths among tobacco and alcohol users (Trivandrum trial)",
+            "Head and neck cancer: oral cancer in India, HPV and the nasopharynx"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Prostate",
+            "PSA, only after a shared decision, 55 to 69",
+            "Small fall in deaths, much overdiagnosis",
+            "Prostate: BPH, PSA screening and prostate cancer"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Ovary",
+            "CA-125 and ultrasound",
+            "**No fall in deaths** (UKCTOCS); not recommended",
+            "Cervical, ovarian and endometrial cancer"
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            "Liver",
+            "Ultrasound with or without AFP every 6 months in cirrhosis and high-risk hepatitis B",
+            "Surveillance of a high-risk group, not population screening",
+            "Hepatocellular carcinoma: risk, surveillance and diagnosis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-oncapp-prevent",
+      "content": [
+        {
+          "text": "Prevention beats detection. "
+        },
+        {
+          "text": "Tobacco in every form",
+          "bold": true
+        },
+        {
+          "text": ", smoked and chewed, is the largest preventable cause of cancer; see Tobacco and nicotine dependence: bidi, smokeless tobacco and how to help a patient quit. Vaccines prevent two virus-driven cancers: "
+        },
+        {
+          "text": "HPV vaccine",
+          "bold": true
+        },
+        {
+          "text": " against cervical, anal and oropharyngeal cancer, and "
+        },
+        {
+          "text": "hepatitis B vaccine",
+          "bold": true
+        },
+        {
+          "text": " against liver cancer. Alcohol, obesity, inactivity and some infections (H. pylori, hepatitis C) add risk. Chemoprevention is for selected high-risk people: tamoxifen or an aromatase inhibitor for women at high breast cancer risk, and aspirin in Lynch syndrome."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncapp-screens",
+      "questionId": "q-oncapp-screens"
+    },
+    {
+      "type": "heading",
+      "id": "h-oncapp-india",
+      "level": 1,
+      "text": "India: the NP-NCD screening programme",
+      "minutes": 4
+    },
+    {
+      "type": "india",
+      "id": "b-oncapp-india",
+      "content": [
+        {
+          "text": "India's population-based screening runs under the "
+        },
+        {
+          "text": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD)",
+          "bold": true
+        },
+        {
+          "text": ". Every adult "
+        },
+        {
+          "text": "aged 30 and above",
+          "bold": true
+        },
+        {
+          "text": " is offered screening at Ayushman Arogya Mandirs (the former Health and Wellness Centres) for hypertension, diabetes and "
+        },
+        {
+          "text": "three common cancers",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "oral",
+          "bold": true
+        },
+        {
+          "text": " by oral visual examination, "
+        },
+        {
+          "text": "breast",
+          "bold": true
+        },
+        {
+          "text": " by clinical breast examination, and "
+        },
+        {
+          "text": "cervix",
+          "bold": true
+        },
+        {
+          "text": " by visual inspection with acetic acid (VIA). ASHAs enrol people, ANMs and community health officers screen, and screen-positive people go to the CHC or district hospital. Coverage remains low: NFHS-5 found that very few women had ever had a cervical screen. A national HPV vaccination campaign for girls aged 9 to 14 has been announced, with an Indian-made quadrivalent vaccine available."
+        }
+      ],
+      "sources": [
+        "MoHFW. Operational framework: prevention, screening and control of common NCDs, 2016",
+        "MoHFW. NP-NCD operational guidelines, 2023",
+        "ICMR-NCDIR. National Cancer Registry Programme report, 2020",
+        "IIPS. National Family Health Survey (NFHS-5), 2019-21"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-oncapp-symptom-trap",
+      "title": "Where people go wrong: screening a patient who has symptoms",
+      "content": [
+        {
+          "text": "A woman with a breast lump, a man with rectal bleeding, or a tobacco chewer with a non-healing ulcer is not a screening case. "
+        },
+        {
+          "text": "Symptoms mean diagnostic work-up now",
+          "bold": true
+        },
+        {
+          "text": ": triple assessment, colonoscopy or biopsy. A normal screening test in a symptomatic person must not reassure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-oncapp-npncd",
+      "questionId": "q-oncapp-npncd"
+    },
+    {
+      "type": "summary",
+      "id": "b-oncapp-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Before treating: tissue with molecular markers, stage, performance status, and the patient's goals."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "ECOG 0 fully active; 1 light work; 2 self-care but no work, up more than half the day; 3 in bed or chair more than half; 4 bedbound."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "TNM stage sets intent: cure for localised disease, control for most stage IV solid tumours."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Tumour markers follow a known cancer; they rarely diagnose one (AFP, hCG and PSA are the exceptions in context)."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Lead-time, length-time, overdiagnosis and volunteer bias inflate survival; only fewer deaths in a randomised trial prove benefit."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Screens that work: HPV or VIA, mammography, FIT or colonoscopy, low-dose CT in heavy smokers, oral visual examination in tobacco users. Ovarian screening does not."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "NP-NCD: everyone 30 and over, oral visual examination, clinical breast examination and VIA, at Ayushman Arogya Mandirs."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oncapp-ecog",
+      "stem": "A 62-year-old man with lung adenocarcinoma walks to clinic unaided and dresses and bathes himself. He gave up his job as a driver last month because he tires easily, and he now lies down for about a third of the day. What is his ECOG performance status?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ECOG 1"
+        },
+        {
+          "key": "B",
+          "text": "ECOG 2"
+        },
+        {
+          "key": "C",
+          "text": "ECOG 3"
+        },
+        {
+          "key": "D",
+          "text": "ECOG 4"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He walks and looks well, which suggests ECOG 1, but ECOG 1 still allows light work. He has stopped working.",
+          "C": "Lying down during the day sounds like ECOG 3, but ECOG 3 needs more than half the waking day in bed or chair.",
+          "D": "ECOG 4 is bedbound with no self-care; he bathes and dresses himself."
+        },
+        "whyRight": "He cares for himself but **cannot work**, and is up for **more than half** the waking day: that is **ECOG 2**. The two hinges are work (1 versus 2) and half the day in bed (2 versus 3).",
+        "memoryCues": [
+          "ECOG 1 works, ECOG 2 cannot.",
+          "Half the day in bed splits 2 from 3."
+        ],
+        "allOptions": {
+          "A": "Light work still possible.",
+          "B": "Correct: self-care, no work, up more than half the day.",
+          "C": "In bed or chair more than half the day.",
+          "D": "Bedbound."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Cancer"
+          },
+          {
+            "source": "Oken MM et al. Am J Clin Oncol 1982 (ECOG performance status)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "performance-status",
+        "ecog"
+      ],
+      "teaches": [
+        "b-oncapp-ecog"
+      ]
+    },
+    {
+      "id": "q-oncapp-leadtime",
+      "stem": "A new blood test for pancreatic cancer is offered in a randomised trial. Five-year survival from diagnosis is 30% in the screened arm and 10% in the control arm. The number of deaths from pancreatic cancer per 1,000 people, and the average age at death from it, are the same in both arms. What best explains the higher survival?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lead-time bias"
+        },
+        {
+          "key": "B",
+          "text": "Screening works"
+        },
+        {
+          "key": "C",
+          "text": "Healthy volunteer bias"
+        },
+        {
+          "key": "D",
+          "text": "Recall bias"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Higher survival feels like benefit, but the deaths and the age at death are unchanged, so no life was saved.",
+          "C": "Volunteer bias matters in observational comparisons; randomisation removes it here.",
+          "D": "Recall bias affects questionnaires about past exposure, not survival from a recorded diagnosis."
+        },
+        "whyRight": "The cancer was found earlier but killed at the same age, so the clock just started sooner: **lead-time bias**. The test of benefit is **fewer deaths from the cancer**, and that did not change.",
+        "memoryCues": [
+          "Earlier label, same funeral.",
+          "Judge screening by deaths, not survival."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Mortality unchanged.",
+          "C": "Randomised.",
+          "D": "Not relevant."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Prevention and Early Detection of Cancer"
+          },
+          {
+            "source": "Welch HG et al. JAMA 2000: survival as a misleading measure of screening"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "bias"
+      ],
+      "teaches": [
+        "b-oncapp-bias",
+        "b-oncapp-rct-pearl"
+      ]
+    },
+    {
+      "id": "q-oncapp-overdx",
+      "stem": "After South Korea began offering thyroid ultrasound in health check-ups, the recorded incidence of thyroid cancer rose about fifteen-fold over two decades, while deaths from thyroid cancer stayed flat. Most of the cancers found were small papillary cancers. What does this pattern show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lead-time bias"
+        },
+        {
+          "key": "B",
+          "text": "Overdiagnosis"
+        },
+        {
+          "key": "C",
+          "text": "A true rise in thyroid cancer from radiation exposure"
+        },
+        {
+          "key": "D",
+          "text": "Successful early treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lead-time bias also leaves deaths unchanged, but it does not create a fifteen-fold rise in cases; it only moves diagnosis earlier for cancers that would have appeared anyway.",
+          "C": "A true rise in disease would bring larger and more advanced cancers and, in time, more deaths.",
+          "D": "If early treatment worked, deaths would fall."
+        },
+        "whyRight": "A huge rise in diagnoses with **no change in deaths** means the test is finding cancers that would never have harmed the person: **overdiagnosis**, the extreme of length-time bias. Every one of those people carries the harms of surgery and lifelong thyroxine.",
+        "memoryCues": [
+          "Cases up, deaths flat = overdiagnosis."
+        ],
+        "allOptions": {
+          "A": "Shifts timing, not numbers.",
+          "B": "Correct.",
+          "C": "Would raise advanced cases.",
+          "D": "Deaths would fall."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Prevention and Early Detection of Cancer"
+          },
+          {
+            "source": "Ahn HS et al. N Engl J Med 2014;371:1765-7"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "overdiagnosis"
+      ],
+      "teaches": [
+        "b-oncapp-bias"
+      ]
+    },
+    {
+      "id": "q-oncapp-screens",
+      "stem": "A 52-year-old woman at average risk asks which cancer screening tests are worth having. Which test should she be told has **not** been shown to reduce deaths and is not recommended for women at average risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HPV DNA testing"
+        },
+        {
+          "key": "B",
+          "text": "Mammography"
+        },
+        {
+          "key": "C",
+          "text": "Faecal immunochemical test (FIT)"
+        },
+        {
+          "key": "D",
+          "text": "Yearly CA-125 and transvaginal ultrasound"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "HPV testing is new to many, but randomised trials, including one from Osmanabad, show fewer cervical cancer deaths.",
+          "B": "Mammography has harms and overdiagnosis, but trials show fewer breast cancer deaths.",
+          "C": "FIT has many false positives, but it lowers colorectal cancer deaths."
+        },
+        "whyRight": "Ovarian cancer screening with **CA-125 and ultrasound** did not reduce ovarian cancer deaths in the large UKCTOCS trial, and false positives led to surgery. It is not recommended for women at average risk.",
+        "memoryCues": [
+          "Ovary: no screen that saves lives."
+        ],
+        "allOptions": {
+          "A": "Proven.",
+          "B": "Proven.",
+          "C": "Proven.",
+          "D": "Correct: no mortality benefit."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Prevention and Early Detection of Cancer"
+          },
+          {
+            "source": "Menon U et al. Lancet 2021;397:2182-93 (UKCTOCS)"
+          },
+          {
+            "source": "USPSTF. Ovarian cancer screening, 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "screening",
+        "ovarian"
+      ],
+      "teaches": [
+        "b-oncapp-screens"
+      ]
+    },
+    {
+      "id": "q-oncapp-npncd",
+      "stem": "A community health officer at an Ayushman Arogya Mandir is screening a 34-year-old woman under the NP-NCD. Which cancer screening does the programme offer her?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral visual examination, clinical breast examination and VIA"
+        },
+        {
+          "key": "B",
+          "text": "Mammography, Pap smear and colonoscopy"
+        },
+        {
+          "key": "C",
+          "text": "CA-125, CEA and AFP blood tests"
+        },
+        {
+          "key": "D",
+          "text": "None; cancer screening starts at 50"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "These are the screens of high-income programmes; the NP-NCD uses tests a trained health worker can do at a primary care centre.",
+          "C": "Tumour markers are not screening tests.",
+          "D": "50 is a common starting age for colorectal screening elsewhere, but the NP-NCD starts at 30."
+        },
+        "whyRight": "The NP-NCD screens everyone **aged 30 and above** for **oral, breast and cervical** cancer by **oral visual examination, clinical breast examination and VIA**, with referral of screen-positive people.",
+        "memoryCues": [
+          "30 plus: mouth, breast, cervix, by eye and hand."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the NP-NCD tools.",
+          "C": "Markers do not screen.",
+          "D": "Starts at 30."
+        },
+        "references": [
+          {
+            "source": "MoHFW. Operational framework: prevention, screening and control of common NCDs, 2016"
+          },
+          {
+            "source": "Harrison's 21e, Prevention and Early Detection of Cancer"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "india",
+        "np-ncd"
+      ],
+      "teaches": [
+        "b-oncapp-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-oncapp-ecog2",
+      "front": "What is ECOG 2?",
+      "back": "Walks and cares for self, cannot work, up and about more than half the waking day.",
+      "sourceBlockId": "b-oncapp-ecog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-ps",
+      "front": "When does a patient with ECOG 3 or 4 still get systemic therapy?",
+      "back": "Highly chemosensitive tumours (lymphoma, germ cell, small cell lung) or a targetable driver (EGFR, ALK) where the tumour causes the poor fitness.",
+      "sourceBlockId": "b-oncapp-ps-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-markers",
+      "front": "Which tumour markers help make a diagnosis, rather than only follow a known cancer?",
+      "back": "AFP in hepatocellular carcinoma, AFP and hCG in germ cell tumours, PSA in prostate cancer, each in context.",
+      "sourceBlockId": "b-oncapp-marker-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-leadtime",
+      "front": "What is lead-time bias?",
+      "back": "Earlier diagnosis with death at the same time: survival from diagnosis lengthens without any life gained.",
+      "sourceBlockId": "b-oncapp-bias",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-overdx",
+      "front": "What pattern of incidence and mortality signals overdiagnosis?",
+      "back": "Incidence rises sharply while mortality stays flat (thyroid cancer in South Korea, PSA-detected prostate cancer).",
+      "sourceBlockId": "b-oncapp-bias",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-proof",
+      "front": "What proves that a screening test works?",
+      "back": "Fewer deaths from the cancer in a randomised trial, not better survival in screened people.",
+      "sourceBlockId": "b-oncapp-rct-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-ovary",
+      "front": "Which common cancer has no screening test that reduces deaths?",
+      "back": "Ovarian cancer (CA-125 and ultrasound failed in UKCTOCS).",
+      "sourceBlockId": "b-oncapp-screens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-oral",
+      "front": "What evidence supports oral cancer screening in India?",
+      "back": "The Trivandrum cluster trial: visual inspection by health workers reduced oral cancer deaths among tobacco and alcohol users.",
+      "sourceBlockId": "b-oncapp-screens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-npncd",
+      "front": "NP-NCD cancer screening: who and how?",
+      "back": "Everyone 30 and above: oral visual examination, clinical breast examination, VIA for the cervix.",
+      "sourceBlockId": "b-oncapp-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oncapp-symptom",
+      "front": "A woman with a breast lump had a normal screening mammogram last year. What now?",
+      "back": "Symptoms need diagnostic work-up (triple assessment); a screening result never reassures a symptomatic patient.",
+      "sourceBlockId": "b-oncapp-symptom-trap",
+      "kind": "manual"
+    }
+  ]
+}

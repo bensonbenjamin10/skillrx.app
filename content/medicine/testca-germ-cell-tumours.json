@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "testca-germ-cell-tumours",
+    "title": "Testicular cancer: germ cell tumours, markers, IGCCCG risk and BEP",
+    "book": "harrisons-21e",
+    "chapter": 88,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Testicular germ cell tumour",
+      "Seminoma",
+      "Non-seminomatous germ cell tumour",
+      "NSGCT",
+      "Testicular tumour markers",
+      "AFP and hCG",
+      "IGCCCG risk groups",
+      "BEP chemotherapy",
+      "Choriocarcinoma of the testis",
+      "Yolk sac tumour",
+      "Undescended testis and cancer",
+      "Orchidectomy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 689,
+      "to": 694
+    },
+    "guidelines": [
+      "EAU Guidelines on Testicular Cancer, 2025",
+      "NCCN Guidelines: Testicular Cancer, 2025",
+      "IGCCCG Update Consortium prognostic classification, J Clin Oncol 2021",
+      "ESMO Clinical Practice Guideline: Testicular seminoma and non-seminoma, 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-testca-ultrasound",
+    "q-testca-afp"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-testca-recog",
+      "level": 1,
+      "text": "A painless lump in a young man",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-testca-who",
+      "content": [
+        {
+          "text": "Testicular germ cell tumours are the "
+        },
+        {
+          "text": "commonest solid cancer in men aged 15 to 35",
+          "bold": true
+        },
+        {
+          "text": " in Western countries and are rarer in Asia and Africa. Nearly all start from "
+        },
+        {
+          "text": "germ cell neoplasia in situ",
+          "bold": true
+        },
+        {
+          "text": ". The strongest risk is "
+        },
+        {
+          "text": "cryptorchidism",
+          "bold": true
+        },
+        {
+          "text": ", a few times the usual risk, falling if orchidopexy is done early (best before 18 months); the descended testis on the other side also carries some extra risk. Others: a previous germ cell tumour in the other testis, a father or brother with one, infertility and Klinefelter syndrome (which links to mediastinal germ cell tumours)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-testca-present",
+      "content": [
+        {
+          "text": "The usual story is a "
+        },
+        {
+          "text": "painless, hard swelling or heaviness of one testis",
+          "bold": true
+        },
+        {
+          "text": ". About a tenth present with pain, from bleeding into the tumour. Others present with spread: "
+        },
+        {
+          "text": "back pain",
+          "bold": true
+        },
+        {
+          "text": " from retroperitoneal nodes, cough or breathlessness from lung metastases, or "
+        },
+        {
+          "text": "gynaecomastia",
+          "bold": true
+        },
+        {
+          "text": " from hCG. "
+        },
+        {
+          "text": "Scrotal ultrasound",
+          "bold": true
+        },
+        {
+          "text": " is the first test: a solid hypoechoic mass inside the testis is cancer until proven otherwise."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-testca-trap",
+      "title": "Where people go wrong: antibiotics and the scrotal biopsy",
+      "content": [
+        {
+          "text": "A firm testicular lump is labelled epididymo-orchitis and given weeks of antibiotics, or is biopsied through the scrotum. "
+        },
+        {
+          "text": "An intratesticular solid mass gets an ultrasound now, markers, and a radical inguinal orchidectomy",
+          "bold": true
+        },
+        {
+          "text": " with high ligation of the cord. Cutting through the scrotum opens a new lymph route to the inguinal nodes. The testis drains to the "
+        },
+        {
+          "text": "para-aortic nodes at the renal hilum",
+          "bold": true
+        },
+        {
+          "text": ", not to the groin, because it began life near the kidney."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-testca-india",
+      "content": [
+        {
+          "text": "Testicular cancer is uncommon in India, with registry rates of about 1 per 100,000 men or less. Two Indian realities shape it: "
+        },
+        {
+          "text": "undescended testes are often repaired late",
+          "bold": true
+        },
+        {
+          "text": ", in school-age children or adults, leaving the risk raised, and patients often present with bulky retroperitoneal or lung disease. Cisplatin, etoposide and bleomycin are on India's National List of Essential Medicines, and cure is possible even at advanced stage, so referral to a cancer centre should not wait. Bank sperm before treatment where a facility exists."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR National Cancer Registry Programme Report 2020",
+        "National List of Essential Medicines 2022, Ministry of Health and Family Welfare"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-testca-ultrasound",
+      "questionId": "q-testca-ultrasound"
+    },
+    {
+      "type": "heading",
+      "id": "h-testca-markers",
+      "level": 1,
+      "text": "Tumour markers and histology",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-testca-types",
+      "caption": "Germ cell tumour types and their markers",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Markers",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-sem",
+          "cells": [
+            "Seminoma",
+            "**AFP always normal**; hCG mildly raised in some (syncytiotrophoblast cells)",
+            "About half of cases; older (30s to 40s); very sensitive to radiotherapy and platinum"
+          ]
+        },
+        {
+          "id": "r-emb",
+          "cells": [
+            "Embryonal carcinoma",
+            "hCG and AFP may rise",
+            "Aggressive; common part of mixed tumours"
+          ]
+        },
+        {
+          "id": "r-ys",
+          "cells": [
+            "Yolk sac tumour",
+            "**AFP**",
+            "Commonest testicular tumour in infants; Schiller-Duval bodies"
+          ]
+        },
+        {
+          "id": "r-chorio",
+          "cells": [
+            "Choriocarcinoma",
+            "**Very high hCG**",
+            "Spreads by blood early to lung and brain; bleeding metastases; hCG can cause hyperthyroidism"
+          ]
+        },
+        {
+          "id": "r-terat",
+          "cells": [
+            "Teratoma",
+            "Normal",
+            "Resistant to chemotherapy; removed surgically; can grow during chemotherapy (growing teratoma syndrome)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-testca-afp-pearl",
+      "content": [
+        {
+          "text": "A raised AFP rules out pure seminoma.",
+          "bold": true
+        },
+        {
+          "text": " If the pathology says seminoma but AFP is up, there is a non-seminomatous part, and the patient is treated as non-seminoma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-testca-markers",
+      "content": [
+        {
+          "text": "Measure "
+        },
+        {
+          "text": "AFP, beta-hCG and LDH before orchidectomy",
+          "bold": true
+        },
+        {
+          "text": " and again after it. Markers diagnose, stage (they are part of the S stage and the risk group), and show response and relapse. After the tumour is removed, AFP should fall with a half-life of about 5 to 7 days and hCG of about 1 to 3 days; a slower fall means disease is left behind. False rises: AFP from liver disease (chronic hepatitis B, hepatocellular cancer) and hCG from hypogonadism (cross-reaction with LH) or cannabis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-testca-afp",
+      "questionId": "q-testca-afp"
+    },
+    {
+      "type": "heading",
+      "id": "h-testca-rx",
+      "level": 1,
+      "text": "Staging, IGCCCG risk and BEP",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-testca-stage1",
+      "content": [
+        {
+          "text": "Stage with CT of chest, abdomen and pelvis. "
+        },
+        {
+          "text": "Stage I",
+          "bold": true
+        },
+        {
+          "text": " (disease confined to the testis, markers normalised) is cured in nearly everyone. Most are offered "
+        },
+        {
+          "text": "surveillance",
+          "bold": true
+        },
+        {
+          "text": ", with treatment only if they relapse. Stage I seminoma relapses in about 15%; one dose of "
+        },
+        {
+          "text": "carboplatin",
+          "bold": true
+        },
+        {
+          "text": " (AUC 7) is the alternative. Stage I non-seminoma relapses in about a quarter, and in about half when there is lymphovascular invasion; such patients may choose "
+        },
+        {
+          "text": "one cycle of BEP",
+          "bold": true
+        },
+        {
+          "text": " or nerve-sparing retroperitoneal lymph node dissection instead of surveillance."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-testca-igcccg",
+      "caption": "IGCCCG risk groups for metastatic disease",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Non-seminoma",
+        "Seminoma"
+      ],
+      "rows": [
+        {
+          "id": "r-good",
+          "cells": [
+            "Good",
+            "Testis or retroperitoneal primary, **no non-pulmonary visceral metastases**, AFP under 1,000 ng/mL, hCG under 5,000 IU/L, LDH under 1.5 times the upper limit",
+            "Any primary, any markers (AFP normal), no non-pulmonary visceral metastases"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "No non-pulmonary visceral metastases and any marker in the middle band (AFP 1,000 to 10,000, hCG 5,000 to 50,000, LDH 1.5 to 10 times)",
+            "**Non-pulmonary visceral metastases** (liver, bone, brain)"
+          ]
+        },
+        {
+          "id": "r-poor",
+          "cells": [
+            "Poor",
+            "**Mediastinal primary**, or non-pulmonary visceral metastases, or AFP over 10,000, hCG over 50,000, LDH over 10 times",
+            "No poor-risk seminoma"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-testca-bep",
+      "content": [
+        {
+          "text": "BEP",
+          "bold": true
+        },
+        {
+          "text": " is bleomycin, etoposide and cisplatin, given every 21 days. Good risk: "
+        },
+        {
+          "text": "3 cycles of BEP",
+          "bold": true
+        },
+        {
+          "text": " (or 4 of EP if bleomycin must be avoided). Intermediate and poor risk: "
+        },
+        {
+          "text": "4 cycles of BEP",
+          "bold": true
+        },
+        {
+          "text": ", or VIP (etoposide, ifosfamide, cisplatin) when lung function would not tolerate bleomycin. Cure rates are about 95% for good risk and above two thirds for poor risk. Residual masses after chemotherapy in non-seminoma are removed if over 1 cm, since they may hold teratoma or live cancer. Relapse is treated with salvage chemotherapy (TIP, or high-dose chemotherapy with stem cell rescue), which still cures many."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-testca-bleo-trap",
+      "title": "Where people go wrong: bleomycin and oxygen",
+      "content": [
+        {
+          "text": "Bleomycin causes pneumonitis and lung fibrosis",
+          "bold": true
+        },
+        {
+          "text": ", worse with age over 40, poor kidney function, high cumulative doses and smoking. Check lung function and DLCO, stop it for a cough, crackles or a falling DLCO, and "
+        },
+        {
+          "text": "tell the anaesthetist",
+          "bold": true
+        },
+        {
+          "text": ": high inspired oxygen during later surgery can trigger acute lung injury. Cisplatin brings kidney damage, hearing loss, neuropathy and, years later, raised cardiovascular risk and second cancers; survivors need lifelong follow-up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-testca-igcccg",
+      "questionId": "q-testca-igcccg"
+    },
+    {
+      "type": "question",
+      "id": "b-q-testca-bleo",
+      "questionId": "q-testca-bleo"
+    },
+    {
+      "type": "summary",
+      "id": "b-testca-summary",
+      "points": [
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "Commonest solid cancer in young men; cryptorchidism is the main risk."
+            }
+          ]
+        },
+        {
+          "id": "p-route",
+          "text": [
+            {
+              "text": "Painless hard lump: ultrasound, markers, radical inguinal orchidectomy; never a scrotal biopsy."
+            }
+          ]
+        },
+        {
+          "id": "p-nodes",
+          "text": [
+            {
+              "text": "Lymph goes to para-aortic nodes at the renal hilum."
+            }
+          ]
+        },
+        {
+          "id": "p-afp",
+          "text": [
+            {
+              "text": "Raised AFP means non-seminoma, whatever the histology says."
+            }
+          ]
+        },
+        {
+          "id": "p-stage1",
+          "text": [
+            {
+              "text": "Stage I: surveillance for most; carboplatin for seminoma or one BEP for high-risk non-seminoma as options."
+            }
+          ]
+        },
+        {
+          "id": "p-igcccg",
+          "text": [
+            {
+              "text": "Poor risk: mediastinal primary, non-pulmonary visceral metastases or very high markers. No poor-risk seminoma."
+            }
+          ]
+        },
+        {
+          "id": "p-bep",
+          "text": [
+            {
+              "text": "BEP 3 cycles for good risk, 4 for intermediate and poor; watch bleomycin lungs."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-testca-ultrasound",
+      "stem": "A 24-year-old man has a hard, painless swelling of the left testis for 6 weeks. He was given two courses of antibiotics. Ultrasound shows a 2 cm solid hypoechoic intratesticular mass. After sending AFP, hCG and LDH, what is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trans-scrotal biopsy of the mass"
+        },
+        {
+          "key": "B",
+          "text": "A third course of antibiotics"
+        },
+        {
+          "key": "C",
+          "text": "Radical inguinal orchidectomy"
+        },
+        {
+          "key": "D",
+          "text": "PET-CT before any surgery"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsy before treatment is the rule for most cancers, but in the testis a scrotal biopsy risks spilling tumour into a new lymph route.",
+          "B": "Epididymo-orchitis is common in young men, but a solid mass inside the testis that has not settled on antibiotics is cancer until proven otherwise.",
+          "D": "Imaging stages the disease, and CT will follow, but the diagnosis and the first treatment come from removing the testis."
+        },
+        "whyRight": "A solid intratesticular mass is treated by **radical inguinal orchidectomy** with high ligation of the cord, after markers are drawn. It diagnoses and treats. Staging CT follows.",
+        "memoryCues": [
+          "Testis: inguinal, never scrotal.",
+          "Markers before the knife."
+        ],
+        "allOptions": {
+          "A": "Spoils lymph drainage.",
+          "B": "Delays diagnosis.",
+          "C": "Correct.",
+          "D": "Not first; CT stages after."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Testicular Cancer"
+          },
+          {
+            "source": "EAU Guidelines on Testicular Cancer, 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "testis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-testca-present",
+        "b-testca-trap"
+      ]
+    },
+    {
+      "id": "q-testca-afp",
+      "stem": "After orchidectomy, the pathology report reads 'classical seminoma'. Before surgery the AFP was 450 ng/mL and hCG was 30 IU/L. How should he be treated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As seminoma, since the histology is clear"
+        },
+        {
+          "key": "B",
+          "text": "As non-seminoma"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the orchidectomy specimen staining and wait"
+        },
+        {
+          "key": "D",
+          "text": "As choriocarcinoma, because hCG is raised"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Histology feels like the final word, but pure seminoma never makes AFP; the AFP shows a non-seminomatous part the sections missed.",
+          "C": "More staining can be done, but the treatment decision is already made by the AFP.",
+          "D": "A raised hCG brings choriocarcinoma to mind, but a mild hCG rise is common in seminoma and in mixed tumours; choriocarcinoma gives very high levels."
+        },
+        "whyRight": "**A raised AFP rules out pure seminoma.** The tumour is treated as a **non-seminomatous germ cell tumour**. A mild hCG rise is compatible with either.",
+        "memoryCues": [
+          "AFP up: not pure seminoma."
+        ],
+        "allOptions": {
+          "A": "Wrong; AFP overrides.",
+          "B": "Correct.",
+          "C": "Does not change treatment.",
+          "D": "hCG too low."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Testicular Cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "markers",
+        "seminoma"
+      ],
+      "teaches": [
+        "b-testca-types",
+        "b-testca-afp-pearl"
+      ]
+    },
+    {
+      "id": "q-testca-igcccg",
+      "stem": "A 28-year-old with a testicular non-seminoma has lung and liver metastases. AFP is 2,500 ng/mL, hCG 8,000 IU/L, LDH 2 times the upper limit. What is his IGCCCG risk group and the usual treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Good risk; BEP for 3 cycles"
+        },
+        {
+          "key": "B",
+          "text": "Intermediate risk; BEP for 4 cycles"
+        },
+        {
+          "key": "C",
+          "text": "Poor risk; BEP for 4 cycles"
+        },
+        {
+          "key": "D",
+          "text": "Poor risk; radiotherapy to the liver"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lung metastases alone, with low markers, would be good risk, and the marker levels are not extreme, which tempts this choice.",
+          "B": "His markers fall in the intermediate band, so this looks right, but liver metastases are non-pulmonary visceral metastases, which make a non-seminoma poor risk whatever the markers.",
+          "D": "Germ cell tumours are cured by chemotherapy, not by radiotherapy to metastases."
+        },
+        "whyRight": "In non-seminoma, **non-pulmonary visceral metastases** (liver, bone, brain) or a mediastinal primary make the patient **poor risk**. Treatment is **4 cycles of BEP** (or VIP if bleomycin is unsafe) at an experienced centre.",
+        "memoryCues": [
+          "Liver, bone, brain: poor risk in non-seminoma, intermediate in seminoma."
+        ],
+        "allOptions": {
+          "A": "Ignores the liver.",
+          "B": "Ignores the liver.",
+          "C": "Correct.",
+          "D": "Wrong treatment."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Testicular Cancer"
+          },
+          {
+            "source": "IGCCCG Update Consortium, J Clin Oncol 2021"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "igcccg",
+        "bep"
+      ],
+      "teaches": [
+        "b-testca-igcccg",
+        "b-testca-bep"
+      ]
+    },
+    {
+      "id": "q-testca-bleo",
+      "stem": "A 34-year-old has finished 3 cycles of BEP. A residual 3 cm retroperitoneal mass is to be resected. What is the most important anaesthetic precaution?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Avoid suxamethonium"
+        },
+        {
+          "key": "B",
+          "text": "Keep inspired oxygen as low as safely possible"
+        },
+        {
+          "key": "C",
+          "text": "Give extra fluids for cisplatin"
+        },
+        {
+          "key": "D",
+          "text": "Avoid nitrous oxide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Suxamethonium has its own dangers, but nothing in BEP makes it especially risky.",
+          "C": "Cisplatin is hard on the kidneys and needs hydration during treatment, but fluid excess during surgery after bleomycin worsens lung injury.",
+          "D": "Nitrous oxide is avoided in some settings, but it is not the bleomycin problem."
+        },
+        "whyRight": "Bleomycin-damaged lungs can develop acute lung injury with **high inspired oxygen** and fluid overload. Use the lowest FiO2 that keeps saturation safe, and restrict fluids.",
+        "memoryCues": [
+          "Bleomycin hates oxygen."
+        ],
+        "allOptions": {
+          "A": "Not the key issue.",
+          "B": "Correct.",
+          "C": "Risky.",
+          "D": "Not the key issue."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Testicular Cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bleomycin",
+        "toxicity"
+      ],
+      "teaches": [
+        "b-testca-bleo-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-testca-risk",
+      "front": "Strongest risk factor for testicular germ cell tumour?",
+      "back": "Cryptorchidism; orchidopexy best before 18 months.",
+      "sourceBlockId": "b-testca-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-us",
+      "front": "First test for a testicular lump?",
+      "back": "Scrotal ultrasound.",
+      "sourceBlockId": "b-testca-present",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-inguinal",
+      "front": "How is a testicular cancer removed, and why not through the scrotum?",
+      "back": "Radical inguinal orchidectomy with high cord ligation; a scrotal route opens drainage to inguinal nodes.",
+      "sourceBlockId": "b-testca-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-nodes",
+      "front": "First lymph nodes for testicular cancer?",
+      "back": "Para-aortic nodes at the renal hilum.",
+      "sourceBlockId": "b-testca-trap",
+      "kind": "auto"
+    },
+    {
+      "id": "c-testca-chorio",
+      "front": "Germ cell tumour with very high hCG and early lung and brain spread?",
+      "back": "Choriocarcinoma.",
+      "sourceBlockId": "b-testca-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-ys",
+      "front": "Commonest testicular tumour in infants, and its marker?",
+      "back": "Yolk sac tumour; AFP; Schiller-Duval bodies.",
+      "sourceBlockId": "b-testca-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-halflife",
+      "front": "Half-lives of AFP and hCG?",
+      "back": "AFP about 5 to 7 days; hCG about 1 to 3 days.",
+      "sourceBlockId": "b-testca-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-afp",
+      "front": "Seminoma with a raised AFP?",
+      "back": "Treat as non-seminoma: pure seminoma never makes AFP.",
+      "sourceBlockId": "b-testca-afp-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-testca-stage1",
+      "front": "Stage I seminoma options?",
+      "back": "Surveillance (relapse about 15%) or one dose of carboplatin AUC 7.",
+      "sourceBlockId": "b-testca-stage1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-poor",
+      "front": "Poor-risk non-seminoma (IGCCCG)?",
+      "back": "Mediastinal primary, non-pulmonary visceral metastases, or AFP over 10,000, hCG over 50,000, LDH over 10 times ULN.",
+      "sourceBlockId": "b-testca-igcccg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-bep",
+      "front": "BEP cycles by risk?",
+      "back": "Good risk 3 (or EP x 4); intermediate and poor 4.",
+      "sourceBlockId": "b-testca-bep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-testca-bleo",
+      "front": "Main bleomycin toxicity and the surgical warning?",
+      "back": "Pneumonitis and fibrosis; avoid high inspired oxygen and fluid overload.",
+      "sourceBlockId": "b-testca-bleo-trap",
+      "kind": "manual"
+    }
+  ]
+}
