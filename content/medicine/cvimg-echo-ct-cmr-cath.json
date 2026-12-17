@@ -1,0 +1,1233 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cvimg-echo-ct-cmr-cath",
+    "title": "Choosing the cardiac test: echo, nuclear, CMR, CT and the cath lab",
+    "book": "harrisons-21e",
+    "chapter": 241,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Echocardiography",
+      "Transoesophageal echo",
+      "Cardiac MRI",
+      "Late gadolinium enhancement",
+      "CT coronary angiography",
+      "Coronary calcium score",
+      "CAC score",
+      "Myocardial perfusion imaging",
+      "Nuclear cardiology",
+      "Cardiac catheterisation",
+      "Right heart catheterisation",
+      "Fractional flow reserve"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1832,
+      "to": 1858
+    },
+    "guidelines": [
+      "2024 ESC Guidelines for the management of chronic coronary syndromes",
+      "2018 AHA/ACC Guideline on the management of blood cholesterol",
+      "2022 ESC/ERS Guidelines for pulmonary hypertension",
+      "ASNC/AHA/ASE/EANM/HFSA/ISA/SCMR/SNMMI expert consensus on cardiac amyloidosis imaging"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-cvi-lge",
+    "q-cvi-ccta"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cvi-echo",
+      "level": 1,
+      "text": "Echo first: what it answers, and when to go through the oesophagus",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cvi-tte",
+      "content": [
+        {
+          "text": "Transthoracic echo (TTE) is the first imaging test for almost every structural question",
+          "bold": true
+        },
+        {
+          "text": ": it is cheap, portable and free of radiation. It gives LV size and ejection fraction, regional wall motion, valve structure and gradients, the RV, the pericardium, and an estimate of pulmonary artery systolic pressure from the tricuspid regurgitant jet (4 × velocity² plus right atrial pressure). "
+        },
+        {
+          "text": "Global longitudinal strain",
+          "bold": true
+        },
+        {
+          "text": " detects LV damage before the EF falls, which is how cardio-oncology monitors anthracyclines and trastuzumab."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cvi-toe",
+      "caption": "When TTE is not enough: reasons for transoesophageal echo (TOE)",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Why TOE"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Endocarditis with a negative or poor TTE, prosthetic valve, suspected abscess"
+              }
+            ],
+            [
+              {
+                "text": "Higher sensitivity for small vegetations and root abscess"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Left atrial appendage thrombus",
+                "bold": true
+              },
+              {
+                "text": " before cardioversion or ablation"
+              }
+            ],
+            [
+              {
+                "text": "The appendage is poorly seen on TTE"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Mitral valve repair planning, structural interventions"
+              }
+            ],
+            [
+              {
+                "text": "Close view of leaflets and the atrial septum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Source of embolism in a young stroke patient"
+              }
+            ],
+            [
+              {
+                "text": "Patent foramen ovale, atrial septal defect, atrial thrombus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Suspected aortic dissection when CT is not possible"
+              }
+            ],
+            [
+              {
+                "text": "Proximal aorta seen well at the bedside"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cvi-pearl",
+      "content": [
+        {
+          "text": "Echo answers 'what does the heart look like and how does it pump'. It does not image the coronary arteries.",
+          "bold": true
+        },
+        {
+          "text": " For the arteries, use CT; for ischaemia, a stress test; for tissue character, CMR."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cvi-modal",
+      "level": 1,
+      "text": "Nuclear, CMR and CT: what each one sees",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-cvi-compare",
+      "caption": "Choosing a non-invasive modality",
+      "rowHeaders": true,
+      "columns": [
+        "Modality",
+        "What it shows best",
+        "Classic uses",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "SPECT",
+                "bold": true
+              },
+              {
+                "text": " (technetium-99m tracers)"
+              }
+            ],
+            [
+              {
+                "text": "Perfusion at stress and rest"
+              }
+            ],
+            [
+              {
+                "text": "Ischaemia and its extent; widely available"
+              }
+            ],
+            [
+              {
+                "text": "Radiation; attenuation artefacts; misses balanced three-vessel disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "PET",
+                "bold": true
+              },
+              {
+                "text": " (rubidium-82, ammonia; FDG)"
+              }
+            ],
+            [
+              {
+                "text": "Quantitative myocardial blood flow; metabolism"
+              }
+            ],
+            [
+              {
+                "text": "Ischaemia in obesity; "
+              },
+              {
+                "text": "FDG for cardiac sarcoidosis",
+                "bold": true
+              },
+              {
+                "text": " and viability"
+              }
+            ],
+            [
+              {
+                "text": "Cost; few centres"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Bone tracer scintigraphy",
+                "bold": true
+              },
+              {
+                "text": " (Tc-99m PYP, DPD, HMDP)"
+              }
+            ],
+            [
+              {
+                "text": "Uptake in transthyretin amyloid"
+              }
+            ],
+            [
+              {
+                "text": "ATTR amyloid",
+                "bold": true
+              },
+              {
+                "text": ": grade 2-3 uptake with no monoclonal protein is diagnostic without biopsy"
+              }
+            ],
+            [
+              {
+                "text": "Must exclude AL with serum and urine tests"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Cardiac MRI (CMR)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Volumes, EF, "
+              },
+              {
+                "text": "tissue character",
+                "bold": true
+              },
+              {
+                "text": " (scar, oedema, iron, fibrosis)"
+              }
+            ],
+            [
+              {
+                "text": "Cardiomyopathy, myocarditis, viability, "
+              },
+              {
+                "text": "T2* iron",
+                "bold": true
+              },
+              {
+                "text": ", stress perfusion"
+              }
+            ],
+            [
+              {
+                "text": "Time, cost, claustrophobia, some devices, gadolinium in advanced CKD"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "CT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Coronary calcium and lumen; aorta; pericardium"
+              }
+            ],
+            [
+              {
+                "text": "CT coronary angiography",
+                "bold": true
+              },
+              {
+                "text": ", CAC score, TAVI planning, pulmonary veins"
+              }
+            ],
+            [
+              {
+                "text": "Radiation, iodinated contrast; needs slow regular rhythm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cvi-lge",
+      "caption": "Late gadolinium enhancement on CMR: the pattern names the disease",
+      "rowHeaders": true,
+      "columns": [
+        "LGE pattern",
+        "Points to"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Subendocardial or transmural, in a coronary territory",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Myocardial infarction",
+                "bold": true
+              },
+              {
+                "text": " (transmural over 50% predicts little recovery after revascularisation)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Mid-wall",
+                "bold": true
+              },
+              {
+                "text": ", often septal"
+              }
+            ],
+            [
+              {
+                "text": "Dilated cardiomyopathy; mid-wall septal stripe predicts arrhythmia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Subepicardial",
+                "bold": true
+              },
+              {
+                "text": ", inferolateral"
+              }
+            ],
+            [
+              {
+                "text": "Myocarditis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Patchy at RV insertion points or in thick segments"
+              }
+            ],
+            [
+              {
+                "text": "Hypertrophic cardiomyopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Diffuse subendocardial",
+                "bold": true
+              },
+              {
+                "text": ", with dark blood pool"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac amyloidosis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Patchy, basal septum, any layer"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac sarcoidosis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cvi-lge-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "df9e90d5ca6f16b73e77a4a579f4afcdde7639597438af46eb93a305d75667bc",
+        "width": 709,
+        "height": 633
+      },
+      "alt": "A three by three grid of cardiac MRI images at 6 days, 6 weeks and 19 weeks. Top row: short-axis late gadolinium images with a yellow arrow at a bright thin rim on the outer edge of the lateral left ventricular wall, fading over time. Middle row: short-axis T1 maps. Bottom row: long-axis black-blood T2 images with yellow arrowheads at bright areas in the posterior wall and apex on the first scan only.",
+      "caption": "Myocarditis on CMR: late gadolinium enhancement in the outer (subepicardial) layer of the lateral wall (arrows), with oedema on T2 imaging at first that clears by 6 weeks.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Cardiac MRI of vaccine-related myocarditis with late gadolinium enhancement over 19 weeks (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9539345/",
+        "licence": "cc-by-4.0",
+        "credit": "Cardiac MRI: Pediatr Int 2022;64(1):e15291, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-cvi-safety",
+      "content": [
+        {
+          "text": "Two safety rules. "
+        },
+        {
+          "text": "Gadolinium",
+          "bold": true
+        },
+        {
+          "text": ": the newer macrocyclic (group II) agents carry very low risk of nephrogenic systemic fibrosis, even in advanced CKD; avoid older linear agents when eGFR is below 30. "
+        },
+        {
+          "text": "Iodinated contrast",
+          "bold": true
+        },
+        {
+          "text": " for CT and the cath lab: hydrate with isotonic saline in those at risk of contrast-associated kidney injury and use the least contrast possible; bicarbonate and N-acetylcysteine add nothing (PRESERVE trial). Myocarditis, amyloid and sarcoid are discussed in \"Myocarditis: viral, giant cell, checkpoint inhibitor and Indian causes\" and \"Hypertrophic and restrictive hearts: HCM, mavacamten, amyloid and EMF\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cvi-pyp",
+      "questionId": "q-cvi-pyp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cvi-lge",
+      "questionId": "q-cvi-lge"
+    },
+    {
+      "type": "heading",
+      "id": "h-cvi-ccs",
+      "level": 1,
+      "text": "Chest pain and plaque: the ESC 2024 pathway and the calcium score",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cvi-ccs",
+      "content": [
+        {
+          "text": "For suspected chronic coronary syndrome, "
+        },
+        {
+          "text": "ESC 2024",
+          "bold": true
+        },
+        {
+          "text": " estimates the risk-factor-weighted clinical likelihood of obstructive disease, then picks the test. In short: "
+        },
+        {
+          "text": "5% or less, defer testing; above 5 to 50%, CT coronary angiography (CCTA) is preferred",
+          "bold": true
+        },
+        {
+          "text": ", with a calcium score able to reclassify the lowest group; "
+        },
+        {
+          "text": "above 50 to 85%, functional imaging",
+          "bold": true
+        },
+        {
+          "text": " (stress echo, SPECT, PET or stress CMR); "
+        },
+        {
+          "text": "above 85% or high-risk features, invasive angiography",
+          "bold": true
+        },
+        {
+          "text": ". The full pathway, with a worked case, is in \"Chronic coronary syndromes: angina and choosing the test\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cvi-cac",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "coronary artery calcium (CAC) score",
+          "bold": true
+        },
+        {
+          "text": " is a non-contrast, ECG-gated CT scored in Agatston units. It measures calcified plaque burden, not stenosis. "
+        },
+        {
+          "text": "In asymptomatic people it refines prevention",
+          "bold": true
+        },
+        {
+          "text": ": a score of "
+        },
+        {
+          "text": "0",
+          "bold": true
+        },
+        {
+          "text": " favours deferring a statin in borderline or intermediate risk (unless diabetic, a smoker or with a strong family history); "
+        },
+        {
+          "text": "100 or more, or the 75th centile for age and sex",
+          "bold": true
+        },
+        {
+          "text": ", favours treating. Details are in \"Lowering LDL and triglycerides: risk, targets and the drugs\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cvi-trap",
+      "title": "Where people go wrong: 'calcium zero, so no coronary disease'",
+      "content": [
+        {
+          "text": "A 38-year-old smoker with typical exertional angina has a CAC score of 0 and is sent home. "
+        },
+        {
+          "text": "Young people and smokers can have non-calcified, obstructive plaque.",
+          "bold": true
+        },
+        {
+          "text": " A zero score lowers the likelihood but does not rule out disease in a symptomatic patient; with a convincing story, go on to CCTA or a functional test."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cvi-ccta-vs",
+      "caption": "CCTA or a functional test?",
+      "rowHeaders": true,
+      "columns": [
+        "Choose",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "CCTA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low to moderate likelihood; younger patients; to rule out disease with a high negative predictive value; shows non-obstructive plaque for prevention"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Functional imaging",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Higher likelihood; known CAD with new symptoms; heavy calcium or stents that blur CT; fast or irregular rhythm; to judge how much myocardium is ischaemic"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cvi-cac",
+      "questionId": "q-cvi-cac"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cvi-ccta",
+      "questionId": "q-cvi-ccta"
+    },
+    {
+      "type": "heading",
+      "id": "h-cvi-cath",
+      "level": 1,
+      "text": "The cath lab: pressures, angiography and physiology",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cvi-cath",
+      "content": [
+        {
+          "text": "Invasive coronary angiography",
+          "bold": true
+        },
+        {
+          "text": " shows the lumen; a "
+        },
+        {
+          "text": "pressure wire",
+          "bold": true
+        },
+        {
+          "text": " shows whether a stenosis matters: "
+        },
+        {
+          "text": "FFR 0.80 or less, or iFR 0.89 or less",
+          "bold": true
+        },
+        {
+          "text": ", means it limits flow. Intravascular ultrasound and optical coherence tomography size the vessel and guide stents. "
+        },
+        {
+          "text": "Right heart catheterisation",
+          "bold": true
+        },
+        {
+          "text": " measures right atrial, pulmonary artery and wedge pressures, cardiac output and pulmonary vascular resistance: it is the test that "
+        },
+        {
+          "text": "defines pulmonary hypertension",
+          "bold": true
+        },
+        {
+          "text": " (mean PA pressure above 20 mmHg) and separates pre- from post-capillary disease (see \"Pulmonary hypertension: definition, groups and diagnosis\")."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cvi-radial",
+      "content": [
+        {
+          "text": "Radial access is the default",
+          "bold": true
+        },
+        {
+          "text": " for coronary angiography and PCI: in acute coronary syndromes it lowers major bleeding and, in large trials, death compared with femoral access. Serious complications of diagnostic catheterisation are uncommon (well under 1%): bleeding and haematoma, contrast kidney injury, stroke, arrhythmia, vascular injury and contrast allergy."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cvi-india",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "echo is everywhere, CMR and PET are not",
+          "bold": true
+        },
+        {
+          "text": ". Pick the test the patient can reach and pay for: TTE first, CCTA or stress echo for coronary questions, and refer for CMR when it changes treatment. Under "
+        },
+        {
+          "text": "Ayushman Bharat PM-JAY",
+          "bold": true
+        },
+        {
+          "text": ", coronary angiography and angioplasty are covered packages, so cost is less often the reason to skip the cath lab for eligible families. In "
+        },
+        {
+          "text": "thalassaemia major",
+          "bold": true
+        },
+        {
+          "text": ", common in India, "
+        },
+        {
+          "text": "cardiac MRI T2",
+          "bold": true
+        },
+        {
+          "text": "* tracks iron in the heart and guides chelation (see \"Thalassaemias, HbE and methaemoglobinaemia\")."
+        }
+      ],
+      "sources": [
+        "National Health Authority. AB PM-JAY Health Benefit Packages 2.0 (cardiology)",
+        "NHM, MoHFW. Prevention and Control of Hemoglobinopathies in India, guidelines 2016"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cvi-rhc",
+      "questionId": "q-cvi-rhc"
+    },
+    {
+      "type": "summary",
+      "id": "b-cvi-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "TTE first for structure and function; strain detects early chemotherapy damage; TOE for endocarditis abscess, LA appendage thrombus, valve repair planning."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "SPECT and PET for ischaemia; PET-FDG for sarcoid; bone tracer scan for ATTR amyloid once AL is excluded."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "CMR: volumes and tissue. LGE subendocardial = infarct; mid-wall = DCM; subepicardial = myocarditis; diffuse subendocardial = amyloid; T2* = iron."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "ESC 2024: up to 5% defer; above 5 to 50% CCTA; above 50 to 85% functional imaging; above 85% invasive angiography."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "CAC score: prevention tool in the asymptomatic (0 favours waiting, 100 or more treat); zero does not rule out disease in a symptomatic smoker."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Cath: FFR 0.80 or less, iFR 0.89 or less; right heart cath defines PH (mPAP over 20); radial access by default."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cvi-pyp",
+      "stem": "A 78-year-old man has heart failure with preserved EF, bilateral carpal tunnel syndrome and a thick-walled LV on echo. A technetium-PYP scan shows grade 3 cardiac uptake. What must be done before calling this ATTR amyloidosis without a biopsy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Endomyocardial biopsy in every case"
+        },
+        {
+          "key": "B",
+          "text": "Serum and urine immunofixation and serum free light chains"
+        },
+        {
+          "key": "C",
+          "text": "Cardiac MRI"
+        },
+        {
+          "key": "D",
+          "text": "Genetic testing for TTR variants"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsy was once the rule and still settles hard cases, but with strong uptake and no monoclonal protein it is not needed.",
+          "C": "CMR supports amyloid (diffuse LGE) but cannot tell AL from ATTR.",
+          "D": "Genetic testing follows the diagnosis to separate hereditary from wild-type ATTR; it does not exclude AL."
+        },
+        "whyRight": "Bone tracers can also light up in AL amyloid, which needs urgent chemotherapy. Grade 2-3 uptake plus no monoclonal protein on serum and urine immunofixation and free light chains diagnoses ATTR cardiac amyloid without biopsy.",
+        "memoryCues": [
+          "Bone scan positive: exclude AL first.",
+          "No light chains, grade 2-3: ATTR."
+        ],
+        "allOptions": {
+          "A": "Not routinely needed.",
+          "B": "Correct.",
+          "C": "Cannot type amyloid.",
+          "D": "Follows the diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Noninvasive Cardiac Imaging; Diagnostic Cardiac Catheterization and Coronary Angiography"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "amyloid",
+        "imaging"
+      ],
+      "teaches": [
+        "b-cvi-compare"
+      ]
+    },
+    {
+      "id": "q-cvi-lge",
+      "stem": "A 26-year-old has chest pain and a troponin rise a week after a viral fever. Coronary angiography is normal. Which CMR finding supports myocarditis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Subendocardial LGE in the LAD territory"
+        },
+        {
+          "key": "B",
+          "text": "Subepicardial LGE in the inferolateral wall"
+        },
+        {
+          "key": "C",
+          "text": "Diffuse subendocardial LGE with a dark blood pool"
+        },
+        {
+          "key": "D",
+          "text": "No LGE and T2* below 10 ms"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Troponin and chest pain suggest infarction, and subendocardial LGE is the infarct pattern, but the arteries are normal.",
+          "C": "Diffuse subendocardial LGE is amyloid, a disease of older patients with thick walls.",
+          "D": "A low T2* means iron overload, as in transfused thalassaemia."
+        },
+        "whyRight": "Myocarditis enhances from the outside in: subepicardial or mid-wall LGE, often inferolateral, sparing the subendocardium, with oedema on T2 imaging.",
+        "memoryCues": [
+          "Infarct: inside out (subendocardial).",
+          "Myocarditis: outside in (subepicardial)."
+        ],
+        "allOptions": {
+          "A": "Infarction.",
+          "B": "Correct.",
+          "C": "Amyloid.",
+          "D": "Iron overload."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Noninvasive Cardiac Imaging; Diagnostic Cardiac Catheterization and Coronary Angiography"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cmr",
+        "myocarditis"
+      ],
+      "teaches": [
+        "b-cvi-lge"
+      ]
+    },
+    {
+      "id": "q-cvi-ccta",
+      "stem": "A 45-year-old woman has atypical chest pain on exertion. Her estimated clinical likelihood of obstructive coronary disease is about 20%. She is in sinus rhythm at 64/min with normal kidneys. What is the preferred first test under ESC 2024?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No test; reassure"
+        },
+        {
+          "key": "B",
+          "text": "CT coronary angiography"
+        },
+        {
+          "key": "C",
+          "text": "Invasive coronary angiography"
+        },
+        {
+          "key": "D",
+          "text": "Exercise ECG"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Atypical pain feels low risk, but deferral is for a likelihood of 5% or less.",
+          "C": "Invasive angiography is for a very high likelihood or high-risk features.",
+          "D": "Exercise ECG is cheap and familiar, but ESC no longer recommends it as a diagnostic test when imaging is available."
+        },
+        "whyRight": "Above 5 to 50% likelihood, CCTA is preferred: it rules out disease reliably and shows non-obstructive plaque that changes prevention. Slow regular rhythm and normal kidneys make the scan good.",
+        "memoryCues": [
+          "Low to moderate: look at the arteries (CT).",
+          "High: look at the ischaemia (function)."
+        ],
+        "allOptions": {
+          "A": "Only at 5% or less.",
+          "B": "Correct.",
+          "C": "Very high likelihood.",
+          "D": "Poor accuracy."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Noninvasive Cardiac Imaging; Diagnostic Cardiac Catheterization and Coronary Angiography"
+          },
+          {
+            "source": "2024 ESC Guidelines for the management of chronic coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ccs",
+        "ct"
+      ],
+      "teaches": [
+        "b-cvi-ccs",
+        "b-cvi-ccta-vs"
+      ]
+    },
+    {
+      "id": "q-cvi-cac",
+      "stem": "An asymptomatic 52-year-old man with borderline 10-year risk and LDL 140 mg/dL is unsure about a statin. He has no diabetes and does not smoke. His CAC score is 0. What does this most support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Starting a high-intensity statin"
+        },
+        {
+          "key": "B",
+          "text": "Deferring the statin and reassessing risk later"
+        },
+        {
+          "key": "C",
+          "text": "Referring for invasive angiography"
+        },
+        {
+          "key": "D",
+          "text": "CT coronary angiography to look for soft plaque"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "His LDL is above target in many charts, but a zero score puts his near-term event risk low, so a statin can reasonably wait.",
+          "C": "Angiography is for symptoms or high-risk findings, not prevention.",
+          "D": "Looking for non-calcified plaque matters in a symptomatic patient, not in an asymptomatic one."
+        },
+        "whyRight": "In borderline or intermediate risk without diabetes, smoking or a strong family history, CAC 0 favours deferring the statin, with lifestyle and a recheck. A score of 100 or more would favour treating.",
+        "memoryCues": [
+          "CAC 0: wait. CAC 100+: treat.",
+          "CAC is for the asymptomatic."
+        ],
+        "allOptions": {
+          "A": "For high scores.",
+          "B": "Correct.",
+          "C": "Not for prevention.",
+          "D": "Not for the asymptomatic."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Noninvasive Cardiac Imaging; Diagnostic Cardiac Catheterization and Coronary Angiography"
+          },
+          {
+            "source": "2018 AHA/ACC cholesterol guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prevention",
+        "ct"
+      ],
+      "teaches": [
+        "b-cvi-cac"
+      ]
+    },
+    {
+      "id": "q-cvi-rhc",
+      "stem": "A woman with systemic sclerosis has breathlessness and an echo suggesting pulmonary hypertension. Which test confirms it and classifies it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat echo with bubble contrast"
+        },
+        {
+          "key": "B",
+          "text": "Right heart catheterisation"
+        },
+        {
+          "key": "C",
+          "text": "CT pulmonary angiography"
+        },
+        {
+          "key": "D",
+          "text": "Cardiac MRI"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Echo estimates PA pressure, which is why it feels sufficient, but it is a screening test and can be wrong in both directions.",
+          "C": "CTPA looks for clot and lung disease; it does not measure pressure.",
+          "D": "CMR shows RV size and function but does not measure pressures or resistance."
+        },
+        "whyRight": "Right heart catheterisation measures mean PA pressure (PH above 20 mmHg), wedge pressure and pulmonary vascular resistance, separating pre-capillary from post-capillary disease before PAH therapy.",
+        "memoryCues": [
+          "Echo suggests, RHC decides.",
+          "PH: mPAP over 20."
+        ],
+        "allOptions": {
+          "A": "Screening.",
+          "B": "Correct.",
+          "C": "Clot and lung.",
+          "D": "Structure, not pressure."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Noninvasive Cardiac Imaging; Diagnostic Cardiac Catheterization and Coronary Angiography"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "cath"
+      ],
+      "teaches": [
+        "b-cvi-cath"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cvi-pasp",
+      "front": "Estimate PA systolic pressure on echo?",
+      "back": "4 × (TR jet velocity)² plus right atrial pressure.",
+      "sourceBlockId": "b-cvi-tte",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-gls",
+      "front": "Echo measure that catches chemotherapy damage before the EF falls?",
+      "back": "Global longitudinal strain.",
+      "sourceBlockId": "b-cvi-tte",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-toe",
+      "front": "Three reasons for TOE?",
+      "back": "Endocarditis abscess or prosthetic valve; LA appendage thrombus before cardioversion; valve repair planning.",
+      "sourceBlockId": "b-cvi-toe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-attr",
+      "front": "Bone tracer scan for ATTR amyloid: the condition for no biopsy?",
+      "back": "Grade 2-3 uptake and no monoclonal protein (serum and urine immunofixation, free light chains).",
+      "sourceBlockId": "b-cvi-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-lge",
+      "front": "LGE patterns: infarct, myocarditis, amyloid?",
+      "back": "Infarct subendocardial; myocarditis subepicardial; amyloid diffuse subendocardial.",
+      "sourceBlockId": "b-cvi-lge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-gad",
+      "front": "Gadolinium and advanced CKD?",
+      "back": "Macrocyclic (group II) agents carry very low NSF risk; avoid older linear agents if eGFR below 30.",
+      "sourceBlockId": "b-cvi-safety",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-esc",
+      "front": "ESC 2024 first test by likelihood?",
+      "back": "5% or less defer; above 5 to 50% CCTA; above 50 to 85% functional imaging; above 85% invasive angiography.",
+      "sourceBlockId": "b-cvi-ccs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-cac",
+      "front": "CAC score in prevention?",
+      "back": "0 favours deferring a statin; 100 or more or 75th centile favours treating.",
+      "sourceBlockId": "b-cvi-cac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-cac0",
+      "front": "Does CAC 0 rule out CAD in a symptomatic smoker?",
+      "back": "No: non-calcified obstructive plaque is possible, especially in the young.",
+      "sourceBlockId": "b-cvi-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-ffr",
+      "front": "FFR and iFR cut-offs?",
+      "back": "FFR 0.80 or less; iFR 0.89 or less: the lesion limits flow.",
+      "sourceBlockId": "b-cvi-cath",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-rhc",
+      "front": "Haemodynamic definition of pulmonary hypertension?",
+      "back": "Mean PA pressure above 20 mmHg on right heart catheterisation.",
+      "sourceBlockId": "b-cvi-cath",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cvi-radial",
+      "front": "Why radial access?",
+      "back": "Less major bleeding and, in ACS, lower mortality than femoral.",
+      "sourceBlockId": "b-cvi-radial",
+      "kind": "manual"
+    }
+  ]
+}

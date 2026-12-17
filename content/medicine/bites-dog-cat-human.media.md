@@ -46,3 +46,33 @@ Europe PMC returned 503; found through OpenAlex.
    figure.
 9. Monkey (macaque) bites: B virus (Macacine herpesvirus 1) risk mainly with captive macaques; rabies assessment for
    monkey bites in India per NCDC.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Changes made:
+- Removed the cat-bite pearl `b-bite-pearl` (trim: 26 to 25 blocks; its point is in the text and q-bite-cat).
+- Host list for pre-emptive antibiotics aligned to IDSA 2014: "diabetes" replaced by "advanced liver disease"
+  (diabetes is not in the IDSA list); card c-bite-proph updated.
+- Trap and card c-bite-avoid: clindamycin alone added to the drugs that miss Pasteurella (IDSA 2014 Table 5).
+- Picture: looked at it and read the source case. Alt text no longer claims the finger is visibly flexed (in the photo
+  the fingers look straight; the paper states it). Caption corrected from "days later" to three weeks, and from
+  joint infection to bone (the case had osteomyelitis at the MCP region); notes she was sent away after irrigation
+  alone. sha256 and 750 x 491 confirmed on a fresh S3 download; library title and credit unchanged.
+
+Verify list, outcome:
+1. Kept qualitative. Accepted.
+2. Pasteurella onset within 12 to 24 h: standard teaching (Talan, NEJM 1999). Confirmed.
+3. Confirmed against IDSA SSTI 2014 (Stevens, CID 2014;59:e10) section on animal bites: pre-emptive therapy 3 to 5
+   days for immunocompromised, asplenic, advanced liver disease, oedema, moderate to severe injury especially hand
+   or face, possible periosteum or joint capsule penetration. Genital wounds and cat bites come from Harrison's list.
+4. IDSA Table 5: doxycycline, cotrimoxazole (poor anaerobe cover), fluoroquinolones plus anaerobic cover,
+   moxifloxacin. Confirmed.
+5. Durations: accepted as standard practice; not a guideline figure.
+6. Eikenella resistant to clindamycin, metronidazole and first-generation cephalosporins. Confirmed (IDSA Table 5,
+   doxycycline and amoxicillin-clavulanate active).
+7. NCDC 2019 expert-group minutes: washing with soap and water "up to 15 minutes", antiseptic if available.
+   Suturing avoided, and RIG infiltrated first if unavoidable: WHO position paper 2018 and NRCP 2019. Consistent with
+   "Rabies: after the bite, and when prevention fails" (which says suture loosely after a few hours).
+8. Capnocytophaga risk groups: accepted; no mortality figure given.
+9. Monkey bites: category exposures under NRCP; B virus wording kept general. Accepted.
+Consistency: rabies and tetanus notes cross-referred by exact title; no contradiction found.

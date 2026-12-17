@@ -39,3 +39,32 @@ None for this topic.
    rifamycin regimens to avoid with calcineurin inhibitors; 6H as usual choice. Rifabutin substitution practice.
 9. India block citation: John GT et al., Kidney Int 2001;60(3):1148-53 (confirm authors, volume, pages).
 10. HCT R+ highest CMV risk (also D-/R+ highest in some series): wording kept as "R+".
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Changes made:
+- source.guidelines: Third CMV consensus (2018) replaced by the Fourth international consensus on CMV in SOT
+  (Kotton et al., Transplantation 2025;109(7):1066-1110, TTS CMV collaboration).
+- India block: NTEP PMTPT (2021, FAQ) offers TPT to people preparing for organ transplant or starting
+  immunosuppressive therapy; testing where available, TPT not deferred without it. The NTEP documents do not
+  themselves address calcineurin inhibitors, so the rifamycin warning is now stated as clinical pharmacology:
+  avoid 3HP, 1HP and 3RH (India's rifamycin TPT regimens; 4R is not an NTEP regimen) once a CNI has started; a
+  rifamycin regimen only if completed before transplant. Added the CMC Vellore figure (13.3%). Card c-txi-india
+  updated.
+
+Verify list, outcome:
+1. Timeline: standard Fishman model and HCT phases. Accepted.
+2. Fourth consensus: D+/R- kidney 6 months prophylaxis; R+ kidney 3 months. Confirmed; lung longer.
+3. Letermovir: 200-day course non-inferior to valganciclovir in D+/R- kidney (cited in the Fourth consensus);
+   FDA kidney approval June 2023; HCT label extended to day 200 in 2023. Interaction with CNIs real. Accepted.
+4. Ganciclovir 5 mg/kg q12h and valganciclovir 900 mg q12h at normal clearance (Fourth consensus Table 5); minimum
+   2 weeks and until DNAemia clears. Maribavir FDA Nov 2021. Confirmed.
+5. BK screening monthly to month 9 then 3-monthly to 2 years: AST IDCOP 2019 (Hirsch). Confirmed.
+6. Cotrimoxazole 6 to 12 months after kidney transplant, longer after lung: AST IDCOP 2019 PJP. Accepted.
+7. Live vaccines at least 4 weeks before SOT: AST IDCOP 2019 vaccination. Confirmed.
+8. See India block change above.
+9. John GT et al. Kidney Int 2001;60(3):1148-53 confirmed on PubMed (PMID 11532111): TB in 13.3% of 166 recipients.
+10. R+ wording kept (D-/R+ is highest risk in HCT; "R+" is correct).
+Consistency: matches "Kidney transplantation: donors, immunosuppression, rejection and infection" (6 months
+valganciclovir D+/R-, BK reduce antimetabolite first, rifabutin or raised CNI dose) and the CMV note (letermovir no
+HSV cover; maribavir for refractory). No pictures in this note.

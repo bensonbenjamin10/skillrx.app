@@ -1,0 +1,1855 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "abx-choice-resistance",
+    "title": "Antibiotics: choosing, dosing, stopping, and resistance from ESBL to VRE",
+    "book": "harrisons-21e",
+    "chapter": 144,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Antibiotic choice",
+      "Antimicrobial stewardship",
+      "Antibiotic de-escalation",
+      "PK/PD of antibiotics",
+      "WHO AWaRe classification",
+      "Antimicrobial resistance",
+      "AMR in India",
+      "Mechanisms of antibiotic resistance",
+      "Surgical antibiotic prophylaxis",
+      "Cefepime-enmetazobactam",
+      "Cefepime-zidebactam",
+      "Penicillin allergy label"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1148,
+      "to": 1162
+    },
+    "guidelines": [
+      "WHO AWaRe classification 2023 and WHO AWaRe antibiotic book 2022",
+      "IDSA 2024 guidance on the treatment of antimicrobial-resistant gram-negative infections",
+      "ASHP/IDSA/PIDS/SIDP 2020 consensus on vancomycin therapeutic monitoring",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes 2019",
+      "ICMR AMRSN Annual Report 2024",
+      "National Action Plan on AMR 2017 and NAP-AMR 2.0",
+      "Kerala Antimicrobial Resistance Strategic Action Plan (KARSAP) 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-abx-pd",
+    "q-abx-ndm"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-abx-choose",
+      "level": 1,
+      "text": "Choosing an antibiotic: five questions before the first dose",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-abx-questions",
+      "content": [
+        {
+          "text": "Before writing an antibiotic, answer five questions. "
+        },
+        {
+          "text": "Is this a bacterial infection at all?",
+          "bold": true
+        },
+        {
+          "text": " Many fevers, coughs and loose stools are viral. "
+        },
+        {
+          "text": "Where is it?",
+          "bold": true
+        },
+        {
+          "text": " The site decides which drug reaches it: the CSF, bone, prostate and the inside of an abscess keep many drugs out. "
+        },
+        {
+          "text": "Which organisms usually cause it here?",
+          "bold": true
+        },
+        {
+          "text": " Read your own hospital's antibiogram, not a Western table. "
+        },
+        {
+          "text": "Who is the patient?",
+          "bold": true
+        },
+        {
+          "text": " Allergy, kidney and liver function, pregnancy, age, recent antibiotics and drug interactions. "
+        },
+        {
+          "text": "How sick?",
+          "bold": true
+        },
+        {
+          "text": " Septic shock gets broad cover within the hour; a stable patient can wait for cultures. "
+        },
+        {
+          "text": "Send cultures before the first dose",
+          "bold": true
+        },
+        {
+          "text": ", but never delay treatment in shock to get them. A bactericidal drug matters most where host defences are missing or cannot reach: "
+        },
+        {
+          "text": "endocarditis, meningitis and febrile neutropenia",
+          "bold": true
+        },
+        {
+          "text": ". Combinations are for synergy (ampicillin with gentamicin or ceftriaxone in enterococcal endocarditis), for blocking toxin (clindamycin in necrotising fasciitis and toxic shock), or for breadth before cultures return."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abx-classes",
+      "caption": "The main classes in one view",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "How it works",
+        "Turn to it for",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Beta-lactams",
+                "bold": true
+              },
+              {
+                "text": " (penicillins, cephalosporins, carbapenems)"
+              }
+            ],
+            [
+              {
+                "text": "Bind penicillin-binding proteins; stop cell-wall building"
+              }
+            ],
+            [
+              {
+                "text": "Most infections; first choice whenever the organism is susceptible"
+              }
+            ],
+            [
+              {
+                "text": "Allergy; C. difficile; seizures with high-dose carbapenems or cefepime in kidney failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Glycopeptides",
+                "bold": true
+              },
+              {
+                "text": " (vancomycin, teicoplanin)"
+              }
+            ],
+            [
+              {
+                "text": "Bind D-Ala-D-Ala of the cell-wall precursor"
+              }
+            ],
+            [
+              {
+                "text": "MRSA, serious gram-positive infection, oral vancomycin for C. difficile"
+              }
+            ],
+            [
+              {
+                "text": "Kidney injury (worse with piperacillin-tazobactam); infusion reaction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Aminoglycosides",
+                "bold": true
+              },
+              {
+                "text": " (gentamicin, amikacin)"
+              }
+            ],
+            [
+              {
+                "text": "30S ribosome; concentration-dependent killing"
+              }
+            ],
+            [
+              {
+                "text": "Gram-negative sepsis (short courses), synergy in endocarditis"
+              }
+            ],
+            [
+              {
+                "text": "Kidney and ear damage",
+                "bold": true
+              },
+              {
+                "text": "; neuromuscular block"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Macrolides",
+                "bold": true
+              },
+              {
+                "text": " (azithromycin, clarithromycin)"
+              }
+            ],
+            [
+              {
+                "text": "50S ribosome"
+              }
+            ],
+            [
+              {
+                "text": "Atypical pneumonia, typhoid (azithromycin), chlamydia"
+              }
+            ],
+            [
+              {
+                "text": "QT prolongation; drug interactions (clarithromycin)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Fluoroquinolones",
+                "bold": true
+              },
+              {
+                "text": " (ciprofloxacin, levofloxacin, moxifloxacin)"
+              }
+            ],
+            [
+              {
+                "text": "DNA gyrase and topoisomerase IV"
+              }
+            ],
+            [
+              {
+                "text": "Pyelonephritis, prostatitis, some pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "Tendon rupture, QT, aortic aneurysm, dysglycaemia; masks TB"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Tetracyclines",
+                "bold": true
+              },
+              {
+                "text": " (doxycycline, minocycline)"
+              }
+            ],
+            [
+              {
+                "text": "30S ribosome"
+              }
+            ],
+            [
+              {
+                "text": "Scrub typhus, leptospirosis, rickettsia, atypical pneumonia, MRSA skin"
+              }
+            ],
+            [
+              {
+                "text": "Photosensitivity, oesophageal ulcer; avoid in pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            [
+              {
+                "text": "Oxazolidinones",
+                "bold": true
+              },
+              {
+                "text": " (linezolid)"
+              }
+            ],
+            [
+              {
+                "text": "50S initiation complex"
+              }
+            ],
+            [
+              {
+                "text": "MRSA and VRE, including pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "Thrombocytopenia beyond 2 weeks",
+                "bold": true
+              },
+              {
+                "text": ", optic and peripheral neuropathy, serotonin syndrome"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            [
+              {
+                "text": "Polymyxins",
+                "bold": true
+              },
+              {
+                "text": " (colistin, polymyxin B)"
+              }
+            ],
+            [
+              {
+                "text": "Disrupt the outer membrane"
+              }
+            ],
+            [
+              {
+                "text": "Carbapenem-resistant gram-negatives when nothing better is active"
+              }
+            ],
+            [
+              {
+                "text": "Kidney injury, neurotoxicity"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-abx-allergy-trap",
+      "title": "Where people go wrong: the penicillin allergy label",
+      "content": [
+        {
+          "text": "A patient labelled \"penicillin allergic\" is given vancomycin and a fluoroquinolone for MSSA. "
+        },
+        {
+          "text": "Most people with the label are not allergic when tested",
+          "bold": true
+        },
+        {
+          "text": ", and the label leads to broader, more toxic and less effective drugs. Ask what happened, when and how. A remote rash or a family history is low risk. "
+        },
+        {
+          "text": "Cefazolin shares no side chain with penicillins",
+          "bold": true
+        },
+        {
+          "text": " and can usually be given, and carbapenems cross-react in under 1%. Only a recent anaphylaxis, or a severe skin reaction such as Stevens-Johnson syndrome, rules beta-lactams out."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-abx-pkpd",
+      "level": 1,
+      "text": "Dosing by how the drug kills: PK/PD",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-abx-pd-table",
+      "caption": "Three ways antibiotics kill, and how to dose each",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Drugs",
+        "What predicts the effect",
+        "How to dose"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Time-dependent",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Beta-lactams (penicillins, cephalosporins, carbapenems)"
+              }
+            ],
+            [
+              {
+                "text": "The time the free drug stays above the MIC"
+              }
+            ],
+            [
+              {
+                "text": "Frequent doses; "
+              },
+              {
+                "text": "prolonged (3-hour) or continuous infusion",
+                "bold": true
+              },
+              {
+                "text": " in the critically ill or for a high MIC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Concentration-dependent",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Aminoglycosides, daptomycin"
+              }
+            ],
+            [
+              {
+                "text": "Peak concentration to MIC ratio"
+              }
+            ],
+            [
+              {
+                "text": "One large daily dose",
+                "bold": true
+              },
+              {
+                "text": "; the post-antibiotic effect covers the gap and lower troughs spare the kidney"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Exposure (AUC)-dependent",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Vancomycin, fluoroquinolones, linezolid"
+              }
+            ],
+            [
+              {
+                "text": "Total exposure over 24 hours (AUC) to MIC"
+              }
+            ],
+            [
+              {
+                "text": "Vancomycin: aim for an "
+              },
+              {
+                "text": "AUC of 400 to 600 mg.h/L",
+                "bold": true
+              },
+              {
+                "text": ", not a trough of 15 to 20"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-abx-load",
+      "content": [
+        {
+          "text": "The loading dose is never cut for kidney failure.",
+          "bold": true
+        },
+        {
+          "text": " It fills the volume of distribution, which is larger, not smaller, in sepsis with fluids and leaky capillaries. Adjust the maintenance dose and interval for kidney function, not the first dose. The opposite problem is "
+        },
+        {
+          "text": "augmented renal clearance",
+          "bold": true
+        },
+        {
+          "text": ": young patients after trauma, burns or early sepsis clear beta-lactams and vancomycin so fast that standard doses fail. Where it is available, therapeutic drug monitoring settles the question."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abx-pd",
+      "questionId": "q-abx-pd"
+    },
+    {
+      "type": "heading",
+      "id": "h-abx-steward",
+      "level": 1,
+      "text": "Prophylaxis, de-escalation, stopping and AWaRe",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-abx-deesc",
+      "content": [
+        {
+          "text": "Review every antibiotic at 48 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": ", when cultures and the clinical course are known: the antibiotic time-out. Then do one of four things: stop it if there is no bacterial infection; "
+        },
+        {
+          "text": "narrow it",
+          "bold": true
+        },
+        {
+          "text": " to the drug the culture supports (de-escalation); "
+        },
+        {
+          "text": "switch IV to oral",
+          "bold": true
+        },
+        {
+          "text": " once the patient is stable, eating and absorbing, with a well-absorbed drug (fluoroquinolones, linezolid, cotrimoxazole, doxycycline, metronidazole); or set a stop date. Procalcitonin falling by 80% or below 0.5 ng/mL supports stopping in pneumonia and sepsis. "
+        },
+        {
+          "text": "Shorter courses work as well as longer ones",
+          "bold": true
+        },
+        {
+          "text": " for most common infections, and each extra day adds resistance, C. difficile and side effects."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abx-duration",
+      "caption": "Course lengths that trials support",
+      "rowHeaders": true,
+      "columns": [
+        "Infection",
+        "Usual total",
+        "Basis"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Community-acquired pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "5 days",
+                "bold": true
+              },
+              {
+                "text": " if stable and afebrile for 48 hours"
+              }
+            ],
+            [
+              {
+                "text": "ATS/IDSA 2019"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Hospital or ventilator pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "7 days"
+              }
+            ],
+            [
+              {
+                "text": "IDSA/ATS 2016"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Uncomplicated gram-negative bacteraemia, source controlled"
+              }
+            ],
+            [
+              {
+                "text": "7 days",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "BALANCE trial (NEJM, 2024): 7 days as good as 14"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Intra-abdominal infection after source control"
+              }
+            ],
+            [
+              {
+                "text": "About 4 days",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "STOP-IT trial 2015"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Pyelonephritis"
+              }
+            ],
+            [
+              {
+                "text": "7 days (fluoroquinolone); 10 to 14 days with some other drugs"
+              }
+            ],
+            [
+              {
+                "text": "IDSA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "S. aureus bacteraemia"
+              }
+            ],
+            [
+              {
+                "text": "At least 14 days; 4 to 6 weeks if complicated"
+              }
+            ],
+            [
+              {
+                "text": "Never short"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abx-proph-table",
+      "caption": "Antibiotic prophylaxis that works",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "What",
+        "The point to remember"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Surgery",
+                "bold": true
+              },
+              {
+                "text": " (clean-contaminated, implants)"
+              }
+            ],
+            [
+              {
+                "text": "Cefazolin 2 g IV (3 g if 120 kg or more)"
+              }
+            ],
+            [
+              {
+                "text": "Within 60 minutes before the incision",
+                "bold": true
+              },
+              {
+                "text": "; redose after 4 hours or heavy blood loss; stop within 24 hours. A single dose is usually enough"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Rheumatic heart disease",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Benzathine penicillin G 1.2 million units IM every 3 to 4 weeks"
+              }
+            ],
+            [
+              {
+                "text": "For years: at least 10 years after the last attack or to age 40 with valve disease; India's commonest long-term prophylaxis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Dental work, high-risk heart",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Amoxicillin 2 g orally 30 to 60 minutes before"
+              }
+            ],
+            [
+              {
+                "text": "Only for prosthetic valves, previous endocarditis and some congenital heart disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Meningococcal contact",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ciprofloxacin 500 mg once, rifampicin or ceftriaxone"
+              }
+            ],
+            [
+              {
+                "text": "Household and kissing contacts, within 24 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Asplenia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Vaccines plus daily penicillin V in children; a standby course in adults"
+              }
+            ],
+            [
+              {
+                "text": "Fever without a source in asplenia is an emergency"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abx-deesc",
+      "questionId": "q-abx-deesc"
+    },
+    {
+      "type": "text",
+      "id": "b-abx-aware",
+      "content": [
+        {
+          "text": "WHO's "
+        },
+        {
+          "text": "AWaRe",
+          "bold": true
+        },
+        {
+          "text": " classification sorts antibiotics into three groups to guide use. "
+        },
+        {
+          "text": "Access",
+          "bold": true
+        },
+        {
+          "text": ": first and second choices for common infections, narrow and cheap (amoxicillin, amoxicillin-clavulanate, cefazolin, cloxacillin, doxycycline, nitrofurantoin, cotrimoxazole, gentamicin, amikacin, metronidazole). "
+        },
+        {
+          "text": "Watch",
+          "bold": true
+        },
+        {
+          "text": ": higher resistance potential, kept for specific indications (ceftriaxone, cefixime, azithromycin, ciprofloxacin, piperacillin-tazobactam, meropenem, vancomycin). "
+        },
+        {
+          "text": "Reserve",
+          "bold": true
+        },
+        {
+          "text": ": last resort for confirmed or suspected multidrug resistance (colistin, polymyxin B, ceftazidime-avibactam, linezolid, tigecycline, cefiderocol). WHO set a target of "
+        },
+        {
+          "text": "at least 60% of a country's antibiotic use from the Access group",
+          "bold": true
+        },
+        {
+          "text": ", and the 2024 UN political declaration on AMR raised it to "
+        },
+        {
+          "text": "70% by 2030",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-abx-india-policy",
+      "content": [
+        {
+          "text": "India's antibiotic use leans heavily on the Watch group, and studies of private-sector sales put azithromycin and cefixime near the top. The response: the "
+        },
+        {
+          "text": "National Action Plan on AMR (NAP-AMR, 2017)",
+          "bold": true
+        },
+        {
+          "text": " with a One Health approach, followed by "
+        },
+        {
+          "text": "NAP-AMR 2.0 in 2025",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Schedule H1",
+          "bold": true
+        },
+        {
+          "text": " (2014), which requires a prescription and a pharmacy register for third-generation cephalosporins, carbapenems and other key drugs; the "
+        },
+        {
+          "text": "Red Line campaign",
+          "bold": true
+        },
+        {
+          "text": " (a vertical red line marks a prescription-only antibiotic); and "
+        },
+        {
+          "text": "ICMR's treatment guidelines for common syndromes and its Antimicrobial Stewardship Programme",
+          "bold": true
+        },
+        {
+          "text": " for hospitals. "
+        },
+        {
+          "text": "Kerala",
+          "bold": true
+        },
+        {
+          "text": " was the first state with its own plan ("
+        },
+        {
+          "text": "KARSAP, 2018",
+          "bold": true
+        },
+        {
+          "text": ") and has since run "
+        },
+        {
+          "text": "Operation AMRITH",
+          "bold": true
+        },
+        {
+          "text": " against over-the-counter antibiotic sales. Hospital infection control is in \"Hospital infections: lines, catheters, ventilators, wounds and resistant bugs\"."
+        }
+      ],
+      "sources": [
+        "National Action Plan on Antimicrobial Resistance 2017 and NAP-AMR 2.0 (MoHFW)",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes 2019",
+        "ICMR Antimicrobial Stewardship Program guideline",
+        "Kerala Antimicrobial Resistance Strategic Action Plan (KARSAP) 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abx-proph",
+      "questionId": "q-abx-proph"
+    },
+    {
+      "type": "heading",
+      "id": "h-abx-resist",
+      "level": 1,
+      "text": "How bacteria resist: ESBL, CRE, MRSA, VRE",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-abx-mech",
+      "content": [
+        {
+          "text": "Bacteria resist in four ways: they "
+        },
+        {
+          "text": "destroy the drug",
+          "bold": true
+        },
+        {
+          "text": " (beta-lactamases, aminoglycoside-modifying enzymes), "
+        },
+        {
+          "text": "change its target",
+          "bold": true
+        },
+        {
+          "text": " (PBP2a in MRSA, D-Ala-D-Lac in VRE, gyrase mutations for quinolones, ribosomal methylation for macrolides and aminoglycosides), "
+        },
+        {
+          "text": "keep it out",
+          "bold": true
+        },
+        {
+          "text": " (porin loss, as OprD in Pseudomonas shuts out imipenem) or "
+        },
+        {
+          "text": "pump it out",
+          "bold": true
+        },
+        {
+          "text": " (efflux pumps). Most clinically important resistance travels on "
+        },
+        {
+          "text": "plasmids and transposons",
+          "bold": true
+        },
+        {
+          "text": " that pass between species, so one patient's Klebsiella can hand a carbapenemase gene to another's E. coli. Every course of antibiotics selects for these strains in the gut, which is why stewardship is infection control."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abx-res-table",
+      "caption": "The resistant organisms that change the drug",
+      "rowHeaders": true,
+      "columns": [
+        "Organism",
+        "Mechanism",
+        "What still works"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "ESBL",
+                "bold": true
+              },
+              {
+                "text": " E. coli and Klebsiella"
+              }
+            ],
+            [
+              {
+                "text": "Plasmid CTX-M enzymes destroy penicillins, cephalosporins up to cefepime, and aztreonam"
+              }
+            ],
+            [
+              {
+                "text": "A carbapenem",
+                "bold": true
+              },
+              {
+                "text": " for serious infection; not piperacillin-tazobactam for bacteraemia (MERINO); nitrofurantoin or fosfomycin for cystitis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "AmpC",
+                "bold": true
+              },
+              {
+                "text": " (Enterobacter, K. aerogenes, C. freundii)"
+              }
+            ],
+            [
+              {
+                "text": "Chromosomal enzyme switched on by third-generation cephalosporins"
+              }
+            ],
+            [
+              {
+                "text": "Cefepime",
+                "bold": true
+              },
+              {
+                "text": ", or a carbapenem"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "CRE with KPC or OXA-48-like",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Serine carbapenemases"
+              }
+            ],
+            [
+              {
+                "text": "Ceftazidime-avibactam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "CRE with NDM",
+                "bold": true
+              },
+              {
+                "text": " (metallo-beta-lactamase)"
+              }
+            ],
+            [
+              {
+                "text": "Zinc enzyme that avibactam cannot block; spares aztreonam"
+              }
+            ],
+            [
+              {
+                "text": "Ceftazidime-avibactam plus aztreonam",
+                "bold": true
+              },
+              {
+                "text": "; cefiderocol; aztreonam-avibactam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "MRSA",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "mecA gene makes "
+              },
+              {
+                "text": "PBP2a",
+                "bold": true
+              },
+              {
+                "text": ", which beta-lactams cannot bind"
+              }
+            ],
+            [
+              {
+                "text": "Vancomycin, linezolid, daptomycin (not in the lung), ceftaroline; for skin: cotrimoxazole or doxycycline if susceptible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "VRE",
+                "bold": true
+              },
+              {
+                "text": " (mostly E. faecium)"
+              }
+            ],
+            [
+              {
+                "text": "vanA or vanB make "
+              },
+              {
+                "text": "D-Ala-D-Lac",
+                "bold": true
+              },
+              {
+                "text": ", which vancomycin cannot bind"
+              }
+            ],
+            [
+              {
+                "text": "Linezolid, high-dose daptomycin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            [
+              {
+                "text": "CRAB",
+                "bold": true
+              },
+              {
+                "text": " (Acinetobacter)"
+              }
+            ],
+            [
+              {
+                "text": "OXA-23 carbapenemase"
+              }
+            ],
+            [
+              {
+                "text": "Sulbactam-based regimens; polymyxins"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-abx-amrsn",
+      "content": [
+        {
+          "text": "ICMR's "
+        },
+        {
+          "text": "Antimicrobial Resistance Surveillance Network (AMRSN)",
+          "bold": true
+        },
+        {
+          "text": " collects isolates from tertiary hospitals across India. Its "
+        },
+        {
+          "text": "2024 report",
+          "bold": true
+        },
+        {
+          "text": " found only about 1 in 4 E. coli and 1 in 5 K. pneumoniae susceptible to third-generation cephalosporins, "
+        },
+        {
+          "text": "only about a third of K. pneumoniae susceptible to carbapenems",
+          "bold": true
+        },
+        {
+          "text": ", and most Acinetobacter baumannii carbapenem-resistant. The carbapenemases are mostly "
+        },
+        {
+          "text": "NDM and OXA-48-like, often together",
+          "bold": true
+        },
+        {
+          "text": "; KPC is rare. So in an Indian ICU, "
+        },
+        {
+          "text": "assume a carbapenem-resistant Klebsiella carries NDM until the laboratory says otherwise",
+          "bold": true
+        },
+        {
+          "text": ", and ask for the enzyme, not only the MIC list. Details by organism are in \"E. coli, Klebsiella and resistant enteric bacilli: ESBL and CRE\", \"Pseudomonas, melioidosis and Stenotrophomonas\" and \"Acinetobacter: CRAB in the ICU, sulbactam-based treatment and polymyxins\"."
+        }
+      ],
+      "sources": [
+        "ICMR AMRSN Annual Report 2024",
+        "ICMR guidance on management of carbapenem-resistant infections"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-abx-newdrugs",
+      "content": [
+        {
+          "text": "New agents, several invented in India, are arriving, and all belong in the Reserve group. "
+        },
+        {
+          "text": "Cefepime-enmetazobactam",
+          "bold": true
+        },
+        {
+          "text": " (DCGI approval 2024) adds an ESBL inhibitor to cefepime: a carbapenem-sparing option for ESBL infection, but "
+        },
+        {
+          "text": "it does not cover carbapenemases",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Cefepime-zidebactam",
+          "bold": true
+        },
+        {
+          "text": " pairs cefepime with zidebactam, a beta-lactam enhancer that binds PBP2 as well as inhibiting serine enzymes, so it is active against many "
+        },
+        {
+          "text": "NDM",
+          "bold": true
+        },
+        {
+          "text": " strains; it completed a phase 3 trial in complicated UTI and was approved in India in 2026. "
+        },
+        {
+          "text": "Nafithromycin",
+          "bold": true
+        },
+        {
+          "text": ", an Indian oral macrolide (ketolide) given for 3 days, was approved in 2025 for community-acquired bacterial pneumonia. "
+        },
+        {
+          "text": "Aztreonam-avibactam",
+          "bold": true
+        },
+        {
+          "text": " does the work of ceftazidime-avibactam plus aztreonam in one product. None replaces a culture, an enzyme test and an infectious diseases opinion."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-abx-dapto-trap",
+      "title": "Where people go wrong: daptomycin for MRSA pneumonia",
+      "content": [
+        {
+          "text": "Daptomycin kills MRSA in the blood, so it is chosen for MRSA pneumonia. "
+        },
+        {
+          "text": "Lung surfactant binds and inactivates daptomycin",
+          "bold": true
+        },
+        {
+          "text": ", and it failed in pneumonia trials. For MRSA pneumonia use "
+        },
+        {
+          "text": "vancomycin or linezolid",
+          "bold": true
+        },
+        {
+          "text": ". Daptomycin stays for bacteraemia, endocarditis and skin infection. MRSA detail is in \"S. aureus bacteraemia, MRSA, toxic shock and coagulase-negative staphylococci\"; VRE in \"Enterococci: ampicillin, endocarditis and VRE\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abx-ndm",
+      "questionId": "q-abx-ndm"
+    },
+    {
+      "type": "question",
+      "id": "b-q-abx-dapto",
+      "questionId": "q-abx-dapto"
+    },
+    {
+      "type": "summary",
+      "id": "b-abx-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Five questions: bacterial at all, site, likely organism (local antibiogram), patient, severity. "
+            },
+            {
+              "text": "Cultures first, but never delay treatment in shock.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Beta-lactams kill by "
+            },
+            {
+              "text": "time above MIC",
+              "bold": true
+            },
+            {
+              "text": ": prolonged infusion. Aminoglycosides by "
+            },
+            {
+              "text": "peak",
+              "bold": true
+            },
+            {
+              "text": ": once daily. Vancomycin by "
+            },
+            {
+              "text": "AUC 400 to 600",
+              "bold": true
+            },
+            {
+              "text": ". Never cut the loading dose."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Review at 48 to 72 hours: stop, narrow, switch to oral, or set a stop date. "
+            },
+            {
+              "text": "CAP 5 days, gram-negative bacteraemia 7, abdominal infection about 4 after source control.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Surgical prophylaxis: "
+            },
+            {
+              "text": "cefazolin within 60 minutes before incision",
+              "bold": true
+            },
+            {
+              "text": ", stop within 24 hours. Most \"penicillin allergy\" labels are wrong."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "AWaRe: Access, Watch, Reserve; "
+            },
+            {
+              "text": "at least 60% Access",
+              "bold": true
+            },
+            {
+              "text": " (70% by 2030). India: NAP-AMR 2017 and 2.0, Schedule H1, Red Line, KARSAP in Kerala."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "ESBL: carbapenem, not piperacillin-tazobactam in bacteraemia. AmpC: cefepime. "
+            },
+            {
+              "text": "NDM: ceftazidime-avibactam plus aztreonam.",
+              "bold": true
+            },
+            {
+              "text": " MRSA: PBP2a; no daptomycin in the lung. VRE: linezolid or daptomycin."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "New Indian agents: "
+            },
+            {
+              "text": "cefepime-enmetazobactam (ESBL only)",
+              "bold": true
+            },
+            {
+              "text": ", cefepime-zidebactam (NDM activity), nafithromycin (pneumonia)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-abx-pd",
+      "stem": "A 45-year-old man in the ICU with ventilator pneumonia has a Pseudomonas isolate with a meropenem MIC near the breakpoint. The team wants to get the most killing out of the drug. Which change makes most use of how meropenem works?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the whole day's dose as one bolus to reach a high peak"
+        },
+        {
+          "key": "B",
+          "text": "Give each dose as a 3-hour infusion"
+        },
+        {
+          "key": "C",
+          "text": "Halve the dose and give it twice as often only once the creatinine rises"
+        },
+        {
+          "key": "D",
+          "text": "Check a trough level and aim for 15 to 20 mg/L"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high peak is the target for aminoglycosides, which are concentration-dependent. Beta-lactams gain nothing from a peak.",
+          "C": "Kidney adjustments change the maintenance dose; they do not use the drug's killing pattern.",
+          "D": "A trough of 15 to 20 is the old vancomycin target, now replaced by AUC dosing."
+        },
+        "whyRight": "Meropenem is a beta-lactam, and beta-lactams kill by **time above the MIC**. A **prolonged (3-hour) or continuous infusion** keeps the free drug above a high MIC for longer.",
+        "memoryCues": [
+          "Beta-lactams: time. Aminoglycosides: peak. Vancomycin: AUC."
+        ],
+        "allOptions": {
+          "A": "Wrong drug pattern.",
+          "B": "Correct.",
+          "C": "Not a PK/PD strategy.",
+          "D": "Vancomycin, and outdated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Treatment and Prophylaxis of Bacterial Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pk-pd",
+        "beta-lactams"
+      ],
+      "teaches": [
+        "b-abx-pd-table"
+      ]
+    },
+    {
+      "id": "q-abx-deesc",
+      "stem": "A 52-year-old woman with pyelonephritis and septic shock was started on meropenem. On day 3 she is off vasopressors, afebrile and eating. Blood cultures grow E. coli susceptible to ceftriaxone and ciprofloxacin; no ESBL. Ultrasound shows no obstruction. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue meropenem to complete 14 days because she was in shock"
+        },
+        {
+          "key": "B",
+          "text": "Add amikacin for synergy"
+        },
+        {
+          "key": "C",
+          "text": "Switch to oral ciprofloxacin to complete 7 days in total"
+        },
+        {
+          "key": "D",
+          "text": "Stop all antibiotics now"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Shock feels like a reason for longer, broader treatment, but once the source is controlled and she has recovered, 7 days is as good as 14 for gram-negative bacteraemia, and meropenem breeds carbapenem resistance.",
+          "B": "Synergy matters in enterococcal endocarditis, not in a susceptible E. coli that is already responding.",
+          "D": "She is improving, but 3 days is too short for bacteraemic pyelonephritis."
+        },
+        "whyRight": "This is the **48 to 72 hour review**: the culture allows **de-escalation** from meropenem to a narrower drug, and she is ready for **IV to oral switch**. Ciprofloxacin is well absorbed; **7 days in total** is enough for uncomplicated gram-negative bacteraemia from the urine.",
+        "memoryCues": [
+          "Day 3: stop, narrow, switch, or set the date."
+        ],
+        "allOptions": {
+          "A": "Too long and too broad.",
+          "B": "No role.",
+          "C": "Correct.",
+          "D": "Too short."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Treatment and Prophylaxis of Bacterial Infections"
+          },
+          {
+            "source": "BALANCE trial, NEJM 2024 (7 vs 14 days for gram-negative bloodstream infection)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "de-escalation",
+        "duration"
+      ],
+      "teaches": [
+        "b-abx-deesc",
+        "b-abx-duration"
+      ]
+    },
+    {
+      "id": "q-abx-proph",
+      "stem": "A 70 kg man is having an elective hernia repair with mesh. When should cefazolin prophylaxis be given, and for how long?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Within 60 minutes before the incision; stop within 24 hours"
+        },
+        {
+          "key": "B",
+          "text": "The evening before surgery, then for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "At the end of the operation, then until the drain is removed"
+        },
+        {
+          "key": "D",
+          "text": "After the operation only if the wound looks red"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Starting early and continuing long feels safer, but tissue levels at incision are what count, and extra days add resistance and C. difficile without fewer infections.",
+          "C": "Drains feel like a portal for infection, but continuing antibiotics until removal does not prevent surgical site infection.",
+          "D": "This is treatment of an infection, not prophylaxis."
+        },
+        "whyRight": "Prophylaxis aims for a **high tissue level when the skin is cut**: cefazolin **within 60 minutes before incision**, redosed after 4 hours, and **stopped within 24 hours** (a single dose usually suffices).",
+        "memoryCues": [
+          "Prophylaxis: right drug, right hour, one day at most."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too early, too long.",
+          "C": "Too late.",
+          "D": "Not prophylaxis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Treatment and Prophylaxis of Bacterial Infections"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "prophylaxis",
+        "surgery"
+      ],
+      "teaches": [
+        "b-abx-proph-table"
+      ]
+    },
+    {
+      "id": "q-abx-ndm",
+      "stem": "In a Delhi ICU, a 60-year-old man has Klebsiella pneumoniae bacteraemia resistant to meropenem. A lateral-flow test on the colony shows NDM, with no other carbapenemase. Which regimen is most likely to work?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftazidime-avibactam alone"
+        },
+        {
+          "key": "B",
+          "text": "Cefepime-enmetazobactam"
+        },
+        {
+          "key": "C",
+          "text": "High-dose meropenem as a 3-hour infusion"
+        },
+        {
+          "key": "D",
+          "text": "Ceftazidime-avibactam plus aztreonam"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It rescues KPC and OXA-48 infections, but avibactam does not inhibit metallo-enzymes such as NDM.",
+          "B": "It is new and Indian, but enmetazobactam is an ESBL inhibitor; it does not cover carbapenemases.",
+          "C": "Prolonged infusion helps when the MIC is near the breakpoint, not against a carbapenemase that destroys the drug."
+        },
+        "whyRight": "NDM spares **aztreonam**, but the same strain usually carries an ESBL that destroys aztreonam. **Avibactam blocks the ESBL, so aztreonam survives**: ceftazidime-avibactam plus aztreonam, as ICMR and IDSA advise.",
+        "memoryCues": [
+          "NDM: aztreonam escapes it, avibactam guards aztreonam."
+        ],
+        "allOptions": {
+          "A": "Fails against NDM.",
+          "B": "ESBL only.",
+          "C": "Destroyed by the enzyme.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bacterial Resistance to Antimicrobial Agents"
+          },
+          {
+            "source": "IDSA 2024 guidance on antimicrobial-resistant gram-negative infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cre",
+        "ndm"
+      ],
+      "teaches": [
+        "b-abx-res-table",
+        "b-abx-newdrugs"
+      ]
+    },
+    {
+      "id": "q-abx-dapto",
+      "stem": "A 67-year-old on haemodialysis has necrotising pneumonia after influenza; sputum and blood grow MRSA. Which drug should not be used to treat the pneumonia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vancomycin dosed to an AUC target"
+        },
+        {
+          "key": "B",
+          "text": "Linezolid"
+        },
+        {
+          "key": "C",
+          "text": "Daptomycin"
+        },
+        {
+          "key": "D",
+          "text": "Ceftaroline as part of salvage therapy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vancomycin's kidney toxicity matters, but on dialysis it is dosed by levels and is a standard choice.",
+          "B": "Linezolid's marrow toxicity is a concern for long courses, but it is a first-line drug for MRSA pneumonia.",
+          "D": "Ceftaroline is unusual, but it binds PBP2a and is used for MRSA pneumonia when other drugs fail."
+        },
+        "whyRight": "**Daptomycin is inactivated by lung surfactant** and failed in pneumonia trials. Use **vancomycin or linezolid** for MRSA pneumonia.",
+        "memoryCues": [
+          "Dapto: blood yes, lung no."
+        ],
+        "allOptions": {
+          "A": "Standard choice.",
+          "B": "Standard choice.",
+          "C": "Correct: inactive in the lung.",
+          "D": "Salvage option."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bacterial Resistance to Antimicrobial Agents"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mrsa",
+        "daptomycin"
+      ],
+      "teaches": [
+        "b-abx-dapto-trap",
+        "b-abx-res-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-abx-five",
+      "front": "Five questions before an antibiotic?",
+      "back": "Is it bacterial; where is it; likely organism here (antibiogram); who is the patient (allergy, kidney, pregnancy); how sick.",
+      "sourceBlockId": "b-abx-questions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-allergy",
+      "front": "Penicillin allergy label: what to know?",
+      "back": "Most labelled patients are not allergic. Cefazolin shares no side chain with penicillins; carbapenems cross-react in under 1%.",
+      "sourceBlockId": "b-abx-allergy-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-time",
+      "front": "Beta-lactams vs aminoglycosides: how they kill and how to dose?",
+      "back": "Beta-lactams: time above MIC, so prolonged infusion. Aminoglycosides: peak/MIC, so one daily dose.",
+      "sourceBlockId": "b-abx-pd-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-vanco",
+      "front": "Vancomycin dosing target now?",
+      "back": "AUC 400 to 600 mg.h/L, not a trough of 15 to 20.",
+      "sourceBlockId": "b-abx-pd-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-load",
+      "front": "Loading dose in kidney failure?",
+      "back": "Never reduced. Adjust the maintenance dose and interval.",
+      "sourceBlockId": "b-abx-load",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-durations",
+      "front": "Course lengths: CAP, gram-negative bacteraemia, abdominal infection?",
+      "back": "CAP 5 days; uncomplicated gram-negative bacteraemia 7 days; intra-abdominal about 4 days after source control.",
+      "sourceBlockId": "b-abx-duration",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-proph",
+      "front": "Surgical prophylaxis timing and length?",
+      "back": "Cefazolin within 60 minutes before incision; redose after 4 hours; stop within 24 hours.",
+      "sourceBlockId": "b-abx-proph-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-aware",
+      "front": "WHO AWaRe groups and target?",
+      "back": "Access, Watch, Reserve. At least 60% of use from Access; 70% by 2030 (UN 2024).",
+      "sourceBlockId": "b-abx-aware",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-mrsa-vre",
+      "front": "MRSA and VRE mechanisms?",
+      "back": "MRSA: mecA makes PBP2a. VRE: vanA/vanB make D-Ala-D-Lac.",
+      "sourceBlockId": "b-abx-res-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-ndm",
+      "front": "Carbapenem-resistant Klebsiella with NDM: drug?",
+      "back": "Ceftazidime-avibactam plus aztreonam (or cefiderocol, aztreonam-avibactam).",
+      "sourceBlockId": "b-abx-res-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-enmeta",
+      "front": "Cefepime-enmetazobactam covers what?",
+      "back": "ESBL producers (carbapenem-sparing). Not carbapenemases.",
+      "sourceBlockId": "b-abx-newdrugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abx-dapto",
+      "front": "Why no daptomycin for MRSA pneumonia?",
+      "back": "Lung surfactant inactivates it. Use vancomycin or linezolid.",
+      "sourceBlockId": "b-abx-dapto-trap",
+      "kind": "manual"
+    }
+  ]
+}

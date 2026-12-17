@@ -31,3 +31,22 @@ is in book.json. No pictures, no video, no active lesson.
 7. Non-enveloped virus list and alcohol resistance; hepatitis E is non-enveloped in faeces (quasi-enveloped in blood).
 8. CDC STI 2021: foscarnet for aciclovir-resistant HSV.
 9. Catheter-related S. aureus bacteraemia: remove the catheter (IDSA 2009).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed against published sources:
+1. Superantigen bridging MHC II and TCR V-beta outside the groove; wording kept vague. Kept.
+2. Clindamycin to suppress toxin in toxic shock and necrotising fasciitis: IDSA SSTI 2014. Kept.
+3. Antibiotics and Shiga toxin release ("may increase" HUS risk): CDC and IDSA diarrhoea guidance 2017. Kept.
+4. NDM-1: Yong D et al., Antimicrob Agents Chemother 2009;53(12):5046-54; Swedish patient of Indian origin treated in
+   New Delhi. Kept.
+5. ICMR AMRSN: updated from the 2022 report to the Annual Report 2024 (8th edition, Jan-Dec 2024, icmr.gov.in):
+   K. pneumoniae meropenem susceptibility 35.1% overall (24.2% in ICU), A. baumannii meropenem resistance 91.0%.
+   The India block now gives these as "about two-thirds" and "about nine in ten". Consistent with the sepsis
+   recognition note's India block.
+6. INSACOG set up in December 2020 (MoHFW with DBT, CSIR and ICMR). Text says "from 2020". Kept.
+7. Non-enveloped viruses resist alcohol; HEV quasi-enveloped in blood: kept.
+8. Foscarnet for aciclovir-resistant HSV: CDC STI Treatment Guidelines 2021. Kept.
+9. Catheter S. aureus bacteraemia: remove the catheter (IDSA 2009). Kept.
+
+Still uncertain: none material.

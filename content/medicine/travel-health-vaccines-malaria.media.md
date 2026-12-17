@@ -35,3 +35,22 @@ None for this topic.
    mefloquine 2 to 3 weeks before, 4 weeks after.
 8. Incubation cut-off: fever more than 3 weeks after return excludes dengue, chikungunya and most rickettsioses
    (CDC Yellow Book).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: guideline and references updated to CDC Yellow Book 2026; "never been seen in Asia" changed to "never become
+established in Asia (only imported cases)"; yellow fever contraindications completed (primary immunodeficiency,
+cancer, transplant) and the card adds precautions at 6 to 8 months and in breastfeeding.
+
+Verify list, checked:
+1. Confirmed: valid from day 10, for life (MoHFW APHO yellow fever page; Saudi Hajj 1447H requirements).
+2. Confirmed: quarantine until the certificate is valid or up to 6 days from last exposure (MoHFW APHO vaccination page).
+3. Confirmed and completed against CDC Yellow Book 2026, yellow fever chapter (contraindications box; age 9 months and
+   over for routine use; precautions 60 and over, pregnancy, breastfeeding).
+4. Left vague on purpose ("polio for some routes"); Saudi 1447H lists polio by country of departure; India not listed.
+5. Consistent with ISTM 2017 (Riddle et al., J Travel Med 2017) as already written.
+6. Kept as "up to a third or more": within the range in CDC Yellow Book.
+7. Matches 'Diagnosing and treating uncomplicated malaria, and preventing it' (start and stop times identical).
+8. Consistent with CDC Yellow Book post-travel fever guidance (incubation under 14 days excluded after 21 days).
+Hajj: Saudi MoH Hajj 1447H (2026) health requirements: MenACWY at least 10 days before arrival (conjugate 5 years,
+polysaccharide 3 years); matches the meningococcal note.

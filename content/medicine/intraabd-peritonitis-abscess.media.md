@@ -40,3 +40,21 @@ None for this topic.
 8. Pyogenic liver abscess: blood cultures positive in about half; catheter for over about 5 cm; 4 to 6 weeks of
    antibiotics; colonoscopy after cryptogenic Klebsiella abscess (Asian cohort data).
 9. Perinephric abscess clue: pyelonephritis still febrile after 4 to 5 days.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: ICMR sentence rewritten to what the guideline says (BL/BLI, cefoperazone-sulbactam or piperacillin-tazobactam,
+for mild to moderate community-acquired; carbapenems for severe and healthcare-associated); Indian liver abscess series
+now quoted with its figure (81% amoebic of 1,630) and a shortened, correct citation.
+
+Verify list, checked:
+1. Runyon criteria correct as written (two of three, plus polymicrobial stain).
+2. SIS 2017: source control within 24 hours, sooner in sepsis or septic shock; consistent with WSES.
+3. Regimens and agents to avoid consistent with SIS 2017 and IDSA/SIS 2010 (Solomkin).
+4. STOP-IT (Sawyer, N Engl J Med 2015): fixed about 4 days; confirmed.
+5. ISPD 2022 definition correct.
+6. ICMR: confirmed in Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019 edition, Table 5.1
+   (also liver abscess: BL/BLI plus metronidazole). The 2022 edition exists (Nov 2022); its IAI chapter was not read
+   line by line. Still slightly uncertain.
+7. Confirmed: Jindal A, Pandey A, Sharma MK, ... Sarin SK. J Clin Exp Hepatol 2021 (ILBS): amoebic 81%, pyogenic 10.3%.
+8, 9. Standard teaching; kept. Consistent with 'Amoebiasis: colitis, liver abscess and the free-living amoebae'.

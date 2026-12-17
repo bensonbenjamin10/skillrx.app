@@ -35,3 +35,28 @@ book.json. No pictures, no video, no active lesson.
 7. Ahmedabad Heat Action Plan 2013, first in South Asia; mortality evaluation: Hess JJ et al., J Environ Public Health
    2018 (title to confirm).
 8. Heat-risk drugs list; link of repeated heat and dehydration to chronic kidney disease in agricultural workers.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed against published sources:
+1. Jones KE et al., Nature 2008: 60.3% of EID events zoonotic, 71.8% of those from wildlife. Kept.
+2. Nipah: Siliguri 2001, Nadia 2007; Kerala 2018 (Arunkumar G et al., J Infect Dis 2019;219(12):1867-78), then 2019
+   (Ernakulam), 2021, 2023 (Kozhikode, September), 2024 and 2025. Text changed from "outbreaks around Kozhikode and
+   Malappuram since" to "almost every year since 2018, mostly in Kozhikode and Malappuram", since 2019 was in
+   Ernakulam. Source citation completed.
+3. KFD spread to Kerala, Goa, Maharashtra: kept.
+4. Zika in Kerala 2021; chikungunya return 2005-2006: kept.
+5. Leptospirosis 1-3 weeks after floods and weekly doxycycline 200 mg prophylaxis for high-risk groups: consistent with
+   NCDC leptospirosis guidance and Kerala practice. Kept.
+6. NPCCHH launched by MoHFW in 2019, under NCDC; NAPCCHH 2021 and the National Action Plan on Heat Related Illnesses
+   (heat illness reporting from March). Kept.
+7. Ahmedabad Heat Action Plan 2013; Hess JJ et al., "Building resilience to climate change: pilot evaluation of the
+   impact of India's first heat action plan on all-cause mortality", J Environ Public Health 2018;2018:7973519.
+   Source shortened to fit the 120-character limit.
+8. Climate mechanisms (shorter extrinsic incubation, vector range shift, floods, Vibrio): consistent with IPCC AR6 WGII
+   ch. 7 (2022), now added to the guideline list. WHO operational framework updated from 2015 to the 2023 edition
+   (climate resilient and low carbon health systems).
+9. Heat-risk drugs and the heat-dehydration link to CKD in agricultural workers: consistent with Lancet Countdown
+   reporting; kept general.
+
+Still uncertain: the exact first-surveillance date (1 March) is not stated in the note, only "from March".

@@ -46,3 +46,26 @@ feverrash-approach-india.json (licence CC BY, checked there). Alt text copied; c
 6. Meningitis: dexamethasone and antibiotics before CT when CT is indicated (IDSA 2004, ESCMID 2016); GCS threshold
    for imaging first.
 7. Febrile neutropenia: antipseudomonal beta-lactam within 1 hour.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed against published sources:
+1. Blood cultures: two sets, about 20 mL per adult set, volume the main determinant of yield: consistent with IDSA/ASM
+   laboratory guidance (Miller JM et al., Clin Infect Dis 2018). Kept.
+2. Procalcitonin to help stop, not start, antibiotics: consistent with Surviving Sepsis 2021 and 2026 and with
+   "Sepsis and septic shock: the first hour and after". Kept.
+3. Dengue NS1 days 1-5, IgM after day 5: NCVBDC national dengue guideline; matches the dengue and fever-rash notes.
+4. ICMR 2019 syndromic guideline (AUFI: malaria and dengue tests first, empirical doxycycline, ceftriaxone if sick;
+   azithromycin in pregnancy): consistent with the scrub typhus and fever-rash notes. Kept.
+5. Chrispal A et al., Trop Doct 2010;40(4):230-4 (PMID 20870680): scrub typhus 47.5%, the commonest cause. Citation
+   corrected to the confirmed volume and pages.
+6. Meningitis: IDSA 2004 lists altered consciousness as a reason for CT first; ESCMID 2016 uses GCS <10. Option D's
+   distractor text softened so it no longer implies GCS 11 mandates CT under every guideline; the key (treat before
+   the scan) holds under both.
+7. Febrile neutropenia: antipseudomonal beta-lactam within 1 hour of presentation (IDSA/ASCO 2018). Kept.
+8. Guideline list updated from Surviving Sepsis 2021 to the 2026 guideline (sccm.org; septic shock or probable sepsis:
+   antimicrobials immediately, ideally within 1 hour), matching the sepsis-management note.
+9. Reused picture: sha256, title and credit identical to rickettsia-scrub-typhus-spotted-fevers.json and
+   feverrash-approach-india.json (checked by grep).
+
+Still uncertain: none material.

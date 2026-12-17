@@ -42,3 +42,23 @@ brand, no patient identifiers. Not used by any other note (sha256 grep).
 6. Cytology volume: at least 10 mL, up to three samples.
 7. Garg RK. Tuberculous meningitis. Acta Neurol Scand 2010 (citation).
 8. Drug-induced aseptic meningitis list (ibuprofen, TMP-SMX, IVIG, lamotrigine).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture looked at (downloaded from the S3 copy; sha256 matches; 752 x 722; licence "CC BY" in the S3 JSON; article
+Brain MRI findings in TBM, PLoS One 2020;15(11):e0241974, Fig 2 "paradoxical response ... after 60 days"). Alt text
+now also names the bright round spot in the midbrain visible in the left column. Caption matches the source.
+
+Fixed: treatment table notes WHO continuation is 10 months of HR (NTEP keeps E; matches 'Treating and preventing
+tuberculosis'); steroid row now says dexamethasone cut deaths in the 2004 trial and remains standard (LAST ACT,
+Nat Med 2025, found no clear benefit in HIV-negative CC/CT LTA4H genotypes; guidelines unchanged).
+
+Verify list, checked:
+1. Modified MRC grades correct.
+2. NTEP 2HRZE/10HRE confirmed against the TB treatment note.
+3. Thwaites 2004 dosing and 6 to 8 week taper correct; ACT HIV (Donovan, N Engl J Med 2023) no survival benefit.
+4. Confirmed: WHO consolidated TB guidance, ART delayed at least 4 weeks and started within 8 weeks in TBM.
+5. Eosinophilic meningitis definition standard; Kerala Angiostrongylus reports exist; kept.
+6, 8. Standard; kept. 7. Garg RK, Acta Neurol Scand 2010 kept.
+Cryptococcus CD4 under 100 matches 'Cryptococcosis: meningitis in HIV, screening and beyond'; Mollaret wording matches
+'Viral meningitis, CSF patterns and Indian look-alikes'.
