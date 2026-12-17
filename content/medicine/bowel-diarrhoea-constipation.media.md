@@ -31,3 +31,22 @@ Wave 3 light note. No pictures, no video, no active lesson. `source.pages` is th
 6. Coeliac prevalence north India about 1 in 100 (Makharia 2011, 1.04% in Haryana community study).
 7. Olmesartan sprue-like enteropathy listed as a drug cause; colchicine.
 8. Stool weight over 200 g/day definition.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: Rome IV constipation wording (the "more than a quarter of defecations" qualifier applies to the first five
+items; fewer than three spontaneous bowel movements a week is a separate item). q-bw-micro option A no longer calls
+a 66-year-old "too young".
+
+Verify list:
+1. Gap over 125 osmotic, under 50 secretory, 290 assumed: Harrison's cut-offs; kept (some use over 100).
+2. Rome IV wording: corrected as above; 3 months with onset 6 months before confirmed.
+3. AGA-ACG 2023 CIC guideline (Chang et al., PMC10542656): strong for PEG, stimulants (bisacodyl/picosulfate),
+   prucalopride, linaclotide, plecanatide; conditional for fibre, magnesium oxide, senna, lactulose, lubiprostone.
+   The note's ladder labels itself "the usual order", not the guideline's ranking; PEG "best evidence" holds.
+4. Biofeedback superior to laxatives in dyssynergia (Chiarioni 2006, Rao 2007): confirmed.
+5. Microscopic colitis: PPI/NSAID/SSRI, right and left colon biopsies, budesonide first line: confirmed (BSG 2018).
+6. Makharia 2011, 1.04% Haryana: confirmed; matches "Coeliac disease" note sources.
+7. Olmesartan and colchicine: confirmed drug causes.
+8. Over 200 g/day: confirmed.
+Consistency: agrees with the IBS note (Rome IV; ACG/BSG PEG difference is about IBS-C, not CIC).

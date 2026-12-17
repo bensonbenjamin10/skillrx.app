@@ -42,3 +42,19 @@ Wave 3 light note. One picture (reused), no video, no active lesson. `source.pag
 ## Picture register
 
 Reuse row appended to /mnt/project-files/content/image-register/image-register.md (17 Dec 2026).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+No content errors found. Reused picture checked: sha256 6a85efd0... is also in avh-clinical-liver-failure, and
+source.title, source.credit, from and licence match that block exactly.
+
+Verify list:
+1. Scleral icterus at about 2.5 to 3 mg/dL: confirmed range; kept.
+2. Urobilinogen low/absent in complete obstruction, raised in haemolysis: confirmed.
+3. NCDC leptospirosis: doxycycline 100 mg twice daily (mild), IV penicillin G or ceftriaxone (severe); endemic
+   states match "Leptospirosis: from monsoon fever to Weil's disease".
+4. HEV: third-trimester acute liver failure with high maternal mortality (genotype 1; Indian series, e.g. Kashmir,
+   PMC8310059) and HEV-ACLF in cirrhosis: confirmed; no number given, consistent with the hepatitis notes.
+5. Gallbladder cancer on the Gangetic plain: confirmed (NCRP).
+6. Tokyo 2018: urgent drainage in severe cholangitis; MRCP must not delay it: confirmed.
+7. Dengue AST more than ALT: confirmed.

@@ -25,3 +25,17 @@ Wave 3 light note. No pictures, no video, no active lesson. `source.pages` is th
    loss, night sweats, haemoptysis).
 5. Nikshay Poshan Yojana amount (Rs 1,000 per month from Nov 2024, earlier Rs 500); the note gives no figure.
 6. Cachexia mediators TNF-alpha and IL-6; CRP raised.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: q-wl-wait stem now states the loss as 6% of body weight, so it meets the note's own 5% definition.
+
+Verify list:
+1. More than 5% over 6 to 12 months: Harrison's definition; kept.
+2. Cancer about a quarter to a third; depression common in older people; unexplained in up to a quarter: within
+   published series ranges; kept.
+3. Normal baseline evaluation makes cancer unlikely (Hernández 2003; Metalidis 2008): confirmed. Review 1 to 6
+   months in the block and 1 to 3 months in the question are compatible; kept.
+4. NTEP presumptive TB includes significant weight loss: confirmed.
+5. Nikshay Poshan Yojana: no amount in the note (Rs 1,000/month since Nov 2024); correct to omit.
+6. TNF-alpha, IL-6, CRP in cachexia: confirmed.

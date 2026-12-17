@@ -39,3 +39,23 @@ No pictures, no video, no active lesson.
 7. Cannabinoid hyperemesis: haloperidol and topical capsaicin for acute attacks (AGA 2024 clinical practice update
    on cannabinoid hyperemesis and cyclic vomiting).
 8. Metoclopramide and tardive dyskinesia; domperidone QT risk (both regulator warnings).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: "Vomiting without nausea, and projectile, raises intracranial pressure" reworded to "suggests raised
+intracranial pressure". India source corrected to the ISG Bhubaneswar consensus, Indian J Gastroenterol 2021
+(PMID 34219211; same citation as "H. pylori infection: who to test..."); "2022" was wrong. Alarm-feature row now says
+prompt endoscopy is Indian/Asian practice and that ACG/CAG 2017 uses age 60 alone.
+
+Verify list:
+1. Confirmed: ACG/CAG 2017 (Moayyedi, PMID 28631728) is the current ACG dyspepsia guideline; no ACG 2022 dyspepsia
+   guideline exists (ACG 2022 is gastroparesis, Camilleri; the note's "off opioids and prokinetics, glucose
+   controlled" emptying-test advice matches it). Age 60 threshold, test-and-treat, PPI, then TCA/prokinetic confirmed.
+2. Kept vague; acceptable.
+3. Urine chloride under 20 mmol/L: standard teaching; kept.
+4. Rome IV PDS and EPS confirmed.
+5. Citation corrected (above). "Over half of adults" consistent with Indian seroprevalence data cited in that consensus.
+6. NCRP 2020 clusters: consistent with registry reports; kept as stated.
+7. Haloperidol and topical capsaicin for CHS: consistent with AGA 2024 practice update; kept.
+8. Metoclopramide TD boxed warning and domperidone QT warning: confirmed regulator warnings.
+Consistency: alkalosis, H. pylori and cannabis notes agree.

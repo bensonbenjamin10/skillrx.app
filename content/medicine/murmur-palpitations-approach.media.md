@@ -36,3 +36,14 @@ Only ch. 42 is in book.json.
 4. WHF 2023 echo criteria for RHD (update of 2012 criteria).
 5. Monitor by frequency: Holter 24-48 h daily; 7-14 day patch weekly; loop recorder monthly; ILR for rare serious.
 6. Lateral T-wave inversion (V5-V6) is not a normal athlete pattern (international athlete ECG criteria 2017).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (ACC/AHA 2020; ESC/EACTS 2025 VHD guideline keeps TTE as the first test for a suspected valve murmur;
+added to source.guidelines); 2 (matches "The cardiac patient..." note: only HCM and MVP louder on standing);
+3 (Saxena 2011: ~20.4/1000 echo vs ~0.8/1000 clinical; numbers stay out); 4 (Rwebembera et al., WHF 2023 criteria,
+Nat Rev Cardiol 2024); 5 (Raviele et al., EHRA position paper, Europace 2011: Holter for daily, external loop for
+less frequent, ILR for rare with serious features; added to sources); 6 (international criteria 2017).
+Fixed: q-mp-ms option D explanation now allows the continuous mammary souffle instead of "never diastolic".
+Monitor table and SVT wording consistent with "Narrow-complex tachycardia..." and "Ventricular ectopics..." notes.
+Uncertain: none.

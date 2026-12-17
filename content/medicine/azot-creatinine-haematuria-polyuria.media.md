@@ -40,3 +40,10 @@ Wave 3 light note. No picture, no video, no active lesson.
 9. Glycosuria threshold about 180 mg/dL.
 10. India sources: ICMR T2DM guidelines 2018 (yearly creatinine and urine albumin); NP-NCD operational guidelines 2023
     title; Gummidi B et al. Kidney Int Rep 2020 on Uddanam CKDu (citation to confirm).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1, 2 (matches rnl-approach-urinalysis), 5, 7, 8, 9. 6: KDIGO and reviews use >3.5 g/day; PCR about 3,000-3,500 mg/g, left as "roughly". 10: Gummidi B et al., "A systematic study of the prevalence and risk factors of CKD in Uddanam, India", Kidney Int Rep 2020;5(12):2246-55 confirmed.
+3 changed: the AUA/SUFU 2025 amendment (Updates to Microhematuria, J Urol 2025; unabridged guideline on auanet.org; AAFP 2026 summary) keeps the 3 RBC/hpf definition and the anticoagulant statement, but re-stratifies: low/negligible now women under 60 (men under 40), and low risk gets repeat UA within 6 months (no cystoscopy option); women 60+ are intermediate; high risk is men 60+ (women not by age alone); intermediate may use cytology/urine markers instead of cystoscopy after counselling. Risk table, card c-az-highrisk, summary, q-az-haem explanation and guideline list updated.
+4: AUA says evaluate whatever the type or level of anticoagulation; removed "unless the INR is far above range".
+India: the claim that national NCD screening advises yearly creatinine and albumin in hypertension was not verified; reworded to ICMR diabetes advice plus CKD's inclusion in NP-NCD.

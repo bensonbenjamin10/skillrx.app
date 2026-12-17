@@ -48,3 +48,10 @@ Wave 3 grouped light note. No picture, no video, one active lesson.
     hypokalaemic paralysis in Indian series (consistent with the potassium note).
 13. Lesson arithmetic: pH 7.32 with HCO3 14 and PaCO2 28 (Henderson-Hasselbalch gives about 7.32); AG 36; delta 2.4.
     Question q-ab-winter: pH 7.12 with HCO3 10 and PaCO2 32 (about 7.12). q-ab-delta: AG 20, delta about 0.57.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1-4 (Harrison ch. 55 rules; Brandis acid-base physiology; LITFL), 5 (Mehta AN et al., Lancet 2008), 6 (delta ratio bands as LITFL/Brandis, DKA near 1, lactic about 1.6), 7, 8 (formula matches "Water and volume" note), 9, 10, 11 (matches calcium and potassium notes), 12 (Mathai A, Bhanu MS, Indian J Anaesth 2010;54(4):302-7 confirmed; WHO information note on methanol outbreaks 2014).
+13 recomputed: lesson pH 6.1 + log(14/0.84) = 7.32; expected PaCO2 29 (27-31), measured 28 in range; AG 36; delta 24/10 = 2.4. q-ab-winter pH 7.12, expected 21-25, measured 32: added respiratory acidosis. q-ab-uag AG 8, UAG +20. q-ab-delta AG 20, ratio 0.57. All keys correct. One active lesson only (this note; no other lesson in ch. 54/55).
+Fixed: chronic COPD trap bicarbonate "about 38" to "about 35" (24 + 3.5-4 per 10 x 3); lesson answer's unclear last sentence rewritten; methanol India line no longer says late presenters have "a normal osmolar gap" as a rule.
+Calcium section has no treatment, so the Endocrine Society 2023 hypercalcaemia-of-malignancy guideline does not bear on it; it cross-refers to "Hypercalcaemia: approach, causes and emergency treatment".

@@ -45,3 +45,18 @@ Licence read from PMC10158401.1.json: `license_code` "CC BY". 800 x 1067 px. Han
 8. Methaemoglobinaemia SpO2 plateau about 85%; methylene blue 1-2 mg/kg IV over 5 min; avoid in G6PD deficiency.
 9. Schamroth sign; COPD alone does not cause clubbing.
 10. Platypnoea-orthodeoxia with hepatopulmonary syndrome and interatrial shunt.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (ERS 2020, Eur Respir J 55:1901136: acute < 3 wk, subacute 3-8, chronic > 8; low-dose morphine and
+gabapentin conditional); 2 (CHEST 2006/2018: 1-4 weeks, up to 3 months); 4 (Davidson & Shojaee, Respiration 2020,
+PMC7132983: bronchial arteries ~90%, ETT >= 8.0 mm, bleeding side down, TXA as temporising adjunct, BAE first line);
+6, 7, 8, 9, 10 (standard texts; methylene blue and 85% plateau match "Thalassaemias, HbE and methaemoglobinaemia").
+Fixed: NTEP presumptive TB rewritten to match "Diagnosing tuberculosis, active and latent" (any one of cough/fever
+>= 2 wk, weight loss, haemoptysis, CXR change; any symptom in PLHIV; unexplained cough of any duration in high-risk
+groups per ntep.in); card c-dy-ntep to match. Massive-haemoptysis volume range set to 100-1,000 mL, as in the
+bronchiectasis note. q-dy-methb: PaO2 now on room air (100 mmHg on high-flow O2 would imply a gradient).
+Picture looked at: child's hand, bulbous tips, no face or brand; sheet is pale blue (alt fixed, "left" dropped);
+caption no longer claims the nail-fold angle is visible. sha256 and CC BY re-checked from S3.
+No BTS or ACCP haemoptysis guideline exists as such; reviewed against the review above. Item 5 (normal CXR share)
+not verified; the note gives no number. Uncertain: none.

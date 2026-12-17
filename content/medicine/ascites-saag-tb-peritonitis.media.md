@@ -27,7 +27,24 @@ Wave 3 light note. No pictures, no video, no active lesson. `source.pages` is th
    sensitivity 100%, specificity 97%); falsely low in cirrhosis and HIV.
 5. Xpert MTB/RIF sensitivity on ascitic fluid low (pooled roughly 30-60% against composite reference).
 6. NTEP regimen for extrapulmonary drug-sensitive TB: 2HRZE + 4HRE (continuation extended in CNS/bone TB, not
-   abdominal); Makharia et al., Am J Gastroenterol 2015 (6 vs 9 months, AIIMS) citation details.
+   abdominal); Makharia et al. 6 vs 9 months trial citation details.
 7. Chylous ascites triglyceride over 200 mg/dL; filariasis as an Indian cause.
 8. Budd-Chiari from membranous IVC obstruction more frequent in India and Nepal.
 9. Steroids not routinely recommended for tuberculous peritonitis (INDEX-TB: insufficient evidence).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: the 6 versus 9 months trial is Makharia GK et al., Clin Infect Dis 2015;61:750-7 (PMID 25969531), a
+multicentre Indian RCT, not Am J Gastroenterol and not AIIMS alone; text and india-block source corrected.
+
+Verify list:
+1. About 1.5 L for flank dullness; ultrasound about 100 mL: Harrison's figures; kept.
+2. SAAG 1.1 g/dL, about 97% accuracy (Runyon 1992); AASLD 2021 (Biggins) still uses SAAG and protein: confirmed.
+3. Protein 2.5 g/dL split: confirmed; identical to "Complications of cirrhosis" table (also PMN 250 there).
+4. ADA: Riquelme 2006 meta-analysis (J Clin Gastroenterol; cut-offs 36-40 U/L, sensitivity 100%, specificity 97%):
+   confirmed; falsely low in cirrhosis and HIV: confirmed.
+5. Xpert on ascitic fluid low sensitivity: confirmed; no number given.
+6. NTEP 2HRZE + 4HRE for abdominal TB: confirmed; trial citation corrected (above).
+7. Chylous triglycerides over 200 mg/dL; filariasis in India: confirmed.
+8. Membranous IVC obstruction more frequent in India and Nepal: confirmed.
+9. Steroids not routinely recommended for TB peritonitis (INDEX-TB): confirmed.

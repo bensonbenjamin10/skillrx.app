@@ -30,3 +30,11 @@ Wave 3 light note. No pictures, no video, no active lesson.
    Delhi 1998. FSSAI wording of source to confirm.
 7. Wet beriberi responds within hours to IV thiamine.
 8. 20-minute whole blood clotting test for viper bites (MoHFW snake bite STG 2017).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (threshold is approximate; note says "about"); 2 (Makani et al. meta-analysis 2011: ACEI/ARB with DHP
+CCB reduces oedema); 3; 4 (consistent with "Nephrotic syndrome..." note: > 3.5 g/day, albumin < 3 g/dL; question
+uses 2.1 g/dL); 5 (MoHFW/PIB Feb 2025: MDA with DA or IDA, elimination target 2027; count of districts left out of the
+note, consistent with filaria note's "more than 340 districts in 20 states"); 6; 8 (WBCT20, MoHFW STG 2017).
+Fixed: 7 wet beriberi softened to "within hours to a day or two". All cross-referred titles exist.
