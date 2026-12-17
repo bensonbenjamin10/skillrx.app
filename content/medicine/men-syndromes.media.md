@@ -37,3 +37,16 @@ by codon). It is the only active lesson in chapter 388.
    left out deliberately).
 8. MEN4 phenotype (PHPT commonest, then pituitary; later onset).
 9. India block: Indian PHPT registry (Bhadada SK, PGIMER) citation form; availability of MEN1/RET testing in India.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked every block, question, lesson step and card against Thakker 2012 (MEN1), ATA 2015 (Wells, MTC), Endocrine
+Society 2014 (PPGL) and the CDKN1B/MEN4 literature. Fixed:
+- `b-men1-pnet`: "a third of ZES patients have MEN1" changed to "about a quarter (20 to 25%)".
+- `b-men2-ret`, `r-men2a`, `c-men2a`: MEN2A hyperparathyroidism now "up to 20 to 30%, mainly codon 634" (ATA 2015:
+  20 to 30% with 634, lower with other codons).
+Confirmed: Verify 1, 3 (Thakker screening ages exactly as tabled), 4, 5, 6 (ATA 2015: M918T highest, year 1;
+C634/A883F high, at or before 5 by calcitonin, phaeo/PTH screening from 11; moderate from 5 with screening from 16),
+7, 8. Alpha-blockade 7 to 14 days (ES 2014). Consistent with thyroca-cancer, phaeo-paraganglioma, net-gep-neuroendocrine
+(gastrin >10x with pH <2; duodenal, multiple) and calcium-hyperparathyroidism (gene list, subtotal/total operation).
+Still uncertain: India block's registry sentence is general (no figure quoted); left as is. No pictures to check.

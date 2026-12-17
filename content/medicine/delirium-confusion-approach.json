@@ -1,0 +1,1706 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "delirium-confusion-approach",
+    "title": "Delirium: spot it with the 4AT, find the cause, treat without sedatives",
+    "book": "harrisons-21e",
+    "chapter": 27,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Acute confusional state",
+      "4AT",
+      "CAM-ICU",
+      "Confusion Assessment Method",
+      "Hypoactive delirium",
+      "Acute confusion"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 178,
+      "to": 182
+    },
+    "guidelines": [
+      "NICE CG103 Delirium: prevention, diagnosis and management (reviewed 2023)",
+      "SCCM PADIS guideline 2018 (pain, agitation, delirium, immobility, sleep in ICU)",
+      "DSM-5-TR criteria for delirium",
+      "Indian Psychiatric Society: clinical practice guidelines for delirium in the elderly 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-del-subtype",
+    "q-del-fourat"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-del-what",
+      "level": 1,
+      "text": "What delirium is, and why it matters",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-del-def",
+      "content": [
+        {
+          "text": "Delirium",
+          "bold": true
+        },
+        {
+          "text": " is an acute brain failure: a disturbance of "
+        },
+        {
+          "text": "attention and awareness",
+          "bold": true
+        },
+        {
+          "text": " that develops over hours to days, "
+        },
+        {
+          "text": "fluctuates",
+          "bold": true
+        },
+        {
+          "text": " through the day, and comes with a further change in thinking (memory, orientation, language, perception), caused by a medical illness, a drug or its withdrawal. Confusion is the symptom; delirium is the syndrome. It is common: a fifth or more of older medical inpatients, more after hip fracture, and most ventilated ICU patients."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-del-subtypes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hyper",
+          "text": [
+            {
+              "text": "Hyperactive",
+              "bold": true
+            },
+            {
+              "text": ": agitated, pulling at lines, hallucinating. Noticed by everyone."
+            }
+          ]
+        },
+        {
+          "id": "i-hypo",
+          "text": [
+            {
+              "text": "Hypoactive",
+              "bold": true
+            },
+            {
+              "text": ": quiet, drowsy, withdrawn, eats little. The commonest in older people, and the most often missed: it is mistaken for depression or tiredness."
+            }
+          ]
+        },
+        {
+          "id": "i-mixed",
+          "text": [
+            {
+              "text": "Mixed",
+              "bold": true
+            },
+            {
+              "text": ": swings between the two in the same day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-del-hypo-pearl",
+      "content": [
+        {
+          "text": "The quiet patient who \"is not herself today\" may be delirious.",
+          "bold": true
+        },
+        {
+          "text": " Hypoactive delirium carries the worst prognosis and is the type most often missed."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-del-ddx",
+      "caption": "Delirium against its look-alikes",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Delirium",
+        "Dementia",
+        "Depression",
+        "Primary psychosis"
+      ],
+      "rows": [
+        {
+          "id": "r-onset",
+          "cells": [
+            [
+              {
+                "text": "Onset"
+              }
+            ],
+            [
+              {
+                "text": "Hours to days"
+              }
+            ],
+            [
+              {
+                "text": "Months to years"
+              }
+            ],
+            [
+              {
+                "text": "Weeks"
+              }
+            ],
+            [
+              {
+                "text": "Weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-course",
+          "cells": [
+            [
+              {
+                "text": "Course"
+              }
+            ],
+            [
+              {
+                "text": "Fluctuates, worse at night"
+              }
+            ],
+            [
+              {
+                "text": "Slowly progressive"
+              }
+            ],
+            [
+              {
+                "text": "Stable, worse in the morning"
+              }
+            ],
+            [
+              {
+                "text": "Variable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-attention",
+          "cells": [
+            [
+              {
+                "text": "Attention"
+              }
+            ],
+            [
+              {
+                "text": "Impaired early",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Preserved until late"
+              }
+            ],
+            [
+              {
+                "text": "Poor effort, intact when tested"
+              }
+            ],
+            [
+              {
+                "text": "Usually intact"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-arousal",
+          "cells": [
+            [
+              {
+                "text": "Consciousness"
+              }
+            ],
+            [
+              {
+                "text": "Altered (drowsy or hyperalert)"
+              }
+            ],
+            [
+              {
+                "text": "Clear"
+              }
+            ],
+            [
+              {
+                "text": "Clear"
+              }
+            ],
+            [
+              {
+                "text": "Clear"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-halluc",
+          "cells": [
+            [
+              {
+                "text": "Hallucinations"
+              }
+            ],
+            [
+              {
+                "text": "Visual, common"
+              }
+            ],
+            [
+              {
+                "text": "Late (early in Lewy body dementia)"
+              }
+            ],
+            [
+              {
+                "text": "Rare, mood-congruent"
+              }
+            ],
+            [
+              {
+                "text": "Auditory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-del-outcome",
+      "content": [
+        {
+          "text": "Delirium is not a harmless side-show. It is linked with "
+        },
+        {
+          "text": "higher mortality, longer stays, falls, pressure injury, institutional care and faster cognitive decline",
+          "bold": true
+        },
+        {
+          "text": ", and it often unmasks an unrecognised dementia. It may take weeks to clear, and some never return to their previous level. The risk is the product of "
+        },
+        {
+          "text": "vulnerability",
+          "bold": true
+        },
+        {
+          "text": " (age 65 or more, dementia, frailty, severe illness, hip fracture, poor vision or hearing) and "
+        },
+        {
+          "text": "insult",
+          "bold": true
+        },
+        {
+          "text": ": a frail brain becomes delirious with a urinary infection, a fit one needs sepsis or an operation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-subtype",
+      "questionId": "q-del-subtype"
+    },
+    {
+      "type": "heading",
+      "id": "h-del-detect",
+      "level": 1,
+      "text": "Detecting it: the 4AT, CAM and CAM-ICU",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-del-screen",
+      "content": [
+        {
+          "text": "Delirium is missed in more than half of patients unless it is looked for with a tool. Look for it on admission in anyone at risk, and "
+        },
+        {
+          "text": "every time behaviour, alertness or function changes",
+          "bold": true
+        },
+        {
+          "text": ", as reported by staff or, best of all, by the family."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-del-fourat",
+      "caption": "The 4AT: four items, about two minutes, no training needed",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "How",
+        "Score"
+      ],
+      "rows": [
+        {
+          "id": "r-alert",
+          "cells": [
+            [
+              {
+                "text": "1. Alertness"
+              }
+            ],
+            [
+              {
+                "text": "Normal, or mildly sleepy under 10 seconds after waking"
+              }
+            ],
+            [
+              {
+                "text": "0 if normal; "
+              },
+              {
+                "text": "4",
+                "bold": true
+              },
+              {
+                "text": " if clearly abnormal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-amt4",
+          "cells": [
+            [
+              {
+                "text": "2. AMT4"
+              }
+            ],
+            [
+              {
+                "text": "Age, date of birth, place, current year"
+              }
+            ],
+            [
+              {
+                "text": "0 no errors; 1 one error; 2 two or more or untestable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-attention",
+          "cells": [
+            [
+              {
+                "text": "3. Attention"
+              }
+            ],
+            [
+              {
+                "text": "Months of the year backwards from December"
+              }
+            ],
+            [
+              {
+                "text": "0 seven or more correct; 1 starts but under seven; 2 untestable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acute",
+          "cells": [
+            [
+              {
+                "text": "4. Acute change or fluctuating course"
+              }
+            ],
+            [
+              {
+                "text": "From the history, notes or family, in the past 2 weeks and still present in the last 24 hours"
+              }
+            ],
+            [
+              {
+                "text": "0 no; "
+              },
+              {
+                "text": "4",
+                "bold": true
+              },
+              {
+                "text": " yes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-del-fourat-read",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "4AT of 4 or more suggests delirium",
+          "bold": true
+        },
+        {
+          "text": " (with or without cognitive impairment). "
+        },
+        {
+          "text": "1 to 3",
+          "bold": true
+        },
+        {
+          "text": " suggests cognitive impairment; check for delirium more carefully. "
+        },
+        {
+          "text": "0",
+          "bold": true
+        },
+        {
+          "text": " makes delirium unlikely, though it can still be present if the history says the change was very recent. Note that items 1 and 4 alone score 4: an abnormally drowsy patient, or a clear acute change, is enough."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-del-cam",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Confusion Assessment Method (CAM)",
+          "bold": true
+        },
+        {
+          "text": " diagnoses delirium when there is "
+        },
+        {
+          "text": "(1) acute onset or a fluctuating course AND (2) inattention, plus either (3) disorganised thinking or (4) an altered level of consciousness",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "CAM-ICU",
+          "bold": true
+        },
+        {
+          "text": " adapts this for ventilated patients who cannot speak: sedation is scored first on the RASS (only patients at RASS -3 or lighter can be assessed), and inattention is tested by squeezing the hand on each letter A in a spoken string of ten letters."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-del-cam-mn",
+      "mnemonic": "CAM: 1 and 2, plus 3 or 4",
+      "expansion": [
+        {
+          "text": "1",
+          "bold": true
+        },
+        {
+          "text": " acute onset and fluctuation, "
+        },
+        {
+          "text": "2",
+          "bold": true
+        },
+        {
+          "text": " inattention, then "
+        },
+        {
+          "text": "3",
+          "bold": true
+        },
+        {
+          "text": " disorganised thinking or "
+        },
+        {
+          "text": "4",
+          "bold": true
+        },
+        {
+          "text": " altered consciousness. Inattention is the core: "
+        },
+        {
+          "text": "no inattention, no delirium.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-del-nice",
+      "content": [
+        {
+          "text": "NICE CG103",
+          "bold": true
+        },
+        {
+          "text": ", reviewed in 2023, asks for risk assessment on admission, a prevention bundle for those at risk, and, when indicators of delirium appear, an assessment by a trained clinician using the "
+        },
+        {
+          "text": "4AT outside critical care and the CAM-ICU in critical care",
+          "bold": true
+        },
+        {
+          "text": ", with the diagnosis confirmed against DSM criteria."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-fourat",
+      "questionId": "q-del-fourat"
+    },
+    {
+      "type": "trap",
+      "id": "b-del-trap-orient",
+      "title": "Where people go wrong: \"oriented times three, so not delirious\"",
+      "content": [
+        {
+          "text": "Orientation is often preserved in delirium and lost in dementia. The "
+        },
+        {
+          "text": "core deficit is attention",
+          "bold": true
+        },
+        {
+          "text": ": months backwards, days backwards or serial sevens. A patient who knows where they are but cannot hold a thread of conversation may well be delirious."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-cam",
+      "questionId": "q-del-cam"
+    },
+    {
+      "type": "heading",
+      "id": "h-del-cause",
+      "level": 1,
+      "text": "Finding the cause: usually more than one",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-del-cause-intro",
+      "content": [
+        {
+          "text": "Delirium is a symptom, so the treatment is the cause. In older people "
+        },
+        {
+          "text": "several causes usually act together",
+          "bold": true
+        },
+        {
+          "text": ": a urinary infection, a new opioid, constipation and a night without sleep. Keep looking after you find the first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-del-causes",
+      "caption": "Causes to go through in every delirious patient",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "Where to read more"
+      ],
+      "rows": [
+        {
+          "id": "r-drugs",
+          "cells": [
+            [
+              {
+                "text": "Drugs"
+              }
+            ],
+            [
+              {
+                "text": "Anticholinergics",
+                "bold": true
+              },
+              {
+                "text": " (oxybutynin, chlorpheniramine, tricyclics), benzodiazepines, opioids, steroids, antiparkinson drugs, digoxin"
+              }
+            ],
+            [
+              {
+                "text": "Review every new drug first"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-withdrawal",
+          "cells": [
+            [
+              {
+                "text": "Withdrawal"
+              }
+            ],
+            [
+              {
+                "text": "Alcohol, benzodiazepines"
+              }
+            ],
+            [
+              {
+                "text": "\"Alcohol use disorder: screening, withdrawal, Wernicke and relapse prevention\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-infection",
+          "cells": [
+            [
+              {
+                "text": "Infection"
+              }
+            ],
+            [
+              {
+                "text": "Pneumonia, urinary, skin, line; sepsis"
+              }
+            ],
+            [
+              {
+                "text": "\"Sepsis: what it is and how to spot it early\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-metabolic",
+          "cells": [
+            [
+              {
+                "text": "Metabolic"
+              }
+            ],
+            [
+              {
+                "text": "Low or high sodium, high calcium, low or high glucose, uraemia, liver failure, hypoxia, hypercapnia, thyroid"
+              }
+            ],
+            [
+              {
+                "text": "\"Hyponatraemia: cause, SIADH and safe correction\", \"Hypercalcaemia\", \"Hypoglycaemia\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            [
+              {
+                "text": "Brain"
+              }
+            ],
+            [
+              {
+                "text": "Stroke, subdural haematoma after a fall, non-convulsive status, encephalitis, meningitis"
+              }
+            ],
+            [
+              {
+                "text": "\"Status epilepticus: the first 40 minutes and beyond\", \"Viral encephalitis\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "The rest"
+              }
+            ],
+            [
+              {
+                "text": "Urinary retention, constipation, pain, dehydration, sleep loss, new surroundings, poor vision and hearing"
+              }
+            ],
+            [
+              {
+                "text": "Bedside: bladder scan, rectal examination, pain score"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-del-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-history",
+          "text": [
+            {
+              "text": "Collateral history",
+              "bold": true
+            },
+            {
+              "text": ": baseline cognition and function, when it changed, drugs (including over-the-counter and herbal), alcohol."
+            }
+          ]
+        },
+        {
+          "id": "i-exam",
+          "text": [
+            {
+              "text": "Examination",
+              "bold": true
+            },
+            {
+              "text": ": vital signs, oxygen saturation, hydration, focal signs, neck stiffness, bladder, rectum, skin, asterixis."
+            }
+          ]
+        },
+        {
+          "id": "i-bloods",
+          "text": [
+            {
+              "text": "First tests",
+              "bold": true
+            },
+            {
+              "text": ": capillary glucose, full blood count, sodium, potassium, calcium, urea and creatinine, liver tests, CRP, blood gas if drowsy or breathless, ECG; cultures and chest X-ray as indicated."
+            }
+          ]
+        },
+        {
+          "id": "i-image",
+          "text": [
+            {
+              "text": "CT head",
+              "bold": true
+            },
+            {
+              "text": " if there is a fall, a focal sign, anticoagulation or no other cause found; "
+            },
+            {
+              "text": "EEG",
+              "bold": true
+            },
+            {
+              "text": " if fluctuating drowsiness with twitching suggests non-convulsive status; LP if meningitis or encephalitis is possible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-del-uti-trap",
+      "title": "Where people go wrong: the dipstick that ends the search",
+      "content": [
+        {
+          "text": "A positive urine dipstick in an older woman is common without infection ("
+        },
+        {
+          "text": "asymptomatic bacteriuria",
+          "bold": true
+        },
+        {
+          "text": "). Calling it the cause of delirium leads to needless antibiotics and stops the search for the real one, such as a new drug, retention, a subdural or hyponatraemia. Treat a UTI only with urinary or systemic signs of infection."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-drug",
+      "questionId": "q-del-drug"
+    },
+    {
+      "type": "india",
+      "id": "b-del-india",
+      "content": [
+        {
+          "text": "In Indian wards, look specifically for "
+        },
+        {
+          "text": "alcohol withdrawal",
+          "bold": true
+        },
+        {
+          "text": " (often not declared), "
+        },
+        {
+          "text": "anticholinergic poisoning from datura seeds",
+          "bold": true
+        },
+        {
+          "text": " (dry, hot, flushed, dilated pupils, urinary retention), "
+        },
+        {
+          "text": "hepatic encephalopathy",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": " from diuretics and "
+        },
+        {
+          "text": "scrub typhus or dengue",
+          "bold": true
+        },
+        {
+          "text": " presenting with confusion. Families usually stay at the bedside: use them. A familiar person who reorients, brings glasses and hearing aids and reports change is the best delirium prevention there is."
+        }
+      ],
+      "sources": [
+        "Grover S, Avasthi A. Clinical practice guidelines for the management of delirium in elderly. Indian J Psychiatry 2018",
+        "Indian Psychiatric Society clinical practice guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-workup",
+      "questionId": "q-del-workup"
+    },
+    {
+      "type": "heading",
+      "id": "h-del-manage",
+      "level": 1,
+      "text": "Prevent, treat the cause, keep drugs for danger",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-del-prevent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-orient",
+          "text": [
+            {
+              "text": "Orientation",
+              "bold": true
+            },
+            {
+              "text": ": a clock and calendar, lighting, explain where they are and why; familiar faces."
+            }
+          ]
+        },
+        {
+          "id": "i-senses",
+          "text": [
+            {
+              "text": "Senses",
+              "bold": true
+            },
+            {
+              "text": ": glasses and hearing aids on, ears free of wax."
+            }
+          ]
+        },
+        {
+          "id": "i-sleep",
+          "text": [
+            {
+              "text": "Sleep",
+              "bold": true
+            },
+            {
+              "text": ": quiet nights, no 2 am observations or drugs unless essential."
+            }
+          ]
+        },
+        {
+          "id": "i-move",
+          "text": [
+            {
+              "text": "Mobility",
+              "bold": true
+            },
+            {
+              "text": ": out of bed early; avoid catheters, drips and restraints that tie the patient down."
+            }
+          ]
+        },
+        {
+          "id": "i-body",
+          "text": [
+            {
+              "text": "Body",
+              "bold": true
+            },
+            {
+              "text": ": fluids, food, oxygen if hypoxic, pain treated, bowels and bladder watched."
+            }
+          ]
+        },
+        {
+          "id": "i-meds",
+          "text": [
+            {
+              "text": "Medicines",
+              "bold": true
+            },
+            {
+              "text": ": stop what is not needed, especially anticholinergics and sedatives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-del-prevent-ev",
+      "content": [
+        {
+          "text": "Multicomponent bundles like this (the Hospital Elder Life Program is the model) "
+        },
+        {
+          "text": "prevent about a third or more of delirium episodes",
+          "bold": true
+        },
+        {
+          "text": " in older inpatients. No drug prevents delirium reliably. In the ICU the same idea becomes the "
+        },
+        {
+          "text": "ABCDEF bundle",
+          "bold": true
+        },
+        {
+          "text": ": assess and treat pain, daily sedation interruption and breathing trials, choice of light sedation avoiding benzodiazepines, delirium monitoring, early mobility, and family engagement."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-del-antipsych",
+      "content": [
+        {
+          "text": "Antipsychotics do not treat delirium.",
+          "bold": true
+        },
+        {
+          "text": " In trials, haloperidol and atypical agents did not shorten delirium, reduce ICU days or lower mortality, and they add sedation, falls, QT prolongation and extrapyramidal effects. NICE allows "
+        },
+        {
+          "text": "short-term haloperidol (usually a week or less), at the lowest dose",
+          "bold": true
+        },
+        {
+          "text": ", only when a patient is distressed or a danger to themselves or others and de-escalation has failed. Restraints increase injury and prolong delirium."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-del-benzo-trap",
+      "title": "Where people go wrong: a benzodiazepine for the agitated patient",
+      "content": [
+        {
+          "text": "Benzodiazepines "
+        },
+        {
+          "text": "worsen and prolong delirium",
+          "bold": true
+        },
+        {
+          "text": " in almost everyone. The exceptions are "
+        },
+        {
+          "text": "alcohol and benzodiazepine withdrawal",
+          "bold": true
+        },
+        {
+          "text": ", where they are the treatment, and delirium from seizures. In "
+        },
+        {
+          "text": "Parkinson's disease and Lewy body dementia",
+          "bold": true
+        },
+        {
+          "text": ", avoid haloperidol: it can cause severe rigidity; see \"Dementia with Lewy bodies: fluctuation, hallucinations and the neuroleptic danger\"."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-del-antipsych-pearl",
+      "content": [
+        {
+          "text": "Find and treat the cause, use the family, remove tethers. "
+        },
+        {
+          "text": "An antipsychotic is a short-term safety measure, not a treatment for delirium.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-antipsych",
+      "questionId": "q-del-antipsych"
+    },
+    {
+      "type": "text",
+      "id": "b-del-after",
+      "content": [
+        {
+          "text": "Delirium often outlasts the illness by days or weeks. Before discharge, tell the patient and family what happened, check cognition again, stop any antipsychotic started in hospital, and ask the GP to "
+        },
+        {
+          "text": "reassess cognition at about three months",
+          "bold": true
+        },
+        {
+          "text": ": delirium is a marker of vulnerable brain reserve and often heralds dementia."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-del-q-prevent",
+      "questionId": "q-del-prevent"
+    },
+    {
+      "type": "summary",
+      "id": "b-del-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Delirium: acute, fluctuating disturbance of attention and awareness from a medical cause."
+            }
+          ]
+        },
+        {
+          "id": "p-hypo",
+          "text": [
+            {
+              "text": "Hypoactive delirium is commonest in older people and most often missed."
+            }
+          ]
+        },
+        {
+          "id": "p-fourat",
+          "text": [
+            {
+              "text": "4AT: alertness (4), AMT4 (2), months backwards (2), acute change (4). 4 or more suggests delirium."
+            }
+          ]
+        },
+        {
+          "id": "p-cam",
+          "text": [
+            {
+              "text": "CAM: acute onset or fluctuation AND inattention, plus disorganised thinking OR altered consciousness. CAM-ICU in ventilated patients."
+            }
+          ]
+        },
+        {
+          "id": "p-cause",
+          "text": [
+            {
+              "text": "Causes stack: drugs, withdrawal, infection, metabolic, brain, retention, constipation, pain."
+            }
+          ]
+        },
+        {
+          "id": "p-uti",
+          "text": [
+            {
+              "text": "A positive dipstick is not a diagnosis."
+            }
+          ]
+        },
+        {
+          "id": "p-prevent",
+          "text": [
+            {
+              "text": "Multicomponent bundles prevent about a third; no drug does."
+            }
+          ]
+        },
+        {
+          "id": "p-drugs",
+          "text": [
+            {
+              "text": "No routine antipsychotics; short-term low-dose haloperidol only for danger. Avoid benzodiazepines except in withdrawal; avoid haloperidol in Parkinson's and Lewy body disease."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-del-subtype",
+      "stem": "An 82-year-old woman admitted with pneumonia is \"no trouble\": she sleeps most of the day, answers in single words and eats little. Two days ago she was chatting and doing crosswords. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hypoactive delirium"
+        },
+        {
+          "key": "B",
+          "text": "Depression on admission to hospital"
+        },
+        {
+          "key": "C",
+          "text": "Progression of an undiagnosed dementia"
+        },
+        {
+          "key": "D",
+          "text": "Appropriate rest during an infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Withdrawal and poor intake look like low mood, but the change took two days and her arousal is reduced, which depression does not do.",
+          "C": "Older patients often have hidden dementia, but dementia does not change over two days.",
+          "D": "Being quiet during an infection feels normal, which is exactly why hypoactive delirium is missed."
+        },
+        "whyRight": "An acute change over days with reduced arousal and poor engagement is hypoactive delirium. Screen with the 4AT and look for the cause.",
+        "memoryCues": [
+          "Acute plus quiet is still delirium."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not acute, arousal normal.",
+          "C": "Not acute.",
+          "D": "The trap."
+        },
+        "references": [
+          {
+            "source": "NICE CG103 Delirium: prevention, diagnosis and management (reviewed 2023)"
+          },
+          {
+            "source": "DSM-5-TR criteria for delirium"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "delirium",
+        "subtypes"
+      ],
+      "teaches": [
+        "b-del-subtypes",
+        "b-del-hypo-pearl"
+      ]
+    },
+    {
+      "id": "q-del-fourat",
+      "stem": "A 79-year-old man on the surgical ward is fully alert. He gets his age and the year wrong but knows the place and date of birth. He says the months backwards correctly down to July. His daughter says he was sharp until yesterday. What is his 4AT score, and what does it suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5: possible delirium"
+        },
+        {
+          "key": "B",
+          "text": "1: possible cognitive impairment only"
+        },
+        {
+          "key": "C",
+          "text": "7: severe delirium"
+        },
+        {
+          "key": "D",
+          "text": "3: delirium unlikely"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A miscount of the months item: he got only six months right (December to July), so it scores 1, not 0.",
+          "B": "Being fully alert feels reassuring, but the acute change from his daughter scores 4 by itself.",
+          "D": "Three of the four items look partly normal, but the acute change alone gives 4, so the total cannot be under 4."
+        },
+        "whyRight": "Alertness 0; AMT4 two errors 2; attention six months (under seven) 1; acute change 4. Total 7. A score of 4 or more suggests delirium; the score is not a measure of severity, but it is well above the threshold.",
+        "memoryCues": [
+          "4AT: 4 or more, think delirium. Acute change alone scores 4."
+        ],
+        "allOptions": {
+          "A": "Miscount.",
+          "B": "Ignores the acute change.",
+          "C": "Correct.",
+          "D": "Ignores the acute change."
+        },
+        "references": [
+          {
+            "source": "The 4AT rapid clinical test for delirium (the4at.com)"
+          },
+          {
+            "source": "Tieges Z et al. Diagnostic accuracy of the 4AT. Age Ageing 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "delirium",
+        "4AT"
+      ],
+      "teaches": [
+        "b-del-fourat",
+        "b-del-fourat-read"
+      ]
+    },
+    {
+      "id": "q-del-cam",
+      "stem": "In the CAM, which combination is required to diagnose delirium?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acute onset or fluctuation, plus inattention, plus disorganised thinking or altered consciousness"
+        },
+        {
+          "key": "B",
+          "text": "Disorientation plus hallucinations"
+        },
+        {
+          "key": "C",
+          "text": "Altered consciousness plus agitation"
+        },
+        {
+          "key": "D",
+          "text": "Any two of the four features"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Disorientation and hallucinations are what people picture in delirium, but neither is a CAM feature.",
+          "C": "Agitation is the visible form, but hypoactive delirium has none, and the CAM demands inattention.",
+          "D": "Any two feels like a typical scoring rule, but features 1 and 2 are both mandatory."
+        },
+        "whyRight": "CAM: features 1 (acute onset or fluctuating course) and 2 (inattention) are both required, plus 3 (disorganised thinking) or 4 (altered level of consciousness).",
+        "memoryCues": [
+          "1 and 2, plus 3 or 4."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not CAM features.",
+          "C": "Inattention missing.",
+          "D": "1 and 2 are mandatory."
+        },
+        "references": [
+          {
+            "source": "Inouye SK et al. The Confusion Assessment Method. Ann Intern Med 1990"
+          },
+          {
+            "source": "Ely EW et al. CAM-ICU. JAMA 2001"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "delirium",
+        "CAM"
+      ],
+      "teaches": [
+        "b-del-cam",
+        "b-del-cam-mn"
+      ]
+    },
+    {
+      "id": "q-del-drug",
+      "stem": "An 84-year-old woman becomes confused 2 days after starting oxybutynin for urge incontinence. She also takes amitriptyline at night for neuropathic pain. Her bloods are normal. What is the most useful first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop the oxybutynin and review her anticholinergic burden"
+        },
+        {
+          "key": "B",
+          "text": "Start haloperidol at night"
+        },
+        {
+          "key": "C",
+          "text": "Start trimethoprim for a presumed urinary infection"
+        },
+        {
+          "key": "D",
+          "text": "Arrange an MRI brain"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "An antipsychotic is the reflex for a confused older patient, but it treats no cause and has its own harms.",
+          "C": "Incontinence plus confusion tempts a UTI label, but there is no sign of infection.",
+          "D": "Imaging feels thorough, but there is a clear drug cause and no focal sign."
+        },
+        "whyRight": "A new anticholinergic drug on top of another one is a classic precipitant. Stop it and reduce the total anticholinergic load; recovery usually follows within days.",
+        "memoryCues": [
+          "New drug, new confusion: stop the drug first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats no cause.",
+          "C": "No infection shown.",
+          "D": "Not first."
+        },
+        "references": [
+          {
+            "source": "NICE CG103 Delirium (reviewed 2023)"
+          },
+          {
+            "source": "American Geriatrics Society Beers Criteria 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "delirium",
+        "drugs",
+        "anticholinergic"
+      ],
+      "teaches": [
+        "b-del-causes"
+      ]
+    },
+    {
+      "id": "q-del-workup",
+      "stem": "A 76-year-old man on warfarin for atrial fibrillation becomes confused 5 days after a minor fall at home. He has no focal weakness. Glucose, sodium and calcium are normal. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Non-contrast CT head"
+        },
+        {
+          "key": "B",
+          "text": "Urine dipstick and antibiotics if positive"
+        },
+        {
+          "key": "C",
+          "text": "Diagnose dementia and refer to memory clinic"
+        },
+        {
+          "key": "D",
+          "text": "Lorazepam at night to settle him"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A dipstick is quick and often positive in older men, but it would not explain a fall on warfarin.",
+          "C": "His age makes dementia feel likely, but the change is acute.",
+          "D": "A benzodiazepine settles agitation briefly but deepens delirium and masks a falling consciousness."
+        },
+        "whyRight": "A fall on an anticoagulant followed by delirium is a subdural haematoma until a CT says otherwise, even without focal signs.",
+        "memoryCues": [
+          "Fall plus anticoagulant plus confusion: scan the head."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong focus.",
+          "C": "Not acute.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "NICE NG232 Head injury: assessment and early management 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "delirium",
+        "subdural"
+      ],
+      "teaches": [
+        "b-del-workup"
+      ]
+    },
+    {
+      "id": "q-del-antipsych",
+      "stem": "A 78-year-old man with delirium from pneumonia keeps trying to get out of bed but calms when his son sits with him. The night nurse asks for regular haloperidol \"to stop the delirium\". What is the best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No regular antipsychotic: treat the pneumonia and arrange for family to stay; consider a single low dose only if he becomes a danger despite this"
+        },
+        {
+          "key": "B",
+          "text": "Haloperidol 1 mg twice daily until the delirium clears"
+        },
+        {
+          "key": "C",
+          "text": "Lorazepam at night"
+        },
+        {
+          "key": "D",
+          "text": "Wrist restraints overnight"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A regular dose sounds like treatment, but antipsychotics do not shorten delirium and add harm.",
+          "C": "Sleep feels restorative, but a benzodiazepine deepens delirium in a patient not in withdrawal.",
+          "D": "Restraints feel safe for the night, but they increase agitation, injury and delirium length."
+        },
+        "whyRight": "Delirium is treated through its cause and non-drug care. Antipsychotics do not shorten it; NICE allows short-term haloperidol only for distress or danger after de-escalation fails.",
+        "memoryCues": [
+          "Drugs for danger, not for delirium."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No benefit, real harms.",
+          "C": "Worsens delirium.",
+          "D": "Causes harm."
+        },
+        "references": [
+          {
+            "source": "NICE CG103 Delirium (reviewed 2023)"
+          },
+          {
+            "source": "Girard TD et al. MIND-USA. NEJM 2018"
+          },
+          {
+            "source": "Andersen-Ranberg NC et al. AID-ICU. NEJM 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "delirium",
+        "antipsychotics"
+      ],
+      "teaches": [
+        "b-del-antipsych",
+        "b-del-benzo-trap"
+      ]
+    },
+    {
+      "id": "q-del-prevent",
+      "stem": "Which measure has the best evidence for preventing delirium in older medical inpatients?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prophylactic low-dose haloperidol"
+        },
+        {
+          "key": "B",
+          "text": "A multicomponent bundle: orientation, glasses and hearing aids, sleep, mobility, hydration and medication review"
+        },
+        {
+          "key": "C",
+          "text": "Melatonin for everyone over 70"
+        },
+        {
+          "key": "D",
+          "text": "A single room with the door closed"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A drug that calms delirium might seem to prevent it, but prophylactic haloperidol has not shown consistent benefit.",
+          "C": "Melatonin is attractive because sleep loss matters, but evidence is inconsistent.",
+          "D": "Quiet helps sleep, but isolation removes orientation and social contact."
+        },
+        "whyRight": "Multicomponent non-drug interventions (HELP-type) reduce incident delirium by about a third or more and are the basis of NICE CG103.",
+        "memoryCues": [
+          "Prevention is a bundle, not a pill."
+        ],
+        "allOptions": {
+          "A": "Not supported.",
+          "B": "Correct.",
+          "C": "Inconsistent evidence.",
+          "D": "Isolating."
+        },
+        "references": [
+          {
+            "source": "NICE CG103 Delirium (reviewed 2023)"
+          },
+          {
+            "source": "Hshieh TT et al. Multicomponent non-pharmacological delirium interventions. JAMA Intern Med 2015"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "delirium",
+        "prevention"
+      ],
+      "teaches": [
+        "b-del-prevent",
+        "b-del-prevent-ev"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-del-def",
+      "front": "Core features of delirium?",
+      "back": "Acute onset, fluctuating course, disturbed attention and awareness, plus another cognitive change, from a medical cause.",
+      "sourceBlockId": "b-del-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-hypo",
+      "front": "Commonest and most missed subtype of delirium in older people?",
+      "back": "Hypoactive: drowsy, withdrawn, eating little.",
+      "sourceBlockId": "b-del-hypo-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-vs-dementia",
+      "front": "Delirium versus dementia: the two key differences?",
+      "back": "Delirium is acute and fluctuating with early inattention; dementia is gradual with attention preserved until late.",
+      "sourceBlockId": "b-del-ddx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-risk",
+      "front": "Main predisposing factors for delirium?",
+      "back": "Age 65 or more, dementia, frailty, severe illness, hip fracture, sensory impairment.",
+      "sourceBlockId": "b-del-outcome",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-fourat",
+      "front": "4AT items and scores?",
+      "back": "Alertness (0 or 4), AMT4 (0 to 2), months backwards (0 to 2), acute change or fluctuation (0 or 4). 4 or more suggests delirium.",
+      "sourceBlockId": "b-del-fourat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-cam",
+      "front": "CAM algorithm?",
+      "back": "Acute onset or fluctuation AND inattention, plus disorganised thinking OR altered consciousness.",
+      "sourceBlockId": "b-del-cam-mn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-cam-icu",
+      "front": "How does CAM-ICU test attention in a ventilated patient?",
+      "back": "Squeeze the hand on each letter A in a string of ten letters; only if RASS is -3 or lighter.",
+      "sourceBlockId": "b-del-cam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-nice",
+      "front": "NICE CG103 tools for diagnosing delirium?",
+      "back": "4AT outside critical care; CAM-ICU in critical care; confirm against DSM criteria.",
+      "sourceBlockId": "b-del-nice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-anticholinergic",
+      "front": "Drug group most often behind delirium in older people?",
+      "back": "Anticholinergics (oxybutynin, chlorpheniramine, tricyclics), then benzodiazepines and opioids.",
+      "sourceBlockId": "b-del-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-subdural",
+      "front": "Delirium after a fall on an anticoagulant?",
+      "back": "Subdural haematoma until a CT head says otherwise.",
+      "sourceBlockId": "b-del-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-dipstick",
+      "front": "Positive urine dipstick in a delirious older woman with no urinary symptoms?",
+      "back": "Often asymptomatic bacteriuria; keep looking for the real cause.",
+      "sourceBlockId": "b-del-uti-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-datura",
+      "front": "Datura poisoning features?",
+      "back": "Anticholinergic: hot, dry, flushed, dilated pupils, tachycardia, urinary retention, agitated delirium.",
+      "sourceBlockId": "b-del-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-bundle",
+      "front": "How much delirium do multicomponent bundles prevent?",
+      "back": "About a third or more; no drug prevents it reliably.",
+      "sourceBlockId": "b-del-prevent-ev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-haloperidol",
+      "front": "NICE position on antipsychotics in delirium?",
+      "back": "Only short-term haloperidol (usually a week or less), lowest dose, for distress or danger after de-escalation fails.",
+      "sourceBlockId": "b-del-antipsych",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-benzo",
+      "front": "When are benzodiazepines the right drug in delirium?",
+      "back": "Alcohol or benzodiazepine withdrawal, and seizure-related delirium. Otherwise they worsen it.",
+      "sourceBlockId": "b-del-benzo-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-del-followup",
+      "front": "Why reassess cognition about 3 months after delirium?",
+      "back": "Delirium often unmasks or heralds dementia.",
+      "sourceBlockId": "b-del-after",
+      "kind": "manual"
+    }
+  ]
+}

@@ -33,3 +33,14 @@ no video, no active lesson (the chapter has one topic; choosing a regimen is a t
    not paced respiration or supplements).
 7. Postmenopausal bleeding endometrial thickness cut-off 4 mm; continuous combined bleeding beyond 6 months.
 8. Tibolone and stroke risk in older women (LIFT trial).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: (1) POI FSH: ESHRE 2024 needs one raised FSH (above 25 IU/L); NICE NG23 still asks for two, 4 to 6 weeks
+apart; text now says both (consistent with `menses-`). (2) Fezolinetant: FDA boxed warning 16 Dec 2024; liver tests
+before starting, monthly for 3 months, then at months 6 and 9 (fda.gov safety communication); block and card updated.
+(3) Elinzanetant: FDA approval 24 Oct 2025 (dual NK1/NK3 antagonist; AJMC) now stated.
+
+Verify list, checked: 1. Kept (Ahuja, J Midlife Health 2016; IMS 2019-2020). 2. Kept (SWAN about 7.4 years).
+3. Kept (NAMS 2022). 4. Kept. 5. Done as above. 6. Kept. 7. Kept; matches `gynca-` (4 mm). 8. Kept (LIFT).
+Consistency: DXA at 65 and bisphosphonate first line agree with `osteo-diagnosis` and `osteo-treatment`.

@@ -41,3 +41,22 @@ does not mention it because nothing of it is visible. Rejected: PMC10073984 Fig 
 9. EASL-ERN 2025 Wilson guideline: check whether it has been published and whether to cite it.
 10. India block: Nagral A et al, J Clin Exp Hepatol 2019 (INASL/ISPGHAN/MDSI); Taly AB et al, Medicine 2007 (282
     patients, NIMHANS); "more bone and joint involvement" in Indian series.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against AASLD 2022 (Schilsky), EASL-ERN 2025 (J Hepatol 2025, doi 10.1016/j.jhep.2024.11.007) and Nagral 2019
+(INASL/ISPGHAN/MDSI). Fixed:
+- Leipzig 3 is "possible, more tests needed" (original score and Nagral Table 3), not "probable": `r-lz-total`,
+  `c-wd-leipzig`.
+- Source list: EASL 2012 replaced by EASL-ERN 2025 (Verify 9: published March 2025). `b-wd-tests` now names its
+  addition, relative exchangeable copper (no cut-off given; not verified).
+- India block: the Indian guideline uses a modified Leipzig score (drops liver copper, adds family history), keeps
+  penicillamine as the main first chelator, zinc for maintenance, presymptomatic siblings and as an option in
+  neurological disease.
+Confirmed: Verify 1 to 7 (AASLD 2022 wording), 10 (Taly 2007 Medicine 86:112-21 agrees with movement note). Lesson
+score 7 and q-wd-leipzig score 3 re-added: correct. Consistent with cirrhosis (ALP low, haemolysis) and movement notes.
+Still uncertain: "more bone and joint involvement" in Indian series (Nagral says osseomuscular presentation is about 2%);
+wording kept general.
+Picture: re-downloaded, sha256 matches, 597 x 819 (long side 819), CC BY. Looked at it: A dense golden-brown peripheral
+ring hiding the iris; B fainter ring with iris texture visible, 5 years on penicillamine and zinc per the source.
+Lashes only, no face. Alt and caption accurate.

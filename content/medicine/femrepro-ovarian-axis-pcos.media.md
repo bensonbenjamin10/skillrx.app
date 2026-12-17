@@ -45,3 +45,19 @@ neck, intermammary and antecubital acanthosis nigricans.
    and citation. Asian Indian obesity cut-offs 23 and 25 kg/m² (Misra, JAPI 2009).
 9. Ovulation about 36 hours after the onset of the LH surge.
 10. Girls: precocious before 8, delayed without breast development by 13; menarche 2 to 3 years after thelarche.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: (1) PCOS was renamed polyendocrine metabolic ovarian syndrome (PMOS) on 12 May 2026 (Lancet; Endocrine
+Society release); recommendations unchanged, full switch at the 2028 guideline. Added a sentence to `b-fr-pcos-what`
+and aliases "PMOS", "Polyendocrine metabolic ovarian syndrome". (2) Metformin "23 or more in Asians" removed from the
+treatment table: recommendation 4.3.1 says BMI 25 or more only; no Asian cut-off found in the recommendation. (3) India
+block now cites the ICMR-PCOS study: Ganie et al., JAMA Netw Open 2024;7(10):e2440583: NIH 7.2%, Rotterdam 19.6%,
+AE-PCOS 13.6%, women 18 to 40. Asian BMI cut-offs kept, for weight and metabolic risk only.
+Picture re-downloaded: sha256 matches, licence "CC BY"; back of neck only, no face, no brand; alt and caption fit.
+
+Verify list, checked (2023 guideline, PMC10505534; updated PMOS guideline June 2026, Monash):
+1. Confirmed 10 to 13% (Rotterdam). 2. Kept (2023 cycle definitions). 3. Confirmed FNPO 20 or more. 4. Kept (4 to 6).
+5. Confirmed: no ultrasound within 8 years of menarche; AMH "not yet" in adolescents. 6. Confirmed: antiandrogens
+after at least 6 months of pill or cosmetic therapy, with contraception; 35 µg EE plus cyproterone second line (VTE).
+7. Asian 23 not found: removed. 8. Confirmed, now cited. 9. Kept (about 36 h). 10. Kept.

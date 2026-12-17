@@ -35,3 +35,14 @@ first plan). It is the only active lesson in chapter 408.
    metabolic surgery (ADA/IFSO thresholds) need checking against the Indian obesity guidance.
 8. Fibrate threshold for pancreatitis risk: 500 mg/dL (ACC/AHA 2018; some say 880 mg/dL / 10 mmol/L in Europe).
 9. WHO 1998 and EGIR 1999 definitions as described.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against IDF 2005/2006, harmonised statement 2009 (Alberti), AHA/NHLBI 2005, Misra 2009 (JAPI), ICMR-INDIAB-17
+(Anjana 2023), DPP 2002, IDPP-1 2006. Fixed:
+- `b-ms-drugs`: "in Asians, from about 27 with a complication" contradicted the obesity note (Indian guidance: about 27,
+  or 25 with a complication); now matches and points to it.
+Confirmed: Verify 1 (harmonised statement: about 2x CVD, 5x diabetes), 2, 3, 4 (11.4/15.3/35.5/39.5/81.2%, n about
+113,000; rounded correctly), 5, 6, 7 (STEP 1 14.9%, SURMOUNT-1 about 20.9%, SELECT 20% MACE; surgery from 27.5 in Asians
+agrees with obesity note), 8 (fibrate at 500 mg/dL, ACC/AHA 2018), 9. All question counts re-done by hand: correct.
+MASLD criteria agree with masld-fatty-liver. No pictures.

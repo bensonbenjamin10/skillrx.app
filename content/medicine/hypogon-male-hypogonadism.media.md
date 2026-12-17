@@ -42,3 +42,26 @@ both breasts." The case report is gynaecomastia as the first sign of Graves dise
    2024) more fractures.
 7. India block: testosterone and anabolic steroids listed under Schedule H; NADA India as a source line.
 8. Pubertal gynaecomastia settling "within about two years"; tamoxifen for prevention with antiandrogens.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: baseline haematocrit "above 50%" removed (ES 2018 says only "elevated haematocrit"; no number found), in the
+contraindication block and card; TRAVERSE block now adds the FDA's 28 Feb 2025 class-wide change (boxed CV warning
+removed, blood-pressure warning added). Picture re-downloaded: sha256 matches, licence JSON "CC BY", chest only, no
+face or brand; alt and caption match what is visible.
+
+Verify list, checked:
+1. Confirmed: 264 ng/dL (9.2 nmol/L) 2.5th centile, harmonised (ES 2018 slide set).
+2. Confirmed: stop above 54%, check at baseline, 3 to 6 months, yearly. MI or stroke in 6 months, PSA thresholds,
+   MRI below 150 ng/dL: consistent with ES 2018 full text (not re-read line by line). Baseline 50%: removed.
+3. Confirmed: PSA 55 to 69 (40 to 69 high risk), baseline and 3 to 12 months; refer if rise above 1.4 ng/mL in 12
+   months, confirmed above 4, abnormal DRE (endocrine.org guideline page).
+4. Kept (1 in 500 to 1,000 in most sources; 1 in 600 within range). Testes under 4 mL: EAA 2021 wording, kept.
+5. Kept: ES 2018 doses; undecanoate 1000 mg EU schedule.
+6. Confirmed: TRAVERSE 5,246 men, 45 to 80; more AF, AKI, PE; Snyder NEJM 2024 more fractures.
+7. Kept as written (Schedule H; NADA as a source line).
+8. Kept.
+Still uncertain: HHS asked in June 2026 for further label changes (age-related hypogonadism, prostate cancer limited
+to metastatic disease); not final, so not taught.
+Sources: fda.gov "FDA issues class-wide labeling changes for testosterone products" (2025); Urology Times 19 Jun 2026;
+endocrine.org testosterone guideline page and 2018 slide set.

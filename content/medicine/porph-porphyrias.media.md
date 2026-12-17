@@ -48,3 +48,20 @@ nail varnish, less clear than the bullae.
 8. EPP: liver failure "in a few percent" (2 to 5%); afamelanotide implant; FECH IVS3-48C hypomorphic allele.
 9. India block: lead in Ayurvedic preparations (Saper 2008, JAMA); availability of haem arginate in India is poor
    (not stated in the note; reviewer may add if confirmed).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against AGA clinical practice update 2023 (Wang), ENVISION (Balwani 2020), NAPOS/EPNET drug lists, Singal 2012.
+Fixed:
+- Spot urine PBG: AGA 2023 says at least 5-fold the ULN in an attack, not "usually more than 10 times": `b-po-pbg`,
+  `c-po-pbg`.
+- Givosiran: "several a year" now "four or more a year in most programmes" (AGA 2023: recurrent attacks, 4 or more).
+- `b-po-pct`: added the hepcidin link (HCV, alcohol and HFE lower hepcidin, so the liver loads iron).
+- PCT picture alt: the large blister is at the base of the index finger, not over the MCP; corrected.
+Confirmed: Verify 2 (haem arginate 3 mg/kg for 4 days; AGA 3 to 4 mg/kg for 3 to 5 days), 3, 4 (74% in AIP; 2.5 mg/kg
+monthly SC), 5 (HCC surveillance from 50, 6-monthly ultrasound), 6, 7, 8. Saper 2008 JAMA citation correct. GnRH
+analogue for cyclical attacks (AGA: limited success). Consistent with haemochromatosis note (PCT and HFE; same Cureus
+article, different figures).
+Still uncertain: haem arginate availability in India (not added).
+Picture: re-downloaded, sha256 matches, 750 x 653, CC BY. Looked at it: hand only, black background, two tense
+blisters on the index finger; the source patient was a C282Y homozygote, so the caption's haemochromatosis line is true.

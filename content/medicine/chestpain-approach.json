@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "chestpain-approach",
+    "title": "Acute chest pain: exclude the killers, then risk-stratify",
+    "book": "harrisons-21e",
+    "chapter": 14,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Chest pain",
+      "HEART score",
+      "HEART pathway",
+      "Boerhaave syndrome",
+      "Chest pain decision pathway",
+      "Undifferentiated chest pain"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 100,
+      "to": 107
+    },
+    "guidelines": [
+      "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain",
+      "ESC 2023 Guidelines for the management of acute coronary syndromes",
+      "ESC 2024 Guidelines for peripheral arterial and aortic diseases",
+      "ICMR Standard Treatment Workflows, 2019"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-cp-features",
+    "q-cp-heart"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cp-killers",
+      "level": 1,
+      "text": "First ask what could kill in hours",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-frame",
+      "content": [
+        {
+          "text": "Chest discomfort is one of the commonest reasons an adult comes to emergency, and most of it is benign. The skill is not to name the cause at once. It is to "
+        },
+        {
+          "text": "exclude the few causes that kill within hours",
+          "bold": true
+        },
+        {
+          "text": ", then sort the rest calmly. Six are on that list: "
+        },
+        {
+          "text": "acute coronary syndrome, aortic dissection, pulmonary embolism, tension pneumothorax, cardiac tamponade and oesophageal rupture",
+          "bold": true
+        },
+        {
+          "text": ". Pericarditis and myocarditis sit just below them. Everything else (reflux, chest wall, anxiety) is a diagnosis you reach after the six are reasonably excluded, not the first guess."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-words",
+      "content": [
+        {
+          "text": "The 2021 AHA/ACC chest pain guideline changed the words we use. Pain, pressure, tightness or discomfort in the chest, shoulders, arms, neck, back, upper abdomen or jaw all count as chest pain. Describe it as "
+        },
+        {
+          "text": "cardiac, possibly cardiac or noncardiac",
+          "bold": true
+        },
+        {
+          "text": ". Drop "
+        },
+        {
+          "text": "\"atypical\"",
+          "bold": true
+        },
+        {
+          "text": ": it was meant to mean \"not the textbook story\", but it is heard as \"not cardiac\", and patients (often women) are sent home with an infarct."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-killers",
+      "caption": "The six that kill: what points to each, and where each is taught",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clues in the story",
+        "Clues at the bedside and first test",
+        "Read next"
+      ],
+      "rows": [
+        {
+          "id": "r-acs",
+          "cells": [
+            "Acute coronary syndrome",
+            "Pressure or heaviness, building over minutes, with exertion or at rest; radiation to arms or jaw; sweating, nausea",
+            "ECG in 10 minutes; hs-troponin at 0 and 1 to 2 hours",
+            "STEMI; NSTE-ACS notes"
+          ]
+        },
+        {
+          "id": "r-dissection",
+          "cells": [
+            "Aortic dissection",
+            "Sudden, maximal at onset, tearing or ripping; back or between the shoulder blades; hypertension, Marfan",
+            "Pulse or BP difference between arms, new aortic regurgitation, neurological signs; ADD-RS, then CT angiography",
+            "Aortic aneurysm and acute aortic syndromes note"
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            "Pulmonary embolism",
+            "Sudden breathlessness, pleuritic pain, haemoptysis, syncope; recent surgery, immobility, cancer, oestrogen",
+            "Tachycardia, hypoxia, a swollen calf; Wells or PERC, D-dimer, CT pulmonary angiography",
+            "DVT and PE diagnosis note"
+          ]
+        },
+        {
+          "id": "r-tension",
+          "cells": [
+            "Tension pneumothorax",
+            "Sudden one-sided pain and breathlessness; trauma, ventilation, COPD, a tall thin young man",
+            "Absent breath sounds one side, hypotension, distended neck veins; tracheal shift is late. Decompress before any X-ray",
+            "Pneumothorax note"
+          ]
+        },
+        {
+          "id": "r-tamponade",
+          "cells": [
+            "Cardiac tamponade",
+            "Breathlessness, a preceding pericarditis, cancer, TB, kidney failure, recent cardiac procedure",
+            "Beck's triad (hypotension, raised JVP, quiet heart sounds), pulsus paradoxus; bedside echo",
+            "Pericardial effusion and tamponade note"
+          ]
+        },
+        {
+          "id": "r-rupture",
+          "cells": [
+            "Oesophageal rupture (Boerhaave)",
+            "Severe pain after forceful vomiting or retching, often after alcohol; or after endoscopy",
+            "Neck crepitus, fever, shock; pneumomediastinum or effusion on X-ray; CT with oral contrast",
+            "Here, below"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cp-india-young",
+      "content": [
+        {
+          "text": "In India the first group is "
+        },
+        {
+          "text": "younger",
+          "bold": true
+        },
+        {
+          "text": ". Indian patients with acute coronary syndrome are several years younger than Western ones, and the CREATE and Kerala ACS registries showed long delays to hospital and less use of proven treatment in poorer patients. So do not let a young age lower your guard: a 35-year-old smoker with diabetes and exertional chest pressure has an ACS until shown otherwise. Add "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " to the differential: TB is a leading cause of pericardial effusion in India, so a young patient with chest pain, fever and a large heart shadow needs an echo, not an antacid."
+        }
+      ],
+      "sources": [
+        "Xavier D et al. CREATE registry. Lancet 2008",
+        "Mohanan PP et al. Kerala ACS Registry. Eur Heart J 2013",
+        "INDEX-TB Guidelines (ICMR, MoHFW) 2016"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-boerhaave",
+      "content": [
+        {
+          "text": "Oesophageal rupture is the one killer without a note of its own here. A full-thickness tear, usually of the "
+        },
+        {
+          "text": "left lower oesophagus",
+          "bold": true
+        },
+        {
+          "text": ", follows a sudden rise in pressure against a closed upper sphincter: forceful vomiting, often after a heavy meal or alcohol. The classic picture is "
+        },
+        {
+          "text": "vomiting, severe lower chest pain and subcutaneous emphysema",
+          "bold": true
+        },
+        {
+          "text": " (Mackler's triad), though all three appear together in only a minority. Gastric contents leak into the mediastinum and cause mediastinitis and sepsis within hours. The chest X-ray may show "
+        },
+        {
+          "text": "pneumomediastinum",
+          "bold": true
+        },
+        {
+          "text": " or a left effusion; "
+        },
+        {
+          "text": "CT with oral water-soluble contrast",
+          "bold": true
+        },
+        {
+          "text": " confirms it. Keep nil by mouth, give broad-spectrum antibiotics and call the surgeons: outcome depends on how early it is closed or drained."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cp-boerhaave-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7ee66c46feed15b19e616f67bae2ca9d7d5567b40568e0210bf195040deec893",
+        "width": 800,
+        "height": 809
+      },
+      "alt": "Frontal chest X-ray. Dark streaks of air track through the soft tissues at the base of the right side of the neck (arrow). A thin dark line of air runs alongside the trachea and upper mediastinum (arrowhead). The lungs are expanded and clear.",
+      "caption": "Oesophageal rupture after vomiting: air in the soft tissues of the neck (arrow) and air outlining the mediastinum (arrowhead). The neck crepitus you feel is this air; the film can be subtle, so CT with oral contrast confirms the leak.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray: subcutaneous emphysema of the neck and pneumomediastinum in Boerhaave syndrome (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6959951/",
+        "licence": "cc-by-4.0",
+        "credit": "Chest X-ray: Medicine (Baltimore) 2020;99(2):e18765, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-cp-others",
+      "caption": "The common causes once the killers are out",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Causes",
+        "What points to it"
+      ],
+      "rows": [
+        {
+          "id": "r-gi",
+          "cells": [
+            "Oesophagus and upper gut",
+            "Reflux, oesophageal spasm, oesophagitis; peptic ulcer, biliary colic, pancreatitis",
+            "Burning, after meals or lying flat, acid taste; spasm can be crushing and eased by nitrate. Upper abdominal tenderness, raised lipase"
+          ]
+        },
+        {
+          "id": "r-msk",
+          "cells": [
+            "Chest wall",
+            "Costochondritis, muscle strain, rib fracture, cervical or thoracic spine",
+            "Sharp, localised, worse with movement or pressing on the spot; lasts days"
+          ]
+        },
+        {
+          "id": "r-pleura",
+          "cells": [
+            "Lungs and pleura",
+            "Pneumonia, pleurisy, small pneumothorax, asthma",
+            "Pleuritic pain, fever, cough, focal crackles; pain catches on a deep breath"
+          ]
+        },
+        {
+          "id": "r-pericardium",
+          "cells": [
+            "Pericardium and myocardium",
+            "Pericarditis, myocarditis",
+            "Sharp, pleuritic, eased by sitting forward; rub; diffuse ST elevation with PR depression; troponin may rise"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin and nerves",
+            "Herpes zoster (before and after the rash)",
+            "Burning or tingling in a band on one side; the vesicles follow days later"
+          ]
+        },
+        {
+          "id": "r-cardiac-other",
+          "cells": [
+            "Other cardiac",
+            "Aortic stenosis, hypertrophic cardiomyopathy, tachyarrhythmia, severe hypertension, anaemia",
+            "Exertional pain with a systolic murmur; palpitations; demand ischaemia (type 2 infarction)"
+          ]
+        },
+        {
+          "id": "r-mind",
+          "cells": [
+            "Mind",
+            "Panic attack, anxiety",
+            "Hyperventilation, tingling fingers and lips, fear; a diagnosis of exclusion in a first presentation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-killer",
+      "questionId": "q-cp-killer"
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-relief-trap",
+      "title": "Where people go wrong: the response to a test dose",
+      "content": [
+        {
+          "text": "Pain that eases with a sublingual nitrate feels cardiac, and pain that eases with an antacid gel feels oesophageal. Neither response sorts them. "
+        },
+        {
+          "text": "Oesophageal spasm eases with nitrates",
+          "bold": true
+        },
+        {
+          "text": " too, and the pain of an infarct waxes and wanes on its own, so a coincidental fall after an antacid proves nothing. Judge the patient by the story, the ECG and the troponin, never by what the pain did after a drug."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-zoster-pearl",
+      "content": [
+        {
+          "text": "Burning one-sided chest pain in a band, with a normal ECG and troponin, in an older or immunosuppressed patient: look at the skin every day. "
+        },
+        {
+          "text": "Zoster pain can come several days before the rash.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-nitrate",
+      "questionId": "q-cp-nitrate"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-story",
+      "level": 1,
+      "text": "The story and the examination",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cp-history",
+      "content": [
+        {
+          "text": "Take the history in a fixed order: "
+        },
+        {
+          "text": "onset, character, site and radiation, duration, triggers and relief, and what came with it",
+          "bold": true
+        },
+        {
+          "text": ". Ischaemic pain builds over minutes, feels like pressure, squeezing or weight, sits behind the sternum and lasts minutes, not seconds and not days. It comes with exertion or emotion and eases with rest, or comes at rest in an ACS. Sudden pain maximal at onset suggests dissection, PE or pneumothorax. Pain lasting a few seconds, or unchanged for days, is unlikely to be ischaemic."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-features",
+      "caption": "How each feature moves the probability of ACS",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Effect on probability of ACS"
+      ],
+      "rows": [
+        {
+          "id": "r-both-arms",
+          "cells": [
+            "Radiation to both arms or to the right arm",
+            "Raises it most among the story features"
+          ]
+        },
+        {
+          "id": "r-exertion",
+          "cells": [
+            "Pain brought on by exertion",
+            "Raises it"
+          ]
+        },
+        {
+          "id": "r-like-before",
+          "cells": [
+            "Like a previous heart attack, or worse than usual angina",
+            "Raises it"
+          ]
+        },
+        {
+          "id": "r-sweat",
+          "cells": [
+            "Sweating, vomiting",
+            "Raise it"
+          ]
+        },
+        {
+          "id": "r-pleuritic",
+          "cells": [
+            "Pleuritic (worse on breathing in)",
+            "Lowers it"
+          ]
+        },
+        {
+          "id": "r-positional",
+          "cells": [
+            "Positional (changes with posture)",
+            "Lowers it"
+          ]
+        },
+        {
+          "id": "r-sharp",
+          "cells": [
+            "Sharp or stabbing",
+            "Lowers it"
+          ]
+        },
+        {
+          "id": "r-palpation",
+          "cells": [
+            "Reproduced by pressing on the chest wall",
+            "Lowers it, but some such patients still have an ACS"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-no-single",
+      "content": [
+        {
+          "text": "No single feature of the story rules ACS in or out.",
+          "bold": true
+        },
+        {
+          "text": " A clean story lowers the probability; the ECG, the troponin and a decision pathway decide."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-groups",
+      "content": [
+        {
+          "text": "Some groups describe it differently. "
+        },
+        {
+          "text": "Women, older adults, people with diabetes or kidney disease",
+          "bold": true
+        },
+        {
+          "text": " more often report breathlessness, fatigue, nausea, indigestion or jaw or back pain, alone or with the chest discomfort. The 2021 AHA/ACC guideline stresses that women still most often report chest pain, but are more likely to have these accompanying symptoms and are more often under-treated. Treat breathlessness or sudden fatigue in an older diabetic as a possible anginal equivalent."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-features",
+      "questionId": "q-cp-features"
+    },
+    {
+      "type": "text",
+      "id": "b-cp-exam",
+      "content": [
+        {
+          "text": "The examination hunts for the killers and is often normal in ACS. Check "
+        },
+        {
+          "text": "pulse and BP in both arms",
+          "bold": true
+        },
+        {
+          "text": " and the leg pulses (dissection), the "
+        },
+        {
+          "text": "aortic diastolic murmur",
+          "bold": true
+        },
+        {
+          "text": " (dissection with root involvement), a "
+        },
+        {
+          "text": "pericardial rub",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "JVP and pulsus paradoxus",
+          "bold": true
+        },
+        {
+          "text": " (tamponade), "
+        },
+        {
+          "text": "breath sounds and the trachea",
+          "bold": true
+        },
+        {
+          "text": " (pneumothorax), "
+        },
+        {
+          "text": "crepitus in the neck",
+          "bold": true
+        },
+        {
+          "text": " (rupture or pneumomediastinum), a "
+        },
+        {
+          "text": "swollen calf",
+          "bold": true
+        },
+        {
+          "text": " (DVT and PE), and the skin for zoster. Signs of heart failure, a new mitral murmur or hypotension in a suspected ACS mark a high-risk patient."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-woman",
+      "questionId": "q-cp-woman"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-hour",
+      "level": 1,
+      "text": "The first hour: ECG, troponin and a decision pathway",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cp-ecg",
+      "content": [
+        {
+          "text": "Record a "
+        },
+        {
+          "text": "12-lead ECG within 10 minutes of arrival",
+          "bold": true
+        },
+        {
+          "text": ". ST elevation, or an equivalent (posterior changes, Sgarbossa-positive LBBB, de Winter), goes straight to the reperfusion pathway (see the STEMI note). Repeat the ECG when the pain returns or changes, and at 15 to 30 minute intervals if the first is non-diagnostic but suspicion is high. Add "
+        },
+        {
+          "text": "V7 to V9",
+          "bold": true
+        },
+        {
+          "text": " for ST depression in V1 to V3, and right-sided leads in an inferior infarct. A "
+        },
+        {
+          "text": "normal ECG does not exclude ACS",
+          "bold": true
+        },
+        {
+          "text": ": many NSTEMIs start with one."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-troponin",
+      "content": [
+        {
+          "text": "Use "
+        },
+        {
+          "text": "high-sensitivity cardiac troponin (hs-cTn)",
+          "bold": true
+        },
+        {
+          "text": " where it exists. Take blood at arrival and again at "
+        },
+        {
+          "text": "1 hour",
+          "bold": true
+        },
+        {
+          "text": " (ESC 0/1-hour algorithm, the preferred route in ESC 2023) or "
+        },
+        {
+          "text": "2 hours",
+          "bold": true
+        },
+        {
+          "text": " (0/2-hour). The algorithm sorts patients into rule-out, rule-in and an observe zone using cut-offs specific to each assay; a very low value at arrival rules out alone only if the pain began "
+        },
+        {
+          "text": "more than 3 hours",
+          "bold": true
+        },
+        {
+          "text": " earlier. The cut-offs, and what to do in each zone, are in the NSTE-ACS note. Infarction means a "
+        },
+        {
+          "text": "rise or fall",
+          "bold": true
+        },
+        {
+          "text": ": one raised value is injury, not yet infarction."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-troponin-trap",
+      "title": "Where people go wrong: a raised troponin means MI",
+      "content": [
+        {
+          "text": "Troponin shows "
+        },
+        {
+          "text": "myocardial injury, not its cause",
+          "bold": true
+        },
+        {
+          "text": ". It rises in PE, myocarditis, sepsis, heart failure, fast arrhythmias, dissection, stroke and chronic kidney disease. In kidney disease the baseline is often chronically above the 99th percentile and stable. The question is not \"is it raised?\" but \"is it "
+        },
+        {
+          "text": "changing",
+          "bold": true
+        },
+        {
+          "text": ", and is there "
+        },
+        {
+          "text": "ischaemia",
+          "bold": true
+        },
+        {
+          "text": "?\" A stable raised value with no ischaemic story calls for the cause, not for heparin and angiography."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-heart",
+      "caption": "The HEART score: 0 to 2 points for each letter, total 0 to 10",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "0 points",
+        "1 point",
+        "2 points"
+      ],
+      "rows": [
+        {
+          "id": "r-h",
+          "cells": [
+            "History",
+            "Slightly suspicious",
+            "Moderately suspicious",
+            "Highly suspicious"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "ECG",
+            "Normal",
+            "Non-specific repolarisation change (bundle branch block, LVH, digoxin effect)",
+            "Significant ST deviation"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "Age",
+            "Under 45",
+            "45 to 64",
+            "65 or over"
+          ]
+        },
+        {
+          "id": "r-r",
+          "cells": [
+            "Risk factors",
+            "None known",
+            "1 or 2 (or obesity)",
+            "3 or more, or known atherosclerotic disease"
+          ]
+        },
+        {
+          "id": "r-t",
+          "cells": [
+            "Troponin",
+            "At or below the normal limit",
+            "1 to 3 times the normal limit",
+            "More than 3 times the normal limit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-pathways",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "clinical decision pathway",
+          "bold": true
+        },
+        {
+          "text": " joins the score to serial troponins so the decision is the same whoever is on duty. In the "
+        },
+        {
+          "text": "HEART pathway",
+          "bold": true
+        },
+        {
+          "text": ", a score of "
+        },
+        {
+          "text": "0 to 3 with negative serial troponins",
+          "bold": true
+        },
+        {
+          "text": " is low risk: the 30-day risk of death or major cardiac event is under about 1%, and the patient can go home without stress testing (AHA/ACC 2021 accepts this, as it does EDACS, ADAPT and the ESC 0/1-hour route). A score of "
+        },
+        {
+          "text": "4 to 6",
+          "bold": true
+        },
+        {
+          "text": " is intermediate: observe and test further. "
+        },
+        {
+          "text": "7 to 10",
+          "bold": true
+        },
+        {
+          "text": " is high: treat as ACS and plan early angiography. "
+        },
+        {
+          "text": "TIMI and GRACE",
+          "bold": true
+        },
+        {
+          "text": " are built for confirmed ACS; do not use them to decide whether undifferentiated chest pain is ACS."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-troponin",
+      "questionId": "q-cp-troponin"
+    },
+    {
+      "type": "india",
+      "id": "b-cp-india-troponin",
+      "content": [
+        {
+          "text": "Many Indian hospitals have no hs-troponin. A "
+        },
+        {
+          "text": "qualitative card (point-of-care) troponin",
+          "bold": true
+        },
+        {
+          "text": " is often what is on the shelf, and an early negative card is the commonest false reassurance. Older, less sensitive assays need a "
+        },
+        {
+          "text": "second sample at 3 to 6 hours",
+          "bold": true
+        },
+        {
+          "text": " after arrival, and a negative card early after pain onset proves nothing. When the ECG or story is worrying, give aspirin, repeat the ECG, and refer rather than wait. ICMR's Standard Treatment Workflow for chest pain sets out the same steps for primary and secondary care: ECG at first contact, aspirin when ACS is suspected, and early referral."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflows (chest pain, ACS), 2019",
+        "ESC 2023 Guidelines for the management of acute coronary syndromes"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-heart",
+      "questionId": "q-cp-heart"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-next",
+      "level": 1,
+      "text": "After the first hour: chase the other killers, test, decide where to go",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-dissection",
+      "content": [
+        {
+          "text": "Go after "
+        },
+        {
+          "text": "dissection",
+          "bold": true
+        },
+        {
+          "text": " when the pain is abrupt and tearing, goes to the back, or comes with a pulse deficit, a new diastolic murmur or a neurological deficit. Score it with the "
+        },
+        {
+          "text": "ADD-RS",
+          "bold": true
+        },
+        {
+          "text": ": 0 or 1 with a D-dimer under 500 ng/mL makes it very unlikely; 2 or 3 goes straight to CT angiography. Chase "
+        },
+        {
+          "text": "PE",
+          "bold": true
+        },
+        {
+          "text": " with Wells or the PERC rule and an age-adjusted D-dimer. Both pathways are taught in their own notes; the danger here is simply "
+        },
+        {
+          "text": "not thinking of them",
+          "bold": true
+        },
+        {
+          "text": " because the ECG looked ischaemic."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-dissection-trap",
+      "title": "Where people go wrong: lysing the dissection",
+      "content": [
+        {
+          "text": "A type A dissection can tear into the "
+        },
+        {
+          "text": "right coronary ostium",
+          "bold": true
+        },
+        {
+          "text": " and produce an inferior STEMI. Thrombolysis or full heparin then turns a surgical emergency into a fatal bleed. Before you lyse an inferior STEMI, ask for back pain, feel both radial pulses, measure BP in both arms and listen for aortic regurgitation. A widened mediastinum on the X-ray is a warning, though a normal film never excludes it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-testing",
+      "content": [
+        {
+          "text": "Once ACS is excluded or deemed unlikely, the 2021 AHA/ACC guideline asks one question: "
+        },
+        {
+          "text": "is further testing for coronary disease needed, and which test?",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Low risk",
+          "bold": true
+        },
+        {
+          "text": ": no further testing; discharge with advice and follow-up. "
+        },
+        {
+          "text": "Intermediate risk, no known coronary disease",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "CT coronary angiography",
+          "bold": true
+        },
+        {
+          "text": " (preferred in younger patients, under about 65, to see plaque and exclude obstruction) or "
+        },
+        {
+          "text": "stress imaging",
+          "bold": true
+        },
+        {
+          "text": " (echo, perfusion, MRI), chosen by local skill and the patient. "
+        },
+        {
+          "text": "Intermediate risk with known disease",
+          "bold": true
+        },
+        {
+          "text": ": stress imaging, or CT if the question is graft or stent patency. "
+        },
+        {
+          "text": "High risk",
+          "bold": true
+        },
+        {
+          "text": ": invasive angiography. Chronic stable chest pain follows the chronic coronary syndrome pathway."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-dissection",
+      "questionId": "q-cp-dissection"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cp-algorithm",
+      "title": "Acute chest pain in emergency: the first hour",
+      "nodes": [
+        {
+          "id": "n-unstable",
+          "text": "Unstable (shock, hypoxia, arrhythmia) or ST elevation on the 10-minute ECG?",
+          "branches": [
+            {
+              "label": "ST elevation or equivalent",
+              "outcome": "STEMI pathway: reperfuse; check for dissection before lysis."
+            },
+            {
+              "label": "Unstable, no ST elevation",
+              "outcome": "Resuscitate and look at once for tension pneumothorax, tamponade, massive PE and dissection: bedside echo and lung ultrasound."
+            },
+            {
+              "label": "Stable, no ST elevation",
+              "to": "n-other"
+            }
+          ]
+        },
+        {
+          "id": "n-other",
+          "text": "Does the story or examination point to dissection, PE, pneumothorax or rupture?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Follow that pathway: ADD-RS and CT angiography; Wells or PERC and CTPA; chest X-ray or lung ultrasound; CT with oral contrast."
+            },
+            {
+              "label": "No",
+              "to": "n-trop"
+            }
+          ]
+        },
+        {
+          "id": "n-trop",
+          "text": "Possible ACS: hs-troponin at 0 and 1 hour (or 2 hours) with a decision pathway.",
+          "branches": [
+            {
+              "label": "Rule-in, or HEART 7 to 10",
+              "outcome": "Treat as NSTE-ACS; angiography by risk."
+            },
+            {
+              "label": "Observe zone, or HEART 4 to 6",
+              "outcome": "Third troponin at 3 hours, echo, then CT coronary angiography or stress imaging."
+            },
+            {
+              "label": "Rule-out and HEART 0 to 3",
+              "outcome": "Low risk: no routine further testing; look for a noncardiac cause and arrange follow-up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-discharge-trap",
+      "title": "Where people go wrong: discharged with nothing",
+      "content": [
+        {
+          "text": "\"Not an ACS\" is not a diagnosis. A patient sent home after a negative troponin pair still needs a "
+        },
+        {
+          "text": "named next step",
+          "bold": true
+        },
+        {
+          "text": ": a likely cause (reflux, chest wall), the return advice (pain at rest lasting more than 15 minutes, pain with breathlessness or fainting), and, if intermediate risk, a booked test. In the 2021 guideline, shared decision-making with the patient is part of the plan."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cp-lesson",
+      "title": "Chest pain at 11 pm in a district hospital",
+      "minutes": 6,
+      "reason": "Undifferentiated chest pain is a run of decisions in order: exclude the killers, read the ECG, score the risk with serial troponins, then decide where the patient goes. Doing it once on one patient teaches the order better than reading it.",
+      "intro": "Take one patient from the triage desk to a decision, making each call in turn.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "48-year-old man",
+          "bold": true
+        },
+        {
+          "text": " who smokes and has hypertension has had "
+        },
+        {
+          "text": "central chest tightness for 4 hours",
+          "bold": true
+        },
+        {
+          "text": ", now settling. BP 146/88 mmHg in both arms, pulse 84, SpO2 97%. The chest is clear and the calves are soft."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-clues",
+          "prompt": "Before the ECG, sort these findings: which would send you after a killer other than ACS?",
+          "hint": "Ask which finding points to a specific non-coronary emergency.",
+          "why": [
+            {
+              "text": "A BP gap between the arms points to dissection, a swollen calf with hypoxia to PE, and neck crepitus after vomiting to rupture. Exertional tightness and sweating point to ACS itself."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-other",
+              "label": "Chase another killer"
+            },
+            {
+              "id": "bin-acs",
+              "label": "Fits ACS"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-bp-gap",
+              "text": "Systolic BP 30 mmHg lower in the left arm",
+              "bin": "bin-other",
+              "why": "An inter-arm BP difference is a high-risk feature for dissection (ADD-RS)."
+            },
+            {
+              "id": "it-calf",
+              "text": "A swollen left calf and SpO2 89%",
+              "bin": "bin-other",
+              "why": "Points to DVT with PE."
+            },
+            {
+              "id": "it-crepitus",
+              "text": "Crackling under the skin of the neck after a night of vomiting",
+              "bin": "bin-other",
+              "why": "Subcutaneous emphysema after vomiting suggests oesophageal rupture."
+            },
+            {
+              "id": "it-exertion",
+              "text": "Tightness that began while climbing stairs",
+              "bin": "bin-acs",
+              "why": "Exertional pressure is the classic ischaemic story."
+            },
+            {
+              "id": "it-sweat",
+              "text": "Sweating and nausea with the pain",
+              "bin": "bin-acs",
+              "why": "Accompanying features that raise the probability of ACS."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ecg",
+          "prompt": "None of the other clues is present. His ECG at 6 minutes shows sinus rhythm with no ST deviation. What now?",
+          "hint": "A normal first ECG changes less than it seems.",
+          "why": [
+            {
+              "text": "A normal ECG does not exclude NSTE-ACS. Take an hs-troponin now and at 1 hour, and repeat the ECG if pain returns."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-home",
+              "text": "Normal ECG: discharge with an antacid",
+              "why": "Many NSTEMIs start with a normal ECG; he has a high-risk story."
+            },
+            {
+              "id": "op-trop",
+              "text": "hs-troponin now and at 1 hour, repeat ECG with any pain",
+              "right": true
+            },
+            {
+              "id": "op-lysis",
+              "text": "Thrombolyse because the story is typical",
+              "why": "Lysis is for ST elevation or an equivalent, not for a normal ECG."
+            },
+            {
+              "id": "op-tmt",
+              "text": "Treadmill test tonight",
+              "why": "No stress test before ACS is excluded by troponin; exercising a possible NSTEMI is unsafe."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-heart",
+          "prompt": "Both troponins are below the rule-out cut-off. Score his HEART: moderately suspicious story, normal ECG, age 48, two risk factors, normal troponin.",
+          "hint": "History 1, ECG 0, age 1, risk factors 1, troponin 0.",
+          "why": [
+            {
+              "text": "HEART 3",
+              "bold": true
+            },
+            {
+              "text": ": low risk. With negative serial troponins the 30-day risk is under about 1%."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-3",
+              "text": "3: low risk",
+              "right": true
+            },
+            {
+              "id": "op-5",
+              "text": "5: intermediate risk",
+              "why": "Age 48 scores 1, not 2; two risk factors score 1."
+            },
+            {
+              "id": "op-1",
+              "text": "1: very low risk",
+              "why": "Age 45 to 64 scores 1 and his story scores 1."
+            },
+            {
+              "id": "op-7",
+              "text": "7: high risk",
+              "why": "High risk needs ST deviation, a raised troponin or many points elsewhere."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-plan",
+          "prompt": "Put his discharge plan in order.",
+          "hint": "Explain first, then the safety net, then the follow-up.",
+          "why": [
+            {
+              "text": "Low-risk chest pain needs no routine stress test, but the patient leaves with an explanation, clear return advice and follow-up for his risk factors."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-explain",
+              "text": "Explain the result and the likely cause"
+            },
+            {
+              "id": "o-return",
+              "text": "Return at once for rest pain over 15 minutes, breathlessness or fainting"
+            },
+            {
+              "id": "o-risk",
+              "text": "Start work on smoking and blood pressure"
+            },
+            {
+              "id": "o-review",
+              "text": "Clinic review within 1 to 2 weeks"
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Exclude the other killers first: a BP gap between the arms (dissection), a swollen calf with hypoxia (PE), neck crepitus after vomiting (rupture). A normal first ECG does not exclude ACS, so take hs-troponin at 0 and 1 hour and repeat the ECG with any pain. A HEART score of 0 to 3 with negative serial troponins is low risk: discharge without routine stress testing, with an explanation, return advice and follow-up for risk factors."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-discharge",
+      "questionId": "q-cp-discharge"
+    },
+    {
+      "type": "summary",
+      "id": "b-cp-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": [
+            {
+              "text": "Exclude six killers first: ACS, dissection, PE, tension pneumothorax, tamponade, oesophageal rupture."
+            }
+          ]
+        },
+        {
+          "id": "p-2",
+          "text": [
+            {
+              "text": "Say cardiac, possibly cardiac or noncardiac. Never \"atypical\"."
+            }
+          ]
+        },
+        {
+          "id": "p-3",
+          "text": [
+            {
+              "text": "No single feature rules ACS out; pleuritic, positional, sharp and reproducible pain only lower the odds."
+            }
+          ]
+        },
+        {
+          "id": "p-4",
+          "text": [
+            {
+              "text": "Relief by a nitrate or antacid sorts nothing: oesophageal spasm eases with nitrates."
+            }
+          ]
+        },
+        {
+          "id": "p-5",
+          "text": [
+            {
+              "text": "ECG within 10 minutes; a normal ECG does not exclude ACS. Add V7 to V9 and right-sided leads when needed."
+            }
+          ]
+        },
+        {
+          "id": "p-6",
+          "text": [
+            {
+              "text": "hs-troponin at 0 and 1 hour (or 2 hours); a single very low value rules out only if pain began over 3 hours ago."
+            }
+          ]
+        },
+        {
+          "id": "p-7",
+          "text": [
+            {
+              "text": "Troponin shows injury, not its cause; infarction needs a rise or fall with ischaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-8",
+          "text": [
+            {
+              "text": "HEART 0 to 3 with negative serial troponins: under about 1% 30-day risk; home without stress testing."
+            }
+          ]
+        },
+        {
+          "id": "p-9",
+          "text": [
+            {
+              "text": "Intermediate risk with no known disease: CT coronary angiography or stress imaging. High risk: angiography."
+            }
+          ]
+        },
+        {
+          "id": "p-10",
+          "text": [
+            {
+              "text": "Check both arms before lysing an inferior STEMI: a type A dissection can occlude the right coronary."
+            }
+          ]
+        },
+        {
+          "id": "p-11",
+          "text": [
+            {
+              "text": "Boerhaave: vomiting, chest pain, surgical emphysema; CT with oral contrast; nil by mouth, antibiotics, surgeons."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cp-killer",
+      "stem": "A 52-year-old man has severe lower chest pain that began during forceful vomiting after a wedding feast. He is sweaty, with pulse 118 and BP 100/64 mmHg. There is crackling under the skin above the left clavicle. The ECG shows sinus tachycardia only. Which test confirms the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serial hs-troponin"
+        },
+        {
+          "key": "B",
+          "text": "CT of the chest with oral water-soluble contrast"
+        },
+        {
+          "key": "C",
+          "text": "Upper GI endoscopy"
+        },
+        {
+          "key": "D",
+          "text": "Barium swallow"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Chest pain and sweating make ACS the reflex. But pain after forceful vomiting with neck crepitus is a tear, and troponin would only delay the diagnosis.",
+          "C": "Endoscopy looks at the oesophagus directly, so it feels like the best view. Insufflating air into a perforated oesophagus can widen the tear and worsen the leak; it is not the first test.",
+          "D": "A contrast swallow does show a leak, but barium spilling into the mediastinum causes a severe inflammatory reaction. Water-soluble contrast is used, best as part of CT."
+        },
+        "whyRight": "Vomiting, severe chest pain and subcutaneous emphysema is **Mackler's triad** of oesophageal rupture (Boerhaave). **CT with oral water-soluble contrast** shows mediastinal air, fluid and the leak. Keep nil by mouth, start broad-spectrum antibiotics and call the surgeons.",
+        "memoryCues": [
+          "Vomit, pain, crackle: Boerhaave.",
+          "Water-soluble contrast, never barium, when a leak is suspected."
+        ],
+        "allOptions": {
+          "A": "For ACS; this story is a tear.",
+          "B": "Correct: CT with oral water-soluble contrast.",
+          "C": "Not first; air can extend the tear.",
+          "D": "Barium in the mediastinum harms."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "Harrison's 21e, Diseases of the Esophagus"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chest-pain",
+        "boerhaave"
+      ],
+      "teaches": [
+        "b-cp-boerhaave",
+        "b-cp-killers"
+      ]
+    },
+    {
+      "id": "q-cp-nitrate",
+      "stem": "A 45-year-old woman has 20 minutes of crushing retrosternal pain. It eases within 3 minutes of a sublingual nitrate. Her first ECG is normal. What does the response to nitrate tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The pain is cardiac; start the ACS pathway on that basis"
+        },
+        {
+          "key": "B",
+          "text": "The pain is oesophageal spasm, since spasm responds faster"
+        },
+        {
+          "key": "C",
+          "text": "Very little: both ischaemia and oesophageal spasm ease with nitrates"
+        },
+        {
+          "key": "D",
+          "text": "It rules out aortic dissection"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Nitrates dilate coronary arteries, so relief feels like proof. But they also relax oesophageal smooth muscle, and ischaemic pain waxes and wanes on its own.",
+          "B": "Spasm does respond to nitrates, which is why it is confused with angina. But speed of relief does not separate them.",
+          "D": "Dissection pain is not reliably changed by a nitrate either way, and the response cannot rule it out."
+        },
+        "whyRight": "Relief after a nitrate (or an antacid) **does not sort cardiac from oesophageal pain**. Oesophageal spasm relaxes with nitrates, and ischaemic pain can ease by chance. She still needs serial ECGs and hs-troponin, and a decision pathway.",
+        "memoryCues": [
+          "The drug test is no test.",
+          "Spasm and angina both melt with nitrate."
+        ],
+        "allOptions": {
+          "A": "Relief does not prove ischaemia.",
+          "B": "Speed does not separate them.",
+          "C": "Correct: the response is not diagnostic.",
+          "D": "No bearing on dissection."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "chest-pain",
+        "nitrate"
+      ],
+      "teaches": [
+        "b-cp-relief-trap"
+      ]
+    },
+    {
+      "id": "q-cp-features",
+      "stem": "Which feature of chest pain raises the probability of acute coronary syndrome the most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pain reproduced by pressing on the sternum"
+        },
+        {
+          "key": "B",
+          "text": "Radiation to both arms"
+        },
+        {
+          "key": "C",
+          "text": "Sharp, stabbing pain"
+        },
+        {
+          "key": "D",
+          "text": "Pain worse on deep inspiration"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tenderness feels like proof of chest wall pain. It lowers the probability but does not remove it: some patients with reproducible pain still have an ACS.",
+          "C": "Sharp pain sounds alarming, so it can feel cardiac. In studies it lowers the probability of ACS.",
+          "D": "Pleuritic pain hurts a lot and feels serious, but it lowers the odds of ACS and points to pleura, pericardium or PE."
+        },
+        "whyRight": "Of the features of the story, **radiation to both arms (or to the right arm)** raises the probability of ACS most. Pleuritic, positional, sharp and reproducible pain lower it, but none rules ACS out on its own.",
+        "memoryCues": [
+          "Both arms: think heart.",
+          "Pleuritic, positional, pressing, piercing: lower odds, not zero."
+        ],
+        "allOptions": {
+          "A": "Lowers the probability.",
+          "B": "Correct: raises it most.",
+          "C": "Lowers the probability.",
+          "D": "Lowers the probability."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "chest-pain",
+        "history"
+      ],
+      "teaches": [
+        "b-cp-features"
+      ]
+    },
+    {
+      "id": "q-cp-woman",
+      "stem": "A 67-year-old woman with type 2 diabetes and kidney disease comes with 2 hours of breathlessness, nausea and tiredness. She denies chest pain. Pulse 96, BP 150/90 mmHg, SpO2 95%. How should she be managed first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As possible ACS: ECG within 10 minutes and hs-troponin"
+        },
+        {
+          "key": "B",
+          "text": "As a likely chest infection: chest X-ray and antibiotics"
+        },
+        {
+          "key": "C",
+          "text": "As anxiety, since she has no chest pain"
+        },
+        {
+          "key": "D",
+          "text": "As uraemic gastritis: a proton pump inhibitor and review"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Breathlessness points to the lungs, and infection is common in diabetes. But with no fever or cough, an anginal equivalent must be excluded first.",
+          "C": "No chest pain feels reassuring. But older women with diabetes and kidney disease often present with breathlessness and fatigue alone.",
+          "D": "Nausea and kidney disease suggest the gut. That diagnosis comes after an ECG and troponin, not before."
+        },
+        "whyRight": "Women, older adults and people with diabetes or kidney disease often present with **breathlessness, nausea or fatigue** rather than chest pain. Treat this as **possible ACS**: ECG within 10 minutes and hs-troponin. Remember that troponin can be chronically raised in kidney disease, so look for a change.",
+        "memoryCues": [
+          "No pain is not no infarct.",
+          "Breathless, diabetic, older: ECG first."
+        ],
+        "allOptions": {
+          "A": "Correct: anginal equivalent until shown otherwise.",
+          "B": "Not before ACS is excluded.",
+          "C": "A dangerous label.",
+          "D": "Not before ACS is excluded."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "chest-pain",
+        "women",
+        "diabetes"
+      ],
+      "teaches": [
+        "b-cp-groups"
+      ]
+    },
+    {
+      "id": "q-cp-troponin",
+      "stem": "A 70-year-old man on haemodialysis has 30 minutes of chest discomfort, now gone. ECG unchanged from old tracings. hs-troponin T is 48 ng/L at arrival and 49 ng/L at 1 hour; his last routine value was 46 ng/L. What is the best reading of this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NSTEMI: the value is above the 99th percentile"
+        },
+        {
+          "key": "B",
+          "text": "Chronic myocardial injury from kidney disease, with no acute rise"
+        },
+        {
+          "key": "C",
+          "text": "Type 2 myocardial infarction"
+        },
+        {
+          "key": "D",
+          "text": "The test is invalid in dialysis patients"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The value is above the upper reference limit, and a raised troponin with chest pain sounds like NSTEMI. But infarction needs a rise or fall; this one is flat and matches his baseline.",
+          "C": "Type 2 MI is infarction from supply-demand mismatch. It still needs a rising or falling troponin, which he does not have.",
+          "D": "Kidney disease raises the baseline, but hs-troponin keeps its value if you look for change. The test is not invalid."
+        },
+        "whyRight": "A troponin above the 99th percentile that is **stable** and matches the patient's baseline is **chronic myocardial injury**, common in kidney disease. Infarction needs a **rise or fall** with ischaemia. He still needs a clinical judgement and follow-up, but not treatment as NSTEMI on these numbers.",
+        "memoryCues": [
+          "Not the value, the change.",
+          "Flat and high in dialysis: chronic injury."
+        ],
+        "allOptions": {
+          "A": "No rise or fall.",
+          "B": "Correct: chronic injury.",
+          "C": "Also needs a change.",
+          "D": "Valid; interpret the delta."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "Fourth Universal Definition of Myocardial Infarction (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chest-pain",
+        "troponin"
+      ],
+      "teaches": [
+        "b-cp-troponin-trap",
+        "b-cp-troponin"
+      ]
+    },
+    {
+      "id": "q-cp-heart",
+      "stem": "A 58-year-old woman has a moderately suspicious story of chest pressure. Her ECG shows non-specific repolarisation change. She has hypertension and diabetes and no known coronary disease. hs-troponin is normal at 0 and 1 hour. What is her HEART score and its usual meaning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3: low risk, home without further testing"
+        },
+        {
+          "key": "B",
+          "text": "4: intermediate risk, further assessment such as CT coronary angiography"
+        },
+        {
+          "key": "C",
+          "text": "6: high risk, early angiography"
+        },
+        {
+          "key": "D",
+          "text": "2: very low risk, no follow-up"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two normal troponins and no known disease feel low risk. But her history scores 1, ECG 1, age 1 and risk factors 1: that is 4, not 3.",
+          "C": "The non-specific ECG and two risk factors feel worrying. But high risk on HEART starts at 7, and she scores 4.",
+          "D": "Normal troponins tempt you to count only them. Every other letter scores here."
+        },
+        "whyRight": "History 1 + ECG 1 + age (45 to 64) 1 + risk factors (1 or 2) 1 + troponin 0 = **HEART 4: intermediate risk**. AHA/ACC 2021 suggests further testing, such as CT coronary angiography or stress imaging, often before or soon after discharge.",
+        "memoryCues": [
+          "0 to 3 home, 4 to 6 test, 7 to 10 treat.",
+          "Each letter scores 0, 1 or 2."
+        ],
+        "allOptions": {
+          "A": "Miscount; she scores 4.",
+          "B": "Correct: 4, intermediate.",
+          "C": "High risk starts at 7.",
+          "D": "Miscount."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain"
+          },
+          {
+            "source": "Six AJ, Backus BE, Kelder JC. HEART score. Neth Heart J 2008"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chest-pain",
+        "heart-score"
+      ],
+      "teaches": [
+        "b-cp-heart",
+        "b-cp-pathways"
+      ]
+    },
+    {
+      "id": "q-cp-dissection",
+      "stem": "A 61-year-old hypertensive man has sudden chest pain going through to his back. ECG: 2 mm ST elevation in II, III and aVF. BP 168/96 mmHg in the right arm and 128/80 mmHg in the left. The nearest cath lab is 3 hours away. What should you do before giving a fibrinolytic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing: inferior STEMI with PCI over 120 minutes away needs lysis now"
+        },
+        {
+          "key": "B",
+          "text": "Image the aorta first: dissection can cause an inferior STEMI"
+        },
+        {
+          "key": "C",
+          "text": "Give heparin and wait for troponin"
+        },
+        {
+          "key": "D",
+          "text": "Give a beta-blocker and lyse once the BP is under 140"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 120-minute rule is right for STEMI, and the ECG is real. But back pain with an arm BP gap points to a type A dissection involving the right coronary, and lysis would be fatal.",
+          "C": "Heparin feels like a safe middle path. In a dissection full anticoagulation is also dangerous, and troponin does not answer the question.",
+          "D": "Lowering BP is part of treating dissection, so this feels thorough. But the problem is the diagnosis, not the pressure: lysis is contraindicated if it is a dissection."
+        },
+        "whyRight": "Abrupt pain to the back with a **40 mmHg BP difference** between the arms is a **high-risk dissection picture**. A type A dissection can occlude the right coronary ostium and produce inferior ST elevation. **Image the aorta** (bedside echo, CT angiography) before any lytic or anticoagulant.",
+        "memoryCues": [
+          "Back pain plus inferior STEMI: feel both arms.",
+          "Never lyse a dissection."
+        ],
+        "allOptions": {
+          "A": "Lysis could be fatal here.",
+          "B": "Correct: exclude dissection first.",
+          "C": "Anticoagulation is also dangerous.",
+          "D": "Wrong problem; lysis still contraindicated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "ESC 2024 Guidelines for peripheral arterial and aortic diseases"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "chest-pain",
+        "dissection"
+      ],
+      "teaches": [
+        "b-cp-dissection-trap",
+        "b-cp-dissection"
+      ]
+    },
+    {
+      "id": "q-cp-discharge",
+      "stem": "A 39-year-old man with no risk factors has chest pain judged possibly cardiac. ECG is normal and hs-troponin is below the rule-out threshold at 0 and 1 hour. HEART score 2. Which plan fits the 2021 AHA/ACC guideline?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Admit for a treadmill test before discharge"
+        },
+        {
+          "key": "B",
+          "text": "Discharge without routine further cardiac testing, with an explanation, return advice and follow-up"
+        },
+        {
+          "key": "C",
+          "text": "CT coronary angiography before discharge"
+        },
+        {
+          "key": "D",
+          "text": "Start aspirin and a statin for presumed angina"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Testing before discharge feels safer. In low-risk patients routine stress testing finds few true positives and many false ones, and leads to needless angiography.",
+          "C": "CT coronary angiography is the right test for intermediate risk with no known disease. He is low risk, so routine testing is not advised.",
+          "D": "Starting treatment feels protective. But nothing points to coronary disease, and a label of angina has consequences."
+        },
+        "whyRight": "A low-risk patient (HEART 0 to 3 with negative serial troponins) has under about 1% 30-day risk. AHA/ACC 2021 advises **no routine further testing**; send home with a likely cause, **clear return advice** and follow-up.",
+        "memoryCues": [
+          "Low risk: home, with a plan.",
+          "Testing the low-risk finds false positives."
+        ],
+        "allOptions": {
+          "A": "Not routine for low risk.",
+          "B": "Correct.",
+          "C": "For intermediate risk.",
+          "D": "No indication."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chest Discomfort"
+          },
+          {
+            "source": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chest-pain",
+        "disposition"
+      ],
+      "teaches": [
+        "b-cp-testing",
+        "b-cp-pathways"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cp-six",
+      "front": "The six chest pain causes that kill within hours?",
+      "back": "ACS, aortic dissection, PE, tension pneumothorax, cardiac tamponade, oesophageal rupture.",
+      "sourceBlockId": "b-cp-frame",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-atypical",
+      "front": "How does AHA/ACC 2021 say to describe chest pain?",
+      "back": "Cardiac, possibly cardiac, or noncardiac. Do not use \"atypical\".",
+      "sourceBlockId": "b-cp-words",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-mackler",
+      "front": "Mackler's triad of Boerhaave?",
+      "back": "Vomiting, lower chest pain, subcutaneous emphysema. Confirm with CT and oral water-soluble contrast.",
+      "sourceBlockId": "b-cp-boerhaave",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-nitrate",
+      "front": "Does relief by nitrate prove cardiac pain?",
+      "back": "No. Oesophageal spasm also eases with nitrates; antacid relief proves nothing either.",
+      "sourceBlockId": "b-cp-relief-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-zoster",
+      "front": "Burning band of one-sided chest pain, normal ECG and troponin?",
+      "back": "Think pre-eruptive herpes zoster; the rash can follow days later.",
+      "sourceBlockId": "b-cp-zoster-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cp-raise",
+      "front": "Story feature that raises ACS probability most?",
+      "back": "Radiation to both arms or the right arm (exertional pain and sweating also raise it).",
+      "sourceBlockId": "b-cp-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-lower",
+      "front": "Features that lower ACS probability?",
+      "back": "Pleuritic, positional, sharp, reproduced by palpation. They lower, never exclude.",
+      "sourceBlockId": "b-cp-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-equivalents",
+      "front": "Who presents with anginal equivalents?",
+      "back": "Women, the elderly, diabetes, kidney disease: breathlessness, fatigue, nausea, indigestion.",
+      "sourceBlockId": "b-cp-groups",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-ecg",
+      "front": "Time to ECG in acute chest pain?",
+      "back": "Within 10 minutes of arrival; repeat with recurrent pain.",
+      "sourceBlockId": "b-cp-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-3h",
+      "front": "When can a single hs-troponin rule out MI?",
+      "back": "Only if very low and the pain began more than 3 hours before.",
+      "sourceBlockId": "b-cp-troponin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-injury",
+      "front": "Raised but flat troponin in dialysis?",
+      "back": "Chronic myocardial injury; infarction needs a rise or fall with ischaemia.",
+      "sourceBlockId": "b-cp-troponin-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-heart-bands",
+      "front": "HEART score bands?",
+      "back": "History, ECG, Age, Risk factors, Troponin, 0 to 2 each. 0 to 3 low (home if serial troponins negative); 4 to 6 intermediate (test); 7 to 10 high (treat as ACS). Not TIMI or GRACE, which are for confirmed ACS.",
+      "sourceBlockId": "b-cp-pathways",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-ccta",
+      "front": "Intermediate-risk chest pain, no known CAD, under 65: test?",
+      "back": "CT coronary angiography (or stress imaging).",
+      "sourceBlockId": "b-cp-testing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-inferior-dissection",
+      "front": "Inferior STEMI with back pain and an arm BP gap?",
+      "back": "Suspect type A dissection into the right coronary; image the aorta before lysis.",
+      "sourceBlockId": "b-cp-dissection-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-discharge",
+      "front": "What must a low-risk chest pain patient leave with?",
+      "back": "A likely cause, clear return advice (rest pain over 15 minutes, breathlessness, fainting) and follow-up.",
+      "sourceBlockId": "b-cp-discharge-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cp-card-trop",
+      "front": "Early negative qualitative card troponin?",
+      "back": "Not reassuring; repeat at 3 to 6 hours or refer if the story or ECG worries you.",
+      "sourceBlockId": "b-cp-india-troponin",
+      "kind": "manual"
+    }
+  ]
+}

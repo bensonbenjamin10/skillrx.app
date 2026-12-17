@@ -43,3 +43,20 @@ arrow)." The same patient had a left tubo-ovarian abscess; only the right endome
 8. Endometriosis prevalence "about 1 in 10".
 9. Prolactin q: risperidone and switch to aripiprazole (Endocrine Society hyperprolactinaemia 2011 suggests switching
    or adding aripiprazole if safe).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: (1) POI per ESHRE/ASRM 2024: 4 months of disordered cycles plus one FSH above 25 IU/L (repeat only if in
+doubt); work-up 21-hydroxylase antibodies and TSH (routine TPO antibodies not advised); algorithm and key point
+updated. (2) Genital TB: the ICMR Standard Treatment Workflow (2022) treats any positive smear, culture, Xpert/NAAT or
+granuloma histology as definite FGTB, says no menstrual blood for NAAT, and counts laparoscopic findings with suspicion
+as "probable FGTB" needing treatment. So the claim "advise against treating on a laparoscopic look" was wrong and is
+removed; the text now warns against an in-house PCR alone (Grace et al., IJMR 2017: high false positivity). Block,
+card and sources updated. (3) CAIS: gonads "usually" removed after puberty, "small" cancer risk. (4) Dysmenorrhoea
+question reference changed to ACOG Committee Opinion 760 (2018). (5) Endometrioma alt and caption now describe the
+visible fluid-fluid level. Picture: sha256 matches, licence "CC BY".
+
+Verify list, checked:
+1. Kept. 2. Done (ESHRE 2024, PMC11631070). 3. Kept (ES 2017 FHA). 4. Kept (FIGO 2018).
+5. Confirmed: FOGSI GCPR on AUB: endometrial assessment over 40, or under 40 at risk (Grade A).
+6. Replaced as above. 7. Kept (ESHRE 2022). 8. Kept. 9. Kept (ES 2011 hyperprolactinaemia: switch with psychiatrist).

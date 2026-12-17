@@ -39,3 +39,19 @@ the incidental renal cyst is named in the alt text and caption.
 7. India block: Thakur V et al, J Gastroenterol Hepatol 2004 citation; "India has the largest number of children with
    thalassaemia major in the world".
 8. Skin pigmentation "from melanin more than iron".
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against EASL 2022 (J Hepatol 2022;77:479), ACG 2019 (Kowdley) and BSH 2018. Fixed:
+- Venesection targets (`b-hc-venesect`, `q-hc-target`, `c-hc-target`, summary): EASL 2022 induction target is ferritin
+  50 micrograms/L, not lower (ACG 2019 accepts 50 to 100); maintenance 50 to 100. EASL 2022 advises against steering
+  treatment by TSAT, so "TSAT below 50%" removed.
+- `b-hc-tsat`: added EASL 2022 sex-specific TSAT (above 45% women, above 50% men).
+- India source: Thakur V, Guptan RC, Hashmi AZ, Sakhuja P, Malhotra V, Sarin SK. J Gastroenterol Hepatol 2004;19:86-90
+  (confirmed via IAS repository and WJG 2007 reference list); shortened to fit the 120-character limit.
+Confirmed: Verify 1, 3, 4 (ferritin >1000 or abnormal enzymes for staging), 5, 8. Verify 6 kept as "several-fold".
+Verify 7 thalassaemia claim is the widely quoted NHM statement; kept. Consistent with cirrhosis (TSAT >45% then HFE) and
+hb-thalassaemia (chelation).
+Picture: re-downloaded from S3, sha256 matches, 750 x 582, licence CC BY (S3 .json). Looked at it: dark liver
+(yellow arrow), grey spleen (green arrowhead), bright 8.4 cm right upper-pole renal cyst (star), as the source caption
+says. Alt and caption accurate.

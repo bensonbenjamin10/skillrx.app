@@ -1,0 +1,1441 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "vertigo-dizziness-approach",
+    "title": "The dizzy patient: TiTrATE, HINTS and BPPV",
+    "book": "harrisons-21e",
+    "chapter": 22,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 14
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Vertigo",
+      "HINTS exam",
+      "HINTS-plus",
+      "BPPV",
+      "Dix-Hallpike",
+      "Epley manoeuvre",
+      "Vestibular neuritis",
+      "TiTrATE"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 159,
+      "to": 161
+    },
+    "guidelines": [
+      "GRACE-3: acute dizziness and vertigo in the emergency department (SAEM, 2023)",
+      "AAO-HNSF Clinical Practice Guideline: BPPV (update) 2017",
+      "Bárány Society diagnostic criteria (vestibular migraine 2012, Ménière disease 2015)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-vtg-titrate",
+    "q-vtg-dix"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vtg-frame",
+      "level": 1,
+      "text": "What kind of dizzy? Timing and triggers first",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-words",
+      "content": [
+        {
+          "text": "\"Dizzy\" can mean a spinning room, a feeling of about to faint, unsteadiness on the feet, or a vague muzziness. Patients are "
+        },
+        {
+          "text": "inconsistent about which word they use",
+          "bold": true
+        },
+        {
+          "text": ", and the word predicts the cause poorly. A stroke can feel like light-headedness; a cardiac arrhythmia can feel like spinning. So ask less about what it feels like and more about "
+        },
+        {
+          "text": "when it started, how long it lasts, and what brings it on",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vtg-titrate",
+      "caption": "TiTrATE: Timing and Triggers sort dizziness into syndromes",
+      "rowHeaders": true,
+      "columns": [
+        "Syndrome",
+        "Pattern",
+        "Common causes",
+        "Dangerous causes"
+      ],
+      "rows": [
+        {
+          "id": "r-avs",
+          "cells": [
+            [
+              {
+                "text": "Acute vestibular syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Continuous vertigo for days, nausea, nystagmus, unsteady gait"
+              }
+            ],
+            [
+              {
+                "text": "Vestibular neuritis, labyrinthitis"
+              }
+            ],
+            [
+              {
+                "text": "Posterior circulation stroke (cerebellum, brainstem)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t-evs",
+          "cells": [
+            [
+              {
+                "text": "Triggered episodic"
+              }
+            ],
+            [
+              {
+                "text": "Seconds to a minute, set off by a head movement or by standing"
+              }
+            ],
+            [
+              {
+                "text": "BPPV; orthostatic hypotension"
+              }
+            ],
+            [
+              {
+                "text": "Orthostatic drop from bleeding, sepsis or drugs; posterior fossa mass mimicking BPPV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s-evs",
+          "cells": [
+            [
+              {
+                "text": "Spontaneous episodic"
+              }
+            ],
+            [
+              {
+                "text": "Minutes to hours, no trigger"
+              }
+            ],
+            [
+              {
+                "text": "Vestibular migraine; Ménière disease"
+              }
+            ],
+            [
+              {
+                "text": "Vertebrobasilar TIA; arrhythmia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-chronic",
+          "cells": [
+            [
+              {
+                "text": "Chronic"
+              }
+            ],
+            [
+              {
+                "text": "Months of unsteadiness"
+              }
+            ],
+            [
+              {
+                "text": "Persistent postural-perceptual dizziness, bilateral vestibular loss, neuropathy"
+              }
+            ],
+            [
+              {
+                "text": "Posterior fossa tumour, cerebellar degeneration"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-periph-central",
+      "content": [
+        {
+          "text": "Peripheral vertigo comes from the labyrinth or the vestibular nerve; central vertigo from the brainstem or cerebellum. Peripheral vertigo is usually severe, with nausea, a "
+        },
+        {
+          "text": "unidirectional horizontal-torsional nystagmus that is suppressed by fixing the gaze",
+          "bold": true
+        },
+        {
+          "text": ", and a patient who can still walk. Central signs: nystagmus that changes direction with gaze or is purely vertical or torsional, "
+        },
+        {
+          "text": "skew deviation",
+          "bold": true
+        },
+        {
+          "text": ", other brainstem signs (diplopia, dysarthria, dysphagia, facial numbness, limb ataxia), and severe "
+        },
+        {
+          "text": "truncal ataxia",
+          "bold": true
+        },
+        {
+          "text": ", where the patient cannot sit or stand without support."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vtg-frame-pearl",
+      "content": [
+        {
+          "text": "Ask "
+        },
+        {
+          "text": "\"when, how long, what brings it on\"",
+          "bold": true
+        },
+        {
+          "text": ", not \"what does it feel like\". Timing and triggers point to the syndrome; the syndrome points to the cause."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vtg-q-titrate",
+      "questionId": "q-vtg-titrate"
+    },
+    {
+      "type": "trap",
+      "id": "b-vtg-trap-word",
+      "title": "Where people go wrong: \"light-headed, so not a stroke\"",
+      "content": [
+        {
+          "text": "Up to a quarter or more of posterior circulation strokes present with dizziness described in vague words. "
+        },
+        {
+          "text": "Do not rule out stroke because the patient did not say \"spinning\"",
+          "bold": true
+        },
+        {
+          "text": ", and do not rule it in because they did. Use the time course and the examination."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-presyncope",
+      "content": [
+        {
+          "text": "Not all dizziness is vestibular. "
+        },
+        {
+          "text": "Presyncope",
+          "bold": true
+        },
+        {
+          "text": " (about to black out, worse on standing, with pallor or sweating) sends you to the lying and standing blood pressure, an ECG and a haemoglobin: orthostatic hypotension from drugs or volume loss, arrhythmia, aortic stenosis and anaemia. Disequilibrium in the legs, not the head, points to neuropathy, myelopathy or parkinsonism. Always review the drug chart: antihypertensives, alpha-blockers, sedatives and anticonvulsants are common culprits."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-vtg-avs",
+      "level": 1,
+      "text": "Acute vestibular syndrome: HINTS, neuritis or stroke",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-avs-intro",
+      "content": [
+        {
+          "text": "A patient with hours of continuous vertigo, vomiting and nystagmus has either "
+        },
+        {
+          "text": "vestibular neuritis",
+          "bold": true
+        },
+        {
+          "text": " (inflammation of the vestibular nerve, usually viral, the common cause) or a "
+        },
+        {
+          "text": "cerebellar or brainstem stroke",
+          "bold": true
+        },
+        {
+          "text": " (the dangerous one, perhaps one in five in the emergency department). A small cerebellar infarct may have no limb weakness, no slurred speech and a normal CT. The bedside "
+        },
+        {
+          "text": "HINTS",
+          "bold": true
+        },
+        {
+          "text": " examination separates them."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vtg-hints",
+      "caption": "HINTS: the three bedside tests",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Peripheral (reassuring)",
+        "Central (dangerous)"
+      ],
+      "rows": [
+        {
+          "id": "r-hi",
+          "cells": [
+            [
+              {
+                "text": "Head Impulse"
+              }
+            ],
+            [
+              {
+                "text": "Abnormal: a catch-up saccade when the head is turned quickly towards the affected side"
+              }
+            ],
+            [
+              {
+                "text": "Normal: the eyes stay on target"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-n",
+          "cells": [
+            [
+              {
+                "text": "Nystagmus"
+              }
+            ],
+            [
+              {
+                "text": "One direction, horizontal-torsional, beating away from the bad ear in every gaze"
+              }
+            ],
+            [
+              {
+                "text": "Direction-changing on side gaze, or purely vertical or torsional"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ts",
+          "cells": [
+            [
+              {
+                "text": "Test of Skew"
+              }
+            ],
+            [
+              {
+                "text": "No vertical refixation on alternate cover"
+              }
+            ],
+            [
+              {
+                "text": "Skew deviation: one eye moves vertically to refixate"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-vtg-infarct",
+      "mnemonic": "INFARCT",
+      "expansion": [
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "mpulse "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "ormal, "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "ast-phase "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "lternating, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "efixation on "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "over "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "est. "
+        },
+        {
+          "text": "Any one of these in acute vestibular syndrome means stroke until MRI says otherwise.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vtg-hi-pearl",
+      "content": [
+        {
+          "text": "The paradox: in acute vestibular syndrome a "
+        },
+        {
+          "text": "normal head impulse test is the worrying result",
+          "bold": true
+        },
+        {
+          "text": ". The vestibulo-ocular reflex is intact, so the lesion is likely central."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-hints-plus",
+      "content": [
+        {
+          "text": "HINTS-plus",
+          "bold": true
+        },
+        {
+          "text": " adds a bedside hearing test. "
+        },
+        {
+          "text": "New unilateral hearing loss",
+          "bold": true
+        },
+        {
+          "text": " with acute vertigo can mean infarction of the inner ear and lateral pons from an anterior inferior cerebellar artery occlusion, even when the head impulse is abnormal. In trained hands HINTS is more sensitive for stroke than an MRI with diffusion-weighted imaging in the first 24 to 48 hours, which "
+        },
+        {
+          "text": "misses a meaningful share of small posterior fossa infarcts",
+          "bold": true
+        },
+        {
+          "text": ". CT misses most of them."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vtg-hints-trap",
+      "title": "Where people go wrong: HINTS in the wrong patient",
+      "content": [
+        {
+          "text": "HINTS is valid "
+        },
+        {
+          "text": "only in acute vestibular syndrome with ongoing nystagmus",
+          "bold": true
+        },
+        {
+          "text": ". In a patient with brief positional spells, or no nystagmus at the time of examination, a \"normal head impulse\" means nothing and can wrongly suggest a stroke, or wrongly reassure. And a patient who cannot sit or stand unaided has a central cause, whatever HINTS shows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vtg-q-hints",
+      "questionId": "q-vtg-hints"
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-neuritis",
+      "content": [
+        {
+          "text": "Vestibular neuritis",
+          "bold": true
+        },
+        {
+          "text": " gives a day or more of severe vertigo that settles over days to weeks, an abnormal head impulse towards the affected side, and nystagmus beating away from it. Hearing is normal; if hearing is lost too, it is "
+        },
+        {
+          "text": "labyrinthitis",
+          "bold": true
+        },
+        {
+          "text": ". Treat with "
+        },
+        {
+          "text": "vestibular suppressants for no more than about three days",
+          "bold": true
+        },
+        {
+          "text": " (they slow central compensation), antiemetics and fluids, and early "
+        },
+        {
+          "text": "vestibular rehabilitation",
+          "bold": true
+        },
+        {
+          "text": ": head and eye exercises that train the brain to compensate. Steroids started early may speed recovery of the nerve but have not been shown to improve long-term symptoms."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-vtg-lesson",
+      "title": "Continuous vertigo since dawn: neuritis or stroke?",
+      "minutes": 5,
+      "reason": "HINTS is a set of findings read together. Sorting real findings and making the disposition call teaches it better than the table.",
+      "intro": "Examine one patient with acute vestibular syndrome and decide where she goes.",
+      "case": [
+        {
+          "text": "A 61-year-old woman with hypertension woke with "
+        },
+        {
+          "text": "constant spinning and vomiting",
+          "bold": true
+        },
+        {
+          "text": ". Eight hours later she is still vertiginous. Her CT head is normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort each finding: does it point to a peripheral or a central cause?",
+          "hint": "Ask which findings need an intact brainstem or cerebellum to look the way they do.",
+          "why": [
+            {
+              "text": "A catch-up saccade and one-direction nystagmus are peripheral. A normal head impulse, direction-changing or vertical nystagmus, skew, and inability to stand are central."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-p",
+              "label": "Peripheral"
+            },
+            {
+              "id": "bin-c",
+              "label": "Central"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-saccade",
+              "text": "Catch-up saccade on head impulse to the right",
+              "bin": "bin-p",
+              "why": "An abnormal head impulse means the vestibular nerve or labyrinth is damaged."
+            },
+            {
+              "id": "it-unidir",
+              "text": "Left-beating nystagmus in every direction of gaze",
+              "bin": "bin-p",
+              "why": "One-direction nystagmus fits a peripheral lesion."
+            },
+            {
+              "id": "it-vertical",
+              "text": "Pure downbeating nystagmus",
+              "bin": "bin-c",
+              "why": "Pure vertical nystagmus comes from the brainstem or cerebellum."
+            },
+            {
+              "id": "it-skew",
+              "text": "Vertical refixation on alternate cover test",
+              "bin": "bin-c",
+              "why": "Skew deviation is a brainstem sign."
+            },
+            {
+              "id": "it-sit",
+              "text": "Cannot sit up without holding the rails",
+              "bin": "bin-c",
+              "why": "Severe truncal ataxia is cerebellar."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-pick",
+          "prompt": "Her actual findings: normal head impulse, left-beating nystagmus that turns right-beating on right gaze, no skew, hearing normal. Where does she go?",
+          "adds": [
+            {
+              "text": "Head impulse normal both sides. Nystagmus changes direction with gaze."
+            }
+          ],
+          "why": [
+            {
+              "text": "Two central signs: normal head impulse and direction-changing nystagmus. "
+            },
+            {
+              "text": "Admit for MRI with DWI and stroke care",
+              "bold": true
+            },
+            {
+              "text": ", even with a normal CT."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-admit",
+              "text": "Admit to the stroke unit and arrange MRI with DWI",
+              "right": true
+            },
+            {
+              "id": "op-home",
+              "text": "Discharge with prochlorperazine: CT is normal",
+              "why": "CT misses most small cerebellar infarcts."
+            },
+            {
+              "id": "op-epley",
+              "text": "Dix-Hallpike and Epley",
+              "why": "This is continuous vertigo, not a positional syndrome."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-reveal",
+          "prompt": "MRI on day 1 shows a small right cerebellar infarct. What must the team watch for over the next 72 hours?",
+          "why": [
+            {
+              "text": "A cerebellar infarct can swell and compress the fourth ventricle and brainstem."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Swelling",
+              "bold": true
+            },
+            {
+              "text": ": falling consciousness, new brainstem signs or hydrocephalus. Monitor neurologically, and involve neurosurgery early: suboccipital decompression saves lives. Then find the cause as in \"After a TIA or ischaemic stroke: find the cause, prevent the next\"."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "In acute vestibular syndrome, an abnormal head impulse with one-direction nystagmus and no skew is peripheral. A normal head impulse, direction-changing or vertical nystagmus, skew deviation, new hearing loss or inability to stand is central: admit and image with MRI DWI, because CT misses small cerebellar strokes, and watch for cerebellar swelling."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vtg-q-hintsplus",
+      "questionId": "q-vtg-hintsplus"
+    },
+    {
+      "type": "question",
+      "id": "b-vtg-q-neuritis",
+      "questionId": "q-vtg-neuritis"
+    },
+    {
+      "type": "heading",
+      "id": "h-vtg-episodic",
+      "level": 1,
+      "text": "Episodic vertigo: BPPV, Ménière and vestibular migraine",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-bppv",
+      "content": [
+        {
+          "text": "Benign paroxysmal positional vertigo",
+          "bold": true
+        },
+        {
+          "text": " is the commonest cause of vertigo. Loose otoconia (calcium carbonate crystals) drift into a semicircular canal, usually the "
+        },
+        {
+          "text": "posterior canal",
+          "bold": true
+        },
+        {
+          "text": ", and move with gravity when the head moves. Vertigo lasts "
+        },
+        {
+          "text": "under a minute",
+          "bold": true
+        },
+        {
+          "text": ", is set off by lying down, rolling over or looking up, and there is no hearing loss."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vtg-dix",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-sit",
+          "text": [
+            {
+              "text": "Seat the patient so that, lying back, the head will hang about 20 degrees below the couch."
+            }
+          ]
+        },
+        {
+          "id": "i-turn",
+          "text": [
+            {
+              "text": "Turn the head 45 degrees towards the side being tested."
+            }
+          ]
+        },
+        {
+          "id": "i-lie",
+          "text": [
+            {
+              "text": "Bring the patient briskly to lying, head extended over the end, and watch the eyes for 30 to 60 seconds."
+            }
+          ]
+        },
+        {
+          "id": "i-read",
+          "text": [
+            {
+              "text": "Positive for posterior canal BPPV",
+              "bold": true
+            },
+            {
+              "text": ": after a latency of a few seconds, an "
+            },
+            {
+              "text": "upbeating and torsional nystagmus",
+              "bold": true
+            },
+            {
+              "text": " (top pole beating towards the lower ear), lasting under a minute, with vertigo, and weaker on repetition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtg-epley",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Epley manoeuvre",
+          "bold": true
+        },
+        {
+          "text": " (canalith repositioning) moves the crystals out of the posterior canal into the utricle: from the positive Dix-Hallpike position, turn the head 90 degrees to the other side, roll the patient onto that side with the nose pointing down, then sit up. One or two manoeuvres cure most patients. "
+        },
+        {
+          "text": "Vestibular suppressants and imaging are not needed",
+          "bold": true
+        },
+        {
+          "text": " for typical BPPV. A horizontal-canal BPPV shows on the supine roll test and needs a different manoeuvre."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vtg-bppv-trap",
+      "title": "Where people go wrong: \"positional\" is not always BPPV",
+      "content": [
+        {
+          "text": "Nystagmus on positioning that is "
+        },
+        {
+          "text": "purely downbeating, has no latency, does not fatigue, or comes without vertigo",
+          "bold": true
+        },
+        {
+          "text": " suggests a central lesion of the cerebellum or fourth ventricle. So does BPPV that does not respond to repeated correct manoeuvres. Image these patients."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vtg-q-dix",
+      "questionId": "q-vtg-dix"
+    },
+    {
+      "type": "table",
+      "id": "b-vtg-spont",
+      "caption": "Spontaneous episodic vertigo: three causes compared",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Episode length",
+        "Clues"
+      ],
+      "rows": [
+        {
+          "id": "r-meniere",
+          "cells": [
+            [
+              {
+                "text": "Ménière disease"
+              }
+            ],
+            [
+              {
+                "text": "20 minutes to 12 hours"
+              }
+            ],
+            [
+              {
+                "text": "Fluctuating low-frequency hearing loss, tinnitus and fullness in the same ear; audiogram confirms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vm",
+          "cells": [
+            [
+              {
+                "text": "Vestibular migraine"
+              }
+            ],
+            [
+              {
+                "text": "5 minutes to 72 hours"
+              }
+            ],
+            [
+              {
+                "text": "Migraine history; headache, photophobia or aura with some attacks; examination normal between"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tia",
+          "cells": [
+            [
+              {
+                "text": "Vertebrobasilar TIA"
+              }
+            ],
+            [
+              {
+                "text": "Minutes"
+              }
+            ],
+            [
+              {
+                "text": "Older, vascular risk; diplopia, dysarthria, ataxia or numbness with the vertigo; may precede a basilar stroke"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vtg-india-drugs",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "cinnarizine, flunarizine, prochlorperazine and betahistine",
+          "bold": true
+        },
+        {
+          "text": " are often prescribed for months for any dizziness. Long courses delay compensation, and in older people cinnarizine, flunarizine and prochlorperazine cause "
+        },
+        {
+          "text": "drug-induced parkinsonism and depression",
+          "bold": true
+        },
+        {
+          "text": ", a recurring finding in Indian movement-disorder clinics. Ask about these drugs in every older patient with a new tremor or slowness, and reserve suppressants for a few days of acute vertigo."
+        }
+      ],
+      "sources": [
+        "Indian case series of drug-induced parkinsonism with flunarizine and cinnarizine (Ann Indian Acad Neurol)",
+        "AAO-HNSF Clinical Practice Guideline: BPPV 2017 (against routine vestibular suppressants)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vtg-q-meniere",
+      "questionId": "q-vtg-meniere"
+    },
+    {
+      "type": "summary",
+      "id": "b-vtg-summary",
+      "points": [
+        {
+          "id": "p-ask",
+          "text": [
+            {
+              "text": "Dizziness: ask timing and triggers, not the word the patient uses (TiTrATE)."
+            }
+          ]
+        },
+        {
+          "id": "p-syndromes",
+          "text": [
+            {
+              "text": "Acute vestibular syndrome, triggered episodic, spontaneous episodic, chronic."
+            }
+          ]
+        },
+        {
+          "id": "p-hints",
+          "text": [
+            {
+              "text": "HINTS in acute vestibular syndrome with nystagmus: normal head impulse, direction-changing nystagmus or skew means stroke (INFARCT)."
+            }
+          ]
+        },
+        {
+          "id": "p-plus",
+          "text": [
+            {
+              "text": "HINTS-plus: new unilateral hearing loss is a central warning (AICA)."
+            }
+          ]
+        },
+        {
+          "id": "p-ct",
+          "text": [
+            {
+              "text": "CT misses most small cerebellar infarcts; early MRI DWI misses some."
+            }
+          ]
+        },
+        {
+          "id": "p-neuritis",
+          "text": [
+            {
+              "text": "Vestibular neuritis: suppressants for about 3 days, then vestibular rehabilitation."
+            }
+          ]
+        },
+        {
+          "id": "p-bppv",
+          "text": [
+            {
+              "text": "BPPV: Dix-Hallpike shows latent, fatigable upbeating torsional nystagmus; Epley cures."
+            }
+          ]
+        },
+        {
+          "id": "p-red",
+          "text": [
+            {
+              "text": "Positional nystagmus that is downbeating, without latency or fatigue, is central."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vtg-titrate",
+      "stem": "A 66-year-old man has 20-second bouts of spinning when he rolls over in bed or looks up to a shelf. Between bouts he is well. Which syndrome is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acute vestibular syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Triggered episodic vestibular syndrome"
+        },
+        {
+          "key": "C",
+          "text": "Spontaneous episodic vestibular syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Chronic vestibular syndrome"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The vertigo is real spinning and dramatic, which feels acute; but acute vestibular syndrome is continuous for days, not brief bouts.",
+          "C": "The bouts are episodic, but they are clearly set off by head position, so they are triggered, not spontaneous.",
+          "D": "It may have gone on for weeks, but chronic means continuous unsteadiness, not brief triggered spells."
+        },
+        "whyRight": "Brief spells set off by a change in head position, well in between: a triggered episodic vestibular syndrome. The commonest cause is BPPV, confirmed by a Dix-Hallpike test.",
+        "memoryCues": [
+          "Seconds and a trigger: think BPPV."
+        ],
+        "allOptions": {
+          "A": "Continuous for days.",
+          "B": "Correct.",
+          "C": "Untriggered spells.",
+          "D": "Months of unsteadiness."
+        },
+        "references": [
+          {
+            "source": "Edlow JA, Newman-Toker DE. TiTrATE approach (Neurol Clin 2015; Emerg Med Clin 2016)"
+          },
+          {
+            "source": "Bárány Society: classification of vestibular symptoms 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vertigo",
+        "TiTrATE"
+      ],
+      "teaches": [
+        "b-vtg-titrate"
+      ]
+    },
+    {
+      "id": "q-vtg-hints",
+      "stem": "A 58-year-old diabetic man has had continuous vertigo and vomiting for 10 hours. He has left-beating nystagmus on left gaze and right-beating nystagmus on right gaze. Head impulse test is normal. CT head is normal. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnose vestibular neuritis and discharge on prochlorperazine"
+        },
+        {
+          "key": "B",
+          "text": "Admit as a possible posterior circulation stroke and arrange MRI with diffusion-weighted imaging"
+        },
+        {
+          "key": "C",
+          "text": "Do a Dix-Hallpike test and an Epley manoeuvre"
+        },
+        {
+          "key": "D",
+          "text": "Start betahistine and review in a week"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Severe vertigo with vomiting looks like neuritis, and the CT is normal; but neuritis gives an abnormal head impulse and one-direction nystagmus.",
+          "C": "Vertigo makes BPPV the first thought, but this is continuous vertigo, not brief positional spells.",
+          "D": "Betahistine is a common prescription for vertigo, but it treats nothing here and delays a stroke diagnosis."
+        },
+        "whyRight": "Direction-changing nystagmus and a normal head impulse in acute vestibular syndrome are central signs. A normal CT does not exclude a cerebellar infarct. Admit and image with MRI DWI; a cerebellar infarct can swell and compress the brainstem in the next days.",
+        "memoryCues": [
+          "INFARCT: Impulse Normal, Fast-phase Alternating, Refixation on Cover Test."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Wrong syndrome.",
+          "D": "Delays the diagnosis."
+        },
+        "references": [
+          {
+            "source": "Kattah JC et al. HINTS to diagnose stroke in the acute vestibular syndrome. Stroke 2009"
+          },
+          {
+            "source": "Guidelines for reasonable and appropriate care in the ED (GRACE-3): acute dizziness and vertigo, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vertigo",
+        "HINTS",
+        "stroke"
+      ],
+      "teaches": [
+        "b-vtg-hints",
+        "b-vtg-infarct"
+      ]
+    },
+    {
+      "id": "q-vtg-hintsplus",
+      "stem": "A 54-year-old man has acute continuous vertigo and new hearing loss in the left ear. Head impulse is abnormal to the left; nystagmus beats right in all gaze directions; no skew. What is the concern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None: an abnormal head impulse confirms a peripheral cause"
+        },
+        {
+          "key": "B",
+          "text": "Anterior inferior cerebellar artery stroke despite a peripheral-looking HINTS"
+        },
+        {
+          "key": "C",
+          "text": "Benign paroxysmal positional vertigo"
+        },
+        {
+          "key": "D",
+          "text": "Vestibular migraine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "HINTS alone looks peripheral, which feels reassuring; but new hearing loss is the \"plus\", and AICA infarction damages the labyrinth too.",
+          "C": "BPPV causes vertigo but in brief positional spells, never continuous vertigo with deafness.",
+          "D": "Vestibular migraine can cause hearing symptoms, but a first attack of continuous vertigo with new deafness at 54 needs stroke excluded."
+        },
+        "whyRight": "HINTS-plus: new unilateral hearing loss in acute vestibular syndrome raises the possibility of AICA territory infarction (labyrinth plus lateral pons), which can give an abnormal head impulse. Image with MRI.",
+        "memoryCues": [
+          "HINTS-plus: new deafness is a central warning."
+        ],
+        "allOptions": {
+          "A": "Ignores the hearing loss.",
+          "B": "Correct.",
+          "C": "Wrong syndrome.",
+          "D": "Diagnosis of exclusion here."
+        },
+        "references": [
+          {
+            "source": "Newman-Toker DE et al. HINTS outperforms ABCD2 ... and HINTS-plus. Acad Emerg Med 2013"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "vertigo",
+        "HINTS-plus"
+      ],
+      "teaches": [
+        "b-vtg-hints-plus"
+      ]
+    },
+    {
+      "id": "q-vtg-neuritis",
+      "stem": "A 35-year-old woman with vestibular neuritis, confirmed by an abnormal head impulse test, asks how long to keep taking her cinnarizine. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop after about 3 days and start vestibular exercises"
+        },
+        {
+          "key": "B",
+          "text": "Continue for 3 months to prevent recurrence"
+        },
+        {
+          "key": "C",
+          "text": "Continue until all dizziness has gone"
+        },
+        {
+          "key": "D",
+          "text": "Switch to long-term betahistine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A long course feels protective, but suppressants block the central compensation that brings recovery.",
+          "C": "Treating until symptom-free feels logical, but it prolongs the dizziness it is meant to treat.",
+          "D": "Betahistine is widely prescribed in India, but it has no proven role in vestibular neuritis."
+        },
+        "whyRight": "Vestibular suppressants are for the first few days of severe symptoms only. Compensation needs the brain to experience the mismatch, so early mobilisation and vestibular rehabilitation speed recovery.",
+        "memoryCues": [
+          "Suppress for days, rehabilitate for weeks."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delays compensation.",
+          "C": "Delays compensation.",
+          "D": "No evidence."
+        },
+        "references": [
+          {
+            "source": "Cochrane review: vestibular rehabilitation for unilateral peripheral vestibular dysfunction 2015"
+          },
+          {
+            "source": "GRACE-3 (Acad Emerg Med 2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vertigo",
+        "vestibular neuritis"
+      ],
+      "teaches": [
+        "b-vtg-neuritis"
+      ]
+    },
+    {
+      "id": "q-vtg-dix",
+      "stem": "A 62-year-old woman has a positive right Dix-Hallpike test: after a 4-second delay, upbeating torsional nystagmus with vertigo for 20 seconds. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Epley manoeuvre for the right posterior canal"
+        },
+        {
+          "key": "B",
+          "text": "MRI brain before any treatment"
+        },
+        {
+          "key": "C",
+          "text": "Betahistine three times a day for a month"
+        },
+        {
+          "key": "D",
+          "text": "Cinnarizine and bed rest"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vertigo in an older woman tempts imaging, but a typical positive Dix-Hallpike with latency and fatigue is peripheral.",
+          "C": "Betahistine is the reflex prescription for vertigo, but it does not move otoconia.",
+          "D": "Suppressants feel kind, but they do not treat BPPV and bed rest slows recovery."
+        },
+        "whyRight": "Latency, upbeating torsional nystagmus and a short duration on the right Dix-Hallpike make this right posterior canal BPPV. The Epley manoeuvre cures most patients in one or two sittings.",
+        "memoryCues": [
+          "Dix-Hallpike diagnoses; Epley treats."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not needed when typical.",
+          "C": "Ineffective.",
+          "D": "Ineffective."
+        },
+        "references": [
+          {
+            "source": "AAO-HNSF Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (update) 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vertigo",
+        "BPPV"
+      ],
+      "teaches": [
+        "b-vtg-dix",
+        "b-vtg-epley"
+      ]
+    },
+    {
+      "id": "q-vtg-meniere",
+      "stem": "A 45-year-old man has attacks of vertigo lasting 3 to 4 hours, with roaring tinnitus and fullness in the right ear, and his hearing in that ear seems worse after each attack. Which test best supports the likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pure-tone audiogram"
+        },
+        {
+          "key": "B",
+          "text": "Dix-Hallpike test"
+        },
+        {
+          "key": "C",
+          "text": "Carotid Doppler"
+        },
+        {
+          "key": "D",
+          "text": "Head impulse test between attacks"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dix-Hallpike is the reflex test for vertigo, but it diagnoses BPPV, which has brief positional spells.",
+          "C": "Vascular causes come to mind with recurrent vertigo, but carotid disease causes anterior circulation symptoms, not ear symptoms.",
+          "D": "The head impulse is useful in acute vestibular syndrome with nystagmus; between attacks it is usually normal."
+        },
+        "whyRight": "Episodes of 20 minutes to 12 hours with fluctuating hearing loss, tinnitus and aural fullness suggest Ménière disease. Definite diagnosis needs audiometric low-to-medium frequency sensorineural loss in the affected ear.",
+        "memoryCues": [
+          "Ménière: hours, hearing, hiss, fullness."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For BPPV.",
+          "C": "Irrelevant here.",
+          "D": "Normal between attacks."
+        },
+        "references": [
+          {
+            "source": "Bárány Society / AAO-HNS diagnostic criteria for Ménière disease 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vertigo",
+        "Ménière"
+      ],
+      "teaches": [
+        "b-vtg-spont"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vtg-presyncope",
+      "front": "First tests for presyncopal dizziness?",
+      "back": "Lying and standing blood pressure, ECG and haemoglobin; review the drug chart.",
+      "sourceBlockId": "b-vtg-presyncope",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-word",
+      "front": "Why ask about timing and triggers rather than the quality of dizziness?",
+      "back": "Patients describe dizziness inconsistently; timing and triggers sort it into syndromes that predict the cause.",
+      "sourceBlockId": "b-vtg-words",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-titrate",
+      "front": "The four TiTrATE syndromes?",
+      "back": "Acute vestibular syndrome; triggered episodic; spontaneous episodic; chronic.",
+      "sourceBlockId": "b-vtg-titrate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-central",
+      "front": "Central signs in a dizzy patient?",
+      "back": "Direction-changing, vertical or pure torsional nystagmus; skew; brainstem signs; inability to sit or stand unaided.",
+      "sourceBlockId": "b-vtg-periph-central",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-infarct",
+      "front": "INFARCT?",
+      "back": "Impulse Normal, Fast-phase Alternating, Refixation on Cover Test: any one means stroke in acute vestibular syndrome.",
+      "sourceBlockId": "b-vtg-infarct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-hi-normal",
+      "front": "In acute vestibular syndrome, which head impulse result worries you?",
+      "back": "A normal one: the reflex is intact, so the lesion is likely central.",
+      "sourceBlockId": "b-vtg-hi-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-hints-plus",
+      "front": "What does HINTS-plus add?",
+      "back": "A bedside hearing test: new unilateral hearing loss suggests AICA stroke.",
+      "sourceBlockId": "b-vtg-hints-plus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-hints-when",
+      "front": "When is HINTS valid?",
+      "back": "Only in acute continuous vertigo with nystagmus present at the time of testing.",
+      "sourceBlockId": "b-vtg-hints-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-neuritis",
+      "front": "Vestibular neuritis versus labyrinthitis?",
+      "back": "Labyrinthitis adds hearing loss. Both: suppressants for about 3 days, then vestibular rehabilitation.",
+      "sourceBlockId": "b-vtg-neuritis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-dix",
+      "front": "Positive Dix-Hallpike for posterior canal BPPV?",
+      "back": "After a few seconds latency, upbeating torsional nystagmus with vertigo, lasting under a minute, fatiguing on repeat.",
+      "sourceBlockId": "b-vtg-dix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-epley",
+      "front": "Treatment of posterior canal BPPV?",
+      "back": "Epley manoeuvre; no suppressants or imaging needed when typical.",
+      "sourceBlockId": "b-vtg-epley",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-bppv-red",
+      "front": "Positional nystagmus features that suggest a central lesion?",
+      "back": "Pure downbeat, no latency, no fatigue, no vertigo, or failure of repeated manoeuvres.",
+      "sourceBlockId": "b-vtg-bppv-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-meniere",
+      "front": "Ménière disease episodes?",
+      "back": "20 minutes to 12 hours, with fluctuating low-frequency hearing loss, tinnitus and aural fullness.",
+      "sourceBlockId": "b-vtg-spont",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtg-cinnarizine",
+      "front": "Harm of long-term cinnarizine or flunarizine in the elderly?",
+      "back": "Drug-induced parkinsonism and depression; also delayed vestibular compensation.",
+      "sourceBlockId": "b-vtg-india-drugs",
+      "kind": "manual"
+    }
+  ]
+}

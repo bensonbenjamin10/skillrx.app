@@ -32,3 +32,14 @@ no video, no active lesson (the chapter has one topic; the work-up is a numbered
    4 weeks late).
 8. Levonorgestrel EC less effective with obesity (wording kept general); ulipristal 120 h.
 9. DMPA bone loss recovers; WHO sets no duration limit.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: (1) Migraine with aura: US MEC 2024 puts the LNG-IUD, implant, DMPA and POP at category 1 (not 2); question
+explanations updated. Migraine without aura is CHC category 2 at any age in the US MEC 2024; WHO 2015 makes it 3 from
+35; text updated. (2) CHC postpartum: added WHO 2015 "under 6 weeks if breastfeeding" (US MEC 2024: under 21 days
+category 4 either way). (3) Antara: programme leaflet says up to 2 weeks early or 4 weeks late; text updated.
+(4) Genital TB wording aligned with `menses-` (ICMR STW 2022; not an in-house PCR alone); STW added as a source.
+
+Verify list, checked: 1. Kept. 2. Kept (WHO 2021). 3. Kept. 4. Kept (ART Act 2021 s.21: women 21 to 50, men 21 to
+55). 5. Category 4 list matches. 6. Kept. 7. Confirmed (NHM injectable MPA provider leaflet). 8. Kept. 9. Kept.
