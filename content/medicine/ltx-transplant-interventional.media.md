@@ -41,3 +41,14 @@ None for this topic.
 9. Silicone over metal stents for benign stenosis (FDA 2005 advisory on metallic stents in benign airway disease).
 10. India: lung transplant programmes concentrated in Chennai and Hyderabad; post-COVID fibrosis transplants;
     deceased donation under one per million.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Confirmed (Leard et al., ISHLT 2021 consensus, J Heart Lung Transplant 2021).
+2. FIXED: ISHLT 2021 absolute contraindications include BMI 35 or more, active substance use including tobacco, high-risk malignancy, limited function with poor rehabilitation potential and repeated non-adherence; frailty is a risk factor, not absolute. "Severe frailty" replaced.
+3-4. Confirmed (ISHLT registry: ILD commonest; median survival about 6.7 years).
+5. Confirmed (ISHLT 2016 PGD grading, 0-72 hours).
+6. Confirmed (Verleden et al., ISHLT/ERS/ATS CLAD 2019: baseline = mean of two best post-transplant FEV1; RAS TLC fall 10% or more with opacities).
+7-9. Confirmed (FDA 2005 advisory on metallic stents in benign airway disease; BTS pleural 2023 for thoracoscopy and IPC, consistent with "Pleural effusion" note).
+10. Kept; ADDED NOTTO figures: 1,128 deceased donors and 228 lung transplants in 2024 (NOTTO 2013-2024 data sheet); about 0.8 per million.

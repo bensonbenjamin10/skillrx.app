@@ -32,3 +32,27 @@ No pictures, no video, no active lesson.
 6. HES definition: 1,500/µL on two occasions at least a month apart with organ damage; imatinib for FIP1L1-PDGFRA.
 7. Ivermectin 200 µg/kg before steroids in endemic-area patients with eosinophilia.
 8. TPE: endemic states named (Odisha, Bihar, Uttar Pradesh, coast); DEC 3 weeks matches the filariasis note.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Confirmed (Raghu et al., AJRCCM 2020;202:e36-e69): non-fibrotic/fibrotic; HRCT typical, compatible,
+   indeterminate; exposure + typical HRCT + BAL lymphocytosis gives high confidence without biopsy; IgG = exposure.
+2. Thresholds 500/µL blood and >25% BAL eosinophils: standard (Cottin 2016); kept.
+3. AEP 2 vs 4 weeks of steroid (Rhee et al., Eur Respir J 2013): confirmed.
+4. CEP: asthma in about half, relapse on taper common: confirmed.
+5. EGPA MPO-ANCA in about 30-40%: confirmed.
+6. HES: table now says 1,500/µL on two counts at least a month apart with organ damage (ICOG-EO 2011); imatinib
+   for FIP1L1-PDGFRA confirmed.
+7. Ivermectin 200 µg/kg: confirmed.
+8. TPE: DEC 3 weeks matches "Lymphatic filariasis..." and "Asthma" notes. ABPA (ISHAM 2024, Agarwal et al., Eur
+   Respir J 2024): IgE ≥500, prednisolone or itraconazole, consistent with "Aspergillosis: ABPA, chronic and
+   invasive"; screening wording aligned with that note (adults at diagnosis in specialist clinics, and poorly
+   controlled asthma).
+
+## Review, second pass (reviewer agent, 17 Dec 2026)
+
+- `b-he-strongy` aligned with "Intestinal nematodes: Ascaris, hookworm, Strongyloides and pinworm": give ivermectin
+  200 µg/kg and send serology; when the steroid is urgent, do not wait for the result. Cross-reference added.
+- Rechecked against ild-approach (non-fibrotic/fibrotic, IgG = exposure, BAL lymphocytosis), asperg-aspergillosis
+  (ISHAM 2024: specific IgE ≥0.35, total IgE ≥500; prednisolone or itraconazole; screening wording) and
+  filaria-lymphatic-tpe (eosinophils >3,000, DEC 3 weeks): consistent. Aliases do not repeat the ch. 288 title.

@@ -15,7 +15,7 @@ section: the media it carries, or none and why. 1 picture, no video, no active l
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 |---|---|---|---|---|
-| mediast-teratoma-cxr-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13847126.1/rc9-138-6083-g001.webp | Chest X-ray and CT of a large anterior mediastinal mature teratoma with tracheal deviation (Figure 1) | Imaging: Int J Surg Case Rep 2026;138(12):6083-6087, CC BY 4.0, via PMC | 5e103d3e49a057128605e2c31056d734121b8b61f6479cf3d4bb805c6eaddc4e |
+| mediast-teratoma-cxr-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13847126.1/rc9-138-6083-g001.webp | Chest X-ray and CT of a large anterior mediastinal mature teratoma (Figure 1) | Imaging: Int J Surg Case Rep 2026;138(12):6083-6087, CC BY 4.0, via PMC | 5e103d3e49a057128605e2c31056d734121b8b61f6479cf3d4bb805c6eaddc4e |
 
 Licence: `license_code` "CC BY" in PMC13847126.1.json (checked 17 Dec 2026). Original 1300 x 659 px. Found through
 OpenAlex (Europe PMC returned 503). No faces, no brand names; a hand-written "R" marker only.
@@ -47,3 +47,16 @@ OpenAlex (Europe PMC returned 503). No faces, no brand names; a hand-written "R"
    that it covers home continuation).
 10. India: EBUS-TBNA yield for TB in Indian series (Madan, Mohan et al.); extramedullary haematopoiesis in
     thalassaemia as a paravertebral mass.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture looked at (downloaded again, sha256 matches, 1300 x 659, CC BY in PMC13847126.1.json). FIXED: the trachea is not visibly deviated on the X-ray, and the case report is about SVC compression; "tracheal deviation" removed from alt, long description, caption and title (title above updated; it is not reused elsewhere). Long description now notes the external cable line across the lower chest. A finger tip is at the top-left corner, no face.
+
+Verify list checked:
+1-4. Confirmed (ITMIG 2014; NCCN germ cell and thymic tumours).
+5. Kept "about 20%" (ATS/ERS respiratory muscle statement; 25% used by some).
+6. Confirmed: CMS criteria (PaCO2 45 or more, SpO2 88% or less for 5 minutes, FVC below 50% or MIP below 60 cm H2O).
+7. Confirmed (20/30/40 rule, Lawn 2001).
+8. Confirmed (ATS 2019 OHS guideline); consistent with "Obstructive sleep apnoea: screen, test and treat" (BMI 30, awake PaCO2 45).
+9. FIXED. The 2020 guideline is ISCCM only (Chawla R et al., Indian J Crit Care Med 2020;24(Suppl 1):S61-S81), not a joint ICS/NCCP document, and it does not recommend home continuation; it lists prerequisites (caregiver training, round-the-clock technical support) before discharge on NIV. Guideline name, india block, source and question reference corrected.
+10. Kept as written.

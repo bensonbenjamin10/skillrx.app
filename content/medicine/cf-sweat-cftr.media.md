@@ -34,3 +34,19 @@ None for this topic. (Europe PMC returned 503 on 17 Dec; nothing searched for th
 9. Predicted survival in registry countries "well past 50".
 10. India: F508del share of alleles lower than Europe (AIIMS series about 20 to 50%); pseudo-Bartter as common presentation; no national newborn screening.
 11. CF listed under the National Policy for Rare Diseases 2021 (group to check); ETI not marketed in India and access via import, charity or court orders (check current status, Dec 2026).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Confirmed (Farrell 2017 CFF consensus).
+2. Confirmed.
+3. Confirmed: FDA approval ages 2-5 April 2023; FEV1 +10 to 14 points (Middleton 2019 NEJM, Heijerman 2019 Lancet).
+4-5. Confirmed (Trikafta prescribing information).
+6. Confirmed (ADA Standards of Care 2025; ISPAD 2022; ECFS standards 2024).
+7. Confirmed for CFF 2003 minimal criteria (IgE above 500 IU/mL).
+8. Confirmed (CFF referral consensus 2019; ISHLT 2021).
+9. Kept as "well past 50" (CFF registry predicted median now about 60).
+10. Kept as written; not further sourced beyond AIIMS series.
+11. FIXED. NPRD 2021 lists CF in groups 2b (enzymes), 3a (DNase) and 3b (potentiators, very high cost) (MoHFW NPRD list via PIB, Aug 2024). Access paragraph rewritten from SpicyIP, Nov 2026: ETI not marketed; Karnataka HC W.P. 9920/2024 interim order 3 July 2025; Patent Office refused application 202017037860 on 28 Jan 2026, Vertex appeal pending in Delhi HC; generic ivacaftor (MSN, Laurus) approved, no generic ETI; WHO EML 2025 added ETI (medicineslawandpolicy.org, Sept 2025).
+12. ADDED: vanzacaftor-tezacaftor-deutivacaftor (Alyftrek), FDA 20 Dec 2024, age 6 and over, once daily (FDA Drug Trials Snapshot); EMA EPAR exists (EU 2025). Alias added.
+Consistent with "Bronchiectasis in adults" (dornase not for non-CF; CF tests only with clues) and the lung transplant sibling (CF FEV1 below 30%, bilateral).

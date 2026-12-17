@@ -32,3 +32,29 @@ lesson.
 5. EBUS-TBNA as first mediastinal staging test ahead of mediastinoscopy (ACCP 2013, ESTS 2014).
 6. India block sources: NTEP acceptance of BAL for NAAT (Xpert/Truenat); cited documents are the NSP 2017-25 and
    INDEX-TB 2016. Reviewer may prefer a more specific NTEP diagnostic algorithm citation.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Trimmed to 24 blocks: `b-rp-worked` removed (its opioid case duplicated `q-rp-aa` and gave the answer away); the
+PE worked example moved into `b-rp-aa`; `q-rp-aa` now teaches `b-rp-aa` only.
+
+1. Confirmed (Stanojevic et al., ERS/ATS technical standard on interpretive strategies, Eur Respir J 2022): LLN
+   (z -1.645) for obstruction; GLI reference values; bronchodilator response >10% of predicted FEV1 or FVC; severity
+   by FEV1 z-score (-1.65 to -2.5 mild, -2.5 to -4 moderate, below -4 severe), now stated. Added that GINA keeps
+   12% and 200 mL for asthma, so the note agrees with "Asthma" and "COPD: causes, diagnosis and assessment".
+2. A-a gradient <15 mmHg young, age/4 + 4: standard teaching estimate; kept.
+3. High DLCO in asthma and obesity: confirmed as commonly reported, modest; kept.
+4. BTS clinical statement on pleural procedures (Asciak et al., Thorax 2023;78:1143): image guidance for every
+   thoracentesis (strong). It gives no fixed maximum volume; 1.5 L is the conventional limit (BTS 2010), worded "by
+   convention" and consistent with "Pleural effusion". Guideline list corrected.
+5. EBUS-TBNA first (ACCP 2013, ESTS 2014): confirmed.
+6. India sources replaced with NTEP Training Modules 2021 (integrated diagnostic algorithm: BAL and other
+   specimens to NAAT) plus INDEX-TB 2016. Pattern-table row renamed "Isolated low DLCO" (anaemia is not vascular).
+
+## Review, second pass (reviewer agent, 17 Dec 2026)
+
+- At 24 blocks after the first pass; no further trim needed. Question placement checked (none sits directly under
+  a block it teaches).
+- Consistency: bronchodilator-response wording (ERS/ATS >10% predicted; GINA 12% and 200 mL) agrees with
+  "Asthma" (asthma-diagnosis) and copd-diagnosis (GOLD fixed 0.70, LLN alternative).
+- India block source string shortened to pass validation (<=120 characters); same document.

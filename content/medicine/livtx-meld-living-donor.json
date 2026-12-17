@@ -1,0 +1,762 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "livtx-meld-living-donor",
+    "title": "Liver transplantation: indications, MELD 3.0, living donors and life after",
+    "book": "harrisons-21e",
+    "chapter": 345,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 14
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Liver transplant",
+      "MELD 3.0",
+      "MELD-Na",
+      "King's College criteria",
+      "Living donor liver transplant",
+      "LDLT",
+      "Milan criteria",
+      "Graft-to-recipient weight ratio",
+      "THOTA"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2633,
+      "to": 2640
+    },
+    "guidelines": [
+      "AASLD/AST practice guideline: evaluation for liver transplantation in adults, 2013",
+      "EASL clinical practice guidelines: liver transplantation, 2016",
+      "OPTN policy: MELD 3.0 implementation, 2023",
+      "EASL clinical practice guidelines on acute (fulminant) liver failure, 2017",
+      "Transplantation of Human Organs and Tissues Act 1994 (amended 2011), Rules 2014"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-lt-meld",
+    "q-lt-kcc"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-lt-who",
+      "level": 1,
+      "text": "Who needs a liver transplant, and when",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-lt-ind",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-decomp",
+          "text": "Decompensated cirrhosis of any cause: ascites, variceal bleeding, encephalopathy, hepatorenal syndrome."
+        },
+        {
+          "id": "i-hcc",
+          "text": "Hepatocellular carcinoma within criteria: Milan is one tumour up to 5 cm, or up to three each up to 3 cm, with no vascular invasion or spread."
+        },
+        {
+          "id": "i-alf",
+          "text": "Acute liver failure meeting poor-prognosis criteria; also acute-on-chronic liver failure in selected patients."
+        },
+        {
+          "id": "i-chol",
+          "text": "Cholestatic disease (PBC, PSC, biliary atresia in children), including intractable itch or recurrent cholangitis."
+        },
+        {
+          "id": "i-meta",
+          "text": "Metabolic disease: Wilson disease presenting as liver failure, and inborn errors cured by a new liver."
+        },
+        {
+          "id": "i-other",
+          "text": "Hepatopulmonary syndrome, Budd-Chiari syndrome not controlled otherwise, polycystic liver with severe symptoms."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lt-kcc",
+      "caption": "King's College criteria in acute liver failure",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "List for transplant if"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Paracetamol",
+            [
+              {
+                "text": "Arterial pH below 7.30",
+                "bold": true
+              },
+              {
+                "text": " after resuscitation, or all three: INR above 6.5, creatinine above 3.4 mg/dL (300 µmol/L), grade 3 or 4 encephalopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Not paracetamol",
+            [
+              {
+                "text": "INR above 6.5",
+                "bold": true
+              },
+              {
+                "text": ", or any three of: age under 10 or over 40; cause indeterminate, halothane or drug reaction; jaundice for more than 7 days before encephalopathy; INR above 3.5; bilirubin above 17.5 mg/dL (300 µmol/L)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lt-refer",
+      "content": [
+        {
+          "text": "Refer at the first decompensation or when MELD-Na reaches 15",
+          "bold": true
+        },
+        {
+          "text": ", not when the patient is dying. Referral starts the work-up, nutrition and abstinence support while there is still time, as in \"Cirrhosis: causes, assessment and compensated disease\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lt-q-kcc",
+      "questionId": "q-lt-kcc"
+    },
+    {
+      "type": "heading",
+      "id": "h-lt-meld",
+      "level": 1,
+      "text": "Ranking the waiting list: MELD, MELD-Na and MELD 3.0",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-lt-meld",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "MELD score",
+          "bold": true
+        },
+        {
+          "text": " uses bilirubin, INR and creatinine to predict death within 90 days, and deceased-donor livers go to the sickest first. "
+        },
+        {
+          "text": "MELD-Na",
+          "bold": true
+        },
+        {
+          "text": " added serum sodium. "
+        },
+        {
+          "text": "MELD 3.0",
+          "bold": true
+        },
+        {
+          "text": ", used in the US since 2023, adds "
+        },
+        {
+          "text": "female sex and albumin",
+          "bold": true
+        },
+        {
+          "text": ", caps creatinine at 3.0 mg/dL and refines the interactions. It predicts death better and narrows the gap that left women waiting longer, because creatinine underestimates kidney failure in people with less muscle. Scores run from 6 to 40."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lt-15",
+      "content": [
+        {
+          "text": "Below a MELD of about 15, a transplant carries more risk than waiting",
+          "bold": true
+        },
+        {
+          "text": "; above it, the benefit grows with the score. This is why 15 is the usual referral and listing threshold."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-lt-meld-trap",
+      "title": "Where people go wrong: treating MELD as the whole picture",
+      "content": [
+        {
+          "text": "MELD misses complications that kill or ruin life without moving bilirubin, INR or creatinine: "
+        },
+        {
+          "text": "hepatocellular carcinoma, hepatopulmonary syndrome, refractory ascites, recurrent encephalopathy, recurrent cholangitis",
+          "bold": true
+        },
+        {
+          "text": ". These patients get exception points, or in living-donor programmes are transplanted on clinical grounds."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lt-q-meld",
+      "questionId": "q-lt-meld"
+    },
+    {
+      "type": "heading",
+      "id": "h-lt-donor",
+      "level": 1,
+      "text": "Contraindications and the donor: deceased and living",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-lt-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ca",
+          "text": "Cancer outside the liver, or HCC beyond accepted criteria."
+        },
+        {
+          "id": "i-sepsis",
+          "text": "Uncontrolled infection."
+        },
+        {
+          "id": "i-cp",
+          "text": "Severe heart or lung disease, including portopulmonary hypertension that does not respond to treatment."
+        },
+        {
+          "id": "i-sub",
+          "text": "Active alcohol or drug use without engagement in treatment; the old fixed 6-month rule is no longer absolute, and carefully selected patients with severe alcohol-associated hepatitis are transplanted early."
+        },
+        {
+          "id": "i-soc",
+          "text": "No social support to manage lifelong medicines and follow-up."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lt-ldlt",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "living-donor liver transplantation (LDLT)",
+          "bold": true
+        },
+        {
+          "text": ", an adult usually receives the donor's "
+        },
+        {
+          "text": "right lobe",
+          "bold": true
+        },
+        {
+          "text": " and a child the left lateral segment. The graft must be big enough: a "
+        },
+        {
+          "text": "graft-to-recipient weight ratio of at least 0.8%",
+          "bold": true
+        },
+        {
+          "text": " avoids small-for-size syndrome. The donor's remnant must be at least about 30% of the liver. Donor safety rules the operation: right-lobe donation carries a death risk of the order of 1 in 500 and a complication rate of up to a third, mostly minor (bile leaks, wound problems)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lt-india",
+      "content": [
+        {
+          "text": "India is one of the world's largest liver transplant countries, and "
+        },
+        {
+          "text": "most transplants (roughly four in five) are from living donors",
+          "bold": true
+        },
+        {
+          "text": ", because deceased donation stays under 1 per million people a year in most states. The "
+        },
+        {
+          "text": "Transplantation of Human Organs and Tissues Act (THOTA) 1994, amended 2011, and the 2014 Rules",
+          "bold": true
+        },
+        {
+          "text": " allow living donation by near relatives; any other donor needs approval by an Authorisation Committee to block organ trade. NOTTO and the state bodies (SOTTO, ROTTO) allocate deceased-donor organs; Tamil Nadu, Kerala, Telangana and Maharashtra lead in deceased donation."
+        }
+      ],
+      "sources": [
+        "Transplantation of Human Organs and Tissues Act 1994 (amended 2011) and Rules 2014, Government of India",
+        "NOTTO (National Organ and Tissue Transplant Organisation), MoHFW. Annual report 2023-24"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lt-q-ldlt",
+      "questionId": "q-lt-ldlt"
+    },
+    {
+      "type": "heading",
+      "id": "h-lt-after",
+      "level": 1,
+      "text": "After the transplant: immunosuppression and problems",
+      "minutes": 3
+    },
+    {
+      "type": "table",
+      "id": "b-lt-cx",
+      "caption": "Problems by time",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Problem",
+        "First test"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "First days",
+            [
+              {
+                "text": "Primary non-function; "
+              },
+              {
+                "text": "hepatic artery thrombosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Doppler ultrasound",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Weeks to months",
+            "Acute cellular rejection; bile leak and anastomotic stricture (more in LDLT); CMV",
+            "Liver biopsy; MRCP; CMV PCR"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Months to years",
+            "Recurrent disease (hepatitis B prevented with nucleos(t)ides and HBIG; hepatitis C now cured with DAAs; alcohol, MASLD, PSC); chronic rejection; CNI kidney disease",
+            "Liver tests, viral load, ultrasound"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lt-is",
+      "content": [
+        {
+          "text": "Most centres use "
+        },
+        {
+          "text": "tacrolimus",
+          "bold": true
+        },
+        {
+          "text": ", with mycophenolate and a steroid that is tapered within months. The liver is a forgiving organ, so doses fall over time. An "
+        },
+        {
+          "text": "mTOR inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (everolimus) is added to spare the kidneys or after HCC. Lifelong issues are those of calcineurin inhibitors: "
+        },
+        {
+          "text": "kidney damage, diabetes, hypertension, and skin cancer and lymphoma",
+          "bold": true
+        },
+        {
+          "text": ". Infections follow the transplant timeline (see \"Infections after transplant: the timeline, CMV, BK and prophylaxis\")."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lt-q-hat",
+      "questionId": "q-lt-hat"
+    },
+    {
+      "type": "summary",
+      "id": "b-lt-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Transplant for decompensated cirrhosis, HCC within Milan, acute liver failure meeting King's College criteria, and selected cholestatic and metabolic disease."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Refer at first decompensation or MELD-Na 15."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "MELD 3.0 adds female sex and albumin to bilirubin, INR, creatinine and sodium; creatinine capped at 3.0."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "LDLT: right lobe for adults, GRWR at least 0.8%, donor remnant at least 30%. In India, most transplants are living-donor, under THOTA."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Early graft trouble: Doppler for hepatic artery thrombosis first. Lifelong: tacrolimus toxicity, rejection, recurrence."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lt-kcc",
+      "stem": "A 24-year-old woman took 40 paracetamol tablets 3 days ago. After fluids and N-acetylcysteine, her arterial pH is 7.24. INR is 4.0, creatinine 1.8 mg/dL and she is drowsy but rousable. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue N-acetylcysteine and reassess in 24 hours"
+        },
+        {
+          "key": "B",
+          "text": "Urgent referral and listing for liver transplant"
+        },
+        {
+          "key": "C",
+          "text": "Start haemodialysis and wait for the INR to exceed 6.5"
+        },
+        {
+          "key": "D",
+          "text": "Give fresh frozen plasma to correct the INR"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "N-acetylcysteine should continue, but waiting ignores a criterion that already predicts death without a transplant.",
+          "C": "The three-part criterion needs INR above 6.5, but pH below 7.30 after resuscitation is enough on its own.",
+          "D": "FFP hides the INR, the best marker of prognosis, and is given only for bleeding or procedures."
+        },
+        "whyRight": "In paracetamol-induced liver failure, an arterial pH below 7.30 after fluid resuscitation alone meets King's College criteria. She needs urgent transfer to a transplant centre while N-acetylcysteine continues.",
+        "memoryCues": [
+          "Paracetamol: pH under 7.30 alone."
+        ],
+        "allOptions": {
+          "A": "Too late.",
+          "B": "Correct.",
+          "C": "pH is enough.",
+          "D": "Masks prognosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Liver Transplantation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute liver failure",
+        "King's College"
+      ],
+      "teaches": [
+        "b-lt-kcc"
+      ]
+    },
+    {
+      "id": "q-lt-meld",
+      "stem": "Which change did MELD 3.0 add to MELD-Na?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Platelet count and spleen size"
+        },
+        {
+          "key": "B",
+          "text": "Female sex and serum albumin"
+        },
+        {
+          "key": "C",
+          "text": "Child-Pugh class and ascites grade"
+        },
+        {
+          "key": "D",
+          "text": "Age and BMI"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Platelets reflect portal hypertension, but they are not in any MELD version.",
+          "C": "Ascites matters clinically, but Child-Pugh is a separate score with subjective parts MELD was built to avoid.",
+          "D": "Age and BMI affect outcomes after transplant, not waiting-list mortality in MELD."
+        },
+        "whyRight": "MELD 3.0 adds female sex and albumin, lowers the creatinine cap to 3.0 mg/dL and adds interaction terms. It predicts 90-day mortality better and reduces the disadvantage women had.",
+        "memoryCues": [
+          "MELD 3.0: plus sex and albumin."
+        ],
+        "allOptions": {
+          "A": "Not in MELD.",
+          "B": "Correct.",
+          "C": "Separate score.",
+          "D": "Not in MELD."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Liver Transplantation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MELD"
+      ],
+      "teaches": [
+        "b-lt-meld"
+      ]
+    },
+    {
+      "id": "q-lt-ldlt",
+      "stem": "A 70 kg man is to receive a right-lobe graft from his brother. CT volumetry estimates the graft at 490 g. What is the graft-to-recipient weight ratio and is it adequate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.7%; too small, risk of small-for-size syndrome"
+        },
+        {
+          "key": "B",
+          "text": "7%; more than enough"
+        },
+        {
+          "key": "C",
+          "text": "0.7%; adequate, as anything above 0.5% is safe"
+        },
+        {
+          "key": "D",
+          "text": "1.4%; adequate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This forgets that the ratio is a percentage of body weight: 490 g over 70,000 g.",
+          "C": "Some centres accept lower ratios with inflow modulation, but the usual safe threshold is 0.8%.",
+          "D": "This doubles the graft weight."
+        },
+        "whyRight": "GRWR = 490 / 70,000 x 100 = 0.7%. Below 0.8% the graft risks small-for-size syndrome (portal hyperperfusion, cholestasis, ascites, graft failure). Options include another donor or portal inflow modulation.",
+        "memoryCues": [
+          "GRWR at least 0.8%."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Units wrong.",
+          "C": "Threshold too low.",
+          "D": "Arithmetic wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Liver Transplantation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "LDLT",
+        "GRWR"
+      ],
+      "teaches": [
+        "b-lt-ldlt"
+      ]
+    },
+    {
+      "id": "q-lt-hat",
+      "stem": "Four days after a deceased-donor liver transplant, a 50-year-old man's ALT rises from 300 to 2,400 U/L and he becomes febrile. What is the first test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liver biopsy for rejection"
+        },
+        {
+          "key": "B",
+          "text": "Doppler ultrasound of the hepatic artery"
+        },
+        {
+          "key": "C",
+          "text": "CMV PCR"
+        },
+        {
+          "key": "D",
+          "text": "MRCP for a bile leak"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rejection is common in the first weeks, but a sudden huge ALT rise on day 4 fits arterial loss first, and a biopsy can wait for the scan.",
+          "C": "CMV usually appears from the first to sixth month, not day 4.",
+          "D": "A bile leak causes pain, fever and bile in drains, not an ALT in the thousands."
+        },
+        "whyRight": "A sudden steep rise in transaminases in the first days suggests hepatic artery thrombosis. Doppler ultrasound is quick and at the bedside; urgent revascularisation or retransplant may be needed.",
+        "memoryCues": [
+          "Early graft crash: Doppler the artery."
+        ],
+        "allOptions": {
+          "A": "Later.",
+          "B": "Correct.",
+          "C": "Wrong time.",
+          "D": "Wrong picture."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Liver Transplantation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "liver transplant",
+        "hepatic artery thrombosis"
+      ],
+      "teaches": [
+        "b-lt-cx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-lt-milan",
+      "front": "Milan criteria?",
+      "back": "One HCC up to 5 cm, or up to three each up to 3 cm; no vascular invasion or spread.",
+      "sourceBlockId": "b-lt-ind",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-refer",
+      "front": "When to refer for liver transplant?",
+      "back": "First decompensation or MELD-Na 15.",
+      "sourceBlockId": "b-lt-refer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-kcc-p",
+      "front": "King's College, paracetamol: the single criterion?",
+      "back": "Arterial pH below 7.30 after resuscitation.",
+      "sourceBlockId": "b-lt-kcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-kcc-np",
+      "front": "King's College, non-paracetamol: the single criterion?",
+      "back": "INR above 6.5.",
+      "sourceBlockId": "b-lt-kcc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-meld3",
+      "front": "What does MELD 3.0 add?",
+      "back": "Female sex and albumin (creatinine capped at 3.0 mg/dL).",
+      "sourceBlockId": "b-lt-meld",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-15",
+      "front": "MELD below about 15?",
+      "back": "Transplant carries more risk than waiting.",
+      "sourceBlockId": "b-lt-15",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-exc",
+      "front": "Conditions MELD underrates?",
+      "back": "HCC, hepatopulmonary syndrome, refractory ascites, recurrent HE or cholangitis.",
+      "sourceBlockId": "b-lt-meld-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-grwr",
+      "front": "Minimum GRWR in LDLT?",
+      "back": "0.8% (graft weight / recipient weight).",
+      "sourceBlockId": "b-lt-ldlt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-thota",
+      "front": "Indian law on living donors?",
+      "back": "THOTA 1994 (amended 2011), Rules 2014: near relatives; others need Authorisation Committee approval.",
+      "sourceBlockId": "b-lt-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-hat",
+      "front": "Steep ALT rise days after liver transplant: first test?",
+      "back": "Doppler ultrasound for hepatic artery thrombosis.",
+      "sourceBlockId": "b-lt-cx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lt-tac",
+      "front": "Main lifelong harms of tacrolimus?",
+      "back": "Kidney damage, diabetes, hypertension, skin cancer and lymphoma.",
+      "sourceBlockId": "b-lt-is",
+      "kind": "manual"
+    }
+  ]
+}

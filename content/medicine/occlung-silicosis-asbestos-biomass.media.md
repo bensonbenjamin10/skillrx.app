@@ -43,3 +43,33 @@ Checked by eye: red arrows on both upper lobes, no text, faces or brands. sha256
 7. Air pollution deaths in India 2019 about 1.67 million (Lancet Planet Health 2021;5:e25-38): check volume/pages.
 8. Hoy RF et al. Lancet Respir Med 2022 citation for engineered stone silicosis: confirm authors and year.
 9. ILO classification 2022 revision exists (ILO 2022 edition of the guidelines).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture checked by eye (downloaded again; sha256 and 750 x 683 match; PMC12116399 licence_code "CC BY"): coronal
+CT, arrows on both upper-lobe consolidations, small nodules below; no faces, text or brands. Alt and caption are
+accurate.
+
+1. Silicosis forms and timelines: standard; kept.
+2. TB risk several-fold, lifelong: confirmed; India TPT 2021 inclusion not added to the note (unverified here).
+3. Rajasthan Pneumoconiosis Policy 2019: Rs 3 lakh on certification and about Rs 2 lakh (reported Rs 2.10 lakh) to
+   the family after death, widow pension, child benefits (Scroll 2023; Down To Earth 2019). Amounts added as
+   "about". "Other states have followed" removed: not verified.
+4. Factories Act 1948 and Mines Act 1952 notifiable lists, Employees' Compensation Act schedule III: kept.
+5. India: no new asbestos mining, chrysotile imported, Alang: kept as worded.
+6. NFHS-5 58.6% clean fuel, PMUY 2016: confirmed.
+7. Lancet Planet Health 2021;5:e25-e38, 1.67 million deaths 2019: confirmed.
+8. Hoy RF et al. is in Respirology 2022 (PMC9310854), not Lancet Respir Med: corrected.
+9. ILO 2022 revised edition of the guidelines: confirmed (ilo.org).
+
+## Review, second pass (reviewer agent, 17 Dec 2026)
+
+- Picture looked at again (re-downloaded; sha256 7dcca35b... and 750 x 683 match): alt and caption fit what is shown.
+- Item 4 corrected: the OSH Code 2020 came into force on 21 Nov 2025 and repealed the Factories Act 1948 and Mines
+  Act 1952; its Third Schedule lists silicosis among 29 notifiable diseases (taxmann summary of S.O. 5321(E)). The
+  Code on Social Security 2020 subsumes the Employees' Compensation Act 1923. Note and sources updated.
+- Item 3 refined (Scroll 2023): Rs 3 lakh plus monthly pension to certified patients, Rs 2.1 lakh to the family
+  after death plus widow pension; the online portal opened in 2021, now stated. A myscheme.gov.in page quoting
+  Rs 1 lakh / Rs 3 lakh refers to a different (pre-2019 or other-state) scheme; not used.
+- Card c-oc-hap softened from "Commonest" to "Main cause" (biomass is the leading, not proven commonest, cause).
+- Over-long source strings shortened to pass validation (<=120 characters).

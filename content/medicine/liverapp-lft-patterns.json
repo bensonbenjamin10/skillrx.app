@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "liverapp-lft-patterns",
+    "title": "Approach to liver disease and reading the liver tests: patterns, R ratio and synthetic function",
+    "book": "harrisons-21e",
+    "chapter": 336,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Liver function tests",
+      "LFT interpretation",
+      "R ratio",
+      "Abnormal liver enzymes",
+      "AST ALT ratio",
+      "Isolated raised ALP",
+      "Synthetic liver function",
+      "Liver disease work-up"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2546,
+      "to": 2552
+    },
+    "guidelines": [
+      "ACG clinical guideline: evaluation of abnormal liver chemistries, 2017",
+      "EASL clinical practice guidelines: drug-induced liver injury, 2019",
+      "EASL clinical practice guidelines on non-invasive tests for evaluation of liver disease severity, 2021",
+      "MoHFW National Viral Hepatitis Control Programme guidelines, 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-lv-r",
+    "q-lv-alp"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-lv-hx",
+      "level": 1,
+      "text": "The patient: symptoms, risks and signs",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-lv-hx",
+      "content": [
+        {
+          "text": "Liver disease is often silent and is found on a routine blood test. When there are symptoms, "
+        },
+        {
+          "text": "fatigue",
+          "bold": true
+        },
+        {
+          "text": " is the commonest, then jaundice, itching, right upper quadrant ache, swelling of the abdomen or legs, bleeding and confusion. Ask about "
+        },
+        {
+          "text": "alcohol",
+          "bold": true
+        },
+        {
+          "text": " in units, every drug including herbal and traditional remedies, injections, transfusions, tattoos, sexual history, travel, diabetes and weight, and the family (Wilson disease, haemochromatosis, viral hepatitis). Decide whether the illness is "
+        },
+        {
+          "text": "acute (under 6 months) or chronic",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-lv-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-chronic",
+          "text": "Chronic liver disease: spider naevi, palmar erythema, gynaecomastia, testicular atrophy, loss of body hair, Dupuytren's contracture (alcohol)."
+        },
+        {
+          "id": "i-portal",
+          "text": "Portal hypertension: splenomegaly, ascites, dilated abdominal wall veins."
+        },
+        {
+          "id": "i-fail",
+          "text": "Liver failure: jaundice, asterixis, fetor hepaticus, bruising."
+        },
+        {
+          "id": "i-cause",
+          "text": "Clues to cause: Kayser-Fleischer rings (Wilson), xanthelasma and scratch marks (cholestasis), a hard nodular liver (cancer)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-lv-lft",
+      "level": 1,
+      "text": "Reading the liver tests: the pattern first",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-lv-groups",
+      "content": [
+        {
+          "text": "'Liver function tests' is a poor name, because most of them are not tests of function. Read them in three groups. "
+        },
+        {
+          "text": "ALT and AST measure hepatocyte injury. ALP and GGT measure cholestasis. Bilirubin, albumin and the INR reflect function",
+          "bold": true
+        },
+        {
+          "text": " (albumin and INR are true synthetic tests). Then ask which pattern dominates and how high the numbers are."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lv-r",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "R ratio",
+          "bold": true
+        },
+        {
+          "text": " turns this into a number: R = (ALT / its upper limit of normal) divided by (ALP / its upper limit of normal). "
+        },
+        {
+          "text": "R of 5 or more is hepatocellular, 2 or less is cholestatic, and between is mixed.",
+          "bold": true
+        },
+        {
+          "text": " It was built for drug-induced injury (see \"Drug-induced liver injury: patterns, causality and care\") but sorts any new rise in liver enzymes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lv-pattern",
+      "caption": "Patterns and what they suggest",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Typical picture",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Very high ALT and AST",
+            "Into the thousands",
+            [
+              {
+                "text": "Ischaemic hepatitis, acute viral hepatitis, paracetamol",
+                "bold": true
+              },
+              {
+                "text": " and other drugs; briefly with a passing bile duct stone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "AST more than twice ALT",
+            "AST rarely above about 300",
+            [
+              {
+                "text": "Alcohol",
+                "bold": true
+              },
+              {
+                "text": "; also cirrhosis of any cause"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Mild ALT rise, chronic",
+            "Under 5 times normal",
+            "MASLD, alcohol, hepatitis B and C, haemochromatosis, autoimmune hepatitis, Wilson, coeliac disease"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "ALP and GGT high",
+            "ALP out of proportion",
+            "Bile duct obstruction (stone, cancer), PBC, PSC, infiltration (TB, lymphoma, metastases), drugs"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "ALP high, GGT normal",
+            "No cholestasis",
+            [
+              {
+                "text": "Bone",
+                "bold": true
+              },
+              {
+                "text": " (growth, Paget, metastases, healing fracture), pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Isolated unconjugated bilirubin",
+            "Enzymes normal",
+            [
+              {
+                "text": "Gilbert syndrome",
+                "bold": true
+              },
+              {
+                "text": ", haemolysis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-lv-ast-trap",
+      "title": "Where people go wrong: blaming the liver for an AST rise",
+      "content": [
+        {
+          "text": "AST also comes from "
+        },
+        {
+          "text": "muscle, red cells and heart",
+          "bold": true
+        },
+        {
+          "text": ". A high AST with a normal or mildly raised ALT after a seizure, exercise or a fall may be muscle: check the CK. Haemolysis raises AST, LDH and unconjugated bilirubin together. And a normal ALT does not exclude cirrhosis: a burnt-out liver can have normal enzymes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lv-q-r",
+      "questionId": "q-lv-r"
+    },
+    {
+      "type": "question",
+      "id": "b-lv-q-alp",
+      "questionId": "q-lv-alp"
+    },
+    {
+      "type": "heading",
+      "id": "h-lv-synth",
+      "level": 1,
+      "text": "Synthetic function and how sick the patient is",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-lv-synth",
+      "content": [
+        {
+          "text": "Albumin",
+          "bold": true
+        },
+        {
+          "text": " has a half-life of about 3 weeks, so it falls slowly and marks chronic disease; it also falls with sepsis, nephrotic syndrome and malnutrition. The "
+        },
+        {
+          "text": "prothrombin time (INR)",
+          "bold": true
+        },
+        {
+          "text": " reflects clotting factors with half-lives of hours, factor VII the shortest, so it "
+        },
+        {
+          "text": "rises within a day in acute liver failure",
+          "bold": true
+        },
+        {
+          "text": " and is the best early marker of severity. A low platelet count suggests portal hypertension with a big spleen."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lv-vitk",
+      "content": [
+        {
+          "text": "A raised INR that corrects after vitamin K (10 mg IV) points to vitamin K deficiency",
+          "bold": true
+        },
+        {
+          "text": " (cholestasis, malabsorption, antibiotics, poor diet). One that does not correct means the liver cannot make the factors."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-lv-falling",
+      "title": "Where people go wrong: relief when the ALT falls",
+      "content": [
+        {
+          "text": "In acute liver injury, an ALT falling from the thousands can mean recovery, or a liver with few cells left. "
+        },
+        {
+          "text": "A falling ALT with a rising bilirubin and INR is ominous",
+          "bold": true
+        },
+        {
+          "text": ". Severity is judged by the INR, bilirubin and encephalopathy, never by the height of the ALT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lv-q-inr",
+      "questionId": "q-lv-inr"
+    },
+    {
+      "type": "heading",
+      "id": "h-lv-work",
+      "level": 1,
+      "text": "The first work-up",
+      "minutes": 3
+    },
+    {
+      "type": "list",
+      "id": "b-lv-panel",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-first",
+          "text": "Everyone: HBsAg, anti-HCV, full blood count, INR, and an abdominal ultrasound (liver texture, bile ducts, spleen, ascites, focal lesions)."
+        },
+        {
+          "id": "i-acute",
+          "text": "Acute hepatitis: IgM anti-HAV, IgM anti-HEV, IgM anti-HBc, paracetamol level, drug history."
+        },
+        {
+          "id": "i-chr",
+          "text": "Chronic hepatocellular: ferritin and transferrin saturation, ANA, smooth muscle antibody and IgG, ceruloplasmin under 40, coeliac serology, alpha-1 antitrypsin."
+        },
+        {
+          "id": "i-chol",
+          "text": "Cholestatic: ultrasound for dilated ducts; if not dilated, antimitochondrial antibody (PBC) and MRCP (PSC)."
+        },
+        {
+          "id": "i-fib",
+          "text": "Staging fibrosis: FIB-4, then transient elastography (FibroScan) if not low; biopsy when doubt remains."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lv-severity",
+      "content": [
+        {
+          "text": "Once cirrhosis is suspected, grade it with Child-Pugh and MELD and look for complications, as covered in \"Cirrhosis: causes, assessment and compensated disease\". Acute viral hepatitis is covered in \"Hepatitis viruses A to E and reading the serology\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-lv-india",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "hepatitis E and A cause most acute viral hepatitis",
+          "bold": true
+        },
+        {
+          "text": ", with hepatitis E dangerous in pregnancy; hepatitis B and C remain the big viral causes of chronic disease, and the National Viral Hepatitis Control Programme offers free testing and treatment. Alcohol and MASLD are rising fast. "
+        },
+        {
+          "text": "Ask directly about ayurvedic, herbal and other complementary medicines",
+          "bold": true
+        },
+        {
+          "text": ", which are a leading cause of drug-induced liver injury in Indian series, along with anti-TB drugs."
+        }
+      ],
+      "sources": [
+        "MoHFW. National Viral Hepatitis Control Programme: operational guidelines, 2018",
+        "Devarbhavi H et al. Indian Network of Drug-Induced Liver Injury, 1,288 patients. J Clin Exp Hepatol 2021;11:288-98"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-lv-q-alc",
+      "questionId": "q-lv-alc"
+    },
+    {
+      "type": "summary",
+      "id": "b-lv-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Three groups: ALT/AST for injury, ALP/GGT for cholestasis, bilirubin, albumin and INR for function."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "R ratio = (ALT/ULN) / (ALP/ULN): 5 or more hepatocellular, 2 or less cholestatic."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "ALT in the thousands: ischaemia, virus, paracetamol. AST over twice ALT: alcohol. ALP high with normal GGT: bone."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "INR is the early severity marker; if vitamin K corrects it, the liver is not the cause. A falling ALT with rising bilirubin and INR is ominous."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "First tests: HBsAg, anti-HCV, ultrasound; then by pattern. In India, ask about herbal remedies."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lv-r",
+      "stem": "A 40-year-old man has ALT 400 U/L (upper limit 40) and ALP 150 U/L (upper limit 120) after starting a new drug. What is his R ratio and pattern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 2.7, mixed"
+        },
+        {
+          "key": "B",
+          "text": "About 8, hepatocellular"
+        },
+        {
+          "key": "C",
+          "text": "About 1.6, cholestatic"
+        },
+        {
+          "key": "D",
+          "text": "About 10, hepatocellular"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dividing raw ALT by raw ALP gives 2.7, but each must first be divided by its own upper limit.",
+          "C": "This inverts the ratio.",
+          "D": "Ten is ALT over its upper limit alone, without dividing by the ALP multiple."
+        },
+        "whyRight": "R = (400/40) / (150/120) = 10 / 1.25 = 8. That is 5 or more, so hepatocellular injury.",
+        "memoryCues": [
+          "R: each enzyme over its own ULN first."
+        ],
+        "allOptions": {
+          "A": "Raw values.",
+          "B": "Correct.",
+          "C": "Inverted.",
+          "D": "ALT multiple only."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Liver Disease; Evaluation of Liver Function"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "R ratio",
+        "LFT"
+      ],
+      "teaches": [
+        "b-lv-r"
+      ]
+    },
+    {
+      "id": "q-lv-alp",
+      "stem": "A 72-year-old man has ALP 410 U/L and back pain. ALT, bilirubin and GGT are normal. Where is the ALP most likely from?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primary biliary cholangitis"
+        },
+        {
+          "key": "B",
+          "text": "Bone, such as Paget disease or metastases"
+        },
+        {
+          "key": "C",
+          "text": "Early bile duct obstruction"
+        },
+        {
+          "key": "D",
+          "text": "Drug-induced cholestasis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PBC raises ALP but raises GGT with it.",
+          "C": "Obstruction raises GGT along with ALP.",
+          "D": "Drug cholestasis raises GGT too."
+        },
+        "whyRight": "GGT rises with ALP in every liver cause. A high ALP with a normal GGT comes from bone (or the placenta in pregnancy). In an older man with back pain, think of prostate cancer metastases and Paget disease.",
+        "memoryCues": [
+          "ALP up, GGT normal: bone."
+        ],
+        "allOptions": {
+          "A": "GGT would rise.",
+          "B": "Correct.",
+          "C": "GGT would rise.",
+          "D": "GGT would rise."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Liver Disease; Evaluation of Liver Function"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ALP",
+        "GGT"
+      ],
+      "teaches": [
+        "b-lv-pattern"
+      ]
+    },
+    {
+      "id": "q-lv-inr",
+      "stem": "A 50-year-old woman with obstructive jaundice from a pancreatic head mass has an INR of 2.1 before ERCP. Albumin is 3.8 g/dL and she is alert. What is the best next step for the INR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fresh frozen plasma and proceed, as her liver is failing"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin K 10 mg IV and recheck"
+        },
+        {
+          "key": "C",
+          "text": "List her for liver transplant assessment"
+        },
+        {
+          "key": "D",
+          "text": "Ignore it: INR is not relevant to ERCP"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A raised INR suggests liver failure, but she has a normal albumin and no encephalopathy, and FFP is a short-lived fix.",
+          "C": "Nothing suggests liver failure: the cause of the INR is vitamin K malabsorption.",
+          "D": "Sphincterotomy is a high bleeding-risk procedure, so the INR matters."
+        },
+        "whyRight": "Obstruction stops bile reaching the gut, so fat-soluble vitamin K is not absorbed. Parenteral vitamin K corrects the INR within a day, confirming the cause and making sphincterotomy safer.",
+        "memoryCues": [
+          "INR corrects with vitamin K: not liver failure."
+        ],
+        "allOptions": {
+          "A": "Not liver failure.",
+          "B": "Correct.",
+          "C": "No failure.",
+          "D": "It matters."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Liver Disease; Evaluation of Liver Function"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "INR",
+        "vitamin K"
+      ],
+      "teaches": [
+        "b-lv-vitk",
+        "b-lv-synth"
+      ]
+    },
+    {
+      "id": "q-lv-alc",
+      "stem": "A 45-year-old man in Bengaluru has ALT 70 U/L, AST 160 U/L, GGT 320 U/L and an MCV of 104 fL. HBsAg and anti-HCV are negative. Which cause is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Viral hepatitis"
+        },
+        {
+          "key": "B",
+          "text": "Alcohol"
+        },
+        {
+          "key": "C",
+          "text": "MASLD"
+        },
+        {
+          "key": "D",
+          "text": "Autoimmune hepatitis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "His viral markers are negative, and viral hepatitis gives ALT above AST.",
+          "C": "MASLD is common and gives a mild rise, but usually with ALT above AST until cirrhosis.",
+          "D": "Autoimmune hepatitis usually gives ALT above AST and a high IgG."
+        },
+        "whyRight": "AST more than twice ALT, a high GGT and macrocytosis together point to alcohol. Take a careful alcohol history and screen with AUDIT.",
+        "memoryCues": [
+          "AST:ALT over 2, high GGT, big red cells: alcohol."
+        ],
+        "allOptions": {
+          "A": "Markers negative.",
+          "B": "Correct.",
+          "C": "ALT usually higher.",
+          "D": "ALT usually higher."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Liver Disease; Evaluation of Liver Function"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "alcohol",
+        "AST"
+      ],
+      "teaches": [
+        "b-lv-pattern"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-lv-acute",
+      "front": "Acute vs chronic liver disease: the time cut-off?",
+      "back": "6 months.",
+      "sourceBlockId": "b-lv-hx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-signs",
+      "front": "Signs of portal hypertension?",
+      "back": "Splenomegaly, ascites, dilated abdominal wall veins.",
+      "sourceBlockId": "b-lv-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-groups",
+      "front": "Which liver tests measure synthetic function?",
+      "back": "Albumin and INR (with bilirubin as excretory function).",
+      "sourceBlockId": "b-lv-groups",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-r",
+      "front": "R ratio formula and cut-offs?",
+      "back": "(ALT/ULN)/(ALP/ULN): 5 or more hepatocellular, 2 or less cholestatic, between mixed.",
+      "sourceBlockId": "b-lv-r",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-1000",
+      "front": "ALT in the thousands: three causes?",
+      "back": "Ischaemic hepatitis, acute viral hepatitis, paracetamol or other drug.",
+      "sourceBlockId": "b-lv-pattern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-ggt",
+      "front": "High ALP, normal GGT?",
+      "back": "Bone (or pregnancy), not liver.",
+      "sourceBlockId": "b-lv-pattern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-inr",
+      "front": "Best early marker of severity in acute liver failure?",
+      "back": "INR (prothrombin time).",
+      "sourceBlockId": "b-lv-synth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-vitk",
+      "front": "INR corrects after IV vitamin K: meaning?",
+      "back": "Vitamin K deficiency (cholestasis, malabsorption), not synthetic failure.",
+      "sourceBlockId": "b-lv-vitk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-falling",
+      "front": "Falling ALT with rising bilirubin and INR?",
+      "back": "Ominous: massive hepatocyte loss, not recovery.",
+      "sourceBlockId": "b-lv-falling",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-first",
+      "front": "First tests for any liver abnormality?",
+      "back": "HBsAg, anti-HCV, blood count, INR, abdominal ultrasound.",
+      "sourceBlockId": "b-lv-panel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lv-herbal",
+      "front": "Common DILI cause to ask about in India?",
+      "back": "Herbal and ayurvedic remedies, and anti-TB drugs.",
+      "sourceBlockId": "b-lv-india",
+      "kind": "manual"
+    }
+  ]
+}
