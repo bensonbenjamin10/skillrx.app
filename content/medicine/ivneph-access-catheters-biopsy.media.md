@@ -29,3 +29,12 @@ Wave 3 light note. No picture, no video, no active lesson.
 7. India block: most Indian patients start haemodialysis via a temporary catheter (Indian CKD Registry 2012 and
    later Indian single-centre data): reviewer to confirm the registry reports access at start; if not, cite a
    source that does or soften.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Confirmed: KDOQI 2019 ESKD Life-Plan; rule of 6s (teaching rule from KDOQI 2006, same as the dialysis note).
+2-4. Confirmed in substance (declot promptly, ideally before next dialysis; Qa >1.5-2 L/min; non-tunnelled IJ up to ~2 weeks, femoral for bed-bound short use; avoid subclavian).
+5. Confirmed: IDSA 2009 removal for S. aureus, Pseudomonas, Candida, persistent fever after 72 h; matches the dialysis note.
+6. Manno C et al. is Am J Kidney Dis 2011;57(6):850-5 (not Kidney Int): DDAVP 0.3 µg/kg SC halved bleeding, but in patients with preserved function (eGFR 60 or more). Text no longer claims trial evidence in reduced function; now "improves uraemic platelet function; in a randomised trial it reduced bleeding; widely given when kidney function is poor". Corapi KM et al. AJKD 2012: transfusion ~0.9%, confirmed.
+7. Indian CKD Registry 2012 does not report access at start: source replaced with Hemachandar R, J Clin Diagn Res 2015;9(10):OC01-04 (96% started HD on a catheter, single centre); text now "in Indian single-centre reports". Still uncertain: no national Indian figure.

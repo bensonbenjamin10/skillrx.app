@@ -30,3 +30,15 @@ active lesson.
 5. India block: NVHCP 2018; Devarbhavi 2021 INDILI (J Clin Exp Hepatol 2021;11:288-98) naming complementary and
    alternative medicines and anti-TB drugs as leading causes. Check exact citation.
 6. ACG 2017 abnormal liver chemistries guideline (Kwo et al., Am J Gastroenterol 2017) as the work-up source.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- AST in alcohol: "rarely above about 300" changed to "about 300 to 400", matching "Alcohol-associated liver
+  disease and alcoholic hepatitis" (ACG 2024 ALD uses AST under 400).
+- "ceruloplasmin under 40" was ambiguous (read as a level); now "ceruloplasmin (Wilson disease, especially under 40)".
+
+Confirmed: R ratio cut-offs (EASL DILI 2019; same as the DILI note); ACG 2017 (Kwo et al., Am J Gastroenterol
+2017;112:18-35) work-up; albumin half-life about 3 weeks, factor VII hours; vitamin K 10 mg IV test; HEV/HAV
+dominance of acute viral hepatitis in India; NVHCP 2018. Devarbhavi et al., J Clin Exp Hepatol 2021;11(3):288-98
+(PMID 33994711) exists: anti-TB drugs the leading cause, CAM next. No pictures to check.

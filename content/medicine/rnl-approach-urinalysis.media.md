@@ -45,3 +45,15 @@ Europe PMC returned 503; found through OpenAlex.
 8. Expected eGFR dip on starting SGLT2i or RAS blockade: up to about 30% (KDIGO 2024 practice point).
 9. India block: low muscle mass in Indian adults makes creatinine flatter function (no single citation given;
    reviewer to confirm or soften); ICKD citation (Kumar V et al., BMC Nephrol 2018) and PMNDP 2016.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Confirmed: KDIGO 2024 CKD recommends race-free CKD-EPI 2021 eGFRcr, eGFRcr-cys when eGFRcr is likely inaccurate (matches "Chronic kidney disease: staging, causes and slowing progression").
+2. Confirmed in principle (OCT2/MATE blockade); "0.1 to 0.3 mg/dL" kept as typical, not a ceiling.
+3. Kept "under about 9 cm"; same cut-off as the CKD staging and interventional nephrology notes.
+4-7. Confirmed (renal threshold ~180 mg/dL; KDIGO A1/A2/A3; PCR mg/mg ~ g/day; Gitelman low urine Ca and Mg, Bartter normal-high Ca).
+8. Confirmed: KDIGO 2024 accepts a rise in creatinine up to 30% after RASi; SGLT2i dip not a reason to stop. Consistent with the CKD staging note.
+9. Fixed: "eGFR well below 60" overstated (CKD-EPI 2021, woman 70 y, Cr 1.0 gives ~60); now "near or below 60 in an older woman". ICKD design paper does not report causes; source replaced with the Indian CKD Registry (Rajapurkar MM et al., BMC Nephrol 2012;13:10), which does.
+Other fixes: ethylene glycol crystals now "needle-shaped (monohydrate) or envelope (dihydrate)"; picture alt corrected (tubular cells stain purple-pink inside a blue cast).
+Picture: looked at; hash fd34233c... matches the S3 file; 787 x 806; PMC5225455 licence "CC BY"; caption accurate; credit names journal only, as the brief requires.

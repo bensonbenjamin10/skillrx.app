@@ -29,3 +29,16 @@ Wave 3 light note. Pages 2652 to 2656. No pictures, no video, no active lesson.
 7. India sources: Midha S et al., Gut 2010;59:800-7 (SPINK1, CFTR in idiopathic CP); Balakrishnan V et al., JOP
    2008;9:593-600 (tropical pancreatitis). Check exact citations.
 8. ACG acute pancreatitis guideline 2024 (Tenner et al., Am J Gastroenterol 2024) cited in guidelines list.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Balakrishnan JOP 2008;9:593-600 had an invented title; the paper is "Chronic pancreatitis. A prospective
+  nationwide study of 1,086 subjects from India" (PMID 18762690). Source corrected.
+
+Confirmed: Midha et al., Gut 2010;59:800-7 (PMID 20551465, SPINK1 and CFTR in idiopathic CP); amylase normal in
+3-5 days, lipase longer; ACCR <1% in macroamylasaemia; steatorrhoea after about 90% loss (DiMagno 1973); faecal
+elastase <200 / <100 ug/g, human-specific monoclonal assay, falsely low in watery stool (matches "Chronic
+pancreatitis, tropical and autoimmune"); faecal fat >7 g/day on 100 g fat; EUS best for lesions under 2 cm.
+Two-of-three criteria, lipase preferred, CT only for doubt or no improvement at 48-72 h: consistent with ACG 2024
+(Tenner et al.) and "Acute pancreatitis". No pictures to check.

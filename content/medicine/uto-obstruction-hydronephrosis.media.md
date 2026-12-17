@@ -27,3 +27,14 @@ Wave 3 light note. No picture, no video, no active lesson.
 5. India block: cervical cancer second commonest cancer in Indian women (NCRP 2020); genitourinary TB strictures
    and thimble bladder (INDEX-TB 2016); north-west India stone belt.
 6. Retroperitoneal fibrosis: methysergide association; often IgG4-related; steroids plus stents.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Kept: >200 mL/h for 2 h or >3 L/24 h is the common working definition; partial replacement with hypotonic fluid is practice, not trial-based.
+2. Confirmed: rapid complete drainage is safe; clamping not recommended.
+3. Kept as worded ("near-full after a week, much less after many weeks"); no hard week cut-off in the text.
+4. Kept as "hyperkalaemic distal RTA (type 4 pattern)".
+5. Confirmed: cervix second commonest cancer in Indian women (NCRP 2020); INDEX-TB 2016; stone belt matches "Kidney stones" note.
+6. Confirmed (methysergide; often IgG4-related; steroids plus stents).
+Fixes: EAU Urolithiasis guideline updated to 2025 (urgent stent or nephrostomy for infected obstructed kidney, stone later; matches the stones note). AUA BPH reference removed from q-uto-pod (that guideline does not address post-obstructive diuresis).

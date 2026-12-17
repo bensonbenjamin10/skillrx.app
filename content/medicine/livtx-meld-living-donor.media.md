@@ -30,3 +30,20 @@ Wave 3 light note. Pages 2633 to 2640. No pictures, no video, no active lesson.
    1 per million; THOTA 1994, 2011 amendment, 2014 Rules; leading deceased-donation states. Reviewer to check
    against NOTTO annual report.
 6. Early liver transplant for selected severe alcohol-associated hepatitis (AASLD 2019 guidance; EASL 2018).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- India block: leading deceased-donation states were out of date (Kerala has fallen back). NOTTO data reported
+  for 2023 (Telangana 252, Tamil Nadu 178, Karnataka 178, Maharashtra 148, Gujarat 146) and 2024 (Tamil Nadu 268,
+  Telangana 188, Maharashtra 172, Karnataka 162, Gujarat 119); now "Tamil Nadu, Telangana, Karnataka, Maharashtra
+  and Gujarat". Added the 2024 scale (about 1,128 deceased donors, 4,901 liver transplants), which supports
+  "roughly four in five" living-donor and "under 1 per million nationally" (was "in most states"). Source line
+  changed to NOTTO national transplant data 2023 and 2024 (an "annual report 2023-24" could not be confirmed).
+
+Confirmed: MELD 3.0 (Kim et al., Gastroenterology 2021) adds female sex and albumin, creatinine cap 3.0, OPTN
+implementation July 2023, range 6-40; Merion 2005 survival benefit above MELD about 15; King's College criteria
+values; Milan criteria; GRWR 0.8%, remnant about 30%, donor mortality of the order of 0.2%; THOTA 1994/2011/Rules
+2014; early LT for selected alcohol-associated hepatitis (AASLD 2019). Referral at MELD 15 or first
+decompensation matches "Cirrhosis: causes, assessment and compensated disease". No pictures to check.
+Still uncertain: exact LDLT share varies by source (about 80-90%); "roughly four in five" kept.

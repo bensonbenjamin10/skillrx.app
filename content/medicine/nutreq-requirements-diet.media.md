@@ -28,3 +28,15 @@ Wave 3 light note. Pages 2517 to 2522. No pictures, no video, no active lesson.
 4. Asian Indian consensus (Misra 2009): normal 18.0-22.9, overweight 23-24.9, obese 25+; waist 90/80 cm.
 5. SGA (Detsky 1987): components and the >10% weight loss guide for C.
 6. NFHS-5: about 35% of under-fives stunted; 57% of women 15-49 anaemic.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+No errors found. Confirmed: ICMR-NIN 2020 Nutrient Requirements (reference man 65 kg, woman 55 kg; sedentary
+2,110 and 1,660 kcal; protein 0.83 g/kg; EAR/RDA/TUL framework). ICMR-NIN Dietary Guidelines 2024 (May 2024): 17
+guidelines, My Plate for the Day, cereals <=45% of energy, pulses/eggs/flesh foods 14-15%, salt <5 g, added sugar
+<5% of energy, advice against protein powders; the 56.4% diet-attributable disease burden figure is reported
+(news coverage of the release) and left unquantified in the note, which is acceptable. Misra 2009 Asian Indian
+consensus (BMI 23/25, waist 90/80) matches "Obesity: Asian cut-offs, clinical obesity, drugs and surgery"
+(which lists normal from 18.0; this note uses 18.5 and says so). NFHS-5: stunting 35.5%, anaemia in women 57.0%.
+SGA (Detsky 1987) and albumin trap consistent with the malnutrition note. Hospital 25-30 kcal/kg, 1.2-1.5 g/kg
+(ESPEN ranges). No pictures to check.
