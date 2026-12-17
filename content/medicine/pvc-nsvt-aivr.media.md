@@ -42,3 +42,9 @@ Licence read from the S3 article JSON: `license_code` "CC BY". 750 x 348 px (lon
 6. AIVR rate 50 to 110 (sources vary: 40 to 120); AIVR as a reperfusion marker (specific but not sensitive).
 7. India block sources: CREATE (Xavier, Lancet 2008), Tamil Nadu STEMI programme (Alexander, JAMA Cardiol 2017);
    streptokinase and tenecteplase use stated generally.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: viewed; ventricular bigeminy in all leads, matches PMC10241988 Fig 2 caption (which also mentions LVH and RA enlargement, not claimed here). CC BY confirmed; sha256 and 750 x 348 re-checked.
+
+No errors found. Confirmed: 1 (ESC 2022: suspect PVC-CMP with burden at least 10% and unexplained LV dysfunction; CMR advised); 2 (ESC 2022: ablation first-line for symptomatic RVOT/fascicular PVCs and for PVC-CMP; amiodarone alternative); 3; 4; 5 (wording "may lead to" kept deliberately soft; ESC 2022 IIa for PVS in CAD, LVEF 40% or less, NSVT); 6 (rate ranges vary by source; "about 50 to 110" kept); 7 (CREATE Lancet 2008; Alexander, JAMA Cardiol 2017). Consistent with `vt-sustained` (wide-complex approach, ICD rules) and the ESC 2023 ACS 60 to 90 minute ST-resolution check.

@@ -1,0 +1,1849 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pancca-adenocarcinoma",
+    "title": "Pancreatic adenocarcinoma: risk, work-up, resectability and treatment",
+    "book": "harrisons-21e",
+    "chapter": 83,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "PDAC",
+      "Carcinoma pancreas",
+      "Whipple operation",
+      "CA 19-9",
+      "FOLFIRINOX",
+      "IPMN",
+      "Courvoisier's law"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 657,
+      "to": 662
+    },
+    "guidelines": [
+      "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026",
+      "ESMO Clinical Practice Guideline: pancreatic cancer (2023) and ESMO living guideline updates",
+      "ASCO guidelines: metastatic pancreatic cancer (2020 update) and potentially curable pancreatic cancer (2019)",
+      "Kyoto guidelines for the management of IPMN (international consensus, Ohtsuka et al, Pancreatology 2024)",
+      "International Cancer of the Pancreas Screening (CAPS) Consortium, Goggins et al, Gut 2020",
+      "Conroy T et al, PRODIGE 24, N Engl J Med 2018",
+      "Wainberg ZA et al, NAPOLI-3, Lancet 2023",
+      "Golan T et al, POLO, N Engl J Med 2019"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-pca-ct",
+    "q-pca-germline"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pca-risk",
+      "level": 1,
+      "text": "Who gets it: risk, precursors and the new diabetic",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pca-epi",
+      "content": [
+        {
+          "text": "More than 90% of pancreatic cancers are "
+        },
+        {
+          "text": "ductal adenocarcinoma (PDAC)",
+          "bold": true
+        },
+        {
+          "text": "; the rest are neuroendocrine tumours, acinar cell cancers and rarer types. It is a disease of later life, most often diagnosed around 70. About two thirds arise in the head. It is one of the deadliest common cancers: most patients present with spread or vessel involvement, and five-year survival across all stages is around one in eight."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-risk",
+      "content": [
+        {
+          "text": "The strongest modifiable risk is "
+        },
+        {
+          "text": "smoking",
+          "bold": true
+        },
+        {
+          "text": ", which roughly doubles risk. Others: obesity, long-standing type 2 diabetes, heavy alcohol through chronic pancreatitis, and "
+        },
+        {
+          "text": "chronic pancreatitis of any cause",
+          "bold": true
+        },
+        {
+          "text": ". About 10% of patients have a family history, and a germline variant is found in roughly one in ten unselected patients: "
+        },
+        {
+          "text": "BRCA2",
+          "bold": true
+        },
+        {
+          "text": ", BRCA1, PALB2, ATM, the Lynch mismatch repair genes, CDKN2A (familial atypical multiple mole melanoma), STK11 (Peutz-Jeghers, the highest relative risk) and PRSS1 (hereditary pancreatitis). For how chronic pancreatitis is diagnosed and followed, see the note Chronic pancreatitis, tropical and autoimmune."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pca-india-tcp",
+      "content": [
+        {
+          "text": "Pancreatic cancer is less common in India than in the West, with age-adjusted rates of roughly 1 to 2 per 100,000 in most population registries and higher rates in some north-eastern registries. One Indian risk stands out: "
+        },
+        {
+          "text": "tropical calcific pancreatitis",
+          "bold": true
+        },
+        {
+          "text": " carries a many-fold higher risk of pancreatic cancer, arising at a younger age than sporadic disease. A patient with known calcific pancreatitis whose pain pattern changes, who loses weight or whose diabetes suddenly worsens needs imaging for a tumour, not just more enzymes and analgesics."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR: Report of National Cancer Registry Programme 2020",
+        "Chari ST et al: Risk of pancreatic carcinoma in tropical calcifying pancreatitis, Gut 1994",
+        "Midha S et al: Idiopathic chronic pancreatitis in India, Gut 2010"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pca-diabetes-pearl",
+      "content": [
+        {
+          "text": "New-onset diabetes after 50, with weight loss, can be the first sign of pancreatic cancer.",
+          "bold": true
+        },
+        {
+          "text": " The tumour causes the diabetes (type 3c), often 1 to 3 years before the cancer is found. About 1% of people with new diabetes after 50 are diagnosed with pancreatic cancer within three years; weight loss while glucose rises is the clue that tips the balance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-biology",
+      "content": [
+        {
+          "text": "PDAC grows from three precursors: pancreatic intraepithelial neoplasia (PanIN, microscopic), intraductal papillary mucinous neoplasm (IPMN) and mucinous cystic neoplasm (MCN, women, body and tail, ovarian-type stroma). The driver is "
+        },
+        {
+          "text": "KRAS, mutated in about 90%",
+          "bold": true
+        },
+        {
+          "text": " (mostly G12D and G12V; G12C only 1 to 2%), followed by loss of CDKN2A, TP53 and SMAD4. The dense desmoplastic stroma explains both the poor drug delivery and the hard, gritty feel at operation."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-diabetes",
+      "questionId": "q-pca-diabetes"
+    },
+    {
+      "type": "text",
+      "id": "b-pca-ipmn",
+      "content": [
+        {
+          "text": "IPMN",
+          "bold": true
+        },
+        {
+          "text": " is a mucin-producing cyst that communicates with the pancreatic duct. Main-duct IPMN carries a high cancer risk and is usually resected in fit patients; branch-duct IPMN is common, mostly indolent, and followed. The 2017 Fukuoka criteria were revised as the "
+        },
+        {
+          "text": "Kyoto guidelines",
+          "bold": true
+        },
+        {
+          "text": " (from the 2023 consensus meeting, published 2024), which sort features into high-risk stigmata (resect) and worrisome features (EUS and closer review). An IPMN can also present as recurrent acute pancreatitis, mucus plugging the duct; see the note Acute pancreatitis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pca-ipmn-table",
+      "caption": "IPMN: Kyoto features at a glance",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Features",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-hrs",
+          "cells": [
+            "High-risk stigmata",
+            "Obstructive jaundice with a cyst in the head; enhancing mural nodule 5 mm or more; main duct 10 mm or more; suspicious or malignant cytology",
+            "Resect if fit"
+          ]
+        },
+        {
+          "id": "r-wf",
+          "cells": [
+            "Worrisome features",
+            "Cyst 30 mm or more; enhancing thick wall; main duct 5 to 9 mm; enhancing nodule under 5 mm; abrupt duct change with upstream atrophy; nodes; raised CA 19-9; growth 2.5 mm or more a year; acute pancreatitis; new or worse diabetes",
+            "EUS (with FNA if useful) and a team review"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "Neither",
+            "Small branch-duct cyst, stable",
+            "Surveillance by MRI or EUS at intervals set by size"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-screen",
+      "content": [
+        {
+          "text": "There is "
+        },
+        {
+          "text": "no screening of the general population",
+          "bold": true
+        },
+        {
+          "text": ": the disease is too rare for any test to pay off. Surveillance with yearly EUS or MRI is offered to high-risk people: those with two or more affected first-degree relatives, and germline carriers (BRCA2, BRCA1, PALB2, ATM, Lynch) with an affected relative, usually from age 50 or 10 years younger than the youngest case; Peutz-Jeghers and CDKN2A carriers from about 40, and hereditary pancreatitis from about 40."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-ipmn",
+      "questionId": "q-pca-ipmn"
+    },
+    {
+      "type": "heading",
+      "id": "h-pca-dx",
+      "level": 1,
+      "text": "Presentation and the work-up",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pca-present",
+      "content": [
+        {
+          "text": "A cancer in the "
+        },
+        {
+          "text": "head",
+          "bold": true
+        },
+        {
+          "text": " blocks the bile duct early: "
+        },
+        {
+          "text": "painless progressive jaundice",
+          "bold": true
+        },
+        {
+          "text": ", dark urine, pale stools, itch and weight loss, sometimes a palpable non-tender gallbladder. A cancer in the "
+        },
+        {
+          "text": "body or tail",
+          "bold": true
+        },
+        {
+          "text": " stays silent until it is large: a dull epigastric ache "
+        },
+        {
+          "text": "boring into the back",
+          "bold": true
+        },
+        {
+          "text": ", worse lying flat and eased by sitting forward, weight loss and anorexia. Other clues: new diabetes, steatorrhoea, unexplained acute pancreatitis after 50, depression, and venous thrombosis, including migratory superficial thrombophlebitis ("
+        },
+        {
+          "text": "Trousseau sign",
+          "bold": true
+        },
+        {
+          "text": "). Signs of spread: Virchow node, Sister Mary Joseph nodule, ascites, a hard liver."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pca-courvoisier",
+      "title": "Where people go wrong: Courvoisier's law",
+      "content": [
+        {
+          "text": "A jaundiced patient with a "
+        },
+        {
+          "text": "palpable, non-tender gallbladder",
+          "bold": true
+        },
+        {
+          "text": " is unlikely to have stones, because years of gallstone inflammation leave a small fibrosed gallbladder that cannot distend. It points to a malignant distal block: pancreatic head, distal bile duct or ampulla. The law is a rule of thumb, not a proof: a distended gallbladder is felt in only a minority of patients with pancreatic cancer, and its absence does not exclude cancer. For stones and the bile duct, see the notes Gallstones and acute cholecystitis and Bile duct stones, cholangitis and gallbladder cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-ct",
+      "content": [
+        {
+          "text": "The first test is a "
+        },
+        {
+          "text": "pancreas-protocol CT",
+          "bold": true
+        },
+        {
+          "text": ": thin-slice, multiphase, with a pancreatic parenchymal (late arterial) and a portal venous phase. PDAC is a "
+        },
+        {
+          "text": "hypoattenuating",
+          "bold": true
+        },
+        {
+          "text": " mass against a brightly enhancing gland; it shows the tumour, its contact with each artery and vein, and the liver. The "
+        },
+        {
+          "text": "double duct sign",
+          "bold": true
+        },
+        {
+          "text": " is a dilated common bile duct and a dilated pancreatic duct, both cut off at the head. MRI with diffusion helps for a mass that looks the same as the gland on CT and for small liver metastases. Ultrasound shows a dilated duct but cannot stage. Image "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " any stent: a stent blurs the head and may cause pancreatitis."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pca-ct-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "70b1c87c349d3c16b0c8bbfb855769794f328ce4750cc11282827bec03ac279d",
+        "width": 762,
+        "height": 527
+      },
+      "alt": "Four axial contrast-enhanced CT images of the upper abdomen. Red arrows mark poorly enhancing, ill-defined masses in the pancreatic head and the pancreatic tail; a white arrow marks the head mass near the mesenteric vessels, and a yellow arrow marks a dilated, beaded pancreatic duct in the body and tail.",
+      "caption": "Pancreatic adenocarcinoma on pancreas-protocol CT: the tumour enhances less than the gland around it, and the duct upstream of the block is dilated. This patient had two separate tumours, in the head and the tail.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Contrast-enhanced CT showing poorly enhancing pancreatic head and tail adenocarcinomas with a dilated pancreatic duct (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9689396/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Diagnostics (Basel) 2022;12(11):2709, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pca-tissue",
+      "content": [
+        {
+          "text": "EUS with fine-needle biopsy",
+          "bold": true
+        },
+        {
+          "text": " is the way to tissue. A biopsy is needed before any chemotherapy (neoadjuvant or palliative), but a fit patient with a typical resectable mass may go straight to surgery without one. A negative biopsy with a convincing mass does not rule cancer out. Percutaneous biopsy of the primary is avoided in a potentially resectable tumour; a liver lesion may be biopsied percutaneously to prove stage IV."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-drain",
+      "content": [
+        {
+          "text": "Routine biliary drainage before surgery "
+        },
+        {
+          "text": "adds complications",
+          "bold": true
+        },
+        {
+          "text": " without benefit when the operation can be done soon. Drain the bile duct, by ERCP with a short "
+        },
+        {
+          "text": "metal stent",
+          "bold": true
+        },
+        {
+          "text": ", when there is cholangitis, severe itch, very high bilirubin, a delay to surgery, or neoadjuvant chemotherapy is planned (the liver must clear the drugs)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-ct",
+      "questionId": "q-pca-ct"
+    },
+    {
+      "type": "text",
+      "id": "b-pca-ca199",
+      "content": [
+        {
+          "text": "CA 19-9",
+          "bold": true
+        },
+        {
+          "text": " (upper limit 37 U/mL) is the marker of PDAC, but it is a poor test for diagnosis: it rises in "
+        },
+        {
+          "text": "any cholestasis",
+          "bold": true
+        },
+        {
+          "text": ", cholangitis, pancreatitis and other GI cancers, and about 5 to 10% of people cannot make it at all (Lewis antigen-negative), so their tumours never raise it. Its uses: a baseline "
+        },
+        {
+          "text": "after the jaundice is relieved",
+          "bold": true
+        },
+        {
+          "text": ", prognosis (a very high level suggests occult spread and favours staging laparoscopy or neoadjuvant therapy), and tracking response and relapse."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pca-ca199-trap",
+      "title": "Where people go wrong: CA 19-9 in a jaundiced patient",
+      "content": [
+        {
+          "text": "A CA 19-9 of 800 U/mL in a patient with a bilirubin of 15 mg/dL tells you little: bile obstruction alone can push it into the hundreds or thousands. "
+        },
+        {
+          "text": "Repeat it once the bile is draining.",
+          "bold": true
+        },
+        {
+          "text": " A normal CA 19-9 does not exclude cancer either, and it is never a screening test."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pca-india-gbc",
+      "content": [
+        {
+          "text": "In north and north-east India, a malignant distal or hilar biliary block is often "
+        },
+        {
+          "text": "gallbladder cancer",
+          "bold": true
+        },
+        {
+          "text": " rather than pancreatic cancer: the Gangetic belt and the north-east have some of the highest gallbladder cancer rates in the world. The pancreas-protocol CT answers both questions; look at the gallbladder wall and the liver bed as carefully as the pancreatic head."
+        }
+      ],
+      "sources": [
+        "ICMR-NCDIR: Report of National Cancer Registry Programme 2020",
+        "Dutta U et al: Epidemiology of gallbladder cancer in India, Chinese Clinical Oncology 2019"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-ca199",
+      "questionId": "q-pca-ca199"
+    },
+    {
+      "type": "heading",
+      "id": "h-pca-stage",
+      "level": 1,
+      "text": "Resectability, surgery and adjuvant treatment",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pca-resect-intro",
+      "content": [
+        {
+          "text": "Surgery is the only route to cure, but only "
+        },
+        {
+          "text": "15 to 20%",
+          "bold": true
+        },
+        {
+          "text": " are resectable at diagnosis. Stage is set less by TNM than by "
+        },
+        {
+          "text": "vessels",
+          "bold": true
+        },
+        {
+          "text": ": how much the tumour touches the superior mesenteric artery (SMA), coeliac axis and common hepatic artery, and the superior mesenteric and portal veins (SMV, PV). Contact is measured in degrees of the vessel's circumference, on the pancreas-protocol CT, and the call is made by a multidisciplinary team at a high-volume centre."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pca-resect-table",
+      "caption": "Resectability by vessel contact (NCCN, head and uncinate)",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Arteries (SMA, coeliac, common hepatic)",
+        "Veins (SMV, portal vein)"
+      ],
+      "rows": [
+        {
+          "id": "r-res",
+          "cells": [
+            "Resectable",
+            "No contact",
+            "No contact, or 180° or less without contour irregularity"
+          ]
+        },
+        {
+          "id": "r-brpc",
+          "cells": [
+            "Borderline resectable",
+            "Common hepatic artery contact that can be reconstructed; SMA contact 180° or less; variant artery contact",
+            "More than 180°, or contour irregularity or thrombus, but reconstructable"
+          ]
+        },
+        {
+          "id": "r-lapc",
+          "cells": [
+            "Locally advanced",
+            "SMA or coeliac contact more than 180°; first jejunal SMA branch involved",
+            "Not reconstructable (occlusion or tumour in the jejunal branches)"
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Metastatic",
+            "Any: liver, peritoneum, lung, distant nodes",
+            "Any"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pca-180-pearl",
+      "content": [
+        {
+          "text": "Remember the number "
+        },
+        {
+          "text": "180°",
+          "bold": true
+        },
+        {
+          "text": ". An artery wrapped by more than half its circumference (SMA or coeliac) means locally advanced; a vein can be wrapped and still be resected and rebuilt."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-surgery",
+      "content": [
+        {
+          "text": "A head cancer is removed by "
+        },
+        {
+          "text": "pancreaticoduodenectomy",
+          "bold": true
+        },
+        {
+          "text": " (Whipple operation, often pylorus-preserving): the head, duodenum, distal bile duct, gallbladder and sometimes the antrum, with three joins (pancreas, bile duct, stomach or duodenum). A body or tail cancer is removed by "
+        },
+        {
+          "text": "distal pancreatectomy with splenectomy",
+          "bold": true
+        },
+        {
+          "text": ". The main complications are "
+        },
+        {
+          "text": "postoperative pancreatic fistula",
+          "bold": true
+        },
+        {
+          "text": ", delayed gastric emptying and late haemorrhage. Mortality is lowest in high-volume centres. "
+        },
+        {
+          "text": "Staging laparoscopy",
+          "bold": true
+        },
+        {
+          "text": " finds small peritoneal and liver deposits that CT misses; it is used when CA 19-9 is high, the tumour is large or in the body and tail, or ascites is doubtful."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-resect",
+      "questionId": "q-pca-resect"
+    },
+    {
+      "type": "text",
+      "id": "b-pca-adjuvant",
+      "content": [
+        {
+          "text": "After resection every fit patient gets "
+        },
+        {
+          "text": "six months of adjuvant chemotherapy",
+          "bold": true
+        },
+        {
+          "text": ", ideally started within 12 weeks. For good performance status the regimen is "
+        },
+        {
+          "text": "modified FOLFIRINOX",
+          "bold": true
+        },
+        {
+          "text": " (oxaliplatin, irinotecan, leucovorin, 5-FU): median overall survival about 54 months against 35 with gemcitabine in PRODIGE 24. Less fit patients get "
+        },
+        {
+          "text": "gemcitabine with capecitabine",
+          "bold": true
+        },
+        {
+          "text": " (ESPAC-4), and frail patients gemcitabine alone. Surgery without chemotherapy cures very few."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-neo",
+      "content": [
+        {
+          "text": "Borderline resectable",
+          "bold": true
+        },
+        {
+          "text": " disease starts with "
+        },
+        {
+          "text": "neoadjuvant chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " (mFOLFIRINOX or gemcitabine with nab-paclitaxel), often with chemoradiation, then surgery if the vessels clear and CA 19-9 falls. NCCN also allows neoadjuvant therapy for a resectable tumour with high-risk features: very high CA 19-9, a large primary, large nodes, marked weight loss or pain. Locally advanced disease is treated with chemotherapy and sometimes radiation; a few become resectable."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-adjuvant",
+      "questionId": "q-pca-adjuvant"
+    },
+    {
+      "type": "heading",
+      "id": "h-pca-treat",
+      "level": 1,
+      "text": "Advanced disease: chemotherapy, gene tests and palliation",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-pca-met-table",
+      "caption": "Metastatic PDAC: first-line choices by fitness",
+      "rowHeaders": true,
+      "columns": [
+        "Patient",
+        "Regimen",
+        "Trial and benefit"
+      ],
+      "rows": [
+        {
+          "id": "r-fit",
+          "cells": [
+            "ECOG 0 to 1, bilirubin normal",
+            "FOLFIRINOX, or NALIRIFOX (liposomal irinotecan, 5-FU, leucovorin, oxaliplatin)",
+            "PRODIGE 4: median survival 11.1 vs 6.8 months over gemcitabine. NAPOLI-3: 11.1 vs 9.2 months over gemcitabine with nab-paclitaxel"
+          ]
+        },
+        {
+          "id": "r-fit2",
+          "cells": [
+            "ECOG 0 to 1, or not fit for a triplet",
+            "Gemcitabine with nab-paclitaxel",
+            "MPACT: 8.5 vs 6.7 months over gemcitabine"
+          ]
+        },
+        {
+          "id": "r-ecog2",
+          "cells": [
+            "ECOG 2",
+            "Gemcitabine alone, or with nab-paclitaxel at reduced dose",
+            "Modest benefit; early palliative care"
+          ]
+        },
+        {
+          "id": "r-brca",
+          "cells": [
+            "Germline BRCA1, BRCA2 or PALB2",
+            "Platinum first line (FOLFIRINOX or gemcitabine with cisplatin); olaparib maintenance if no progression after at least 16 weeks of platinum",
+            "POLO: progression-free survival 7.4 vs 3.8 months; no overall survival gain"
+          ]
+        },
+        {
+          "id": "r-second",
+          "cells": [
+            "Second line",
+            "After gemcitabine: liposomal irinotecan with 5-FU (NAPOLI-1). After FOLFIRINOX: gemcitabine-based",
+            "Small gains; choose by fitness"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-genes",
+      "content": [
+        {
+          "text": "Every patient with pancreatic cancer gets "
+        },
+        {
+          "text": "germline genetic testing",
+          "bold": true
+        },
+        {
+          "text": ", whatever the age or family history, because a carrier changes their own treatment (platinum, PARP inhibitor) and their relatives' screening. Patients who may get further treatment also get "
+        },
+        {
+          "text": "tumour profiling",
+          "bold": true
+        },
+        {
+          "text": ". About 90% carry a KRAS mutation. In the "
+        },
+        {
+          "text": "KRAS wild-type",
+          "bold": true
+        },
+        {
+          "text": " minority look for actionable fusions: "
+        },
+        {
+          "text": "NTRK",
+          "bold": true
+        },
+        {
+          "text": " (larotrectinib, entrectinib), "
+        },
+        {
+          "text": "NRG1",
+          "bold": true
+        },
+        {
+          "text": " (zenocutuzumab), RET, ALK, and BRAF V600E. "
+        },
+        {
+          "text": "Mismatch repair deficiency (MSI-high)",
+          "bold": true
+        },
+        {
+          "text": ", about 1%, responds to pembrolizumab. KRAS G12C (1 to 2%) has sotorasib and adagrasib; inhibitors of other KRAS variants and pan-RAS drugs are in phase 3 trials."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pca-germline-pearl",
+      "content": [
+        {
+          "text": "Germline test every patient with pancreatic cancer",
+          "bold": true
+        },
+        {
+          "text": ", not only the young or those with a family history. Platinum and olaparib work best in BRCA and PALB2 carriers, and the family gains cascade testing."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pca-olaparib-trap",
+      "title": "Where people go wrong: olaparib for everyone with BRCA",
+      "content": [
+        {
+          "text": "Olaparib is a "
+        },
+        {
+          "text": "maintenance",
+          "bold": true
+        },
+        {
+          "text": " drug for "
+        },
+        {
+          "text": "germline",
+          "bold": true
+        },
+        {
+          "text": " BRCA carriers whose metastatic disease has not progressed after at least 16 weeks of platinum. It is not a first-line treatment on its own, it is not for unselected patients, and in POLO it delayed progression without lengthening overall survival."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pca-palliate",
+      "content": [
+        {
+          "text": "Palliation runs alongside chemotherapy from the start. "
+        },
+        {
+          "text": "Jaundice",
+          "bold": true
+        },
+        {
+          "text": ": ERCP with a self-expanding metal stent (EUS-guided drainage if ERCP fails). "
+        },
+        {
+          "text": "Duodenal obstruction",
+          "bold": true
+        },
+        {
+          "text": ": an enteral stent, or a gastrojejunostomy (surgical or EUS-guided). "
+        },
+        {
+          "text": "Pain",
+          "bold": true
+        },
+        {
+          "text": ": opioids, and "
+        },
+        {
+          "text": "coeliac plexus neurolysis",
+          "bold": true
+        },
+        {
+          "text": " (EUS-guided) for pain that resists them. "
+        },
+        {
+          "text": "Steatorrhoea and weight loss",
+          "bold": true
+        },
+        {
+          "text": ": pancreatic enzyme replacement with meals. "
+        },
+        {
+          "text": "Thrombosis",
+          "bold": true
+        },
+        {
+          "text": ": low-molecular-weight heparin or a direct oral anticoagulant; the risk of VTE is among the highest of any cancer. Early palliative care improves quality of life."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pca-lesson",
+      "title": "Painless jaundice at 64: from CT to the first treatment",
+      "minutes": 6,
+      "reason": "Pancreatic cancer care is a chain of calls in a fixed order: image before a stent, stage by vessels, then choose surgery or chemotherapy first. Making each call on one patient shows why the order matters.",
+      "intro": "Walk one patient from the jaundice clinic to the first treatment plan.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "64-year-old",
+          "bold": true
+        },
+        {
+          "text": " retired teacher from Pune has "
+        },
+        {
+          "text": "3 weeks of painless jaundice",
+          "bold": true
+        },
+        {
+          "text": ", itching and pale stools. He has lost 6 kg and was told 4 months ago that he has diabetes. Bilirubin 12 mg/dL, ALP 640 U/L. Ultrasound: dilated bile duct and pancreatic duct, the head poorly seen."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What is the next investigation?",
+          "hint": "Stage the head before anything is put into the duct.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "pancreas-protocol CT",
+              "bold": true
+            },
+            {
+              "text": " comes first: it finds the mass, measures vessel contact and looks at the liver. An ERCP stent placed first blurs the head and can cause pancreatitis."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ct",
+              "text": "Pancreas-protocol multiphase CT",
+              "right": true
+            },
+            {
+              "id": "op-ercp",
+              "text": "ERCP with a plastic stent to relieve the jaundice",
+              "why": "He has no cholangitis. A stent before CT spoils the staging and adds complications."
+            },
+            {
+              "id": "op-ca",
+              "text": "CA 19-9 to confirm cancer",
+              "why": "With a bilirubin of 12, CA 19-9 rises from cholestasis alone; it neither proves nor excludes cancer now."
+            },
+            {
+              "id": "op-pet",
+              "text": "FDG PET-CT",
+              "why": "PET does not show vessel contact; it is not the first staging test."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-stage",
+          "prompt": "CT shows a 3 cm hypoattenuating mass in the head. It touches the SMV over 200° with a narrowed contour but the vein can be rebuilt; the SMA has a clear fat plane. No liver lesions. How is it staged?",
+          "adds": [
+            {
+              "text": "CT: 3 cm head mass, "
+            },
+            {
+              "text": "SMV contact more than 180°, reconstructable",
+              "bold": true
+            },
+            {
+              "text": "; SMA, coeliac and hepatic arteries clear; liver clear."
+            }
+          ],
+          "hint": "Arteries decide locally advanced; veins decide borderline.",
+          "why": [
+            {
+              "text": "Venous contact over 180° that can be reconstructed, with clear arteries, is "
+            },
+            {
+              "text": "borderline resectable",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-br",
+              "text": "Borderline resectable",
+              "right": true
+            },
+            {
+              "id": "op-res",
+              "text": "Resectable",
+              "why": "Resectable allows venous contact of 180° or less without contour change; this is more."
+            },
+            {
+              "id": "op-la",
+              "text": "Locally advanced",
+              "why": "Locally advanced needs arterial contact over 180° or an unreconstructable vein."
+            },
+            {
+              "id": "op-met",
+              "text": "Metastatic",
+              "why": "No distant disease was seen."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-plan",
+          "prompt": "Put his treatment plan in order.",
+          "adds": [
+            {
+              "text": "Team decision: "
+            },
+            {
+              "text": "borderline resectable",
+              "bold": true
+            },
+            {
+              "text": "; neoadjuvant treatment planned."
+            }
+          ],
+          "hint": "Chemotherapy needs tissue and a working liver first.",
+          "why": [
+            {
+              "text": "Tissue by "
+            },
+            {
+              "text": "EUS-guided biopsy",
+              "bold": true
+            },
+            {
+              "text": " and a "
+            },
+            {
+              "text": "metal stent",
+              "bold": true
+            },
+            {
+              "text": " to drain the bile duct come before chemotherapy. Then neoadjuvant chemotherapy, restaging, and surgery if the disease has not spread."
+            }
+          ],
+          "items": [
+            {
+              "id": "it-eus",
+              "text": "EUS-guided fine-needle biopsy and ERCP with a short metal stent"
+            },
+            {
+              "id": "it-chemo",
+              "text": "Neoadjuvant mFOLFIRINOX"
+            },
+            {
+              "id": "it-restage",
+              "text": "Restaging CT and CA 19-9"
+            },
+            {
+              "id": "it-whipple",
+              "text": "Pancreaticoduodenectomy with venous reconstruction"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-gene",
+          "prompt": "Biopsy confirms adenocarcinoma. He has no family history of cancer. Who should have germline genetic testing?",
+          "adds": [
+            {
+              "text": "Biopsy: "
+            },
+            {
+              "text": "ductal adenocarcinoma",
+              "bold": true
+            },
+            {
+              "text": ". No family history of cancer."
+            }
+          ],
+          "hint": "The rule for pancreatic cancer does not depend on family history.",
+          "why": [
+            {
+              "text": "Every",
+              "bold": true
+            },
+            {
+              "text": " patient with pancreatic cancer is offered germline testing; a BRCA or PALB2 variant favours platinum and opens testing for relatives."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-all",
+              "text": "Him, as for every pancreatic cancer",
+              "right": true
+            },
+            {
+              "id": "op-young",
+              "text": "Only patients under 50",
+              "why": "Carriers are found at every age; age limits miss many."
+            },
+            {
+              "id": "op-fam",
+              "text": "Only if two relatives have had cancer",
+              "why": "About half of carriers have no telling family history."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A 64-year-old with painless jaundice and new diabetes needs a pancreas-protocol CT before any stent. A head mass with reconstructable SMV contact over 180° and clear arteries is borderline resectable. He gets an EUS biopsy and a metal stent, neoadjuvant mFOLFIRINOX, restaging, then a Whipple operation if the disease has not spread. Every patient is offered germline testing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-germline",
+      "questionId": "q-pca-germline"
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-met",
+      "questionId": "q-pca-met"
+    },
+    {
+      "type": "question",
+      "id": "b-pca-q-palliate",
+      "questionId": "q-pca-palliate"
+    },
+    {
+      "type": "summary",
+      "id": "b-pca-summary",
+      "points": [
+        {
+          "id": "p-risk",
+          "text": [
+            {
+              "text": "Smoking, obesity, long-standing diabetes and chronic pancreatitis, including tropical calcific pancreatitis; about 1 in 10 carry a germline variant (BRCA2 the commonest)."
+            }
+          ]
+        },
+        {
+          "id": "p-dm",
+          "text": [
+            {
+              "text": "New diabetes after 50 with weight loss: think pancreatic cancer."
+            }
+          ]
+        },
+        {
+          "id": "p-ipmn",
+          "text": [
+            {
+              "text": "IPMN: high-risk stigmata (jaundice, enhancing nodule 5 mm or more, main duct 10 mm or more) mean resection; worrisome features mean EUS and review."
+            }
+          ]
+        },
+        {
+          "id": "p-ct",
+          "text": [
+            {
+              "text": "Pancreas-protocol CT first, before any stent; double duct sign; EUS biopsy for tissue."
+            }
+          ]
+        },
+        {
+          "id": "p-ca",
+          "text": [
+            {
+              "text": "CA 19-9 is not a diagnostic test: false positive in cholestasis, false negative in Lewis-negative people; recheck after drainage."
+            }
+          ]
+        },
+        {
+          "id": "p-180",
+          "text": [
+            {
+              "text": "Arterial contact over 180° is locally advanced; reconstructable venous involvement is borderline."
+            }
+          ]
+        },
+        {
+          "id": "p-adj",
+          "text": [
+            {
+              "text": "Resected: 6 months of mFOLFIRINOX if fit, gemcitabine with capecitabine if not."
+            }
+          ]
+        },
+        {
+          "id": "p-met",
+          "text": [
+            {
+              "text": "Metastatic and fit: FOLFIRINOX or NALIRIFOX; otherwise gemcitabine with nab-paclitaxel."
+            }
+          ]
+        },
+        {
+          "id": "p-gene",
+          "text": [
+            {
+              "text": "Germline test everyone; tumour profiling for KRAS wild-type fusions, MSI-high and KRAS G12C."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pca-diabetes",
+      "stem": "A 62-year-old man with no family history of diabetes is found to have an HbA1c of 8.4%. Over the last 6 months he has lost 7 kg without trying and has a vague upper abdominal ache. What is the most important next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start metformin and review in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Pancreas-protocol CT of the abdomen"
+        },
+        {
+          "key": "C",
+          "text": "Measure GAD antibodies for late-onset autoimmune diabetes"
+        },
+        {
+          "key": "D",
+          "text": "Upper GI endoscopy for dyspepsia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "New diabetes is common at 62 and metformin is the usual start, but weight loss while glucose rises is the opposite of type 2 diabetes.",
+          "C": "Weight loss with new diabetes can be LADA, but the ache and age make a pancreatic tumour the diagnosis to exclude first.",
+          "D": "Upper abdominal ache sounds like dyspepsia, but endoscopy will not see a pancreatic mass."
+        },
+        "whyRight": "New-onset diabetes after 50 with unexplained weight loss can be type 3c diabetes caused by pancreatic cancer. A pancreas-protocol CT is the test that finds it.",
+        "memoryCues": [
+          "New diabetes plus weight loss after 50: image the pancreas.",
+          "Type 2 diabetes brings weight gain, not loss."
+        ],
+        "allOptions": {
+          "A": "Treats the glucose but misses the cause.",
+          "B": "Correct.",
+          "C": "Possible, but the cancer must be excluded first.",
+          "D": "Does not image the pancreas."
+        },
+        "references": [
+          {
+            "source": "ADA Standards of Care in Diabetes 2025: classification (diabetes of the exocrine pancreas)"
+          },
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pancreatic cancer",
+        "diabetes"
+      ],
+      "teaches": [
+        "b-pca-diabetes-pearl"
+      ]
+    },
+    {
+      "id": "q-pca-ipmn",
+      "stem": "A 70-year-old woman has a 25 mm branch-duct IPMN in the pancreatic head found on a CT for kidney stones. MRI shows an enhancing mural nodule of 7 mm. The main duct is 4 mm. What is the right management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI again in 12 months"
+        },
+        {
+          "key": "B",
+          "text": "Resection if she is fit for surgery"
+        },
+        {
+          "key": "C",
+          "text": "EUS only if the cyst grows beyond 30 mm"
+        },
+        {
+          "key": "D",
+          "text": "No follow-up: branch-duct IPMN is benign"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The cyst is under 30 mm and the duct is normal, which feel reassuring, but the nodule outweighs both.",
+          "C": "30 mm is a worrisome feature, so size feels like the trigger, but an enhancing nodule of 5 mm or more is a high-risk stigma on its own.",
+          "D": "Most branch-duct IPMNs are indolent, but a minority become cancer, and this one shows a high-risk sign."
+        },
+        "whyRight": "An enhancing mural nodule of 5 mm or more is a high-risk stigma in the Kyoto and Fukuoka guidelines, and a fit patient should have resection.",
+        "memoryCues": [
+          "High-risk stigmata: jaundice, nodule 5 mm or more, duct 10 mm or more, positive cytology.",
+          "Stigma resects; worry investigates."
+        ],
+        "allOptions": {
+          "A": "Surveillance is for cysts without high-risk signs.",
+          "B": "Correct.",
+          "C": "Size is not the trigger here; the nodule is.",
+          "D": "Wrong: IPMNs need follow-up, and this one needs surgery."
+        },
+        "references": [
+          {
+            "source": "Kyoto guidelines for the management of IPMN (international consensus, Ohtsuka et al, Pancreatology 2024)"
+          },
+          {
+            "source": "International consensus Fukuoka guidelines for IPMN, Tanaka et al, Pancreatology 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IPMN",
+        "pancreatic cyst"
+      ],
+      "teaches": [
+        "b-pca-ipmn-table"
+      ]
+    },
+    {
+      "id": "q-pca-ct",
+      "stem": "A 58-year-old man has painless jaundice; bilirubin 9 mg/dL. Ultrasound shows a dilated common bile duct and pancreatic duct; the pancreatic head is obscured by gas. He has no fever. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ERCP with a plastic stent to relieve jaundice"
+        },
+        {
+          "key": "B",
+          "text": "Pancreas-protocol multiphase CT"
+        },
+        {
+          "key": "C",
+          "text": "Percutaneous CT-guided biopsy of the pancreatic head"
+        },
+        {
+          "key": "D",
+          "text": "Serum CA 19-9, and CT only if it is raised"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Jaundice feels like it needs draining first, but without cholangitis a stent before CT spoils staging and adds risk.",
+          "C": "Tissue feels necessary to diagnose cancer, but percutaneous biopsy of a possibly resectable head tumour is avoided; EUS is the route, after CT.",
+          "D": "A blood test before a scan feels economical, but CA 19-9 is raised by cholestasis and misses Lewis-negative tumours."
+        },
+        "whyRight": "A double duct picture in painless jaundice means a head mass until proven otherwise. A pancreas-protocol CT, done before any stent, shows the tumour, its vessel contact and any liver spread.",
+        "memoryCues": [
+          "Scan before stent.",
+          "Double duct sign: head of pancreas."
+        ],
+        "allOptions": {
+          "A": "Only if cholangitis or a long delay; after CT.",
+          "B": "Correct.",
+          "C": "Avoided in potentially resectable disease; EUS biopsy instead.",
+          "D": "Not a diagnostic test in jaundice."
+        },
+        "references": [
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          },
+          {
+            "source": "van der Gaag NA et al: Preoperative biliary drainage for cancer of the head of the pancreas, N Engl J Med 2010"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pancreatic cancer",
+        "imaging"
+      ],
+      "teaches": [
+        "b-pca-ct"
+      ]
+    },
+    {
+      "id": "q-pca-ca199",
+      "stem": "A 66-year-old woman with jaundice (bilirubin 14 mg/dL) and a 2.5 cm pancreatic head mass has a CA 19-9 of 1,900 U/mL. What is the best reading of this result?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The tumour has certainly spread; offer palliation only"
+        },
+        {
+          "key": "B",
+          "text": "The level may be inflated by cholestasis; repeat it after biliary drainage"
+        },
+        {
+          "key": "C",
+          "text": "The level confirms adenocarcinoma, so biopsy is not needed before chemotherapy"
+        },
+        {
+          "key": "D",
+          "text": "CA 19-9 above 1,000 rules out a neuroendocrine tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Very high CA 19-9 does suggest occult spread, but bile obstruction alone can raise it into the thousands.",
+          "C": "A high marker with a mass feels diagnostic, but chemotherapy always needs tissue.",
+          "D": "CA 19-9 is linked to adenocarcinoma, but it is not specific enough to rule other tumours in or out."
+        },
+        "whyRight": "CA 19-9 rises with cholestasis. Its baseline value is read after the bile duct drains; a level that stays very high then favours staging laparoscopy and neoadjuvant therapy.",
+        "memoryCues": [
+          "Jaundice inflates CA 19-9.",
+          "CA 19-9: prognosis and follow-up, not diagnosis."
+        ],
+        "allOptions": {
+          "A": "Overreads a cholestatic value.",
+          "B": "Correct.",
+          "C": "Chemotherapy needs a biopsy.",
+          "D": "No marker rules out a pancreatic NET."
+        },
+        "references": [
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          },
+          {
+            "source": "ESMO Clinical Practice Guideline: pancreatic cancer (2023) and ESMO living guideline updates"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CA 19-9",
+        "tumour markers"
+      ],
+      "teaches": [
+        "b-pca-ca199"
+      ]
+    },
+    {
+      "id": "q-pca-resect",
+      "stem": "On pancreas-protocol CT, a pancreatic head adenocarcinoma wraps 240° of the superior mesenteric artery. The portal vein is clear and there are no metastases. How is it classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resectable"
+        },
+        {
+          "key": "B",
+          "text": "Borderline resectable"
+        },
+        {
+          "key": "C",
+          "text": "Locally advanced"
+        },
+        {
+          "key": "D",
+          "text": "Metastatic"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "There are no metastases and the vein is clear, which feels resectable, but the artery decides.",
+          "B": "Borderline sounds like a safe middle answer, but SMA contact is borderline only up to 180°.",
+          "D": "Severe local disease feels like advanced stage, but there is no distant spread."
+        },
+        "whyRight": "Contact with more than 180° of the SMA (or coeliac axis) makes the tumour locally advanced: it cannot be removed with a clear margin. Treatment is chemotherapy first.",
+        "memoryCues": [
+          "Artery over 180°: locally advanced.",
+          "Veins can be rebuilt; the SMA cannot."
+        ],
+        "allOptions": {
+          "A": "Needs no arterial contact.",
+          "B": "SMA contact 180° or less.",
+          "C": "Correct.",
+          "D": "Needs distant spread."
+        },
+        "references": [
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pancreatic cancer",
+        "staging"
+      ],
+      "teaches": [
+        "b-pca-resect-table"
+      ]
+    },
+    {
+      "id": "q-pca-adjuvant",
+      "stem": "A fit 55-year-old woman (ECOG 0) recovers well from a Whipple operation for a pT2N1 pancreatic adenocarcinoma with clear margins. What is the best adjuvant treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation with CA 19-9 every 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Six months of modified FOLFIRINOX"
+        },
+        {
+          "key": "C",
+          "text": "Gemcitabine alone for 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Olaparib for 2 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Clear margins feel like a cure, but most resected cancers relapse without chemotherapy.",
+          "C": "Gemcitabine was the old standard and is kinder, but in a fit patient mFOLFIRINOX gives much longer survival.",
+          "D": "Olaparib is a pancreatic cancer drug, but only as maintenance for germline BRCA carriers with metastatic disease."
+        },
+        "whyRight": "Every resected PDAC needs adjuvant chemotherapy. In a fit patient, mFOLFIRINOX for 6 months gave a median survival of about 54 months against 35 with gemcitabine (PRODIGE 24).",
+        "memoryCues": [
+          "Fit after Whipple: mFOLFIRINOX for 6 months.",
+          "Less fit: gemcitabine with capecitabine."
+        ],
+        "allOptions": {
+          "A": "Leaves her untreated.",
+          "B": "Correct.",
+          "C": "For the frail.",
+          "D": "Not adjuvant; maintenance in metastatic gBRCA."
+        },
+        "references": [
+          {
+            "source": "Conroy T et al: FOLFIRINOX or gemcitabine as adjuvant therapy for pancreatic cancer (PRODIGE 24), N Engl J Med 2018"
+          },
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pancreatic cancer",
+        "adjuvant"
+      ],
+      "teaches": [
+        "b-pca-adjuvant"
+      ]
+    },
+    {
+      "id": "q-pca-germline",
+      "stem": "A 68-year-old man with metastatic pancreatic adenocarcinoma has no family history of cancer. Who should be offered germline genetic testing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nobody: he is over 60 with no family history"
+        },
+        {
+          "key": "B",
+          "text": "Him, as every patient with pancreatic cancer"
+        },
+        {
+          "key": "C",
+          "text": "Only his children, once he has died"
+        },
+        {
+          "key": "D",
+          "text": "Only if somatic tumour testing finds a BRCA mutation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "For many cancers testing depends on age and family history, so that rule feels familiar, but pancreatic cancer is different.",
+          "C": "Cascade testing of relatives matters, but it begins with a variant found in the patient.",
+          "D": "Tumour testing can hint at a germline variant, but germline testing is advised directly for every patient."
+        },
+        "whyRight": "NCCN and ASCO advise germline testing for everyone with pancreatic cancer. About half of carriers have no telling family history, and a BRCA or PALB2 result changes his own treatment.",
+        "memoryCues": [
+          "Pancreatic cancer: germline test everyone.",
+          "Carrier: platinum, olaparib maintenance, family screening."
+        ],
+        "allOptions": {
+          "A": "Misses carriers.",
+          "B": "Correct.",
+          "C": "Too late to help him.",
+          "D": "Germline testing should not wait."
+        },
+        "references": [
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          },
+          {
+            "source": "ASCO guidelines: metastatic pancreatic cancer (2020 update) and potentially curable pancreatic cancer (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "genetics",
+        "pancreatic cancer"
+      ],
+      "teaches": [
+        "b-pca-genes"
+      ]
+    },
+    {
+      "id": "q-pca-met",
+      "stem": "A 52-year-old man (ECOG 0, normal bilirubin) has newly diagnosed pancreatic adenocarcinoma with liver metastases. Germline testing is negative. Which first-line treatment gives him the longest expected survival?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gemcitabine alone"
+        },
+        {
+          "key": "B",
+          "text": "FOLFIRINOX or NALIRIFOX"
+        },
+        {
+          "key": "C",
+          "text": "Olaparib"
+        },
+        {
+          "key": "D",
+          "text": "Pembrolizumab"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gemcitabine is well tolerated and once was standard, but triplets beat it in fit patients.",
+          "C": "Olaparib is used in pancreatic cancer, but only as maintenance in germline BRCA carriers after platinum.",
+          "D": "Immunotherapy has changed many cancers, but in PDAC it helps only the rare MSI-high tumour."
+        },
+        "whyRight": "A fit patient with metastatic PDAC gets a triplet: FOLFIRINOX (PRODIGE 4) or NALIRIFOX (NAPOLI-3), both with median survival around 11 months.",
+        "memoryCues": [
+          "Fit and metastatic: a triplet.",
+          "Pembrolizumab only for MSI-high."
+        ],
+        "allOptions": {
+          "A": "For poor performance status.",
+          "B": "Correct.",
+          "C": "Germline BRCA maintenance only.",
+          "D": "MSI-high only."
+        },
+        "references": [
+          {
+            "source": "Conroy T et al: FOLFIRINOX versus gemcitabine for metastatic pancreatic cancer, N Engl J Med 2011"
+          },
+          {
+            "source": "Wainberg ZA et al: NALIRIFOX versus nab-paclitaxel and gemcitabine (NAPOLI-3), Lancet 2023"
+          },
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pancreatic cancer",
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-pca-met-table"
+      ]
+    },
+    {
+      "id": "q-pca-palliate",
+      "stem": "A 74-year-old woman with locally advanced pancreatic cancer has epigastric pain radiating to the back. It persists despite escalating oral morphine, which makes her drowsy and constipated. What is the most useful next step for her pain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add a nonsteroidal anti-inflammatory drug at high dose"
+        },
+        {
+          "key": "B",
+          "text": "EUS-guided coeliac plexus neurolysis"
+        },
+        {
+          "key": "C",
+          "text": "Pancreaticoduodenectomy to remove the source"
+        },
+        {
+          "key": "D",
+          "text": "Switch to tramadol"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adding an analgesic class feels logical, but NSAIDs add little to opioid-resistant visceral cancer pain and harm the kidneys and stomach.",
+          "C": "Removing the tumour sounds definitive, but locally advanced disease is not resectable.",
+          "D": "Tramadol feels gentler, but it is a weaker opioid and will not help pain that morphine does not control."
+        },
+        "whyRight": "Coeliac plexus neurolysis, now usually done by EUS, blocks the visceral nerves from the pancreas and reduces pain and opioid needs in pancreatic cancer.",
+        "memoryCues": [
+          "Pancreatic pain beyond opioids: block the coeliac plexus."
+        ],
+        "allOptions": {
+          "A": "Little gain, real harm.",
+          "B": "Correct.",
+          "C": "Not possible when locally advanced.",
+          "D": "A step down, not up."
+        },
+        "references": [
+          {
+            "source": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma, version 2025 to 2026"
+          },
+          {
+            "source": "ESMO Clinical Practice Guideline: pancreatic cancer (2023) and ESMO living guideline updates"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "palliative care",
+        "pancreatic cancer"
+      ],
+      "teaches": [
+        "b-pca-palliate"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pca-risk",
+      "front": "Strongest modifiable risk factor for pancreatic cancer?",
+      "back": "Smoking, roughly doubling the risk.",
+      "sourceBlockId": "b-pca-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-genes",
+      "front": "Commonest germline gene in pancreatic cancer, and the highest relative risk?",
+      "back": "BRCA2 is the commonest; STK11 (Peutz-Jeghers) carries the highest relative risk.",
+      "sourceBlockId": "b-pca-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-tcp",
+      "front": "Indian risk factor that raises pancreatic cancer risk many-fold?",
+      "back": "Tropical calcific pancreatitis; cancer arises younger than sporadic PDAC.",
+      "sourceBlockId": "b-pca-india-tcp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-dm",
+      "front": "New diabetes after 50 with weight loss suggests?",
+      "back": "Pancreatic cancer (type 3c diabetes); about 1% of new diabetes over 50 is diagnosed with it within 3 years.",
+      "sourceBlockId": "b-pca-diabetes-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-ipmn-hrs",
+      "front": "IPMN high-risk stigmata?",
+      "back": "Obstructive jaundice with a head cyst, enhancing nodule 5 mm or more, main duct 10 mm or more, suspicious or malignant cytology.",
+      "sourceBlockId": "b-pca-ipmn-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-courv",
+      "front": "Courvoisier's law?",
+      "back": "Jaundice with a palpable non-tender gallbladder is unlikely to be stones; think pancreatic head, distal bile duct or ampulla.",
+      "sourceBlockId": "b-pca-courvoisier",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-trousseau",
+      "front": "Trousseau sign of malignancy?",
+      "back": "Migratory superficial thrombophlebitis, classically with pancreatic cancer.",
+      "sourceBlockId": "b-pca-present",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-ct",
+      "front": "First test for suspected pancreatic cancer, and its key sign?",
+      "back": "Pancreas-protocol multiphase CT, before any stent; double duct sign (dilated bile and pancreatic ducts).",
+      "sourceBlockId": "b-pca-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-eus",
+      "front": "How is tissue taken from a pancreatic mass?",
+      "back": "EUS-guided fine-needle biopsy; needed before chemotherapy, not always before resection.",
+      "sourceBlockId": "b-pca-tissue",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-ca199",
+      "front": "Two limits of CA 19-9?",
+      "back": "False positive in cholestasis, cholangitis and pancreatitis; false negative in Lewis antigen-negative people (5 to 10%).",
+      "sourceBlockId": "b-pca-ca199",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-180",
+      "front": "Arterial contact that makes a pancreatic cancer locally advanced?",
+      "back": "More than 180° of the SMA or coeliac axis.",
+      "sourceBlockId": "b-pca-180-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-whipple",
+      "front": "Main complication of a Whipple operation?",
+      "back": "Postoperative pancreatic fistula; also delayed gastric emptying and late haemorrhage.",
+      "sourceBlockId": "b-pca-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-adj",
+      "front": "Adjuvant chemotherapy after resection of PDAC in a fit patient?",
+      "back": "Modified FOLFIRINOX for 6 months (PRODIGE 24); gemcitabine with capecitabine if less fit.",
+      "sourceBlockId": "b-pca-adjuvant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-met",
+      "front": "First-line for fit metastatic PDAC?",
+      "back": "FOLFIRINOX or NALIRIFOX; gemcitabine with nab-paclitaxel if not fit for a triplet.",
+      "sourceBlockId": "b-pca-met-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-germ",
+      "front": "Who gets germline testing in pancreatic cancer?",
+      "back": "Every patient, whatever the age or family history.",
+      "sourceBlockId": "b-pca-germline-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-olap",
+      "front": "When is olaparib used in pancreatic cancer?",
+      "back": "Maintenance in germline BRCA-mutated metastatic disease without progression after at least 16 weeks of platinum (POLO).",
+      "sourceBlockId": "b-pca-olaparib-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pca-pain",
+      "front": "Pain control in pancreatic cancer beyond opioids?",
+      "back": "EUS-guided coeliac plexus neurolysis.",
+      "sourceBlockId": "b-pca-palliate",
+      "kind": "manual"
+    }
+  ]
+}

@@ -46,3 +46,11 @@ Licence read from the S3 article JSON: `license_code` "CC BY". 1600 x 681 px. No
 6. MAT: IV magnesium effective even with normal serum magnesium; verapamil or metoprolol for rate (ACC/AHA 2015
    SVT); DC cardioversion ineffective.
 7. INVICTUS (Connolly, NEJM 2022): VKA superior to rivaroxaban in RHD-associated AF; Indian enrolment.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: viewed; typical flutter, 4:1, negative sawtooth in II, III, aVF, purple boxes on lead II strip, as the source caption (PMC13560461 Fig 1) says. CC BY confirmed; sha256 and 1600 x 681 re-checked. A coffee-ring smudge on the paper only.
+
+Fixed: Verify 2. ERC 2025 ALS advises a first synchronised shock of 70 to 120 J for flutter and PSVT, then stepwise increases (resus.org.uk 2025 ALS); `b-flut-acute` changed from "50 to 100 J".
+
+Confirmed: 1; 3; 4 (CHA2DS2-VA ESC 2024, CHA2DS2-VASc ACC/AHA 2023; matches `af-stroke-prevention`); 5 (ESC 2019 SVT: CTI ablation I for recurrent, IIa after first episode); 6 (ACC/AHA 2015); 7 INVICTUS, consistent with `af-stroke-prevention` (VKA in moderate-severe MS). Anticoagulation 3 weeks before / 4 weeks after matches the AF note.

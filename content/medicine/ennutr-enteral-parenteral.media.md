@@ -1,0 +1,37 @@
+# Media plan: ennutr-enteral-parenteral (chapter 335, topic 1 of 1)
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No pictures,
+no video, no active lesson (the chapter's one decision sequence, route choice, is taught by a table and two
+questions; refeeding, the best case-shaped decision, has its lesson in `malnut-assessment-refeeding`).
+
+- `h-en-choose`: none. The route decision is a table; a picture would be decorative.
+- `h-en-tubes`: none placed. A labelled chest X-ray of a nasogastric tube in the right main bronchus beside one
+  correctly below the diaphragm would teach the safety check well; not searched within the chapter's time cap.
+  Candidate for a later pass (kind scan, labelled).
+- `h-en-pn`: none. A photo of a three-chamber bag would show a brand; the complications table carries the teaching.
+- `h-en-ifald`: none. IFALD histology (steatosis, cholestasis) would add little for this audience.
+
+## Drafting notes (builder, 17 Dec 2026)
+
+- Source: Harrison's 21e chapter 335; `source.pages` is the whole chapter, 2539 to 2545. No block-level pages.
+- Cross-references, not repeated: early enteral feeding, calorie build-up and protein in the ICU in
+  `icu-critical-care-essentials` (named once in `b-en-icu-xref`); refeeding syndrome in
+  `malnut-assessment-refeeding`; short bowel in `malabs-sprue-sibo-short-bowel`.
+- Tuning: 4 sections, 34 blocks, 8 questions (2, 3, 2, 1), 18 cards (4, 5, 5, 4). Warm-up `q-en-ngcheck`,
+  `q-en-crbsi`.
+
+## Verify
+
+1. NG position: aspirate pH 5.5 or below; X-ray read by a trained clinician; whoosh and bubble tests banned (NHS
+   Improvement alert 2016, NPSA 2011).
+2. ESPEN 2023 ICU: PN within 3 to 7 days when enteral feeding is impossible or inadequate (consistent with
+   `icu-critical-care-essentials`).
+3. ASPEN/SCCM 2016: no routine gastric residual volumes, or tolerate up to 500 mL.
+4. Energy per gram: dextrose monohydrate 3.4 kcal/g, amino acids 4, lipid 9; 20% emulsion about 2 kcal/mL
+   (includes glycerol and phospholipid).
+5. Triglyceride threshold for reducing lipid "about 400 mg/dL" (ASPEN uses 400; some guidance uses 4.5 mmol/L).
+6. ESPEN intestinal failure types 1 to 3 (Pironi, Clin Nutr 2016).
+7. IFALD soybean lipid limit under 1 g/kg a day; cycling 12 to 16 hours.
+8. American Geriatrics Society 2014 position on feeding tubes in advanced dementia.
+9. ESPEN home enteral nutrition guideline 2020 on blenderised tube feeds.
+10. NG up to 4 to 6 weeks, PEG beyond (NICE CG32 and ESPEN).

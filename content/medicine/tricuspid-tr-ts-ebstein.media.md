@@ -40,3 +40,13 @@ Licence read from the S3 article JSON: `license_code` "CC BY". 798 x 703 px. No 
 4. TS significant at mean gradient 5 mmHg or more.
 5. Ebstein: displacement index 8 mm/m² or more; accessory pathways about 15 to 20%; interatrial communication in most.
 6. India: EMF source (Kartha, Cardiovasc Res 1995) to be confirmed by the reviewer.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: viewed; AP film of a 73-year-old woman (source caption PMC11051131 Fig 18) with globular heart, reduced vascularity, telemetry electrodes and gown snaps; "older adult" in the caption is correct. One black redaction box on the left shoulder; no face or brand. CC BY confirmed; sha256 and 798 x 703 re-checked.
+
+Fixed (ESC/EACTS 2025 VHD now cited):
+- Verify 3: `b-tri-transcatheter` rewritten: T-TEER (TRILUMINATE) and TTVR (TRISCEND II, Hahn NEJM 2025) improve symptoms and quality of life, no survival benefit shown; ESC/EACTS 2025 class IIa (level A) for symptomatic severe TR at high surgical risk, not with severe RV/LV dysfunction or severe pre-capillary PH (escardio.org 2025 news; PCR Online 2025 summary; Stolz et al. 2026). Card updated; TRISCEND II added to source guidelines.
+- Verify 2: surgery table row 2 now includes moderate secondary TR at left-sided surgery (2025 reinforced concomitant repair for moderate TR, annulus 40 mm or more); row 4 says transcatheter therapy if surgical risk is high. Card updated.
+
+Confirmed: 1 (ESC 2021 severe thresholds unchanged); 4 (mean gradient 5 mmHg or more); 5 (ESC 2020 ACHD); 6 (Kartha CC, Cardiovasc Res 1995 exists).

@@ -58,3 +58,14 @@ Licence read from the S3 article JSON: `license_code` "CC BY". 750 x 627 px. No 
     confirmed by the reviewer; PM-JAY coverage stated generally.
 12. Lesson step 4: late ASD closure does not reliably abolish atrial arrhythmias; a septal device makes later
     transseptal access harder (CTI ablation itself is right-sided and unaffected).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: viewed; arrows match the source caption (PMC12265983 Fig 1: figure-3 sign white arrow, rib notching yellow arrows). Licence CC BY confirmed from S3 JSON; sha256 and 750 x 627 re-checked. Alt and caption accurate.
+
+Fixed:
+- Verify 4: the "non-invasive arm-leg gradient above 20 mmHg with hypertension, abnormal exercise BP or LVH" rule is the AHA/ACC 2018 definition of significant coarctation, not ESC 2020. Rewrote `b-achd-coarct-treat` and card `c-achd-coarct-repair`: ESC 2020 asks for invasive confirmation (peak-to-peak 20 mmHg or more) in hypertensive patients, stenting preferred; stenting considered for 50% or more narrowing even with a lower gradient.
+- Verify 6: table `b-achd-tof-pvr` row 1 read as if RVSP above 60 mmHg alone was an indication; ESC 2020 class I is symptoms with RVSP above 60 and/or severe PR. Reworded; added RVSP above 80 mmHg to the "consider" row (ESC 2020 IIa).
+- Verify 10: 22q11 deletion is a microdeletion, not a single-gene syndrome; reworded to autosomal dominant conditions (22q11, Holt-Oram), pearl and card.
+
+Confirmed: 1 (ESC 2020); 2 ASD PVR <3 / 3-5 with Qp:Qs >1.5 / >=5 fenestrated after PAH therapy (ESC 2020, Rev Esp Cardiol 2021 commentary); 3 VSD; 5; 7; 8 (venesection Hct >65% with symptoms; ERA for 6MWD <450 m, ESC 2020; bosentan I-B ESC/ERS 2022 PH); 9 mWHO classes (ESC 2018); 11 Jain S et al., Int J Cardiol 1996;54 Suppl:S111 exists; 12.

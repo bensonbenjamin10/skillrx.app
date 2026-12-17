@@ -28,3 +28,7 @@ the brief's usual 30): proportionate, as the task asked.
 5. Echo every 3 to 5 years without significant MR (ACC/AHA 2020 stage A/B suggestions).
 6. WHF 2023 criteria named for separating rheumatic from degenerative prolapse; check the phrasing of "excessive
    leaflet tip motion" vs prolapse.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+No pictures to check. No errors found. Confirmed: 1 (Freed NEJM 1999, 2.4%; >2 mm in parasternal long axis); 2 handgrip row acceptable (afterload up, click later, MR murmur may be louder); 3 (2022 EHRA consensus markers); 4 (ESC 2023: no prophylaxis outside the high-risk group; native valve disease including degenerative valves is intermediate risk, no routine prophylaxis; clindamycin dropped from regimens); 5 (ACC/AHA 2020); 6 (WHF 2023 criteria; "excessive leaflet tip motion" is the rheumatic AMVL prolapse feature). Consistent with `mr-mitral-regurgitation` (Barlow vs FED, repair preferred, Carpentier II).

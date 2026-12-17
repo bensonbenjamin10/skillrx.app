@@ -38,3 +38,9 @@ Licence read from the S3 article JSON: `license_code` "CC BY". 740 x 768 px. No 
 4. "Suicide RV" after relief of severe PS: dynamic infundibular obstruction, beta-blocker.
 5. Indian consensus (Saxena, Indian Pediatr 2019) on balloon valvotomy first for valvar PS; PM-JAY coverage stated
    generally.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: viewed; PA film of a 31-year-old woman (PMC11051131 Fig 19): normal CTR, pulmonary trunk outlined by blue dots, enlarged left PA at red arrows. Alt and caption accurate. CC BY confirmed; sha256 and 740 x 768 re-checked.
+
+No errors found. Confirmed: 1 (ESC 2020 ACHD grading); 2 (ESC 2020: intervene at peak gradient over 64 mmHg whatever the symptoms with normal RV function, I; balloon the intervention of choice; lower gradients with symptoms, RV dysfunction, arrhythmia or R-L shunt, IIa); 3; 4; 5. PVR thresholds after Fallot repair match `achd-adult-congenital` (RVEDVi 160, RVESVi 80 mL/m²); the ACHD table additionally lists RVSP above 80 mmHg, which does not contradict this note.

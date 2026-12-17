@@ -48,3 +48,34 @@ through OpenAlex (CC BY filter) and fetched from the S3 copy. The figure's panel
 10. National tobacco quitline number 1800-11-2356 (NTCP); Indian Buerger epidemiology wording (bidi smokers,
     amputation burden): add an Indian series as a source if one is confirmed.
 11. ICMR type 2 diabetes guideline 2018: foot screening wording; IWGDF 2023.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. ABI bands and TBI 0.70 or less: ACC/AHA 2024 (and 2016) bands confirmed; above 1.40 non-compressible confirmed.
+   Note added in the pearl that IWGDF (used in dmc-nerve-foot-heart) distrusts an ABI above 1.3, so the two notes
+   no longer appear to contradict each other.
+2. "Fewer than a third have classic claudication": within the published 10 to 35%; kept.
+3. Supervised exercise: ESC 2024 SET recommended (I, A), at least 3 times a week, at least 30 min (IIa, B); ACC/AHA
+   2024 class 1. 12-week minimum kept. **Fixed**: "roughly doubles walking distance, often more than a stent" softened
+   to "substantially, in trials as much as a stent" (CLEVER).
+4. Cilostazol: ACC/AHA 2024 avoid in heart failure (boxed warning); pentoxifylline not recommended: confirmed.
+   Question stem reworded (three options were not walking drugs).
+5. ESC 2024 LDL below 55 mg/dL and 50% or more reduction (I, A) confirmed; ESC SBP target 120 to 129 if tolerated.
+6. COMPASS (Eikelboom NEJM 2017), VOYAGER PAD (Bonaca NEJM 2020) confirmed. ESC 2024: rivaroxaban 2.5 mg bd plus
+   aspirin for high ischaemic, non-high bleeding risk (IIa, A). **Fixed**: table row now "high ischaemic and low
+   bleeding risk"; VOYAGER result stated as the combined endpoint, not each component. Asymptomatic PAD row
+   **fixed**: ESC 2024 antiplatelet only "may be considered" (IIb), e.g. with diabetes.
+7. **Fixed**: BEST-CLI benefit was on MALE or death combined (fewer reinterventions and amputations); death alone did
+   not differ. Text said fewer limb events "and deaths".
+8. Rutherford ALI table: standard SVS categories; confirmed.
+9. Buerger: Shionoya S, Int J Cardiol 1998 (criteria: onset before 50); Olin criteria use under 45. **Fixed**: "usually
+   men under 45" now "onset before 45 to 50". Iloprost role (Fiessinger, Lancet 1990) kept.
+10. Quitline 1800-11-2356 (NTCP) confirmed. **Fixed** India block: the unsourced "women increasingly seen" and generic
+    "series report many amputations" replaced by a real Central Indian series (147 patients, all male bidi smokers,
+    mostly in their 20s, gangrene in 103 of 167 limbs; Indian J Vasc Endovasc Surg 2017, DOAJ record); added as source.
+11. ICMR T2DM 2018 and IWGDF 2023 foot screening: real documents, wording general; kept.
+
+Picture: re-downloaded; sha256 and 738 x 437 match; license_code "CC BY". Looked at it: four infrapopliteal
+angiograms, white arrows (A, B) and black arrows (C, D). Original legend: arrows mark segmental occlusions (A, B) and
+stenoses (C, D) bypassed by corkscrew collaterals; alt and caption agree. Legend says "courtesy of B Fazeli and K
+Kroger": material inside a CC BY article, acceptable; no brand or face.

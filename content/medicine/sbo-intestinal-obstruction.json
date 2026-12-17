@@ -1,0 +1,1759 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sbo-intestinal-obstruction",
+    "title": "Intestinal obstruction: small bowel, volvulus and pseudo-obstruction",
+    "book": "harrisons-21e",
+    "chapter": 330,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Small bowel obstruction",
+      "Adhesive small bowel obstruction",
+      "Large bowel obstruction",
+      "Sigmoid volvulus",
+      "Caecal volvulus",
+      "Closed loop obstruction",
+      "Gastrografin challenge",
+      "Ogilvie syndrome",
+      "Paralytic ileus"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2508,
+      "to": 2512
+    },
+    "guidelines": [
+      "Bologna guidelines for adhesive small bowel obstruction, 2017 update (WSES, World J Emerg Surg 2018)",
+      "WSES position paper: small bowel obstruction in the virgin abdomen (2021)",
+      "WSES consensus guidelines on sigmoid volvulus management (World J Emerg Surg 2023)",
+      "ASCRS guidelines: colonic volvulus and acute colonic pseudo-obstruction (Dis Colon Rectum 2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-sbo-closed",
+    "q-sbo-sigmoid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sbo-what",
+      "level": 1,
+      "text": "Obstruction or ileus: causes and clinical picture",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-def",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "mechanical obstruction",
+          "bold": true
+        },
+        {
+          "text": " something blocks the lumen; in "
+        },
+        {
+          "text": "ileus",
+          "bold": true
+        },
+        {
+          "text": " the bowel is open but does not move. Above a block the bowel fills with swallowed air and secretions, swells and stops absorbing, so "
+        },
+        {
+          "text": "litres of fluid are lost into the gut and by vomiting",
+          "bold": true
+        },
+        {
+          "text": ". The swollen wall loses its venous return, then its arterial supply, and bacteria cross it: this is strangulation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sbo-causes",
+      "caption": "Common causes of intestinal obstruction in adults",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Causes"
+      ],
+      "rows": [
+        {
+          "id": "r-sb",
+          "cells": [
+            "Small bowel",
+            [
+              {
+                "text": "Adhesions",
+                "bold": true
+              },
+              {
+                "text": " after surgery (commonest overall); "
+              },
+              {
+                "text": "hernias",
+                "bold": true
+              },
+              {
+                "text": " (inguinal, femoral, umbilical, incisional); Crohn's or tuberculous stricture; tumours; intussusception (with a lead point in adults); gallstone ileus; bezoars"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lb",
+          "cells": [
+            "Large bowel",
+            [
+              {
+                "text": "Colorectal cancer",
+                "bold": true
+              },
+              {
+                "text": " (commonest); volvulus of the sigmoid or caecum; diverticular stricture; faecal impaction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ileus",
+          "cells": [
+            "Ileus (no block)",
+            "After abdominal surgery; low potassium, magnesium or calcium; opioids and anticholinergics; sepsis, pancreatitis, retroperitoneal bleeding; hypothyroidism"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sbo-level",
+      "caption": "Where is the block? Reading the history",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Proximal small bowel",
+        "Distal small bowel",
+        "Large bowel"
+      ],
+      "rows": [
+        {
+          "id": "r-vomit",
+          "cells": [
+            "Vomiting",
+            "Early, profuse, bilious",
+            [
+              {
+                "text": "Later; may become "
+              },
+              {
+                "text": "faeculent",
+                "bold": true
+              }
+            ],
+            "Late or absent"
+          ]
+        },
+        {
+          "id": "r-dist",
+          "cells": [
+            "Distension",
+            "Little",
+            "Marked, central",
+            "Marked, often flanks"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Pain",
+            "Colicky, upper abdomen",
+            "Colicky, periumbilical",
+            "Lower, less severe colic"
+          ]
+        },
+        {
+          "id": "r-stool",
+          "cells": [
+            "Stool and flatus",
+            "May pass for a while",
+            "Absolute constipation",
+            "Absolute constipation early"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sbo-hernia",
+      "content": [
+        {
+          "text": "Examine every hernial orifice",
+          "bold": true
+        },
+        {
+          "text": " in a patient with obstruction. A small "
+        },
+        {
+          "text": "femoral hernia in an elderly woman",
+          "bold": true
+        },
+        {
+          "text": " is easily missed under a fat fold and is the classic cause of obstruction in a virgin abdomen. In ileus the abdomen is distended and silent; in mechanical obstruction the bowel sounds are loud and tinkling."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-metab",
+      "content": [
+        {
+          "text": "Persistent vomiting from a high block loses acid, chloride and potassium, giving "
+        },
+        {
+          "text": "hypokalaemic, hypochloraemic metabolic alkalosis",
+          "bold": true
+        },
+        {
+          "text": ". Distal blocks and dead bowel push the picture towards dehydration with pre-renal kidney injury and, when the bowel is ischaemic, "
+        },
+        {
+          "text": "metabolic acidosis",
+          "bold": true
+        },
+        {
+          "text": ". Low potassium itself worsens ileus, so it must be corrected."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-hernia",
+      "questionId": "q-sbo-hernia"
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-metab",
+      "questionId": "q-sbo-metab"
+    },
+    {
+      "type": "heading",
+      "id": "h-sbo-strang",
+      "level": 1,
+      "text": "Strangulation and imaging",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-sbo-strang",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": "Pain that becomes constant instead of colicky, or pain out of proportion to the signs."
+        },
+        {
+          "id": "i-sirs",
+          "text": "Fever, tachycardia, hypotension."
+        },
+        {
+          "id": "i-tender",
+          "text": "Localised tenderness, guarding or peritonism; a tender, irreducible hernia."
+        },
+        {
+          "id": "i-labs",
+          "text": "Leucocytosis and a raised lactate or acidosis, which are late."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sbo-strang-trap",
+      "title": "Where people go wrong: trusting the clinical signs",
+      "content": [
+        {
+          "text": "No sign or blood test reliably excludes strangulation; surgeons miss it on examination in a large share of cases. A patient whose pain is constant, who has fever or a rising white count, or who is not getting better needs "
+        },
+        {
+          "text": "CT, not more watching",
+          "bold": true
+        },
+        {
+          "text": ". The commonest closed loops (hernias, adhesive bands, volvulus) strangle quickly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sbo-xray",
+      "caption": "Plain abdominal X-ray: small or large bowel?",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Small bowel",
+        "Large bowel"
+      ],
+      "rows": [
+        {
+          "id": "r-pos",
+          "cells": [
+            "Position",
+            "Central loops",
+            "Around the periphery"
+          ]
+        },
+        {
+          "id": "r-fold",
+          "cells": [
+            "Folds",
+            [
+              {
+                "text": "Valvulae conniventes cross the whole width",
+                "bold": true
+              },
+              {
+                "text": " (stack of coins)"
+              }
+            ],
+            [
+              {
+                "text": "Haustra cross only part",
+                "bold": true
+              },
+              {
+                "text": " of the width"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-size",
+          "cells": [
+            "Dilated when",
+            "Over 3 cm",
+            "Over 6 cm (caecum over 9 cm)"
+          ]
+        },
+        {
+          "id": "r-fl",
+          "cells": [
+            "Erect film",
+            "Multiple air-fluid levels, step-ladder pattern",
+            "Fewer, larger levels"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sbo-369",
+      "content": [
+        {
+          "text": "Remember "
+        },
+        {
+          "text": "3, 6, 9",
+          "bold": true
+        },
+        {
+          "text": ": small bowel over 3 cm, colon over 6 cm and caecum over 9 cm are dilated. A caecum beyond about 12 cm is at real risk of perforation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-ct",
+      "content": [
+        {
+          "text": "CT abdomen and pelvis with intravenous contrast",
+          "bold": true
+        },
+        {
+          "text": " is the key test. It confirms obstruction (dilated proximal and collapsed distal bowel), finds the "
+        },
+        {
+          "text": "transition point",
+          "bold": true
+        },
+        {
+          "text": " and the cause, and shows danger: poor or absent "
+        },
+        {
+          "text": "wall enhancement",
+          "bold": true
+        },
+        {
+          "text": ", mesenteric oedema, free fluid, pneumatosis and portal venous gas. A "
+        },
+        {
+          "text": "closed loop",
+          "bold": true
+        },
+        {
+          "text": " is a segment blocked at both ends: two transition points close together, a C- or U-shaped loop, and a "
+        },
+        {
+          "text": "whirl",
+          "bold": true
+        },
+        {
+          "text": " of twisted mesentery. A closed loop needs surgery."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sbo-closedloop-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "67d5b8d35ade30bfb8eb0d4997de875031fc44809b5a7caa6dc6e640dc0b10b6",
+        "width": 648,
+        "height": 971
+      },
+      "alt": "Two axial contrast CT images of the abdomen, one above the other. In each, fluid-filled, dilated loops of small bowel crowd the abdomen, and a white arrow points to the spot where a dilated loop narrows abruptly: in the upper image beside the spine on the right, in the lower image in the left mid-abdomen.",
+      "caption": "Closed-loop small bowel obstruction from an adhesive band: CT shows two separate transition points (arrows) where dilated, fluid-filled loops taper. Two transition points mean a loop is shut at both ends and can strangle.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of adhesive closed-loop small bowel obstruction with proximal and distal transition points (Image)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965135/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Pract Cases Emerg Med 2018;2(1):31-4, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-xray",
+      "questionId": "q-sbo-xray"
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-closed",
+      "questionId": "q-sbo-closed"
+    },
+    {
+      "type": "heading",
+      "id": "h-sbo-manage",
+      "level": 1,
+      "text": "Managing small bowel obstruction",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-sbo-drip",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-fluid",
+          "text": "Intravenous crystalloid, often several litres; replace potassium."
+        },
+        {
+          "id": "i-ng",
+          "text": "Nasogastric tube on free drainage to empty the stomach and stop vomiting and aspiration."
+        },
+        {
+          "id": "i-cath",
+          "text": "Urinary catheter and hourly urine output; analgesia (pain relief does not mask peritonitis)."
+        },
+        {
+          "id": "i-ct",
+          "text": "CT with intravenous contrast once the patient is resuscitated."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sbo-operate",
+      "caption": "Operate now, or try non-operative care?",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-op",
+          "cells": [
+            "Peritonitis, strangulation or ischaemia on CT, closed loop, perforation",
+            [
+              {
+                "text": "Surgery now",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hern",
+          "cells": [
+            "Obstructed or strangulated hernia",
+            [
+              {
+                "text": "Surgery now",
+                "bold": true
+              },
+              {
+                "text": "; never reduce a strangulated hernia by force"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-virgin",
+          "cells": [
+            "No previous surgery and no hernia (virgin abdomen)",
+            "Usually surgery, because a tumour, band or internal hernia is likely; selected cases may be observed (WSES 2021)"
+          ]
+        },
+        {
+          "id": "r-adh",
+          "cells": [
+            "Adhesive obstruction, no danger signs",
+            "Non-operative care with a water-soluble contrast challenge, up to about 72 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sbo-gastrografin",
+      "content": [
+        {
+          "text": "Water-soluble contrast challenge",
+          "bold": true
+        },
+        {
+          "text": " (Bologna guidelines): about 100 mL of Gastrografin down the nasogastric tube, then an abdominal X-ray. "
+        },
+        {
+          "text": "Contrast reaching the colon within 24 hours predicts that the obstruction will settle",
+          "bold": true
+        },
+        {
+          "text": "; if it has not, non-operative care is likely to fail and surgery is planned. The hyperosmolar contrast draws water into the lumen, so it also helps the block open, and it shortens hospital stay."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-virgin",
+      "questionId": "q-sbo-virgin"
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-surgery",
+      "content": [
+        {
+          "text": "If non-operative care fails after about "
+        },
+        {
+          "text": "72 hours",
+          "bold": true
+        },
+        {
+          "text": ", operate: waiting longer adds deaths without adding cures. "
+        },
+        {
+          "text": "Laparoscopic adhesiolysis",
+          "bold": true
+        },
+        {
+          "text": " suits a single band in a stable patient; laparotomy is used for many dense adhesions or a doubtful bowel. Resect bowel that does not recover after release. About 1 in 5 adhesive obstructions recur, whichever way they are treated."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sbo-lesson",
+      "title": "Vomiting and distension after old surgery",
+      "minutes": 6,
+      "reason": "Adhesive obstruction is managed by a sequence of calls: resuscitate, read the CT for danger, try contrast, then decide on surgery at the right time. Making those calls in order teaches the timing better than a table.",
+      "intro": "Walk one patient from the emergency department to the decision on surgery.",
+      "case": [
+        {
+          "text": "A 64-year-old woman, who had an "
+        },
+        {
+          "text": "open hysterectomy 10 years ago",
+          "bold": true
+        },
+        {
+          "text": ", has 18 hours of colicky central pain, "
+        },
+        {
+          "text": "bilious vomiting",
+          "bold": true
+        },
+        {
+          "text": " and a distended abdomen. She has not passed flatus since morning. Pulse 104 per min, blood pressure 118/72 mmHg. Hernial orifices are normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "order",
+          "id": "st-sbo-first",
+          "prompt": "Put her first hours in order.",
+          "hint": "Fix the fluids and the stomach before the scanner.",
+          "why": [
+            {
+              "text": "Resuscitate, decompress the stomach, measure urine and then scan. A dry patient vomiting into a CT scanner is in danger of aspiration and kidney injury."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-iv",
+              "text": "Intravenous crystalloid and potassium"
+            },
+            {
+              "id": "o-ng",
+              "text": "Nasogastric tube on free drainage"
+            },
+            {
+              "id": "o-cath",
+              "text": "Urinary catheter and fluid balance chart"
+            },
+            {
+              "id": "o-ct",
+              "text": "CT abdomen and pelvis with intravenous contrast"
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sbo-ct",
+          "prompt": "Before her own report comes back, sort these CT findings: surgery now, or a trial of non-operative care?",
+          "hint": "Danger is ischaemia, a closed loop or a hernia that will not reduce.",
+          "why": [
+            {
+              "text": "Signs of ischaemia, a closed loop and an obstructed hernia mean surgery. A single adhesive transition point with healthy, enhancing bowel is the patient for non-operative care and a contrast challenge."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-op",
+              "label": "Surgery now"
+            },
+            {
+              "id": "bin-trial",
+              "label": "Trial of non-operative care"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-whirl",
+              "text": "Two transition points close together with a whirled mesentery",
+              "bin": "bin-op",
+              "why": "A closed loop will strangle."
+            },
+            {
+              "id": "it-enh",
+              "text": "A segment whose wall does not enhance, with mesenteric fluid",
+              "bin": "bin-op",
+              "why": "Ischaemia: operate before it perforates."
+            },
+            {
+              "id": "it-single",
+              "text": "One transition point in the pelvis, walls enhance normally",
+              "bin": "bin-trial",
+              "why": "Simple adhesive obstruction."
+            },
+            {
+              "id": "it-femoral",
+              "text": "A loop of bowel in a right femoral hernia",
+              "bin": "bin-op",
+              "why": "An obstructed hernia needs repair now."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sbo-contrast",
+          "prompt": "Her CT shows a single pelvic transition point with healthy bowel. What next?",
+          "adds": "CT: dilated small bowel to a single transition point in the pelvis; walls enhance normally; no free fluid.",
+          "hint": "One test predicts who will settle and may help them settle.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "water-soluble contrast challenge",
+              "bold": true
+            },
+            {
+              "text": " predicts resolution (contrast in the colon within 24 hours) and shortens the stay. Surgery is kept for failure or danger signs."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-gg",
+              "text": "Gastrografin 100 mL by nasogastric tube, X-ray to look for contrast in the colon",
+              "right": true
+            },
+            {
+              "id": "op-lap",
+              "text": "Laparotomy today",
+              "why": "Without danger signs, most adhesive obstructions settle without surgery."
+            },
+            {
+              "id": "op-barium",
+              "text": "Barium meal and follow-through",
+              "why": "Barium can inspissate above a block and causes severe peritonitis if the bowel perforates."
+            },
+            {
+              "id": "op-home",
+              "text": "Discharge with laxatives",
+              "why": "She is obstructed and vomiting; she needs admission and decompression."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-sbo-fail",
+          "prompt": "At 24 hours the X-ray shows contrast held in dilated small bowel and none in the colon. She still has a large nasogastric output. What now?",
+          "adds": "24-hour film: contrast in dilated small bowel only; nasogastric output 1.6 L.",
+          "why": [
+            {
+              "text": "No contrast in the colon by 24 hours predicts failure of non-operative care. Waiting beyond about 72 hours adds harm."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Plan surgery",
+              "bold": true
+            },
+            {
+              "text": ": laparoscopic or open adhesiolysis, resecting any bowel that does not recover. Do not keep waiting for days in the hope it settles."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Resuscitate with fluids and potassium, pass a nasogastric tube and catheter, then do CT with contrast. Operate at once for ischaemia, a closed loop, peritonitis or an obstructed hernia. For simple adhesive obstruction, give a water-soluble contrast challenge: contrast in the colon within 24 hours predicts resolution; none means surgery is likely. Do not continue non-operative care beyond about 72 hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-gg",
+      "questionId": "q-sbo-gg"
+    },
+    {
+      "type": "heading",
+      "id": "h-sbo-lbo",
+      "level": 1,
+      "text": "Large bowel obstruction and volvulus",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-lbo",
+      "content": [
+        {
+          "text": "Colorectal cancer causes most large bowel obstruction in adults; volvulus and diverticular stricture come next. When the "
+        },
+        {
+          "text": "ileocaecal valve is competent",
+          "bold": true
+        },
+        {
+          "text": ", gas cannot escape back into the small bowel, so the colon becomes a "
+        },
+        {
+          "text": "closed loop",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "caecum",
+          "bold": true
+        },
+        {
+          "text": ", the widest part, stretches most and perforates first. A tender right iliac fossa in large bowel obstruction is a warning. Obstructing cancers are resected, or decompressed with a stent or stoma first (see the note on colorectal and anal cancer)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-sigmoid",
+      "content": [
+        {
+          "text": "Sigmoid volvulus",
+          "bold": true
+        },
+        {
+          "text": " is a twist of a long, redundant sigmoid loop on a narrow mesentery. In the West it strikes the elderly, constipated, institutionalised or those on psychiatric drugs. The abdomen is hugely and "
+        },
+        {
+          "text": "asymmetrically distended",
+          "bold": true
+        },
+        {
+          "text": " with absolute constipation, and pain is often less than expected. The X-ray shows a "
+        },
+        {
+          "text": "coffee-bean or bent inner-tube loop",
+          "bold": true
+        },
+        {
+          "text": " rising from the pelvis towards the right upper quadrant; CT shows the "
+        },
+        {
+          "text": "whirl sign",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sbo-volvulus-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b0456aa0cc0d2494d3941b1ce7e89c3cef955aa62728861b88af07530b80e8ab",
+        "width": 728,
+        "height": 477
+      },
+      "alt": "Six panels: a photo of an abdomen distended more on one side; a plain X-ray with a huge gas-filled sigmoid loop (S) and air-fluid levels (I); axial CT and coronal MRI showing two large sigmoid limbs (S) and twisted mesentery (M); an endoscopic view of a spiral narrowed twist (S); and an operative photo of a long, dark red, swollen sigmoid loop held in gloved hands.",
+      "caption": "Sigmoid volvulus seen six ways: asymmetric distension (A), the huge sigmoid loop on X-ray (S) with small bowel fluid levels (I), the whirl of twisted mesentery on CT and MRI (M), the spiral twist at endoscopy, and the congested loop at surgery.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sigmoid volvulus: clinical, radiographic, CT, MRI, endoscopic and operative appearances (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8184029/",
+        "licence": "cc-by-4.0",
+        "credit": "Imaging: Eurasian J Med 2021;53(2):166-7, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-sbo-volv-rx",
+      "caption": "Treating volvulus (WSES 2023, ASCRS 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-sv-ok",
+          "cells": [
+            "Sigmoid volvulus, no peritonitis or gangrene",
+            [
+              {
+                "text": "Endoscopic detorsion",
+                "bold": true
+              },
+              {
+                "text": " with a flexible sigmoidoscope and a flatus tube left in"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sv-after",
+          "cells": [
+            "After successful detorsion, fit patient",
+            [
+              {
+                "text": "Sigmoid resection in the same admission",
+                "bold": true
+              },
+              {
+                "text": ", because about half or more recur"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sv-bad",
+          "cells": [
+            "Peritonitis, gangrene at endoscopy, perforation, failed detorsion",
+            "Emergency resection, usually Hartmann's"
+          ]
+        },
+        {
+          "id": "r-caecal",
+          "cells": [
+            "Caecal volvulus",
+            [
+              {
+                "text": "Right hemicolectomy",
+                "bold": true
+              },
+              {
+                "text": "; endoscopic detorsion rarely works and is not advised"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sbo-caecal",
+      "content": [
+        {
+          "text": "Caecal volvulus",
+          "bold": true
+        },
+        {
+          "text": " affects younger adults with a mobile caecum. The dilated caecum flips up and to the "
+        },
+        {
+          "text": "left upper quadrant",
+          "bold": true
+        },
+        {
+          "text": ", and the small bowel is often dilated too. Unlike sigmoid volvulus, it is treated by operation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-sigmoid",
+      "questionId": "q-sbo-sigmoid"
+    },
+    {
+      "type": "india",
+      "id": "b-sbo-india",
+      "content": [
+        {
+          "text": "India lies in the "
+        },
+        {
+          "text": "volvulus belt",
+          "bold": true
+        },
+        {
+          "text": ". Sigmoid volvulus here strikes "
+        },
+        {
+          "text": "younger men",
+          "bold": true
+        },
+        {
+          "text": ", often in rural areas, linked to a long sigmoid colon and a high-fibre, bulky diet, and is a leading cause of large bowel obstruction in some regions. "
+        },
+        {
+          "text": "Ileosigmoid knotting",
+          "bold": true
+        },
+        {
+          "text": ", in which the ileum wraps around the sigmoid base, is seen far more often than in the West, and gangrenes fast. Tuberculous strictures and adhesions, and hernias neglected until they obstruct, remain common causes of small bowel obstruction; abdominal TB should be considered in a virgin abdomen."
+        }
+      ],
+      "sources": [
+        "Raveenthiran V et al. Volvulus of the sigmoid colon. Colorectal Dis 2010",
+        "ICMR INDEX-TB guidelines: extra-pulmonary tuberculosis (2016)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-caecal",
+      "questionId": "q-sbo-caecal"
+    },
+    {
+      "type": "heading",
+      "id": "h-sbo-pseudo",
+      "level": 1,
+      "text": "Pseudo-obstruction and ileus",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sbo-ogilvie",
+      "content": [
+        {
+          "text": "Acute colonic pseudo-obstruction (Ogilvie's syndrome)",
+          "bold": true
+        },
+        {
+          "text": " is massive dilatation of the colon, mostly the caecum and right colon, without any mechanical block. It strikes "
+        },
+        {
+          "text": "hospitalised patients",
+          "bold": true
+        },
+        {
+          "text": ": after orthopaedic or pelvic surgery, caesarean section, burns or sepsis, with low potassium or magnesium, opioids or anticholinergics. The abdomen swells over days; the patient may still pass some flatus. "
+        },
+        {
+          "text": "CT must exclude a mechanical cause",
+          "bold": true
+        },
+        {
+          "text": " before treatment."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sbo-ogilvie-rx",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-supp",
+          "text": "Supportive care first: nil by mouth, nasogastric and rectal tubes, stop opioids and anticholinergics, correct potassium and magnesium, mobilise. Most settle in 2 to 3 days."
+        },
+        {
+          "id": "i-neo",
+          "text": "**Neostigmine 2 mg intravenously over 3 to 5 minutes** if there is no improvement or the caecum is large (over about 10 to 12 cm), with cardiac monitoring and **atropine at the bedside** for bradycardia. Most respond within minutes."
+        },
+        {
+          "id": "i-ci",
+          "text": "Do not give neostigmine with a mechanical obstruction, perforation, recent bowel anastomosis, severe bradycardia or active bronchospasm."
+        },
+        {
+          "id": "i-colo",
+          "text": "Colonoscopic decompression if neostigmine fails or cannot be given; surgery (caecostomy or resection) for perforation or ischaemia."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sbo-postop",
+      "content": [
+        {
+          "text": "Postoperative ileus",
+          "bold": true
+        },
+        {
+          "text": " is expected for a few days after abdominal surgery: the small bowel recovers first, then the stomach, then the colon. Enhanced recovery shortens it: "
+        },
+        {
+          "text": "opioid-sparing analgesia, early feeding and walking, no routine nasogastric tube, and avoiding fluid overload",
+          "bold": true
+        },
+        {
+          "text": ". Ileus lasting beyond about 5 days suggests a leak, abscess or early adhesive obstruction: scan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sbo-q-ogilvie",
+      "questionId": "q-sbo-ogilvie"
+    },
+    {
+      "type": "summary",
+      "id": "b-sbo-summary",
+      "points": [
+        {
+          "id": "p-causes",
+          "text": "Small bowel: adhesions, then hernias; large bowel: cancer, then volvulus."
+        },
+        {
+          "id": "p-hern",
+          "text": "Examine every hernial orifice; femoral hernia in an elderly woman."
+        },
+        {
+          "id": "p-metab",
+          "text": "Proximal obstruction: hypokalaemic, hypochloraemic metabolic alkalosis."
+        },
+        {
+          "id": "p-369",
+          "text": "3, 6, 9: small bowel, colon, caecum; valvulae cross the whole width, haustra do not."
+        },
+        {
+          "id": "p-ct",
+          "text": "CT with contrast: transition point, cause, closed loop, ischaemia."
+        },
+        {
+          "id": "p-op",
+          "text": "Operate now for peritonitis, ischaemia, closed loop or obstructed hernia."
+        },
+        {
+          "id": "p-gg",
+          "text": "Adhesive SBO: Gastrografin challenge; contrast in colon by 24 hours predicts resolution; operate after about 72 hours of failure."
+        },
+        {
+          "id": "p-sv",
+          "text": "Sigmoid volvulus: coffee bean to the right upper quadrant; endoscopic detorsion, then resection in the same admission."
+        },
+        {
+          "id": "p-cv",
+          "text": "Caecal volvulus: right hemicolectomy."
+        },
+        {
+          "id": "p-ogilvie",
+          "text": "Ogilvie: exclude a block on CT; supportive care, then neostigmine 2 mg IV with atropine ready."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sbo-hernia",
+      "stem": "A 79-year-old thin woman with no previous surgery has 2 days of colicky pain, vomiting and abdominal distension. What is the most important part of the examination?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Digital rectal examination for impacted faeces"
+        },
+        {
+          "key": "B",
+          "text": "Careful examination of the groins, including below the inguinal ligament"
+        },
+        {
+          "key": "C",
+          "text": "Auscultation for a succussion splash"
+        },
+        {
+          "key": "D",
+          "text": "Murphy's sign"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Faecal impaction causes obstruction in the elderly, so a rectal exam feels like the key step; it matters, but the commonest treatable cause here is in the groin.",
+          "C": "A succussion splash points to gastric outlet obstruction, which also vomits, but does not explain distension and colic.",
+          "D": "Murphy's sign tests for cholecystitis; gallstone ileus is a cause of obstruction, but the sign is not part of finding it."
+        },
+        "whyRight": "In a virgin abdomen, especially in an elderly woman, a small femoral hernia below and lateral to the pubic tubercle is the classic hidden cause of small bowel obstruction.",
+        "memoryCues": [
+          "No scar? Look in the groin."
+        ],
+        "allOptions": {
+          "A": "Useful, not the key.",
+          "B": "Correct.",
+          "C": "Gastric outlet.",
+          "D": "Cholecystitis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "small-bowel-obstruction",
+        "examination"
+      ],
+      "teaches": [
+        "b-sbo-hernia"
+      ]
+    },
+    {
+      "id": "q-sbo-metab",
+      "stem": "A 45-year-old man with a proximal jejunal obstruction has vomited bile for 3 days. Which acid-base picture is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hyperkalaemic metabolic acidosis"
+        },
+        {
+          "key": "B",
+          "text": "Hypokalaemic, hypochloraemic metabolic alkalosis"
+        },
+        {
+          "key": "C",
+          "text": "Respiratory acidosis"
+        },
+        {
+          "key": "D",
+          "text": "Normal anion gap metabolic acidosis with hyperchloraemia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dead bowel causes acidosis, and obstruction is often associated with ischaemia; but prolonged vomiting of a high block causes the opposite.",
+          "C": "A distended abdomen can splint breathing, but that is not the main disturbance.",
+          "D": "Normal anion gap acidosis comes from losing bicarbonate in diarrhoea or fistula output, not from vomiting."
+        },
+        "whyRight": "Vomiting from a high block loses hydrogen ion, chloride and potassium, and volume depletion makes the kidney hold sodium at the cost of hydrogen and potassium, giving hypokalaemic hypochloraemic alkalosis.",
+        "memoryCues": [
+          "Vomit up acid, keep alkali."
+        ],
+        "allOptions": {
+          "A": "Late, with infarction.",
+          "B": "Correct.",
+          "C": "Not the main change.",
+          "D": "Diarrhoea pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "small-bowel-obstruction",
+        "electrolytes"
+      ],
+      "teaches": [
+        "b-sbo-metab"
+      ]
+    },
+    {
+      "id": "q-sbo-xray",
+      "stem": "On a supine abdominal X-ray, how do you tell dilated small bowel from dilated colon?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Small bowel has haustra that cross only part of the width"
+        },
+        {
+          "key": "B",
+          "text": "Small bowel has valvulae conniventes crossing the whole width and lies centrally"
+        },
+        {
+          "key": "C",
+          "text": "Colon is dilated above 3 cm"
+        },
+        {
+          "key": "D",
+          "text": "Small bowel lies around the periphery"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the description of colon, swapped; haustra and valvulae are easy to confuse.",
+          "C": "3 cm is the cut-off for small bowel; colon is dilated above 6 cm.",
+          "D": "The colon frames the abdomen; small bowel sits centrally."
+        },
+        "whyRight": "Small bowel lies centrally and its valvulae conniventes cross the whole lumen. The colon lies peripherally and its haustra cross only part of the width.",
+        "memoryCues": [
+          "Valvulae all the way, haustra half the way; 3, 6, 9."
+        ],
+        "allOptions": {
+          "A": "Describes colon.",
+          "B": "Correct.",
+          "C": "Small bowel cut-off.",
+          "D": "Describes colon."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "intestinal-obstruction",
+        "radiology"
+      ],
+      "teaches": [
+        "b-sbo-xray",
+        "b-sbo-369"
+      ]
+    },
+    {
+      "id": "q-sbo-closed",
+      "stem": "A 58-year-old man with previous appendicectomy has small bowel obstruction. CT shows a U-shaped dilated loop with two transition points close together and a whirled mesentery; the wall still enhances. He is stable. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nasogastric decompression and Gastrografin challenge"
+        },
+        {
+          "key": "B",
+          "text": "Repeat CT in 24 hours"
+        },
+        {
+          "key": "C",
+          "text": "Urgent surgery"
+        },
+        {
+          "key": "D",
+          "text": "Colonoscopy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adhesive obstruction is usually managed non-operatively, so this is the reflex; but a closed loop will not decompress through a tube.",
+          "B": "The wall still enhances, so waiting feels safe; a closed loop can strangle within hours.",
+          "D": "Colonoscopy treats sigmoid volvulus, not a small bowel closed loop."
+        },
+        "whyRight": "A closed loop (two nearby transition points, U-shaped loop, whirl) is shut at both ends and strangles quickly. It needs surgery even before CT shows ischaemia.",
+        "memoryCues": [
+          "Two ends shut: the knife, not the tube."
+        ],
+        "allOptions": {
+          "A": "Will not work.",
+          "B": "Dangerous delay.",
+          "C": "Correct.",
+          "D": "Wrong organ."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          },
+          {
+            "source": "Bologna guidelines for adhesive small bowel obstruction, 2017 update (WSES, World J Emerg Surg 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "small-bowel-obstruction",
+        "closed-loop"
+      ],
+      "teaches": [
+        "b-sbo-ct"
+      ]
+    },
+    {
+      "id": "q-sbo-virgin",
+      "stem": "A 70-year-old man who has never had an operation has small bowel obstruction. Hernial orifices are normal and CT shows a transition point in the ileum with no obvious cause. What is generally advised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Non-operative care for 72 hours, like adhesive obstruction"
+        },
+        {
+          "key": "B",
+          "text": "Surgery, because a tumour, band or internal hernia is likely"
+        },
+        {
+          "key": "C",
+          "text": "Barium follow-through"
+        },
+        {
+          "key": "D",
+          "text": "Discharge if the vomiting stops"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most small bowel obstruction is adhesive and settles, which makes this the habit; but with no previous surgery, adhesions are unlikely.",
+          "C": "Barium shows the anatomy, but it can inspissate and harms the peritoneum if the bowel perforates.",
+          "D": "Vomiting can stop while a tumour or band still blocks the bowel."
+        },
+        "whyRight": "Without previous surgery or a hernia, the cause is often a tumour, congenital band, internal hernia or gallstone, which will not settle. Surgery is usually advised, though WSES 2021 allows observation of selected cases.",
+        "memoryCues": [
+          "No scar, no hernia: find the cause in theatre."
+        ],
+        "allOptions": {
+          "A": "For adhesions.",
+          "B": "Correct.",
+          "C": "Risky.",
+          "D": "False reassurance."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          },
+          {
+            "source": "WSES position paper: small bowel obstruction in the virgin abdomen (World J Emerg Surg 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "small-bowel-obstruction",
+        "virgin-abdomen"
+      ],
+      "teaches": [
+        "b-sbo-operate"
+      ]
+    },
+    {
+      "id": "q-sbo-gg",
+      "stem": "A patient with adhesive small bowel obstruction is given 100 mL Gastrografin by nasogastric tube. At 24 hours contrast is seen in the colon. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Surgery is needed now"
+        },
+        {
+          "key": "B",
+          "text": "The obstruction is likely to settle without surgery"
+        },
+        {
+          "key": "C",
+          "text": "There is a closed loop"
+        },
+        {
+          "key": "D",
+          "text": "The test must be repeated with barium"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gastrografin is sometimes thought of as a test before surgery, but this result points the other way.",
+          "C": "A closed loop is a CT diagnosis; contrast passing into the colon argues against complete obstruction.",
+          "D": "Barium adds nothing and is unsafe in obstruction."
+        },
+        "whyRight": "Contrast reaching the colon within 24 hours predicts that adhesive obstruction will resolve without surgery. No contrast in the colon by then predicts failure.",
+        "memoryCues": [
+          "Colon by 24: no knife."
+        ],
+        "allOptions": {
+          "A": "Opposite.",
+          "B": "Correct.",
+          "C": "CT diagnosis.",
+          "D": "Unsafe."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          },
+          {
+            "source": "Bologna guidelines for adhesive small bowel obstruction, 2017 update (WSES, World J Emerg Surg 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "small-bowel-obstruction",
+        "gastrografin"
+      ],
+      "teaches": [
+        "b-sbo-gastrografin"
+      ]
+    },
+    {
+      "id": "q-sbo-sigmoid",
+      "stem": "An 80-year-old man in a care home has massive asymmetric abdominal distension and absolute constipation. The X-ray shows a huge inverted U-shaped loop from the pelvis to the right upper quadrant. He has no peritonitis. What is the first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Emergency Hartmann's procedure"
+        },
+        {
+          "key": "B",
+          "text": "Flexible sigmoidoscopy with detorsion and a flatus tube"
+        },
+        {
+          "key": "C",
+          "text": "Neostigmine 2 mg IV"
+        },
+        {
+          "key": "D",
+          "text": "Right hemicolectomy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hartmann's is the operation for sigmoid volvulus with gangrene or perforation, so it comes to mind; without those, endoscopy comes first.",
+          "C": "Neostigmine treats a dilated colon without a block (Ogilvie); in volvulus there is a mechanical twist and it can cause perforation.",
+          "D": "Right hemicolectomy is for caecal volvulus, which points to the left upper quadrant."
+        },
+        "whyRight": "Uncomplicated sigmoid volvulus is untwisted endoscopically with a flatus tube left in, then resected electively in the same admission because it recurs in about half.",
+        "memoryCues": [
+          "Sigmoid: scope it, then remove it. Caecum: remove it."
+        ],
+        "allOptions": {
+          "A": "For gangrene.",
+          "B": "Correct.",
+          "C": "Contraindicated.",
+          "D": "Caecal volvulus."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          },
+          {
+            "source": "WSES consensus guidelines on sigmoid volvulus management (World J Emerg Surg 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volvulus",
+        "treatment"
+      ],
+      "teaches": [
+        "b-sbo-sigmoid",
+        "b-sbo-volv-rx"
+      ]
+    },
+    {
+      "id": "q-sbo-caecal",
+      "stem": "A 35-year-old woman has a distended abdomen; the X-ray shows a single huge gas-filled loop in the left upper quadrant with dilated small bowel. CT confirms caecal volvulus. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colonoscopic detorsion"
+        },
+        {
+          "key": "B",
+          "text": "Right hemicolectomy"
+        },
+        {
+          "key": "C",
+          "text": "Neostigmine"
+        },
+        {
+          "key": "D",
+          "text": "Gastrografin challenge"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Endoscopic detorsion works well for sigmoid volvulus, so it is tempting to transfer; the caecum is rarely reached or untwisted.",
+          "C": "Neostigmine is for pseudo-obstruction, where there is no twist.",
+          "D": "The Gastrografin challenge is for adhesive small bowel obstruction."
+        },
+        "whyRight": "Caecal volvulus is treated by operation, usually right hemicolectomy, because endoscopic detorsion rarely succeeds (ASCRS 2021).",
+        "memoryCues": [
+          "Caecal volvulus: cut it out."
+        ],
+        "allOptions": {
+          "A": "Rarely works.",
+          "B": "Correct.",
+          "C": "Wrong disease.",
+          "D": "Wrong disease."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          },
+          {
+            "source": "ASCRS guidelines: colonic volvulus and acute colonic pseudo-obstruction (Dis Colon Rectum 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "volvulus",
+        "caecal"
+      ],
+      "teaches": [
+        "b-sbo-caecal"
+      ]
+    },
+    {
+      "id": "q-sbo-ogilvie",
+      "stem": "Four days after a hip replacement, a 76-year-old man on morphine has painless massive abdominal distension. CT shows the colon dilated to the rectum with a caecum of 11 cm and no obstructing lesion. Potassium has been corrected and 48 hours of supportive care have failed. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Emergency subtotal colectomy"
+        },
+        {
+          "key": "B",
+          "text": "Neostigmine 2 mg IV over 3 to 5 minutes with cardiac monitoring"
+        },
+        {
+          "key": "C",
+          "text": "Sigmoidoscopic detorsion"
+        },
+        {
+          "key": "D",
+          "text": "Increase the morphine for comfort"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A huge caecum sounds surgical, but surgery is for perforation or failed medical and endoscopic treatment.",
+          "C": "Detorsion untwists a volvulus; here there is no twist.",
+          "D": "Opioids are a cause of the problem, and should be cut, not increased."
+        },
+        "whyRight": "Ogilvie's syndrome that fails supportive care, with a caecum over about 10 to 12 cm, is treated with neostigmine 2 mg IV, monitored, with atropine ready for bradycardia.",
+        "memoryCues": [
+          "Ogilvie: no block, so push the colon with neostigmine."
+        ],
+        "allOptions": {
+          "A": "Last resort.",
+          "B": "Correct.",
+          "C": "For volvulus.",
+          "D": "Worsens it."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Intestinal Obstruction (ch. 330)"
+          },
+          {
+            "source": "ASCRS guidelines: colonic volvulus and acute colonic pseudo-obstruction (Dis Colon Rectum 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pseudo-obstruction",
+        "neostigmine"
+      ],
+      "teaches": [
+        "b-sbo-ogilvie-rx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sbo-cause",
+      "front": "Commonest cause of small bowel obstruction?",
+      "back": "Adhesions after surgery; hernias next (commonest in a virgin abdomen).",
+      "sourceBlockId": "b-sbo-causes",
+      "sourcePart": "r-sb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-lbo",
+      "front": "Commonest cause of large bowel obstruction in adults?",
+      "back": "Colorectal cancer; then volvulus.",
+      "sourceBlockId": "b-sbo-causes",
+      "sourcePart": "r-lb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-feculent",
+      "front": "Faeculent vomiting suggests?",
+      "back": "Distal small bowel obstruction of some duration.",
+      "sourceBlockId": "b-sbo-level",
+      "sourcePart": "r-vomit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-femoral",
+      "front": "Obstruction in an elderly woman with no scar: look for?",
+      "back": "A femoral hernia.",
+      "sourceBlockId": "b-sbo-hernia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-alk",
+      "front": "Acid-base change with proximal obstruction and vomiting?",
+      "back": "Hypokalaemic, hypochloraemic metabolic alkalosis.",
+      "sourceBlockId": "b-sbo-metab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-strang",
+      "front": "Signs of strangulation?",
+      "back": "Constant pain, fever, tachycardia, localised tenderness, leucocytosis; lactate late.",
+      "sourceBlockId": "b-sbo-strang",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-369",
+      "front": "Rule of 3, 6, 9?",
+      "back": "Dilated: small bowel over 3 cm, colon over 6 cm, caecum over 9 cm.",
+      "sourceBlockId": "b-sbo-369",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-valv",
+      "front": "Valvulae conniventes versus haustra?",
+      "back": "Valvulae (small bowel) cross the whole width; haustra (colon) cross part.",
+      "sourceBlockId": "b-sbo-xray",
+      "sourcePart": "r-fold",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-closed",
+      "front": "CT signs of closed-loop obstruction?",
+      "back": "Two nearby transition points, U- or C-shaped loop, whirl sign; operate.",
+      "sourceBlockId": "b-sbo-ct",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-operate",
+      "front": "Indications for immediate surgery in SBO?",
+      "back": "Peritonitis, ischaemia, closed loop, perforation, obstructed hernia.",
+      "sourceBlockId": "b-sbo-operate",
+      "sourcePart": "r-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-gg",
+      "front": "Gastrografin challenge: what predicts resolution?",
+      "back": "Contrast in the colon within 24 hours.",
+      "sourceBlockId": "b-sbo-gastrografin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-72",
+      "front": "How long to persist with non-operative care in adhesive SBO?",
+      "back": "About 72 hours, then operate.",
+      "sourceBlockId": "b-sbo-surgery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-valve",
+      "front": "Why does the caecum perforate in large bowel obstruction?",
+      "back": "A competent ileocaecal valve makes a closed loop; the caecum is widest (Laplace).",
+      "sourceBlockId": "b-sbo-lbo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-coffee",
+      "front": "Sigmoid volvulus on X-ray?",
+      "back": "Coffee-bean or bent inner-tube loop from the pelvis to the right upper quadrant.",
+      "sourceBlockId": "b-sbo-sigmoid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-sv-rx",
+      "front": "Uncomplicated sigmoid volvulus: treatment?",
+      "back": "Endoscopic detorsion and flatus tube, then sigmoid resection in the same admission.",
+      "sourceBlockId": "b-sbo-volv-rx",
+      "sourcePart": "r-sv-ok",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-cv",
+      "front": "Caecal volvulus: treatment?",
+      "back": "Right hemicolectomy; endoscopy rarely works.",
+      "sourceBlockId": "b-sbo-caecal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-knot",
+      "front": "Ileosigmoid knotting?",
+      "back": "Ileum wrapped around the sigmoid base; seen in the volvulus belt including India; gangrenes fast.",
+      "sourceBlockId": "b-sbo-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-ogilvie",
+      "front": "Ogilvie's syndrome?",
+      "back": "Acute colonic pseudo-obstruction: massive colonic dilatation without a block, in hospitalised patients.",
+      "sourceBlockId": "b-sbo-ogilvie",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-neo",
+      "front": "Neostigmine for Ogilvie: dose and precaution?",
+      "back": "2 mg IV over 3 to 5 minutes; cardiac monitor, atropine ready.",
+      "sourceBlockId": "b-sbo-ogilvie-rx",
+      "sourcePart": "i-neo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sbo-postop",
+      "front": "Ileus lasting beyond about 5 days after surgery?",
+      "back": "Suspect a leak, abscess or early adhesive obstruction: CT.",
+      "sourceBlockId": "b-sbo-postop",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1764 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "malnut-assessment-refeeding",
+    "title": "Malnutrition in adults: screening, GLIM diagnosis and refeeding syndrome",
+    "book": "harrisons-21e",
+    "chapter": 334,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "GLIM criteria",
+      "Subjective Global Assessment",
+      "MUST score",
+      "NUTRIC score",
+      "Refeeding syndrome",
+      "Marasmus and kwashiorkor",
+      "Adult undernutrition"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2534,
+      "to": 2538
+    },
+    "guidelines": [
+      "GLIM criteria for the diagnosis of malnutrition, Cederholm T et al., Clin Nutr 2019",
+      "ASPEN consensus recommendations for refeeding syndrome, da Silva JSV et al., Nutr Clin Pract 2020",
+      "NICE CG32: Nutrition support for adults, 2006 (updated 2017)",
+      "BAPEN Malnutrition Universal Screening Tool (MUST), 2003",
+      "ESPEN guideline on clinical nutrition in the intensive care unit, 2023",
+      "National Family Health Survey (NFHS-5) 2019 to 2021, India"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-mal-albumin",
+    "q-mal-refeed-risk"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mal-kinds",
+      "level": 1,
+      "text": "Starvation, inflammation and the two old pictures",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mal-define",
+      "content": [
+        {
+          "text": "Malnutrition",
+          "bold": true
+        },
+        {
+          "text": " here means undernutrition: a lack of energy, protein or both, enough to change body composition and function and to worsen outcomes. It is common in hospital, often unnoticed, and costs lives: malnourished patients get more infections, heal more slowly, stay longer and die more often. It has two drivers that usually act together: "
+        },
+        {
+          "text": "not getting enough in",
+          "bold": true
+        },
+        {
+          "text": " (poor intake, poor absorption) and "
+        },
+        {
+          "text": "inflammation",
+          "bold": true
+        },
+        {
+          "text": " from disease, which breaks down muscle whatever is eaten."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-starvation",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "simple starvation",
+          "bold": true
+        },
+        {
+          "text": " the body adapts. Glycogen lasts about a day; then the liver makes glucose from amino acids, so muscle is spent. Within days, "
+        },
+        {
+          "text": "ketones",
+          "bold": true
+        },
+        {
+          "text": " from fat feed the brain and protein loss slows. Insulin falls, metabolic rate falls, and a lean person can survive weeks on fat stores. Survival becomes unlikely when about a third to a half of body protein is lost. In "
+        },
+        {
+          "text": "illness with inflammation",
+          "bold": true
+        },
+        {
+          "text": " this adaptation fails: cytokines and stress hormones keep breaking down muscle for acute-phase proteins and healing, and feeding alone does not stop it. That is "
+        },
+        {
+          "text": "cachexia",
+          "bold": true
+        },
+        {
+          "text": ": weight and muscle loss driven by disease (cancer, heart failure, COPD, CKD, TB). "
+        },
+        {
+          "text": "Sarcopenia",
+          "bold": true
+        },
+        {
+          "text": " is loss of muscle mass and strength, usually with age."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-kwash-table",
+      "caption": "Marasmus and kwashiorkor, as seen in adults",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Marasmus (energy starvation)",
+        "Kwashiorkor-like (protein and inflammation)"
+      ],
+      "rows": [
+        {
+          "id": "r-setting",
+          "cells": [
+            "Setting",
+            "Long poor intake: poverty, anorexia nervosa, chronic illness",
+            "Acute illness, sepsis, trauma or burns on a poor diet; protein-poor carbohydrate diets in children"
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Appearance",
+            "Thin, wasted, 'skin and bones'; obviously underweight",
+            "May look adequately fed; **oedema** hides the wasting"
+          ]
+        },
+        {
+          "id": "r-albumin",
+          "cells": [
+            "Albumin",
+            "Often near normal",
+            "Low"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin and hair",
+            "Dry, thin skin",
+            "Flaky paint dermatitis, easily pluckable hair; enlarged fatty liver"
+          ]
+        },
+        {
+          "id": "r-prognosis",
+          "cells": [
+            "Outlook",
+            "Adapted; better if refed carefully",
+            "Worse: infection, poor healing, higher death"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mal-albumin-trap",
+      "title": "Where people go wrong: albumin as a nutrition test",
+      "content": [
+        {
+          "text": "A low albumin is read as 'malnourished' and a normal one as 'well fed'. Albumin and prealbumin are "
+        },
+        {
+          "text": "negative acute-phase proteins",
+          "bold": true
+        },
+        {
+          "text": ": they fall with inflammation, fluid overload, liver disease and protein loss, whatever the diet, and stay normal in pure starvation. ASPEN advises "
+        },
+        {
+          "text": "against using them to diagnose malnutrition",
+          "bold": true
+        },
+        {
+          "text": ". They mark how ill the patient is, which matters, but diagnosis rests on weight history, intake, muscle and fat on examination."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-cachexia",
+      "questionId": "q-mal-cachexia"
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-albumin",
+      "questionId": "q-mal-albumin"
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-assess",
+      "level": 1,
+      "text": "Screening and diagnosis: MUST, NUTRIC, SGA and GLIM",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mal-screen",
+      "content": [
+        {
+          "text": "Every adult admitted to hospital should be "
+        },
+        {
+          "text": "screened",
+          "bold": true
+        },
+        {
+          "text": " within a day or two, and again weekly, by a quick tool that nurses can run. Screening finds who is at risk; "
+        },
+        {
+          "text": "assessment",
+          "bold": true
+        },
+        {
+          "text": " then confirms malnutrition and grades it. NICE recommends screening on admission and at the first outpatient visit."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-must",
+      "caption": "MUST: the Malnutrition Universal Screening Tool (BAPEN)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Score 0",
+        "Score 1",
+        "Score 2"
+      ],
+      "rows": [
+        {
+          "id": "r-bmi",
+          "cells": [
+            "BMI (kg/m²)",
+            "Above 20",
+            "18.5 to 20",
+            "Below 18.5"
+          ]
+        },
+        {
+          "id": "r-loss",
+          "cells": [
+            "Unplanned weight loss in the past 3 to 6 months",
+            "Under 5%",
+            "5 to 10%",
+            "Over 10%"
+          ]
+        },
+        {
+          "id": "r-acute",
+          "cells": [
+            "Acute disease effect",
+            "No",
+            "Not used",
+            "Acutely ill **and** no or almost no intake for over 5 days, or likely to be"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-must-read",
+      "content": [
+        {
+          "text": "Add the three scores. "
+        },
+        {
+          "text": "0 is low risk",
+          "bold": true
+        },
+        {
+          "text": " (rescreen routinely), "
+        },
+        {
+          "text": "1 medium",
+          "bold": true
+        },
+        {
+          "text": " (observe and record intake for 3 days), "
+        },
+        {
+          "text": "2 or more high",
+          "bold": true
+        },
+        {
+          "text": " (refer to a dietitian, treat and monitor). In India's thin adults, a BMI below 18.5 is common in people who are well, so weight loss and intake carry more weight than BMI alone. "
+        },
+        {
+          "text": "NRS-2002",
+          "bold": true
+        },
+        {
+          "text": " (ESPEN) is the other common hospital screen. In the ICU, the "
+        },
+        {
+          "text": "NUTRIC score",
+          "bold": true
+        },
+        {
+          "text": " (age, APACHE II, SOFA, comorbidities, days in hospital before ICU, with or without IL-6) picks patients most likely to benefit from active feeding; a modified NUTRIC of 5 or more is high risk."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-sga",
+      "content": [
+        {
+          "text": "Subjective Global Assessment (SGA)",
+          "bold": true
+        },
+        {
+          "text": " is a bedside assessment from history and examination. History: weight change, intake, gut symptoms, functional capacity and the metabolic demand of the disease. Examination: "
+        },
+        {
+          "text": "loss of subcutaneous fat",
+          "bold": true
+        },
+        {
+          "text": " (triceps, ribs, below the eyes), "
+        },
+        {
+          "text": "muscle wasting",
+          "bold": true
+        },
+        {
+          "text": " (temples, clavicles, shoulders, interossei, quadriceps), oedema and ascites. The rater grades the patient "
+        },
+        {
+          "text": "A (well nourished), B (moderately or suspected malnourished) or C (severely malnourished)",
+          "bold": true
+        },
+        {
+          "text": ". It needs no laboratory and predicts complications well."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-glim",
+      "content": [
+        {
+          "text": "GLIM (Global Leadership Initiative on Malnutrition, 2019)",
+          "bold": true
+        },
+        {
+          "text": " gives one worldwide diagnosis. Step 1: the patient is at risk on a validated screen. Step 2: diagnose malnutrition when there is "
+        },
+        {
+          "text": "at least one phenotypic and at least one aetiological criterion",
+          "bold": true
+        },
+        {
+          "text": ". Step 3: grade severity from the phenotypic criteria."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-glim-table",
+      "caption": "GLIM criteria: one from each column makes the diagnosis",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Criterion",
+        "Threshold for moderate (stage 1)",
+        "Severe (stage 2)"
+      ],
+      "rows": [
+        {
+          "id": "r-wl",
+          "cells": [
+            "Phenotypic",
+            "Unplanned weight loss",
+            "5 to 10% in 6 months, or 10 to 20% beyond 6 months",
+            "Over 10% in 6 months, or over 20% beyond 6 months"
+          ]
+        },
+        {
+          "id": "r-lbmi",
+          "cells": [
+            "Phenotypic",
+            "Low BMI",
+            "Below 20 (under 70 years) or below 22 (70 and over). **Asia: below 18.5, or below 20 at 70 and over**",
+            "Below 18.5 (under 70) or below 20 (70 and over)"
+          ]
+        },
+        {
+          "id": "r-muscle",
+          "cells": [
+            "Phenotypic",
+            "Reduced muscle mass",
+            "Mild to moderate deficit (CT, DXA, bioimpedance, or calf or arm circumference)",
+            "Severe deficit"
+          ]
+        },
+        {
+          "id": "r-intake",
+          "cells": [
+            "Aetiological",
+            "Reduced intake or assimilation",
+            "50% or less of requirement for over a week, any reduction for over 2 weeks, or a gut condition that impairs absorption",
+            "Not graded"
+          ]
+        },
+        {
+          "id": "r-inflam",
+          "cells": [
+            "Aetiological",
+            "Inflammation or disease burden",
+            "Acute disease or injury, or chronic disease with inflammation (CRP helps)",
+            "Not graded"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-must",
+      "questionId": "q-mal-must"
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-glim-pearl",
+      "content": [
+        {
+          "text": "GLIM needs "
+        },
+        {
+          "text": "both a 'what it looks like' and a 'why it happened'",
+          "bold": true
+        },
+        {
+          "text": " criterion. Weight loss with no reason found is a reason to look further, not yet a GLIM diagnosis, and the aetiological criterion also says which kind it is: "
+        },
+        {
+          "text": "acute illness with inflammation, chronic disease with inflammation, chronic disease with little inflammation, or starvation from lack of food",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-glim",
+      "questionId": "q-mal-glim"
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-sga",
+      "questionId": "q-mal-sga"
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-feed",
+      "level": 1,
+      "text": "Undernourished adults in India, and how to feed them",
+      "minutes": 4
+    },
+    {
+      "type": "india",
+      "id": "b-mal-india",
+      "content": [
+        {
+          "text": "Adult undernutrition is common in India. "
+        },
+        {
+          "text": "NFHS-5 (2019 to 2021)",
+          "bold": true
+        },
+        {
+          "text": " found a BMI below 18.5 in about "
+        },
+        {
+          "text": "one in five women and one in six men aged 15 to 49",
+          "bold": true
+        },
+        {
+          "text": ". It is concentrated in the poor, in tribal areas, in the elderly and in people with "
+        },
+        {
+          "text": "tuberculosis, HIV, alcohol use and chronic gut disease",
+          "bold": true
+        },
+        {
+          "text": ". Undernutrition is the leading population risk factor for TB in India: the "
+        },
+        {
+          "text": "RATIONS trial",
+          "bold": true
+        },
+        {
+          "text": " (Jharkhand, Lancet 2023) found that monthly food baskets for household contacts cut TB disease by about 40%, and that patients who gained weight early on treatment died less. Under "
+        },
+        {
+          "text": "Ni-kshay Poshan Yojana",
+          "bold": true
+        },
+        {
+          "text": ", every notified TB patient gets a monthly payment for food, raised to ₹1,000 a month from November 2024."
+        }
+      ],
+      "sources": [
+        "National Family Health Survey (NFHS-5) 2019 to 2021, India",
+        "Bhargava A et al. Nutritional support for adult patients and household contacts with TB (RATIONS). Lancet 2023",
+        "Central TB Division, MoHFW: Ni-kshay Poshan Yojana, 2024 revision"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-adult-sam",
+      "content": [
+        {
+          "text": "There is no national protocol for "
+        },
+        {
+          "text": "severe acute malnutrition in adults",
+          "bold": true
+        },
+        {
+          "text": " as there is for children. WHO grades adult thinness by BMI: "
+        },
+        {
+          "text": "below 16 severe, 16 to 16.9 moderate, 17 to 18.4 mild",
+          "bold": true
+        },
+        {
+          "text": ". A mid-upper arm circumference below about 19 cm is used for adults in emergencies, and in the bedbound and the oedematous where weight misleads. An adult with a BMI below 16 is at "
+        },
+        {
+          "text": "high risk of refeeding syndrome",
+          "bold": true
+        },
+        {
+          "text": " and needs inpatient care: treat infection, correct dehydration cautiously, and feed slowly."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mal-feed-plan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-route",
+          "text": "Feed by mouth if possible: food first, then oral nutritional supplements. Tube feeding if intake stays inadequate; parenteral only if the gut cannot be used (Enteral and parenteral nutrition: choosing the route, tubes and complications covers the route)."
+        },
+        {
+          "id": "i-energy",
+          "text": "Target about **25 to 30 kcal/kg a day** and **protein 1.2 to 1.5 g/kg a day** once stable, more in critical illness and burns, reached gradually in anyone at refeeding risk."
+        },
+        {
+          "id": "i-micro",
+          "text": "Give a complete multivitamin and trace element supplement and **thiamine** from the start."
+        },
+        {
+          "id": "i-monitor",
+          "text": "Weigh weekly, chart intake, and watch phosphate, potassium and magnesium in the first days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-tb",
+      "questionId": "q-mal-tb"
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-refeed",
+      "level": 1,
+      "text": "Refeeding syndrome",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mal-refeed-mech",
+      "content": [
+        {
+          "text": "Refeeding syndrome",
+          "bold": true
+        },
+        {
+          "text": " is the harm done by feeding a starved patient too fast. Carbohydrate brings a surge of "
+        },
+        {
+          "text": "insulin",
+          "bold": true
+        },
+        {
+          "text": ", which drives "
+        },
+        {
+          "text": "phosphate, potassium and magnesium into cells",
+          "bold": true
+        },
+        {
+          "text": " as they rebuild glycogen, protein and ATP; serum levels crash, because total body stores were already low. Insulin also retains "
+        },
+        {
+          "text": "sodium and water",
+          "bold": true
+        },
+        {
+          "text": ", and new glucose metabolism burns up "
+        },
+        {
+          "text": "thiamine",
+          "bold": true
+        },
+        {
+          "text": ". It usually starts within the "
+        },
+        {
+          "text": "first 2 to 5 days",
+          "bold": true
+        },
+        {
+          "text": " of feeding, by mouth, tube or vein, and also with IV dextrose alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-refeed-features",
+      "content": [
+        {
+          "text": "Hypophosphataemia is the hallmark.",
+          "bold": true
+        },
+        {
+          "text": " Without phosphate there is no ATP and no 2,3-DPG: respiratory muscle weakness and failure to wean, heart failure and arrhythmias, rhabdomyolysis, haemolysis, seizures and delirium. Low potassium and magnesium add arrhythmias. Fluid retention brings oedema and heart failure. "
+        },
+        {
+          "text": "Wernicke encephalopathy",
+          "bold": true
+        },
+        {
+          "text": " and Shoshin beriberi follow thiamine depletion."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-risk-table",
+      "caption": "Who is at high risk: NICE CG32",
+      "rowHeaders": true,
+      "columns": [
+        "Criteria",
+        "Any one of these",
+        "Or any two of these"
+      ],
+      "rows": [
+        {
+          "id": "r-bmi",
+          "cells": [
+            "BMI",
+            "Below 16",
+            "Below 18.5"
+          ]
+        },
+        {
+          "id": "r-wl",
+          "cells": [
+            "Unintentional weight loss in 3 to 6 months",
+            "Over 15%",
+            "Over 10%"
+          ]
+        },
+        {
+          "id": "r-intake",
+          "cells": [
+            "Little or no intake",
+            "Over 10 days",
+            "Over 5 days"
+          ]
+        },
+        {
+          "id": "r-lytes",
+          "cells": [
+            "Electrolytes before feeding",
+            "Low potassium, phosphate or magnesium",
+            "Not a minor criterion"
+          ]
+        },
+        {
+          "id": "r-history",
+          "cells": [
+            "History",
+            "Not a major criterion",
+            "Alcohol misuse, or drugs: insulin, chemotherapy, antacids, diuretics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-aspen",
+      "content": [
+        {
+          "text": "ASPEN 2020",
+          "bold": true
+        },
+        {
+          "text": " defines refeeding syndrome as a fall of "
+        },
+        {
+          "text": "10 to 20% (mild), 20 to 30% (moderate) or over 30%, or organ dysfunction from the fall or from thiamine deficiency (severe)",
+          "bold": true
+        },
+        {
+          "text": " in phosphate, potassium or magnesium "
+        },
+        {
+          "text": "within 5 days",
+          "bold": true
+        },
+        {
+          "text": " of starting or increasing feeding. Its risk criteria are graded: BMI 16 to 18.5 is moderate risk and below 16 significant; weight loss of 5% in a month is moderate, 7.5% in 3 months or over 10% in 6 months significant; little or no intake for 5 to 6 days is moderate, over 7 days significant. It adds low electrolytes before feeding, loss of fat and muscle on examination, and high-risk illnesses such as anorexia nervosa, alcohol use, cancer, malabsorption and bariatric surgery. "
+        },
+        {
+          "text": "One significant criterion or two moderate ones",
+          "bold": true
+        },
+        {
+          "text": " put the patient at risk."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-refeed-risk",
+      "questionId": "q-mal-refeed-risk"
+    },
+    {
+      "type": "table",
+      "id": "b-mal-prevent",
+      "caption": "Preventing refeeding syndrome: NICE and ASPEN compared",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "NICE CG32",
+        "ASPEN 2020"
+      ],
+      "rows": [
+        {
+          "id": "r-start",
+          "cells": [
+            "Starting energy",
+            "Up to **10 kcal/kg a day**; **5 kcal/kg** if BMI below 14 or negligible intake over 15 days",
+            "100 to 150 g of dextrose, or **10 to 20 kcal/kg**, in the first 24 hours"
+          ]
+        },
+        {
+          "id": "r-advance",
+          "cells": [
+            "Building up",
+            "Slowly to full needs over 4 to 7 days",
+            "By about a third of the goal every 1 to 2 days"
+          ]
+        },
+        {
+          "id": "r-thiamine",
+          "cells": [
+            "Thiamine",
+            "**200 to 300 mg a day** by mouth (or IV) before feeding and for the first 10 days, with a B-complex and multivitamin",
+            "**100 mg before feeding** or dextrose, then daily for 5 to 7 days or longer"
+          ]
+        },
+        {
+          "id": "r-lytes",
+          "cells": [
+            "Electrolytes",
+            "Give potassium, phosphate and magnesium unless levels are already high",
+            "Check before feeding; replace low levels; do not delay feeding to normalise them"
+          ]
+        },
+        {
+          "id": "r-monitor",
+          "cells": [
+            "Monitoring",
+            "Daily bloods in the first days, fluid balance, cardiac monitoring if severe",
+            "Electrolytes every 12 hours for 3 days in high risk; vital signs every 4 hours for 24 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mal-refeed-trap",
+      "title": "Where people go wrong: the dextrose drip in a starved patient",
+      "content": [
+        {
+          "text": "Refeeding syndrome is blamed on tube feeds, but "
+        },
+        {
+          "text": "IV dextrose alone",
+          "bold": true
+        },
+        {
+          "text": " can do it: a starved patient kept nil by mouth on 5% dextrose for days gets an insulin surge with no phosphate and no thiamine. The other trap is the opposite: "
+        },
+        {
+          "text": "starving the patient to stay safe",
+          "bold": true
+        },
+        {
+          "text": ". The answer is to feed, but start low, give thiamine first and replace electrolytes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-phosphate",
+      "questionId": "q-mal-phosphate"
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-phos-pearl",
+      "content": [
+        {
+          "text": "A starved patient who becomes breathless, confused or weak on day 2 or 3 of feeding: check the phosphate.",
+          "bold": true
+        },
+        {
+          "text": " It is the electrolyte nobody orders until it is very low."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mal-summary",
+      "points": [
+        {
+          "id": "p-drivers",
+          "text": [
+            {
+              "text": "Malnutrition: too little in, and inflammation; cachexia is disease-driven muscle loss."
+            }
+          ]
+        },
+        {
+          "id": "p-albumin",
+          "text": [
+            {
+              "text": "Albumin marks illness, not nutrition."
+            }
+          ]
+        },
+        {
+          "id": "p-must",
+          "text": [
+            {
+              "text": "MUST: BMI, weight loss, acute disease; 2 or more is high risk."
+            }
+          ]
+        },
+        {
+          "id": "p-sga",
+          "text": [
+            {
+              "text": "SGA grades A, B, C from history and examination of fat and muscle."
+            }
+          ]
+        },
+        {
+          "id": "p-glim",
+          "text": [
+            {
+              "text": "GLIM: one phenotypic plus one aetiological criterion; Asian BMI cut-off below 18.5."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: one in five women underweight; feeding TB patients and contacts saves lives (RATIONS)."
+            }
+          ]
+        },
+        {
+          "id": "p-refeed",
+          "text": [
+            {
+              "text": "Refeeding: phosphate, potassium and magnesium fall within 5 days; hypophosphataemia is the hallmark."
+            }
+          ]
+        },
+        {
+          "id": "p-start",
+          "text": [
+            {
+              "text": "High risk: thiamine first, 10 kcal/kg (5 if BMI under 14), replace electrolytes, check daily."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-mal-lesson",
+      "title": "Feeding a starved man without harming him",
+      "minutes": 6,
+      "reason": "Refeeding risk is judged from a few criteria, then feeding is started low and watched for falling phosphate. Sorting the criteria, picking the starting rate and acting on a day-2 result teaches the sequence better than a list.",
+      "intro": "Take one severely undernourished patient from admission to day 2 of feeding.",
+      "case": [
+        {
+          "text": "A 42-year-old man with alcohol use disorder is admitted with "
+        },
+        {
+          "text": "pulmonary TB",
+          "bold": true
+        },
+        {
+          "text": ". He has eaten almost nothing for "
+        },
+        {
+          "text": "12 days",
+          "bold": true
+        },
+        {
+          "text": ". Weight 41 kg, height 1.68 m: "
+        },
+        {
+          "text": "BMI 14.5",
+          "bold": true
+        },
+        {
+          "text": ". He has lost 18% of his weight in 4 months."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-risk",
+          "prompt": "Sort these findings by the NICE refeeding criteria: each one alone makes him high risk, or it counts only with a second?",
+          "hint": "The stronger version of each criterion is enough alone.",
+          "why": [
+            {
+              "text": "One major criterion (BMI under 16, weight loss over 15% in 3 to 6 months, little or no intake over 10 days, low potassium, phosphate or magnesium before feeding) is enough. The minor ones (BMI under 18.5, loss over 10%, little intake over 5 days, alcohol or drugs such as insulin, chemotherapy, antacids or diuretics) need two."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-major",
+              "label": "High risk on its own"
+            },
+            {
+              "id": "bin-minor",
+              "label": "Counts with a second"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-bmi",
+              "text": "BMI 14.5",
+              "bin": "bin-major",
+              "why": "BMI below 16 alone makes him high risk."
+            },
+            {
+              "id": "it-intake",
+              "text": "Almost nothing eaten for 12 days",
+              "bin": "bin-major",
+              "why": "Little or no intake for over 10 days is a major criterion."
+            },
+            {
+              "id": "it-loss",
+              "text": "18% weight loss in 4 months",
+              "bin": "bin-major",
+              "why": "Over 15% in 3 to 6 months is a major criterion."
+            },
+            {
+              "id": "it-alcohol",
+              "text": "Alcohol use disorder",
+              "bin": "bin-minor",
+              "why": "Alcohol is a minor criterion: it needs a second."
+            },
+            {
+              "id": "it-diuretic",
+              "text": "Taking a loop diuretic",
+              "bin": "bin-minor",
+              "why": "Diuretics are on the minor list."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-start",
+          "prompt": "His BMI is 14.5. How much energy on day 1?",
+          "adds": [
+            {
+              "text": "Before feeding: potassium 3.4, phosphate 0.75 mmol/L, magnesium 0.7 mmol/L."
+            }
+          ],
+          "hint": "NICE has a lower start for the most extreme cases, BMI under 14 or no intake for over 15 days.",
+          "why": [
+            {
+              "text": "10 kcal/kg a day",
+              "bold": true
+            },
+            {
+              "text": ", built up slowly to full needs over 4 to 7 days. He does not meet the extreme criteria for 5 kcal/kg, and full feeding now is how refeeding syndrome happens."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-10",
+              "text": "About 10 kcal/kg a day, rising over 4 to 7 days",
+              "right": true
+            },
+            {
+              "id": "op-30",
+              "text": "Full needs, about 30 kcal/kg a day, to restore weight fast",
+              "why": "Full feeding on day 1 drives phosphate and potassium into cells: the cause of refeeding syndrome."
+            },
+            {
+              "id": "op-5",
+              "text": "5 kcal/kg a day",
+              "why": "Kept for the extreme cases: BMI under 14 or almost no intake for over 15 days."
+            },
+            {
+              "id": "op-none",
+              "text": "Nothing until all electrolytes are normal",
+              "why": "Correct them as feeding starts; delaying feeding prolongs starvation."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the first steps of his care in order.",
+          "hint": "The vitamin goes in before the first calories.",
+          "why": [
+            {
+              "text": "Thiamine and a vitamin supplement go in "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " feeding or dextrose, electrolytes are given alongside, the feed starts low, and the bloods are checked daily in the first days."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-thiamine",
+              "text": "Thiamine and a B-complex before any feed or dextrose"
+            },
+            {
+              "id": "o-lytes",
+              "text": "Potassium, phosphate and magnesium supplements as feeding starts"
+            },
+            {
+              "id": "o-feed",
+              "text": "Feed at 10 kcal/kg a day"
+            },
+            {
+              "id": "o-check",
+              "text": "Phosphate, potassium, magnesium and glucose daily, with fluid balance"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-day2",
+          "prompt": "On day 2 he is confused and breathless, with swollen ankles. Phosphate is 0.3 mmol/L. What has happened, and what do you do?",
+          "adds": [
+            {
+              "text": "Day 2: confused, respiratory rate 28, ankle oedema. Phosphate 0.3, potassium 2.9, magnesium 0.5 mmol/L."
+            }
+          ],
+          "why": [
+            {
+              "text": "A fall in phosphate, potassium and magnesium within days of feeding, with organ dysfunction, is "
+            },
+            {
+              "text": "severe refeeding syndrome",
+              "bold": true
+            },
+            {
+              "text": " by the ASPEN 2020 definition."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Refeeding syndrome.",
+              "bold": true
+            },
+            {
+              "text": " Cut the feed back (or pause it), give "
+            },
+            {
+              "text": "IV phosphate",
+              "bold": true
+            },
+            {
+              "text": ", potassium and magnesium, continue thiamine, restrict sodium and fluid, and monitor in a high-dependency bed with cardiac monitoring. Restart and build up more slowly once he is stable."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "He is high risk on three major NICE criteria: BMI under 16, little intake for over 10 days and over 15% weight loss in 3 to 6 months. Alcohol and diuretics are minor criteria. Give thiamine and a B-complex before any feed or dextrose, start at 10 kcal/kg a day (5 only if BMI is under 14 or no intake for over 15 days), give potassium, phosphate and magnesium as feeding starts, and check them daily. A fall in phosphate with confusion, breathlessness and oedema on day 2 is refeeding syndrome: reduce the feed, replace phosphate, potassium and magnesium IV, continue thiamine, and monitor closely."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-thiamine",
+      "questionId": "q-mal-thiamine"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mal-albumin",
+      "stem": "A 55-year-old man is in the ICU on day 4 with severe pneumonia and septic shock. He was well nourished and active a week ago. His albumin is 2.1 g/dL. What does the low albumin mostly reflect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inflammation and capillary leak from his illness"
+        },
+        {
+          "key": "B",
+          "text": "Protein-energy malnutrition"
+        },
+        {
+          "key": "C",
+          "text": "Liver cirrhosis"
+        },
+        {
+          "key": "D",
+          "text": "Inadequate protein in his feed"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low albumin is taught as a nutrition marker, but he was well nourished a week ago; albumin falls in days with inflammation.",
+          "C": "Cirrhosis lowers albumin, but nothing here suggests liver disease.",
+          "D": "Feeding cannot drop albumin this fast; its half-life is about 3 weeks, and inflammation, not diet, drives the fall."
+        },
+        "whyRight": "Albumin is a negative acute-phase protein. Sepsis cuts its synthesis and leaks it into tissues. It tracks the severity of illness, not nutritional state.",
+        "memoryCues": [
+          "Albumin marks illness, not nutrition.",
+          "Diagnose malnutrition by weight, intake, fat and muscle."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "He was well nourished a week ago.",
+          "C": "No sign of liver disease.",
+          "D": "Diet does not move albumin in days."
+        },
+        "references": [
+          {
+            "source": "ASPEN: Appraising the evidence for using albumin and prealbumin, Evans DC et al., Nutr Clin Pract 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "albumin",
+        "assessment"
+      ],
+      "teaches": [
+        "b-mal-albumin-trap"
+      ]
+    },
+    {
+      "id": "q-mal-cachexia",
+      "stem": "A 64-year-old man with metastatic lung cancer has lost 12 kg in 4 months despite eating what his family brings, supplemented with high-calorie drinks. His CRP is 60 mg/L. Why is feeding alone not restoring his muscle?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inflammation drives muscle breakdown that food cannot stop"
+        },
+        {
+          "key": "B",
+          "text": "He is secretly not eating"
+        },
+        {
+          "key": "C",
+          "text": "Starvation has lowered his metabolic rate"
+        },
+        {
+          "key": "D",
+          "text": "He has refeeding syndrome"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Poor intake is the usual cause of weight loss, but here intake is described as adequate and the CRP points elsewhere.",
+          "C": "In simple starvation the body adapts by slowing metabolism and sparing protein; inflammation stops this adaptation.",
+          "D": "Refeeding syndrome is an electrolyte crash in the first days of feeding a starved patient, not months of weight loss."
+        },
+        "whyRight": "This is cancer cachexia: cytokines and stress hormones keep breaking down muscle whatever is eaten. Nutrition helps but does not reverse it unless the disease is controlled.",
+        "memoryCues": [
+          "Cachexia: disease-driven, not intake-driven.",
+          "Starvation adapts; inflammation does not."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not supported by the history.",
+          "C": "Inflammation stops this adaptation.",
+          "D": "Wrong timescale and mechanism."
+        },
+        "references": [
+          {
+            "source": "GLIM criteria, Cederholm T et al., Clin Nutr 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cachexia"
+      ],
+      "teaches": [
+        "b-mal-starvation"
+      ]
+    },
+    {
+      "id": "q-mal-must",
+      "stem": "A 48-year-old woman admitted with acute pancreatitis has BMI 19.2 and has lost 7% of her weight over 4 months. She has eaten nothing for 6 days and is not expected to eat soon. What is her MUST score?",
+      "options": [
+        {
+          "key": "A",
+          "text": "4: high risk"
+        },
+        {
+          "key": "B",
+          "text": "2: high risk"
+        },
+        {
+          "key": "C",
+          "text": "1: medium risk"
+        },
+        {
+          "key": "D",
+          "text": "3: high risk"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Two would come from the acute disease effect alone, but her BMI and weight loss each add a point too.",
+          "C": "One point looks right for a BMI of 19.2 alone, but weight loss and the acute effect also score.",
+          "D": "Three misses one component: the acute disease effect scores 2, not 1."
+        },
+        "whyRight": "BMI 18.5 to 20 scores 1; weight loss of 5 to 10% scores 1; acutely ill with no intake for over 5 days scores 2. Total 4: high risk.",
+        "memoryCues": [
+          "MUST: BMI, weight loss, acute disease.",
+          "Acute disease effect scores 2."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses BMI and weight loss.",
+          "C": "BMI alone.",
+          "D": "Under-scores the acute effect."
+        },
+        "references": [
+          {
+            "source": "BAPEN Malnutrition Universal Screening Tool (MUST), 2003"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "must",
+        "screening"
+      ],
+      "teaches": [
+        "b-mal-must",
+        "b-mal-must-read"
+      ]
+    },
+    {
+      "id": "q-mal-glim",
+      "stem": "Which patient meets GLIM criteria for malnutrition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 50-year-old with Crohn's disease and 8% weight loss over 5 months"
+        },
+        {
+          "key": "B",
+          "text": "A healthy 25-year-old Indian woman with a stable BMI of 18.2"
+        },
+        {
+          "key": "C",
+          "text": "A 60-year-old who eats half his usual intake for 2 weeks with no weight or muscle change"
+        },
+        {
+          "key": "D",
+          "text": "A 40-year-old with CRP 80 mg/L from cellulitis and stable weight"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Her BMI is below the Asian cut-off, which is a phenotypic criterion, but she has no aetiological criterion: no reduced intake and no disease.",
+          "C": "Reduced intake is an aetiological criterion, but there is no phenotypic change yet.",
+          "D": "Inflammation is an aetiological criterion, but she has no weight loss, low BMI or muscle loss."
+        },
+        "whyRight": "GLIM needs one phenotypic and one aetiological criterion. Crohn's disease impairs assimilation and is inflammatory (aetiological); 8% weight loss in under 6 months is phenotypic (moderate).",
+        "memoryCues": [
+          "GLIM: one of each column.",
+          "Phenotype without cause, or cause without phenotype, is not enough."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Phenotype only.",
+          "C": "Aetiology only.",
+          "D": "Aetiology only."
+        },
+        "references": [
+          {
+            "source": "GLIM criteria, Cederholm T et al., Clin Nutr 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "glim"
+      ],
+      "teaches": [
+        "b-mal-glim",
+        "b-mal-glim-table"
+      ]
+    },
+    {
+      "id": "q-mal-sga",
+      "stem": "Which finding belongs to the examination part of the Subjective Global Assessment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hollowing at the temples and squared-off shoulders"
+        },
+        {
+          "key": "B",
+          "text": "Serum albumin"
+        },
+        {
+          "key": "C",
+          "text": "Handgrip strength by dynamometer"
+        },
+        {
+          "key": "D",
+          "text": "Bioimpedance phase angle"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Albumin is a familiar ward test, but SGA uses no laboratory values.",
+          "C": "Grip strength is a good functional measure, but it is not part of SGA's examination; SGA asks about function in the history.",
+          "D": "Bioimpedance measures body composition, but it is a device, not part of the bedside SGA."
+        },
+        "whyRight": "SGA's examination looks for loss of subcutaneous fat, muscle wasting (temples, clavicles, shoulders, quadriceps), oedema and ascites.",
+        "memoryCues": [
+          "SGA: history plus fat, muscle, fluid. No labs."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not in SGA.",
+          "C": "Not in SGA.",
+          "D": "Not in SGA."
+        },
+        "references": [
+          {
+            "source": "Detsky AS et al. What is subjective global assessment of nutritional status? JPEN 1987"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sga"
+      ],
+      "teaches": [
+        "b-mal-sga"
+      ]
+    },
+    {
+      "id": "q-mal-tb",
+      "stem": "A 30-year-old man starts treatment for drug-sensitive pulmonary TB. He weighs 38 kg with BMI 14.8. Besides the anti-TB drugs, what does current Indian evidence support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nutritional support, with a plan for refeeding risk"
+        },
+        {
+          "key": "B",
+          "text": "Delay TB treatment until weight improves"
+        },
+        {
+          "key": "C",
+          "text": "High-dose vitamin D to speed sputum conversion"
+        },
+        {
+          "key": "D",
+          "text": "Nothing extra; weight returns with TB treatment alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Weight gain helps outcomes, but TB treatment must not wait; the disease itself drives the wasting.",
+          "C": "Vitamin D has been tried in TB, but trials did not show faster sputum conversion.",
+          "D": "Many patients gain weight on treatment, but severe undernutrition raises the risk of death, and the RATIONS trial linked early weight gain with lower mortality."
+        },
+        "whyRight": "Severe undernutrition worsens TB outcomes. India supports nutrition for every TB patient (Ni-kshay Poshan Yojana), and a BMI below 16 means refeeding risk: start low, give thiamine and watch electrolytes.",
+        "memoryCues": [
+          "TB with BMI under 16: feed carefully, treat now.",
+          "RATIONS: food prevents TB and death."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Never delay TB treatment.",
+          "C": "Not shown to help.",
+          "D": "Undernutrition raises death risk."
+        },
+        "references": [
+          {
+            "source": "Bhargava A et al. RATIONS trial, Lancet 2023"
+          },
+          {
+            "source": "Central TB Division, MoHFW: Ni-kshay Poshan Yojana"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "india",
+        "tuberculosis"
+      ],
+      "teaches": [
+        "b-mal-india",
+        "b-mal-adult-sam"
+      ]
+    },
+    {
+      "id": "q-mal-refeed-risk",
+      "stem": "Which single finding is enough on its own to make a patient high risk for refeeding syndrome under NICE CG32?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Little or no food for 11 days"
+        },
+        {
+          "key": "B",
+          "text": "BMI 18"
+        },
+        {
+          "key": "C",
+          "text": "Weight loss of 12% in 4 months"
+        },
+        {
+          "key": "D",
+          "text": "Alcohol use disorder"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A BMI under 18.5 is a criterion, but a minor one: it needs a second. Under 16 is enough alone.",
+          "C": "Over 10% weight loss counts, but only with a second; over 15% is enough alone.",
+          "D": "Alcohol is a common setting, but on its own it is a minor criterion."
+        },
+        "whyRight": "NICE's major criteria, any one of which is enough: BMI under 16, over 15% unintentional weight loss in 3 to 6 months, little or no intake for over 10 days, low potassium, phosphate or magnesium before feeding.",
+        "memoryCues": [
+          "Major: 16, 15%, 10 days, low lytes.",
+          "Minor: 18.5, 10%, 5 days, alcohol or drugs."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Minor criterion.",
+          "C": "Minor criterion.",
+          "D": "Minor criterion."
+        },
+        "references": [
+          {
+            "source": "NICE CG32: Nutrition support for adults, 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "refeeding"
+      ],
+      "teaches": [
+        "b-mal-risk-table"
+      ]
+    },
+    {
+      "id": "q-mal-phosphate",
+      "stem": "A 19-year-old woman with anorexia nervosa (BMI 13) is started on full nasogastric feeding. On day 3 she becomes weak and breathless and develops an irregular pulse. Which electrolyte abnormality is the hallmark of what has happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hypophosphataemia"
+        },
+        {
+          "key": "B",
+          "text": "Hyponatraemia"
+        },
+        {
+          "key": "C",
+          "text": "Hypercalcaemia"
+        },
+        {
+          "key": "D",
+          "text": "Hyperkalaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sodium matters with fluid shifts, but refeeding causes sodium and water retention, not its defining fall.",
+          "C": "Calcium is not driven into cells by insulin; hypercalcaemia is not part of refeeding.",
+          "D": "Potassium falls in refeeding, it does not rise: insulin drives it into cells."
+        },
+        "whyRight": "Insulin released by feeding drives phosphate into cells. Low phosphate means low ATP and 2,3-DPG: muscle weakness, respiratory failure and arrhythmias.",
+        "memoryCues": [
+          "Refeeding hallmark: phosphate falls.",
+          "Potassium and magnesium fall too."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the hallmark.",
+          "C": "Not a feature.",
+          "D": "Potassium falls."
+        },
+        "references": [
+          {
+            "source": "ASPEN consensus recommendations for refeeding syndrome, da Silva JSV et al., Nutr Clin Pract 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "refeeding",
+        "phosphate"
+      ],
+      "teaches": [
+        "b-mal-refeed-mech",
+        "b-mal-refeed-features"
+      ]
+    },
+    {
+      "id": "q-mal-thiamine",
+      "stem": "A man with BMI 15 and 2 weeks of almost no intake is about to start tube feeding. Under NICE CG32, what should he receive, and when?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thiamine 200 to 300 mg a day, starting before the first feed, for 10 days"
+        },
+        {
+          "key": "B",
+          "text": "Thiamine only if he becomes confused"
+        },
+        {
+          "key": "C",
+          "text": "Thiamine after 3 days, once feeding is established"
+        },
+        {
+          "key": "D",
+          "text": "No thiamine; the feed contains enough"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting for confusion waits for Wernicke, which may leave lasting damage.",
+          "C": "Refeeding consumes thiamine in the first days, exactly when it is needed.",
+          "D": "Feeds contain thiamine, but not enough to restore depleted stores as glucose metabolism restarts."
+        },
+        "whyRight": "Feeding restarts glucose metabolism, which consumes thiamine. NICE gives 200 to 300 mg a day before feeding and for the first 10 days, with a B-complex and multivitamin.",
+        "memoryCues": [
+          "Thiamine before the first calorie."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Too late.",
+          "D": "Not enough."
+        },
+        "references": [
+          {
+            "source": "NICE CG32: Nutrition support for adults, 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "refeeding",
+        "thiamine"
+      ],
+      "teaches": [
+        "b-mal-prevent"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mal-two-drivers",
+      "front": "Two drivers of malnutrition?",
+      "back": "Too little in (intake or absorption) and inflammation from disease.",
+      "sourceBlockId": "b-mal-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-cachexia",
+      "front": "Cachexia?",
+      "back": "Disease-driven loss of weight and muscle that feeding alone does not reverse.",
+      "sourceBlockId": "b-mal-starvation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-kwash",
+      "front": "Kwashiorkor-like malnutrition in adults?",
+      "back": "Acute illness with inflammation on a poor diet: oedema, low albumin, may look well fed.",
+      "sourceBlockId": "b-mal-kwash-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-albumin",
+      "front": "Why is albumin a poor nutrition test?",
+      "back": "It is a negative acute-phase protein: it falls with inflammation, fluid and liver disease, and stays normal in starvation.",
+      "sourceBlockId": "b-mal-albumin-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-must",
+      "front": "Three parts of MUST?",
+      "back": "BMI, unplanned weight loss in 3 to 6 months, acute disease effect; 2 or more is high risk.",
+      "sourceBlockId": "b-mal-must",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-nutric",
+      "front": "NUTRIC score?",
+      "back": "ICU tool from age, APACHE II, SOFA, comorbidities, days before ICU, and IL-6; modified score 5 or more is high risk.",
+      "sourceBlockId": "b-mal-must-read",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-sga",
+      "front": "SGA grades?",
+      "back": "A well nourished, B moderate or suspected, C severe; from history and examination.",
+      "sourceBlockId": "b-mal-sga",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-glim",
+      "front": "GLIM diagnosis?",
+      "back": "At least one phenotypic (weight loss, low BMI, low muscle) plus one aetiological (low intake or absorption, inflammation).",
+      "sourceBlockId": "b-mal-glim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-glim-asia",
+      "front": "GLIM low BMI cut-off in Asia?",
+      "back": "Below 18.5 under 70 years; below 20 at 70 and over.",
+      "sourceBlockId": "b-mal-glim-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-who-thin",
+      "front": "WHO adult thinness grades?",
+      "back": "BMI below 16 severe, 16 to 16.9 moderate, 17 to 18.4 mild.",
+      "sourceBlockId": "b-mal-adult-sam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-rations",
+      "front": "RATIONS trial?",
+      "back": "Food baskets to household contacts of TB patients in Jharkhand cut TB disease by about 40%.",
+      "sourceBlockId": "b-mal-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-targets",
+      "front": "Energy and protein targets for a stable malnourished adult?",
+      "back": "About 25 to 30 kcal/kg and 1.2 to 1.5 g protein/kg a day, reached slowly if at refeeding risk.",
+      "sourceBlockId": "b-mal-feed-plan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-refeed-hallmark",
+      "front": "Hallmark of refeeding syndrome?",
+      "back": "Hypophosphataemia, within the first 2 to 5 days of feeding.",
+      "sourceBlockId": "b-mal-refeed-features",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-nice-major",
+      "front": "NICE major refeeding criteria?",
+      "back": "BMI under 16; over 15% weight loss in 3 to 6 months; little or no intake over 10 days; low K, PO4 or Mg before feeding.",
+      "sourceBlockId": "b-mal-risk-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-aspen-def",
+      "front": "ASPEN 2020 refeeding definition?",
+      "back": "A 10 to 20% (mild), 20 to 30% (moderate) or over 30% or organ dysfunction (severe) fall in phosphate, potassium or magnesium within 5 days of feeding.",
+      "sourceBlockId": "b-mal-aspen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-start",
+      "front": "Starting energy at high refeeding risk (NICE)?",
+      "back": "10 kcal/kg a day; 5 kcal/kg if BMI under 14 or negligible intake over 15 days.",
+      "sourceBlockId": "b-mal-prevent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-dextrose",
+      "front": "Can IV dextrose alone cause refeeding syndrome?",
+      "back": "Yes: it brings an insulin surge without phosphate or thiamine.",
+      "sourceBlockId": "b-mal-refeed-trap",
+      "kind": "manual"
+    }
+  ]
+}
