@@ -43,3 +43,15 @@ Licence checked on the PMC open-data JSON: `license_code` "CC BY". Size 744 x 91
 5. Flecainide or propafenone for AVRT with pre-excitation when ablation is declined (ESC 2019 IIb).
 6. India block: procainamide and ibutilide absent from NLEM 2022 and mostly unavailable; PM-JAY ablation coverage.
 7. Atenolol avoided in pregnancy (growth restriction); metoprolol preferred (ESC 2018 pregnancy guideline).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+1. ESC 2019 pre-excited AF: cardioversion I if unstable; ibutilide or procainamide IIa if stable; IV amiodarone III. Note wording matches; af-mechanisms-rhythm says the same (cites ACC/AHA 2023 for amiodarone): consistent.
+2. Typical AVNRT about 90%; orthodromic 90 to 95% of AVRT; pre-excitation 0.1 to 0.3% (1 to 3 per 1,000): correct.
+3. Heart block after slow-pathway ablation well under 1%: correct.
+4. ESC 2019: EP study for asymptomatic pre-excitation in high-risk occupations and competitive athletes (I); ablation if high-risk features: correct.
+5. Flecainide or propafenone for AVRT without structural or ischaemic disease when ablation is declined (IIb): correct, class not stated.
+6. NLEM 2022 section 10.2 (adenosine, amiodarone, digoxin, esmolol, lignocaine, verapamil): no procainamide or ibutilide. India block correct.
+7. Atenolol avoided in pregnancy; metoprolol preferred (ESC 2018 pregnancy, ESC 2019 SVT): correct.
+No content errors found. Pictures checked by eye: WPW figure shows sinus-rhythm pre-excitation (panel A) and a 20 mm/mV, 50 mm/s view with a red line at delta-wave onset (panel B), as the source caption says. Pre-excited AF figure: panel A irregular broad varying complexes, B post-cardioversion, C map; title, credit and dimensions identical to af-mechanisms-rhythm's block.

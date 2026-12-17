@@ -45,3 +45,17 @@ Licence checked on the PMC open-data JSON: `license_code` "CC BY". Size 1064 x 9
    ablation. Wording kept general.
 6. CTI ablation success "over 90%"; SVT ablation "over 95%".
 7. Carotid massage exclusion "recent TIA or stroke" left without a month count.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+1. REVERT (Appelboam, Lancet 2015): 43% vs 17%; 40 mmHg for 15 s semi-recumbent then supine, legs 45 degrees. Correct.
+2. Adenosine 6, 12, then 18 mg (ESC 2019; RC UK 2025 tachyarrhythmia algorithm also gives 6/12/18 mg). 3 mg with central line, dipyridamole, transplant: correct.
+3. Ivabradine IIa for IST (ESC 2019): correct.
+4. Verapamil 5 mg over 2 min sits inside ESC 0.075 to 0.15 mg/kg and ACC/AHA 5 to 10 mg.
+5. NLEM 2022 section 10.2 lists adenosine injection 3 mg/mL and verapamil injection 2.5 mg/mL (checked on the NLEM 2022 PDF). PM-JAY wording general: kept.
+6. CTI ablation over 90%: kept. SVT ablation changed "over 95%" to "about 95%" (AVRT success is a little lower than AVNRT); card changed to match.
+7. Carotid massage exclusion left without a month count: fine.
+Fixed: q-sva-revert option D explanation called the REVERT comparator a "standard supine Valsalva"; REVERT's standard arm was semi-recumbent. Reworded.
+Picture checked by eye: panel A regular narrow tachycardia, no clear separate P; panel B same patient at 50 mm/s (source caption confirms 25 and 50 mm/s, typical AVNRT). Caption accurate.
+Consistent with svt-paroxysmal (ablation about 95%, adenosine in pregnancy) and af-mechanisms-rhythm (flutter anticoagulation as for AF).

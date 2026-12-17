@@ -1,0 +1,46 @@
+# Media plan: alcohol use disorder (topic 1 of 1, ch. 453)
+
+No picture placed, one active lesson (`b-aud-lesson`: a man with cirrhosis in withdrawal on a medical ward, from the
+first tremor to delirium tremens: sort the findings, pick the benzodiazepine for his liver, thiamine before glucose,
+recognise delirium tremens). It is the chapter's only lesson.
+
+- `h-aud-measure`: none. Grams, scores and criteria are a table and text; a picture of a bottle would decorate.
+- `h-aud-withdrawal`: the active lesson (timed decisions are learnt by doing). No picture: tremor needs video and
+  delirium photos carry faces.
+- `h-aud-wernicke`: a picture was wanted after `b-aud-caine`: axial FLAIR MRI with symmetric signal in the medial
+  thalami, mammillary bodies or periaqueductal grey. Not placed: the Europe PMC search service returned HTTP 503 on
+  every attempt on 17 Dec 2026 (figs.py and direct requests), so no CC BY candidate could be found and checked under
+  the time cap. No existing note in content/medicine uses such a picture. A later pass should add one.
+- `h-aud-relapse`: none. Drug choices are a table.
+
+## Pictures to import
+
+None.
+
+## Drafting notes (author, 17 Dec 2026)
+
+- Source: Harrison's 21e, ch. 453, pages 3556-3562 (whole chapter); one topic as the task set. Written from knowledge
+  of the chapter and the named guidelines; no book PDF, no quotations, no page or figure refs.
+- Cross-references: liver disease, steroids for alcohol-associated hepatitis and drug choice in cirrhosis point to
+  `ald-alcohol-liver-disease` (consistent: naltrexone avoided in decompensated cirrhosis, acamprosate and baclofen
+  usable, 750 mL whisky about 250 g ethanol); naltrexone in opioid users points to `oud-opioid-use-disorder`.
+- Tuning: 36 blocks, 8 questions, 16 cards, 1 lesson (4 steps, 6 minutes), 0 pictures.
+
+## Verify
+
+1. Standard drink 10 g (WHO, India); 30 mL of 42.8% whisky about 10 g; 650 mL beer about 25 g (5%), strong beer about 40 g (8%).
+2. AUDIT WHO zones: 8-15 simple advice, 16-19 brief counselling and monitoring, 20+ refer; AUDIT-C range 0-12.
+3. AST:ALT above 2 as a pointer to alcohol; PEth and CDT specificity.
+4. Withdrawal timings: seizures 12-48 h (some sources 6-48 h), hallucinosis 12-48 h, delirium tremens 48-96 h.
+5. CIWA-Ar: 10 items, max 67; bands below 8-10 minimal, 8-15 moderate, above 15 severe; treatment threshold 8-10.
+6. Example fixed chlordiazepoxide schedule (25 mg four times a day on day 1, tapered over 5-7 days) as reasonable for
+   moderate withdrawal per IPS 2018 / ASAM 2020.
+7. Phenobarbital as adjunct in resistant withdrawal (ASAM 2020); lorazepam 2 mg IV reduces recurrence of withdrawal
+   seizures (D'Onofrio, NEJM 1999).
+8. Thiamine: 500 mg IV three times a day for 2-3 days then 250 mg daily for 3-5 days (RCP/NICE-linked UK practice);
+   EFNS 200 mg three times a day; prophylaxis 250 mg IV/IM daily 3-5 days.
+9. Caine criteria (2 of 4) and that the full triad is present in a minority (often quoted 10-20%).
+10. Acamprosate 666 mg three times a day (lower below 60 kg), reduce at CrCl 30-50, avoid below 30.
+11. Disulfiram 250 mg daily, start at least 24 hours after the last drink (some sources 12 hours); contraindications.
+12. Baclofen starting 5 mg three times a day and usual 30-60 mg/day range.
+13. India: 14.6% current alcohol use aged 10-75; "about 5% need help" (Magnitude of Substance Use 2019 figure 5.2%).

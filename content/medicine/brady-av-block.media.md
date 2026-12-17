@@ -49,3 +49,35 @@ PMC13551587 Fig 1 (600 px, below 640).
    qualitatively.
 8. Mobitz I pacing "reasonable (IIa)" when symptomatic: ACC/AHA/HRS 2018 gives class 1 for symptoms attributable to
    second-degree block of any type; check and align the table row.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Pictures looked at (sha256 and sizes match). `b-avb-wenck-image`: source caption says progressive PR prolongation
+(blue arrows), a non-conducted P (red arrow), **followed by a junctional escape beat (blue star)**. Our caption said
+the cycle restarts with a shorter PR and that the pleth shows the missing pulse; neither is shown. **Fixed** caption
+and alt. `b-avb-chb-image`: P waves (arrows) at about 75 per minute, narrow QRS (stars) at about 46 per minute, no
+fixed PR; source calls it AV dissociation with a junctional escape at 46 in a woman with lupus, with negative T waves
+in V1 to V4. The picture reads as complete block, so the caption stands; alt changed from "inverted in V2 to V4" to
+"anterior chest leads, clearest in V3 and V4" (V1 and V2 are flat on the image).
+
+Verify list:
+1. Accepted: AV nodal artery from the RCA in about 80 to 90% (right dominance).
+2. Confirmed: ACC/AHA/HRS 2018 advanced imaging for suspected sarcoid in new high-grade block under 60 is 2a; "suggests"
+   wording is right.
+3. Confirmed: ESC 2021 pacing after MI if block persists beyond 5 days; TAVI complete or high-degree block persisting
+   24 to 48 h class I; HV 70 ms or more with syncope and bifascicular block class I; CRT rather than RV pacing in HFrEF
+   with high-degree AV block class I.
+4. Confirmed: ACC/AHA/HRS 2018 2a for physiological LV activation (CRT or His) with LVEF 36 to 50% and over 40%
+   expected ventricular pacing.
+5. **Updated.** AHA 2025 algorithm: adrenaline 2 to 10 micrograms/min, dopamine 5 to 20 micrograms/kg/min. Added
+   isoprenaline 5 micrograms/min (RCUK 2025 bradyarrhythmia algorithm).
+6. **Updated.** Atropine: AHA 2025 1 mg to 3 mg; ERC/RCUK 2025 0.5 mg to 3 mg. Algorithm label and guideline list now
+   say ERC 2025 / AHA 2025. Added to `b-avb-atropine-pearl`: UK and European 2025 guidance advises against atropine in
+   high-degree block with a wide QRS.
+7. Accepted: Eddleston Lancet 2000;355:967-72 (anti-digoxin Fab, yellow oleander RCT); Gewitz Circulation
+   2015;131:1806-18. PM-JAY package names not verified; the block names no package, so left general.
+8. Confirmed: ACC/AHA/HRS 2018 and ESC 2021 give 2a (not class 1) for first-degree or Mobitz I with symptoms
+   attributable, nodal level; table row is right.
+
+Consistency: matches `stemi-complications-secondary` (inferior nodal vs anterior infranodal block, atropine, pacing)
+and `brady-sinus-node` (atropine doses now cited identically).

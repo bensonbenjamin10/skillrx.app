@@ -43,3 +43,16 @@ Licence checked on the PMC open-data JSON: `license_code` "CC BY". Size 760 x 42
 5. Wide-complex tachycardia: "about 80% VT, over 90% after MI".
 6. QRS width cut-offs (over 140 ms RBBB-like, over 160 ms LBBB-like) and the northwest axis range.
 7. India block: sarcoid mistaken for TB stated qualitatively; PM-JAY ICD package stated generally.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+1. ESC 2022 tolerated SMVT: cardioversion first-line when sedation risk is low (I); procainamide IIa; amiodarone IIb (classes not stated in note): correct.
+2. ESC 2022: ablation over escalating AAD for recurrent SMVT in IHD despite amiodarone (I, VANISH); ablation as alternative to ICD in IHD, tolerated SMVT, LVEF 40% or more (IIa): correct.
+3. ESC 2022 primary prevention: IHD, LVEF 35% or less, NYHA II-III, 3 months OMT (I); DCM IIa with risk markers: correct.
+4. ERC 2025 / RC UK 2025 tachyarrhythmia algorithm: up to 3 synchronised shocks, then amiodarone 300 mg IV over 10 to 20 min, re-shock: correct.
+5. 80% VT overall, over 90% after MI; QRS over 140 (RBBB) / over 160 ms (LBBB); northwest axis -90 to ±180: standard, kept.
+6. Brugada 1991 four steps and Vereckei aVR criteria: correct.
+7. India block general: kept.
+Fixed: b-vts-icd-secondary said ESC 2022 gives class I ICD for any sustained VT with structural disease. ESC 2022 class I covers VF or not-tolerated VT; for tolerated VT in IHD the class I is AHA/ACC/HRS 2017, with ESC 2022 allowing ablation instead at LVEF 40% or more. Reworded. Storm definition (block and card) aligned with vt-polymorphic-vf: VT or VF, each needing termination.
+Picture checked by eye and against source text (Eur Heart J Case Rep 2025 ytaf368, "Flecainide fallout"): broad-complex tachycardia about 124/min, QRS about 160 ms, arrowheads on dissociated P waves, arrows on dominant R in aVR. Caption, including flecainide toxicity, accurate.

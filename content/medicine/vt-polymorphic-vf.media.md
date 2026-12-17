@@ -47,3 +47,17 @@ Rejected: PMC13685633 Figure 1 (type 1 Brugada; the printout shows a device bran
 6. India block: PMDT 2021 ECG/QTc monitoring and the 500 ms action point; organophosphate torsades stated
    qualitatively; PvPI cited as a general source (no specific alert claimed).
 7. SCN5A in "about a fifth" of Brugada; Brugada drug challenge agents.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+1. ERC 2025 ALS (RC UK 2025 text): adrenaline 1 mg and amiodarone 300 mg after the 3rd shock, amiodarone 150 mg after the 5th, lidocaine 100 mg alternative; antero-posterior pad change for refractory VF: correct. Matches arrest-resuscitation.
+2. ESC 2022 LQTS: QTc 480 ms or more on repeated ECGs, or score over 3, or pathogenic variant (I); ICD after arrest (I), considered for syncope/VT on beta-blockers; LCSD: correct.
+3. ESC 2022 Brugada: ICD after arrest (I); should be considered for arrhythmic syncope (IIa): correct.
+4. ESC 2022 storm: 3 or more sustained VA in 24 h, at least 5 min apart, each needing intervention. Fixed the block and card (had included "or appropriate ICD shocks" as a separate criterion and lacked the 5-minute gap).
+5. Magnesium 2 g (8 mmol) IV over 10 min (RC UK/ERC 2025 tachyarrhythmia algorithm; MSD gives 1 to 2 min). Changed "over a few minutes" to "over about 10 minutes (faster if runs are continuous)"; matches lytes-potassium (2 g over 10 to 15 min). Pacing rate "90 to 110" not verifiable in a guideline (AHA 2010 says higher rates); changed to "fast enough to abolish pauses, often around 100", consistent with the lesson.
+6. India block: NTEP PMDT 2021 ECG/QTc monitoring and 500 ms action point; OP torsades qualitative; PvPI general: kept.
+7. SCN5A about 20% of Brugada; ajmaline, flecainide, procainamide challenges: correct.
+Fixed: Brugada diagnosis read as if a drug-induced type 1 alone were diagnostic; ESC 2022 needs a spontaneous type 1, or an induced/fever type 1 backed by arrest, arrhythmic syncope or family history. Reworded.
+Short QT "360 ms or less with events" fits ESC 2022 (IIa) and arrest-scd-causes' "about 320 ms or less" (I): consistent.
+Pictures checked by eye: Brugada figure shows coved ST elevation into negative T in V1-V2 (source caption agrees); torsades strip shows ectopics then twisting broad run; title, credit, dimensions identical to arrest-scd-causes.

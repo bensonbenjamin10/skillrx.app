@@ -51,3 +51,36 @@ confirm on the contact sheet that it reads well on a phone, and drop it if not.
    India block (check the exact action: hold the QT drugs vs stop bedaquiline only).
 8. Calcium dosing in the lesson: calcium gluconate 10% 30 mL or calcium chloride 10% 10 mL (UK Kidney Association 2023).
 9. Amiodarone: QT prolongation common but torsades rare.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Pictures looked at (downloaded from S3; sha256 and sizes match the table). `b-ecg-peri-image`: arrows on II, III, aVF
+and V3 to V6, small chest-lead QRS; the source figure says sinus rhythm, low precordial voltage, ST elevation in those
+leads, and the case CT shows a moderate effusion, so the caption holds. The ST elevation is mild but visible: kept.
+`b-ecg-k-image`: circled peaked T waves are in V4 and V3, rate slow; source is a BRASH case (AKI on CKD, digoxin), so
+the caption holds. Title and credit match `lytes-potassium` exactly.
+
+Verify list:
+1. Confirmed: AHA/ACCF/HRS 2009 QTc prolonged at 450 ms or more (men) and 460 ms or more (women); normal axis minus 30
+   to plus 90.
+2. Confirmed as written (Sokolow-Lyon 35 mm; Cornell over 28 mm men, over 20 mm women). Some sources write
+   Sokolow-Lyon as "35 mm or more"; left as is.
+3. **Fixed.** Fourth Universal Definition (Thygesen, Circulation 2018): Q wave 30 ms or more and 0.1 mV deep, or QS,
+   in two contiguous leads of a group (I, aVL; II, III, aVF; V4 to V6); in V2 and V3 any Q over 20 ms or a QS. The
+   note said 40 ms (the older textbook figure). Block `b-ecg-qwave` and card `c-ecg-qwave` corrected.
+4. Confirmed (standard definition).
+5. Confirmed (Brugada type 1: coved ST elevation of 2 mm or more in one or more right precordial leads).
+6. Confirmed (AHA 2010 scientific statement on drug-induced torsades: QTc over 500 ms or a rise over 60 ms).
+7. Confirmed against NTEP "Management of ADR" (tbcindia.mohfw.gov.in): QTcF over 500 ms on two ECGs, hold all
+   QT-prolonging drugs (bedaquiline, fluoroquinolone, clofazimine, delamanid), correct K, Mg and Ca, repeat ECG,
+   reintroduce one by one. "Held" is right.
+8. Confirmed: UK Kidney Association 2023 and consistent with `lytes-potassium` (30 mL 10% gluconate or 10 mL 10%
+   chloride).
+9. Confirmed (amiodarone prolongs QT; torsades uncommon).
+
+Other fixes: `q-ecg-rate` option B's why-it-felt-right was garbled ("per 100 seconds of thinking"); rewritten. Lesson
+step `st-rate` option 36's why was arithmetically wrong (1500/6 is 250); rewritten. STEMI thresholds, territories
+and Sgarbossa are not taught here; `stemi` holds them (J-point 1 mm; V2-V3 2 mm men 40 or over, 2.5 mm under 40,
+1.5 mm women, per 4th UDMI and ESC 2023 ACS), and nothing in this note contradicts them. Consistent with
+`lytes-potassium` (calcium dose, insulin duration 4 to 6 h) and `af-mechanisms-rhythm`. Bazett direction (over-
+corrects at fast rates) confirmed.
