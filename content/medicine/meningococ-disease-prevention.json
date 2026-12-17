@@ -1,0 +1,1720 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "meningococ-disease-prevention",
+    "title": "Meningococcal disease: meningococcaemia, contacts and vaccines",
+    "book": "harrisons-21e",
+    "chapter": 155,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Neisseria meningitidis",
+      "Meningococcaemia",
+      "Purpura fulminans",
+      "Waterhouse-Friderichsen syndrome",
+      "Meningococcal chemoprophylaxis",
+      "MenACWY",
+      "MenB vaccine",
+      "Hajj vaccine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1225,
+      "to": 1233
+    },
+    "guidelines": [
+      "UKHSA: Guidance for public health management of meningococcal disease in the UK, 2024",
+      "CDC: Meningococcal disease, antibiotic prophylaxis guidance, 2024",
+      "ACIP: Meningococcal vaccination recommendations, MMWR 2020, with 2023 and 2024 updates",
+      "NICE NG240: Meningitis (bacterial) and meningococcal disease, 2024",
+      "Ministry of Health, Kingdom of Saudi Arabia: Hajj and Umrah health requirements, 2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-mgc-contacts",
+    "q-mgc-eculizumab"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mgc-organism",
+      "level": 1,
+      "text": "The organism and who is at risk",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-organism",
+      "content": [
+        {
+          "text": "Neisseria meningitidis is a "
+        },
+        {
+          "text": "gram-negative diplococcus",
+          "bold": true
+        },
+        {
+          "text": ", the cocci paired with their flat sides facing, like kidney beans. It is oxidase-positive and "
+        },
+        {
+          "text": "ferments both glucose and maltose",
+          "bold": true
+        },
+        {
+          "text": ", where the gonococcus ferments glucose only. Its polysaccharide capsule defines the serogroups; "
+        },
+        {
+          "text": "six cause nearly all disease: A, B, C, W, X and Y",
+          "bold": true
+        },
+        {
+          "text": ". The outer membrane sheds blebs full of "
+        },
+        {
+          "text": "lipo-oligosaccharide (LOS)",
+          "bold": true
+        },
+        {
+          "text": ", the endotoxin that drives septic shock: the more LOS in the blood, the sicker the patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-carriage",
+      "content": [
+        {
+          "text": "Humans are the only host. About one adult in ten carries the organism in the nasopharynx at any time, more in adolescents and young adults, in crowded hostels, barracks and camps, and in smokers. Spread is by "
+        },
+        {
+          "text": "respiratory droplets and close contact",
+          "bold": true
+        },
+        {
+          "text": ". Disease is rare compared with carriage and follows soon after a new strain is acquired. The pattern differs by region: serogroup A caused the great epidemics of the African meningitis belt until a conjugate A vaccine nearly removed it; B and C dominate Europe; "
+        },
+        {
+          "text": "W spread worldwide after the Hajj of 2000",
+          "bold": true
+        },
+        {
+          "text": "; Y is seen in older adults with pneumonia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mgc-risk",
+      "caption": "Who is at high risk of invasive meningococcal disease",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-mgc-terminal",
+          "cells": [
+            "Terminal complement deficiency (C5 to C9)",
+            "Bacteria cannot be lysed by the membrane attack complex. **Recurrent** disease, often with unusual serogroups (Y, W) and a milder course"
+          ]
+        },
+        {
+          "id": "r-mgc-properdin",
+          "cells": [
+            "Properdin deficiency (X-linked)",
+            "Alternative pathway fails; a first attack is often fulminant"
+          ]
+        },
+        {
+          "id": "r-mgc-ecu",
+          "cells": [
+            "**Complement inhibitors: eculizumab, ravulizumab**, and other drugs acting on complement",
+            "Block C5 by design; risk rises about 1,000 to 2,000 times, even after vaccination"
+          ]
+        },
+        {
+          "id": "r-mgc-spleen",
+          "cells": [
+            "Asplenia, functional or surgical",
+            "Poorer clearance of encapsulated bacteria"
+          ]
+        },
+        {
+          "id": "r-mgc-hiv",
+          "cells": [
+            "HIV",
+            "Several-fold higher risk"
+          ]
+        },
+        {
+          "id": "r-mgc-crowd",
+          "cells": [
+            "Crowding and travel",
+            "Hostels, barracks, mass gatherings such as Hajj and Umrah; travel to the meningitis belt"
+          ]
+        },
+        {
+          "id": "r-mgc-lab",
+          "cells": [
+            "Microbiology laboratory work",
+            "Handling isolates without a safety cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-spectrum",
+      "content": [
+        {
+          "text": "Invasive disease takes three main forms: "
+        },
+        {
+          "text": "meningitis alone",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "septicaemia alone",
+          "bold": true
+        },
+        {
+          "text": " (meningococcaemia) and both together. Meningitis alone has the best outlook; septicaemia without meningitis has the worst, because there is no time for the meninges to become involved before shock sets in. Less common forms: "
+        },
+        {
+          "text": "chronic meningococcaemia",
+          "bold": true
+        },
+        {
+          "text": " (weeks of intermittent fever, rash and joint pains, often with a complement defect), pneumonia (serogroup Y, older adults), septic arthritis, conjunctivitis and urethritis. A few days into treatment some patients develop an "
+        },
+        {
+          "text": "immune-complex arthritis or pericarditis",
+          "bold": true
+        },
+        {
+          "text": "; it is sterile and settles with anti-inflammatory drugs, not a change of antibiotic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-micro",
+      "questionId": "q-mgc-micro"
+    },
+    {
+      "type": "pearl",
+      "id": "b-mgc-recurrent-pearl",
+      "content": [
+        {
+          "text": "Two episodes of meningococcal disease, or one with an unusual serogroup, means test complement",
+          "bold": true
+        },
+        {
+          "text": " (CH50 for the classical pathway, AH50 for the alternative pathway). Finding a deficiency changes the patient's vaccines and the advice to their siblings."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-complement",
+      "questionId": "q-mgc-complement"
+    },
+    {
+      "type": "heading",
+      "id": "h-mgc-sepsis",
+      "level": 1,
+      "text": "Meningococcaemia and purpura fulminans",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-pathophys",
+      "content": [
+        {
+          "text": "In meningococcaemia the LOS load sets off a storm of cytokines. Four things follow: "
+        },
+        {
+          "text": "capillary leak",
+          "bold": true
+        },
+        {
+          "text": " (the patient becomes profoundly hypovolaemic), "
+        },
+        {
+          "text": "myocardial depression",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "disseminated intravascular coagulation",
+          "bold": true
+        },
+        {
+          "text": ", and loss of the protein C anticoagulant pathway, which leaves small vessels to clot. Clotted dermal vessels with bleeding around them make the petechiae and purpura. When clotting spreads through the skin and limbs it becomes "
+        },
+        {
+          "text": "purpura fulminans",
+          "bold": true
+        },
+        {
+          "text": ": large, dark, sharply edged areas of haemorrhagic necrosis that can cost fingers, limbs and skin. Bleeding into the adrenals is "
+        },
+        {
+          "text": "Waterhouse-Friderichsen syndrome",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mgc-pf-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "fd33b2117571266106dff994af77380df7aa3701c62bf045da6d8ec310d343a8",
+        "width": 750,
+        "height": 947
+      },
+      "alt": "A man lying in a hospital bed, seen from the chest to the feet, with the groin covered by a white box. Dark red-purple blotches in a net-like pattern cover the trunk, both arms, hands and both legs down to the feet.",
+      "caption": "Purpura fulminans on the first hospital day in an adult with meningococcal sepsis: dark, net-like (retiform) purpura spreading over the trunk and all four limbs. Each blotch is skin whose small vessels have clotted and bled.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Purpura fulminans: retiform purpura over the trunk and limbs in meningococcal sepsis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12334115/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2025;17(7):e87617, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-early",
+      "content": [
+        {
+          "text": "The rash is not the first sign. In children studied in the UK, "
+        },
+        {
+          "text": "leg pain, cold hands and feet, and pale or mottled skin",
+          "bold": true
+        },
+        {
+          "text": " came in the first 12 hours, hours before the rash, the neck stiffness or the confusion. The rash may start as blanching macules and turn petechial; look at the whole skin, the conjunctivae, and on dark skin the palms and soles. A fever with a few petechiae and a well patient is still treated as meningococcal disease. The features that predict death include "
+        },
+        {
+          "text": "shock, a rash spreading within hours, a normal or low white count, low platelets, coma, and the absence of meningitis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-tests",
+      "content": [
+        {
+          "text": "Take "
+        },
+        {
+          "text": "blood cultures and an EDTA blood sample for meningococcal PCR",
+          "bold": true
+        },
+        {
+          "text": ", but never delay the first dose for them. Blood culture grows the organism in only about half before antibiotics, and much less after; "
+        },
+        {
+          "text": "PCR stays positive for days after treatment has started",
+          "bold": true
+        },
+        {
+          "text": " and gives the serogroup. A Gram stain or PCR of a scraping from a skin lesion can help. "
+        },
+        {
+          "text": "Lumbar puncture is deferred",
+          "bold": true
+        },
+        {
+          "text": " in shock, purpura fulminans, a spreading rash or coagulopathy: it adds risk and changes nothing when blood PCR can confirm the organism (CSF findings are in the note on acute bacterial meningitis)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-prognosis",
+      "questionId": "q-mgc-prognosis"
+    },
+    {
+      "type": "table",
+      "id": "b-mgc-management",
+      "caption": "Treating meningococcaemia",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-mgc-abx",
+          "cells": [
+            "Antibiotic at once",
+            "**Ceftriaxone 2 g IV** (cefotaxime in neonates). Before transfer from a clinic, IM or IV **benzylpenicillin 1.2 g in an adult** (600 mg aged 1 to 9, 300 mg under 1) or ceftriaxone, if it will not delay the journey. Usually 7 days"
+          ]
+        },
+        {
+          "id": "r-mgc-fluid",
+          "cells": [
+            "Fluids",
+            "Repeated fluid boluses with reassessment after each; many need large volumes because of capillary leak"
+          ]
+        },
+        {
+          "id": "r-mgc-pressor",
+          "cells": [
+            "Shock not settling",
+            "Early vasopressor or inotrope (noradrenaline, adrenaline), intubation and ICU. Low-dose hydrocortisone for shock that does not respond to vasopressors"
+          ]
+        },
+        {
+          "id": "r-mgc-metab",
+          "cells": [
+            "Correct the chemistry",
+            "Glucose, potassium, calcium, magnesium, phosphate and acidosis; all fall in severe disease"
+          ]
+        },
+        {
+          "id": "r-mgc-dic",
+          "cells": [
+            "Coagulopathy",
+            "Blood products for bleeding or before procedures; protein C concentrate has no proven benefit"
+          ]
+        },
+        {
+          "id": "r-mgc-limbs",
+          "cells": [
+            "Limbs and skin",
+            "Watch for compartment syndrome (fasciotomy); **delay amputation until the dead tissue has declared itself**, often weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mgc-necrosis-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "7788837fb7a58208f550df8fbd6077155399d8fe59264cb1ff568b008563d14d",
+        "width": 750,
+        "height": 384
+      },
+      "alt": "Three photographs: a left hand with black, shrivelled fingers and raw, crusted skin on its back; a right hand with black fingertips; and a foot with dark discoloured skin and an ulcer on its outer side.",
+      "caption": "The same patient about 18 days later: dry, black necrosis of the fingers and of the skin of the feet. Surgeons wait for this line between dead and living tissue to declare itself before amputating.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Purpura fulminans: necrosis of the fingers and feet after meningococcal sepsis (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12334115/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2025;17(7):e87617, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-mgc-dexa-trap",
+      "title": "Where people go wrong: dexamethasone for meningococcal septicaemia",
+      "content": [
+        {
+          "text": "Dexamethasone is given with the first antibiotic dose in suspected bacterial meningitis, so it is tempting to give it to every patient with meningococcal disease. "
+        },
+        {
+          "text": "Dexamethasone is for meningitis, not for septicaemia",
+          "bold": true
+        },
+        {
+          "text": ", and its benefit in meningitis is mainly in pneumococcal disease. In septic shock that does not respond to vasopressors, the steroid is low-dose hydrocortisone, given for the shock."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mgc-time-pearl",
+      "content": [
+        {
+          "text": "Antibiotic first, then everything else.",
+          "bold": true
+        },
+        {
+          "text": " In meningococcaemia the hours before the first dose decide the outcome more than any later choice. A dose of benzylpenicillin or ceftriaxone in the clinic, before the ambulance, is the one step a doctor anywhere can take."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-steroid",
+      "questionId": "q-mgc-steroid"
+    },
+    {
+      "type": "heading",
+      "id": "h-mgc-contacts",
+      "level": 1,
+      "text": "Close contacts: chemoprophylaxis and public health",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-contacts-who",
+      "content": [
+        {
+          "text": "The household contacts of a patient carry a risk several hundred times that of the general population, highest in the first week. Chemoprophylaxis clears the organism from the throats of the people around the patient. It goes to "
+        },
+        {
+          "text": "people who lived or slept in the same household in the 7 days before onset",
+          "bold": true
+        },
+        {
+          "text": ", to "
+        },
+        {
+          "text": "kissing contacts",
+          "bold": true
+        },
+        {
+          "text": ", and to a "
+        },
+        {
+          "text": "health worker whose mouth or nose was exposed",
+          "bold": true
+        },
+        {
+          "text": " to the patient's secretions (intubation, suction or mouth-to-mouth without a mask). CDC adds childcare contacts and travellers seated beside the patient on a flight of 8 hours or more. "
+        },
+        {
+          "text": "Give it as soon as possible, ideally within 24 hours of diagnosis",
+          "bold": true
+        },
+        {
+          "text": "; it is not delayed for the laboratory serogroup. It is not given to classmates, colleagues, or staff who gave care without airway exposure."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mgc-prophylaxis",
+      "caption": "Chemoprophylaxis for close contacts",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-mgc-cipro",
+          "cells": [
+            "Ciprofloxacin",
+            "**500 mg once** in adults (UK guidance uses it at all ages, by weight in children)",
+            "Simplest. CDC now advises against it where ciprofloxacin-resistant strains have been seen (2024)"
+          ]
+        },
+        {
+          "id": "r-mgc-rif",
+          "cells": [
+            "Rifampicin",
+            "600 mg 12-hourly for 2 days (children 10 mg/kg; under 1 month 5 mg/kg)",
+            "Four doses; turns urine and tears orange; induces liver enzymes and weakens the oral contraceptive"
+          ]
+        },
+        {
+          "id": "r-mgc-cro",
+          "cells": [
+            "Ceftriaxone",
+            "250 mg IM once (125 mg in children under 15 in CDC guidance)",
+            "An injection; preferred by CDC in pregnancy"
+          ]
+        },
+        {
+          "id": "r-mgc-azi",
+          "cells": [
+            "Azithromycin",
+            "500 mg once",
+            "CDC alternative where ciprofloxacin resistance is found"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-index",
+      "content": [
+        {
+          "text": "The patient needs clearance too. "
+        },
+        {
+          "text": "Penicillin cures the disease but does not reliably clear the throat",
+          "bold": true
+        },
+        {
+          "text": ", so a patient treated only with penicillin gets ciprofloxacin or rifampicin before discharge; ceftriaxone treats both, and needs no extra dose. Nurse the patient with "
+        },
+        {
+          "text": "droplet precautions for the first 24 hours",
+          "bold": true
+        },
+        {
+          "text": " of effective antibiotic. "
+        },
+        {
+          "text": "Notify on suspicion",
+          "bold": true
+        },
+        {
+          "text": ", without waiting for confirmation. When the serogroup is one a vaccine covers (A, C, W or Y), household contacts are also offered vaccine, because prophylaxis protects only for the days it is taken while vaccine covers the weeks after; two or more linked cases may lead to a vaccination campaign."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mgc-hcw-trap",
+      "title": "Where people go wrong: prophylaxis for the whole ward",
+      "content": [
+        {
+          "text": "After a meningococcal admission, staff often ask for ciprofloxacin all round. "
+        },
+        {
+          "text": "Only a health worker whose mouth or nose met the patient's secretions without a mask needs it.",
+          "bold": true
+        },
+        {
+          "text": " Mass prophylaxis of staff who took a history or put in a cannula adds side-effects and resistance and protects no one."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mgc-india-outbreaks",
+      "content": [
+        {
+          "text": "Meningococcal disease in India is mostly sporadic, but "
+        },
+        {
+          "text": "serogroup A has caused outbreaks",
+          "bold": true
+        },
+        {
+          "text": ": in Delhi in 2005 to 2006, and in Meghalaya and Tripura in 2008 to 2009, with spread among crowded and travelling populations. Meningitis and acute encephalitis syndrome are reported through "
+        },
+        {
+          "text": "IDSP",
+          "bold": true
+        },
+        {
+          "text": ", and a suspected cluster triggers an investigation by the district team. India also makes NmCV-5, a five-serogroup conjugate vaccine (A, C, W, Y and X) from the Serum Institute of India, prequalified by WHO in 2023 for the African meningitis belt."
+        }
+      ],
+      "sources": [
+        "Integrated Disease Surveillance Programme (IDSP), NCDC",
+        "NCDC: CD Alert on meningococcal disease, 2005 to 2009 outbreaks",
+        "WHO: prequalification of the MenFive (NmCV-5) conjugate vaccine, July 2023"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-mgc-lesson",
+      "title": "Fever and a rash in the hostel",
+      "minutes": 5,
+      "reason": "Meningococcaemia is handled by a short run of decisions in the right order: the first dose, what to skip, and then who else needs treatment. Making each call on one patient teaches the order and its reasons better than reading the tables.",
+      "intro": "Treat one student and his contacts, from the college clinic to the next morning.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "19-year-old",
+          "bold": true
+        },
+        {
+          "text": " engineering student is brought to the college health centre with 10 hours of fever, vomiting and aching legs. His hands and feet are cold. Pulse 132, BP 92/56 mmHg, capillary refill 5 seconds. On his shins are "
+        },
+        {
+          "text": "a few non-blanching petechiae",
+          "bold": true
+        },
+        {
+          "text": ". The district hospital is 40 minutes away."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What do you do before the ambulance leaves?",
+          "hint": "Every hour before the first dose matters more than any test.",
+          "why": [
+            {
+              "text": "This is meningococcal septicaemia until proven otherwise. "
+            },
+            {
+              "text": "Give benzylpenicillin 1.2 g IM or IV (or ceftriaxone) now",
+              "bold": true
+            },
+            {
+              "text": ", then transfer. A blood culture is welcome if it costs no time; it must never delay the dose."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-pen",
+              "text": "Give benzylpenicillin 1.2 g IM or IV now, then transfer",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Transfer at once and let the hospital give antibiotics after cultures",
+              "why": "Forty minutes of untreated meningococcaemia can be the difference between survival and death; cultures can be taken later and PCR still works."
+            },
+            {
+              "id": "op-obs",
+              "text": "Observe for an hour to see whether the rash spreads",
+              "why": "Petechiae with fever and poor perfusion are enough; waiting for spread wastes the hours that count."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-lp",
+          "prompt": "In the emergency department he is still hypotensive after fluids, platelets are 38,000 and the purpura is spreading. The registrar asks about a lumbar puncture.",
+          "hint": "What would the CSF add, and what would the needle risk?",
+          "why": [
+            {
+              "text": "Defer the lumbar puncture.",
+              "bold": true
+            },
+            {
+              "text": " Shock, a spreading rash and coagulopathy make it risky, and blood PCR can confirm and serogroup the organism. Resuscitation and the ICU come first."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-defer",
+              "text": "Defer it; send blood PCR and continue resuscitation",
+              "right": true
+            },
+            {
+              "id": "op-ct",
+              "text": "Do a CT head first, then the lumbar puncture",
+              "why": "A normal CT does not make a tap safe in shock and coagulopathy, and the CT delays resuscitation."
+            },
+            {
+              "id": "op-tap",
+              "text": "Tap now; the CSF is needed to confirm meningitis",
+              "why": "The CSF adds little here and the procedure risks bleeding and harm in an unstable patient."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-contacts",
+          "prompt": "The next morning, PCR confirms serogroup W. Who needs chemoprophylaxis?",
+          "hint": "Think of who shared his air and saliva in the 7 days before he fell ill.",
+          "why": [
+            {
+              "text": "Prophylaxis goes to "
+            },
+            {
+              "text": "those who lived and slept with him and his kissing contacts",
+              "bold": true
+            },
+            {
+              "text": " in the 7 days before onset, and to a health worker whose mouth or nose met his secretions. Classmates and staff without airway exposure are not at higher risk."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-yes",
+              "label": "Give prophylaxis"
+            },
+            {
+              "id": "bin-no",
+              "label": "Not needed"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-room",
+              "text": "His roommate in the hostel",
+              "bin": "bin-yes",
+              "why": "Sleeping in the same room counts as household contact."
+            },
+            {
+              "id": "it-gf",
+              "text": "His girlfriend, whom he kissed 3 days ago",
+              "bin": "bin-yes",
+              "why": "Kissing passes saliva: a close contact."
+            },
+            {
+              "id": "it-intub",
+              "text": "The resident who intubated him without a mask",
+              "bin": "bin-yes",
+              "why": "Direct exposure of mouth or nose to respiratory secretions."
+            },
+            {
+              "id": "it-class",
+              "text": "The 60 students in his lecture hall",
+              "bin": "bin-no",
+              "why": "Sharing a classroom is casual contact; their risk is not raised."
+            },
+            {
+              "id": "it-nurse",
+              "text": "The nurse who put in his cannula",
+              "bin": "bin-no",
+              "why": "No exposure to respiratory secretions."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "Which prophylaxis for the roommate, who is well and takes no medicines?",
+          "hint": "One tablet is easier to complete than four doses.",
+          "why": [
+            {
+              "text": "Ciprofloxacin 500 mg as a single dose",
+              "bold": true
+            },
+            {
+              "text": " clears carriage and is simple to take; rifampicin for 2 days or ceftriaxone 250 mg IM once are alternatives. Because the serogroup is W, the household contacts are also offered a MenACWY vaccine."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cipro",
+              "text": "Ciprofloxacin 500 mg once",
+              "right": true
+            },
+            {
+              "id": "op-penv",
+              "text": "Penicillin V for 7 days",
+              "why": "Penicillin treats disease but does not reliably clear nasopharyngeal carriage."
+            },
+            {
+              "id": "op-swab",
+              "text": "Throat swab first; treat only if he carries the organism",
+              "why": "Swabs miss carriage and delay protection; contacts are treated without testing."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Suspected meningococcal septicaemia (fever, cold peripheries, leg pain, poor perfusion, non-blanching petechiae): give benzylpenicillin 1.2 g IM or IV, or ceftriaxone, before transfer. In hospital, resuscitate with fluids and early vasopressors, and send blood culture and EDTA blood for PCR. Defer lumbar puncture in shock, spreading purpura or coagulopathy. Give chemoprophylaxis to household and kissing contacts of the 7 days before onset, and to health workers with unprotected airway exposure: ciprofloxacin 500 mg once, rifampicin for 2 days, or ceftriaxone 250 mg IM once. Offer MenACWY to household contacts when the serogroup is A, C, W or Y."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-contacts",
+      "questionId": "q-mgc-contacts"
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-index",
+      "questionId": "q-mgc-index"
+    },
+    {
+      "type": "heading",
+      "id": "h-mgc-vaccines",
+      "level": 1,
+      "text": "Vaccines: MenACWY, MenB, Hajj and eculizumab",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-vaccines",
+      "content": [
+        {
+          "text": "MenACWY conjugate vaccines",
+          "bold": true
+        },
+        {
+          "text": " protect against four serogroups, give memory and cut carriage. The "
+        },
+        {
+          "text": "serogroup B capsule looks like a human neural molecule",
+          "bold": true
+        },
+        {
+          "text": " (it resembles polysialic acid on neural cell adhesion molecules), so it makes a poor and unsafe vaccine; "
+        },
+        {
+          "text": "MenB vaccines are built from surface proteins",
+          "bold": true
+        },
+        {
+          "text": " instead: 4CMenB (Bexsero) and MenB-FHbp (Trumenba). Pentavalent MenABCWY vaccines (licensed in the US from 2023) cover all five when both are due. In the US, MenACWY is routine at 11 to 12 years with a booster at 16, and MenB is offered at 16 to 23 by shared decision. The UK vaccinates infants against B and teenagers against ACWY."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mgc-highrisk",
+      "content": [
+        {
+          "text": "People at high risk get a "
+        },
+        {
+          "text": "two-dose primary course of MenACWY, 8 weeks apart, with a booster every 5 years",
+          "bold": true
+        },
+        {
+          "text": ", and a MenB course with boosters, if they have asplenia, complement deficiency or take a complement inhibitor (HIV: MenACWY only). The "
+        },
+        {
+          "text": "complement inhibitors eculizumab and ravulizumab",
+          "bold": true
+        },
+        {
+          "text": " need special care: vaccinate against ACWY and B "
+        },
+        {
+          "text": "at least 2 weeks before the first dose",
+          "bold": true
+        },
+        {
+          "text": "; if treatment cannot wait, give antibiotic prophylaxis until 2 weeks after vaccination. Vaccines protect only in part, because the antibodies they make kill meningococci through the very complement the drug blocks, so "
+        },
+        {
+          "text": "many centres keep the patient on long-term penicillin",
+          "bold": true
+        },
+        {
+          "text": " and every fever on these drugs is treated as an emergency."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mgc-ecu-pearl",
+      "content": [
+        {
+          "text": "A patient on eculizumab or ravulizumab with a fever needs ceftriaxone now, vaccinated or not.",
+          "bold": true
+        },
+        {
+          "text": " Vaccination lowers the risk but cannot remove it, because the drug blocks the complement that vaccine antibodies need."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-eculizumab",
+      "questionId": "q-mgc-eculizumab"
+    },
+    {
+      "type": "india",
+      "id": "b-mgc-india-hajj",
+      "content": [
+        {
+          "text": "Meningococcal vaccine is not in India's UIP. "
+        },
+        {
+          "text": "Saudi Arabia requires a MenACWY vaccine for Hajj and Umrah pilgrims",
+          "bold": true
+        },
+        {
+          "text": " (aged 1 year and over), given at least 10 days before arrival; a conjugate certificate is valid for 5 years and a polysaccharide one for 3. Indian pilgrims are vaccinated at state Hajj vaccination centres. In 2024, serogroup W cases linked to Umrah travel were reported in several countries, a reminder to check the certificate of anyone returning from the pilgrimage with fever and a rash. The Indian Academy of Pediatrics advises meningococcal vaccine only for high-risk children, travellers and outbreaks."
+        }
+      ],
+      "sources": [
+        "Ministry of Health, Kingdom of Saudi Arabia: health requirements for Hajj and Umrah pilgrims, 2024",
+        "CDC Health Alert Network: invasive serogroup W disease among Umrah travellers, May 2024",
+        "IAP Advisory Committee on Vaccines and Immunization Practices (ACVIP): IAP Guidebook on Immunization"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mgc-polysacch-trap",
+      "title": "Where people go wrong: the polysaccharide vaccine for the asplenic patient",
+      "content": [
+        {
+          "text": "Plain polysaccharide meningococcal vaccine is cheap and still sold in India, and it satisfies a Hajj certificate. But it gives "
+        },
+        {
+          "text": "no memory, no effect on carriage and a short protection",
+          "bold": true
+        },
+        {
+          "text": ", and repeat doses can blunt later responses. For a patient with asplenia, a complement defect or a complement inhibitor, use a "
+        },
+        {
+          "text": "conjugate MenACWY plus a MenB vaccine",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-menb",
+      "questionId": "q-mgc-menb"
+    },
+    {
+      "type": "question",
+      "id": "b-mgc-q-hajj",
+      "questionId": "q-mgc-hajj"
+    },
+    {
+      "type": "summary",
+      "id": "b-mgc-summary",
+      "points": [
+        {
+          "id": "p-org",
+          "text": [
+            {
+              "text": "Gram-negative diplococcus; ferments glucose and maltose; serogroups A, B, C, W, X, Y; LOS endotoxin drives shock."
+            }
+          ]
+        },
+        {
+          "id": "p-risk",
+          "text": [
+            {
+              "text": "Highest risk: terminal complement (C5 to C9) or properdin deficiency, eculizumab or ravulizumab, asplenia, HIV, crowding, Hajj."
+            }
+          ]
+        },
+        {
+          "id": "p-recur",
+          "text": [
+            {
+              "text": "Recurrent disease or an unusual serogroup: test CH50 and AH50."
+            }
+          ]
+        },
+        {
+          "id": "p-early",
+          "text": [
+            {
+              "text": "Leg pain, cold hands and feet and mottled skin come before the rash; septicaemia without meningitis has the worst outlook."
+            }
+          ]
+        },
+        {
+          "id": "p-tests",
+          "text": [
+            {
+              "text": "Blood culture and EDTA PCR; PCR survives antibiotics. Defer the tap in shock, spreading purpura or coagulopathy."
+            }
+          ]
+        },
+        {
+          "id": "p-tx",
+          "text": [
+            {
+              "text": "Ceftriaxone 2 g IV; benzylpenicillin 1.2 g IM or IV before transfer. Fluids, early vasopressors, hydrocortisone for refractory shock; no dexamethasone for septicaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-contacts",
+          "text": [
+            {
+              "text": "Prophylaxis within 24 hours for household and kissing contacts of the 7 days before onset, and health workers with unprotected airway exposure: ciprofloxacin 500 mg once, rifampicin 2 days or ceftriaxone 250 mg IM."
+            }
+          ]
+        },
+        {
+          "id": "p-index",
+          "text": [
+            {
+              "text": "Penicillin does not clear carriage: clear the index patient unless ceftriaxone was used. Notify on suspicion."
+            }
+          ]
+        },
+        {
+          "id": "p-vax",
+          "text": [
+            {
+              "text": "MenACWY conjugates; MenB vaccines are protein-based because the B capsule mimics human neural antigen."
+            }
+          ]
+        },
+        {
+          "id": "p-ecu",
+          "text": [
+            {
+              "text": "Eculizumab: ACWY and B vaccines 2 weeks before, often lifelong penicillin; fever is an emergency."
+            }
+          ]
+        },
+        {
+          "id": "p-hajj",
+          "text": [
+            {
+              "text": "Hajj and Umrah: MenACWY at least 10 days before arrival; conjugate valid 5 years."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mgc-micro",
+      "stem": "A Gram stain of a skin scraping shows gram-negative diplococci. Which laboratory feature separates N. meningitidis from N. gonorrhoeae?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It ferments maltose as well as glucose"
+        },
+        {
+          "key": "B",
+          "text": "It is oxidase-positive"
+        },
+        {
+          "key": "C",
+          "text": "It grows on chocolate agar"
+        },
+        {
+          "key": "D",
+          "text": "It is gram-negative"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Oxidase positivity marks the Neisseria, so it feels like a distinguishing test, but both species are oxidase-positive.",
+          "C": "Chocolate agar is the usual medium for both, so growth on it separates nothing.",
+          "D": "Both are gram-negative diplococci; the Gram stain is what raised the question."
+        },
+        "whyRight": "The meningococcus ferments glucose and maltose; the gonococcus ferments glucose only.",
+        "memoryCues": [
+          "Meningococcus: maltose too. Gonococcus: glucose only."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Both oxidase-positive.",
+          "C": "Both grow on it.",
+          "D": "Both gram-negative."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Meningococcal Infections"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningococcus",
+        "microbiology"
+      ],
+      "teaches": [
+        "b-mgc-organism"
+      ]
+    },
+    {
+      "id": "q-mgc-complement",
+      "stem": "A 24-year-old has his second episode of meningococcal meningitis in 3 years, this time serogroup Y. Which test should follow recovery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total haemolytic complement (CH50) and alternative pathway (AH50)"
+        },
+        {
+          "key": "B",
+          "text": "HIV viral load only"
+        },
+        {
+          "key": "C",
+          "text": "Nitroblue tetrazolium test"
+        },
+        {
+          "key": "D",
+          "text": "Peripheral smear for Howell-Jolly bodies only"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "HIV raises meningococcal risk and is worth testing, but recurrent disease with an unusual serogroup points first to a complement defect.",
+          "C": "The NBT test looks for chronic granulomatous disease, which brings catalase-positive organisms such as S. aureus, not meningococci.",
+          "D": "Howell-Jolly bodies show asplenia, which raises risk too, but alone it would miss the commoner explanation for recurrence."
+        },
+        "whyRight": "Recurrent meningococcal disease, especially with serogroups Y or W, suggests a terminal complement (C5 to C9) or properdin deficiency. CH50 and AH50 screen both pathways.",
+        "memoryCues": [
+          "Neisseria twice: check complement."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worth doing, not the key test.",
+          "C": "Chronic granulomatous disease.",
+          "D": "Asplenia only."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Meningococcal Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningococcus",
+        "complement"
+      ],
+      "teaches": [
+        "b-mgc-risk"
+      ]
+    },
+    {
+      "id": "q-mgc-prognosis",
+      "stem": "Which feature predicts the worst outcome in invasive meningococcal disease?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shock with a spreading purpura and no meningitis"
+        },
+        {
+          "key": "B",
+          "text": "Neck stiffness with a CSF neutrophil count of 3,000 per microlitre"
+        },
+        {
+          "key": "C",
+          "text": "A high white cell count"
+        },
+        {
+          "key": "D",
+          "text": "Headache and photophobia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Florid meningitis looks frightening, but meningitis alone has the best outlook of the meningococcal syndromes.",
+          "C": "A high white count feels like severe infection, but a normal or low count predicts worse outcome.",
+          "D": "Headache and photophobia are signs of meningeal involvement, which goes with the better-outlook form."
+        },
+        "whyRight": "Septicaemia without meningitis, with shock and a rash spreading within hours, carries the highest mortality: the patient is overwhelmed before the meninges are involved.",
+        "memoryCues": [
+          "No meningitis in meningococcal shock is bad news."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Better prognosis.",
+          "C": "Low count is worse.",
+          "D": "Meningeal signs."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Meningococcal Infections"
+          },
+          {
+            "source": "NICE NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningococcus",
+        "prognosis"
+      ],
+      "teaches": [
+        "b-mgc-early"
+      ]
+    },
+    {
+      "id": "q-mgc-steroid",
+      "stem": "A 20-year-old with meningococcal septicaemia and no meningitis remains hypotensive despite fluids and rising doses of noradrenaline. Which steroid, if any, is given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low-dose hydrocortisone for refractory septic shock"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone 10 mg 6-hourly for 4 days"
+        },
+        {
+          "key": "C",
+          "text": "Methylprednisolone 1 g daily for 3 days"
+        },
+        {
+          "key": "D",
+          "text": "No steroid in any circumstance"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dexamethasone goes with the first dose in bacterial meningitis, so it feels right for any meningococcal disease, but it is not given for septicaemia.",
+          "C": "Pulse methylprednisolone is for vasculitis or transplant rejection, not shock.",
+          "D": "Steroids do not treat the infection, but refractory septic shock is the one place hydrocortisone has a role."
+        },
+        "whyRight": "For shock that does not respond to vasopressors, low-dose hydrocortisone is given as in any septic shock. Dexamethasone is a meningitis drug.",
+        "memoryCues": [
+          "Meningitis: dexamethasone. Refractory shock: hydrocortisone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Meningitis only.",
+          "C": "Wrong indication.",
+          "D": "Refractory shock is the exception."
+        },
+        "references": [
+          {
+            "source": "NICE NG240: Meningitis (bacterial) and meningococcal disease, 2024"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningococcus",
+        "shock"
+      ],
+      "teaches": [
+        "b-mgc-management",
+        "b-mgc-dexa-trap"
+      ]
+    },
+    {
+      "id": "q-mgc-contacts",
+      "stem": "A 30-year-old woman is admitted with meningococcal meningitis. Who needs chemoprophylaxis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her husband and her 4-year-old son at home"
+        },
+        {
+          "key": "B",
+          "text": "All 40 colleagues on her office floor"
+        },
+        {
+          "key": "C",
+          "text": "The ward staff who examined her"
+        },
+        {
+          "key": "D",
+          "text": "Her neighbours in the same apartment building"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A shared office feels like close contact, but it is casual contact without raised risk.",
+          "C": "Staff caring for her feel exposed, but only those whose mouth or nose met her secretions need it.",
+          "D": "Living nearby is not the same as living together."
+        },
+        "whyRight": "Prophylaxis goes to household contacts and kissing contacts of the 7 days before onset, and to health workers with unprotected airway exposure.",
+        "memoryCues": [
+          "Bed, kiss or airway: prophylaxis. Office, class or ward round: no."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Casual contact.",
+          "C": "Only unprotected airway exposure.",
+          "D": "Not household."
+        },
+        "references": [
+          {
+            "source": "UKHSA: Guidance for public health management of meningococcal disease in the UK, 2024"
+          },
+          {
+            "source": "CDC: Meningococcal disease, clinical guidance on antibiotic prophylaxis, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningococcus",
+        "prophylaxis"
+      ],
+      "teaches": [
+        "b-mgc-contacts-who"
+      ]
+    },
+    {
+      "id": "q-mgc-index",
+      "stem": "A patient with meningococcal meningitis was treated with IV benzylpenicillin for 7 days and is ready to go home. What else does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A single dose of ciprofloxacin to clear carriage"
+        },
+        {
+          "key": "B",
+          "text": "Nothing more; he is cured"
+        },
+        {
+          "key": "C",
+          "text": "A repeat lumbar puncture"
+        },
+        {
+          "key": "D",
+          "text": "Daily penicillin V for 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He is cured of the disease, which makes it feel finished, but penicillin does not reliably clear the organism from the throat.",
+          "C": "A repeat tap is for a patient not responding, not for one who has recovered.",
+          "D": "Long-term penicillin is for complement inhibitors or asplenia, not after one episode."
+        },
+        "whyRight": "Penicillin does not reliably clear nasopharyngeal carriage, so the index patient gets ciprofloxacin or rifampicin before discharge, unless treated with ceftriaxone.",
+        "memoryCues": [
+          "Penicillin cures the patient, not the throat."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Carriage remains.",
+          "C": "Not indicated.",
+          "D": "Wrong indication."
+        },
+        "references": [
+          {
+            "source": "UKHSA: Guidance for public health management of meningococcal disease in the UK, 2024"
+          },
+          {
+            "source": "Harrison's 21e, Meningococcal Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningococcus",
+        "prophylaxis"
+      ],
+      "teaches": [
+        "b-mgc-index"
+      ]
+    },
+    {
+      "id": "q-mgc-eculizumab",
+      "stem": "A woman with paroxysmal nocturnal haemoglobinuria is to start eculizumab. She received MenACWY and MenB vaccines 3 weeks ago. Six months later she has a fever of 39 C and feels unwell. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give ceftriaxone now and admit, despite her vaccines"
+        },
+        {
+          "key": "B",
+          "text": "Reassure her: she is fully protected by vaccination"
+        },
+        {
+          "key": "C",
+          "text": "Stop eculizumab and observe"
+        },
+        {
+          "key": "D",
+          "text": "Check meningococcal antibody titres before deciding"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vaccination feels like full protection, but vaccine antibodies kill meningococci through the complement that eculizumab blocks.",
+          "C": "Stopping the drug does not reverse the block in time and risks haemolysis.",
+          "D": "Titres measure antibody, not killing, and take days; she needs treatment today."
+        },
+        "whyRight": "Complement inhibitors raise meningococcal risk about 1,000 to 2,000 times, and vaccines only partly protect. A fever is treated as meningococcal disease until proved otherwise.",
+        "memoryCues": [
+          "On eculizumab, every fever is meningococcal until proven otherwise."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Protection is partial.",
+          "C": "No time and causes harm.",
+          "D": "Delays treatment."
+        },
+        "references": [
+          {
+            "source": "Mbaeyi SA et al. Meningococcal vaccination: recommendations of the ACIP, United States, 2020. MMWR Recomm Rep 2020;69(9):1-41"
+          },
+          {
+            "source": "Harrison's 21e, Meningococcal Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningococcus",
+        "eculizumab"
+      ],
+      "teaches": [
+        "b-mgc-highrisk"
+      ]
+    },
+    {
+      "id": "q-mgc-menb",
+      "stem": "Why are serogroup B meningococcal vaccines made from surface proteins rather than the capsule?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The B capsule resembles a polysialic acid on human neural cells, so it is poorly immunogenic"
+        },
+        {
+          "key": "B",
+          "text": "The B capsule is too large to conjugate"
+        },
+        {
+          "key": "C",
+          "text": "Serogroup B has no capsule"
+        },
+        {
+          "key": "D",
+          "text": "Protein vaccines are cheaper to make"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Conjugation works for every other serogroup, so size feels a likely barrier, but the real problem is the B capsule's likeness to self.",
+          "C": "Serogroup B is defined by its capsule; it does have one.",
+          "D": "Cost is not the reason; protein-based MenB vaccines are in fact expensive."
+        },
+        "whyRight": "The B polysaccharide mimics polysialic acid on neural cell adhesion molecules, so it is tolerated as self and could provoke autoimmunity. Vaccines target surface proteins such as factor H binding protein instead.",
+        "memoryCues": [
+          "B looks like brain: build B vaccines from proteins."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the reason.",
+          "C": "It has one.",
+          "D": "Not the reason."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Meningococcal Infections"
+          },
+          {
+            "source": "Mbaeyi SA et al. Meningococcal vaccination: recommendations of the ACIP, United States, 2020. MMWR Recomm Rep 2020;69(9):1-41"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningococcus",
+        "vaccines"
+      ],
+      "teaches": [
+        "b-mgc-vaccines"
+      ]
+    },
+    {
+      "id": "q-mgc-hajj",
+      "stem": "A 55-year-old from Hyderabad is going for Hajj next month. What does Saudi Arabia require?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A quadrivalent ACWY meningococcal vaccine at least 10 days before arrival"
+        },
+        {
+          "key": "B",
+          "text": "Serogroup B vaccine"
+        },
+        {
+          "key": "C",
+          "text": "Ciprofloxacin prophylaxis on arrival"
+        },
+        {
+          "key": "D",
+          "text": "No vaccine for pilgrims over 50"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "B is the commonest serogroup in Europe, but the Hajj requirement is for ACWY after the W outbreaks.",
+          "C": "Saudi authorities have given ciprofloxacin to some pilgrims from the African meningitis belt on arrival; it is not the requirement for an Indian pilgrim.",
+          "D": "There is no upper age exemption; the requirement applies from 1 year of age."
+        },
+        "whyRight": "Saudi Arabia requires a MenACWY vaccine for all Hajj and Umrah pilgrims aged 1 year and over, given at least 10 days before arrival.",
+        "memoryCues": [
+          "Hajj: ACWY, 10 days before."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not required.",
+          "C": "Not for Indian pilgrims.",
+          "D": "No age exemption."
+        },
+        "references": [
+          {
+            "source": "Ministry of Health, Kingdom of Saudi Arabia: health requirements for Hajj and Umrah pilgrims, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meningococcus",
+        "India",
+        "travel"
+      ],
+      "teaches": [
+        "b-mgc-india-hajj"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mgc-maltose",
+      "front": "N. meningitidis versus N. gonorrhoeae on sugars?",
+      "back": "Meningococcus ferments glucose and maltose; gonococcus glucose only.",
+      "sourceBlockId": "b-mgc-organism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-groups",
+      "front": "Which six serogroups cause most meningococcal disease?",
+      "back": "A, B, C, W, X and Y.",
+      "sourceBlockId": "b-mgc-organism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-terminal",
+      "front": "Recurrent meningococcal disease with serogroup Y or W: think of?",
+      "back": "Terminal complement (C5 to C9) deficiency; test CH50 and AH50.",
+      "sourceBlockId": "b-mgc-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-immune",
+      "front": "Sterile arthritis or pericarditis a few days into treatment of meningococcal disease?",
+      "back": "Immune-complex reaction; anti-inflammatory drugs, no change of antibiotic.",
+      "sourceBlockId": "b-mgc-spectrum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-early",
+      "front": "Earliest signs of meningococcal septicaemia, before the rash?",
+      "back": "Leg pain, cold hands and feet, pale or mottled skin.",
+      "sourceBlockId": "b-mgc-early",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-wf",
+      "front": "Waterhouse-Friderichsen syndrome?",
+      "back": "Adrenal haemorrhage in fulminant meningococcaemia.",
+      "sourceBlockId": "b-mgc-pathophys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-pcr",
+      "front": "Which test confirms meningococcal disease after antibiotics?",
+      "back": "EDTA blood PCR; it stays positive for days and gives the serogroup.",
+      "sourceBlockId": "b-mgc-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-prehosp",
+      "front": "Pre-hospital dose for suspected meningococcal disease in an adult?",
+      "back": "Benzylpenicillin 1.2 g IM or IV (or ceftriaxone), if it does not delay transfer.",
+      "sourceBlockId": "b-mgc-management",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-dexa",
+      "front": "Dexamethasone in meningococcal septicaemia?",
+      "back": "No; dexamethasone is for meningitis. Low-dose hydrocortisone only for refractory shock.",
+      "sourceBlockId": "b-mgc-dexa-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-who",
+      "front": "Who gets meningococcal chemoprophylaxis?",
+      "back": "Household and kissing contacts of the 7 days before onset; health workers with unprotected airway exposure.",
+      "sourceBlockId": "b-mgc-contacts-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-drugs",
+      "front": "Adult chemoprophylaxis options?",
+      "back": "Ciprofloxacin 500 mg once; rifampicin 600 mg 12-hourly for 2 days; ceftriaxone 250 mg IM once.",
+      "sourceBlockId": "b-mgc-prophylaxis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-index",
+      "front": "Index patient treated with penicillin only: before discharge?",
+      "back": "Ciprofloxacin or rifampicin to clear carriage (not needed after ceftriaxone).",
+      "sourceBlockId": "b-mgc-index",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-staff",
+      "front": "Which health workers need meningococcal prophylaxis?",
+      "back": "Only those whose mouth or nose met the patient's secretions without a mask.",
+      "sourceBlockId": "b-mgc-hcw-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-menb",
+      "front": "Why are MenB vaccines protein-based?",
+      "back": "The B capsule mimics polysialic acid on human neural cells: poorly immunogenic, risk of autoimmunity.",
+      "sourceBlockId": "b-mgc-vaccines",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-ecu",
+      "front": "Starting eculizumab: meningococcal plan?",
+      "back": "MenACWY and MenB at least 2 weeks before; if urgent, antibiotics until 2 weeks after; often long-term penicillin.",
+      "sourceBlockId": "b-mgc-highrisk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-highrisk",
+      "front": "MenACWY in asplenia or complement deficiency?",
+      "back": "Two doses 8 weeks apart, booster every 5 years.",
+      "sourceBlockId": "b-mgc-highrisk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-hajj",
+      "front": "Hajj meningococcal requirement?",
+      "back": "MenACWY at least 10 days before arrival; conjugate valid 5 years, polysaccharide 3.",
+      "sourceBlockId": "b-mgc-india-hajj",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mgc-poly",
+      "front": "Polysaccharide meningococcal vaccine for asplenia?",
+      "back": "No: no memory, no effect on carriage. Use conjugate MenACWY plus MenB.",
+      "sourceBlockId": "b-mgc-polysacch-trap",
+      "kind": "manual"
+    }
+  ]
+}

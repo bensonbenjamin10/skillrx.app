@@ -38,3 +38,17 @@ None.
    practitioner, no ECT; s.95 prohibited procedures (ECT without anaesthesia and relaxant; minors; chaining);
    s.115 attempted suicide.
 10. Ayushman Arogya Mandir and DMHP descriptions.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: `q-psy-li-tox` explanation gave a vague dialysis rule ("impaired kidney function with a high level"); now states
+EXTRIP 2015: recommended above 4.0 mmol/L with impaired kidney function, or for reduced consciousness, seizures or
+life-threatening arrhythmia at any level; suggested for confusion.
+Confirmed: 1 NICE CG185 levels 0.6-0.8 (to 1.0), 12 h, 1 week after start/change, 3-monthly year 1, then 6-monthly
+with renal, thyroid, calcium. 2 toxicity bands and EXTRIP (Decker et al., CJASN 2015). 3 Patorno NEJM 2017. 4 MHRA
+valproate PPP 2018/2024 (pearl is limited to women, which remains true). 5 Clozapine weekly 18 weeks, fortnightly to
+1 year, then monthly (UK SmPC); myocarditis mostly first 4-8 weeks. 6 Acute dystonia hours to 5 days. 7 NICE CG178
+metabolic schedule. 8 NMS: stop drug, supportive care, benzodiazepines, bromocriptine/dantrolene, ECT; rechallenge
+after at least 2 weeks (consensus). 9 MHCA 2017 ss. 89, 90, 94, 95, 97, 115 checked against the Act text. 10 DMHP and
+Ayushman Arogya Mandir. CANMAT/ISBD 2018 (and 2023 update) first-line bipolar depression: quetiapine, lurasidone,
+lithium, lamotrigine; consistent. APA 2020 schizophrenia: clozapine for treatment resistance and suicide risk.

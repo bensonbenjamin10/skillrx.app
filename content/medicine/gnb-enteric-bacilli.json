@@ -1,0 +1,1839 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gnb-enteric-bacilli",
+    "title": "E. coli, Klebsiella and resistant enteric bacilli: ESBL and CRE",
+    "book": "harrisons-21e",
+    "chapter": 161,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "ESBL",
+      "CRE",
+      "Carbapenem-resistant Enterobacterales",
+      "NDM",
+      "Hypervirulent Klebsiella",
+      "Klebsiella liver abscess",
+      "E. coli pathotypes"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1261,
+      "to": 1274
+    },
+    "guidelines": [
+      "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022",
+      "ICMR AMRSN Annual Report 2023",
+      "WHO AWaRe antibiotic book 2022",
+      "IDSA 2017 Clinical Practice Guidelines for Infectious Diarrhea"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-gnb-esbl-spectrum",
+    "q-gnb-stec"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gnb-organisms",
+      "level": 1,
+      "text": "The enteric bacilli and how they cause disease",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-family",
+      "content": [
+        {
+          "text": "The gram-negative enteric bacilli are the "
+        },
+        {
+          "text": "Enterobacterales",
+          "bold": true
+        },
+        {
+          "text": ": E. coli, Klebsiella, Enterobacter, Proteus, Citrobacter, Serratia, Morganella and Providencia, with Salmonella and Shigella (which have their own notes). They live in the colon of every person, and in soil, water and the hospital. Three things make them matter: they cause most "
+        },
+        {
+          "text": "urinary tract infections and gram-negative bacteraemias",
+          "bold": true
+        },
+        {
+          "text": ", they colonise the gut and skin of anyone in hospital for long, and they pass resistance genes to each other on plasmids. A positive culture from a non-sterile site is often colonisation; from blood, CSF or pus it is disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-expec",
+      "content": [
+        {
+          "text": "Two kinds of E. coli cause disease. "
+        },
+        {
+          "text": "Extraintestinal pathogenic E. coli (ExPEC)",
+          "bold": true
+        },
+        {
+          "text": " live harmlessly in the gut but carry adhesins (P fimbriae), capsules and iron-gathering systems that let them invade the urinary tract, peritoneum, blood and, in neonates, the meninges (the "
+        },
+        {
+          "text": "K1 capsule",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Intestinal pathogenic E. coli",
+          "bold": true
+        },
+        {
+          "text": " cause diarrhoea and are grouped by how they do it. One clone, "
+        },
+        {
+          "text": "ST131",
+          "bold": true
+        },
+        {
+          "text": ", has spread worldwide carrying the CTX-M-15 ESBL and fluoroquinolone resistance together."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnb-pathotypes",
+      "caption": "Intestinal E. coli: what each does",
+      "rowHeaders": true,
+      "columns": [
+        "Pathotype",
+        "How it causes disease",
+        "Picture"
+      ],
+      "rows": [
+        {
+          "id": "r-etec",
+          "cells": [
+            "Enterotoxigenic (ETEC)",
+            "Heat-labile and heat-stable toxins make the gut secrete fluid",
+            "Watery travellers' diarrhoea; a major cause of childhood diarrhoea in India"
+          ]
+        },
+        {
+          "id": "r-epec",
+          "cells": [
+            "Enteropathogenic (EPEC)",
+            "Attaching and effacing lesion on enterocytes",
+            "Watery diarrhoea in infants"
+          ]
+        },
+        {
+          "id": "r-stec",
+          "cells": [
+            "Shiga toxin-producing (STEC, EHEC; O157:H7)",
+            "Shiga toxin damages colonic and glomerular endothelium",
+            "**Bloody diarrhoea, little fever; haemolytic uraemic syndrome**"
+          ]
+        },
+        {
+          "id": "r-eiec",
+          "cells": [
+            "Enteroinvasive (EIEC)",
+            "Invades colonic mucosa like Shigella",
+            "Dysentery"
+          ]
+        },
+        {
+          "id": "r-eaec",
+          "cells": [
+            "Enteroaggregative (EAEC)",
+            "Stacked-brick adherence and mucus biofilm",
+            "Persistent diarrhoea in children and in HIV; the 2011 German outbreak strain O104:H4 was EAEC carrying Shiga toxin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gnb-stec-trap",
+      "title": "Where people go wrong: antibiotics for bloody diarrhoea with no fever",
+      "content": [
+        {
+          "text": "A child with bloody diarrhoea, cramps and little or no fever may have STEC. "
+        },
+        {
+          "text": "Antibiotics do not help STEC and may raise the risk of haemolytic uraemic syndrome",
+          "bold": true
+        },
+        {
+          "text": " by releasing more toxin. Send stool for culture and Shiga toxin, give fluids, avoid antimotility drugs, and watch the platelet count, haemoglobin and creatinine for a week."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-others",
+      "content": [
+        {
+          "text": "The other genera are mostly hospital organisms. "
+        },
+        {
+          "text": "Proteus mirabilis",
+          "bold": true
+        },
+        {
+          "text": " splits urea with its urease, alkalinises the urine and forms struvite (staghorn) stones that shelter it. "
+        },
+        {
+          "text": "Enterobacter, Klebsiella aerogenes, Citrobacter freundii and Serratia",
+          "bold": true
+        },
+        {
+          "text": " carry a chromosomal "
+        },
+        {
+          "text": "AmpC",
+          "bold": true
+        },
+        {
+          "text": " beta-lactamase that can switch on during treatment. "
+        },
+        {
+          "text": "Serratia",
+          "bold": true
+        },
+        {
+          "text": " causes outbreaks in neonatal units and infects lines and eyes. Several are born resistant to drugs that look broad: Proteus, Providencia, Morganella and Serratia resist colistin, and Proteus, Providencia and Morganella resist nitrofurantoin and tigecycline."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-stec",
+      "questionId": "q-gnb-stec"
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnb-intrinsic-pearl",
+      "content": [
+        {
+          "text": "Know the "
+        },
+        {
+          "text": "built-in resistances",
+          "bold": true
+        },
+        {
+          "text": ", because no laboratory report will warn you: "
+        },
+        {
+          "text": "Proteus, Serratia, Morganella and Providencia ignore colistin",
+          "bold": true
+        },
+        {
+          "text": "; Proteus, Morganella and Providencia ignore nitrofurantoin and tigecycline; and Klebsiella resists ampicillin from birth (chromosomal SHV-1)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-intrinsic",
+      "questionId": "q-gnb-intrinsic"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnb-syndromes",
+      "level": 1,
+      "text": "E. coli and Klebsiella at the bedside",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-syndromes",
+      "content": [
+        {
+          "text": "E. coli is the commonest cause of "
+        },
+        {
+          "text": "cystitis and pyelonephritis",
+          "bold": true
+        },
+        {
+          "text": " (see the UTI notes), and the commonest gram-negative cause of "
+        },
+        {
+          "text": "bacteraemia",
+          "bold": true
+        },
+        {
+          "text": ", usually from the urine or the biliary tree. It joins anaerobes in "
+        },
+        {
+          "text": "intra-abdominal infection",
+          "bold": true
+        },
+        {
+          "text": " (peritonitis, cholangitis, appendicular and diverticular abscess) and causes "
+        },
+        {
+          "text": "spontaneous bacterial peritonitis",
+          "bold": true
+        },
+        {
+          "text": " in cirrhosis. It is, with group B streptococcus, a leading cause of "
+        },
+        {
+          "text": "neonatal sepsis and meningitis",
+          "bold": true
+        },
+        {
+          "text": ". Pneumonia, cellulitis of diabetic feet and post-operative wounds are less common. Klebsiella pneumoniae causes the same list, and more pneumonia: hospital and ventilator pneumonia, line infections and neonatal sepsis outbreaks in Indian units."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-classic-kp",
+      "content": [
+        {
+          "text": "The textbook picture of "
+        },
+        {
+          "text": "Klebsiella pneumonia",
+          "bold": true
+        },
+        {
+          "text": " is a person with alcohol use disorder or diabetes, a dense upper-lobe consolidation that bulges the fissure, cavities, and thick \"currant jelly\" sputum. It is now uncommon in the community. Two odd relatives are worth a line: "
+        },
+        {
+          "text": "K. rhinoscleromatis",
+          "bold": true
+        },
+        {
+          "text": " (rhinoscleroma, a slow granulomatous swelling of the nose with Mikulicz cells) and "
+        },
+        {
+          "text": "K. ozaenae",
+          "bold": true
+        },
+        {
+          "text": " (atrophic rhinitis)."
+        }
+      ],
+      "segments": [
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-hvkp",
+      "content": [
+        {
+          "text": "Hypervirulent Klebsiella pneumoniae (hvKp)",
+          "bold": true
+        },
+        {
+          "text": " is a different animal. It infects healthy people in the community, mostly in East and Southeast Asia, and is reported from India. It makes a thick capsule (types "
+        },
+        {
+          "text": "K1 and K2",
+          "bold": true
+        },
+        {
+          "text": "), extra siderophores (aerobactin) and the regulator rmpA. The colony is sticky: a loop lifts a string "
+        },
+        {
+          "text": "more than 5 mm",
+          "bold": true
+        },
+        {
+          "text": " long (the "
+        },
+        {
+          "text": "string test",
+          "bold": true
+        },
+        {
+          "text": "), but the test is neither sensitive nor specific, and aerobactin and rmpA genes mark hvKp better. Its signature is a "
+        },
+        {
+          "text": "community-acquired pyogenic liver abscess with no biliary disease",
+          "bold": true
+        },
+        {
+          "text": ", often in a person with diabetes, that "
+        },
+        {
+          "text": "spreads through the blood",
+          "bold": true
+        },
+        {
+          "text": " to the eye (endophthalmitis), brain (meningitis, abscess), lung and fascia."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnb-hvkp-pearl",
+      "content": [
+        {
+          "text": "A Klebsiella liver abscess means "
+        },
+        {
+          "text": "look at the eyes",
+          "bold": true
+        },
+        {
+          "text": ": ask about blurred vision and get a dilated fundus examination, because endogenous endophthalmitis can blind within days. Then look for other metastatic sites."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-hvkp-rx",
+      "content": [
+        {
+          "text": "Treat a Klebsiella liver abscess with "
+        },
+        {
+          "text": "percutaneous drainage",
+          "bold": true
+        },
+        {
+          "text": " of anything large, and an active beta-lactam (ceftriaxone if susceptible) for about "
+        },
+        {
+          "text": "4 to 6 weeks",
+          "bold": true
+        },
+        {
+          "text": ", switching to an oral drug once the patient is well and the abscess shrinks. Endophthalmitis needs an ophthalmologist the same day for intravitreal antibiotics. The worry now is the "
+        },
+        {
+          "text": "convergent strain",
+          "bold": true
+        },
+        {
+          "text": ": hvKp that has picked up a carbapenemase gene, or carbapenem-resistant Klebsiella that has picked up virulence genes. Both have been reported from Indian hospitals."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-hvkp",
+      "questionId": "q-gnb-hvkp"
+    },
+    {
+      "type": "trap",
+      "id": "b-gnb-abscess-trap",
+      "title": "Where people go wrong: every liver abscess in India is amoebic",
+      "content": [
+        {
+          "text": "Amoebic abscess is common in India, so a single right-lobe abscess is often given metronidazole alone. But a "
+        },
+        {
+          "text": "diabetic with a liver abscess, high fever and a positive blood culture",
+          "bold": true
+        },
+        {
+          "text": " may have Klebsiella, and metronidazole does not touch it. Send blood cultures and amoebic serology, aspirate when the diagnosis is unclear, and cover both until the answer is back (see the amoebiasis note)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-abscess",
+      "questionId": "q-gnb-abscess"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnb-resistance",
+      "level": 1,
+      "text": "ESBL, AmpC and carbapenemases",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-bl",
+      "content": [
+        {
+          "text": "Enterobacterales resist beta-lactams mainly by making "
+        },
+        {
+          "text": "beta-lactamases",
+          "bold": true
+        },
+        {
+          "text": ". Three groups matter. "
+        },
+        {
+          "text": "Extended-spectrum beta-lactamases (ESBLs)",
+          "bold": true
+        },
+        {
+          "text": ", now mostly "
+        },
+        {
+          "text": "CTX-M-15",
+          "bold": true
+        },
+        {
+          "text": ", destroy penicillins, all cephalosporins up to cefepime, and aztreonam, but not cephamycins (cefoxitin) or carbapenems. "
+        },
+        {
+          "text": "AmpC",
+          "bold": true
+        },
+        {
+          "text": " enzymes destroy cephalosporins up to ceftriaxone and are not inhibited by clavulanate; cefepime survives them better. "
+        },
+        {
+          "text": "Carbapenemases",
+          "bold": true
+        },
+        {
+          "text": " destroy carbapenems as well, and usually almost everything else. A strain resistant to ceftriaxone is presumed to make an ESBL until shown otherwise."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnb-carbapenemase-table",
+      "caption": "The carbapenemases: class, where they are, and what they spare",
+      "rowHeaders": true,
+      "columns": [
+        "Enzyme",
+        "Ambler class",
+        "Where common",
+        "What it does not touch"
+      ],
+      "rows": [
+        {
+          "id": "r-kpc",
+          "cells": [
+            "KPC",
+            "A (serine)",
+            "USA, Europe, China; **uncommon in India**",
+            "Inhibited by avibactam, vaborbactam and relebactam"
+          ]
+        },
+        {
+          "id": "r-ndm",
+          "cells": [
+            "NDM, VIM, IMP (metallo-beta-lactamases)",
+            "B (zinc)",
+            "**NDM: the commonest in India**",
+            "**Aztreonam** (but aztreonam is broken by the ESBL that travels with it); not inhibited by avibactam, vaborbactam or relebactam"
+          ]
+        },
+        {
+          "id": "r-oxa48",
+          "cells": [
+            "OXA-48-like (OXA-181, OXA-232)",
+            "D (serine)",
+            "**Common in India**, often with NDM in one strain",
+            "Weak against ceftazidime alone; inhibited by avibactam"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gnb-india-amrsn",
+      "content": [
+        {
+          "text": "ICMR's Antimicrobial Resistance Surveillance Network ("
+        },
+        {
+          "text": "AMRSN",
+          "bold": true
+        },
+        {
+          "text": ") shows that in Indian tertiary hospitals "
+        },
+        {
+          "text": "most E. coli and Klebsiella pneumoniae are ESBL producers",
+          "bold": true
+        },
+        {
+          "text": ", and carbapenem susceptibility in "
+        },
+        {
+          "text": "K. pneumoniae has fallen to well under half",
+          "bold": true
+        },
+        {
+          "text": " of isolates. The carbapenemases are mainly "
+        },
+        {
+          "text": "NDM and OXA-48-like enzymes, often together in one isolate",
+          "bold": true
+        },
+        {
+          "text": "; KPC is rare. That changes the first choice: a drug that works for KPC (meropenem-vaborbactam, imipenem-relebactam, or ceftazidime-avibactam alone) will fail against an NDM producer."
+        }
+      ],
+      "sources": [
+        "ICMR AMRSN Annual Report 2023",
+        "Veeraraghavan B et al. Carbapenem resistant Klebsiella pneumoniae in India: mechanisms. Indian J Med Microbiol",
+        "Walsh TR et al. Lancet Infect Dis 2011 (NDM-1, New Delhi)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-testing",
+      "content": [
+        {
+          "text": "Ask the laboratory "
+        },
+        {
+          "text": "which carbapenemase",
+          "bold": true
+        },
+        {
+          "text": ", not only \"resistant or sensitive\". Phenotypic tests say whether there is one: the "
+        },
+        {
+          "text": "modified carbapenem inactivation method (mCIM)",
+          "bold": true
+        },
+        {
+          "text": ", and with EDTA added ("
+        },
+        {
+          "text": "eCIM",
+          "bold": true
+        },
+        {
+          "text": ") whether it is a metallo-enzyme; the Carba NP test reads in hours. "
+        },
+        {
+          "text": "Lateral-flow immunoassays",
+          "bold": true
+        },
+        {
+          "text": " (for example NG-Test CARBA 5) name KPC, NDM, VIM, IMP and OXA-48-like in 15 minutes from a colony, and "
+        },
+        {
+          "text": "PCR panels",
+          "bold": true
+        },
+        {
+          "text": " (for example Xpert Carba-R) name the genes. The enzyme, not the MIC list alone, picks the drug."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnb-ndm-pearl",
+      "content": [
+        {
+          "text": "The rule for India: "
+        },
+        {
+          "text": "carbapenem-resistant Klebsiella or E. coli is NDM, OXA-48-like or both until tested",
+          "bold": true
+        },
+        {
+          "text": ". Ceftazidime-avibactam covers OXA-48 but not NDM; "
+        },
+        {
+          "text": "aztreonam",
+          "bold": true
+        },
+        {
+          "text": " covers NDM but not the ESBL; "
+        },
+        {
+          "text": "together they cover both",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-esbl",
+      "questionId": "q-gnb-esbl-spectrum"
+    },
+    {
+      "type": "trap",
+      "id": "b-gnb-ampc-trap",
+      "title": "Where people go wrong: ceftriaxone for Enterobacter bacteraemia",
+      "content": [
+        {
+          "text": "An Enterobacter cloacae reported \"ceftriaxone susceptible\" on day 2 can become resistant on day 5, because ceftriaxone "
+        },
+        {
+          "text": "switches on (derepresses) its chromosomal AmpC",
+          "bold": true
+        },
+        {
+          "text": " and selects mutants that make it all the time. For serious infection with "
+        },
+        {
+          "text": "E. cloacae, K. aerogenes or C. freundii",
+          "bold": true
+        },
+        {
+          "text": ", IDSA advises "
+        },
+        {
+          "text": "cefepime",
+          "bold": true
+        },
+        {
+          "text": " (if its MIC is 2 mg/L or less) rather than ceftriaxone, even when the report says ceftriaxone works. Cystitis is the exception."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-ndm",
+      "questionId": "q-gnb-ndm-test"
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-ampc",
+      "questionId": "q-gnb-ampc"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnb-treatment",
+      "level": 1,
+      "text": "Treating resistant Enterobacterales",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-gnb-idsa-table",
+      "caption": "IDSA 2024 preferred treatment for resistant Enterobacterales (infections outside the bladder)",
+      "rowHeaders": true,
+      "columns": [
+        "Resistance",
+        "Preferred",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-esbl",
+          "cells": [
+            "ESBL producer",
+            "**A carbapenem**: meropenem, imipenem-cilastatin, or ertapenem",
+            "Not piperacillin-tazobactam or cefepime, even if reported susceptible. Ertapenem avoided in the critically ill with low albumin. Step down to oral TMP-SMX, ciprofloxacin or levofloxacin when the patient is better and the strain is susceptible"
+          ]
+        },
+        {
+          "id": "r-ampc",
+          "cells": [
+            "AmpC risk (E. cloacae, K. aerogenes, C. freundii)",
+            "**Cefepime** if MIC 2 mg/L or less",
+            "A carbapenem if cefepime MIC is 4 to 8 or an ESBL is also present"
+          ]
+        },
+        {
+          "id": "r-kpc",
+          "cells": [
+            "CRE, KPC",
+            "Meropenem-vaborbactam, ceftazidime-avibactam, or imipenem-cilastatin-relebactam",
+            "Cefiderocol as the alternative"
+          ]
+        },
+        {
+          "id": "r-ndm",
+          "cells": [
+            "CRE, NDM or other metallo-enzyme",
+            "**Ceftazidime-avibactam plus aztreonam**, or **cefiderocol**",
+            "Give the two drugs together, at the same time"
+          ]
+        },
+        {
+          "id": "r-oxa",
+          "cells": [
+            "CRE, OXA-48-like",
+            "**Ceftazidime-avibactam**",
+            "Cefiderocol as the alternative"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "CRE, enzyme not known",
+            "Ceftazidime-avibactam (plus aztreonam where NDM is likely, as in India), meropenem-vaborbactam or imipenem-relebactam by local data",
+            "Send the carbapenemase test; adjust within a day"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-merino",
+      "content": [
+        {
+          "text": "Why not piperacillin-tazobactam for ESBL bacteraemia? In the "
+        },
+        {
+          "text": "MERINO trial (2018)",
+          "bold": true
+        },
+        {
+          "text": ", patients with ceftriaxone-resistant E. coli or Klebsiella bloodstream infection given piperacillin-tazobactam died more often at 30 days than those given meropenem (about 12% against 4%), even though every isolate tested susceptible. The inhibitor is swamped by a heavy load of enzyme. For "
+        },
+        {
+          "text": "cystitis",
+          "bold": true
+        },
+        {
+          "text": ", the drug level in the bladder is high, so IDSA prefers "
+        },
+        {
+          "text": "nitrofurantoin or TMP-SMX",
+          "bold": true
+        },
+        {
+          "text": ", and a single dose of an aminoglycoside also works; a carbapenem is not needed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnb-cre-rx",
+      "content": [
+        {
+          "text": "For carbapenem-resistant Enterobacterales (CRE), IDSA 2024 prefers the "
+        },
+        {
+          "text": "new beta-lactam combinations",
+          "bold": true
+        },
+        {
+          "text": " over polymyxins: in trials they killed fewer patients and kidneys. "
+        },
+        {
+          "text": "Polymyxins (colistin, polymyxin B) are a last resort",
+          "bold": true
+        },
+        {
+          "text": ", used only when nothing else is active. "
+        },
+        {
+          "text": "Tigecycline and eravacycline",
+          "bold": true
+        },
+        {
+          "text": " reach low blood and urine levels, so they are kept for intra-abdominal infection. A single active drug is enough once susceptibility is known; routine combination therapy is not advised. Infection control and stewardship for these organisms are in the hospital infections note."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gnb-india-icmr",
+      "content": [
+        {
+          "text": "ICMR's "
+        },
+        {
+          "text": "2022 treatment guidelines",
+          "bold": true
+        },
+        {
+          "text": " ask for cultures before any broad-spectrum start, reserve carbapenems for proven or strongly suspected ESBL infection in the sick, and keep "
+        },
+        {
+          "text": "ceftazidime-avibactam, with aztreonam for metallo-beta-lactamase producers, and polymyxins",
+          "bold": true
+        },
+        {
+          "text": " for proven carbapenem resistance, on the advice of a microbiologist or ID physician. These drugs sit in WHO's "
+        },
+        {
+          "text": "Reserve",
+          "bold": true
+        },
+        {
+          "text": " group. Cost shapes Indian practice: aztreonam and ceftazidime-avibactam are made in India, while cefiderocol is costly and not widely available."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2022",
+        "WHO AWaRe antibiotic book 2022",
+        "ICMR AMRSN Annual Report 2023"
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-gnb-lesson",
+      "title": "Carbapenem-resistant Klebsiella in the ICU: choosing the drug",
+      "minutes": 5,
+      "reason": "Choosing a drug for CRE depends on reading the enzyme and knowing what each partner drug covers. Making each choice on one patient teaches the logic better than reading the table.",
+      "intro": "Treat one ICU patient from the culture report to the step-down.",
+      "case": [
+        {
+          "text": "A 58-year-old man with diabetes is on day 9 in the ICU after a perforated duodenal ulcer. He has been on meropenem for 5 days. Now: fever 39.2 C, BP "
+        },
+        {
+          "text": "86/50 mmHg",
+          "bold": true
+        },
+        {
+          "text": " on noradrenaline, lactate 4.1 mmol/L. Two blood culture sets grow "
+        },
+        {
+          "text": "Klebsiella pneumoniae resistant to meropenem, ceftriaxone, piperacillin-tazobactam and ciprofloxacin",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What do you ask the laboratory for now?",
+          "hint": "In India, two enzymes dominate, and they need different drugs.",
+          "why": [
+            {
+              "text": "Ask for a "
+            },
+            {
+              "text": "carbapenemase test",
+              "bold": true
+            },
+            {
+              "text": " (lateral-flow or PCR). In India the answer is usually "
+            },
+            {
+              "text": "NDM, OXA-48-like or both",
+              "bold": true
+            },
+            {
+              "text": ", and that decides the drug within hours."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-carba",
+              "text": "Rapid carbapenemase test on the isolate (lateral-flow or PCR)",
+              "right": true
+            },
+            {
+              "id": "op-colistin-mic",
+              "text": "Colistin MIC by disc diffusion",
+              "why": "Disc diffusion is unreliable for colistin; broth microdilution is needed, and colistin is the last resort anyway."
+            },
+            {
+              "id": "op-repeat",
+              "text": "Repeat blood cultures before changing anything",
+              "why": "Repeat cultures help later, but the enzyme result is what changes treatment today."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "The lateral-flow test shows NDM and OXA-48. Which regimen?",
+          "adds": [
+            {
+              "text": "Carbapenemase test: "
+            },
+            {
+              "text": "NDM positive, OXA-48 positive",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "hint": "Find the drug that NDM cannot break, then protect it from the other enzymes.",
+          "why": [
+            {
+              "text": "NDM spares "
+            },
+            {
+              "text": "aztreonam",
+              "bold": true
+            },
+            {
+              "text": ", but the ESBL and OXA-48 in the same strain would break it. "
+            },
+            {
+              "text": "Avibactam",
+              "bold": true
+            },
+            {
+              "text": " blocks those enzymes. So "
+            },
+            {
+              "text": "ceftazidime-avibactam plus aztreonam",
+              "bold": true
+            },
+            {
+              "text": ", given together, covers the strain. Cefiderocol is the alternative."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cza-atm",
+              "text": "Ceftazidime-avibactam plus aztreonam, infused together",
+              "right": true
+            },
+            {
+              "id": "op-cza",
+              "text": "Ceftazidime-avibactam alone",
+              "why": "Avibactam does not inhibit NDM, a metallo-enzyme; ceftazidime is destroyed."
+            },
+            {
+              "id": "op-mev",
+              "text": "Meropenem-vaborbactam",
+              "why": "Vaborbactam inhibits KPC, not NDM or OXA-48."
+            },
+            {
+              "id": "op-tige",
+              "text": "Tigecycline monotherapy",
+              "why": "Blood levels are low; not for bacteraemia."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-source",
+          "prompt": "Alongside the antibiotics: do, or avoid?",
+          "hint": "A drug without source control fails.",
+          "why": [
+            {
+              "text": "Source control",
+              "bold": true
+            },
+            {
+              "text": " (a CT for a collection, drainage, removing old lines) and dose adjustment for kidney function matter as much as the drug. Adding colistin to an active new beta-lactam adds kidney injury, not survival."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-do",
+              "label": "Do"
+            },
+            {
+              "id": "bin-avoid",
+              "label": "Avoid"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-ct",
+              "text": "CT abdomen for a collection to drain",
+              "bin": "bin-do",
+              "why": "A leak or abscess keeps seeding the blood."
+            },
+            {
+              "id": "it-lines",
+              "text": "Replace central lines placed before the bacteraemia",
+              "bin": "bin-do",
+              "why": "Lines can be colonised and keep the bacteraemia going."
+            },
+            {
+              "id": "it-contact",
+              "text": "Contact precautions and screening of the unit",
+              "bin": "bin-do",
+              "why": "CRE spreads on hands and equipment."
+            },
+            {
+              "id": "it-colistin",
+              "text": "Add colistin to the regimen for synergy",
+              "bin": "bin-avoid",
+              "why": "No proven benefit once an active drug is given; adds nephrotoxicity."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-length",
+          "prompt": "Blood is sterile at 48 hours; the collection was drained. How long, and what next?",
+          "hint": "Bacteraemia with source control: think one to two weeks, not six.",
+          "why": [
+            {
+              "text": "An uncomplicated gram-negative bacteraemia with a controlled source is treated for about "
+            },
+            {
+              "text": "7 days",
+              "bold": true
+            },
+            {
+              "text": " (longer for an undrained focus). There is no oral drug for this strain, so it stays IV; repeat imaging if fever returns."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-7",
+              "text": "About 7 days of IV therapy from the first negative culture, if the source is controlled",
+              "right": true
+            },
+            {
+              "id": "op-6w",
+              "text": "Six weeks, as for endocarditis",
+              "why": "Nothing suggests endocarditis or osteomyelitis; long courses add toxicity and resistance."
+            },
+            {
+              "id": "op-oral",
+              "text": "Switch to oral ciprofloxacin at 48 hours",
+              "why": "The strain is ciprofloxacin-resistant."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A carbapenem-resistant Klebsiella in an Indian ICU is NDM, OXA-48-like or both until tested. Ask for a rapid carbapenemase test. For NDM (with or without OXA-48), give ceftazidime-avibactam plus aztreonam together, or cefiderocol; ceftazidime-avibactam alone fails against NDM, and meropenem-vaborbactam and imipenem-relebactam cover KPC only. Tigecycline is not for bacteraemia. Control the source, change old lines, use contact precautions, and do not add colistin to an active regimen. About 7 days after the first negative culture is enough once the source is controlled."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-esbl-rx",
+      "questionId": "q-gnb-esbl-rx"
+    },
+    {
+      "type": "question",
+      "id": "b-gnb-q-oxa",
+      "questionId": "q-gnb-oxa48"
+    },
+    {
+      "type": "summary",
+      "id": "b-gnb-summary",
+      "points": [
+        {
+          "id": "p-family",
+          "text": [
+            {
+              "text": "Enterobacterales: E. coli, Klebsiella, Enterobacter, Proteus, Citrobacter, Serratia. Gut commensals; the main gram-negative cause of UTI and bacteraemia."
+            }
+          ]
+        },
+        {
+          "id": "p-stec",
+          "text": [
+            {
+              "text": "STEC O157:H7: bloody diarrhoea, little fever, HUS; no antibiotics."
+            }
+          ]
+        },
+        {
+          "id": "p-intrinsic",
+          "text": [
+            {
+              "text": "Proteus, Serratia, Morganella, Providencia resist colistin; Klebsiella resists ampicillin."
+            }
+          ]
+        },
+        {
+          "id": "p-hvkp",
+          "text": [
+            {
+              "text": "hvKp: community liver abscess in a diabetic, string test over 5 mm, K1/K2; check the eyes; drain plus 4 to 6 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-esbl",
+          "text": [
+            {
+              "text": "ESBL (CTX-M-15): a carbapenem for serious infection; not piperacillin-tazobactam (MERINO). Cystitis: nitrofurantoin or TMP-SMX."
+            }
+          ]
+        },
+        {
+          "id": "p-ampc",
+          "text": [
+            {
+              "text": "E. cloacae, K. aerogenes, C. freundii: cefepime, not ceftriaxone, for serious infection."
+            }
+          ]
+        },
+        {
+          "id": "p-cre",
+          "text": [
+            {
+              "text": "CRE in India: NDM and OXA-48-like. OXA-48: ceftazidime-avibactam. NDM: ceftazidime-avibactam plus aztreonam, or cefiderocol. KPC: vaborbactam or relebactam combinations too."
+            }
+          ]
+        },
+        {
+          "id": "p-poly",
+          "text": [
+            {
+              "text": "Polymyxins last; tigecycline not for blood or urine; name the enzyme."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gnb-stec",
+      "stem": "A 6-year-old has had bloody diarrhoea with cramps for 3 days. He has no fever. Stool culture on sorbitol-MacConkey agar grows E. coli O157:H7. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supportive care with fluids, no antibiotic, and monitoring of platelets, haemoglobin and creatinine"
+        },
+        {
+          "key": "B",
+          "text": "Ciprofloxacin for 3 days to shorten the illness"
+        },
+        {
+          "key": "C",
+          "text": "Azithromycin and loperamide"
+        },
+        {
+          "key": "D",
+          "text": "Metronidazole for presumed amoebic dysentery"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bloody diarrhoea feels like dysentery, which is treated with an antibiotic. But antibiotics in STEC may increase toxin release and the risk of HUS.",
+          "C": "Azithromycin treats Shigella and travellers' diarrhoea, and loperamide eases cramps; here both are harmful, and antimotility drugs raise the risk of HUS.",
+          "D": "Amoebiasis also causes bloody stools, but the culture has already named STEC."
+        },
+        "whyRight": "STEC O157:H7 causes bloody diarrhoea with little fever. Antibiotics do not help and may raise the risk of haemolytic uraemic syndrome. Give fluids and watch for falling platelets, haemolysis and rising creatinine over the next week.",
+        "memoryCues": [
+          "STEC: no fever, blood, no antibiotics.",
+          "O157:H7 does not ferment sorbitol."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "May raise HUS risk.",
+          "C": "Antimotility drugs and antibiotics are both avoided.",
+          "D": "Wrong organism."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 161"
+          },
+          {
+            "source": "IDSA 2017 Clinical Practice Guidelines for Infectious Diarrhea"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "e-coli",
+        "stec",
+        "hus"
+      ],
+      "teaches": [
+        "b-gnb-pathotypes",
+        "b-gnb-stec-trap"
+      ]
+    },
+    {
+      "id": "q-gnb-intrinsic",
+      "stem": "An ICU patient has ventilator pneumonia. The isolate is carbapenem-resistant. The resident plans colistin. Which organism, if it were the cause, would make colistin useless from the start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serratia marcescens"
+        },
+        {
+          "key": "B",
+          "text": "Klebsiella pneumoniae"
+        },
+        {
+          "key": "C",
+          "text": "Acinetobacter baumannii"
+        },
+        {
+          "key": "D",
+          "text": "Escherichia coli"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Klebsiella is the commonest CRE in India and colistin resistance does occur, but it is acquired, not built in.",
+          "C": "Acinetobacter is a classic colistin target; resistance is acquired and still uncommon.",
+          "D": "E. coli can carry the mcr-1 gene, but most strains are colistin-susceptible."
+        },
+        "whyRight": "Serratia, Proteus, Morganella and Providencia are intrinsically resistant to polymyxins. Colistin cannot be used for them whatever the MIC list shows.",
+        "memoryCues": [
+          "Polymyxin-proof: Serratia and the Proteae (Proteus, Morganella, Providencia)."
+        ],
+        "allOptions": {
+          "A": "Correct: intrinsically colistin-resistant.",
+          "B": "Acquired resistance only.",
+          "C": "Usually colistin-susceptible.",
+          "D": "Usually colistin-susceptible."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 161"
+          },
+          {
+            "source": "CLSI M100, intrinsic resistance appendix"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "intrinsic-resistance",
+        "colistin"
+      ],
+      "teaches": [
+        "b-gnb-others"
+      ]
+    },
+    {
+      "id": "q-gnb-hvkp",
+      "stem": "A 52-year-old man with diabetes from coastal Karnataka has 5 days of fever and right upper quadrant pain. Ultrasound shows a 6 cm liver abscess; the biliary tree is normal. Blood cultures grow Klebsiella pneumoniae with a positive string test. Today he says his left eye is blurred. What is the most important next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent ophthalmology review for endogenous endophthalmitis"
+        },
+        {
+          "key": "B",
+          "text": "Add metronidazole for amoebic co-infection"
+        },
+        {
+          "key": "C",
+          "text": "MRCP to look for a biliary stone"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the string test to confirm hypervirulence"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Amoebic abscess is common in India, but the blood culture has named the organism and the new symptom is in the eye.",
+          "C": "Pyogenic abscess is often biliary, but hypervirulent Klebsiella causes abscesses with a normal biliary tree.",
+          "D": "The string test is a marker; it changes nothing for the eye."
+        },
+        "whyRight": "Hypervirulent Klebsiella spreads through the blood from the liver to the eye, brain and lung. Blurred vision with a Klebsiella liver abscess is endophthalmitis until proved otherwise and needs intravitreal antibiotics the same day to save sight.",
+        "memoryCues": [
+          "Klebsiella liver abscess: look at the eye."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not the urgent issue.",
+          "C": "Biliary tree is normal; hvKp abscesses are cryptogenic.",
+          "D": "Adds nothing."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 161"
+          },
+          {
+            "source": "Russo TA, Marr CM. Hypervirulent Klebsiella pneumoniae. Clin Microbiol Rev 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "klebsiella",
+        "liver-abscess",
+        "hvkp"
+      ],
+      "teaches": [
+        "b-gnb-hvkp",
+        "b-gnb-hvkp-pearl"
+      ]
+    },
+    {
+      "id": "q-gnb-abscess",
+      "stem": "A hypervirulent Klebsiella liver abscess of 7 cm has been drained, blood cultures are now sterile, and the strain is ceftriaxone-susceptible. How long is the usual total course of antibiotics?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 4 to 6 weeks, IV then oral"
+        },
+        {
+          "key": "B",
+          "text": "5 days"
+        },
+        {
+          "key": "C",
+          "text": "7 days after drainage"
+        },
+        {
+          "key": "D",
+          "text": "6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Short courses suit cystitis and uncomplicated bacteraemia, not an abscess cavity.",
+          "C": "Seven days fits a gram-negative bacteraemia with a removed source; a liver abscess cavity takes longer to close.",
+          "D": "Months are for melioidosis eradication or osteomyelitis, not a drained Klebsiella abscess."
+        },
+        "whyRight": "Pyogenic liver abscess is treated with drainage and about 4 to 6 weeks of an active antibiotic, switching to oral once the patient is well and the cavity is shrinking.",
+        "memoryCues": [
+          "Drain, then 4 to 6 weeks."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too short.",
+          "C": "Too short for an abscess.",
+          "D": "Too long."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 161"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "klebsiella",
+        "liver-abscess"
+      ],
+      "teaches": [
+        "b-gnb-hvkp-rx"
+      ]
+    },
+    {
+      "id": "q-gnb-esbl-spectrum",
+      "stem": "A urine isolate of E. coli is resistant to ceftriaxone, ceftazidime and cefepime, and the resistance is reversed by clavulanate. Which drug class is it still expected to be susceptible to?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carbapenems"
+        },
+        {
+          "key": "B",
+          "text": "Aztreonam"
+        },
+        {
+          "key": "C",
+          "text": "Fourth-generation cephalosporins"
+        },
+        {
+          "key": "D",
+          "text": "Ampicillin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Aztreonam escapes metallo-beta-lactamases, but ESBLs destroy it.",
+          "C": "Cefepime is more stable against AmpC, not against ESBLs.",
+          "D": "Ampicillin is broken by almost every beta-lactamase, ESBL included."
+        },
+        "whyRight": "Clavulanate-reversible resistance to third- and fourth-generation cephalosporins is an ESBL. ESBLs spare carbapenems and cephamycins.",
+        "memoryCues": [
+          "ESBL: everything to cefepime and aztreonam; not carbapenems or cefoxitin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Hydrolysed by ESBLs.",
+          "C": "Hydrolysed by ESBLs.",
+          "D": "Hydrolysed."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 161"
+          },
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "esbl",
+        "beta-lactamase"
+      ],
+      "teaches": [
+        "b-gnb-bl"
+      ]
+    },
+    {
+      "id": "q-gnb-ndm-test",
+      "stem": "A carbapenem-resistant Klebsiella isolate is positive on mCIM. With EDTA added (eCIM), the carbapenem is no longer inactivated. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A metallo-beta-lactamase such as NDM"
+        },
+        {
+          "key": "B",
+          "text": "A KPC enzyme"
+        },
+        {
+          "key": "C",
+          "text": "An OXA-48-like enzyme alone"
+        },
+        {
+          "key": "D",
+          "text": "Porin loss without a carbapenemase"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "KPC gives a positive mCIM, but EDTA does not stop it, because it is a serine enzyme.",
+          "C": "OXA-48 is also a serine enzyme; EDTA does not inhibit it.",
+          "D": "Porin loss gives a negative mCIM: there is no enzyme to inactivate the disc."
+        },
+        "whyRight": "mCIM shows a carbapenemase. Metallo-beta-lactamases need zinc, so EDTA, which binds zinc, blocks them: a positive eCIM points to NDM, VIM or IMP.",
+        "memoryCues": [
+          "EDTA eats zinc: eCIM finds metallo-enzymes."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Serine enzyme; EDTA has no effect.",
+          "C": "Serine enzyme.",
+          "D": "mCIM would be negative."
+        },
+        "references": [
+          {
+            "source": "CLSI M100"
+          },
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cre",
+        "ndm",
+        "laboratory"
+      ],
+      "teaches": [
+        "b-gnb-testing"
+      ]
+    },
+    {
+      "id": "q-gnb-ampc",
+      "stem": "A man with a liver abscess has Enterobacter cloacae bacteraemia. The report says susceptible to ceftriaxone, cefepime (MIC 1 mg/L), meropenem and ciprofloxacin. Which is the preferred IV drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cefepime"
+        },
+        {
+          "key": "B",
+          "text": "Ceftriaxone"
+        },
+        {
+          "key": "C",
+          "text": "Piperacillin-tazobactam"
+        },
+        {
+          "key": "D",
+          "text": "Colistin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The report says susceptible, but ceftriaxone can induce AmpC and select resistant mutants during treatment.",
+          "C": "Piperacillin-tazobactam is a weak AmpC inducer but tazobactam inhibits AmpC poorly; IDSA does not prefer it for serious infection.",
+          "D": "Colistin is a last resort; there are better options here."
+        },
+        "whyRight": "E. cloacae has a chromosomal inducible AmpC. For serious infection IDSA prefers cefepime when its MIC is 2 mg/L or less, because cefepime is stable against AmpC and induces it weakly.",
+        "memoryCues": [
+          "Enterobacter: cefepime, not ceftriaxone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risk of resistance on treatment.",
+          "C": "Not preferred for serious AmpC infection.",
+          "D": "Unnecessary and toxic."
+        },
+        "references": [
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ampc",
+        "enterobacter"
+      ],
+      "teaches": [
+        "b-gnb-ampc-trap"
+      ]
+    },
+    {
+      "id": "q-gnb-esbl-rx",
+      "stem": "A 64-year-old woman is septic with ESBL-producing E. coli bacteraemia from an infected biliary stent. The isolate is susceptible to piperacillin-tazobactam, meropenem and amikacin, and resistant to ciprofloxacin and TMP-SMX. Which is preferred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meropenem"
+        },
+        {
+          "key": "B",
+          "text": "Piperacillin-tazobactam, since it tested susceptible"
+        },
+        {
+          "key": "C",
+          "text": "Cefepime at high dose"
+        },
+        {
+          "key": "D",
+          "text": "Nitrofurantoin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The report says susceptible, but in MERINO piperacillin-tazobactam had higher 30-day mortality than meropenem for these bloodstream infections.",
+          "C": "Cefepime is broken by ESBLs and is not advised even if the MIC looks low.",
+          "D": "Nitrofurantoin is for cystitis only; it reaches no useful level in blood."
+        },
+        "whyRight": "For ESBL infection outside the bladder, IDSA 2024 prefers a carbapenem. Meropenem suits a septic patient; replace or clear the stent too.",
+        "memoryCues": [
+          "ESBL in blood: carbapenem. ESBL in bladder: nitrofurantoin or TMP-SMX."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Higher mortality in MERINO.",
+          "C": "Not reliable for ESBL.",
+          "D": "Cystitis only."
+        },
+        "references": [
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          },
+          {
+            "source": "Harris PNA et al. MERINO trial. JAMA 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "esbl",
+        "bacteraemia"
+      ],
+      "teaches": [
+        "b-gnb-idsa-table",
+        "b-gnb-merino"
+      ]
+    },
+    {
+      "id": "q-gnb-oxa48",
+      "stem": "A Klebsiella pneumoniae from a ventilator pneumonia is carbapenem-resistant. The lateral-flow test is positive for OXA-48 only. Which is the preferred treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftazidime-avibactam"
+        },
+        {
+          "key": "B",
+          "text": "Meropenem-vaborbactam"
+        },
+        {
+          "key": "C",
+          "text": "Aztreonam alone"
+        },
+        {
+          "key": "D",
+          "text": "Tigecycline alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Meropenem-vaborbactam is a CRE drug, but vaborbactam inhibits KPC, not OXA-48.",
+          "C": "Aztreonam escapes NDM, not OXA-48, and the ESBL that usually travels with OXA-48 breaks it.",
+          "D": "Tigecycline is active in vitro but reaches low blood levels and is a weaker choice for pneumonia."
+        },
+        "whyRight": "Avibactam inhibits OXA-48-like enzymes. IDSA 2024 prefers ceftazidime-avibactam for OXA-48-like CRE, with cefiderocol as the alternative.",
+        "memoryCues": [
+          "OXA-48: avibactam. NDM: add aztreonam. KPC: any of the three new combinations."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Vaborbactam does not inhibit OXA-48.",
+          "C": "Not reliable.",
+          "D": "Weak choice."
+        },
+        "references": [
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cre",
+        "oxa-48"
+      ],
+      "teaches": [
+        "b-gnb-idsa-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gnb-stec",
+      "front": "STEC O157:H7: antibiotics?",
+      "back": "No. They do not help and may raise the risk of haemolytic uraemic syndrome. Fluids and watch platelets and creatinine.",
+      "sourceBlockId": "b-gnb-stec-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-k1",
+      "front": "E. coli capsule that causes neonatal meningitis?",
+      "back": "K1.",
+      "sourceBlockId": "b-gnb-expec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-st131",
+      "front": "Which E. coli clone spread CTX-M-15 worldwide?",
+      "back": "ST131, carrying the ESBL and fluoroquinolone resistance together.",
+      "sourceBlockId": "b-gnb-expec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-colistin-intrinsic",
+      "front": "Gram-negative bacilli born resistant to colistin?",
+      "back": "Proteus, Morganella, Providencia and Serratia (also Burkholderia).",
+      "sourceBlockId": "b-gnb-intrinsic-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-proteus",
+      "front": "Why does Proteus cause staghorn stones?",
+      "back": "Urease splits urea, alkalinises the urine and precipitates struvite.",
+      "sourceBlockId": "b-gnb-others",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-hvkp",
+      "front": "Hypervirulent Klebsiella: signature infection and markers?",
+      "back": "Community liver abscess with a normal biliary tree, often in diabetes, spreading to eye and brain. K1/K2 capsule, string test over 5 mm, aerobactin and rmpA.",
+      "sourceBlockId": "b-gnb-hvkp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-hvkp-eye",
+      "front": "First thing to check in a Klebsiella liver abscess?",
+      "back": "The eyes: endogenous endophthalmitis needs same-day intravitreal antibiotics.",
+      "sourceBlockId": "b-gnb-hvkp-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-abscess-rx",
+      "front": "Klebsiella liver abscess: treatment?",
+      "back": "Drain large collections; an active beta-lactam for about 4 to 6 weeks, IV then oral.",
+      "sourceBlockId": "b-gnb-hvkp-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-esbl",
+      "front": "What does an ESBL spare?",
+      "back": "Carbapenems and cephamycins (cefoxitin). It breaks penicillins, cephalosporins to cefepime, and aztreonam.",
+      "sourceBlockId": "b-gnb-bl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-ndm-india",
+      "front": "Commonest carbapenemases in India?",
+      "back": "NDM and OXA-48-like (OXA-181, OXA-232), often both in one strain. KPC is rare.",
+      "sourceBlockId": "b-gnb-india-amrsn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-ecim",
+      "front": "Positive mCIM, eCIM inhibits it: meaning?",
+      "back": "A metallo-beta-lactamase (NDM, VIM, IMP); EDTA binds the zinc.",
+      "sourceBlockId": "b-gnb-testing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-cza-atm",
+      "front": "Why ceftazidime-avibactam plus aztreonam for NDM?",
+      "back": "NDM spares aztreonam; avibactam protects aztreonam from the ESBL, AmpC and OXA-48 that travel with NDM.",
+      "sourceBlockId": "b-gnb-ndm-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-ampc",
+      "front": "Organisms where IDSA prefers cefepime over ceftriaxone for serious infection?",
+      "back": "Enterobacter cloacae, Klebsiella aerogenes, Citrobacter freundii (inducible AmpC). Cefepime MIC 2 mg/L or less.",
+      "sourceBlockId": "b-gnb-ampc-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-merino",
+      "front": "MERINO trial result?",
+      "back": "For ceftriaxone-resistant E. coli or Klebsiella bacteraemia, piperacillin-tazobactam had higher 30-day mortality than meropenem.",
+      "sourceBlockId": "b-gnb-merino",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-esbl-cystitis",
+      "front": "ESBL E. coli cystitis: preferred drugs (IDSA 2024)?",
+      "back": "Nitrofurantoin or TMP-SMX; a single aminoglycoside dose also works.",
+      "sourceBlockId": "b-gnb-merino",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-oxa",
+      "front": "CRE with OXA-48-like only: preferred drug?",
+      "back": "Ceftazidime-avibactam; cefiderocol the alternative.",
+      "sourceBlockId": "b-gnb-idsa-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-kpc",
+      "front": "CRE with KPC: preferred drugs?",
+      "back": "Meropenem-vaborbactam, ceftazidime-avibactam or imipenem-relebactam; cefiderocol the alternative.",
+      "sourceBlockId": "b-gnb-idsa-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnb-tige",
+      "front": "Why not tigecycline for bacteraemia or UTI?",
+      "back": "Low blood and urine levels; keep it for intra-abdominal infection.",
+      "sourceBlockId": "b-gnb-cre-rx",
+      "kind": "manual"
+    }
+  ]
+}

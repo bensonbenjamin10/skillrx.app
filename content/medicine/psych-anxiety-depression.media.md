@@ -33,3 +33,14 @@ None.
 9. National Suicide Prevention Strategy 2022 target: 10% reduction in suicide mortality by 2030; pesticide measures.
 10. Tele-MANAS numbers 14416 and 1-800-891-4416, launched October 2022, languages.
 11. Ayushman Arogya Mandir naming (renamed from Health and Wellness Centres, 2023) is used in topic 2; check.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+No errors found; no changes. Confirmed: 1 PHQ-9 and GAD-7 bands (Kroenke 2001; Spitzer 2006). 2 NICE NG222 review
+within 2-4 weeks, continue at least 6 months after remission; CANMAT 2023 6-12 months. 3 SADHART sertraline post-MI;
+citalopram/escitalopram dose-related QT (FDA/MHRA). 4 NICE CG113 SSRI first line, pregabalin for GAD, benzodiazepines
+short term only. 5 NICE NG225 no risk tools to predict or allocate care. 6 Lithium (Cipriani 2013) and clozapine
+(InterSePT) lower suicide. 7 NMHS 2015-16 10.6% adults, gaps about 70-92%. 8 NCRB ADSI 2022: 1,70,924, rate 12.4
+(NCRB; CMHLP summary). 9 NSPS 2022: 10% reduction by 2030. 10 Tele-MANAS 14416 / 1-800-891-4416, launched 10 Oct
+2022. 11 Ayushman Arogya Mandir renaming (late 2023) correct. Section 115 wording consistent across both topics.
+Picture: Europe PMC search still HTTP 503 at review; none added.

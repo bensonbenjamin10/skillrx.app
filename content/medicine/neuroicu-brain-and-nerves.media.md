@@ -46,3 +46,40 @@ This topic holds the chapter's one active lesson (`b-nicu-lesson`, prognosis aft
    neurosurgeon is available; two tests at least 6 hours apart; required request for donation and the transplant
    coordinator.
 10. CIP vs CIM features (CK, direct muscle stimulation, recovery).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Temperature after arrest: ERC-ESICM 2025 (Nolan JP et al., Intensive Care Med/Resuscitation 2025) asks to keep
+  core temperature at 37.5 degrees C or below, preventing fever for 36 to 72 hours (2021 was above 37.7 for at least
+  72 h). Updated `b-nicu-ttm`, `q-nicu-ttm` option C and whyRight, `c-nicu-ttm`, summary `p-ttm`. Now matches
+  `arrest-resuscitation`, which already said this. Sources: Resuscitation Council UK 2025 post-resus page; Frontiers
+  in Medicine 2026 review; HealthManagement.org summary.
+- MAP after ROSC: 2025 default is at least 60 to 65 mmHg (was 65 or more). Updated `b-nicu-ttm`.
+- Prognostication population: 2025 applies to patients not obeying commands (GCS motor below 6), not only motor 3 or
+  less. Updated `b-nicu-prog-when` and algorithm node `n-coma`. Predictor list, timings, NSE above 60 at 48 and/or
+  72 h and the two-or-more rule unchanged in 2025 (confirmed). 2025 adds good-outcome indicators: one sentence added
+  to `b-nicu-pearl-multi`. Imaging: repeat CT at 72 to 96 h if the first is normal (RCUK 2025); table cell updated.
+- THOA alternates: Amendment 2011 proviso names "a surgeon or physician and an anaesthetist or intensivist", not from
+  the transplant team (India Code, amended Act 2011). Wording in `b-nicu-india-bd` corrected.
+
+Verify list, confirmed:
+1. BTF 4th ed: ICP above 22; CPP 60 to 70; SBP 100 at 50 to 69, 110 at 15 to 49 and over 70. Confirmed.
+2. SIBICC 2019 tiers as tabulated. Confirmed.
+3. Sodium 155 to 160 ceiling stated as unit practice, not a guideline number. Acceptable as worded.
+4. DECRA 2011, RESCUEicp 2016 (ICP above 25), Eurotherm3235 2015, CRASH 2004. Confirmed.
+5. BEST TRIP (NEJM 2012), CREVICE (J Neurotrauma 2020). Confirmed.
+6. ERC-ESICM: see fixes above.
+7. TTM2 (NEJM 2021). Confirmed.
+8. AAN/AAP/CNS/SCCM 2023: temperature 36 or more, SBP 100 or MAP 75, 24 h after arrest, apnoea PaCO2 60 and 20
+   above baseline, ancillary tests blood-flow only. Confirmed.
+9. THOA: board of four, tests repeated after six hours (Rules 2014, Form 10); required request under section 3(1A)
+   with transplant coordinator consulted and the retrieval centre informed. Confirmed.
+10. CIP vs CIM features. Confirmed against standard texts.
+
+Still uncertain: none material.
+
+Consistency: status epilepticus pointer matches `epilepsy-status-epilepticus` (continuous EEG); glucose 140 to 180
+matches `stroke-acute-treatment`; sepsis pointers match `sepsis-*`.
+
+Pictures: one Europe PMC search tried at review (17 Dec): HTTP 503. None added; wanted list above still stands.

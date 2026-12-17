@@ -44,3 +44,17 @@ None.
 11. Disulfiram 250 mg daily, start at least 24 hours after the last drink (some sources 12 hours); contraindications.
 12. Baclofen starting 5 mg three times a day and usual 30-60 mg/day range.
 13. India: 14.6% current alcohol use aged 10-75; "about 5% need help" (Magnitude of Substance Use 2019 figure 5.2%).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: acamprosate was "safe in liver disease" (table) and recommended for "decompensated cirrhosis" in `q-aud-relapse`;
+the SmPC contraindicates it in severe (Child-Pugh C) hepatic failure. Table and explanation now say so. Still
+consistent with `ald-alcohol-liver-disease` (baclofen or acamprosate; avoid disulfiram; avoid naltrexone in
+decompensation; lorazepam/oxazepam symptom-triggered; thiamine first).
+Confirmed: 1 ethanol arithmetic (30 mL x 42.8% x 0.789 = 10 g). 2 WHO AUDIT manual 2001 zones. 3 AST:ALT, CDT, PEth.
+4-7 ASAM 2020 alcohol withdrawal guideline (timings, CIWA-Ar 10 items max 67, symptom-triggered vs fixed, phenobarbital
+adjunct); D'Onofrio NEJM 1999. 8 Thiamine: UK Pabrinex regimen (2 pairs = 500 mg TDS x 3 days, then 250 mg daily
+3-5 days), EFNS 2010 200 mg TDS, prophylaxis 250 mg daily. 9 Caine 1997, 2 of 4; triad in a minority (Harper).
+10-12 acamprosate, disulfiram (UK: 24 h; US label: 12 h), baclofen doses. 13 Magnitude 2019: 14.6% current use, 5.2%
+harmful/dependent.
+Picture: Wernicke MRI still wanted; Europe PMC search returned HTTP 503 again at review (one try); none added.

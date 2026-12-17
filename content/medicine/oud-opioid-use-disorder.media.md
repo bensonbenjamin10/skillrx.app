@@ -41,3 +41,18 @@ None.
    (0.55% of population); heroin now the commonest opioid (1.14%); states listed.
 10. NACO OST centres use buprenorphine (and methadone in some); NAPDDR-funded addiction treatment facilities.
 11. Pregnancy: OST preferred to detox; buprenorphine milder neonatal withdrawal (MOTHER trial, NEJM 2010).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: NDPS section 71 was said to "oblige" government to run treatment centres; the section says the Government
+"may" establish them. Now "empowers government to set up centres for treatment and rehabilitation" (India Code text).
+Confirmed: 1 COWS bands (Wesson and Ling 2003). 2-3 ASAM National Practice Guideline 2020 (induction at objective
+moderate withdrawal, 2-4 mg, day 1 to 8-16 mg, maintenance 8-24 mg). 4 42 CFR 8.12 methadone 30/40 mg rule;
+maintenance 60-120 mg. 5 Sordo BMJ 2017. 6 rifampicin-methadone interaction. 7 immunoassay blind spots. 8 NDPS ss. 27,
+64A, 71 and 2014 amendment (essential narcotic drugs). 9 Magnitude 2019: opioids 2.06%, 0.55% need help, heroin 1.14%
+the commonest. 10 NACO OST (buprenorphine; methadone in some centres), NAPDDR. 11 MOTHER trial NEJM 2010. Naloxone
+titration consistent with `tox-paracetamol-opioids` (0.04-0.4 mg IV titrated to breathing).
+Cross-topic flag (not edited, not my file): `b-tox-opioid-india` says "India's opioid problem is not mainly heroin";
+the 2019 survey puts heroin (1.14%) above pharmaceutical opioids (0.96%) and opium (0.52%), as this note says. The
+tox note's owner should reword it.
+Picture: Europe PMC still HTTP 503 at review; none added.
