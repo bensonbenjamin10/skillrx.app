@@ -33,3 +33,23 @@ Cystoisospora) matches 'Opportunistic infections and cancers in HIV'.
 5. CDC 2021: women metronidazole 500 mg twice daily 7 days; men 2 g once; retest women at 3 months; secnidazole 2 g
    as an alternative; tinidazole avoided in pregnancy.
 6. Wet mount sensitivity about 50% (range 44 to 68%).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Read end to end: coherent. No picture (unchanged).
+
+Verify list:
+1. Giardia: ~10 cysts; metronidazole 250 mg TID 5-7 d (CDC), "250 to 500" kept; nitazoxanide 500 mg BID 3 d;
+   tinidazole 2 g once; paromomycin in pregnancy: confirmed.
+2. Oocyst sizes 4-6, 8-10 (autofluorescent), 20-30 µm ellipsoid: confirmed.
+3. TMP-SMX Cyclospora 160/800 BID 7-10 d; Cystoisospora 160/800 QID 10 d or BID 7-10 d; secondary prophylaxis
+   (NIH OI): confirmed.
+4. Fixed: the Vellore birth-cohort figure is from Kattula D, Kang G et al, Clin Infect Dis 2017;64(3):347-54
+   (97% infected by age 3); source changed from Ajjampur 2010; "poor growth after infection" replaced with
+   "stunted infants were at higher risk" (what the paper reports).
+5. CDC STI 2021: women metronidazole 500 mg BID 7 d, men 2 g once, tinidazole alternative, avoid tinidazole in
+   pregnancy, retest women within 3 months, failure: 2 g daily for 7 d: confirmed. Secnidazole 2 g FDA-approved
+   2021: kept as alternative.
+6. Wet mount sensitivity ~44-68%: "misses about half" kept.
+Added: one sentence reconciling with the STI note (NACO kit uses single-dose secnidazole) so the notes do not
+contradict each other.

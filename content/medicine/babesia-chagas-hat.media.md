@@ -35,3 +35,28 @@ Chagas is absent in India; matched here).
 6. Gambiense share of HAT cases (over 92%) not stated; checked only that gambiense causes most.
 7. Human babesiosis case report from India (Marathe et al, Indian J Med Microbiol 2005): confirm citation.
 8. T. evansi human case, Chandrapur district, Maharashtra, 2004; Joshi et al, Am J Trop Med Hyg 2005;73(3):491-5.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Read end to end: coherent, no scratch-script damage. Fixes:
+- HAT staging was outdated ("every confirmed case needs a lumbar puncture"). WHO 2024 (Guidelines for the treatment
+  of HAT, who.int 9789240096035; summarised in MSD Manual table, June 2024 basis): age 6+ and 20 kg+ take
+  fexinidazole without LP unless severe stage 2 is suspected; then CSF WBC <100 fexinidazole, 100+ NECT;
+  pentamidine (gambiense stage 1) and NECT for under 6 / under 20 kg; rhodesiense fexinidazole stage 1 and 2 (CDC
+  MMWR 2025;74(9)), suramin / melarsoprol for young children or when fexinidazole cannot be used. Block
+  b-bct-hat-dx, table, summary, card c-bct-stage and question q-bct-hat-lp (now a suspected severe stage 2 case)
+  rewritten.
+- Acoziborole: EMA CHMP positive opinion 27 Feb 2026 (single oral dose, gambiense, 12+ years, 40 kg+, all
+  stages, no LP); not yet in the WHO guideline. Added one sentence.
+- T. evansi: "world's first" softened to "first confirmed" (earlier unconfirmed human reports exist).
+
+Verify list, confirmed:
+1. IDSA/SHEA 2020: confirmed (atovaquone + azithromycin 7-10 d; IV azithro in severe; exchange for >10%,
+   severe haemolysis or organ compromise; immunocompromised 6+ weeks incl. 2 weeks smear-negative).
+3. WHO about 6-7 million T. cruzi; up to 30% cardiac, 10% digestive: "about a third" kept.
+4. Benznidazole 60 d, nifurtimox 60-90 d, BENEFIT NEJM 2015, pre-pregnancy treatment: confirmed; both
+   contraindicated in pregnancy.
+5. See fix above.
+7. Marathe A et al, Indian J Med Microbiol 2005;23(4):267-9: confirmed real.
+8. Joshi PP et al, Am J Trop Med Hyg 2005;73(3):491-5, suramin: consistent with the paper.
+Picture: none (unchanged).

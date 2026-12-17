@@ -42,3 +42,24 @@ brand.
 6. India: standalone pyrimethamine and sulfadiazine scarce; NACO 2021 wording on co-trimoxazole for toxoplasma
    encephalitis treatment; no routine antenatal toxoplasma screening in India (FOGSI/ICMR).
 7. Singh S et al, PLoS Negl Trop Dis 2014: seroprevalence about 22% overall, highest in the south.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Read end to end: coherent. Picture looked at (/tmp/media-228 i01, sha256 matches the block, 800 x 533; S3 JSON
+license_code "CC BY"; Cureus 2019;11(2):e4001, "Primary acquired toxoplasma retinochoroiditis", Fig 1 caption: active
+retinitis of 2-3 disc diameters over the macula). Caption and alt corrected: lesion is over the macula, and this is a
+primary acquired case, so no old scar is visible.
+
+Verify list:
+1-2. Transmission by trimester and spiramycin before about 14-18 weeks / pyrimethamine-sulfadiazine-folinic acid
+   after or with fetal infection, amniotic PCR from 18 weeks, infant 12 months: consistent with CDC/ACOG and
+   Montoya-Remington; kept.
+3. Avidity: kit-dependent 12-16 weeks; "at least 3 to 4 months" kept.
+4. NIH OI (Toxoplasma gondii, clinicalinfo.hiv.gov): pyrimethamine 200 mg then 50 / 75 mg by weight,
+   sulfadiazine 1000 / 1500 mg q6h, TMP-SMX 5/25 mg/kg BID, 6+ weeks, stop maintenance CD4 >200 for >6 months:
+   confirmed.
+5. Prednisolone after 24-72 h; intravitreal clindamycin: standard; kept.
+6. NACO 2021 PDF fetched but its toxoplasma table (4.2.8) was not readable: wording changed to "Indian ART centres
+   commonly treat" with co-trimoxazole as "an accepted alternative in the NIH guideline". STILL UNCERTAIN: NACO's
+   exact regimen. CPT threshold aligned to "CD4 below 350" as in the PCP note.
+7. Singh S et al, PLoS Negl Trop Dis 2014;8(3):e2737: 22.4% overall, highest in the south: confirmed.

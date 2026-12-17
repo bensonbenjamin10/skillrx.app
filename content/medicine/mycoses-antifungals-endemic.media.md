@@ -46,3 +46,23 @@ sclerotic bodies in panel D; no faces, no brand names. Europe PMC returned 503; 
 9. T. indotineae: SQLE mutations and terbinafine resistance; IADVL consensus itraconazole 100-200 mg daily; DCGI
    action on steroid fixed-dose combinations in 2018 (year and nature of action uncertain; remove if unconfirmed).
 10. Citations: Verma SB IJDVL 2021; Uhrlass S J Fungi 2022.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked end to end: title matches content; all four sections coherent; picture looked at (four H&E panels, brown
+sclerotic bodies arrowed in D), alt and caption match; first use of this sha256, so no reuse wording to copy.
+
+Fixed:
+- Aliases "Histoplasmosis", "Coccidioidomycosis", "Blastomycosis" equal chapter titles (17 Dec rule): renamed.
+- Kathuria 2021 Mycoses citation not found: replaced by Gupta A et al., Mycopathologia 2017;182:1077-93 (AIIMS review:
+  cases cluster along the Ganga, Yamuna and Brahmaputra plains, mostly farm workers; adrenal involvement commoner in
+  immunocompetent patients). India block reworded to match; "West Bengal, UP, Bihar" claim removed.
+- Item 9: the 2018 action was the September 2018 ban of 328 FDCs, which included several clobetasol/betamethasone
+  steroid-antifungal-antibiotic creams (PMC8641741); others remain on sale. "Banning" in the IADVL sentence changed to
+  "never using". IADVL source now the 2020 INTACT consensus (itraconazole 100-200 mg daily, 3-4 weeks minimum,
+  continue to cure).
+- Trim 26 to 25: separate tinea text merged into the tinea India block (it duplicated it). Cross-reference block kept
+  so the BDG question does not sit under the block it teaches.
+
+Confirmed: items 1, 2, 3, 5 (IDSA 2007), 6 (IVAP: amphotericin better 24-week survival; Ranjana KH, J Infect
+2002;45:268-71), 7, 8, 10 (Verma IJDVL 2021; Uhrlass J Fungi 2022).

@@ -41,3 +41,16 @@ no video, no active lesson (the decisions are single-step).
    children under 2, seriously ill.
 9. W. bancrofti night blood 10 pm to 2 am; filarial antigen test valid on day blood.
 10. Neurocysticercosis: no cysticidal drug for calcified-only cysts or cysticercal encephalitis (IDSA/ASTMH 2018).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked end to end: title matches content. Reused picture looked at (one microfilaria in a blood film); sha256,
+title and credit identical to `filaria-lymphatic-tpe`.
+
+Fixed:
+- Item 7: National Deworming Day is biannual nationwide (PIB, MoHFW; launched 2015, ages 1-19); "twice a year in
+  high-prevalence states" changed to "in two rounds a year".
+- Alias "Helminthic infections" matched a contents title: renamed "Worm infections (helminths)".
+
+Confirmed: items 1-6, 8 (IDA since 2018, 2027 national target), 9, 10 (IDSA/ASTMH 2018). Consistent with the
+tissue-nematode note (praziquantel fails only for Fasciola; ivermectin 200 µg/kg).

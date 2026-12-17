@@ -40,3 +40,19 @@ None.
 9. Paragonimus in Manipur, Arunachal, Nagaland; Singh TS et al. Indian J Med Res 2012;136(2):192-204;
    praziquantel 25 mg/kg three times daily for 2 days.
 10. Fasciolopsis buski foci in Assam, Bihar, West Bengal; Fasciola triclabendazole 10 mg/kg.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked end to end: title matches content; no pictures.
+
+Fixed:
+- Item 2: Sethi B, Butola KS, Kumar Y, Mishra JP, Trop Doct 2012;42(4):243-5 confirmed; the outbreaks followed wild
+  boar, not pork: "or pork" removed from the India block.
+- Item 8: Gadgil RK, Shah SN, Indian J Med Sci 1952;6:760-3 confirmed (IJMR qualitative study on Gimvi); the focus has
+  since been eliminated, now said.
+- CLM card implied single-dose albendazole: now "albendazole for 3 days".
+- Trim 27 to 24: trichinellosis pearl folded into the life-cycle text; Angiostrongylus treatment merged into its
+  text block; Paragonimus pearl folded into the fluke India block (question teaches lists updated).
+
+Confirmed: items 1, 3, 4, 5, 6 (Parameswaran K, Ann Indian Acad Neurol 2006;9(4):217-22: eight men ate raw monitor
+lizard, central Kerala; Panackel, Indian J Med Microbiol 2006;24(3):220-1), 7, 9 (Singh TS, IJMR 2012), 10.

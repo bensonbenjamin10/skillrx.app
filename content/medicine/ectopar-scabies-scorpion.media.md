@@ -46,3 +46,18 @@ clearly visible at this size; the caption names only the two labelled arrows.
 8. Prazosin 30 µg/kg children, 500 µg adults, every 3-6 h; antivenom availability in India (Haffkine).
 9. Paederus dermatitis seasonality in India (post-monsoon outbreaks).
 10. Lonomia obliqua: consumptive coagulopathy, specific antivenom (Butantan).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked end to end: title matches content. Both pictures looked at (dermoscopy with labelled hang-glider and
+millipede-like burrow; KOH mount with mite and egg); alt and captions match; first use of both sha256s.
+
+Fixed:
+- Item 3: crusted scabies regimen now follows CDC: ivermectin 200 µg/kg days 1, 2, 8, then 9 and 15, then 22 and 29
+  by severity, with repeated whole-body permethrin and a keratolytic.
+- Itch onset in a first infestation 3-6 weeks changed to 2-6 weeks (CDC).
+- ITATSA source: start date unverified, "2015 onwards" removed.
+
+Confirmed: items 1 (CDC: wash off 8-14 h, repeat about a week later), 2, 4, 5 (WHO NTD 2017), 6, 7 (BMJ
+2011;342:c7136; Lancet 1986), 8 (prazosin 30 µg/kg every 3 h until extremities warm, JIPMER protocol, Indian
+Pediatr 2015), 9, 10.

@@ -1,0 +1,994 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "idapproach-febrile-patient",
+    "title": "The febrile patient: a bedside approach, and the emergencies that cannot wait",
+    "book": "harrisons-21e",
+    "chapter": 119,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 14
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Acutely ill febrile patient",
+      "Acute undifferentiated febrile illness",
+      "AUFI",
+      "Febrile emergencies",
+      "Approach to fever",
+      "Blood culture technique"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 941,
+      "to": 947
+    },
+    "guidelines": [
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+      "Surviving Sepsis Campaign: international guidelines, 2021",
+      "National Guidelines for Clinical Management of Dengue Fever, NCVBDC"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-fa-culture",
+    "q-fa-nf"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fa-approach",
+      "level": 1,
+      "text": "Host, exposure, syndrome: the three questions",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-fa-three",
+      "content": [
+        {
+          "text": "Every febrile patient is answered by three questions. "
+        },
+        {
+          "text": "Who is the host?",
+          "bold": true
+        },
+        {
+          "text": " (diabetes, steroids, HIV, chemotherapy, no spleen, a prosthetic valve or line). "
+        },
+        {
+          "text": "What was the exposure?",
+          "bold": true
+        },
+        {
+          "text": " (place, season, work, animals, food, water, sex, hospital). "
+        },
+        {
+          "text": "Which organ is involved?",
+          "bold": true
+        },
+        {
+          "text": " Put the three together and the list of likely organisms becomes short enough to test and treat."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fa-history",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Place and season:",
+              "bold": true
+            },
+            {
+              "text": " rural home, monsoon, floods, travel within India or abroad, recent pilgrimage or migration."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Work:",
+              "bold": true
+            },
+            {
+              "text": " farm and field work (scrub typhus, leptospirosis), sewage or paddy water (leptospirosis), animal handling or raw milk (brucellosis), health care (needlestick, TB)."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Animals and insects:",
+              "bold": true
+            },
+            {
+              "text": " dog or bat contact, rodents, ticks, mites, mosquito-dense areas."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Food, water, sex and drugs:",
+              "bold": true
+            },
+            {
+              "text": " street food, untreated water, new sexual partners, injecting drug use."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Hospital and antibiotics:",
+              "bold": true
+            },
+            {
+              "text": " recent admission, catheters, surgery, and every antibiotic taken this month (it changes both the bugs and the culture yield)."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Vaccines:",
+              "bold": true
+            },
+            {
+              "text": " what the patient has had, and what they have missed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-exam",
+      "content": [
+        {
+          "text": "Examine the places that are skipped. Undress the patient and look at "
+        },
+        {
+          "text": "all of the skin, including the axillae, groin, waistline, popliteal fossae and under the breasts",
+          "bold": true
+        },
+        {
+          "text": ", where a painless eschar hides. Then the fundi, every lymph node group, the heart for a new murmur, every line and wound site, the perineum and the spine. Repeat the examination daily: rashes, murmurs and abscesses declare themselves late."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-fa-eschar-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "743e8605b18d64d1b9721cc55778a27933c1e5694c3c79d59804c6d65e5c249c",
+        "width": 900,
+        "height": 633
+      },
+      "alt": "Close view of the skin of the back of the knee: a small round dark-centred crust about 5 mm across with a pink-red rim, in otherwise normal skin.",
+      "caption": "An eschar in the popliteal fossa: a small black crust with a red rim, painless and easy to miss. Finding it turns an undifferentiated fever into scrub typhus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Scrub typhus eschar in the popliteal fossa (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13819393/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Emerg Infect Dis 2026;32(12):2028-30, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-fa-host",
+      "questionId": "q-fa-host"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-tests",
+      "level": 1,
+      "text": "Tests: get the sample right before the first dose",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-fa-cultures",
+      "content": [
+        {
+          "text": "Take "
+        },
+        {
+          "text": "two sets of blood cultures from two separate venepunctures before antibiotics",
+          "bold": true
+        },
+        {
+          "text": ", as long as this does not delay treatment of a very sick patient. In adults, fill each bottle properly, about 20 mL per set: "
+        },
+        {
+          "text": "the volume of blood is the biggest single factor in culture yield",
+          "bold": true
+        },
+        {
+          "text": ". Send any sterile fluid (CSF, pleural, joint, pus) for Gram stain and culture, and tell the laboratory what you suspect when the organism is unusual or slow (Brucella, Nocardia, fungi)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-markers",
+      "content": [
+        {
+          "text": "CRP and procalcitonin support a decision; they do not make it.",
+          "bold": true
+        },
+        {
+          "text": " A normal value does not exclude infection in a sick patient, and both rise after surgery, trauma and burns. Procalcitonin is most useful for deciding when to stop antibiotics in lower respiratory infection and sepsis. A normal or low white count is common in typhoid, dengue and many viral infections. The fever pattern alone rarely names the disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-rapid",
+      "caption": "The first test for common Indian acute febrile illnesses",
+      "rowHeaders": true,
+      "columns": [
+        "Suspect",
+        "First test",
+        "Timing point"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Malaria",
+            "Smear or rapid antigen test (RDT)",
+            "Test every fever in an endemic area, on the day it presents"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Dengue",
+            "NS1 antigen (with or without IgM)",
+            "NS1 in the first 5 days; IgM ELISA from about day 5"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Scrub typhus",
+            "IgM ELISA; eschar on examination",
+            "Antibody is often negative in the first days; PCR of blood or eschar if available"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Leptospirosis",
+            "IgM ELISA; PCR of blood early",
+            "IgM turns positive late in the first week; do not wait for it to treat"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Enteric fever",
+            "Blood culture",
+            "Best in the first week; Widal is unreliable"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fa-trap-serology",
+      "title": "Where people go wrong: the panel of antibody tests on day 2",
+      "content": [
+        {
+          "text": "A 'fever profile' of Widal, dengue IgM, scrub IgM and leptospira IgM sent on day 2 comes back negative and is read as 'no infection'. "
+        },
+        {
+          "text": "Antibodies take about a week to appear.",
+          "bold": true
+        },
+        {
+          "text": " Early in illness use antigen or culture tests (malaria test, dengue NS1, blood culture), and treat on clinical grounds when the picture fits. A single Widal titre neither proves nor excludes typhoid."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fa-culture",
+      "questionId": "q-fa-culture"
+    },
+    {
+      "type": "question",
+      "id": "b-q-fa-ns1",
+      "questionId": "q-fa-ns1"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-emerg",
+      "level": 1,
+      "text": "The acutely ill febrile patient: act within the hour",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-fa-emerg-intro",
+      "content": [
+        {
+          "text": "A few infections can kill a healthy adult within hours. The skill is to "
+        },
+        {
+          "text": "recognise the syndrome at the door, take blood cultures, and give the first dose of the right antibiotic within an hour",
+          "bold": true
+        },
+        {
+          "text": ", then find and control the source. In septic shock each hour of delay adds to mortality. Do not let a scan, a lumbar puncture or a transfer delay the first dose."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-syndromes",
+      "caption": "Febrile emergencies: the clue and the first move",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Think of",
+        "First move"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Fever with petechiae or purpura",
+            "Meningococcaemia; also severe dengue, rickettsia, sepsis with DIC",
+            "Blood cultures, then IV ceftriaxone at once"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Fever, headache, neck stiffness or confusion",
+            "Bacterial meningitis, HSV encephalitis, cerebral malaria",
+            "Ceftriaxone (with vancomycin where needed), dexamethasone, aciclovir, malaria test"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Pain out of proportion, tense swelling, bullae, crepitus",
+            "Necrotising fasciitis",
+            "Surgeon now; broad-spectrum cover plus clindamycin"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Fever, diffuse red rash, shock, a tampon or wound",
+            "Toxic shock syndrome (staphylococcal or streptococcal)",
+            "Remove the source; anti-staphylococcal or anti-streptococcal drug plus clindamycin"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Fever after splenectomy, or a dog bite with no spleen",
+            "Overwhelming post-splenectomy infection; Capnocytophaga",
+            "Ceftriaxone at once; ICU"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Fever after chemotherapy",
+            "Febrile neutropenia",
+            "Antipseudomonal beta-lactam within 1 hour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fa-pearl",
+      "content": [
+        {
+          "text": "Pain out of proportion to what you can see is necrotising fasciitis until a surgeon has looked.",
+          "bold": true
+        },
+        {
+          "text": " Antibiotics alone do not save these patients; early debridement does. Clindamycin is added to switch off toxin production."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fa-trap-ct",
+      "title": "Where people go wrong: the scan before the antibiotic",
+      "content": [
+        {
+          "text": "A febrile, drowsy patient waits two hours for a CT before the lumbar puncture, and receives the first antibiotic after both. "
+        },
+        {
+          "text": "When CT must come first, take blood cultures and give dexamethasone and ceftriaxone before the scan.",
+          "bold": true
+        },
+        {
+          "text": " The CSF can still be read, and the patient has been treated."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fa-nf",
+      "questionId": "q-fa-nf"
+    },
+    {
+      "type": "question",
+      "id": "b-q-fa-mening",
+      "questionId": "q-fa-mening"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-india",
+      "level": 1,
+      "text": "India: the undifferentiated fever of the monsoon",
+      "minutes": 3
+    },
+    {
+      "type": "india",
+      "id": "b-fa-india",
+      "content": [
+        {
+          "text": "Most acute fevers admitted in rural and semi-urban India are "
+        },
+        {
+          "text": "acute undifferentiated febrile illness",
+          "bold": true
+        },
+        {
+          "text": ": no clear focus at first, a monsoon and post-monsoon peak, and five main causes, "
+        },
+        {
+          "text": "malaria, dengue, scrub typhus, leptospirosis and enteric fever",
+          "bold": true
+        },
+        {
+          "text": ". In several Indian hospital series, scrub typhus has been the commonest identified cause. ICMR's syndromic guideline asks for a malaria test and a dengue test first, and, where scrub typhus or leptospirosis is likely and no other cause is found, "
+        },
+        {
+          "text": "empirical doxycycline",
+          "bold": true
+        },
+        {
+          "text": "; a patient with sepsis or organ failure also gets ceftriaxone."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+        "Chrispal A et al. Acute undifferentiated febrile illness in adult hospitalized patients, South India. Trop Doct 2010"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-doxy",
+      "content": [
+        {
+          "text": "Doxycycline covers scrub typhus, spotted fevers and mild leptospirosis, so it is the usual empirical choice once malaria and dengue tests are negative; azithromycin replaces it in pregnancy. "
+        },
+        {
+          "text": "Do not give antimalarials without a positive test",
+          "bold": true
+        },
+        {
+          "text": ", and avoid NSAIDs until dengue is excluded. The details are in the notes \"Scrub typhus, spotted fevers and typhus\", \"Leptospirosis: from monsoon fever to Weil's disease\", \"Dengue: the virus, the three phases, warning signs and tests\" and \"Sepsis and septic shock: the first hour and after\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fa-aufi",
+      "questionId": "q-fa-aufi"
+    },
+    {
+      "type": "summary",
+      "id": "b-fa-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Three questions: who is the host, what was the exposure, which organ."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Examine all the skin, including folds, for an eschar; repeat the examination daily."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Two sets of blood cultures, well filled, before antibiotics; volume drives yield. CRP and procalcitonin support, not decide."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Early illness: antigen and culture tests (malaria test, NS1, blood culture). Antibodies appear after about a week."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Febrile emergencies: cultures, then the first antibiotic within an hour; never wait for a scan. Pain out of proportion means a surgeon now."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "India: malaria, dengue, scrub typhus, leptospirosis, enteric fever; test for malaria and dengue, then empirical doxycycline if scrub or leptospirosis is likely."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fa-host",
+      "stem": "A 45-year-old farmer from a village in Tamil Nadu has 7 days of fever, headache and myalgia after the monsoon. The doctor examining him on admission finds no focus in the chest or abdomen. What should the examination include next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A careful search of the axillae, groin, waistline and popliteal fossae for an eschar"
+        },
+        {
+          "key": "B",
+          "text": "Fundoscopy for Roth spots, since endocarditis is the commonest cause"
+        },
+        {
+          "key": "C",
+          "text": "Nothing more; order a fever panel and wait for results"
+        },
+        {
+          "key": "D",
+          "text": "Examination of the throat for a membrane"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fundoscopy belongs in a full examination, but endocarditis is not the leading cause of monsoon fever in a farmer.",
+          "C": "A panel feels thorough, but antibodies are often negative in the first week; the examination can answer the question today.",
+          "D": "Diphtheria is a real Indian infection, but headache and myalgia after field work point elsewhere."
+        },
+        "whyRight": "Field work after the monsoon makes scrub typhus likely. Its eschar is painless and sits in skin folds; finding it gives the diagnosis and justifies doxycycline at once.",
+        "memoryCues": [
+          "Undress and look in the folds.",
+          "Farmer plus monsoon plus fever: look for the eschar."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Relevant in endocarditis, not the leading cause here.",
+          "C": "Delays a bedside diagnosis.",
+          "D": "Diphtheria; does not fit."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with an Infectious Disease; Approach to the Acutely Ill Infected Febrile Patient"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "approach",
+        "scrub-typhus"
+      ],
+      "teaches": [
+        "b-fa-exam",
+        "b-fa-history"
+      ]
+    },
+    {
+      "id": "q-fa-culture",
+      "stem": "A 60-year-old man with fever and rigors is stable. Which step most increases the chance that his blood culture grows the organism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drawing blood only at the peak of a fever spike"
+        },
+        {
+          "key": "B",
+          "text": "Filling the bottles with an adequate volume, about 20 mL per set, from two separate venepunctures"
+        },
+        {
+          "key": "C",
+          "text": "Sending a single set drawn through his existing cannula"
+        },
+        {
+          "key": "D",
+          "text": "Starting antibiotics first and culturing the next morning"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Timing to the spike is traditional teaching, but bacteraemia is often continuous and volume matters far more.",
+          "C": "One set is convenient, but a single set misses bacteraemia and a cannula sample is often contaminated.",
+          "D": "Treating first feels safe, but even one dose sharply lowers culture yield."
+        },
+        "whyRight": "The volume of blood cultured is the strongest determinant of yield. Two sets from separate sites raise sensitivity and help separate a contaminant from a true pathogen.",
+        "memoryCues": [
+          "Volume wins.",
+          "Two sets, two sites, before the first dose."
+        ],
+        "allOptions": {
+          "A": "Less important than volume.",
+          "B": "Correct.",
+          "C": "Low yield and contamination.",
+          "D": "Lowers yield."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with an Infectious Disease; Approach to the Acutely Ill Infected Febrile Patient"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "blood-culture"
+      ],
+      "teaches": [
+        "b-fa-cultures"
+      ]
+    },
+    {
+      "id": "q-fa-ns1",
+      "stem": "A 22-year-old student in Delhi has had high fever, retro-orbital pain and myalgia for 2 days in October. Which test is most likely to confirm dengue today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dengue IgM ELISA"
+        },
+        {
+          "key": "B",
+          "text": "Dengue NS1 antigen"
+        },
+        {
+          "key": "C",
+          "text": "Widal test"
+        },
+        {
+          "key": "D",
+          "text": "Leptospira IgM ELISA"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "IgM is the familiar dengue test, but it is usually negative before about day 5.",
+          "C": "Widal is often sent with any fever, but it tests for typhoid and is unreliable.",
+          "D": "Leptospirosis is a monsoon fever too, but retro-orbital pain and the city setting point to dengue, and IgM is negative this early."
+        },
+        "whyRight": "NS1 antigen circulates from the first day and is the test of choice in the first 5 days of dengue. IgM is the test after about day 5.",
+        "memoryCues": [
+          "Days 1 to 5: NS1. After day 5: IgM."
+        ],
+        "allOptions": {
+          "A": "Later in illness.",
+          "B": "Correct.",
+          "C": "Typhoid, unreliable.",
+          "D": "Wrong disease and too early."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with an Infectious Disease; Approach to the Acutely Ill Infected Febrile Patient"
+          },
+          {
+            "source": "National Guidelines for Clinical Management of Dengue Fever, NCVBDC"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dengue",
+        "tests"
+      ],
+      "teaches": [
+        "b-fa-rapid",
+        "b-fa-trap-serology"
+      ]
+    },
+    {
+      "id": "q-fa-nf",
+      "stem": "A 52-year-old man with diabetes has fever and severe thigh pain 2 days after a minor scrape. The skin shows only faint redness, but he cannot bear the thigh being touched. BP 92/60 mmHg. What is the most important next step, alongside IV antibiotics?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI of the thigh before any other decision"
+        },
+        {
+          "key": "B",
+          "text": "Urgent surgical exploration and debridement"
+        },
+        {
+          "key": "C",
+          "text": "Elevation and IV cefazolin alone"
+        },
+        {
+          "key": "D",
+          "text": "Doppler for deep vein thrombosis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Imaging feels careful, but it delays surgery and a normal scan does not exclude the disease.",
+          "C": "This is the treatment of simple cellulitis, which does not cause pain out of proportion and shock.",
+          "D": "A painful thigh suggests DVT, but fever, shock and pain beyond the visible signs point to necrotising infection."
+        },
+        "whyRight": "Pain out of proportion with systemic toxicity is necrotising fasciitis until proved otherwise. Survival depends on early surgical debridement; give broad-spectrum antibiotics with clindamycin.",
+        "memoryCues": [
+          "Pain out of proportion: call the surgeon."
+        ],
+        "allOptions": {
+          "A": "Delays surgery.",
+          "B": "Correct.",
+          "C": "Cellulitis treatment.",
+          "D": "Wrong diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with an Infectious Disease; Approach to the Acutely Ill Infected Febrile Patient"
+          },
+          {
+            "source": "IDSA Practice Guidelines for Skin and Soft Tissue Infections, 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "necrotising-fasciitis"
+      ],
+      "teaches": [
+        "b-fa-pearl",
+        "b-fa-syndromes"
+      ]
+    },
+    {
+      "id": "q-fa-mening",
+      "stem": "A 30-year-old woman has fever, severe headache and confusion. She has no papilloedema but a GCS of 11, so a CT is planned before lumbar puncture. Blood cultures have been taken. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for the CT, then do the lumbar puncture, then start antibiotics"
+        },
+        {
+          "key": "B",
+          "text": "Give dexamethasone and IV ceftriaxone now, then do the CT"
+        },
+        {
+          "key": "C",
+          "text": "Start oral amoxicillin and review in the morning"
+        },
+        {
+          "key": "D",
+          "text": "Do the lumbar puncture now, before the CT"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Getting the CSF before antibiotics feels like good microbiology, but the delay costs lives and blood cultures are already taken.",
+          "C": "This is far too weak and too slow for suspected bacterial meningitis.",
+          "D": "A tap gives a fast answer, but with a reduced GCS a scan should come first to look for a mass."
+        },
+        "whyRight": "When CT must come before the tap, give dexamethasone and empirical antibiotics immediately after blood cultures. The CSF can still be interpreted afterwards.",
+        "memoryCues": [
+          "Scan pending? Treat first."
+        ],
+        "allOptions": {
+          "A": "Dangerous delay.",
+          "B": "Correct.",
+          "C": "Inadequate.",
+          "D": "Scan needed first here."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with an Infectious Disease; Approach to the Acutely Ill Infected Febrile Patient"
+          },
+          {
+            "source": "IDSA Practice Guidelines for Bacterial Meningitis, 2004"
+          },
+          {
+            "source": "ESCMID guideline: acute bacterial meningitis, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis"
+      ],
+      "teaches": [
+        "b-fa-trap-ct",
+        "b-fa-emerg-intro"
+      ]
+    },
+    {
+      "id": "q-fa-aufi",
+      "stem": "A 38-year-old woman from rural Odisha has had fever for 6 days in August. She is not pregnant. Malaria RDT and dengue NS1 are negative. Platelets are 1.1 lakh/µL, ALT is mildly raised and no eschar is found. She is stable. What is the most reasonable empirical treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral doxycycline"
+        },
+        {
+          "key": "B",
+          "text": "Artemether-lumefantrine"
+        },
+        {
+          "key": "C",
+          "text": "Oral ibuprofen and wait"
+        },
+        {
+          "key": "D",
+          "text": "IV meropenem"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Malaria is common in Odisha, but the test is negative, and antimalarials should not be given without a positive test.",
+          "C": "Symptom relief feels safe, but NSAIDs are avoided until dengue is fully excluded and scrub typhus or leptospirosis may progress untreated.",
+          "D": "Broad cover feels safe, but she is stable and meropenem does not treat scrub typhus."
+        },
+        "whyRight": "With malaria and dengue tests negative in a monsoon fever, scrub typhus and leptospirosis lead the list. Doxycycline covers both. Absence of an eschar does not exclude scrub typhus.",
+        "memoryCues": [
+          "Malaria and dengue negative in the monsoon: doxycycline."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Test negative.",
+          "C": "Avoid NSAIDs; undertreats.",
+          "D": "Unneeded; misses rickettsiae."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with an Infectious Disease; Approach to the Acutely Ill Infected Febrile Patient"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aufi",
+        "india"
+      ],
+      "teaches": [
+        "b-fa-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fa-three",
+      "front": "The three questions for any febrile patient?",
+      "back": "Who is the host, what was the exposure, which organ is involved.",
+      "sourceBlockId": "b-fa-three",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-eschar",
+      "front": "Where do you look for a scrub typhus eschar?",
+      "back": "Skin folds: axillae, groin, waistline, popliteal fossae, under the breasts.",
+      "sourceBlockId": "b-fa-exam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-volume",
+      "front": "Biggest single factor in blood culture yield?",
+      "back": "The volume of blood cultured (about 20 mL per set in adults, two sets).",
+      "sourceBlockId": "b-fa-cultures",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-pct",
+      "front": "Best use of procalcitonin?",
+      "back": "Deciding when to stop antibiotics in lower respiratory infection and sepsis; it supports, not decides.",
+      "sourceBlockId": "b-fa-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-ns1",
+      "front": "Dengue test by day of illness?",
+      "back": "NS1 in days 1 to 5; IgM ELISA from about day 5.",
+      "sourceBlockId": "b-fa-rapid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-antibody",
+      "front": "Why is a day-2 antibody fever panel misleading?",
+      "back": "Antibodies take about a week to appear; early tests are antigen or culture.",
+      "sourceBlockId": "b-fa-trap-serology",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-hour",
+      "front": "Febrile emergency: the first antibiotic by when?",
+      "back": "Within 1 hour, after blood cultures; do not wait for a scan or a tap.",
+      "sourceBlockId": "b-fa-emerg-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-nf",
+      "front": "Pain out of proportion with fever?",
+      "back": "Necrotising fasciitis until a surgeon has looked; debride, add clindamycin.",
+      "sourceBlockId": "b-fa-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-asplenia",
+      "front": "Fever in a patient with no spleen?",
+      "back": "Overwhelming post-splenectomy infection: ceftriaxone at once (think Capnocytophaga after a dog bite).",
+      "sourceBlockId": "b-fa-syndromes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-aufi5",
+      "front": "Five main causes of acute undifferentiated fever in India?",
+      "back": "Malaria, dengue, scrub typhus, leptospirosis, enteric fever.",
+      "sourceBlockId": "b-fa-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-doxy",
+      "front": "Malaria and dengue negative, monsoon fever, stable: empirical drug?",
+      "back": "Doxycycline (azithromycin in pregnancy).",
+      "sourceBlockId": "b-fa-doxy",
+      "kind": "manual"
+    }
+  ]
+}
