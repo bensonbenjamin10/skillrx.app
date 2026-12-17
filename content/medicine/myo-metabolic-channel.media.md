@@ -59,3 +59,24 @@ through OpenAlex.
 10. Hoffmann syndrome (hypothyroid muscle hypertrophy) in adults.
 11. India block sources: Harinarayan and Joshi, JAPI 2009 (title wording); ICMR-NIN Nutrient Requirements for Indians
     2020 (vitamin D statement).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture checked: S3 sha256 matches; `license_code` "CC BY"; 750 x 509. Source caption confirms potassium
+1.7 mEq/L, HR 110, inverted T (green arrow), prominent U (red arrow); alt, longDescription and caption match.
+
+Confirmed: items 1, 3, 4, 6 (Statland et al., Muscle Nerve 2018, title "Review of the diagnosis and treatment of
+periodic paralysis"), 7 (rebound hyperkalaemia in about 40% given over 90 mmol in 24 h, Manoukian, cited in
+PMC12235673), 8, 10. Consistent with `lytes-potassium` (shift, small doses, propranolol, IV at most 10 mmol/h),
+`thyrotox-causes-diagnosis` (acetazolamide not for TPP, rebound) and `myositis-iim` (anti-HMGCR).
+
+Fixed:
+- `b-mym-tpp-clues`: urine K:creatinine cut-off "under about 2" sat against `lytes-potassium`'s 1.5 mmol/mmol;
+  now "below the renal-loss cut-off of about 1.5 to 2 mmol/mmol".
+- Hyperthyroid row: "myasthenia is more common" was ambiguous; now "also linked with TPP and with myasthenia gravis".
+- Pompe: added cipaglucosidase alfa with miglustat (FDA 2023) to enzyme replacement.
+- Guideline title for Statland 2018 corrected; India source title corrected to "Vitamin D status in India: its
+  implications and remedial measures" (JAPI 2009), shortened to fit the 120-character limit.
+
+Still uncertain: item 2 (ACMG 2006 reference left; a newer one would be better), 5, 9 (the 30 mg threshold), 11
+(ICMR-NIN 2020 vitamin D wording).

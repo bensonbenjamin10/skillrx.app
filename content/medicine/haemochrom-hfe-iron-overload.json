@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "haemochrom-hfe-iron-overload",
+    "title": "Haemochromatosis: HFE iron overload, diagnosis and venesection",
+    "book": "harrisons-21e",
+    "chapter": 414,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Hereditary haemochromatosis",
+      "HFE C282Y",
+      "Iron overload",
+      "Bronze diabetes",
+      "Venesection for iron overload",
+      "Hepcidin deficiency",
+      "Transferrin saturation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3230,
+      "to": 3234
+    },
+    "guidelines": [
+      "EASL Clinical Practice Guidelines on haemochromatosis (J Hepatol 2022)",
+      "ACG Clinical Guideline: hereditary hemochromatosis (Kowdley KV et al, Am J Gastroenterol 2019)",
+      "BSH guideline on the diagnosis and management of HFE haemochromatosis (Fitzsimons EJ et al, 2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-hc-first-test",
+    "q-hc-target"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hc-what",
+      "level": 1,
+      "text": "Iron, hepcidin and the genes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hc-iron",
+      "content": [
+        {
+          "text": "The body has "
+        },
+        {
+          "text": "no way to excrete iron",
+          "bold": true
+        },
+        {
+          "text": ": it loses only about 1 to 2 mg a day in shed cells and blood, and balance is kept at the point of "
+        },
+        {
+          "text": "absorption in the duodenum",
+          "bold": true
+        },
+        {
+          "text": ". The controller is "
+        },
+        {
+          "text": "hepcidin",
+          "bold": true
+        },
+        {
+          "text": ", a liver hormone that binds "
+        },
+        {
+          "text": "ferroportin",
+          "bold": true
+        },
+        {
+          "text": ", the only iron exporter, on gut cells and macrophages, and makes it degrade. Plenty of hepcidin keeps iron in; too little lets iron pour into the blood."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hc-def",
+      "content": [
+        {
+          "text": "Haemochromatosis is inherited hepcidin deficiency",
+          "bold": true
+        },
+        {
+          "text": " (or, rarely, ferroportin that hepcidin cannot block). Iron absorption runs high for decades, transferrin fills up, and the excess, unbound iron settles in the "
+        },
+        {
+          "text": "parenchymal cells of the liver, pancreas, heart, joints, pituitary and skin",
+          "bold": true
+        },
+        {
+          "text": ", where it generates free radicals and scars. Men present from their 40s; women later, protected by menstruation and pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hc-types",
+      "caption": "Types of haemochromatosis",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Gene",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            [
+              {
+                "text": "HFE (type 1)"
+              }
+            ],
+            [
+              {
+                "text": "HFE, C282Y homozygous"
+              }
+            ],
+            [
+              {
+                "text": "Over 80% of cases in people of northern European descent; adult onset; low penetrance"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            [
+              {
+                "text": "Juvenile (type 2)"
+              }
+            ],
+            [
+              {
+                "text": "HJV (haemojuvelin) or HAMP (hepcidin)"
+              }
+            ],
+            [
+              {
+                "text": "Severe; under 30; cardiomyopathy and hypogonadism dominate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            [
+              {
+                "text": "TFR2 (type 3)"
+              }
+            ],
+            [
+              {
+                "text": "Transferrin receptor 2"
+              }
+            ],
+            [
+              {
+                "text": "Like HFE disease, sometimes earlier"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            [
+              {
+                "text": "Ferroportin disease (type 4)"
+              }
+            ],
+            [
+              {
+                "text": "SLC40A1, autosomal dominant"
+              }
+            ],
+            [
+              {
+                "text": "Loss of function: high ferritin, normal or low saturation, iron in macrophages, poor tolerance of venesection. Gain of function: classic overload"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hc-genes-pearl",
+      "content": [
+        {
+          "text": "All the types except ferroportin disease are "
+        },
+        {
+          "text": "autosomal recessive",
+          "bold": true
+        },
+        {
+          "text": ". HFE disease is a "
+        },
+        {
+          "text": "northern European",
+          "bold": true
+        },
+        {
+          "text": " disease: about 1 in 200 people of that descent are C282Y homozygotes, but "
+        },
+        {
+          "text": "most never develop organ damage",
+          "bold": true
+        },
+        {
+          "text": ", so genotype alone is not disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hc-hepcidin",
+      "questionId": "q-hc-hepcidin"
+    },
+    {
+      "type": "heading",
+      "id": "h-hc-clinical",
+      "level": 1,
+      "text": "How it presents",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hc-early",
+      "content": [
+        {
+          "text": "Today most patients are found "
+        },
+        {
+          "text": "before organ damage",
+          "bold": true
+        },
+        {
+          "text": ", from a raised ferritin or transferrin saturation on routine tests, or by family screening. Early complaints are vague: "
+        },
+        {
+          "text": "fatigue, joint pains, low libido",
+          "bold": true
+        },
+        {
+          "text": ". The classic late picture of 'bronze diabetes' with cirrhosis is now uncommon where testing is easy."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hc-organs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-liver",
+          "text": [
+            {
+              "text": "Liver",
+              "bold": true
+            },
+            {
+              "text": ": raised transaminases, hepatomegaly, then "
+            },
+            {
+              "text": "cirrhosis",
+              "bold": true
+            },
+            {
+              "text": " (risk rises steeply with ferritin above 1000 micrograms/L and with alcohol); "
+            },
+            {
+              "text": "hepatocellular carcinoma",
+              "bold": true
+            },
+            {
+              "text": ", mainly once cirrhotic."
+            }
+          ]
+        },
+        {
+          "id": "i-joint",
+          "text": [
+            {
+              "text": "Joints",
+              "bold": true
+            },
+            {
+              "text": ": arthropathy of the "
+            },
+            {
+              "text": "second and third metacarpophalangeal joints",
+              "bold": true
+            },
+            {
+              "text": " (the 'iron fist' handshake hurts), with chondrocalcinosis; it does not improve with venesection."
+            }
+          ]
+        },
+        {
+          "id": "i-panc",
+          "text": [
+            {
+              "text": "Pancreas",
+              "bold": true
+            },
+            {
+              "text": ": diabetes, from beta-cell iron plus hepatic insulin resistance."
+            }
+          ]
+        },
+        {
+          "id": "i-skin",
+          "text": [
+            {
+              "text": "Skin",
+              "bold": true
+            },
+            {
+              "text": ": grey-bronze pigmentation, from melanin more than iron."
+            }
+          ]
+        },
+        {
+          "id": "i-endo",
+          "text": [
+            {
+              "text": "Pituitary",
+              "bold": true
+            },
+            {
+              "text": ": hypogonadotropic hypogonadism with low libido, impotence and osteoporosis."
+            }
+          ]
+        },
+        {
+          "id": "i-heart",
+          "text": [
+            {
+              "text": "Heart",
+              "bold": true
+            },
+            {
+              "text": ": dilated cardiomyopathy and arrhythmias, mostly in juvenile forms."
+            }
+          ]
+        },
+        {
+          "id": "i-inf",
+          "text": [
+            {
+              "text": "Infection",
+              "bold": true
+            },
+            {
+              "text": ": iron-loving organisms such as "
+            },
+            {
+              "text": "Vibrio vulnificus",
+              "bold": true
+            },
+            {
+              "text": " (raw shellfish), Yersinia and Listeria."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hc-joint-trap",
+      "title": "Where people go wrong: the MCP arthritis called rheumatoid",
+      "content": [
+        {
+          "text": "Swollen, painful "
+        },
+        {
+          "text": "second and third MCP joints",
+          "bold": true
+        },
+        {
+          "text": " in a middle-aged man suggest rheumatoid arthritis. In haemochromatosis the joints are bony rather than boggy, inflammatory markers are normal, X-rays show hook-like osteophytes and chondrocalcinosis, and rheumatoid factor and anti-CCP are negative. "
+        },
+        {
+          "text": "Check transferrin saturation and ferritin in any unexplained arthropathy of the second and third MCPs.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hc-alcohol",
+      "content": [
+        {
+          "text": "Iron and alcohol add up.",
+          "bold": true
+        },
+        {
+          "text": " A C282Y homozygote who drinks heavily has a several-fold higher risk of cirrhosis than one who does not, and fatty liver adds to it too. Ask about both at every visit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hc-reverse",
+      "content": [
+        {
+          "text": "What venesection reverses and what it does not: "
+        },
+        {
+          "text": "fatigue, skin colour, liver enzymes and cardiac function",
+          "bold": true
+        },
+        {
+          "text": " usually improve, and early fibrosis can regress. "
+        },
+        {
+          "text": "Arthropathy, established cirrhosis, hypogonadism and usually diabetes do not",
+          "bold": true
+        },
+        {
+          "text": " reverse. The cirrhotic patient keeps HCC surveillance with ultrasound every 6 months even after iron is removed. This is why the disease is worth finding early."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hc-joints",
+      "questionId": "q-hc-joints"
+    },
+    {
+      "type": "heading",
+      "id": "h-hc-dx",
+      "level": 1,
+      "text": "Diagnosis: saturation, ferritin, gene, liver",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hc-tsat",
+      "content": [
+        {
+          "text": "Transferrin saturation (TSAT)",
+          "bold": true
+        },
+        {
+          "text": " is the first and most sensitive test: "
+        },
+        {
+          "text": "above 45%",
+          "bold": true
+        },
+        {
+          "text": " suggests iron overload from increased absorption. "
+        },
+        {
+          "text": "Serum ferritin",
+          "bold": true
+        },
+        {
+          "text": " measures the load: above about "
+        },
+        {
+          "text": "300 micrograms/L in men",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "200 in women",
+          "bold": true
+        },
+        {
+          "text": " is raised. Ferritin alone misleads: it rises with "
+        },
+        {
+          "text": "inflammation, alcohol, fatty liver, the metabolic syndrome and liver injury",
+          "bold": true
+        },
+        {
+          "text": ", usually with a normal saturation."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hc-algo",
+      "title": "Raised ferritin or saturation: the path to a diagnosis",
+      "nodes": [
+        {
+          "id": "n-tsat",
+          "text": "Ferritin raised. Is transferrin saturation above 45%?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-hfe"
+            },
+            {
+              "label": "No",
+              "outcome": "Look for inflammation, alcohol, MASLD or metabolic syndrome, liver injury, malignancy; consider ferroportin disease or aceruloplasminaemia if the ferritin stays high with no cause."
+            }
+          ]
+        },
+        {
+          "id": "n-hfe",
+          "text": "HFE genotype: C282Y homozygous?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-load"
+            },
+            {
+              "label": "C282Y/H63D or no HFE variant",
+              "outcome": "Seek cofactors (alcohol, MASLD); if iron overload is confirmed by MRI, refer for non-HFE gene testing."
+            }
+          ]
+        },
+        {
+          "id": "n-load",
+          "text": "HFE haemochromatosis. Ferritin above 1000 micrograms/L, raised ALT, low platelets or hepatomegaly?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stage the liver: elastography, and biopsy if doubt remains; HCC surveillance if cirrhotic. Start venesection."
+            },
+            {
+              "label": "No",
+              "outcome": "Cirrhosis very unlikely; start venesection without a biopsy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hc-ferritin-trap",
+      "title": "Where people go wrong: a high ferritin is not iron overload",
+      "content": [
+        {
+          "text": "A ferritin of 800 in an overweight man who drinks, with a normal saturation, is almost always "
+        },
+        {
+          "text": "metabolic hyperferritinaemia or alcohol",
+          "bold": true
+        },
+        {
+          "text": ", not haemochromatosis. Venesecting him makes him anaemic without helping. "
+        },
+        {
+          "text": "Check the saturation first",
+          "bold": true
+        },
+        {
+          "text": "; if it is normal, treat the cause."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hc-mri",
+      "kind": "scan",
+      "asset": {
+        "sha256": "0c100a3fec8ad95952afbd2ca023c946e68464b27325469f3550a855fc361c52",
+        "width": 750,
+        "height": 582
+      },
+      "alt": "Axial abdominal MRI, T2-weighted gradient echo: the liver is almost black (yellow arrow), while the spleen is mid-grey (green arrowhead). A bright round cyst sits in the right kidney (star).",
+      "caption": "Iron overload on MRI: a dark liver beside a normal spleen. Parenchymal iron in haemochromatosis darkens the liver and spares the spleen; in transfusional overload the spleen turns dark too. The bright structure is an incidental kidney cyst.",
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI in hereditary haemochromatosis: dark liver, spared spleen (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578537/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2024;16(11):e74091, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hc-genotype",
+      "content": [
+        {
+          "text": "C282Y homozygosity with a raised saturation and ferritin",
+          "bold": true
+        },
+        {
+          "text": " confirms HFE haemochromatosis. "
+        },
+        {
+          "text": "C282Y/H63D",
+          "bold": true
+        },
+        {
+          "text": " compound heterozygotes seldom overload much unless there is a cofactor such as alcohol or fatty liver; "
+        },
+        {
+          "text": "H63D homozygosity",
+          "bold": true
+        },
+        {
+          "text": " and single heterozygotes are not haemochromatosis. "
+        },
+        {
+          "text": "MRI (T2* or R2)",
+          "bold": true
+        },
+        {
+          "text": " measures liver iron without a needle and is the test when the genotype does not explain the iron."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hc-secondary",
+      "content": [
+        {
+          "text": "Not every overload is genetic. "
+        },
+        {
+          "text": "Secondary iron overload",
+          "bold": true
+        },
+        {
+          "text": " comes from "
+        },
+        {
+          "text": "transfusions",
+          "bold": true
+        },
+        {
+          "text": " (each unit carries about 200 to 250 mg of iron), from "
+        },
+        {
+          "text": "ineffective erythropoiesis",
+          "bold": true
+        },
+        {
+          "text": " that suppresses hepcidin even without transfusion (thalassaemia intermedia, sideroblastic and dyserythropoietic anaemias), and, mildly, from chronic liver disease. Iron from transfusion sits first in "
+        },
+        {
+          "text": "macrophages",
+          "bold": true
+        },
+        {
+          "text": " (liver Kupffer cells, spleen) and then spills into parenchyma; these patients are anaemic and cannot be venesected, so they are "
+        },
+        {
+          "text": "chelated",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hc-first-test",
+      "questionId": "q-hc-first-test"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hc-biopsy",
+      "questionId": "q-hc-biopsy"
+    },
+    {
+      "type": "heading",
+      "id": "h-hc-treat",
+      "level": 1,
+      "text": "Venesection, family screening and India",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hc-venesect",
+      "content": [
+        {
+          "text": "Venesection",
+          "bold": true
+        },
+        {
+          "text": " is cheap, safe and effective. Each "
+        },
+        {
+          "text": "500 mL removes about 200 to 250 mg of iron",
+          "bold": true
+        },
+        {
+          "text": ". In the "
+        },
+        {
+          "text": "induction",
+          "bold": true
+        },
+        {
+          "text": " phase it is done weekly (or every one to two weeks), with "
+        },
+        {
+          "text": "haemoglobin checked before each",
+          "bold": true
+        },
+        {
+          "text": " and ferritin every few sessions, until ferritin falls to about "
+        },
+        {
+          "text": "50 to 100 micrograms/L",
+          "bold": true
+        },
+        {
+          "text": "; this can take a year or more. "
+        },
+        {
+          "text": "Maintenance",
+          "bold": true
+        },
+        {
+          "text": " venesection, every 2 to 4 months, then keeps ferritin around "
+        },
+        {
+          "text": "50 to 100",
+          "bold": true
+        },
+        {
+          "text": " and transferrin saturation "
+        },
+        {
+          "text": "below 50%",
+          "bold": true
+        },
+        {
+          "text": ". Do not overshoot into iron deficiency."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hc-other-tx",
+      "content": [
+        {
+          "text": "Where venesection is not possible (anaemia, poor veins, heart failure), "
+        },
+        {
+          "text": "erythrocytapheresis",
+          "bold": true
+        },
+        {
+          "text": " removes red cells more efficiently, and "
+        },
+        {
+          "text": "iron chelation",
+          "bold": true
+        },
+        {
+          "text": " (deferasirox) is a last choice. "
+        },
+        {
+          "text": "Proton pump inhibitors",
+          "bold": true
+        },
+        {
+          "text": " reduce iron absorption and can cut the number of maintenance sessions. Advise: no iron or vitamin C supplements, keep alcohol low (none if there is fibrosis), no raw shellfish. A normal diet is otherwise fine."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hc-overshoot-trap",
+      "title": "Where people go wrong: venesecting into iron deficiency",
+      "content": [
+        {
+          "text": "Once ferritin is down, a fixed schedule of venesection continued out of habit drives the patient into "
+        },
+        {
+          "text": "iron deficiency",
+          "bold": true
+        },
+        {
+          "text": ", with fatigue and, paradoxically, still lower hepcidin and more absorption. Check ferritin regularly, stop when it reaches the target, and space maintenance sessions by the ferritin, not the calendar."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hc-target",
+      "questionId": "q-hc-target"
+    },
+    {
+      "type": "india",
+      "id": "b-hc-india",
+      "content": [
+        {
+          "text": "HFE C282Y is "
+        },
+        {
+          "text": "rare in Indians",
+          "bold": true
+        },
+        {
+          "text": ": studies from Indian liver and haematology centres have found it in almost no patients with chronic liver disease. So in India, "
+        },
+        {
+          "text": "iron overload is mostly secondary",
+          "bold": true
+        },
+        {
+          "text": ": transfusion in "
+        },
+        {
+          "text": "thalassaemia major",
+          "bold": true
+        },
+        {
+          "text": " (India has the largest number of children with it in the world) and other transfusion-dependent anaemias, treated by "
+        },
+        {
+          "text": "chelation",
+          "bold": true
+        },
+        {
+          "text": ", not venesection. A raised ferritin in an Indian adult is far more often fatty liver, alcohol or inflammation. When an Indian patient has true primary overload with a raised saturation, think of "
+        },
+        {
+          "text": "non-HFE genes",
+          "bold": true
+        },
+        {
+          "text": " (haemojuvelin, TFR2, ferroportin) and confirm with MRI."
+        }
+      ],
+      "sources": [
+        "Thakur V et al, C282Y HFE mutation absent in Indian chronic liver disease, J Gastroenterol Hepatol 2004",
+        "EASL Clinical Practice Guidelines on haemochromatosis (J Hepatol 2022)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hc-family",
+      "content": [
+        {
+          "text": "First-degree adult relatives",
+          "bold": true
+        },
+        {
+          "text": " (above all siblings, who have a 1 in 4 chance of being homozygous) should be offered "
+        },
+        {
+          "text": "HFE genotyping, ferritin and transferrin saturation",
+          "bold": true
+        },
+        {
+          "text": ". Children of a homozygote are usually heterozygotes; testing the other parent's genotype first can save testing the children. Population screening is not recommended."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hc-india",
+      "questionId": "q-hc-india"
+    },
+    {
+      "type": "summary",
+      "id": "b-hc-summary",
+      "points": [
+        {
+          "id": "p-hepcidin",
+          "text": [
+            {
+              "text": "Haemochromatosis is hepcidin deficiency: high iron absorption, parenchymal overload."
+            }
+          ]
+        },
+        {
+          "id": "p-hfe",
+          "text": [
+            {
+              "text": "HFE C282Y homozygosity is the common form in northern Europeans; low penetrance. Rare in Indians."
+            }
+          ]
+        },
+        {
+          "id": "p-organs",
+          "text": [
+            {
+              "text": "Liver (cirrhosis, HCC), MCP 2 and 3 arthropathy, diabetes, bronze skin, hypogonadism, heart."
+            }
+          ]
+        },
+        {
+          "id": "p-tests",
+          "text": [
+            {
+              "text": "TSAT above 45% first, then ferritin, then HFE genotype; MRI when the gene does not explain the iron."
+            }
+          ]
+        },
+        {
+          "id": "p-1000",
+          "text": [
+            {
+              "text": "Ferritin above 1000 with raised ALT or low platelets: stage the liver."
+            }
+          ]
+        },
+        {
+          "id": "p-venesect",
+          "text": [
+            {
+              "text": "Venesect weekly to ferritin about 50 to 100, then maintain there with TSAT below 50%."
+            }
+          ]
+        },
+        {
+          "id": "p-family",
+          "text": [
+            {
+              "text": "Screen first-degree relatives, siblings first."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hc-hepcidin",
+      "stem": "What is the central mechanism of iron overload in HFE haemochromatosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excess hepcidin blocking ferroportin"
+        },
+        {
+          "key": "B",
+          "text": "Inappropriately low hepcidin, so ferroportin keeps exporting iron"
+        },
+        {
+          "key": "C",
+          "text": "Failure of the kidney to excrete iron"
+        },
+        {
+          "key": "D",
+          "text": "Increased red cell destruction releasing haem iron"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hepcidin and ferroportin are the right pair, but high hepcidin traps iron in cells: that is anaemia of inflammation.",
+          "C": "The kidney feels like the organ that should clear an excess, but the body has no regulated iron excretion at all.",
+          "D": "Haemolysis moves iron around but is not the cause of haemochromatosis."
+        },
+        "whyRight": "HFE mutations blunt the liver's sensing of iron, so hepcidin stays low for the iron load. Ferroportin on duodenal cells and macrophages is not degraded and keeps exporting iron into plasma.",
+        "memoryCues": [
+          "Low hepcidin, open gate."
+        ],
+        "allOptions": {
+          "A": "Anaemia of inflammation.",
+          "B": "Correct.",
+          "C": "No excretion pathway exists.",
+          "D": "Not the mechanism."
+        },
+        "references": [
+          {
+            "source": "EASL Clinical Practice Guidelines on haemochromatosis, J Hepatol 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemochromatosis",
+        "pathophysiology"
+      ],
+      "teaches": [
+        "b-hc-iron"
+      ]
+    },
+    {
+      "id": "q-hc-joints",
+      "stem": "A 52-year-old man has painful swelling of the second and third MCP joints of both hands for a year. ESR and CRP are normal, rheumatoid factor and anti-CCP negative. X-rays show hook-like osteophytes on the metacarpal heads. What test is most useful next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum uric acid"
+        },
+        {
+          "key": "B",
+          "text": "Transferrin saturation and serum ferritin"
+        },
+        {
+          "key": "C",
+          "text": "Anti-nuclear antibody"
+        },
+        {
+          "key": "D",
+          "text": "HLA-B27"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gout is the commonest crystal arthritis, but it is episodic, inflammatory and favours the big toe, not a fixed MCP pattern.",
+          "C": "ANA screens for lupus, whose arthritis is non-erosive and inflammatory, not osteophytic.",
+          "D": "HLA-B27 belongs to spondyloarthritis, which spares the MCPs."
+        },
+        "whyRight": "Bony, non-inflammatory arthropathy of the second and third MCPs with hook osteophytes is the haemochromatosis pattern. Transferrin saturation and ferritin are the first tests.",
+        "memoryCues": [
+          "Iron fist: MCP 2 and 3, hooks, no inflammation."
+        ],
+        "allOptions": {
+          "A": "Gout.",
+          "B": "Correct.",
+          "C": "Lupus.",
+          "D": "Spondyloarthritis."
+        },
+        "references": [
+          {
+            "source": "EASL Clinical Practice Guidelines on haemochromatosis, J Hepatol 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemochromatosis",
+        "arthropathy"
+      ],
+      "teaches": [
+        "b-hc-organs"
+      ]
+    },
+    {
+      "id": "q-hc-first-test",
+      "stem": "A 48-year-old man has a serum ferritin of 950 micrograms/L found on a health check. What should be done next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start weekly venesection"
+        },
+        {
+          "key": "B",
+          "text": "Measure transferrin saturation"
+        },
+        {
+          "key": "C",
+          "text": "Liver biopsy with iron staining"
+        },
+        {
+          "key": "D",
+          "text": "Start oral deferasirox"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high ferritin looks like iron overload, so removing iron feels right. But ferritin alone is often raised by alcohol, fatty liver or inflammation.",
+          "C": "Biopsy was once the standard for diagnosis; now it is used only to stage the liver in selected patients.",
+          "D": "Chelation is for transfusional overload or when venesection is impossible."
+        },
+        "whyRight": "Transferrin saturation tells increased iron absorption from a ferritin raised for other reasons. Above 45% leads to HFE genotyping; a normal saturation points to metabolic, alcohol-related or inflammatory hyperferritinaemia.",
+        "memoryCues": [
+          "Saturation before gene; gene before needle."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Staging, not diagnosis.",
+          "D": "Not first line."
+        },
+        "references": [
+          {
+            "source": "EASL Clinical Practice Guidelines on haemochromatosis, J Hepatol 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haemochromatosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-hc-tsat"
+      ]
+    },
+    {
+      "id": "q-hc-biopsy",
+      "stem": "A 45-year-old C282Y homozygous man has TSAT 78%, ferritin 620 micrograms/L, normal ALT and no hepatomegaly. Does he need a liver biopsy before treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, every new patient needs one to confirm the diagnosis"
+        },
+        {
+          "key": "B",
+          "text": "No: with ferritin below 1000 and normal ALT, cirrhosis is very unlikely"
+        },
+        {
+          "key": "C",
+          "text": "Yes, because ferritin above 500 means cirrhosis"
+        },
+        {
+          "key": "D",
+          "text": "No, but he needs a cardiac MRI first"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsy used to confirm the diagnosis; the genotype now does that job.",
+          "C": "500 is not the threshold; ferritin above 1000 is where the risk of cirrhosis rises.",
+          "D": "Cardiac iron matters in juvenile and transfusional overload; it is not routine in an adult with modest iron."
+        },
+        "whyRight": "In a C282Y homozygote, ferritin below 1000 micrograms/L with normal ALT and no hepatomegaly makes cirrhosis very unlikely; treat without biopsy.",
+        "memoryCues": [
+          "Under 1000 and normal ALT: no biopsy."
+        ],
+        "allOptions": {
+          "A": "Gene confirms it.",
+          "B": "Correct.",
+          "C": "Wrong cut-off.",
+          "D": "Not routine."
+        },
+        "references": [
+          {
+            "source": "EASL Clinical Practice Guidelines on haemochromatosis, J Hepatol 2022"
+          },
+          {
+            "source": "ACG Clinical Guideline: hereditary hemochromatosis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemochromatosis",
+        "staging"
+      ],
+      "teaches": [
+        "b-hc-algo"
+      ]
+    },
+    {
+      "id": "q-hc-target",
+      "stem": "A 50-year-old man with HFE haemochromatosis started weekly venesection at a ferritin of 1400 micrograms/L. When should induction stop?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When ferritin reaches about 50 to 100 micrograms/L"
+        },
+        {
+          "key": "B",
+          "text": "When ferritin falls below 300 micrograms/L"
+        },
+        {
+          "key": "C",
+          "text": "When transferrin saturation becomes normal for one reading"
+        },
+        {
+          "key": "D",
+          "text": "When haemoglobin falls below 13 g/dL"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "300 is the upper limit of normal, so stopping there feels natural. But the aim is to empty iron stores, which needs a ferritin of about 50 to 100.",
+          "C": "Saturation falls late and fluctuates; ferritin guides induction.",
+          "D": "Haemoglobin is checked to keep the patient safe, not to decide when stores are empty."
+        },
+        "whyRight": "Induction continues until body iron stores are depleted, a ferritin of about 50 to 100 micrograms/L. Maintenance then keeps it there with saturation below 50%.",
+        "memoryCues": [
+          "Empty the store: ferritin 50 to 100."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Stores still full.",
+          "C": "Saturation lags.",
+          "D": "A safety check, not the end point."
+        },
+        "references": [
+          {
+            "source": "EASL Clinical Practice Guidelines on haemochromatosis, J Hepatol 2022"
+          },
+          {
+            "source": "ACG Clinical Guideline: hereditary hemochromatosis 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemochromatosis",
+        "treatment"
+      ],
+      "teaches": [
+        "b-hc-venesect"
+      ]
+    },
+    {
+      "id": "q-hc-india",
+      "stem": "A 30-year-old man from Punjab has transferrin saturation 85%, ferritin 2800 micrograms/L, diabetes and a dilated cardiomyopathy. He has had no transfusions. HFE testing shows no C282Y. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Juvenile (non-HFE) haemochromatosis, such as haemojuvelin disease"
+        },
+        {
+          "key": "B",
+          "text": "Metabolic hyperferritinaemia"
+        },
+        {
+          "key": "C",
+          "text": "The HFE result must be wrong; repeat it"
+        },
+        {
+          "key": "D",
+          "text": "Alcohol-related liver disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Metabolic hyperferritinaemia is the commonest cause of a high ferritin, but its saturation is normal and it does not cause cardiomyopathy.",
+          "C": "HFE haemochromatosis is the familiar form, but in Indians C282Y is rare and a negative test is usually true.",
+          "D": "Alcohol can raise ferritin and saturation a little, but not to this degree with heart failure at 30."
+        },
+        "whyRight": "Severe overload with cardiomyopathy and diabetes before 30, with no C282Y, fits juvenile haemochromatosis (HJV or HAMP). In Indians, non-HFE forms are relatively more important. MRI confirms the iron; genetic testing names the gene.",
+        "memoryCues": [
+          "Young, heart and gonads: juvenile type."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Normal saturation.",
+          "C": "C282Y is rare in Indians.",
+          "D": "Not to this degree."
+        },
+        "references": [
+          {
+            "source": "EASL Clinical Practice Guidelines on haemochromatosis, J Hepatol 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "haemochromatosis",
+        "india"
+      ],
+      "teaches": [
+        "b-hc-types",
+        "b-hc-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hc-hepcidin",
+      "front": "What does hepcidin do?",
+      "back": "Binds ferroportin, the only cellular iron exporter, and makes it degrade, cutting duodenal absorption and macrophage iron release.",
+      "sourceBlockId": "b-hc-iron",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-def",
+      "front": "Haemochromatosis in one line?",
+      "back": "Inherited hepcidin deficiency (or resistance) causing high iron absorption and parenchymal iron overload.",
+      "sourceBlockId": "b-hc-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-ferroportin",
+      "front": "Ferroportin disease (loss of function): the iron pattern?",
+      "back": "High ferritin with normal or low transferrin saturation; iron in macrophages; autosomal dominant; poor tolerance of venesection.",
+      "sourceBlockId": "b-hc-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-c282y",
+      "front": "C282Y homozygotes in northern Europeans: how common, and how many get disease?",
+      "back": "About 1 in 200; most never develop organ damage (low clinical penetrance, more in men).",
+      "sourceBlockId": "b-hc-genes-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-mcp",
+      "front": "Arthropathy pattern in haemochromatosis?",
+      "back": "Second and third MCP joints, hook-like osteophytes, chondrocalcinosis; does not improve with venesection.",
+      "sourceBlockId": "b-hc-organs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-vibrio",
+      "front": "Which infection is a particular danger in iron overload?",
+      "back": "Vibrio vulnificus from raw shellfish (also Yersinia and Listeria).",
+      "sourceBlockId": "b-hc-organs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-reverse",
+      "front": "What does venesection not reverse in haemochromatosis?",
+      "back": "Arthropathy, established cirrhosis, hypogonadism and usually diabetes.",
+      "sourceBlockId": "b-hc-reverse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-hcc",
+      "front": "Cirrhotic haemochromatosis after iron removal: surveillance?",
+      "back": "Ultrasound every 6 months for HCC continues for life.",
+      "sourceBlockId": "b-hc-reverse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-tsat",
+      "front": "First test for suspected haemochromatosis, and its cut-off?",
+      "back": "Transferrin saturation; above 45% suggests overload from increased absorption.",
+      "sourceBlockId": "b-hc-tsat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-1000",
+      "front": "Ferritin threshold for cirrhosis risk in HFE haemochromatosis?",
+      "back": "Above 1000 micrograms/L (especially with raised ALT, low platelets or hepatomegaly): stage the liver.",
+      "sourceBlockId": "b-hc-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-mri",
+      "front": "MRI pattern: HFE haemochromatosis vs transfusional overload?",
+      "back": "HFE: dark liver, spleen spared (parenchymal iron). Transfusion: liver and spleen dark (macrophage iron).",
+      "sourceBlockId": "b-hc-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-h63d",
+      "front": "Does C282Y/H63D cause haemochromatosis?",
+      "back": "Rarely significant overload, and usually only with a cofactor such as alcohol or fatty liver.",
+      "sourceBlockId": "b-hc-genotype",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-ferritin-causes",
+      "front": "Raised ferritin with normal saturation: common causes?",
+      "back": "Metabolic syndrome or MASLD, alcohol, inflammation, liver injury, malignancy.",
+      "sourceBlockId": "b-hc-ferritin-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-500ml",
+      "front": "Iron removed by one 500 mL venesection?",
+      "back": "About 200 to 250 mg.",
+      "sourceBlockId": "b-hc-venesect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-target",
+      "front": "Venesection targets?",
+      "back": "Induction to ferritin about 50 to 100 micrograms/L; maintenance keeps ferritin 50 to 100 and TSAT below 50%.",
+      "sourceBlockId": "b-hc-venesect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-ppi",
+      "front": "Which common drug reduces the need for maintenance venesection?",
+      "back": "A proton pump inhibitor (reduces iron absorption).",
+      "sourceBlockId": "b-hc-other-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hc-india",
+      "front": "Iron overload in India: commonest cause?",
+      "back": "Transfusion (thalassaemia major and other transfusion-dependent anaemias); HFE C282Y is rare.",
+      "sourceBlockId": "b-hc-india",
+      "kind": "manual"
+    }
+  ]
+}

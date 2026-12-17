@@ -58,3 +58,23 @@ note (sha256 grep, 17 Dec 2026). Europe PMC returned 503; found through OpenAlex
 13. India block: "lakhs of rupees a year" for the biologics; Indian lab availability of cell-based assays; the Pandit
     2015 Mult Scler review citation (exact title and authorship).
 14. Alemtuzumab and dimethyl fumarate "not used" in NMOSD (case reports of worsening).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture checked: S3 file sha256 matches; `license_code` "CC BY"; 1533 x 740; source Fig. 4 caption (case 4, T2,
+medulla oblongata, arrows, panels g and h) matches alt and caption. No face, no brand.
+
+Confirmed: items 1, 2 (IPND 2015 core characteristics and MRI table, Wingerchuk Neurology 2015), 3 (Banwell Lancet
+Neurol 2023: core events, supporting features, low-titre rule), 5, 6 (PREVENT HR 0.06), 7 (CHAMPION-NMOSD, Pittock
+Ann Neurol 2023; ravulizumab q8w; FDA March 2024), 8, 9 (RIN-1, Tahara Lancet Neurol 2020), 10 (Kümpfel J Neurol
+2024), 12, 13 (Pandit et al., Mult Scler 2015;21:845, title confirmed on PubMed 25921037), 14. Consistent with
+`msclerosis-diagnosis` (drug trap, atypical syndromes) and `msclerosis-treatment` (early exchange in NMOSD).
+
+Fixed:
+- Lesson case: sensory level "below the umbilicus" (T10) did not fit a T2 to T9 lesion; now "from the nipples down".
+- `b-nmo-choose`: "approvals cover adults only" was wrong for satralizumab (EMA: from 12 years); reworded.
+- `b-nmo-mog-long`: METEOROID (satralizumab in MOGAD) was positive (Roche, April 2026; 68% relapse risk reduction);
+  FDA priority review, decision expected 10 Jan 2027 (roche.com release 10 Sep 2026). Text now says no drug is yet
+  approved for MOGAD and satralizumab is under review. Recheck after January 2027.
+
+Still uncertain: item 4 (MOGAD monophasic share varies by series and follow-up; "about half" kept).

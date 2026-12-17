@@ -50,3 +50,29 @@ reported); the caption says only "a woman with chorea, behaviour change and cogn
 11. India drug list (levosulpiride, prochlorperazine, flunarizine, cinnarizine); the metoclopramide source line cites
     the CDSCO-approved prescribing information generically (the 2013 EMA/2009 FDA warnings are the primary
     sources; reviewer to replace if an Indian regulatory notice is found).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed, no change: MDS 2018 ET definition (isolated bilateral upper-limb action tremor, at least 3 years; ET plus;
+isolated head or voice tremor is not ET); propranolol/primidone first line, VIM DBS and MRgFUS (staged second side
+FDA-approved 2022, wording "one side at a time" kept); botulinum A cleaves SNAP-25, days to onset, about 3 months;
+HTT CAG bands (26 or fewer, 27-35, 36-39, 40+, juvenile above about 60); tominersen phase 3 halted 2021; Sydenham
+(late onset, normal ASO, chorea alone diagnoses ARF, echo plus prophylaxis) consistent with arf-diagnosis and
+arf-management; DSM-5 Tourette; AAN 2019 tics (CBIT first, alpha-2 agonists with ADHD); APA 2020 VMAT2 inhibitors for
+TD; Taly 2007 citation (Medicine 2007;86:112-21) and INASL-ISPGHAN-MDSI 2019. Consistent with pd-diagnosis-mimics
+(DaT scan, Indian dopamine blockers, Wilson work-up) and neuroicu-brain-and-nerves (post-arrest myoclonus, Lance-Adams).
+
+Fixed:
+- HD chorea: added valbenazine (FDA approval for HD chorea, Aug 2023, boxed warning for depression and suicidality;
+  Neurocrine release and FDA label 218390). Text, pearl, card c-mov-tbz, summary p-4, q-mov-tbz distractor.
+- "No treatment slows HD" now "no approved treatment"; added AMT-130 (36-month data Sept 2025; BLA accepted with
+  priority review Nov 2026, PDUFA May 2027; NeurologyLive 2 Nov 2026), worded as "under regulatory review".
+- KF rings in Taly series: "almost all" softened to "most" (exact proportion not verified).
+- India metoclopramide source: unverifiable "CDSCO prescribing information" replaced by FDA 2009 boxed warning and
+  EMA 2013 5-day limit.
+- q-mov-td reference: "AAN 2013 (update 2018)" was wrong (the 2018 update is an author review, not AAN); now AAN 2013.
+- Picture b-mov-hd-image: licence re-read (CC BY), sha256 re-computed and matches; looked at it. Alt and caption said
+  panel B shows the widened horns only and C the "width of the brain"; corrected to the article's two ratios (FH/CC in B,
+  CC/IT against the inner skull in C). Picture is MRI T2 Figure 3 as titled.
+
+Still uncertain: none material.

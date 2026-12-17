@@ -37,3 +37,19 @@ Harrison's 21e ch. 433 (pp. 3381-3384). One picture, no video, no active lesson 
    (commonly cited, check a source); NP-NCD screening at 30+ at Ayushman Arogya Mandirs.
 8. Donepezil in CADASIL (Dichgans 2008): primary outcome negative.
 9. Aspirin and cognition in people without stroke (ASPREE; AAA trial): no benefit.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. VasCog 2014 (Sachdev) and VICCCS 2018 (Skrobot): post-stroke dementia within 6 months; subtypes PSD, SIVaD, multi-infarct, mixed: confirmed.
+2. VaD 15-20%: kept.
+3. Pendlebury and Rothwell 2009: ~10% pre-stroke, ~10% soon after first stroke, >1/3 after recurrent: confirmed.
+4. Hachinski >=7 vascular, <=4 degenerative: confirmed.
+5. Lacune 3-15 mm (STRIVE; STRIVE-2 2023): confirmed.
+6. SPRINT MIND (JAMA 2019): probable dementia not significant; MCI and combined MCI/dementia reduced: confirmed.
+7. ICMR-INDIAB 2023 hypertension 35.5%, diabetes 11.4%: confirmed. FIXED "stroke about a decade younger" (figure varies by source, 10-15 years) -> "at a younger age". IHCI and NP-NCD 30+ screening at Ayushman Arogya Mandirs: confirmed.
+8. Dichgans 2008 donepezil in CADASIL: primary outcome negative: confirmed.
+9. ASPREE: no cognitive benefit of aspirin: confirmed. NICE NG97: ChEI/memantine in VaD only if AD, PDD or DLB suspected: confirmed.
+CADASIL NOTCH3 chr 19, temporal pole/external capsule, GOM; CARASIL HTRA1; Fabry GLA; COL4A1: confirmed.
+
+Picture: looked at it. Dement Neuropsychol 2015 (PMC5619327) Figure 1 caption: upper T1 [a brainstem lesion, b/d lacunes, c white matter hypointensities, e small infarct], lower FLAIR [f anterior temporal, g external capsule, h periventricular, i centrum semiovale]: alt and caption match. CC BY; sha256 matches; 771 x 482.
+Consistent with stroke-secondary-prevention and alz- note.

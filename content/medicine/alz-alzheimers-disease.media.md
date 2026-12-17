@@ -55,3 +55,24 @@ through OpenAlex.
 12. Lancet Commission 2024: 14 risk factors, about 45%; hearing loss and high LDL about 7% each.
 13. Thrombolysis after anti-amyloid therapy: reports of fatal haemorrhage (lecanemab AUR advises against IV thrombolysis).
 14. Reference citations in questions (Gill 2009; Schneider 2005; Rabinovici 2025 donanemab AUR citation details).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. NIA-AA 2024 (Jack et al., Alzheimers Dement 2024): Core 1 list, stages A-D and clinical 0-6, no testing of asymptomatic people in clinical care, IWG 2024 counter-position: confirmed.
+2. Alzheimer's Association BBM guideline (AAIC, July 2025): >=90%/>=75% triage, >=90%/>=90% confirmatory, specialist care, cognitively impaired: confirmed. ADDED: FDA cleared Lumipulse plasma p-tau217/Abeta42 ratio, 16 May 2025, symptomatic adults 55+ (FDA press release).
+3. APOE 3-fold / 8-12-fold: kept (Farrer 1997 range up to ~15).
+4. Gene chromosomes: confirmed.
+5. LASI-DAD 7.4%, 8.8 million (Lee J, Alzheimers Dement 2023;19:2898-912): confirmed. FIXED: NPHCE "plans memory clinics" not supported; now "geriatric clinics and wards at district hospitals and regional geriatric centres; dedicated memory clinics are still few".
+6. MCI 10-15%/yr: kept. FIXED survival: "8 to 10 years after diagnosis" -> "4 to 8 years after diagnosis (about a decade from first symptoms)" (Alzheimer's Association figures).
+7. Amyloid in normal over-70s (Jansen JAMA 2015, ~23-30% at 70-80): FIXED "about a third" -> "roughly a quarter to a third" (trap block and card).
+8. Donepezil/memantine titration, renal dose, NG97 memantine wording: confirmed.
+9. CLARITY AD 27%, 0.45; ARIA-E 12.6%; TRAILBLAZER-ALZ 2 35% iADRS; ARIA-E 24%: confirmed. FIXED MRI schedule: FDA Drug Safety Communication 28 Aug 2025 added an MRI before the 3rd infusion (now before 3rd, 5th, 7th, 14th). FIXED: subcutaneous lecanemab (Leqembi Iqlik) approved in US for maintenance Aug 2025 and for initiation 13 Jul 2026 (FDA). AUR exclusions (>4 microbleeds, siderosis, prior haemorrhage, anticoagulants): confirmed.
+10. ADDED: EU licences (lecanemab April 2025; donanemab CHMP July 2025, EC Sept 2025) restricted to APOE e4 non-carriers/heterozygotes (EMA, Alzheimer's Association news). India: CDSCO marketing authorisation for donanemab (Lilly India, reported 18 Nov 2025, BioSpectrum India); Eisai launched lecanemab in India 3 Aug 2026 (BioSpectrum India, Medical Dialogues). Added one sentence.
+11. Antipsychotic mortality 1.6-1.7 (FDA 2005): confirmed. FIXED: "NICE allows risperidone for up to 6 weeks" was a misattribution; now NG97 reassess at least every 6 weeks + UK licence for risperidone up to 6 weeks in persistent aggression in AD. Brexpiprazole FDA May 2023: confirmed.
+12. Lancet Commission 2024: 14 factors, ~45%, hearing loss and LDL ~7% each: confirmed.
+13. Thrombolysis caution (lecanemab AUR): confirmed.
+14. Question citations: not changed.
+
+Picture: looked at it. Cureus 2025 case (PMC12476828) Figure 5 is axial T2 FLAIR, right posterior occipital cortical ARIA-E after six lecanemab infusions, found on surveillance MRI, patient asymptomatic: caption and alt match. Licence CC BY in S3 JSON; sha256 re-computed and matches; 750 x 903.
+Lesson steps checked (week 8 = before 5th biweekly infusion; >4 microbleed cut-off). Consistent with dlb-, ftd-, vascd- notes.

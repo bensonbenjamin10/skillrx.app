@@ -54,3 +54,27 @@ occipitoparietal EDH with air foci after a domestic pressure-cooker blast (an In
 10. Lesson: EDH 20 mm with 6 mm shift needs evacuation regardless of GCS (BTF surgical guideline 2006: volume over
     30 mL, or thickness 15 mm and shift 5 mm with GCS under 9 and anisocoria; reviewer to check the wording
     "whatever the GCS").
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed, no change: Canadian CT Head Rule (inclusion, exclusions, high and medium risk items); GCS 2014 terms;
+Chesnut 1993 doubling; BTF 4th ed. numbers (SBP by age, ICP 22, CPP 60-70, no steroids, no prophylactic
+hyperventilation or hypothermia, phenytoin 7 days, craniectomy at least 12 x 15 cm, DECRA); CRASH-3 eligibility,
+subgroups and dose (Lancet 2019;394:1713-23); CRASH 2004 about 10,000; Amsterdam 2022 (relative rest 24-48 h, six
+steps, 55%/70% HR bands, persisting symptoms beyond 4 weeks, SCAT6/Child SCAT6 8-12); RESCUE-ICP; MoRTH 2022 figures;
+Gururaj 2002. Consistent with neuroicu-brain-and-nerves (ICP 22, CPP 60-70, hyperventilation as bridge, CRASH).
+
+Fixed:
+- NICE NG232 anticoagulants: the guideline (rec 1.5.13) says "consider" a CT within 8 hours, for anticoagulants and
+  for antiplatelets other than aspirin alone (NICE rationale page; RCEM position statement Oct 2023). Trap, card,
+  summary p-3 and q-tbi-anticoag whyRight now say "consider"; the unsourced "dual antiplatelets" line removed.
+- India: the 2025 cashless scheme is now named and specific (Cashless Treatment of Road Accident Victims Scheme, 2025;
+  MoRTH notification May 2025; up to Rs 1.5 lakh per victim for the first 7 days; NHA implements; Tribune India
+  7 May 2025), with a source added.
+- Lesson st-ct: "surgery whatever the GCS" (the BTF rule for volume over 30 mL) replaced by "thicker than 15 mm with
+  more than 5 mm shift is past the limits for watching".
+- Picture b-tbi-edh-image: licence CC BY re-read, sha256 matches, looked at it. The article does not say "open
+  fracture" or "blast injury" in the caption's sense: a 56-year-old struck by a pressure-cooker lid, minimally
+  displaced parietal fracture, air foci. Caption corrected; arrows match (solid = air, dotted = compressed ventricle).
+
+Still uncertain: none material.

@@ -60,3 +60,24 @@ is used by any other note (sha256 grep, 17 Dec 2026). Europe PMC returned 503; f
 11. FSHD: D4Z4 at 4q35, SMCHD1 in FSHD2; hearing loss and retinal vasculopathy in severe early-onset cases.
 12. LGMD 2018 ENMC nomenclature: R1 calpain-3, R2 dysferlin, R3 to R6 sarcoglycans (alpha, beta, gamma, delta).
 13. GNE myopathy "reported often from India" (Indian series from NIMHANS and others).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Pictures checked: both S3 files' sha256 match; both `license_code` "CC BY". Gowers photo (PMC7752564 Fig 3,
+"Part of Gowers' sign"): looked at it; the face is blurred in the source file itself and the article records
+parental consent, so not identifiable; alt and caption match. Calf photo: no face; anatomy wall poster, no brand;
+alt and caption match.
+
+Confirmed: items 1 to 5, 8 (DMD Care Considerations 2018: steroids before decline, prednisone 0.75 and deflazacort
+0.9 mg/kg/day, ACE inhibitor by 10), 10, 11, 12. Vamorolone FDA Oct 2023 (2 years and over); givinostat FDA March
+2024 (6 and over).
+
+Fixed:
+- `b-myd-steroid`: steroids called "the only drugs proven ... across mutations", which contradicts givinostat
+  (EPIDYS, any mutation) in the table below; now "the best-proven treatment for every mutation".
+- Item 6, delandistrogene row: FDA (14 Nov 2025) added a boxed warning for acute serious liver injury and acute
+  liver failure and removed the non-ambulatory indication; now ambulatory, 4 years and over. EU: CHMP negative
+  opinion July 2025, refused. Row rewritten to say this.
+- Item 7, ataluren: EC decision not to renew, 28 March 2025 (EMA EPAR); date added.
+
+Still uncertain: item 9 (NPRD ₹50 lakh ceiling and NRROID wording not rechecked against the policy text); item 13.

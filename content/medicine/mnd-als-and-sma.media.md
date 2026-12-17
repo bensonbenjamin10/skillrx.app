@@ -48,3 +48,29 @@ the arrowed area reads at 390 px.
     India.
 12. EAN ALS guideline 2024 year; EAN/PNS MMN guideline 2021 (IVIg; steroids may worsen).
 13. Kennedy disease CK "several times normal"; post-polio note (India polio-free certified 2014).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed, no change: Gold Coast 2020 paraphrase; El Escorial/Awaji; split hand; C9orf72 commonest in Europeans; SOD1
+about 2%; PLS 2 to 4 years; riluzole 2-3 months and LFT schedule; tofersen (VALOR NEJM 2022;387:1099-110, FDA
+accelerated approval April 2023, EU 2024, myelitis/radiculitis/raised CSF pressure); NIV thresholds (NICE NG42: FVC
+below 50%, SNIP below 40, PaCO2 above 6 kPa) and Bourke 2006; gastrostomy before FVC below 50%; nusinersen 4 loading
+doses then 4-monthly; Hirayama flexion MRI; Kennedy disease; MMN IVIg (steroids may worsen, EAN/PNS 2021). Citations
+checked: Nalini 2014 monomelic amyotrophy 279 cases (ALS FTD 2014;15:457-65); Gourie-Devi and Nalini 2003 Madras MND
+variant, seven patients (J Neurol Sci 2003;209:13-7).
+
+Fixed:
+- Edaravone: added the failed European phase 3 ADORE trial of daily oral edaravone (Ferrer; topline Jan 2024; full
+  results Lancet Neurol 2026, ALSFRS-R difference 0.78, P = .49) and "application withdrawn in 2019" for the EMA.
+- Long survivors "one in ten" changed to "5 to 10%".
+- India ALS age claim: now sourced and softened ("younger than in Western cohorts, many in their 40s"), citing Nalini
+  et al. J Neurol Sci 2008;272:60-70 (1,153 patients; abstract not retrieved, OpenAlex record checked) and supported by
+  a Himachal cohort (J Neurosci Rural Pract 2018;9:305-11, most onset 40-49).
+- Tofersen in India: "limited to a few centres" changed to "not routinely available" (no CDSCO approval found).
+- Post-polio: "burden before 2014" corrected (last wild case 2011, certified polio-free 2014).
+- Onasemnogene: "under 2 years in most labels" changed to "the US label: under 2 years" (EU label differs).
+- Card c-mnd-c9: C9orf72 commonest in European ancestry; less common in Asian and Indian cohorts.
+- Picture b-mnd-hirayama-image: licence CC BY re-read, sha256 matches, looked at it. Caption matches the article
+  (C5-C7 T2 signal and thin cord neutral; posterior dura forward on flexion). Both arrows are large and read at 390 px.
+
+Still uncertain: the exact mean onset age in Nalini 2008 (abstract not seen); tofersen access in India.

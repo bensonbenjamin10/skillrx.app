@@ -35,3 +35,16 @@ lesson is in `alz-alzheimers-disease`). Kept to the minimum of 30 blocks.
 6. India: DaT SPECT and MIBG availability "limited number of centres" (no source found); haloperidol on NLEM 2022;
    IPS CPG for dementia 2018 (Shaji KS et al.) wording on antipsychotics in Lewy body disease.
 7. DaT scan phase III accuracy (McKeith Lancet Neurol 2007).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. McKeith 2017 core, supportive, indicative, supportive biomarkers; probable (>=2 core, or 1 core + >=1 indicative), possible, never on biomarkers alone: confirmed.
+2. Neuroleptic sensitivity "up to about half" (McKeith BMJ 1992): kept. FIXED "risperidone and olanzapine carry the same risk" -> "carry this risk too" (not shown to be equal).
+3. Prodromal DLB 2020 (MCI-LB criteria; delirium-onset and psychiatric-onset described): confirmed.
+4. Seed amplification and skin p-syn not in 2017 criteria: confirmed.
+5. Isolated RBD ~73.5% at 12 years (Postuma, Brain 2019): confirmed; matches pd-nonmotor-care wording.
+6. India: DaT/MIBG availability sentence kept as general (no source found); haloperidol on NLEM 2022 and IPS CPG 2018 (Shaji KS et al.): confirmed.
+7. McKeith 2007 DaT phase III (sens ~78%, spec ~90%): consistent with "separates well".
+ADDED: pimavanserin is US-approved for PD psychosis only, not DLB (FDA declined dementia-related psychosis, 2021); consistent with pd-nonmotor-care. ADDED levosulpiride to dopamine-blocking antiemetics and QT check for domperidone (block and card), matching pd-treatment-motor. FIXED vague "survival a few years shorter" -> "on average shorter than in AD". NICE NG97 donepezil/rivastigmine for DLB: consistent. One-year rule matches pd-diagnosis-mimics. Delirium cross-reference to neuroicu-brain-and-nerves: no conflict.
+
+Picture: looked at it. Mol Neurodegener 2019;14:5 (PMC6341685) Figure 1: A FP-CIT SPECT grades 0-3 and balanced; B MIBG (heart visible top, absent bottom, arrow); C PSG with EMG bursts in REM: alt and caption match. CC BY; sha256 matches; 788 x 707.

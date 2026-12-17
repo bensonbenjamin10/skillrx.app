@@ -34,3 +34,16 @@ Harrison's 21e ch. 432 (pp. 3378-3380). One picture, no video, no active lesson 
    illiterate patients).
 6. NICE NG97: do not offer cholinesterase inhibitors or memantine for FTD; Boxer 2013 memantine trial citation.
 7. Ducharme 2020 Brain recommendations citation (bvFTD vs psychiatric disorders).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Rascovsky 2011: 3 of 6 for possible; probable adds functional decline and imaging; definite = histopathology or pathogenic mutation: confirmed.
+2. Gorno-Tempini 2011 variants, atrophy sites: confirmed. FIXED "semantic variant nearly always TDP-43" -> "usually TDP-43 (type C)" (block and question; roughly 75-90% in series).
+3. Proportions (TDP ~half, tau most of rest, FUS few; family history ~a third; mutation 10-20%; ~15% MND; up to half of ALS with cognitive/behavioural change): kept as approximate. ADDED: C9orf72 is commonest in people of European descent and less frequent in Asian cohorts (consistent with mnd-als-and-sma, which says "commonest in Europeans").
+4. Survival 6-11 years, FTD-ALS 2-3 years: kept.
+5. Alladi S et al., Neurology 2013;81:1938-44 (648 patients, 4.5 years; also in FTD, VaD and illiterate): confirmed. FIXED "most people are bilingual" -> "many people speak two or more languages".
+6. NICE NG97 (do not offer ChEI or memantine for FTD); Boxer 2013 memantine negative: confirmed.
+7. Ducharme 2020 (Brain): not cited in text; nothing to change.
+
+Picture: looked at it. Cureus 2024 (PMC11374134) Figure 1 caption: T1 axial, bilateral frontal (red) and temporal (yellow) atrophy: matches alt and caption. CC BY; sha256 matches; 750 x 750. Case was language-predominant FTD; caption's general wording is accurate.
+Consistent with pd-diagnosis-mimics (PSP, CBS) and alz- note (logopenic = AD).
