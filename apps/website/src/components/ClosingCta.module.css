@@ -1,9 +1,15 @@
-.section { background: var(--ink); }
-.stack { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
-.title { max-width: 760px; font-size: 30px; }
-@media (min-width: 600px) { .title { font-size: 44px; } }
-@media (min-width: 1024px) { .title { font-size: 48px; } }
-@media (min-width: 1280px) { .title { font-size: 52px; } }
-.sub { font-size: 17px; line-height: 1.55; color: var(--on-ink); }
-@media (min-width: 600px) { .sub { font-size: 18px; } }
-.buttons { width: 440px; max-width: 100%; }
+.section { position: relative; overflow: hidden; background: var(--ink); }
+@media (min-width: 1024px) { .section { padding-block: 110px; } }
+.watermark { width: 280px; height: 280px; right: -100px; bottom: -110px; font-size: 115px; }
+@media (min-width: 600px) { .watermark { width: 460px; height: 460px; right: -140px; bottom: -180px; font-size: 190px; } }
+.stack { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.title {
+  font-family: var(--font-head), sans-serif; font-weight: 700; line-height: 1.08; letter-spacing: -.02em;
+  color: var(--surface); font-size: 44px;
+}
+@media (min-width: 600px) { .title { font-size: 64px; } }
+.sub { max-width: 560px; font-size: 17px; line-height: 1.55; color: var(--on-ink); text-wrap: pretty; }
+.buttons { margin-top: 14px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+/* ui.btn grows along a row; in this column it keeps its own height. */
+.buttons > * { flex: none; }
+@media (min-width: 600px) { .buttons { width: auto; flex-direction: row; gap: 14px; } .buttons > * { padding: 0 28px; } }

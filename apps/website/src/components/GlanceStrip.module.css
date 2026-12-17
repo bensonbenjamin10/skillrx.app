@@ -1,0 +1,23 @@
+.band { background: var(--surface); border-bottom: 1px solid var(--page-border); }
+/* The column of ui.wrap, written out: the facts are the grid's own cells. */
+.grid {
+  margin: 0 auto; padding-block: 0; padding-inline: var(--gutter-phone); list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 600px) { .grid { padding-inline: var(--gutter-portrait); grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* With no live count (the API is down or nothing is live) three facts fill the row; on a phone the last spans it. */
+.three .fact:last-child { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--line); }
+@media (min-width: 600px) { .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .three .fact:last-child { grid-column: auto; border-top: 0; border-left: 1px solid var(--line); } }
+@media (min-width: 1024px) { .grid { padding-inline: max(var(--gutter-tablet), calc((100% - var(--content)) / 2)); } }
+.fact { min-width: 0; padding: 18px 14px; border-top: 1px solid var(--line); }
+.fact:nth-child(-n + 2) { border-top: 0; }
+.fact:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--line); }
+@media (min-width: 600px) {
+  .fact, .fact:nth-child(odd) { padding: 22px 16px; border-top: 0; border-right: 0; border-left: 1px solid var(--line); }
+  .fact:first-child { padding-left: 0; border-left: 0; }
+}
+@media (min-width: 1024px) { .fact, .fact:nth-child(odd) { padding: 28px 24px; } .fact:first-child { padding-left: 0; } }
+.value { display: block; font-family: var(--font-head), sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--ink); }
+@media (min-width: 1024px) { .value { font-size: 24px; } }
+.label { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--text); }
+@media (min-width: 600px) { .label { font-size: 14px; } }
