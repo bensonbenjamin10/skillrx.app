@@ -34,3 +34,14 @@ video, no active lesson (no clinical decision to step through).
 9. Y-Y paradox (Lancet 2004): two men of BMI 22, Indian about twice the body fat (21.2% vs 9.1% reported).
 10. ICMR-INDIAB-17 (2023): generalised obesity 28.6%, abdominal obesity 39.5%.
 11. Indian cut-offs (BMI 23 and 25; waist 90 and 80 cm) as in the consensus statement and ch. 402 note.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: items 1-4, 6-11 against standard sources (Schwartz Endocr Rev 2017; Yajnik and Yudkin Lancet 2004:
+21.2% vs 9.1% at BMI 22.3; Anjana ICMR-INDIAB-17 2023: 28.6% and 39.5%; Misra JAPI 2009). Cut-offs consistent with
+"Obesity: Asian cut-offs, clinical obesity, drugs and surgery".
+Fixed:
+- Item 5: setmelanotide also FDA-approved 19 Mar 2026 for acquired hypothalamic obesity, age 4+ (AJMC, HCPLive,
+  20 Mar 2026); added to `b-obp-testing` and card `c-obp-setmel`, with "not licensed for MC4R loss of function".
+- `b-obp-glp1`: DPP-4 inhibitors keep GLP-1 within its normal range (was "raise only slightly").
+- `b-obp-mono` Prader-Willi: added diazoxide choline for hyperphagia (FDA 2025).

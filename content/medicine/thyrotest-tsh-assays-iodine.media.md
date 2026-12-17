@@ -33,3 +33,16 @@ in the questions teach; a picture of a goitre or a scan would not change how a r
 9. WHO median urinary iodine adequacy: 100-199 micrograms/L in non-pregnant adults and school children; 150-249 in
    pregnancy.
 10. TSH may rise transiently above range during recovery from non-thyroidal illness.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (about 80% of T3 from peripheral deiodination; over 99% bound; T4 half-life about 7 days; ATA 2014);
+2 (log-linear TSH, classic teaching); 3 (amiodarone 37% iodine; early T4 up, T3 down, transient TSH rise in the first
+3 months; ETA 2018); 4 (biotin: streptavidin-biotin assays, falsely low sandwich TSH, falsely high competitive FT4,
+FT3, TRAb; FDA safety communication 2017, updated 2019; stop at least 2 days, longer after doses of 100 mg or more);
+5 (heparin in vitro lipolysis); 6 (phenytoin, carbamazepine); 7 (NGCP 1962, NIDDCP 1992; FSSAI 30 ppm production,
+15 ppm consumer); 8 (NFHS-5 about 94%); 9 (WHO 2007 median UIC 100-199; pregnancy 150-249); 10 (recovery TSH rise).
+Fixed: added the FDA biotin communication to source.guidelines. Consistent with "Hypothyroidism: causes, tests,
+levothyroxine and myxoedema coma" and "Thyrotoxicosis: causes, Graves disease and the work-up" (both say stop biotin
+2 days; same salt standards). Note: question ids q-tt-biotin and q-tt-amio also exist in thyrotox-causes-diagnosis;
+attempts are keyed by topic slug, so no clash in the database, but a future rename to a distinct prefix is tidier.

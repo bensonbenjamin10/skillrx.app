@@ -30,3 +30,24 @@ active lesson (the nitrate rule is a single decision, taught by a trap and a que
    on testosterone for HSDD in postmenopausal women; ospemifene and prasterone availability in India.
 8. Dapoxetine approved in India (on demand); adulterated "herbal" sexual products in India (CDSCO alerts and
    published studies); Indian Psychiatric Society 2017 guideline citations (sexual dysfunction; Dhat syndrome).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: (1) EAU guideline cited as 2025 (with the 2026 limited update; the 2026 update did not change the ED chapter).
+(2) Shockwave sentence: EAU allows low-intensity shockwave therapy for mild vasculogenic ED; the AUA 2018 guideline
+still calls it investigational. AUA 2018 remains current: its "Disorders of Penile Erection" replacement is in draft
+peer review (auanet.org, Dec 2026), not published.
+
+Verify list, checked:
+1. Kept (label doses and kinetics; avanafil 15 to 30 min onset per label).
+2. Confirmed (ACC/AHA: 24 h sildenafil, 48 h tadalafil; avanafil label 12 h; vardenafil 24 h by convention). Nicorandil
+   and riociguat contraindicated (labels).
+3. Kept (EAU/AUA: adequate trial before calling failure).
+4. Confirmed (Princeton III 2012: 3 to 5 METs; two flights of stairs briskly).
+5. Confirmed (IIEF-5 21 or less).
+6. Confirmed (vardenafil label: avoid class IA/III antiarrhythmics, congenital long QT).
+7. Kept as written (2019 Global Consensus; flibanserin premenopausal, bremelanotide on demand); availability phrased
+   "where available".
+8. IPS guidelines confirmed: Avasthi A et al., Indian J Psychiatry 2017;59(Suppl 1):S91 (sexual dysfunction). The
+   Dhat syndrome guideline citation is listed as IPS 2017; exact author list not re-checked (still uncertain).
+   Herbal adulteration kept without a number.

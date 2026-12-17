@@ -34,3 +34,22 @@ active lesson.
    Both read in their Europe PMC abstracts / full text on 17 Dec 2026.
 7. Laser: Nd:YAG preferred on darker skin; eflornithine cream availability in India.
 8. The pill-on-testosterone masking effect and the "test off the pill for 3 months" advice.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+No errors found; no change to the JSON. Checked against the Endocrine Society hirsutism guideline (Martin KA et al., JCEM
+2018;103(4):1233), the 2023 International PCOS guideline and the PMOS rename as used in "The ovarian axis, puberty and
+polycystic ovary syndrome" ("PCOS (PMOS)" matches that note).
+
+Verify list, checked:
+1. Kept as approximate (Harrison's ranges; NCCAH varies by ethnicity, wording "more in some communities" covers it).
+2. Kept (ES 2018 and Harrison: above about 150 to 200 ng/dL suggests tumour; DHEAS for adrenal).
+3. Confirmed (ES CAH 2018: basal under about 200 ng/dL; stimulated above about 1,000 ng/dL). Matches the CAH note.
+4. Confirmed in ES 2018: no testing for local mild hair with regular cycles (1.3); pill first (3.1); add anti-androgen
+   after 6 months (3.5); against monotherapy without contraception (3.2); against flutamide (3.6) and insulin
+   sensitisers (3.9); GnRH agonists only for severe hyperandrogenaemia such as hyperthecosis (3.10).
+5. Confirmed: ES 2018 Table 3, 100 to 200 mg/day in divided doses.
+6. Confirmed: Josyula, Indian J Endocrinol Metab 2024;28(4):391 (PMC11451954); Khare, IJEM 2024;28(3):239 (PMC11288517).
+7. Confirmed: ES 2018 4.2 (long-wavelength Nd:YAG or diode on darker skin) and 4.3 (eflornithine alongside laser).
+   Indian availability of eflornithine not confirmed; "where available" kept.
+8. Kept (Harrison; ES 2018 notes the pill lowers testosterone).

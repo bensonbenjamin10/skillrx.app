@@ -38,3 +38,24 @@ One line per level-1 section: the media it carries, or none and why. 0 pictures,
    card (2022); NMC 2022 notice on conversion therapy as misconduct (after Madras HC, S. Sushma 2021); Supriyo
    Chakraborty v Union of India (2023) on marriage.
 8. HIV prevalence in MSM and transgender women higher than general adults (NACO IBBS 2021; not quoted as a number).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed: (1) India law was out of date. The Transgender Persons (Protection of Rights) Amendment Act 2026 (passed 24 and
+25 Mar, assent 30 Mar, in force 25 May 2026; SCC Online, PRS, Amnesty) removed the right to self-perceived gender
+identity, narrowed the definition, and has the District Magistrate issue the certificate after a CMO-headed medical
+board recommends it; hospitals must report gender-affirming surgery. Supreme Court (W.P.(C) 548/2026): notice 4 May,
+no stay; 15 Dec 2026 interim protection for doctors giving consensual gender-affirming care (SC Observer).
+`b-sg-act`, summary p6, card `c-sg-act` and `q-sg-act` rewritten (answer now D); law flagged as in flux. Sections 3
+(non-discrimination incl. health care) and 15 (health provisions) are not among the amended sections listed.
+(2) `b-sg-gaht`: "a team" changed; WPATH SOC8 needs one qualified professional for adults, a multidisciplinary team for
+adolescents. (3) Cyproterone kept at 10 mg/day or less (SOC8; EMA 2020 meningioma). (4) `q-sg-heart` age 44 to 34 to fit
+"young woman".
+
+Verify list, checked:
+1, 3. Kept (standard figures; AHA SCAD statement 2018). 2. Confirmed (FDA 2013, 10 to 5 mg IR for women).
+4. Confirmed (NFHS-5: 57.0% and 25.0%; GATS-2: 42.4% and 14.2%).
+5. Kept: testosterone under 50 ng/dL; haematocrit act above 54% (SOC8); 3-monthly monitoring in year 1.
+6. Confirmed (SOC8, 2022). 7. NALSA, Navtej, SMILE, TG Plus, NMC 2022 and Supriyo 2023 confirmed; Act updated as above.
+8. Kept without a number. Language reviewed: respectful and clinical.
+Still uncertain: how existing 2019-Act certificates are treated (Union said in Aug 2026 it would not disrupt them).

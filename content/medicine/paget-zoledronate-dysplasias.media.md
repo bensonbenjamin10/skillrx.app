@@ -41,3 +41,18 @@ names (the tibia film carries a side marker "R TK" and "PORTABLE"; no patient id
    cathepsin K features.
 8. Zoledronic acid on NLEM 2022 (check the exact listing, e.g. under anticancer or bone section).
 9. Indian centres reporting HSCT for infantile osteopetrosis (no specific citation given; keep general).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Pictures: both re-downloaded; sha256 and sizes match; S3 .json license_code "CC BY" for both. Looked at both: skull
+film shows the enlarged, patchy cotton-wool vault (no face); tibia film shows the green-arrow tapered front and the
+red-arrow lytic lesion (article: lung carcinoma metastasis, PMC13521002), captions and alt text accurate.
+Confirmed: items 1-7 (Ralston JBMR 2019; Singer JCEM 2014; PRISM/PRISM-EZ; risedronate 30 mg x 2 months,
+alendronate 40 mg x 6 months; zoledronate contraindicated below CrCl 35).
+Fixed:
+- Item 5 / `b-pg-pearl`: Endocrine Society 2014 recommends a bisphosphonate for active disease at risk of future
+  complications (guidelinecentral summary); only the 2019 guideline advises against treating asymptomatic disease to
+  normalise ALP. Pearl now says so.
+- Item 8: NLEM 2022 lists zoledronic acid only as 4 mg injection, section 7.4 (palliative care), tertiary level
+  (NHSRC copy of NLEM 2022). India block reworded.
+- Item 9 kept general (no named centre).

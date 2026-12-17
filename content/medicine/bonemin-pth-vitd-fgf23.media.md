@@ -34,3 +34,15 @@ in the last section). No video, no active lesson (the case runs through the note
 7. India: fluoride limit 1.5 mg/L (BIS IS 10500:2012); NPPCF exists under MoHFW; states named as endemic
    (Rajasthan, Telangana, Andhra Pradesh, Gujarat); genu valgum in children with fluorosis and low calcium.
 8. Tenofovir disoproxil Fanconi syndrome and osteomalacia.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: items 1-6, 8 (Munns 2016; Haffner 2019; burosumab FDA June 2020 for unlocatable/unresectable TIO).
+Consistent with "Hypocalcaemia, hypoparathyroidism and vitamin D deficiency" (same 0.8 correction, 1,25(OH)2D not
+for status, Endocrine Society 2024 no-routine-testing) and the IAP 2021 guideline (Indian Pediatr 2022;59:142-58:
+deficiency below 12 ng/mL, sufficiency above 20 ng/mL; the case's 38 ng/mL is replete by every standard).
+Fixed:
+- Item 7: BIS IS 10500:2012 fluoride acceptable limit is 1.0 mg/L, permissible 1.5 mg/L; India block and source
+  reworded. States (Rajasthan, Telangana, Andhra Pradesh, Gujarat) and NPPCF confirmed.
+- `b-bm-vitd`: added Endocrine Society 2024 advice against routine testing in healthy people.
+- `b-bm-patterns`: 1,25(OH)2D in nutritional deficiency now "Normal, high or low" (low when severe).

@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "genether-cart-aav-crispr",
+    "title": "Gene and cell therapy: AAV vectors, CRISPR for sickle cell and thalassaemia, and CAR-T cells",
+    "book": "harrisons-21e",
+    "chapter": 470,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Gene therapy",
+      "CAR-T cell therapy",
+      "Cytokine release syndrome",
+      "ICANS",
+      "NexCAR19",
+      "Actalycabtagene autoleucel",
+      "AAV gene therapy",
+      "CRISPR gene editing",
+      "Exa-cel",
+      "Casgevy",
+      "Haemophilia gene therapy",
+      "Lentiviral vectors"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3685,
+      "to": 3689
+    },
+    "guidelines": [
+      "Lee DW et al. ASTCT consensus grading for CRS and neurotoxicity. Biol Blood Marrow Transplant 2019",
+      "ICMR National Guidelines for Gene Therapy Product Development and Clinical Trials, 2019",
+      "EBMT/JACIE best practice recommendations for CAR-T cell therapy (Hayden PJ et al., Ann Oncol 2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-gt-aav",
+    "q-gt-crs"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gt-ways",
+      "level": 1,
+      "text": "Three ways to fix a gene, and how they get in",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gt-case",
+      "content": [
+        {
+          "text": "A 19-year-old with "
+        },
+        {
+          "text": "beta-thalassaemia major",
+          "bold": true
+        },
+        {
+          "text": " on monthly transfusions has read that gene therapy is a 'one-time cure' and asks if he should wait for it rather than have a sibling-matched transplant. To answer him you need to know what each therapy does, what it costs the body, and what is available in India."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-table",
+      "caption": "The main kinds of gene and cell therapy",
+      "rowHeaders": true,
+      "columns": [
+        "Approach",
+        "How",
+        "Examples",
+        "Main risk"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**Ex vivo gene addition**",
+            "Patient's own stem or T cells take up a **lentiviral** vector that integrates, then are returned after conditioning",
+            "Beti-cel (thalassaemia), lovo-cel (sickle cell), CAR-T cells",
+            "Conditioning toxicity; **insertional oncogenesis**"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**In vivo gene addition**",
+            "**AAV** vector infused into blood, eye or CSF; stays as an episome in non-dividing cells",
+            "Onasemnogene (SMA), voretigene (RPE65 retinal dystrophy), factor IX gene therapy (haemophilia B)",
+            "Liver inflammation; immune reaction; cannot be repeated"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "**Gene editing**",
+            "CRISPR-Cas9 cuts DNA at a chosen site; base editors change a single letter",
+            "**Exa-cel** (sickle cell, thalassaemia); in vivo editing in trials",
+            "Off-target edits; conditioning for ex vivo use"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Gene silencing",
+            "Antisense oligonucleotides or siRNA lower a protein",
+            "Nusinersen (SMA), inclisiran (LDL), patisiran (ATTR)",
+            "Repeated dosing; injection-site and platelet effects"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gt-pearl",
+      "content": [
+        {
+          "text": "Integrating vectors (lentivirus) last in dividing cells but carry a cancer risk; non-integrating AAV is safer but fades as cells divide.",
+          "bold": true
+        },
+        {
+          "text": " That is why stem cells and T cells get lentivirus, and liver, retina and neurons get AAV."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gt-aav",
+      "level": 1,
+      "text": "AAV and lentiviral gene addition",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gt-aav",
+      "content": [
+        {
+          "text": "AAV vectors carry a small gene (under about 4.7 kb) into the liver, retina, muscle or neurons. Patients with "
+        },
+        {
+          "text": "pre-existing neutralising antibodies",
+          "bold": true
+        },
+        {
+          "text": " to the capsid are excluded, and once given, a person makes antibodies, so it is "
+        },
+        {
+          "text": "one dose for life",
+          "bold": true
+        },
+        {
+          "text": ". Watch the liver: a rise in ALT in the first months signals an immune attack on transduced cells and is treated with "
+        },
+        {
+          "text": "steroids",
+          "bold": true
+        },
+        {
+          "text": " to save expression. In haemophilia B, a single infusion of factor IX gene therapy lets most men stop prophylaxis; factor VIII gene therapy works too but expression tends to wane over years. High systemic doses have caused liver failure and thrombotic microangiopathy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-lenti",
+      "content": [
+        {
+          "text": "Lentiviral vectors integrate into the genome of the patient's own "
+        },
+        {
+          "text": "CD34+ stem cells",
+          "bold": true
+        },
+        {
+          "text": ", so the corrected gene passes to every daughter cell. The price is "
+        },
+        {
+          "text": "myeloablative conditioning",
+          "bold": true
+        },
+        {
+          "text": " (usually busulfan) and a small risk that the insertion switches on an oncogene: early gammaretroviral trials in SCID caused leukaemia, and lovo-cel carries a warning for blood cancers after cases of MDS and AML."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gt-india-haem",
+      "content": [
+        {
+          "text": "India ran its own first-in-human "
+        },
+        {
+          "text": "haemophilia A gene therapy",
+          "bold": true
+        },
+        {
+          "text": " trial at "
+        },
+        {
+          "text": "Christian Medical College, Vellore",
+          "bold": true
+        },
+        {
+          "text": ", funded by the Department of Biotechnology. Men with severe haemophilia A received their own stem cells carrying a lentiviral factor VIII gene; the first five had "
+        },
+        {
+          "text": "no bleeding episodes",
+          "bold": true
+        },
+        {
+          "text": " and no factor use over the follow-up reported in 2024-25. Gene therapy research in India follows the "
+        },
+        {
+          "text": "ICMR National Guidelines for Gene Therapy Product Development and Clinical Trials (2019)",
+          "bold": true
+        },
+        {
+          "text": ", which forbid germline modification; CDSCO approves products under the New Drugs and Clinical Trials Rules 2019. Read more in Reading the clotting screen, and haemophilia."
+        }
+      ],
+      "sources": [
+        "ICMR National Guidelines for Gene Therapy Product Development and Clinical Trials, 2019",
+        "Department of Biotechnology press release on the CMC Vellore haemophilia A gene therapy trial, 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gt-q-aav",
+      "questionId": "q-gt-aav"
+    },
+    {
+      "type": "heading",
+      "id": "h-gt-crispr",
+      "level": 1,
+      "text": "CRISPR for sickle cell disease and thalassaemia",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gt-exacel",
+      "content": [
+        {
+          "text": "Exagamglogene autotemcel (exa-cel)",
+          "bold": true
+        },
+        {
+          "text": " was the first CRISPR medicine approved (UK, November 2023; US, December 2023 for sickle cell disease and January 2024 for transfusion-dependent thalassaemia). The patient's CD34+ cells are edited at the "
+        },
+        {
+          "text": "BCL11A erythroid enhancer",
+          "bold": true
+        },
+        {
+          "text": "; BCL11A normally switches fetal haemoglobin off after birth, so cutting its enhancer "
+        },
+        {
+          "text": "switches HbF back on",
+          "bold": true
+        },
+        {
+          "text": ", which blocks sickling and makes up for missing beta chains. In the pivotal trials more than 9 in 10 patients were free of vaso-occlusive crises, or of transfusions, for at least a year."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gt-exacel-trap",
+      "title": "Where people go wrong: 'gene therapy is a simple infusion'",
+      "content": [
+        {
+          "text": "Ex vivo gene therapy is an autologous transplant. It needs stem cell collection, "
+        },
+        {
+          "text": "busulfan conditioning",
+          "bold": true
+        },
+        {
+          "text": " with weeks of neutropenia and "
+        },
+        {
+          "text": "likely infertility",
+          "bold": true
+        },
+        {
+          "text": " (offer fertility preservation), and a cost in the US of over 2 million dollars. For the boy in the case, a "
+        },
+        {
+          "text": "matched sibling transplant",
+          "bold": true
+        },
+        {
+          "text": " is a proven, available cure in India today."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-india-scd",
+      "content": [
+        {
+          "text": "India has one of the world's largest sickle cell populations, mostly in tribal communities of central and western India. The "
+        },
+        {
+          "text": "National Sickle Cell Anaemia Elimination Mission (2023)",
+          "bold": true
+        },
+        {
+          "text": " screens for carriers and disease; for now hydroxyurea and transplant, not gene therapy, are the tools in reach. Read more in Haemoglobin and sickle cell disease, and Thalassaemias, HbE and methaemoglobinaemia."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gt-q-exacel",
+      "questionId": "q-gt-exacel"
+    },
+    {
+      "type": "heading",
+      "id": "h-gt-cart",
+      "level": 1,
+      "text": "CAR-T cells and their toxicities",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gt-cart",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "CAR-T cell",
+          "bold": true
+        },
+        {
+          "text": " is the patient's own T cell given a synthetic receptor: an antibody fragment that binds a tumour antigen, joined to the CD3-zeta signalling chain and a co-stimulatory domain (CD28 or 4-1BB). It kills any cell with the target, needing no HLA match. "
+        },
+        {
+          "text": "CD19",
+          "bold": true
+        },
+        {
+          "text": " CAR-T cells treat relapsed B-cell ALL and large B-cell, follicular and mantle cell lymphoma; "
+        },
+        {
+          "text": "BCMA",
+          "bold": true
+        },
+        {
+          "text": " CAR-T cells treat myeloma. The patient gets "
+        },
+        {
+          "text": "lymphodepletion",
+          "bold": true
+        },
+        {
+          "text": " (fludarabine and cyclophosphamide), then one infusion."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gt-tox-table",
+      "caption": "The two early CAR-T toxicities (ASTCT grading)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Cytokine release syndrome (CRS)",
+        "ICANS (neurotoxicity)"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Timing",
+            "Usually within the first week",
+            "Usually a few days later, often as CRS settles"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Looks like",
+            "**Fever**, then hypotension and hypoxia; a sepsis picture",
+            "Word-finding trouble, poor handwriting, confusion; seizures and cerebral oedema in severe cases"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Graded by",
+            "Fever plus the worst of hypotension or oxygen need",
+            "**ICE score** (10 points), consciousness, seizures, motor signs, raised ICP"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Treatment",
+            "**Tocilizumab** from grade 2 (or persistent grade 1); add steroids if refractory",
+            "**Dexamethasone**; tocilizumab does not help ICANS alone; levetiracetam prophylaxis is common"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gt-late",
+      "content": [
+        {
+          "text": "Late effects matter too. "
+        },
+        {
+          "text": "B-cell aplasia",
+          "bold": true
+        },
+        {
+          "text": " after CD19 CAR-T leaves the patient with low IgG and sinopulmonary infections: check IgG and give "
+        },
+        {
+          "text": "immunoglobulin replacement",
+          "bold": true
+        },
+        {
+          "text": " if low and infections recur. Cytopenias can last months. Treat fever as sepsis first, because infection and CRS look alike. Rare "
+        },
+        {
+          "text": "T-cell lymphomas",
+          "bold": true
+        },
+        {
+          "text": " arising from the CAR-T product led the FDA to add a boxed warning in 2024."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gt-nexcar",
+      "content": [
+        {
+          "text": "India's first CAR-T product, "
+        },
+        {
+          "text": "NexCAR19 (actalycabtagene autoleucel)",
+          "bold": true
+        },
+        {
+          "text": ", was developed by IIT Bombay and Tata Memorial Centre and approved by "
+        },
+        {
+          "text": "CDSCO in October 2023",
+          "bold": true
+        },
+        {
+          "text": " for relapsed or refractory B-cell lymphoma and B-ALL. It uses a humanised anti-CD19 binder, and the early Indian trials reported mostly low-grade CRS and little severe neurotoxicity. Its price is a fraction of imported CAR-T, which has opened the therapy to Indian patients for the first time. Read more in Acute lymphoblastic leukaemia: diagnosis, risk and treatment."
+        }
+      ],
+      "sources": [
+        "CDSCO approval of actalycabtagene autoleucel (NexCAR19), October 2023",
+        "Jain H et al. ALEXIS-1 phase 1/2 trial of NexCAR19, Tata Memorial Centre (reported at ASH 2023)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gt-q-crs",
+      "questionId": "q-gt-crs"
+    },
+    {
+      "type": "question",
+      "id": "b-gt-q-icans",
+      "questionId": "q-gt-icans"
+    },
+    {
+      "type": "summary",
+      "id": "b-gt-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Lentivirus integrates (stem cells, T cells; oncogenesis risk); AAV stays episomal (liver, eye, neurons; one dose)."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "AAV: exclude neutralising antibodies; steroids for an ALT rise; expression dilutes in growing livers."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Exa-cel: CRISPR cut of the BCL11A enhancer switches HbF on; needs busulfan conditioning."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "CAR-T: CD19 for B-ALL and lymphoma, BCMA for myeloma; lymphodepletion then one infusion."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "CRS: fever, hypotension, hypoxia: tocilizumab. ICANS: ICE score: dexamethasone."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "After CD19 CAR-T: B-cell aplasia, low IgG: immunoglobulin replacement."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "India: NexCAR19 (CDSCO 2023); CMC Vellore lentiviral haemophilia A trial; ICMR 2019 bans germline editing."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gt-aav",
+      "stem": "A 4-year-old with severe haemophilia B is considered for liver-directed AAV factor IX gene therapy, which works well in adults. Why is it not yet used in young children?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AAV genomes stay as episomes, so they are diluted and lost as the growing liver's cells divide"
+        },
+        {
+          "key": "B",
+          "text": "AAV integrates into the genome and is more likely to cause cancer in children"
+        },
+        {
+          "key": "C",
+          "text": "Children cannot make factor IX in the liver"
+        },
+        {
+          "key": "D",
+          "text": "Haemophilia B in children is always mild"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "AAV is mostly non-integrating; it is lentivirus that integrates.",
+          "C": "Factor IX is made in hepatocytes at every age.",
+          "D": "Severity is set by the variant and does not change with age."
+        },
+        "whyRight": "AAV vectors remain as episomes. In a growing liver, hepatocytes divide and the vector is lost, so expression fades, and the patient's new antibodies make redosing impossible.",
+        "memoryCues": [
+          "AAV: episomal, non-dividing cells.",
+          "One dose for life."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "That is lentivirus.",
+          "C": "False.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 470"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "AAV",
+        "haemophilia"
+      ],
+      "teaches": [
+        "b-gt-pearl",
+        "b-gt-aav"
+      ]
+    },
+    {
+      "id": "q-gt-exacel",
+      "stem": "How does exagamglogene autotemcel (exa-cel) treat sickle cell disease?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CRISPR disrupts the BCL11A erythroid enhancer in the patient's stem cells, raising fetal haemoglobin"
+        },
+        {
+          "key": "B",
+          "text": "A lentivirus adds a normal beta-globin gene"
+        },
+        {
+          "key": "C",
+          "text": "CRISPR corrects the HbS point mutation in every red cell"
+        },
+        {
+          "key": "D",
+          "text": "Donor stem cells replace the patient's marrow"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "That is lovo-cel or beti-cel, lentiviral gene addition.",
+          "C": "Exa-cel does not correct the HbS variant; it switches HbF back on. Mature red cells have no nucleus to edit.",
+          "D": "Exa-cel is autologous; there is no donor and no GVHD."
+        },
+        "whyRight": "BCL11A represses gamma-globin after birth. Cutting its erythroid enhancer in autologous CD34+ cells restores HbF, which inhibits sickling and compensates for absent beta chains in thalassaemia.",
+        "memoryCues": [
+          "BCL11A off, HbF on.",
+          "Autologous, with busulfan."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Lentiviral addition.",
+          "C": "Not a correction.",
+          "D": "Not allogeneic."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 470"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CRISPR",
+        "sickle cell"
+      ],
+      "teaches": [
+        "b-gt-exacel"
+      ]
+    },
+    {
+      "id": "q-gt-crs",
+      "stem": "Two days after CD19 CAR-T cells for relapsed large B-cell lymphoma, a man has a temperature of 39.4 C and BP 84/50 mmHg that rises to 104/66 after 1 L of saline. He needs 2 L/min of oxygen. Cultures are sent and broad-spectrum antibiotics started. What else is given now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tocilizumab"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone alone"
+        },
+        {
+          "key": "C",
+          "text": "Noradrenaline infusion and no specific therapy"
+        },
+        {
+          "key": "D",
+          "text": "Rituximab"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids are added for CRS that does not respond to tocilizumab, or for ICANS; first-line for grade 2 CRS is IL-6 blockade.",
+          "C": "His BP responded to fluid; vasopressor need would make it grade 3, and specific therapy is still due.",
+          "D": "Rituximab has no role in CRS."
+        },
+        "whyRight": "Fever with fluid-responsive hypotension and low-flow oxygen is grade 2 CRS (ASTCT). Treat infection in parallel and give tocilizumab 8 mg/kg; add dexamethasone if he does not improve.",
+        "memoryCues": [
+          "CRS: IL-6, tocilizumab.",
+          "Grade 2: hypotension without pressors or low-flow oxygen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Second line for CRS.",
+          "C": "Not enough.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 470"
+          },
+          {
+            "source": "Lee DW et al. ASTCT consensus grading for CRS and neurotoxicity. Biol Blood Marrow Transplant 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CAR-T",
+        "CRS"
+      ],
+      "teaches": [
+        "b-gt-tox-table"
+      ]
+    },
+    {
+      "id": "q-gt-icans",
+      "stem": "On day 6 after CAR-T cells, the CRS has settled. The patient now cannot name objects or write a sentence; his ICE score is 6 of 10 and he is awake. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dexamethasone"
+        },
+        {
+          "key": "B",
+          "text": "Tocilizumab"
+        },
+        {
+          "key": "C",
+          "text": "Haloperidol for delirium"
+        },
+        {
+          "key": "D",
+          "text": "Urgent lumbar puncture before any treatment"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tocilizumab does not cross the blood-brain barrier well and may raise IL-6 in the CSF; it does not treat ICANS without CRS.",
+          "C": "This is not ordinary delirium; sedation hides worsening and does not treat the cause.",
+          "D": "Infection and other causes are excluded in parallel, but treatment must not wait."
+        },
+        "whyRight": "Dysphasia and dysgraphia a few days after CAR-T with an ICE score of 3 to 6 is grade 2 ICANS. Corticosteroids (dexamethasone) are the treatment, with seizure prophylaxis and neurological monitoring.",
+        "memoryCues": [
+          "ICANS: steroids.",
+          "Handwriting is an early sign."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not for isolated ICANS.",
+          "C": "Wrong frame.",
+          "D": "Do not delay."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ch. 470"
+          },
+          {
+            "source": "Lee DW et al. ASTCT consensus grading for CRS and neurotoxicity. Biol Blood Marrow Transplant 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CAR-T",
+        "ICANS"
+      ],
+      "teaches": [
+        "b-gt-tox-table",
+        "b-gt-cart"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gt-vectors",
+      "front": "Lentivirus vs AAV: integration and typical targets?",
+      "back": "Lentivirus integrates (stem cells, T cells). AAV is episomal (liver, retina, neurons).",
+      "sourceBlockId": "b-gt-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-onco",
+      "front": "Main long-term risk of integrating vectors?",
+      "back": "Insertional oncogenesis (leukaemia, MDS).",
+      "sourceBlockId": "b-gt-lenti",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-aavab",
+      "front": "Why can AAV gene therapy be given only once?",
+      "back": "Neutralising antibodies form against the capsid after the first dose.",
+      "sourceBlockId": "b-gt-aav",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-alt",
+      "front": "ALT rises weeks after liver-directed AAV therapy: what do you give?",
+      "back": "Corticosteroids, to protect transgene expression.",
+      "sourceBlockId": "b-gt-aav",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-exacel",
+      "front": "Exa-cel: what is edited and what rises?",
+      "back": "BCL11A erythroid enhancer; fetal haemoglobin.",
+      "sourceBlockId": "b-gt-exacel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-busulfan",
+      "front": "Big cost to the patient of ex vivo gene therapy?",
+      "back": "Myeloablative busulfan conditioning: cytopenias and likely infertility.",
+      "sourceBlockId": "b-gt-exacel-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-car",
+      "front": "Parts of a CAR?",
+      "back": "Antigen-binding antibody fragment, CD3-zeta signalling chain, co-stimulatory domain (CD28 or 4-1BB).",
+      "sourceBlockId": "b-gt-cart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-targets",
+      "front": "CAR-T targets: B-ALL and lymphoma; myeloma?",
+      "back": "CD19; BCMA.",
+      "sourceBlockId": "b-gt-cart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-crs",
+      "front": "CRS vs ICANS: first-line treatment?",
+      "back": "CRS: tocilizumab. ICANS: dexamethasone.",
+      "sourceBlockId": "b-gt-tox-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-ivig",
+      "front": "Recurrent chest infections months after CD19 CAR-T: check and treat?",
+      "back": "IgG level (B-cell aplasia); immunoglobulin replacement.",
+      "sourceBlockId": "b-gt-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gt-nexcar",
+      "front": "India's first CAR-T: name, makers, approval?",
+      "back": "NexCAR19 (actalycabtagene autoleucel); IIT Bombay and Tata Memorial; CDSCO, October 2023.",
+      "sourceBlockId": "b-gt-nexcar",
+      "kind": "manual"
+    }
+  ]
+}

@@ -35,3 +35,12 @@ active lesson.
    children.
 10. NPRD 2021: Centres of Excellence (AIIMS New Delhi, PGIMER Chandigarh, SGPGI Lucknow among them); support up to
     Rs 50 lakh per patient for notified disorders (raised from Rs 20 lakh in 2022).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: items 1-9 (Loeys J Med Genet 2010 revised Ghent and systemic score; 2022 ACC/AHA and ESC 2024: 5.0 cm,
+4.5 cm with risk factors or planned pregnancy, consistent with "Aortic aneurysm and acute aortic syndromes";
+Malfait 2017, 13 types, Beighton 5/6/4; Ong BBEST Lancet 2010; Sillence types, COL1A1/2 85-90%).
+Item 10 confirmed: NPRD support Rs 50 lakh per patient, raised from Rs 20 lakh in Aug 2022 (PIB 2257977); AIIMS New
+Delhi, SGPGI Lucknow, PGIMER Chandigarh are on the MoHFW list of Centres of Excellence (PIB annexure, Aug 2024).
+Fixed: systemic score now gives wrist or thumb sign alone 1 point.

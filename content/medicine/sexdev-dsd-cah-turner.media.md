@@ -35,3 +35,17 @@ identifiable faces; a schematic of the developing ducts would be a redraw, not a
    order of 2019 barring sex-normalising surgery on intersex infants except in life-threatening situations: confirm
    wording and date.
 10. Global DSD update: Lee PA et al., Horm Res Paediatr 2016;85:158-80.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (Turner about 1 in 2,000-2,500 girls; Klinefelter about 1 in 600, matching "Male hypogonadism,
+Klinefelter syndrome and gynaecomastia"); 2 (salt-wasting days 7-21; the CAH note says first 1 to 3 weeks,
+consistent); 3 (17-OHP after 24-48 h; Endocrine Society CAH 2018, Speiser PW et al., JCEM 2018); 4 (Gravholt CH et al.,
+Eur J Endocrinol 2024: GH early, oestrogen from 11-12 years, aortic size index, pregnancy dissection risk);
+5 (gonadoblastoma risk; Lee PA et al., Horm Res Paediatr 2016); 6 (Klinefelter breast cancer and VTE); 7 (PCPNDT
+1994, amended and renamed 2003); 8 (Census 2011 child sex ratio 918); 9 (Madras High Court, Arunkumar and Sreeja,
+April 2019; Tamil Nadu government order, August 2019, barring sex-normalising surgery on intersex infants except in
+life-threatening situations); 10 (Lee 2016 citation).
+Fixed: algorithm branch "46,XX with normal 17-OHP" now reads "normal or only mildly raised", because 17-OHP is often
+moderately raised in 11-beta-hydroxylase deficiency; that outcome now names high 11-deoxycortisol and adds 3-beta-HSD.
+Turner guideline in source.guidelines given its real title and citation.
