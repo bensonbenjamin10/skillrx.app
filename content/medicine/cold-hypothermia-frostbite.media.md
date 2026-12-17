@@ -50,3 +50,19 @@ Europe PMC returned 500 and 504 on 17 Dec 2026, so these were found through Open
 12. Iloprost availability in India (stated as available; check brand availability and access route).
 13. Chilblains: nifedipine for severe or recurrent cases.
 14. Lactate and coagulation statements (clotting normal at 37°C in the lab while the patient is coagulopathic).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed or fixed against sources:
+- Verify 1: the revised Swiss system (Musi et al., Resuscitation 2021, ICAR MEDCOM) stages by AVPU (alert I; voice or confused II; pain or unresponsive with vital signs III; no vital signs IV), drops shivering and temperature bands, and grades risk of arrest. ERC 2025 still prints the original Swiss stages with approximate bands (35-32, 32-28, 28-24, below 24°C). Fixed: table caption names ERC 2025, HT III band now "about 28 to 24°C", and `b-cold-physiology` now describes the revised system.
+- Verify 2: ERC 2025 (Resus Council UK 2025 special circumstances text): up to 3 shocks below 30°C then delay; withhold adrenaline below 30°C; 6 to 10 minute interval at 30 to 35°C. Fixed "double the interval" wording in block, question and card; all ERC 2021 citations updated to ERC 2025.
+- Verify 4: ERC 2025 ECPR transfer criteria add heart rate below 45/min. Fixed in algorithm node n3 and card `c-cold-ecls-ind`.
+- Verify 3: HOPE variables correct; ERC 2025 names HOPE for prognosis. The 10% cut-off is the HOPE derivation/ERC 2021 threshold, kept.
+- Verify 7: WMS 2024 rewarming 37 to 39°C for about 30 min confirmed.
+- Verify 8 and 9: WMS 2024 iloprost within 72 h of injury (not 48 h); tPA within 24 h. Fixed table, question, cards, summary. FDA approval of iloprost (Aurlumyn) Feb 2024 confirmed.
+- Verify 10: WMS 2024 gives no fixed imaging day; imaging row reworded without "days 2 to 4".
+- Verify 12: claim that iloprost is available in India removed (IV iloprost access unverified); now says access varies.
+- Verify 11: NDMA cold wave and frost action plan guidelines exist; year 2021 kept.
+- Pictures: both looked at; S3 `license_code` "CC BY", sha256 matches. ECG source caption: core 28.1°C, Osborn waves augmented after premature atrial beats; caption and alt correct. Frostbite figure: source says right hand, day 1 to 10 months. Fixed alt text: the residual black crust at 3 months is on the thumb tip, not the little finger.
+
+Still uncertain: Verify 6 potassium (no number given, fine), 13, 14 left as written (standard teaching).

@@ -39,3 +39,29 @@ None.
 10. Low-dose morphine for chronic breathlessness: dose examples (2.5 mg IR as needed; 10 mg SR a day) and the mixed
     trial evidence (BEAMS 2022 found no benefit at 1 week in COPD).
 11. MASCC/ESMO antiemetic guideline 2023 citation for the nausea question.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+- WHO cancer pain guideline (dated 2018, published January 2019) is still current; the ladder is kept only as an
+  educational tool, as the note says. WHO's June 2019 withdrawals were the 2011 controlled-substances policy guidance
+  and the 2012 paediatric persisting-pain guideline, not this one (WHO statement, 14 June 2019).
+- Items 1 to 4: conversion table, 25 to 50% cross-tolerance cut, starting dose, one-sixth breakthrough and 20 to 40
+  microgram naloxone titration match ESMO 2018 and UK palliative formularies (BNF, PCF). Fentanyl 12 and 25
+  micrograms/h equivalents are within published ranges.
+- Item 5: Abernethy, Lancet 2010;376:784-93 confirmed. Item 6: Temel, NEJM 2010; survival was longer in the early
+  arm (11.6 vs 8.9 months, secondary outcome); wording corrected (see below). Item 7: Lawlor 2000, 49% reversible.
+- Item 8: NDPS Amendment Act 2014 (in force 1 May 2014) and Rules 2015: six Essential Narcotic Drugs (morphine,
+  fentanyl, methadone, oxycodone, hydrocodone, codeine); RMIs recognised by the State Drug Controller. Item 9: NPPC
+  2012; Kerala policy 2008. Item 10: BEAMS (Ekström, JAMA 2022) no benefit at 1 week in COPD. Item 11: MASCC/ESMO
+  2023 antiemetic update exists.
+- Consistent with delirium-confusion-approach (antipsychotics short-term, do not shorten delirium) and
+  oud-opioid-use-disorder (physical dependence is not a use disorder; titrated naloxone; NDPS 2014 uniform licensing).
+
+Fixed: Temel survival wording; lesson step 2 fentanyl 50 micrograms/h is "two to three times" (was "more than
+three times") the 50 mg need; oral-to-SC "at least double"; breathlessness morphine softened with BEAMS caveat;
+delirium paragraph now puts non-drug care first and says antipsychotics do not shorten delirium (matches the
+delirium note); q-pal-delirium reference NICE NG31 (not about hypercalcaemia) replaced by the Endocrine Society
+hypercalcaemia of malignancy guideline 2022.
+
+Still uncertain: none material.

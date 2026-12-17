@@ -43,3 +43,26 @@ a paper ruler are in frame.
 8. Prevalence of incontinence in older women "about a third".
 9. Gill SS et al., Arch Intern Med 2005;165:808-13 (cholinesterase inhibitors and subsequent anticholinergic
    prescribing).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+- Item 1: AGS Beers 2023 (J Am Geriatr Soc 2023;71:2052-81): sulfonylureas avoided first- or second-line, short-acting
+  if needed; warfarin not first-line unless DOACs contraindicated or barriers; rivaroxaban avoided long term in favour
+  of apixaban; dabigatran with caution; aspirin primary prevention avoid starting, consider deprescribing; PPI beyond
+  8 weeks; sliding-scale insulin.
+- Item 2: STOPP/START v3 (O'Mahony, Eur Geriatr Med 2023;14:625-32): 190 criteria (133 STOPP, 57 START).
+- Item 3: ADA Older Adults standard: below 7.0 to 7.5% healthy, below 8.0% complex/intermediate, no A1C target in
+  very complex/poor health. The note said "8.0 to 8.5%" (older ADA wording); corrected in block and card.
+- Item 4: FDC bans 328 (Sept 2018), 14 (June 2023), 156 (Aug 2024); note wording ("over 300", "more in 2023 and
+  2024") is safe. Item 5: deprescribing.org 25% every 2 weeks. Items 6 to 9: PVR about 200 mL; NPIAP 2016 staging;
+  Braden 18 or less; repositioning individualised (2019 guideline); Gill 2005 confirmed.
+- Picture: re-downloaded the S3 file; sha256 matches (afb0e094...), 1600 x 2072, licence_code "CC BY" in the S3 JSON;
+  article Cureus 2026 Aug 22;18(8):e114973, Figure 1 "recurrent stage 3 sacral pressure injury". Looked at it: red
+  granulating base, small slough patches, dark wound edges, paper ruler, gloved fingertip, gauze; no face, no brand.
+  Alt and caption match what is visible. Register row present.
+
+Fixed: ADA HbA1c targets.
+
+Still uncertain: "about a third of older women" incontinence prevalence (range in studies 25 to 45%; kept as
+"about a third").

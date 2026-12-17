@@ -36,3 +36,30 @@ None.
 7. Liverpool Care Pathway withdrawal (Neuberger review 2013, phased out by July 2014); NICE NG31 2015.
 8. Prolonged grief disorder: DSM-5-TR 12 months, ICD-11 6 months.
 9. ISCCM and IAPC end-of-life position statement 2014 (Mani RK et al., Indian J Crit Care Med) and its updates.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+- Item 1: Common Cause v. Union of India, 9 March 2018, (2018) 5 SCC 1.
+- Item 2: Five-judge bench order of 24 January 2023 (SCC Online summary, 3 Feb 2023): directive signed before two
+  attesting witnesses and attested by a notary or gazetted officer (replaces JMFC countersignature); may be added to
+  digital health records; custodian kept; primary board = treating physician plus at least two subject experts with
+  at least 5 years' experience; secondary board = a CMO nominee plus at least two experts, none from the primary
+  board; each "preferably within 48 hours"; the JMFC is informed (no approval or visit); refusal goes to the High
+  Court under Article 226.
+- New (not in the Verify list): Harish Rana v. Union of India, 11 March 2026 (2026 INSC 222; LiveLaw, SCC Online,
+  ThePrint): first withdrawal under the process; clinically assisted nutrition is medical treatment; CMOs to keep
+  panels for secondary boards; High Courts to have JMFCs receive intimations. Added to the law paragraph and sources.
+  SCC Online also reports a 30-day reconsideration period after both boards concur (waived in that case); not added,
+  as its general application is not clear from the sources read.
+- Item 3: MoHFW/DGHS draft guidelines (2024) still a draft as of March 2026 (SCC Online, ThePrint). Source line says so.
+- Item 4: MHCA 2017 ss 5 to 13 and 115 confirmed; "decriminalised in practice" reworded to the s115 presumption.
+- Item 5: Christakis and Lamont, BMJ 2000 (about 5.3-fold overall); reworded to "often several-fold".
+- Items 6 to 9: anticipatory doses within UK formulary ranges; LCP phased out by July 2014; NICE NG31 December 2015;
+  prolonged grief disorder DSM-5-TR 12 months, ICD-11 6 months; ISCCM/IAPC 2014 statement exists.
+- Item SPIKES (Baile, Oncologist 2000;5:302-11) and NURSE confirmed.
+
+Fixed: 48 hours now "preferably within 48 hours" (block, card, summary); digital health record wording; MHCA s115;
+survival overestimate wording (block and card); Harish Rana 2026 and draft status of MoHFW guidelines added.
+
+Still uncertain: the 30-day reconsideration period from Harish Rana (left out).

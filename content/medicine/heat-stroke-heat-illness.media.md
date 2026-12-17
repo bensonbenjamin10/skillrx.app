@@ -43,3 +43,16 @@ None for this topic.
 11. NPCCHH public advice to stay indoors between noon and 3 pm.
 12. Exercise-associated hyponatraemia consensus (Hew-Butler 2015): drink to thirst; hypertonic saline for
     symptomatic cases.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed or fixed against sources:
+- Verify 6: WMS 2024 heat illness update (AFP summary 2025) defines heat stroke as core above 40°C with CNS dysfunction; NCDC/NPCCHH surveillance FAQ (2024) uses above 40.5°C with CNS dysfunction and heat stress. Added the NPCCHH definition to `b-heat-india`.
+- Verify 3: National Action Plan on Heat Related Illnesses, NPCCHH 2021; reporting on IHIP; daily surveillance from 1 March (MoHFW letter, Feb 2023).
+- Verify 7: NPCCHH *Emergency cooling for severe heat-related illnesses* (March 2024): cool first, transport second; CWI gold standard for exertional heat stroke; stop at 38 to 39°C; antipyretics ineffective; dantrolene not recommended. Note matches.
+- Same NPCCHH document does not prefer CWI in classic heat stroke in the elderly, children or comorbid patients. Fixed `b-heat-methods` row 1, which said immersion is also safe in the elderly. Now consistent with `fever-hyperthermia-antipyretics` (evaporative cooling for frail older patients).
+- WMS citations updated from 2019 to 2024 update.
+- Verify 1, 2, 11, 12: IMD criteria, Ahmedabad 2013, noon to 3 pm advice and Hew-Butler 2015 confirmed as standard.
+- Consistency: antipyretic and dantrolene statements match `fever-hyperthermia-antipyretics` and `tox-approach`.
+
+Still uncertain: Verify 4 (NDMA edition year, cited without year), 5, 8, 10 left as written (standard teaching).

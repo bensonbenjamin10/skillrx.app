@@ -38,3 +38,25 @@ None.
 9. Fever definition in older adults (IDSA 2008: single oral above 37.8 °C, or rise of 1.1 °C over baseline).
 10. Vitamin D: VITAL and D-Health show no fall or fracture prevention in replete community-dwelling adults.
 11. Protein 1.0 to 1.2 g/kg a day for older adults (PROT-AGE 2013; ESPEN).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+- Item 1: UNFPA/IIPS India Ageing Report 2023: about 149 million aged 60+ in 2022 (10.5%), about 20.8% by 2050.
+- Item 2: LASI Wave 1: about 75% of people aged 60+ have at least one chronic disease (MoHFW/PIB release, January
+  2021). The "about a quarter have two or more" figure could not be confirmed from an official LASI source and was
+  replaced by "many have two or more" (block and card).
+- Items 3 and 4: PM-JAY 70+ (Cabinet 11 Sept 2024; Ayushman Vay Vandana card 29 Oct 2024); Elder Line 14567.
+- Item 5: Ellis et al., Cochrane 2017: alive and in own home at 3 to 12 months; "a year later" corrected to
+  "3 to 12 months" (block, summary, card).
+- Items 6 and 7: Fried criteria and cut-offs; CFS 2.0 labels, two-week baseline, not validated under 65 or in
+  stable single disability.
+- Item 8: World Falls Guidelines 2022 algorithm (high-risk features; TUG above 15 s or gait speed below 0.8 m/s =
+  intermediate); exercise 3 times a week, progressive; Sherrington 2019 falls rate down about 23%.
+- Items 9 to 11: IDSA 2008 fever definition; VITAL and D-Health; PROT-AGE 1.0 to 1.2 g/kg.
+
+Fixed: FRID deprescribing no longer called "the single most effective medical change" (trial evidence for
+medication review alone is modest; exercise is the best-proven), now "a core part of every falls plan"; LASI
+multimorbidity figure; CGA time frame.
+
+Still uncertain: none material.

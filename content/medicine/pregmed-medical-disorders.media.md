@@ -52,3 +52,27 @@ None.
 15. Epilepsy: valproate about 10% major malformations; lamotrigine clearance rise; folic acid dose (5 mg in NICE
     guidance for women on antiseizure drugs; varies).
 16. Konar H, Chaudhuri S, J Obstet Gynaecol India 2012 citation for heart disease in pregnancy in India.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1; 2 (ISSHP 2021 75 to 162 mg; ASPRE 150 mg, 62%); 3 (CHAP, NEJM 2022; target 135/85 as ISSHP/NICE);
+4; 5 (Pritchard 4 g IV + 10 g IM, 5 g 4-hourly; RR above 16, urine above 30 mL/h; calcium gluconate; MAGPIE about 58%);
+7 (PROGNOSIS); 8 (MoHFW 2018 GDM guideline, nhm.gov.in: targets FBS 95 and 2-h PP 120, insulin first choice,
+"metformin can be considered after 20 weeks", DIPSI 75 g non-fasting with 2-h 140 at first visit and 24 to 28 weeks,
+postpartum 75 g OGTT at 6 weeks; matches `dm-diagnosis-types`); 11 (RCOG GTG 43, 2022); 12; 14 (RCOG 37a/b; Artemis
+NEJM 2019); 15 (5 mg folic acid matches `epilepsy-drug-treatment`); 10 (Dhanwal 2013, 13.1%).
+MoHFW SBA guidelines permit ANMs, LHVs and SNs to give magnesium sulphate before referral (cited in Reprod Health
+2018, PMC6020005).
+Fixed: levothyroxine increase 25 to 30% -> 20 to 30% (ATA 2017; matches `hypothy-diagnosis-treatment`) in table,
+question, card and summary; subclinical hypothyroidism row now follows ATA's TPO-based rules; transient gestational
+thyrotoxicosis settles by 14 to 18 weeks (not 16 to 20); metformin now "after 20 weeks" per MoHFW 2018; aspirin adds
+FIGO's 150 mg; removed the unverified "IM Pritchard dose" label for the peripheral MoHFW loading dose; later CV risk
+after pre-eclampsia corrected (chronic hypertension about 3 to 4 times, IHD and stroke about 2 times); mWHO class IV
+reworded to the ESC 2025 shared decision approach (pregnancy heart team; Class I), caption now says thresholds are
+ESC 2018; lamotrigine levels "can fall by half or more" (block and card now agree with the question).
+Uncertain: 13, whether ESC 2025 (mWHO 2.0) changed the MS or aortic thresholds could not be read (PDF blocked);
+the table is labelled ESC 2018. 6 and 10: the MoHFW 2014 hypothyroidism screening guideline's exact title and
+universal-TSH wording, and FOGSI 2019's aspirin dose, could not be read online; kept as written (no dose given for FOGSI).
+16 not checked. Consistency: `htn-secondary-emergencies` (labetalol, nifedipine, hydralazine; magnesium) and
+`htn-treatment` (CHAP 140/90, aspirin from 12 weeks) agree; VTE and PPCM points agree with `vte-*` and `cmp-dcm-arvc`.
+No pictures to check.

@@ -45,3 +45,15 @@ None for this topic.
 11. NDPS Act section 64A immunity for volunteering for treatment (small quantity).
 12. Nasha Mukt Bharat Abhiyaan launch year 2020; Tele-MANAS 14416 launched 2022.
 13. Ketamine's status: controlled in India (scheduled under NDPS rules); not stated in detail in the note.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (2014 AHA/ACC NSTE-ACS, Class III against beta-blockers with signs of acute cocaine intoxication); 2 and 3
+(McCord, AHA 2008: benzodiazepines, aspirin, nitrates, CCB or phentolamine; PCI for STEMI; 9 to 12 h observation);
+4 (Mittleman 1999, first-hour peak); 5 (bicarbonate 1 to 2 mEq/kg, matches `tox-approach`); 6; 8 (Dunkley QJM 2003);
+11 (NDPS s.64A); 12 (Nasha Mukt Bharat 15 Aug 2020; Tele-MANAS Oct 2022).
+Fixed: 7, the hyponatraemia row now names both forms (US 100 mL, repeated up to twice; European 150 mL over 20 min).
+Uncertain, left out of the note: a cocaine-specific beta-blocker recommendation in ESC 2023 ACS or the 2025 ACC/AHA ACS
+guideline could not be confirmed from the text (a 2026 review in Medicina attributes the position only to AHA/ACC 2014);
+the note keeps the 2014 attribution. Items 9, 10 and 13 are stated without numbers and were left as written.
+No pictures to check.

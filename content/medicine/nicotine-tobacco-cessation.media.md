@@ -46,3 +46,17 @@ choosing. Found through OpenAlex because Europe PMC returned 500 and 504 on 17 D
 12. NRT patch 21 mg for 10 or more cigarettes a day; 4 mg gum or lozenge if first cigarette within 30 minutes.
 13. Smokeless tobacco cessation evidence: NRT and varenicline (Cochrane) weaker for long-term abstinence.
 14. Bidi tar and carbon monoxide delivery equal to or greater than cigarettes.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (GATS-2: 28.6 / 21.4 / 10.7%); 2 (COTPA s.4 to 7, 100 yards, 85% pictorial warnings from 2016); 3; 4
+(PECA 2019 definition covers heat-not-burn); 5 (NTQLS 1800-11-2356, same digits; mCessation 011-22901701); 6 (FCTC
+ratified 5 Feb 2004; NTCP 2007-08); 7; 8 (Jha NEJM 2013); 9 (EAGLES, 8,144 smokers, Lancet 2016; FDA boxed warning
+removed Dec 2016); 11; 12; 13; 14.
+Fixed: 10, cytisine row: it beat NRT in Walker NEJM 2014 (the note had said "as effective as"); Courtney JAMA 2021
+missed non-inferiority to varenicline narrowly; the ORCA-2 (JAMA 2023) and ORCA-3 cytisinicline trials used 6 or 12
+weeks, now named. Combination pearl softened from "more than doubles" to "roughly doubles" (Cochrane combined
+pharmacotherapy and behavioural support, RR about 1.8 to 2).
+Picture: re-downloaded the S3 file; sha256 matches, 1600 x 1235, licence_code "CC BY" in PMC13671287.1.json. Looked at
+it: lower teeth with brown cervical stains, an arrow at a white, wrinkled lower labial vestibule; no face, no brand.
+The article's own legend (Figure 1, mandibular labial vestibule) matches the title, alt text and caption.
