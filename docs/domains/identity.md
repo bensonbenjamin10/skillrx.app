@@ -410,6 +410,13 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   tests). `APP_ENV` is required with no default; staging and production refuse to boot without all three Twilio keys,
   and `NODE_ENV=production` cannot run as `local`. There is no configurable test code any more: real WhatsApp sign-in
   was confirmed on staging on 11 Dec 2026, so `DEV_VERIFICATION_CODE` was removed from the code and the Railway staging variable deleted.
+- **Store review sign-in** (App Review and Google Play review cannot receive a WhatsApp code). `REVIEW_SIGN_IN_PHONE`
+  (E.164) and `REVIEW_SIGN_IN_CODE` (6 digits, not a repeated or running sequence), both or neither, set only in the
+  server's env: that ONE number signs in with that ONE code and nothing is sent to it. It is never a code for any other
+  number (`adapters/review`, wrapping the real sender). Everything in front of the vendor still applies: a code must be
+  asked for first, and wrong tries lock the number as for a doctor. Each use logs `REVIEW_SIGN_IN_START`,
+  `REVIEW_SIGN_IN_APPROVED` or `REVIEW_SIGN_IN_WRONG` (never the code); boot logs `REVIEW_SIGN_IN_ON`. Unset: off. The
+  number should be one the owner holds and uses for nothing else, since it can never get a real code while set.
 
 ## Clients
 
