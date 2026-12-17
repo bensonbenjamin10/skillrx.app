@@ -49,3 +49,15 @@ brand names. The closed-loop article labels its only figure "Image", hence the t
 8. India block: volvulus belt; younger men; ileosigmoid knotting more frequent; citation Raveenthiran V et al,
    Colorectal Dis 2010 (title "Volvulus of the sigmoid colon"); INDEX-TB 2016.
 9. Postoperative ileus recovery order (small bowel, stomach, colon) and "beyond about 5 days" as a prompt to scan.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+- 1: Bologna 2017 update (ten Broek et al, World J Emerg Surg 2018): non-operative care up to 72 h; water-soluble contrast 50 to 150 mL; contrast in the colon within 4 to 24 h predicts resolution. Kept.
+- 2: WRONG as drafted. The WSES 2021 position paper on SBO in the virgin abdomen (PMC8254282) advises managing it like adhesive SBO: a non-operative trial (water-soluble contrast supported) for most, surgery for peritonitis, strangulation, ischaemia or non-resolution; malignancy about 1 in 10. FIXED: r-virgin row and q-sbo-virgin (stem, options, key now B = non-operative trial with contrast, explanations) rewritten.
+- 4: FIXED: recurrence "whichever way they are treated" changed to "somewhat more often after non-operative care than after surgery".
+- 5: WSES 2023 sigmoid volvulus (Tian et al, PMC10186802): endoscopic detorsion first line when no ischaemia/perforation; recurrence after detorsion alone 43 to 75%; sigmoid colectomy as early as possible, even in the index admission; volvulus belt includes India, young men, M:F about 4:1. Consistent; kept.
+- 6, 7: ASCRS 2021 volvulus/ACPO: caecal volvulus by segmental resection, endoscopic reduction not advised; ACPO supportive care, then neostigmine, then endoscopic decompression, surgery for ischaemia/perforation. Neostigmine 2 mg IV over 3 to 5 min and contraindications are standard (ASGE 2020); kept.
+- 3, 8, 9: kept; Raveenthiran V et al, Colorectal Dis 2010 citation is real.
+- Pictures checked at full size, licences "CC BY" in the S3 JSON, sha256 match. Closed-loop CT: article legend confirms proximal (A) and distal (B) transition points; caption accurate. Volvulus montage: article legend says endoscopy shows viable (V) and gangrenous (G) mucosa and the operative loop is gangrenous. FIXED: alt and caption, which had called it only a twist and a "congested" loop. Panel A shows an abdomen only, no face.
+- Consistency with crc-staging-treatment (stent as a bridge for obstructing left cancer): consistent.

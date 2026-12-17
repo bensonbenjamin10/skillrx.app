@@ -33,3 +33,14 @@
    recurrences, longer healing). Check the exact citation and findings.
 10. ICMR INDEX-TB (2016) advice on Xpert for extrapulmonary samples as applied to fistula tissue.
 11. Rectal prolapse operations named (ventral mesh rectopexy, Delorme's, Altemeier's).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+- 1, 8: standard anatomy and Goodsall exception; kept. q-ar-goodsall (5 o'clock in lithotomy is posterior) checked.
+- 2, 3: ASCRS hemorrhoid guideline is now 2024 (Hawkins et al, Dis Colon Rectum 2024; PMID 38294832): diet and fibre first line; banding the most effective office treatment for grade I to II and selected III; "select patients with thrombosed external hemorrhoids may benefit from early surgical excision" (no 72-hour figure in the guideline). FIXED: references 2018 to 2024; banding scope; thrombosed external wording now "early excision in selected patients, ideally within about 72 hours" (72 h kept as the textbook window).
+- 4, 5: ASCRS fissure guideline is 2023 (AFP 2024 summary): about half of acute fissures heal conservatively; topical nitrate or calcium-channel blocker; botulinum toxin second line; LIS heals at least 88%, with incontinence, mostly minor; anocutaneous flap for high-risk sphincters. FIXED: references 2017 to 2023; "over 9 in 10" to "about 9 in 10"; incontinence wording; "anocutaneous advancement flap".
+- 6, 7: ASCRS 2022 fistula guideline; kept ("about a third").
+- 9: citation confirmed: Shukla NK, Narang R, Nair NG, Radhakrishna S, Satyavati GV. Multicentric randomized controlled clinical trial of Kshaarasootra (Ayurvedic medicated thread) in the management of fistula-in-ano. Indian J Med Res 1991;94:177-85 (PMID 1937599). Source string shortened to fit the 120-character limit. The exact result figures (often quoted as recurrence about 4% vs 11%, longer healing) could not be read from the abstract here: still uncertain; the block states them only qualitatively.
+- q-ar-abscess option B now gives fever and diabetes as the reason for antibiotics (ASCRS 2022: systemic signs, cellulitis, immunosuppression).
+- 10, 11: kept. Consistency with crc-staging-treatment (anal cancer, off-midline fissure biopsy) and ibd-treatment (seton, anti-TNF): consistent.

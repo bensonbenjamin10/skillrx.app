@@ -56,3 +56,36 @@ holds for any PDAC. Europe PMC returned 503; found through OpenAlex as the brief
 14. Zenocutuzumab FDA approval for NRG1 fusion-positive pancreatic cancer (December 2024).
 15. MSI-high in about 1% of PDAC.
 16. Courvoisier: palpable gallbladder found in only a minority of pancreatic head cancers.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked every block, question, lesson step and card against NCCN Pancreatic Adenocarcinoma 2.2025, ESMO 2023, Kyoto
+IPMN (Ohtsuka, Pancreatology 2024), CAPS 2020 and the named trials.
+
+Fixed:
+- Resectability table: removed "first jejunal SMA branch" from locally advanced (not in NCCN 2.2025 head/uncinate
+  criteria); venous locally advanced now "not reconstructable (tumour involvement or occlusion)", as NCCN words it.
+- Second line and tumour profiling: daraxonrasib (RAS(ON) inhibitor) added. RASolute 302 (NEJM 2026): median OS
+  13.2 vs 6.7 months over chemotherapy after one prior line; FDA approval 26 Aug 2026 for previously treated
+  metastatic PDAC. The old "pan-RAS drugs are in phase 3 trials" was out of date.
+- Olaparib restricted to germline BRCA1/2 in the BRCA/PALB2 row and the germline pearl (POLO enrolled gBRCA only;
+  PALB2 is not an olaparib indication).
+- "Fusions" wording widened to "fusions and mutations" (BRAF V600E is a mutation).
+- CAPS surveillance: carriers need an affected first-degree relative.
+- India block: removed the unverified "higher rates in some north-eastern registries" (NCRP 2020 brief does not
+  single out pancreas there).
+
+Picture: opened the original (sha256 matches 70b1c87c...), PMC9689396 open-data JSON licence_code "CC BY",
+762 x 527; panels show hypoenhancing head and tail masses and a dilated duct (yellow arrow). Caption and alt
+match what is visible.
+
+Verify list, confirmed: 1 (SEER about 13%), 5 (Chari 2005), 6, 7 (Kyoto HRS: jaundice with head cyst, enhancing
+nodule 5 mm or more, MPD 10 mm or more, suspicious or positive cytology; WF list incl. growth 2.5 mm/year, new or
+worse diabetes within a year), 9 (37 U/mL; Lewis-negative 5 to 10%), 10 (after fixes), 11, 12 (54.4 vs 35.0),
+13 (PRODIGE 4, NAPOLI-3, MPACT, POLO figures), 14 (zenocutuzumab FDA 4 Dec 2024), 15, 16. NCCN high-risk
+features for neoadjuvant therapy in resectable disease match the text.
+Still uncertain (left as worded, general): 2 (germline yield about 1 in 10; "about half without family history"),
+3 (Indian incidence 1 to 2 per 100,000), 8 (CAPS start ages: familial 50 or 55, carriers 45 or 50; text says
+"usually from 50"; hereditary pancreatitis age 40 is from AGA 2022, not CAPS).
+Consistency: matches panc-chronic (tropical and PRSS1 cancer risk, CA 19-9 and cholestasis), panc-acute (IPMN as a
+cause), biliary-cbd-cholangitis-cancer (CA 19-9 not diagnostic; no percutaneous biopsy of resectable mass).

@@ -38,3 +38,13 @@ from CT to follow-up clinic).
 11. India block: higher share of right-sided disease in Indian series (no specific Indian study cited; Imaeda and Hibi,
     Inflamm Intest Dis 2018, for East versus West); title and year of ICMR-NIN Dietary Guidelines for Indians (2024).
 12. Colovesical fistula more common in men; hysterectomy in most affected women.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+- 2, 4, 5, 6, 8: consistent with Shahedi 2013, Strate 2008, Sharma 2014, ASCRS 2020 (drain abscess over 3 cm; WSES uses 4 to 5 cm), LADIES/DIVERTI. Kept.
+- 7: confirmed against AGA 2021 (Peery et al, Gastroenterology 2021; PMC7878331): selective antibiotics; treat if comorbid/frail, vomiting, CRP over 140 mg/L, WBC over 15 x 10^9/L, fluid collection or long segment on CT; oral amoxicillin-clavulanate or fluoroquinolone plus metronidazole, 4 to 7 days, 10 to 14 if immunosuppressed; no mesalazine, rifaximin or probiotics; nuts and seeds safe; no count-based resection; colonoscopy 6 to 8 weeks, deferred if a good colonoscopy in the past year. FIXED: dropped "cephalosporin" from the oral list, added the AGA CRP/WBC cut-offs and the 10 to 14 day course, "recently" made "in the past year".
+- AVOD (Chabok 2012) and DIABOLO (Daniels 2017): antibiotics did not speed recovery or prevent complications. Confirmed.
+- 10: ACG 2023 (Sengupta et al): colonoscopy in the first 24 hours does not improve outcomes; restrictive transfusion 7 g/dL, 8 with cardiovascular disease. FIXED: algorithm said "colonoscopy within about 24 hours"; now "during the admission, rushing it into 24 hours does not help".
+- 1, 3, 9, 11, 12: textbook-level; left as worded. 11 (Indian right-sided share) has no specific Indian study cited: still uncertain.
+- Consistency with crc-polyps-screening-genetics and ibd-diagnosis (SCAD): no contradiction.

@@ -41,3 +41,12 @@ unreadable.
    right-sided isolated colon ischaemia worse outcome and CTA advised.
 8. India block: rheumatic AF in young adults as an embolic source (GBD India 2018 for RHD burden); citation title.
 9. Picture: confirm at full size that no overlay text is readable as a name.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+- 2: ESVS has issued a 2025 update (Koelemay et al, Eur J Vasc Endovasc Surg 2025;70(2):153-218, PMID 40513642). It reverses the 2017 D-dimer advice: a single lactate or D-dimer is not recommended to confirm or rule out AMI (Rec 31, class III). Urgent CTA in arterial and venous phases regardless of renal function (Rec 33); endovascular-first for CMI (Rec 14); MVT anticoagulation 3 to 6 months, indefinite if idiopathic or permanent risk factor (Rec 52, 56); second look after resection (Rec 40). FIXED: D-dimer sentence replaced; all ESVS 2017 references and the source list updated to ESVS 2025; MVT duration in the algorithm now "indefinitely if idiopathic or with a lasting cause".
+- 1, 3, 4: WSES 2022 (Bala et al, PMC9580452): embolism about half, thrombosis 15 to 25%, NOMI about 20%, venous under 10%; untreated mortality over 50%; CTA without delay despite AKI; immediate broad-spectrum antibiotics; second look within 24 to 48 h; papaverine for NOMI. Consistent; kept.
+- 5: see 2. 6, 7 (ACG 2015 colon ischaemia): kept. 8: Lancet Glob Health 2018;6:e1339 (GBD India CVD) confirmed as a real source for RHD burden.
+- 9: picture checked at full size: S3 JSON licence "CC BY"; sha256 matches; scanner overlays show only truncated "ID: PR..." and study date fragments, no legible name; caption and alt match the article's Figure 2 legend (portal venous gas A, pneumatosis B, SMV gas C and D red arrows, splenic vein gas C blue arrow).
+- Consistency with ibd-mimics-complications (ischaemic colitis at splenic flexure and sigmoid): consistent.

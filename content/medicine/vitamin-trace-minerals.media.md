@@ -54,3 +54,24 @@ access, CC BY) and the PMC S3 copies, as the brief allows. No sha256 already use
 11. Selenosis in seleniferous areas of Punjab (Hoshiarpur and Nawanshahr; Hira et al., Curr Sci 2004).
 12. Fluorosis states and the 1.5 mg/L permissible limit (BIS IS 10500).
 13. Vitamin K 1 mg IM at birth (India: Home Based Newborn Care and facility newborn care guidance).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. EFNS 2010 200 mg IV tds confirmed; `b-vit-glucose-trap` now also names the UK 500 mg tds regimen so it agrees with
+   `aud-alcohol-use-disorder` (which teaches 500 mg tds for treatment, 250 mg daily for prevention).
+2. Stores, 60:1 ratio, jowar/leucine hypothesis: standard teaching, kept.
+3. FIXED: nicotinamide "100 to 300 mg a day" was below treatment dose; now about 300 mg a day in divided doses
+   (100 mg tds) until healed (MSF clinical guidelines; WHO 2000 Pellagra in major emergencies).
+4-5. WHO xerophthalmia (day 1, 2, 14; 200,000 / 100,000 / 50,000 IU) and India's nine-dose schedule confirmed.
+6. CNNS: 17.6% of children 1-4 with serum retinol below 20 ug/dL (PMC8959797); "roughly one in six" kept.
+7. NFHS-5 57.0% / 67.1% anaemia and 94% iodised salt confirmed; matches `ida-iron-deficiency`.
+8. FIXED: Endocrine Society 2024 wording. It advises against routine 25(OH)D screening generally (not only "under
+   75") and does not endorse a target level; reworded.
+9-13. Scurvy dose, 30/15 ppm (FSS regs 2011), NIDDCP 1992, Punjab selenosis, BIS 1.5 mg/L, vitamin K 1 mg IM: consistent
+   with sources, kept.
+
+Pictures: all three re-downloaded from S3, sha256 and sizes match, `license_code` "CC BY", citations match credits.
+FIXED alt and caption of `b-vit-casal-image` (pigment is two bands meeting in a V above the sternum, not a full ring;
+removed the unverifiable collar-shade claim). FIXED `b-vit-bitot-image`: laterality and "foamy" not visible, removed.
+Scurvy picture and caption accurate.

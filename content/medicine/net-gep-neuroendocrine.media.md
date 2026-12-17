@@ -64,3 +64,29 @@ Ga-68 DOTATATE for this image.
 15. CABINET (Chan et al, N Engl J Med 2025) and its FDA approval in 2025; sunitinib pNET (Raymond 2011);
     CAPTEM E2211 (Kunz, J Clin Oncol 2023).
 16. Non-functioning G1 pancreatic NET under 2 cm can be watched (ENETS 2023, NCCN).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked every block, question, lesson step and card against WHO 2019/2022, ENETS 2022-2023 guidance, NCCN
+Neuroendocrine 2025, Endocrine Society 2009 and the named trials.
+
+Fixed:
+- Echo caption: said "the left-sided chambers and valves look normal" and "thickened leaflets that cannot meet";
+  neither is shown, and the source case is multivalvular carcinoid heart disease. Caption now describes only what is
+  visible (immobile tricuspid valve, large right heart, torrential TR).
+- Carcinoid heart screening: "at diagnosis and yearly" reworded to NT-proBNP and echo when the syndrome is diagnosed,
+  then regularly; ENETS 2022 advises yearly echo for non-severe disease.
+- Gastrinoma: high-dose PPI controls acid in "almost every" case, not every case.
+- India block: "one of the largest PRRT experiences in the world" softened to "a large, long-running PRRT experience".
+
+Pictures: opened both originals (sha256 match 2496f2fe... and d16f336d...), PMC13297895 open-data JSON
+licence_code "CC BY", 717 x 502 and 744 x 466. PET panel: red circle on a focal uptake in the pancreatic body,
+CT / PET / fused columns, scanner SUV text only. Captions now match.
+
+Verify list, confirmed: 1, 2, 7 (NETTER-1 entry bar: uptake at least liver), 9, 10 (Cryer 2009 thresholds),
+11 (gastrin over 10x ULN with pH under 2; secretin rise 120 pg/mL or more), 12, 13, 14 (NETTER-1 OS 48.0 vs 36.3,
+NS; NETTER-2 PFS 22.8 vs 8.5, Ki-67 10 to 55%), 15 (CABINET NEJM 2025; FDA approval 26 Mar 2025 for previously
+treated pNET and epNET; Raymond 2011; E2211), 16 (ENETS 2023: watch asymptomatic G1 NF-pNET 2 cm or less).
+Still uncertain (kept general): 3 (CHD frequency a fifth to a half), 5, 8 (cost statements).
+Consistency: matches hypogly-approach (fast criteria), pud-complications (gastrinoma), calcium-hyperparathyroidism
+(MEN1: duodenopancreatic NETs, gastrinoma, insulinoma), pancca-adenocarcinoma (CA 19-9 option D wording).

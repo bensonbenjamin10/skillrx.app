@@ -35,3 +35,16 @@ questions; refeeding, the best case-shaped decision, has its lesson in `malnut-a
 8. American Geriatrics Society 2014 position on feeding tubes in advanced dementia.
 9. ESPEN home enteral nutrition guideline 2020 on blenderised tube feeds.
 10. NG up to 4 to 6 weeks, PEG beyond (NICE CG32 and ESPEN).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+All Verify items consistent with the named sources; no fact changed.
+1. NG pH 5.5 or below and X-ray; whoosh/bubble tests unsafe (NHS Improvement 2016 alert): confirmed.
+2. ESPEN 2023 ICU: PN within 3-7 days when EN contraindicated or inadequate, earlier if severely malnourished:
+   matches `icu-critical-care-essentials` word for word in substance.
+3. ASPEN/SCCM 2016: no routine GRV, or do not hold feeds below 500 mL: confirmed.
+4-5. 3.4 / 4 / 9 kcal/g, 20% emulsion 2 kcal/mL, TG ~400 mg/dL (4.5 mmol/L) threshold: confirmed.
+6-7. ESPEN types 1-3 (Pironi 2016); soybean lipid at or below 1 g/kg/day and cycling for IFALD: confirmed.
+8-10. AGS 2014, ESPEN HEN 2020 blenderised feeds, NG up to 4-6 weeks: confirmed.
+Cross-check: energy 25-30 kcal/kg and refeeding wording agree with `malnut-assessment-refeeding`; protein 1.0-1.5
+here vs 1.2-1.5 for the malnourished there is intentional, not a contradiction. No pictures.
