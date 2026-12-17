@@ -58,9 +58,16 @@ export interface Allowance {
 
 /**
  * Port: the doctor's reading allowance now. Path asks it so that a doctor on free reading cannot set a day longer
- * than they can read (Your weeks, ADR-0018), and so that such a day is laid at what they can read.
+ * than they can read (Your weeks, ADR-0018), and so that such a day is laid at what they can read; and the Library
+ * asks which of its notes are metered (R1-186).
  */
 export interface ReadingAllowance {
   allowance(doctorId: string, now?: Date): Promise<Allowance>;
+  /**
+   * Which notes this doctor's reading is metered in now, by the gate's own rule (`ReadingVerdict.metered`): none with
+   * an open plan, else every note but the ones billing exempts (the taster). One read for any number of notes: the
+   * Library asks once per answer and maps its rows over the predicate (R1-186).
+   */
+  metering(doctorId: string, now?: Date): Promise<(topicSlug: string) => boolean>;
 }
 export const READING_ALLOWANCE = Symbol('READING_ALLOWANCE');

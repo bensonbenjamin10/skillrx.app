@@ -22,6 +22,7 @@ const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): L
   aliases: [],
   part: 5,
   section: 1,
+  metered: true,
   ...o,
 });
 const chapter = (number: number, section: number | null, notes: LibraryNoteRow[] = []) => ({ number, title: `Chapter ${number}`, pages: { from: number, to: number }, section, notes, nearest: null });

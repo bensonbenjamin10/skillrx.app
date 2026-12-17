@@ -14,6 +14,8 @@ export interface BookInput {
   book: BookMap;
   plan: Plan;
   shelf: readonly ShelfEntry[];
+  /** Billing's answer for this doctor now (READING_ALLOWANCE `metering`, read once per answer): is reading `slug` metered? */
+  metered: (slug: string) => boolean;
 }
 
 type Chapter = BookMap['chapters'][number];
@@ -52,6 +54,7 @@ function lay(i: BookInput): Laid {
         aliases: t.aliases,
         part: partOf(c),
         section: c.sectionNumber,
+        metered: i.metered(t.slug),
       };
     });
     byChapter.set(c.number, notes);

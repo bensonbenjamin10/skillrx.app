@@ -53,6 +53,21 @@ export const LibraryNoteRow = LibraryNote.extend({
   part: PartNumber,
   /** The book's section the note's chapter sits in; null in a part that has no sections. */
   section: SectionNumber.nullable(),
+  /**
+   * Billing's answer (R1-186, for the daily-limit screens, D-89): true when reading this note counts against this
+   * doctor's free daily minutes right now, so once they are used up it opens only as far as the doctor had already
+   * read and goes no further (402 `METER_LIMIT` past that, billing.md). False when it never does: the taster (free and
+   * never metered), or every note for a doctor with an open plan or a grant. It says nothing about how much is left
+   * today; that is the meter's (`GET /v1/meter`).
+   *
+   * Defaults to true when a reply leaves it out (a server older than R1-186): the app then never promises free
+   * reading the server may refuse. That costs nothing a doctor can see, because the limit screens follow the meter's
+   * state too, and a doctor with a plan never reaches `limit`; the worst case is the taster drawn behind the limit for
+   * a free doctor who has none left, which a tap still opens. So the app shows the limit mark only when the meter's
+   * state is `lastFive` or `limit`, never from `metered` alone (an older server's rows all read true, a plan holder's
+   * too).
+   */
+  metered: z.boolean().default(true),
 });
 export type LibraryNoteRow = z.infer<typeof LibraryNoteRow>;
 
