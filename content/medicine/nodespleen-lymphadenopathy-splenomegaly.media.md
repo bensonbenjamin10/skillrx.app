@@ -23,3 +23,8 @@ Wave 3 light note. No pictures, no video, no active lesson.
 6. NCPF: INASL consensus title and year; now often termed porto-sinusoidal vascular disorder.
 7. Asplenia vaccine timing: at least 2 weeks before elective; about 2 weeks after emergency splenectomy.
 8. Kala-azar endemic states: Bihar, Jharkhand, West Bengal, Uttar Pradesh.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Node thresholds and biopsy indications (age >40, supraclavicular, >2 cm or >2.25 cm2, hard/fixed, persistent): confirmed. 2. Massive spleen definition varies: kept as stated. 3. Index-TB/NTEP 6 months: confirmed; "usually paradoxical" softened to "often". 4. Truenat on node aspirate not confirmed (WHO endorsement is for sputum): removed, now "a NAAT such as Xpert". 5. HMS criteria: confirmed. 6. NCPF: no INASL consensus found; source replaced with APASL NCPF/IPH recommendations, Hepatol Int 2024 (updating 2007; PSVD framing). 7, 8: confirmed.
+Also fixed: "palpable spleen is at least 1.5 times normal" removed (unverified specific); q-ns-ncpf option C rationale cited counts not in the stem.

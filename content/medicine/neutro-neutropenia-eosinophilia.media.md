@@ -33,3 +33,13 @@ Wave 3 light note. One picture, no video, no active lesson.
 6. Cyclic neutropenia: ELANE, about 21-day cycle.
 7. CGD prophylaxis: cotrimoxazole, itraconazole, interferon gamma.
 8. Leukaemoid reaction threshold 50,000/µL; LAP high in leukaemoid, low in CML.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Duffy-null in India: absent in Delhi, Ao Naga and Rajasthan desert samples, about 11% in Muria Gonds, high in Jarawas (Mohanty SS et al., JRTPH 2011, reviewing Verma & Thakur 1993, Das 2005). Text now says absent or rare in most groups, present in some tribal groups.
+2. Indian ANC reference-range claim and its vague "ICMR multicentre" source could not be verified: removed.
+3. Merz LE et al., Blood Adv 2023: kept.
+4. Analgin: suspended by G.S.R. 378(E) June 2013, revoked with restricted use by G.S.R. 86(E) Feb 2014 (CDSCO notification): source made specific.
+5-8: confirmed (ELANE ~21-day cycle; CGD TMP-SMX + itraconazole + IFN-gamma; LAP low in CML).
+Also fixed: lithium and adrenaline do not lower lymphocytes/eosinophils like steroids ("do the same" reworded); q-neu-leuk option C rationale claimed facts not in the stem.
+Picture: viewed; PMC12620709 licence_code "CC BY"; Figure 1 shows neutrophils A-D with rising toxic granulation and segmented images (15.0-51.2%); alt and caption match.

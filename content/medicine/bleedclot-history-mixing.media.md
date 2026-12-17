@@ -23,3 +23,10 @@ Wave 3 light note. No pictures, no video, no active lesson.
 5. 20WBCT: MoHFW 2017 STG; repeat every 6 hours after antivenom.
 6. ISTH-BAT as the named bleeding score.
 7. Protein S falls in normal pregnancy and with oestrogen.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Mixing study incubation for factor VIII inhibitors: confirmed. 3. TRAPS/EULAR 2019: confirmed. 5. 20WBCT: repeat 6 h after each ASV dose (MoHFW 2017; matches snake-asv-treatment); wording fixed from "every 6 hours". 6, 7: confirmed.
+2. ASH 2023 (Middeldorp, Blood Adv 2023): suggests NOT testing after VTE provoked by surgery, but SUGGESTS testing after a non-surgical transient risk factor. q-bc-thr used a fracture in plaster (non-surgical), so the keyed answer contradicted ASH and thrombosis-thrombophilia: stem now an operated tibial fracture; trap and table updated with the ASH exception.
+4. Rare bleeding disorders: "far more often than Western series" not supported; softened. Source now Kulkarni BP et al., PLoS ONE 2014 (consanguinity 6-40%).
+Also: "a girl with umbilical stump bleeding" -> "a newborn" (FXIII deficiency is autosomal); q-bc-mix option D rationale corrected.

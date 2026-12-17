@@ -24,3 +24,20 @@ Cross-refers by exact title: 'Porphyrias: acute attacks, porphyria cutanea tarda
 7. Named guidelines in `source.guidelines` (British Photodermatology Group; European Dermatology Forum PMLE): confirm
    exact titles or replace with BAD guidance.
 8. PCT: low-dose hydroxychloroquine regimen (100 mg twice weekly); urine coral-pink fluorescence.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+1. UVB 290-320, UVA 320-400 (Harrison convention). FIXED: visible light wording; it is 400-700 nm, and porphyrins
+   absorb most near 405 nm (Soret band).
+2. Voriconazole: squamous cell carcinoma risk is established; melanoma link is weak. FIXED: melanoma removed.
+   Hydrochlorothiazide and NMSC (EMA 2018, FDA 2020): kept.
+3. PMLE commonest photodermatosis; NB-UVB prophylaxis in spring: correct.
+4. Wadhwani AR, Sharma VK, Ramam M, Khaitan BK, Clin Exp Dermatol 2013;38:823-9: PMLE 59.7%, CAD 13.8%. Confirmed.
+5. Sharma VK et al, Contact Dermatitis 2005 (parthenium pattern evolution): real. Kept.
+6. FIXED: no "IADVL consensus on photoprotection in Indian skin" found; replaced with Kohli M et al, PRISM-ISF Delphi
+   consensus, J Cosmet Dermatol 2025 (supports tinted iron-oxide sunscreen for melasma, reapply every 2-3 h).
+7. FIXED: source.guidelines named documents not found; replaced with PRISM-ISF 2025 and Singal AK et al, Clin
+   Gastroenterol Hepatol 2012 (low-dose hydroxychloroquine as effective as phlebotomy in PCT).
+8. PCT: hydroxychloroquine 100 mg twice weekly (Singal 2012); urine pink-orange fluorescence. Confirmed.
+- No pictures. Pellagra and porphyria content agrees with skinsign-internal-disease.

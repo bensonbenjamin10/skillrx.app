@@ -45,3 +45,23 @@ for tinea live there; this note does not repeat them).
 6. ITART consensus citation (Indian Dermatol Online J 2019) and Verma SB et al citation year; confirm both.
 7. Spesolimab as an option for generalised pustular psoriasis (mentioned in the q-dap-psor-steroid explanation).
 8. Wood's lamp colours: coral-red erythrasma; yellow-green in Microsporum tinea capitis.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+1. Psoriasis 1 to 3% and PsA up to a third: consistent with AAD-NPF 2019 and Indian prevalence (0.4 to 2.8%). Kept.
+2. Acitretin: 3 years after stopping (EU/MHRA and US labels). Confirmed.
+3. Isotretinoin: contraception 1 month before to 1 month after (MHRA oral retinoid PPP); no tetracycline (IIH). Confirmed.
+4. AAD 2024 acne: limit systemic antibiotics, reassess by about 3 months, always with benzoyl peroxide. Confirmed.
+5. T. indotineae: Kano et al, Mycopathologia 2020 (species named 2020); SQLE mutations correlate with terbinafine
+   resistance (AAD T. indotineae guidance; De Marco et al, J Clin Med 2025 systematic review). Confirmed.
+6. FIXED: ITART consensus is INTACT, Rengasamy M et al, Indian Dermatol Online J 2020;11:502-19 (not 2019). Source,
+   guideline line and q-dap-tinea reference corrected. Verma SB et al, IJDVL 2021 confirmed. No separate ISHAM
+   consensus found; itraconazole for 4 weeks or more, beyond clinical cure, matches INTACT and AAD guidance.
+7. Spesolimab for generalised pustular psoriasis flares: approved (FDA 2022). Kept.
+8. Wood's lamp colours: correct.
+- Trimmed to 24 blocks: removed pearl `b-dap-morph-pearl`; its point (palpable purpura = vasculitis, with the
+  cross-reference) moved into the diascopy row of `b-dap-tests`; card `c-dap-palp` and q-dap-morph `teaches` re-pointed.
+- Picture looked at: six body panels plus microscopy; panel A shows the neck only, panel D has a black box; no face,
+  no brand names. sha256 of /tmp/media-56 original matches. Alt and caption match.
+- Consistent with 'Fungal infections: antifungal drugs, histoplasmosis, talaromycosis and India's tinea epidemic'.

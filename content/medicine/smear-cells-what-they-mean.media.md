@@ -44,3 +44,9 @@ New picture: 750 x 393 px, licence_code "CC BY" in the S3 .json (Cureus 2026;18(
 6. HbE commonest in the north-east and east of India; sickle gene in tribal belts of central and western India (NSCAEM 2023).
 7. ATRA started on suspicion of APL from the film, before genetic confirmation (ELN/NCCN practice).
 8. Pappenheimer bodies are iron granules seen in sideroblastic anaemia and hyposplenism.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked every block, question, distractor and card. Confirmed: items 1-8 above (ICSH 2021 keeps >1% schistocytes in adults; hypersegmentation definition; Pappenheimer bodies; Pf/Pv film features; NSCAEM 2023). Consistent with haemolysis, thalassaemia, B12, ITP/TTP and APL notes.
+Fixed: programme name NVBDCP -> NCVBDC (renamed 2021) in sources and guidelines, matching malaria-diagnosis-treatment.
+Pictures: both opened and viewed. Schistocyte file sha256 matches; title and credit identical to haemolysis-microangiopathic-acquired and platelet-ttp-hit-vwd. Target-cell picture: PMC13050268 licence_code "CC BY", Figure 1 is target cells (Giemsa, x1000) in heterozygous HbC, so caption "HbC trait" is right; alt text matches what is visible.

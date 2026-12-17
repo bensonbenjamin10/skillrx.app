@@ -30,3 +30,22 @@ Cross-refers by exact title: 'Malabsorption and coeliac disease'.
 6. Pasricha DCP citation (Int J Dermatol 1995) and IADVL rituximab consensus citation: confirm exact source and year.
 7. Linear IgA disease and vancomycin; paraneoplastic pemphigus antigens (envoplakin, periplakin).
 8. BP mostly over 70; neurological disease association.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+1. Ritux 3 (Joly et al, Lancet 2017) and EADV 2020: 1 g x2 two weeks apart, 500 mg at months 12 and 18. Confirmed.
+2. FIXED: dupilumab approved for bullous pemphigoid by the FDA on 20 June 2025; text now says "in the US in 2025"
+   (no Indian approval found).
+3. Joly et al, NEJM 2002: whole-body clobetasol better survival than oral prednisone in extensive BP. Confirmed.
+4. BLISTER (Williams et al, Lancet 2017): doxycycline non-inferior for short-term control, safer. Confirmed.
+5. Pemphigus outnumbers pemphigoid in Indian immunobullous clinic series (e.g. IJDVL 2011 series). Kept.
+6. Pasricha DCP, Int J Dermatol 1995: real. FIXED: the "IADVL Dermatosurgery and Autoimmune SIG" rituximab consensus
+   could not be found; replaced with De D et al, Consensus-based Indian guidelines for pemphigus vulgaris and
+   foliaceus, Indian Dermatol Online J 2025;16:3-24. Low-dose rituximab use in India supported by meta-analyses.
+7. Linear IgA and vancomycin; plakins in paraneoplastic pemphigus: correct.
+8. BP mostly over 70, neurological association: correct (EADV 2022).
+- FIXED: source guideline "BAD guidelines for bullous pemphigoid, 2022" does not exist; corrected to Venning et al, 2012.
+  EADV updated S2k BP guideline (Borradori et al, 2022) confirmed.
+- Picture looked at: arm and trunk only, no face, no brand names; sha256 of /tmp/media-59 original matches. Alt
+  changed from "older man" to "man" (age not visible).

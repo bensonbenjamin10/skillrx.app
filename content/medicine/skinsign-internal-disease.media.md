@@ -25,3 +25,17 @@ and Raynaud's'; 'Porphyrias: acute attacks, porphyria cutanea tarda and protopor
    check it supports the sentence or swap for a better source.
 6. Isoniazid causes pellagra via pyridoxine-dependent niacin synthesis (explanation of q-ssi-pellagra).
 7. Pyoderma gangrenosum: Delphi criteria name and year (Maverakis et al, JAMA Dermatol 2018).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list, checked:
+1. Eruptive xanthomas with triglycerides usually over 1,000 mg/dL: standard teaching. Kept.
+2. Dermatomyositis cancer risk highest in the first years, anti-TIF1-gamma link; sites as in Hill et al, Lancet
+   2001 (ovary, lung, stomach, pancreas, colorectal, lymphoma; nasopharynx in Asians). Kept.
+3. Xanthelasma about half normolipidaemic: widely cited. Kept.
+4. Gopalan C, Srikantia SG, Leucine and pellagra, Lancet 1960: real citation. Kept.
+5. FIXED: ICMR-INDIAB 2023 reports prevalence, not the lower-BMI point. Replaced with Misra A et al, Consensus
+   statement on obesity and metabolic syndrome for Asian Indians, J Assoc Physicians India 2009 (lower BMI cut-offs).
+6. Isoniazid pellagra via pyridoxine-dependent tryptophan-to-niacin synthesis: correct.
+7. Maverakis E et al, Delphi diagnostic criteria for pyoderma gangrenosum, JAMA Dermatol 2018: correct.
+- No pictures. Cross-references resolve to existing titles. Pellagra content agrees with photoderm-sun-drugs.

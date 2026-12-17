@@ -43,3 +43,8 @@ None.
 12. WHO 2016/2022 PV thresholds: Hb above 16.5 g/dL men, 16.0 women; Hct above 49% men, 48% women. PV venesection target Hct under 45%.
 13. SGLT2 inhibitors raise haematocrit and can cause erythrocytosis; testosterone a common cause.
 14. Guideline name: "Prevention and Control of Haemoglobinopathies in India", NHM 2016 (cited in q-an-micro).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: WHO 2024 Hb cutoffs (guideline on haemoglobin cutoffs, 2024: 13/12/11, and 10.5 g/dL in the second trimester); NFHS-5 67.1% children, 57.0% women; AMB 6x6x6; RPI factors; Mentzer/HbA2 (matches hb-thalassaemia); ATLS classes; restrictive GI-bleed threshold; WHO 2022 (5th ed.) PV Hb/Hct thresholds unchanged from 2016; venesection Hct <45%.
+Fixed: (1) added the WHO 2024 second-trimester cutoff 10.5 g/dL (text and card), as in ida-iron-deficiency. (2) NFHS-5 was said to show "a small fall since NFHS-4"; anaemia rose (58.6 -> 67.1%, 53.1 -> 57.0%): corrected. (3) "Ferritin under 30 is diagnostic" changed to "under 15 confirms, under 30 likely" (WHO 2020; matches ida-iron-deficiency); card changed.
