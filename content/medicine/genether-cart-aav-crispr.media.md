@@ -34,3 +34,14 @@ therapy). 0 pictures, no video, no active lesson (the CRS and ICANS decisions ar
    publication NEJM 2025 or 2024 announcement; confirm.
 8. ICMR 2019 gene therapy guidelines ban germline modification; NDCT Rules 2019.
 9. National Sickle Cell Anaemia Elimination Mission launched July 2023.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Confirmed: exa-cel MHRA 16 Nov 2023; FDA 8 Dec 2023 (SCD), 16 Jan 2024 (TDT); >9 in 10 VOC-free / transfusion-independent; ~US$2.2 million.
+2. Confirmed: lovo-cel boxed warning (haematological malignancy). 3. Confirmed: AAV ~4.7 kb; steroids for ALT rise; FVIII waning; high-dose AAV liver failure and TMA deaths.
+4. Confirmed: ASTCT 2019 grading (grade 2 CRS, ICE 3-6 grade 2 ICANS); tocilizumab 8 mg/kg max 800 mg. 5. Confirmed: FDA boxed warning T-cell malignancies 2024.
+6. Corrected: NexCAR19 INN is talicabtagene autoleucel (Drugs 2024 "first approval"; approved 13 Oct 2023 for r/r B-cell lymphoma and r/r B-ALL; no age limit found, so none stated); actalycabtagene kept as the name announced at approval; alias added ("Lentiviral vectors" alias dropped to stay within 12). Phase 1/2 published Lancet Haematol 2025; NCI: ~5% severe CRS, no ICANS in 53. Added Qartemi (varnimcabtagene autoleucel, Immuneel), CDSCO Jan 2025, adults r/r B-NHL (AABB news 29 Jan 2025).
+7. Corrected: CMC Vellore trial published NEJM (online 9 Dec 2024; Srivastava A et al.): 5 men aged 22-41, CD68-ET3 lentiviral vector, ABR zero over 9-27 months, FVIII in moderate range. "No factor use" removed; source changed to the paper. Conditioning agent (treosulfan per NEJM Journal Watch) not stated in the note.
+8. Confirmed: ICMR 2019 gene therapy guidelines ban germline modification; NDCT Rules 2019. 9. Confirmed: NSCAEM launched 1 July 2023.
+Added: exa-cel and lovo-cel not approved in India; CSIR BIRSA 101 unveiled Nov 2025 (development status uncertain: stated as "still in development").
+Consistent with "Haematopoietic cell transplantation" (busulfan conditioning, thalassaemia sibling transplant).

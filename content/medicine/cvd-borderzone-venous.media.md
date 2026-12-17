@@ -1,0 +1,40 @@
+# Media plan: Cerebrovascular disease, vessel map, border zones and CVT (topic 1 of 1, Harrison's 21e ch. 426, pages 3324-3334)
+
+Wave 3 light note. No pictures, no video, no active lesson. The existing stroke notes already carry the territory
+syndromes, FAST/BE FAST and the acute imaging pathway with two scans; this note covers only what they do not.
+
+- `h-cvd-map`: none, why: a circle of Willis diagram would be a redrawn schematic; the territory tables in
+  "Ischaemic stroke: recognise it, place it, image it" carry the anatomy.
+- `h-cvd-border`: none. A border-zone DWI would help; none found inside the time cap. Candidate for a later pass.
+- `h-cvd-cvt`: none. One open CT venogram/MRI figure was checked (PMC6948327, CC BY, 672 x 669): at reader size
+  the empty delta sign is not visible, so it was rejected as not teaching.
+- `h-cvd-vessels`: none. The table is the teaching object.
+
+## Drafting notes (builder, 17 Dec 2026)
+
+- Source: Harrison's 21e ch. 426. Original writing.
+- Overlap check: grepped the stroke notes (stroke-recognition, stroke-acute-treatment, stroke-secondary-prevention,
+  ich-intracerebral-haemorrhage, sah-aneurysmal). Not covered there, so covered here: stroke kinds and shares,
+  collaterals and the circle of Willis, border-zone infarcts, anterior choroidal, Percheron, Heubner, subclavian
+  steal, CRAO as stroke, cerebral venous thrombosis, the vessel-imaging choice after the first hour.
+- Cross-references by exact title: "Ischaemic stroke: recognise it, place it, image it"; "After a TIA or ischaemic
+  stroke: find the cause, prevent the next"; "The comatose patient: examine the brainstem, find the cause, protect
+  the brain"; "Thrombosis and thrombophilia: why clots form and when to test".
+- Tuning: 4 sections, 23 blocks, 4 questions (0, 2, 2, 0), 12 cards (2, 5, 4, 1), 0 pictures, 0 lessons.
+  Warm-up: `q-cvd-border`, `q-cvd-cvt-dx`.
+
+## Verify
+
+1. Stroke shares worldwide: ischaemic about 80%, ICH 12-15%, SAH about 5%, CVT about 0.5-1%. ICH share in India
+   about a fifth to a third (Jones 2022 systematic review).
+2. Circle of Willis complete in under half of people; fetal PCA frequency.
+3. Internal border-zone infarcts associated with severe ipsilateral carotid stenosis.
+4. Percheron, anterior choroidal and Heubner syndromes as stated; subclavian steal arm BP difference above 15-20 mmHg.
+5. CRAO: AHA scientific statement Mac Grory et al., Stroke 2021 (same-day stroke pathway).
+6. CVT: headache about 90%, seizures about 40%; CT normal in about a quarter or more; D-dimer may be normal.
+7. CVT treatment: LMWH despite haemorrhage (ESO 2017, AHA 2024); RE-SPECT CVT (dabigatran vs warfarin, 2019);
+   ACTION-CVT supports DOACs; TO-ACT (2020) thrombectomy no benefit; about 80% independent at follow-up; avoid
+   oestrogen contraception; LMWH prophylaxis in later pregnancy.
+8. India block sources: Jones SP et al. Int J Stroke 2022;17(2):132-140; India State-Level Disease Burden Initiative
+   Lancet Glob Health 2021;9(8):e1129-e1144; Narayan D et al. Neurol India 2012;60(2):154-159 (Nizam's registry, 428
+   patients). "ICMR hospital and population stroke registries" and NP-NCD stroke wording to confirm.

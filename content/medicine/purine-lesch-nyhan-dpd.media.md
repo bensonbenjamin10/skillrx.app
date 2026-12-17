@@ -35,3 +35,21 @@ Wave 3 light note. One line per level-1 section: the media it carries, or none a
     Pharmacogenomics 2018 (DPYD in South Asian genomes): confirm both citations exist as worded; NUDT15 risk allele
     frequency in Indians higher than in Europeans; Lesch-Nyhan and APRT deficiency on the NPRD 2021 list (if not
     listed by name, soften to "rare metabolic diseases").
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Every block, question (key and distractors) and card checked. Confirmed and fixed:
+
+- 1 to 5, 7 to 9: consistent with standard references (Kelley-Seegmiller in young men; PRPP superactivity with
+  deafness; 2,8-DHA crystal look and alkali failure; xanthinuria and MoCD; losartan uricosuric; uridine triacetate
+  within 96 h; thiopurine cut to about a quarter with xanthine oxidase inhibitors). No change.
+- 6: CPIC (Amstutz 2018 and later updates, as summarised by NHS Genomics Education and gene2rx): activity score 1
+  start at 50%; score 0.5 or 0 avoid, or a strongly reduced dose with early drug monitoring if no alternative. Added
+  that clause. FDA safety labelling update (current as of 5 Feb 2026): boxed warning advising DPYD testing before
+  capecitabine or 5-FU unless treatment cannot wait. Added a sentence and a source line.
+- 10: Both Indian citations confirmed in Europe PMC: Shah SA, Paradkar M, Desai D, Ashavaid TF, J Gastroenterol
+  Hepatol 2017 (PMID 27416873); Hariprakash JM et al., Pharmacogenomics 2018 (PMID 29239269). DPYD wording softened
+  to "less common in South Asians, and other variants may matter". NPRD 2021 list (55 conditions, as published by
+  state health departments) does not name Lesch-Nyhan or APRT deficiency: the India block now says so and points to
+  the Centres of Excellence for diagnosis and genetic testing.
+- Still uncertain: none material.

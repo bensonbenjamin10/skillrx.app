@@ -36,3 +36,14 @@ episode: MELAS). 0 pictures, no video, no active lesson.
    (ART Act 2021 and ICMR guidance; confirm wording).
 8. TERT/TERC variants in about 8 to 15% of familial pulmonary fibrosis; flow-FISH below 1st centile; danazol
    (Townsley, NEJM 2016); reduced-intensity conditioning.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Confirmed: mtDNA 16,569 bp, 37 genes. 2. Confirmed: m.3243A>G ~80% MELAS; blood load falls with age, urine preferred (MMS consensus, Parikh 2015/2017).
+3. Confirmed: LHON m.11778G>A commonest; penetrance ~50% men, ~10% women; idebenone (Raxone) EU 2015. Indian LHON series accepted, not individually cited.
+4. Confirmed: KSS onset <20, conduction block, prophylactic pacing. 5. Confirmed: IV L-arginine in MMS consensus (low-quality evidence).
+6. Confirmed: valproate/POLG; CPIC MT-RNR1 (McDermott, Clin Pharmacol Ther 2022).
+7. Corrected: UK legalised mitochondrial donation 2015, first HFEA licence to Newcastle 2017; eight babies after pronuclear transfer (two NEJM papers, July 2025; Newcastle University press release). Added Australia (Maeve's Law 2022, mitoHOPE). India: the ART Act 2021 does not mention mitochondrial replacement (checked the Act text: s.25 PGT only for known heritable disease); ICMR 2019 gene therapy guidelines forbid germline modification. Text reworded accordingly; "donor egg (or donor zygote)" for pronuclear transfer.
+8. Confirmed: TERT/TERC in ~8-15% familial PF; danazol (Townsley NEJM 2016). Softened "below 1st centile is diagnostic" to "strongly supports". Dyskeratosis congenita triad and marrow failure as main cause of death confirmed.
+NPRD 2021 mentions mitochondrial disorders (Group 2b therapies): kept.
+Pictures: still none (searched by builder).

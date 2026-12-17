@@ -43,3 +43,21 @@ video, no active lesson (the urea cycle crisis is a protocol, carried by a text 
     amino acid disorders.
 11. Guideline citations: Häberle J et al. J Inherit Metab Dis 2019; van Wegberg AMJ et al. Orphanet J Rare Dis 2017;
     Morris AAM et al. J Inherit Metab Dis 2017.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Every block, question and card checked.
+
+- 1 to 3: ammonia handling, OTC versus CPS1 and NAGS orotic acid, carglumic acid, protein stop no more than 24 to 48 h
+  and dialysis for very high or non-falling ammonia agree with Häberle 2019. No change.
+- 4, 5: European PKU guideline 120 to 360 µmol/L before and during pregnancy; pegvaliase for adults with
+  phenylalanine above 600 µmol/L. Added sepiapterin (FDA approval 28 Jul 2025; EU 2025, per FDA trial snapshot,
+  DailyMed label and EMA EPAR) to the PKU block, card and summary.
+- 6 to 9: homocystinuria (about half B6-responsive, homocysteine usually above 100), nitisinone EU 2020, cystinuria
+  (urine above 3 L, pH about 7.5, tiopronin as the preferred thiol), Fanconi causes. Consistent. No change.
+- 10: TLD first line in NACO 2021 confirmed. The claim that Indian series find UCD, MSUD and organic acidaemias more
+  often than PKU had no solid Indian source (one small Maharashtra series, Cureus 2022, found organic acidaemias
+  commonest): removed; the block now says expanded newborn screening is not universal, so these are often diagnosed
+  late. NPRD list names PKU, MSUD, homocystinuria, urea cycle defects (Group 2 diet-treated). Confirmed.
+- 11: Guideline citations are the standard ones. No change.
+- Still uncertain: tiopronin is hard to obtain in India (not stated in the note).

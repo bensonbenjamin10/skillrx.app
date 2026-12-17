@@ -33,3 +33,20 @@ active lesson (the decisions are single steps, carried by questions).
     task force study (confirm title and year).
 11. Guideline citations: Kishnani PS et al. Genet Med 2014 (GSD I); Kishnani PS et al. Genet Med 2010 (GSD III);
     Welling L et al. J Inherit Metab Dis 2017 (galactosaemia).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Every block, question and card checked.
+
+- 1: Kishnani 2014 ACMG GSD I guideline: glucose can fall within 3 to 4 h of a feed in infants. Confirmed.
+- 3: Same guideline: ultrasound every 12 to 24 months in children; CT or MRI every 6 to 12 months once adenomas are
+  seen; no fixed adult interval. "Image the liver yearly" changed to "regularly, with MRI or CT every 6 to 12 months
+  once adenomas appear" (block, card, summary).
+- 2, 4 to 9: empagliflozin off-label for GSD Ib neutropenia; GSD III normal lactate and urate, high CK; GSD IX often
+  X-linked (PHKA2); forearm test patterns; Tarui haemolysis; POI in most women with classic galactosaemia; HFI
+  hidden fructose and sorbitol. Consistent with references. No change.
+- 10: NPRD list names galactosaemia and GSD I, III and IV (not all GSDs): India block narrowed to those types. The
+  "ICMR task force multicentric study" source was not traceable to a citable paper that covers galactosaemia, so it
+  was removed; the statement that national newborn screening does not include galactosaemia stands on the NPRD.
+- 11: Guideline citations are the standard ones. No change.
+- Still uncertain: none material.

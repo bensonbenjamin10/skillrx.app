@@ -44,3 +44,25 @@ typical wrinkled paper appearance (x1000, MGG). Register row added.
    Gaucher then MPS as commonest.
 9. Guideline citations: Biegstraaten M et al. Blood Cells Mol Dis 2018 (Gaucher goals); Biegstraaten M et al.
    Orphanet J Rare Dis 2015 (Fabry ERT start/stop).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Every block, question and card checked; the picture looked at.
+
+- Picture: downloaded from S3, sha256 matches (6a72a7ea...), 750 x 564, licence "CC BY" in the S3 JSON. Article is
+  Kumar N et al., AIIMS Guwahati, Cureus 2026;18(1):e101435; its Figure 1 caption matches the alt text and caption
+  (A cluster, B wrinkled-paper Gaucher cell, C and D H&E biopsy). No faces or brands. Kept.
+- 3, 4, 5: eliglustat by CYP2D6 status (not ultra-rapid or indeterminate), miglustat second line; myeloma and
+  Parkinson risk; pegunigalsidase alfa (FDA and EU 2023); migalastat for amenable variants. No change.
+- Pompe: added cipaglucosidase alfa with oral miglustat to the table (adults FDA and EU 2023; FDA extended to age 12
+  and over on 11 Dec 2026, Contemporary Pediatrics 14 Dec 2026). Avalglucosidase alfa kept.
+- 7: Rs 50 lakh per patient, any group, at a notified CoE: PIB release (PRID 1846230) and Haryana health rare
+  disease page. CoE list confirmed (12 centres incl. AIIMS New Delhi, PGIMER Chandigarh, SGPGI Lucknow). Gaucher I and
+  III, Pompe, Fabry, MPS I, II, IV A, VI on the NPRD list; their grouping in Group 3 is from the NPRD text (PDF could
+  not be fetched here; the state list is consistent).
+- 8: Sheth J et al., JIMD Rep 2014 (PMID 23852624) confirmed: 387 of 1,110 children; Gaucher the single commonest
+  (16%), then GM2 gangliosidoses, then MPS. "Followed by the MPS group" was not exact; India block now says Gaucher
+  commonest in children and adults, Fabry next in adults, citing Sheth J et al., JIMD Rep 2024 (PMID 38444573:
+  32 adults, Gaucher 37.5%, Fabry 13%).
+- ERT in India: all ERTs are imported and costly; the block's statement on gaps and support stands.
+- Still uncertain: 6 (HSCT before about age 2 for severe MPS I is the usual teaching; some centres use 2.5).
