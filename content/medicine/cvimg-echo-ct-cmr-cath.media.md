@@ -56,3 +56,18 @@ note.
 10. PM-JAY packages for coronary angiography and PTCA (HBP 2.0); NHM hemoglobinopathies guideline 2016 title.
 11. Global longitudinal strain: relative fall over 15% from baseline suggests cardiotoxicity (ESC 2022 cardio-oncology);
     not stated as a number in the note.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. Aligned with "Chronic coronary syndromes: angina and choosing the test" (`b-ihdd-likelihood-table`): above 5 to 15%
+   a calcium score can reclassify, CCTA if testing; above 15 to 50% CCTA preferred; above 50 to 85% functional imaging;
+   above 85% ICA (ESC 2024). Text, card `c-cvi-esc`, summary and `q-cvi-ccta` explanation changed to match.
+2-9. Confirmed (Gillmore 2016 and 2021 multisociety amyloid imaging consensus; LGE patterns; ACR-NKF 2021 gadolinium;
+   PRESERVE NEJM 2018; MATRIX Lancet 2015 lower all-cause mortality; FFR 0.80/iFR 0.89; mPAP over 20 mmHg ESC/ERS 2022;
+   2018 AHA/ACC CAC 0/100/75th centile).
+10. PM-JAY source updated to HBP 2022 (current package master, as in svt-approach). NHM 2016 haemoglobinopathies
+   guideline title confirmed.
+SPECT "misses" softened to "can miss" balanced three-vessel disease.
+Picture looked at: LGE arrow persists at 19 weeks (article title: LGE persisting beyond the acute phase), so alt and
+caption no longer say it fades; caption names the vaccine-related cause. Licence CC BY confirmed in PMC9539345.1.json;
+sha256 matches the S3 file; 709 x 633; no faces or brands.

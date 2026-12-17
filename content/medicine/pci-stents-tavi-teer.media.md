@@ -33,3 +33,12 @@ Wave 3 light note. No picture, no video, no active lesson (the decisions are tim
 8. ESC 2024 AF: LAA occlusion IIb when long-term anticoagulation is contraindicated.
 9. NPPA 13 Feb 2017 ceiling prices: BMS Rs 7,260, DES Rs 29,600 (before GST); yearly WPI revision; stents in NLEM.
 10. PM-JAY covers PCI packages.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- AF row of the DAPT table: the durations sat in the high-bleeding-risk column. Moved to default (triple up to 1 week; DOAC plus clopidogrel to 12 months after ACS, 6 after elective PCI; then DOAC alone, per ESC 2024 CCS essential messages and ESC 2023 ACS). High-bleeding-risk cell now: triple at most a week; after ACS the antiplatelet may stop at 6 months (ESC 2023 IIa).
+- NPPA: 2017 caps exclude GST; current revision from 1 April 2026: BMS Rs 10,762.15, DES Rs 39,186.03 (NPPA notification; Medical Dialogues). Added to india block, source and card.
+- TEER: ESC/EACTS 2025 upgrades TEER for ventricular secondary MR to class I, A; question reference moved from 2021 to 2025 and the 2021 guideline dropped.
+
+Confirmed: 1 (CCS DAPT 1 to 6 months, about 1 month at HBR; clopidogrel alternative to aspirin long term), 2, 3, 4, 5, 6 (TAVI recommended from 70, was 75; matches "Aortic stenosis: when to replace the valve, and how"), 7, 8, 9, 10. DAPT and AF plans agree with nste-acs and antithrombotic-antiplatelets.

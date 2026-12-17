@@ -38,3 +38,21 @@ No pictures, no video, no active lesson.
 8. Pulsus paradoxus over 10 mmHg; arm BP difference over 10 to 15 mmHg significant.
 9. S3 normal up to about 40 years; reversed split causes include HOCM.
 10. Dynamic auscultation table, especially that squatting loudens AR and MR, and handgrip softens HOCM.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Trimmed 27 to 24 blocks: `b-cvx-pearl` folded into `b-cvx-tests`, `b-cvx-ajr` into `b-cvx-jvp`, `b-cvx-pearl-hcm` into
+`b-cvx-murmur` (card `c-cvx-valsalva` now points at `b-cvx-manoeuvres`). The drafting-note count of 27 is superseded.
+
+Verify list, checked:
+1. Corrected. GBD India 2016 (Lancet Glob Health 2018;6(12):e1339-51): CVD 28.1% of deaths in 2016, up from 15.2% in
+   1990. Note now says "more than a quarter (28% in 2016, up from 15% in 1990)". The "rose in every state" claim was not
+   confirmed in the paper text and was removed.
+2. Confirmed as standard teaching (INTERHEART South Asia: first MI about 5 to 10 years earlier). Kept "about a decade".
+3. Confirmed: ICMR-INDIAB, Lancet Diabetes Endocrinol 2023;11(7):474-89; diabetes 11.4%, hypertension 35.5%.
+4. Confirmed: NP-NCD population screening from age 30; HWCs renamed Ayushman Arogya Mandir (2023).
+5. Confirmed: Misra et al. 2009 Indian consensus, BMI 23/25, waist 90/80 cm.
+6-9. Confirmed against standard examination texts (JVP over 3 cm above the angle; abdominojugular sustained rise with
+   about 4 cm fall on release; paradoxus over 10 mmHg; S3 physiological under about 40).
+10. Fixed: passive leg raise adds preload only; row now reads "More preload (squatting also raises afterload)".
+Also fixed a grammar slip in the `q-cvx-split` distractor C. Consistent with the AF, heart failure and pericardial notes.

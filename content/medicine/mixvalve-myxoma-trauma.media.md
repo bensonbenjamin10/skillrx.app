@@ -47,3 +47,12 @@ Europe PMC returned 503; found through OpenAlex.
 10. Commotio cordis vulnerable window: about 10 to 30 ms before the T-wave peak (note says "upstroke of the T wave").
 11. India block: secondary prophylaxis continuing after valve surgery (Indian and WHF practice); sources are the IAP
     2008 consensus and WHA71.14.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Guideline updated to ESC/EACTS 2025: concomitant tricuspid repair class I for severe TR, IIa for moderate TR, IIb for mild TR with annulus 40 mm or more (Rev Esp Cardiol 2025 summary; matches "Tricuspid regurgitation" note). Text, table row, question explanation, card and summary rewritten. q-mvd-tr key (B) unchanged.
+- Moderate AS at other cardiac surgery softened to "often replaced" (2025 wording not seen).
+
+Confirmed: 3 (PTMC: more than mild MR, LA thrombus; matches ms-management), 4-10, 11 (IAP 2008; WHA71.14, 2018).
+Picture: viewed. Labels Diastole/Systole/LV match alt and caption. Licence CC BY (PMC8088308.2.json), sha256 matches, 1592 x 772, no face or brand.

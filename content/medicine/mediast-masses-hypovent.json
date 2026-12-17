@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "mediast-masses-hypovent",
+    "title": "Mediastinal masses by compartment, and hypoventilation: neuromuscular, chest wall and home NIV",
+    "book": "harrisons-21e",
+    "chapter": 295,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Anterior mediastinal mass",
+      "Prevascular mediastinum",
+      "Posterior mediastinal mass",
+      "Thymoma",
+      "Mediastinal germ cell tumour",
+      "Hypoventilation",
+      "Neuromuscular respiratory failure",
+      "Diaphragm weakness",
+      "Home NIV",
+      "Obesity hypoventilation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2200,
+      "to": 2200
+    },
+    "guidelines": [
+      "ITMIG classification of mediastinal compartments, 2014",
+      "ATS clinical practice guideline: obesity hypoventilation syndrome, 2019",
+      "ERS guideline on long-term home NIV for chronic hypercapnic respiratory failure, 2019",
+      "ICS, ISCCM and NCCP joint guideline on NIV in acute respiratory failure, 2020"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-med-ebus",
+    "q-med-orthopnoea"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-med-where",
+      "level": 1,
+      "text": "A mediastinal mass: where it sits tells you what it is",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-med-compart",
+      "content": [
+        {
+          "text": "Radiologists now split the mediastinum into three compartments on CT (ITMIG): "
+        },
+        {
+          "text": "prevascular",
+          "bold": true
+        },
+        {
+          "text": " (the old anterior), "
+        },
+        {
+          "text": "visceral",
+          "bold": true
+        },
+        {
+          "text": " (middle) and "
+        },
+        {
+          "text": "paravertebral",
+          "bold": true
+        },
+        {
+          "text": " (posterior). Most masses are found by chance on a chest X-ray or CT; others present with cough, chest pain, stridor, "
+        },
+        {
+          "text": "SVC obstruction",
+          "bold": true
+        },
+        {
+          "text": ", or a paraneoplastic picture such as myasthenia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-med-table",
+      "caption": "What lives in each compartment",
+      "rowHeaders": true,
+      "columns": [
+        "Compartment",
+        "Common masses",
+        "Clues"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Prevascular (anterior)",
+            "**Thymoma, lymphoma, germ cell tumour (teratoma, seminoma, non-seminoma), retrosternal thyroid**",
+            "Myasthenia (thymoma); B symptoms (lymphoma); young man with raised AFP or beta-hCG (non-seminoma); fat and calcium on CT (teratoma)"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Visceral (middle)",
+            "**Lymph nodes** (TB, sarcoid, lymphoma, metastasis), bronchogenic and pericardial cysts, oesophageal lesions, aortic aneurysm",
+            "Necrotic nodes with rim enhancement (TB); symmetrical hilar nodes (sarcoid); a cyst of water density"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Paravertebral (posterior)",
+            "**Neurogenic tumours** (schwannoma and neurofibroma in adults; neuroblastoma and ganglioneuroma in children), extramedullary haematopoiesis, paraspinal abscess",
+            "Widened neural foramen; thalassaemia; Pott's spine with a cold abscess"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-med-teratoma-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5e103d3e49a057128605e2c31056d734121b8b61f6479cf3d4bb805c6eaddc4e",
+        "width": 1300,
+        "height": 659
+      },
+      "alt": "Two images side by side. Left, a frontal chest X-ray with a large rounded opacity at the right heart border, outlined by a dotted line, and the trachea pushed to the left. Right, an axial chest CT in lung window with a large rounded mass behind the sternum and in front of the heart on the right side, marked by an arrow.",
+      "longDescription": "Panel A is a posteroanterior chest radiograph. A large, smooth, well-defined opacity sits over the right mid and lower zone against the right heart border; a dotted line traces its outer edge. The trachea is displaced to the left. Panel B is an axial contrast CT slice shown in lung window at the level of the heart. A large, rounded soft-tissue mass lies directly behind the sternum, in front of and to the right of the heart, pressing on the adjacent right lung. An arrow points to it. Both lungs are otherwise aerated.",
+      "caption": "A mature teratoma in the prevascular (anterior) mediastinum: on the X-ray a smooth mass at the right heart border pushes the trachea left; on CT it sits behind the sternum and in front of the heart. Location gives the differential.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray and CT of a large anterior mediastinal mature teratoma with tracheal deviation (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847126/",
+        "licence": "cc-by-4.0",
+        "credit": "Imaging: Int J Surg Case Rep 2026;138(12):6083-6087, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-med-workup",
+      "content": [
+        {
+          "text": "Work-up follows the compartment. "
+        },
+        {
+          "text": "Contrast CT",
+          "bold": true
+        },
+        {
+          "text": " first; MRI separates cysts, thymic hyperplasia and spinal extension. In a young man with a prevascular mass, check "
+        },
+        {
+          "text": "AFP, beta-hCG and LDH before any biopsy",
+          "bold": true
+        },
+        {
+          "text": ": a clearly raised AFP means a non-seminomatous germ cell tumour and allows treatment to start. Lymphoma needs a "
+        },
+        {
+          "text": "core or surgical biopsy",
+          "bold": true
+        },
+        {
+          "text": ", not a fine-needle aspirate, to type it. Visceral nodes are sampled by "
+        },
+        {
+          "text": "EBUS-guided needle aspiration",
+          "bold": true
+        },
+        {
+          "text": ". A small, well-encapsulated mass that looks like a thymoma is usually "
+        },
+        {
+          "text": "removed without biopsy",
+          "bold": true
+        },
+        {
+          "text": "; needling it risks spreading tumour through the capsule."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-med-ga-trap",
+      "title": "Where people go wrong: the big anterior mass and the anaesthetic",
+      "content": [
+        {
+          "text": "A large prevascular mass can "
+        },
+        {
+          "text": "collapse the airway or the heart when the patient lies flat and is given a general anaesthetic",
+          "bold": true
+        },
+        {
+          "text": ". Ask about breathlessness lying down and look for SVC obstruction and tracheal narrowing on CT. Get tissue under local anaesthesia, from a neck node or the mass itself, and involve anaesthesia early."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-med-india",
+      "content": [
+        {
+          "text": "In India, mediastinal nodes are TB until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Necrotic, matted visceral nodes in a young adult are more often tuberculous than malignant; sarcoidosis is the main look-alike. EBUS-guided aspiration with cytology, culture and "
+        },
+        {
+          "text": "Xpert MTB/RIF",
+          "bold": true
+        },
+        {
+          "text": " gives the answer in most patients and is available in many Indian teaching hospitals. A paravertebral mass in a child with thalassaemia is often extramedullary haematopoiesis, not a tumour. See \"Diagnosing tuberculosis, active and latent\" and \"Sarcoidosis: presentation, chest stages and making the diagnosis\"."
+        }
+      ],
+      "sources": [
+        "National TB Elimination Programme (NTEP), diagnostic algorithms",
+        "Madan K, Mohan A et al., EBUS-TBNA series, AIIMS New Delhi (Lung India; Respiration)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-med-afp",
+      "questionId": "q-med-afp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-med-ebus",
+      "questionId": "q-med-ebus"
+    },
+    {
+      "type": "heading",
+      "id": "h-med-vent",
+      "level": 1,
+      "text": "Hypoventilation: why the CO2 is high",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-med-hypo",
+      "content": [
+        {
+          "text": "Hypoventilation",
+          "bold": true
+        },
+        {
+          "text": " means too little air reaches the alveoli for the CO2 the body makes: "
+        },
+        {
+          "text": "PaCO2 above 45 mmHg",
+          "bold": true
+        },
+        {
+          "text": ". Sort it by where it fails: "
+        },
+        {
+          "text": "won't breathe",
+          "bold": true
+        },
+        {
+          "text": " (drive: opioids, sedatives, brainstem stroke, congenital central hypoventilation), "
+        },
+        {
+          "text": "can't breathe",
+          "bold": true
+        },
+        {
+          "text": " (pump: motor neuron disease, myopathies such as Duchenne, myasthenia, GBS, diaphragm palsy, post-polio, "
+        },
+        {
+          "text": "kyphoscoliosis",
+          "bold": true
+        },
+        {
+          "text": ", obesity), or "
+        },
+        {
+          "text": "lungs too stiff or obstructed",
+          "bold": true
+        },
+        {
+          "text": " (severe COPD). In drive failure the A-a gradient is normal and the patient can breathe deeply on request."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-med-nmd",
+      "content": [
+        {
+          "text": "Chronic hypoventilation first shows at night, in REM sleep. Ask about "
+        },
+        {
+          "text": "morning headache, unrefreshing sleep, daytime sleepiness, orthopnoea",
+          "bold": true
+        },
+        {
+          "text": " and weak cough. Look for "
+        },
+        {
+          "text": "paradoxical inward movement of the abdomen on breathing in",
+          "bold": true
+        },
+        {
+          "text": ", the sign of diaphragm weakness. A raised serum bicarbonate hints at chronic CO2 retention. Measure "
+        },
+        {
+          "text": "FVC sitting and lying",
+          "bold": true
+        },
+        {
+          "text": ": a fall of more than about 20% lying down means diaphragm weakness. Add maximal inspiratory pressure or sniff nasal pressure, an ABG and overnight oximetry or CO2 monitoring."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-med-o2-pearl",
+      "content": [
+        {
+          "text": "Oxygen alone does not treat hypoventilation; it can deepen it.",
+          "bold": true
+        },
+        {
+          "text": " A neuromuscular patient with a high CO2 needs ventilation, not a high-flow mask."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-med-orthopnoea",
+      "questionId": "q-med-orthopnoea"
+    },
+    {
+      "type": "heading",
+      "id": "h-med-niv",
+      "level": 1,
+      "text": "Treatment: home NIV, and OHS",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-med-nivtext",
+      "content": [
+        {
+          "text": "The treatment of chronic hypoventilation is "
+        },
+        {
+          "text": "bilevel non-invasive ventilation (NIV) at night",
+          "bold": true
+        },
+        {
+          "text": ". In neuromuscular and chest wall disease, start it when there are symptoms with "
+        },
+        {
+          "text": "daytime PaCO2 45 mmHg or more",
+          "bold": true
+        },
+        {
+          "text": ", sustained night-time desaturation, "
+        },
+        {
+          "text": "FVC below 50%",
+          "bold": true
+        },
+        {
+          "text": ", or a low inspiratory pressure. Night NIV lowers daytime CO2, improves sleep and, in motor neuron disease, prolongs life; see \"ALS and other motor neuron diseases: diagnose early, treat, support breathing and feeding\". Add cough assistance when the cough is weak. Treat the cause too: stop sedatives, treat myasthenia, correct a curve early. "
+        },
+        {
+          "text": "Obesity hypoventilation syndrome",
+          "bold": true
+        },
+        {
+          "text": " (BMI 30 or more, awake PaCO2 45 or more, no other cause) is covered in \"Obstructive sleep apnoea: screen, test and treat\"; acute NIV settings are in \"Mechanical ventilation: modes, settings, NIV and weaning\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-med-gbs-trap",
+      "title": "Where people go wrong: watching the oxygen saturation in GBS or myasthenia",
+      "content": [
+        {
+          "text": "In acute weakness, "
+        },
+        {
+          "text": "SpO2 stays normal until very late",
+          "bold": true
+        },
+        {
+          "text": ". Follow the FVC and the ability to count or cough. Rough triggers for intubation: FVC below 20 mL/kg, inspiratory pressure weaker than -30 cm H2O, expiratory pressure below 40 cm H2O. NIV is risky when weakness is advancing fast or bulbar muscles fail. See \"Guillain-Barré syndrome, CIDP and other immune neuropathies\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-med-india-niv",
+      "content": [
+        {
+          "text": "Home NIV in India is limited by cost, power cuts and follow-up.",
+          "bold": true
+        },
+        {
+          "text": " A bilevel machine with a backup rate is a large out-of-pocket purchase; many patients use a CPAP bought for snoring, which does not ventilate. Chest wall hypoventilation from "
+        },
+        {
+          "text": "old Pott's spine kyphosis and post-polio weakness",
+          "bold": true
+        },
+        {
+          "text": " is still seen. Indian joint guidelines support NIV for acute hypercapnic failure and its continuation at home."
+        }
+      ],
+      "sources": [
+        "ICS, ISCCM and NCCP joint NIV guideline for acute respiratory failure, Indian J Crit Care Med 2020"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-med-o2",
+      "questionId": "q-med-o2"
+    },
+    {
+      "type": "question",
+      "id": "b-q-med-gbs",
+      "questionId": "q-med-gbs"
+    },
+    {
+      "type": "summary",
+      "id": "b-med-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Prevascular: thymoma, lymphoma, germ cell, thyroid. Visceral: nodes and cysts. Paravertebral: neurogenic."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Young man, prevascular mass: AFP, beta-hCG, LDH before biopsy."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Lymphoma: core or surgical biopsy. Visceral nodes: EBUS. Encapsulated thymoma: resect without biopsy."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Big anterior mass: beware general anaesthesia."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "India: necrotic mediastinal nodes are TB until proved otherwise; EBUS with Xpert."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Hypoventilation: PaCO2 above 45; won't breathe, can't breathe, or bad lungs."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Orthopnoea, abdominal paradox, supine FVC drop over 20%: diaphragm weakness."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Night bilevel NIV for chronic hypercapnia; oxygen alone is not treatment; follow FVC, not SpO2, in GBS."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-med-afp",
+      "stem": "A 24-year-old man has chest pain and a 9 cm prevascular mass on CT. AFP is 2,400 ng/mL and beta-hCG mildly raised. His testes are normal on ultrasound. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start cisplatin-based chemotherapy for a non-seminomatous germ cell tumour"
+        },
+        {
+          "key": "B",
+          "text": "Surgical biopsy to confirm the diagnosis before any treatment"
+        },
+        {
+          "key": "C",
+          "text": "Thymectomy"
+        },
+        {
+          "key": "D",
+          "text": "Fine-needle aspiration to look for lymphoma"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tissue usually comes first with a mass, but a clearly raised AFP in this setting is diagnostic of a non-seminomatous germ cell tumour.",
+          "C": "Thymoma is the commonest prevascular tumour in adults, but it does not raise AFP.",
+          "D": "Lymphoma fits the age, but the markers point elsewhere, and FNA is the wrong biopsy for lymphoma anyway."
+        },
+        "whyRight": "A prevascular mass in a young man with a high AFP is a primary mediastinal non-seminomatous germ cell tumour. Seminomas do not make AFP. Treatment is BEP-type chemotherapy, then resection of what remains.",
+        "memoryCues": [
+          "Young man, front mass: markers first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delays treatment.",
+          "C": "Wrong tumour.",
+          "D": "Wrong tumour, wrong biopsy."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of the Mediastinum"
+          },
+          {
+            "source": "Testicular cancer: germ cell tumours, markers, IGCCCG risk and BEP (SkillRx note)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mediastinum",
+        "germ cell tumour"
+      ],
+      "teaches": [
+        "b-med-workup",
+        "b-med-table"
+      ]
+    },
+    {
+      "id": "q-med-ebus",
+      "stem": "A 26-year-old woman in Pune has 6 weeks of fever and weight loss. CT shows enlarged subcarinal and right paratracheal nodes with central low density and rim enhancement. Sputum is scanty. What is the best diagnostic step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EBUS-guided needle aspiration for cytology, culture and Xpert MTB/RIF"
+        },
+        {
+          "key": "B",
+          "text": "Mediastinoscopy as the first test"
+        },
+        {
+          "key": "C",
+          "text": "Start empirical anti-TB treatment without a sample"
+        },
+        {
+          "key": "D",
+          "text": "PET-CT"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Mediastinoscopy gives large samples, but EBUS reaches these stations without general anaesthesia or an incision.",
+          "C": "TB is the likeliest cause, but lymphoma and sarcoid mimic it, and drug resistance needs a sample.",
+          "D": "PET lights up TB and cancer alike, so it does not decide."
+        },
+        "whyRight": "Necrotic visceral nodes in a young Indian adult are most often tuberculous. EBUS-guided aspiration gives cytology, culture and Xpert, confirming TB and rifampicin resistance, or finding lymphoma or sarcoid instead.",
+        "memoryCues": [
+          "Middle nodes: EBUS, and send for Xpert."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "More invasive.",
+          "C": "No proof, no resistance test.",
+          "D": "Does not separate."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of the Mediastinum"
+          },
+          {
+            "source": "NTEP diagnostic algorithms"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mediastinum",
+        "TB",
+        "EBUS"
+      ],
+      "teaches": [
+        "b-med-india",
+        "b-med-workup"
+      ]
+    },
+    {
+      "id": "q-med-orthopnoea",
+      "stem": "A 58-year-old man has 4 months of breathlessness that is worse lying flat, and morning headaches. Chest X-ray and echo are normal. When he breathes in on his back, his abdomen moves inward. FVC is 72% sitting and 48% lying. What is the most likely problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bilateral diaphragm weakness with nocturnal hypoventilation"
+        },
+        {
+          "key": "B",
+          "text": "Heart failure with preserved ejection fraction"
+        },
+        {
+          "key": "C",
+          "text": "Obstructive sleep apnoea"
+        },
+        {
+          "key": "D",
+          "text": "Asthma"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Orthopnoea is the textbook sign of heart failure, but the echo is normal and the abdomen moves the wrong way.",
+          "C": "OSA causes morning headache and poor sleep, but it does not drop the FVC by a third lying down.",
+          "D": "Asthma does not produce abdominal paradox or a positional fall in FVC."
+        },
+        "whyRight": "Inward abdominal movement on inspiration and a fall in FVC of more than about 20% lying down mean the diaphragm is weak. Morning headache reflects CO2 retention overnight. Look for a cause such as motor neuron disease and consider night NIV.",
+        "memoryCues": [
+          "Abdomen goes in on breathing in: diaphragm."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Echo normal.",
+          "C": "No positional FVC fall.",
+          "D": "No paradox."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of Ventilation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoventilation",
+        "diaphragm"
+      ],
+      "teaches": [
+        "b-med-nmd"
+      ]
+    },
+    {
+      "id": "q-med-o2",
+      "stem": "A 22-year-old man with Duchenne muscular dystrophy comes to the emergency room drowsy with a chest infection. SpO2 is 84% on air. ABG on air: pH 7.28, PaCO2 68 mmHg, PaO2 50 mmHg, bicarbonate 31. What should come first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bilevel NIV with oxygen added to keep SpO2 around 88 to 92%, plus cough assistance"
+        },
+        {
+          "key": "B",
+          "text": "Oxygen by non-rebreather mask at 15 L/min and observe"
+        },
+        {
+          "key": "C",
+          "text": "Intravenous sodium bicarbonate"
+        },
+        {
+          "key": "D",
+          "text": "Nebulised salbutamol and review in 4 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hypoxaemia looks like the emergency, but high-flow oxygen without ventilation lets the CO2 climb further in a weak patient.",
+          "C": "The acidosis is respiratory; bicarbonate does not remove CO2 and can worsen it.",
+          "D": "There is no bronchospasm; the pump is the problem."
+        },
+        "whyRight": "This is acute-on-chronic hypercapnic failure from a weak pump. Ventilation fixes CO2 and oxygen together. Bilevel NIV with titrated oxygen and assisted cough is the first step, with intubation if it fails.",
+        "memoryCues": [
+          "Weak pump, high CO2: ventilate, then add oxygen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Deepens hypercapnia.",
+          "C": "Wrong acidosis.",
+          "D": "Wrong problem."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of Ventilation"
+          },
+          {
+            "source": "ICS, ISCCM and NCCP joint NIV guideline, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoventilation",
+        "NIV",
+        "Duchenne"
+      ],
+      "teaches": [
+        "b-med-o2-pearl",
+        "b-med-nivtext"
+      ]
+    },
+    {
+      "id": "q-med-gbs",
+      "stem": "A 34-year-old woman admitted with Guillain-Barré syndrome has worsening weakness. SpO2 is 97% on air. Her FVC has fallen from 30 to 17 mL/kg over 12 hours, and she can count only to 10 on one breath. What is the best step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elective intubation in the ICU"
+        },
+        {
+          "key": "B",
+          "text": "Reassure: saturation is normal"
+        },
+        {
+          "key": "C",
+          "text": "Start home-type night NIV"
+        },
+        {
+          "key": "D",
+          "text": "Recheck FVC in 24 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A normal SpO2 feels safe, but in neuromuscular failure it falls only when breathing is about to stop.",
+          "C": "NIV helps chronic hypoventilation, but in fast-progressing GBS it delays the inevitable and risks aspiration.",
+          "D": "The FVC is falling fast and is already below 20 mL/kg; a day is too long."
+        },
+        "whyRight": "FVC below 20 mL/kg and falling, with a weak count, means respiratory failure is close. Elective intubation is safer than crash intubation after an arrest.",
+        "memoryCues": [
+          "GBS: follow FVC; 20 mL/kg, intubate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "False reassurance.",
+          "C": "Wrong setting.",
+          "D": "Too late."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of Ventilation"
+          },
+          {
+            "source": "Guillain-Barré syndrome, CIDP and other immune neuropathies (SkillRx note)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "GBS",
+        "respiratory failure"
+      ],
+      "teaches": [
+        "b-med-gbs-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-med-ant",
+      "front": "Prevascular (anterior) mediastinal masses?",
+      "back": "Thymoma, lymphoma, germ cell tumour, retrosternal thyroid.",
+      "sourceBlockId": "b-med-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-post",
+      "front": "Commonest paravertebral (posterior) mediastinal mass?",
+      "back": "Neurogenic tumour: schwannoma or neurofibroma in adults, neuroblastoma or ganglioneuroma in children.",
+      "sourceBlockId": "b-med-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-markers",
+      "front": "Young man with a prevascular mass: tests before biopsy?",
+      "back": "AFP, beta-hCG and LDH.",
+      "sourceBlockId": "b-med-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-ga",
+      "front": "Large anterior mediastinal mass and general anaesthesia?",
+      "back": "Risk of airway or cardiac collapse lying flat; get tissue under local.",
+      "sourceBlockId": "b-med-ga-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-tb",
+      "front": "Necrotic mediastinal nodes in a young Indian adult?",
+      "back": "TB until proved otherwise; EBUS aspiration with Xpert.",
+      "sourceBlockId": "b-med-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-hypo",
+      "front": "Hypoventilation: definition and three groups?",
+      "back": "PaCO2 above 45 mmHg; won't breathe (drive), can't breathe (pump), lungs (COPD).",
+      "sourceBlockId": "b-med-hypo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-diaph",
+      "front": "Bedside signs of diaphragm weakness?",
+      "back": "Orthopnoea, abdominal paradox, FVC fall over about 20% lying down.",
+      "sourceBlockId": "b-med-nmd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-niv",
+      "front": "When to start night NIV in neuromuscular disease?",
+      "back": "Symptoms with daytime PaCO2 45 or more, night desaturation, or FVC below 50%.",
+      "sourceBlockId": "b-med-nivtext",
+      "kind": "manual"
+    },
+    {
+      "id": "c-med-gbs",
+      "front": "GBS: what to follow, and the intubation trigger?",
+      "back": "FVC, not SpO2; below 20 mL/kg (with weak pressures) means intubate.",
+      "sourceBlockId": "b-med-gbs-trap",
+      "kind": "manual"
+    }
+  ]
+}

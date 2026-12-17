@@ -38,3 +38,12 @@ None for this topic.
 13. First successful Indian heart transplant AIIMS New Delhi, 3 August 1994 (Dr P. Venugopal).
 14. NOTTO annual heart transplant totals (recollection: about 250 in 2022, about 220 in 2023; text says "a few hundred"); deceased donation rate under 1 per million (about 0.6 to 0.8).
 15. Government medical colleges performing heart transplants (e.g. Kottayam Medical College, Kerala); 4-hour cold ischaemic window for the heart.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- I NEED HELP "E" is EF 35% or less, not 25% (Yancy 2018 ACC expert consensus; table in PMC10888700). Fixed in mnemonic and card. The same error sits in "Chronic heart failure: four pillars, devices and advanced care" (hfm-chronic, block and card): flagged for its owner, not edited here.
+- LVAD BP: ISHLT 2023 MCS gives a goal MAP of 75 to 90 mmHg (class I, B), not "80 or below". Rewritten; ARIES-HM3 (no aspirin) added.
+- India: Kerala no longer leads. NOTTO 2020-2024: 957 heart transplants (Tamil Nadu 332, Karnataka 154, Maharashtra 121, Telangana 111); "a few hundred" changed to "about 200 to 250 a year"; K-SOTTO source replaced. hfm-chronic also says "Tamil Nadu and Kerala": flagged.
+
+Confirmed: items 2 (peak VO2 12/14), 3, 4, 5, 6, 7, 8 (CAV ~30% at 5 y, ~50% at 10 y), 9, 10, 12, 13, 14 (1,128 deceased donors in 2024, about 0.8 per million). Not changed, low risk: 15 (Kottayam MC; 4-hour window).

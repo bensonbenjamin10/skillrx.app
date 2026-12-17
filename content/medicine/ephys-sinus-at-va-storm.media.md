@@ -37,3 +37,20 @@ Licence checked in the S3 .json: `license_code` "CC BY". 800 x 481 px. No faces 
 10. ESC 2022: CMR with LGE in new VA with suspected structural disease; autopsy with tissue for genetics in unexplained sudden death under 50; family screening.
 11. ESC 2022: catheter ablation recommended in storm or incessant monomorphic VT refractory to drugs; sedation; MCS and autonomic modulation (stellate block, cardiac sympathetic denervation) for refractory storm.
 12. Magnet over an ICD suspends tachy therapies while applied and does not change pacing mode in most ICDs (manufacturer variation).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1-2. Confirmed (ESC 2021 pacing: HV 70 ms or more with BBB and syncope, class I; ESC 2022: ICD for syncope with
+   inducible SMVT after MI).
+3, 7, 8. Confirmed against ESC 2019 SVT (focal AT rate 100-250; LA origin from P negative in I/aVL or positive in V1;
+   adenosine, beta-blocker, non-DHP CCB IIa; ibutilide, flecainide, amiodarone IIb; ablation class I for recurrent AT).
+4-5. No 2023 HRS IST/POTS statement was found; the latest HRS document remains the 2015 consensus (IST resting over 100
+   and 24-h mean over 90; POTS rise 30, 40 at 12-19 years). Mayuga et al. Circ Arrhythm Electrophysiol 2022 (multi-
+   disciplinary review) agrees. The 3-month duration follows CCS 2020 and the 2021 Autonomic Neuroscience consensus.
+9. Confirmed: NFHS-5 anaemia 57.0% in women 15-49.
+10-11. Confirmed. Fixed `b-eph-storm`: ESC 2022 recommends ablation (class I) for storm or incessant SMVT refractory to
+   drugs, and over escalating antiarrhythmics for recurrent VT on amiodarone; not "early ablation over drugs" as a
+   blanket rule. Storm definition consistent with "Polymorphic VT, torsades and VF: from the QT to the storm".
+12. Confirmed for most ICDs; wording "pacing is unaffected" kept.
+Picture looked at: matches article Figure 2 (two non-sustained runs, long RP, 1:1, arrows at onset; 22-year-old, EF 25%,
+full recovery 6 months after ablation). Licence CC BY confirmed in PMC7888685.1.json; sha256 matches; 800 x 481.

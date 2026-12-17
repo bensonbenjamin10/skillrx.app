@@ -56,3 +56,36 @@ None for this topic.
 15. Zidebactam mechanism: PBP2-binding beta-lactam enhancer plus class A/C (some D) inhibition; NDM activity via
     enhancer effect.
 16. Daptomycin inactivated by surfactant; ceftaroline as MRSA pneumonia salvage.
+
+## Reviewer verification (review agent, 17 Dec 2026)
+
+Fixed:
+- Pyelonephritis duration: was "7 days (FQ); 10 to 14 with others (IDSA)". IDSA 2025 complicated UTI guideline: 7 days
+  if improving (5 to 7 with a fluoroquinolone), any class; 7 days with bacteraemia; 10 to 14 only for suspected
+  prostatitis. Row and guideline list updated.
+- AMRSN 2024 (ICMR report, published Nov 2025; Table 2.1, non-urine/faeces isolates): E. coli cefotaxime 15.8%,
+  ceftazidime 27.5%; K. pneumoniae cefotaxime 20.3%, ceftazidime 23.7%; K. pneumoniae imipenem 31.2%, meropenem 35.1%;
+  A. baumannii meropenem resistance 91%. "1 in 4 E. coli" overstated cefotaxime susceptibility: now "16 to 28%" and
+  "20 to 24%"; Acinetobacter now "about 9 in 10 resistant to meropenem". Carbapenem third unchanged (matches gnb).
+- "All new agents belong in the Reserve group": not verifiable for nafithromycin (oral CAP drug); reworded.
+- Cefepime-enmetazobactam: DCGI approval announced 6 June 2024 (Orchid Pharma BSE filing and press release; the
+  approval date itself is not published). Text now "announced June 2024".
+- Cefepime-zidebactam (Zaynich): CDSCO marketing authorisation announced 28 May 2026 (Wockhardt press release, "today");
+  US FDA approval letter 29 May 2026 (NDA 220787), both for cUTI incl. pyelonephritis (India label adds concurrent
+  gram-negative bacteraemia). Phase 3 ENHANCE-1 (NCT04979806). Text updated. NOTE for content head: gnb-enteric-bacilli
+  media.md records DCGI "27 May 2026"; the company release says 28 May. Note text there says only "2026", so no
+  contradiction in learner-facing text.
+- Nafithromycin (Miqnaf): CDSCO approval reported 3 Jan 2025, adult CABP, once daily for 3 days. Now "January 2025".
+- NAP-AMR 2.0: launched by J P Nadda (MoHFW) 18 Nov 2025, World AMR Awareness Week. Now "November 2025".
+- Guidelines: WHO AWaRe 2025 classification (Sept 2025) replaces 2023; ICMR common-syndromes guidelines 2019 and 2022.
+
+Confirmed unchanged: vancomycin AUC 400 to 600 (ASHP/IDSA/PIDS/SIDP 2020); cefazolin dissimilar R1 side chain and
+carbapenem cross-reactivity under 1%, about 90% of labels not true allergy; procalcitonin 80% fall or under 0.5;
+BALANCE NEJM Nov 2024; STOP-IT 2015; CAP 5 days minimum (ATS/IDSA 2019); HAP/VAP 7 days (2016); cefazolin 2 g/3 g at
+120 kg, 60 min, redose 4 h, stop by 24 h (ASHP 2013); RHD benzathine 1.2 MU 3 to 4 weekly; meningococcal ciprofloxacin
+500 mg single dose; AWaRe memberships named (Access/Watch/Reserve) and 60% (GPW13) and 70% by 2030 (UNGA 2024) targets;
+Schedule H1 from 1 March 2014; KARSAP Oct 2018; Operation AMRITH (Kerala Drugs Control, Jan 2024); IDSA 2024 AMR
+guidance (ESBL carbapenem, AmpC cefepime, NDM ceftazidime-avibactam plus aztreonam or cefiderocol); aztreonam-avibactam
+EU Apr 2024, FDA Feb 2025; zidebactam PBP2 enhancer; daptomycin surfactant inactivation. Consistent with
+gnb-enteric-bacilli, staph-aureus-cons and enterococ-vre-endocarditis.
+Still uncertain: none material. Exact DCGI approval day for enmetazobactam is unpublished.

@@ -30,3 +30,13 @@ active lesson.
    UK Biobank data (Harper AR et al. JAMA Cardiol 2020;5:582-9). Check the JAMA Cardiol citation (volume, pages).
 6. Ivabradine target HCN4 (If); no effect on AV conduction or contractility.
 7. Laplace wall stress formula as written (pressure × radius ÷ 2 × wall thickness).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1-4, 6. Confirmed (digoxin competes with K+ at the Na+/K+-ATPase; levosimendan troponin C sensitiser plus K-ATP opener;
+   PROMISE 1991 milrinone excess mortality; Bergmann 2009 about 1%/year falling to 0.45% with age; ivabradine HCN4/If).
+5. Corrected. The Harper citation was wrong and its finding reversed: Harper AR et al., Circ Genom Precis Med
+   2020;13(3):e002783 (PMC7299222) found heterozygous Δ25bp alone is not pathogenic for HCM; the risk tracks a rarer
+   linked variant (c.1224-52G>A). Carrier frequency about 4 to 8% (gnomAD 6.2%). India block, card and summary rewritten
+   to "4 to 6%, not pathogenic alone".
+7. Fixed: Laplace formula now "pressure × radius ÷ (2 × wall thickness)" in the table, matching the card.
