@@ -42,3 +42,18 @@ visible (two axial MRI slices labelled A and B, with arrows). Not used by any ot
    (volume, year and pages to confirm; year may be 1991 or 1992). "No vCJD reported from India" and "RT-QuIC only at a
    few reference laboratories" (NIMHANS?) to confirm.
 10. CDC 2018 sporadic CJD criteria and Hermann et al. Lancet Neurol 2021 (biomarkers and diagnostic guidelines) as named.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture looked at (downloaded from S3, sha256 matches, 800 x 496, CC BY per PMC open-data JSON). Source caption:
+Case 1, DWI with asymmetric neocortical and striatal signal, FLAIR less. FIXED alt text: arrows sit on the left of
+the image, frontal and posterior (not "right frontal and parietal lobes", which assumed laterality and lobe).
+1-5 confirmed (source article itself gives RT-QuIC sens 87-91%, spec 98-100%; PSWC in half to two thirds, late).
+6 FIXED: ION717 antisense trial is in people with prion disease, not carriers: now "in early trials".
+7 WHO 1999 methods confirmed as written for instruments. FIXED surfaces row: WHO says flood with NaOH or undiluted
+hypochlorite for 1 hour, then mop up and rinse (was "as above").
+8 kept. 9 FIXED source: Neuroepidemiology 1991;10(1):27-32 (Karger). "No vCJD in India" and "RT-QuIC at a few
+reference labs" left as general statements; not independently confirmed.
+10 CDC criteria confirmed: probable sCJD = neuropsychiatric disorder plus positive RT-QuIC in CSF or other tissue, or
+the clinical route (RPD + 2 of 4 features + EEG, 14-3-3 under 2 years, or DWI/FLAIR caudate-putamen or 2+ cortical
+regions). Note's table matches. Hermann et al. Lancet Neurol 2021 confirmed.

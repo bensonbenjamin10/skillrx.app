@@ -37,3 +37,21 @@ None for this topic.
 10. Upadhyay RP et al. Bull World Health Organ 2017;95:706-17: pooled postpartum depression prevalence in India about
     22%.
 11. Tele-MANAS number 14416.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed or fixed, item by item:
+1-4. Twin heritability, 22q11.2 (about 25%), CPIC 2023 (SSRIs) and 2017 (HLA-B/carbamazepine), IV ketamine 0.5 mg/kg
+   over 40 min: consistent with current reviews; kept.
+5. FIXED. FDA approved esketamine as monotherapy for TRD on 21 Jan 2025 (J&J press release; Psychiatric Times 21 Jan
+   2025). Table, question q-psb-ket and card now say "with an oral antidepressant or alone". Driving: "until the next
+   day after a night's sleep" (label wording). Pregnancy changed from "avoid" to "not recommended" (label warning);
+   label contraindications named.
+6. Ketamine is a psychotropic substance under the NDPS schedule (added 2011): kept as stated, without the year.
+7. No CDSCO marketing approval for esketamine nasal spray found (only an API approval to an Indian manufacturer and
+   named-patient import listings); the note's "check current CDSCO status" stands. Still uncertain.
+8. FIXED. Brexanolone (Zulresso): Sage discontinued it, available only to end of 2024 (FiercePharma, 30 Oct 2024).
+   Table, card and source line updated.
+9. Zuranolone: 50 mg nightly for 14 days with fat-containing food; boxed warning, no driving for at least 12 hours;
+   PPD only (FDA press release Aug 2023; Zurzuvae label). Confirmed.
+10. Upadhyay 2017 BWHO 95:706-17C, pooled PPD 22%: confirmed. 11. Tele-MANAS 14416: confirmed.

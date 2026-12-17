@@ -37,3 +37,18 @@ active lesson.
    about 2.4 points at 48 weeks; monitoring ALT/AST, BNP, lipids. Not approved in India (check CDSCO).
 8. EA2 responds to acetazolamide and 4-aminopyridine; FXTAS middle cerebellar peduncle sign; ataxia telangiectasia
    raised AFP.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 7. Omaveloxolone (Skyclarys) FDA approval 28 Feb 2023 and EU authorisation 9 Feb 2024 (EMA EPAR), both for
+adults and adolescents aged 16 and over, 150 mg once daily; label warnings ALT/AST, BNP, lipids; MOXIe mFARS
+difference 2.40 at 48 weeks (Lynch 2021). No paediatric extension found. 3, 4, 6 and 8 agree with standard sources and
+with "Paraneoplastic neurological syndromes" (Yo: ovary, breast) and the GBS note (Miller Fisher, GQ1b). 1 and 2 kept
+as general statements.
+Fixed: 5. The GOMED-Ataxia cohort (Sharma P, Faruq M et al., Adv Genet 2022; n = 5594, mostly north Indian centres)
+found SCA12 8.6% and SCA2 8.5%, then SCA1 4.8%, FRDA 2.2%, SCA3 2%: the note now says SCA2 and SCA12 lead (india block,
+summary, card) and cites that paper instead of the vague series line. SCA12 "almost confined to India" changed to
+"found mostly in India" (first described in a US family). Friedreich onset now "usually before 25" (late-onset forms
+exist). q-atx-sca12 option A: "commonest recessive ataxia", not "worldwide".
+Still uncertain: Srivastava 2001 and Bahl 2005 citations recalled, not re-fetched. CDSCO status of omaveloxolone not
+stated in the note (not claimed).

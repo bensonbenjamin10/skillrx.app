@@ -39,3 +39,17 @@ and why. 0 pictures, no video, no active lesson.
 7. India: NFHS-5 anaemia 57.0% of women and 25.0% of men aged 15 to 49; ICMR-INDIAB 101 million with diabetes;
    hypothyroidism about 1 in 10 adults (Unnikrishnan 2013, eight cities: 10.95%).
 8. PACE trial 2011 (Lancet) and NICE's evidence rating of it as low or very low quality.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 2 (IOM 2015), 3 (NICE NG206: suspect at 6 weeks adults, 4 weeks children; diagnose at 3 months; do not
+offer GET or fixed incremental programmes; CBT supportive, "not curative"), 4, 5 (WHO 2021 Delphi: from about 3 months,
+lasting 2 months or more, not otherwise explained; NICE NG188: post-COVID-19 syndrome 12 weeks or more), 7 (NFHS-5
+57.0% and 25.0%; INDIAB 101 million; Unnikrishnan 2013 10.95%), 8. Consistent with "COVID-19: severity, treatment and
+long COVID" (same WHO definition, pacing) and the fibromyalgia note.
+Fixed: NICE NG206 does not say "do not advise complete rest" (it builds rest into energy management): the pacing block
+and q-fat-get option C explanation reworded. Sex ratio now "two to three times" (1). NG188 recommends a 1-minute
+sit-to-stand and urgent referral for exercise desaturation but gives no 3% cut-off (6): q-fat-longcovid now says 3% is
+the commonly used cut-off. Trap now notes that older textbook chapters and exam keys still name CBT and GET (likely
+Harrison's 21e ch. 450 wording; the book itself was not checked).
+Still uncertain: prevalence range 0.2 to 1% kept as "perhaps".

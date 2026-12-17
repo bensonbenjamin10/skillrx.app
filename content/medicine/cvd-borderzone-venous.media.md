@@ -38,3 +38,20 @@ syndromes, FAST/BE FAST and the acute imaging pathway with two scans; this note 
 8. India block sources: Jones SP et al. Int J Stroke 2022;17(2):132-140; India State-Level Disease Burden Initiative
    Lancet Glob Health 2021;9(8):e1129-e1144; Narayan D et al. Neurol India 2012;60(2):154-159 (Nizam's registry, 428
    patients). "ICMR hospital and population stroke registries" and NP-NCD stroke wording to confirm.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1 FIXED: "ischaemic about four in five worldwide" was wrong for global data. GBD 2021 (Lancet Neurol 2024): ischaemic
+65.3%, ICH 28.8%, SAH 5.8% of incident strokes; the 80/12-15/5 split is Western series. Text, card c-cvd-kinds and
+summary p1 now give both. India: Jones SP Int J Stroke 2022;17(2):132-140 reports ICH 11-35% across Indian studies,
+so "a fifth to a third in Indian series" kept.
+2-4 standard anatomy, kept (circle complete in under half; subclavian steal BP gap as stated). 5 Mac Grory, Stroke
+2021 confirmed. 6-7 AHA 2024 (Saposnik): headache ~90%, seizures 20-40%, CT sensitivity 0.79, haemorrhage not a
+contraindication, OAC 3-12 months or indefinite, RE-SPECT CVT no recurrence in either arm, ACTION-CVT (845 patients)
+same recurrence and less major haemorrhage on DOACs, DOACs not for pregnancy, breastfeeding or APS, TO-ACT no benefit,
+80-90% mRS 0-2, LMWH prophylaxis in future pregnancy and post partum. FIXED: added the ACTION-CVT finding and the
+DOAC exclusions (breastfeeding matters for a puerperal patient). ESO 2017 agrees on heparin despite haemorrhage.
+8 Narayan D, Kaul S et al. Neurol India 2012;60:154-9 confirmed (428 patients, Nizam's Institute Venous Stroke
+Registry). Lancet Glob Health 2021;9(8):e1129-e1144 confirmed. ICMR stroke registry and NP-NCD wording general, kept.
+Consistent with thrombosis-thrombophilia (CVT: anticoagulate despite bleed) and stroke-recognition (ICH share in India).
+No pictures; builder's rejected CVT figure not re-reviewed.

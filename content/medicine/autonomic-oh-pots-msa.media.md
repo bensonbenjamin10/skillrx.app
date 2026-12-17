@@ -41,3 +41,20 @@ active lesson.
 9. ADA screening for autonomic neuropathy: at type 2 diagnosis, 5 years after type 1 diagnosis.
 10. India: ICMR-INDIAB 2023, 101 million with diabetes; India over half of new leprosy cases globally (WHO); midodrine
     and fludrocortisone available, droxidopa not marketed in India (check CDSCO and Indian brands).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1 (Freeman 2011 consensus: 20/10 within 3 min, 30 systolic with supine hypertension; ΔHR/ΔSBP < 0.5), 2, 3,
+8, 9 (ADA: at type 2 diagnosis, 5 years after type 1), 10 (INDIAB 101 million; India over half of new leprosy cases).
+4: MDS 2022 MSA criteria (Wenning, Mov Disord 2022;37:1131) checked: onset over 30; supportive features include rapid
+progression, early postural instability, stridor, inspiratory sighs, cold discoloured hands and feet, pathological
+laughter or crying, postural deformities (antecollis); hot cross bun is an MRI marker for both MSA-P and MSA-C.
+Consistent with "Parkinson's disease: recognise it, apply the MDS criteria, and spot the mimics", the syncope note
+(OH, HR rise under 15) and "Diabetic neuropathy, the diabetic foot and cardiovascular risk".
+6: HRS 2015 consensus (Sheldon) required symptoms for 6 months or more; the 2021 Vernino consensus uses 3 months. The
+note follows 2021 (3 months) and cites it. HRS 2015 lists sinus node modification as not recommended in POTS.
+Fixed: MSA survival worded as median 6 to 10 years. Water bolus effect: within minutes, peaks about 30 minutes, lasts
+about an hour. Noradrenaline: normally about doubles on standing, rises little in neurogenic failure. q-aut-pots D:
+"can leave POTS worse". Droxidopa: Indian firms make it for the US market and it reaches India only by import; "not
+marketed in India" changed to "hard to obtain in India" (block, table, card).
+Still uncertain: exact CDSCO approval status of droxidopa.

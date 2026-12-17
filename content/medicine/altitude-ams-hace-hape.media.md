@@ -13,9 +13,9 @@ active lesson (the decisions are short and covered by questions).
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
-| hape-chest-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC6110567.1/PAMJ-30-43-g001.jpg | Chest X-ray in high-altitude pulmonary oedema, bilateral patchy infiltrates (Figure 1) | Radiograph: Pan Afr Med J 2018;30:43, CC BY 4.0, via PMC | 8151dbde0a8cf8acab786db306b98137eb2d0220f82a3e03b2676bd2aa8698d2 |
+| hape-chest-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC6110567.1/PAMJ-30-43-g001.jpg | Chest X-ray in high-altitude pulmonary oedema, bilateral patchy infiltrates (Figure 1) | Radiograph: Pan Afr Med J 2018;30:43, CC BY 2.0, via PMC (licence agreement, LEGAL-PENDING) | 8151dbde0a8cf8acab786db306b98137eb2d0220f82a3e03b2676bd2aa8698d2 |
 
-Licence read from the PMC S3 .json: license_code "CC BY". Size 711 x 546. No face, no brand name, no patient
+Licence read from the PMC S3 .json: license_code "CC BY"; the article text gives version 2.0 (see Review). Size 711 x 546. No face, no brand name, no patient
 identifier (side marker "R" only). Not used by any other note (sha256 grep). A 600 px HAPE film (PMC3984695) was
 rejected as under 640 px.
 
@@ -45,3 +45,25 @@ rejected as under 640 px.
 8. Amarnath cave about 3,880 m; compulsory health certificate from authorised doctors.
 9. Re-entry HAPE described in Ladakhi residents returning from lower altitude.
 10. Leh altitude about 3,500 m.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1. WMS 2024 update (Luks et al., Wilderness Environ Med 2024; summary in PMC11855094): acetazolamide 125 mg 12-hourly
+   prevention, 250 mg 12-hourly treatment; dexamethasone 4 mg 6-hourly (AMS), 8 mg then 4 mg 6-hourly (HACE);
+   nifedipine 30 mg ER 12-hourly; tadalafil for prevention; acetazolamide no longer advised for HAPE; oxygen first,
+   nifedipine only when oxygen is unavailable. Consistent with the note.
+2. Lake Louise 2018 (Roach et al., High Alt Med Biol 2018): four items, score 3 or more with headache, severity bands,
+   sleep item removed. Confirmed.
+3. HACE MRI (splenium T2, SWI microbleeds): standard; kept.
+4. FIXED. HAPE descent now "300 to 1,000 m, or until symptoms resolve", oxygen first; a patient improving on oxygen
+   with close follow-up may not need descent (WMS).
+5. Army staging (about 2,700-3,600 m, then 3,600-4,500 m): consistent with Indian military literature; kept generic.
+6. FIXED. 48-hour acclimatisation in Leh is mandatory for tourists (leh.nic.in; The Wire), not just advised.
+   India block, its source line and q-alt-leh updated.
+7-10. Kailash and Amarnath screening, re-entry HAPE, Leh 3,500 m: kept as stated.
+Picture: LOOKED at it (bilateral patchy nodular shadows, mid and lower zones, normal heart, "R" marker only; alt and
+caption match). LICENCE FIXED: the article text states CC BY 2.0 (creativecommons.org/licenses/by/2.0), not 4.0;
+2.0 is not on our licence list, so per the image register rule the block is now licence "agreement", agreement
+"LEGAL-PENDING", credit "Radiograph: Pan Afr Med J 2018;30:43, CC BY 2.0, via PMC". The import step must import it
+that way. The image-register row for hape-chest-xray still says CC BY 4.0 / Stated open and needs correcting to
+CC BY 2.0 / Needs clearance (not edited by the reviewer).

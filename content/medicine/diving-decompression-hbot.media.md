@@ -40,3 +40,18 @@ None for this topic.
     reviewer to name one or soften).
 11. Cabin altitude 2,000 to 2,400 m (6,000 to 8,000 ft).
 12. Bleomycin as a caution for HBOT (pulmonary toxicity); some list doxorubicin, cisplatin, disulfiram too.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+1-3. DCS and AGE timing, supine first aid with isotonic fluids, Table 6 (2.8 ATA, about 4 h 45 min): standard; kept.
+4. FIXED. UHMS now defines HBO2 as not less than 2.0 ATA (uhms.org indications page; below 1.5 ATA is "mild" and
+   unproven). Text and card changed from "more than 1.4" to "2 atmospheres or more". UHMS Indications 15th edition
+   (2023) confirmed; its list adds avascular necrosis and CO complicated by cyanide, both added to the table.
+5-7. COHb half-lives, HBOT criteria for CO (pregnancy threshold quoted as 15% by some, 20% by others; kept "about
+   15%"), Weaver NEJM 2002, CO affinity over 200-fold: kept.
+8. DAN 12 h / 18 h flying-after-diving: confirmed. 11. Cabin altitude 6,000-8,000 ft: confirmed.
+9. INHS Asvini, Mumbai (Institute of Naval Medicine): kept. India chamber availability stays generic (few, armed forces
+   and metro private hospitals); no national count found. Still uncertain.
+10. FIXED. Generic CO source replaced by Kumar R et al. J Family Med Prim Care 2024;13(8):3106-10 (56 CO deaths at
+    AIIMS, about 95% in winter, coal-burning room heaters commonest) and Sikary AK et al. JFMPC 2017;6(4):791-4.
+12. Bleomycin caution: kept.

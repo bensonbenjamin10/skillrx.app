@@ -32,3 +32,17 @@ Only ch. 422 is in book.json.
    clobazam, stiripentol, fenfluramine, cannabidiol used.
 8. India block: Del Brutto OH et al. J Neurol Sci 2017;372:202-210; Rajshekhar V, Indian J Med Res 2016;144(3):319-326
    (title wording to confirm); CT under PM-JAY in district hospitals (wording to confirm).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 1-3 standard neuroanatomy (Millard-Gubler pattern = ipsilateral VI/VII LMN palsy with contralateral
+hemiparesis). 4 ACR Manual on Contrast Media 2024: group II agents very low NSF risk, renal screening optional; scanning
+a dialysis patient close before scheduled dialysis is local practice, no proven benefit (option B wording is fine).
+5 confirmed. 6 alpha-synuclein SAA in CSF and skin, C9orf72 GGGGCC confirmed. 7 Dravet drug list confirmed.
+8 Del Brutto J Neurol Sci 2017;372:202-210 confirmed. Rajshekhar title corrected to "Neurocysticercosis: diagnostic
+problems & current therapeutic strategies", Indian J Med Res 2016;144(3):319-26 (PMC5320837 metadata).
+Fixed: repeat-expansion row and card implied anticipation for all repeats (Friedreich ataxia is recessive, no
+anticipation): now "in the dominant ones". India block: "CT now widely available in district hospitals and covered
+under PM-JAY" softened to "far more widely available, including many district hospitals; covered for admitted
+patients under PM-JAY" (PM-JAY covers inpatient packages, not outpatient scans).
+No pictures in this note. Consistent with stroke-recognition (do not wait for creatinine before CTA).
