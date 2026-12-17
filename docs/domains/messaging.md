@@ -82,7 +82,8 @@ console (Messaging → Content Template Builder), submits it for WhatsApp approv
 - **Benson to confirm it stays Utility.** Meta may re-categorise an approved template to Marketing on its own review;
   marketing messages are then withheld from many recipients (they show as `WHATSAPP_OPTED_OUT`, Twilio 63049/63050)
   and priced higher. Check the category in the Twilio console after approval and after any edit.
-- **Body:** `Hi {{1}}, your SkillRx plan for today: {{2}}. Open it here: {{3}}`
+- **Body:** `Hi {{1}}, your SkillRx plan for today: {{2}}. Open it here: {{3}}`, then a new line `Reply STOP to stop these reminders.` (fixed text, no variable; the lean nudge plan of
+  17 Dec 2026 makes STOP stop the WhatsApp reminder, R1-212)
 - **Sample values** (Meta needs them to review): `{{1}}` = `Dr Asha`, `{{2}}` = `6 cards (2 min) and Infective
   endocarditis · 18 min`, `{{3}}` = `https://skillrx.app/today`
 - The server sends `{"1": "Dr <first name>" or "Doctor", "2": the day's work, "3": "<LEARNER_WEB_URL>/today"}`
