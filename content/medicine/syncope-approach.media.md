@@ -49,3 +49,9 @@ No new register row: the picture is already in the image register under its firs
    transport vehicles and over-40 applicants. NCDC National Action Plan on Heat Related Illnesses (2021) lists heat
    syncope.
 10. Lesson step: CSRS with axis +1, QRS over 130 ms +1, ED diagnosis cardiac +2 = 4 (high).
+
+## Review notes (reviewer agent, 17 Dec 2026)
+
+Confirmed against ESC 2018 syncope: (1) orthostatic definitions, initial OH, POTS incl. 40 bpm at 12 to 19; neurogenic OH pulse rise under 15. (2) Major ECG features (QTc over 460 ms repeated; pauses over 3 s; brady under 40; Brugada type 1). (5) Scores no better than judgement. (6) Holter at least weekly; ELR within 4 weeks. (7) Counter-pressure, fludrocortisone, midodrine, pacing over 40 with documented asystole, no beta-blockers; OH water 2 to 3 L, NaCl 10 g, head-up over 10 degrees. (8) Driving table. (3) CSRS items and points (Thiruganasambandamoorthy CMAJ 2016), bands -3 to 0 / 1 to 3 / 4 or more. (4) SFSR CHESS (Quinn 2004). (10) Lesson score 4 correct. (9) CMVR Form 1 asks about epilepsy and sudden attacks of loss of consciousness or giddiness (state transport Form 1); Form 1-A for transport vehicles and over 40. NCDC NAP-HRI 2021 lists heat syncope.
+Fixed: pre-excitation row marked as a minor ESC feature (high risk only with an arrhythmic story); driving Group 2 for drug-treated arrhythmia vs ablation separated.
+Cross-references: all 14 slugs exist. Picture: sha256 matches, 1599 x 892; title and credit identical to `vt-polymorphic-vf`; looked at it: coved ST elevation V1 to V2, sinus rhythm.

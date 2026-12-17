@@ -47,3 +47,9 @@ No new register row: the picture is already in the image register under its firs
 6. Lipase "more than 3 times the upper limit" (Revised Atlanta).
 7. Pancreatitis CT at 72 to 96 hours only if not improving or diagnosis unclear.
 8. 2020 WSES Jerusalem guidelines listed in `source.guidelines`: confirm it supports the appendicitis imaging lines.
+
+## Review notes (reviewer agent, 17 Dec 2026)
+
+Confirmed: (1) ACR Appropriateness Criteria rows (RUQ US; RLQ CT with IV contrast, US first in children and pregnancy then MRI; LLQ CT with contrast; stone non-contrast low-dose CT; SBO CT with contrast; fever nonlocalised CT with contrast; mesenteric ischaemia CTA). (2) Manterola C et al., Cochrane 2011, opioids do not reduce diagnostic accuracy. (3) Right-sided diverticulitis commoner in Asians. (4) Typhoid perforation in week 2 to 3, mostly week 3. (5) Khuroo MS et al., Lancet 1990; Sharma and Bhatia IJMR 2004. (6) Lipase over 3 x ULN (Revised Atlanta). (7) CT at 72 to 96 h only if not improving. (8) WSES 2020 supports US first and CT in adults.
+Fixed: midgut extends to the proximal two thirds of the transverse colon (was "distal transverse colon"); free-air alt no longer says "lungs are clear" (bases are hazy on the film).
+Cross-references: all 16 slugs exist. Picture: sha256 matches, 750 x 1205; title and credit identical to `pud-complications`.

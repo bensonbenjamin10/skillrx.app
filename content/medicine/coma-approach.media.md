@@ -41,3 +41,24 @@ article's citation reads "Neurohospitalist. 2024 Dec 20;15(3):313–6" (online f
 6. India block: krait mimicking brain death sources (case reports), and the THOA Rules 2014 citation.
 7. Caloric volume (50 mL ice water) and COWS framing.
 8. Picture credit year (2024 vs 2025) as above.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed in place:
+- `b-coma-prognosis`: the old text said absent pupil and corneal reflexes alone "predict a poor outcome". It now says that ERC-ESICM 2021/2025 needs two or more concordant predictors, which matches neuroicu-brain-and-nerves (`b-nicu-pearl-multi`). Short cross-references "The brain in the ICU" and "The poisoned patient" now use the full existing titles.
+- `b-coma-eeg`: "a few per cent" is replaced by "8% of comatose ICU patients with no visible seizures in one EEG series" (Towne AR et al., Neurology 2000;54:340-5).
+- `b-coma-shift`: now gives Ropper's figures (3 to 4 mm drowsy, 6 to 8 mm stupor, more than about 8 mm coma), with the caveat that a slow mass shifts further with less effect.
+- Thiamine: "200 to 500 mg IV" is now repeated three times daily when Wernicke is suspected (EFNS 2010: 200 mg tds; RCP/Pabrinex higher).
+- Picture caption and alt were re-checked against the article text (PMC11662338). The oedema was bilateral and worse on the right; the shift was 11 mm on CT and 8 mm on day-2 FLAIR; uncal herniation was already present; GCS was 13. The caption no longer says "Watch for the uncus next". The licence is "CC BY", the sha256 and 800 x 469 px match, and there is no face. The credit year stays 2025 (issue year, matching the image register).
+- India block: the vague "Indian case reports" source is replaced by Agarwal S et al., Indian J Crit Care Med 2018;22(7):541-3 and John J et al., Cases J 2008;1:16, both Indian. A cross-reference to "Treating snakebite: polyvalent ASV, its reactions, neostigmine and the kidneys" is added; that note also says never to diagnose brain death in a krait bite.
+
+Verify list, confirmed:
+1. Done above.
+2. Naloxone 0.4 mg, or 0.04 to 0.1 mg increments in dependence: standard. Kept.
+3. Done.
+4. Done.
+5. Prognosis from 72 h after ROSC (ERC-ESICM 2021, kept in 2025). Correct.
+6. THOA Rules 2014 (board of four, two tests at least 6 h apart) are consistent with neuroicu `b-nicu-india-bd`. Krait citations added.
+7. 50 mL ice water, tonic deviation towards the cold ear in coma, and COWS for the fast phase in the awake: correct.
+8. Kept 2025.
+- FOUR score (E, M, B, R each 0 to 4, total 16; brainstem = pupil, corneal, cough) is correct. Thiamine before or with glucose, with proven hypoglycaemia never delayed, is consistent with the alcohol note. Brain death detail lives in neuroicu and is not repeated here. No contradictions found.

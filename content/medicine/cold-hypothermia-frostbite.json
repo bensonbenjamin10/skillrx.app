@@ -1,0 +1,1645 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cold-hypothermia-frostbite",
+    "title": "Hypothermia and frostbite: staging, rewarming, ECLS and saving the fingers",
+    "book": "harrisons-21e",
+    "chapter": 464,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Accidental hypothermia",
+      "Swiss staging of hypothermia",
+      "Osborn wave",
+      "J wave in hypothermia",
+      "Frostbite",
+      "Trench foot",
+      "Non-freezing cold injury",
+      "Chilblains",
+      "ECMO rewarming",
+      "Cold injury at high altitude"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3630,
+      "to": 3634
+    },
+    "guidelines": [
+      "ERC Guidelines 2021: cardiac arrest in special circumstances (accidental hypothermia)",
+      "International Commission for Mountain Emergency Medicine (ICAR MEDCOM): revised Swiss staging, 2021",
+      "Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Frostbite, 2024 update",
+      "Wilderness Medical Society guidelines on out-of-hospital accidental hypothermia, 2019 update",
+      "NDMA Guidelines for cold wave and frost action plans, 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-cold-stage",
+    "q-cold-fb-rewarm"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cold-who",
+      "level": 1,
+      "text": "Accidental hypothermia: how heat is lost and who gets cold",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cold-def",
+      "content": [
+        {
+          "text": "Accidental hypothermia is a "
+        },
+        {
+          "text": "core temperature below 35°C",
+          "bold": true
+        },
+        {
+          "text": " that nobody intended. The body loses heat by radiation, conduction, convection and evaporation. "
+        },
+        {
+          "text": "Wet clothing and wind multiply the loss",
+          "bold": true
+        },
+        {
+          "text": ", and immersion in cold water cools the body far faster than cold air at the same temperature. Shivering can raise heat production several-fold, but it stops as the core falls and fuel runs out."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cold-risk",
+      "caption": "Who becomes hypothermic",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Why",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Exposure",
+            "Overwhelmed defences",
+            "Mountaineers, soldiers at altitude, trekkers, cold-water immersion, avalanche burial"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Impaired behaviour",
+            "Cannot seek warmth",
+            "**Alcohol** and sedative intoxication, dementia, psychosis, homelessness"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Impaired heat production",
+            "Low metabolic rate",
+            "**Hypothyroidism**, hypopituitarism, adrenal insufficiency, **hypoglycaemia**, malnutrition, old age"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Impaired thermoregulation",
+            "Faulty set point or effector",
+            "Stroke, spinal cord injury above T1, Wernicke encephalopathy, Parkinson disease, antipsychotics"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Increased loss",
+            "Skin barrier gone or vessels dilated",
+            "Burns, exfoliative dermatitis, **sepsis**, trauma with exposure on the floor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cold-secondary-pearl",
+      "content": [
+        {
+          "text": "An elderly patient found cold indoors has a cause until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Check glucose, thyroid function, cortisol if suspected, and look for sepsis, a stroke, a fall with a long lie and drugs. Sepsis can present with hypothermia rather than fever, and carries a worse outlook."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cold-india",
+      "content": [
+        {
+          "text": "Cold injury in India has two faces. The first is "
+        },
+        {
+          "text": "high altitude",
+          "bold": true
+        },
+        {
+          "text": ": soldiers on the Siachen glacier and in Ladakh, and a growing number of trekkers and tourists, meet frostbite, chilblains and hypothermia alongside high-altitude pulmonary and cerebral oedema. Armed forces medical services have long experience of evacuating and rewarming cold casualties. The second is the "
+        },
+        {
+          "text": "winter cold wave across the north Indian plains",
+          "bold": true
+        },
+        {
+          "text": ", where deaths cluster among the homeless, elderly people in unheated homes and people who are intoxicated. The "
+        },
+        {
+          "text": "NDMA",
+          "bold": true
+        },
+        {
+          "text": " has issued national guidance for state cold wave action plans: night shelters, early warnings from the IMD and alerts to hospitals."
+        }
+      ],
+      "sources": [
+        "NDMA. Guidelines on action plans for prevention and management of cold wave and frost, 2021",
+        "India Meteorological Department. Cold wave criteria and warnings"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-secondary",
+      "questionId": "q-cold-secondary"
+    },
+    {
+      "type": "heading",
+      "id": "h-cold-stage",
+      "level": 1,
+      "text": "Staging hypothermia, and what the ECG and labs show",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cold-measure",
+      "content": [
+        {
+          "text": "Measure the "
+        },
+        {
+          "text": "core",
+          "bold": true
+        },
+        {
+          "text": " temperature. An "
+        },
+        {
+          "text": "oesophageal probe",
+          "bold": true
+        },
+        {
+          "text": " in the lower third of the oesophagus is best in an intubated patient; an epitympanic probe is used in the field; rectal and bladder readings lag during rewarming. Ordinary clinical thermometers often read no lower than 34 or 35°C and miss the diagnosis, so use a low-reading device."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cold-swiss",
+      "caption": "Swiss staging, used when a thermometer is not at hand",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Clinical picture",
+        "Approximate core",
+        "Cardiac arrest risk"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "HT I",
+            "**Conscious and shivering**",
+            "35 to 32°C",
+            "Low"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "HT II",
+            "**Drowsy or confused**, shivering may stop",
+            "Below 32 to 28°C",
+            "Moderate"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "HT III",
+            "**Unconscious**, vital signs present",
+            "Below 28°C",
+            "High"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "HT IV",
+            "**No vital signs**",
+            "Variable, often below 24°C",
+            "Arrested (may still survive)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cold-physiology",
+      "content": [
+        {
+          "text": "As the core falls the body passes through stages. In mild hypothermia the pulse, breathing and blood pressure rise with shivering, and "
+        },
+        {
+          "text": "cold diuresis",
+          "bold": true
+        },
+        {
+          "text": " drains the circulation. Below about 32°C the patient slows down: confusion, bradycardia, atrial fibrillation with a slow ventricular rate, ileus and loss of shivering. Below about 28°C come coma, fixed dilated pupils that can still recover, "
+        },
+        {
+          "text": "ventricular fibrillation provoked by rough handling",
+          "bold": true
+        },
+        {
+          "text": ", and finally asystole."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cold-ecg-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7ab1b6a812e0f889bc99c47df6298462cb60fd11874c3f11a4951f947c021769",
+        "width": 750,
+        "height": 407
+      },
+      "alt": "A 12-lead ECG on pink grid paper. The QRS complexes are followed by a distinct positive hump at the junction of the QRS and ST segment, marked with red arrows, most clearly in leads II, III, aVF and V3 to V6. The hump is larger in the beats that come early after a premature atrial beat. Numbers above leads I and V1 mark the intervals between beats.",
+      "caption": [
+        {
+          "text": "ECG at a core of about 28°C. The "
+        },
+        {
+          "text": "Osborn (J) waves",
+          "bold": true
+        },
+        {
+          "text": " are the positive humps at the end of the QRS, arrowed in the inferior and lateral leads. They grow as the core falls and fade on rewarming."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Osborn waves in accidental hypothermia on a 12-lead ECG (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11187455/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2024;16(5):e60644, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-cold-labs",
+      "caption": "Laboratory traps in hypothermia",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What happens",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Blood gas",
+            "Machine warms the sample to 37°C",
+            "Read the **uncorrected** values (alpha-stat) to guide ventilation"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Clotting",
+            "Tests run at 37°C look normal while the cold patient bleeds",
+            "Treat bleeding clinically; rewarm"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Glucose",
+            "Insulin works poorly below about 30°C; hyperglycaemia is common",
+            "Avoid aggressive insulin; watch for **hypoglycaemia during rewarming**"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Potassium",
+            "Shifts with acidosis and cell death",
+            "A **very high potassium** after an avalanche suggests asphyxia before cooling and a poor outlook"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Haematocrit",
+            "Rises with cold diuresis and plasma loss",
+            "Give warmed fluids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cold-ecg-trap",
+      "title": "Where people go wrong: reading the cold ECG as an infarct",
+      "content": [
+        {
+          "text": "Osborn waves can look like ST elevation, and shivering artefact can mimic a tachyarrhythmia. "
+        },
+        {
+          "text": "In a cold patient, rewarm and repeat the ECG before calling a STEMI.",
+          "bold": true
+        },
+        {
+          "text": " Slow atrial fibrillation usually settles with rewarming and needs no rate control or anticoagulation in the emergency phase."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-stage",
+      "questionId": "q-cold-stage"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-ecg",
+      "questionId": "q-cold-ecg"
+    },
+    {
+      "type": "heading",
+      "id": "h-cold-rewarm",
+      "level": 1,
+      "text": "Rewarming, cardiac arrest and ECLS",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cold-handle",
+      "content": [
+        {
+          "text": "Handle the patient "
+        },
+        {
+          "text": "gently and horizontally",
+          "bold": true
+        },
+        {
+          "text": ". Remove wet clothes by cutting them, insulate from the ground and wind, and cover the head. Rough movement, an upright position and sudden exertion can trigger ventricular fibrillation or a "
+        },
+        {
+          "text": "rescue collapse",
+          "bold": true
+        },
+        {
+          "text": ". The core may continue to fall after rescue, the "
+        },
+        {
+          "text": "afterdrop",
+          "bold": true
+        },
+        {
+          "text": ", as cold blood returns from the limbs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cold-methods",
+      "caption": "Rewarming methods, by stage",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "How",
+        "Use for"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Passive external",
+            "Dry, insulate, warm room; the body rewarms itself",
+            "**HT I**, shivering and conscious; warm sweet drinks if able to swallow"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Active external",
+            "**Forced warm air blankets**, heat packs to the trunk, warm water bottles",
+            "HT II and III with stable circulation"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Active internal, minimally invasive",
+            "**Warmed IV fluids (38 to 42°C)**, warm humidified oxygen",
+            "HT II and above, alongside external methods"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Active internal, invasive",
+            "Warm pleural or peritoneal lavage, intravascular warming catheters, haemodialysis",
+            "When ECLS is not available"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "**Extracorporeal life support (ECLS)**",
+            "Veno-arterial ECMO or cardiopulmonary bypass",
+            "**HT IV in arrest, and HT III with an unstable circulation**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cold-ecls-pearl",
+      "content": [
+        {
+          "text": "A hypothermic patient in cardiac arrest goes to an ECLS centre with mechanical or continuous CPR, even if it takes hours.",
+          "bold": true
+        },
+        {
+          "text": " Survival with good neurological recovery after long low-flow times is well documented, because the cold brain needs little oxygen. Death is confirmed only after rewarming, unless injuries are clearly lethal or the airway was blocked by snow before cooling."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cold-arrest",
+      "content": [
+        {
+          "text": "Resuscitation rules change in the cold (ERC 2021). Below "
+        },
+        {
+          "text": "30°C",
+          "bold": true
+        },
+        {
+          "text": ", give "
+        },
+        {
+          "text": "up to 3 shocks",
+          "bold": true
+        },
+        {
+          "text": " for ventricular fibrillation, then hold further shocks until the core is above 30°C, and "
+        },
+        {
+          "text": "withhold adrenaline",
+          "bold": true
+        },
+        {
+          "text": ". Between 30 and 35°C, give adrenaline at double the usual interval. The "
+        },
+        {
+          "text": "HOPE score",
+          "bold": true
+        },
+        {
+          "text": ", which combines age, sex, mechanism, CPR duration, potassium and temperature, estimates the chance of surviving with ECLS; a probability of 10% or more supports ECLS rewarming. In the mountains, if continuous CPR cannot be done, delayed or intermittent CPR is accepted in deep hypothermia."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cold-rewarm-trap",
+      "title": "Where people go wrong: warming the skin first and pronouncing too early",
+      "content": [
+        {
+          "text": "Vigorous warming of the limbs, hot baths and limb massage dilate cold peripheral vessels and drop the blood pressure. Warm the "
+        },
+        {
+          "text": "trunk",
+          "bold": true
+        },
+        {
+          "text": " first. The second error is stopping resuscitation too early: "
+        },
+        {
+          "text": "fixed dilated pupils, rigid limbs and a flat ECG do not prove death in a cold patient.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cold-alg",
+      "title": "Choosing how to rewarm",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Is the patient in cardiac arrest (HT IV)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n2"
+            },
+            {
+              "label": "No",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Was the airway blocked with snow, is the injury lethal, or is the HOPE survival probability below 10%?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitation is unlikely to succeed; decide with the team whether to stop."
+            },
+            {
+              "label": "No",
+              "outcome": "Continuous or mechanical CPR and transfer to an ECLS centre; rewarm on veno-arterial ECMO."
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Is the circulation unstable: systolic below 90 mmHg, a ventricular arrhythmia, or core below 30°C?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Transfer to an ECLS-capable centre; active external and minimally invasive warming on the way."
+            },
+            {
+              "label": "No",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "Is the patient conscious and shivering (HT I)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Passive external rewarming: dry, insulate, warm drinks, look for a cause."
+            },
+            {
+              "label": "No",
+              "outcome": "Active external rewarming with forced warm air and warmed IV fluids; monitor in high dependency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cold-lesson",
+      "title": "A trekker found unresponsive below the pass",
+      "minutes": 6,
+      "reason": "Cold resuscitation is a run of calls in order: stage without a thermometer, handle without triggering VF, change the arrest rules, and choose the centre. Making each call teaches the sequence better than reading it.",
+      "intro": "Walk one cold trekker from the snow to the ECLS circuit.",
+      "case": [
+        {
+          "text": "A 28-year-old trekker is found at dusk lying in wet snow after a night lost near a high pass. He does "
+        },
+        {
+          "text": "not respond to voice or pain",
+          "bold": true
+        },
+        {
+          "text": ". He has a slow, faint carotid pulse and shallow breaths. There is no thermometer."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-cold-stage",
+          "prompt": "With no thermometer, what Swiss stage is he?",
+          "hint": "Swiss staging uses consciousness and vital signs.",
+          "why": [
+            {
+              "text": "Unconscious with vital signs present is "
+            },
+            {
+              "text": "HT III",
+              "bold": true
+            },
+            {
+              "text": ", a core probably below 28°C and a high risk of cardiac arrest."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ht3",
+              "text": "HT III: unconscious, vital signs present",
+              "right": true
+            },
+            {
+              "id": "op-ht1",
+              "text": "HT I: mild hypothermia",
+              "why": "HT I is a conscious, shivering patient."
+            },
+            {
+              "id": "op-ht2",
+              "text": "HT II: moderate hypothermia",
+              "why": "HT II is drowsy or confused, not unresponsive to pain."
+            },
+            {
+              "id": "op-ht4",
+              "text": "HT IV: start CPR now",
+              "why": "He has a pulse and breathing; CPR on a perfusing cold heart can provoke VF."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-cold-move",
+          "prompt": "How do the rescuers move him?",
+          "hint": "The cold myocardium is irritable.",
+          "why": [
+            {
+              "text": "Move him "
+            },
+            {
+              "text": "gently and flat",
+              "bold": true
+            },
+            {
+              "text": ", cut off wet clothes, insulate and wrap him, and evacuate. Rough handling and standing him up can cause VF or rescue collapse."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-flat",
+              "text": "Gently and horizontally, wrapped and insulated, by stretcher or helicopter",
+              "right": true
+            },
+            {
+              "id": "op-walk",
+              "text": "Rub his limbs and help him walk down to warm up",
+              "why": "Limb rubbing and exertion send cold blood to the core and can trigger VF."
+            },
+            {
+              "id": "op-hotwater",
+              "text": "Put him in a hot bath at the lodge",
+              "why": "Immersion in hot water dilates peripheral vessels and risks collapse; it is for frostbitten parts, not a hypothermic body."
+            },
+            {
+              "id": "op-alcohol",
+              "text": "Give him a little brandy to warm him",
+              "why": "Alcohol dilates skin vessels and increases heat loss."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-cold-vf",
+          "prompt": "On the helicopter he goes into ventricular fibrillation. The oesophageal probe reads 25°C. Three shocks fail. What now?",
+          "hint": "Rules change below 30°C.",
+          "why": [
+            {
+              "text": "Below 30°C give no more than 3 shocks and "
+            },
+            {
+              "text": "withhold adrenaline",
+              "bold": true
+            },
+            {
+              "text": ". Continue high-quality CPR, ideally with a mechanical device, and take him to an ECLS centre."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cpr-ecls",
+              "text": "Continue CPR without further shocks or adrenaline, and divert to a centre with ECLS",
+              "right": true
+            },
+            {
+              "id": "op-adr",
+              "text": "Adrenaline 1 mg every 3 to 5 minutes and shock every 2 minutes",
+              "why": "Cold myocardium does not respond, and adrenaline accumulates to toxic levels on rewarming."
+            },
+            {
+              "id": "op-stop",
+              "text": "Stop: 20 minutes of failed resuscitation means death",
+              "why": "Deep hypothermia protects the brain; he is not dead until he is warm."
+            },
+            {
+              "id": "op-amio",
+              "text": "Amiodarone 300 mg and keep shocking",
+              "why": "Antiarrhythmics work poorly in the cold and repeated shocks below 30°C are unlikely to work."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-cold-ecls",
+          "prompt": "At the hospital his potassium is 4.8 mmol/L and the HOPE score gives a survival probability of 46%. What is the plan?",
+          "why": [
+            {
+              "text": "A normal potassium makes asphyxia before cooling unlikely; a HOPE probability of 10% or more supports ECLS."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Veno-arterial ECMO rewarming",
+              "bold": true
+            },
+            {
+              "text": ", with continued CPR until flow starts. Shocks are repeated once the core is above 30°C. He may wake neurologically intact."
+            }
+          ],
+          "adds": [
+            {
+              "text": "Hospital: core 24.6°C, VF on the monitor, potassium 4.8 mmol/L, lactate 9 mmol/L."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Stage by consciousness when there is no thermometer: unconscious with vital signs is HT III. Handle the patient gently and flat, remove wet clothes, insulate and evacuate; rough handling can trigger VF. Below 30°C give up to 3 shocks and withhold adrenaline, continue CPR, preferably mechanical, and transport to an ECLS centre. Use the HOPE score, or potassium if HOPE cannot be calculated, to decide on ECLS; a survival probability of 10% or more supports it. Rewarm on veno-arterial ECMO and shock again once above 30°C."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-arrest",
+      "questionId": "q-cold-arrest"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-ecls",
+      "questionId": "q-cold-ecls"
+    },
+    {
+      "type": "heading",
+      "id": "h-cold-local",
+      "level": 1,
+      "text": "Frostbite and other local cold injuries",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-cold-local-types",
+      "caption": "Local cold injuries",
+      "rowHeaders": true,
+      "columns": [
+        "Injury",
+        "Mechanism",
+        "Picture"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Frostnip",
+            "Superficial freezing, no tissue loss",
+            "White, numb skin that recovers fully on warming"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Frostbite**",
+            "**Tissue freezes**: ice crystals, then thrombosis and reperfusion injury",
+            "Hard white or grey part; clear blisters (superficial) or haemorrhagic blisters (deep); later black dry gangrene"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "**Non-freezing cold injury** (trench or immersion foot)",
+            "Days of wet cold **above freezing**, damaging nerves and vessels",
+            "Cold, pale, numb feet, then hyperaemic, swollen and painful; chronic cold sensitivity"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Chilblains (pernio)",
+            "Inflammatory response to damp cold",
+            "Itchy or painful red-purple papules on toes and fingers; treat with warmth and nifedipine if needed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cold-fb-treat",
+      "content": [
+        {
+          "text": "Treat the hypothermia first. Then "
+        },
+        {
+          "text": "rewarm the frozen part rapidly in circulating water at 37 to 39°C",
+          "bold": true
+        },
+        {
+          "text": ", usually for about 30 minutes, until it is soft and red or purple. Give strong analgesia, because thawing hurts. "
+        },
+        {
+          "text": "Do not thaw if it may refreeze",
+          "bold": true
+        },
+        {
+          "text": ", because a thaw and refreeze cycle destroys more tissue; walking on a frozen foot to reach safety is accepted. Never rub the part with snow or dry heat. After thawing, give ibuprofen, elevate, protect blisters, and give tetanus prophylaxis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cold-fb-drugs",
+      "caption": "Limb-saving treatment after rewarming",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "When",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**Iloprost** (prostacyclin analogue) IV",
+            "Deep frostbite, best **within 48 hours**, ideally earlier",
+            "Reduced amputations in a randomised trial; approved by the US FDA for severe frostbite in 2024"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "**Thrombolysis** with alteplase",
+            "Deep frostbite with poor perfusion on imaging, **within 24 hours** of rewarming",
+            "Intra-arterial or IV; usual bleeding contraindications apply"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Imaging: technetium bone scan or angiography",
+            "Days 2 to 4, or before thrombolysis",
+            "Shows the perfusion line and predicts the amputation level"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Surgery",
+            "**Weeks to months later**, after demarcation",
+            "Early amputation removes tissue that would have recovered; operate early only for infection or compartment syndrome"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cold-fb-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "292bad10e279d13a8c92d46fe12562ebd4d28dee84984e2330a4d35ca7466fdf",
+        "width": 1959,
+        "height": 1105
+      },
+      "alt": "Nine pairs of photographs of the same right hand, back and palm, from the day after rewarming to 10 months later. At first the fingers are swollen and purple-blue. Over the next weeks blisters break down and the fingertips turn dark and dry. By three months only the tip of the little finger has a small black crust, and by ten months the hand looks normal.",
+      "caption": [
+        {
+          "text": "Severe frostbite of one hand from day 1 to 10 months. The fingers looked lost in the first weeks, yet almost all tissue recovered: "
+        },
+        {
+          "text": "demarcation takes weeks, so amputation waits.",
+          "bold": true
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Progression and recovery of severe frostbite of the hand over 10 months (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10863192/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Scand J Trauma Resusc Emerg Med 2024;32:11, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-cold-fb-trap",
+      "title": "Where people go wrong: early amputation and rubbing",
+      "content": [
+        {
+          "text": "A black, mummified finger in week two looks dead, but the skin may hide healthy tissue underneath. "
+        },
+        {
+          "text": "Wait for clear demarcation, often 1 to 3 months",
+          "bold": true
+        },
+        {
+          "text": ", unless infection forces the hand. The field error is the opposite: rubbing the frozen part with snow or warming it by a fire, which adds mechanical and burn injury to numb tissue."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cold-fb-india",
+      "content": [
+        {
+          "text": "Most frostbite in India is seen in "
+        },
+        {
+          "text": "soldiers posted at high altitude",
+          "bold": true
+        },
+        {
+          "text": " in Siachen, Ladakh and the eastern Himalaya, and in "
+        },
+        {
+          "text": "trekkers and climbers",
+          "bold": true
+        },
+        {
+          "text": ". Frostbite there often coexists with high-altitude illness and dehydration. The practical lessons from these settings are prevention (layered dry clothing, dry socks, avoiding tight boots and smoking, buddy checks of the face and hands), rapid evacuation, and transfer of deep injury early to a centre that can give iloprost or thrombolysis. Iloprost is available in India, so the 48-hour window is the main barrier."
+        }
+      ],
+      "sources": [
+        "Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Frostbite, 2024 update",
+        "Cauchy E et al. A controlled trial of a prostacyclin and rt-PA in the treatment of severe frostbite. N Engl J Med 2011"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-fb-rewarm",
+      "questionId": "q-cold-fb-rewarm"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-iloprost",
+      "questionId": "q-cold-iloprost"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cold-trench",
+      "questionId": "q-cold-trench"
+    },
+    {
+      "type": "summary",
+      "id": "b-cold-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Hypothermia is a core below 35°C. Look for a cause in anyone found cold indoors: hypoglycaemia, hypothyroidism, sepsis, stroke, drugs, alcohol."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Swiss staging: HT I conscious and shivering; HT II drowsy; HT III unconscious with vital signs; HT IV no vital signs. Use a low-reading core thermometer."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "ECG: Osborn waves, bradycardia, slow AF, then VF below about 28°C. Read blood gases uncorrected; clotting tests miss the cold coagulopathy."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Handle gently and flat. Passive warming for HT I, active external and warmed fluids for HT II and III, ECLS for arrest or an unstable circulation."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Below 30°C: up to 3 shocks, no adrenaline. Not dead until warm and dead; use the HOPE score to decide on ECLS."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Frostbite: thaw in water at 37 to 39°C only if refreezing will not happen; iloprost within 48 hours or thrombolysis within 24 hours for deep injury; amputate late."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cold-secondary",
+      "stem": "A 78-year-old woman is found at home on a winter morning in Lucknow, drowsy, with a core temperature of 31.5°C. She lives alone, has put on weight, and has a hoarse voice and slow-relaxing ankle jerks. Which test is most likely to explain why she became cold?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum TSH and free T4"
+        },
+        {
+          "key": "B",
+          "text": "Serum ammonia"
+        },
+        {
+          "key": "C",
+          "text": "Blood culture only"
+        },
+        {
+          "key": "D",
+          "text": "CT brain"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Drowsiness makes hepatic encephalopathy a reflex thought, but nothing here suggests liver disease.",
+          "C": "Sepsis is a real cause of hypothermia and cultures should be sent, but weight gain, hoarseness and slow reflexes point to a specific endocrine cause.",
+          "D": "A stroke or subdural can impair thermoregulation, but there are no focal signs and the clinical clues are endocrine."
+        },
+        "whyRight": "Weight gain, a hoarse voice and **slow-relaxing reflexes** in an elderly woman found cold suggest **hypothyroidism**, possibly myxoedema coma. Hypothermia in an older person indoors is often secondary, so look for the cause: thyroid, glucose, sepsis, stroke, drugs.",
+        "memoryCues": [
+          "Cold indoors = find the cause.",
+          "Hoarse, heavy, slow reflexes = thyroid."
+        ],
+        "allOptions": {
+          "A": "Correct: hypothyroidism explains the picture.",
+          "B": "No liver disease.",
+          "C": "Send it, but it does not explain these clues.",
+          "D": "No focal signs."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          },
+          {
+            "source": "European Resuscitation Council Guidelines 2021: cardiac arrest in special circumstances"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypothermia",
+        "secondary-cause"
+      ],
+      "teaches": [
+        "b-cold-risk",
+        "b-cold-secondary-pearl"
+      ]
+    },
+    {
+      "id": "q-cold-ecg",
+      "stem": "A man rescued from a river has a core temperature of 29°C. The ECG shows sinus bradycardia at 44 per minute with a positive hump at the end of each QRS in leads II, III, aVF and V4 to V6. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Activate the cath lab for an inferolateral STEMI"
+        },
+        {
+          "key": "B",
+          "text": "Atropine 0.6 mg IV"
+        },
+        {
+          "key": "C",
+          "text": "Continue rewarming and repeat the ECG"
+        },
+        {
+          "key": "D",
+          "text": "Insert a temporary pacing wire"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The humps can resemble ST elevation, but they are Osborn waves of hypothermia and fade with rewarming.",
+          "B": "Bradycardia invites atropine, but cold bradycardia is a physiological slowing that does not respond and resolves with warming.",
+          "D": "A slow rate with a pulse in hypothermia is expected; pacing wires can trigger VF in the cold heart."
+        },
+        "whyRight": "The positive deflection at the J point is the **Osborn wave** of hypothermia. Bradycardia at 29°C is expected. **Rewarm and repeat the ECG** before diagnosing an infarct or treating the rate.",
+        "memoryCues": [
+          "Cold hump = Osborn wave.",
+          "Rewarm, then re-read."
+        ],
+        "allOptions": {
+          "A": "Mimic, not STEMI.",
+          "B": "Cold bradycardia does not respond.",
+          "C": "Correct.",
+          "D": "Can trigger VF; not needed."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          },
+          {
+            "source": "ERC Guidelines 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypothermia",
+        "ecg"
+      ],
+      "teaches": [
+        "b-cold-ecg-image",
+        "b-cold-ecg-trap",
+        "b-cold-physiology"
+      ]
+    },
+    {
+      "id": "q-cold-stage",
+      "stem": "A mountaineer is drowsy and confused, no longer shivering, with a palpable pulse and normal breathing. There is no thermometer. What is his Swiss stage and the main danger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HT I; frostbite"
+        },
+        {
+          "key": "B",
+          "text": "HT II; cardiac arrest if handled roughly"
+        },
+        {
+          "key": "C",
+          "text": "HT III; airway obstruction only"
+        },
+        {
+          "key": "D",
+          "text": "HT IV; start CPR"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cold extremities make frostbite feel like the main issue, but HT I patients are alert and shivering.",
+          "C": "Confusion can lead to airway risk, but HT III means unconscious, and the larger danger is arrhythmia.",
+          "D": "Loss of shivering feels ominous, but he has a pulse and breathes; CPR would harm him."
+        },
+        "whyRight": "**Drowsy or confused, with shivering stopping, is HT II**, roughly 32 to 28°C. The risk of cardiac arrest rises, and rough handling or an upright posture can provoke VF. Move him gently and flat and actively rewarm.",
+        "memoryCues": [
+          "Shivering and alert = I; drowsy = II; unconscious = III; no signs = IV."
+        ],
+        "allOptions": {
+          "A": "HT I is alert and shivering.",
+          "B": "Correct.",
+          "C": "HT III is unconscious.",
+          "D": "He has vital signs."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          },
+          {
+            "source": "Musi ME et al. Clinical staging of accidental hypothermia: the revised Swiss system. Resuscitation 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypothermia",
+        "staging"
+      ],
+      "teaches": [
+        "b-cold-swiss"
+      ]
+    },
+    {
+      "id": "q-cold-arrest",
+      "stem": "A woman pulled from a frozen lake is in ventricular fibrillation with an oesophageal temperature of 26°C. Three shocks have failed. Which is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give adrenaline 1 mg every 3 to 5 minutes"
+        },
+        {
+          "key": "B",
+          "text": "Shock every 2 minutes until sinus rhythm"
+        },
+        {
+          "key": "C",
+          "text": "Withhold adrenaline and further shocks until the core is above 30°C, and continue CPR"
+        },
+        {
+          "key": "D",
+          "text": "Stop resuscitation after 20 minutes of asystole"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adrenaline is routine in arrest, but below 30°C it does not work and accumulates, causing toxicity on rewarming.",
+          "B": "VF begs for shocks, but the cold myocardium rarely responds below 30°C after 3 attempts.",
+          "D": "The usual 20-minute rule does not apply; the cold brain tolerates long low-flow times."
+        },
+        "whyRight": "Below **30°C**: up to **3 shocks**, **no adrenaline**, continue CPR and rewarm, ideally with ECLS. Between 30 and 35°C, give adrenaline at double the usual interval.",
+        "memoryCues": [
+          "Under 30: three shocks, no adrenaline.",
+          "Not dead until warm and dead."
+        ],
+        "allOptions": {
+          "A": "Withheld below 30°C.",
+          "B": "No further shocks until warmer.",
+          "C": "Correct.",
+          "D": "Too early in deep hypothermia."
+        },
+        "references": [
+          {
+            "source": "ERC Guidelines 2021: cardiac arrest in special circumstances"
+          },
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypothermia",
+        "resuscitation"
+      ],
+      "teaches": [
+        "b-cold-arrest"
+      ]
+    },
+    {
+      "id": "q-cold-ecls",
+      "stem": "A hypothermic man has a core of 26°C, a pulse and a blood pressure of 78/40 mmHg, with runs of ventricular tachycardia. The nearest hospital with ECMO is 90 minutes away. What is the best rewarming plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Passive rewarming in a warm room"
+        },
+        {
+          "key": "B",
+          "text": "Warm bath immersion at 40°C"
+        },
+        {
+          "key": "C",
+          "text": "Transfer to the ECLS centre with active external warming and warm IV fluids on the way"
+        },
+        {
+          "key": "D",
+          "text": "Peritoneal lavage at the nearest clinic, then discharge"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Passive rewarming suits conscious, shivering HT I patients only.",
+          "B": "A warm bath seems quick, but immersion dilates cold vessels and risks collapse and VF.",
+          "D": "Lavage is an option where ECLS is unavailable, but an unstable patient within reach of ECLS should go there."
+        },
+        "whyRight": "Hypotension below 90 mmHg and ventricular arrhythmia make this **HT III with an unstable circulation**, which is an indication for **ECLS rewarming**. Warm actively on the way, and prepare for arrest during transfer.",
+        "memoryCues": [
+          "Unstable cold heart = ECLS centre."
+        ],
+        "allOptions": {
+          "A": "Too slow and unsafe.",
+          "B": "Risks collapse.",
+          "C": "Correct.",
+          "D": "Second-line, and he needs admission."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          },
+          {
+            "source": "ERC Guidelines 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypothermia",
+        "ecls"
+      ],
+      "teaches": [
+        "b-cold-methods",
+        "b-cold-ecls-pearl"
+      ]
+    },
+    {
+      "id": "q-cold-fb-rewarm",
+      "stem": "A porter reaches a base camp with hard, white, numb toes on both feet. He must walk another 6 hours tomorrow through snow to reach the road. What is the best plan tonight?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rewarm the feet now in water at 37 to 39°C"
+        },
+        {
+          "key": "B",
+          "text": "Rub the toes with snow"
+        },
+        {
+          "key": "C",
+          "text": "Keep the feet protected and dry, warm the body, and thaw after he reaches a place where refreezing cannot happen"
+        },
+        {
+          "key": "D",
+          "text": "Warm the feet near the stove"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rapid rewarming is the right technique, but if the feet refreeze on tomorrow's walk the damage will be worse than leaving them frozen.",
+          "B": "A traditional remedy that adds abrasion to numb tissue.",
+          "D": "Warmth seems kind, but numb skin burns easily near dry heat and the thaw would be uncontrolled."
+        },
+        "whyRight": "**Never thaw a part that may refreeze.** A thaw and refreeze cycle causes more damage than a delayed thaw. Protect the feet, treat the core, and rewarm rapidly in 37 to 39°C water once he is safe.",
+        "memoryCues": [
+          "No thaw if it may refreeze.",
+          "Thaw in water at 37 to 39°C."
+        ],
+        "allOptions": {
+          "A": "Right method, wrong time.",
+          "B": "Harmful.",
+          "C": "Correct.",
+          "D": "Burn risk."
+        },
+        "references": [
+          {
+            "source": "Wilderness Medical Society frostbite guidelines, 2024"
+          },
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "frostbite"
+      ],
+      "teaches": [
+        "b-cold-fb-treat"
+      ]
+    },
+    {
+      "id": "q-cold-iloprost",
+      "stem": "A climber is evacuated 20 hours after rewarming with deep frostbite of six fingers and haemorrhagic blisters. A bone scan shows absent uptake in the distal phalanges. Which treatment best reduces the amputation risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediate amputation of the non-perfused fingers"
+        },
+        {
+          "key": "B",
+          "text": "Intravenous iloprost"
+        },
+        {
+          "key": "C",
+          "text": "Hyperbaric oxygen alone, with no other treatment"
+        },
+        {
+          "key": "D",
+          "text": "Topical silver sulfadiazine only"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Absent uptake looks final, but demarcation takes weeks and early surgery removes salvageable tissue.",
+          "C": "Hyperbaric oxygen has been used as an adjunct, but the evidence is weaker than for iloprost.",
+          "D": "Wound care matters but does not restore perfusion."
+        },
+        "whyRight": "**Iloprost** within about 48 hours of injury reduced amputation in a randomised trial and is now approved for severe frostbite. Thrombolysis within 24 hours of rewarming is the alternative for deep injury with poor perfusion. **Amputation waits for demarcation.**",
+        "memoryCues": [
+          "Deep frostbite: iloprost within 48 h.",
+          "Frozen in January, amputate in July."
+        ],
+        "allOptions": {
+          "A": "Too early.",
+          "B": "Correct.",
+          "C": "Adjunct at most.",
+          "D": "Supportive only."
+        },
+        "references": [
+          {
+            "source": "Cauchy E et al. N Engl J Med 2011"
+          },
+          {
+            "source": "Wilderness Medical Society frostbite guidelines, 2024"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "frostbite",
+        "iloprost"
+      ],
+      "teaches": [
+        "b-cold-fb-drugs",
+        "b-cold-fb-trap"
+      ]
+    },
+    {
+      "id": "q-cold-trench",
+      "stem": "A soldier spent 4 days in waterlogged trenches at 3 to 5°C. His feet are now swollen, red, hot and very painful, and were pale and numb when he took his boots off. The skin never froze. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frostbite"
+        },
+        {
+          "key": "B",
+          "text": "Non-freezing cold injury (trench foot)"
+        },
+        {
+          "key": "C",
+          "text": "Chilblains"
+        },
+        {
+          "key": "D",
+          "text": "Cellulitis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cold feet and pain suggest frostbite, but the tissue never froze and the exposure was above 0°C.",
+          "C": "Chilblains are also caused by damp cold but are small itchy papules, not swelling of the whole foot.",
+          "D": "Red, hot and swollen suggests infection, but the history of days of wet cold and bilateral change fits trench foot."
+        },
+        "whyRight": "Prolonged **wet cold above freezing** damages nerves and vessels: a pale, numb foot, then a hyperaemic, painful phase. This is **non-freezing cold injury**. Dry, elevate, warm slowly and give analgesia; chronic cold sensitivity and pain can persist.",
+        "memoryCues": [
+          "Wet and above zero = trench foot.",
+          "Frozen = frostbite."
+        ],
+        "allOptions": {
+          "A": "Tissue did not freeze.",
+          "B": "Correct.",
+          "C": "Small papules, not this.",
+          "D": "Bilateral, follows wet cold."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hypothermia and Peripheral Cold Injuries"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "non-freezing-cold-injury"
+      ],
+      "teaches": [
+        "b-cold-local-types"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cold-def",
+      "front": "What core temperature defines hypothermia?",
+      "back": "Below 35°C.",
+      "sourceBlockId": "b-cold-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-secondary",
+      "front": "Name five secondary causes to seek in an older person found cold indoors.",
+      "back": "Hypoglycaemia, hypothyroidism, sepsis, stroke, drugs or alcohol (also adrenal insufficiency, a long lie after a fall).",
+      "sourceBlockId": "b-cold-secondary-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-india",
+      "front": "Which two settings give most cold injury in India?",
+      "back": "High altitude (soldiers in Siachen and Ladakh, trekkers) and the north Indian winter cold wave (homeless and elderly people).",
+      "sourceBlockId": "b-cold-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-swiss",
+      "front": "Swiss staging of hypothermia?",
+      "back": "HT I conscious and shivering; HT II drowsy or confused; HT III unconscious with vital signs; HT IV no vital signs.",
+      "sourceBlockId": "b-cold-swiss",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-osborn",
+      "front": "What is the Osborn wave?",
+      "back": "A positive hump at the J point (end of QRS) in hypothermia, larger as the core falls; it fades on rewarming.",
+      "sourceBlockId": "b-cold-ecg-image",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-abg",
+      "front": "How are blood gases read in hypothermia?",
+      "back": "Uncorrected (alpha-stat), as the machine reports them at 37°C.",
+      "sourceBlockId": "b-cold-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-thermo",
+      "front": "Which thermometer site is best in an intubated hypothermic patient?",
+      "back": "Lower-third oesophageal probe; ordinary thermometers often cannot read below 34 to 35°C.",
+      "sourceBlockId": "b-cold-measure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-afterdrop",
+      "front": "What is afterdrop?",
+      "back": "The continued fall in core temperature after rescue as cold blood returns from the limbs.",
+      "sourceBlockId": "b-cold-handle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-arrest-rules",
+      "front": "Shocks and adrenaline below 30°C?",
+      "back": "Up to 3 shocks, then hold until above 30°C; withhold adrenaline. Between 30 and 35°C, adrenaline at double intervals.",
+      "sourceBlockId": "b-cold-arrest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-ecls-ind",
+      "front": "Indications for ECLS rewarming?",
+      "back": "Hypothermic cardiac arrest (HT IV), and HT III with an unstable circulation (systolic below 90 mmHg or ventricular arrhythmia).",
+      "sourceBlockId": "b-cold-methods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-hope",
+      "front": "What does the HOPE score decide?",
+      "back": "Whether to rewarm a hypothermic arrest with ECLS: a survival probability of 10% or more supports it.",
+      "sourceBlockId": "b-cold-arrest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-fb-thaw",
+      "front": "How is frostbite rewarmed?",
+      "back": "Circulating water at 37 to 39°C for about 30 minutes, with analgesia; never if refreezing is possible.",
+      "sourceBlockId": "b-cold-fb-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-iloprost",
+      "front": "Drug window for deep frostbite?",
+      "back": "Iloprost within about 48 hours; thrombolysis within 24 hours of rewarming if perfusion is poor.",
+      "sourceBlockId": "b-cold-fb-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-amputate",
+      "front": "When is frostbite amputation done?",
+      "back": "After demarcation, usually weeks to months; early only for infection or compartment syndrome.",
+      "sourceBlockId": "b-cold-fb-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-trench",
+      "front": "Trench foot versus frostbite?",
+      "back": "Trench foot (non-freezing cold injury) follows days of wet cold above 0°C, without freezing; frostbite is tissue freezing.",
+      "sourceBlockId": "b-cold-local-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cold-chilblain",
+      "front": "Treatment of chilblains?",
+      "back": "Warmth and protection; nifedipine for severe or recurrent cases.",
+      "sourceBlockId": "b-cold-local-types",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,2564 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pregmed-medical-disorders",
+    "title": "Medical illness in pregnancy: blood pressure, diabetes, thyroid, clots, heart and epilepsy",
+    "book": "harrisons-21e",
+    "chapter": 479,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Pre-eclampsia",
+      "Aspirin prophylaxis in pregnancy",
+      "Magnesium sulphate in eclampsia",
+      "Gestational diabetes",
+      "Thyroid disease in pregnancy",
+      "Drugs in pregnancy",
+      "Obstetric medicine"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3762,
+      "to": 3768
+    },
+    "guidelines": [
+      "ISSHP 2021 classification, diagnosis and management of the hypertensive disorders of pregnancy",
+      "ACOG Practice Bulletin 222, Gestational hypertension and preeclampsia, 2020",
+      "MoHFW (India) National guidelines for diagnosis and management of gestational diabetes mellitus, 2018",
+      "2017 Guidelines of the American Thyroid Association for thyroid disease during pregnancy and the postpartum",
+      "ESC Guidelines for the management of cardiovascular diseases during pregnancy, 2018 and 2025",
+      "RCOG Green-top Guidelines 37a and 37b, venous thromboembolism in pregnancy"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-pm-aspirin",
+    "q-pm-thyroid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pm-basics",
+      "level": 1,
+      "text": "Normal pregnancy physiology and drug safety",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pm-intro",
+      "content": [
+        {
+          "text": "Most medical illness in pregnancy is common illness in a young woman: hypertension, diabetes, thyroid disease, asthma, epilepsy, heart disease and clots. Two rules guide the physician. "
+        },
+        {
+          "text": "Know normal pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", because it changes the reference ranges. And "
+        },
+        {
+          "text": "the mother's health comes first",
+          "bold": true
+        },
+        {
+          "text": ": a well-treated mother is the best protection for the baby, and an untreated disease usually harms the fetus more than the drug that controls it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pm-physio",
+      "caption": "Normal pregnancy changes that alter your reading of tests",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Change",
+        "What it means at the bedside"
+      ],
+      "rows": [
+        {
+          "id": "r-blood",
+          "cells": [
+            [
+              {
+                "text": "Blood"
+              }
+            ],
+            [
+              {
+                "text": "Plasma volume up 40 to 50%, red cell mass up 20 to 30%"
+              }
+            ],
+            [
+              {
+                "text": "Dilutional fall in Hb; "
+              },
+              {
+                "text": "anaemia in pregnancy is Hb below 11 g/dL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart and circulation"
+              }
+            ],
+            [
+              {
+                "text": "Cardiac output up 30 to 50%, heart rate up 10 to 20, systemic resistance falls"
+              }
+            ],
+            [
+              {
+                "text": "BP falls in the second trimester; a soft systolic flow murmur is normal; a diastolic murmur is not"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-kidney",
+          "cells": [
+            [
+              {
+                "text": "Kidney"
+              }
+            ],
+            [
+              {
+                "text": "GFR up about 50%"
+              }
+            ],
+            [
+              {
+                "text": "Creatinine falls",
+                "bold": true
+              },
+              {
+                "text": ": a value normal outside pregnancy (above about 0.9 mg/dL) may be abnormal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            [
+              {
+                "text": "Lungs"
+              }
+            ],
+            [
+              {
+                "text": "Minute ventilation up 30 to 50%"
+              }
+            ],
+            [
+              {
+                "text": "PaCO2 about 30 mmHg",
+                "bold": true
+              },
+              {
+                "text": " is normal; a \"normal\" 40 mmHg means ventilatory failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-clot",
+          "cells": [
+            [
+              {
+                "text": "Coagulation"
+              }
+            ],
+            [
+              {
+                "text": "Fibrinogen and factors VII, VIII, X up; protein S down; D-dimer rises"
+              }
+            ],
+            [
+              {
+                "text": "Hypercoagulable; D-dimer alone cannot exclude VTE late in pregnancy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            [
+              {
+                "text": "Liver"
+              }
+            ],
+            [
+              {
+                "text": "Albumin falls; alkaline phosphatase rises (from the placenta)"
+              }
+            ],
+            [
+              {
+                "text": "A high ALP is normal; raised transaminases or bilirubin are not"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-thyroid",
+          "cells": [
+            [
+              {
+                "text": "Thyroid"
+              }
+            ],
+            [
+              {
+                "text": "hCG stimulates the TSH receptor; TBG rises"
+              }
+            ],
+            [
+              {
+                "text": "TSH is lower in the first trimester",
+                "bold": true
+              },
+              {
+                "text": "; use trimester-specific ranges"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pm-physio-pearl",
+      "content": [
+        {
+          "text": "In pregnancy, normal numbers can be abnormal",
+          "bold": true
+        },
+        {
+          "text": ": a creatinine of 1.0 mg/dL or a PaCO2 of 40 mmHg in the third trimester are warning signs, not reassurance."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pm-drugs",
+      "caption": "Drugs in pregnancy: what to avoid and what to use",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Avoid",
+        "Use instead"
+      ],
+      "rows": [
+        {
+          "id": "r-htn",
+          "cells": [
+            [
+              {
+                "text": "Hypertension"
+              }
+            ],
+            [
+              {
+                "text": "ACE inhibitors and ARBs",
+                "bold": true
+              },
+              {
+                "text": " (fetal kidney damage, oligohydramnios, mainly after the first trimester); atenolol (growth restriction)"
+              }
+            ],
+            [
+              {
+                "text": "Labetalol, nifedipine, methyldopa"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-anticoag",
+          "cells": [
+            [
+              {
+                "text": "Anticoagulation"
+              }
+            ],
+            [
+              {
+                "text": "Warfarin",
+                "bold": true
+              },
+              {
+                "text": " (embryopathy in weeks 6 to 12, fetal bleeding); DOACs"
+              }
+            ],
+            [
+              {
+                "text": "Low molecular weight heparin (warfarin in selected mechanical valves)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-epi",
+          "cells": [
+            [
+              {
+                "text": "Epilepsy"
+              }
+            ],
+            [
+              {
+                "text": "Valproate",
+                "bold": true
+              },
+              {
+                "text": " (about 10% major malformations, lower IQ, autism); topiramate"
+              }
+            ],
+            [
+              {
+                "text": "Lamotrigine, levetiracetam"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acne",
+          "cells": [
+            [
+              {
+                "text": "Acne, psoriasis"
+              }
+            ],
+            [
+              {
+                "text": "Isotretinoin, acitretin, methotrexate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Topical treatments; specialist advice"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-immuno",
+          "cells": [
+            [
+              {
+                "text": "Immunosuppression"
+              }
+            ],
+            [
+              {
+                "text": "Mycophenolate",
+                "bold": true
+              },
+              {
+                "text": ", cyclophosphamide, leflunomide"
+              }
+            ],
+            [
+              {
+                "text": "Azathioprine, hydroxychloroquine, tacrolimus, prednisolone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-thyroid-d",
+          "cells": [
+            [
+              {
+                "text": "Hyperthyroidism"
+              }
+            ],
+            [
+              {
+                "text": "Carbimazole or methimazole in the first trimester; radioiodine"
+              }
+            ],
+            [
+              {
+                "text": "Propylthiouracil in the first trimester"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-infect",
+          "cells": [
+            [
+              {
+                "text": "Infection"
+              }
+            ],
+            [
+              {
+                "text": "Tetracyclines (teeth, bone), fluoroquinolones if avoidable"
+              }
+            ],
+            [
+              {
+                "text": "Penicillins, cephalosporins, azithromycin, nitrofurantoin (not at term)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            [
+              {
+                "text": "Pain"
+              }
+            ],
+            [
+              {
+                "text": "NSAIDs after 20 weeks (fetal kidney, ductus closure)"
+              }
+            ],
+            [
+              {
+                "text": "Paracetamol"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pm-stop-trap",
+      "title": "Where people go wrong: stopping every drug the day the test is positive",
+      "content": [
+        {
+          "text": "Stopping asthma inhalers, antiepileptics, thyroxine or antidepressants abruptly harms mother and fetus: status epilepticus, acute asthma and relapse are the danger, not the drugs. The "
+        },
+        {
+          "text": "FDA dropped its A, B, C, D, X letter categories in 2015",
+          "bold": true
+        },
+        {
+          "text": " for narrative labels because the letters were misread as a grade of harm. Check each drug in a current source and "
+        },
+        {
+          "text": "switch only true teratogens, ideally before conception",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pm-india-anaemia",
+      "content": [
+        {
+          "text": "Anaemia is the commonest medical problem of pregnancy in India: "
+        },
+        {
+          "text": "NFHS-5 (2019 to 2021) found it in about half of pregnant women",
+          "bold": true
+        },
+        {
+          "text": ". Under "
+        },
+        {
+          "text": "Anaemia Mukt Bharat",
+          "bold": true
+        },
+        {
+          "text": ", every pregnant woman takes "
+        },
+        {
+          "text": "iron and folic acid (60 mg elemental iron and 500 micrograms folic acid) daily from the second trimester for at least 180 days",
+          "bold": true
+        },
+        {
+          "text": ", and continues after delivery, is dewormed in the second trimester, and is tested for Hb at each visit. Moderate or severe anaemia is treated with IV ferric carboxymaltose or iron sucrose in the second and third trimesters."
+        }
+      ],
+      "sources": [
+        "NFHS-5 National Report 2019 to 2021",
+        "Anaemia Mukt Bharat operational guidelines, MoHFW, 2018",
+        "MoHFW guidance on IV iron (FCM) in pregnancy, 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-ace",
+      "questionId": "q-pm-ace"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-physio",
+      "questionId": "q-pm-physio"
+    },
+    {
+      "type": "heading",
+      "id": "h-pm-htn",
+      "level": 1,
+      "text": "Hypertension and pre-eclampsia",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pm-htn-types",
+      "caption": "Hypertensive disorders of pregnancy (BP 140/90 or more)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Definition"
+      ],
+      "rows": [
+        {
+          "id": "r-chronic",
+          "cells": [
+            [
+              {
+                "text": "Chronic hypertension"
+              }
+            ],
+            [
+              {
+                "text": "Before pregnancy or "
+              },
+              {
+                "text": "before 20 weeks",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gest",
+          "cells": [
+            [
+              {
+                "text": "Gestational hypertension"
+              }
+            ],
+            [
+              {
+                "text": "New "
+              },
+              {
+                "text": "after 20 weeks",
+                "bold": true
+              },
+              {
+                "text": ", without proteinuria or organ dysfunction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            [
+              {
+                "text": "Pre-eclampsia"
+              }
+            ],
+            [
+              {
+                "text": "New hypertension after 20 weeks with "
+              },
+              {
+                "text": "proteinuria",
+                "bold": true
+              },
+              {
+                "text": " (protein-creatinine ratio 30 mg/mmol or more) "
+              },
+              {
+                "text": "or maternal organ dysfunction",
+                "bold": true
+              },
+              {
+                "text": " (platelets below 100,000, creatinine above 1.1 mg/dL, transaminases twice normal, pulmonary oedema, new headache or visual symptoms) "
+              },
+              {
+                "text": "or fetal growth restriction",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-super",
+          "cells": [
+            [
+              {
+                "text": "Superimposed pre-eclampsia"
+              }
+            ],
+            [
+              {
+                "text": "Chronic hypertension that develops these features"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hellp",
+          "cells": [
+            [
+              {
+                "text": "HELLP syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Haemolysis, elevated liver enzymes, low platelets: a severe form of pre-eclampsia, sometimes with little hypertension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ecl",
+          "cells": [
+            [
+              {
+                "text": "Eclampsia"
+              }
+            ],
+            [
+              {
+                "text": "Generalised seizures in pre-eclampsia, with no other cause"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pm-pe-path",
+      "content": [
+        {
+          "text": "Pre-eclampsia begins in the placenta: poor remodelling of the spiral arteries leaves it under-perfused, and it releases "
+        },
+        {
+          "text": "anti-angiogenic factors (sFlt-1)",
+          "bold": true
+        },
+        {
+          "text": " that injure maternal endothelium everywhere: brain, liver, kidney, lungs and clotting. That is why it is a multisystem disease, why proteinuria is not required, and why "
+        },
+        {
+          "text": "delivery of the placenta is the only cure",
+          "bold": true
+        },
+        {
+          "text": ". A low "
+        },
+        {
+          "text": "sFlt-1 to PlGF ratio (38 or less) rules out pre-eclampsia in the next week",
+          "bold": true
+        },
+        {
+          "text": " in a woman with suspected disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pm-aspirin",
+      "content": [
+        {
+          "text": "Low-dose aspirin prevents preterm pre-eclampsia",
+          "bold": true
+        },
+        {
+          "text": " in women at high risk. Give it if there is one high-risk factor: "
+        },
+        {
+          "text": "previous pre-eclampsia, chronic hypertension, pre-existing diabetes, chronic kidney disease, SLE or antiphospholipid syndrome, multiple pregnancy",
+          "bold": true
+        },
+        {
+          "text": "; or two or more moderate ones (first pregnancy, age 35 or more, BMI over 30, family history, IVF, a long interval since the last pregnancy). The dose is "
+        },
+        {
+          "text": "75 to 162 mg at night, started before 16 weeks (ideally from 12 weeks) and continued to 36 weeks",
+          "bold": true
+        },
+        {
+          "text": ". In the ASPRE trial, 150 mg from 11 to 14 weeks cut preterm pre-eclampsia by about 60%."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pm-aspirin-pearl",
+      "content": [
+        {
+          "text": "Aspirin for pre-eclampsia works only if started early: before 16 weeks.",
+          "bold": true
+        },
+        {
+          "text": " Starting it after pre-eclampsia has appeared does nothing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-aspirin",
+      "questionId": "q-pm-aspirin"
+    },
+    {
+      "type": "text",
+      "id": "b-pm-htn-treat",
+      "content": [
+        {
+          "text": "Treat hypertension in pregnancy at 140/90 or more",
+          "bold": true
+        },
+        {
+          "text": " (the CHAP trial, 2022, showed fewer adverse outcomes when chronic hypertension was treated to below 140/90), aiming for about 135/85. Oral drugs: "
+        },
+        {
+          "text": "labetalol, nifedipine (modified-release) or methyldopa",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Severe hypertension, 160/110 or more",
+          "bold": true
+        },
+        {
+          "text": ", sustained for 15 minutes, is an emergency to bring down within an hour: "
+        },
+        {
+          "text": "IV labetalol, oral immediate-release nifedipine or IV hydralazine",
+          "bold": true
+        },
+        {
+          "text": ", to avoid maternal stroke. Pre-eclampsia without severe features is delivered at "
+        },
+        {
+          "text": "37 weeks",
+          "bold": true
+        },
+        {
+          "text": "; with severe features, after stabilisation, often earlier."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pm-mgso4",
+      "caption": "Magnesium sulphate for severe pre-eclampsia and eclampsia",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-why",
+          "cells": [
+            [
+              {
+                "text": "Why"
+              }
+            ],
+            [
+              {
+                "text": "Prevents and treats eclamptic seizures better than diazepam or phenytoin; halves the risk of eclampsia in pre-eclampsia (MAGPIE)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pritchard",
+          "cells": [
+            [
+              {
+                "text": "Pritchard (IM) regimen"
+              }
+            ],
+            [
+              {
+                "text": "4 g IV over 5 to 15 minutes plus 10 g IM (5 g in each buttock)",
+                "bold": true
+              },
+              {
+                "text": ", then 5 g IM every 4 hours in alternate buttocks, for 24 hours after delivery or the last seizure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-zuspan",
+          "cells": [
+            [
+              {
+                "text": "Zuspan (IV) regimen"
+              }
+            ],
+            [
+              {
+                "text": "4 g IV loading, then 1 g per hour by infusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-monitor",
+          "cells": [
+            [
+              {
+                "text": "Before each dose"
+              }
+            ],
+            [
+              {
+                "text": "Knee jerks present, respiratory rate above 16 a minute, urine output above 30 mL an hour",
+                "bold": true
+              },
+              {
+                "text": " (100 mL in 4 hours)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tox",
+          "cells": [
+            [
+              {
+                "text": "Toxicity"
+              }
+            ],
+            [
+              {
+                "text": "Loss of knee jerks first, then respiratory depression, then cardiac arrest. Stop magnesium; give "
+              },
+              {
+                "text": "calcium gluconate 10%, 10 mL IV over 10 minutes",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pm-mg-trap",
+      "title": "Where people go wrong: treating the seizure, not the pre-eclampsia",
+      "content": [
+        {
+          "text": "A seizure after 20 weeks (or up to 6 weeks after delivery) with hypertension is "
+        },
+        {
+          "text": "eclampsia until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ", even in a woman known to have epilepsy. Magnesium, not diazepam or phenytoin, is the drug; then control the BP and plan delivery. Normal BP does not exclude it: some eclampsia occurs with only mild hypertension."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pm-india-htn",
+      "content": [
+        {
+          "text": "India carries a large share of the world's eclampsia deaths. The MoHFW guidance lets trained staff at peripheral facilities give the "
+        },
+        {
+          "text": "loading dose of magnesium sulphate (the IM Pritchard dose) before referral",
+          "bold": true
+        },
+        {
+          "text": ", which saves lives on long journeys. Women get "
+        },
+        {
+          "text": "calcium 1 g a day (500 mg twice daily) from 14 weeks",
+          "bold": true
+        },
+        {
+          "text": " through pregnancy and lactation, which lowers pre-eclampsia in populations with a low calcium intake, and FOGSI advises low-dose aspirin for women at high risk from 12 weeks."
+        }
+      ],
+      "sources": [
+        "MoHFW Guidelines for antenatal care and skilled attendance at birth by ANMs, LHVs and SNs, 2010",
+        "MoHFW national guidelines for calcium supplementation during pregnancy and lactation, 2014",
+        "FOGSI Good Clinical Practice Recommendations: hypertensive disorders in pregnancy, 2019"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-severe",
+      "questionId": "q-pm-severe"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pm-cvrisk-pearl",
+      "content": [
+        {
+          "text": "Pre-eclampsia is a cardiovascular risk factor for life",
+          "bold": true
+        },
+        {
+          "text": ": about double the later risk of hypertension, ischaemic heart disease and stroke. Record it, check BP and metabolic risk yearly, and treat risk factors early."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-mg",
+      "questionId": "q-pm-mg"
+    },
+    {
+      "type": "heading",
+      "id": "h-pm-dm-thyroid",
+      "level": 1,
+      "text": "Diabetes, thyroid and the liver",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pm-gdm",
+      "content": [
+        {
+          "text": "Gestational diabetes (GDM)",
+          "bold": true
+        },
+        {
+          "text": " is diagnosed in India by the single-step DIPSI test, set out in the note Diabetes: diagnosis, types and how it develops; it is not repeated here. Once diagnosed: "
+        },
+        {
+          "text": "medical nutrition therapy and 30 minutes of walking a day",
+          "bold": true
+        },
+        {
+          "text": ", with self-monitoring. Targets (MoHFW 2018): "
+        },
+        {
+          "text": "fasting 95 mg/dL or less and 2 hours after meals 120 mg/dL or less",
+          "bold": true
+        },
+        {
+          "text": ". If not met after 2 weeks, "
+        },
+        {
+          "text": "insulin",
+          "bold": true
+        },
+        {
+          "text": " is the standard drug; metformin is used as an alternative after the first trimester by many guidelines, though it crosses the placenta and offspring data are limited. Poor control brings a large baby, shoulder dystocia, neonatal hypoglycaemia and stillbirth."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pm-gdm-pearl",
+      "content": [
+        {
+          "text": "GDM ends at delivery, the risk does not.",
+          "bold": true
+        },
+        {
+          "text": " Stop treatment after birth, do a 75 g OGTT at about 6 weeks (4 to 12 weeks), then screen every 1 to 3 years: up to half develop type 2 diabetes within a decade."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pm-pregdm",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "pre-existing diabetes",
+          "bold": true
+        },
+        {
+          "text": ", plan pregnancy: HbA1c "
+        },
+        {
+          "text": "below 6.5%",
+          "bold": true
+        },
+        {
+          "text": " if it can be done without hypoglycaemia (malformation risk climbs with HbA1c in the first weeks), "
+        },
+        {
+          "text": "folic acid 5 mg",
+          "bold": true
+        },
+        {
+          "text": " daily from before conception, stop ACE inhibitors and statins, check the retina and kidneys, and start aspirin at 12 weeks. Insulin needs rise steeply in the second and third trimesters and fall abruptly at delivery."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pm-thyroid",
+      "caption": "Thyroid disease in pregnancy (ATA 2017)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo-known",
+          "cells": [
+            [
+              {
+                "text": "Known hypothyroidism on levothyroxine"
+              }
+            ],
+            [
+              {
+                "text": "Increase the dose by about 25 to 30% as soon as pregnancy is confirmed",
+                "bold": true
+              },
+              {
+                "text": " (two extra doses a week); TSH every 4 weeks to mid-pregnancy; aim for the lower half of the trimester range (below about 2.5 mIU/L)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hypo-new",
+          "cells": [
+            [
+              {
+                "text": "New overt hypothyroidism"
+              }
+            ],
+            [
+              {
+                "text": "Treat with levothyroxine at once"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-subclin",
+          "cells": [
+            [
+              {
+                "text": "Subclinical hypothyroidism"
+              }
+            ],
+            [
+              {
+                "text": "Treat if TSH above the trimester range (or above 4.0 mIU/L without a local range), and consider treating above 2.5 if TPO antibodies are positive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gtt",
+          "cells": [
+            [
+              {
+                "text": "Gestational transient thyrotoxicosis"
+              }
+            ],
+            [
+              {
+                "text": "High hCG in early pregnancy or hyperemesis; low TSH, mildly high free T4, no goitre or eye signs, TRAb negative. "
+              },
+              {
+                "text": "No antithyroid drug",
+                "bold": true
+              },
+              {
+                "text": "; it settles by about 16 to 20 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-graves",
+          "cells": [
+            [
+              {
+                "text": "Graves disease"
+              }
+            ],
+            [
+              {
+                "text": "Propylthiouracil in the first trimester",
+                "bold": true
+              },
+              {
+                "text": " (methimazole embryopathy), methimazole after it (PTU liver toxicity); lowest dose keeping free T4 at the upper limit of normal; TRAb at about 18 to 22 weeks predicts fetal and neonatal thyrotoxicosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pp",
+          "cells": [
+            [
+              {
+                "text": "Postpartum thyroiditis"
+              }
+            ],
+            [
+              {
+                "text": "A painless thyrotoxic then hypothyroid phase within a year of delivery; beta-blocker for symptoms, thyroxine if hypothyroid"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pm-india-thyroid",
+      "content": [
+        {
+          "text": "Hypothyroidism in pregnancy is common in India: a multicentre study found it in "
+        },
+        {
+          "text": "about one in eight women in the first trimester",
+          "bold": true
+        },
+        {
+          "text": " (Dhanwal, 2013), most undiagnosed. MoHFW national guidance (2014) recommends "
+        },
+        {
+          "text": "testing TSH at the first antenatal visit for all pregnant women",
+          "bold": true
+        },
+        {
+          "text": ", rather than only those with risk factors. India's DIPSI test and the 2018 MoHFW GDM guideline put GDM testing at the first visit and again at 24 to 28 weeks."
+        }
+      ],
+      "sources": [
+        "Dhanwal DK et al. Indian J Endocrinol Metab 2013;17:281-4",
+        "MoHFW National guidelines for screening of hypothyroidism during pregnancy, 2014",
+        "MoHFW National guidelines for diagnosis and management of GDM, 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-thyroid",
+      "questionId": "q-pm-thyroid"
+    },
+    {
+      "type": "table",
+      "id": "b-pm-liver",
+      "caption": "Liver disease that is peculiar to pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "When",
+        "Clues",
+        "Management"
+      ],
+      "rows": [
+        {
+          "id": "r-hg",
+          "cells": [
+            [
+              {
+                "text": "Hyperemesis gravidarum"
+              }
+            ],
+            [
+              {
+                "text": "First trimester"
+              }
+            ],
+            [
+              {
+                "text": "Vomiting, weight loss, ketosis; transaminases up in up to half"
+              }
+            ],
+            [
+              {
+                "text": "Fluids, thiamine before glucose, antiemetics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icp",
+          "cells": [
+            [
+              {
+                "text": "Intrahepatic cholestasis of pregnancy"
+              }
+            ],
+            [
+              {
+                "text": "Late second and third trimester"
+              }
+            ],
+            [
+              {
+                "text": "Itching of palms and soles",
+                "bold": true
+              },
+              {
+                "text": " without a rash; "
+              },
+              {
+                "text": "serum bile acids raised",
+                "bold": true
+              },
+              {
+                "text": "; stillbirth risk rises sharply with bile acids of 100 micromol/L or more"
+              }
+            ],
+            [
+              {
+                "text": "Ursodeoxycholic acid for itching; delivery timed by bile acid level (about 35 to 36 weeks if 100 or more)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hellp2",
+          "cells": [
+            [
+              {
+                "text": "HELLP"
+              }
+            ],
+            [
+              {
+                "text": "Third trimester or postpartum"
+              }
+            ],
+            [
+              {
+                "text": "Epigastric pain, haemolysis, high transaminases, platelets below 100,000"
+              }
+            ],
+            [
+              {
+                "text": "Stabilise, magnesium, deliver"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aflp",
+          "cells": [
+            [
+              {
+                "text": "Acute fatty liver of pregnancy"
+              }
+            ],
+            [
+              {
+                "text": "Third trimester"
+              }
+            ],
+            [
+              {
+                "text": "Vomiting, jaundice, "
+              },
+              {
+                "text": "hypoglycaemia",
+                "bold": true
+              },
+              {
+                "text": ", coagulopathy, kidney injury; fetal LCHAD deficiency in some"
+              }
+            ],
+            [
+              {
+                "text": "Prompt delivery",
+                "bold": true
+              },
+              {
+                "text": " and intensive care"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hev",
+          "cells": [
+            [
+              {
+                "text": "Hepatitis E (not peculiar to pregnancy)"
+              }
+            ],
+            [
+              {
+                "text": "Third trimester"
+              }
+            ],
+            [
+              {
+                "text": "Acute hepatitis in an endemic area"
+              }
+            ],
+            [
+              {
+                "text": "High maternal mortality",
+                "bold": true
+              },
+              {
+                "text": " from liver failure in India; supportive, refer early"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pm-hev-trap",
+      "title": "Where people go wrong: calling all jaundice in pregnancy viral",
+      "content": [
+        {
+          "text": "Jaundice in the third trimester has a short list: HELLP, acute fatty liver, cholestasis and hepatitis E head it. "
+        },
+        {
+          "text": "Check glucose, platelets, clotting and BP at once.",
+          "bold": true
+        },
+        {
+          "text": " Hypoglycaemia with coagulopathy means acute fatty liver, which needs delivery, not waiting for a viral serology result."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-icp",
+      "questionId": "q-pm-icp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-aflp",
+      "questionId": "q-pm-aflp"
+    },
+    {
+      "type": "heading",
+      "id": "h-pm-clot-heart-epi",
+      "level": 1,
+      "text": "Clots, heart disease and epilepsy",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pm-vte",
+      "content": [
+        {
+          "text": "VTE",
+          "bold": true
+        },
+        {
+          "text": " risk is several-fold higher in pregnancy and highest in the "
+        },
+        {
+          "text": "first 6 weeks after delivery",
+          "bold": true
+        },
+        {
+          "text": ". Left-leg DVT predominates. Suspected DVT: compression ultrasound. Suspected PE: a chest X-ray, then "
+        },
+        {
+          "text": "CTPA or a V/Q scan",
+          "bold": true
+        },
+        {
+          "text": "; both give the fetus a radiation dose far below harmful levels, so never withhold imaging. A pregnancy-adapted YEARS algorithm with D-dimer can safely avoid some scans. Treat with "
+        },
+        {
+          "text": "weight-adjusted low molecular weight heparin",
+          "bold": true
+        },
+        {
+          "text": " (by early-pregnancy weight) through pregnancy and "
+        },
+        {
+          "text": "at least 6 weeks after delivery, at least 3 months in all",
+          "bold": true
+        },
+        {
+          "text": ". Warfarin and DOACs are avoided in pregnancy; warfarin, LMWH and heparin are safe in breastfeeding, DOACs are not. Diagnosis and treatment outside pregnancy are in the notes DVT and PE: who gets them and how to diagnose them, and Treating DVT and PE: anticoagulation, reperfusion and prevention."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pm-lmwh-pearl",
+      "content": [
+        {
+          "text": "Stop therapeutic LMWH 24 hours before a planned delivery",
+          "bold": true
+        },
+        {
+          "text": " (12 hours for a prophylactic dose) so that a spinal or epidural can be given safely; restart after delivery once bleeding allows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-vte",
+      "questionId": "q-pm-vte"
+    },
+    {
+      "type": "text",
+      "id": "b-pm-heart",
+      "content": [
+        {
+          "text": "Pregnancy loads the heart: cardiac output rises from the first trimester to a peak in the late second, rises again with each contraction in labour, and jumps "
+        },
+        {
+          "text": "just after delivery",
+          "bold": true
+        },
+        {
+          "text": " as the contracted uterus returns blood to the circulation. "
+        },
+        {
+          "text": "Stenotic lesions and pulmonary hypertension tolerate this badly; regurgitant lesions and small left-to-right shunts tolerate it well.",
+          "bold": true
+        },
+        {
+          "text": " Risk is graded by the "
+        },
+        {
+          "text": "modified WHO (mWHO) classification",
+          "bold": true
+        },
+        {
+          "text": "; women in class IV are advised against pregnancy, and if pregnant are counselled about termination and managed in an expert centre."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pm-mwho",
+      "caption": "mWHO class IV: pregnancy not advised (ESC)",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Threshold"
+      ],
+      "rows": [
+        {
+          "id": "r-pah",
+          "cells": [
+            [
+              {
+                "text": "Pulmonary arterial hypertension, including Eisenmenger syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Any; maternal mortality high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lv",
+          "cells": [
+            [
+              {
+                "text": "Severe systemic ventricular dysfunction"
+              }
+            ],
+            [
+              {
+                "text": "EF below 30% or NYHA III to IV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ppcm",
+          "cells": [
+            [
+              {
+                "text": "Previous peripartum cardiomyopathy"
+              }
+            ],
+            [
+              {
+                "text": "With any residual LV impairment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ms",
+          "cells": [
+            [
+              {
+                "text": "Severe mitral stenosis"
+              }
+            ],
+            [
+              {
+                "text": "Valve area below 1.0 cm²"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-as",
+          "cells": [
+            [
+              {
+                "text": "Severe symptomatic aortic stenosis"
+              }
+            ],
+            [
+              {
+                "text": "Symptoms or impaired LV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aorta",
+          "cells": [
+            [
+              {
+                "text": "Aortic dilatation"
+              }
+            ],
+            [
+              {
+                "text": "Marfan above 45 mm; bicuspid aortic valve above 50 mm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-coarc",
+          "cells": [
+            [
+              {
+                "text": "Severe coarctation"
+              }
+            ],
+            [
+              {
+                "text": "Native or recurrent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fontan",
+          "cells": [
+            [
+              {
+                "text": "Fontan circulation"
+              }
+            ],
+            [
+              {
+                "text": "With any complication"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pm-india-rhd",
+      "content": [
+        {
+          "text": "In India "
+        },
+        {
+          "text": "rheumatic heart disease is the commonest heart disease in pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", and mitral stenosis is often first found in pregnancy when the rising heart rate and blood volume push a woman into pulmonary oedema. A diastolic murmur or new breathlessness in a pregnant woman needs an echo. Beta-blockers, diuretics and, when needed, "
+        },
+        {
+          "text": "balloon mitral valvotomy during pregnancy",
+          "bold": true
+        },
+        {
+          "text": " are covered in Mitral stenosis: AF, anticoagulation, PTMC and pregnancy. "
+        },
+        {
+          "text": "Peripartum cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": " is also common in India and is covered in Cardiomyopathies: naming the phenotype, dilated and arrhythmogenic."
+        }
+      ],
+      "sources": [
+        "ESC Guidelines for cardiovascular diseases during pregnancy 2018 and 2025",
+        "Indian studies of heart disease in pregnancy, e.g. Konar H, Chaudhuri S, J Obstet Gynaecol India 2012"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-mwho",
+      "questionId": "q-pm-mwho"
+    },
+    {
+      "type": "text",
+      "id": "b-pm-epi",
+      "content": [
+        {
+          "text": "Epilepsy",
+          "bold": true
+        },
+        {
+          "text": ": plan pregnancy. "
+        },
+        {
+          "text": "Switch off valproate before conception",
+          "bold": true
+        },
+        {
+          "text": " where possible (about 10% major malformations and a dose-related fall in IQ and rise in autism); "
+        },
+        {
+          "text": "lamotrigine and levetiracetam",
+          "bold": true
+        },
+        {
+          "text": " carry the lowest risk. Use the lowest effective dose of one drug, give "
+        },
+        {
+          "text": "high-dose folic acid",
+          "bold": true
+        },
+        {
+          "text": " before conception, and "
+        },
+        {
+          "text": "never stop antiseizure drugs abruptly",
+          "bold": true
+        },
+        {
+          "text": " in pregnancy: uncontrolled seizures and status are more dangerous. "
+        },
+        {
+          "text": "Lamotrigine levels fall by up to half",
+          "bold": true
+        },
+        {
+          "text": " in pregnancy as clearance rises: check levels and raise the dose, then reduce after delivery. Most women have no change in seizure frequency. Breastfeeding is encouraged. Details are in Treating epilepsy: which drug, women and pregnancy, and beyond drugs."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pm-valproate-trap",
+      "title": "Where people go wrong: stopping valproate the day pregnancy is found",
+      "content": [
+        {
+          "text": "By the time a period is missed, the neural tube has nearly closed (day 28). Stopping valproate abruptly then gives little fetal benefit and risks status epilepticus. The time to change valproate is "
+        },
+        {
+          "text": "before conception",
+          "bold": true
+        },
+        {
+          "text": ": every woman who could become pregnant and takes valproate needs a plan and effective contraception. If she is already pregnant, discuss with a neurologist and switch gradually if appropriate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pm-epilepsy",
+      "questionId": "q-pm-epilepsy"
+    },
+    {
+      "type": "summary",
+      "id": "b-pm-summary",
+      "points": [
+        {
+          "id": "p-normal",
+          "text": [
+            {
+              "text": "Pregnancy lowers creatinine, PaCO2 (about 30) and first-trimester TSH; Hb below 11 is anaemia."
+            }
+          ]
+        },
+        {
+          "id": "p-drugs",
+          "text": [
+            {
+              "text": "Switch true teratogens before conception: ACE inhibitors, warfarin, valproate, isotretinoin, mycophenolate."
+            }
+          ]
+        },
+        {
+          "id": "p-pe",
+          "text": [
+            {
+              "text": "Pre-eclampsia: BP after 20 weeks with proteinuria or organ damage; delivery cures."
+            }
+          ]
+        },
+        {
+          "id": "p-aspirin",
+          "text": [
+            {
+              "text": "Aspirin 75 to 162 mg at night before 16 weeks to 36 weeks for high-risk women."
+            }
+          ]
+        },
+        {
+          "id": "p-severe",
+          "text": [
+            {
+              "text": "BP 160/110: IV labetalol, oral nifedipine or IV hydralazine within an hour, and magnesium."
+            }
+          ]
+        },
+        {
+          "id": "p-mg",
+          "text": [
+            {
+              "text": "Magnesium: Pritchard 4 g IV plus 10 g IM; knee jerks, breathing, urine; calcium gluconate for toxicity."
+            }
+          ]
+        },
+        {
+          "id": "p-gdm",
+          "text": [
+            {
+              "text": "GDM: DIPSI in India; diet, then insulin; OGTT after delivery."
+            }
+          ]
+        },
+        {
+          "id": "p-thyroid",
+          "text": [
+            {
+              "text": "On thyroxine: raise by 25 to 30% at once. Graves: PTU first trimester."
+            }
+          ]
+        },
+        {
+          "id": "p-vte",
+          "text": [
+            {
+              "text": "VTE: LMWH through pregnancy and 6 weeks after; never withhold CTPA or V/Q."
+            }
+          ]
+        },
+        {
+          "id": "p-heart",
+          "text": [
+            {
+              "text": "Stenoses and pulmonary hypertension tolerate pregnancy worst; RHD leads in India."
+            }
+          ]
+        },
+        {
+          "id": "p-epi",
+          "text": [
+            {
+              "text": "Epilepsy: off valproate before conception; lamotrigine levels fall; never stop abruptly."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pm-ace",
+      "stem": "A 32-year-old woman with hypertension controlled on ramipril finds she is 7 weeks pregnant. What is the best plan for her blood pressure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue ramipril; it is safe in the first trimester"
+        },
+        {
+          "key": "B",
+          "text": "Stop ramipril and switch to labetalol or nifedipine"
+        },
+        {
+          "key": "C",
+          "text": "Stop all antihypertensives; BP falls in pregnancy"
+        },
+        {
+          "key": "D",
+          "text": "Advise termination because of ramipril exposure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "First-trimester exposure carries little malformation risk, so continuing feels acceptable. But the fetal kidney damage comes later, and there is no reason to keep a drug that must be stopped anyway.",
+          "C": "BP does fall in mid-pregnancy, which makes stopping tempting. But she has established hypertension; untreated, it raises the risk of pre-eclampsia and stroke.",
+          "D": "ACE inhibitors are labelled teratogens, so exposure sounds serious. Early exposure carries a small risk and is not a reason to end a wanted pregnancy."
+        },
+        "whyRight": "ACE inhibitors and ARBs harm the fetal kidney, mainly from the second trimester. Switch now to a drug safe in pregnancy, labetalol or nifedipine, and keep treating her hypertension; reassure her about the early exposure.",
+        "memoryCues": [
+          "Pregnant on an ACE inhibitor: switch, do not stop treating."
+        ],
+        "allOptions": {
+          "A": "Must be stopped.",
+          "B": "Correct.",
+          "C": "Leaves hypertension untreated.",
+          "D": "Not justified."
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Guidance: chronic hypertension in pregnancy 2022"
+          },
+          {
+            "source": "ESC pregnancy guideline 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "drugs",
+        "hypertension"
+      ],
+      "teaches": [
+        "b-pm-drugs"
+      ]
+    },
+    {
+      "id": "q-pm-physio",
+      "stem": "At 34 weeks, a woman with asthma is breathless and wheezy. Her arterial blood gas on air: pH 7.40, PaCO2 40 mmHg, PaO2 70 mmHg. How should the PaCO2 be read?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal; no concern"
+        },
+        {
+          "key": "B",
+          "text": "A sign of tiring and impending ventilatory failure"
+        },
+        {
+          "key": "C",
+          "text": "Expected compensation for metabolic alkalosis"
+        },
+        {
+          "key": "D",
+          "text": "Normal in late pregnancy because of progesterone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "40 mmHg is the textbook normal. But normal pregnancy runs a PaCO2 of about 30 mmHg.",
+          "C": "Compensation sounds like a physiological explanation. There is no metabolic alkalosis here.",
+          "D": "Progesterone does change breathing in pregnancy. But it lowers the PaCO2, not raises it."
+        },
+        "whyRight": "Progesterone drives ventilation up, so a normal pregnant PaCO2 is about 30 mmHg. In acute asthma, a PaCO2 of 40 means she can no longer keep up: escalate treatment and involve critical care.",
+        "memoryCues": [
+          "Pregnant PaCO2 is about 30; 40 is danger."
+        ],
+        "allOptions": {
+          "A": "Falsely reassuring.",
+          "B": "Correct.",
+          "C": "No metabolic alkalosis.",
+          "D": "Progesterone lowers it."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e ch. 479 (principles)"
+          },
+          {
+            "source": "GINA 2024, asthma in pregnancy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "physiology",
+        "asthma"
+      ],
+      "teaches": [
+        "b-pm-physio"
+      ]
+    },
+    {
+      "id": "q-pm-aspirin",
+      "stem": "A 30-year-old woman with SLE is 10 weeks pregnant. Her BP is 118/76. What should be advised about pre-eclampsia prevention?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing until her BP rises"
+        },
+        {
+          "key": "B",
+          "text": "Low-dose aspirin at night from now, before 16 weeks, until 36 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Aspirin from 28 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Prophylactic labetalol"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her BP is normal, so prevention feels premature. But aspirin works only if started before the disease, before 16 weeks.",
+          "C": "Pre-eclampsia appears in the third trimester, so later aspirin seems logical. But the benefit comes from starting before 16 weeks, when the placenta is forming.",
+          "D": "An antihypertensive sounds preventive. It treats high BP but does not prevent pre-eclampsia."
+        },
+        "whyRight": "SLE is a high-risk factor for pre-eclampsia. Low-dose aspirin (75 to 162 mg at night), started before 16 weeks and continued to 36 weeks, reduces preterm pre-eclampsia.",
+        "memoryCues": [
+          "One high-risk factor: aspirin before 16 weeks."
+        ],
+        "allOptions": {
+          "A": "Misses the window.",
+          "B": "Correct.",
+          "C": "Too late to help.",
+          "D": "Does not prevent pre-eclampsia."
+        },
+        "references": [
+          {
+            "source": "Rolnik DL et al. ASPRE, NEJM 2017;377:613-22"
+          },
+          {
+            "source": "ISSHP 2021"
+          },
+          {
+            "source": "USPSTF 2021 aspirin for preeclampsia"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pre-eclampsia",
+        "aspirin"
+      ],
+      "teaches": [
+        "b-pm-aspirin"
+      ]
+    },
+    {
+      "id": "q-pm-severe",
+      "stem": "A 24-year-old primigravida at 34 weeks has a headache and BP 168/112 on two readings 15 minutes apart. Urine protein-creatinine ratio is 80 mg/mmol; platelets 140,000. What is the most appropriate immediate management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral methyldopa and recheck BP tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "IV labetalol (or oral nifedipine) and magnesium sulphate, then plan delivery"
+        },
+        {
+          "key": "C",
+          "text": "Diazepam to prevent seizures and IV furosemide"
+        },
+        {
+          "key": "D",
+          "text": "Immediate caesarean section before treating BP"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Methyldopa is the classic pregnancy antihypertensive. But it is slow; severe BP needs control within the hour.",
+          "C": "Diazepam is a familiar anticonvulsant. Magnesium is better at preventing eclampsia, and diuretics shrink an already low plasma volume.",
+          "D": "Delivery is the cure, which makes immediate surgery feel decisive. But the mother is stabilised first: BP down and magnesium running."
+        },
+        "whyRight": "This is pre-eclampsia with severe features (BP 160/110 or more, headache). Lower BP within the hour with IV labetalol, oral nifedipine or IV hydralazine, start magnesium sulphate to prevent eclampsia, give steroids for fetal lungs if appropriate, and plan delivery once stable.",
+        "memoryCues": [
+          "Severe BP in pregnancy: down within an hour, plus magnesium."
+        ],
+        "allOptions": {
+          "A": "Too slow.",
+          "B": "Correct.",
+          "C": "Wrong anticonvulsant; diuretic harmful.",
+          "D": "Stabilise first."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 222, 2020"
+          },
+          {
+            "source": "ISSHP 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pre-eclampsia",
+        "emergency"
+      ],
+      "teaches": [
+        "b-pm-htn-treat",
+        "b-pm-mgso4"
+      ]
+    },
+    {
+      "id": "q-pm-mg",
+      "stem": "Twelve hours into a Pritchard magnesium regimen, a woman's knee jerks cannot be elicited. Respiratory rate is 14 and urine output 20 mL an hour. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the next IM dose as scheduled"
+        },
+        {
+          "key": "B",
+          "text": "Withhold magnesium, check the level, and have calcium gluconate ready"
+        },
+        {
+          "key": "C",
+          "text": "Switch to the IV Zuspan regimen"
+        },
+        {
+          "key": "D",
+          "text": "Give furosemide and continue magnesium"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The regimen runs for 24 hours, so continuing feels like following protocol. But loss of knee jerks is the first sign of toxicity.",
+          "C": "An infusion feels more controllable. Any route adds magnesium to a woman already toxic.",
+          "D": "Low urine output suggests the kidney needs help. But magnesium is cleared by the kidney; continuing it with oliguria raises the level further."
+        },
+        "whyRight": "Absent knee jerks, a low respiratory rate and oliguria mean the magnesium is accumulating. Withhold the dose, measure the level, give calcium gluconate 10 mL of 10% IV if breathing is depressed, and look at kidney function.",
+        "memoryCues": [
+          "Knee jerks gone: magnesium stops."
+        ],
+        "allOptions": {
+          "A": "Worsens toxicity.",
+          "B": "Correct.",
+          "C": "Still adds magnesium.",
+          "D": "Magnesium accumulates in oliguria."
+        },
+        "references": [
+          {
+            "source": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia 2011"
+          },
+          {
+            "source": "MoHFW guidelines on MgSO4"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "magnesium",
+        "eclampsia"
+      ],
+      "teaches": [
+        "b-pm-mgso4"
+      ]
+    },
+    {
+      "id": "q-pm-thyroid",
+      "stem": "A woman on levothyroxine 100 micrograms daily for Hashimoto thyroiditis has a positive pregnancy test at 5 weeks. Her last TSH was 1.8 mIU/L. What should be done now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No change until the TSH is repeated at 12 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Increase levothyroxine by about 25 to 30% now and check TSH in 4 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Stop levothyroxine; the fetus makes its own thyroid hormone"
+        },
+        {
+          "key": "D",
+          "text": "Switch to liothyronine (T3)"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her TSH is normal, so waiting feels safe. But demand rises within weeks of conception, while the fetus depends entirely on maternal thyroxine.",
+          "C": "The fetal thyroid works from about 12 weeks, which makes this sound plausible. Before that the fetus depends wholly on the mother, and her need rises.",
+          "D": "T3 is the active hormone, which sounds more potent. But T3 does not cross to the fetal brain as T4 does; levothyroxine is the drug."
+        },
+        "whyRight": "Thyroxine needs rise by about 25 to 50% early in pregnancy. Increase the dose by about 25 to 30% (two extra doses a week) as soon as pregnancy is confirmed, and check TSH every 4 weeks to mid-pregnancy.",
+        "memoryCues": [
+          "Pregnant on thyroxine: two extra doses a week, now."
+        ],
+        "allOptions": {
+          "A": "Too late; the need rises early.",
+          "B": "Correct.",
+          "C": "Dangerous for fetal brain development.",
+          "D": "T4 is required."
+        },
+        "references": [
+          {
+            "source": "ATA thyroid and pregnancy guideline 2017, Thyroid 2017;27:315-89"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thyroid"
+      ],
+      "teaches": [
+        "b-pm-thyroid"
+      ]
+    },
+    {
+      "id": "q-pm-icp",
+      "stem": "At 33 weeks, a woman has severe itching of the palms and soles, worse at night, with no rash. ALT is 110 U/L and serum bile acids 120 micromol/L. What is the most important implication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Antihistamines and reassurance; it is benign"
+        },
+        {
+          "key": "B",
+          "text": "Stillbirth risk is raised: start ursodeoxycholic acid and plan delivery at about 35 to 36 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Hepatitis E is likely; send serology and wait"
+        },
+        {
+          "key": "D",
+          "text": "Immediate delivery today"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Itching sounds like a skin nuisance. But bile acids of 100 or more carry a clearly raised stillbirth risk.",
+          "C": "Raised ALT in India suggests viral hepatitis. But itching of palms and soles with high bile acids is cholestasis of pregnancy.",
+          "D": "High risk feels like a reason to deliver now. At 33 weeks with a stable fetus, delivery is planned for about 35 to 36 weeks."
+        },
+        "whyRight": "Intrahepatic cholestasis of pregnancy with bile acids of 100 micromol/L or more carries a raised stillbirth risk. Ursodeoxycholic acid relieves itching, and delivery is planned at about 35 to 36 weeks.",
+        "memoryCues": [
+          "Itchy palms and soles in late pregnancy: bile acids."
+        ],
+        "allOptions": {
+          "A": "Underestimates fetal risk.",
+          "B": "Correct.",
+          "C": "Wrong diagnosis.",
+          "D": "Premature at this point."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 43, Intrahepatic cholestasis of pregnancy 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "liver",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-pm-liver"
+      ]
+    },
+    {
+      "id": "q-pm-aflp",
+      "stem": "At 36 weeks, a woman has vomiting, abdominal pain and jaundice. BP 130/84, glucose 52 mg/dL, INR 2.1, platelets 160,000, creatinine 1.8 mg/dL. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HELLP syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Acute fatty liver of pregnancy"
+        },
+        {
+          "key": "C",
+          "text": "Intrahepatic cholestasis of pregnancy"
+        },
+        {
+          "key": "D",
+          "text": "Hyperemesis gravidarum"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "HELLP is the commonest severe liver problem late in pregnancy. But her platelets are normal and hypoglycaemia is not a HELLP feature.",
+          "C": "Cholestasis causes jaundice late in pregnancy. But it does not cause hypoglycaemia, coagulopathy or kidney injury.",
+          "D": "Vomiting points to hyperemesis. But hyperemesis is a first-trimester problem."
+        },
+        "whyRight": "Third-trimester jaundice with hypoglycaemia, a high INR and kidney injury, without severe hypertension or low platelets, is acute fatty liver of pregnancy: prompt delivery and intensive care.",
+        "memoryCues": [
+          "Pregnant, jaundiced, hypoglycaemic: fatty liver; deliver."
+        ],
+        "allOptions": {
+          "A": "Platelets normal.",
+          "B": "Correct.",
+          "C": "No liver failure in cholestasis.",
+          "D": "Wrong trimester."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e ch. 479 (principles)"
+          },
+          {
+            "source": "Swansea criteria for AFLP"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "liver"
+      ],
+      "teaches": [
+        "b-pm-liver",
+        "b-pm-hev-trap"
+      ]
+    },
+    {
+      "id": "q-pm-vte",
+      "stem": "At 28 weeks, a woman develops pleuritic chest pain and breathlessness. Her legs are normal and the chest X-ray is clear. She is worried about radiation. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Avoid imaging and treat empirically for the rest of pregnancy"
+        },
+        {
+          "key": "B",
+          "text": "Proceed to a V/Q scan or CTPA; the fetal dose is very low"
+        },
+        {
+          "key": "C",
+          "text": "Rely on a normal D-dimer to exclude PE"
+        },
+        {
+          "key": "D",
+          "text": "Start rivaroxaban while waiting for imaging"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Avoiding radiation feels protective. But months of unnecessary anticoagulation, or a missed PE, carry far more risk than the scan.",
+          "C": "D-dimer rules out PE outside pregnancy. It rises through normal pregnancy and is used only within a validated pregnancy algorithm.",
+          "D": "Starting anticoagulation while waiting is correct in principle. But DOACs are avoided in pregnancy; LMWH is the drug."
+        },
+        "whyRight": "Suspected PE in pregnancy needs a firm diagnosis. With a normal chest X-ray, a V/Q scan or CTPA gives a fetal radiation dose far below harmful levels. Start LMWH while waiting if the delay is long.",
+        "memoryCues": [
+          "Pregnant with possible PE: image, do not guess."
+        ],
+        "allOptions": {
+          "A": "Unsafe and unnecessary.",
+          "B": "Correct.",
+          "C": "D-dimer unreliable in pregnancy alone.",
+          "D": "DOACs avoided in pregnancy."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 37b 2015"
+          },
+          {
+            "source": "van der Pol LM et al. Artemis study, NEJM 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "VTE"
+      ],
+      "teaches": [
+        "b-pm-vte"
+      ]
+    },
+    {
+      "id": "q-pm-mwho",
+      "stem": "Which woman should be advised that pregnancy carries such a high risk of death that it is not advised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A woman with moderate mitral regurgitation and normal LV function"
+        },
+        {
+          "key": "B",
+          "text": "A woman with a small repaired ASD"
+        },
+        {
+          "key": "C",
+          "text": "A woman with idiopathic pulmonary arterial hypertension"
+        },
+        {
+          "key": "D",
+          "text": "A woman with mild aortic stenosis and no symptoms"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Valve disease sounds risky in pregnancy. But regurgitant lesions are helped by the fall in systemic resistance and are well tolerated.",
+          "B": "Congenital heart disease sounds high-risk. A small repaired ASD is mWHO class I.",
+          "D": "Aortic stenosis can be dangerous in pregnancy. Mild, asymptomatic AS is low risk; it is severe symptomatic AS that is class IV."
+        },
+        "whyRight": "Pulmonary arterial hypertension is mWHO class IV: the fixed pulmonary vascular resistance cannot accommodate the rise in cardiac output, and maternal mortality is high, especially after delivery.",
+        "memoryCues": [
+          "Pulmonary hypertension: pregnancy not advised.",
+          "Leaks are tolerated, blocks are not."
+        ],
+        "allOptions": {
+          "A": "Well tolerated.",
+          "B": "Class I.",
+          "C": "Correct.",
+          "D": "Low risk if mild and asymptomatic."
+        },
+        "references": [
+          {
+            "source": "ESC Guidelines for cardiovascular diseases during pregnancy 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "heart disease"
+      ],
+      "teaches": [
+        "b-pm-heart",
+        "b-pm-mwho"
+      ]
+    },
+    {
+      "id": "q-pm-epilepsy",
+      "stem": "A woman with focal epilepsy, seizure-free on lamotrigine 200 mg twice daily, is 20 weeks pregnant. She has had two focal seizures this month. What is the likely reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pregnancy itself always worsens epilepsy"
+        },
+        {
+          "key": "B",
+          "text": "Lamotrigine clearance rises in pregnancy, so levels fall"
+        },
+        {
+          "key": "C",
+          "text": "Lamotrigine is inactivated by folic acid"
+        },
+        {
+          "key": "D",
+          "text": "The seizures are eclamptic until proven otherwise"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Seizures returning in pregnancy fits a common belief. But most women have no change; a specific cause is usually found.",
+          "C": "Folic acid interacts with some antiseizure drugs. It does not inactivate lamotrigine.",
+          "D": "New seizures after 20 weeks raise eclampsia. But these are her usual focal seizures, and her BP and urine should still be checked."
+        },
+        "whyRight": "Lamotrigine clearance rises steeply through pregnancy, and levels can fall by half or more, so breakthrough seizures are common. Check a level, increase the dose, and reduce it after delivery to avoid toxicity. Check BP and urine to exclude eclampsia.",
+        "memoryCues": [
+          "Lamotrigine in pregnancy: levels fall, doses rise."
+        ],
+        "allOptions": {
+          "A": "Most women are unchanged.",
+          "B": "Correct.",
+          "C": "No such interaction.",
+          "D": "Exclude, but less likely here."
+        },
+        "references": [
+          {
+            "source": "NICE NG217 Epilepsies 2022"
+          },
+          {
+            "source": "Pennell PB et al., lamotrigine clearance in pregnancy, Neurology 2004"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "epilepsy"
+      ],
+      "teaches": [
+        "b-pm-epi"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pm-hb",
+      "front": "Anaemia threshold in pregnancy?",
+      "back": "Hb below 11 g/dL.",
+      "sourceBlockId": "b-pm-physio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-paco2",
+      "front": "Normal PaCO2 in pregnancy?",
+      "back": "About 30 mmHg; 40 suggests ventilatory failure.",
+      "sourceBlockId": "b-pm-physio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-creat",
+      "front": "Why can a creatinine of 1.0 mg/dL be abnormal in pregnancy?",
+      "back": "GFR rises by about 50%, so creatinine normally falls.",
+      "sourceBlockId": "b-pm-physio-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-terato",
+      "front": "Five drugs to switch before conception?",
+      "back": "ACE inhibitors or ARBs, warfarin, valproate, isotretinoin, mycophenolate (also methotrexate).",
+      "sourceBlockId": "b-pm-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-ifa",
+      "front": "Anaemia Mukt Bharat dose in pregnancy?",
+      "back": "60 mg elemental iron and 500 micrograms folic acid daily from the second trimester, at least 180 days.",
+      "sourceBlockId": "b-pm-india-anaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-pe-def",
+      "front": "Pre-eclampsia definition?",
+      "back": "New BP 140/90 or more after 20 weeks with proteinuria, or organ dysfunction, or fetal growth restriction.",
+      "sourceBlockId": "b-pm-htn-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-aspirin",
+      "front": "Aspirin for pre-eclampsia: dose and timing?",
+      "back": "75 to 162 mg at night, started before 16 weeks (ideally from 12), continued to 36 weeks.",
+      "sourceBlockId": "b-pm-aspirin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-severe",
+      "front": "Severe hypertension in pregnancy: threshold and drugs?",
+      "back": "160/110 or more for 15 minutes; IV labetalol, oral IR nifedipine or IV hydralazine within an hour.",
+      "sourceBlockId": "b-pm-htn-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-pritchard",
+      "front": "Pritchard regimen?",
+      "back": "4 g IV plus 10 g IM (5 g each buttock), then 5 g IM 4-hourly in alternate buttocks for 24 hours.",
+      "sourceBlockId": "b-pm-mgso4",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-mgtox",
+      "front": "Magnesium toxicity: first sign and antidote?",
+      "back": "Loss of knee jerks; calcium gluconate 10%, 10 mL IV over 10 minutes.",
+      "sourceBlockId": "b-pm-mgso4",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-gdm-target",
+      "front": "GDM glucose targets (MoHFW 2018)?",
+      "back": "Fasting 95 mg/dL or less; 2 hours after meals 120 mg/dL or less.",
+      "sourceBlockId": "b-pm-gdm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-gdm-pp",
+      "front": "After GDM, when to test again?",
+      "back": "75 g OGTT at about 6 weeks (4 to 12), then every 1 to 3 years.",
+      "sourceBlockId": "b-pm-gdm-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-t4",
+      "front": "Levothyroxine dose change when pregnancy is confirmed?",
+      "back": "Increase by about 25 to 30% (two extra doses a week); TSH every 4 weeks.",
+      "sourceBlockId": "b-pm-thyroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-ptu",
+      "front": "Antithyroid drug in the first trimester?",
+      "back": "Propylthiouracil; methimazole after the first trimester.",
+      "sourceBlockId": "b-pm-thyroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-aflp",
+      "front": "Third-trimester jaundice with hypoglycaemia and coagulopathy?",
+      "back": "Acute fatty liver of pregnancy: deliver promptly.",
+      "sourceBlockId": "b-pm-liver",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-vte-peak",
+      "front": "When is VTE risk highest in pregnancy?",
+      "back": "In the first 6 weeks after delivery.",
+      "sourceBlockId": "b-pm-vte",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-vte-rx",
+      "front": "VTE treatment in pregnancy and how long?",
+      "back": "Weight-adjusted LMWH through pregnancy and at least 6 weeks after delivery, at least 3 months in all.",
+      "sourceBlockId": "b-pm-vte",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-mwho4",
+      "front": "Four mWHO class IV conditions?",
+      "back": "Pulmonary arterial hypertension; EF below 30%; severe MS; severe symptomatic AS (also Marfan aorta above 45 mm, previous PPCM with residual LV impairment).",
+      "sourceBlockId": "b-pm-mwho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-lamotrigine",
+      "front": "Lamotrigine in pregnancy?",
+      "back": "Clearance rises and levels fall by up to half: monitor and increase; reduce after delivery.",
+      "sourceBlockId": "b-pm-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pm-valproate",
+      "front": "When must valproate be changed in a woman with epilepsy?",
+      "back": "Before conception; neural tube closes by day 28.",
+      "sourceBlockId": "b-pm-valproate-trap",
+      "kind": "manual"
+    }
+  ]
+}

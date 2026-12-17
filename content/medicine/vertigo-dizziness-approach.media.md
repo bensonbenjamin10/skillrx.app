@@ -34,3 +34,22 @@ None.
    (Bárány/ICHD-3 2012).
 7. India block: need a precise Indian citation for drug-induced parkinsonism with flunarizine/cinnarizine, or remove it.
 8. GRACE-3 citation (Edlow JA et al., Acad Emerg Med 2023).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed in place:
+- `b-vtg-avs-intro`: the stroke share in AVS is now "roughly one in five to one in four in emergency department series" (Tarnutzer CMAJ 2011, about 25%).
+- `b-vtg-trap-word`: the unverifiable "up to a quarter or more" is softened to "many posterior circulation strokes".
+- India block: the vague "Ann Indian Acad Neurol" case series is replaced by Yadav PK, APIK J Intern Med 2023;11(1):14-8. It is an eastern Indian series of drug-induced parkinsonism in which flunarizine caused 19%, second only to levosulpiride. The text now cites that series and no longer says "recurring finding in Indian clinics".
+- q-vtg-hintsplus reference: the "..." title is replaced by the full title (Acad Emerg Med 2013;20(10):986-96).
+
+Verify list, confirmed:
+1. Fixed above.
+2. Early DWI misses about 10 to 20% of small posterior fossa strokes in the first 24 to 48 h (Kattah 2009, 12%). HINTS in trained hands is more sensitive. Kept, unquantified.
+3. Softened.
+4. A few days of suppressants: AAO-HNSF 2017 recommends against routine suppressants in BPPV, and GRACE-3 advises short use only. "About 3 days" is common expert advice (Strupp) and is kept as "no more than about".
+5. Steroids in neuritis: no proven long-term benefit (Cochrane 2011, Fishman). Correct.
+6. Ménière 20 min to 12 h (Bárány/AAO-HNS 2015). Vestibular migraine 5 min to 72 h (Bárány/IHS 2012, unchanged in 2022). Correct.
+7. Done above.
+8. GRACE-3: Edlow JA et al., Acad Emerg Med 2023. Correct.
+- HINTS/INFARCT (Kattah 2009), HINTS-plus (AICA, new hearing loss), TiTrATE (Edlow and Newman-Toker), and the Dix-Hallpike, Epley and supine roll test details are consistent with AAO-HNSF 2017. The cross-referenced title "After a TIA or ischaemic stroke: find the cause, prevent the next" exists. There are no pictures.

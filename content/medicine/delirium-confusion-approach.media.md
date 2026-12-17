@@ -36,3 +36,23 @@ None.
    2022) no difference in days alive and out of hospital.
 7. Beers Criteria 2023 citation; NICE NG232 Head injury 2023.
 8. Grover S, Avasthi A. Indian J Psychiatry 2018;60(Suppl 3) citation.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed in place:
+- `b-del-nice` and card `c-del-nice`, against the NICE CG103 page (rec 1.6.1 [2023], 1.6.2 [2023]): the practitioner uses the 4AT, or the CAM-ICU or ICDSC in critical care and the recovery room after surgery. The final diagnosis is made by a healthcare professional with relevant expertise. NICE does not say "confirmed against DSM criteria", so that wording is removed. Haloperidol "usually for 1 week or less" is confirmed (rec 1.7.4 [2010], amended 2019 and 2022). The guideline label now reads "assessment updated 2023".
+- PADIS: the source now names the 2025 focused update (Lewis K et al., Crit Care Med 2025;53(3):e711-27). `b-del-prevent-ev` now carries its conditional suggestions: dexmedetomidine over propofol for light sedation, melatonin for sleep, enhanced early mobilisation, and no recommendation for or against antipsychotics.
+- q-del-fourat: the stem now stops at September (4 months), which removes the ambiguity over whether December to July counts as 7. Option C changed from "severe delirium" to "delirium likely", because the 4AT does not grade severity (the explanation already said so).
+- `b-del-screen`: "missed in more than half" is now "a third to two-thirds".
+- India source: exact citation Indian J Psychiatry 2018;60(Suppl 3):S329-40 (confirmed on PMC5840908). The duplicate vague IPS entry is removed.
+
+Verify list, confirmed:
+1. Done above.
+2. 4AT scoring (Wikipedia 4AT and the4at.com form): alertness 0 or 4; AMT4 0/1/2; months backwards "7 months or more correctly" 0, under 7 or refuses 1, untestable 2; acute change over 2 weeks and still evident in 24 h, 0 or 4. Correct.
+3. CAM-ICU: RASS -3 or lighter, SAVEAHAART, more than 2 errors. Correct.
+4. Prevalence about 20 to 30% of medical inpatients (NICE). "A fifth or more" kept.
+5. Hshieh 2015 OR about 0.47 for incidence. "About a third or more" is conservative and kept.
+6. MIND-USA (Girard NEJM 2018) and AID-ICU (Andersen-Ranberg NEJM 2022) confirmed.
+7. AGS Beers 2023 and NICE NG232 (2023) exist.
+8. Done.
+- Cross-references checked. "Hypercalcaemia", "Hypoglycaemia" and "Viral encephalitis" in the causes table are short labels inside a list. The full titles exist: "Hypercalcaemia: approach, causes and emergency treatment", "Hypoglycaemia: prove it, find the cause, treat it" and "Viral encephalitis: recognising it and treating HSV first". The other quoted titles match exactly.

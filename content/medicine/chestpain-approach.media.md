@@ -54,3 +54,9 @@ film label, not a brand). Europe PMC returned 503; found through OpenAlex.
 7. Older-assay repeat troponin "3 to 6 hours" for conventional or card assays.
 8. TB as a leading cause of pericardial effusion in India (INDEX-TB 2016 cites this); Kerala ACS Registry findings
    written qualitatively.
+
+## Review notes (reviewer agent, 17 Dec 2026)
+
+Confirmed: (1) AHA/ACC 2021: drop "atypical"; cardiac / possibly cardiac / noncardiac; low risk = 30-day death or MACE under 1%; HEART pathway, EDACS, ADAPT accepted; serial ECG every 15 to 30 min. (2) Low risk no routine testing; intermediate, no known CAD: CCTA or stress imaging, CCTA favoured in younger patients. (3) HEART (Six, Neth Heart J 2008) points and bands; risk-factor cell now lists the factors (obesity is one of them, not an alternative). (4) Likelihood features (Panju 1998; Fanaroff 2015), qualitative. (5) Mackler's triad in a minority; left distal oesophagus. (7) Conventional assays 3 to 6 h. (8) Kerala ACS Registry (Mohanan EHJ 2013), CREATE (Xavier Lancet 2008), INDEX-TB 2016. ESC 2023: 0/1-h preferred, single very low value only if pain over 3 h, third sample at 3 h in the observe zone. ADD-RS 0 to 1 with D-dimer under 500 ng/mL (ADvISED).
+Fixed: (6) ICMR STW wording softened to "cardiology Standard Treatment Workflows (STEMI, NSTEMI)" (icmr.gov.in STW cardiology PDFs; no workflow named "chest pain" found). Read-next cells now match note titles (DVT and PE; Pericardial effusion, tamponade and constriction).
+Cross-references: all 11 slugs above exist. Picture: re-downloaded, sha256 matches, 800 x 809, licence CC BY (S3 JSON); looked at it: arrow at right neck base, arrowhead beside trachea; alt and caption accurate.

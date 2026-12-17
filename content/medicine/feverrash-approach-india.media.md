@@ -62,3 +62,9 @@ no brand name. Europe PMC returned 503; found through OpenAlex (open-access, CC 
    (check exact title and year).
 8. Dengue convalescent rash timing (recovery phase, after defervescence) agrees with `arbo-dengue`.
 9. CDC TSS (non-streptococcal) case definition 2011 as the question reference.
+
+## Review notes (reviewer agent, 17 Dec 2026)
+
+Confirmed: (1) RegiSCAR timing: morbilliform 4 to 14 d, SJS/TEN 4 to 28 d, DRESS 2 to 8 weeks. (2) SJS under 10%, overlap 10 to 30%, TEN over 30%; ALDEN high-risk drugs; vancomycin and dapsone are DRESS culprits. (3) Indian SJS/TEN series: kept as "among the commonest". (4) ICMR rickettsial guideline 2015: doxycycline 100 mg bd 7 d, azithromycin in pregnancy; INTREST (NEJM 2023) for severe disease. (6) CCHF Gujarat and Rajasthan; KFD Western Ghats. (7) NICE NG240 2024; BAD SJS/TEN 2016; WHO mpox 2025. (8) Convalescent rash after defervescence agrees with `arbo-dengue`. (9) CDC 2011 TSS: fever, erythroderma, desquamation 1 to 2 weeks, hypotension, 3 or more organs. Meningococcal doses agree with NG240.
+Fixed: pearl no longer says dengue spares palms and soles (the convalescent rash often involves them); TSS distractor no longer gives "under 5%" blood-culture positivity; removed unverified "ICMR STW: acute febrile illness" source (no adult STW of that name found); measles-rubella guideline year (2021) unconfirmed, dropped. Pictures: all four re-downloaded, sha256 match, licences CC BY; reused titles and credits identical to first use. Alt and captions: removed unverifiable "boy", "10-year-old", "child's" (purpura) and "5 mm".
+Cross-references: all 12 quoted titles match existing notes.

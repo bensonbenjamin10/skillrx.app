@@ -40,3 +40,21 @@ Licence checked from the PMC open-data JSON: `license_code` "CC BY". 800 x 1117 
 6. AHA 2024 scientific statement on CVT (title and year).
 7. American Headache Society ED migraine guideline 2016 (Orr SL et al., Headache 2016) recommends metoclopramide,
    prochlorperazine, and dexamethasone to prevent recurrence; opioids discouraged.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed in place:
+- `b-hap-thunder`: "about one in ten are SAH" replaced. Series vary from a few per cent (Australian ED cohort, 2022: SAH 3.6%, any serious cause 10.9%; PubMed 35144978) to about a quarter in older series. Now reads "a few per cent to about a quarter SAH, around one in ten some serious cause".
+- India block sources: the vague CVT source is now Patil VC et al., J Neurosci Rural Pract 2014;5(3):218-24. About a third of the women were peripartum, and the authors say most Indian series are puerperal. The unverifiable "Indian Academy of Neurology consensus on neurocysticercosis" is replaced by Sankhyan N et al., Indian Pediatr 2021;58:871-80 (Association of Child Neurology consensus; it covers children).
+- GCA cross-reference now uses the full title "Large-vessel vasculitis: giant cell arteritis and Takayasu arteritis". The short form matched no note.
+- q-hap-snoop reference: Do 2019 is the SNNOOP10 paper (Neurology 2019;92(3):134-44), and the title now says so. SNOOP4's P4 items match it.
+
+Verify list, confirmed:
+1. See the fix above.
+2. CT within 6 h about 100% sensitive (Perry BMJ 2011), LP at 12 h or more, CTA as an alternative: consistent with AHA/ASA aSAH 2023 and NICE NG228. Kept.
+3. Ottawa SAH rule: the six items, the inclusion (alert, 15 or older on MDCalc/CMAJ 2017; JAMA 2013 says "older than 15", a trivial difference) and the exclusions (new deficit, prior aneurysm or SAH, known tumour, 3 or more similar headaches over 6 months or more) are correct (MDCalc; Perry CMAJ 2017;189(45):E1379).
+4. MOH thresholds (15 days simple; 10 days triptan, ergot, opioid, combination) match ICHD-3. Correct.
+5. Done above. WHO indoor air quality guideline 2010 (CO) correct.
+6. AHA 2024 scientific statement on CVT exists (Saposnik et al., Stroke 2024). Kept.
+7. AHS 2016 (Orr et al.): metoclopramide, prochlorperazine and SC sumatriptan, dexamethasone against recurrence, and avoid opioids as first line. Consistent.
+- No contradiction with headache-migraine-diagnosis, sah-aneurysmal or the coma and neuro notes. Every cross-referenced title is checked against content/medicine. Picture re-checked: the S3 JSON licence is "CC BY", sha256 and 800 x 1117 px match, and the legend (Cureus 2021;13(2):e13501, Fig 1 A-F) matches the alt text and caption. No face or brand.

@@ -33,3 +33,9 @@ that a lesson would teach better than the table).
    higher-dose nimesulide should be added or not.
 8. Cooling end-point "stop at about 39 °C" (some guidance says 38.5 to 39 °C).
 9. Ibuprofen paediatric dose 5 to 10 mg/kg every 6 to 8 hours.
+
+## Review notes (reviewer agent, 17 Dec 2026)
+
+Confirmed: (1) 37.2/37.7 °C, mean 36.8 °C, rectal +0.4 °C, ovulation +0.6 °C, hyperpyrexia over 41.5 °C most often CNS haemorrhage (Harrison ch. 18). (2) About 13% O2 demand per 1 °C (classic figure; kept as "about"). (3) Paracetamol oxidised by P450 in the brain. (4) HEAT trial, Young NEJM 2015. (5) NICE NG143: do not use tepid sponging; antipyretics do not prevent febrile seizures. (6) MoHFW 2024 heat stroke rooms advisory; IHIP reporting of heat illness. (8) Stop cooling at about 39 °C (guidance 38.5 to 39). (9) Ibuprofen 5 to 10 mg/kg 6 to 8 hourly. Paracetamol adult max 4 g/day.
+Fixed: tepid sponging "not recommended" (was "not advised alone"); child paracetamol now capped at 4 doses in 24 h; NSAIDs avoided from 20 weeks of pregnancy; "cool first, transport second" no longer attributed to MoHFW guidance; (7) added the 29 Dec 2025 ban (S.O. 6091(E)) on oral immediate-release nimesulide above 100 mg (Business Standard, Goa FDA copy of notification).
+Cross-references: "Fever of unknown origin" and "Fever and rash: reading the rash, and the Indian causes not to miss" exist with those titles.

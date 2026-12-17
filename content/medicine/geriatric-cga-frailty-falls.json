@@ -1,0 +1,1814 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "geriatric-cga-frailty-falls",
+    "title": "The older patient: comprehensive geriatric assessment, frailty and falls",
+    "book": "harrisons-21e",
+    "chapter": 477,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "CGA",
+      "Clinical Frailty Scale",
+      "Fried frailty phenotype",
+      "Falls in the elderly",
+      "Timed Up and Go",
+      "LASI"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3739,
+      "to": 3760
+    },
+    "guidelines": [
+      "World Guidelines for Falls Prevention and Management for Older Adults, 2022",
+      "Rockwood Clinical Frailty Scale, version 2.0, 2020",
+      "Fried LP et al. Frailty in older adults: evidence for a phenotype, J Gerontol 2001",
+      "Longitudinal Ageing Study in India (LASI) Wave 1 India Report, 2020",
+      "National Programme for Health Care of the Elderly (NPHCE), MoHFW"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-ger-cfs",
+    "q-ger-falls-drug"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ger-why",
+      "level": 1,
+      "text": "Why older patients are different",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ger-ageing",
+      "content": [
+        {
+          "text": "Ageing narrows the reserve of every organ system, a change called "
+        },
+        {
+          "text": "homeostenosis",
+          "bold": true
+        },
+        {
+          "text": ": at rest an 80-year-old may look normal, but a small stress (an infection, a new drug, a night in hospital) tips them over. Older patients usually have "
+        },
+        {
+          "text": "several chronic diseases at once",
+          "bold": true
+        },
+        {
+          "text": ", take many drugs, and depend on others for some daily tasks. The aim of care shifts from curing single diseases to "
+        },
+        {
+          "text": "keeping function and independence",
+          "bold": true
+        },
+        {
+          "text": " and doing what the patient values."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ger-atypical",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-delirium",
+          "text": [
+            {
+              "text": "Delirium or a fall",
+              "bold": true
+            },
+            {
+              "text": " may be the only sign of pneumonia, a urinary infection, a myocardial infarction or a new drug."
+            }
+          ]
+        },
+        {
+          "id": "i-fever",
+          "text": [
+            {
+              "text": "Fever may be absent",
+              "bold": true
+            },
+            {
+              "text": " in sepsis; a rise of 1.1 °C above baseline, or a temperature above 37.8 °C, is significant."
+            }
+          ]
+        },
+        {
+          "id": "i-mi",
+          "text": [
+            {
+              "text": "Myocardial infarction without chest pain",
+              "bold": true
+            },
+            {
+              "text": " is common after 75: breathlessness, confusion or weakness."
+            }
+          ]
+        },
+        {
+          "id": "i-abdomen",
+          "text": [
+            {
+              "text": "Peritonitis with a soft abdomen",
+              "bold": true
+            },
+            {
+              "text": ": guarding is often absent."
+            }
+          ]
+        },
+        {
+          "id": "i-thyroid",
+          "text": [
+            {
+              "text": "Apathetic thyrotoxicosis",
+              "bold": true
+            },
+            {
+              "text": ": weight loss, AF and low mood rather than tremor and agitation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ger-atypical-pearl",
+      "content": [
+        {
+          "text": "In an older patient, \"not themselves\", a fall or new confusion is an acute illness until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ", not \"old age\". The geriatric syndromes (delirium, falls, incontinence, immobility, frailty) are how acute disease presents."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ger-india-lasi",
+      "content": [
+        {
+          "text": "India has about "
+        },
+        {
+          "text": "150 million people aged 60 and over (about 10.5% in 2022), projected to double to about 20% of the population by 2050",
+          "bold": true
+        },
+        {
+          "text": " (UNFPA India Ageing Report 2023). "
+        },
+        {
+          "text": "LASI Wave 1 (2017 to 2018)",
+          "bold": true
+        },
+        {
+          "text": ", the world's largest ageing survey, found that about "
+        },
+        {
+          "text": "three in four older Indians have at least one chronic disease",
+          "bold": true
+        },
+        {
+          "text": " and about a quarter have two or more; hypertension, diabetes, arthritis and chronic lung disease lead. Many live with "
+        },
+        {
+          "text": "functional limitation",
+          "bold": true
+        },
+        {
+          "text": ", low income and no pension, and out-of-pocket spending is high. Since 2024 "
+        },
+        {
+          "text": "PM-JAY covers everyone aged 70 and over",
+          "bold": true
+        },
+        {
+          "text": " (Ayushman Vay Vandana card), whatever their income, and the "
+        },
+        {
+          "text": "NPHCE",
+          "bold": true
+        },
+        {
+          "text": " builds geriatric clinics and wards in district hospitals and regional geriatric centres."
+        }
+      ],
+      "sources": [
+        "LASI Wave 1 India Report, IIPS, MoHFW, Harvard and USC, 2020",
+        "UNFPA and IIPS, India Ageing Report 2023",
+        "National Programme for Health Care of the Elderly, MoHFW",
+        "PM-JAY expansion to all aged 70 and over, Cabinet decision, September 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ger-atypical",
+      "questionId": "q-ger-atypical"
+    },
+    {
+      "type": "heading",
+      "id": "h-ger-cga",
+      "level": 1,
+      "text": "Comprehensive geriatric assessment",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ger-cga-def",
+      "content": [
+        {
+          "text": "Comprehensive geriatric assessment (CGA)",
+          "bold": true
+        },
+        {
+          "text": " is a multidimensional, multidisciplinary assessment of an older person's medical, functional, mental and social needs, "
+        },
+        {
+          "text": "followed by a coordinated plan that is carried out and reviewed",
+          "bold": true
+        },
+        {
+          "text": ". The plan, not the form, is what helps. In hospital, CGA on a geriatric ward makes older people "
+        },
+        {
+          "text": "more likely to be alive and living at home a year later",
+          "bold": true
+        },
+        {
+          "text": " (Cochrane review, 2017)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ger-cga-table",
+      "caption": "The domains of CGA and a quick tool for each",
+      "rowHeaders": true,
+      "columns": [
+        "Domain",
+        "What to ask or measure",
+        "Quick tool"
+      ],
+      "rows": [
+        {
+          "id": "r-med",
+          "cells": [
+            [
+              {
+                "text": "Medical"
+              }
+            ],
+            [
+              {
+                "text": "Diagnoses, symptoms, vision, hearing, teeth, continence, sleep, pain"
+              }
+            ],
+            [
+              {
+                "text": "Problem list"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-meds",
+          "cells": [
+            [
+              {
+                "text": "Medicines"
+              }
+            ],
+            [
+              {
+                "text": "Every drug, including over-the-counter and traditional remedies; adherence"
+              }
+            ],
+            [
+              {
+                "text": "Brown-bag review; Beers and STOPP/START"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adl",
+          "cells": [
+            [
+              {
+                "text": "Function"
+              }
+            ],
+            [
+              {
+                "text": "Basic ADL: bathing, dressing, toileting, transfer, continence, feeding. Instrumental ADL: shopping, cooking, money, phone, medicines, transport"
+              }
+            ],
+            [
+              {
+                "text": "Katz",
+                "bold": true
+              },
+              {
+                "text": " (basic ADL), "
+              },
+              {
+                "text": "Lawton",
+                "bold": true
+              },
+              {
+                "text": " (IADL)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gait",
+          "cells": [
+            [
+              {
+                "text": "Mobility and falls"
+              }
+            ],
+            [
+              {
+                "text": "Falls in the past year, gait, balance"
+              }
+            ],
+            [
+              {
+                "text": "Timed Up and Go",
+                "bold": true
+              },
+              {
+                "text": ", gait speed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cog",
+          "cells": [
+            [
+              {
+                "text": "Cognition"
+              }
+            ],
+            [
+              {
+                "text": "Memory, attention, executive function"
+              }
+            ],
+            [
+              {
+                "text": "Mini-Cog",
+                "bold": true
+              },
+              {
+                "text": " (3 words plus clock), MoCA, 4AT if acute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mood",
+          "cells": [
+            [
+              {
+                "text": "Mood"
+              }
+            ],
+            [
+              {
+                "text": "Low mood, loss of interest"
+              }
+            ],
+            [
+              {
+                "text": "GDS-15",
+                "bold": true
+              },
+              {
+                "text": " (Geriatric Depression Scale)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nutr",
+          "cells": [
+            [
+              {
+                "text": "Nutrition"
+              }
+            ],
+            [
+              {
+                "text": "Weight loss, appetite, intake"
+              }
+            ],
+            [
+              {
+                "text": "MNA-SF",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-social",
+          "cells": [
+            [
+              {
+                "text": "Social and environment"
+              }
+            ],
+            [
+              {
+                "text": "Who lives with them, carer strain, money, home hazards, elder abuse"
+              }
+            ],
+            [
+              {
+                "text": "Ask directly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-goals",
+          "cells": [
+            [
+              {
+                "text": "Goals and wishes"
+              }
+            ],
+            [
+              {
+                "text": "What matters most; advance care planning"
+              }
+            ],
+            [
+              {
+                "text": "Conversation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ger-iadl-pearl",
+      "content": [
+        {
+          "text": "Instrumental ADLs are lost before basic ADLs.",
+          "bold": true
+        },
+        {
+          "text": " Difficulty managing money or medicines is often the first sign of cognitive decline; difficulty bathing or dressing comes later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ger-cga",
+      "questionId": "q-ger-cga"
+    },
+    {
+      "type": "trap",
+      "id": "b-ger-cga-trap",
+      "title": "Where people go wrong: assessment without action",
+      "content": [
+        {
+          "text": "Filling in scales is not CGA. The benefit in trials came from teams that "
+        },
+        {
+          "text": "acted on the findings",
+          "bold": true
+        },
+        {
+          "text": ": stopped drugs, treated depression, arranged physiotherapy and home changes, and followed up. A list of scores in the notes with no plan helps no one."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ger-abuse",
+      "content": [
+        {
+          "text": "Elder abuse",
+          "bold": true
+        },
+        {
+          "text": " (physical, psychological, financial, sexual, and neglect) is common and hidden. Clues: injuries of different ages, a delay in seeking care, poor hygiene, a carer who answers for the patient, sudden money problems. Ask the patient alone. In India the "
+        },
+        {
+          "text": "Maintenance and Welfare of Parents and Senior Citizens Act 2007",
+          "bold": true
+        },
+        {
+          "text": " obliges children to maintain their parents and sets up tribunals; the Elder Line "
+        },
+        {
+          "text": "14567",
+          "bold": true
+        },
+        {
+          "text": " is a national helpline."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ger-frailty",
+      "level": 1,
+      "text": "Frailty: spot it, score it, act on it",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ger-frailty-def",
+      "content": [
+        {
+          "text": "Frailty",
+          "bold": true
+        },
+        {
+          "text": " is a state of low physiological reserve in which a minor stress causes a large, lasting loss of function. It predicts falls, delirium, disability, admission to care, complications after surgery and death "
+        },
+        {
+          "text": "better than age does",
+          "bold": true
+        },
+        {
+          "text": ". It is not the same as disability or multimorbidity, though they overlap, and it can be "
+        },
+        {
+          "text": "slowed or partly reversed",
+          "bold": true
+        },
+        {
+          "text": ". Two ways to measure it are used most."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ger-fried",
+      "caption": "Fried frailty phenotype: five criteria",
+      "rowHeaders": true,
+      "columns": [
+        "Criterion",
+        "How it is defined"
+      ],
+      "rows": [
+        {
+          "id": "r-weight",
+          "cells": [
+            [
+              {
+                "text": "Unintentional weight loss"
+              }
+            ],
+            [
+              {
+                "text": "About 4.5 kg (10 lb) or 5% of body weight in the past year"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-exhaust",
+          "cells": [
+            [
+              {
+                "text": "Exhaustion"
+              }
+            ],
+            [
+              {
+                "text": "Self-reported: everything is an effort, or cannot get going, on 3 or more days a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-grip",
+          "cells": [
+            [
+              {
+                "text": "Weakness"
+              }
+            ],
+            [
+              {
+                "text": "Grip strength in the lowest 20%, adjusted for sex and BMI"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-slow",
+          "cells": [
+            [
+              {
+                "text": "Slowness"
+              }
+            ],
+            [
+              {
+                "text": "Walking speed over 4.5 m in the lowest 20%, adjusted for sex and height"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-activity",
+          "cells": [
+            [
+              {
+                "text": "Low physical activity"
+              }
+            ],
+            [
+              {
+                "text": "Weekly energy spent in the lowest 20%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-score",
+          "cells": [
+            [
+              {
+                "text": "Score"
+              }
+            ],
+            [
+              {
+                "text": "3 or more: frail. 1 or 2: pre-frail. 0: robust",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ger-cfs",
+      "caption": "Clinical Frailty Scale (version 2.0): judged on function two weeks before the acute illness",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Label",
+        "What it looks like"
+      ],
+      "rows": [
+        {
+          "id": "r-cfs1",
+          "cells": [
+            [
+              {
+                "text": "1 to 3"
+              }
+            ],
+            [
+              {
+                "text": "Very fit, fit, managing well"
+              }
+            ],
+            [
+              {
+                "text": "Active, independent; medical problems well controlled"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cfs4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Living with very mild frailty"
+              }
+            ],
+            [
+              {
+                "text": "Independent, but slowed up or tired during the day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cfs5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "Living with mild frailty"
+              }
+            ],
+            [
+              {
+                "text": "Needs help with instrumental ADLs: shopping, transport, heavy housework, money"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cfs6",
+          "cells": [
+            [
+              {
+                "text": "6"
+              }
+            ],
+            [
+              {
+                "text": "Living with moderate frailty"
+              }
+            ],
+            [
+              {
+                "text": "Needs help outdoors and with housework; help with bathing; trouble with stairs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cfs7",
+          "cells": [
+            [
+              {
+                "text": "7"
+              }
+            ],
+            [
+              {
+                "text": "Living with severe frailty"
+              }
+            ],
+            [
+              {
+                "text": "Fully dependent for personal care, but stable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cfs8",
+          "cells": [
+            [
+              {
+                "text": "8"
+              }
+            ],
+            [
+              {
+                "text": "Living with very severe frailty"
+              }
+            ],
+            [
+              {
+                "text": "Fully dependent, approaching end of life"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cfs9",
+          "cells": [
+            [
+              {
+                "text": "9"
+              }
+            ],
+            [
+              {
+                "text": "Terminally ill"
+              }
+            ],
+            [
+              {
+                "text": "Life expectancy under 6 months, otherwise not evidently frail"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ger-cfs-trap",
+      "title": "Where people go wrong: scoring frailty on the sickest day",
+      "content": [
+        {
+          "text": "The CFS is scored on how the person was "
+        },
+        {
+          "text": "two weeks before this illness",
+          "bold": true
+        },
+        {
+          "text": ", not as they look acutely unwell in the emergency department. Scored on the bad day, a robust woman with pneumonia looks like a 7, and may be denied treatment she would benefit from. The CFS is also not validated under 65 or in stable single-system disability such as a learning disability."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ger-cfs",
+      "questionId": "q-ger-cfs"
+    },
+    {
+      "type": "text",
+      "id": "b-ger-frailty-act",
+      "content": [
+        {
+          "text": "Acting on frailty: "
+        },
+        {
+          "text": "progressive resistance and balance exercise",
+          "bold": true
+        },
+        {
+          "text": " is the best-proven intervention; adequate "
+        },
+        {
+          "text": "protein",
+          "bold": true
+        },
+        {
+          "text": " (about 1.0 to 1.2 g/kg a day) and calories; "
+        },
+        {
+          "text": "review every drug",
+          "bold": true
+        },
+        {
+          "text": "; treat what is treatable (anaemia, depression, heart failure, vitamin D or B12 deficiency, poor teeth or hearing); and plan care, including the limits of treatment, with the patient. "
+        },
+        {
+          "text": "Sarcopenia",
+          "bold": true
+        },
+        {
+          "text": ", loss of muscle strength and mass (low grip strength first, in EWGSOP2), often underlies frailty and responds to the same exercise."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ger-frailty-pearl",
+      "content": [
+        {
+          "text": "Frailty, not age, should guide decisions",
+          "bold": true
+        },
+        {
+          "text": " about surgery, chemotherapy, ICU and dialysis: a fit 85-year-old may gain more from an operation than a frail 70-year-old."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ger-fried",
+      "questionId": "q-ger-fried"
+    },
+    {
+      "type": "heading",
+      "id": "h-ger-falls",
+      "level": 1,
+      "text": "Falls: find who is at risk, then assess and prevent",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ger-falls-burden",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "a third of people over 65 fall each year",
+          "bold": true
+        },
+        {
+          "text": ", and half of those over 80. Falls cause most hip fractures, many head injuries and much fear and loss of independence; lying on the floor for an hour or more causes rhabdomyolysis, pressure injury and pneumonia. "
+        },
+        {
+          "text": "A fall is a symptom",
+          "bold": true
+        },
+        {
+          "text": ": of weak legs, poor balance, a drug, low blood pressure, an arrhythmia, poor vision, a hazard at home, or an acute illness. "
+        },
+        {
+          "text": "Ask every older patient about falls",
+          "bold": true
+        },
+        {
+          "text": ": most do not mention them."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ger-falls-alg",
+      "title": "Falls: risk stratification (World Falls Guidelines 2022, simplified)",
+      "nodes": [
+        {
+          "id": "n-fall",
+          "text": "Older adult: has there been a fall in the past 12 months?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Low risk. Advice and exercise for general health; ask again yearly."
+            },
+            {
+              "label": "Yes",
+              "to": "n-severe"
+            }
+          ]
+        },
+        {
+          "id": "n-severe",
+          "text": "Fall with injury, 2 or more falls in a year, frailty, lying on the floor unable to get up, or a suspected blackout?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "High risk: full multifactorial assessment and individual interventions."
+            },
+            {
+              "label": "No",
+              "to": "n-gait"
+            }
+          ]
+        },
+        {
+          "id": "n-gait",
+          "text": "Gait and balance test: Timed Up and Go above 15 seconds or gait speed below 0.8 m/s?",
+          "branches": [
+            {
+              "label": "Yes, impaired",
+              "outcome": "Intermediate risk: strength and balance exercise programme; review."
+            },
+            {
+              "label": "No, normal",
+              "outcome": "Low risk: education and exercise; ask again yearly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ger-mfa",
+      "caption": "Multifactorial falls assessment: what to look for and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Check",
+        "Act"
+      ],
+      "rows": [
+        {
+          "id": "r-drugs",
+          "cells": [
+            [
+              {
+                "text": "Fall-risk-increasing drugs"
+              }
+            ],
+            [
+              {
+                "text": "Sedatives, antipsychotics, antidepressants, opioids, antihypertensives, diuretics, alpha-blockers, sulfonylureas, insulin"
+              }
+            ],
+            [
+              {
+                "text": "Stop or reduce",
+                "bold": true
+              },
+              {
+                "text": ": the single most effective medical change"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-orth",
+          "cells": [
+            [
+              {
+                "text": "Orthostatic hypotension"
+              }
+            ],
+            [
+              {
+                "text": "Lying and standing BP: fall of 20 systolic or 10 diastolic within 3 minutes"
+              }
+            ],
+            [
+              {
+                "text": "Review drugs, fluids, stockings, rise slowly; fludrocortisone or midodrine rarely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cardiac",
+          "cells": [
+            [
+              {
+                "text": "Syncope and arrhythmia"
+              }
+            ],
+            [
+              {
+                "text": "Blackouts, ECG, carotid sinus hypersensitivity"
+              }
+            ],
+            [
+              {
+                "text": "See the note Syncope: is it a faint, why, and who is at risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gait2",
+          "cells": [
+            [
+              {
+                "text": "Gait, strength, balance"
+              }
+            ],
+            [
+              {
+                "text": "TUG, chair stands, observe walking"
+              }
+            ],
+            [
+              {
+                "text": "Exercise",
+                "bold": true
+              },
+              {
+                "text": ": balance and strength, at least 3 times a week, ongoing (Otago, tai chi)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vision",
+          "cells": [
+            [
+              {
+                "text": "Vision"
+              }
+            ],
+            [
+              {
+                "text": "Cataract, glasses, multifocals"
+              }
+            ],
+            [
+              {
+                "text": "Cataract surgery for the first eye; single-vision glasses for walking"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-feet",
+          "cells": [
+            [
+              {
+                "text": "Feet and footwear"
+              }
+            ],
+            [
+              {
+                "text": "Pain, deformity, neuropathy"
+              }
+            ],
+            [
+              {
+                "text": "Podiatry, firm low-heeled shoes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cog2",
+          "cells": [
+            [
+              {
+                "text": "Cognition, delirium, continence"
+              }
+            ],
+            [
+              {
+                "text": "Mini-Cog; urge incontinence and night-time trips"
+              }
+            ],
+            [
+              {
+                "text": "Treat, light the path to the toilet"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-home",
+          "cells": [
+            [
+              {
+                "text": "Home hazards"
+              }
+            ],
+            [
+              {
+                "text": "Loose rugs, poor lighting, no rails, Indian-style toilet, wet bathroom floor"
+              }
+            ],
+            [
+              {
+                "text": "Home safety assessment, grab rails, non-slip mats"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            [
+              {
+                "text": "Bone health"
+              }
+            ],
+            [
+              {
+                "text": "Previous fracture, osteoporosis risk"
+              }
+            ],
+            [
+              {
+                "text": "Fracture risk assessment and treatment"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ger-exercise-pearl",
+      "content": [
+        {
+          "text": "Balance and strength exercise is the intervention that most reliably prevents falls",
+          "bold": true
+        },
+        {
+          "text": ", by about a quarter in the community. It works only if it is progressive, challenges balance and continues for months."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ger-falls-drug",
+      "questionId": "q-ger-falls-drug"
+    },
+    {
+      "type": "trap",
+      "id": "b-ger-vitd-trap",
+      "title": "Where people go wrong: vitamin D to prevent falls",
+      "content": [
+        {
+          "text": "Vitamin D supplements "
+        },
+        {
+          "text": "do not prevent falls or fractures in older people living at home who are not deficient",
+          "bold": true
+        },
+        {
+          "text": " (large trials such as VITAL and D-Health). Give it to those who are deficient, housebound or in care homes, and as part of osteoporosis treatment, not as falls prevention on its own."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ger-fear",
+      "content": [
+        {
+          "text": "After a fall, check for injury (including a hip fracture that can still be walked on, and a subdural haematoma in anyone on an anticoagulant), ask how long they lay on the floor, and ask about "
+        },
+        {
+          "text": "fear of falling",
+          "bold": true
+        },
+        {
+          "text": ", which leads to inactivity, weaker legs and more falls. Teach how to get up from the floor and arrange a way to call for help. Anticoagulation for AF is usually "
+        },
+        {
+          "text": "continued despite falls",
+          "bold": true
+        },
+        {
+          "text": ": the stroke risk outweighs the bleeding risk in most patients."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ger-falls-tug",
+      "questionId": "q-ger-falls-tug"
+    },
+    {
+      "type": "summary",
+      "id": "b-ger-summary",
+      "points": [
+        {
+          "id": "p-atyp",
+          "text": [
+            {
+              "text": "Acute illness in old age presents as delirium, a fall or \"not herself\"."
+            }
+          ]
+        },
+        {
+          "id": "p-cga",
+          "text": [
+            {
+              "text": "CGA works when the plan is carried out: alive and at home more often at a year."
+            }
+          ]
+        },
+        {
+          "id": "p-iadl",
+          "text": [
+            {
+              "text": "IADLs (money, medicines) fail before basic ADLs."
+            }
+          ]
+        },
+        {
+          "id": "p-fried",
+          "text": [
+            {
+              "text": "Fried: weight loss, exhaustion, grip, slowness, low activity; 3 or more frail."
+            }
+          ]
+        },
+        {
+          "id": "p-cfs",
+          "text": [
+            {
+              "text": "CFS 1 to 9, scored on function two weeks before the illness."
+            }
+          ]
+        },
+        {
+          "id": "p-frailty",
+          "text": [
+            {
+              "text": "Frailty guides decisions better than age; exercise and protein help."
+            }
+          ]
+        },
+        {
+          "id": "p-falls",
+          "text": [
+            {
+              "text": "Ask about falls; injury, recurrent falls, frailty or a long lie means multifactorial assessment."
+            }
+          ]
+        },
+        {
+          "id": "p-tug",
+          "text": [
+            {
+              "text": "TUG over 15 seconds or gait speed under 0.8 m/s flags gait impairment."
+            }
+          ]
+        },
+        {
+          "id": "p-drugs",
+          "text": [
+            {
+              "text": "Stopping fall-risk drugs and progressive exercise work best; vitamin D alone does not."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: about 10% aged 60 and over, 20% by 2050; LASI; NPHCE; PM-JAY for all 70 and over."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ger-atypical",
+      "stem": "An 84-year-old woman who lives with her son is brought in because she has been \"not herself\" for two days, eating little and fell once at home. Temperature 37.6 °C (her usual 36.4 °C), pulse 104. She has no cough or urinary symptoms. What is the best interpretation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Age-related decline; arrange home help"
+        },
+        {
+          "key": "B",
+          "text": "Possible acute illness such as sepsis; examine fully and investigate"
+        },
+        {
+          "key": "C",
+          "text": "Early dementia; refer to a memory clinic"
+        },
+        {
+          "key": "D",
+          "text": "The fall explains everything; X-ray the hip and discharge if normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Older people slow down, so this feels like ageing. But a two-day change is acute and must be explained.",
+          "C": "Confusion in an older woman suggests dementia. But dementia comes on over months; an acute change is delirium or illness.",
+          "D": "The fall is the event that brought her in. But the fall is likely a symptom of something else."
+        },
+        "whyRight": "An acute change in function, a fall, tachycardia and a temperature 1.2 °C above her baseline point to an acute illness, very possibly infection, presenting atypically. Full examination and tests are needed.",
+        "memoryCues": [
+          "Not herself plus a fall: look for the acute illness."
+        ],
+        "allOptions": {
+          "A": "Misses an acute illness.",
+          "B": "Correct.",
+          "C": "Wrong time course.",
+          "D": "Treats the symptom, not the cause."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e ch. 477 (principles)"
+          },
+          {
+            "source": "IDSA guideline on fever in older adults in long-term care, 2008"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "geriatrics",
+        "atypical presentation"
+      ],
+      "teaches": [
+        "b-ger-atypical",
+        "b-ger-atypical-pearl"
+      ]
+    },
+    {
+      "id": "q-ger-cga",
+      "stem": "A retired accountant of 78 has started missing his blood pressure tablets and paid the electricity bill twice this month. He bathes, dresses and feeds himself without help. Which domain of function is first affected here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Basic activities of daily living"
+        },
+        {
+          "key": "B",
+          "text": "Instrumental activities of daily living"
+        },
+        {
+          "key": "C",
+          "text": "Mobility"
+        },
+        {
+          "key": "D",
+          "text": "Continence"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Daily living sounds like what is failing. But bathing, dressing and feeding, the basic ADLs, are intact.",
+          "C": "Mobility problems are common at his age. Nothing in the story suggests them.",
+          "D": "Continence is a basic ADL, and nothing suggests a problem with it."
+        },
+        "whyRight": "Managing medicines and money are instrumental ADLs, which need planning and memory and are lost first in cognitive decline. Basic ADLs go later. He needs a cognitive assessment.",
+        "memoryCues": [
+          "Money and medicines fail first: IADL."
+        ],
+        "allOptions": {
+          "A": "Intact.",
+          "B": "Correct.",
+          "C": "Not described.",
+          "D": "Not described."
+        },
+        "references": [
+          {
+            "source": "Lawton MP, Brody EM. Gerontologist 1969 (IADL scale)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "CGA",
+        "function"
+      ],
+      "teaches": [
+        "b-ger-cga-table"
+      ]
+    },
+    {
+      "id": "q-ger-cfs",
+      "stem": "An 80-year-old man arrives in the emergency department bed-bound and confused with pneumonia. His daughter says that until last week he walked to the market daily, managed his own money and only complained of tiring easily. What is his Clinical Frailty Scale score?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "7"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He was active and independent, which feels like \"fit\". But tiring easily during the day marks very mild frailty.",
+          "C": "Today he is fully dependent, which matches 7. But the CFS is scored on his state two weeks before the illness.",
+          "D": "He looks gravely unwell. Very severe frailty means dependence approaching end of life, which is not his baseline."
+        },
+        "whyRight": "Scored on his function two weeks before the pneumonia: independent in all activities but slowed and tired during the day, which is CFS 4, living with very mild frailty.",
+        "memoryCues": [
+          "Score the baseline, not the bad day."
+        ],
+        "allOptions": {
+          "A": "Misses his fatigue.",
+          "B": "Correct.",
+          "C": "Scored on the acute illness.",
+          "D": "Not his baseline."
+        },
+        "references": [
+          {
+            "source": "Rockwood K, Theou O. Clinical Frailty Scale version 2.0, Can Geriatr J 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "frailty"
+      ],
+      "teaches": [
+        "b-ger-cfs"
+      ]
+    },
+    {
+      "id": "q-ger-fried",
+      "stem": "A 76-year-old woman has lost 5 kg unintentionally this year and feels exhausted most days. Her grip strength is low, but her walking speed and activity level are normal for her age. How is she classified by the Fried phenotype?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Robust"
+        },
+        {
+          "key": "B",
+          "text": "Pre-frail"
+        },
+        {
+          "key": "C",
+          "text": "Frail"
+        },
+        {
+          "key": "D",
+          "text": "Cannot be classified without a frailty index"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her walking and activity are normal, which feels reassuring. But three of the five criteria are met.",
+          "B": "Two criteria normal suggests an intermediate state. Pre-frail is 1 or 2 criteria; she has 3.",
+          "D": "The frailty index is another tool, which makes this feel uncertain. The Fried phenotype stands on its own five criteria."
+        },
+        "whyRight": "Weight loss, exhaustion and weak grip are three of the five Fried criteria, so she is frail. One or two would be pre-frail.",
+        "memoryCues": [
+          "Fried: 3 of 5 frail, 1 to 2 pre-frail."
+        ],
+        "allOptions": {
+          "A": "Wrong: 3 criteria.",
+          "B": "Needs 1 or 2.",
+          "C": "Correct.",
+          "D": "Fried is self-contained."
+        },
+        "references": [
+          {
+            "source": "Fried LP et al. J Gerontol A Biol Sci Med Sci 2001;56:M146-56"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "frailty"
+      ],
+      "teaches": [
+        "b-ger-fried"
+      ]
+    },
+    {
+      "id": "q-ger-falls-drug",
+      "stem": "A 79-year-old woman has fallen three times in two months, each time getting up at night to pass urine. She takes amlodipine 10 mg, a thiazide, alprazolam 0.5 mg at night for 5 years, and metformin. Lying BP 146/84, standing at 3 minutes 124/78. Which single change is most likely to reduce her falls?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start vitamin D 60,000 IU weekly"
+        },
+        {
+          "key": "B",
+          "text": "Taper and stop alprazolam"
+        },
+        {
+          "key": "C",
+          "text": "Add a hip protector"
+        },
+        {
+          "key": "D",
+          "text": "Start fludrocortisone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vitamin D is widely given for bones and falls. But it does not prevent falls in people who are not deficient.",
+          "C": "Hip protectors reduce hip fractures in care homes. They do not stop her falling.",
+          "D": "Her systolic falls by 22, which suggests orthostatic hypotension. But first stop the causes; fludrocortisone would worsen her supine hypertension."
+        },
+        "whyRight": "A long-term benzodiazepine taken at night is a classic fall-risk-increasing drug: falls happen on night-time trips to the toilet. A gradual taper and stop is the most effective single change. Her antihypertensives and thiazide also deserve review for the orthostatic drop.",
+        "memoryCues": [
+          "Night-time falls on a hypnotic: taper the hypnotic."
+        ],
+        "allOptions": {
+          "A": "Does not prevent falls without deficiency.",
+          "B": "Correct.",
+          "C": "Protects the hip, not from the fall.",
+          "D": "Treat causes first; worsens supine BP."
+        },
+        "references": [
+          {
+            "source": "World Guidelines for Falls Prevention and Management 2022"
+          },
+          {
+            "source": "AGS Beers Criteria 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "falls",
+        "deprescribing"
+      ],
+      "teaches": [
+        "b-ger-mfa"
+      ]
+    },
+    {
+      "id": "q-ger-falls-tug",
+      "stem": "A 74-year-old man mentions he tripped once last year without injury. He got up himself, takes no regular drugs and is not frail. His Timed Up and Go is 18 seconds. What does the World Falls Guidelines approach recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No action; one fall without injury is low risk"
+        },
+        {
+          "key": "B",
+          "text": "A strength and balance exercise programme"
+        },
+        {
+          "key": "C",
+          "text": "Full multifactorial assessment by a falls clinic"
+        },
+        {
+          "key": "D",
+          "text": "Vitamin D and calcium"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A single fall without injury sounds minor. But his gait test is abnormal, which raises his risk.",
+          "C": "Any fall feels like it deserves full assessment. The guideline keeps that for injury, recurrent falls, frailty, a long lie or a blackout.",
+          "D": "Supplements feel preventive. They do not prevent falls in people who are not deficient."
+        },
+        "whyRight": "One fall without high-risk features goes to a gait and balance test. A Timed Up and Go above 15 seconds means intermediate risk: a progressive strength and balance exercise programme.",
+        "memoryCues": [
+          "One fall plus slow TUG: exercise."
+        ],
+        "allOptions": {
+          "A": "Ignores the abnormal TUG.",
+          "B": "Correct.",
+          "C": "For high-risk features.",
+          "D": "Not falls prevention."
+        },
+        "references": [
+          {
+            "source": "World Guidelines for Falls Prevention and Management for Older Adults, Age Ageing 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "falls"
+      ],
+      "teaches": [
+        "b-ger-falls-alg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ger-homeo",
+      "front": "What is homeostenosis?",
+      "back": "The age-related narrowing of physiological reserve, so small stresses cause decompensation.",
+      "sourceBlockId": "b-ger-ageing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-fever",
+      "front": "Fever threshold in an older adult?",
+      "back": "A rise of 1.1 °C over baseline, or above 37.8 °C; fever may be absent in sepsis.",
+      "sourceBlockId": "b-ger-atypical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-syndromes",
+      "front": "Name the geriatric syndromes.",
+      "back": "Delirium, falls, incontinence, immobility, frailty (and pressure injuries, polypharmacy).",
+      "sourceBlockId": "b-ger-atypical-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-lasi",
+      "front": "LASI Wave 1: share of older Indians with a chronic disease?",
+      "back": "About three in four; about a quarter have two or more.",
+      "sourceBlockId": "b-ger-india-lasi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-pmjay",
+      "front": "PM-JAY change for older people in 2024?",
+      "back": "Covers everyone aged 70 and over, regardless of income (Ayushman Vay Vandana card).",
+      "sourceBlockId": "b-ger-india-lasi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-cga",
+      "front": "What makes CGA effective?",
+      "back": "A coordinated plan that is carried out and reviewed; on a geriatric ward it raises the chance of being alive and at home at a year.",
+      "sourceBlockId": "b-ger-cga-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-katz",
+      "front": "Katz versus Lawton scales?",
+      "back": "Katz: basic ADLs (bathing, dressing, toileting, transfer, continence, feeding). Lawton: instrumental ADLs (money, medicines, cooking, shopping, phone, transport).",
+      "sourceBlockId": "b-ger-cga-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-minicog",
+      "front": "What is the Mini-Cog?",
+      "back": "Three-word recall plus a clock drawing: a quick cognitive screen.",
+      "sourceBlockId": "b-ger-cga-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-iadl",
+      "front": "Which ADLs are lost first in cognitive decline?",
+      "back": "Instrumental ADLs, especially money and medicines.",
+      "sourceBlockId": "b-ger-iadl-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-fried",
+      "front": "Five Fried frailty criteria?",
+      "back": "Weight loss, exhaustion, weak grip, slow walking, low activity. 3 or more frail; 1 to 2 pre-frail.",
+      "sourceBlockId": "b-ger-fried",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-cfs",
+      "front": "Clinical Frailty Scale: on which time point is it scored?",
+      "back": "Function two weeks before the acute illness.",
+      "sourceBlockId": "b-ger-cfs-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-cfs5",
+      "front": "CFS 5 versus 6?",
+      "back": "5 mild: help with IADLs. 6 moderate: help outdoors, with housework and with bathing.",
+      "sourceBlockId": "b-ger-cfs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-frailty-rx",
+      "front": "Best-proven intervention for frailty?",
+      "back": "Progressive resistance and balance exercise, with enough protein and a drug review.",
+      "sourceBlockId": "b-ger-frailty-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-frailty-decisions",
+      "front": "What should guide decisions on surgery or ICU in old age: age or frailty?",
+      "back": "Frailty.",
+      "sourceBlockId": "b-ger-frailty-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-falls-rate",
+      "front": "How common are falls after 65?",
+      "back": "About a third fall each year; half of those over 80.",
+      "sourceBlockId": "b-ger-falls-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-highrisk",
+      "front": "Five features that make a faller high risk (World Falls Guidelines 2022)?",
+      "back": "Injury, 2 or more falls in a year, frailty, unable to get up (long lie), suspected blackout.",
+      "sourceBlockId": "b-ger-falls-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-tug",
+      "front": "Timed Up and Go cut-off for gait impairment in the World Falls Guidelines?",
+      "back": "Above 15 seconds (or gait speed below 0.8 m/s).",
+      "sourceBlockId": "b-ger-falls-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-orth",
+      "front": "Orthostatic hypotension definition?",
+      "back": "Fall of 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing.",
+      "sourceBlockId": "b-ger-mfa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ger-vitd",
+      "front": "Does vitamin D prevent falls in older people who are not deficient?",
+      "back": "No.",
+      "sourceBlockId": "b-ger-vitd-trap",
+      "kind": "manual"
+    }
+  ]
+}
