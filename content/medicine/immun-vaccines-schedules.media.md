@@ -44,3 +44,18 @@ would teach more than the tables.
 13. Prednisolone 20 mg for 14 days threshold; 1 month wait; 3 months after chemotherapy; 6 months after anti-B-cell
     therapy; HSCT revaccination timings (inactivated 3 to 6 months; live 24 months).
 14. HIV CD4 200 threshold for MMR and varicella (adults); CD4 percentage in children.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: ACIP general best practice (same day or 4 weeks between injected live vaccines; 4-day grace; antibody
+products delay MMR and varicella 3 to 11 months; GBS within 6 weeks a precaution; encephalopathy within 7 days); egg
+allergy no extra precautions (ACIP 2023-24); ACIP adult schedule 2025 (PCV from 50, RZV, hepatitis B 19 to 59, HPV,
+RSV 75+ and 50 to 74 at risk); CDC tetanus wound table; Tdap 27 to 36 weeks, RSV vaccine 32 to 36 weeks; IDSA 2013
+immunocompromised rules; UIP schedule incl. fIPV-3 at 9 months; open vial policy.
+
+Fixed: adult BCG now matches the 2024 campaign (23 states/UTs; 60+, diabetes, tobacco, TB in last 5 years, contacts,
+BMI below 18; Down To Earth and state reports). HPV added to UIP (single dose of Gardasil-4 for girls aged 14,
+national launch 28 Feb 2026, PIB release): text, table row, card and summary. AS01 is in only one RSV vaccine.
+Adult MMR row: 1 dose (2 for health workers, students, travellers); varicella 2 doses 4 to 8 weeks apart.
+
+Still uncertain: whether MoHFW now counts HPV as a 13th UIP disease (note keeps "12 diseases, plus HPV").

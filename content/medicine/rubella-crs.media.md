@@ -34,3 +34,21 @@ None.
 9. CRS infants: contact precautions until 1 year unless two negative cultures/PCR after 3 months.
 10. India: MR in UIP from 2017; ICMR-NIE sentinel CRS surveillance since 2016; Murhekar et al. PLoS Negl Trop Dis
     2020 citation details.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Screening pearl now uses the WHO suspected-CRS definition: infant under 12 months with congenital heart disease,
+  suspected hearing impairment or an eye sign (cataract, congenital glaucoma, pigmentary retinopathy), or a maternal
+  history of suspected or confirmed rubella (WHO VPD surveillance standards, CRS chapter, 2018). The old wording
+  ("unexplained PDA with growth restriction") was narrower than the definition.
+- CRS infection control: infectious until 1 year unless two specimens a month apart, after 3 months of age, are
+  negative (CDC; WHO standards say two negative specimens a month apart).
+- Amniotic fluid RT-PCR: 18 weeks changed to about 20 weeks of gestation, at least 6 weeks after maternal infection
+  (Mace et al., J Clin Microbiol 2004: 6-week interval, sampling around 20 to 22 weeks). Card and question D updated.
+
+Confirmed: 1-4, 7, 8 (CDC/ACIP 2013, WHO rubella position paper 2020; ACIP 28 days, WHO 1 month); WHO laboratory
+confirmation of CRS (IgM under 6 months; IgM plus IgG or sustained IgG at 6 to 11 months; virus by PCR) matches
+`b-rub-infant`; 10 India MR in UIP from 2017; ICMR-NIE sentinel CRS surveillance from 2016; Murhekar et al., PLoS
+Negl Trop Dis 2020 (CRS in India 2016-18). Still uncertain: item 5 exact UKHSA wording (3 to 4 week repeat kept as
+standard practice). Consistent with `measles-rubeola` (table figures match). No pictures to check.

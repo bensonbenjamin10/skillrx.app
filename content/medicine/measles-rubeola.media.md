@@ -44,3 +44,23 @@ patient). Source caption: high-amplitude quasiperiodic slow-wave complexes time-
 10. 2022 Mumbai outbreak details and outbreak-response extra MR dose (9 months to 5 years; 6 months where infants
     affected): confirm against MoHFW 2022 advisory.
 11. Measles vaccine in HIV unless severely immunosuppressed (WHO 2017 position paper).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- Vitamin A pearl: "halves measles deaths in children under 2 in trials" mixed the WHO figure with the Cochrane
+  under-2 subgroup (a larger reduction). Now "WHO credits it with cutting measles deaths by about half".
+- Outbreak block: the 6-month dose is not "where infants are affected" but where infants under 9 months make up more
+  than 10% of cases (MoHFW advisory to states, 23 Nov 2022: extra MR dose 9 months to 5 years in vulnerable areas).
+  Source line renamed to that advisory.
+- India source renamed to its real title: National Zero Measles-Rubella Elimination Campaign 2025-26, launched by
+  MoHFW on 24 April 2025 (World Immunisation Week) with a 2026 elimination target (AIR News, ThePrint).
+
+Confirmed (Verify items): 1-4, 7 (CDC measles clinical overview and PEP); 5 WHO vitamin A doses 50,000 / 100,000 /
+200,000 IU on two days, third dose 2 to 6 weeks if eye signs; 8 UIP MR 9-12 and 16-24 months, 2017 campaign
+9 months to 15 years, 2023 goal missed, 2026 target; 10 as fixed above; 11 WHO 2017 position paper (vaccinate HIV
+unless severely immunosuppressed). Item 6 (85% / 95%) kept as the classic teaching figures; WHO 2017 quotes higher
+medians (about 90% at 9 to 11 months, 99% from 12 months), so it is an under-statement, not an error.
+
+Picture: viewed. EEG shows three periodic bursts across the channels, one circled; alt and caption match. Licence
+CC BY in the PMC JSON and CC BY 4.0 in the article XML; sha256 re-computed from a fresh S3 download and matches.

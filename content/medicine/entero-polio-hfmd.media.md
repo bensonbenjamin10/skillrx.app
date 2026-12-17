@@ -49,3 +49,26 @@ through OpenAlex.
 8. AFM: EV-D68 rarely in CSF; IVIG and steroids unproven (CDC 2023 interim considerations).
 9. Parechovirus A3 missed by enterovirus PCR; CSF often acellular.
 10. Novel OPV2 genetic stability (WHO EUL 2020).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- 'Tomato flu' source: the cited "Chavan VR et al., Lancet Respir Med 2022" was a wrong author (the letter is by
+  Chavda VP et al.) and that letter was widely criticised for presenting HFMD as a new disease. Replaced with the
+  Kerala Institute of Advanced Virology typing (coxsackievirus A16 and A6, reported Sept 2022) and Sah R et al.,
+  Lancet Reg Health Southeast Asia 2022;7:100096.
+- HFMD palm caption: the article's patient (48-year-old man, EV-A71 confirmed in blood, CVA16 negative) also had
+  plaque psoriasis that flared; caption now says so, and the visible lesions near the finger bases include pustules.
+- Pearl reworded: "Echoviruses and all enteroviruses are the commonest cause" was garbled.
+
+Confirmed: India's last wild case Howrah 13 Jan 2011; SEARO certified 27 March 2014; tOPV to bOPV switch April 2016;
+WPV2 eradicated 2015, WPV3 2019; WPV1 only in Pakistan and Afghanistan; third fIPV dose at 9 months from 1 Jan 2023
+(state launch reports, MoHFW UIP); AFP definition (under 15, or any age if polio suspected), two stools at least
+24 hours apart within 14 days, 2 to 8 °C, 60-day follow-up, NP-AFP target at least 2 per 100,000 in India, 80% stool
+adequacy (MoHFW/NPSP field guide); nOPV2 WHO EUL Nov 2020 for its greater genetic stability; EV-A71 warning signs
+(WHO WPRO 2011); EV-D68 AFM rarely in CSF, IVIG and steroids unproven (CDC). Still uncertain: none material.
+
+Pictures: all three viewed; captions match. Palm: vesicles and pustules on a red, papular palm. Herpangina: white
+vesicles and ulcers on the soft palate and uvula, arrowed; moustache and mouth only, no eyes. MRI: sagittal T2 with
+red brackets around C2 to C6, axial with arrows at both anterior horns. All three: PMC JSON `license_code` "CC BY",
+article XML CC BY 4.0, sha256 re-computed from fresh S3 downloads and matching the blocks.

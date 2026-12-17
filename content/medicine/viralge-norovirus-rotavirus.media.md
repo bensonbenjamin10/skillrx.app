@@ -38,3 +38,16 @@ better than prose. An electron micrograph of rotavirus would be decorative.
 12. UIP upper age: first dose up to 1 year of age (confirm current UIP wording).
 13. Probiotic trials in children (Schnadower and Freedman, NEJM 2018); single-dose ondansetron.
 14. STOP Diarrhoea Campaign name and zinc doses (10 mg under 6 months, 20 mg from 6 months, 14 days).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: Kaplan criteria; CDC 1,000 to 5,000 ppm bleach (5 to 25 tablespoons per gallon, about 1:50 to 1:10);
+norovirus survives 60 °C; mRNA-1403 phase 3 2024; Rotavac phase 3 56.4 percent (Bhandari, Lancet 2014;383:2136-43);
+UIP launch March 2016 in 4 states, nationwide 2019; MoHFW burden figures; zinc doses; STOP Diarrhoea Campaign;
+probiotic trials NEJM 2018. Consistent with `diarrhoea-acute-infectious` and the UIP table in
+`immun-vaccines-schedules` (rotavirus 6, 10, 14 weeks).
+
+Fixed: Reddy SN et al. is N Engl J Med 2020;383:1932-40 (not 2021). Rotasiil "2.5 mL" removed (2.5 mL is the
+freeze-dried form; the liquid form differs).
+
+Still uncertain: adenovirus share of admissions (5 to 10 percent) and IRSSN 40 percent kept as approximate.

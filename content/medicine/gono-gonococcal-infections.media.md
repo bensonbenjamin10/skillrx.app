@@ -55,3 +55,25 @@ Its image carries the printed words "Right eye:" and "Left eye:".
    pharyngeal-only; zoliflodacin had low pharyngeal numbers).
 9. DGI in 0.5 to 3 percent of infections; fewer than 30 skin lesions; blood cultures positive in a minority.
 10. Regional STI Training, Research and Reference Laboratory at VMMC and Safdarjung: confirm current name.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: FDA press release "FDA approves two oral therapies to treat gonorrhea" (gepotidacin 11 Dec 2025, 2 x 3,000 mg
+10 to 12 h apart, age 12+ and at least 45 kg, for few or no other options; zoliflodacin 12 Dec 2025, single 3 g dose,
+age 12+ and at least 35 kg; both non-inferior to ceftriaxone plus azithromycin; CIDRAP 12 Dec 2025). WHO 2024 STI
+recommendations (NBK605896): ceftriaxone 1 g IM single dose; cefixime 800 mg if unavailable; gentamicin 240 mg or
+spectinomycin 2 g plus azithromycin 2 g. CDC 2021 doses (500 mg, 1 g if 150 kg or more; gentamicin plus azithromycin;
+conjunctivitis 1 g; DGI 1 g daily, 7 days; neonatal 25 to 50 mg/kg max 250 mg; pharyngeal TOC 7 to 14 days; 60-day
+partners; retest 3 months) agree with the note and with `sti-syndromes-discharge` and `sti-pid-ulcers-prevention`
+(NACO 2024 kit 1 cefixime 800 mg; doxy-PEP left to that note). Item 10: the centre is the Apex Regional STD
+Teaching, Training and Research Centre, VMMC and Safdarjung (vmmc-sjh.mohfw.gov.in), WHO GASP regional reference
+laboratory for South-East Asia since 1999.
+
+Fixed: gepotidacin interval to "10 to 12 hours" (block and card); age and weight limits added; India block centre name
+and GASP role corrected.
+
+Pictures: all three looked at; alt and captions match what is visible; PMC S3 JSON `license_code` "CC BY" re-checked;
+sha256 re-computed and matches; no faces or brands.
+
+Still uncertain (left as is, wording general): per-act transmission figures, 4CMenB 30 to 40 percent and UK start
+date (August 2025), DGI 0.5 to 3 percent.

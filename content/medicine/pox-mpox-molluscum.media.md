@@ -47,3 +47,19 @@ Note: the mpox picture's long side is 743 px, above the 640 px floor; it is a wi
 8. Cantharidin (FDA July 2023) and berdazimer (FDA January 2024) approvals; imiquimod RCTs in children negative.
 9. Molluscum natural course "6 to 18 months".
 10. Buffalopox outbreaks: states named and the Singh RK 2007 reference: confirm citation (journal, year) or replace.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: clade Ib PHEIC declared 14 Aug 2024 and ended 5 Sep 2025 (WHO DG remarks 5 Sep 2025); 2022 PHEIC July 2022
+to May 2023; LC16m8 WHO EUL 19 Nov 2024, single dose, for people over 1 year (WHO news item); MVA-BN 2 doses SC 4
+weeks apart; STOMP stopped for futility Dec 2024 and PALM007 showed no faster healing; tecovirimat and brincidofovir
+smallpox approvals; cantharidin 2023 and berdazimer 2024; India first case Kerala July 2022, first clade Ib Kerala
+Sept 2024. Mpox picture source (Viruses 2025) is the first clade Ib case in Kinshasa; caption matches Figure 3.
+
+Fixed: buffalopox source was miscited; now Singh RK et al., Anim Health Res Rev 2007;8(1):105-14. "Punjab" removed
+from outbreak states (only Maharashtra and Karnataka verified). LC16m8 sentence made exact (November 2024, over
+1 year) and softened on DRC use.
+
+Pictures: both looked at; alt and captions match; S3 JSON `license_code` "CC BY" re-checked; sha256 matches.
+
+Still uncertain: "India has not yet used an mpox vaccine in its programme" (no contrary report found).
