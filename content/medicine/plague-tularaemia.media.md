@@ -34,3 +34,10 @@ treatment' says; a reviewer may add one block if wanted.
    for meningitis; doxycycline/ciprofloxacin PEP 7 days.
 7. Droplet precautions until 48 hours of treatment.
 8. Tularaemia not recognised in India; infectious dose about 10 organisms.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed as standard (WHO 2021 plague guideline; CDC 2021 recommendations): 6 (aminoglycoside or fluoroquinolone;
+doxycycline an alternative for bubonic; 10 to 14 days or 2 days after fever; chloramphenicol for meningitis; PEP
+doxycycline or ciprofloxacin 7 days), 7. 2 matches Gupta and Sharma, EID 2007 (16 cases, 4 deaths). 1, 3, 4, 5, 8 as
+standard teaching; no change. No errors found; no edits to this note.

@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ebola-marburg",
+    "title": "Ebola and Marburg: recognition, isolation, antibodies and vaccines",
+    "book": "harrisons-21e",
+    "chapter": 210,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Ebola",
+      "Ebola virus disease",
+      "EVD",
+      "Marburg",
+      "Marburg virus disease",
+      "Filovirus",
+      "Sudan virus disease",
+      "Ervebo",
+      "Inmazeb",
+      "Ebanga"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1644,
+      "to": 1650
+    },
+    "guidelines": [
+      "WHO. Therapeutics for Ebola disease: guideline, 2022",
+      "WHO SAGE recommendations on Ebola vaccines",
+      "MoHFW (DGHS). Ebola virus disease: guidelines and travel advisories, 2014",
+      "CDC guidance on PPE for viral haemorrhagic fevers"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-ebo-clinical",
+    "q-ebo-mab"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ebo-virus",
+      "level": 1,
+      "text": "The viruses, the bats and the outbreaks",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ebo-intro",
+      "content": [
+        {
+          "text": "Ebola and Marburg viruses are "
+        },
+        {
+          "text": "filoviruses",
+          "bold": true
+        },
+        {
+          "text": ": long, thread-like, enveloped RNA viruses. Four ebolaviruses cause human disease: "
+        },
+        {
+          "text": "Zaire (Ebola virus), Sudan, Bundibugyo and Taï Forest",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Reston",
+          "bold": true
+        },
+        {
+          "text": " infects monkeys and pigs but not people. Marburg and Ravn viruses form the second group. The reservoir is "
+        },
+        {
+          "text": "fruit bats",
+          "bold": true
+        },
+        {
+          "text": "; for Marburg it is the "
+        },
+        {
+          "text": "Egyptian fruit bat (Rousettus aegyptiacus)",
+          "bold": true
+        },
+        {
+          "text": " in caves and mines. People are infected by bats or by handling sick or dead apes and other bushmeat, and then "
+        },
+        {
+          "text": "spread it to each other",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ebo-spread",
+      "content": [
+        {
+          "text": "Spread is by "
+        },
+        {
+          "text": "direct contact with blood and body fluids",
+          "bold": true
+        },
+        {
+          "text": " (vomit, diarrhoea, blood, sweat, breast milk, semen) of a sick or dead person, or with contaminated needles and linen. It is "
+        },
+        {
+          "text": "not airborne",
+          "bold": true
+        },
+        {
+          "text": " in ordinary care. "
+        },
+        {
+          "text": "A person is not infectious before symptoms",
+          "bold": true
+        },
+        {
+          "text": ", and becomes most infectious late in illness and after death, which is why "
+        },
+        {
+          "text": "funerals and hospital care",
+          "bold": true
+        },
+        {
+          "text": " have driven outbreaks. Incubation is "
+        },
+        {
+          "text": "2 to 21 days",
+          "bold": true
+        },
+        {
+          "text": " (usually 8 to 10). Virus can persist in "
+        },
+        {
+          "text": "semen, eye and CNS",
+          "bold": true
+        },
+        {
+          "text": " for months after recovery and has started new chains of infection."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ebo-outbreaks",
+      "caption": "Outbreaks that changed practice",
+      "rowHeaders": true,
+      "columns": [
+        "Outbreak",
+        "What it taught"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "West Africa 2014 to 2016",
+                "bold": true
+              },
+              {
+                "text": " (Zaire)"
+              }
+            ],
+            [
+              {
+                "text": "Over 28,000 cases and 11,000 deaths",
+                "bold": true
+              },
+              {
+                "text": " across Guinea, Liberia and Sierra Leone; urban spread; ring vaccination trial in Guinea"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "DRC, North Kivu 2018 to 2020",
+                "bold": true
+              },
+              {
+                "text": " (Zaire)"
+              }
+            ],
+            [
+              {
+                "text": "About 3,500 cases in a conflict zone; "
+              },
+              {
+                "text": "PALM trial",
+                "bold": true
+              },
+              {
+                "text": " proved two antibody treatments; mass ring vaccination"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Uganda 2022 and 2025",
+                "bold": true
+              },
+              {
+                "text": " (Sudan)"
+              }
+            ],
+            [
+              {
+                "text": "No licensed vaccine or antibody; candidate vaccines tried in trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Rwanda 2024",
+                "bold": true
+              },
+              {
+                "text": " (Marburg)"
+              }
+            ],
+            [
+              {
+                "text": "Case fatality about a quarter, far lower than historical, with early ICU-level care"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ebo-21",
+      "content": [
+        {
+          "text": "21 days is the number.",
+          "bold": true
+        },
+        {
+          "text": " Contacts are followed for 21 days from last exposure, and an outbreak is declared over 42 days (two incubation periods) after the last case tests negative twice or is buried."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ebo-spread",
+      "questionId": "q-ebo-spread"
+    },
+    {
+      "type": "heading",
+      "id": "h-ebo-illness",
+      "level": 1,
+      "text": "The illness and the test",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ebo-clinical",
+      "content": [
+        {
+          "text": "Illness starts "
+        },
+        {
+          "text": "abruptly with fever, severe fatigue, muscle pain and headache",
+          "bold": true
+        },
+        {
+          "text": ", like malaria or typhoid. From about "
+        },
+        {
+          "text": "day 3 to 5",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "gastrointestinal phase",
+          "bold": true
+        },
+        {
+          "text": " begins: vomiting and "
+        },
+        {
+          "text": "profuse watery diarrhoea",
+          "bold": true
+        },
+        {
+          "text": ", often several litres a day, leading to "
+        },
+        {
+          "text": "hypovolaemic shock, hypokalaemia and kidney injury",
+          "bold": true
+        },
+        {
+          "text": ". A "
+        },
+        {
+          "text": "maculopapular rash",
+          "bold": true
+        },
+        {
+          "text": ", conjunctival injection and hiccups may appear. "
+        },
+        {
+          "text": "Bleeding occurs in only a minority",
+          "bold": true
+        },
+        {
+          "text": ", usually late (gum oozing, blood in stool, oozing at puncture sites). Those who die develop shock and multiorgan failure in the second week; survivors improve from the second week."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ebo-bleed-trap",
+      "title": "Where people go wrong: \"no bleeding, so not Ebola\"",
+      "content": [
+        {
+          "text": "The name viral haemorrhagic fever misleads. "
+        },
+        {
+          "text": "Most patients with Ebola never bleed visibly",
+          "bold": true
+        },
+        {
+          "text": "; the killer is "
+        },
+        {
+          "text": "fluid loss from vomiting and diarrhoea",
+          "bold": true
+        },
+        {
+          "text": ". A returned traveller from an outbreak area with fever and diarrhoea within 21 days of exposure is a suspect case, bleeding or not."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ebo-labs",
+      "caption": "Typical laboratory findings",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Finding"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Blood count"
+              }
+            ],
+            [
+              {
+                "text": "Early "
+              },
+              {
+                "text": "lymphopenia",
+                "bold": true
+              },
+              {
+                "text": ", then neutrophilia; "
+              },
+              {
+                "text": "thrombocytopenia",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Liver enzymes"
+              }
+            ],
+            [
+              {
+                "text": "AST higher than ALT",
+                "bold": true
+              },
+              {
+                "text": ", often markedly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Kidney and electrolytes"
+              }
+            ],
+            [
+              {
+                "text": "Hypokalaemia",
+                "bold": true
+              },
+              {
+                "text": ", raised creatinine, metabolic acidosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Coagulation"
+              }
+            ],
+            [
+              {
+                "text": "Prolonged PT and aPTT, raised D-dimer; DIC late"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ebo-clinical",
+      "questionId": "q-ebo-clinical"
+    },
+    {
+      "type": "text",
+      "id": "b-ebo-dx",
+      "content": [
+        {
+          "text": "Diagnosis is by "
+        },
+        {
+          "text": "RT-PCR on blood",
+          "bold": true
+        },
+        {
+          "text": ", done in a high-containment laboratory. "
+        },
+        {
+          "text": "A test in the first 72 hours of symptoms can be negative",
+          "bold": true
+        },
+        {
+          "text": ", so repeat it at 72 hours before ruling infection out. Rapid antigen tests help in the field but are confirmed by PCR. In India suspected samples go to the "
+        },
+        {
+          "text": "ICMR-National Institute of Virology, Pune",
+          "bold": true
+        },
+        {
+          "text": ", which has a BSL-4 laboratory. "
+        },
+        {
+          "text": "Always test for malaria too",
+          "bold": true
+        },
+        {
+          "text": ": it is far more common in returning travellers, and a positive malaria test does not exclude Ebola."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ebo-treat",
+      "level": 1,
+      "text": "Care, antibodies, vaccines and India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ebo-care",
+      "content": [
+        {
+          "text": "Optimised supportive care saves lives",
+          "bold": true
+        },
+        {
+          "text": ": oral and IV fluids matched to losses, "
+        },
+        {
+          "text": "potassium and other electrolytes",
+          "bold": true
+        },
+        {
+          "text": ", antiemetics, antidiarrhoeals in some settings, treatment of co-existing malaria and bacterial sepsis, oxygen, vasopressors and dialysis where available. Care is given in an "
+        },
+        {
+          "text": "isolation unit",
+          "bold": true
+        },
+        {
+          "text": " with full PPE (fluid-resistant gown or coverall, double gloves, face shield or goggles, respirator for aerosol-generating procedures) and a "
+        },
+        {
+          "text": "trained observer for putting on and taking off",
+          "bold": true
+        },
+        {
+          "text": " PPE, the riskiest moment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ebo-test",
+      "questionId": "q-ebo-test"
+    },
+    {
+      "type": "table",
+      "id": "b-ebo-mabs",
+      "caption": "Specific treatment and vaccines",
+      "rowHeaders": true,
+      "columns": [
+        "Virus",
+        "Treatment",
+        "Vaccine"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Zaire ebolavirus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Inmazeb",
+                "bold": true
+              },
+              {
+                "text": " (atoltivimab, maftivimab and odesivimab; REGN-EB3) or "
+              },
+              {
+                "text": "Ebanga",
+                "bold": true
+              },
+              {
+                "text": " (ansuvimab; mAb114), single IV infusion; WHO strongly recommends both"
+              }
+            ],
+            [
+              {
+                "text": "Ervebo (rVSV-ZEBOV)",
+                "bold": true
+              },
+              {
+                "text": ", one dose, for "
+              },
+              {
+                "text": "ring vaccination",
+                "bold": true
+              },
+              {
+                "text": " of contacts and health workers; Zabdeno plus Mvabea two-dose for preventive use"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Sudan, Bundibugyo, Taï Forest",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No licensed antibody",
+                "bold": true
+              },
+              {
+                "text": ": the two above do not work; supportive care, trial drugs"
+              }
+            ],
+            [
+              {
+                "text": "None licensed; candidates in trials"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Marburg",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No licensed treatment",
+                "bold": true
+              },
+              {
+                "text": "; remdesivir and antibodies only in trials"
+              }
+            ],
+            [
+              {
+                "text": "None licensed; candidates in trials"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ebo-palm",
+      "content": [
+        {
+          "text": "The PALM trial (DRC, 2019)",
+          "bold": true
+        },
+        {
+          "text": " cut 28-day mortality from about half with ZMapp or remdesivir to about a third with REGN-EB3 or mAb114, and to under a tenth in patients treated early with a low viral load. "
+        },
+        {
+          "text": "Give the antibody early.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ebo-mab",
+      "questionId": "q-ebo-mab"
+    },
+    {
+      "type": "india",
+      "id": "b-ebo-india",
+      "content": [
+        {
+          "text": "India has had "
+        },
+        {
+          "text": "no local Ebola or Marburg transmission",
+          "bold": true
+        },
+        {
+          "text": ". During the 2014 epidemic, "
+        },
+        {
+          "text": "airport health organisations screened arrivals",
+          "bold": true
+        },
+        {
+          "text": " from affected countries, and in November 2014 a man who had recovered from Ebola in Liberia was "
+        },
+        {
+          "text": "isolated at Delhi airport",
+          "bold": true
+        },
+        {
+          "text": " because his semen still carried virus. The model since then for any filovirus outbreak abroad: "
+        },
+        {
+          "text": "screening at points of entry, self-reporting by travellers, 21-day follow-up through IDSP",
+          "bold": true
+        },
+        {
+          "text": ", isolation of suspects in designated hospitals, and testing at "
+        },
+        {
+          "text": "ICMR-NIV Pune",
+          "bold": true
+        },
+        {
+          "text": ". A clinician who sees fever in a traveller from an affected country should "
+        },
+        {
+          "text": "isolate first, inform the district surveillance officer, and not send routine samples to the hospital laboratory",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "MoHFW (DGHS). Ebola virus disease: guidelines and travel advisories, 2014",
+        "ICMR-National Institute of Virology, Pune: BSL-4 laboratory",
+        "WHO. Therapeutics for Ebola disease: guideline, 2022"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ebo-after",
+      "content": [
+        {
+          "text": "Survivors",
+          "bold": true
+        },
+        {
+          "text": " often have joint pain, fatigue, hearing loss and "
+        },
+        {
+          "text": "uveitis",
+          "bold": true
+        },
+        {
+          "text": ", which can be sight-threatening and can harbour live virus. WHO advises male survivors to use "
+        },
+        {
+          "text": "condoms or abstain for at least 12 months",
+          "bold": true
+        },
+        {
+          "text": " after symptom onset, or until two semen tests are negative. Women who are breastfeeding should stop until their breast milk tests negative."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ebo-india",
+      "questionId": "q-ebo-india"
+    },
+    {
+      "type": "summary",
+      "id": "b-ebo-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Filoviruses from "
+            },
+            {
+              "text": "fruit bats",
+              "bold": true
+            },
+            {
+              "text": "; person-to-person spread by "
+            },
+            {
+              "text": "body fluids",
+              "bold": true
+            },
+            {
+              "text": ", not air; "
+            },
+            {
+              "text": "not infectious before symptoms",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Fever then "
+            },
+            {
+              "text": "profuse vomiting and diarrhoea",
+              "bold": true
+            },
+            {
+              "text": "; bleeding in a minority. Shock and hypokalaemia kill."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "RT-PCR",
+              "bold": true
+            },
+            {
+              "text": ", repeat if negative in the first 72 hours; test for malaria too. India: NIV Pune."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Supportive care plus, for "
+            },
+            {
+              "text": "Zaire only",
+              "bold": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Inmazeb or Ebanga",
+              "bold": true
+            },
+            {
+              "text": " given early; ring vaccination with "
+            },
+            {
+              "text": "Ervebo",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "No licensed antibody or vaccine for "
+            },
+            {
+              "text": "Sudan virus or Marburg",
+              "bold": true
+            },
+            {
+              "text": ". Contacts followed "
+            },
+            {
+              "text": "21 days",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ebo-spread",
+      "stem": "A nurse cared for a patient with confirmed Ebola for 2 days before diagnosis. She now has no symptoms. What is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is infectious now and must be isolated in a negative-pressure room"
+        },
+        {
+          "key": "B",
+          "text": "She should be monitored twice daily for fever for 21 days from last exposure"
+        },
+        {
+          "key": "C",
+          "text": "She needs no follow-up because she has no symptoms"
+        },
+        {
+          "key": "D",
+          "text": "She should have Ebola PCR every day for 21 days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fear makes every contact feel infectious, but Ebola does not spread before symptoms begin.",
+          "C": "No symptoms today does not mean no infection; the incubation period is up to 21 days.",
+          "D": "PCR is for people with symptoms; it is usually negative during incubation."
+        },
+        "whyRight": "Contacts are **not infectious before symptoms**. They are **monitored (temperature twice daily) for 21 days** from last exposure, and isolated and tested as soon as symptoms start. High-risk contacts of Zaire ebolavirus should also be offered **Ervebo**.",
+        "memoryCues": [
+          "Contact: watch 21 days; symptoms trigger isolation."
+        ],
+        "allOptions": {
+          "A": "Not infectious yet.",
+          "B": "Correct.",
+          "C": "Unsafe.",
+          "D": "Not useful pre-symptoms."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ebolavirus and Marburgvirus Infections"
+          },
+          {
+            "source": "WHO Ebola contact tracing guidance"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ebola",
+        "infection control"
+      ],
+      "teaches": [
+        "b-ebo-spread"
+      ]
+    },
+    {
+      "id": "q-ebo-clinical",
+      "stem": "A man returned 9 days ago from working in an outbreak zone in the Democratic Republic of the Congo. He has fever, vomiting and 6 to 8 watery stools a day for 2 days. BP is 88/60 mmHg; potassium 2.7 mmol/L; AST 640 U/L, ALT 180 U/L; platelets 70,000/microL. He is not bleeding. What is the most likely life threat?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemorrhage from thrombocytopenia"
+        },
+        {
+          "key": "B",
+          "text": "Hypovolaemic shock with hypokalaemia from gastrointestinal losses"
+        },
+        {
+          "key": "C",
+          "text": "Fulminant hepatic failure"
+        },
+        {
+          "key": "D",
+          "text": "Encephalitis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Haemorrhagic fever suggests bleeding, but most patients never bleed significantly and he is not bleeding now.",
+          "C": "AST is high, but liver failure is not the usual cause of death and his main problem is fluid loss.",
+          "D": "Confusion can occur late, but nothing here suggests encephalitis."
+        },
+        "whyRight": "Ebola kills mainly through **massive fluid and electrolyte loss** from vomiting and diarrhoea, causing **shock and hypokalaemia**. Isolate, start aggressive fluids and potassium, test by RT-PCR and for malaria.",
+        "memoryCues": [
+          "Ebola: think diarrhoea and potassium, not blood."
+        ],
+        "allOptions": {
+          "A": "Minority.",
+          "B": "Correct.",
+          "C": "AST greater than ALT is a clue, not the killer.",
+          "D": "Unlikely."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ebolavirus and Marburgvirus Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ebola",
+        "clinical"
+      ],
+      "teaches": [
+        "b-ebo-clinical",
+        "b-ebo-bleed-trap"
+      ]
+    },
+    {
+      "id": "q-ebo-test",
+      "stem": "A febrile traveller from a country with an active Ebola outbreak had symptoms for 24 hours when an Ebola RT-PCR came back negative. A malaria rapid test is positive. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat malaria and release from isolation"
+        },
+        {
+          "key": "B",
+          "text": "Treat malaria, keep in isolation and repeat Ebola PCR at 72 hours from symptom onset"
+        },
+        {
+          "key": "C",
+          "text": "Discharge with oral antimalarials"
+        },
+        {
+          "key": "D",
+          "text": "Send blood to the routine hospital laboratory for a full panel"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A positive malaria test feels like the answer, but co-infection happens and PCR can be negative early.",
+          "C": "Malaria treatment is right, but early PCR cannot exclude Ebola.",
+          "D": "Routine labs need samples, but untested Ebola samples put lab staff at risk."
+        },
+        "whyRight": "**PCR can be negative in the first 72 hours**, and **malaria does not exclude Ebola**. Treat the malaria, keep the patient isolated and **repeat PCR at 72 hours**.",
+        "memoryCues": [
+          "Negative before 72 hours is not negative."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Unsafe.",
+          "D": "Unsafe for staff."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ebolavirus and Marburgvirus Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ebola",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-ebo-dx"
+      ]
+    },
+    {
+      "id": "q-ebo-mab",
+      "stem": "A patient has confirmed Sudan virus disease during an outbreak in Uganda. A colleague suggests Ebanga (ansuvimab). What is the problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ebanga is given orally and the patient is vomiting"
+        },
+        {
+          "key": "B",
+          "text": "Ebanga and Inmazeb are licensed only for Zaire ebolavirus and are not expected to work against Sudan virus"
+        },
+        {
+          "key": "C",
+          "text": "Ebanga is contraindicated in children"
+        },
+        {
+          "key": "D",
+          "text": "Ebanga must be combined with remdesivir"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vomiting does make oral drugs hard, but Ebanga is a single IV infusion.",
+          "C": "Both antibodies are approved for children, including newborns of infected mothers.",
+          "D": "PALM compared remdesivir with the antibodies; it is not a required partner."
+        },
+        "whyRight": "**Inmazeb and Ebanga target Zaire ebolavirus** glycoprotein. There is **no licensed antibody or vaccine for Sudan virus or Marburg**; patients get supportive care and trial treatments.",
+        "memoryCues": [
+          "Antibodies and Ervebo: Zaire only."
+        ],
+        "allOptions": {
+          "A": "It is IV.",
+          "B": "Correct.",
+          "C": "Licensed in children.",
+          "D": "Not required."
+        },
+        "references": [
+          {
+            "source": "WHO. Therapeutics for Ebola disease: guideline, 2022"
+          },
+          {
+            "source": "Mulangu S et al. PALM trial, N Engl J Med 2019"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ebola",
+        "treatment"
+      ],
+      "teaches": [
+        "b-ebo-mabs"
+      ]
+    },
+    {
+      "id": "q-ebo-india",
+      "stem": "In a district hospital in India, a man who returned from an African country with a declared Marburg outbreak 6 days ago has fever and vomiting. What is the first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send blood for routine tests and admit to the general ward"
+        },
+        {
+          "key": "B",
+          "text": "Isolate him, use full PPE and inform the district surveillance officer"
+        },
+        {
+          "key": "C",
+          "text": "Start oral ciprofloxacin for gastroenteritis and send home"
+        },
+        {
+          "key": "D",
+          "text": "Refer him to a private laboratory for a viral PCR panel"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Routine tests are the usual first step, but they expose staff and patients before a filovirus is excluded.",
+          "C": "Gastroenteritis is common, but sending home a possible filovirus case risks spread.",
+          "D": "Specific testing is needed, but filovirus samples go through IDSP to ICMR-NIV Pune, not a private lab."
+        },
+        "whyRight": "A febrile traveller from a filovirus outbreak area within 21 days is a **suspect case**: **isolate, protect staff, inform IDSP**, and let samples go to **ICMR-NIV Pune**.",
+        "memoryCues": [
+          "Isolate, inform, then test, through NIV Pune."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Unsafe.",
+          "D": "Wrong pathway."
+        },
+        "references": [
+          {
+            "source": "MoHFW (DGHS). Ebola virus disease: guidelines and travel advisories, 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ebola",
+        "marburg",
+        "india"
+      ],
+      "teaches": [
+        "b-ebo-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ebo-species",
+      "front": "Ebolaviruses that cause human disease?",
+      "back": "Zaire, Sudan, Bundibugyo, Taï Forest. Reston does not cause human disease.",
+      "sourceBlockId": "b-ebo-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-reservoir",
+      "front": "Marburg reservoir?",
+      "back": "Egyptian fruit bat (Rousettus aegyptiacus), in caves and mines.",
+      "sourceBlockId": "b-ebo-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-spread",
+      "front": "Ebola: how it spreads and when?",
+      "back": "Direct contact with body fluids of the sick or dead; not airborne; not infectious before symptoms.",
+      "sourceBlockId": "b-ebo-spread",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-21",
+      "front": "Contact follow-up and end of outbreak?",
+      "back": "Contacts followed 21 days; outbreak over 42 days after the last case.",
+      "sourceBlockId": "b-ebo-21",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-clin",
+      "front": "Ebola: main cause of death?",
+      "back": "Fluid and electrolyte loss from vomiting and diarrhoea causing shock and hypokalaemia; bleeding in a minority.",
+      "sourceBlockId": "b-ebo-bleed-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-labs",
+      "front": "Ebola labs?",
+      "back": "Lymphopenia, thrombocytopenia, AST much higher than ALT, hypokalaemia, AKI.",
+      "sourceBlockId": "b-ebo-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-pcr",
+      "front": "Negative Ebola PCR on day 1 of symptoms?",
+      "back": "Repeat at 72 hours; test for malaria too.",
+      "sourceBlockId": "b-ebo-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-mabs",
+      "front": "Ebola monoclonal antibodies and their scope?",
+      "back": "Inmazeb (REGN-EB3) and Ebanga (ansuvimab); Zaire ebolavirus only.",
+      "sourceBlockId": "b-ebo-mabs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-ervebo",
+      "front": "Ervebo?",
+      "back": "Single-dose rVSV-ZEBOV vaccine for Zaire ebolavirus; ring vaccination of contacts and health workers.",
+      "sourceBlockId": "b-ebo-mabs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-palm",
+      "front": "PALM trial result?",
+      "back": "REGN-EB3 and mAb114 cut mortality to about a third, versus about half with ZMapp or remdesivir.",
+      "sourceBlockId": "b-ebo-palm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-india",
+      "front": "Suspected Ebola or Marburg in India: steps?",
+      "back": "Isolate, full PPE, inform IDSP; samples to ICMR-NIV Pune.",
+      "sourceBlockId": "b-ebo-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ebo-semen",
+      "front": "Male Ebola survivor: sexual advice?",
+      "back": "Condoms or abstinence for at least 12 months, or until two semen tests are negative.",
+      "sourceBlockId": "b-ebo-after",
+      "kind": "manual"
+    }
+  ]
+}

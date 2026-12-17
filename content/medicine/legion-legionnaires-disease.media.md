@@ -32,3 +32,18 @@ None for this topic.
    Legionella isolated from Indian hospital and hotel water; ICS/NCCP 2012 advice against empiric fluoroquinolones
    because of TB.
 7. Relative bradycardia as a clue (present in a minority; not specific).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. WHO 2007 water temperatures (store above 60, deliver above 50, cold below 20 to 25 °C): kept.
+2. Urinary antigen: specificity over 95%, serogroup 1 only, persists weeks. Kept.
+3. ATS/IDSA 2019 (Metlay 2019): Legionella urinary antigen in severe CAP and when epidemiology suggests it
+   (outbreak, recent travel). Consistent with community-acquired-pneumonia.
+4. Azithromycin 500 mg or levofloxacin 750 mg daily; 7 to 10 days, 14 to 21 if severe or immunosuppressed: Harrison
+   ranges; kept.
+5. Incubations: Pontiac 1 to 3 days, Legionnaires' 2 to 10 days. Kept.
+6. ICS/NCCP 2012 against empiric fluoroquinolones because of TB: consistent with community-acquired-pneumonia India
+   block. Indian share of CAP left without a number (correct).
+7. Relative bradycardia: minority, non-specific; kept as a clue.
+FIXED: duplicate "Pictures to import" heading in this file.

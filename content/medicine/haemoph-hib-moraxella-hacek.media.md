@@ -38,3 +38,17 @@ None for this topic.
 7. Eikenella resistant to clindamycin and metronidazole.
 8. Chromobacterium violaceum reported in India (liver and lung abscesses); Capnocytophaga canimorsus in asplenia.
 9. Reference "GOLD 2025 report" for Moraxella in COPD exacerbations (general; confirm it names Moraxella).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Pentavalent in UIP from December 2011 (Kerala, Tamil Nadu), nationwide by 2015, at 6, 10, 14 weeks, no UIP
+   booster; IAP ACVIP Hib booster at 16 to 18 months. Kept.
+2. Rifampicin 20 mg/kg (max 600 mg) daily for 4 days; AAP Red Book household criteria; index case not needing it
+   after ceftriaxone or cefotaxime. Kept.
+3-4. Epiglottitis now commoner in adults; Moraxella over 90% beta-lactamase. Kept.
+5-6. HACEK: confirmed in ESC 2023 text, ceftriaxone 2 g/day 4 weeks NVE, 6 weeks PVE; ampicillin only if no
+   beta-lactamase. Consistent with ie-treatment-prevention. Most grow within 5 days: kept.
+7-8. Eikenella resistant to clindamycin and metronidazole; Chromobacterium in India; Capnocytophaga in asplenia. Kept.
+9. FIXED: "GOLD 2025 report" reference removed from q-mor-amox (could not confirm it names Moraxella); Harrison
+   reference stands.

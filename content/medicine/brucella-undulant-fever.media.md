@@ -25,3 +25,10 @@ Cross-refers: none needed; spinal TB is covered in the TB notes, and FUO in 'fev
 7. NADCP 2019: S19 vaccine, female calves 4 to 8 months.
 8. Indian serosurvey states (Punjab, Karnataka, Gujarat, Tamil Nadu) and FUO studies.
 9. ICMR One Health / zoonoses priority list naming brucellosis.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed as standard (Ioannina 2007, WHO/FAO/OIE 2006): 1, 2, 3, 4, 5, 6. 7: NADCP (2019) vaccinates female
+bovine calves aged 4 to 8 months with S19, confirmed. Fixed: 9, source changed from an unverified "ICMR One Health
+Mission zoonoses priority list" to NCDC's National One Health Programme for Prevention and Control of Zoonoses (the
+text makes no priority-list claim). 8 kept general ("a meaningful share"); no figures stated.

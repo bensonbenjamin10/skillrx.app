@@ -42,3 +42,20 @@ Figures 3 and 4) and from looking at the image.
 6. C. septicum and colorectal cancer: about a third of cases in reviews; haematological malignancy also common.
 7. India block: ICMR 2022 necrotising soft-tissue infection recommendation wording (surgery plus broad cover plus
    clindamycin); MoHFW Comprehensive Abortion Care guideline 2018 title.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. IDSA 2014: penicillin 2 to 4 MU every 4 to 6 hours plus clindamycin 600 to 900 mg every 8 hours; "about 24 MU a
+   day" is within range. Kept.
+2. Hyperbaric oxygen adjunct only, no RCT, never delays surgery: IDSA 2014. Kept.
+3. Incubation under a day to 3 days: kept (Harrison range).
+4. C. sordellii afebrile toxic shock, leukaemoid reaction, haemoconcentration: kept.
+5. FIXED: C. perfringens food poisoning onset now "6 to 24 hours (usually 8 to 12)" (CDC range).
+6. C. septicum: review of 162 cases cited in the source paper: 81% malignancy, 34% colon, 40% haematological.
+   Text and q-gg-septicum consistent.
+7. ICMR 2022 and MoHFW CAC 2018: general wording, not quoted; kept.
+Picture: re-downloaded PMC4697071.1 Figure 3; sha256 32058e41...3ea93 and 750 x 592 match; licence_code "CC BY";
+looked at it: axial pelvic CT, arrow on a gas bubble in the right gluteal muscle (radiological convention), gas
+beside the right SI joint; no faces or brand names. Paper: 54-year-old man, new colon cancer, C. septicum
+myonecrosis. Caption, alt, title and credit accurate; image-register row present.

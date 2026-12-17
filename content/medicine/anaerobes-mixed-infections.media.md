@@ -32,3 +32,20 @@ None for this topic.
    (replace the source with a named study if AMRSN does not cover anaerobes).
 5. Share of anaerobic bacteraemias from B. fragilis; blood culture yield.
 6. IDSA/SIS 2010 and SIS 2017 guideline names.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Fixed:
+- 3: ICMR Treatment Guidelines 2019 (Table 5.1, read from icmr.gov.in PDF): mild-moderate community-acquired IAI,
+  cefoperazone-sulbactam first, piperacillin-tazobactam alternative; third-generation cephalosporin plus
+  metronidazole only where ESBL prevalence is under 10%; carbapenem for severe or healthcare-associated; "double
+  anaerobic cover is redundant". The India block said ICMR recommends ceftriaxone plus metronidazole first; rewritten.
+- 4: ICMR AMRSN reports do not give anaerobe data; replaced with Vishwanath S, Shenoy PA, Chawla K. J Glob Infect
+  Dis 2019;11(2):59-62 (Manipal): clindamycin resistance 31.6%, metronidazole 4/57 (nim), meropenem 0%. Text now
+  says "about a third ... a few to metronidazole ... none to meropenem".
+- Drug table: the cefoxitin/cefotetan/moxifloxacin row said "too much resistance for empirical use"; IDSA/SIS 2010
+  still lists cefoxitin and moxifloxacin for mild-moderate community IAI and drops cefotetan and clindamycin. Row now
+  says activity is variable, cefotetan no longer advised, use only where local data allow.
+Confirmed or kept: 1 (Lemierre, F. necrophorum, 3-6 weeks, anticoagulation without RCT), 2, 5 (blood culture yield
+low, mostly B. fragilis), 6 (Solomkin et al., Clin Infect Dis 2010; Mazuski et al., Surg Infect 2017).
+No pictures: none to check.

@@ -33,3 +33,20 @@ video, no active lesson.
 4. CSF PCR in all patients; follow-up biopsy and PCR timing.
 5. IRIS risk higher with prior immunosuppression; steroids as treatment.
 6. Rarity of reported cases in India.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed or kept:
+- 1: arthralgia prodrome of years (mean about 6 to 8): standard (Marth 2016, Lagier and Raoult 2014).
+- 2: Feurle GE et al., Gastroenterology 2010: ceftriaxone 2 g daily or meropenem 1 g three times daily for 14 days,
+  then co-trimoxazole for 12 months. Matches the cross-referenced malabsorption note.
+- 3: doxycycline plus hydroxychloroquine 12 months then lifelong doxycycline (Lagier and Raoult), favoured for
+  endocarditis by that group. Kept.
+- 4, 5: CSF PCR in all patients, IRIS commoner after prior immunosuppression, steroids for IRIS: Marth 2016. Kept.
+- 6: "rarely reported from India" kept as a soft statement; India sources copied from the malabsorption note and left
+  as they are (no Indian Whipple series found to cite).
+No factual errors found.
+
+Picture: looked at the S3 original (sha256 matches, 750 x 750, PMC12490848 licence CC BY). Article caption: "PAS
+staining after diastase digestion revealed granular cytoplasmic positivity within macrophages (red circle)" — matches.
+Title and credit match the first import in malabs-sprue-sibo-short-bowel exactly.

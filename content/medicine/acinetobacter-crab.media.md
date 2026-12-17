@@ -29,3 +29,14 @@ whose CRAB row this note matches) and 'E. coli, Klebsiella and resistant enteric
 7. AIDA and OVERCOME trials: colistin plus meropenem not better than colistin alone.
 8. CREDIBLE-CR: excess mortality with cefiderocol in Acinetobacter subgroup.
 9. Course length 7 days for VAP/bacteraemia once responding.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed against IDSA 2024 AMR guidance (Tamma et al.; Pharmacy Times summary): 4 (sulbactam-durlobactam plus a
+carbapenem preferred; high-dose ampicillin-sulbactam, 9 g sulbactam a day, with a partner; combination for all
+CRAB; minocycline preferred over tigecycline; cefiderocol only when others fail; avoid rifamycins, nebulised add-ons,
+carbapenems except with sulbactam-durlobactam, and polymyxin or tetracycline monotherapy for bacteraemia). Fixed:
+the Avoid row and partner list to match that wording. 5: no CDSCO approval of sulbactam-durlobactam found (CDSCO SEC
+antimicrobial minutes 15 Oct 2025 list none); "availability limited" kept. 6, 7, 8 as standard (polymyxin consensus
+2019; AIDA, OVERCOME; CREDIBLE-CR). Unverified exact figure: 3 (AMRSN 2023 report text not retrieved; "roughly 80
+to 90%" matches published AMRSN series). 1, 2, 9 standard teaching.

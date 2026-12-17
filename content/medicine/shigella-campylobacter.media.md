@@ -30,3 +30,12 @@ ciprofloxacin only if susceptible) is matched here.
 6. Pune 2025 GBS cluster: case count (over 200), C. jejuni detection, water source.
 7. XDR Shigella definitions and spread since 2022 (CDC HAN 2023); options (carbapenem, fosfomycin, pivmecillinam).
 8. Campylobacter grows at 42 °C microaerophilic; C. fetus bacteraemia and vascular infection.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 4 (WHO 2024 guideline on pneumonia and diarrhoea in children: antibiotics for bloody diarrhoea,
+ciprofloxacin 15 mg/kg twice daily for 3 days first line, ceftriaxone second); 6 (ICMR-NIV study: about 230 cases,
+12 deaths; C. jejuni in 72 of 148 patient samples, norovirus in some; water and poultry suspected, not proven).
+Fixed: India block and card c-shig-pune now say this, not "linked to contaminated water"; child azithromycin dose
+set to 10 mg/kg once daily for 3 days (CDC/IDSA), replacing "per local protocol". 1, 2, 3 (zinc), 5, 7, 8 standard
+teaching. Consistent with diarrhoea-acute-infectious (azithromycin 500 mg daily 3 days; ceftriaxone; no loperamide).

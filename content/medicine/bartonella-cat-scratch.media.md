@@ -33,3 +33,18 @@ None for this topic.
    2015). Chronic B. quintana bacteraemia: doxycycline 4 weeks plus gentamicin 2 weeks.
 6. Neuroretinitis and hepatosplenic regimens (doxycycline or azithromycin with rifampicin): confirm wording.
 7. India block: citation details of Balakrishnan et al., Emerg Infect Dis 2008;14(7):1168-9 (Chennai study).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed:
+- 1, 2, 3, 5, 6: consistent with the NIH/CDC/IDSA adult OI guideline (bartonellosis: erythromycin or doxycycline at
+  least 3 months; CD4 below 100) and AHA 2015 (gentamicin 2 weeks plus doxycycline 6 weeks; rifampicin if no
+  gentamicin). Azithromycin 5-day adult dose as in Bass 1998. Kept.
+- 4: Duke-ISCVID 2023 (Fowler, Clin Infect Dis 2023, Table 2): B. henselae or B. quintana IFA IgG titre ≥1:800 is a
+  major criterion (Coxiella is >1:800). Wording "1:800 or more" correct.
+- 7: Balakrishnan N, Menon T, Fournier PE, Raoult D. Emerg Infect Dis 2008;14(7):1168-9 (University of Madras;
+  Government General Hospital, Chennai): 8 Bartonella (7 B. quintana) and 1 Coxiella among 63 tested. Source string
+  shortened to fit the 120-character limit.
+
+Fixed: q-bart-trench distractor A wording ("louse-free infections" was wrong-sounding).
+No pictures: none to check.

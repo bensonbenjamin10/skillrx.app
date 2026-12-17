@@ -32,3 +32,19 @@ None for this topic.
    meat, seafood and from women with abortion and stillbirth; raw-milk paneer as plausible source (stated as
    plausible, not proven).
 7. ACOG Committee Opinion 614 (2014) title.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Durations (2 weeks bacteraemia, at least 3 weeks meningitis, at least 6 weeks rhombencephalitis/abscess): Harrison
+   and ESCMID 2016; consistent with mening-bacterial (at least 21 days).
+2. Dexamethasone wording matches mening-bacterial (NICE 2024 stops it for Listeria; 2023 Dutch cohort suggested
+   benefit). MONALISA: Charlier C et al., Lancet Infect Dis 2017 confirmed. Gentamicin "first 1 to 2 weeks" here vs
+   "first week" in mening-bacterial: compatible, left.
+3. CSF Gram stain positive in roughly a third: kept as "negative in most cases".
+4. Empiric ampicillin over 50: IDSA 2004 and ESCMID 2016 both use 50; consistent with mening-bacterial.
+5. TMP-SMX first alternative, meropenem second, vancomycin failures: kept (ESCMID 2016, Harrison).
+6. Confirmed: Barbuddhe SB, Malik SVS, Kumar JA, Kalorey DR, Chakraborty T. Epidemiology and risk management of
+   listeriosis in India. Int J Food Microbiol 2012;154(3):113-118. Raw-milk paneer kept as "plausible".
+7. ACOG Committee Opinion 614 (2014): title as cited is accurate in substance.
+No content changes needed.

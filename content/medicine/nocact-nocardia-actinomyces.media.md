@@ -41,3 +41,22 @@ code in PMC13390187.1.json: CC BY. Size 600 x 1232.
    (J Am Acad Dermatol 1987); WHO listing as NTD in 2016.
 5. Grain colour rules (black = fungal; red = Actinomadura pelletieri).
 6. "SNAP" mnemonic is common teaching, not from Harrison's.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed or kept:
+- 1: TMP-SMX high dose for severe disease, imipenem plus amikacin for CNS/severe, linezolid active, 6-12 months and
+  12 or more for CNS: consistent with Margalit 2021 (Clin Microbiol Infect) and Harrison's. Kept as "about 10 to 15
+  mg/kg".
+- 2: brain imaging in all pulmonary or disseminated disease: Margalit 2021. Kept.
+- 3: penicillin IV 2-6 weeks then oral, 6-12 months in deep disease, metronidazole inactive: Könönen and Wade 2015.
+- 4: WHO added mycetoma to the NTD list in 2016 (WHA69.21). Welsh citation corrected to the real title: Welsh O,
+  Sauceda E, Gonzalez J, Ocampo J. Amikacin alone and in combination with trimethoprim-sulfamethoxazole in the
+  treatment of actinomycotic mycetoma. J Am Acad Dermatol 1987;17(3):443-8 (shortened in the JSON to fit 120 chars).
+- 5, 6: grain colour rule and SNAP mnemonic are standard teaching; kept as worded.
+Fixed: card c-na-noc-host pointed at b-na-noc-clin, which does not list hosts; now points to b-na-compare.
+
+Picture: looked at the S3 original (sha256 matches, 600 x 1232, PMC13390187 licence CC BY, Case Rep Dent
+2026;2026:8093513). Article caption: "Figure 5 ... (A) low power, (B) small bacterial aggregates in granulation tissue,
+(C) actinomycotic colony". Panels, arrowheads and colony match the alt and caption; no faces or brands. New picture,
+sha256 not used by any other note.

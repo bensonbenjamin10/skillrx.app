@@ -1,0 +1,1147 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "antimyco-drugs-toxicity",
+    "title": "Antimycobacterial drugs: how they work, how they harm, and India's regimens",
+    "book": "harrisons-21e",
+    "chapter": 181,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Anti-TB drugs",
+      "ATT side effects",
+      "Antitubercular drug toxicity",
+      "Rifampicin interactions",
+      "Isoniazid resistance genes",
+      "Bedaquiline",
+      "BPaLM monitoring",
+      "Second-line TB drugs"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1397,
+      "to": 1405
+    },
+    "guidelines": [
+      "WHO consolidated guidelines on tuberculosis, Module 4: treatment, 2025 update",
+      "ATS/CDC/ERS/IDSA Treatment of Drug-Susceptible TB, 2016",
+      "NTEP Guidelines for Programmatic Management of Drug-Resistant TB in India, 2021"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-amd-rif",
+    "q-amd-lzd"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-amd-first",
+      "level": 1,
+      "text": "First-line drugs: targets and resistance genes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-amd-why",
+      "content": [
+        {
+          "text": "TB is treated with several drugs because any large population of bacilli holds "
+        },
+        {
+          "text": "natural mutants resistant to one drug",
+          "bold": true
+        },
+        {
+          "text": "; a second drug kills them. The drugs do different jobs. "
+        },
+        {
+          "text": "Isoniazid",
+          "bold": true
+        },
+        {
+          "text": " kills fast-growing bacilli in the first days (early bactericidal activity). "
+        },
+        {
+          "text": "Rifampicin and pyrazinamide sterilise",
+          "bold": true
+        },
+        {
+          "text": ": they kill the slow and semi-dormant bacilli that cause relapse, and they made 6 months enough. "
+        },
+        {
+          "text": "Ethambutol",
+          "bold": true
+        },
+        {
+          "text": " guards rifampicin against unrecognised isoniazid resistance. Regimens, doses and weight bands are in the note 'Treating and preventing tuberculosis'; this note is about the drugs themselves."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-amd-inha",
+      "content": [
+        {
+          "text": "Isoniazid has two resistance routes, and they predict different things.",
+          "bold": true
+        },
+        {
+          "text": " A "
+        },
+        {
+          "text": "katG",
+          "bold": true
+        },
+        {
+          "text": " mutation (the enzyme that activates the prodrug) gives "
+        },
+        {
+          "text": "high-level",
+          "bold": true
+        },
+        {
+          "text": " isoniazid resistance. An "
+        },
+        {
+          "text": "inhA promoter",
+          "bold": true
+        },
+        {
+          "text": " mutation gives "
+        },
+        {
+          "text": "low-level",
+          "bold": true
+        },
+        {
+          "text": " isoniazid resistance and "
+        },
+        {
+          "text": "cross-resistance to ethionamide",
+          "bold": true
+        },
+        {
+          "text": ", which shares the InhA target. A line probe assay reports both."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amd-targets",
+      "caption": "First-line and key drugs: what they hit and how resistance arises",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Target",
+        "Resistance gene"
+      ],
+      "rows": [
+        {
+          "id": "r-amd-h",
+          "cells": [
+            "Isoniazid",
+            "InhA (mycolic acid synthesis), after activation by KatG",
+            "katG (high level); inhA promoter (low level, ethionamide cross-resistance)"
+          ]
+        },
+        {
+          "id": "r-amd-r",
+          "cells": [
+            "Rifampicin",
+            "RNA polymerase beta subunit",
+            "rpoB, in an 81-base-pair hotspot that Xpert and Truenat read"
+          ]
+        },
+        {
+          "id": "r-amd-z",
+          "cells": [
+            "Pyrazinamide",
+            "Converted to pyrazinoic acid, active at acid pH",
+            "pncA (the activating enzyme)"
+          ]
+        },
+        {
+          "id": "r-amd-e",
+          "cells": [
+            "Ethambutol",
+            "Arabinosyl transferase (cell-wall arabinogalactan)",
+            "embB"
+          ]
+        },
+        {
+          "id": "r-amd-fq",
+          "cells": [
+            "Levofloxacin, moxifloxacin",
+            "DNA gyrase",
+            "gyrA, gyrB"
+          ]
+        },
+        {
+          "id": "r-amd-am",
+          "cells": [
+            "Amikacin, streptomycin",
+            "30S ribosome",
+            "rrs (amikacin); rpsL (streptomycin)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amd-inha",
+      "questionId": "q-amd-inha"
+    },
+    {
+      "type": "heading",
+      "id": "h-amd-tox",
+      "level": 1,
+      "text": "Toxicities and interactions of first-line drugs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-amd-liver",
+      "content": [
+        {
+          "text": "Isoniazid, rifampicin and pyrazinamide can all injure the liver",
+          "bold": true
+        },
+        {
+          "text": "; pyrazinamide most often, isoniazid more in older people, alcohol users and slow acetylators. Check liver tests at baseline in those at risk (alcohol, chronic liver disease, HIV, pregnancy, older age). "
+        },
+        {
+          "text": "Stop all three if ALT rises above 3 times the upper limit with symptoms or jaundice, or above 5 times without symptoms.",
+          "bold": true
+        },
+        {
+          "text": " The work-up and the stepwise re-introduction are in the note 'Anti-TB drug, paracetamol and poison liver injury'."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-amd-inh",
+      "content": [
+        {
+          "text": "Isoniazid is cleared by "
+        },
+        {
+          "text": "NAT2 acetylation",
+          "bold": true
+        },
+        {
+          "text": "; slow acetylators, about half of Indians, have higher levels and more "
+        },
+        {
+          "text": "peripheral neuropathy and hepatitis",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Pyridoxine",
+          "bold": true
+        },
+        {
+          "text": " prevents the neuropathy. In "
+        },
+        {
+          "text": "isoniazid overdose",
+          "bold": true
+        },
+        {
+          "text": ", there are "
+        },
+        {
+          "text": "seizures that resist usual anticonvulsants",
+          "bold": true
+        },
+        {
+          "text": " with metabolic acidosis: give "
+        },
+        {
+          "text": "pyridoxine gram for gram",
+          "bold": true
+        },
+        {
+          "text": " (5 g IV if the dose is unknown) with a benzodiazepine."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-amd-emb",
+      "content": [
+        {
+          "text": "Ethambutol's eye toxicity starts with lost red-green colour vision.",
+          "bold": true
+        },
+        {
+          "text": " It is dose-related, worse when the kidneys clear it poorly, and usually reverses if the drug is stopped early. Ask about vision at every visit and stop at the first complaint."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-amd-rif",
+      "title": "Where people go wrong: forgetting that rifampicin is an inducer",
+      "content": [
+        {
+          "text": "Rifampicin strongly induces CYP3A4 and other liver enzymes and P-glycoprotein",
+          "bold": true
+        },
+        {
+          "text": ", so many co-drugs fail. "
+        },
+        {
+          "text": "Oral contraceptives",
+          "bold": true
+        },
+        {
+          "text": " fail (use an IUD or barrier method). "
+        },
+        {
+          "text": "Warfarin, sulfonylureas, tacrolimus, cyclosporine, azoles, methadone",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "corticosteroids",
+          "bold": true
+        },
+        {
+          "text": " need higher doses or a switch. "
+        },
+        {
+          "text": "Dolutegravir",
+          "bold": true
+        },
+        {
+          "text": " must be given "
+        },
+        {
+          "text": "twice daily",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "HIV protease inhibitors and bedaquiline",
+          "bold": true
+        },
+        {
+          "text": " should not be combined with it: use "
+        },
+        {
+          "text": "rifabutin",
+          "bold": true
+        },
+        {
+          "text": ", a weaker inducer, with protease inhibitors. The effect lasts about two weeks after rifampicin stops."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amd-liver",
+      "questionId": "q-amd-liver"
+    },
+    {
+      "type": "question",
+      "id": "b-q-amd-rif",
+      "questionId": "q-amd-rif"
+    },
+    {
+      "type": "heading",
+      "id": "h-amd-second",
+      "level": 1,
+      "text": "Second-line drugs and BPaLM",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-amd-second",
+      "caption": "Second-line drugs: what to watch",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Class or target",
+        "Toxicity to watch"
+      ],
+      "rows": [
+        {
+          "id": "r-amd-bdq",
+          "cells": [
+            "Bedaquiline",
+            "ATP synthase (resistance: atpE, or Rv0678 efflux, which also cuts clofazimine)",
+            "QT prolongation; hepatitis"
+          ]
+        },
+        {
+          "id": "r-amd-pa",
+          "cells": [
+            "Pretomanid, delamanid",
+            "Nitroimidazoles, block mycolic acid synthesis",
+            "Pretomanid: hepatitis, neuropathy; delamanid: QT"
+          ]
+        },
+        {
+          "id": "r-amd-lzd",
+          "cells": [
+            "Linezolid",
+            "Oxazolidinone, 23S ribosome",
+            "Anaemia and low platelets, peripheral and optic neuropathy, lactic acidosis"
+          ]
+        },
+        {
+          "id": "r-amd-mfx",
+          "cells": [
+            "Moxifloxacin, levofloxacin",
+            "Fluoroquinolones",
+            "QT (moxifloxacin more), tendinopathy, dysglycaemia"
+          ]
+        },
+        {
+          "id": "r-amd-cfz",
+          "cells": [
+            "Clofazimine",
+            "Riminophenazine",
+            "Red-brown skin and body fluids, QT"
+          ]
+        },
+        {
+          "id": "r-amd-cs",
+          "cells": [
+            "Cycloserine (terizidone)",
+            "Cell-wall synthesis",
+            "Depression, psychosis, seizures; give pyridoxine"
+          ]
+        },
+        {
+          "id": "r-amd-eto",
+          "cells": [
+            "Ethionamide",
+            "InhA",
+            "Nausea, hypothyroidism, hepatitis"
+          ]
+        },
+        {
+          "id": "r-amd-ami",
+          "cells": [
+            "Amikacin",
+            "Aminoglycoside",
+            "Irreversible hearing loss, kidney injury; now rarely used"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-amd-bpalm",
+      "content": [
+        {
+          "text": "BPaLM",
+          "bold": true
+        },
+        {
+          "text": " (bedaquiline, pretomanid, linezolid 600 mg daily and moxifloxacin, all oral, for "
+        },
+        {
+          "text": "6 months",
+          "bold": true
+        },
+        {
+          "text": ") is WHO's preferred regimen for MDR/RR-TB from age 14; without moxifloxacin ("
+        },
+        {
+          "text": "BPaL",
+          "bold": true
+        },
+        {
+          "text": ") if the strain is fluoroquinolone-resistant. Monitor an "
+        },
+        {
+          "text": "ECG for QTcF",
+          "bold": true
+        },
+        {
+          "text": " at baseline and regularly: stop QT-prolonging drugs if "
+        },
+        {
+          "text": "QTcF goes above 500 ms",
+          "bold": true
+        },
+        {
+          "text": ", and correct potassium and magnesium. Check "
+        },
+        {
+          "text": "blood counts monthly",
+          "bold": true
+        },
+        {
+          "text": " and ask about "
+        },
+        {
+          "text": "numbness and vision",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-amd-lzd",
+      "content": [
+        {
+          "text": "Linezolid is the drug that most often has to be cut.",
+          "bold": true
+        },
+        {
+          "text": " Its marrow and nerve toxicity rise with dose and duration; 600 mg daily is as effective as 1200 mg and safer. Neuropathy can be permanent, so ask about tingling feet at every visit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-amd-other",
+      "content": [
+        {
+          "text": "Two more drug facts. "
+        },
+        {
+          "text": "Rifabutin",
+          "bold": true
+        },
+        {
+          "text": " replaces rifampicin when a protease inhibitor is needed. "
+        },
+        {
+          "text": "Dapsone, rifampicin and clofazimine",
+          "bold": true
+        },
+        {
+          "text": " also treat leprosy (see 'Leprosy: MDT, reactions, nerves and prevention'), and "
+        },
+        {
+          "text": "macrolides, amikacin and rifamycins",
+          "bold": true
+        },
+        {
+          "text": " treat MAC (see 'Nontuberculous mycobacteria: MAC lung disease, M. abscessus and outbreaks after procedures')."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amd-lzd",
+      "questionId": "q-amd-lzd"
+    },
+    {
+      "type": "question",
+      "id": "b-q-amd-qt",
+      "questionId": "q-amd-qt"
+    },
+    {
+      "type": "heading",
+      "id": "h-amd-india",
+      "level": 1,
+      "text": "India: NTEP regimens 2024-25",
+      "minutes": 3
+    },
+    {
+      "type": "india",
+      "id": "b-amd-ntep",
+      "content": [
+        {
+          "text": "Under "
+        },
+        {
+          "text": "NTEP",
+          "bold": true
+        },
+        {
+          "text": ", drug-susceptible TB gets "
+        },
+        {
+          "text": "2HRZE/4HRE",
+          "bold": true
+        },
+        {
+          "text": " daily as weight-band fixed-dose combinations. "
+        },
+        {
+          "text": "Isoniazid-resistant TB",
+          "bold": true
+        },
+        {
+          "text": " gets "
+        },
+        {
+          "text": "6 months of levofloxacin, rifampicin, pyrazinamide and ethambutol",
+          "bold": true
+        },
+        {
+          "text": ". For "
+        },
+        {
+          "text": "MDR/RR-TB",
+          "bold": true
+        },
+        {
+          "text": ", India approved "
+        },
+        {
+          "text": "BPaLM",
+          "bold": true
+        },
+        {
+          "text": " in 2024 and is rolling it out from 2025 for eligible patients aged 14 and over; others get a "
+        },
+        {
+          "text": "shorter oral bedaquiline-containing regimen (9 to 11 months)",
+          "bold": true
+        },
+        {
+          "text": " or a "
+        },
+        {
+          "text": "longer oral regimen (18 to 20 months)",
+          "bold": true
+        },
+        {
+          "text": ", chosen after "
+        },
+        {
+          "text": "line probe assay",
+          "bold": true
+        },
+        {
+          "text": " for fluoroquinolone resistance. All drugs, tests and ECG monitoring are free and notified on Ni-kshay."
+        }
+      ],
+      "sources": [
+        "NTEP Guidelines for Programmatic Management of Drug-Resistant TB in India, 2021",
+        "MoHFW (PIB) release on approval of the BPaLM regimen, 2024",
+        "WHO consolidated guidelines on TB, Module 4: treatment, 2025 update"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-amd-support",
+      "content": [
+        {
+          "text": "Drugs are half the treatment. "
+        },
+        {
+          "text": "Ni-kshay Poshan Yojana",
+          "bold": true
+        },
+        {
+          "text": " pays every notified patient for nutrition (raised to ₹1,000 a month in 2024), and undernutrition itself raises the risk of drug hepatitis and neuropathy. Counsel at the start about orange urine, tingling feet, blurred vision, mood change with cycloserine, and who to call."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amd-ntep",
+      "questionId": "q-amd-ntep"
+    },
+    {
+      "type": "summary",
+      "id": "b-amd-summary",
+      "points": [
+        {
+          "id": "p-jobs",
+          "text": [
+            {
+              "text": "H kills fast; R and Z sterilise; E protects R."
+            }
+          ]
+        },
+        {
+          "id": "p-genes",
+          "text": [
+            {
+              "text": "katG high-level H; inhA low-level H plus ethionamide; rpoB rifampicin; pncA pyrazinamide."
+            }
+          ]
+        },
+        {
+          "id": "p-liver",
+          "text": [
+            {
+              "text": "Stop H, R, Z if ALT is over 3 times ULN with symptoms, or over 5 times without."
+            }
+          ]
+        },
+        {
+          "id": "p-rif",
+          "text": [
+            {
+              "text": "Rifampicin induces: contraceptives fail, dolutegravir twice daily, rifabutin with protease inhibitors."
+            }
+          ]
+        },
+        {
+          "id": "p-bpalm",
+          "text": [
+            {
+              "text": "BPaLM for 6 months: ECG for QT, monthly counts for linezolid."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "NTEP: 2HRZE/4HRE; Hr-TB 6LfxRZE; BPaLM approved 2024."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-amd-inha",
+      "stem": "A line probe assay on a patient's sputum shows an inhA promoter mutation and no katG or rpoB mutation. Which drug is most likely also compromised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rifampicin"
+        },
+        {
+          "key": "B",
+          "text": "Ethionamide"
+        },
+        {
+          "key": "C",
+          "text": "Bedaquiline"
+        },
+        {
+          "key": "D",
+          "text": "Pyrazinamide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rifampicin resistance needs an rpoB mutation, which is absent.",
+          "C": "Bedaquiline resistance comes from atpE or Rv0678, not inhA.",
+          "D": "Pyrazinamide resistance comes from pncA."
+        },
+        "whyRight": "**inhA promoter** mutations give low-level isoniazid resistance and **cross-resistance to ethionamide**, which acts on the same enzyme.",
+        "memoryCues": [
+          "inhA: isoniazid low, ethionamide out."
+        ],
+        "allOptions": {
+          "A": "rpoB.",
+          "B": "Correct.",
+          "C": "atpE/Rv0678.",
+          "D": "pncA."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Antimycobacterial Agents"
+          },
+          {
+            "source": "WHO catalogue of mutations in M. tuberculosis complex, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "resistance",
+        "isoniazid"
+      ],
+      "teaches": [
+        "b-amd-inha"
+      ]
+    },
+    {
+      "id": "q-amd-liver",
+      "stem": "Three weeks into 2HRZE, a 45-year-old has nausea and vomiting. ALT is 4 times the upper limit; bilirubin is normal. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue and repeat liver tests in 2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Stop only pyrazinamide"
+        },
+        {
+          "key": "C",
+          "text": "Stop isoniazid, rifampicin and pyrazinamide and evaluate"
+        },
+        {
+          "key": "D",
+          "text": "Halve all doses"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An ALT under 5 times the limit can be watched without symptoms, but she has symptoms.",
+          "B": "Pyrazinamide is the likeliest culprit, but you cannot know at this stage; all three are stopped first.",
+          "D": "Lower doses feel safer, but they risk resistance and do not protect the liver."
+        },
+        "whyRight": "**ALT over 3 times the upper limit with symptoms** (or over 5 times without) means **stop all three hepatotoxic drugs**, look for other causes, and re-introduce stepwise once ALT falls.",
+        "memoryCues": [
+          "Symptoms plus 3x, or 5x alone: stop H, R, Z."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Too early to single out.",
+          "C": "Correct.",
+          "D": "Breeds resistance."
+        },
+        "references": [
+          {
+            "source": "ATS/CDC/IDSA Treatment of Drug-Susceptible TB, 2016"
+          },
+          {
+            "source": "NTEP Guidelines"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hepatotoxicity"
+      ],
+      "teaches": [
+        "b-amd-liver"
+      ]
+    },
+    {
+      "id": "q-amd-rif",
+      "stem": "A woman with HIV on dolutegravir-based ART, who uses a combined oral contraceptive pill, starts rifampicin-based TB treatment. Which change is needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No change"
+        },
+        {
+          "key": "B",
+          "text": "Dolutegravir 50 mg twice daily, and an IUD or barrier contraception"
+        },
+        {
+          "key": "C",
+          "text": "Stop dolutegravir and give efavirenz plus the pill"
+        },
+        {
+          "key": "D",
+          "text": "Swap rifampicin for isoniazid alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The drugs look compatible, but rifampicin's induction lowers both dolutegravir and the pill's hormones.",
+          "C": "Efavirenz can be given with rifampicin, but the pill still fails.",
+          "D": "Isoniazid alone is monotherapy and breeds resistance."
+        },
+        "whyRight": "**Rifampicin induces CYP3A4 and UGT1A1**: **dolutegravir** is given **twice daily** and **oral contraceptives fail**, so use an IUD or barrier method.",
+        "memoryCues": [
+          "On rifampicin: dolutegravir twice, pill out."
+        ],
+        "allOptions": {
+          "A": "Both fail.",
+          "B": "Correct.",
+          "C": "Pill still fails.",
+          "D": "Monotherapy."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated HIV guidelines, 2021"
+          },
+          {
+            "source": "Harrison's 21e, Antimycobacterial Agents"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rifampicin",
+        "interactions",
+        "hiv"
+      ],
+      "teaches": [
+        "b-amd-rif"
+      ]
+    },
+    {
+      "id": "q-amd-lzd",
+      "stem": "Ten weeks into BPaLM, a 30-year-old has tingling in both feet and haemoglobin has fallen from 12 to 8.5 g/dL. Which drug is responsible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bedaquiline"
+        },
+        {
+          "key": "B",
+          "text": "Pretomanid"
+        },
+        {
+          "key": "C",
+          "text": "Linezolid"
+        },
+        {
+          "key": "D",
+          "text": "Moxifloxacin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bedaquiline is the drug people worry about most, but its signature toxicity is QT prolongation.",
+          "B": "Pretomanid can cause neuropathy, but not marrow suppression of this degree.",
+          "D": "Moxifloxacin causes QT prolongation and tendon problems, not anaemia."
+        },
+        "whyRight": "**Linezolid** causes **myelosuppression** and **peripheral (and optic) neuropathy**, rising with dose and time. Reduce or pause it with a specialist.",
+        "memoryCues": [
+          "Low counts and numb feet: linezolid."
+        ],
+        "allOptions": {
+          "A": "QT.",
+          "B": "Less likely.",
+          "C": "Correct.",
+          "D": "QT, tendons."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on TB, Module 4: treatment"
+          },
+          {
+            "source": "Harrison's 21e, Antimycobacterial Agents"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "linezolid",
+        "bpalm"
+      ],
+      "teaches": [
+        "b-amd-second",
+        "b-amd-lzd"
+      ]
+    },
+    {
+      "id": "q-amd-qt",
+      "stem": "A patient on BPaLM has a QTcF of 512 ms on a routine ECG; potassium is 3.1 mmol/L. What is the right action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue; QTcF up to 550 ms is acceptable"
+        },
+        {
+          "key": "B",
+          "text": "Stop QT-prolonging drugs, correct potassium and magnesium, repeat the ECG"
+        },
+        {
+          "key": "C",
+          "text": "Stop linezolid"
+        },
+        {
+          "key": "D",
+          "text": "Switch moxifloxacin to levofloxacin and continue all else"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Mild QT prolongation is expected on bedaquiline, but above 500 ms is the stop line.",
+          "C": "Linezolid does not prolong the QT interval.",
+          "D": "Levofloxacin prolongs QT less, but at 512 ms you stop the culprits first and fix the electrolytes."
+        },
+        "whyRight": "**QTcF above 500 ms**: **stop bedaquiline and other QT-prolonging drugs**, correct **potassium and magnesium**, repeat the ECG, and restart with specialist advice.",
+        "memoryCues": [
+          "Over 500: stop, fix K and Mg."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Wrong drug.",
+          "D": "Incomplete."
+        },
+        "references": [
+          {
+            "source": "WHO operational handbook on TB, Module 4: treatment"
+          },
+          {
+            "source": "NTEP Guidelines for PMDT in India"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "qt",
+        "bedaquiline"
+      ],
+      "teaches": [
+        "b-amd-bpalm"
+      ]
+    },
+    {
+      "id": "q-amd-ntep",
+      "stem": "Under NTEP, a patient's sputum shows isoniazid resistance with rifampicin susceptibility. What regimen does she get?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2HRZE/4HRE unchanged"
+        },
+        {
+          "key": "B",
+          "text": "6 months of levofloxacin, rifampicin, pyrazinamide and ethambutol"
+        },
+        {
+          "key": "C",
+          "text": "BPaLM for 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Longer oral MDR-TB regimen for 18 to 20 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The standard regimen contains isoniazid, which no longer works, leaving rifampicin under-protected.",
+          "C": "BPaLM is for rifampicin-resistant TB.",
+          "D": "The long regimen is for MDR/RR-TB not eligible for shorter ones."
+        },
+        "whyRight": "**Isoniazid-resistant, rifampicin-susceptible TB** gets **6 months of levofloxacin, rifampicin, pyrazinamide and ethambutol** (6Lfx-RZE).",
+        "memoryCues": [
+          "Hr-TB: swap H for levofloxacin, 6 months."
+        ],
+        "allOptions": {
+          "A": "Under-treats.",
+          "B": "Correct.",
+          "C": "For RR-TB.",
+          "D": "For RR-TB."
+        },
+        "references": [
+          {
+            "source": "NTEP Guidelines for Programmatic Management of Drug-Resistant TB in India, 2021"
+          },
+          {
+            "source": "WHO consolidated guidelines on TB, Module 4"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ntep",
+        "hr-tb"
+      ],
+      "teaches": [
+        "b-amd-ntep"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-amd-steril",
+      "front": "Which first-line drugs sterilise?",
+      "back": "Rifampicin and pyrazinamide.",
+      "sourceBlockId": "b-amd-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-inha",
+      "front": "inhA promoter mutation means?",
+      "back": "Low-level isoniazid resistance and ethionamide cross-resistance.",
+      "sourceBlockId": "b-amd-inha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-rpob",
+      "front": "Rifampicin resistance gene, read by Xpert?",
+      "back": "rpoB (81-bp hotspot).",
+      "sourceBlockId": "b-amd-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-alt",
+      "front": "When do you stop H, R and Z for liver injury?",
+      "back": "ALT over 3x ULN with symptoms or jaundice, or over 5x without.",
+      "sourceBlockId": "b-amd-liver",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-od",
+      "front": "Isoniazid overdose antidote?",
+      "back": "Pyridoxine, gram for gram (5 g IV if unknown).",
+      "sourceBlockId": "b-amd-inh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-emb",
+      "front": "Earliest sign of ethambutol toxicity?",
+      "back": "Loss of red-green colour vision.",
+      "sourceBlockId": "b-amd-emb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-dtg",
+      "front": "Dolutegravir dose with rifampicin?",
+      "back": "50 mg twice daily.",
+      "sourceBlockId": "b-amd-rif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-pi",
+      "front": "Rifamycin to use with HIV protease inhibitors?",
+      "back": "Rifabutin.",
+      "sourceBlockId": "b-amd-rif",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-cfz",
+      "front": "Clofazimine's visible side effect?",
+      "back": "Red-brown skin discolouration.",
+      "sourceBlockId": "b-amd-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-qt",
+      "front": "QTcF that stops QT-prolonging TB drugs?",
+      "back": "Above 500 ms.",
+      "sourceBlockId": "b-amd-bpalm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amd-hr",
+      "front": "NTEP regimen for Hr-TB?",
+      "back": "6 months levofloxacin, rifampicin, pyrazinamide, ethambutol.",
+      "sourceBlockId": "b-amd-ntep",
+      "kind": "manual"
+    }
+  ]
+}

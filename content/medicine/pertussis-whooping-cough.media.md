@@ -24,3 +24,13 @@ Wave 3 light note. One topic for the chapter (pages 1257 to 1260). No picture, n
 8. FOGSI and IAP advice on Tdap in pregnancy (27 to 36 weeks); UIP gives Td, not Tdap, in pregnancy.
 9. Whole-cell vaccine gives longer protection than acellular; resurgence with aP.
 10. India's reported annual pertussis cases ("thousands"; check latest WHO/UIP figure).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: 3 and 5 (CDC Treatment of Pertussis: treat within 3 weeks if 1 year or older, 6 weeks for infants and
+pregnant women; azithromycin drug of choice under 1 month with IHPS watch; co-trimoxazole from 2 months);
+2, 6, 7 (UIP: pentavalent 6/10/14 weeks, DPT boosters 16-24 months and 5-6 years, Td 10 and 16 years), 8, 9 as
+standard teaching. Fixed: 1, white count now "above about 30,000/µL = ICU monitoring; around 50,000/µL or more with
+heart or breathing failure may need exchange transfusion" (PMC11921730); IHPS wording (azithromycin has a smaller
+risk, not none); card c-pert-late reworded so it no longer contradicts the 3 to 4 week PCR window. Unverified, kept
+vague: 10 ("thousands" of reported cases; no current WHO figure retrieved).

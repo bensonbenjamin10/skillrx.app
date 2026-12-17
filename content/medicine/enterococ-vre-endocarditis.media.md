@@ -33,3 +33,25 @@ None for this topic.
 6. Reference "Britt NS et al. Clin Infect Dis 2017" (daptomycin vs linezolid for VRE bacteraemia): confirm journal,
    year and title wording.
 7. Neonatal enterococcal sepsis described in preterm, line-dependent babies.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Verify list checked:
+1. Confirmed in the ESC 2023 IE guideline text (Rec. Table 9): ampicillin 12 g/day (or amoxicillin 200 mg/kg/day) in
+   4 to 6 doses plus ceftriaxone 4 g/day in 2 doses for 6 weeks, or with gentamicin for 2 weeks, both class I; the
+   double beta-lactam is "the combination of choice" for HLAR E. faecalis. Wording in q-ent-ie changed to say this
+   instead of "usual first choice (ESC 2023)". Consistent with ie-treatment-prevention.
+2. FIXED: ESC 2023 has no colonoscopy recommendation for E. faecalis IE (searched the full text: colonoscopy appears
+   only in the cardiac CT paragraph). Pearl, q-ent-colon and card now say "many experts advise"; ESC attribution
+   removed.
+3. ESC 2023 advises daptomycin 10 to 12 mg/kg, always combined with ampicillin, ertapenem, ceftaroline or fosfomycin,
+   for VRE IE; pearl rewritten to say so. 8 to 12 mg/kg for bacteraemia kept (common expert range, not a guideline).
+4. Linezolid marrow suppression after about 2 weeks: standard teaching; kept.
+5. FIXED: India block now cites ICMR AMRSN annual report 2024: vancomycin resistance 34.2% in E. faecium vs 3.4% in
+   E. faecalis; E. faecium overtook E. faecalis in 2024 (species table updated). High-level gentamicin
+   susceptibility varies widely by centre in the same report; "common" kept.
+6. FIXED: the daptomycin vs linezolid VA cohort is Britt NS et al., Clin Infect Dis 2015;61(6):871-8 (the 2017 Britt
+   paper is on daptomycin dose). Reference corrected.
+7. Neonatal enterococcal sepsis in preterm, line-dependent babies: kept (Harrison).
+Still uncertain: an AHA scientific statement on IE was updated in 2026 (Circulation 2026;154:e593); its regimens
+were not readable here, so the AHA 2015 citation stays and should be refreshed with ie-treatment-prevention.
