@@ -44,3 +44,16 @@ Source caption: poorly delineated soft tissue lesion of 3 × 3.5 cm on the left 
 12. Arsenic-affected states (West Bengal, Bihar, UP, Assam, Jharkhand) and the Guha Mazumder 1998 citation.
 13. Xeroderma pigmentosum: first skin cancer typically before age 10.
 14. Nail band over 3 mm or widening as a biopsy trigger.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Picture checked: S3 file sha256 matches, 750 x 767, licence JSON "CC BY" (Cureus 2023;15(5):e38926). Looked at it:
+  heel in brown skin, round black plaque with pale crusted centre; alt and caption match; no face, no brand.
+- Fixed: transplant block said nicotinamide works in transplant recipients. ONTRAC (Chen, NEJM 2015, about 23%
+  reduction) was in immunocompetent high-risk patients; ONTRANS (Allen, NEJM 2023) showed no benefit in
+  transplant recipients. Block and card reworded.
+- Fixed: Guha Mazumder 1998 source title corrected (Int J Epidemiol 1998;27:871-7 confirmed).
+- Confirmed (Verify 1-6, 9-11, 13, 14): NCCN 2025 margins and SLNB thresholds; MSLT-II and DeCOG-SLT; KEYNOTE-716,
+  CheckMate 76K, COMBI-AD; SWOG S1801 and NADINA (EFS); NCCN BCC/SCC margins and high-risk features; cemiplimab and
+  pembrolizumab for cSCC; XP cancers in first decade; nail band 3 mm (ABCDEF of subungual melanoma).
+- Accepted as stated, not checked against a single source: Verify 7, 8 (Indian hospital series), 12 (CGWB states).

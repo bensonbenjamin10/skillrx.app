@@ -41,3 +41,19 @@ One line per level-1 section: the media it carries, or none and why. 0 pictures,
 11. National HPV vaccination for girls 9 to 14 (announced in the Interim Budget, Feb 2024); Cervavac quadrivalent
     (Serum Institute) availability. Programme roll-out status at the time of review.
 12. Aspirin chemoprevention in Lynch (CAPP2) and aromatase inhibitors for high-risk women (IBIS-II, MAP.3).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: ECOG/KPS equivalents (Oken 1982; KPS 10 to 30 for ECOG 4 is the usual mapping); USPSTF ages (breast
+biennial 40 to 74, 2024; colorectal 45 to 75, 2021; lung 50 to 80 with 20 pack-years, 2021; prostate 55 to 69, 2018;
+ovarian against, 2018); WHO 2021 HPV DNA from 30 every 5 to 10 years; Osmanabad (NEJM 2009), Mumbai CBE (BMJ 2021,
+mortality fall significant at 50 and over), Trivandrum oral (Lancet 2005, tobacco and alcohol users); UKCTOCS (Lancet
+2021); Korea thyroid 15-fold 1993 to 2011 (Ahn NEJM 2014); NP-NCD renamed 2023, 30 and over, OVE, CBE, VIA; NFHS-5
+about 2%; CAPP2, IBIS-II, MAP.3.
+Fixed: the India block said the HPV programme was "announced" for girls 9 to 14. The national campaign began on
+28 February 2026 with a free single dose for girls aged 14 (PIB; Gavi; over one crore doses by Nov 2026), matching
+`gynca-gynaecologic-cancers`. Cervavac now described as sold privately. Added "VIA every 5 years from 30 to 65" to
+match the gynca note. Source added.
+Consistent with breastca-, crc-, gynca-, hnca- notes on NP-NCD, WHO 2021 and UKCTOCS.
+Still open: `source.pages` 481 to 489 (ch. 69 only), content head to decide. AJCC version 9 is replacing the 8th
+edition site by site; the note's "AJCC 8th edition" is still correct for most sites.

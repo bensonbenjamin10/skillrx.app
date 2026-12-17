@@ -41,3 +41,22 @@ Licence checked in the S3 JSON: `license_code` "CC BY". 750 x 750 px; no faces, 
 7. BPDCN markers CD4, CD56, CD123, TCL1, TCF4; tagraxofusp approval (FDA 2018); availability in India.
 8. India block: PMTPT guideline 2021 advice on TB screening before immunosuppression; cost contrast of generic
    cladribine and vemurafenib.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against Grever 2017 HCL consensus, WHO-HAEM5 2022 and ICC 2022, Goyal 2022 adult LCH recommendations, and the
+myeloma note for Waldenström.
+
+- Picture: looked at the original file (750 x 750; four Wright-Giemsa panels of hairy cells with arrows; no faces, no
+  brand names). S3 JSON `license_code` "CC BY"; sha256 matches; article Cureus 2026;18(1):e100803 Figure 1, caption
+  "classical hairy cells with circumferential cytoplasmic projections". Alt text and caption match what is visible.
+  Not used by any other note.
+- Confirmed: Verify 1 (Hb under 11, platelets under 100,000, ANC under 1,000); 3 (moxetumomab withdrawn 2023, rightly
+  unnamed; vemurafenib with rituximab, Tiacci NEJM 2021); 4 (STAT3 in about 30 to 40%); 5 (KIT D816V over 90%; tryptase
+  above 20 ng/mL); 6 (BRAF V600E about half in LCH and ECD; ECD CD1a negative); 7 (tagraxofusp FDA December 2018,
+  CD123-directed); 8 (PMTPT 2021 includes people on immunosuppressive therapy). Waldenström MYD88 L265P over 90%,
+  consistent with the myeloma note, which carries BTK inhibitors.
+- Fixed: WHO 2022 name is "splenic B-cell lymphoma/leukaemia with prominent nucleoli" (added "/leukaemia"); WHO 2022
+  minor criterion now reads CD25, CD2 or CD30; added that low-dose avapritinib is approved for symptomatic indolent SM
+  (FDA 2023).
+- Still uncertain: availability and price of tagraxofusp in India (not stated in the note).

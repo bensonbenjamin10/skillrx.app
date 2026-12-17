@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "anaerobes-mixed-infections",
+    "title": "Mixed anaerobic infections: smell, gas, pus, and the right drug",
+    "book": "harrisons-21e",
+    "chapter": 177,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Anaerobic infections",
+      "Bacteroides fragilis",
+      "Lemierre syndrome",
+      "Fusobacterium necrophorum",
+      "Ludwig's angina",
+      "Vincent's angina",
+      "Metronidazole spectrum"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1347,
+      "to": 1356
+    },
+    "guidelines": [
+      "IDSA/SIS Guidelines for complicated intra-abdominal infection, 2010 and SIS 2017 revision",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+      "CLSI M100 and EUCAST breakpoints for anaerobes"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-an-clue",
+    "q-an-bfrag"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-an-when",
+      "level": 1,
+      "text": "When to think anaerobes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-an-define",
+      "content": [
+        {
+          "text": "Anaerobes are the "
+        },
+        {
+          "text": "majority of our normal flora",
+          "bold": true
+        },
+        {
+          "text": " in the mouth, gut and female genital tract. They cause disease when a mucosal barrier breaks and tissue loses its blood supply, and they almost always do it "
+        },
+        {
+          "text": "in mixtures",
+          "bold": true
+        },
+        {
+          "text": " with aerobes. So the question is rarely 'which anaerobe?' but 'have I covered the anaerobes, and drained the pus?'"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-an-bugs",
+      "caption": "The anaerobes that matter, by site",
+      "rowHeaders": true,
+      "columns": [
+        "Site of origin",
+        "Main anaerobes",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Mouth, above the diaphragm",
+            "Prevotella, Porphyromonas, Fusobacterium, peptostreptococci",
+            "Often penicillin-sensitive; some Prevotella make beta-lactamase"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Gut, below the diaphragm",
+            "Bacteroides fragilis group, clostridia",
+            "B. fragilis makes beta-lactamase: penicillin fails"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Female genital tract",
+            "Prevotella bivia and disiens, peptostreptococci",
+            "Pelvic abscess, septic abortion, endometritis"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Skin and devices",
+            "Cutibacterium acnes",
+            "Shunt, prosthetic joint and post-operative shoulder infections"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-an-clues",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Foul smell",
+              "bold": true
+            },
+            {
+              "text": " of pus or breath: specific for anaerobes, though its absence does not exclude them."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Gas",
+              "bold": true
+            },
+            {
+              "text": " in tissue, crepitus or gas on imaging."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "An abscess",
+              "bold": true
+            },
+            {
+              "text": " or necrotic tissue next to a mucosal surface."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "'Sterile' pus",
+              "bold": true
+            },
+            {
+              "text": ": organisms on Gram stain that do not grow on aerobic culture."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Septic thrombophlebitis",
+              "bold": true
+            },
+            {
+              "text": " and infection after bites, aspiration, bowel surgery or tumour necrosis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-an-pearl",
+      "content": [
+        {
+          "text": "Foul pus, gas or a mucosa-adjacent abscess means anaerobes. Drain first; the antibiotic follows.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-an-q-clue",
+      "questionId": "q-an-clue"
+    },
+    {
+      "type": "heading",
+      "id": "h-an-sites",
+      "level": 1,
+      "text": "The syndromes, head to pelvis",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-an-lemierre",
+      "content": [
+        {
+          "text": "Lemierre syndrome",
+          "bold": true
+        },
+        {
+          "text": " strikes healthy teenagers and young adults. A sore throat or peritonsillar abscess is followed within days by "
+        },
+        {
+          "text": "septic thrombophlebitis of the internal jugular vein",
+          "bold": true
+        },
+        {
+          "text": ", high fever, neck pain and swelling along the sternomastoid, and then "
+        },
+        {
+          "text": "septic emboli to the lungs",
+          "bold": true
+        },
+        {
+          "text": " (multiple nodules that cavitate). The usual organism is "
+        },
+        {
+          "text": "Fusobacterium necrophorum",
+          "bold": true
+        },
+        {
+          "text": ". Contrast CT of the neck shows the clot. Treat with a beta-lactam/beta-lactamase inhibitor or a carbapenem, or ceftriaxone plus metronidazole, for "
+        },
+        {
+          "text": "3 to 6 weeks",
+          "bold": true
+        },
+        {
+          "text": ", and drain collections; anticoagulation is debated."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-an-sites",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Mouth and neck:",
+              "bold": true
+            },
+            {
+              "text": " Vincent's angina (necrotising gingivitis and tonsillitis); "
+            },
+            {
+              "text": "Ludwig's angina",
+              "bold": true
+            },
+            {
+              "text": ", a board-hard floor-of-mouth cellulitis from a lower molar that threatens the airway."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Lung:",
+              "bold": true
+            },
+            {
+              "text": " aspiration pneumonia, lung abscess and empyema; see \"Lung abscess: aspiration, anaerobes and drainage\"."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Brain:",
+              "bold": true
+            },
+            {
+              "text": " abscess from sinus, ear or tooth; see \"Brain abscess and subdural empyema: find the source, aspirate, treat\"."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Abdomen:",
+              "bold": true
+            },
+            {
+              "text": " abscess and peritonitis after perforation or surgery, B. fragilis with Escherichia coli."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Pelvis:",
+              "bold": true
+            },
+            {
+              "text": " tubo-ovarian abscess, septic abortion, post-partum endometritis."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "Skin and soft tissue:",
+              "bold": true
+            },
+            {
+              "text": " diabetic foot, pressure sores, necrotising fasciitis; see \"Skin and soft-tissue infections: cellulitis to necrotising fasciitis\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-an-q-lemierre",
+      "questionId": "q-an-lemierre"
+    },
+    {
+      "type": "heading",
+      "id": "h-an-dx",
+      "level": 1,
+      "text": "Getting a useful sample",
+      "minutes": 2
+    },
+    {
+      "type": "text",
+      "id": "b-an-sample",
+      "content": [
+        {
+          "text": "Anaerobes are killed by air and outgrown by aerobes, and they live on every mucosa, so the sample decides everything. "
+        },
+        {
+          "text": "Aspirate pus with a needle or take tissue",
+          "bold": true
+        },
+        {
+          "text": "; do not swab the surface or send sputum. Send it fast in an anaerobic transport container, and ask for anaerobic culture. A "
+        },
+        {
+          "text": "Gram stain showing many mixed organisms",
+          "bold": true
+        },
+        {
+          "text": " is quick evidence. Cultures take days; MALDI-TOF speeds identification once growth appears. Blood cultures grow anaerobes in only a small share of cases, mostly B. fragilis from the abdomen."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-an-trap",
+      "title": "Where people go wrong: 'culture sterile, so not infected'",
+      "content": [
+        {
+          "text": "In many Indian laboratories anaerobic culture is not routine, so an abdominal or brain abscess is reported "
+        },
+        {
+          "text": "'no growth'",
+          "bold": true
+        },
+        {
+          "text": ". The patient is then de-escalated to a narrow drug, or the antibiotic is stopped. "
+        },
+        {
+          "text": "Sterile pus from a mucosa-adjacent abscess means uncultured anaerobes until proven otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Keep anaerobic cover."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-an-q-sample",
+      "questionId": "q-an-sample"
+    },
+    {
+      "type": "heading",
+      "id": "h-an-rx",
+      "level": 1,
+      "text": "Treatment: drainage, then choose by site and resistance",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-an-drain",
+      "content": [
+        {
+          "text": "Source control comes first",
+          "bold": true
+        },
+        {
+          "text": ": drain the abscess, debride dead tissue, relieve obstruction. Antibiotics cannot sterilise a closed collection."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-an-drugs",
+      "caption": "Drugs against anaerobes",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Spectrum",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Metronidazole",
+            "Nearly all obligate anaerobes, including B. fragilis",
+            "No aerobic cover; misses Actinomyces and Cutibacterium; resistance rare"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Carbapenems",
+            "Almost all anaerobes plus aerobes",
+            "Save for severe or resistant cases"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Beta-lactam/beta-lactamase inhibitors (piperacillin-tazobactam, amoxicillin-clavulanate)",
+            "Almost all anaerobes plus many aerobes",
+            "B. fragilis resistance low but rising in places"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Clindamycin",
+            "Mouth anaerobes",
+            "**B. fragilis resistance is high**; not for intra-abdominal infection"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Cefoxitin, cefotetan, moxifloxacin",
+            "Variable",
+            "Too much B. fragilis resistance for empirical use"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Penicillin alone",
+            "Many mouth anaerobes, clostridia",
+            "Fails against beta-lactamase producers such as B. fragilis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-an-choose",
+      "content": [
+        {
+          "text": "Above the diaphragm",
+          "bold": true
+        },
+        {
+          "text": " (mouth, neck, lung), amoxicillin-clavulanate, or clindamycin in penicillin allergy, usually works. "
+        },
+        {
+          "text": "Below the diaphragm",
+          "bold": true
+        },
+        {
+          "text": ", cover B. fragilis with "
+        },
+        {
+          "text": "metronidazole (plus a drug for gut aerobes such as ceftriaxone)",
+          "bold": true
+        },
+        {
+          "text": ", a beta-lactam/beta-lactamase inhibitor or a carbapenem. Ceftriaxone alone does not cover B. fragilis."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-an-india",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ICMR 2019 guidelines",
+          "bold": true
+        },
+        {
+          "text": " recommend metronidazole with ceftriaxone, or piperacillin-tazobactam, for community-acquired intra-abdominal infection, keeping carbapenems for severe or healthcare-associated infection. Indian laboratory studies report "
+        },
+        {
+          "text": "high clindamycin resistance in Bacteroides fragilis",
+          "bold": true
+        },
+        {
+          "text": " and occasional metronidazole and carbapenem resistance, so do not rely on clindamycin below the diaphragm and send pus for anaerobic culture from serious infections where a laboratory can do it."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+        "ICMR Antimicrobial Resistance Research and Surveillance Network (AMRSN) annual reports"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-an-q-bfrag",
+      "questionId": "q-an-bfrag"
+    },
+    {
+      "type": "question",
+      "id": "b-an-q-metro",
+      "questionId": "q-an-metro"
+    },
+    {
+      "type": "summary",
+      "id": "b-an-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Anaerobes are normal flora; they cause mixed infections when mucosa breaks and tissue dies."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Clues: foul smell, gas, abscess near a mucosa, sterile pus with organisms on Gram stain, septic thrombophlebitis."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Lemierre: sore throat, internal jugular thrombophlebitis, septic lung emboli; Fusobacterium necrophorum; 3 to 6 weeks of treatment."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Sample: aspirate or tissue in anaerobic transport, never a surface swab."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Drain first. Below the diaphragm cover B. fragilis with metronidazole plus an aerobic drug, a beta-lactam/beta-lactamase inhibitor or a carbapenem; not clindamycin."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-an-clue",
+      "stem": "Pus aspirated from a perianal abscess smells foul. Gram stain shows many mixed Gram-positive and Gram-negative organisms, but aerobic culture grows nothing. What is the best explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contamination of the sample"
+        },
+        {
+          "key": "B",
+          "text": "Anaerobic infection that the aerobic culture could not grow"
+        },
+        {
+          "key": "C",
+          "text": "Tuberculous abscess"
+        },
+        {
+          "key": "D",
+          "text": "Sterile inflammatory collection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Mixed organisms often mean contamination in a swab, but this was aspirated pus.",
+          "C": "TB causes 'sterile' pus in India, but it does not smell and does not show mixed bacteria on Gram stain.",
+          "D": "A sterile collection would not show organisms on Gram stain."
+        },
+        "whyRight": "Foul smell plus organisms on Gram stain with no aerobic growth is the signature of anaerobes.",
+        "memoryCues": [
+          "Smell plus stain, no growth: anaerobes."
+        ],
+        "allOptions": {
+          "A": "Aspirate, not swab.",
+          "B": "Correct.",
+          "C": "No smell, no mixed flora.",
+          "D": "Organisms are seen."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infections Due to Mixed Anaerobic Organisms"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anaerobes",
+        "microbiology"
+      ],
+      "teaches": [
+        "b-an-clues"
+      ]
+    },
+    {
+      "id": "q-an-lemierre",
+      "stem": "A 19-year-old student had a sore throat a week ago. Now he has high fever, a tender swollen left side of the neck along the sternomastoid, and chest X-ray shows several peripheral nodules, some cavitating. Which organism is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Staphylococcus aureus from tricuspid endocarditis"
+        },
+        {
+          "key": "B",
+          "text": "Fusobacterium necrophorum"
+        },
+        {
+          "key": "C",
+          "text": "Streptococcus pyogenes"
+        },
+        {
+          "key": "D",
+          "text": "Mycobacterium tuberculosis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Septic lung emboli with cavities are classic for right-sided endocarditis in people who inject drugs, but the neck after a sore throat points to the jugular vein.",
+          "C": "Group A streptococcus is the classic bacterial sore throat, but it rarely causes jugular thrombophlebitis.",
+          "D": "Cavities in a young Indian adult suggest TB, but the course is days, after a sore throat."
+        },
+        "whyRight": "Sore throat, then internal jugular septic thrombophlebitis and septic lung emboli in a young adult, is Lemierre syndrome, usually Fusobacterium necrophorum.",
+        "memoryCues": [
+          "Lemierre: throat, jugular, lungs; Fusobacterium."
+        ],
+        "allOptions": {
+          "A": "Right-sided IE; no neck clue.",
+          "B": "Correct.",
+          "C": "Rarely causes Lemierre.",
+          "D": "Too fast, wrong story."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infections Due to Mixed Anaerobic Organisms"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anaerobes",
+        "Lemierre"
+      ],
+      "teaches": [
+        "b-an-lemierre"
+      ]
+    },
+    {
+      "id": "q-an-bfrag",
+      "stem": "A man with a perforated appendix and pelvic abscess has had the abscess drained. Which single empirical regimen covers Bacteroides fragilis reliably?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone alone"
+        },
+        {
+          "key": "B",
+          "text": "Clindamycin plus gentamicin"
+        },
+        {
+          "key": "C",
+          "text": "Piperacillin-tazobactam"
+        },
+        {
+          "key": "D",
+          "text": "Penicillin G"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ceftriaxone covers the gut aerobes such as E. coli well, but not B. fragilis.",
+          "B": "Clindamycin plus gentamicin was the classic regimen, but B. fragilis resistance to clindamycin is now high.",
+          "D": "Penicillin covers many anaerobes from the mouth, but B. fragilis makes beta-lactamase."
+        },
+        "whyRight": "Piperacillin-tazobactam covers B. fragilis and gut aerobes. Ceftriaxone plus metronidazole or a carbapenem are also reliable.",
+        "memoryCues": [
+          "Below the diaphragm: metronidazole, BL/BLI or carbapenem. Not clindamycin."
+        ],
+        "allOptions": {
+          "A": "No B. fragilis cover.",
+          "B": "Clindamycin resistance.",
+          "C": "Correct.",
+          "D": "Beta-lactamase destroys it."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infections Due to Mixed Anaerobic Organisms"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anaerobes",
+        "intra-abdominal"
+      ],
+      "teaches": [
+        "b-an-drugs",
+        "b-an-choose"
+      ]
+    },
+    {
+      "id": "q-an-metro",
+      "stem": "Which organism is NOT reliably covered by metronidazole?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bacteroides fragilis"
+        },
+        {
+          "key": "B",
+          "text": "Clostridioides difficile"
+        },
+        {
+          "key": "C",
+          "text": "Actinomyces israelii"
+        },
+        {
+          "key": "D",
+          "text": "Fusobacterium necrophorum"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "B. fragilis is the anaerobe that resists many drugs, so it feels like the exception, but metronidazole kills it.",
+          "B": "Vancomycin and fidaxomicin are now preferred for C. difficile, but metronidazole still acts on it.",
+          "D": "Fusobacterium is an obligate anaerobe and metronidazole covers it."
+        },
+        "whyRight": "Metronidazole covers obligate Gram-negative anaerobes and clostridia but misses Actinomyces and Cutibacterium, which are microaerophilic or aerotolerant.",
+        "memoryCues": [
+          "Metronidazole misses the 'A's: Actinomyces, Acnes (Cutibacterium), Aerobes."
+        ],
+        "allOptions": {
+          "A": "Covered.",
+          "B": "Covered, though no longer first line.",
+          "C": "Correct.",
+          "D": "Covered."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infections Due to Mixed Anaerobic Organisms"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anaerobes",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-an-drugs"
+      ]
+    },
+    {
+      "id": "q-an-sample",
+      "stem": "Which sample is best for anaerobic culture from a diabetic foot ulcer with deep infection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A swab of the ulcer surface"
+        },
+        {
+          "key": "B",
+          "text": "Deep tissue taken at debridement, sent in anaerobic transport"
+        },
+        {
+          "key": "C",
+          "text": "Blood culture alone"
+        },
+        {
+          "key": "D",
+          "text": "Urine culture"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A swab is quick and familiar, but it grows skin colonisers and kills anaerobes in air.",
+          "C": "Blood cultures matter in sepsis but rarely grow anaerobes.",
+          "D": "Urine has no bearing on a foot infection."
+        },
+        "whyRight": "Deep tissue or aspirated pus, sent quickly in anaerobic transport, is the only reliable sample for anaerobes.",
+        "memoryCues": [
+          "Anaerobes: tissue or pus, never a swab."
+        ],
+        "allOptions": {
+          "A": "Colonisers, anaerobes die.",
+          "B": "Correct.",
+          "C": "Low yield.",
+          "D": "Irrelevant."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Infections Due to Mixed Anaerobic Organisms"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anaerobes",
+        "sampling"
+      ],
+      "teaches": [
+        "b-an-sample"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-an-flora",
+      "front": "Where do anaerobes come from in most infections?",
+      "back": "Our own normal flora (mouth, gut, female genital tract) after a mucosal breach.",
+      "sourceBlockId": "b-an-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-bfrag",
+      "front": "B. fragilis: why does penicillin fail?",
+      "back": "It produces beta-lactamase.",
+      "sourceBlockId": "b-an-bugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-clues",
+      "front": "Clinical clues to anaerobes?",
+      "back": "Foul smell, gas, abscess near a mucosa, sterile pus with organisms on Gram stain, septic thrombophlebitis.",
+      "sourceBlockId": "b-an-clues",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-lemierre",
+      "front": "Lemierre syndrome?",
+      "back": "Sore throat, then internal jugular septic thrombophlebitis and septic lung emboli; Fusobacterium necrophorum.",
+      "sourceBlockId": "b-an-lemierre",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-ludwig",
+      "front": "Ludwig's angina?",
+      "back": "Board-hard floor-of-mouth cellulitis from a lower molar; airway emergency.",
+      "sourceBlockId": "b-an-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-sample",
+      "front": "Best sample for anaerobes?",
+      "back": "Aspirated pus or tissue in anaerobic transport; never a surface swab.",
+      "sourceBlockId": "b-an-sample",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-metro",
+      "front": "Metronidazole misses?",
+      "back": "Actinomyces, Cutibacterium acnes and all aerobes.",
+      "sourceBlockId": "b-an-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-clinda",
+      "front": "Why not clindamycin below the diaphragm?",
+      "back": "High B. fragilis resistance.",
+      "sourceBlockId": "b-an-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-below",
+      "front": "Covering B. fragilis?",
+      "back": "Metronidazole (plus an aerobic drug), BL/BLI or a carbapenem. Ceftriaxone alone does not.",
+      "sourceBlockId": "b-an-choose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-an-drain",
+      "front": "First step in any anaerobic abscess?",
+      "back": "Source control: drain, debride, relieve obstruction.",
+      "sourceBlockId": "b-an-drain",
+      "kind": "manual"
+    }
+  ]
+}

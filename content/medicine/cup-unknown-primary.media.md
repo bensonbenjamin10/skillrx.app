@@ -33,3 +33,16 @@ None for this topic.
 6. Pembrolizumab tissue-agnostic for MSI-high and TMB-high (FDA); availability in India.
 7. India block: ICMR consensus documents for head and neck cancers and Tata Memorial head and neck EBM guidelines
    exist under those names; advice that open excision of a neck node before ENT evaluation is harmful.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked every block, question, distractor and card against ESMO CUP 2023 (Krämer et al., Ann Oncol 2023), NCCN occult
+primary and the CUPISCO trial (Krämer et al., Lancet 2024).
+
+- Confirmed: Verify 1 (CUP 2 to 3% and falling; favourable subsets about 15 to 20%); 2 (CK7/CK20 table is the standard
+  textbook pattern; cholangiocarcinoma CK7+ with variable CK20 is acceptable); 3 (GEFCAPI 04 and Hayashi 2019: no OS
+  gain from site-directed therapy); 4 (CUPISCO: PFS gain with molecularly guided therapy; ESMO 2023 advises
+  comprehensive genomic profiling); 5 (median survival under a year; PS, liver metastases and LDH prognostic); 6
+  (MSI-high and TMB-high tumour-agnostic checkpoint inhibitor); 7 (FNAC first, no open excision before ENT evaluation).
+- Fixed: `q-cup-ck` stem used "she" with no patient introduced; now names a 55-year-old woman.
+- Still uncertain: none material. Pictures: none.

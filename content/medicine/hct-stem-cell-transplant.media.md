@@ -35,3 +35,23 @@ None for this topic.
 7. India block: "several thousand transplants a year" from ISCTR (exact annual number not stated); Thalassemia Bal
    Sewa Yojana funded by Coal India CSR with MoHFW; DATRI and Marrow Donor Registry India names; claim that unrelated
    matches are harder for Indian HLA types.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against MAGIC (Harris et al. 2016), EBMT-NIH-CIBMTR steroid-refractory definitions 2020, REACH2 (NEJM 2020),
+REACH3 (NEJM 2021), NIH 2014 chronic GVHD, ASTCT/CIBMTR vaccination guidance and BSH 2020 irradiated components.
+
+- Confirmed: Verify 1 (MAGIC skin, liver and lower GI cut-offs and grade rules; the q-hct-grade answer, grade III, is
+  right); 2 (progression at 3 days or no improvement by 5 to 7 days); 3 (REACH2, REACH3; belumosudil FDA 2021 after two
+  lines); 4 (letermovir prophylaxis in CMV-seropositive allogeneic recipients; defibrotide for SOS); 5 (inactivated
+  vaccines from 3 to 6 months, live at 24 months with no GVHD or immunosuppression); 6 (BSH 2020: purine analogues and
+  Hodgkin lymphoma need irradiated components). PTCy on days 3 and 4 is standard. Sibling match 1 in 4; at least one of
+  three siblings 58%.
+- Fixed: chronic GVHD line now says ruxolitinib is the standard second line, with belumosudil, axatilimab (anti-CSF1R,
+  FDA 2024) or ibrutinib after further lines. India block: the national registry is the ISBMT registry (Indian Society
+  for Blood and Marrow Transplantation; 26,843 HCTs 1983 to 2022, about a quarter of allogeneic ones haploidentical,
+  matched unrelated under 10%; PMC10654369), not "ISCTR". Replaced "unrelated matches are harder for Indian HLA types"
+  with the verifiable point that few Indian donors are on unrelated registries. Thalassemia Bal Sewa Yojana (Coal India
+  CSR, MoHFW, launched 2017, Rs 10 lakh per transplant, matched family donor) covers thalassaemia and sickle cell
+  disease, extended to aplastic anaemia in 2020 (PIB 2020); wording updated.
+- Still uncertain: the exact current annual transplant number (the note keeps "several thousand a year").

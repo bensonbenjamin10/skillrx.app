@@ -46,3 +46,20 @@ through OpenAlex as the brief allows. sha256 not used by any other note.
 10. Low-dose nivolumab trial: Patil VM et al., J Clin Oncol 2023;41(13):2350-61, overall survival benefit.
 11. PM-JAY oncology packages; NLEM 2022 includes many cytotoxics; biosimilars named.
 12. Radiotherapy machine shortfall in India (stated without a number).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Picture: downloaded the S3 file; sha256 2fb3676b...8ac8 and 750 x 622 match the block; `license_code` "CC BY" in
+`PMC11341071.1.json`; looked at it: two palms above two soles, darkly pigmented, dry, fissured and peeling, IV line
+taped at one wrist, purple sheet; no face, no brand name. The article confirms a 56-year-old man with rectosigmoid
+cancer on oxaliplatin and capecitabine, so the caption ("in a man") and alt text are accurate. Credit format correct.
+Confirmed: RECIST 1.1 (Eisenhauer 2009) as tabled; iRECIST (Seymour 2017) confirm at 4 to 8 weeks; pseudoprogression
+under 10%; nadir 7 to 14 days; ASCO 2020 four-drug HEC regimen; EMA 2020 DPYD testing; ASCO 2021 irAE doses
+(grade 2 prednisone 0.5 to 1 mg/kg; grade 3 to 4 methylprednisolone 1 to 2 mg/kg; taper 4 to 6 weeks; infliximab
+or vedolizumab after 48 to 72 h); CTCAE v6.0 (released early 2026) keeps diarrhoea grade 3 as an increase of 7 or
+more stools a day over baseline; hypophysitis mainly anti-CTLA-4; single 8 Gy fraction. Low-dose nivolumab trial is
+Patil VM et al. J Clin Oncol 2023;41(2):222-32 (median OS 10.1 vs 6.7 months); the Verify list's "41(13):2350-61" was
+wrong, but the note itself cites only "J Clin Oncol 2023".
+Fixed: irAE grade 3 now "hold" and grade 4 "usually stop for good" (ASCO 2021: grade 3 hold, grade 4 permanently
+discontinue, endocrine excepted), in the pearl, summary and card.
+Still open: PM-JAY package and NLEM wording kept general; radiotherapy machine shortfall stated without a number.

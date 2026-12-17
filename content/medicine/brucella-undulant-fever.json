@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "brucella-undulant-fever",
+    "title": "Brucellosis: raw milk, undulant fever, spondylitis and doxycycline combinations",
+    "book": "harrisons-21e",
+    "chapter": 169,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Brucella",
+      "Malta fever",
+      "Undulant fever",
+      "Brucella spondylitis",
+      "Brucella melitensis",
+      "Doxycycline and streptomycin"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1310,
+      "to": 1313
+    },
+    "guidelines": [
+      "WHO/FAO/OIE, Brucellosis in humans and animals, 2006",
+      "Ariza J et al, Ioannina recommendations on treatment of human brucellosis, PLoS Med 2007",
+      "Department of Animal Husbandry and Dairying, National Animal Disease Control Programme, 2019"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-bru-hx",
+    "q-bru-rx"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bru-recog",
+      "level": 1,
+      "text": "A fever from the dairy and the farm",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bru-org",
+      "content": [
+        {
+          "text": "Brucella",
+          "bold": true
+        },
+        {
+          "text": " is a small intracellular Gram-negative coccobacillus that lives in animals and passes to people. "
+        },
+        {
+          "text": "B. melitensis",
+          "bold": true
+        },
+        {
+          "text": " (goats and sheep) is the commonest and most severe; "
+        },
+        {
+          "text": "B. abortus",
+          "bold": true
+        },
+        {
+          "text": " comes from cattle and buffalo, "
+        },
+        {
+          "text": "B. suis",
+          "bold": true
+        },
+        {
+          "text": " from pigs, B. canis from dogs. People catch it by drinking "
+        },
+        {
+          "text": "raw milk or eating fresh cheese and other unpasteurised dairy",
+          "bold": true
+        },
+        {
+          "text": ", by handling "
+        },
+        {
+          "text": "placentas, aborted foetuses and birth fluids",
+          "bold": true
+        },
+        {
+          "text": ", and by breathing aerosols. Farmers, herders, vets, butchers, dairy workers and "
+        },
+        {
+          "text": "laboratory staff",
+          "bold": true
+        },
+        {
+          "text": " are at risk. It rarely passes person to person."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bru-clin",
+      "content": [
+        {
+          "text": "Incubation is 2 to 4 weeks, sometimes months. The fever is often "
+        },
+        {
+          "text": "undulant",
+          "bold": true
+        },
+        {
+          "text": ", rising and falling over weeks, with drenching, often foul-smelling "
+        },
+        {
+          "text": "night sweats",
+          "bold": true
+        },
+        {
+          "text": ", weakness, weight loss, headache, joint and "
+        },
+        {
+          "text": "back pain",
+          "bold": true
+        },
+        {
+          "text": ". There may be "
+        },
+        {
+          "text": "hepatomegaly, splenomegaly",
+          "bold": true
+        },
+        {
+          "text": " and lymph nodes. Blood tests show a normal or low white count, sometimes anaemia or thrombocytopenia, and mildly raised liver enzymes. It is a classic cause of "
+        },
+        {
+          "text": "fever of unknown origin",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bru-focal",
+      "caption": "Focal brucellosis",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "What it looks like"
+      ],
+      "rows": [
+        {
+          "id": "r-sacro",
+          "cells": [
+            "**Sacroiliitis**",
+            "Commonest bone and joint form in young adults; buttock pain, often one side"
+          ]
+        },
+        {
+          "id": "r-spond",
+          "cells": [
+            "**Spondylitis**",
+            "Older adults; **lumbar**, often L4 to L5; anterior corner erosion of the vertebra; disc space narrows; abscess uncommon"
+          ]
+        },
+        {
+          "id": "r-orch",
+          "cells": [
+            "Epididymo-orchitis",
+            "A young man with fever and a painful swollen testis"
+          ]
+        },
+        {
+          "id": "r-neuro",
+          "cells": [
+            "Neurobrucellosis",
+            "Meningitis or meningoencephalitis, cranial nerve palsies, often deafness"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "**Endocarditis**",
+            "Rare but the **main cause of death**; usually aortic valve; needs surgery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bru-tb",
+      "title": "Where people go wrong: calling it spinal tuberculosis",
+      "content": [
+        {
+          "text": "A farmer with fever, sweats, weight loss and back pain is started on anti-TB drugs for spondylitis. "
+        },
+        {
+          "text": "Brucella spondylitis and Pott's spine overlap in India.",
+          "bold": true
+        },
+        {
+          "text": " Brucella favours the "
+        },
+        {
+          "text": "lumbar",
+          "bold": true
+        },
+        {
+          "text": " spine with the vertebral shape kept and small or no abscesses; TB favours the "
+        },
+        {
+          "text": "thoracic",
+          "bold": true
+        },
+        {
+          "text": " spine with vertebral collapse, gibbus and large paravertebral or psoas abscesses. Ask about animals and raw milk, and send Brucella serology and cultures before committing to 6 months of TB drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bru-hx",
+      "questionId": "q-bru-hx"
+    },
+    {
+      "type": "heading",
+      "id": "h-bru-dx",
+      "level": 1,
+      "text": "Making the diagnosis",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-bru-tests",
+      "content": [
+        {
+          "text": "Blood culture",
+          "bold": true
+        },
+        {
+          "text": " is positive in about half to three quarters of acute cases, less in chronic or focal disease; "
+        },
+        {
+          "text": "bone marrow culture",
+          "bold": true
+        },
+        {
+          "text": " yields more. Automated systems usually grow it within a week, but "
+        },
+        {
+          "text": "warn the laboratory",
+          "bold": true
+        },
+        {
+          "text": ": Brucella is one of the commonest causes of "
+        },
+        {
+          "text": "lab-acquired infection",
+          "bold": true
+        },
+        {
+          "text": ", and cultures must be handled in a biosafety cabinet. "
+        },
+        {
+          "text": "Serology",
+          "bold": true
+        },
+        {
+          "text": " carries most diagnoses: the "
+        },
+        {
+          "text": "standard tube agglutination test (SAT)",
+          "bold": true
+        },
+        {
+          "text": " at a titre of "
+        },
+        {
+          "text": "1:160 or more",
+          "bold": true
+        },
+        {
+          "text": " (1:320 or more in endemic areas) or a fourfold rise; the "
+        },
+        {
+          "text": "Rose Bengal test",
+          "bold": true
+        },
+        {
+          "text": " for screening; "
+        },
+        {
+          "text": "ELISA",
+          "bold": true
+        },
+        {
+          "text": " (IgM and IgG) and the "
+        },
+        {
+          "text": "Coombs test",
+          "bold": true
+        },
+        {
+          "text": " when agglutination is negative but suspicion is high. PCR on blood is useful where available."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bru-prozone",
+      "content": [
+        {
+          "text": "Two serology pitfalls. A very high antibody level can give a "
+        },
+        {
+          "text": "false-negative agglutination (prozone)",
+          "bold": true
+        },
+        {
+          "text": " unless serum is diluted further. "
+        },
+        {
+          "text": "B. canis",
+          "bold": true
+        },
+        {
+          "text": " is missed by standard tests, which use smooth Brucella antigen. Antibodies can stay raised for months after cure, so a titre alone does not mean relapse."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bru-lab",
+      "content": [
+        {
+          "text": "Tell the lab before sending a culture for possible Brucella.",
+          "bold": true
+        },
+        {
+          "text": " It spreads by aerosol from opened plates, and lab staff who handle it on an open bench catch it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bru-test",
+      "questionId": "q-bru-test"
+    },
+    {
+      "type": "heading",
+      "id": "h-bru-rx",
+      "level": 1,
+      "text": "Two drugs, six weeks or more",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-bru-regimens",
+      "caption": "Treatment of brucellosis (WHO, Ioannina consensus)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Regimen"
+      ],
+      "rows": [
+        {
+          "id": "r-adult",
+          "cells": [
+            "Uncomplicated, adults",
+            "**Doxycycline 100 mg twice daily for 6 weeks plus streptomycin** 15 mg/kg (up to 1 g) daily for 2 to 3 weeks (or gentamicin 5 mg/kg daily for 7 days). Alternative: **doxycycline plus rifampicin** 600 to 900 mg daily, both for 6 weeks"
+          ]
+        },
+        {
+          "id": "r-spond",
+          "cells": [
+            "Spondylitis",
+            "Doxycycline plus an aminoglycoside at the start, with rifampicin, for **at least 12 weeks**"
+          ]
+        },
+        {
+          "id": "r-neuro",
+          "cells": [
+            "Neurobrucellosis",
+            "Doxycycline and rifampicin with **ceftriaxone**, for months"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endocarditis",
+            "Three or four drugs including an aminoglycoside, usually with **valve replacement**"
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "Children under 8",
+            "**Co-trimoxazole plus rifampicin** for 6 weeks (or an aminoglycoside instead of one of them)"
+          ]
+        },
+        {
+          "id": "r-preg",
+          "cells": [
+            "Pregnancy",
+            "**Rifampicin**, with co-trimoxazole in the second trimester; avoid co-trimoxazole near term and avoid doxycycline"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bru-mono",
+      "content": [
+        {
+          "text": "Never treat brucellosis with one drug.",
+          "bold": true
+        },
+        {
+          "text": " A single drug or a short course gives relapse in a large share; two drugs for at least 6 weeks bring relapse to about 5 to 10%. Doxycycline plus an aminoglycoside relapses least."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bru-india",
+      "content": [
+        {
+          "text": "Brucellosis is "
+        },
+        {
+          "text": "endemic in Indian livestock",
+          "bold": true
+        },
+        {
+          "text": ", and human infection is under-recognised: serosurveys of farmers, vets and dairy workers in states such as Punjab, Karnataka, Gujarat and Tamil Nadu find exposure in a meaningful share, and Brucella is found in Indian studies of fever of unknown origin. India's "
+        },
+        {
+          "text": "National Animal Disease Control Programme (2019)",
+          "bold": true
+        },
+        {
+          "text": " vaccinates female calves aged 4 to 8 months against brucellosis with the S19 vaccine, aiming to control it in cattle and buffalo. In a country with much TB, "
+        },
+        {
+          "text": "think before giving rifampicin for a 'fever'",
+          "bold": true
+        },
+        {
+          "text": ": exclude active TB first, or rifampicin monotherapy for TB will breed resistance; the "
+        },
+        {
+          "text": "doxycycline-streptomycin or doxycycline-gentamicin",
+          "bold": true
+        },
+        {
+          "text": " regimen avoids that problem."
+        }
+      ],
+      "sources": [
+        "Department of Animal Husbandry and Dairying, National Animal Disease Control Programme for FMD and Brucellosis, 2019",
+        "ICMR, National One Health Mission, zoonoses priority list"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bru-raw",
+      "title": "Where people go wrong: trusting 'fresh' milk",
+      "content": [
+        {
+          "text": "Families boil milk, but "
+        },
+        {
+          "text": "raw milk tea, fresh paneer or cheese from raw milk, and kulfi or khoa from unboiled milk",
+          "bold": true
+        },
+        {
+          "text": " are common routes. In a patient with fever of unknown origin, ask about every raw dairy product and about animals at home, including goats and sheep."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bru-rx",
+      "questionId": "q-bru-rx"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bru-child",
+      "questionId": "q-bru-child"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bru-spond",
+      "questionId": "q-bru-spond"
+    },
+    {
+      "type": "summary",
+      "id": "b-bru-summary",
+      "points": [
+        {
+          "id": "p-src",
+          "text": [
+            {
+              "text": "Raw milk and animal birth products; B. melitensis from goats and sheep is the worst."
+            }
+          ]
+        },
+        {
+          "id": "p-clin",
+          "text": [
+            {
+              "text": "Undulant fever, foul sweats, back and joint pain, hepatosplenomegaly; a cause of FUO."
+            }
+          ]
+        },
+        {
+          "id": "p-focal",
+          "text": [
+            {
+              "text": "Sacroiliitis and lumbar spondylitis; endocarditis kills."
+            }
+          ]
+        },
+        {
+          "id": "p-dx",
+          "text": [
+            {
+              "text": "Blood or marrow culture (warn the lab); SAT 1:160 or more; watch for prozone."
+            }
+          ]
+        },
+        {
+          "id": "p-rx",
+          "text": [
+            {
+              "text": "Doxycycline 6 weeks plus streptomycin 2 to 3 weeks or gentamicin 7 days; or doxycycline plus rifampicin 6 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-ind",
+          "text": [
+            {
+              "text": "Spondylitis 12 weeks; children co-trimoxazole plus rifampicin; exclude TB before rifampicin."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bru-hx",
+      "stem": "A 35-year-old goat herder from Rajasthan has had fever for 5 weeks that comes and goes, heavy night sweats and low back pain. His liver and spleen are palpable; white count is 4,200/µL. Which question most helps the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recent travel abroad"
+        },
+        {
+          "key": "B",
+          "text": "Drinking raw milk or helping goats give birth"
+        },
+        {
+          "key": "C",
+          "text": "Contact with a TB patient"
+        },
+        {
+          "key": "D",
+          "text": "Mosquito bites at dusk"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Travel history matters in fever, but this picture points to a local zoonosis.",
+          "C": "TB fits fever, sweats and back pain, but the undulant course, hepatosplenomegaly and his work point to Brucella.",
+          "D": "Malaria and dengue are common, but neither gives 5 weeks of undulant fever with back pain."
+        },
+        "whyRight": "**Undulant fever, sweats, back pain and hepatosplenomegaly** in a herder suggest **brucellosis**, caught from **raw milk** or **birth products** of goats and sheep (B. melitensis).",
+        "memoryCues": [
+          "Goats, raw milk, undulant fever: Brucella."
+        ],
+        "allOptions": {
+          "A": "Less relevant.",
+          "B": "Correct.",
+          "C": "Less specific.",
+          "D": "Does not fit."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Brucellosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "brucella",
+        "history"
+      ],
+      "teaches": [
+        "b-bru-org",
+        "b-bru-clin"
+      ]
+    },
+    {
+      "id": "q-bru-test",
+      "stem": "A dairy worker has fever for 6 weeks. Blood cultures are negative so far; the standard agglutination test is negative at all the usual dilutions. Suspicion remains high. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exclude brucellosis"
+        },
+        {
+          "key": "B",
+          "text": "Repeat SAT at higher dilutions and do ELISA or a Coombs test"
+        },
+        {
+          "key": "C",
+          "text": "Start anti-TB treatment"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the same test in 6 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A negative screen feels reassuring, but agglutination can miss infection.",
+          "C": "TB is a fair worry, but the diagnosis of Brucella has not been tested properly.",
+          "D": "Waiting months leaves a treatable infection untreated."
+        },
+        "whyRight": "A negative agglutination can be a **prozone** effect from very high antibody, or the infection can make **non-agglutinating antibodies**. Dilute further and use **ELISA or the Coombs test**; bone marrow culture also helps.",
+        "memoryCues": [
+          "Negative SAT, high suspicion: dilute, ELISA, Coombs."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Premature.",
+          "D": "Too late."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Brucellosis"
+          },
+          {
+            "source": "WHO/FAO/OIE, Brucellosis in humans and animals, 2006"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "brucella",
+        "serology"
+      ],
+      "teaches": [
+        "b-bru-prozone",
+        "b-bru-tests"
+      ]
+    },
+    {
+      "id": "q-bru-rx",
+      "stem": "A 40-year-old man has uncomplicated brucellosis confirmed on blood culture. Which regimen is preferred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doxycycline alone for 3 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Doxycycline for 6 weeks plus streptomycin for the first 2 to 3 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Ciprofloxacin for 2 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Ceftriaxone for 10 days"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Doxycycline is the backbone, but alone or short it relapses often.",
+          "C": "Quinolones are active in the lab but relapse rates are high; they are not first line.",
+          "D": "Ceftriaxone is added for neurobrucellosis, not used alone for uncomplicated disease."
+        },
+        "whyRight": "**Doxycycline for 6 weeks plus an aminoglycoside** (streptomycin 2 to 3 weeks or gentamicin 7 days) has the lowest relapse rate. Doxycycline plus rifampicin for 6 weeks is the alternative.",
+        "memoryCues": [
+          "Doxy 6 weeks plus strep: fewest relapses."
+        ],
+        "allOptions": {
+          "A": "Relapses.",
+          "B": "Correct.",
+          "C": "Not first line.",
+          "D": "For neuro, as an add-on."
+        },
+        "references": [
+          {
+            "source": "Ariza J et al, Ioannina recommendations on treatment of human brucellosis, PLoS Med 2007"
+          },
+          {
+            "source": "WHO/FAO/OIE, Brucellosis in humans and animals, 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "brucella",
+        "treatment"
+      ],
+      "teaches": [
+        "b-bru-regimens",
+        "b-bru-mono"
+      ]
+    },
+    {
+      "id": "q-bru-child",
+      "stem": "A 6-year-old girl from a dairy family has brucellosis. Which regimen suits her age?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doxycycline plus rifampicin"
+        },
+        {
+          "key": "B",
+          "text": "Co-trimoxazole plus rifampicin"
+        },
+        {
+          "key": "C",
+          "text": "Ciprofloxacin plus doxycycline"
+        },
+        {
+          "key": "D",
+          "text": "Streptomycin alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is an adult regimen, but doxycycline is avoided in children under 8 where alternatives exist.",
+          "C": "Both have age concerns and the combination is not standard.",
+          "D": "Monotherapy relapses."
+        },
+        "whyRight": "In children under 8, give **co-trimoxazole plus rifampicin** for 6 weeks, or replace one with an aminoglycoside.",
+        "memoryCues": [
+          "Under 8: co-trimoxazole plus rifampicin."
+        ],
+        "allOptions": {
+          "A": "Avoid doxycycline under 8.",
+          "B": "Correct.",
+          "C": "Not standard.",
+          "D": "Monotherapy."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Brucellosis"
+          },
+          {
+            "source": "WHO/FAO/OIE, Brucellosis in humans and animals, 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brucella",
+        "paediatric"
+      ],
+      "teaches": [
+        "b-bru-regimens"
+      ]
+    },
+    {
+      "id": "q-bru-spond",
+      "stem": "A 55-year-old farmer has Brucella spondylitis of L4 to L5. How long should he be treated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "6 weeks"
+        },
+        {
+          "key": "C",
+          "text": "At least 12 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Lifelong suppression"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Short courses fail even in simple disease.",
+          "B": "Six weeks is right for uncomplicated brucellosis, but bone infection relapses after it.",
+          "D": "Lifelong treatment is not needed once the focus is cured."
+        },
+        "whyRight": "**Spondylitis** needs **at least 12 weeks** of combination treatment, usually doxycycline and rifampicin with an aminoglycoside at the start.",
+        "memoryCues": [
+          "Brucella spine: three months."
+        ],
+        "allOptions": {
+          "A": "Too short.",
+          "B": "Too short for spine.",
+          "C": "Correct.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "Ariza J et al, Ioannina recommendations on treatment of human brucellosis, PLoS Med 2007"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "brucella",
+        "spondylitis"
+      ],
+      "teaches": [
+        "b-bru-regimens",
+        "b-bru-focal"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bru-mel",
+      "front": "Most common and most severe Brucella species, and its animals?",
+      "back": "B. melitensis, from goats and sheep.",
+      "sourceBlockId": "b-bru-org",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-route",
+      "front": "How do people catch Brucella?",
+      "back": "Raw milk and dairy, birth products of animals, aerosols (including in labs).",
+      "sourceBlockId": "b-bru-org",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-clin",
+      "front": "Classic picture of brucellosis?",
+      "back": "Undulant fever, foul night sweats, back and joint pain, hepatosplenomegaly, low or normal white count.",
+      "sourceBlockId": "b-bru-clin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-sacro",
+      "front": "Commonest osteoarticular form in young adults?",
+      "back": "Sacroiliitis.",
+      "sourceBlockId": "b-bru-focal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-death",
+      "front": "Main cause of death in brucellosis?",
+      "back": "Endocarditis.",
+      "sourceBlockId": "b-bru-focal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-sat",
+      "front": "SAT titre suggesting brucellosis?",
+      "back": "1:160 or more (1:320 in endemic areas), or a fourfold rise.",
+      "sourceBlockId": "b-bru-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-lab",
+      "front": "Why warn the lab about suspected Brucella?",
+      "back": "It is a leading cause of lab-acquired infection by aerosol.",
+      "sourceBlockId": "b-bru-lab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-reg",
+      "front": "First-line adult regimen?",
+      "back": "Doxycycline 6 weeks plus streptomycin 2 to 3 weeks (or gentamicin 7 days).",
+      "sourceBlockId": "b-bru-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-mono",
+      "front": "Why not one drug?",
+      "back": "Monotherapy and short courses relapse often.",
+      "sourceBlockId": "b-bru-mono",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-nadcp",
+      "front": "India's livestock programme against brucellosis?",
+      "back": "NADCP (2019): S19 vaccine for female calves aged 4 to 8 months.",
+      "sourceBlockId": "b-bru-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bru-rif",
+      "front": "What to check before rifampicin for brucellosis in India?",
+      "back": "Exclude active TB.",
+      "sourceBlockId": "b-bru-india",
+      "kind": "manual"
+    }
+  ]
+}

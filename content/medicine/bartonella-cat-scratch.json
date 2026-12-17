@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "bartonella-cat-scratch",
+    "title": "Bartonella: cat-scratch disease, bacillary angiomatosis and culture-negative endocarditis",
+    "book": "harrisons-21e",
+    "chapter": 172,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 8
+      }
+    ],
+    "aliases": [
+      "Cat-scratch disease",
+      "Bartonella henselae",
+      "Bartonella quintana",
+      "Bacillary angiomatosis",
+      "Trench fever",
+      "Peliosis hepatis",
+      "Parinaud oculoglandular syndrome",
+      "Carrion's disease"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1328,
+      "to": 1333
+    },
+    "guidelines": [
+      "AHA scientific statement on infective endocarditis in adults, 2015",
+      "Duke-ISCID criteria for infective endocarditis, 2023",
+      "NIH/CDC/IDSA adult HIV opportunistic infection guidelines: bartonellosis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-bart-node",
+    "q-bart-trench"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bart-bugs",
+      "level": 1,
+      "text": "One genus, four pictures",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-bart-define",
+      "content": [
+        {
+          "text": "Bartonella are small, fastidious Gram-negative rods that live inside red cells and endothelial cells. Which disease you see depends on "
+        },
+        {
+          "text": "the species and the host's immunity",
+          "bold": true
+        },
+        {
+          "text": ": a healthy child gets a swollen node, a person with advanced HIV gets vascular skin lumps, and a homeless man with lice gets relapsing fever or endocarditis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bart-table",
+      "caption": "The main Bartonella infections",
+      "rowHeaders": true,
+      "columns": [
+        "Species",
+        "How it spreads",
+        "Disease"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "B. henselae",
+            "Cat scratch or bite, cat fleas; kittens carry it most",
+            "Cat-scratch disease in the immunocompetent; bacillary angiomatosis and peliosis in the immunocompromised; endocarditis"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "B. quintana",
+            "Human body louse",
+            "Trench fever, chronic bacteraemia, endocarditis, bacillary angiomatosis"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "B. bacilliformis",
+            "Sandfly, in the Andes of South America",
+            "Carrion's disease: Oroya fever (haemolysis) then verruga peruana (skin lumps)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bart-pearl",
+      "content": [
+        {
+          "text": "Kitten, node, healthy child: cat-scratch disease. Body lice, homeless, culture-negative endocarditis: B. quintana.",
+          "bold": true
+        },
+        {
+          "text": " Ask about cats and lice when a node or an endocarditis does not fit."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-bart-csd",
+      "level": 1,
+      "text": "Cat-scratch disease: the node that follows a scratch",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-bart-csd-clin",
+      "content": [
+        {
+          "text": "About 3 to 10 days after a scratch, a small papule or pustule appears at the site. "
+        },
+        {
+          "text": "One to three weeks later the draining node swells",
+          "bold": true
+        },
+        {
+          "text": ": axillary, epitrochlear, cervical or inguinal. The node is tender, the patient is otherwise fairly well, and a low fever is common. About one node in ten suppurates. Most nodes settle over 2 to 6 months without treatment."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bart-atyp",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Parinaud oculoglandular syndrome:",
+              "bold": true
+            },
+            {
+              "text": " conjunctivitis with a preauricular node, after the eye is inoculated."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Neuroretinitis:",
+              "bold": true
+            },
+            {
+              "text": " sudden painless loss of vision with optic disc swelling and a "
+            },
+            {
+              "text": "macular star",
+              "bold": true
+            },
+            {
+              "text": " of exudates."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Hepatosplenic disease:",
+              "bold": true
+            },
+            {
+              "text": " prolonged fever in a child with small abscesses in the liver and spleen on ultrasound; a cause of fever of unknown origin."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Encephalopathy:",
+              "bold": true
+            },
+            {
+              "text": " seizures and confusion, usually with full recovery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bart-csd-dx",
+      "content": [
+        {
+          "text": "Diagnosis is clinical plus "
+        },
+        {
+          "text": "serology",
+          "bold": true
+        },
+        {
+          "text": " (indirect immunofluorescence IgG against B. henselae; a high titre supports recent infection) or "
+        },
+        {
+          "text": "PCR on node aspirate or tissue",
+          "bold": true
+        },
+        {
+          "text": ". Histology shows stellate necrotising granulomas with neutrophils, which is not specific. Culture rarely grows."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bart-csd-rx",
+      "content": [
+        {
+          "text": "Treatment is mostly reassurance. A "
+        },
+        {
+          "text": "5-day course of azithromycin",
+          "bold": true
+        },
+        {
+          "text": " (500 mg on day 1, then 250 mg daily for 4 days in adults) shrinks the node faster in the first month. Aspirate a fluctuant, painful node with a needle; "
+        },
+        {
+          "text": "avoid incision and drainage",
+          "bold": true
+        },
+        {
+          "text": ", which can leave a chronic sinus. Neuroretinitis and hepatosplenic disease are treated, usually with doxycycline or azithromycin plus rifampicin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bart-q-node",
+      "questionId": "q-bart-node"
+    },
+    {
+      "type": "trap",
+      "id": "b-bart-trap-node",
+      "title": "Where people go wrong: every chronic node in India is tuberculosis",
+      "content": [
+        {
+          "text": "In India, a tender axillary or cervical node with granulomas on biopsy is usually labelled "
+        },
+        {
+          "text": "tuberculous lymphadenitis",
+          "bold": true
+        },
+        {
+          "text": " and started on anti-TB treatment. Ask about a cat or kitten and look for a healed papule on the hand or arm. Necrotising granulomas with neutrophils and no acid-fast bacilli or positive Xpert should make you send Bartonella serology or PCR before six months of TB drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bart-q-retina",
+      "questionId": "q-bart-retina"
+    },
+    {
+      "type": "heading",
+      "id": "h-bart-ba",
+      "level": 1,
+      "text": "Bacillary angiomatosis in the immunocompromised",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-bart-ba",
+      "content": [
+        {
+          "text": "In advanced HIV (usually CD4 below 100 cells/µL) and after transplant, B. henselae or B. quintana cause "
+        },
+        {
+          "text": "bacillary angiomatosis",
+          "bold": true
+        },
+        {
+          "text": ": red to purple, bleeding papules and nodules in the skin, sometimes in bone, liver and lymph nodes. In the liver and spleen, blood-filled cysts form ("
+        },
+        {
+          "text": "bacillary peliosis",
+          "bold": true
+        },
+        {
+          "text": "). The skin lesions look like "
+        },
+        {
+          "text": "Kaposi sarcoma",
+          "bold": true
+        },
+        {
+          "text": " or pyogenic granuloma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bart-ba-dx",
+      "content": [
+        {
+          "text": "Biopsy settles it: lobular capillary proliferation with plump endothelial cells, neutrophils and clumps of bacilli seen on "
+        },
+        {
+          "text": "Warthin-Starry silver stain",
+          "bold": true
+        },
+        {
+          "text": ", confirmed by PCR. Kaposi sarcoma has spindle cells and HHV-8, not bacteria. Treat with "
+        },
+        {
+          "text": "erythromycin or doxycycline for at least 3 months",
+          "bold": true
+        },
+        {
+          "text": "; relapse is common with shorter courses. Start antiretroviral therapy."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bart-ba-pearl",
+      "content": [
+        {
+          "text": "A purple papule in advanced HIV deserves a biopsy before it is called Kaposi sarcoma.",
+          "bold": true
+        },
+        {
+          "text": " Bacillary angiomatosis is curable with an antibiotic."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bart-q-ba",
+      "questionId": "q-bart-ba"
+    },
+    {
+      "type": "heading",
+      "id": "h-bart-endo",
+      "level": 1,
+      "text": "Trench fever and Bartonella endocarditis",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-bart-trench",
+      "content": [
+        {
+          "text": "Trench fever",
+          "bold": true
+        },
+        {
+          "text": " was named in the First World War and is now seen in homeless people and others with body lice. B. quintana causes fever in bouts lasting about 5 days, headache and severe "
+        },
+        {
+          "text": "shin pain",
+          "bold": true
+        },
+        {
+          "text": ". Bacteraemia can persist for months with few symptoms and seeds the heart valves. Delousing and clean clothes stop transmission."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bart-ie",
+      "content": [
+        {
+          "text": "Bartonella is one of the "
+        },
+        {
+          "text": "commonest causes of culture-negative endocarditis",
+          "bold": true
+        },
+        {
+          "text": ", with Coxiella burnetii. Vegetations are often large and valve damage is advanced by diagnosis. Under the 2023 Duke-ISCID criteria, an "
+        },
+        {
+          "text": "IgG titre of 1:800 or more",
+          "bold": true
+        },
+        {
+          "text": " against B. henselae or B. quintana counts as a major microbiological criterion; PCR of an excised valve confirms it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bart-ie-rx",
+      "content": [
+        {
+          "text": "Treat proven Bartonella endocarditis with "
+        },
+        {
+          "text": "gentamicin for 2 weeks plus doxycycline for 6 weeks",
+          "bold": true
+        },
+        {
+          "text": "; give rifampicin in place of gentamicin if the kidneys do not allow it. Most patients also need valve surgery. Chronic B. quintana bacteraemia without endocarditis is treated with doxycycline for 4 weeks plus gentamicin for the first 2 weeks."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bart-india",
+      "content": [
+        {
+          "text": "Bartonella is rarely looked for in India, so it is rarely found. A study from Chennai using serology and PCR on valves identified "
+        },
+        {
+          "text": "B. quintana and Coxiella as causes of endocarditis in Indian patients",
+          "bold": true
+        },
+        {
+          "text": ". Blood-culture-negative endocarditis is common in Indian series, often because antibiotics were given before cultures. When a culture-negative endocarditis does not respond, send Bartonella and Coxiella serology to a reference laboratory and keep the excised valve for PCR. See \"Diagnosing infective endocarditis and its complications\" for the full work-up."
+        }
+      ],
+      "sources": [
+        "Balakrishnan N et al. B. quintana and C. burnetii endocarditis, India. Emerg Infect Dis 2008;14(7):1168-9"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-bart-q-ie",
+      "questionId": "q-bart-ie"
+    },
+    {
+      "type": "question",
+      "id": "b-bart-q-trench",
+      "questionId": "q-bart-trench"
+    },
+    {
+      "type": "summary",
+      "id": "b-bart-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Cat-scratch disease: papule, then a tender regional node 1 to 3 weeks later; most settle in months; azithromycin for 5 days speeds it; aspirate, do not incise."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Atypical cat-scratch: Parinaud oculoglandular syndrome, neuroretinitis with a macular star, hepatosplenic abscesses with prolonged fever."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Bacillary angiomatosis: vascular papules in advanced HIV that mimic Kaposi sarcoma; Warthin-Starry stain; erythromycin or doxycycline for at least 3 months."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "B. quintana: body lice, trench fever with shin pain, chronic bacteraemia, endocarditis."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Bartonella endocarditis: culture-negative; IgG 1:800 or more is a major Duke criterion; gentamicin 2 weeks plus doxycycline 6 weeks, often surgery."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bart-node",
+      "stem": "A 9-year-old girl has a tender 3 cm left axillary node for 2 weeks. She is well apart from a low fever. Her family adopted a kitten last month, and there is a healed papule on her left forearm. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excision biopsy of the node and start anti-tuberculosis treatment"
+        },
+        {
+          "key": "B",
+          "text": "Bartonella henselae serology and reassurance, with a short course of azithromycin"
+        },
+        {
+          "key": "C",
+          "text": "Incision and drainage of the node"
+        },
+        {
+          "key": "D",
+          "text": "Bone marrow biopsy for lymphoma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Chronic nodes in Indian children are often tuberculous, so it feels safe to excise and treat, but the kitten and the papule point elsewhere.",
+          "C": "A tender node feels like an abscess to drain, but incision leaves a chronic sinus; aspirate only a fluctuant node.",
+          "D": "A persisting node raises fear of lymphoma, but a single tender node after a scratch in a well child is classic cat-scratch disease."
+        },
+        "whyRight": "A kitten, a papule at the scratch site and a tender regional node 1 to 3 weeks later in a well child is cat-scratch disease. Confirm with serology or PCR; most settle by themselves, and 5 days of azithromycin shrinks the node faster.",
+        "memoryCues": [
+          "Kitten, papule, node: cat-scratch.",
+          "Aspirate, never incise."
+        ],
+        "allOptions": {
+          "A": "Unnecessary surgery and six months of TB drugs.",
+          "B": "Correct.",
+          "C": "Risks a chronic draining sinus.",
+          "D": "Not indicated in a well child with a classic story."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bartonella Infections, Including Cat-Scratch Disease"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bartonella",
+        "cat-scratch disease"
+      ],
+      "teaches": [
+        "b-bart-csd-clin"
+      ]
+    },
+    {
+      "id": "q-bart-ba",
+      "stem": "A man with HIV and a CD4 count of 40 cells/µL has several red-purple papules on his trunk that bleed easily. Biopsy shows lobular capillary proliferation with neutrophils, and clumps of bacilli on Warthin-Starry stain. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liposomal doxorubicin"
+        },
+        {
+          "key": "B",
+          "text": "Doxycycline or erythromycin for at least 3 months, with antiretroviral therapy"
+        },
+        {
+          "key": "C",
+          "text": "A single dose of azithromycin"
+        },
+        {
+          "key": "D",
+          "text": "Surgical excision of each lesion"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Purple papules in advanced HIV look like Kaposi sarcoma, for which doxorubicin is used, but Kaposi has spindle cells and no bacilli.",
+          "C": "Short azithromycin courses are used for cat-scratch nodes, so a single dose feels familiar, but bacillary angiomatosis relapses unless treated for months.",
+          "D": "Excision removes a lesion but leaves the bacteraemia untreated."
+        },
+        "whyRight": "Bacilli on silver stain in vascular papules is bacillary angiomatosis. Treat with erythromycin or doxycycline for at least 3 months and start antiretroviral therapy.",
+        "memoryCues": [
+          "Silver-stained bacilli in a purple papule: bacillary angiomatosis, not Kaposi.",
+          "Three months, or it comes back."
+        ],
+        "allOptions": {
+          "A": "Kaposi sarcoma treatment.",
+          "B": "Correct.",
+          "C": "Too short; relapse.",
+          "D": "Does not treat the infection."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bartonella Infections, Including Cat-Scratch Disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bartonella",
+        "HIV"
+      ],
+      "teaches": [
+        "b-bart-ba-dx"
+      ]
+    },
+    {
+      "id": "q-bart-ie",
+      "stem": "A homeless man with body lice has fever, weight loss and a new aortic regurgitant murmur. Echo shows a large aortic vegetation. Three sets of blood cultures taken before antibiotics are sterile. Which test is most likely to give the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat blood cultures for 5 days"
+        },
+        {
+          "key": "B",
+          "text": "Bartonella quintana IgG serology"
+        },
+        {
+          "key": "C",
+          "text": "Antinuclear antibodies"
+        },
+        {
+          "key": "D",
+          "text": "Brucella agglutination"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Longer incubation helps with slow-growing organisms such as HACEK, but Bartonella rarely grows even then.",
+          "C": "Libman-Sacks endocarditis is culture-negative too, but body lice and fever point to infection.",
+          "D": "Brucella causes culture-negative endocarditis in India, but the lice point to B. quintana."
+        },
+        "whyRight": "Body lice and culture-negative endocarditis suggest B. quintana. An IgG titre of 1:800 or more is a major Duke-ISCID criterion; PCR of the excised valve confirms it.",
+        "memoryCues": [
+          "Lice plus sterile cultures plus a vegetation: think B. quintana.",
+          "Bartonella IgG 1:800 = major criterion."
+        ],
+        "allOptions": {
+          "A": "Low yield for Bartonella.",
+          "B": "Correct.",
+          "C": "Marantic or lupus endocarditis; story does not fit.",
+          "D": "Possible in India but no exposure clue."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bartonella Infections, Including Cat-Scratch Disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bartonella",
+        "endocarditis"
+      ],
+      "teaches": [
+        "b-bart-ie",
+        "b-bart-trench"
+      ]
+    },
+    {
+      "id": "q-bart-trench",
+      "stem": "Which feature is most typical of trench fever?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Painless genital ulcer"
+        },
+        {
+          "key": "B",
+          "text": "Fever in bouts of about 5 days with shin pain"
+        },
+        {
+          "key": "C",
+          "text": "Rose spots and relative bradycardia"
+        },
+        {
+          "key": "D",
+          "text": "Bull's-eye rash after a tick bite"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Painless ulcers come with other louse-free infections such as syphilis and donovanosis.",
+          "C": "Rose spots and relative bradycardia are classic for typhoid, another fever with a pattern.",
+          "D": "A bull's-eye rash after a tick bite is Lyme disease, another vector-borne bacterial infection."
+        },
+        "whyRight": "B. quintana, spread by body lice, causes trench fever: bouts of fever lasting about 5 days, headache and severe shin pain.",
+        "memoryCues": [
+          "Quintana: fifth day, shins."
+        ],
+        "allOptions": {
+          "A": "Syphilis or donovanosis.",
+          "B": "Correct.",
+          "C": "Typhoid.",
+          "D": "Lyme disease."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bartonella Infections, Including Cat-Scratch Disease"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bartonella",
+        "trench fever"
+      ],
+      "teaches": [
+        "b-bart-trench"
+      ]
+    },
+    {
+      "id": "q-bart-retina",
+      "stem": "A 25-year-old woman has sudden painless blurring of vision in one eye. Fundoscopy shows a swollen optic disc and a star-shaped pattern of exudates around the macula. She owns two cats. Which infection should be tested for first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bartonella henselae"
+        },
+        {
+          "key": "B",
+          "text": "Toxoplasma gondii"
+        },
+        {
+          "key": "C",
+          "text": "Cytomegalovirus"
+        },
+        {
+          "key": "D",
+          "text": "Treponema pallidum alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Cats also carry Toxoplasma, so it comes to mind, but toxoplasma gives a focal retinochoroiditis, not a disc swelling with a macular star.",
+          "C": "CMV retinitis causes visual loss in advanced HIV with haemorrhagic necrosis, not a macular star in a healthy woman.",
+          "D": "Syphilis can cause neuroretinitis and should be tested too, but the cats make Bartonella the leading cause."
+        },
+        "whyRight": "Neuroretinitis with a macular star is classically caused by B. henselae, the agent of cat-scratch disease.",
+        "memoryCues": [
+          "Macular star plus cat: Bartonella."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Retinochoroiditis, not neuroretinitis.",
+          "C": "Immunocompromised, haemorrhagic retinitis.",
+          "D": "Also a cause; test it, but less likely here."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Bartonella Infections, Including Cat-Scratch Disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bartonella",
+        "neuroretinitis"
+      ],
+      "teaches": [
+        "b-bart-atyp"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bart-species",
+      "front": "Bartonella species and their vectors?",
+      "back": "B. henselae: cats and cat fleas. B. quintana: body lice. B. bacilliformis: sandflies in the Andes.",
+      "sourceBlockId": "b-bart-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-csd-time",
+      "front": "Cat-scratch disease timeline?",
+      "back": "Papule 3 to 10 days after the scratch; regional node 1 to 3 weeks later; resolves over 2 to 6 months.",
+      "sourceBlockId": "b-bart-csd-clin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-csd-rx",
+      "front": "Cat-scratch node: treatment?",
+      "back": "Azithromycin 5 days speeds shrinkage; aspirate a fluctuant node; avoid incision (sinus).",
+      "sourceBlockId": "b-bart-csd-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-parinaud",
+      "front": "Parinaud oculoglandular syndrome?",
+      "back": "Conjunctivitis with a preauricular node; Bartonella henselae is a classic cause.",
+      "sourceBlockId": "b-bart-atyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-star",
+      "front": "Neuroretinitis with a macular star: think of?",
+      "back": "Bartonella henselae (cat-scratch disease).",
+      "sourceBlockId": "b-bart-atyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-ba",
+      "front": "Bacillary angiomatosis: who, stain, treatment?",
+      "back": "Advanced HIV (CD4 below 100); Warthin-Starry silver stain; erythromycin or doxycycline at least 3 months.",
+      "sourceBlockId": "b-bart-ba-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-kaposi",
+      "front": "Purple papules in advanced HIV: two causes to separate?",
+      "back": "Kaposi sarcoma (spindle cells, HHV-8) and bacillary angiomatosis (bacilli on Warthin-Starry); biopsy.",
+      "sourceBlockId": "b-bart-ba-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-peliosis",
+      "front": "Bacillary peliosis?",
+      "back": "Blood-filled cysts in liver and spleen from Bartonella in the immunocompromised.",
+      "sourceBlockId": "b-bart-ba",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-trench",
+      "front": "Trench fever?",
+      "back": "B. quintana via body lice: 5-day fever bouts, headache, shin pain, chronic bacteraemia.",
+      "sourceBlockId": "b-bart-trench",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-ie-dx",
+      "front": "Bartonella endocarditis: Duke-ISCID major criterion?",
+      "back": "IgG titre 1:800 or more against B. henselae or B. quintana (or valve PCR).",
+      "sourceBlockId": "b-bart-ie",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bart-ie-rx",
+      "front": "Bartonella endocarditis treatment?",
+      "back": "Gentamicin 2 weeks plus doxycycline 6 weeks (rifampicin if no gentamicin); surgery often needed.",
+      "sourceBlockId": "b-bart-ie-rx",
+      "kind": "manual"
+    }
+  ]
+}

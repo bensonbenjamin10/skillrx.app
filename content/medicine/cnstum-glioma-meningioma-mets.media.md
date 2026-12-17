@@ -37,3 +37,13 @@ Wave 3 light note. One topic for the chapter (pages 701 to 711). No picture plac
 13. Memantine (RTOG 0614) and hippocampal avoidance (NRG CC001).
 14. Garg and Sinha J Postgrad Med 2010;56:307-16 and Rajshekhar and Chandy Acta Neurol Scand 1997 citations;
     solitary cysticercus granuloma under 20 mm.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Fixed: Rajshekhar and Chandy source title (real title: "Validation of diagnostic criteria for solitary cerebral
+  cysticercus granuloma in patients presenting with seizures", Acta Neurol Scand 1997;96:76-81), shortened to fit
+  the 120-character limit. Garg and Sinha J Postgrad Med 2010;56:307-16 confirmed.
+- Confirmed: ASCO-SNO 2021 (no prophylaxis, levetiracetam); CNS5 glioblastoma molecular criteria and CDKN2A/B grade
+  4; Stupp doses and 14.6-month median (EF-14 20.9); Perry 2017; Nordic and NOA-08; EORTC 26101; INDIGO and FDA
+  approval Aug 2024 (age 12 and over); RTOG 9402, EORTC 26951, CATNON; RANO 2.0; JLGK0901; N0574; RTOG 0614; NRG CC001.
+- No picture; nothing to check. No contradiction with the other ch. 76-91 notes.

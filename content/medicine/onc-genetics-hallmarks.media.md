@@ -36,3 +36,24 @@ One line per level-1 section: the media it carries, or none and why. 0 pictures,
 8. ICMR consensus documents (breast, epithelial ovarian) and what they say on BRCA testing; titles as cited.
 9. Indian BRCA prevalence ("substantial minority" of selected patients); Fanconi anaemia and consanguinity.
 10. Most VUS reclassified are downgraded to benign (about 90% of reclassifications).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: hallmark table matches Hanahan and Weinberg 2011 (eight hallmarks plus two enabling characteristics);
+INN stems -ciclib (CDK inhibitors), -clax (BCL-2 inhibitors), -parib (PARP inhibitors); universal MMR testing of
+colorectal and endometrial cancers; RRSO BRCA1 35 to 40, BRCA2 40 to 45 (NCCN); Lynch colonoscopy every 1 to 2 years
+from 20 to 25 for MLH1/MSH2, later for MSH6/PMS2 (NCCN; matches `crc-polyps-screening-genetics`); ICMR ovarian cancer
+consensus document (2019): germline BRCA1/2 for all newly diagnosed ovarian cancer regardless of family history.
+Fixed:
+- Germline share "roughly 5 to 10%" changed to "about 1 in 10" (unselected panel studies 8 to 13%).
+- Testing criteria now "breast cancer at 50 or under, triple-negative at any age, or male" and "metastatic or
+  high-risk prostate" (NCCN; ASCO-SSO 2024; matches `breastca-risk-screening`), in pearl, summary and card.
+- Breast surveillance now "yearly MRI from 25, adding mammography from 30" (matches breastca note); aspirin
+  "consider" (NCCN).
+- VUS: "most VUS that are reclassified turn out benign" (about 90% of reclassifications are downgrades).
+- Table caption marks the last two rows as enabling characteristics; pearl names the four 2022 additions
+  (Hanahan, Cancer Discov 2022).
+- Two-hit question distractor C explanation tightened (homozygous germline RB1 loss is embryonic lethal).
+- India block: the ICMR claim narrowed to the ovarian document, which I could read; the breast consensus source
+  removed because I could not confirm it advises BRCA testing.
+Still open: Indian BRCA prevalence kept as "a substantial minority" (no single figure). `source.pages` ch. 71 only.

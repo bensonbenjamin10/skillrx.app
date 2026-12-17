@@ -32,3 +32,17 @@ Kept short on purpose (17 blocks, below the wave 3 range of 18 to 24), as the ta
 8. Exa-cel (Casgevy): FDA and MHRA approval 2023 for SCD and TDT; mechanism BCL11A erythroid enhancer editing.
 9. Remestemcel-L (MSC) FDA approval for paediatric steroid-refractory acute GVHD, December 2024.
 10. Lenalidomide and fludarabine reduce stem cell yield.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: autologous CD34 minimum about 2 × 10⁶/kg; BMT CTN 0201 (Anasetti NEJM 2012) more chronic GVHD with blood
+grafts; marrow preferred in aplastic anaemia; CHIP about 1.9-fold coronary risk and 0.5 to 1% a year myeloid
+neoplasm risk (Jaiswal 2014, 2017); ICMR-DBT 2017 (HSCT for haematological disorders the only routine stem cell
+therapy; all else in approved, registered trials, no charge); NDCT Rules 2019 (stem cell-derived products are new
+drugs); NexCAR19 CDSCO approval October 2023; SLET (Sangwan, Br J Ophthalmol 2012); exa-cel (MHRA Nov 2023, FDA Dec
+2023 SCD and Jan 2024 TDT; BCL11A erythroid enhancer); remestemcel-L FDA December 2024 for paediatric steroid-
+refractory aGVHD; lenalidomide and fludarabine lower yield. Consistent with `hct-stem-cell-transplant`.
+Fixed: CHIP question now gives a variant allele fraction of 6% (a 6% VAF is about 12% of cells), and the germline
+distractor explains why (germline about 50%). The CML stem cell sentence no longer implies TKIs are drugs that kill
+dividing cells.
+Still open: 17 blocks, below the wave 3 range, kept as the builder's task asked. `source.pages` ch. 96 only.

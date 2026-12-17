@@ -31,3 +31,16 @@ One line per level-1 section: the media it carries, or none and why. 0 pictures,
 8. ICI myocarditis: early, often with myositis or myasthenia, high mortality (about 25 to 50%).
 9. Ibrutinib AF; arsenic trioxide QT.
 10. National Tobacco Quitline exists under the NTCP (number not given in the note: 1800-11-2356).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Confirmed: SJLIFE (Hudson JAMA 2013) about 95% with a chronic condition by 45; ESC 2022 CTRCD grades, trastuzumab
+handling (mild and moderate continue with cardioprotection; severe pause, multidisciplinary restart), and survivor
+high-risk group with doxorubicin-equivalent 250 mg/m² or more; t-MN latencies and cytogenetics (alkylator 5 to 10
+years, -5/-7, MDS phase; topo II 1 to 3 years, KMT2A); COG v6 breast screening from 25 or 8 years after chest RT,
+whichever is later (matches `hodgkin-lymphoma` and `breastca-risk-screening`); ASCO 2018 GnRH agonist; ICI
+myocarditis early with myositis/myasthenia and high mortality; ibrutinib AF; arsenic QT; National Tobacco Quitline
+(1800-11-2356) exists, number not in note.
+Fixed: CTRCD grading now says it applies to asymptomatic dysfunction and gives the full ESC moderate definition
+(fall under 10 points to 40 to 49% with GLS fall or rising biomarkers).
+Still open: none of substance.

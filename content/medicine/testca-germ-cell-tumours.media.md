@@ -27,3 +27,14 @@ decisions fit a table and four questions).
 9. Residual mass over 1 cm resected in non-seminoma.
 10. Indian registry incidence of testicular cancer about 1 per 100,000 or less; late orchidopexy in India.
 11. Cisplatin, etoposide and bleomycin on NLEM 2022.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Fixed: stage I non-seminoma surveillance relapse "about a quarter" changed to "about 30%" (EAU 2025: about 30%
+  overall, about 50% with LVI).
+- Fixed: IGCCCG 2021 update survival restated as 5-year OS about 95% good, about 90% intermediate, about two thirds
+  poor (was "above two thirds"; reported poor-risk OS 67%).
+- Confirmed: orchidopexy by 12, at latest 18 months (EAU paediatric); marker half-lives; hCG false positives
+  (hypogonadism, marijuana per NCCN); one cycle BEP for high-risk stage I (SWENOTECA, 111); IGCCCG marker cut-offs;
+  residual mass over 1 cm resected; cisplatin, etoposide, bleomycin in NLEM 2022.
+- Accepted as stated: Indian incidence about 1 per 100,000 or less (NCRP), late orchidopexy in India.

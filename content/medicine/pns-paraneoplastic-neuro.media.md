@@ -36,3 +36,19 @@ None for this topic.
 7. EFNS 2011 tumour screening guideline (Titulaer et al.).
 8. India block: Kannoth S, Ann Indian Acad Neurol 2012 reference title and year; false-positive line blot results
    for Yo and Hu at low intensity (reported in several series, e.g. Déchelotte 2020 for blot specificity).
+
+## Review (reviewer agent, 17 Dec 2026)
+
+Checked against PNS-Care 2021 (Graus et al., Neurol Neuroimmunol Neuroinflamm 2021), Graus 2016, ASCO irAE 2021, and
+for consistency with "Paraneoplastic syndromes: hormones, blood and the neurological picture" and "Autoimmune
+encephalitis and acute encephalitis syndrome in India".
+
+- Confirmed: Verify 1 (VGCC LEMS with SCLC in about half; PNS-Care intermediate risk, matching the paraneo note); 2
+  (post-exercise increment over 100% classic, over 60% used by some labs); 4 (KLHL11 is a PNS-Care high-risk antibody,
+  seminoma); 5 (Tr/DNER with Hodgkin; recoverin with SCLC); 6 (checkpoint myasthenia with myositis and myocarditis,
+  usually within weeks to 3 months); 8 (Kannoth S. Paraneoplastic neurologic syndrome: a practical approach. Ann Indian
+  Acad Neurol 2012;15:6-12, PMC3299076).
+- Fixed: `b-pns-kinds` called GABA-B and AMPA "high" cancer risk; PNS-Care puts them at intermediate risk and the
+  sister notes say "about half". Now "GABA-B and AMPA in about half (PNS-Care intermediate risk); LGI1 rarely".
+- Still uncertain: Verify 3 (amifampridine availability in India) is not stated in the note, so nothing to fix.
+  Verify 7 (EFNS 2011) is cited only as a guideline name and is correct.

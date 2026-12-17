@@ -42,3 +42,16 @@ Licence checked in the S3 JSON: `license_code` "CC BY". 772 x 317 px; no faces, 
 9. India block: Tata Memorial Centre EBM guideline volume on bone and soft tissue tumours exists under that name;
    ICMR consensus document on soft tissue sarcoma exists; zoledronic acid in NLEM 2022; Indian denosumab biosimilars
    on the market. Bonesetter delay is widely reported but cited without a single study.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Picture checked: sha256 matches S3 file, 772 x 317 (long side over 640), licence JSON "CC BY". Source caption:
+  A proximal tibia, Codman triangle (arrows); B distal femur, sunburst (dotted arrow); matches alt and caption.
+  Caption's last sentence reworded (aggressive periosteal reaction: tumour outgrows the periosteum).
+- Trimmed 27 to 25 blocks: SRE definition folded into the radiotherapy/surgery list; ONJ pearl folded into the
+  bone-modifying agent table (new "Before and during" row); cards and q-bmet-zol re-pointed. b-bmet-labs kept so
+  q-bmet-scan does not sit under the block it teaches.
+- Confirmed: CALGB 70604, OPTIMIZE-2, ZOOM; zoledronate not below CrCl 30; denosumab 120 mg every 4 weeks, SRE delay
+  vs zoledronate (Stopeck 2010, Fizazi 2011), rebound fractures; single 8 Gy (ASTRO 2024 update); ESMO 2021 sarcoma
+  guidelines; MAP; t(11;22), t(X;18), PAX3/7-FOXO1.
+- Accepted as stated: Verify 9 (Tata Memorial and ICMR document names, Indian biosimilars, bonesetter delay).

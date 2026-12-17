@@ -38,3 +38,14 @@ Wave 3 light grouped note. `topic.chapter` 85. `source.pages` is 673 to 675 (ch.
 13. EV-302 (Powles, NEJM 2024): enfortumab vedotin plus pembrolizumab first line.
 14. M. bovis pyrazinamide resistance; BCG infection regimen isoniazid, rifampicin, ethambutol; BCG withheld for 2 weeks after traumatic catheterisation.
 15. INDEX-TB 2016 guideline title.
+
+## Review (reviewer agent, 17 Dec 2026)
+
+- Fixed: guideline label now "AUA/SUFU Guideline on Microhematuria, 2020, amended 2025" (amendment published
+  Feb 2025, J Urol; 3 RBC/hpf threshold unchanged).
+- Confirmed: subtype shares and triad under 10%; SMARCB1-deficient renal medullary carcinoma (WHO 2022); KEYNOTE-564
+  OS (Choueiri, NEJM 2024); CARMENA (NEJM 2018); belzutifan 2021 (VHL) and Dec 2023 (advanced RCC); EAU 2025 BCG
+  maintenance (1 year intermediate, 1 to 3 years high risk) and contraindications; Galsky cisplatin criteria;
+  NIAGARA and EV-302 (NEJM 2024); M. bovis pyrazinamide resistance and HRE regimen; INDEX-TB 2016 title.
+- Still uncertain: sickle-trait link to renal medullary carcinoma "in India's tribal belts" is inference from trait
+  prevalence; Indian case numbers are small. Left as worded (it says the tumour matters where trait is common).
