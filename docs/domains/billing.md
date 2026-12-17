@@ -141,8 +141,10 @@ reaches the limit as it saves its place or answers.
   for the furthest block reached, to cap a beat's stop) and `READING_ALLOWANCE` (path asks `ReadingAccessService`
   what a doctor may read in a day: `{ entitled, freeMinutesPerDay }`. "Your weeks", ADR-0018, uses it so a doctor on
   free reading cannot set a day longer than they can read, and such a day is laid at their limit: `path.md`, "Your
-  weeks"). No context imports another for these; billing reads path's core module (zone, taster) and content's
-  `AnswerKeyService` (block order).
+  weeks"; and `metering(doctorId)`, R1-186: one read of the doctor's plan, then a predicate per note by the gate's own
+  rule, none metered with a plan, else all but the taster, which the Library puts on every row as `metered`:
+  `path.md`, "The Library at full-book scale"). No context imports another for these; billing reads path's core
+  module (zone, taster) and content's `AnswerKeyService` (block order).
 - **Listening (R1-25 P4; server plan §4, v2 M3 and M4; ADR-0028).** Listening counts by clock time, the same as reading:
   - **Listen beats.** The app sends a beat with `mode: 'listen'` every 30 s while audio plays, screen on or off (the
     reader's "moved in the last two minutes" rule does not apply; that is the app's). `blockId` is the block of the

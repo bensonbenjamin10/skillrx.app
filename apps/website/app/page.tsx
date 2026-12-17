@@ -10,7 +10,9 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = pageMetadata(HOME_META);
 
-export default async function Page() {
+/** `?stage=` is a "Where you stand" door followed without script: the plan card opens on that stage. */
+export default async function Page({ searchParams }: { searchParams: Promise<{ stage?: string | string[] }> }) {
   const config = readConfig();
-  return <HomePage config={config} source={apiSource(config.apiUrl)} now={new Date()} signedIn={await signedInHint()} />;
+  const { stage } = await searchParams;
+  return <HomePage config={config} source={apiSource(config.apiUrl)} now={new Date()} signedIn={await signedInHint()} stage={stage} />;
 }

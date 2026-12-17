@@ -1,26 +1,31 @@
-.hero { background: var(--paper); padding: 40px 0 48px; }
-@media (min-width: 600px) { .hero { padding: 64px 0 88px; } }
-@media (min-width: 1024px) { .hero { padding: 80px 0 96px; } }
-@media (min-width: 1280px) { .hero { padding: 80px 0 112px; } }
+/* The hero sits on paper with a margin rule down its left, as a notebook page (brand board v1). */
+.hero { position: relative; background: var(--paper); border-bottom: 1px solid var(--page-border); padding: 40px 0 48px; }
+.hero::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 10px; border-left: 1.5px solid var(--margin-rule);
+  pointer-events: none;
+}
+@media (min-width: 600px) { .hero { padding: 56px 0 64px; } .hero::before { left: 16px; } }
+@media (min-width: 1024px) { .hero { padding: 40px 0 72px; } .hero::before { left: max(16px, calc(50% - 640px)); } }
 
-.grid { display: flex; flex-direction: column; gap: 28px; }
+.grid { position: relative; display: flex; flex-direction: column; gap: 36px; }
 @media (min-width: 600px) { .grid { gap: 40px; } }
 @media (min-width: 1024px) { .grid { flex-direction: row; align-items: center; gap: 48px; } }
-@media (min-width: 1280px) { .grid { gap: 72px; } }
+@media (min-width: 1280px) { .grid { gap: 64px; } }
 
-.copy { display: flex; flex-direction: column; gap: 20px; flex: 1 1 0; min-width: 0; }
-@media (min-width: 600px) { .copy { gap: 24px; } }
+.copy { display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0; }
+@media (min-width: 600px) { .copy { gap: 20px; } }
 
 .title {
-  font-family: var(--font-head), sans-serif; font-weight: 600; line-height: 1.05; letter-spacing: -.025em;
-  color: var(--ink); text-wrap: balance; font-size: 38px;
+  font-family: var(--font-head), sans-serif; font-weight: 700; line-height: 1.06; letter-spacing: -.02em;
+  color: var(--ink); font-size: 36px;
 }
-@media (min-width: 600px) { .title { font-size: 50px; } }
-@media (min-width: 1024px) { .title { font-size: clamp(48px, 4.9vw, 58px); max-width: 10em; } }
-@media (min-width: 1280px) { .title { font-size: 64px; } }
+/* "until it." never strands "it." alone. */
+.keep { white-space: nowrap; }
+/* The second sentence starts its own line, as on the boards, from the tablet up. */
+@media (min-width: 600px) { .title { font-size: 52px; } .line { display: block; } }
+@media (min-width: 1024px) { .title { font-size: clamp(44px, 4.2vw, 52px); } }
 
-.lede { font-size: 17px; line-height: 1.55; color: var(--text); max-width: 620px; text-wrap: pretty; }
-@media (min-width: 600px) { .lede { font-size: 20px; } }
+.lede { font-size: 16.5px; line-height: 1.55; color: var(--text); max-width: 560px; text-wrap: pretty; }
+@media (min-width: 600px) { .lede { font-size: 18px; } }
 
-.signoff { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--muted); }
-.tick { flex: none; margin-top: 1px; color: var(--teal); }
+.signoff { display: flex; align-items: center; gap: 10px; font-size: 14.5px; line-height: 1.4; color: var(--text); }

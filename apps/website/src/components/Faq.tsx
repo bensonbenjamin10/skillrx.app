@@ -5,7 +5,8 @@ import ui from './ui.module.css';
 
 /**
  * The questions: native disclosure rows, so they open with a keyboard and without script. The first one is
- * open, as on the boards. "SkillRx" in a question gets the teal "Rx" like every other mention of the name.
+ * open, as on the boards. "SkillRx" in a question is plain text (brand board v1: teal only for the Rx mark, the wordmark's
+ * "Rx" and one call to act per view).
  */
 interface Props {
   /** Only the questions with an answer today (`answerable`). */
@@ -31,7 +32,7 @@ export function Faq({ items, title = 'What doctors ask us', inner = false, white
           {items.map((q, i) => (
             <details key={q.id} className={styles.item} open={i === 0}>
               <summary className={styles.question}>
-                <span>{q.question.split('SkillRx').flatMap((part, j) => (j ? [<NameRx key={j} />, part] : [part]))}</span>
+                <span>{q.question}</span>
                 <Icon name="plus" size={22} className={styles.plus} />
                 <Icon name="minus" size={22} className={styles.minus} />
               </summary>
@@ -44,8 +45,3 @@ export function Faq({ items, title = 'What doctors ask us', inner = false, white
   );
 }
 
-const NameRx = () => (
-  <>
-    Skill<span className={styles.rx}>Rx</span>
-  </>
-);
