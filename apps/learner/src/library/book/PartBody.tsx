@@ -78,7 +78,7 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
       {/* A filter with nothing in it shows its panel alone (LibStates). */}
       {empty ? null : (
         <InkCountsContext.Provider value={inkCounts}>
-          <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />
+          <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} onCovered={onToday} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />
         </InkCountsContext.Provider>
       )}
       <PartFoot part={part} onPart={onPart} />

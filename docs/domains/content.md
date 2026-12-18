@@ -651,7 +651,8 @@ How to draft one is `docs/agents/content-drafting.md`; how to plan and source it
     "order": 1,                                 // position in the chapter
     "highYield": true,
     "segments": [{ "segment": "resident", "minutes": 15 }, { "segment": "pg", "minutes": 10 }],
-    "aliases": ["FUO", "PUO"]                   // optional: other names a doctor types in the Library's Find (rule 10)
+    "aliases": ["FUO", "PUO"],                  // optional: other names a doctor types in the Library's Find (rule 10)
+    "alsoCovers": [21]                          // optional: other chapters of the book this note covers (rule 12)
   },
   "source": { "pages": { "from": 134, "to": 140 }, "guidelines": ["ICMR 2024", "NTEP 2025"] },
   "drafting": { "model": "gemini-2.5-pro", "draftedAt": "2026-12-10T09:00:00Z", "reviewModel": "gemini-2.5-pro" },
@@ -886,6 +887,17 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
     moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
 11. Concepts (R1-20): see "Concepts" above (declared block, definition, links only in blocks and sparse, a concept named
     once per question). A concept another live note teaches is refused at sign-off, not at import.
+12. `topic.alsoCovers` (optional, R1-215, Benson 18 Dec 2026): other chapters of the same book that this note covers,
+    by number, 1 to 12 of them: one note for short related chapters (Harrison's 21e has 81 such chapters,
+    `content/chapter-maps/book-run/grouped-chapters.md` in the project files). The document rules refuse the note's
+    own chapter and a number listed twice. Content checks the rest when the note is validated, imported, replaced and
+    signed off (`placement.ts`, `Catalogue.coverage`): each chapter is in the book, and no OTHER note's live version or
+    draft covers it already (one chapter, one covering note). A chapter that later gets a note of its own is simply
+    shown with it: the cover is not refused, and the Library prefers the chapter's own notes. Like aliases, the field is
+    additive (no hash moves without it) and stored in the version's summary `meta`, so lists read it without opening
+    the document: `BookMap` topics carry `alsoCovers` (the planner's `tocOfBook` and the reader's `BookToc` drop it),
+    and `GET /v1/admin/content/books/:slug/contents` lists each chapter's `coveredBy` (slug and live/draft), which the
+    connector's `get_book_contents` shows in its Notes column ("Covered in <slug>").
 
 ### Additive fields
 

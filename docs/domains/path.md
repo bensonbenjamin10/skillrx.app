@@ -906,6 +906,14 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
 - **Counts** (`LibraryCounts`, on the book, each part and each section): `notes`, `read`, `highYield`,
   `highYieldRead`, `chapters`, `chaptersWithNotes`. "To read" is `notes - read`; with High yield on,
   `highYield - highYieldRead`. The filter chips need nothing more from the server.
+- **A covered chapter** (R1-215): a chapter with no live note of its own that a live note lists in `topic.alsoCovers`
+  (content rule 12). A part's chapter carries `coveredBy` (the note's slug, title, chapter, part and minutes) and no
+  `nearest`; Find's contents carry `coveredBy` (a slug) and no `nearest`, and `findInLibrary` lists the covering note
+  for the chapter (`chapter` the covered one, `inChapter: true`, so the row reads "In Ch 2 · Promoting Good Health"),
+  each note once by its best match. `chaptersWithNotes` counts covered chapters. Should two live notes still name one
+  chapter, the first in book order covers it. The app draws it as its own row in the part ("Covered in: <note>",
+  opening that note), never joined into a run of chapters with no note; like a run it hides under a filter. Path and
+  Today are unchanged: plans are laid over notes, never over empty chapters.
 - **A note row** (`LibraryNoteRow`) is the Library's note plus `highYield`, `aliases`, and the book's `part` and
   `section` numbers (the inherited `sections` are the note's own headings).
 - **Metered** (`LibraryNoteRow.metered`, R1-186, for the daily-limit screens, D-89): billing's answer, per row, to
