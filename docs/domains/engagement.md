@@ -139,6 +139,15 @@ without one the daily reminder goes as usual, on WhatsApp too when she chose it 
   to do today, the win goes alone as a push: "Part 2 done: Infectious diseases" / "You read all 18 notes in it. Next:
   Acute kidney injury." (row `kind` `win`). Said the next day at her reminder time (one message a day; a part finished
   after the reminder still counts). A win on a day nothing could go (paused, away) is not kept for later.
+- **Rx's line (R1-214, ADR-0030; `domain/line.ts`, `service/rx-lines.service.ts`)**: the reminder's and the
+  comeback's push body may carry a line in Rx's voice. The model writes up to 8 templates per kind of day (24 shapes:
+  reminder or comeback, with or without a name, topic, cards, streak; never a doctor's values), once a UTC day per
+  process, in the background (`warm` at each tick, never awaited). The checker keeps a template only if every word is
+  on the `WORDS` allowlist, it names each of the shape's facts exactly once and nothing else, and it fits 110
+  characters; the server fills every fact. `NUDGE_AI_LINES`: `shadow` (default) writes and logs templates
+  (`NUDGE_LINE_TEMPLATE` with words and id) and sends the fixed words; `on` sends lines; `off` asks nothing. Any gap
+  (not written yet, failed, nothing kept, too long for the push) gives the fixed words. Each send logs `line` = the
+  template id or `fixed`. A streak win in front means the line leaves the streak out.
 - Both go only to a doctor with the daily reminder set (its time is when they go); with the reminder off, path keeps
   no time and nothing goes.
 

@@ -35,6 +35,8 @@ export interface NudgeInput {
   reachable: boolean;
   whatsapp: boolean;
   name: string | null;
+  /** Rx's line for the reminder or comeback push (R1-214), filled and checked; null or absent: the fixed words. */
+  line?: string | null;
 }
 
 export interface Nudge {
@@ -48,10 +50,15 @@ export interface Nudge {
 /** The day's nudge, or null when nothing goes (nothing to do and no win to tell). */
 export function nudgeOf(i: NudgeInput): Nudge | null {
   const pushes = i.push && i.reachable;
-  if (pushes && i.comeback && COMEBACK_DAYS.includes(i.away)) return i.work ? { kind: 'comeback', push: comebackText(i.work), whatsapp: false } : null;
+  if (pushes && i.comeback && COMEBACK_DAYS.includes(i.away)) {
+    if (!i.work) return null;
+    const fixed = comebackText(i.work);
+    return { kind: 'comeback', push: i.line ? { ...fixed, body: i.line } : fixed, whatsapp: false };
+  }
   const win = i.wins && pushes ? i.win : null;
   if (i.work) {
-    const push = i.push ? pushText(i.name, i.work) : null;
+    const fixed = i.push ? pushText(i.name, i.work) : null;
+    const push = fixed && i.line ? { ...fixed, body: i.line } : fixed;
     return { kind: 'reminder', push: push && win ? { ...push, body: `${winTitle(win)}. ${push.body}` } : push, whatsapp: i.whatsapp };
   }
   return win ? { kind: 'win', push: { title: winTitle(win), body: winBody(win, i.next) }, whatsapp: false } : null;
