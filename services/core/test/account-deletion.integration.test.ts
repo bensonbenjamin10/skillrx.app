@@ -38,8 +38,8 @@ const NAME = `Asha Deleteme${run}`;
 const KEPT = ['billing.checkouts', 'billing.entitlements', 'billing.payment_events', 'identity.erasures'];
 
 const pushed: PushMessage[] = [];
-const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true })))) };
-const fakeWhatsApp: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true }) };
+const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true })))), receipts: () => Promise.resolve(new Map()) };
+const fakeWhatsApp: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true }), readStatus: () => null };
 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;

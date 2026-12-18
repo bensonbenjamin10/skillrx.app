@@ -12,6 +12,7 @@ import { AWAY, NOTHING_TO_DO, settle, type Settlement } from '../domain/outcome'
 import { planDue, windowTimes } from '../domain/schedule';
 import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders';
 import { NudgeGate } from './nudge-gate.service';
+import { ReceiptStamps } from './receipt-stamps.service';
 import { StudiedStamps } from './studied.service';
 
 /**
@@ -86,6 +87,7 @@ export class RemindersService {
     @Inject(ReminderDeliveryService) private readonly delivery: ReminderDeliveryService,
     @Inject(NudgeGate) private readonly gate: NudgeGate,
     @Inject(StudiedStamps) private readonly studied: StudiedStamps,
+    @Inject(ReceiptStamps) private readonly receipts: ReceiptStamps,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -131,6 +133,8 @@ export class RemindersService {
     }
     // "Studied within 6 hours" is stamped while each message's window is open (R1-211); never fails the tick.
     await this.studied.sweep(now);
+    // What the providers said became of each message (Expo receipts, Twilio callbacks); never fails the tick.
+    await this.receipts.sweep(now);
     const left = todo.length - Math.min(done, batch.length);
     // Error level: a backlog means doctors get their reminder late (up to two hours), the signal to add a worker.
     if (left > 0)
@@ -213,8 +217,8 @@ export class RemindersService {
       now,
     );
     const ready = prepared.filter((r): r is Ready => r !== null && sending.has(r.id));
-    const pushed = await this.push(ready.filter((r) => r.sub.push));
-    const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r));
+    const pushed = await this.push(ready.filter((r) => r.sub.push), now);
+    const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r, now));
     const outcomes = ready.map((r, n) => ({ r, s: settle(r.sub.push ? (pushed.get(r.sub.doctorId) ?? 'PUSH_UNAVAILABLE') : null, whatsapp[n] ?? null) }));
     await mapLimit(outcomes, PARALLEL, async ({ r, s }) => {
       await this.store.settle(r.id, s, now);
@@ -223,22 +227,22 @@ export class RemindersService {
     });
   }
 
-  private async push(items: readonly Ready[]): Promise<Map<string, DeliveryOutcome>> {
+  private async push(items: readonly Ready[], now: Date): Promise<Map<string, DeliveryOutcome>> {
     if (!items.length) return new Map();
     try {
       // The message id rides along (`data.m`): a tap tells the server which message opened the app.
-      return await this.delivery.push(items.map((r) => ({ doctorId: r.sub.doctorId, ...pushText(r.name, r.work), url: '/today', ref: r.id })));
+      return await this.delivery.push(items.map((r) => ({ doctorId: r.sub.doctorId, ...pushText(r.name, r.work), url: '/today', ref: r.id })), now);
     } catch (e) {
       log.error('REMINDER_PUSH_FAILED', e instanceof Error ? e.message : String(e));
       return new Map(items.map((r) => [r.sub.doctorId, 'PUSH_UNAVAILABLE' as const]));
     }
   }
 
-  private async whatsapp(r: Ready): Promise<string | null> {
+  private async whatsapp(r: Ready, now: Date): Promise<string | null> {
     if (!r.sub.whatsapp) return null;
     if (!r.phone) return 'NO_PHONE';
     try {
-      return await this.delivery.whatsapp(r.phone, whatsappVariables(r.name, r.work, `${this.webLink}?m=${r.id}`));
+      return await this.delivery.whatsapp({ doctorId: r.sub.doctorId, phone: r.phone, variables: whatsappVariables(r.name, r.work, `${this.webLink}?m=${r.id}`), ref: r.id }, now);
     } catch (e) {
       log.error('REMINDER_WHATSAPP_FAILED', e instanceof Error ? e.message : String(e));
       return 'WHATSAPP_UNAVAILABLE';

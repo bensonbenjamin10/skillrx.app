@@ -32,6 +32,7 @@ const fakePush: PushPort = {
     pushed.push(...ms);
     return Promise.resolve(ms.map((m) => (m.to.includes('dead') ? { ok: false, code: 'DEVICE_NOT_REGISTERED' } : { ok: true })));
   },
+  receipts: () => Promise.resolve(new Map()),
 };
 const whatsapped: Array<{ phone: string; variables: Record<string, string> }> = [];
 const fakeWhatsApp: WhatsAppPort = {
@@ -39,6 +40,7 @@ const fakeWhatsApp: WhatsAppPort = {
     whatsapped.push({ phone: p, variables: { ...variables } });
     return Promise.resolve({ ok: true });
   },
+  readStatus: () => null,
 };
 
 let app: NestFastifyApplication; // replica A, with WhatsApp configured

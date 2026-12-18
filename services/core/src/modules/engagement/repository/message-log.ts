@@ -6,6 +6,9 @@ export interface MessageCounts {
   count: number;
   byPush: number;
   byWhatsapp: number;
+  /** Of those, the provider said it reached the device (push) or the number (WhatsApp). */
+  pushDelivered: number;
+  whatsappDelivered: number;
   opened: number;
   studied: number;
   /** Settled less than 6 hours before the report's moment: their "studied" may still be stamped. */
@@ -31,6 +34,11 @@ export interface MessageLog {
   openWindows(since: Date, limit: number): Promise<OpenWindow[]>;
   /** Stamps each message's first study moment seen (only where none is stamped). */
   stampStudied(items: ReadonlyArray<{ id: string; at: Date }>): Promise<void>;
+  /**
+   * Stamps what a provider said became of a message on one channel: DELIVERED wins over any failure (one of her
+   * devices got it); otherwise the first failure heard is kept. Ids that are not messages are ignored.
+   */
+  stampReceipts(items: ReadonlyArray<{ id: string; channel: 'push' | 'whatsapp'; outcome: string }>): Promise<void>;
   /** The messages settled in `[from, to)`, counted per kind, status and code (`recent`: settled after `recentFrom`). */
   counts(from: Date, to: Date, recentFrom: Date): Promise<MessageCounts[]>;
 }

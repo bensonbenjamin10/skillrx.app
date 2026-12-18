@@ -12,6 +12,8 @@ export interface CountedGroup {
   count: number;
   byPush: number;
   byWhatsapp: number;
+  pushDelivered: number;
+  whatsappDelivered: number;
   opened: number;
   studied: number;
   recent: number;
@@ -27,7 +29,7 @@ export function studiedMoment(sentAt: Date, lastActive: Date | undefined): Date 
   return t >= sentAt.getTime() && t < sentAt.getTime() + STUDIED_WITHIN_MS ? lastActive : null;
 }
 
-const empty = (kind: NudgeKind): NudgeKindReport => ({ kind, sent: 0, byPush: 0, byWhatsapp: 0, opened: 0, studiedWithin6h: 0, recent: 0, failed: 0, skipped: {} });
+const empty = (kind: NudgeKind): NudgeKindReport => ({ kind, sent: 0, byPush: 0, byWhatsapp: 0, pushDelivered: 0, whatsappDelivered: 0, opened: 0, studiedWithin6h: 0, recent: 0, failed: 0, skipped: {} });
 
 /** The counts per kind, every kind listed in the rule's order, from the log's groups. */
 export function reportOf(groups: readonly CountedGroup[]): NudgeKindReport[] {
@@ -41,6 +43,8 @@ export function reportOf(groups: readonly CountedGroup[]): NudgeKindReport[] {
     r.sent += g.count;
     r.byPush += g.byPush;
     r.byWhatsapp += g.byWhatsapp;
+    r.pushDelivered += g.pushDelivered;
+    r.whatsappDelivered += g.whatsappDelivered;
     r.opened += g.opened;
     r.studiedWithin6h += g.studied;
     r.recent += g.recent;
