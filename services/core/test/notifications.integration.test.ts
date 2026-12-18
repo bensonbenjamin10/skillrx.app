@@ -6,6 +6,7 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { TwilioWhatsAppAdapter, twilioSignature } from '../src/adapters/twilio/twilio-whatsapp.adapter';
 import { RemindersService } from '../src/modules/engagement';
+import { NotificationsService } from '../src/modules/engagement/service/notifications.service';
 import { NudgeReportService } from '../src/modules/engagement/service/nudge-report.service';
 import { PUSH, WHATSAPP, type PushPort, type WhatsAppPort, type WhatsAppResult } from '../src/modules/messaging';
 import { buildTestApp } from '../src/test-app';
@@ -81,7 +82,7 @@ beforeAll(async () => {
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [phone(0)], LEARNER_WEB_URL: 'https://app.example.test' }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: whatsappPort }]);
-  for (const [n, key] of ['asha', 'binu', 'early', 'ticked', 'twilio'].entries()) await make(key, n + 1);
+  for (const [n, key] of ['asha', 'binu', 'early', 'ticked', 'twilio', 'endsAt', 'skips'].entries()) await make(key, n + 1);
   // A published note in the doctors' book, so Today has something and the tick sends.
   const admin = await make('admin', 0);
   const book = `notif-book-${run}`;
@@ -129,8 +130,11 @@ describe('Me → Notifications (R1-212)', () => {
     const day = await call('POST', '/v1/engagement/pause', { for: 'day' }, d.access);
     expect(day.status).toBe(200);
     const until = Date.parse(day.json!.pausedUntil as string);
+    // At her reminder time a day or more away, or on the hour with no reminder (domain/pause.test.ts has the cases).
     expect(until - before).toBeGreaterThanOrEqual(24 * 3_600_000 - 5_000);
-    expect(until - before).toBeLessThanOrEqual(24 * 3_600_000 + 5_000);
+    expect(until - before).toBeLessThanOrEqual(48 * 3_600_000 + 5_000);
+    // Binu has no reminder yet: on the hour in her zone.
+    expect(hhmm(new Date(until), TZ).endsWith(':00')).toBe(true);
     const week = await call('POST', '/v1/engagement/pause', { for: 'week' }, d.access);
     expect(Date.parse(week.json!.pausedUntil as string) - before).toBeGreaterThan(6 * 24 * 3_600_000);
     expect((await call('POST', '/v1/engagement/pause', { for: 'month' }, d.access)).status).toBe(400);
@@ -199,6 +203,30 @@ describe('Me → Notifications (R1-212)', () => {
     expect(whatsapped).toContain(d.phone);
     expect((await call('GET', '/v1/engagement/notifications', undefined, d.access)).json).toMatchObject({ reminder: { ...reminder, whatsapp: false }, whatsappStopped: true });
   });
+  it('a pause skips the reminders inside it, and the reminder due at its end is sent', async () => {
+    const pauses = app.get(NotificationsService);
+    const due = new Date(T0.getTime() - 5 * MIN);
+    const reminder = { time: hhmm(due, calm), timezone: calm, push: true, whatsapp: false };
+    for (const d of [doctors.endsAt!, doctors.skips!]) {
+      await call('PUT', '/v1/engagement/notifications', { reminder }, d.access);
+      await sql`update path.profiles set reminder_set_at = now() - interval '3 days' where doctor_id = ${d.id}`;
+      expect((await call('POST', '/v1/messaging/devices', { platform: 'android', token: `ExponentPushToken[notif${run}${d.id.slice(0, 8)}]` }, d.access)).status).toBeLessThan(300);
+    }
+    // Paused a day and an hour before today's reminder: the first reminder a day away is today's, so it comes.
+    const ends = await pauses.pause(doctors.endsAt!.id, { for: 'day' }, new Date(due.getTime() - 25 * 60 * MIN));
+    expect(Date.parse(ends.pausedUntil!)).toBe(due.getTime());
+    // Paused a minute less than a day before it: today's reminder falls inside the pause, tomorrow's is the end.
+    const skips = await pauses.pause(doctors.skips!.id, { for: 'day' }, new Date(due.getTime() - 24 * 60 * MIN + MIN));
+    expect(Date.parse(skips.pausedUntil!)).toBe(due.getTime() + 24 * 60 * MIN);
+    await app.get(RemindersService).tick(T0);
+    expect((await sql`select status from engagement.reminders where doctor_id = ${doctors.endsAt!.id}`)[0]).toMatchObject({ status: 'sent' });
+    expect(await sql`select 1 from engagement.reminders where doctor_id = ${doctors.skips!.id}`).toHaveLength(0);
+    // Moving the reminder while paused moves the end to the new time on the day it was to end (review M1).
+    const later = { ...reminder, time: hhmm(new Date(due.getTime() + 60 * MIN), calm) };
+    const moved = (await call('PUT', '/v1/engagement/notifications', { reminder: later }, doctors.skips!.access)).json!;
+    expect(Date.parse(moved.pausedUntil as string)).toBe(due.getTime() + 25 * 60 * MIN);
+  });
+
   it('the report counts who switched each kind off in the window and is still off, and STOP replies', async () => {
     expect(await reply(doctors.early!.phone, 'STOP')).toBe(204);
     const r = await app.get(NudgeReportService).report(1);
