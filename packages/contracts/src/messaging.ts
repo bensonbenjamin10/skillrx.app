@@ -22,6 +22,14 @@ export const PushDevice = z.object({ id: z.uuid(), platform: PushPlatform, regis
 export const PushDeviceResponse = z.object({ device: PushDevice });
 export type PushDeviceResponse = z.infer<typeof PushDeviceResponse>;
 
+/**
+ * Twilio's delivery status for one WhatsApp message (R1-211 part 2): form fields (MessageSid, MessageStatus, ErrorCode,
+ * AccountSid, ...) signed by X-Twilio-Signature. No doctor token; the adapter checks the signature. 204 when read.
+ */
+export const WhatsAppStatusBody = z.record(z.string(), z.string());
+
 export const messagingRoutes = {
+  // Twilio's callbacks are about 1 KB: 16 KiB is plenty, and keeps an unsigned flood cheap.
+  whatsappStatus: route({ method: 'POST', path: '/v1/messaging/whatsapp/status', body: WhatsAppStatusBody, response: z.null(), bodyLimit: 16 * 1024 }),
   registerPushDevice: route({ method: 'POST', path: '/v1/messaging/devices', body: RegisterPushDeviceBody, response: PushDeviceResponse, auth: true }),
 } as const;

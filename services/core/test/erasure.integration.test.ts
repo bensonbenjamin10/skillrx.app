@@ -125,6 +125,7 @@ const TABLES: Record<string, Entry> = {
   'engagement.waitlist': stays('none', "the website's \"Tell me when it opens\" list (ADR-0022): numbers typed by visitors with no account, sealed, never linked to a doctor; a number leaves from the site, and a deleted doctor's number by PHONE_ERASERS as the erasure begins (account-deletion narrative, steps 8, 9 and 12)", 'id phone_key phone_sealed specialty_id consent_version created_at notified_at'),
   'engagement.waitlist_counts': stays('none', "the website waitlist's counts for a day (ADR-0022): under hashes, deleted once the day is over", 'day kind key count'),
   'messaging.push_devices': erased("their installs' push tokens", (d) => ({ doctor_id: d.id, platform: 'android', token: `ExponentPushToken[${d.tag}]` })),
+  'messaging.deliveries': erased('what became of each message sent to them', (d) => ({ doctor_id: d.id, channel: 'push', provider_id: `tk-${d.tag}`, token: `ExponentPushToken[${d.tag}]`, sent_at: NOW })),
 
   'ops.mcp_clients': stays('none', "an AI app that registered itself with the admin connector: the app's name and its return addresses", 'id client_name redirect_uris created_at'),
   'ops.mcp_authorizations': erased("an admin's sign-in to the connector", (d) => ({ id: d.auth, client_id: CLIENT, redirect_uri: 'https://example.com/cb', code_challenge: 'c', expires_at: LATER, doctor_id: d.id })),

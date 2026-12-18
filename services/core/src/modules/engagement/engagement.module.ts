@@ -23,6 +23,7 @@ import { DrizzleMessageLog } from './repository/message-log.repository';
 import { NudgeGate } from './service/nudge-gate.service';
 import { OpensService } from './service/opens.service';
 import { NudgeReportService } from './service/nudge-report.service';
+import { ReceiptStamps } from './service/receipt-stamps.service';
 import { StudiedStamps } from './service/studied.service';
 
 /**
@@ -42,6 +43,7 @@ import { StudiedStamps } from './service/studied.service';
     OpensService,
     NudgeReportService,
     StudiedStamps,
+    ReceiptStamps,
     { provide: NUDGE_SETTINGS, useClass: DrizzleNudgeSettings },
     { provide: MESSAGE_LOG, useClass: DrizzleMessageLog },
     EngagementEraser,

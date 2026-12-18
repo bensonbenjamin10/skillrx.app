@@ -8,7 +8,7 @@ to send and **when**; messaging delivers (`docs/domains/messaging.md`). Decision
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at`, `kind` (`reminder` · `comeback` · `win`), `opened_at`, `studied_at` | One row per doctor and reading day on which a nudge came due; unique `(doctor_id, reading_day)`, which is also the "one message a day" rule across kinds. The row's `id` is the **message id** every link carries; `opened_at` is the first open from it; `studied_at` her first study seen within 6 hours after it (stamped by the tick). `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`; 0061 adds `kind`, `opened_at`, `studied_at` and `reminders_settled_idx` (and learning's `recall_answers_doctor_at_idx` for the last-study lookup). |
+| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at`, `kind` (`reminder` · `comeback` · `win`), `opened_at`, `studied_at`, `push_receipt`, `whatsapp_receipt` | One row per doctor and reading day on which a nudge came due; unique `(doctor_id, reading_day)`, which is also the "one message a day" rule across kinds. The row's `id` is the **message id** every link carries; `opened_at` is the first open from it; `studied_at` her first study seen within 6 hours after it (stamped by the tick). `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`; 0061 adds `kind`, `opened_at`, `studied_at` and `reminders_settled_idx` (and learning's `recall_answers_doctor_at_idx` for the last-study lookup); 0062 adds `push_receipt` and `whatsapp_receipt` (with messaging's `deliveries`). |
 | `engagement.nudge_settings` | `doctor_id` (PK), `paused_until`, `comeback`, `wins`, `last_open_at`, `updated_at` | One row per doctor, made on the first write (R1-211, migration 0061). No row: not paused, every nudge on, never seen opening the app. `comeback` and `wins` are read from R1-213; the screen that sets the pause and the switches is R1-212. |
 
 | `engagement.waitlist` | `id`, `phone_key`, `phone_sealed`, `specialty_id`, `consent_version` (date), `created_at`, `notified_at` | The website's "Tell me when it opens" list (ADR-0022). One row per number and specialty; unique `(phone_key, specialty_id)`. Not a doctor's row. Generated migration 0043. |
@@ -116,13 +116,21 @@ pause and the comeback and wins switches are set from Me → Notifications (R1-2
 | Route | Who | Body / query | Answer |
 | --- | --- | --- | --- |
 | `POST /v1/engagement/opens` | doctor | `{message?: uuid}` | 204. Records `last_open_at` (never moved back), and marks `opened_at` on that message the first time, only when it is hers and is `sending` or `sent` (its link is out from `sending`); any other id changes nothing and answers the same. The app calls it on each signed-in start and return to the foreground (at most every 10 minutes), on a push tap with `data.m`, and on the web with the link's `?m=` (then taken off the address) |
-| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Counted in the database over the whole window, per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code (a skipped day is a row too: `NOTHING_TO_DO`, `AWAY`, `NO_CHANNEL`; a paused day leaves no row and is not counted); `from`, `to`. The connector's `nudge_report` |
+| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Counted in the database over the whole window, per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `pushDelivered` (Expo passed it to Apple or Google), `whatsappDelivered` (WhatsApp delivered it to her number), `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code (a skipped day is a row too: `NOTHING_TO_DO`, `AWAY`, `NO_CHANNEL`; a paused day leaves no row and is not counted); `from`, `to`. The connector's `nudge_report` |
 
 **How we know it works.** "Studied within 6 hours": at the end of every tick, `StudiedStamps.sweep` takes the sent
 messages whose 6 hours are still open and unstamped (oldest first, at most 5,000) and stamps `studied_at` with the
 doctor's latest study moment when it falls in `[sent, sent + 6 h)`. Read while the window is open, so a later read of
 the same note (which overwrites its saved place) cannot hide it. A failure is logged (`NUDGE_STUDIED_FAILED`) and tried
-again the next minute. Code: `domain/away.ts`, `domain/report.ts`,
+again the next minute.
+
+**Receipts (part 2).** Then `ReceiptStamps.sweep` asks messaging to read Expo's receipts (`DeliveryReceiptsService.sweep`,
+at most every 5 minutes) and takes the settled deliveries not yet handed back (at most 2,000 a tick): each stamps
+`push_receipt` or `whatsapp_receipt` on the message its `ref` names. `DELIVERED` wins over a failure (one of her phones
+got it); otherwise the first failure heard stays. `NO_RECEIPT` is no answer in time (Expo 24 hours, WhatsApp 3 days).
+Stamping is idempotent, so a hand-back that comes twice changes nothing. A failure is logged (`NUDGE_RECEIPTS_FAILED`):
+the stamping is tried again the next minute, the read of Expo's receipts after 5. Code: `domain/away.ts`, `domain/report.ts`,
+`service/receipt-stamps.service.ts`,
 `service/nudge-gate.service.ts`, `service/opens.service.ts`, `service/nudge-report.service.ts`, `service/studied.service.ts`,
 `repository/nudge-settings*.ts`, `repository/message-log*.ts`.
 

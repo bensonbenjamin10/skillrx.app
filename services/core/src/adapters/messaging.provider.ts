@@ -1,4 +1,5 @@
 import type { Provider } from '@nestjs/common';
+import { routes } from '@skillrx/contracts';
 import { ENV, type Env } from '../config/env';
 import { PUSH, WHATSAPP, type PushPort, type WhatsAppPort } from '../modules/messaging';
 import { log } from '../platform/log';
@@ -10,11 +11,15 @@ export const pushFor = (env: Env): PushPort => new ExpoPushAdapter(env.EXPO_ACCE
 
 /**
  * Twilio WhatsApp when the account, the sender and the reminder template are all set; otherwise null: WhatsApp
- * reminders are skipped with WHATSAPP_NOT_CONFIGURED, and boot never fails for it.
+ * reminders are skipped with WHATSAPP_NOT_CONFIGURED, and boot never fails for it. With PUBLIC_API_URL set, each
+ * message asks Twilio to post its delivery status to this API (messaging's status webhook).
  */
 export function whatsappFor(env: Env): WhatsAppPort | null {
   const { TWILIO_ACCOUNT_SID: sid, TWILIO_AUTH_TOKEN: token, TWILIO_WHATSAPP_FROM: from, TWILIO_REMINDER_CONTENT_SID: contentSid } = env;
-  if (sid && token && from && contentSid) return new TwilioWhatsAppAdapter({ accountSid: sid, authToken: token, from, contentSid });
+  if (sid && token && from && contentSid) {
+    const statusCallback = env.PUBLIC_API_URL ? `${env.PUBLIC_API_URL.replace(/\/+$/, '')}${routes.messaging.whatsappStatus.path}` : undefined;
+    return new TwilioWhatsAppAdapter({ accountSid: sid, authToken: token, from, contentSid, ...(statusCallback ? { statusCallback } : {}) });
+  }
   if (env.REMINDERS_ENABLED)
     log.warn('WHATSAPP_NOT_CONFIGURED', 'WhatsApp reminders are skipped: set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_WHATSAPP_FROM and TWILIO_REMINDER_CONTENT_SID');
   return null;

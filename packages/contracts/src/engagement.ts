@@ -30,6 +30,13 @@ export const NudgeKindReport = z.object({
   /** Of `sent`: taken by the push service, and by WhatsApp. */
   byPush: z.number().int().nonnegative(),
   byWhatsapp: z.number().int().nonnegative(),
+  /**
+   * Of `byPush`: Expo later said it handed the message to Apple or Google (not proof the phone showed it: a phone that
+   * is off, or with notifications turned off, still counts). Known about 15 minutes after sending.
+   * Of `byWhatsapp`: WhatsApp said it was delivered to her number (or read). Known within seconds.
+   */
+  pushDelivered: z.number().int().nonnegative(),
+  whatsappDelivered: z.number().int().nonnegative(),
   /** Of `sent`: the doctor opened the app from the message. */
   opened: z.number().int().nonnegative(),
   /** Of `sent`: the doctor read, listened, answered or rated a card within 6 hours after it. */
