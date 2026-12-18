@@ -44,13 +44,20 @@ export class NudgeGate {
   /**
    * The doctors among these who have been away more than 7 days on their reading day: not seen studying, opening the
    * app or setting the reminder since, days they set off not counted. Days off are read only for a doctor last seen
-   * more than 7 days ago.
+   * more than 7 days ago. Learning is asked only about doctors not seen opening the app or setting the reminder in
+   * the last 7 days, so most doctors cost one read of engagement's own row.
    */
   async away(items: readonly GateItem[]): Promise<Set<string>> {
     if (!items.length) return new Set();
-    const ids = items.map((i) => i.doctorId);
-    const [active, s] = await Promise.all([this.activity.lastActive(ids), this.settings.of(ids)]);
-    const maybe = items.flatMap((i) => {
+    // Seen recently opening the app or setting the reminder: not away, and learning is not asked about her.
+    const s = await this.settings.of(items.map((i) => i.doctorId));
+    const unseen = items.filter((i) => {
+      const inApp = lastSeen(s.get(i.doctorId)?.lastOpenAt, i.setAt);
+      return !inApp || daysSince(inApp, i.timezone, i.readingDay) > AWAY_STOP_DAYS;
+    });
+    if (!unseen.length) return new Set();
+    const active = await this.activity.lastActive(unseen.map((i) => i.doctorId));
+    const maybe = unseen.flatMap((i) => {
       const seen = lastSeen(active.get(i.doctorId), s.get(i.doctorId)?.lastOpenAt, i.setAt);
       return daysSince(seen, i.timezone, i.readingDay) > AWAY_STOP_DAYS ? [{ i, seen }] : [];
     });

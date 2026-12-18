@@ -12,6 +12,7 @@ import { AWAY, NOTHING_TO_DO, settle, type Settlement } from '../domain/outcome'
 import { planDue, windowTimes } from '../domain/schedule';
 import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders';
 import { NudgeGate } from './nudge-gate.service';
+import { StudiedStamps } from './studied.service';
 
 /**
  * At most this many reminders per tick; the rest wait for the next minute (the late window is two hours). Sized for the
@@ -84,6 +85,7 @@ export class RemindersService {
     @Inject(DirectoryService) private readonly directory: DirectoryService,
     @Inject(ReminderDeliveryService) private readonly delivery: ReminderDeliveryService,
     @Inject(NudgeGate) private readonly gate: NudgeGate,
+    @Inject(StudiedStamps) private readonly studied: StudiedStamps,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -127,6 +129,8 @@ export class RemindersService {
       if (stop?.aborted || Date.now() - started > TICK_BUDGET_MS) break;
       await this.sendChunk(batch.slice(done, done + CHUNK), now, staleBefore, report);
     }
+    // "Studied within 6 hours" is stamped while each message's window is open (R1-211); never fails the tick.
+    await this.studied.sweep(now);
     const left = todo.length - Math.min(done, batch.length);
     // Error level: a backlog means doctors get their reminder late (up to two hours), the signal to add a worker.
     if (left > 0)
@@ -168,7 +172,13 @@ export class RemindersService {
       report[s.status] += 1;
     };
     // More than 7 days away: the reminder has stopped until she opens the app (R1-211). The day is recorded as skipped.
-    const away = await this.gate.away(mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })));
+    // A failure here never stops the tick: nobody is treated as away (a reminder too many beats none at all).
+    const away = await this.gate
+      .away(mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })))
+      .catch((e: unknown) => {
+        log.error('NUDGE_AWAY_FAILED', e instanceof Error ? e.message : String(e), { doctors: mine.length });
+        return new Set<string>();
+      });
     const claimed = mine.filter((c) => !away.has(c.sub.doctorId));
     await mapLimit(
       mine.filter((c) => away.has(c.sub.doctorId)),

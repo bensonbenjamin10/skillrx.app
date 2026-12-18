@@ -15,7 +15,8 @@ export const engagement = pgSchema('engagement');
  *
  * Every nudge shares this row (R1-211): `kind` says which went that day (the daily reminder; comeback and wins from
  * R1-213), so the unique key is also the "one message a day" rule. The row's `id` is the message id every link
- * carries (push `data.m`, the WhatsApp link's `?m=`); `opened_at` is set the first time the doctor opens the app from it.
+ * carries (push `data.m`, the WhatsApp link's `?m=`); `opened_at` is set the first time the doctor opens the app from it,
+ * and `studied_at` when she studied within 6 hours of it.
  */
 export const reminders = engagement.table(
   'reminders',
@@ -40,6 +41,11 @@ export const reminders = engagement.table(
     kind: text('kind').notNull().default('reminder'),
     /** The first time the doctor opened the app from this message's link (push tap, WhatsApp link); null: not yet. */
     openedAt: timestamp('opened_at', { withTimezone: true }),
+    /**
+     * The doctor's first study moment seen within 6 hours after the message went (read, listened, answered or rated a
+     * card), stamped by the tick while that window is open; null: none seen. The report's "studied within 6 hours".
+     */
+    studiedAt: timestamp('studied_at', { withTimezone: true }),
   },
   (t) => [
     uniqueIndex('reminders_doctor_day_uq').on(t.doctorId, t.readingDay),

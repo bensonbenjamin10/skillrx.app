@@ -228,6 +228,8 @@ export const recallAnswers = learning.table(
   },
   (t) => [
     index('recall_answers_session_idx').on(t.sessionId),
+    /** Engagement's last-study lookup per doctor (R1-211: "away" days, "studied within 6 hours"). */
+    index('recall_answers_doctor_at_idx').on(t.doctorId, t.answeredAt),
     index('recall_answers_card_day_idx').on(t.cardId, t.ratedOn),
     check('recall_answers_rating_ck', sql`${t.rating} in ('forgot', 'hard', 'gotIt')`),
     check('recall_answers_channel_ck', sql`${t.channel} in ('app', 'whatsapp')`),

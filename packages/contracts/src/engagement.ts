@@ -32,7 +32,7 @@ export const NudgeKindReport = z.object({
   byWhatsapp: z.number().int().nonnegative(),
   /** Of `sent`: the doctor opened the app from the message. */
   opened: z.number().int().nonnegative(),
-  /** Of `sent`: the doctor read, listened, answered or rated a card within 6 hours of it (to the 15 minutes). */
+  /** Of `sent`: the doctor read, listened, answered or rated a card within 6 hours after it. */
   studiedWithin6h: z.number().int().nonnegative(),
   /** Of `sent`: went less than 6 hours ago, so `studiedWithin6h` may still grow. */
   recent: z.number().int().nonnegative(),
@@ -48,8 +48,6 @@ export const NudgeReport = z.object({
   to: z.iso.datetime(),
   days: z.number().int().positive(),
   kinds: z.array(NudgeKindReport),
-  /** True when the days held more messages than one report reads (the oldest are counted). */
-  truncated: z.boolean(),
 });
 export type NudgeReport = z.infer<typeof NudgeReport>;
 

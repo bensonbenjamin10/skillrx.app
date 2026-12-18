@@ -24,7 +24,7 @@ export function reportCard(r: NudgeReport) {
   const span = r.days === 1 ? 'the last day' : `the last ${r.days} days`;
   return {
     summary: sent
-      ? `Over ${span}: ${sent} nudge${sent === 1 ? '' : 's'} sent, ${pct(opened, sent)} opened, ${pct(studied, sent)} studied within 6 hours.${r.truncated ? ' Only the oldest 20,000 were counted.' : ''}`
+      ? `Over ${span}: ${sent} nudge${sent === 1 ? '' : 's'} sent, ${pct(opened, sent)} opened, ${pct(studied, sent)} studied within 6 hours.`
       : `No nudge was sent over ${span}.`,
     view: {
       kind: 'card' as const,

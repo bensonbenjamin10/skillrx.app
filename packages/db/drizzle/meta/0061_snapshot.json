@@ -1,5 +1,5 @@
 {
-  "id": "deb208bd-6036-4e61-a1ad-5c886dbe0567",
+  "id": "b4c06a0a-3e23-4c9e-9988-3665a8a77d73",
   "prevId": "6426d873-b22c-4bdd-9949-96c90b63965e",
   "version": "7",
   "dialect": "postgresql",
@@ -4929,6 +4929,27 @@
           "method": "btree",
           "with": {}
         },
+        "recall_answers_doctor_at_idx": {
+          "name": "recall_answers_doctor_at_idx",
+          "columns": [
+            {
+              "expression": "doctor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "answered_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "recall_answers_card_day_idx": {
           "name": "recall_answers_card_day_idx",
           "columns": [
@@ -8259,6 +8280,12 @@
         },
         "opened_at": {
           "name": "opened_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "studied_at": {
+          "name": "studied_at",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false

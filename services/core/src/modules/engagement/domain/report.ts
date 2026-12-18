@@ -2,49 +2,48 @@ import type { NudgeKind, NudgeKindReport } from '@skillrx/contracts';
 
 /** "Studied within 6 hours" of a message (lean plan, "How we know it works"). */
 export const STUDIED_WITHIN_MS = 6 * 60 * 60 * 1000;
-/** Study is read in 15-minute spans (learning's `activeSpans`). */
-const SPAN_MS = 15 * 60 * 1000;
 const KINDS: readonly NudgeKind[] = ['reminder', 'comeback', 'win'];
 
-/** What the report needs of a logged message. */
-export interface ReportedMessage {
-  doctorId: string;
+/** What the report needs of one group of logged messages (a kind, status and code). */
+export interface CountedGroup {
   kind: string;
   status: string;
   code: string | null;
-  pushOutcome: string | null;
-  whatsappOutcome: string | null;
-  settledAt: Date;
-  openedAt: Date | null;
+  count: number;
+  byPush: number;
+  byWhatsapp: number;
+  opened: number;
+  studied: number;
+  recent: number;
 }
 
 /**
- * True when one of the doctor's study spans (start instants, in order) touches `[sentAt, sentAt + 6 h)`. A span that
- * began in the same 15 minutes as the message counts: study is known to the 15 minutes only.
+ * The first study moment that counts for a message sent at `sentAt`: her latest study, when it came after the message
+ * and inside its 6 hours. Read while the window is open, so a later overwrite of a reading place cannot hide it.
  */
-export function studiedAfter(sentAt: Date, spans: readonly Date[]): boolean {
-  const lo = sentAt.getTime() - SPAN_MS;
-  const hi = sentAt.getTime() + STUDIED_WITHIN_MS;
-  return spans.some((s) => s.getTime() > lo && s.getTime() < hi);
+export function studiedMoment(sentAt: Date, lastActive: Date | undefined): Date | null {
+  if (!lastActive) return null;
+  const t = lastActive.getTime();
+  return t >= sentAt.getTime() && t < sentAt.getTime() + STUDIED_WITHIN_MS ? lastActive : null;
 }
 
 const empty = (kind: NudgeKind): NudgeKindReport => ({ kind, sent: 0, byPush: 0, byWhatsapp: 0, opened: 0, studiedWithin6h: 0, recent: 0, failed: 0, skipped: {} });
 
-/** The counts per kind (every kind listed, in the rule's order), from the messages and each doctor's study spans. */
-export function reportOf(messages: readonly ReportedMessage[], spans: ReadonlyMap<string, readonly Date[]>, now: Date): NudgeKindReport[] {
+/** The counts per kind, every kind listed in the rule's order, from the log's groups. */
+export function reportOf(groups: readonly CountedGroup[]): NudgeKindReport[] {
   const out = new Map(KINDS.map((k) => [k, empty(k)] as const));
-  for (const m of messages) {
-    const r = out.get(m.kind as NudgeKind);
+  for (const g of groups) {
+    const r = out.get(g.kind as NudgeKind);
     if (!r) continue;
-    if (m.status === 'failed') r.failed++;
-    else if (m.status === 'skipped') r.skipped[m.code ?? 'UNKNOWN'] = (r.skipped[m.code ?? 'UNKNOWN'] ?? 0) + 1;
-    if (m.status !== 'sent') continue;
-    r.sent++;
-    if (m.pushOutcome === 'SENT') r.byPush++;
-    if (m.whatsappOutcome === 'SENT') r.byWhatsapp++;
-    if (m.openedAt) r.opened++;
-    if (studiedAfter(m.settledAt, spans.get(m.doctorId) ?? [])) r.studiedWithin6h++;
-    if (now.getTime() - m.settledAt.getTime() < STUDIED_WITHIN_MS) r.recent++;
+    if (g.status === 'failed') r.failed += g.count;
+    else if (g.status === 'skipped') r.skipped[g.code ?? 'UNKNOWN'] = (r.skipped[g.code ?? 'UNKNOWN'] ?? 0) + g.count;
+    if (g.status !== 'sent') continue;
+    r.sent += g.count;
+    r.byPush += g.byPush;
+    r.byWhatsapp += g.byWhatsapp;
+    r.opened += g.opened;
+    r.studiedWithin6h += g.studied;
+    r.recent += g.recent;
   }
   return [...out.values()];
 }

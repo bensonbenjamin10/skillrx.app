@@ -23,6 +23,7 @@ import { DrizzleMessageLog } from './repository/message-log.repository';
 import { NudgeGate } from './service/nudge-gate.service';
 import { OpensService } from './service/opens.service';
 import { NudgeReportService } from './service/nudge-report.service';
+import { StudiedStamps } from './service/studied.service';
 
 /**
  * Owns Rx's daily reminder (spine step 9 → 10) and nudges (R1-211): what to send and when, the pause, the "away" rule,
@@ -40,6 +41,7 @@ import { NudgeReportService } from './service/nudge-report.service';
     NudgeGate,
     OpensService,
     NudgeReportService,
+    StudiedStamps,
     { provide: NUDGE_SETTINGS, useClass: DrizzleNudgeSettings },
     { provide: MESSAGE_LOG, useClass: DrizzleMessageLog },
     EngagementEraser,

@@ -8,7 +8,7 @@ to send and **when**; messaging delivers (`docs/domains/messaging.md`). Decision
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at`, `kind` (`reminder` · `comeback` · `win`), `opened_at` | One row per doctor and reading day on which a nudge came due; unique `(doctor_id, reading_day)`, which is also the "one message a day" rule across kinds. The row's `id` is the **message id** every link carries; `opened_at` is the first open from it. `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`; 0061 adds `kind`, `opened_at` and `reminders_settled_idx`. |
+| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at`, `kind` (`reminder` · `comeback` · `win`), `opened_at`, `studied_at` | One row per doctor and reading day on which a nudge came due; unique `(doctor_id, reading_day)`, which is also the "one message a day" rule across kinds. The row's `id` is the **message id** every link carries; `opened_at` is the first open from it; `studied_at` her first study seen within 6 hours after it (stamped by the tick). `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`; 0061 adds `kind`, `opened_at`, `studied_at` and `reminders_settled_idx` (and learning's `recall_answers_doctor_at_idx` for the last-study lookup). |
 | `engagement.nudge_settings` | `doctor_id` (PK), `paused_until`, `comeback`, `wins`, `last_open_at`, `updated_at` | One row per doctor, made on the first write (R1-211, migration 0061). No row: not paused, every nudge on, never seen opening the app. `comeback` and `wins` are read from R1-213; the screen that sets the pause and the switches is R1-212. |
 
 | `engagement.waitlist` | `id`, `phone_key`, `phone_sealed`, `specialty_id`, `consent_version` (date), `created_at`, `notified_at` | The website's "Tell me when it opens" list (ADR-0022). One row per number and specialty; unique `(phone_key, specialty_id)`. Not a doctor's row. Generated migration 0043. |
@@ -62,12 +62,13 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    the late window claims it again once it is 5 minutes stale) or `sending` (a vendor may have it: never retried, a
    missed reminder beats a doubled one).
 3b. **Not after 7 days away** (R1-211, lean plan rule 4; `domain/away.ts`). For the claimed rows, the moment each doctor
-   was last seen is the latest of her last study (learning's `StudyActivityService.lastActive`: a position save, a
-   finish, listening, an answer or a recall card rated), her last app open (`nudge_settings.last_open_at`) and when she
-   set the reminder (path's `reminder_set_at`). Her days away are the reading days after that one, today included, not
+   was last seen is the latest of her last app open (`nudge_settings.last_open_at`), when she set the reminder (path's
+   `reminder_set_at`) and, only for a doctor not seen in the app for 7 days, her last study (learning's
+   `StudyActivityService.lastActive`: a position save, a finish, listening, an active lesson's step, an answer or a
+   recall card rated). Her days away are the reading days after that one, today included, not
    counting days she set off (path's `DaysOffService`, read only when the plain count passes 7). More than 7:
    `skipped AWAY`, nothing sent. Opening the app (or studying) ends it: the next reminder goes. Never seen at all is not
-   away.
+   away. A failure in this check is logged (`NUDGE_AWAY_FAILED`) and nobody is treated as away: the tick goes on.
 4. **Something to do?** The doctor's real Today (path's `TodayService.today(doctorId, now)`): its topic when `status`
    is `ready`, and recall cards still to rate (`recall.cards`). Neither: `skipped NOTHING_TO_DO`, nothing sent.
    A day the doctor set off (Your weeks, ADR-0018: Today's `day.minutes` is 0) is the same: nothing is asked that
@@ -114,12 +115,15 @@ pause and the comeback and wins switches are set from Me → Notifications (R1-2
 
 | Route | Who | Body / query | Answer |
 | --- | --- | --- | --- |
-| `POST /v1/engagement/opens` | doctor | `{message?: uuid}` | 204. Records `last_open_at` (never moved back), and marks `opened_at` on that message the first time, only when it is hers and was sent; any other id changes nothing and answers the same. The app calls it on each signed-in start and return to the foreground (at most every 10 minutes), on a push tap with `data.m`, and on the web with the link's `?m=` (then taken off the address) |
-| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code; `from`, `to`, `truncated` (over 20,000 messages). The connector's `nudge_report` |
+| `POST /v1/engagement/opens` | doctor | `{message?: uuid}` | 204. Records `last_open_at` (never moved back), and marks `opened_at` on that message the first time, only when it is hers and is `sending` or `sent` (its link is out from `sending`); any other id changes nothing and answers the same. The app calls it on each signed-in start and return to the foreground (at most every 10 minutes), on a push tap with `data.m`, and on the web with the link's `?m=` (then taken off the address) |
+| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Counted in the database over the whole window, per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code (a skipped day is a row too: `NOTHING_TO_DO`, `AWAY`, `NO_CHANNEL`; a paused day leaves no row and is not counted); `from`, `to`. The connector's `nudge_report` |
 
-**How we know it works.** "Studied within 6 hours" is study (as above) in `[sent, sent + 6 h)` known to the 15 minutes
-(a span that began in the message's own 15 minutes counts). Code: `domain/away.ts`, `domain/report.ts`,
-`service/nudge-gate.service.ts`, `service/opens.service.ts`, `service/nudge-report.service.ts`,
+**How we know it works.** "Studied within 6 hours": at the end of every tick, `StudiedStamps.sweep` takes the sent
+messages whose 6 hours are still open and unstamped (oldest first, at most 5,000) and stamps `studied_at` with the
+doctor's latest study moment when it falls in `[sent, sent + 6 h)`. Read while the window is open, so a later read of
+the same note (which overwrites its saved place) cannot hide it. A failure is logged (`NUDGE_STUDIED_FAILED`) and tried
+again the next minute. Code: `domain/away.ts`, `domain/report.ts`,
+`service/nudge-gate.service.ts`, `service/opens.service.ts`, `service/nudge-report.service.ts`, `service/studied.service.ts`,
 `repository/nudge-settings*.ts`, `repository/message-log*.ts`.
 
 ## Invariants

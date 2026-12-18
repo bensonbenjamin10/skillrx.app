@@ -4,7 +4,7 @@ import type { ApiCaller, ApiRequest } from '../mcp-api';
 import { NUDGE_TOOLS, reportCard } from './nudges.tools';
 
 const kind = (k: 'reminder' | 'comeback' | 'win', o: Partial<NudgeReport['kinds'][number]> = {}) => ({ kind: k, sent: 0, byPush: 0, byWhatsapp: 0, opened: 0, studiedWithin6h: 0, recent: 0, failed: 0, skipped: {}, ...o });
-const r = (kinds: NudgeReport['kinds'], days = 7): NudgeReport => ({ from: '2026-12-11T00:00:00.000Z', to: '2026-12-18T00:00:00.000Z', days, kinds, truncated: false });
+const r = (kinds: NudgeReport['kinds'], days = 7): NudgeReport => ({ from: '2026-12-11T00:00:00.000Z', to: '2026-12-18T00:00:00.000Z', days, kinds });
 
 describe('nudge_report', () => {
   it('reads the admin route with the days asked, 7 when left out', async () => {

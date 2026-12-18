@@ -18,7 +18,7 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const phone = (n: number) => `+918${n < 10 ? `7${n}` : n}${run.slice(1)}`;
+const phone = (n: number) => `+9196${n}${run.slice(1)}`; // 960… to 965…: mobile ranges (review M5)
 const book = `nudge-book-${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const MIN = 60_000;
@@ -127,6 +127,11 @@ describe('nudge rules (R1-211): pause, 7 days away, message ids, opens and the r
     expect(first).toBeInstanceOf(Date);
     expect((await call('POST', '/v1/engagement/opens', { message: mine }, reader.access)).status).toBe(204);
     expect((await rowOf(reader))!.opened_at).toEqual(first);
+    // A tap that comes while the message is still `sending` (its link is already out) counts too (review M2).
+    const paused = doctors.paused!;
+    const [sending] = await sql`insert into engagement.reminders (doctor_id, reading_day, due_at, status) values (${paused.id}, '2001-01-02', ${at(0)}, 'sending') returning id`;
+    expect((await call('POST', '/v1/engagement/opens', { message: sending!.id }, paused.access)).status).toBe(204);
+    expect((await sql`select opened_at from engagement.reminders where id = ${sending!.id}`)[0]!.opened_at).toBeInstanceOf(Date);
     expect((await call('POST', '/v1/engagement/opens', { message: 'not-an-id' }, reader.access)).status).toBe(400);
     expect((await call('POST', '/v1/engagement/opens', {}, '')).status).toBe(401);
     expect((await sql`select last_open_at from engagement.nudge_settings where doctor_id = ${reader.id}`)[0]!.last_open_at).toBeInstanceOf(Date);
@@ -139,6 +144,9 @@ describe('nudge rules (R1-211): pause, 7 days away, message ids, opens and the r
     const blocks = (await call('GET', `/v1/topics/${slug}`, undefined, reader.access)).json!.blocks as Json[];
     const now = new Date().toISOString();
     expect((await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: blocks[1]!.id, at: now, sentAt: now }, reader.access)).status).toBe(200);
+    // The next tick stamps her study on the message while its 6-hour window is open.
+    await app.get(RemindersService).tick(at(1));
+    expect((await sql`select studied_at from engagement.reminders where doctor_id = ${reader.id}`)[0]!.studied_at).toBeInstanceOf(Date);
     const r = await app.get(NudgeReportService).report(1, at(2));
     const reminder = r.kinds.find((k) => k.kind === 'reminder')!;
     expect(reminder.sent).toBeGreaterThanOrEqual(3);
