@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { NotificationSettings, PauseBody, PutNotificationsBody } from '@skillrx/contracts';
 import { log } from '../../../platform/log';
 import { DoctorZoneService, ReminderSettingsService } from '../../path';
-import { pauseEnd } from '../domain/pause';
+import { movedPauseEnd, pauseEnd } from '../domain/pause';
 import { DEFAULT_NUDGES, NUDGE_SETTINGS, type NudgeSettingsPatch, type NudgeSettingsStore } from '../repository/nudge-settings';
 
 /**
@@ -33,6 +33,9 @@ export class NotificationsService {
       const next = await this.reminders.set(doctorId, asked, now);
       if (was && !next) patch.reminderOffAt = now;
       if (next) patch.reminderOffAt = null;
+      // Paused, and the reminder moved: the pause ends at the new time on the day it was to end (review M1).
+      const changed = next && (!was || was.time !== next.time || was.timezone !== next.timezone);
+      if (changed && before.pausedUntil && before.pausedUntil > now) patch.pausedUntil = movedPauseEnd(before.pausedUntil, next.timezone, next.time);
     }
     if (body.comeback !== undefined && body.comeback !== before.comeback) {
       patch.comeback = body.comeback;

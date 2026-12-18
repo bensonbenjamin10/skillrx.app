@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pauseEnd } from './pause';
+import { movedPauseEnd, pauseEnd } from './pause';
 
 const IST = 'Asia/Kolkata';
 const at = (iso: string) => new Date(iso);
@@ -23,5 +23,14 @@ describe('pauseEnd', () => {
   it('with no reminder, a day on rounded up to the hour on her clock', () => {
     expect(pauseEnd(at('2026-12-19T09:17:00Z'), 'day', IST, null).toISOString()).toBe('2026-12-20T09:30:00.000Z');
     expect(pauseEnd(at('2026-12-19T09:30:00Z'), 'day', IST, null).toISOString()).toBe('2026-12-20T09:30:00.000Z');
+  });
+});
+
+describe('movedPauseEnd', () => {
+  it('moves the end to the new reminder time on the same reading day, and keeps it with the reminder off', () => {
+    const end = at('2026-12-20T15:30:00Z'); // 20 Dec, 9 pm IST
+    expect(movedPauseEnd(end, IST, '20:00').toISOString()).toBe('2026-12-20T14:30:00.000Z');
+    expect(movedPauseEnd(end, IST, '07:00').toISOString()).toBe('2026-12-20T01:30:00.000Z');
+    expect(movedPauseEnd(end, IST, null)).toBe(end);
   });
 });

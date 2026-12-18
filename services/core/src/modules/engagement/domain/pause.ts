@@ -23,3 +23,12 @@ export function pauseEnd(now: Date, span: PauseSpan, tz: string, reminderTime: s
   const offset = offsetAt(earliest, tz);
   return new Date(Math.ceil((earliest + offset) / HOUR_MS) * HOUR_MS - offset);
 }
+
+/**
+ * A pause's end when she changes her reminder while paused (review M1): the new reminder time on the reading day the
+ * pause was to end, so the pause still skips the days it skipped and the panel names a time a reminder comes at. With
+ * the reminder turned off the end stays. Pure.
+ */
+export function movedPauseEnd(end: Date, tz: string, reminderTime: string | null): Date {
+  return reminderTime ? reminderInstant(readingDate(end, tz), reminderTime, tz) : end;
+}
