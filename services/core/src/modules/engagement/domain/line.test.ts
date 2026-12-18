@@ -17,7 +17,8 @@ describe('Rx line templates (R1-214, ADR-0030)', () => {
 
   it('keeps a template that names her day with her own slots only', () => {
     expect(checkTemplate('{name}, {topic} is ready for you, {time}, with {cards} to recall.', shape)).toBe(true);
-    expect(checkTemplate('{topic} awaits, {time}. Then {cards}, and your {streak} grows.', shape)).toBe(true);
+    expect(checkTemplate('{topic} awaits, {time}. Then {cards} waiting, and your {streak} grows.', shape)).toBe(true);
+    expect(checkTemplate('Hello {name}. Today’s note: {topic}, about {time}, then {cards} to recall.', shape)).toBe(true);
   });
 
   it('refuses a template that leaves out what she has to do, or uses a slot she lacks, or one twice', () => {
@@ -28,8 +29,17 @@ describe('Rx line templates (R1-214, ADR-0030)', () => {
     expect(checkTemplate('{topic} ({time}), {cards}, {score}.', shape)).toBe(false);
   });
 
-  it('refuses numbers, guilt, pressure, plan claims and anything loud', () => {
+  it('refuses numbers, guilt, pressure, plan claims and anything loud: only listed words pass (review H1)', () => {
     for (const t of [
+      'Your {streak} ends at midnight: {topic} ({time}), {cards}.',
+      'Dont let your {streak} end: {topic} ({time}), {cards}.',
+      'Your exams are close: {topic} ({time}), {cards}.',
+      'Seventh day: {topic} ({time}), {cards}.',
+      'Everyone else has started {topic} ({time}), {cards}.',
+      'You forgot {topic} ({time}) and {cards}.',
+      'Patients are counting on you: {topic} ({time}), {cards}.',
+      'A fresh start, everything is reset: {topic} ({time}), {cards}.',
+      'Welcome back, {topic} ({time}), {cards}.',
       '{topic} ({time}) and {cards}, just 2 minutes.',
       'Don’t lose your streak: {topic} ({time}), {cards}.',
       'You are behind. {topic} ({time}), {cards}.',
@@ -42,6 +52,11 @@ describe('Rx line templates (R1-214, ADR-0030)', () => {
       ' {topic} ({time}) and {cards}.',
       `${'A'.repeat(100)} {topic} ({time}) and {cards}.`,
     ])
+      expect(checkTemplate(t, shape), t).toBe(false);
+  });
+
+  it('refuses a slot the words would repeat or break (review M1)', () => {
+    for (const t of ['Dr {name}, {topic} ({time}), {cards}.', '{topic} ({time} minutes), {cards} cards.', '{topic} at {time}, {cards}.', '{topic} ({time}), and {cards} awaits.', '{topic} ({time}), {cards} is waiting.', '{topic} ({time}), {cards}, your {streak} days.'])
       expect(checkTemplate(t, shape), t).toBe(false);
   });
 

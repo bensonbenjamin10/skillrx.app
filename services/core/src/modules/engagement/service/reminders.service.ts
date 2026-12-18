@@ -37,6 +37,8 @@ export const TICK_BUDGET_MS = 45_000;
  * a later tick claims it again, inside the late window (ADR-0006). Far above any chunk's claim-to-send time.
  */
 export const STALE_CLAIM_MS = 5 * 60_000;
+/** A push body longer than this is cut on a phone: Rx's line (with a win in front) goes only when it fits. */
+const PUSH_BODY_MAX = 178;
 
 interface Due {
   sub: ReminderSubscriber;
@@ -48,6 +50,8 @@ interface Ready {
   sub: ReminderSubscriber;
   /** The day's nudge (R1-213): the reminder, the comeback push or a win alone. */
   nudge: Nudge;
+  /** The id of the template Rx's line came from (R1-214); null: the fixed words. */
+  template: string | null;
   work: DayWork | null;
   name: string | null;
   phone: string | null;
@@ -122,6 +126,8 @@ export class RemindersService {
 
   private async run(now: Date, report: TickReport, stop?: AbortSignal): Promise<void> {
     const started = Date.now();
+    // Today's templates for Rx's line are written in the background; this tick never waits for them (R1-214).
+    this.lines.warm();
     const staleBefore = new Date(now.getTime() - STALE_CLAIM_MS);
     // A doctor who asked to delete their account gets nothing while the request stands (R1-43): dropped before
     // anything is claimed, so that a Keep later the same day still gets that day's reminder.
@@ -235,13 +241,16 @@ export class RemindersService {
         };
         let nudge = nudgeOf(input);
         if (!nudge) return nothing();
-        // Rx's line (R1-214, ADR-0030) for the reminder's or comeback's push; none: the fixed words.
+        // Rx's line (R1-214, ADR-0030) for the reminder's or comeback's push, from templates already written (never
+        // waited for); none: the fixed words. A streak win already says the streak, so the line does not.
+        let template: string | null = null;
         if (nudge.push && nudge.kind !== 'win') {
-          const facts = { name, topic: work?.topic ?? null, cards: work?.cards ?? 0, streak: today?.week.streak ?? 0 };
-          const line = await this.lines.lineFor(nudge.kind, facts, c.sub.doctorId, c.readingDay).catch(() => null);
-          if (line) nudge = nudgeOf({ ...input, line }) ?? nudge;
+          const streak = win?.kind === 'streak' ? 0 : (today?.week.streak ?? 0);
+          const rx = this.lines.lineFor(nudge.kind, { name, topic: work?.topic ?? null, cards: work?.cards ?? 0, streak }, c.sub.doctorId, c.readingDay);
+          const withLine = rx ? nudgeOf({ ...input, line: rx.line }) : null;
+          if (rx && withLine?.push && withLine.push.body.length <= PUSH_BODY_MAX) [nudge, template] = [withLine, rx.template];
         }
-        return { id: c.id, sub: c.sub, nudge, work, name, phone: contact?.phone ?? null };
+        return { id: c.id, sub: c.sub, nudge, template, work, name, phone: contact?.phone ?? null };
       } catch (e) {
         log.error('REMINDER_PREPARE_FAILED', e instanceof Error ? e.message : String(e), { doctorId: c.sub.doctorId });
         const s: Settlement = { status: 'failed', code: 'REMINDER_PREPARE_FAILED', pushOutcome: null, whatsappOutcome: null };
@@ -267,7 +276,7 @@ export class RemindersService {
     await mapLimit(outcomes, PARALLEL, async ({ r, s }) => {
       await this.store.settle(r.id, s, now);
       settled(s);
-      log.info(s.code, 'daily nudge', { doctorId: r.sub.doctorId, kind: r.nudge.kind, push: s.pushOutcome, whatsapp: s.whatsappOutcome });
+      log.info(s.code, 'daily nudge', { doctorId: r.sub.doctorId, kind: r.nudge.kind, line: r.template ?? 'fixed', push: s.pushOutcome, whatsapp: s.whatsappOutcome });
     });
   }
 

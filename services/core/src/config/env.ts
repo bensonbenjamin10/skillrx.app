@@ -129,10 +129,11 @@ const Env = z.object({
    */
   REMINDERS_ENABLED: flag,
   /**
-   * Rx's line in the reminder and comeback push (R1-214, ADR-0030): on, the model writes the connecting words as
-   * checked templates and the server fills every fact; off (or no AI key), the fixed words go out. On by default.
+   * Rx's line in the reminder and comeback push (R1-214, ADR-0030). `shadow` (the default): the model writes checked
+   * templates each day and they are logged (`NUDGE_LINE_TEMPLATE`), but the fixed words go out, until Benson has read
+   * some. `on`: the lines go out, the server filling every fact. `off` (or no AI key): nothing is asked.
    */
-  NUDGE_AI_LINES: flagOn,
+  NUDGE_AI_LINES: z.enum(['off', 'shadow', 'on']).default('shadow'),
   /**
    * The search index's upkeep (content, ADR-0014): on, this process checks each minute for live notes not yet indexed
    * and passages waiting for their vectors. On by default; tests turn it off and call the indexer's tick themselves.

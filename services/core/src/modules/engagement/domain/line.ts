@@ -61,62 +61,26 @@ export function requiredSlots(s: Shape): Set<Slot> {
 }
 
 /**
- * Words that blame, rush or frighten (lean plan rule 6: never guilt), and claims about her plan the server does not
- * make. Matched as whole words in the model's own words, never in a filled title.
+ * The only words Rx's own words may use (ADR-0030, PR R1-214 review H1): calm, plain, about reading today. A list of
+ * what is allowed, not of what is refused, so no plural, misspelling or new phrase slips through. Words the slots
+ * carry ("cards", "min", "streak", "Dr", "days") are not here, so a filled line never says them twice, and no word
+ * says anything about time away, the plan, exams, others or what she did not do.
  */
-const REFUSED = new RegExp(
-  `\\b(${[
-    'behind',
-    'miss',
-    'missed',
-    'missing',
-    'lose',
-    'losing',
-    'lost',
-    'break',
-    'broke',
-    'broken',
-    'slip',
-    'slipping',
-    'fall',
-    'falling',
-    'fell',
-    'guilt',
-    'guilty',
-    'should',
-    'must',
-    'hurry',
-    'shame',
-    'sorry',
-    'lazy',
-    'fail',
-    'failed',
-    'failing',
-    'late',
-    'overdue',
-    'pile',
-    'piled',
-    'catch up',
-    'don[\'’]t',
-    'won[\'’]t',
-    'never',
-    'last chance',
-    'too late',
-    'exam',
-    'rank',
-    'score',
-    'percent',
-    'guarantee',
-    'ahead',
-    'plan',
-  ].join('|')})\\b`,
-  'i',
+export const WORDS: ReadonlySet<string> = new Set(
+  (
+    'a about all and awaits by calm continues down for from gentle goes going good grows hello here hi in it it\'s its ' +
+    'is keep keeps learn let\'s like next nice note of on one open pick read reading ready recall rx set sit small start ' +
+    'steady step the then there this to today today\'s together up waiting well when whenever with you your'
+  ).split(' '),
 );
+
+/** A verb for one thing, never after `{cards}` (which may be "6 cards"). */
+const SINGULAR_AFTER_CARDS = /\{cards\}\s*(is|awaits|continues|grows|goes|keeps)\b/i;
 
 /** Letters, spaces and calm punctuation only: no digits, emoji, links, other scripts, "!" or "?". */
 const PLAIN = /^[A-Za-z ,.'’:;·()–-]*$/;
 
-/** True when a template may be used for this shape: only its own slots, each once, every required one, plain words. */
+/** True when a template may be used for this shape: only its own slots, each once, every required one, listed words. */
 export function checkTemplate(t: string, s: Shape): boolean {
   if (!t || t.length > TEMPLATE_MAX || t !== t.trim()) return false;
   const used = [...t.matchAll(/\{([a-z]+)\}/g)].map((m) => m[1] as Slot);
@@ -124,9 +88,11 @@ export function checkTemplate(t: string, s: Shape): boolean {
   if (used.some((x) => !allowed.has(x))) return false;
   if (new Set(used).size !== used.length) return false;
   for (const r of requiredSlots(s)) if (!used.includes(r)) return false;
+  if (SINGULAR_AFTER_CARDS.test(t)) return false;
   const words = t.replace(/\{[a-z]+\}/g, ' ');
-  if (!PLAIN.test(words) || REFUSED.test(words)) return false;
-  return /[A-Za-z]/.test(words);
+  if (!PLAIN.test(words)) return false;
+  const tokens = words.replace(/’/g, "'").toLowerCase().split(/[^a-z']+/).filter(Boolean);
+  return tokens.length > 0 && tokens.every((w) => WORDS.has(w));
 }
 
 /** The template with every slot filled from her facts. */

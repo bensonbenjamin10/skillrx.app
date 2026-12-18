@@ -20,27 +20,41 @@ and numbers are hers: nothing about her needs to reach the vendor for a friendly
 ## Decision
 
 1. **The model writes templates, not lines.** For each kind of day (a *shape*: reminder or comeback; whether she has
-   a name, a topic, cards to recall, a streak of 2 days or more; never their values) the model writes a few one-line
-   templates with slots (`{name}`, `{topic}`, `{time}`, `{cards}`, `{streak}`), once a reading day per process,
-   through the ai context's `AiService` (`nudge.line.reminder` / `nudge.line.comeback`, logged as `AI_CALL`). The
-   model never sees a doctor.
+   a name, a topic, cards to recall, a streak of 2 days or more; never their values; 24 shapes in all) the model
+   writes up to 8 one-line templates with slots (`{name}`, `{topic}`, `{time}`, `{cards}`, `{streak}`), once a UTC
+   day per process, through the ai context's `AiService` (`nudge.line.reminder` / `nudge.line.comeback`, logged as
+   `AI_CALL`). The model never sees a doctor. This departs from the plan's words ("writes one line from her facts"):
+   the facts still come from her day, but the server places them, so nothing about her goes to the vendor.
 2. **The server writes every fact.** Each slot is filled with a whole phrase from her real Today ("Diabetic
-   ketoacidosis", "14 min", "6 cards", "9-day streak", "Dr Asha"). The model writes no number, name or title.
-3. **A checker refuses before anything is used** (`domain/line.ts` `checkTemplate`): only the shape's slots, each at
-   most once, every fact of her day named (topic and time, cards); no digits, no "!" or "?", no emoji, links or other
-   scripts; no words that blame, rush or frighten, and none about exams, ranks, scores or the plan; at most 110
-   characters. A filled line longer than 160 is not sent.
-4. **The fixed words are the fallback, always.** No key, the switch off (`NUDGE_AI_LINES=false`), a failed or slow
-   ask (8 s), or nothing kept: the fixed reminder and comeback words go out, as before R1-214. A failed shape is asked
-   again after 10 minutes, not per doctor.
-5. **What the line covers.** The reminder push body and the comeback push body only. A win stays the server's own
-   words (in front of the line, or alone). WhatsApp keeps the approved template, whose words the line never changes.
+   ketoacidosis", "14 min", "6 cards", "9-day streak", "Dr Asha"). The model writes no number, name or title, and no
+   unit word around a slot (the phrase carries its own).
+3. **A checker keeps only plain, kind words** (`domain/line.ts` `checkTemplate`): an allowlist. Every word of a
+   template must be on a short list of calm, everyday words (`WORDS`); anything else (blame, hurry, fear, exams,
+   ranks, scores, claims about her plan or her time away) is refused because it is not on the list, not because a
+   list of bad words names it. Also: only the shape's slots, each exactly once, every fact of her day named (topic
+   and time, cards), no singular verb after `{cards}`, plain letters and punctuation only (no digits, "!", "?",
+   emoji, links or other scripts), at most 110 characters. A filled line longer than 160, or a push body (with a
+   win in front) longer than 178, is not sent.
+4. **Writing never sits in the tick.** Each tick starts the day's writing in the background (`RxLines.warm`) and
+   never waits for it; the send only reads templates already written. A shape not written yet, a failed ask (20 s
+   limit) or one that kept nothing gives the fixed words, and that shape is asked again after 30 minutes.
+5. **It starts in shadow.** `NUDGE_AI_LINES`: `shadow` (the default) writes, checks and logs every template with its
+   words and id (`NUDGE_LINE_TEMPLATE`, `NUDGE_LINES_WRITTEN`) but sends the fixed words; `on` sends the lines; `off`
+   asks nothing. Benson reads a day's templates in the logs before it is turned on. Each sent push logs the id of the
+   template it came from (`line`), or `fixed`.
+6. **The fixed words are the fallback, always,** as before R1-214: no key, the switch off or in shadow, nothing
+   written yet, nothing kept, or a line too long.
+7. **What the line covers.** The reminder push body and the comeback push body only. A win stays the server's own
+   words (in front of the line, or alone); a streak win in front means the line leaves the streak out. WhatsApp keeps
+   the approved template, whose words the line never changes.
 
 ## Consequences
 
-- The 9 pm cluster costs a handful of model calls a day, not thousands; the tick waits for a shape at most once.
+- The 9 pm cluster costs about 24 model calls a day per process, not thousands, and the tick never waits on them.
 - Every number, name and title a doctor reads is still the server's (hard rule 7, ADR-0018's spirit kept).
 - Lines vary by day and doctor (one template per doctor per day), so the reminder does not read the same every day.
+- The allowlist makes the voice narrow on purpose; a new word is a one-line change reviewed like code.
+- The first tick of a day after a restart sends fixed words until that day's templates are written.
 - A new kind of fact means a new slot and a checker rule, in one place.
 
 ## Alternatives considered
