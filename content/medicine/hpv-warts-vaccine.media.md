@@ -4,13 +4,15 @@ Wave 3 light note. One line per level-1 section: the media it carries, or none a
 active lesson.
 
 - `h-hpv-virus`: none. Types are a table; an E6/E7 pathway diagram would add little to the one-line pearl.
-- `h-hpv-warts`: none within the wave 3 budget. A plantar wart with black dots, or anogenital warts beside condylomata
-  lata, would teach; worth adding later with a CC BY source free of identifiable features.
+- `h-hpv-warts`: one picture, after `b-hpv-skin`: a plantar wart on the sole with pinpoint dark dots and
+  interrupted skin lines (`b-hpv-plantar-photo`, picture pass 18 Dec 2026). Anogenital warts not pictured.
 - `h-hpv-cancer`: none. Cervical and oropharyngeal pictures belong to the cross-referred notes.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| plantar-wart-sole | https://pmc-oa-opendata.s3.amazonaws.com/PMC11530243.1/cureus-0016-00000070680-i01.webp | Plantar wart on the sole, rough pitted plaque before treatment (Figure 1) | Photo: Cureus 2024;16(10):e70680, CC BY 4.0, via PMC | aaa52ca73f0621a1a2eba865574082edb53cad2e6e0e093494dc852f6388b07f |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

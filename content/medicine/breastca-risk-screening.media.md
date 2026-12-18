@@ -1,20 +1,21 @@
 # Media plan: breast cancer risk, BRCA, screening and the breast lump (Harrison's 21e ch. 79, topic 1 of 2)
 
 Chapter 79 is pages 611 to 625 (15 pages), split into two topics: this one (risk, genes, screening, diagnosis and
-staging) and `breastca-subtypes-treatment`. No picture placed here, no video, no active lesson (the chapter's one
+staging) and `breastca-subtypes-treatment`. One picture (18 Dec pass), no video, no active lesson (the chapter's one
 lesson is in topic 2).
 
 - `h-bcr-who`: none. Risk factors are a table; a picture would be decorative.
 - `h-bcr-genes`: none. A pedigree diagram could help later (Decode-style redraw, autosomal dominant BRCA family);
   not drawn now.
-- `h-bcr-screen`: none placed. Wanted: a screening mammogram (CC and MLO) with a small spiculated mass. Searches
-  in the 20-minute cap returned only atypical cases (haematoma, accessory breast tissue).
+- `h-bcr-screen`: picture `b-bcr-mammo-image` after `b-bcr-mammo` (18 Dec picture pass): MLO mammograms, spiculated masses beside a circumscribed oval cancer, CC BY 4.0. The CC view was not available in the same figure.
 - `h-bcr-lump`: none placed. Wanted: ultrasound of an irregular, taller-than-wide hypoechoic mass with posterior
   shadowing beside a smooth fibroadenoma (Decode-style pair). The algorithm `b-bcr-algo` carries the workup.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| breast-mammogram-spiculated-mass | https://pmc-oa-opendata.s3.amazonaws.com/PMC12789837.1/cureus-0017-00000098937-i01.jpg | Mammography: irregular spiculated masses beside a circumscribed oval mass, MLO views (Figure 1) | Mammogram: Cureus 2025;17(12):e98937, CC BY 4.0, via PMC | 98e5f8121b77290c07b9b4d4f15367e6de2f600b26aa6f367f11ef8d5453ade8 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

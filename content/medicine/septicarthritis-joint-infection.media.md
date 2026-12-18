@@ -1,20 +1,28 @@
 # Media plan: septic arthritis (Harrison's 21e ch. 130, topic 1 of 1)
 
-One line per level-1 section: what media it has, or none and why. No picture placed, no video, 1 active lesson.
+One line per level-1 section: what media it has, or none and why. 1 picture placed, no video, 1 active lesson.
 
 - `h-sa-who`: none. The organism table carries the teaching; a photo of a swollen knee is decorative.
 - `h-sa-fluid`: the chapter's active lesson `b-sa-lesson` (hot knee with gout: tap first, read the fluid, crystals do
   not exclude sepsis, order the treatment). A picture of turbid synovial fluid or urate crystals under polarised light
   would teach; none with a CC BY licence and a long side of 640 px was found within the time cap. Wanted later.
-- `h-sa-rx`: none found. Wanted: a photo of the acral pustules of disseminated gonococcal infection (no face).
-  The candidate seen (PMC13759231, a swollen wrist) did not show the sign clearly enough to teach.
+- `h-sa-rx`: picture `b-sa-dgi-image` after `b-sa-gc` (picture pass 18 Dec): vesiculopustular lesions on the hand in
+  disseminated gonococcal infection (PMC10328378 Fig 1, 750 x 436, no face, no brand). Reused from
+  `gono-gonococcal-infections`: same file (sha256), title and credit copied exactly. Note: the article XML licence
+  reads CC BY 3.0, while the first import says CC BY 4.0; for the content head to settle in both notes.
 - `h-sa-pji`: none. A table of strategies; implant photos would be decorative.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| dgi-hand-vesiculopustules | https://pmc-oa-opendata.s3.amazonaws.com/PMC10328378.1/cureus-0015-00000040095-i01.jpg | Disseminated gonococcal infection: vesiculopustular lesions on the hand (Figure 1) | Photo: Cureus 2023;15(6):e40095, CC BY 4.0, via PMC | b6d694333e06b4f203654c13c49abed6b2dd380e58e9e84aeb30f5ab57e422b0 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 
 - Source: Harrison's 21e, chapter 130; `source.pages` 1040 to 1045 (whole chapter). No block-level pages, figures or
   quotations. TB arthritis cross-referred to the TB diagnosis note; bone infection to `osteomyelitis-bone-infection`.
-- Tuning: 4 sections, 30 blocks, 6 questions (1, 2, 1, 2), 16 cards (4, 3, 5, 4), 0 pictures, 1 active lesson.
+- Tuning: 4 sections, 30 blocks, 6 questions (1, 2, 1, 2), 16 cards (4, 3, 5, 4), 0 pictures at drafting (1 added 18 Dec), 1 active lesson.
 
 ## Verify
 

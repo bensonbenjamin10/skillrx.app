@@ -1,18 +1,21 @@
 # Media plan: Infections in transplant recipients (topic 1 of 1, Harrison's 21e ch. 143)
 
-Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 0 pictures, no video, no
+Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 1 picture (18 Dec picture pass), no video, no
 active lesson (the timeline table and the questions carry the decisions).
 
 - `h-txi-time`: none. The timeline is a table; a drawn timeline would repeat it.
 - `h-txi-cmv`: none. Prevention and treatment are a table and text; CMV retinitis and owl's-eye histology belong to
   "CMV and HHV-6, 7 and 8: transplant, retinitis, congenital infection and Kaposi sarcoma".
-- `h-txi-bk`: none placed. A urine decoy-cell smear or SV40-stained biopsy would teach; Europe PMC returned 503 and
-  the picture time went to ch. 141. Worth adding later.
+- `h-txi-bk`: `b-txi-bk-image` after `b-txi-bk` (kind: micrograph; 18 Dec picture pass), a transplant kidney biopsy
+  in BK nephropathy: viral nuclear inclusions on H&E and SV40-positive tubular nuclei. A urine decoy-cell smear is
+  still a candidate.
 - `h-txi-prev`: none. Screening and prophylaxis are lists.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| bk-nephropathy-biopsy-sv40 | https://pmc-oa-opendata.s3.amazonaws.com/PMC12362014.1/gr1.jpg | Transplant kidney biopsy in BK nephropathy, viral inclusions and SV40 staining (Figure 1) | Biopsy: IDCases 2025;41:e02340, CC BY 4.0, via PMC | 244bb60865a7f99906e531aaee3339e92cec7e48b92c31b8a1b48c127f5017bf |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

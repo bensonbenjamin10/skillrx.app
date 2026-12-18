@@ -5,9 +5,18 @@ Harrison's 21e ch. 263 (pp. 1991-1994). No pictures placed, no video, no active 
 - `h-msm-medical`: none. Follow-up intervals are a table; drugs a list.
 - `h-msm-af`: none. Anticoagulation choice is a decision, taught by text, a trap and INVICTUS; a TOE still of LA
   appendage thrombus would fit but belongs better with PTMC (see next).
-- `h-msm-intervention`: none placed. Wanted: a fluoroscopy frame of the Inoue balloon at the "waist" during PTMC,
-  or a TOE of LA appendage thrombus. Not found under CC BY in the 20-minute chapter cap; candidates for a later pass.
+- `h-msm-intervention`: picture `b-msm-ptmc-img` after `b-msm-ptmc` (picture pass, 18 Dec 2026): fluoroscopy frame of
+  the balloon inflated across a rheumatic mitral valve with its hourglass waist (JACC Case Rep 2024, CC BY-NC-ND 4.0,
+  so licence agreement, LEGAL-PENDING). A TOE of LA appendage thrombus remains a candidate.
 - `h-msm-pregnancy`: none. Risk table and numbered plan carry it; a picture would be decorative.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ptmc-balloon-waist-fluoro | https://pmc-oa-opendata.s3.amazonaws.com/PMC11551964.1/gr3.jpg | Fluoroscopy, balloon inflated across a stenosed rheumatic mitral valve with a waist (Figure 3) | Fluoroscopy: JACC Case Rep 2024;29(20):102624, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | acb6db2975e5f0aa2d73dfdd0679e59ff121ff3e35c9da79a97e1068818c3a9b |
+
+Licence read from the PMC S3 .json: license_code "CC BY-NC-ND" (4.0), so the agreement route (LEGAL-PENDING). Size 664 x 544. No face, no brand name.
 
 ## Drafting notes (builder, 14 Dec 2026)
 

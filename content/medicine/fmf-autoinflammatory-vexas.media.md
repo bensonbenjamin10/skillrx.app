@@ -1,17 +1,20 @@
 # Media plan: FMF and autoinflammatory diseases (topic 1 of 1, Harrison's 21e ch. 369)
 
-Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 0 pictures, no video, no
+Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 1 picture (picture pass, 18 Dec 2026), no video, no
 active lesson (the questions carry the decisions).
 
 - `h-fmf-approach`: none. The approach is a principle, not a sign.
-- `h-fmf-fmf`: none. An erysipelas-like erythema photo would teach a little; Europe PMC was down (503) and it was
-  not searched in the time cap.
+- `h-fmf-fmf`: none. An erysipelas-like erythema photo would teach a little; the one candidate in the picture pass
+  (PMC13724126, a child's foot) showed the erythema too faintly to teach. Later pass.
 - `h-fmf-others`: none. The syndromes are a comparison table.
-- `h-fmf-vexas`: none. A marrow smear with vacuolated precursors would teach; candidate for a later pass.
+- `h-fmf-vexas`: `b-fmf-vexas-marrow`, after `b-fmf-vexas`: a marrow aspirate with vacuolated myeloid precursors, the
+  V of VEXAS. Picture pass 18 Dec 2026; CC BY 4.0, 750 x 556.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| vexas-vacuolated-precursors-marrow | https://pmc-oa-opendata.s3.amazonaws.com/PMC13423577.1/cureus-0018-00000111837-i05.jpg | Bone marrow aspirate in VEXAS syndrome, vacuolated myeloid precursors (Figure 5) | Smear: Cureus 2026;18(6):e111837, CC BY 4.0, via PMC | 81dcddba60ceff78ca5576775d6b3106cb7f4a3ca10d73728aa44fd90dabd64a |
 
 ## Verify
 

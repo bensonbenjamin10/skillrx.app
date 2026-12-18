@@ -4,12 +4,18 @@
 
 - `h-ar-piles`: none placed. An own Decode-style schematic of the anal canal (dentate line, internal and external
   plexus, the three cushion positions) would teach the painless/painful split; later pass.
-- `h-ar-fissure`: none placed. A clinical photo of a chronic posterior fissure with sentinel tag would teach
-  recognition; none found within the chapter's 20-minute cap (Europe PMC 503; OpenAlex fallback found only treatment
-  trials). Later pass.
+- `h-ar-fissure`: one picture, `b-ar-fissure-image` after `b-ar-acute-chronic` (picture pass, 18 Dec 2026): four
+  clinical photos of chronic anal fissure, with and without a sentinel pile (Tech Coloproctol 2026, CC BY 4.0). No
+  face, no brand.
 - `h-ar-abscess`: none placed. An own schematic of the Parks types and Goodsall's rule teaches better than any photo;
   later pass (origin `own`).
 - `h-ar-pilonidal`: none. The text and the trap carry it; a photo of rectal prolapse rings would be a later option.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| anal-fissure-sentinel-pile | https://pmc-oa-opendata.s3.amazonaws.com/PMC13284021.1/10151_2026_3309_Fig1_HTML.jpg | Chronic anal fissure with and without a sentinel pile, clinical photos (Figure 1) | Photo: Tech Coloproctol 2026;30(1):80, CC BY 4.0, via PMC | 5289fcd415b6df0e1326fc6262daef5b12dc4011b0fc1a4e4546b5f315b339dc |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

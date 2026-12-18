@@ -5,10 +5,21 @@ No pictures placed, no video, no active lesson (the chapter's lesson is in `myel
 - `h-myt-first`: none. Regimens and toxicities are a table; a picture would be decorative.
 - `h-myt-support`: none. An MRI of cord compression would teach, but cord compression is taught in the oncology
   emergencies notes; not worth a slot here.
-- `h-myt-amyloid`: wanted, not found. A Congo red stain with apple-green birefringence under polarised light (kind:
-  micrograph) and a photo of macroglossia would teach. Europe PMC search returned 503 errors during the time cap;
-  look again at import.
-- `h-myt-other`: wanted, not found. A fundus photo of hyperviscosity retinopathy (sausage veins) would teach.
+- `h-myt-amyloid`: two pictures (picture pass, 18 Dec 2026), both from one AL amyloidosis case (Cureus 2026, CC BY
+  4.0). `b-myt-macroglossia-img` after `b-myt-al-what`: macroglossia, mouth and chin only, no face. `b-myt-congo-img`
+  after `b-myt-al-dx`: tongue biopsy, Congo red with apple-green birefringence under polarised light, arrowed.
+- `h-myt-other`: none placed. Wanted: a fundus photo of hyperviscosity retinopathy (sausage veins). The picture pass
+  (18 Dec 2026) found a good CC BY wide-field pair (PMC13776979 Fig 2) but it carries the camera maker's name;
+  rejected.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| al-amyloid-macroglossia | https://pmc-oa-opendata.s3.amazonaws.com/PMC13265085.1/cureus-0018-00000108908-i01.jpg | Macroglossia in systemic AL amyloidosis, diffuse tongue enlargement (Figure 1) | Photo: Cureus 2026;18(5):e108908, CC BY 4.0, via PMC | 25895527de0b8ce96f89b7dd4a0059cbe5c73877375d9d146cbc79bc6fa9af31 |
+| al-amyloid-congo-red-tongue | https://pmc-oa-opendata.s3.amazonaws.com/PMC13265085.1/cureus-0018-00000108908-i08.jpg | Tongue biopsy, Congo red with apple-green birefringence under polarised light in AL amyloidosis (Figure 8) | Micrograph: Cureus 2026;18(5):e108908, CC BY 4.0, via PMC | f766e3ff11c913c5ec03332cdcdf5b92ab544ca3c4a9217255017240ef666eca |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Sizes 750 x 775 and 750 x 586. No faces, no brand names.
 
 ## Drafting notes (builder, 15 Dec 2026)
 

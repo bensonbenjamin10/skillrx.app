@@ -6,13 +6,19 @@ Wave 3 light note, pages 1763 to 1766. No picture, no video, no lesson.
   PMC search was down (503) and the time cap went to the toxoplasma fundus picture.
 - `h-gp-coccidia`: none. A modified acid-fast stain of the three oocysts side by side would teach the table; none
   sought within the cap. The table carries sizes and shapes.
-- `h-gp-trich`: none. A strawberry cervix photo is the candidate if a reviewer wants one.
+- `h-gp-trich`: one picture, `b-gp-strawberry` (kind photo), after `b-gp-trich`: speculum views of discharge and strawberry cervix. Added in the picture pass, 18 Dec 2026; licence agreement, LEGAL-PENDING (CC BY-NC-SA).
 
 Cross-refers: 'Acute infectious diarrhoea and food poisoning: approach and treatment' (its Giardia row: tinidazole
 2 g once or metronidazole 5 to 7 days, matched); 'Amoebiasis: colitis, liver abscess and the free-living amoebae';
 'STIs: the syndromic approach, urethritis, cervicitis and vaginal discharge' (its trichomonas row: metronidazole
 500 mg twice a day for 7 days, matched). The HIV link (CD4 under 100, co-trimoxazole prophylaxis preventing
 Cystoisospora) matches 'Opportunistic infections and cancers in HIV'.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| trichomonas-strawberry-cervix | https://pmc-oa-opendata.s3.amazonaws.com/PMC11233044.1/IJSTD-45-84-g001.jpg | Trichomoniasis on speculum examination: discharge and strawberry cervix (Figure 1) | Photo: Indian J Sex Transm Dis AIDS 2024;45(1):84, CC BY-NC-SA 4.0, via PMC (licence agreement, LEGAL-PENDING) | c2492f7d6c727177bc625bcaadba07bf8707fc4ce955f820b7bad7442e4e2869 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

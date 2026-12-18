@@ -1,7 +1,7 @@
 # Media plan: angioedema without wheals, hereditary angioedema and allergic rhinitis (ch. 352, topic 2 of 2)
 
 Harrison's 21e, chapter 352; `source.pages` 2719 to 2726 (whole chapter). No block-level pages, figure numbers or
-quotations. No pictures, no video, 1 active lesson (the chapter's only one).
+quotations. 1 picture (18 Dec picture pass), no video, 1 active lesson (the chapter's only one).
 
 - `h-uar-types`: none. The comparison is a table; angioedema photos show identifiable faces.
 - `h-uar-hae`: none. The complement pattern is a table. HAE photographs found (lip, face) showed faces; the PMC
@@ -9,12 +9,16 @@ quotations. No pictures, no video, 1 active lesson (the chapter's only one).
 - `h-uar-acei`: none placed; the active lesson `b-uar-lesson` (swollen tongue at 3 a.m.: sort mechanism clues, airway
   first, stop the cause, test for acquired C1 inhibitor deficiency) closes the section. A tongue photo would show a
   face.
-- `h-uar-rhinitis`: none. An endoscopic photo of pale turbinates would help after `b-uar-ar-what`; none found with
-  CC BY in the time cap.
+- `h-uar-rhinitis`: `b-uar-turbinate-image` after `b-uar-ar-what` (kind: photo; 18 Dec picture pass), nasal endoscopy
+  with a pale, bulky inferior turbinate beside the septum, labelled (licence agreement, LEGAL-PENDING). The source is
+  an allergic rhinitis image study but does not say this view is from an allergic patient, so the caption shows what
+  to look for rather than claiming the diagnosis.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| nasal-endoscopy-inferior-turbinate | https://pmc-oa-opendata.s3.amazonaws.com/PMC12234840.1/41598_2025_10087_Fig1_HTML.jpg | Nasal endoscopy views with the inferior turbinate and septum labelled (Figure 1) | Endoscopy: Sci Rep 2025;15:24341, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | 3f8a0f85639fcd115a16c80004afc8123df5d210ce35d439e561aa5691202321 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

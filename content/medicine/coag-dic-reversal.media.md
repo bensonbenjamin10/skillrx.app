@@ -1,13 +1,22 @@
 # Media plan: DIC, vitamin K, liver disease and reversing anticoagulants (topic 2 of 2, ch. 116)
 
-No pictures placed, no video, 1 active lesson (`b-cod-lesson`, a brain bleed on warfarin; the only lesson in
+1 picture (picture pass, 18 Dec 2026), no video, 1 active lesson (`b-cod-lesson`, a brain bleed on warfarin; the only lesson in
 chapter 116).
 
-- `h-cod-dic`: wanted, not found. A photo of purpura fulminans or a 20-minute whole blood clotting test (clotted
-  versus unclotted tube) would teach. Europe PMC search was returning 503 errors and timeouts in the time cap.
+- `h-cod-dic`: `b-cod-pf-photo` after `b-cod-dic-what`: purpura fulminans in pneumococcal sepsis with DIC (arm, legs,
+  buttocks; black retiform purpura, bullae, sloughing, digital necrosis). Teaches that DIC clots as well as bleeds.
+  No open-licence 20WBCT tube photo found (OpenAlex hits were flowcharts).
 - `h-cod-vitk`: none. Mechanism and timing are text.
 - `h-cod-liver`: none. A viscoelastic trace would need a labelled redraw; not worth a slot.
 - `h-cod-reversal`: none. The table and the lesson teach it.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| purpura-fulminans-pneumococcal | https://pmc-oa-opendata.s3.amazonaws.com/PMC6993916.1/1373_Fig2.jpg | Purpura fulminans in pneumococcal sepsis, arm, legs and buttocks (Figure 2) | Photo: Eur J Case Rep Intern Med 2019;7(1):001373, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | 37dcd8e520b5de5a61ae45bade4450a7a15712ad84c1cc06890dd33a5d61053d |
+
+Licence from the PMC S3 .json: license_code "CC BY-NC" (XML: by-nc/4.0), so the agreement route (LEGAL-PENDING). Size 791 x 270 (three panels side by side). LOOKED at it: no face, no brand name, no identifier. Not used by any other note (sha256 grep).
 
 ## Drafting notes (builder, 15 Dec 2026)
 

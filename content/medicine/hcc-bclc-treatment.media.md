@@ -1,16 +1,22 @@
 # Media plan: hcc-bclc-treatment (topic 2 of 3, ch. 82 Tumors of the Liver and Biliary Tree)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
-placed, no video. This topic holds chapter 82's one active lesson (`b-hccb-lesson`: score Child-Pugh, place a single
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture placed (picture pass, 18 Dec 2026), no video. This topic holds chapter 82's one active lesson (`b-hccb-lesson`: score Child-Pugh, place a single
 4 cm tumour in BCLC, choose resection, then sort four patients to transplant, TACE, systemic therapy or supportive
 care), closing `h-hccb-bclc`.
 
 - `h-hccb-bclc`: none; the lesson and the table carry it. A BCLC flowchart would be a redraw of the published figure,
   so it is not drawn.
 - `h-hccb-cure`: none. Criteria are text and a mnemonic.
-- `h-hccb-loco`: none placed. An angiogram before and after TACE (tumour blush, then lipiodol cast) would teach what
-  TACE does; not found within the chapter's 20-minute picture cap. Candidate for a later pass.
+- `h-hccb-loco`: `b-hccb-tace-image`, after `b-hccb-tace`: a selective angiogram with a tumour blush fed by a segment
+  5 artery, and a CT a day after TACE with the lipiodol cast in the same lesion. It shows what TACE does. Picture pass
+  18 Dec 2026; CC BY 4.0, 933 x 386.
 - `h-hccb-systemic`: none. Regimens are a table; nothing visual.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hcc-tace-blush-lipiodol | https://pmc-oa-opendata.s3.amazonaws.com/PMC13553004.1/omag171f6.webp | Selective TACE in hepatocellular carcinoma, tumour blush on angiography and lipiodol on CT (Figure 6) | Angiogram and CT: Oxf Med Case Reports 2026;2026(9):omag171, CC BY 4.0, via PMC | bccce5a25b671d5fa6ee27d49d6a5d74ee06e3f22e764a36b7feb6ed4945811c |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

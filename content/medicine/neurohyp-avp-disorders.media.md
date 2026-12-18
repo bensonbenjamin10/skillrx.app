@@ -1,14 +1,19 @@
 # Media plan: posterior pituitary, AVP deficiency, AVP resistance and polydipsia (ch. 381, topic 1 of 1)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
-placed, no video, 1 active lesson (the chapter's only lesson).
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture
+(picture pass), no video, 1 active lesson (the chapter's only lesson).
 
 - `h-nh-phys`: none. Physiology reads better as text; a hypothalamus-to-collecting-duct diagram would repeat it.
-- `h-nh-causes`: wanted, not found. A sagittal T1 MRI showing a normal posterior pituitary bright spot beside its
-  absence, or a thickened stalk, would teach `b-nh-mri`. Candidates found were multi-panel figures mixing chest CT
-  and timelines; none clean in the time cap.
+- `h-nh-causes`: 1 picture (picture pass, 18 Dec 2026), `b-nh-mri-img` after `b-nh-mri`: coronal and sagittal T1
+  pituitary MRI with the posterior pituitary bright spot absent (arrows), in pregnancy and six months later.
 - `h-nh-test`: none. The copeptin path is the algorithm `b-nh-algo`.
 - `h-nh-tx`: active lesson `b-nh-lesson` (sort polyuria clues, choose and read the copeptin test, order the plan).
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| avp-def-pituitary-mri-bright-spot | https://pmc-oa-opendata.s3.amazonaws.com/PMC13595274.1/luag291f1.webp | Pituitary MRI: loss of the posterior pituitary bright spot in AVP deficiency (Figure 1) | MRI: JCEM Case Rep 2026;4(10):luag291, CC BY 4.0, via PMC | a4c3343f39288097f64c8c9ec61767b3ef36ea6c12c5449ae8e76a23ccd20e5c |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

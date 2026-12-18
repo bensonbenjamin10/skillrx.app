@@ -1,19 +1,22 @@
 # Media plan: oncologic emergencies, febrile neutropenia, hyperviscosity and metabolic crises (topic 2 of 2, Harrison's 21e ch. 75)
 
-One line per level-1 section: the media it carries, or none and why. No picture placed, no video, one active lesson
+One line per level-1 section: the media it carries, or none and why. 1 picture (picture pass), no video, one active lesson
 (the only one in the chapter).
 
 - `h-oenv-fn`: none. Definition and risk are rules and a table; a thermometer or blood count picture is decorative.
 - `h-oenv-fn-tx`: the active lesson `b-oenv-lesson` walks one patient from triage through the first dose, the MASCC
   score, the outpatient route and a resistant culture. No picture: antibiotic choices do not show.
-- `h-oenv-hvs`: one picture wanted, none placed. A fundus photo of hyperviscosity retinopathy (dilated, segmented
-  veins with haemorrhages) would teach the sign; not searched within the chapter's 20-minute cap. Left for a later pass.
+- `h-oenv-hvs`: 1 picture (picture pass, 18 Dec 2026): `b-oenv-hvs-img` after `b-oenv-hvs-fundus`, fundus photographs
+  with dilated, tortuous retinal veins and blot haemorrhages in hyperviscosity (polycythaemia case; the caption says
+  so).
 - `h-oenv-metabolic`: none. Pointer section; the pictures belong to `calcium-hypercalcaemia` and
   `aml-apl-emergencies`.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hyperviscosity-fundus-veins | https://pmc-oa-opendata.s3.amazonaws.com/PMC13446108.1/fmed-13-1891683-g003.jpg | Fundus photographs: retinal venous dilation, tortuosity and haemorrhages in hyperviscosity (Figure 3) | Photo: Front Med (Lausanne) 2026;13:1891683, CC BY 4.0, via PMC | 9ddf59dbfe491c4753790e0e5b6a9ebbb512cc0cff05bd599c09d7dff7d17702 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

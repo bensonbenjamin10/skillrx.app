@@ -1,6 +1,6 @@
 # Media plan: vte-treatment (topic 2 of 2: treating DVT and PE)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 0 pictures, no
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture (18 Dec picture pass), no
 video, no active lesson (the chapter's lesson is in `vte-diagnosis`).
 
 - `h-vtet-start`: none. Drug regimens are a table; a picture of tablets or a syringe would be decorative.
@@ -8,8 +8,14 @@ video, no active lesson (the chapter's lesson is in `vte-diagnosis`).
 - `h-vtet-highrisk`: none placed. Candidate for later: a catheter thrombectomy picture (PMC13830035 Fig 5 shows the
   retrieved clot, CC BY) was seen but judged weak teaching; an own flowchart of PERT options could replace prose, but
   the algorithm block already does that job.
-- `h-vtet-after`: none placed. An IVC filter on an abdominal film would teach recognition, but none was searched for
-  within the chapter's 20-minute picture cap; candidate for a later pass.
+- `h-vtet-after`: `b-vtet-filter-image` after `b-vtet-filter` (kind: scan; 18 Dec picture pass), frontal fluoroscopy
+  of a retrievable IVC filter over the lumbar spine, for recognition on a film.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ivc-filter-fluoroscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC12998537.1/ytag154f2.jpg | Fluoroscopy during placement of an inferior vena cava filter (Figure 2) | Fluoroscopy: Eur Heart J Case Rep 2026;10(3):ytag154, CC BY 4.0, via PMC | 4a515de9d43c66c2fc820ba58a7e9cabdde6486c5db8a7c9131883aebe54d8f1 |
 
 ## Drafting notes (builder, 14 Dec 2026)
 

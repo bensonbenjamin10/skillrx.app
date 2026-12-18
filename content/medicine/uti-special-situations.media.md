@@ -1,6 +1,6 @@
 # Media plan: asymptomatic bacteriuria, pregnancy, catheters, recurrent UTI and prostatitis (topic 2 of 2, ch. 135)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No pictures, no
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture (18 Dec picture pass), no
 video, no active lesson (the chapter's one lesson is in `uti-cystitis-pyelonephritis`).
 
 - `h-u2-asb`: none. Who to treat is a table; there is nothing to see.
@@ -8,8 +8,14 @@ video, no active lesson (the chapter's one lesson is in `uti-cystitis-pyelonephr
   little but was not looked for within the chapter's time cap.
 - `h-u2-cauti`: none. A photo of a closed drainage system with the bag below the bladder would teach prevention, but
   stock photos show brand names; a simulated teaching image is a candidate (ADR-0010).
-- `h-u2-recur`: none. The NIH categories are a table; a prostatic abscess on MRI or transrectal ultrasound would teach
-  and is a candidate for a later pass.
+- `h-u2-recur`: `b-u2-abscess-mri` after `b-u2-abp` (kind: scan; 18 Dec picture pass), an axial T2 MRI of a large
+  prostatic abscess, the complication the text says to image for. The NIH categories are a table.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| prostatic-abscess-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13789244.1/cureus-0018-00000118432-i02.webp | T2 MRI of a large liquefied prostatic abscess (Figure 2) | MRI: Cureus 2026;18(10):e118432, CC BY 4.0, via PMC | 3e05a1aaceab1445931c050d0bd76e460ffe9255fb227a423a523400627c9d8e |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

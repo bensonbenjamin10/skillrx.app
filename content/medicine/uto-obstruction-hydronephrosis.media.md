@@ -1,12 +1,19 @@
 # Media plan: Urinary tract obstruction (topic 1 of 1, Harrison's 21e ch. 319)
 
-Wave 3 light note. No picture, no video, no active lesson.
+Wave 3 light note. 1 picture (18 Dec picture pass), no video, no active lesson.
 
 - `h-uto-recognise`: none. Causes are a table; a picture of a palpable bladder does not teach.
-- `h-uto-find`: none placed. An ultrasound of hydronephrosis would teach; the one adult candidate found
-  (PMC6115544, Pak J Med Sci 2018, CC BY) is 528 x 240 px, under the 640 px floor. "Kidney stones: types, renal
-  colic, work-up and prevention" already shows hydronephrosis on CT. A later pass could add a grading ultrasound.
+- `h-uto-find`: `b-uto-us-image` after `b-uto-imaging` (kind: scan; 18 Dec picture pass), three ultrasound views of an
+  adult right kidney with moderate hydronephrosis and proximal hydroureter. (The earlier candidate, PMC6115544, was
+  under 640 px; a clearer single-view scan, PMC13722354, was passed over because it shows the scanner's product
+  labels.)
 - `h-uto-relieve`: none. Drainage choices and fluid rules are decisions, carried by text and questions.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hydronephrosis-us-hydroureter | https://pmc-oa-opendata.s3.amazonaws.com/PMC13754481.1/cpcem-10-593-g001.webp | Ultrasound of the right kidney with moderate hydronephrosis and proximal hydroureter (Image 1) | Ultrasound: Clin Pract Cases Emerg Med 2026;10(4):593-6, CC BY 4.0, via PMC | 46f683b546e4ccfa9555db65100aa4df2fcad4252e99ab726eb9f52cfbe77f08 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

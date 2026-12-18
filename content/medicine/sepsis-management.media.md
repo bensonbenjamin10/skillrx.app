@@ -1,6 +1,6 @@
 # Media plan: sepsis-management (topic 2 of 2: the hour-1 bundle, antibiotics, circulation, source control)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 0 pictures,
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture,
 no video. This topic holds the chapter's one active lesson (`b-sem-lesson`, the first hour of septic shock from a
 urinary source: what counts as organ dysfunction, bundle order, antibiotic choice in India, escalation to vasopressin
 and hydrocortisone, source control), closing the fluids, vasopressors and steroids section.
@@ -9,8 +9,16 @@ and hydrocortisone, source control), closing the fluids, vasopressors and steroi
 - `h-sem-abx`: none. Drug choices read best as a table.
 - `h-sem-circ`: none in the note; the active lesson does the work. A passive-leg-raise schematic belongs to the shock
   chapter (ch. 303).
-- `h-sem-source`: none. A real source-control picture (hydronephrosis on ultrasound, necrotising fasciitis) would be
-  possible but no open-licence image that teaches better than the text was found in the time cap.
+- `h-sem-source`: picture `b-sem-source-ct` after `b-sem-source` (picture pass 18 Dec): CT of emphysematous
+  pyelonephritis, gas in and around the right kidney, a source that needs drainage (PMC13549588 Fig 1, CC BY 4.0, 1600
+  x 697, no face, no brand). Reused from `uti-cystitis-pyelonephritis`: same file (sha256), title and credit copied
+  exactly.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| emphysematous-pyelonephritis-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13549588.1/medi-105-e50601-g001.webp | CT of right emphysematous pyelonephritis with gas in the renal parenchyma and perinephric space (Figure 1) | CT: Medicine (Baltimore) 2026;105(36):e50601, CC BY 4.0, via PMC | 56c4b52173b79364ab347f3fafa55d6ebc0d3b2c63b7a81318d93ed857eef231 |
 
 ## Drafting notes (author, 15 Dec 2026)
 

@@ -4,12 +4,18 @@ One line per level-1 section: what media it has, or none and why (`docs/agents/c
 0 pictures placed, no video, no active lesson (the chapter's lesson is in `hf-diagnosis`).
 
 - `h-hfp-define`: none. Definitions and EF cut-offs are a table already; a picture of an echo EF would be decorative.
-- `h-hfp-causes`: none placed. Wanted later: an own Decode-style schematic of the "cause plus precipitant" model, or a
-  PA chest X-ray of rheumatic mitral stenosis (straightened left heart border, double atrial shadow) after
-  `b-hfp-india-causes`. Not found under CC BY within the chapter's time cap.
+- `h-hfp-causes`: one picture, after `b-hfp-india-causes`: PA chest X-ray of severe rheumatic mitral stenosis
+  with a straightened left heart border (`b-hfp-ms-xray`, picture pass 18 Dec 2026). Still wanted later: an own
+  Decode-style schematic of the "cause plus precipitant" model.
 - `h-hfp-mechanisms`: none placed. Wanted later: own schematic (origin `own`) of the neurohormonal loop (low output
   → sympathetic, RAAS, ADH → congestion and remodelling, with BNP/ANP opposing) after `b-hfp-neurohormonal`, and a
   Frank-Starling curve pair (normal vs failing) after `b-hfp-starling`. Both are diagrams we should draw, not find.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ms-mitralised-heart-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13225464.1/cureus-0018-00000110054-i01.jpg | Chest X-ray in severe rheumatic mitral stenosis, straightened left heart border (Figure 1) | Radiograph: Cureus 2026;18(6):e110054, CC BY 4.0, via PMC | 1bd284919e0297bbc835434993d92f00d21ba0d29d1c12eb87a5d8333cfab1f7 |
 
 ## Drafting notes (builder, 14 Dec 2026)
 

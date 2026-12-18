@@ -1,13 +1,18 @@
 # Media plan: brucellosis (Harrison's 21e ch. 169, topic 1 of 1)
 
-Wave 3 light note. One topic for the chapter (pages 1310 to 1313). No picture, no video, no active lesson.
+Wave 3 light note. One topic for the chapter (pages 1310 to 1313). One picture (18 Dec pass), no video, no active lesson.
 
-- `h-bru-recog`: none. A lumbar MRI of Brucella spondylitis beside Pott's spine would teach the trap well; not found
-  under a CC BY licence within the chapter's time cap. Candidate for a later pass.
+- `h-bru-recog`: picture `b-bru-spine-image` after `b-bru-tb` (18 Dec picture pass): sagittal lumbar MRI of brucellar spondylitis, L3-L4, height kept; CC BY-NC, so licence agreement, LEGAL-PENDING. A side-by-side with Pott's spine was not found; the trap's text carries the contrast.
 - `h-bru-dx`: none. Tests are text.
 - `h-bru-rx`: none. Regimens are a table.
 
 Cross-refers: none needed; spinal TB is covered in the TB notes, and FUO in 'fever-of-unknown-origin'.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| brucella-spondylitis-lumbar-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC6039692.1/medi-97-e11195-g002.jpg | Brucellar spondylitis on lumbar MRI: altered signal in L3 and L4, vertebral shape kept (Figure 2) | MRI: Medicine (Baltimore) 2018;97(26):e11195, CC BY-NC, via PMC (licence agreement, LEGAL-PENDING) | 675c318363fe226d31ef35efba20227ffb46fe47d4fb893a7c2b90af2a7d4a3d |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

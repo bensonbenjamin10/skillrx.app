@@ -6,11 +6,16 @@ hereditary cause, treat post-operative hypotension and hypoglycaemia). It is the
 
 - `h-phe-what`: none. Presentation is a list; a photograph would be decorative.
 - `h-phe-biochem`: none. Interpretation is tables.
-- `h-phe-locate`: none placed. A clear CT of an adrenal phaeochromocytoma or a 68Ga-DOTATATE PET of a paraganglioma
-  would teach. Searched Europe PMC 15 Dec: a CC BY axial CT (PMC13667493 Fig 2) was looked at and rejected (mass not
-  clearly seen); a zellballen micrograph (PMC13501165 Fig 3) was too small (600 px). Further searches failed (HTTP 503).
+- `h-phe-locate`: two pictures after `b-phe-imaging`: `b-phe-ct-gross` (kind scan; axial CT of a left adrenal phaeochromocytoma with the resected tumour and H&E) and `b-phe-mibg` (kind scan; 123I-MIBG focal right adrenal uptake). Both CC BY. Added in the picture pass, 18 Dec 2026.
 - `h-phe-treat`: the active lesson.
 - `h-phe-after`: none.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| phaeo-adrenal-ct-gross-histology | https://pmc-oa-opendata.s3.amazonaws.com/PMC13738081.1/ytag798f4.webp | Adrenal phaeochromocytoma on axial CT, with the resected tumour and its histology (Figure 4) | CT and pathology: Eur Heart J Case Rep 2026;10(11):ytag798, CC BY 4.0, via PMC | 4dc77ef113bed775bb6844b394a9c86c184ba3eae3d1f643057349aef3cfb146 |
+| phaeo-mibg-adrenal-uptake | https://pmc-oa-opendata.s3.amazonaws.com/PMC13607346.1/jcm-15-06938-g004.webp | 123I-MIBG scan with focal uptake in a right adrenal phaeochromocytoma (Figure 4) | Scintigraphy: J Clin Med 2026;15(18):6938, CC BY 4.0, via PMC | f60aafc0e571dbb62efc75f45f11e41df2430755122b5d8a558487b0093e8ec3 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

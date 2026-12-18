@@ -2,13 +2,18 @@
 
 No pictures placed, no video, no active lesson.
 
-- `h-hp-bug`: none placed. Wanted: a histology picture of H. pylori on the gastric surface (Giemsa or
-  immunohistochemistry), CC BY. Two Europe PMC searches found none usable in the time cap; a later pass should retry.
+- `h-hp-bug`: one picture, `b-hp-giemsa` (kind micrograph), after `b-hp-bug`: Giemsa-stained gastric biopsy with H. pylori on the surface epithelium. CC BY. Added in the picture pass, 18 Dec 2026.
 - `h-hp-test`: none. Tests and their pitfalls read as a table.
 - `h-hp-rx`: none. Regimens are a table and the sequence is an algorithm block.
 - `h-hp-cure`: none. Short text section.
-- `h-hp-gastritis`: none placed. Candidate later: endoscopic picture of body atrophy (visible vessels) in autoimmune
-  gastritis, or an OLGIM schematic.
+- `h-hp-gastritis`: one picture, `b-hp-aig-scope` (kind photo), after `b-hp-aig-pearl`: autoimmune gastritis at endoscopy (body atrophy with visible vessels, spared antrum, small type 1 NET). CC BY. Added in the picture pass, 18 Dec 2026.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| h-pylori-giemsa-gastric-biopsy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13264703.1/cureus-0018-00000108878-i02.jpg | Giemsa-stained gastric biopsy with H. pylori on the surface epithelium (Figure 2) | Histology: Cureus 2026;18(5):e108878, CC BY 4.0, via PMC | 4007bad3d2c12407385cda925d952ea665ee1b17133b9aaaae23a3cb6c577500 |
+| autoimmune-gastritis-endoscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13797425.1/reports-09-00374-g001.webp | Autoimmune gastritis at endoscopy: body atrophy with visible vessels, and a small neuroendocrine tumour (Figure 1) | Endoscopy: Reports (MDPI) 2026;9(4):374, CC BY 4.0, via PMC | 434432bfb8ba47c2a63909111be34eb043c25b1f1029687524bb9e720b6fe1da |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

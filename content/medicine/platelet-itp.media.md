@@ -2,13 +2,17 @@
 
 No pictures placed, no video, no active lesson (the chapter's lesson, a HIT case, is in `platelet-ttp-hit-vwd`).
 
-- `h-pla-approach`: wanted, not found. A photo of petechiae and wet purpura in thrombocytopenia (no face), and a
-  blood film with EDTA platelet clumps (kind: micrograph), would both teach. Europe PMC search returned no usable
-  CC BY figure in the time cap. The meningococcal purpura photo already in the library (sepsis-recognition) was not
-  reused: it teaches sepsis, not platelet bleeding.
+- `h-pla-approach`: two pictures: `b-pla-petechiae` (kind photo, after `b-pla-pattern`; petechiae on both shins, CC BY) and `b-pla-clumps` (kind micrograph, after `b-pla-pseudo`; platelet clumps at the feathered edge of a film; licence agreement, LEGAL-PENDING, CC BY-NC-ND). Added in the picture pass, 18 Dec 2026.
 - `h-pla-itp`: none. Diagnosis and treatment are thresholds and choices.
 - `h-pla-second`: none. A table of TPO-RAs teaches better than a picture.
 - `h-pla-infect`: none. The dengue note carries the dengue media.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| thrombocytopenia-petechiae-shins | https://pmc-oa-opendata.s3.amazonaws.com/PMC13239062.1/CCR3-14-e72838-g002.jpg | Petechiae on both shins in severe thrombocytopenia (Figure 2) | Photo: Clin Case Rep 2026;14(6):e72838, CC BY 4.0, via PMC | ccd52df9d3ded25b3c8712ae4ef7025efa5ead2c908e964acd96b4ce9a31b9d3 |
+| platelet-clumps-smear | https://pmc-oa-opendata.s3.amazonaws.com/PMC12858229.1/1980e84f1.jpg | Blood films with platelet clumps at the feathered edge and few free platelets (Figure 1) | Smear: CMAJ 2026;198(3):E84-7, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | aa9fe92aa5a44185e306b7b0df734b1a52129def5678dc5d798ccccd081425b5 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

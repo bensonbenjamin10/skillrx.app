@@ -4,11 +4,21 @@ One line per level-1 section: what media it has, or none and why (`docs/agents/c
 video, no active lesson. The chapter is 2 pages, so the topic is kept short on purpose (3 sections, 22 blocks, below
 the brief's usual 30): proportionate, as the task asked.
 
-- `h-mvp-what`: none placed. A parasternal long-axis echo still of a posterior leaflet bulging above the annular line,
-  with the line drawn, would teach the 2 mm rule; none found within the chapter's time cap.
+- `h-mvp-what`: picture `b-mvp-echo-img` after `b-mvp-def` (picture pass, 18 Dec 2026): parasternal long-axis echo of
+  bileaflet prolapse, both leaflets bulging into the LA, chambers labelled (J Cardiovasc Dev Dis 2026, CC BY 4.0). No
+  annular line drawn; the caption names the 2 mm rule.
 - `h-mvp-signs`: none. The signs are sounds; a phonocardiogram schematic (click moving towards S1 on standing) would
   help and could be drawn as a Decode-style diagram later.
-- `h-mvp-care`: none. A cardiac MRI of mitral annular disjunction would suit residents; left for a later pass.
+- `h-mvp-care`: none. A cardiac MRI of mitral annular disjunction would suit residents; the one CC BY cine frame found
+  in the picture pass (PMC13315537) was too hard to read at phone width. Left for later.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| mvp-bileaflet-plax-echo | https://pmc-oa-opendata.s3.amazonaws.com/PMC13705107.1/jcdd-13-00492-g001.webp | Parasternal long-axis echocardiogram, bileaflet mitral valve prolapse into the left atrium (Figure 1) | Echo: J Cardiovasc Dev Dis 2026;13(10):492, CC BY 4.0, via PMC | c8992db05c2fd162422edf3624ed478709f5b0f018cc3590a33444182271ffd3 |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Size 1599 x 1066. No face, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

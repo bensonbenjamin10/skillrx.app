@@ -4,14 +4,17 @@ Wave 3 light note. One line per level-1 section: the media it carries, or none a
 active lesson.
 
 - `h-an-when`: none. Clues and the site table carry it; a Gram stain of mixed flora looks like any mixed smear.
-- `h-an-sites`: none placed. A contrast CT of internal jugular thrombosis in Lemierre syndrome would teach; not
-  sought within the time cap (Europe PMC returned 503). Candidate for a later pass.
+- `h-an-sites`: one picture, `b-an-lemierre-ct-image` after `b-an-lemierre` (picture pass, 18 Dec 2026): axial
+  contrast CT of the neck with a filling defect in the right internal jugular vein (Cureus 2026, CC BY 4.0). The case
+  grew group C streptococcus with Peptoniphilus, not Fusobacterium; the caption says mixed culture.
 - `h-an-dx`: none. Sampling is a rule, not a picture.
 - `h-an-rx`: none. The drug table is the teaching.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| lemierre-ijv-thrombosis-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13645390.1/cureus-0018-00000115912-i05.webp | Internal jugular vein thrombosis in Lemierre syndrome, axial contrast CT of the neck (Figure 5) | CT: Cureus 2026;18(9):e115912, CC BY 4.0, via PMC | e518c27b6d7d603ad51e744f658f1629a96f766ca4dc5e9b14c87c9e446125ad |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

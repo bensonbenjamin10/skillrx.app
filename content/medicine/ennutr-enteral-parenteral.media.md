@@ -1,15 +1,23 @@
 # Media plan: ennutr-enteral-parenteral (chapter 335, topic 1 of 1)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No pictures,
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures (picture pass, 18 Dec 2026),
 no video, no active lesson (the chapter's one decision sequence, route choice, is taught by a table and two
 questions; refeeding, the best case-shaped decision, has its lesson in `malnut-assessment-refeeding`).
 
 - `h-en-choose`: none. The route decision is a table; a picture would be decorative.
-- `h-en-tubes`: none placed. A labelled chest X-ray of a nasogastric tube in the right main bronchus beside one
-  correctly below the diaphragm would teach the safety check well; not searched within the chapter's time cap.
-  Candidate for a later pass (kind scan, labelled).
+- `h-en-tubes`: `b-en-ng-bronchus-xray` then `b-en-ng-correct-xray`, after `b-en-ng-check`: a chest X-ray of a feeding
+  tube in the right main bronchus, then one correctly in the stomach (tip and side port below the diaphragm), from the
+  same article. They teach the X-ray check the text asks for. Picture pass 18 Dec 2026; CC BY 4.0, 1600 x 1452 and
+  1599 x 1351, no face, no name (side markers and "portable upright" labels only).
 - `h-en-pn`: none. A photo of a three-chamber bag would show a brand; the complications table carries the teaching.
 - `h-en-ifald`: none. IFALD histology (steatosis, cholestasis) would add little for this audience.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ng-tube-right-bronchus-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13629512.1/cureus-0018-00000115588-i03.webp | Chest X-ray of an enteric feeding tube misplaced into the right main bronchus (Figure 3) | Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC | 00f25ae1bbd7bdcac0bfb05e90f76edb8c6ca7789fae535444fb686c37cdbcc0 |
+| ng-tube-gastric-position-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13629512.1/cureus-0018-00000115588-i01.webp | Chest and abdominal X-ray of an enteric feeding tube correctly placed in the stomach (Figure 1) | Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC | 36e5e43db3ac45cec571224612429bb7f80383217004870ab9c8e3ee853af12c |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

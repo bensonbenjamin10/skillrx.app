@@ -7,11 +7,19 @@ first plan). It is the only active lesson in chapter 408.
 - `h-ms-what`: none. A diagram of the visceral fat, liver and VLDL loop could teach, but it would be a redraw of a
   standard schematic; left as text. A photo of waist measurement would be decorative.
 - `h-ms-define`: the active lesson; the criteria are a table.
-- `h-ms-linked`: none placed. Acanthosis nigricans of the neck would teach the sign. Searched OpenAlex 17 Dec (Europe
-  PMC returned 503): PMC9600076 Fig 1 (CC BY, Diagnostics 2022) is a tall three-panel composite (772 x 2249) with the
-  neck panel small and part of the head shown; PMC5867607 Fig 1 is a before/after treatment pair (750 x 432). Neither
-  chosen. A cropped neck panel could be cut by the import step if wanted.
+- `h-ms-linked`: picture `b-ms-an-img` after `b-ms-an-pearl` (picture pass, 18 Dec 2026): acanthosis nigricans of the
+  posterior neck, seen from behind, no face (Oxf Med Case Reports 2026, CC BY 4.0; the case is a severe
+  insulin-resistance syndrome, the sign is the same). Earlier rejects: PMC9600076 Fig 1 (composite, head shown),
+  PMC5867607 Fig 1 (too small).
 - `h-ms-treat`: none. Tables and text.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| dm-acanthosis-nigricans-neck | https://pmc-oa-opendata.s3.amazonaws.com/PMC13695952.1/omag199f1.webp | Severe acanthosis nigricans of the neck (Figure 1) | Photo: Oxf Med Case Reports 2026;2026(10):omag199, CC BY 4.0, via PMC | f51e735b8344337ed4ec4b5f895b33aed0105d3e448a70730c48a2843a06f697 |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Size 1600 x 2533. Back of head and neck only; no face, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

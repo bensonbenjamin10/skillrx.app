@@ -1,19 +1,21 @@
 # Media plan: treating lupus, EULAR 2023, pregnancy and antiphospholipid antibodies (topic 3 of 3)
 
-Harrison's 21e, chapter 356; `source.pages` 2736 to 2748. No block-level pages or figure numbers. 0 pictures, no
+Harrison's 21e, chapter 356; `source.pages` 2736 to 2748. No block-level pages or figure numbers. 1 picture, no
 video, no active lesson. APS is taught here only as it touches lupus; chapter 357 has the full account. Nephritis
 regimens are in `sle-organs` and `gn-rpgn`; this note only refers to them.
 
-- `h-slt-backbone`: none placed. A bull's-eye maculopathy (OCT or fundus) would teach the eye harm; none searched
-  within the picture time cap. Wanted later: SD-OCT of hydroxychloroquine retinopathy, parafoveal or pericentral loss
-  (kind: scan).
+- `h-slt-backbone`: picture `b-slt-eye-image` after `b-slt-eye` (picture pass 18 Dec): fundus bull's-eye maculopathy
+  and SD-OCT flying saucer sign in hydroxychloroquine toxicity, both eyes (PMC13847826 Fig 11, case 5, CC BY 4.0, 1432
+  x 1091, no face, no brand).
 - `h-slt-escalate`: none. Drug choices are a table.
 - `h-slt-pregnancy`: none. Decisions, not images; the preeclampsia table carries it.
 - `h-slt-apl`: none. Treatment is a table; a livedo photo would be decorative here.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hcq-retinopathy-fundus-oct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13847826.1/fopht-06-1979605-g011.webp | Hydroxychloroquine toxicity: bull's-eye maculopathy and parafoveal outer retinal loss on OCT (Figure 11) | Fundus and OCT: Front Ophthalmol 2026;6:1979605, CC BY 4.0, via PMC | af18e342462e0722d240bb935a1fe5c47730e072f32c72be429bdfee748183a8 |
 
 ## Verify
 

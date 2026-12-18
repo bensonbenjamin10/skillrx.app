@@ -1,15 +1,22 @@
 # Media plan: neuropathy-approach (chapter 446, topic 1 of 3: the approach and nerve conduction patterns)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No pictures
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures (picture pass)
 placed, no video. This topic holds the chapter's one active lesson (`b-npa-lesson`: one woman with burning feet taken
 from pattern to nerve conduction to glucose tolerance test), in `h-npa-manage`.
 
 - `h-npa-pattern`: none. The patterns are a table and a list; a stocking-and-glove body chart would be decorative.
-- `h-npa-ncs`: none placed. A pair of conduction traces (low-amplitude axonal against slow, dispersed demyelinating
-  CMAPs) would teach; none found with a clear licence in the time cap. Candidate for a later pass.
-- `h-npa-tests`: none. Tests and inherited neuropathies are words and a list; a pes cavus photo would help a little
-  but the chapter's picture time went to leprosy, vasculitis and arsenic.
+- `h-npa-ncs`: 1 picture (picture pass, 18 Dec 2026): `b-npa-ncs-img` after `b-npa-axon-myelin`, labelled motor
+  conduction traces with prolonged distal latency, reduced CMAP and temporal dispersion.
+- `h-npa-tests`: 1 picture (picture pass, 18 Dec 2026): `b-npa-pescavus-img` after `b-npa-cmt`, side view of pes cavus
+  with clawed big toe (CC BY-NC-ND: agreement, LEGAL-PENDING).
 - `h-npa-manage`: none; the active lesson carries the section.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ncs-demyelinating-motor-traces | https://pmc-oa-opendata.s3.amazonaws.com/PMC13646753.1/cureus-0018-00000115924-i01.webp | Motor nerve conduction traces: prolonged distal latency, reduced CMAP and temporal dispersion (Figure 1) | Tracing: Cureus 2026;18(9):e115924, CC BY 4.0, via PMC | 5f8928509ec4fca74eb4751ef42d250f92d784aca9715e1125c8a24d9b4e1bc0 |
+| pes-cavus-hereditary-neuropathy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13349262.1/AIAN-29-467-g001.jpg | Pes cavus deformity in hereditary neuropathy (Figure 1) | Photo: Ann Indian Acad Neurol 2026;29(3):467-9, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | f4c176590d8317732ff3d335f368aa6a63b198970256b122ec4ff20f4be7fd8f |
 
 ## Drafting notes (builders, 15 Dec 2026)
 

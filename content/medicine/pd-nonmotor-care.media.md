@@ -5,9 +5,14 @@ Harrison's 21e ch. 435 (pp. 3386-3399). No pictures, no video, no active lesson 
 
 - `h-pdn-autonomic`: none. Orthostatic hypotension, bladder and gut are history and numbers; a BP chart would be decorative.
 - `h-pdn-mind`: none. Psychosis and dementia are taught by history and a drug order; no picture shows them.
-- `h-pdn-sleep`: none placed. A polysomnogram epoch showing REM sleep without atonia (chin EMG active during REM) would
-  teach; not searched within the chapter's 20-minute picture cap. Candidate for a later pass.
+- `h-pdn-sleep`: one picture, `b-pdn-rswa-psg` (kind scan), after `b-pdn-rbd`: polysomnogram REM epochs with REM sleep without atonia (chin and limb EMG active). Added in the picture pass, 18 Dec 2026; licence agreement, LEGAL-PENDING (CC BY-NC).
 - `h-pdn-care`: none. Hoehn and Yahr is a table; a swallow study still would add little without video.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| rbd-rswa-polysomnogram | https://pmc-oa-opendata.s3.amazonaws.com/PMC13453409.1/NSS-18-617979-g0001.jpg | Polysomnogram REM epochs showing REM sleep without atonia in two patients (Figure 1) | Polysomnogram: Nat Sci Sleep 2026;18:617979, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | 13bd1faab6a86ab02dd6320b620c9cdb24063e20ad8bfa6d34b7e24dd01f62f5 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

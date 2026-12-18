@@ -7,9 +7,18 @@ no video, no active lesson (the chapter has one topic; choosing a regimen is a t
   redraw (a candidate for later, not needed for the questions).
 - `h-mp-mht`: none. Regimens are a table; WHI results are numbers better told than drawn. A schematic of the
   timing window could be redrawn later.
-- `h-mp-nonhormonal`: none. A KNDy-neuron diagram would help; no open CC BY figure was found in the time cap, so it
-  is a candidate for a Decode-style redraw.
+- `h-mp-nonhormonal`: picture `b-mp-kndy-img` after `b-mp-fezo` (picture pass, 18 Dec 2026): schematic of the KNDy
+  neuron pathway (oestrogen withdrawal, neurokinin B, median preoptic nucleus, hot flash) and where fezolinetant and
+  elinzanetant act (J Clin Med 2026, CC BY 4.0). Drug names are generic, no brand.
 - `h-mp-bone`: none. A DXA printout teaches little beyond the T-score stated in the text.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| kndy-pathway-nk3-antagonists | https://pmc-oa-opendata.s3.amazonaws.com/PMC13764591.1/jcm-15-08674-g001.webp | KNDy neuron pathway in vasomotor symptoms and neurokinin receptor antagonists (Figure 1) | Diagram: J Clin Med 2026;15(21):8674, CC BY 4.0, via PMC | 1eb9da02787e30bb60b64069de5b78c9280bbf71c0cf4e6b6d58be036d37f77c |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Size 1004 x 650. No face, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

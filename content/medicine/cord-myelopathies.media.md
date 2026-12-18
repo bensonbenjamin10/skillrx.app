@@ -1,17 +1,28 @@
 # Media plan: cord-myelopathies (topic 2 of 2, ch. 442: myelitis, vascular, metabolic and chronic myelopathies)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture placed,
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures (picture pass, 18 Dec 2026),
 no video, no active lesson (the chapter's one lesson is in `cord-syndromes-compression`).
 
-- `h-cdm-myelitis`: none placed. An LETM picture is already in `msclerosis-diagnosis` (`b-mscd-letm-image`); a short,
+- `h-cdm-myelitis`: none placed (picture pass 18 Dec: not searched; the two vascular pictures took the slots). An LETM picture is already in `msclerosis-diagnosis` (`b-mscd-letm-image`); a short,
   eccentric MS cord lesion beside it would teach the length rule. Europe PMC was unreachable during the window.
   Candidate: sagittal and axial T2 of a short MS lesion versus an AQP4 LETM.
-- `h-cdm-vascular`: none placed. Wanted: sagittal T2 of a spinal dural AV fistula with dorsal flow voids, and an axial
-  T2 "owl eyes" anterior spinal artery infarct. Not found (search service down).
+- `h-cdm-vascular`: 2 pictures (picture pass, 18 Dec 2026). `b-cdm-owl-image` after `b-cdm-asa`: axial T2 "owl's
+  eyes" of an anterior spinal artery infarct (teaches the anterior-horn pattern and posterior-column sparing).
+  `b-cdm-davf-image` after `b-cdm-davf`: sagittal T2, T1 and contrast MRI of a dural AV fistula (cord oedema plus
+  dorsal flow voids).
 - `h-cdm-metabolic`: none. The SACD MRI (inverted V) is already in `mega-causes-clinical` (`b-mcc-sacd-image`); this
   note refers to that note by title instead of repeating the picture.
 - `h-cdm-chronic`: none placed. Wanted: sagittal T2 cervical spondylotic myelopathy with cord signal change, and a
   Chiari I with cervical syrinx. Next pass.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| owl-eyes-asa-infarct-axial | https://pmc-oa-opendata.s3.amazonaws.com/PMC10405022.1/cureus-0015-00000041549-i01.jpg | Axial T2 MRI of the cervical cord, owl's eyes sign in anterior spinal artery infarction (Figure 1) | MRI: Cureus 2023;15(7):e41549, CC BY 3.0, via PMC (licence agreement, LEGAL-PENDING) | 20af024b6cebd850f22ba6cb2f8a591d6ab1adaf7f228700920e5a4e3e5ed4cf |
+| sdavf-mri-flow-voids | https://pmc-oa-opendata.s3.amazonaws.com/PMC4559784.1/kjr-16-1119-g002.jpg | Sagittal MRI of spinal dural arteriovenous fistula, cord oedema and perimedullary flow voids (Figure 2) | MRI: Korean J Radiol 2015;16(5):1119-31, CC BY-NC 3.0, via PMC (licence agreement, LEGAL-PENDING) | a78adc52a8e6b4de4312f03043dacfee29c72c110e685446dfeaa3993e5678fe |
+
+Licences from the PMC S3 .json and XML: PMC10405022 CC BY 3.0, PMC4559784 CC BY-NC 3.0; both by the agreement route (LEGAL-PENDING). Sizes 750 x 536 and 792 x 475. LOOKED at both: no face, no brand name, no identifier. Neither used by another note (sha256 grep). Rejected: PMC3263543 CSM sagittal T2 (600 px).
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -4,17 +4,19 @@ No picture placed, one active lesson (`b-ald-ah-lesson`: severe alcohol-associat
 clearing infection before steroids, Lille at day 7). It is the chapter's only lesson.
 
 - `h-ald-spectrum`: none. Amounts and names are a table; pathogenesis is a chain of words, not a picture.
-- `h-ald-recognise`: a picture was wanted after `b-ald-histo`: H&E of alcoholic steatohepatitis with ballooned
-  hepatocytes, Mallory-Denk bodies and neutrophil satellitosis. Not found under the time cap: the candidates were too
-  small (PMC13199592 Fig 2, 600 px, amiodarone case) or a rare variant in multi-panel form (PMC10688259, alcoholic
-  foamy degeneration, 651 px with EM panels). Ship without; a later pass can add one.
+- `h-ald-recognise`: one picture, `b-ald-histo-image` after `b-ald-histo` (picture pass, 18 Dec 2026): H&E liver
+  biopsy (Cureus 2025, CC BY 4.0) with ballooned hepatocytes, Mallory hyaline and neutrophil satellitosis, all
+  labelled. 750 px wide; the clearest labelled field found. The case's cause was mixed, so the caption says the pattern
+  fits alcohol but is not proof, as the text does.
 - `h-ald-ah`: the active lesson (scores and steroid decisions are learnt by doing). No picture: jaundice photos
   carry faces.
 - `h-ald-longterm`: none. Drug choices are a table.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| steatohepatitis-ballooning-mallory-he | https://pmc-oa-opendata.s3.amazonaws.com/PMC12269799.1/cureus-0017-00000086217-i03.jpg | Liver biopsy: ballooning, Mallory hyaline and neutrophil satellitosis, H&E (Figure 3) | Histology: Cureus 2025;17(6):e86217, CC BY 4.0, via PMC | a3d219d1a67325c92321c73cbac8dfe93242a74e8e88b54397edf3e0fde5805b |
 
 ## Drafting notes (author, 15 Dec 2026)
 

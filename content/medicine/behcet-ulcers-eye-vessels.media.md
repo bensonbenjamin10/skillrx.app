@@ -1,17 +1,19 @@
 # Media plan: Behçet syndrome (topic 1 of 1, Harrison's 21e ch. 364)
 
-Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 0 pictures, no video, no
+Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 2 pictures (18 Dec pass), no video, no
 active lesson (the questions carry the organ-by-organ decisions).
 
-- `h-bcs-recognise`: none. A pathergy pustule or aphtha photo would teach; Europe PMC was down (503) and the OpenAlex
-  hits found no CC BY close-up without a face in the time cap. Candidate for a later pass.
-- `h-bcs-organs`: none. A hypopyon or pulmonary artery aneurysm CT would teach; not found in the time cap.
+- `h-bcs-recognise`: picture `b-bcs-skin-image` after `b-bcs-features` (18 Dec picture pass): aphthae, papulopustules and a positive pathergy papule in one composite, CC BY 4.0. No face.
+- `h-bcs-organs`: picture `b-bcs-hypopyon-image` after `b-bcs-eye` (18 Dec picture pass): bilateral hypopyon, before and after steroid; CC BY-NC-ND, so licence agreement, LEGAL-PENDING. Eyes only, no face. A pulmonary artery aneurysm CT was not searched.
 - `h-bcs-treat`: none. The EULAR ladder is a table.
 - `h-bcs-india`: none.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| behcet-mucocutaneous-pathergy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13318919.1/CCR3-14-e73068-g001.jpg | Behçet mucocutaneous signs: oral aphthae, inguinal papulopustules, buttock papules, positive pathergy (Figure 1) | Photo: Clin Case Rep 2026;14(7):e73068, CC BY 4.0, via PMC | 1530e958f4b37d9bf327e34a680163e760d9f3a7f33e0b2b1a1aeb09edc5fb74 |
+| behcet-hypopyon-bilateral | https://pmc-oa-opendata.s3.amazonaws.com/PMC5018600.1/CCR3-4-906-g001.jpg | Bilateral hypopyon in Behçet anterior uveitis, before and after steroid (Figure 1) | Photo: Clin Case Rep 2016;4(9):906-7, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | d1cf0cb6f595b720e09a71cecbde4095b0ce97e71ba556a9f43809ea2c252707 |
 
 ## Verify
 

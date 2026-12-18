@@ -4,14 +4,14 @@ Wave 3 light note. One line per level-1 section: the media it carries, or none a
 active lesson.
 
 - `h-pns-two`: none. The mechanism contrast is a table.
-- `h-pns-patterns`: none. Opsoclonus and pseudoathetosis would need video, and no openly licensed clip without an
-  identifiable face was sought within the wave 3 budget. A nerve-conduction trace of post-exercise facilitation in
-  Lambert-Eaton would teach; worth adding later if a CC BY figure is found.
+- `h-pns-patterns`: one picture, `b-pns-lems-ncs` (kind scan), after `b-pns-lems`: ulnar CMAP that more than doubles after 10 s of exercise in Lambert-Eaton. Added in the picture pass, 18 Dec 2026; licence agreement, LEGAL-PENDING (CC BY-NC-ND). Opsoclonus still needs video; none sought.
 - `h-pns-hunt`: none. The tumour search is a table; a PET image would be decorative.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| lems-post-exercise-cmap | https://pmc-oa-opendata.s3.amazonaws.com/PMC12968433.1/ACN3-13-641-g001.jpg | Ulnar motor nerve study: small CMAP that more than doubles after 10 s of exercise (Figure 1) | Nerve study: Ann Clin Transl Neurol 2026;13(3):641-2, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | 4329a50c24d020f89ad44a71d012baccb4582b51d69e6b95de08c55411ecce5a |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

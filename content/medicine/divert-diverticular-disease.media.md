@@ -1,15 +1,22 @@
 # Media plan: divert-diverticular-disease (ch. 328, topic 1 of 2)
 
-0 pictures placed, no video. This topic holds the chapter's one active lesson (`b-dv-lesson`, left iliac fossa pain
+1 picture placed (picture pass, 18 Dec 2026), no video. This topic holds the chapter's one active lesson (`b-dv-lesson`, left iliac fossa pain
 from CT to follow-up clinic).
 
 - `h-dv-what`: none. The spectrum and risk factors read best as tables; a schematic of a pulsion diverticulum at the
   vasa recta would help in a later pass (own Decode-style drawing).
-- `h-dv-acute`: none placed. A CT of sigmoid diverticulitis with a pericolic abscess would teach the Hinchey stages;
-  the open-licence candidates found within the time cap were jejunal, ileal or appendiceal diverticulitis, or too
-  small (colovesical fistula CT, 414 px). Candidate for a later pass.
+- `h-dv-acute`: `b-dv-hinchey-ct`, after the Hinchey table: four CT panels of colonic diverticulitis staged Hinchey 0,
+  1a and 1b (wall thickening, phlegmon, small pericolic abscesses). It shows what each CT-based stage looks like
+  before the questions test it. Picture pass 18 Dec 2026; CC BY 4.0 (S3 .json license_code "CC BY", article states
+  4.0), 750 x 613, no face or brand name.
 - `h-dv-treat`: none. The decisions are taught by the active lesson; a picture would add nothing.
 - `h-dv-bleed`: none. The algorithm carries it; a CT angiogram with extravasation would be a later option.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| divert-hinchey-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12857236.1/cureus-0017-00000100480-i01.jpg | CT stages of acute colonic diverticulitis, Hinchey 0 to 1b (Figure 1) | CT: Cureus 2025;17(12):e100480, CC BY 4.0, via PMC | 7d0bae0e4a69453582ff44db99515918102edb93047fe3c83cef51683986a698 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

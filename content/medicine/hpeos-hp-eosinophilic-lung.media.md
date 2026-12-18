@@ -8,9 +8,15 @@ No pictures, no video, no active lesson.
 
 - `h-he-hp`: none. The HP CT already sits in the ILD note.
 - `h-he-eos`: none. The table sorts the diseases; no single picture teaches the group.
-- `h-he-ep`: none placed. A chest film of chronic eosinophilic pneumonia (peripheral consolidation) would teach;
-  not searched within the chapter's time cap, which went to the silicosis CT. Candidate for a later pass.
+- `h-he-ep`: one picture, after `b-he-cep`: chest X-ray and CT of chronic eosinophilic pneumonia with
+  peripheral upper-zone opacities, and the film after steroids (`b-he-cep-film`, picture pass 18 Dec 2026).
 - `h-he-india`: none. Text and cross-references.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| cep-peripheral-opacities | https://pmc-oa-opendata.s3.amazonaws.com/PMC13626768.1/RCR2-14-e70780-g003.webp | Chronic eosinophilic pneumonia, peripheral upper-zone opacities on X-ray and CT, cleared on steroids (Figure 1) | Radiograph and CT: Respirol Case Rep 2026;14(10):e70780, CC BY 4.0, via PMC | 074ba06984cb8e93b548ec9f6278b20277a6558dad17bb784f62ad1c354402d1 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

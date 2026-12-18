@@ -1,14 +1,24 @@
 # Media plan: Cerebrovascular disease, vessel map, border zones and CVT (topic 1 of 1, Harrison's 21e ch. 426, pages 3324-3334)
 
-Wave 3 light note. No pictures, no video, no active lesson. The existing stroke notes already carry the territory
+Wave 3 light note. 1 picture (picture pass, 18 Dec 2026), no video, no active lesson. The existing stroke notes already carry the territory
 syndromes, FAST/BE FAST and the acute imaging pathway with two scans; this note covers only what they do not.
 
 - `h-cvd-map`: none, why: a circle of Willis diagram would be a redrawn schematic; the territory tables in
   "Ischaemic stroke: recognise it, place it, image it" carry the anatomy.
-- `h-cvd-border`: none. A border-zone DWI would help; none found inside the time cap. Candidate for a later pass.
+- `h-cvd-border`: `b-cvd-border-image` after `b-cvd-border` (picture pass, 18 Dec 2026): FLAIR maps of the cortical
+  (blue) and internal (red) border zones above matching DWI infarcts. Teaches where border-zone infarcts sit and the
+  internal chain beside the ventricle.
 - `h-cvd-cvt`: none. One open CT venogram/MRI figure was checked (PMC6948327, CC BY, 672 x 669): at reader size
   the empty delta sign is not visible, so it was rejected as not teaching.
 - `h-cvd-vessels`: none. The table is the teaching object.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| watershed-territories-flair-dwi | https://pmc-oa-opendata.s3.amazonaws.com/PMC4182714.1/pone.0108712.g001.jpg | Cortical and internal watershed territories on FLAIR with matching DWI infarcts (Figure 1) | MRI: PLoS One 2014;9(10):e108712, CC BY 4.0, via PMC | b8e79f422e0a073db2ca8859177a907b903006128a1d7ac9c31e7916f9f38ec2 |
+
+Licence from the PMC S3 .json and XML: CC BY 4.0. Size 699 x 594. LOOKED at it: no face, no brand name, no identifier. Not used by another note (sha256 grep). Rejected: PMC11698582 Fig 3 (CC BY-NC-ND; scattered emboli-like dots teach less), PMC10666885 (372 px).
 
 ## Drafting notes (builder, 17 Dec 2026)
 

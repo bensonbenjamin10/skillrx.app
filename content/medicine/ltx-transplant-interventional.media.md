@@ -6,14 +6,19 @@ Wave 3 grouped light note. topic.chapter is 298; source.pages stays within ch. 2
 section: the media it carries, or none and why. 0 pictures, no video, no active lesson.
 
 - `h-ltx-who`: none. Referral triggers are a table.
-- `h-ltx-after`: none. An expiratory CT showing air trapping in BOS would teach; not searched within the 20-minute
-  chapter cap (Europe PMC down). Worth adding later.
-- `h-ltx-ip`: none. A bronchoscopic view of a stent or a malignant central obstruction would teach; not found in the
-  cap. Endoscopy photos often carry device brand names, which rules many out.
+- `h-ltx-after`: none. An expiratory CT showing air trapping in BOS would teach; the picture pass (18 Dec 2026) found
+  only a lung-segmented post-HSCT reader-study composite that would confuse more than teach. Worth adding later.
+- `h-ltx-ip`: picture `b-ltx-cao-img` after `b-ltx-ip` (picture pass, 18 Dec 2026): bronchoscopy of malignant tracheal
+  obstruction (thyroid cancer, about 80% of the lumen) before and after rigid bronchoscopic resection (Front Surg
+  2026, CC BY 4.0). No device brand visible.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| tracheal-tumour-rigid-resection | https://pmc-oa-opendata.s3.amazonaws.com/PMC13272029.1/fsurg-13-1801805-g002.jpg | Bronchoscopy, malignant tracheal obstruction before and after rigid bronchoscopic resection (Figure 2) | Bronchoscopy: Front Surg 2026;13:1801805, CC BY 4.0, via PMC | f215a01c7dbbd1baec7d17f83b803103c3b95875261f71781a497dcda6364fa7 |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Size 710 x 362. No face, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

@@ -1,14 +1,14 @@
 # Media plan: osa-sleep-apnoea (topic 1 of 1, Harrison's 21e ch. 297: sleep apnea)
 
-One line per level-1 section: what media it has, or none and why. 0 pictures placed. The chapter's one active lesson
+One line per level-1 section: what media it has, or none and why. 1 picture (picture pass). The chapter's one active lesson
 is here (`b-osa-lesson`, closing `h-osa-treat`): choosing the test, reading the AHI, sorting the plan and fixing poor
 CPAP use. Why: the order (score, test, read, treat, troubleshoot) is learnt by doing it once.
 
 - `h-osa-airway`: none. A drawing of the collapsing pharynx would help; no open-licence picture found in the time
   cap. Candidate for a Decode-style redraw (awake open airway vs collapse in sleep).
-- `h-osa-diagnosis`: none. A polysomnography epoch showing obstructive apnoeas with continued effort and
-  desaturation would teach well; the Europe PMC searches ("obstructive sleep apnea polysomnography") returned only
-  graphs and paediatric data in the cap. Candidate for later.
+- `h-osa-diagnosis`: 1 picture (picture pass, 18 Dec 2026): `b-osa-psg-img` after `b-osa-terms`, polysomnography epoch
+  with labelled obstructive apnoeas and hypopnoeas, continued effort and desaturations (CC BY-NC-ND: agreement,
+  LEGAL-PENDING).
 - `h-osa-treat`: the active lesson and a treatment table. A CPAP mask photo would be decorative; device photos
   carry brand names.
 - `h-osa-beyond`: none. Cheyne-Stokes tracing would teach; not found in the cap.
@@ -19,7 +19,9 @@ organ dysfunction in clinical obesity); hypertension work-up in the hypertension
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| osa-psg-obstructive-apnoeas | https://pmc-oa-opendata.s3.amazonaws.com/PMC13688716.1/PCN5-5-e70433-g002.webp | Polysomnogram: obstructive apnoeas and hypopnoeas with continued effort and oxygen desaturation (Figure 2) | Tracing: PCN Rep 2026;5(4):e70433, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | b923f47c00c21e078041c64a5c9a01c4d158b3a7c1937071f61b3524e9263365 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

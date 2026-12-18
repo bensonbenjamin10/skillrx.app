@@ -1,18 +1,25 @@
 # Media plan: neuroicu-brain-and-nerves (Harrison's 21e ch. 307, topic 1 of 1)
 
-One line per level-1 section: the media it has, or none and why (`docs/agents/content-media.md` §1). 0 pictures placed.
+One line per level-1 section: the media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures (picture pass).
 This topic holds the chapter's one active lesson (`b-nicu-lesson`, prognosis after cardiac arrest from day 1 to day 5).
 
 - `h-nicu-principles`: none. CPP is a formula and the targets a table.
-- `h-nicu-icp`: none placed. A CT of uncal herniation (midline shift, effaced basal cisterns) would teach
-  `b-nicu-icp-signs`; no open-licence figure could be searched: Europe PMC search returned 503 for the whole run.
-- `h-nicu-hibi`: none placed. Wanted: a non-contrast CT after cardiac arrest showing diffuse loss of grey-white
-  differentiation (and an MRI DWI with cortical ribboning), after `b-nicu-predictors`; and an EEG strip of a
-  suppressed background with periodic discharges. Same search outage. Search again when Europe PMC is up.
+- `h-nicu-icp`: 1 picture (picture pass, 18 Dec 2026): `b-nicu-icp-ct` after `b-nicu-icp-signs`, axial CT of diffuse
+  swelling with slit ventricles, effaced sulci and effaced basal cisterns. A CT of uncal herniation itself was not
+  found above 640 px.
+- `h-nicu-hibi`: 1 picture (picture pass, 18 Dec 2026): `b-nicu-hibi-ct` after `b-nicu-predictors`, head CT after
+  cardiac arrest with loss of grey-white differentiation. An MRI DWI and an EEG strip were not added (cap).
 - `h-nicu-bd`: none. The examination is a list of reflexes; a picture of a patient would raise consent issues and
   teach little.
 - `h-nicu-sepsis`: none. The CIP/CIM table carries the comparison; nerve conduction traces would add little at this
   depth.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| brain-swelling-ct-effaced-cisterns | https://pmc-oa-opendata.s3.amazonaws.com/PMC13815735.1/cureus-0018-00000118762-i03.webp | Axial CT: diffuse brain swelling with effaced ventricles, sulci and basal cisterns after cardiac arrest (Figure 3) | CT: Cureus 2026;18(10):e118762, CC BY 4.0, via PMC | 714cb08f38070e8e9edfaae79029bb1ac42a21e0948c17555b2db0e96e170926 |
+| hibi-ct-grey-white-loss | https://pmc-oa-opendata.s3.amazonaws.com/PMC12639539.1/ytaf546f3.jpg | Head CT after cardiac arrest: loss of grey-white differentiation and sulcal effacement (Figure 3) | CT: Eur Heart J Case Rep 2025;9(11):ytaf546, CC BY 4.0, via PMC | 592d1c2ec85830afb817a45555f89d0fb3215c865c299ce7241557c06f5f2371 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

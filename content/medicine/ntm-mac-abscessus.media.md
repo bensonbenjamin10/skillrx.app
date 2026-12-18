@@ -2,14 +2,21 @@ Covers ch. 180, pages 1392-1396
 
 # Media plan: Nontuberculous mycobacteria (Harrison's 21e ch. 180, topic 1 of 1)
 
-Wave 3 light note. No picture, no video, no lesson.
+Wave 3 light note. 1 picture (picture pass), no video, no lesson.
 
 - `h-ntm-who`: none. Host patterns are text; a smear of AFB would not separate NTM from TB.
-- `h-ntm-dx`: none. A nodular-bronchiectatic CT would teach, but none was found under CC BY within the time cap (Europe PMC returned 503).
+- `h-ntm-dx`: 1 picture (picture pass, 18 Dec 2026): `b-ntm-ct-img` after `b-ntm-criteria`, chest X-ray and HRCT of
+  nodular-bronchiectatic NTM (centrilobular nodules, bronchiectasis, arrows).
 - `h-ntm-rx`: none. The regimen table carries it.
 - `h-ntm-skin`: none. Port-site sinus photographs found were not checked for licence within the cap.
 
 Cross-refers: TB diagnosis and NTEP testing are in 'Diagnosing tuberculosis, active and latent'; drugs in 'Antimycobacterial drugs: how they work, how they harm, and India's regimens'.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ntm-nodular-bronchiectatic-hrct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13142031.1/asmcr.00193-25.f001.jpg | Chest X-ray and HRCT: centrilobular nodules and bronchiectasis in nodular-bronchiectatic NTM disease (Figure 1) | Radiograph and CT: ASM Case Rep 2026;2(3):e00193-25, CC BY 4.0, via PMC | 112324aed1e91b9327b5c35fc08e690e8885c17d9cb68543a64bb881d6892e62 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

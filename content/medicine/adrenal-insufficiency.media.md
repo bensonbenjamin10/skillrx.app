@@ -4,14 +4,22 @@ One line per level-1 section: what media it has, or none and why. No picture pla
 (the chapter's only lesson).
 
 - `h-ai-causes`: none. Causes are a table.
-- `h-ai-dx`: none placed. Wanted: palmar-crease or buccal pigmentation in Addison disease, and a CT of bilateral
-  adrenal TB. Found but rejected: a Cureus pigmentation figure (PMC13561135) whose third panel shows the lower face;
-  a bilateral adrenal TB CT (PMC13311310) at 600 px; a calcified adrenal TB CT strip (PMC12676967) with panels too
-  small to read. Add one later if a clear CC BY picture turns up.
+- `h-ai-dx`: two pictures (picture pass, 18 Dec 2026). `b-ai-palm-image` after `b-ai-clin`: palms with dark
+  palmar and finger creases on dark skin (Cureus 2026, CC BY 4.0), no face. `b-ai-tb-ct-image` after `b-ai-cause`:
+  axial and coronal contrast CT of bilaterally enlarged adrenals with rim enhancement in probable adrenal TB (IDCases
+  2026, CC BY-NC 4.0, so licence agreement, LEGAL-PENDING); 748 px wide, arrows readable. Earlier rejects stand
+  (PMC13561135 shows the lower face; PMC13311310 600 px; PMC12676967 panels too small).
 - `h-ai-crisis`: active lesson `b-ai-lesson` (4 steps, 5 min): a farmer with old TB in shock; treat first, the
   first-hour order, hyperkalaemia, and discharge needs. Crisis care is a sequence of decisions made before results
   are back, which doing teaches better than reading.
 - `h-ai-tx`: none. Doses and the taper are lists and a table.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| addison-palmar-crease-pigmentation | https://pmc-oa-opendata.s3.amazonaws.com/PMC13722618.1/cureus-0018-00000117262-i01.webp | Hyperpigmentation of palmar and digital creases in Addison disease (Figure 1) | Photo: Cureus 2026;18(9):e117262, CC BY 4.0, via PMC | 603e4298b6f89085f1bc13a1c4fc0ee7788779f9c4b8aea38586ac2a4fe9fe23 |
+| adrenal-tb-bilateral-enlarged-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13448186.1/gr2.jpg | Bilateral enlarged adrenal glands with rim enhancement in adrenal tuberculosis, CT (Figure 2) | CT: IDCases 2026;45:e02708, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | 47bf954177e2ac19fdd3db411a9b0952c085c1bd0c161c059f724f9a79c4662f |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

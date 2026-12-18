@@ -1,15 +1,17 @@
 # Media plan: brain tumours (Harrison's 21e ch. 90, topic 1 of 1)
 
-Wave 3 light note. One topic for the chapter (pages 701 to 711). No picture placed, no video, no active lesson.
+Wave 3 light note. One topic for the chapter (pages 701 to 711). One picture (18 Dec pass), no video, no active lesson.
 
-- `h-cnstum-present`: none placed. A contrast MRI contrasting a thin-ring cysticercus granuloma with a thick,
-  necrotic glioblastoma ring would teach the India block well. Searched OpenAlex (Europe PMC returned 503) for
-  CC BY glioblastoma MRI: candidates were multi-panel strips under 640 px per panel (PMC7061816, PMC9393738,
-  PMC13266299) or a solid-cystic butterfly glioma without a clear ring (PMC13401157). Rejected; a later wave or an
-  own side-by-side schematic could fill it.
+- `h-cnstum-present`: picture `b-cnstum-gbm-image` after `b-cnstum-india` (18 Dec picture pass): axial contrast MRI of a glioblastoma, thick irregular enhancing wall with oedema, CC BY 4.0. A matching cysticercus granuloma was not added; the India block's text carries the contrast.
 - `h-cnstum-glioma`: none. CNS5 and treatment are text and a table.
 - `h-cnstum-mening`: none placed. A dural-tail MRI would help; not searched within the cap.
 - `h-cnstum-mets`: none. Treatment choice is a table and a pearl.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| glioblastoma-temporal-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12678209.1/cureus-0017-00000096104-i01.jpg | Glioblastoma on contrast MRI: heterogeneously enhancing left temporal mass with vasogenic oedema (Figure 1) | MRI: Cureus 2025;17(11):e96104, CC BY 4.0, via PMC | ed684f66f6a172b747c2ba7d84627c0e12cf395b2252ac0948c0211b52bba231 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

@@ -1,16 +1,23 @@
 # Media plan: hcc-cholangio-liver-masses (topic 3 of 3, ch. 82 Tumors of the Liver and Biliary Tree)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
-placed, no video, no active lesson (chapter 82's lesson is in `hcc-bclc-treatment`).
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures placed (picture pass, 18 Dec 2026), no video, no active lesson (chapter 82's lesson is in `hcc-bclc-treatment`).
 
-- `h-hccc-cca`: none placed. An MRCP of a hilar (Klatskin) stricture with dilated intrahepatic ducts would teach the
-  level of the block; the search (Europe PMC) failed with 503 errors inside the chapter's 20-minute picture cap.
-  Candidate for a later pass.
+- `h-hccc-cca`: `b-hccc-klatskin-mrcp`, after `b-hccc-level`: 3D MRCP of a hilar (Klatskin) cholangiocarcinoma,
+  dilated ducts in both lobes stopping at the confluence. It shows the level of the block. Picture pass 18 Dec 2026;
+  CC BY 4.0, 750 x 1300.
 - `h-hccc-gbc`: none. Gallbladder cancer is taught, with its own media plan, in `biliary-cbd-cholangitis-cancer`;
   this section is a pointer.
-- `h-hccc-benign`: none placed. A multiphase MRI of a haemangioma (peripheral nodular enhancement filling in) would
-  teach the pattern well; not found within the cap. Candidate for a later pass.
+- `h-hccc-benign`: `b-hccc-haemangioma-ct`, after the benign tumour table: triphasic CT of a liver haemangioma,
+  peripheral nodular enhancement then centripetal fill-in (CT, not the MRI first wanted; it teaches the same pattern).
+  Picture pass 18 Dec 2026; CC BY-NC-ND 4.0, so licence agreement, LEGAL-PENDING; 785 x 999.
 - `h-hccc-mets`: none. The approach is an algorithm.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| klatskin-mrcp-3d | https://pmc-oa-opendata.s3.amazonaws.com/PMC12867000.1/cureus-0018-00000100743-i03.jpg | 3D MRCP of a perihilar (Klatskin) cholangiocarcinoma obliterating the biliary confluence (Figure 3) | MRCP: Cureus 2026;18(1):e100743, CC BY 4.0, via PMC | 964011a2c3c985e049c7f210b42e415b1e58e093f09b0e6f9fee25345a72208c |
+| haemangioma-triphasic-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12704052.1/gr4.jpg | Triphasic CT of a hepatic haemangioma, peripheral nodular enhancement with centripetal fill-in (Figure 4) | CT: Radiol Case Rep 2025;21(2):836-43, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | b5d56a13c8aee9f3edb036a8e9d4e964028620400dc6ea22d45d5a9f0d073b0d |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

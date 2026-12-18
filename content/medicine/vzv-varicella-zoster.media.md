@@ -1,19 +1,22 @@
 # Media plan: varicella-zoster virus (Harrison's 21e ch. 193, topic 1 of 1)
 
-One topic for the chapter (pages 1479 to 1482, 4 pages). No picture placed, no video, 1 active lesson
+One topic for the chapter (pages 1479 to 1482, 4 pages). 2 pictures (18 Dec picture pass), no video, 1 active lesson
 (`b-vzv-lesson`, the chapter's only lesson: zoster ophthalmicus from Hutchinson sign to vaccine).
 
-- `h-vzv-chickenpox`: none placed. Wanted: trunk photo of chickenpox with lesions at every stage (no face).
-  Searches returned case reports of atypical or haemorrhagic varicella only, or Europe PMC timed out.
-- `h-vzv-zoster`: none placed. Wanted: thoracic dermatomal zoster with grouped vesicles stopping at the midline (no
-  face). The one licensed candidate found (Cureus 2026;18(9):e116398, Figure 1) shows a red macular patch on a leg
-  with no visible vesicles; rejected as not teaching the sign.
+- `h-vzv-chickenpox`: `b-vzv-chickenpox-image` after `b-vzv-rash` (kind: photo; 18 Dec picture pass), an adult trunk
+  with chickenpox lesions at every stage side by side (no face).
+- `h-vzv-zoster`: `b-vzv-zoster-image` after `b-vzv-zoster` (kind: photo; 18 Dec picture pass), grouped vesicles in a
+  band along the left T5 to T6 dermatomes, front and back views (no face). (The earlier candidate, Cureus
+  2026;18(9):e116398 Figure 1, stays rejected: no visible vesicles.)
 - `h-vzv-dx-rx`: none. Drug table and traps; a Tzanck picture sits in `hsv-herpes-simplex`.
 - `h-vzv-prevent`: none. The active lesson carries the zoster case.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| varicella-trunk-all-stages | https://pmc-oa-opendata.s3.amazonaws.com/PMC12554347.1/cureus-0017-00000093301-i01.jpg | Primary varicella, lesions in varying stages on the anterior chest and abdomen (Figure 1) | Photo: Cureus 2025;17(9):e93301, CC BY 4.0, via PMC | 298f8bf5b9e5824647413687728d152bbcca35e26e5fad8ac4b709307681aa40 |
+| zoster-thoracic-dermatome | https://pmc-oa-opendata.s3.amazonaws.com/PMC13661086.1/jmc-17-11-651-g001.webp | Herpes zoster, grouped vesicles along the left T5 to T6 dermatomes (Figure 1) | Photo: J Med Cases 2026;17(11):651-4, CC BY 4.0, via PMC | d2a689ca44d87d43c122c2d10c06cdd20ce7cc351f49f575667f38c3c985c15b |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -7,15 +7,16 @@ recognise delirium tremens). It is the chapter's only lesson.
 - `h-aud-measure`: none. Grams, scores and criteria are a table and text; a picture of a bottle would decorate.
 - `h-aud-withdrawal`: the active lesson (timed decisions are learnt by doing). No picture: tremor needs video and
   delirium photos carry faces.
-- `h-aud-wernicke`: a picture was wanted after `b-aud-caine`: axial FLAIR MRI with symmetric signal in the medial
-  thalami, mammillary bodies or periaqueductal grey. Not placed: the Europe PMC search service returned HTTP 503 on
-  every attempt on 17 Dec 2026 (figs.py and direct requests), so no CC BY candidate could be found and checked under
-  the time cap. No existing note in content/medicine uses such a picture. A later pass should add one.
+- `h-aud-wernicke`: one picture, `b-aud-we-mri-image` after `b-aud-caine` (picture pass, 18 Dec 2026): serial axial
+  FLAIR MRI (Cureus 2026, CC BY 4.0) with symmetric periventricular, mammillary and periaqueductal signal on day 8
+  after a normal day-2 scan, fading on thiamine. Teaches the pattern and that an early scan can be normal.
 - `h-aud-relapse`: none. Drug choices are a table.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| wernicke-flair-mri-serial | https://pmc-oa-opendata.s3.amazonaws.com/PMC13764814.1/cureus-0018-00000117928-i01.webp | Serial FLAIR MRI in Wernicke encephalopathy, periventricular and periaqueductal signal (Figure 1) | MRI: Cureus 2026;18(10):e117928, CC BY 4.0, via PMC | 9c658d62ad47456c6610de8a16eb9334dea61e5e188a2ffb5d3641e18cbe2578 |
 
 ## Drafting notes (author, 17 Dec 2026)
 

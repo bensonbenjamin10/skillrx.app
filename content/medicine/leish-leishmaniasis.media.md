@@ -7,19 +7,21 @@ single-dose liposomal amphotericin B, the HIV test, and PKDL three years later),
 Europe PMC search returned 503/500 errors and timeouts for most of the picture window on 15 Dec 2026; the pictures
 below were wanted but not found in the 20-minute cap. Next pass.
 
-- `h-lsh-parasite`: wanted, after `b-lsh-ldbody`: Leishman-Donovan bodies (amastigotes with nucleus and kinetoplast)
-  in macrophages in a Giemsa-stained splenic or bone marrow aspirate (micrograph). Teaches the kinetoplast that
-  separates them from Histoplasma.
+- `h-lsh-parasite`: one picture, after `b-lsh-ldbody`: LD bodies in and around macrophages on a Giemsa bone
+  marrow smear (`b-lsh-ldbody-smear`, picture pass 18 Dec 2026).
 - `h-lsh-vl`: none. Splenomegaly photographs would show the abdomen of a real patient and add little to the text;
   the test table teaches better.
-- `h-lsh-treat`: wanted, after `b-lsh-pkdl`: macular or polymorphic PKDL around the mouth and chin (clinical photo,
-  face cropped so the person is not identifiable). Teaches the perioral start and hypopigmentation versus vitiligo.
-- `h-lsh-cl`: wanted, after `b-lsh-cl-clinical`: a cutaneous leishmaniasis ulcer with a raised indurated edge on a
-  limb (clinical photo). Teaches the "volcano" edge and where to sample.
+- `h-lsh-treat`: none placed. Wanted, after `b-lsh-pkdl`: macular or polymorphic PKDL. Picture pass 18 Dec 2026: the
+  one clinical candidate found (PMC10993836 Fig 2) shows faces with only an eye bar; rejected.
+- `h-lsh-cl`: one picture, after `b-lsh-cl-clinical`: an ulcer with a raised, crusted rim on the back of the hand
+  (`b-lsh-cl-ulcer`, picture pass 18 Dec 2026).
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ld-bodies-marrow-smear | https://pmc-oa-opendata.s3.amazonaws.com/PMC12714998.1/fmed-12-1693178-g001.jpg | Leishman-Donovan bodies within macrophages on a bone marrow smear, Giemsa (Figure 1) | Smear: Front Med (Lausanne) 2025;12:1693178, CC BY 4.0, via PMC | 4e883c88be80af23eefdac5ec7c9378173b1b12eef6d38785509030a66b22d6c |
+| cl-ulcer-hand | https://pmc-oa-opendata.s3.amazonaws.com/PMC12883231.1/cureus-0018-00000101114-i01.jpg | Cutaneous leishmaniasis ulcer with raised margins on the dorsum of the hand (Figure 1) | Photo: Cureus 2026;18(1):e101114, CC BY 4.0, via PMC | 6f54cae9ab99d596b0f2c904a9457de6f583a05143dff83671578b3ac3a4713f |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -1,20 +1,24 @@
 # Media plan: interstitial nephritis, drugs, analgesics, reflux and CKDu (ch. 316, topic 1 of 1)
 
-One line per level-1 section: the media it wants, or none and why. 0 pictures placed (Europe PMC search returned
-503/500 errors throughout the 15 Dec run; shipped without). One active lesson (`b-tin-lesson`, PPI-associated AIN),
+One line per level-1 section: the media it wants, or none and why. 2 pictures placed in the 18 Dec picture pass
+(none in the 15 Dec build: Europe PMC returned 503/500 errors). One active lesson (`b-tin-lesson`, PPI-associated AIN),
 the only one in chapter 316.
 
-- `h-tin-ain`: wanted, not placed: a kidney biopsy (H&E) of drug-induced AIN showing interstitial lymphocytes with
-  eosinophils and tubulitis (kind: histology). Teaches what "tubulitis" and an eosinophil-rich infiltrate look like.
-  Search again: "acute interstitial nephritis biopsy" CC BY case reports.
-- `h-tin-treat`: none. Stopping the drug and steroid dosing are decisions; the active lesson teaches them.
-- `h-tin-chronic`: wanted, not placed: non-contrast CT of analgesic nephropathy or papillary necrosis (small bumpy
-  kidneys, papillary calcification), or a DMSA scan with polar scars in reflux nephropathy (kind: scan).
+- `h-tin-ain`: none here; the AIN biopsy picture sits with the biopsy text in `h-tin-treat` (picture pass 18 Dec).
+- `h-tin-treat`: `b-tin-biopsy-image` after `b-tin-biopsy` (kind: micrograph), a PAS-stained biopsy of drug-induced AIN:
+  interstitial infiltrate between tubules, glomerulus spared, tubulitis. Stopping the drug and steroid dosing are
+  decisions; the active lesson teaches them.
+- `h-tin-chronic`: `b-tin-papillary-ct` after `b-tin-analgesic` (kind: scan), non-contrast CT of papillary necrosis with
+  sloughed papillae in the calyces and at both ureteric orifices (licence agreement, LEGAL-PENDING). A DMSA scan of
+  reflux scars is still a candidate for later.
 - `h-tin-ckdu`: none. A map or a photo of farm work would be decorative.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ain-biopsy-pas-tubulitis | https://pmc-oa-opendata.s3.amazonaws.com/PMC13723079.1/cureus-0018-00000117286-i02.webp | Kidney biopsy in drug-induced acute interstitial nephritis, infiltrate and tubulitis, PAS (Figure 2) | Biopsy: Cureus 2026;18(10):e117286, CC BY 4.0, via PMC | e7193f42e5e5611e328998a019a54f0720373cb03e3c16a49449488b94c17f37 |
+| papillary-necrosis-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12489810.1/gr1.jpg | Non-contrast CT in renal papillary necrosis, debris in calyces and at both ureteric orifices (Figure 1) | CT: Kidney Med 2025;7(10):101082, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | 0f16b8e55d5f2d1c3c8bb476369275fd05ed23136d95341967fc0cd0f0bf5829 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -1,14 +1,25 @@
 # Media plan: enceph-autoimmune-aes (topic 2 of 2, ch. 137: autoimmune encephalitis and AES in India)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture placed,
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures placed (picture pass, 18 Dec 2026),
 no video, no active lesson (the chapter's one lesson is in `enceph-viral-hsv`).
 
-- `h-ena-suspect`: none. Criteria are a table.
-- `h-ena-syndromes`: none placed. An EEG with extreme delta brush, or a pelvic MRI of an ovarian teratoma in anti-NMDA
-  receptor encephalitis, would teach. Europe PMC was unreachable for the search window. Next pass.
+- `h-ena-suspect`: `b-ena-delta-brush`, after `b-ena-tests` (the block that names it): an EEG with extreme delta brush
+  in anti-NMDA receptor encephalitis, full montage and close-up. Picture pass 18 Dec 2026; CC BY 4.0, 776 x 963, no
+  patient identifier.
+- `h-ena-syndromes`: none here. The extreme delta brush EEG sits in `h-ena-suspect`, beside the test that finds it; a
+  pelvic MRI of an ovarian teratoma was not searched in the picture pass. Next pass.
 - `h-ena-treat`: none. Treatment steps are words; a picture would be decorative.
-- `h-ena-aes`: none placed. Wanted: a scrub typhus eschar (no face) and an axial T2 of JE with bilateral thalamic
-  signal. Not found (search service down). An eschar is the most useful bedside picture in this note.
+- `h-ena-aes`: `b-ena-eschar-image`, after the India scrub typhus block: a scrub typhus eschar in the popliteal fossa.
+  Reused picture (same file as `rickettsia-scrub-typhus-spotted-fevers`; title and credit copied exactly), CC BY 4.0.
+  An axial T2 of JE with bilateral thalamic signal is still wanted: the one JE MRI found (PMC12465361) was 596 px.
+  Next pass.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| nmdar-extreme-delta-brush-eeg | https://pmc-oa-opendata.s3.amazonaws.com/PMC12071674.1/diagnostics-15-01131-g002.jpg | EEG with the extreme delta brush pattern in anti-NMDA receptor encephalitis (Figure 2) | EEG: Diagnostics (Basel) 2025;15(9):1131, CC BY 4.0, via PMC | 37c1ad79a022fbed9c70cd90cf5f10ec98d56706ba28af058660c94ddc7a5361 |
+| scrub-typhus-eschar-popliteal | https://pmc-oa-opendata.s3.amazonaws.com/PMC13819393.1/26-0686-F2.webp | Scrub typhus eschar in the popliteal fossa (Figure 2) | Photo: Emerg Infect Dis 2026;32(12):2028-30, CC BY 4.0, via PMC | 743e8605b18d64d1b9721cc55778a27933c1e5694c3c79d59804c6d65e5c249c |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

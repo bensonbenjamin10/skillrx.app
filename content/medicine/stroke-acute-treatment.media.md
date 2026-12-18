@@ -1,16 +1,26 @@
 # Media plan: stroke-acute-treatment (topic 2 of 3: thrombolysis, thrombectomy and the first days)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 0 pictures placed,
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 3 pictures placed,
 no video. This topic holds the chapter's one active lesson (`b-sact-lesson`, thrombolysis at a district hospital, 5
 steps, 6 minutes), closing the thrombolysis section; only its question follows.
 
 - `h-sact-ivt`: none placed; the lesson is the media. Doses and contraindications are tables.
-- `h-sact-evt`: none placed. A before-and-after angiogram of an M1 occlusion opened by thrombectomy (eTICI 3) would
-  teach what EVT does; searches within the chapter's 20-minute cap found none with a clean CC BY licence and a clear
-  pair. Candidate for the content head.
+- `h-sact-evt`: pictures `b-sact-evt-before` and `b-sact-evt-after` after `b-sact-evt-what` (picture pass 18 Dec):
+  frontal DSA of one patient, left M1 occlusion, then TICI 3 reperfusion after thrombectomy (PMC13817782 Figs 2 and 3,
+  CC BY 4.0, 1501 x 1828 and 1356 x 1669, no face, no brand).
 - `h-sact-care`: none. BP targets and care bundle are a table and a list.
-- `h-sact-complications`: none placed. A CT of a malignant MCA infarct with midline shift, before and after
-  hemicraniectomy, would teach; not found in the cap. Candidate for the content head.
+- `h-sact-complications`: picture `b-sact-oedema-image` after `b-sact-oedema` (picture pass 18 Dec): serial CT of two
+  large MCA infarcts, one with stable midline shift and one swelling to 16 mm by day 5 (PMC13870785 Fig 1, 1600 x 790,
+  no face, no brand). No open-licence before-and-after hemicraniectomy CT was found. Licence: CC BY-NC 4.0, so the
+  block uses licence agreement, LEGAL-PENDING.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| m1-occlusion-dsa-before | https://pmc-oa-opendata.s3.amazonaws.com/PMC13817782.1/gr2.webp | Angiogram before thrombectomy: left M1 middle cerebral artery occlusion (Figure 2) | Angiogram: Radiol Case Rep 2026;21(12):7140-4, CC BY 4.0, via PMC | 84a64babad58f6d09d50b1a4e4ca1c7f5793ccfa98cf3e722bb6eddcbdbecf7f |
+| m1-tici3-dsa-after | https://pmc-oa-opendata.s3.amazonaws.com/PMC13817782.1/gr3.webp | Angiogram after thrombectomy: complete reperfusion of the left middle cerebral artery, TICI 3 (Figure 3) | Angiogram: Radiol Case Rep 2026;21(12):7140-4, CC BY 4.0, via PMC | 9549484406f7636e09da032c495e2580ab933322ab711214952c9979a1faed9e |
+| malignant-mca-midline-shift-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13870785.1/acc-005902f1.webp | Serial CT of large MCA infarcts: slow versus rapid midline shift progression (Figure 1) | MRI and CT: Acute Crit Care 2026;41(4):848-59, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | 12c0291e6bacac27ad245f9e0ece9fcddca5ef362cc7aaf42c6dd3074cc17a15 |
 
 ## Drafting notes (author, 15 Dec 2026)
 

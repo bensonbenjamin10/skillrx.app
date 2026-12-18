@@ -3,10 +3,16 @@
 Wave 3 light note, pages 417 to 423. No video, no lesson.
 
 - `h-pho-uv`: none. A UV spectrum diagram would be decorative; text carries it.
-- `h-pho-drugs`: none. A phytophotodermatitis photo would teach; the Europe PMC search returned nothing in time.
+- `h-pho-drugs`: one picture, `b-pho-lime-hands` (kind photo), after `b-pho-plant`: lime phytophotodermatitis, brown patches on the backs of both hands (no face). CC BY. Added in the picture pass, 18 Dec 2026.
 - `h-pho-idio`: none. PMLE and PCT photos usually show faces or need a hand photo not found within the cap.
 
 Cross-refers by exact title: 'Porphyrias: acute attacks, porphyria cutanea tarda and protoporphyria'.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| phytophotodermatitis-lime-hands | https://pmc-oa-opendata.s3.amazonaws.com/PMC13669559.1/cureus-0018-00000116249-i03.webp | Phytophotodermatitis after squeezing limes: brown patches on the backs of both hands (Figure 3) | Photo: Cureus 2026;18(9):e116249, CC BY 4.0, via PMC | 3851519e2cb10a45525cef1a63553c0017728ea9a0d9197b41b32d3cf7d82ded |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

@@ -1,15 +1,23 @@
 # Media plan: gn-nephritic (topic 1 of 3: nephritic or nephrotic, PSGN and IgA nephropathy)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 0 pictures
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture
 placed, no video, no active lesson (the chapter's one lesson is in `gn-rpgn`).
 
 - `h-gnn-patterns`: none placed. A urine microscopy field with a red cell cast and acanthocytes would teach the sign
-  well; no CC BY candidate was found within the chapter's 20-minute picture budget. Candidate for a later pass.
+  well; the picture pass found only small fields (PMC12935341, 633 px; PMC10697315, 586 px). Candidate for a later
+  pass.
 - `h-gnn-workup`: none. Tests are a table and the first branch is an algorithm block; a picture would be decorative.
-- `h-gnn-psgn`: none placed. A PSGN biopsy (subepithelial humps on EM, or 'starry sky' C3) was not searched within
-  the budget; later pass.
+- `h-gnn-psgn`: `b-gnn-psgn-biopsy`, after `b-gnn-psgn-lab` (which names the biopsy): a six-panel PSGN biopsy,
+  endocapillary proliferation with neutrophils, granular C3 and subepithelial humps on EM (an adult case with a
+  crescent). Picture pass 18 Dec 2026; CC BY-NC-ND 4.0, so licence agreement, LEGAL-PENDING; 708 x 471.
 - `h-gnn-iga`: none placed here. Granular mesangial IgA is shown in `gn-rpgn` (`b-gnr-linear-image`, panel B, beside
   linear IgG); a mesangial IgA immunofluorescence alone would be a later addition.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| psgn-biopsy-humps | https://pmc-oa-opendata.s3.amazonaws.com/PMC13294487.1/1349-7235-65-11-1495-g001.jpg | Renal biopsy in poststreptococcal glomerulonephritis, endocapillary proliferation, C3 and humps (Figure 1) | Biopsy: Intern Med 2026;65(11):1495-9, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | 270f35fb4ac6d75a2713c563d0e2eb147e1a7fe37c7adbffacc498af6fee0cee |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

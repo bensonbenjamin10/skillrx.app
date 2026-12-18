@@ -1,16 +1,25 @@
 # Media plan: systemic sclerosis, lung, kidney, gut and treatment (ch. 360, topic 2 of 2)
 
 Harrison's 21e, chapter 360; `source.pages` 2771 to 2786 (whole chapter). No block-level pages, figure numbers or
-quotations. No picture placed, no video, 1 active lesson (the chapter's only one).
+quotations. 2 pictures placed, no video, 1 active lesson (the chapter's only one).
 
-- `h-ssco-ild`: none placed. Wanted: an HRCT of fibrotic NSIP in SSc (basal reticulation and ground glass with
-  subpleural sparing, a dilated oesophagus as the SSc clue), after `b-ssco-ild-who`. Candidates in the time cap were
-  thin multi-panel strips (PMC13744362 Fig 3, 1599 × 332, four small slices) that would not read on a phone.
+- `h-ssco-ild`: picture `b-ssco-ild-image` after `b-ssco-ild-who` (picture pass 18 Dec): single axial HRCT of the
+  bases in an SSc patient, ground-glass, septal thickening and early traction bronchiectasis (PMC13655409 Fig 8, CC BY
+  4.0, 1600 x 1331, no face, no brand). The earlier thin strip (PMC13744362 Fig 3) stays rejected.
 - `h-ssco-pah`: none. DETECT and the catheter numbers are words and a table; an echo still would not teach more.
 - `h-ssco-src`: the active lesson `b-ssco-src-lesson` (sort the clues, pick the drug, decide on a rising creatinine,
   reveal the long view on dialysis). Doing the decisions teaches "never stop, never replace the ACE inhibitor"
   better than reading it. A renal biopsy (onion-skin arteries) would help; none found in the cap.
-- `h-ssco-other`: none. A GAVE endoscopy ('watermelon' stripes) is wanted after `b-ssco-gut`; not found in the cap.
+- `h-ssco-other`: picture `b-ssco-gave-image` after `b-ssco-gut` (picture pass 18 Dec): GAVE on endoscopy in a patient
+  later diagnosed with limited SSc (PMC12674828 Fig 1, CC BY 4.0, 750 x 750, no face, no brand). The tumour-like NBI
+  image of PMC13352125 was rejected (not the striped form).
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ssc-ild-hrct-basal | https://pmc-oa-opendata.s3.amazonaws.com/PMC13655409.1/cureus-0018-00000116119-i08.webp | HRCT in systemic sclerosis: basal ground-glass, septal thickening and traction bronchiectasis (Figure 8) | HRCT: Cureus 2026;18(9):e116119, CC BY 4.0, via PMC | bf52997157424ca0286e2237a0ca2963696205b424dd0537d7bb6e48bf1cfaf0 |
+| gave-watermelon-endoscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC12674828.1/cureus-0017-00000096021-i01.jpg | Gastric antral vascular ectasia on upper GI endoscopy before argon plasma coagulation (Figure 1) | Endoscopy: Cureus 2025;17(11):e96021, CC BY 4.0, via PMC | a07945a18083abadcfc07eea91e6a6dead07077edabf03564aa0c660c36cca7a |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

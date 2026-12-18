@@ -4,13 +4,21 @@ One line per level-1 section: what media it wants, or none and why (`docs/agents
 No video, no active lesson (the chapter's one lesson is in `arbo-dengue-management`).
 
 - `h-ad-virus`: none. Vector, serotypes and enhancement are facts; a photo of an Aedes mosquito would be decorative.
-- `h-ad-phases`: one picture wanted, not found in the time cap. After `b-ad-febrile`: the convalescent rash of dengue
-  ("white islands in a sea of red") on a leg or forearm, with no face (kind: photo). Teaches a sign learners must
-  recognise on sight. A schematic of fever, haematocrit and platelets over days 1 to 10 (Decode-style redraw) would
-  also teach the phases; left for the media pass.
+- `h-ad-phases`: one picture, `b-ad-rash-image` after `b-ad-febrile` (picture pass, 18 Dec 2026): the convalescent
+  rash on the back of a patient with brown skin, faint erythema with islands of sparing marked by arrows (Saudi Med J
+  2026, CC BY-NC 4.0, so licence agreement, LEGAL-PENDING). No face. The phases schematic is still left for a
+  Decode-style redraw.
 - `h-ad-class`: none. Classification is lists and a table.
-- `h-ad-tests`: one picture wanted, not found. After `b-ad-blood`: bedside ultrasound of gallbladder wall thickening
-  or a right pleural effusion in dengue (kind: scan), to show what plasma leak looks like. Optional.
+- `h-ad-tests`: one picture wanted, none placed. After `b-ad-blood`: bedside ultrasound of gallbladder wall thickening
+  or a right pleural effusion in dengue (kind: scan), to show what plasma leak looks like. Optional. Picture pass
+  (18 Dec 2026) rejected PMC12972619 Fig 1 and PMC13248094 Fig 8: both show the scanner maker's name, and the second
+  has panels too small to read.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| dengue-rash-white-islands | https://pmc-oa-opendata.s3.amazonaws.com/PMC13227419.1/saudimedj-47-2-333-g001.jpg | Dengue rash: diffuse erythema with islands of sparing on the back (Figure 1) | Photo: Saudi Med J 2026;47(2):333-5, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | 22a7bb96d1ca6ac6700017bd87eb58e7debe8bb520c83ccf86dc949e8eff71cb |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

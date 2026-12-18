@@ -3,10 +3,11 @@
 Harrison's 21e, chapter 357; `source.pages` 2749 to 2750 (whole chapter; 2 pages, one topic). No block-level pages,
 figure numbers or quotations. 0 pictures placed, no video, 1 active lesson (the chapter's only one).
 
-- `h-aps-what`: one picture wanted, none placed. Livedo racemosa on a limb, after `b-aps-clinical`, would teach the
-  skin sign. Candidates rejected: PMC12927911 Fig 2 (livedo on the foot in SLE with APS, CC BY) is 600 px, under
-  640; PMC13105448 Fig 2 (livedo racemosa on the trunk, Sneddon with APS) is 579 px; PMC12821792 Fig 1 (Sneddon
-  series) shows a faint pattern that does not teach.
+- `h-aps-what`: one picture, `b-aps-livedo-image` after `b-aps-clinical` (picture pass, 18 Dec 2026): livedo
+  racemosa and retiform purpura on both legs (JAAD Case Rep 2026, CC BY 4.0). The case was cholesterol emboli with
+  antiphospholipid antibodies negative; the caption says so and uses it for the sign, which APS shares. No clear APS
+  case of 640 px or more was found (earlier candidates: PMC12927911 600 px, PMC13105448 579 px, PMC12821792 faint;
+  PMC13818499 is faint and CC BY-NC-ND).
 - `h-aps-dx`: none. Tests and the 2023 criteria are a list and a table.
 - `h-aps-tx`: none; the active lesson `b-aps-stroke-lesson` (confirm persistence, reveal triple positivity, choose
   warfarin over rivaroxaban, plan pregnancy).
@@ -14,7 +15,9 @@ figure numbers or quotations. 0 pictures placed, no video, 1 active lesson (the 
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| livedo-racemosa-legs-retiform | https://pmc-oa-opendata.s3.amazonaws.com/PMC13781618.1/gr1.webp | Livedo racemosa and retiform purpura on the legs, dusky toes (Figure 1) | Photo: JAAD Case Rep 2026;78:132-4, CC BY 4.0, via PMC | 824af3cc5a266e9cd4822a503c48c26e626d987c70e7d724aca533d5207b2707 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

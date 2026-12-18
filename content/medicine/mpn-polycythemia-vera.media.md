@@ -5,11 +5,20 @@ placed; one active lesson (the chapter's only lesson). No video.
 
 - `h-mpv-mpn`: none. Driver mutations are a table; a JAK-STAT pathway cartoon would be a later own diagram, not a
   found picture.
-- `h-mpv-pv`: none placed. Plethora is a face (identifiable faces rejected); a PV marrow (panmyelosis) was not found
-  under CC BY within the time cap. The erythrocytosis work-up is the algorithm `b-mpv-algo`.
+- `h-mpv-pv`: picture `b-mpv-marrow-img` after `b-mpv-criteria` (picture pass, 18 Dec 2026): PV trephine,
+  hypercellular panmyelosis with pleomorphic megakaryocytes and a reticulin panel (Sage Open Pathol 2026, CC BY 4.0).
+  Plethora still not shown (a face). The erythrocytosis work-up is the algorithm `b-mpv-algo`.
 - `h-mpv-tx`: active lesson `b-mpv-lesson` (work-up to treatment plan by risk). Phlebotomy targets are a pearl and a
   table; no picture teaches them.
 - `h-mpv-course`: none. Complications are a list.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| pv-marrow-panmyelosis | https://pmc-oa-opendata.s3.amazonaws.com/PMC13878127.1/10.1177_30502098261510806-fig4.webp | Bone marrow in polycythaemia vera, hypercellular panmyelosis and pleomorphic megakaryocytes (Figure 4) | Biopsy: Sage Open Pathol 2026;19:30502098261510806, CC BY 4.0, via PMC | 011c3d293befd79ec25ae371256447c97c9d59975ca7df1c8f072fbf219a655b |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Size 1600 x 908. No face, no brand name.
 
 ## Drafting notes (author, 15 Dec 2026)
 

@@ -1,17 +1,22 @@
 # Media plan: bili-hyperbilirubinaemias (topic 1 of 1, ch. 338: bilirubin metabolism, Gilbert, Crigler-Najjar, Dubin-Johnson, Rotor, inherited cholestasis, approach to jaundice)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
-placed, no video. This topic holds the chapter's one active lesson (`b-bhb-lesson`: work out the fraction, sort
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). Two pictures
+placed in the 18 Dec pass, no video. This topic holds the chapter's one active lesson (`b-bhb-lesson`: work out the fraction, sort
 haemolysis against Gilbert, decide, then dose irinotecan years later), closing `h-bhb-uncon`.
 
 - `h-bhb-metab`: none. The pathway is a table of steps; an own Decode-style schematic of haem to stool (with the
   transporter at each step) would teach well and is a candidate for a later redraw.
 - `h-bhb-uncon`: none. Gilbert and Crigler-Najjar have no visible sign beyond yellow sclerae; a photo would be
   decorative.
-- `h-bhb-conj`: none placed. A Dubin-Johnson liver biopsy (coarse dark lysosomal pigment) or the black liver at
-  laparoscopy would teach the sign. Search found one black-liver photo (PMC13784805 Fig 1) but it is reproduced from
-  NEJM with permission, not CC BY: rejected. Another case (PMC13445778) has no figures. Candidate for a later pass.
+- `h-bhb-conj`: two pictures (18 Dec picture pass): `b-bhb-dj-histo-image` after `b-bhb-dj` (pigment in centrilobular hepatocytes, H&E) and `b-bhb-black-liver-image` after `b-bhb-dj-rotor` (black liver at laparoscopy with a normal-looking CT). Both CC BY 4.0.
 - `h-bhb-approach`: none. The algorithm block `b-bhb-algorithm` carries the approach.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| dubin-johnson-liver-histology | https://pmc-oa-opendata.s3.amazonaws.com/PMC6464460.1/cureus-0011-00000004048-i01.jpg | Dubin-Johnson liver biopsy, coarse brown pigment in centrilobular hepatocytes, H&E (Figure 1) | Histology: Cureus 2019;11(2):e4048, CC BY 4.0, via PMC | 12c1239629fa435e12307a55c7a14a3e905976d668cb8625b99d0acabc14e315 |
+| dubin-johnson-black-liver | https://pmc-oa-opendata.s3.amazonaws.com/PMC9781201.1/ijms-23-16168-g001.jpg | Dubin-Johnson syndrome: unremarkable liver on CT and a black liver at laparoscopy (Figure 1) | Images: Int J Mol Sci 2022;23(24):16168, CC BY 4.0, via PMC | 6c94d3d18311cbead0e9fb55e41798fe77c3248801d2d636176dcc63ae82e66a |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

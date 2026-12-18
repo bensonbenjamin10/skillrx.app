@@ -1,19 +1,22 @@
 # Media plan: obesity, Asian cut-offs, clinical obesity, drugs and surgery (ch. 402, topic 1 of 1)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture, no
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture (picture pass), no
 video, and the chapter's one active lesson (`b-ob-lesson`: one Indian patient classified with Indian cut-offs and the
 Lancet Commission test, then drug choice and surgical eligibility under ASMBS/IFSO 2022).
 
 - `h-ob-define`: none. Cut-offs are numbers; whole-body photos would identify people. A waist-measurement diagram
   could help later (redrawn, own).
-- `h-ob-eval`: none. An acanthosis nigricans picture was searched for; Europe PMC was unavailable within the time cap.
+- `h-ob-eval`: 1 picture (picture pass, 18 Dec 2026): `b-ob-acanthosis-img` after `b-ob-assess`, acanthosis nigricans
+  of the nape, seen from behind, no face. Reused from `dm-diagnosis-types` (same file; title and credit copied).
 - `h-ob-drugs`: none. Drug results are a table; brand pens would show brand names.
 - `h-ob-surgery`: none. A redrawn diagram of sleeve, bypass and one-anastomosis bypass would teach; none open-licensed
   found in the cap. The active lesson closes the section.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| dm-acanthosis-nigricans-neck | https://pmc-oa-opendata.s3.amazonaws.com/PMC13695952.1/omag199f1.webp | Severe acanthosis nigricans of the neck (Figure 1) | Photo: Oxf Med Case Reports 2026;2026(10):omag199, CC BY 4.0, via PMC | f51e735b8344337ed4ec4b5f895b33aed0105d3e448a70730c48a2843a06f697 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

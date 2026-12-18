@@ -1,17 +1,23 @@
 # Media plan: hb-thalassaemia (topic 2 of 2, Harrison's 21e ch. 98)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
-placed, no video, no active lesson (the chapter's one lesson is in `hb-sickle-cell`).
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures placed (picture pass, 18 Dec 2026), no video, no active lesson (the chapter's one lesson is in `hb-sickle-cell`).
 
-- `h-hbt-genetics`: none placed. A supravital stain with HbH golf-ball inclusions would teach HbH disease; none was
-  found under CC BY in the time cap. Candidate for later.
-- `h-hbt-beta`: none placed. A smear of beta-thalassaemia trait or major (microcytes, target cells, nucleated red
-  cells) or a hair-on-end skull X-ray would teach; the one CC BY candidate found showed a child's face and was
-  rejected. Candidate for later.
+- `h-hbt-genetics`: `b-hbt-hbh-inclusions`, after the alpha-thalassaemia table: a brilliant cresyl blue film with one
+  golf-ball HbH inclusion cell. Picture pass 18 Dec 2026; CC BY 4.0, 738 x 500.
+- `h-hbt-beta`: `b-hbt-skull-xray`, after `b-hbt-major`: a lateral skull X-ray with a hair-on-end vault in
+  beta-thalassaemia (no face visible, bone only). Picture pass 18 Dec 2026; CC BY 4.0, 750 x 769. A smear of trait or
+  major is still wanted; the candidates found were mixed with sickle cells or CML. Later pass.
 - `h-hbt-treat`: none. Transfusion targets and chelators are numbers and a table; a cardiac T2* map could teach but
   none was found in the time cap.
 - `h-hbt-methb`: none placed. A photo of chocolate-brown blood beside normal blood would teach the sign; none found
   under CC BY in the time cap.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hbh-golf-ball-inclusions | https://pmc-oa-opendata.s3.amazonaws.com/PMC11872431.1/gr3.jpg | Brilliant cresyl blue stain showing golf-ball HbH inclusion bodies in alpha-thalassaemia (Figure 3) | Stain: Hematol Transfus Cell Ther 2025;47(1):103739, CC BY 4.0, via PMC | 7658cb3695fec97c80dd645d62eb4f850cef7f22d96480795923373d4fcd0f21 |
+| thal-hair-on-end-skull-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC11299045.1/cureus-0016-00000063945-i01.jpg | Lateral skull X-ray with a hair-on-end appearance in beta-thalassaemia (Figure 1) | Radiograph: Cureus 2024;16(7):e63945, CC BY 4.0, via PMC | bff3f75186d9a52c36c13689128f41f997eaeb54cc2cc32aec29b6dc16571b45 |
 
 ## Drafting notes (author, 15 Dec 2026)
 

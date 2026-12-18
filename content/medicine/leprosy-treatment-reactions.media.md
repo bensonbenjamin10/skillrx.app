@@ -4,9 +4,9 @@ One line per level-1 section: the media it carries, or none and why. No pictures
 lesson (the chapter's only one).
 
 - `h-ltr-mdt`: none. Doses and adverse effects are tables; a photo of blister packs would be decorative.
-- `h-ltr-reactions`: none placed. An ENL photo (tender nodules) and a type 1 reaction photo (inflamed old plaque) would
-  teach; the one open-licence ENL set found (PMC13728645) showed brand lettering on clothing and was rejected.
-  Wanted later: ENL nodules on a limb, and a type 1 reaction with an oedematous plaque.
+- `h-ltr-reactions`: one picture, after `b-ltr-reaction-table`: ENL nodules on the arm (`b-ltr-enl-photo`,
+  picture pass 18 Dec 2026). Type 1 reaction photo still wanted: PMC12418835 Fig 1 shows faces with only an eye bar
+  and PMC13180797 Fig 1 (CC BY-NC-ND) is on the cheek; rejected.
 - `h-ltr-nerves`: active lesson `b-ltr-lesson`. Classifying, starting treatment, protecting contacts, telling the
   reactions apart and acting on neuritis is a chain of decisions; doing it teaches the order. A claw-hand photo
   would also teach grade 2 disability; none with a clear open licence was found in the time cap.
@@ -14,7 +14,9 @@ lesson (the chapter's only one).
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| enl-nodules-arm | https://pmc-oa-opendata.s3.amazonaws.com/PMC12285923.1/idr-17-00083-g001.jpg | Erythema nodosum leprosum, multiple red nodules on the upper limb (Figure 1) | Photo: Infect Dis Rep 2025;17(4):83, CC BY 4.0, via PMC | 2c5fe2e848a4b7a769fae1cfe216f4e17e32e7fefe2811e9b49ac7cd013eb79d |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

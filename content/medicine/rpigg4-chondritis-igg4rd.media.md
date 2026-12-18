@@ -2,7 +2,7 @@ Covers ch. 366, 368, pages 2826-2828 (ch. 366) and 2837-2839 (ch. 368); source.p
 
 # Media plan: Relapsing polychondritis and IgG4-related disease (grouped note, Harrison's 21e ch. 366 + 368)
 
-Wave 3 light grouped note. One line per level-1 section: the media it carries, or none and why. 0 pictures, no
+Wave 3 light grouped note. One line per level-1 section: the media it carries, or none and why. 1 picture, no
 video, no active lesson.
 
 - `h-rpi-rp`: none. An auricular chondritis photo sparing the lobule would teach; Europe PMC was down (503) and the
@@ -10,13 +10,16 @@ video, no active lesson.
   for a later pass.
 - `h-rpi-rp-care`: none. An expiratory CT of tracheal collapse would teach; not found in the time cap.
 - `h-rpi-igg4`: none. A storiform fibrosis slide would teach; not searched in the time cap.
-- `h-rpi-panc`: none. The comparison is a table; a sausage-pancreas CT would help and is a candidate later (check
-  `panc-chronic` first, to avoid a duplicate).
+- `h-rpi-panc`: picture `b-rpi-panc-ct` after `b-rpi-panc-table` (picture pass 18 Dec): non-contrast CT, axial and
+  coronal, of a diffuse smooth sausage-shaped pancreas (PMC13332842 Fig 1, CC BY 4.0, 750 x 393, no face, no brand).
+  Not used in `panc-chronic` (sha256 checked).
 - `h-rpi-treat`: none.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| sausage-pancreas-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13332842.1/cureus-0018-00000110250-i01.jpg | Sausage-shaped pancreas on non-contrast CT in autoimmune pancreatitis (Figure 1) | CT: Cureus 2026;18(6):e110250, CC BY 4.0, via PMC | 59be56ee76faa9c1af957898c4172bfe04b6686f57f534c7b2e659edece55f21 |
 
 ## Verify
 

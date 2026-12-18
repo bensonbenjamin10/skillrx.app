@@ -1,20 +1,23 @@
 # Media plan: nhl-subtypes-treatment (topic 2 of 2, Harrison's 21e ch. 108)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
-placed, no video, no active lesson (the chapter's lesson is in `nhl-diagnosis-staging`).
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 2 pictures
+(picture pass), no video, no active lesson (the chapter's lesson is in `nhl-diagnosis-staging`).
 
 - `h-nht-dlbcl`: none. Regimens are a table.
 - `h-nht-relapse`: none. CAR-T and bispecifics are a table; a schematic would need redrawing.
-- `h-nht-fl`: none placed. A low-power section with back-to-back neoplastic follicles would teach FL; none found
-  under CC BY within the time cap.
-- `h-nht-mcl`: none placed. An endoscopy of gastric MALT or lymphomatous polyposis would teach; searched, not found
-  in time (Europe PMC errors).
-- `h-nht-burkitt`: none placed. A 'starry sky' H&E is the picture this section most needs; searched, not found in
-  time. First candidate for a later search.
+- `h-nht-fl`: 1 picture (picture pass, 18 Dec 2026): `b-nht-fl-img` after `b-nht-fl`, low-power H&E of a node with
+  closely packed neoplastic follicles.
+- `h-nht-mcl`: none placed. An endoscopy of gastric MALT or lymphomatous polyposis would teach; picture pass (18 Dec)
+  found only small multi-panel endoscopy figures in the cap.
+- `h-nht-burkitt`: 1 picture (picture pass, 18 Dec 2026): `b-nht-burkitt-img` after `b-nht-burkitt`, H&E starry-sky
+  pattern with tingible-body macrophages (arrowheads).
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| fl-node-packed-follicles | https://pmc-oa-opendata.s3.amazonaws.com/PMC13312254.1/cureus-0018-00000109914-i02.jpg | Lymph node H&E: closely packed neoplastic follicles in follicular lymphoma (Figure 2) | Histology: Cureus 2026;18(5):e109914, CC BY 4.0, via PMC | c5323d5b7dcfbb99911b23af0ee064337d16efa8e64f812fbcf6ac35bf1cc03a |
+| burkitt-starry-sky-he | https://pmc-oa-opendata.s3.amazonaws.com/PMC13534003.1/CNR2-9-e70669-g003.webp | Lymph node H&E: starry-sky pattern with tingible-body macrophages in Burkitt lymphoma (Figure 2) | Histology: Cancer Rep (Hoboken) 2026;9(9):e70669, CC BY 4.0, via PMC | e88e834357983c46ad1cd3eb61e7e0b64cb8b87c52d26cddda51992bf85de8a5 |
 
 ## Drafting notes (author, 15 Dec 2026)
 

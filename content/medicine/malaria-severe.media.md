@@ -4,19 +4,26 @@ One line per level-1 section: what media it has, or none and why (`docs/agents/c
 wanted, no video, and the chapter's one active lesson (`b-msv-lesson`, written in the note). No image or media-slot
 blocks are written: the content head sources and inserts them after the blocks named.
 
-- `h-msv-criteria`: picture after `b-msv-why`. **Thin blood film of heavy falciparum infection**: many ring forms,
-  multiply infected cells, a few mature trophozoites or schizonts and a pigment-containing neutrophil, each labelled.
-  Shows what "a heavy hidden burden" looks like on the slide and why schizonts and pigmented neutrophils are warning
-  signs. Open-licence micrograph (CDC DPDx or similar, licence recorded).
-- `h-msv-organs`: picture after `b-msv-retinopathy`. **Fundus photograph of malarial retinopathy**, labelled: retinal
-  whitening around the macula, orange or white vessels, white-centred haemorrhages. The pearl names the signs; the
-  picture is what lets a doctor recognise them at the bedside. Open-licence image with permission.
-- `h-msv-treatment`: picture after `b-msv-parenteral`. **Preparing injectable artesunate**: the 60 mg vial, its 5%
-  sodium bicarbonate ampoule, and the dilution to 10 mg/mL (IV) or 20 mg/mL (IM), as a labelled step strip. Teaches
-  the step most often done wrong on a ward at night. Our own photograph or a simulated teaching image (ADR-0010).
-  The active lesson `b-msv-lesson` closes this section.
+- `h-msv-criteria`: picture `b-msv-film-img` after `b-msv-why` (picture pass, 18 Dec 2026): thin blood film of
+  falciparum hyperparasitaemia, rings in most red cells and several multiply infected cells (IJID Reg 2025, CC BY
+  4.0). No labelled schizont or pigmented neutrophil in it; the text carries those.
+- `h-msv-organs`: picture `b-msv-retinopathy-img` after `b-msv-retinopathy` (picture pass, 18 Dec 2026): two fundus
+  photographs of malarial retinopathy, macular whitening, haemorrhages, white-centred haemorrhages and vessel
+  discolouration, arrowed by the authors (Malar J 2023, CC BY 4.0).
+- `h-msv-treatment`: none placed. Wanted: preparing injectable artesunate (vial, bicarbonate ampoule, dilution to 10
+  or 20 mg/mL) as a step strip; this needs our own photograph or a simulated teaching image (ADR-0010), and vial
+  photos carry brand names. The active lesson `b-msv-lesson` closes this section.
 - `h-msv-special`: none. Pregnancy, children and the India block read well as text and the Blantyre table; a photo of
   a sick child would be decorative.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| pf-hyperparasitaemia-film | https://pmc-oa-opendata.s3.amazonaws.com/PMC12142352.1/gr1.jpg | Thin blood film, falciparum hyperparasitaemia with multiply infected red cells (Figure 1) | Micrograph: IJID Reg 2025;15:100644, CC BY 4.0, via PMC | 1d39adace7a590b73e2c4c4918c704d4b6d639cce25100cd9ba150077dd891b3 |
+| malarial-retinopathy-fundus | https://pmc-oa-opendata.s3.amazonaws.com/PMC10131356.1/12936_2023_4566_Fig2_HTML.jpg | Malarial retinopathy on fundus photographs: macular whitening, haemorrhages, vessel change (Figure 2) | Photo: Malar J 2023;22:139, CC BY 4.0, via PMC | a29dda8a23596b20d2c73d03d375a6d369772bfc37a35c325632cca37ea5e8c6 |
+
+Licences read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Sizes 625 x 701 and 1594 x 949. No faces, no brand names.
 
 ## Drafting notes (author, 14 Dec 2026)
 

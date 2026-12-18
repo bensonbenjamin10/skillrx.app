@@ -2,13 +2,17 @@
 
 No pictures placed, no video, no active lesson (the chapter's one lesson is in `pud-complications`).
 
-- `h-pu-forms`: none. A good open-licence endoscopy photo of a benign duodenal or gastric ulcer was not found in the
-  time cap (candidates were screen photographs or malignant ulcers). Candidate for a later pass: a clean-based gastric
-  ulcer beside a duodenal bulb ulcer, labelled. The H. pylori map (antrum vs body) could be a Decode-style schematic.
+- `h-pu-forms`: one picture, `b-pu-scope-forms` (kind photo), after `b-pu-def`: six endoscopic peptic ulcers, Forrest Ia to III; the caption points to F (clean white base) as the uncomplicated ulcer. Added in the picture pass, 18 Dec 2026; licence agreement, LEGAL-PENDING (CC BY-NC).
 - `h-pu-dx`: none. The DU/GU comparison is a table and the dyspepsia approach is an algorithm block.
 - `h-pu-nsaid`: none. Risk strata read as a table; no picture teaches them better.
 - `h-pu-heal`: none. Drug classes are a table; a PPI mechanism schematic (pump, activation by meals) would be a nice
   later addition.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| peptic-ulcer-forrest-endoscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13284575.1/kjhugr-2026-0010f2.jpg | Peptic ulcers at endoscopy, Forrest Ia to III (Figure 2) | Endoscopy: Korean J Helicobacter Up Gastrointest Res 2026;26(2):131-45, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | 7a775404df3eca7039b273903aa331dbc0750f6e960f83602dac17987b7781f8 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

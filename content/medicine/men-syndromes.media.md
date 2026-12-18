@@ -6,11 +6,19 @@ by codon). It is the only active lesson in chapter 388.
 
 - `h-men-what`: none. The syndromes are a table; a pedigree drawing would add little.
 - `h-men-1`: none. Facial angiofibromas or a duodenal gastrinoma would be marginal; the teaching is the pattern.
-- `h-men-2`: the active lesson. A photograph of MEN2B mucosal neuromas would teach the look. Searched OpenAlex 17 Dec
-  (Europe PMC returned 503): PMC10066753 Fig 1 (CC BY, Skin Health Dis 2022) shows tongue and lip neuromas well but
-  includes an eye panel that makes the face identifiable, and the long side is 709 px with the tongue panel small;
-  rejected. PMC11758192 Fig 1 is a 729 x 286 composite; too small. None placed.
+- `h-men-2`: the active lesson, and picture `b-men2b-neuroma-img` after `b-men2b` (picture pass, 18 Dec 2026): MEN2B
+  mucosal neuromas, glossy nodules on the tongue edges with bumpy lips; lower face only, no eyes (Endocr J 2025, CC
+  BY-NC-ND 4.0, so licence agreement, LEGAL-PENDING). Earlier rejects: PMC10066753 Fig 1 (eye panel, identifiable),
+  PMC11758192 Fig 1 (too small).
 - `h-men-4`: none. Tables.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| men2b-tongue-neuromas | https://pmc-oa-opendata.s3.amazonaws.com/PMC12260187.1/72_EJ24-0412_1.jpg | Mucosal neuromas of the tongue in MEN2B, multiple glossy nodules (Figure 1) | Photo: Endocr J 2025;72(7):839-845, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | aaee45e105abd2f2a795b7fc886a4d8ead94684296208e56a264a00c78113cd1 |
+
+Licence read from the PMC S3 .json: license_code "CC BY-NC-ND" (4.0), so the agreement route (LEGAL-PENDING). Size 644 x 479. Nose to chin only; no eyes, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

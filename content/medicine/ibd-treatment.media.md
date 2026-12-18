@@ -6,8 +6,15 @@ rescue on day 3.
 - `h-ibdt-drugs`: none. Drug classes are a table; a target-of-action schematic (TNF, integrin, IL-23, JAK) would be a
   Decode-style redraw for a later pass.
 - `h-ibdt-uc`: the active lesson (sort day-1 actions, apply the day-3 rule, choose rescue). No picture.
-- `h-ibdt-cd`: none. A pelvic MRI of a perianal fistula with a seton would help; not sourced in the time cap.
+- `h-ibdt-cd`: one picture, after `b-ibdt-perianal`: pelvic MRI of a complex horseshoe perianal fistula in
+  Crohn's disease (`b-ibdt-fistula-mri`, picture pass 18 Dec 2026). No seton is shown; none found with one.
 - `h-ibdt-surg`: none. An IPAA diagram would be a Decode-style redraw for a later pass.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| crohn-horseshoe-fistula-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13512459.1/diagnostics-16-02584-g026.webp | Pelvic MRI of a complex horseshoe perianal fistula in Crohn's disease (Figure 26) | MRI: Diagnostics (Basel) 2026;16(16):2584, CC BY 4.0, via PMC | 65693e85c6df5f0d5c46b1a4ce039de9b0031e5488704e5fae6a26bda0527fb6 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

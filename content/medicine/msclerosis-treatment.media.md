@@ -4,10 +4,20 @@ One line per level-1 section: what media it has, or none and why (`docs/agents/c
 no video, no active lesson (the chapter's lesson is in `msclerosis-diagnosis`).
 
 - `h-msct-relapse`: none. A drug and a dose; a picture of an infusion would be decorative.
-- `h-msct-dmt`: none. The drug table carries it; a PML MRI (large non-enhancing subcortical lesion) would teach the
-  natalizumab question and is a candidate for a later pass.
+- `h-msct-dmt`: picture `b-msct-pml-img` after the question `bq-msct-pml` (picture pass, 18 Dec 2026), so it does not
+  give the answer away: MRI of PML, large subcortical FLAIR lesion with U-fibre involvement and a diffusion rim
+  (Radiol Case Rep 2026, a CLL patient; CC BY-NC-ND 4.0, so licence agreement, LEGAL-PENDING). The drug table carries
+  the rest.
 - `h-msct-screen`: none. Lists of tests; nothing to see.
 - `h-msct-living`: none. Pregnancy plans and symptom drugs are tables; nothing visual teaches them.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| pml-mri-subcortical-flair | https://pmc-oa-opendata.s3.amazonaws.com/PMC13506259.1/gr2.webp | MRI in progressive multifocal leukoencephalopathy, subcortical FLAIR lesion with diffusion rim (Figure 2) | MRI: Radiol Case Rep 2026;21(11):5526-5532, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | 1cf245bc6516db65b2fec0839bd221759d258ac59176d700c168d278ee9b3732 |
+
+Licence read from the PMC S3 .json: license_code "CC BY-NC-ND" (4.0), so the agreement route (LEGAL-PENDING). Size 1600 x 1810. No face, no brand name.
 
 ## Drafting notes (builder, 15 Dec 2026)
 

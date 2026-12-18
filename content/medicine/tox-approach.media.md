@@ -1,16 +1,14 @@
 # Media plan: the poisoned patient, first hour, toxidromes, decontamination and antidotes (topic 1 of 3, Harrison's 21e ch. 459)
 
-One line per level-1 section: the media it carries, or none and why. 0 pictures placed, no video, no active lesson
+One line per level-1 section: the media it carries, or none and why. 2 pictures placed (18 Dec picture pass), no video, no active lesson
 (the chapter's one lesson is in `tox-pesticides-india`, an organophosphate case).
 
-- `h-tox-first`: none placed. An ECG of tricyclic sodium channel blockade (wide QRS, tall R in aVR) was wanted after
-  `b-tox-ecg`. Nothing with a CC BY or CC0 licence, a long side of 640 px or more and a readable 12-lead trace was
-  found within the chapter's 20-minute picture budget; most published tricyclic ECGs sit in reviews under
-  NC or ND licences. The anion and osmolar gap teaching is a table, which carries it better than a picture.
-- `h-tox-toxidromes`: none placed. The ideal picture is a pair of clinical photographs, a pinpoint cholinergic pupil
-  beside an anticholinergic mydriasis. Open-licence pupil photographs that do not show an identifiable face were not
-  found in the time cap (a search for organophosphate miosis photographs returned no open-access figures at all). The
-  toxidrome table carries the six syndromes.
+- `h-tox-first`: `b-tox-ecg-image` after `b-tox-ecg` (kind: scan; 18 Dec picture pass), a 12-lead ECG of amitriptyline
+  poisoning: wide-complex tachycardia, QRS over 160 ms, terminal R in aVR. The anion and osmolar gap teaching is a
+  table, which carries it better than a picture.
+- `h-tox-toxidromes`: `b-tox-pupils-image` after `b-tox-toxidrome-table` (kind: photo; 18 Dec picture pass), pinpoint
+  pupils in organophosphate poisoning, eyes only (the figure's lower EEG panel is not used). An anticholinergic
+  mydriasis photo beside it is still a candidate. The toxidrome table carries the six syndromes.
 - `h-tox-decon`: none. Decontamination is a set of decisions and contraindications; a photograph of a charcoal bottle
   or a lavage tube would be decorative.
 - `h-tox-elim`: none. The dialysis table is the teaching; a picture of a dialysis circuit teaches nothing about which
@@ -19,7 +17,10 @@ One line per level-1 section: the media it carries, or none and why. 0 pictures 
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| tca-ecg-wide-qrs | https://pmc-oa-opendata.s3.amazonaws.com/PMC12776981.1/12245_2025_1109_Fig1_HTML.jpg | ECG in severe amitriptyline poisoning, wide-complex tachycardia with QRS over 160 ms (Figure 1) | ECG: Int J Emerg Med 2026;19:4, CC BY 4.0, via PMC | 39ce5279cf57ebef298ad83c8d21d9fd431b259ebdca40dc646a7261661bb0a0 |
+| op-pinpoint-pupils | https://pmc-oa-opendata.s3.amazonaws.com/PMC12803767.1/cureus-0017-00000099323-i01.jpg | Bilateral pinpoint pupils in organophosphate poisoning, with EEG (Figure 1) | Photo: Cureus 2025;17(12):e99323, CC BY 4.0, via PMC | 17f95e0365539d32286b2e66e8b21c1e02a923677c6d99d7b282bef0211acc17 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

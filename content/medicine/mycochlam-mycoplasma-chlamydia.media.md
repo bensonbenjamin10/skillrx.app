@@ -7,9 +7,19 @@ requires; the content also covers ch. 189 (Chlamydial infections, pages 1444 to 
 
 - `h-mc-myco`: none. A Mycoplasma chest X-ray is non-specific; a MIRM photograph would show a face.
 - `h-mc-chlam`: none. Genital and neonatal photographs are identifiable or intimate; text carries it.
-- `h-mc-trach`: none. A trichiasis photograph would teach, but eye photographs found show faces; none taken within the time cap.
+- `h-mc-trach`: picture `b-mc-trach-img` after `b-mc-trach` (picture pass, 18 Dec 2026): the WHO simplified grading in
+  ten close-ups of single eyes and everted lids, TF, TI, TS, TT and CO (Lancet 2025 seminar, author manuscript CC BY
+  4.0). No face beyond one eye per panel.
 
 Cross-refers by exact title: 'Community-acquired pneumonia'; 'STIs: the syndromic approach, urethritis, cervicitis and vaginal discharge'; 'STIs: PID, genital ulcers, gonorrhoea resistance and doxy-PEP'. Reactive arthritis is in 'Psoriatic, reactive and IBD-related arthritis'.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| trachoma-who-grades | https://pmc-oa-opendata.s3.amazonaws.com/PMC7618282.1/EMS209632-f001.jpg | Clinical features of trachoma and the WHO simplified grading system, TF to CO (Figure 1) | Photo: Lancet 2025;405(10492):1865-1878, CC BY 4.0, via PMC | 964f8956271f35fe265278d71832be036b6f35172ea500111258292d1902bdb1 |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the manuscript). Size 800 x 1584. Single-eye close-ups only; no identifiable face, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

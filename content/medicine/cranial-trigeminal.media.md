@@ -1,14 +1,23 @@
 # Media plan: cranial-trigeminal (chapter 441, topic 1 of 2: trigeminal neuralgia and other facial pain)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No pictures
-placed, no video, no active lesson (the chapter's one lesson is in `cranial-facial`).
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture
+(picture pass, 18 Dec 2026), no video, no active lesson (the chapter's one lesson is in `cranial-facial`).
 
 - `h-crt-tn`: none. The disease is a history; a diagram of the three divisions would be decorative for this audience.
-- `h-crt-workup`: none placed. A thin-slice 3D T2 (CISS/FIESTA) image of an artery indenting the trigeminal root
-  would teach what "displacement" means. Searched in the cap: PMC13800671 Fig 1 (Brain Sci 2026) rejected (a 3D
-  rendering beside an operating-theatre photo; does not teach the MRI). Candidate for a later pass.
+- `h-crt-workup`: `b-crt-nvc-image` after `b-crt-mri` (picture pass, 18 Dec 2026): axial and sagittal CISS of a
+  superior cerebellar artery loop deforming the trigeminal root entry zone; teaches what "displacement" means.
+  Earlier pass: Searched in the cap: PMC13800671 Fig 1 (Brain Sci 2026) rejected (a 3D
+  rendering beside an operating-theatre photo; does not teach the MRI).
 - `h-crt-drugs`: none. Drugs and side effects are tables.
 - `h-crt-surgery`: none. Operations are a table; an operative photo would not teach a non-surgeon.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| tn-ciss-sca-loop | https://pmc-oa-opendata.s3.amazonaws.com/PMC5750829.1/jiufd-051-s062-e002.jpg | CISS MRI, superior cerebellar artery loop deforming the trigeminal root entry zone (Figure 2) | MRI: J Istanb Univ Fac Dent 2017;51(3 Suppl 1):S62-8, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | c4b61cede359f8dfa47acec12542428578bd2fd80a921bc3768e36fe67e00d0f |
+
+Licence from the PMC S3 .json and XML: CC BY-NC-ND 4.0, so the agreement route (LEGAL-PENDING). Size 800 x 400. LOOKED at it: no face, no brand name, no identifier. Not used by another note (sha256 grep). Rejected: PMC7359280 Fig 1 (CC BY; boxed crops too small to read the contact).
 
 ## Drafting notes (builder, 15 Dec 2026)
 

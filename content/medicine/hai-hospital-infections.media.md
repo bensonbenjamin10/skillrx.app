@@ -1,6 +1,6 @@
 # Media plan: infections acquired in health care facilities (topic 1 of 1, Harrison's 21e ch. 142)
 
-One line per level-1 section: the media it carries, or none and why. No picture placed, no video, one active lesson
+One line per level-1 section: the media it carries, or none and why. 1 picture placed (picture pass, 18 Dec 2026, reused), no video, one active lesson
 (the only one in the chapter).
 
 - `h-hai-basics`: none. The five moments are a list; a hand-hygiene poster would be decorative and is often
@@ -10,14 +10,16 @@ One line per level-1 section: the media it carries, or none and why. No picture 
   bacteraemia sequence.
 - `h-hai-pneumonia`: none. Regimens are a table; a VAP chest film is non-specific and teaches nothing a learner must
   recognise.
-- `h-hai-ssi-cdi`: one picture wanted, none placed. A colonoscopy of C. difficile pseudomembranes (yellow plaques)
-  was searched: the one CC BY candidate (Case Rep Gastrointest Med 2021, PMC8741396) was dark and 322 px high, and a
-  second search timed out within the chapter's cap. Left for a later pass.
+- `h-hai-ssi-cdi`: `b-hai-cdi-image`, after `b-hai-cdi`: four colonoscopy views of yellow-white C. difficile
+  pseudomembranes. Reused picture (same file as `cdi-difficile-colitis`; title and credit copied exactly), CC BY 4.0,
+  750 x 748. Picture pass 18 Dec 2026.
 - `h-hai-mdr`: none. Enzymes and drugs are a table; the fever algorithm is a block.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| cdi-pseudomembranes-colonoscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC9968510.1/cureus-0015-00000034285-i03.jpg | Colonoscopy: pseudomembranes in C. difficile colitis (Figure 3) | Endoscopy: Cureus 2023;15(1):e34285, CC BY 4.0, via PMC | 55cbf45be7ef74fb30b9c4d95d266e7427991dbebff626822da4d24819f73bad |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -5,8 +5,15 @@ Wave 3 light note. No pictures, no video, no active lesson. `source.pages` is th
 - `h-as-swell`: none, why: shifting dullness is a manoeuvre (video, not a still); an abdomen photo adds little.
 - `h-as-tap`: none, why: the algorithm block is the teaching object. Paracentesis technique belongs with
   "Complications of cirrhosis".
-- `h-as-tb`: none, why: a laparoscopic view of peritoneal tubercles would teach; searched for no more than a few
-  minutes in this wave and skipped (cap); candidate for a later pass.
+- `h-as-tb`: one picture, `b-as-tb-lap-image` after `b-as-ada` (picture pass, 18 Dec 2026): laparoscopic view of
+  many whitish tubercles on the parietal peritoneum in biopsy-proven peritoneal TB that mimicked carcinomatosis
+  (Cureus 2026, CC BY 4.0).
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| peritoneal-tb-laparoscopy-tubercles | https://pmc-oa-opendata.s3.amazonaws.com/PMC13502480.1/cureus-0018-00000113359-i05.webp | Laparoscopic view of miliary whitish nodules on the parietal peritoneum in peritoneal TB (Figure 5) | Photo: Cureus 2026;18(7):e113359, CC BY 4.0, via PMC | 1b574e2ab51bdfdb90fda20c03d4a3bc42a8ffc69bfad8fdc6bf23b287d14b8e |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

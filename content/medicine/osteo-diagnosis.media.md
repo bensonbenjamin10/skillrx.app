@@ -1,15 +1,22 @@
 # Media plan: osteoporosis, risk, DXA, FRAX and who to treat (ch. 411, topic 1 of 2)
 
-One line per level-1 section: the media it has, or none and why. No pictures. No active lesson (the chapter's one
+One line per level-1 section: the media it has, or none and why. 2 pictures (picture pass). No active lesson (the chapter's one
 lesson is in osteo-treatment).
 
 - `h-osd-biology`: none. Remodelling and drug targets read well as text and a table; a Decode-style schematic of the
   RANKL/OPG and sclerostin/Wnt pathways (our own) would help later, not placed now.
 - `h-osd-risk`: none. Risk factors and secondary causes are lists and a table; a photograph would be decorative.
-- `h-osd-dxa`: none placed. A lateral spine radiograph of osteoporotic wedge fractures (Genant grades) would teach;
-  Europe PMC was searched on 15 Dec and the service failed repeatedly (HTTP 500/503) before a CC BY candidate was found.
-  Next pass: search again for a lateral thoracolumbar X-ray with graded fractures.
+- `h-osd-dxa`: 2 pictures (picture pass, 18 Dec 2026) after `b-osd-vfa`: `b-osd-vfx-xray`, lateral and frontal spine
+  films with wedge, biconcave and end-plate fractures (arrows); `b-osd-vfx-ct`, sagittal CT with a Genant grade 3
+  fracture reported as degenerative (CC BY-NC: agreement, LEGAL-PENDING).
 - `h-osd-frax`: none. Thresholds are a table and an algorithm; a FRAX screenshot would show a third party's interface.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| osteoporosis-vertebral-fractures-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13873789.1/fendo-17-2008936-g002.webp | Spine radiographs: multiple wedge, biconcave and end-plate vertebral deformities (Figure 2) | Radiograph: Front Endocrinol (Lausanne) 2026;17:2008936, CC BY 4.0, via PMC | 3e07b07c6a0cab807d724b6ba3c739db366f9aceec4c3c7197a50c0b6844474c |
+| vertebral-fracture-missed-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13796566.1/198_2026_8204_Fig3_HTML.webp | Sagittal CT: Genant grade 3 vertebral fracture reported as degenerative change (Figure 3) | CT: Osteoporos Int 2026;37(11):2925-35, CC BY-NC 4.0, via PMC (licence agreement, LEGAL-PENDING) | df2f718b730828e2a25b7e6112390a30620099bfef91d24e9a0b927e699faff6 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

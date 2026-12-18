@@ -1,13 +1,13 @@
 # Media plan: lupus, who gets it, the autoantibodies and the 2019 criteria (topic 1 of 3)
 
 Harrison's 21e, chapter 356, Systemic Lupus Erythematosus; `source.pages` is the whole chapter, 2736 to 2748. No
-block-level pages, figure numbers or quotations. 0 pictures placed, no video, no active lesson (the chapter's one
+block-level pages, figure numbers or quotations. 1 picture placed, no video, no active lesson (the chapter's one
 lesson is in `sle-organs`).
 
 - `h-sld-why`: none. Pathogenesis is a chain of steps; a schematic would repeat the text. Drug-induced lupus is a table.
-- `h-sld-antibodies`: none placed. A HEp-2 homogeneous and speckled ANA pattern panel would teach the pattern names;
-  searched (Europe PMC, CC BY) and found only charts, not pattern images. Wanted later: HEp-2 IIF panel, homogeneous
-  vs speckled (kind: micrograph).
+- `h-sld-antibodies`: picture `b-sld-ana-image` after `b-sld-ana` (picture pass 18 Dec): HEp-2 IIF pattern panel,
+  homogeneous (AC-1), dense fine speckled, centromere and five others, from the ICAP consensus report (PMC4542633 Fig
+  2, CC BY 4.0, 708 x 1059, no face, no brand).
 - `h-sld-features`: none placed. A malar rash sparing the nasolabial folds and a discoid scalp plaque would teach
   best, but open-licence photos show identifiable faces; wanted later as a Decode-style redraw or a cropped photo
   without a face.
@@ -15,7 +15,9 @@ lesson is in `sle-organs`).
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hep2-ana-patterns | https://pmc-oa-opendata.s3.amazonaws.com/PMC4542633.1/fimmu-06-00412-g002.jpg | Representative HEp-2 cell ANA patterns, AC-1 to AC-23 (Figure 2) | Micrograph: Front Immunol 2015;6:412, CC BY 4.0, via PMC | a5fbc825d1837f8d0984ab94e787a2f7da848730c50db45251c39306a76b48bb |
 
 ## Verify
 

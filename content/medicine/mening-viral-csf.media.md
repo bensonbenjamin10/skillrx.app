@@ -6,14 +6,20 @@ One line per level-1 section: the media it carries, or none and why. No picture 
 - `h-menv-viral`: none. Causes and bedside clues are prose; a hand-foot-mouth rash photo would be marginal.
 - `h-menv-csf`: none. The four-column CSF table `b-menv-csf-table` is the teaching device; a photo of CSF tubes
   would be decorative.
-- `h-menv-mimics`: one picture wanted, not found within the time cap: an axial T2/FLAIR MRI of Japanese encephalitis
-  with bilateral thalamic hyperintensity (kind: scan), after `b-menv-je`. A scrub typhus eschar photo would also teach
-  (after `b-menv-eschar`). Europe PMC searches (JE MRI thalamic) returned no CC BY JE case.
+- `h-menv-mimics`: two pictures (picture pass, 18 Dec 2026). `b-menv-je-mri-img` after `b-menv-je`: axial T2 and DWI
+  of Japanese encephalitis with bilateral thalamic hyperintensity (Pract Neurol 2026, CC BY 4.0). `b-menv-eschar-img`
+  after `b-menv-eschar`: scrub typhus eschar in the popliteal fossa (Emerg Infect Dis 2026, CC BY 4.0; a US government
+  journal, public domain).
 - `h-menv-treat`: none. Treatment is a short list of decisions.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| je-mri-bilateral-thalami | https://pmc-oa-opendata.s3.amazonaws.com/PMC13638281.1/pn-26-5-g004.webp | MRI in Japanese encephalitis, bilateral thalamic T2 hyperintensity and restricted diffusion (Figure 4) | MRI: Pract Neurol 2026;26(5):e004299, CC BY 4.0, via PMC | 6415fc8eb25a6dc7a4b8c063f75fd108003170054fb3f8efbc1b619213cab647 |
+| scrub-typhus-eschar-popliteal | https://pmc-oa-opendata.s3.amazonaws.com/PMC13819393.1/26-0686-F2.webp | Scrub typhus eschar in the popliteal fossa (Figure 2) | Photo: Emerg Infect Dis 2026;32(12):2028-30, CC BY 4.0, via PMC | 743e8605b18d64d1b9721cc55778a27933c1e5694c3c79d59804c6d65e5c249c |
+
+Licences read from the PMC S3 .json (license_code "CC BY"). Sizes 1600 x 923 and 900 x 633. No faces, no brand names.
 
 ## Drafting notes (builder, 15 Dec 2026)
 

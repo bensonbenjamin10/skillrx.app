@@ -1,16 +1,22 @@
 # Media plan: enceph-viral-hsv (topic 1 of 2, ch. 137: recognising encephalitis, HSV and other viruses)
 
-One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture placed,
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). 1 picture placed (picture pass, 18 Dec 2026),
 no video. This topic holds the chapter's one active lesson (`b-env-lesson`: a teacher with HSV encephalitis taken
 through acyclovir first, an early negative PCR, acyclovir nephrotoxicity and post-HSV anti-NMDA receptor
 encephalitis), in `h-env-hsv`.
 
 - `h-env-recognise`: none. Definitions and criteria are a table; a picture would be decorative.
-- `h-env-tests`: none placed. The picture this topic most wants: axial FLAIR MRI of HSV encephalitis with asymmetric
-  medial temporal and insular high signal, ideally beside a JE thalamic MRI. Europe PMC search returned 503/500 or timed
-  out for the whole search window (10:05 to 10:20), so no candidate could be licence-checked. Next pass.
+- `h-env-tests`: `b-env-mri-image`, after `b-env-mri`: axial FLAIR MRI of HSV encephalitis with right medial temporal
+  and insular high signal, the other side spared. Picture pass 18 Dec 2026; CC BY 4.0, 1600 x 799, no face or
+  identifier. A JE thalamic MRI beside it is still wanted (the one found, PMC12465361, was 596 px); next pass.
 - `h-env-hsv`: none; the active lesson carries this section.
 - `h-env-others`: none. A rabies hydrophobia photo would identify a patient; a virus table teaches better.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| hsv-encephalitis-flair-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13672815.1/gr1.webp | FLAIR MRI in HSV encephalitis, right mesial temporal and insular high signal (Figure 1) | MRI: Radiol Case Rep 2026;21(12):6422-7, CC BY 4.0, via PMC | b6a6def580ae4eb268226249fe5df3fc2d262d7cc367221c8d9cfbb451b121cd |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -3,12 +3,16 @@
 One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). No picture
 placed, no video, no lesson (the chapter's lesson is in `pituitary-adenoma-prolactinoma`).
 
-- `h-ac-dx`: wanted, not found. A photograph of acromegalic hands and feet next to normal, or a hand X-ray with
-  tufting, would teach the change. The one CC BY candidate found (Cureus 2026;18(9):e117024, Figure 1) was rejected:
-  a shoe brand name is visible and the patient also had amyloidosis. Facial photographs rejected (identifiable).
+- `h-ac-dx`: one picture, `b-ac-hands-feet` (kind photo), after `b-ac-features`: enlarged hands and feet in acromegaly (no face, no brand; plain wristband). Added in the picture pass, 18 Dec 2026; licence agreement, LEGAL-PENDING (CC BY-NC-ND). A hand X-ray with tufting is still a candidate.
 - `h-ac-tx`: none. Drugs are a table and the sequence an algorithm.
 - `h-cd`: none. A petrosal sinus sampling diagram would help; not found with a clear open licence in the time cap.
 - `h-tsh`: none. The differential is a table.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| acromegaly-hands-feet | https://pmc-oa-opendata.s3.amazonaws.com/PMC13348812.1/13256_2026_6099_Fig1_HTML.jpg | Enlarged hands and feet in acromegaly (Figure 1) | Photo: J Med Case Rep 2026;20:385, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | afdf62e069e7d5dea9d0dea42bf37591ec1f1c33eab26bb37028b84f2e048519 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

@@ -1,6 +1,6 @@
 # Media plan: paracetamol, opioid and sedative overdose (topic 2 of 3, Harrison's 21e ch. 459)
 
-One line per level-1 section: the media it carries, or none and why. 0 pictures placed, no video, no active lesson
+One line per level-1 section: the media it carries, or none and why. 1 picture placed (18 Dec picture pass), no video, no active lesson
 (the chapter's one lesson is in `tox-pesticides-india`).
 
 - `h-tox-para-why`: none. The NAPQI pathway would suit a Decode-style schematic (conjugation saturating, CYP2E1 route
@@ -11,12 +11,15 @@ One line per level-1 section: the media it carries, or none and why. 0 pictures 
   and a nomogram a learner might read a treatment decision off must be an approved clinical chart, not a teaching
   picture. The rules are given as text and a table instead.
 - `h-tox-para-nac`: none. Regimens, reactions and stopping rules are tables and prose.
-- `h-tox-opioid`: none placed. A pinpoint pupil photograph was wanted; open-licence pupil images without an
-  identifiable face were not found in the chapter's 20-minute picture budget (see `tox-approach.media.md`).
+- `h-tox-opioid`: `b-tox-opioid-pupils` after `b-tox-opioid-clin` (kind: photo; 18 Dec picture pass), pinpoint pupils,
+  eyes only. The patient had organophosphate poisoning; the caption says so and that opioid miosis looks the same.
+  Same file as `b-tox-pupils-image` in `tox-approach` (same title and credit).
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| op-pinpoint-pupils | https://pmc-oa-opendata.s3.amazonaws.com/PMC12803767.1/cureus-0017-00000099323-i01.jpg | Bilateral pinpoint pupils in organophosphate poisoning, with EEG (Figure 1) | Photo: Cureus 2025;17(12):e99323, CC BY 4.0, via PMC | 17f95e0365539d32286b2e66e8b21c1e02a923677c6d99d7b282bef0211acc17 |
 
 ## Drafting notes (builder, 15 Dec 2026)
 

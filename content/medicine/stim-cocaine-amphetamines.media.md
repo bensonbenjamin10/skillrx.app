@@ -1,19 +1,22 @@
 # Media plan: cocaine, amphetamines, MDMA and hallucinogens (topic 1 of 1, Harrison's 21e ch. 457)
 
-One line per level-1 section: the media it carries, or none and why. 0 pictures, no video, no active lesson
+One line per level-1 section: the media it carries, or none and why. 1 picture, no video, no active lesson
 (the chest pain sequence is carried by an algorithm block; the chapter's lesson budget is left unused).
 
 - `h-stim-pharm`: none. Mechanisms and drug comparison are tables; photographs of drugs or paraphernalia would be
   decorative and could show brand-like markings.
-- `h-stim-heart`: none placed. An ECG of cocaine-associated wide-QRS tachycardia or vasospastic ST elevation would
-  teach, but the chapter's 20-minute picture budget was spent on the cold injury chapter and no suitable CC BY figure
-  was searched for. A later pass could add one after `b-stim-qrs-pearl`.
+- `h-stim-heart`: picture `b-stim-qrs-ecg` after `b-stim-qrs-pearl` (picture pass 18 Dec): two 12-lead ECGs from one
+  patient after cocaine ingestion, wide QRS with RBBB shape and Brugada-like ST elevation, then narrow QRS in sinus
+  rhythm (PMC4008519 Fig 1, 600 x 743, no face). Licence: the article states CC BY 3.0, so the block uses licence
+  agreement, LEGAL-PENDING. The ECG footer carries the recorder model number in tiny print, no logo.
 - `h-stim-amph`: none. Agitation, hyperthermia and hyponatraemia are managed by decisions, carried by the table.
 - `h-stim-halluc`: none. A cystoscopy picture of ketamine cystitis would be marginal for this audience.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| cocaine-wide-qrs-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC4008519.1/CRIM.CARDIOLOGY2013-704859.001.jpg | ECG after cocaine ingestion: wide QRS with Brugada-like pattern, then normal sinus rhythm (Figure 1) | ECG: Case Rep Cardiol 2013;2013:704859, CC BY 3.0, via PMC (licence agreement, LEGAL-PENDING) | ad80534751203489b92bc8341f60e37ea0a114b62813e8ce9a71f797c5684734 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

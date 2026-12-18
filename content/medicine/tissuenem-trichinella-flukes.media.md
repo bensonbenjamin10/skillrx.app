@@ -2,17 +2,23 @@ Covers ch. 231, 234, pages 1769-1771 (ch. 231) and 1783-1788 (ch. 234; source.pa
 
 # Media plan: tissue nematodes and flukes (grouped note, Harrison's 21e ch. 231 + 234)
 
-Wave 3 grouped light note. One line per level-1 section: the media it carries, or none and why. No pictures, no
-video, no active lesson.
+Wave 3 grouped light note. One line per level-1 section: the media it carries, or none and why. Three pictures (added in the
+18 Dec picture pass), no video, no active lesson.
 
-- `h-tnem-trich`: none. Europe PMC returned 503; OpenAlex gave no CC BY muscle-biopsy figure worth the time cap.
-- `h-tnem-larva`: none. A creeping-eruption photo would teach, but none was found within the cap; text carries it.
+- `h-tnem-trich`: `b-tnem-trich-image` after `b-tnem-trich-rx` (kind: micrograph), muscle biopsy with coiled Trichinella
+  larvae inside a fibre; it shows what "encysted larvae" means.
+- `h-tnem-larva`: `b-tnem-clm-image` after `b-tnem-clm` (kind: photo), a serpiginous larva migrans track on the foot.
 - `h-tnem-eosmen`: none. CSF findings are numbers.
-- `h-tnem-fluke`: none. Egg morphology (terminal vs lateral spine) is a possible later picture.
+- `h-tnem-fluke`: `b-tnem-schisto-egg` after `b-tnem-schisto-rx` (kind: micrograph), an S. haematobium egg in urine with
+  its terminal spine.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| trichinella-muscle-larvae | https://pmc-oa-opendata.s3.amazonaws.com/PMC13868985.1/medi-105-e51922-g001.webp | Muscle biopsy with coiled Trichinella larvae within muscle fibres, H&E (Figure 1) | Biopsy: Medicine (Baltimore) 2026;105(50):e51922, CC BY 4.0, via PMC | f64460250cac7cfd9e0be33db56b14117d371325205d6cbdb914560edf6e6343 |
+| larva-migrans-foot-track | https://pmc-oa-opendata.s3.amazonaws.com/PMC13876394.1/cureus-0018-00000119751-i01.webp | Cutaneous larva migrans, raised serpiginous track on the dorsum of the foot (Figure 1) | Photo: Cureus 2026;18(11):e119751, CC BY 4.0, via PMC | 311c79bcb549f4e001ee892388dea9c1179b16e1ea3cb8df7bb02d5d308cd535 |
+| schistosoma-haematobium-egg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13209931.1/pathogens-15-00536-g003.jpg | Schistosoma haematobium egg with a terminal spine in urine, unstained (Figure 3) | Microscopy: Pathogens 2026;15(5):536, CC BY 4.0, via PMC | 70e6e23c5bc3b999af264bd93e07828391748b3d34a2d3e4767766a92c942e4f |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

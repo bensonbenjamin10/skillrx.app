@@ -3,17 +3,21 @@
 One topic for the chapter (pages 1614 to 1616, 3 pages). No picture placed, no video, no active lesson (mumps care
 is recognition and reassurance; no chain of decisions that a step-by-step case teaches better than the text).
 
-- `h-mumps-parotitis`: none placed. Wanted: a child with bilateral parotid swelling filling the angle of the jaw
-  (face masked or profile without eyes). OpenAlex (Europe PMC returned 503) found no CC BY photo without an
-  identifiable face; the one mumps case found (Cureus 2022;14(2):e21963) has only thin ultrasound strips.
-- `h-mumps-complications`: none placed. Wanted: scrotal Doppler of mumps orchitis (enlarged hypoechoic testis with
-  increased flow). The Cureus 2022 strip is 750 x 198 px and too small to read; rejected.
+- `h-mumps-parotitis`: none placed. Wanted: a child with bilateral parotid swelling filling the angle of the jaw (face
+  masked or profile without eyes). The picture pass (18 Dec 2026) again found only photos showing identifiable faces.
+- `h-mumps-complications`: picture `b-mumps-orchitis-img` after `b-mumps-orchitis` (picture pass, 18 Dec 2026): colour
+  Doppler of orchitis, an enlarged hyperaemic testis beside a normal one (Br J Radiol 2026 review, CC BY 4.0; cause
+  not stated as mumps, the look is the same). An 800 x 222 strip, but the flow difference reads at phone width.
 - `h-mumps-dx-rx`: none. A diagram of the buccal swab technique could help later; text suffices.
 - `h-mumps-prevent`: none. Vaccine and programme facts.
 
 ## Pictures to import
 
-None.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| orchitis-doppler-hyperaemia | https://pmc-oa-opendata.s3.amazonaws.com/PMC13134857.1/tqag063f5.jpg | Colour Doppler ultrasound of orchitis, enlarged hyperaemic right testis beside a normal left (Figure 5) | Ultrasound: Br J Radiol 2026;99(1181):847-858, CC BY 4.0, via PMC | 08e2eee6362d7847f4ba17d4a2f1ca386f3103f323a87f829c689ab75b0ac0d2 |
+
+Licence read from the PMC S3 .json (license_code "CC BY", 4.0 in the article). Size 800 x 222. No face, no brand name.
 
 ## Drafting notes (builder, 17 Dec 2026)
 

@@ -8,11 +8,16 @@ requires; the physiology comes from ch. 285 (Disturbances of Respiratory Functio
 lesson.
 
 - `h-rp-approach`: none. History and the four-place sorting are words, not a picture.
-- `h-rp-pft`: none. The pattern table does the work; a flow-volume loop schematic could be redrawn later
-  (Decode-style) if reviewers want one. Not found under CC BY in the time cap.
+- `h-rp-pft`: one picture, `b-rp-fvl-shapes` (kind diagram, with longDescription), after `b-rp-pattern`: flow-volume loop shapes (normal, small airway, variable intrathoracic, fixed upper airway). CC BY. Added in the picture pass, 18 Dec 2026.
 - `h-rp-hypox`: none. The worked calculation and the mechanism table teach it better than a figure.
 - `h-rp-proc`: none. A bronchoscopy or EBUS photograph shows equipment rather than a finding; the clinical
   pictures live in the cross-referred notes (pleural effusion, lung cancer staging, TB diagnosis).
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| flow-volume-loop-patterns | https://pmc-oa-opendata.s3.amazonaws.com/PMC12301971.1/gr4.jpg | Flow-volume loop shapes: normal, small airway, variable intrathoracic and fixed upper airway obstruction (Figure 4) | Diagram: Respir Med Case Rep 2025;57:102262, CC BY 4.0, via PMC | 1ff6e625a038355b9ac486f3b2265d5665dee107ceb9952abf3628d94aad9eea |
 
 ## Drafting notes (builder, 17 Dec 2026)
 

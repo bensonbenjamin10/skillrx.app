@@ -1,17 +1,20 @@
 # Media plan: diving and hyperbaric medicine (topic 1 of 1, Harrison's 21e ch. 463)
 
-Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 0 pictures, no video, no
+Wave 3 light note. One line per level-1 section: the media it carries, or none and why. 1 picture (picture pass, 18 Dec 2026), no video, no
 active lesson.
 
 - `h-dive-gas`: none. Gas laws and injuries are text and a table; a diagram would repeat them.
-- `h-dive-dci`: none. Cutis marmorata of skin DCS would teach, but no CC BY photo of adequate size was searched for in
-  this light pass; a candidate for a later pass.
+- `h-dive-dci`: `b-dive-marmorata`, after the DCI table: cutis marmorata of skin DCS on the abdomen, a flush (A) then
+  the marbled net (B). It shows the one skin sign of DCS a learner must recognise. Picture pass 18 Dec 2026; CC
+  BY-NC-ND 4.0, so licence agreement, LEGAL-PENDING; 709 x 355, no face or brand name.
 - `h-dive-hbot`: none. A photo of a chamber is decorative; indications are a table.
 - `h-dive-india`: none. Risks are a table.
 
 ## Pictures to import
 
-None for this topic.
+| Library id | S3 file URL | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| dcs-cutis-marmorata | https://pmc-oa-opendata.s3.amazonaws.com/PMC13063246.1/RCR2-14-e70576-g002.jpg | Cutis marmorata in decompression sickness, flush then reticular marbling of the abdomen (Figure 1) | Photo: Respirol Case Rep 2026;14(4):e70576, CC BY-NC-ND 4.0, via PMC (licence agreement, LEGAL-PENDING) | 3c5f7716cf656dc358920b943d6251a1dea238a78fbb12f4695533e2a1a02ee2 |
 
 ## Drafting notes (builder, 17 Dec 2026)
 
