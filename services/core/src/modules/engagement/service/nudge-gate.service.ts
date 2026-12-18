@@ -41,6 +41,13 @@ export class NudgeGate {
     });
   }
 
+  /** The doctors among these who replied STOP to the WhatsApp reminder and have not replied START (R1-212). */
+  async whatsappStopped(doctorIds: readonly string[]): Promise<Set<string>> {
+    if (!doctorIds.length) return new Set();
+    const s = await this.settings.of(doctorIds);
+    return new Set(doctorIds.filter((id) => s.get(id)?.whatsappStopped));
+  }
+
   /**
    * The doctors among these who have been away more than 7 days on their reading day: not seen studying, opening the
    * app or setting the reminder since, days they set off not counted. Days off are read only for a doctor last seen

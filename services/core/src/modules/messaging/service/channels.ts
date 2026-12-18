@@ -33,6 +33,12 @@ export const PUSH = Symbol('PUSH');
 export type WhatsAppResult = { ok: true; id?: string } | { ok: false; code: WhatsAppFailure };
 
 /** A delivery status the provider posted for one message: `outcome` null while it is not final (queued, sent). */
+/** A signed message a doctor sent to our WhatsApp sender. */
+export interface WhatsAppInbound {
+  from: string | null;
+  text: string;
+}
+
 export interface WhatsAppStatus {
   id: string;
   outcome: Extract<ReceiptOutcome, 'DELIVERED' | WhatsAppFailure> | null;
@@ -51,5 +57,11 @@ export interface WhatsAppPort {
    * the provider for this server's callback address, or when no callback address is configured.
    */
   readStatus(params: Readonly<Record<string, string>>, signature: string | undefined): WhatsAppStatus | null;
+  /**
+   * Reads a message a doctor sent to our sender (form fields and the signature header): her E.164 number (null when
+   * the sender is not one) and the text. Null when it is not signed by the provider for this server's inbound address,
+   * or none is configured.
+   */
+  readInbound(params: Readonly<Record<string, string>>, signature: string | undefined): WhatsAppInbound | null;
 }
 export const WHATSAPP = Symbol('WHATSAPP');

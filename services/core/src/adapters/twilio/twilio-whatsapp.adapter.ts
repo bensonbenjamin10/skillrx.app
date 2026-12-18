@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { WhatsAppPort, WhatsAppResult, WhatsAppStatus } from '../../modules/messaging';
+import type { WhatsAppInbound, WhatsAppPort, WhatsAppResult, WhatsAppStatus } from '../../modules/messaging';
 import { log } from '../../platform/log';
 
 /**
@@ -17,12 +17,13 @@ const TIMEOUT_MS = 8000;
 
 /** The number is not one Twilio can message: invalid, not a mobile, not a valid WhatsApp recipient. */
 const INVALID_NUMBER = new Set([21211, 21614, 63024]);
+/** The doctor replied STOP to our sender and Twilio holds her opt-out until she replies START (21610). */
+const OPTED_OUT = new Set([21610]);
 /**
- * The doctor cannot be sent this message: they replied STOP (21610), or Meta withheld it as marketing the recipient
- * gets no more of (63049) or as part of its per-user marketing limits (63050). If the reminder template was ever
- * re-categorised from Utility to Marketing, these are how it shows (messaging.md).
+ * Meta withheld it as marketing the recipient gets no more of (63049) or under its per-user marketing limits (63050).
+ * Not her STOP. If the reminder template was ever re-categorised from Utility to Marketing, this is how it shows.
  */
-const OPTED_OUT = new Set([21610, 63049, 63050]);
+const HELD_BY_META = new Set([63049, 63050]);
 /** Throttled: the account's API limit, WhatsApp's rate limit, or the sender's per-recipient limit. */
 const RATE_LIMITED = new Set([20429, 63018, 14107, 63038]);
 /** A status callback's failure: the number is not on WhatsApp or cannot receive (63003, 30005, 30006). */
@@ -39,6 +40,11 @@ export interface TwilioWhatsAppConfig {
   contentSid: string;
   /** The public address Twilio posts each message's status to; without it no status is asked for or believed. */
   statusCallback?: string;
+  /**
+   * The public address set as the sender's incoming-message webhook in Twilio (STOP and START replies, R1-212); without
+   * it no incoming message is believed.
+   */
+  inboundUrl?: string;
 }
 
 export class TwilioWhatsAppAdapter implements WhatsAppPort {
@@ -72,6 +78,7 @@ export class TwilioWhatsAppAdapter implements WhatsAppPort {
       log.warn('TWILIO_WHATSAPP_SEND_FAILED', 'whatsapp reminder refused', { twilioCode: code, status: res.status });
       if (INVALID_NUMBER.has(code)) return { ok: false, code: 'WHATSAPP_INVALID_NUMBER' };
       if (OPTED_OUT.has(code)) return { ok: false, code: 'WHATSAPP_OPTED_OUT' };
+      if (HELD_BY_META.has(code)) return { ok: false, code: 'WHATSAPP_HELD_BY_META' };
       if (RATE_LIMITED.has(code) || res.status === 429) return { ok: false, code: 'WHATSAPP_RATE_LIMITED' };
       if (res.status >= 500) return { ok: false, code: 'WHATSAPP_UNAVAILABLE' };
       // Bad credentials, an unknown sender or template, variables the template does not take (63030: a parameter the
@@ -93,9 +100,20 @@ export class TwilioWhatsAppAdapter implements WhatsAppPort {
     const code = Number(params.ErrorCode ?? 0);
     if (INVALID_NUMBER.has(code) || UNDELIVERABLE.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_INVALID_NUMBER' };
     if (OPTED_OUT.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_OPTED_OUT' };
+    if (HELD_BY_META.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_HELD_BY_META' };
     if (RATE_LIMITED.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_RATE_LIMITED' };
     if (UNREACHABLE.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_UNAVAILABLE' };
     return { id: params.MessageSid, outcome: 'WHATSAPP_REFUSED' };
+  }
+
+  readInbound(params: Readonly<Record<string, string>>, signature: string | undefined): WhatsAppInbound | null {
+    const url = this.cfg.inboundUrl;
+    if (!url || !signature || !this.signedByTwilio(url, params, signature)) return null;
+    if (params.AccountSid !== this.cfg.accountSid) return null;
+    const from = (params.From ?? '').replace(/^whatsapp:/, '');
+    // Twilio's opt-out management names the keyword it matched (`OptOutType`): that wins over our own reading of Body.
+    const optOut = params.OptOutType === 'STOP' || params.OptOutType === 'START' ? params.OptOutType : null;
+    return { from: /^\+[1-9]\d{6,14}$/.test(from) ? from : null, text: optOut ?? params.Body ?? '' };
   }
 
   private signedByTwilio(url: string, params: Readonly<Record<string, string>>, signature: string): boolean {

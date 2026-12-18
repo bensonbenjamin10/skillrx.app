@@ -56,6 +56,11 @@ export class DirectoryService {
     return { phone: d.phoneE164, firstName: firstNameOf(d.displayName) };
   }
 
+  /** The account behind an E.164 number (a WhatsApp reply's sender, R1-212); null when none has it. Never creates one. */
+  async idByPhone(phoneE164: string): Promise<string | null> {
+    return (await this.accounts.findByPhone(phoneE164))?.id ?? null;
+  }
+
   /**
    * Admin: the account behind a number as an admin typed it (billing's plan grants, R1-185). Not a mobile number:
    * VALIDATION_FAILED; no account has it: NOT_FOUND. Never creates an account. Gives the last four digits only.

@@ -39,7 +39,7 @@ const KEPT = ['billing.checkouts', 'billing.entitlements', 'billing.payment_even
 
 const pushed: PushMessage[] = [];
 const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true })))), receipts: () => Promise.resolve(new Map()) };
-const fakeWhatsApp: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true }), readStatus: () => null };
+const fakeWhatsApp: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true }), readStatus: () => null, readInbound: () => null };
 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;

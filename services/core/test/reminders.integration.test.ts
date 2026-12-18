@@ -41,6 +41,7 @@ const fakeWhatsApp: WhatsAppPort = {
     return Promise.resolve({ ok: true });
   },
   readStatus: () => null,
+  readInbound: () => null,
 };
 
 let app: NestFastifyApplication; // replica A, with WhatsApp configured

@@ -24,10 +24,12 @@ describe('reportOf', () => {
       g({ status: 'skipped', code: null, count: 1 }),
       g({ kind: 'win', count: 1 }),
       g({ kind: 'nonsense', count: 9 }),
-    ]);
+    ], { reminder: 3, comeback: 0, win: 1 });
     expect(r.map((k) => k.kind)).toEqual(['reminder', 'comeback', 'win']);
-    expect(r[0]).toEqual({ kind: 'reminder', sent: 2, byPush: 1, byWhatsapp: 1, pushDelivered: 1, whatsappDelivered: 0, opened: 1, studiedWithin6h: 1, recent: 1, failed: 1, skipped: { NOTHING_TO_DO: 1, AWAY: 2, UNKNOWN: 1 } });
+    expect(r[0]).toEqual({ kind: 'reminder', sent: 2, byPush: 1, byWhatsapp: 1, pushDelivered: 1, whatsappDelivered: 0, opened: 1, studiedWithin6h: 1, recent: 1, failed: 1, skipped: { NOTHING_TO_DO: 1, AWAY: 2, UNKNOWN: 1 }, switchedOff: 3 });
     expect(r[1]!.sent).toBe(0);
     expect(r[2]!.sent).toBe(1);
+    expect(r[2]!.switchedOff).toBe(1);
+    expect(reportOf([])[0]!.switchedOff).toBe(0);
   });
 });

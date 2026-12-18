@@ -55,7 +55,7 @@ describe('ReminderDeliveryService', () => {
     const p = push(() => ({ ok: true })).port;
     const wa1 = { doctorId: 'a', phone: '+919812345678', variables: {} };
     expect(await new ReminderDeliveryService(d.port, p, null, kept().port).whatsapp(wa1)).toBe('WHATSAPP_NOT_CONFIGURED');
-    const wa: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: false, code: 'WHATSAPP_OPTED_OUT' }), readStatus: () => null };
+    const wa: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: false, code: 'WHATSAPP_OPTED_OUT' }), readStatus: () => null, readInbound: () => null };
     expect(await new ReminderDeliveryService(d.port, p, wa, kept().port).whatsapp(wa1)).toBe('WHATSAPP_OPTED_OUT');
   });
   it('records each message a provider took, with its ticket or SID and the caller’s id', async () => {
@@ -65,7 +65,7 @@ describe('ReminderDeliveryService', () => {
     const k = kept();
     await new ReminderDeliveryService(d.port, p.port, null, k.port).push([{ ...item('a'), ref: 'm1' }, item('b')], at);
     expect(k.rows).toEqual([{ channel: 'push', providerId: 'tk-ta1', ref: 'm1', doctorId: 'a', token: 'ta1', sentAt: at }]);
-    const wa: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true, id: 'SM9' }), readStatus: () => null };
+    const wa: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true, id: 'SM9' }), readStatus: () => null, readInbound: () => null };
     const k2 = kept();
     expect(await new ReminderDeliveryService(d.port, p.port, wa, k2.port).whatsapp({ doctorId: 'a', phone: '+919812345678', variables: {}, ref: 'm1' }, at)).toBe('SENT');
     expect(k2.rows).toEqual([{ channel: 'whatsapp', providerId: 'SM9', ref: 'm1', doctorId: 'a', token: null, sentAt: at }]);

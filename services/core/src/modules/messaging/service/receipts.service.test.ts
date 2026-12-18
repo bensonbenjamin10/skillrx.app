@@ -76,7 +76,7 @@ describe('DeliveryReceiptsService', () => {
   it('a signed WhatsApp status settles its message; a status not yet final settles nothing; unsigned is refused', async () => {
     const f = fakes([], {});
     let next: WhatsAppStatus | null = { id: 'SM1', outcome: 'DELIVERED' };
-    const wa: WhatsAppPort = { sendReminder: () => Promise.reject(new Error('unused')), readStatus: () => next };
+    const wa: WhatsAppPort = { sendReminder: () => Promise.reject(new Error('unused')), readStatus: () => next, readInbound: () => null };
     const s = new DeliveryReceiptsService(f.deliveries, f.devices, f.push, wa);
     await s.whatsappStatus({}, 'sig', now);
     next = { id: 'SM1', outcome: null };

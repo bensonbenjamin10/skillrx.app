@@ -14,6 +14,7 @@ import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders
 import { NudgeGate } from './nudge-gate.service';
 import { ReceiptStamps } from './receipt-stamps.service';
 import { StudiedStamps } from './studied.service';
+import { WhatsAppRepliesService } from './whatsapp-replies.service';
 
 /**
  * At most this many reminders per tick; the rest wait for the next minute (the late window is two hours). Sized for the
@@ -88,6 +89,7 @@ export class RemindersService {
     @Inject(NudgeGate) private readonly gate: NudgeGate,
     @Inject(StudiedStamps) private readonly studied: StudiedStamps,
     @Inject(ReceiptStamps) private readonly receipts: ReceiptStamps,
+    @Inject(WhatsAppRepliesService) private readonly replies: WhatsAppRepliesService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -184,6 +186,8 @@ export class RemindersService {
         return new Set<string>();
       });
     const claimed = mine.filter((c) => !away.has(c.sub.doctorId));
+    // She replied STOP on WhatsApp: no WhatsApp reminder until START, whatever the reminder's channels say (R1-212).
+    const stopped = await this.gate.whatsappStopped(claimed.map((c) => c.sub.doctorId));
     await mapLimit(
       mine.filter((c) => away.has(c.sub.doctorId)),
       PARALLEL,
@@ -201,7 +205,8 @@ export class RemindersService {
           return null;
         }
         const contact = await this.directory.contactOf(c.sub.doctorId);
-        return { id: c.id, sub: c.sub, work, name: salutation(contact?.firstName ?? null), phone: contact?.phone ?? null };
+        const sub = stopped.has(c.sub.doctorId) ? { ...c.sub, whatsapp: false } : c.sub;
+        return { id: c.id, sub, work, name: salutation(contact?.firstName ?? null), phone: contact?.phone ?? null };
       } catch (e) {
         log.error('REMINDER_PREPARE_FAILED', e instanceof Error ? e.message : String(e), { doctorId: c.sub.doctorId });
         const s: Settlement = { status: 'failed', code: 'REMINDER_PREPARE_FAILED', pushOutcome: null, whatsappOutcome: null };
@@ -219,6 +224,10 @@ export class RemindersService {
     const ready = prepared.filter((r): r is Ready => r !== null && sending.has(r.id));
     const pushed = await this.push(ready.filter((r) => r.sub.push), now);
     const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r, now));
+    // The provider holds an opt-out we never heard (21610): marked as her STOP, so tomorrow does not try again.
+    await this.replies
+      .optedOut(ready.flatMap((r, n) => (whatsapp[n] === 'WHATSAPP_OPTED_OUT' ? [r.sub.doctorId] : [])), now)
+      .catch((e: unknown) => log.error('NUDGE_OPTED_OUT_FAILED', e instanceof Error ? e.message : String(e)));
     const outcomes = ready.map((r, n) => ({ r, s: settle(r.sub.push ? (pushed.get(r.sub.doctorId) ?? 'PUSH_UNAVAILABLE') : null, whatsapp[n] ?? null) }));
     await mapLimit(outcomes, PARALLEL, async ({ r, s }) => {
       await this.store.settle(r.id, s, now);
