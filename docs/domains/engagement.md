@@ -1,26 +1,28 @@
 # engagement
 
-Owns the `engagement` Postgres schema: Rx's daily reminder (R1-13) and, later, the buddy's nudges and streak
-messages. Spine step 9 → 10: "Rx reminds you at your time", and the reminder opens Today. Engagement decides **what**
+Owns the `engagement` Postgres schema: Rx's daily reminder (R1-13) and the nudges around it (R1-211 to R1-214, the
+lean plan Benson approved 17 Dec 2026: project files `skillrx/engagement/plan.md`). Spine step 9 → 10: "Rx reminds you at your time", and the reminder opens Today. Engagement decides **what**
 to send and **when**; messaging delivers (`docs/domains/messaging.md`). Decision: [ADR-0006](../adr/ADR-0006-reminders-tick-in-process.md).
 
 ## Tables
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at` | One row per doctor and reading day on which the reminder came due; unique `(doctor_id, reading_day)`. `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`. |
+| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at`, `kind` (`reminder` · `comeback` · `win`), `opened_at`, `studied_at` | One row per doctor and reading day on which a nudge came due; unique `(doctor_id, reading_day)`, which is also the "one message a day" rule across kinds. The row's `id` is the **message id** every link carries; `opened_at` is the first open from it; `studied_at` her first study seen within 6 hours after it (stamped by the tick). `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`; 0061 adds `kind`, `opened_at`, `studied_at` and `reminders_settled_idx` (and learning's `recall_answers_doctor_at_idx` for the last-study lookup). |
+| `engagement.nudge_settings` | `doctor_id` (PK), `paused_until`, `comeback`, `wins`, `last_open_at`, `updated_at` | One row per doctor, made on the first write (R1-211, migration 0061). No row: not paused, every nudge on, never seen opening the app. `comeback` and `wins` are read from R1-213; the screen that sets the pause and the switches is R1-212. |
 
 | `engagement.waitlist` | `id`, `phone_key`, `phone_sealed`, `specialty_id`, `consent_version` (date), `created_at`, `notified_at` | The website's "Tell me when it opens" list (ADR-0022). One row per number and specialty; unique `(phone_key, specialty_id)`. Not a doctor's row. Generated migration 0043. |
 | `engagement.waitlist_counts` | `day` (date), `kind` (`address` · `all` · `leave`), `key`, `count` | The list's requests per India day: joins per address (a hash keyed by JWT_SECRET and the day) and in all, leaves per address. Primary key `(day, kind, key)`. Migration 0043. |
 
-The reminder has no endpoint: the doctor sets it through path (`PUT /v1/path/reminder`). The waitlist's two routes
-are below.
+The reminder's time and channels are set through path (`PUT /v1/path/reminder`). Engagement's own routes are the
+app's open (below, "Nudges") and the admin report; the waitlist's two routes are at the end.
 
 ## The flow
 
 A doctor sets 9 pm on First win (push and/or WhatsApp) → at 9 pm in their zone, if Today still holds something
 (the topic, or recall cards), Rx sends "Dr Asha, today: 6 cards (2 min) and Infective endocarditis · 18 min" → a tap
-opens Today in the app (push: `data.url = /today`; WhatsApp: `<LEARNER_WEB_URL>/today`). Once per reading day.
+opens Today in the app (push: `data.url = /today`, `data.m` = the message id; WhatsApp: `<LEARNER_WEB_URL>/today?m=<id>`),
+and the app tells the server which message opened it. Once per reading day.
 
 ## The tick (`RemindersService.tick(now)`)
 
@@ -43,6 +45,9 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    ends. **A time set after it had passed today waits for tomorrow:** a due instant earlier than path's
    `reminder_set_at` (written when the time is set, or the zone changes) is not sent, so setting 9 pm at 9:05 pm never
    fires within the minute.
+1b. **Not inside a pause** (R1-211). A doctor whose `paused_until` is after the reminder's due instant is dropped
+   before anything is claimed (`NudgeGate.unpaused`), like a closing account, so Resume inside the late window still
+   sends that day's reminder.
 2. **Not twice.** Doctors whose reading day already has a row are dropped (looked up per reading day in chunks of 5000
    ids, under any bind-parameter limit); the rest, earliest first, at most **3000 a tick**, in chunks of 100. No chunk
    starts after 45 s into the tick (`TICK_BUDGET_MS`) or once the process is shutting down. Anything left is logged as
@@ -56,6 +61,14 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    another tick took over is not sent). So a crash leaves either `claimed` (never reached a vendor: a later tick inside
    the late window claims it again once it is 5 minutes stale) or `sending` (a vendor may have it: never retried, a
    missed reminder beats a doubled one).
+3b. **Not after 7 days away** (R1-211, lean plan rule 4; `domain/away.ts`). For the claimed rows, the moment each doctor
+   was last seen is the latest of her last app open (`nudge_settings.last_open_at`), when she set the reminder (path's
+   `reminder_set_at`) and, only for a doctor not seen in the app for 7 days, her last study (learning's
+   `StudyActivityService.lastActive`: a position save, a finish, listening, an active lesson's step, an answer or a
+   recall card rated). Her days away are the reading days after that one, today included, not
+   counting days she set off (path's `DaysOffService`, read only when the plain count passes 7). More than 7:
+   `skipped AWAY`, nothing sent. Opening the app (or studying) ends it: the next reminder goes. Never seen at all is not
+   away. A failure in this check is logged (`NUDGE_AWAY_FAILED`) and nobody is treated as away: the tick goes on.
 4. **Something to do?** The doctor's real Today (path's `TodayService.today(doctorId, now)`): its topic when `status`
    is `ready`, and recall cards still to rate (`recall.cards`). Neither: `skipped NOTHING_TO_DO`, nothing sent.
    A day the doctor set off (Your weeks, ADR-0018: Today's `day.minutes` is 0) is the same: nothing is asked that
@@ -92,20 +105,41 @@ Short, kind, no guilt, only what Today holds:
 - WhatsApp: the approved template (messaging.md) with `{{1}}` "Dr Asha" (or "Doctor"), `{{2}}` the same line, `{{3}}`
   the web link to Today.
 
+## Nudges (R1-211)
+
+**The rules** (lean plan): at most one message a reading day across every kind (the unique row); nothing inside a pause
+(payment and account messages are not nudges and are not paused); the daily reminder stops after 7 days away until
+she opens the app; every message opens one thing in one tap and carries its id; nothing for a closing account. Quiet
+hours (10:30 pm to 7:00 am, her own reminder time exempt) bind only comeback and wins, so they come with R1-213; the
+pause and the comeback and wins switches are set from Me → Notifications (R1-212).
+
+| Route | Who | Body / query | Answer |
+| --- | --- | --- | --- |
+| `POST /v1/engagement/opens` | doctor | `{message?: uuid}` | 204. Records `last_open_at` (never moved back), and marks `opened_at` on that message the first time, only when it is hers and is `sending` or `sent` (its link is out from `sending`); any other id changes nothing and answers the same. The app calls it on each signed-in start and return to the foreground (at most every 10 minutes), on a push tap with `data.m`, and on the web with the link's `?m=` (then taken off the address) |
+| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Counted in the database over the whole window, per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code (a skipped day is a row too: `NOTHING_TO_DO`, `AWAY`, `NO_CHANNEL`; a paused day leaves no row and is not counted); `from`, `to`. The connector's `nudge_report` |
+
+**How we know it works.** "Studied within 6 hours": at the end of every tick, `StudiedStamps.sweep` takes the sent
+messages whose 6 hours are still open and unstamped (oldest first, at most 5,000) and stamps `studied_at` with the
+doctor's latest study moment when it falls in `[sent, sent + 6 h)`. Read while the window is open, so a later read of
+the same note (which overwrites its saved place) cannot hide it. A failure is logged (`NUDGE_STUDIED_FAILED`) and tried
+again the next minute. Code: `domain/away.ts`, `domain/report.ts`,
+`service/nudge-gate.service.ts`, `service/opens.service.ts`, `service/nudge-report.service.ts`, `service/studied.service.ts`,
+`repository/nudge-settings*.ts`, `repository/message-log*.ts`.
+
 ## Invariants
 
 - **Account deletion.** A doctor with an open request to delete the account gets no reminder: after step 1 the tick
   asks identity which of the due doctors have one (`DirectoryService.closingAmong`, one read per 5000 doctors) and drops
   them **before** step 2, so nothing is claimed and no row is written for them. Keep my account brings the reminders
-  back from the next tick. `EngagementEraser` (`platform/erasure.ts`) deletes the doctor's `reminders` rows on the
-  day; engagement keeps nothing (`identity.md`, "Account deletion").
+  back from the next tick. `EngagementEraser` (`platform/erasure.ts`) deletes the doctor's `reminders` and
+  `nudge_settings` rows on the day; engagement keeps nothing (`identity.md`, "Account deletion").
 
 - One reminder per doctor per reading day, whatever the number of processes (unique claim; `sending` is never
   retried, a stale `claimed` row is taken over only before any vendor call).
 - Nothing is sent to a doctor with nothing left today, with the reminder off, or on a channel they did not choose.
 - Never more than 2 hours late, never into the next reading day.
-- Engagement reads no other context's tables: path (audience, Today), identity (name, phone) and messaging (delivery)
-  through their exported services.
+- Engagement reads no other context's tables: path (audience, Today, days off), learning (study moments), identity
+  (name, phone) and messaging (delivery) through their exported services.
 
 ## The website's waitlist (ADR-0022)
 

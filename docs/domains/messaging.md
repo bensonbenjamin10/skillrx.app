@@ -45,7 +45,7 @@ later. Spine step 9 (the reminder after the first win). Messaging delivers; it d
 `ReminderDeliveryService` (exported) is what engagement calls:
 
 - `push(items)`: every device of each doctor, all in one `PushPort.send` (the Expo adapter cuts it into requests of at
-  most 100 messages, Expo's limit). Each message: `title`, `body`, `data: { url: '/today' }` (a tap opens Today in the
+  most 100 messages, Expo's limit). Each message: `title`, `body`, `data: { url: '/today', m: <message id> }` (R1-211: engagement's message id, which the app sends back when the tap opens it; a tap opens Today in the
   app), `sound: 'default'`, `priority: 'high'`. A doctor's outcome is `SENT` when any device's ticket is ok, else
   `NO_DEVICE` / the failure.
 - `whatsapp(phone, variables)`: the approved reminder template, or `WHATSAPP_NOT_CONFIGURED` when the adapter is not set.
@@ -86,7 +86,7 @@ console (Messaging → Content Template Builder), submits it for WhatsApp approv
   17 Dec 2026 makes STOP stop the WhatsApp reminder, R1-212)
 - **Sample values** (Meta needs them to review): `{{1}}` = `Dr Asha`, `{{2}}` = `6 cards (2 min) and Infective
   endocarditis · 18 min`, `{{3}}` = `https://skillrx.app/today`
-- The server sends `{"1": "Dr <first name>" or "Doctor", "2": the day's work, "3": "<LEARNER_WEB_URL>/today"}`
+- The server sends `{"1": "Dr <first name>" or "Doctor", "2": the day's work, "3": "<LEARNER_WEB_URL>/today?m=<message id>"}` (the id since R1-211)
   (`modules/engagement/domain/message.ts`). If Meta asks for a fixed link, make `{{3}}` a URL button instead and tell
   the dev seat: the variables change with it.
 

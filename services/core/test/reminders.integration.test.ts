@@ -91,7 +91,7 @@ const make = async (key: string, n: number, name: string, reminder: Json | null,
 const tick = (now: Date, on = app) => on.get(RemindersService).tick(now);
 const pushesTo = (token: string) => pushed.filter((m) => m.to === token);
 const whatsappsTo = (d: Doc) => whatsapped.filter((w) => w.phone === d.phone);
-const rowOf = async (d: Doc) => (await sql`select reading_day::text, status, code, push_outcome, whatsapp_outcome from engagement.reminders where doctor_id = ${d.id}`)[0];
+const rowOf = async (d: Doc) => (await sql`select id, reading_day::text, status, code, push_outcome, whatsapp_outcome, kind from engagement.reminders where doctor_id = ${d.id}`)[0];
 const token = (key: string) => `ExponentPushToken[rem${key}${run}]`;
 
 beforeAll(async () => {
@@ -177,11 +177,13 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     await tick(at(10));
     const asha = doctors.asha!;
     const [p] = pushesTo(token('asha'));
-    expect(p).toMatchObject({ title: 'Your time with Rx', data: { url: '/today' } });
+    // Both links carry the message's id (R1-211): the row's own id.
+    const id = (await rowOf(asha))!.id as string;
+    expect(p).toMatchObject({ title: 'Your time with Rx', data: { url: '/today', m: id } });
     expect(p!.body).toMatch(/^Dr Asha, today: .+ · \d+ min$/);
     const [w] = whatsappsTo(asha);
-    expect(w!.variables).toEqual({ '1': 'Dr Asha', '2': p!.body.replace('Dr Asha, today: ', ''), '3': 'https://app.example.test/today' });
-    expect(await rowOf(asha)).toMatchObject({ status: 'sent', push_outcome: 'SENT', whatsapp_outcome: 'SENT' });
+    expect(w!.variables).toEqual({ '1': 'Dr Asha', '2': p!.body.replace('Dr Asha, today: ', ''), '3': `https://app.example.test/today?m=${id}` });
+    expect(await rowOf(asha)).toMatchObject({ status: 'sent', push_outcome: 'SENT', whatsapp_outcome: 'SENT', kind: 'reminder' });
     // Los Angeles: WhatsApp only, on the doctor's own reading day there.
     expect(whatsappsTo(doctors.ben!)).toHaveLength(1);
     expect(await rowOf(doctors.ben!)).toMatchObject({ status: 'sent', push_outcome: null, whatsapp_outcome: 'SENT' });

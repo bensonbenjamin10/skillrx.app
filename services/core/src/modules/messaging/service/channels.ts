@@ -1,11 +1,14 @@
 import type { PushFailure, WhatsAppFailure } from '../domain/delivery';
 
-/** One notification to one push token (an Expo push token). `data.url` is the app route a tap opens. */
+/**
+ * One notification to one push token (an Expo push token). `data.url` is the app route a tap opens; `data.m` the
+ * message's id, which the app sends back when the tap opens it (engagement's opens).
+ */
 export interface PushMessage {
   to: string;
   title: string;
   body: string;
-  data: { url: string };
+  data: { url: string; m?: string };
 }
 export type PushTicket = { ok: true } | { ok: false; code: PushFailure };
 

@@ -826,6 +826,8 @@ The reminder time is stored here and **sent by engagement** (R1-13, `docs/domain
 `ReminderAudienceService` (exported) for finished doctors with a time and a channel on, by zone and wall-clock time
 (index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
 (exported). The push token is messaging's (`docs/domains/messaging.md`).
+`DaysOffService` (exported, R1-211) gives engagement the days a doctor set off (Your weeks, `offDates` of the kept
+settings), past and ahead, so a planned day off never counts as a day away.
 
 ## The Library (R1-36, `domain/library.ts`, pure)
 
