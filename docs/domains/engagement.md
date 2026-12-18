@@ -150,9 +150,15 @@ the same way (`NUDGE_WHATSAPP_OPTED_OUT`), so an opt-out we never heard stops th
 untouched. A number with no account is ignored (`NUDGE_WHATSAPP_REPLY_UNKNOWN`). The app's way back is "Reply START"
 (a link to the sender), not a switch. Not done (review L3, L5): no dedupe by `MessageSid` (STOP and START are
 idempotent; a reordered pair keeps the later one Twilio delivered), and an upsert racing the account erasure on the
-day it runs can leave a `nudge_settings` row for an erased id (no data about her in it). Until the app's new screen
-ships, a reminder turned off through the old route is not stamped `reminder_off_at`. Code: `service/notifications.service.ts`, `service/whatsapp-replies.service.ts`,
+day it runs can leave a `nudge_settings` row for an erased id (no data about her in it). The app turns the reminder off
+through this route, so `reminder_off_at` is stamped; the old path route does not stamp it. Code: `service/notifications.service.ts`, `service/whatsapp-replies.service.ts`,
 `http/notifications.controller.ts`.
+
+In the app (R1-212, `apps/learner/src/notifications/`, route `/notifications`; `/reminder` redirects there): one Save
+sends the form; Pause and Resume act at once and a toast says until when. Push is asked for only at Save with app
+notifications on; a device that cannot push (the web) sends her saved push choice back, so a save from a laptop never
+turns her phone's reminder off. The STOP row is locked with "Reply START" as the way back. When no channel is left the
+lede and a line under the channels say Rx can't reach her. Leaving with changes unsaved asks "Save your changes?".
 
 ## Invariants
 

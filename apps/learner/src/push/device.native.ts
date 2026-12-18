@@ -48,6 +48,14 @@ export const push: PushAccess = {
     if (!granted) return { status: 'denied', device: null };
     return { status: 'granted', device: await token() };
   },
+  async permission() {
+    try {
+      const p = await Notifications.getPermissionsAsync();
+      return p.granted ? 'granted' : p.canAskAgain ? 'undetermined' : 'denied';
+    } catch {
+      return 'unavailable';
+    }
+  },
   async current(): Promise<PushAnswer['device']> {
     try {
       if (!(await Notifications.getPermissionsAsync()).granted) return null;
