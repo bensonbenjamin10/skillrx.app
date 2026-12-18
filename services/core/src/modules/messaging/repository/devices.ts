@@ -12,6 +12,11 @@ export interface PushDevices {
   tokensOf(doctorIds: readonly string[]): Promise<Array<{ doctorId: string; token: string }>>;
   /** Deletes these tokens (signed out, or reported dead by the push service). Returns how many were deleted. */
   remove(tokens: readonly string[]): Promise<number>;
+  /**
+   * Deletes each token the push service later reported dead, unless the app registered it again after that message
+   * (`last_seen_at` later than `sentAt`). Returns how many were deleted.
+   */
+  removeStale(items: ReadonlyArray<{ token: string; sentAt: Date }>): Promise<number>;
   /** Deletes this token only while it is registered to this doctor (sign-out). Returns whether one was deleted. */
   removeOf(doctorId: string, token: string): Promise<boolean>;
 }

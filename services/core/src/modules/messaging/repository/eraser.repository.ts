@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { pushDevices } from '@skillrx/db/schema/messaging';
+import { deliveries, pushDevices } from '@skillrx/db/schema/messaging';
 import { eq } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { DoctorEraser } from '../../../platform/erasure';
 
-/** Account deletion (platform/erasure.ts): the push tokens of the doctor's installs. Messaging keeps nothing. */
-const TABLES = [pushDevices] as const;
+/** Account deletion (platform/erasure.ts): the push tokens of the doctor's installs, and what became of her messages. */
+const TABLES = [pushDevices, deliveries] as const;
 
 @Injectable()
 export class MessagingEraser implements DoctorEraser {

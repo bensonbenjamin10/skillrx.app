@@ -28,6 +28,7 @@ export * from './lesson-run';
 export * from './recall';
 export * from './recall-rx';
 export * from './messaging';
+export * from './engagement';
 export * from './billing';
 export * from './checkout';
 export * from './admin-grants';
@@ -61,6 +62,7 @@ import { learningRoutes } from './learning';
 import { recallRoutes } from './recall';
 import { recallRxRoutes } from './recall-rx';
 import { messagingRoutes } from './messaging';
+import { engagementRoutes } from './engagement';
 import { billingRoutes } from './billing';
 import { aiRoutes } from './ai';
 import { searchRoutes } from './search';
@@ -77,4 +79,4 @@ import { listenRoutes } from './listen';
 import { watchLaterRoutes } from './watch-later';
 
 /** Every /v1 route, by context. services/core's routes test asserts each is served; the client maps over this. */
-export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, ink: inkRoutes, notes: sectionNoteRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes, listen: listenRoutes, watchLater: watchLaterRoutes } as const;
+export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, engagement: engagementRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, ink: inkRoutes, notes: sectionNoteRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes, listen: listenRoutes, watchLater: watchLaterRoutes } as const;

@@ -41,6 +41,9 @@ import { ConceptCardsService } from './service/concept-cards.service';
 import { ConceptStateService } from './service/concept-state.service';
 import { LearningService } from './service/learning.service';
 import { ProgressService } from './service/progress.service';
+import { StudyActivityService } from './service/study-activity.service';
+import { STUDY_ACTIVITY } from './repository/study-activity';
+import { DrizzleStudyActivity } from './repository/study-activity.repository';
 import { ReadingPlaceService } from './service/reading-place.service';
 import { ShelfService } from './service/shelf.service';
 import { RecallRxService } from './service/recall-rx.service';
@@ -108,6 +111,8 @@ import { WatchLaterService } from './service/watch-later.service';
     ListenPlaceService,
     ListeningTodayService,
     { provide: PROGRESS, useClass: DrizzleProgress },
+    StudyActivityService,
+    { provide: STUDY_ACTIVITY, useClass: DrizzleStudyActivity },
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
     { provide: RX_ASKS, useClass: DrizzleRxAsks },
     { provide: RX_DEMO, useClass: DrizzleRxDemo },
@@ -118,6 +123,6 @@ import { WatchLaterService } from './service/watch-later.service';
     { provide: WATCH_LATER, useClass: DrizzleWatchLater },
     LearningEraser,
   ],
-  exports: [ProgressService, ReadingPlaceService, ShelfService, RecallService, ListeningTodayService, LearningEraser],
+  exports: [ProgressService, StudyActivityService, ReadingPlaceService, ShelfService, RecallService, ListeningTodayService, LearningEraser],
 })
 export class LearningModule {}

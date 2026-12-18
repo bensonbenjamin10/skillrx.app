@@ -78,6 +78,9 @@ E.164 phone (for WhatsApp) and the first word of their display name (null before
 Billing asks `DirectoryService.exists(id)` before it makes an order, captures a payment or opens a plan: false for an
 id that is no doctor, which is what a deleted account's id is (`billing.md`, "An account that is gone").
 
+`DirectoryService.idByPhone(e164)` gives the doctor id for an exact E.164 number, or null: engagement uses it for a
+WhatsApp STOP or START reply (R1-212).
+
 Billing's admin plan grants (R1-185) find the account behind a number an admin typed through
 `DirectoryService.findByTypedPhone(typed)`: `{ doctorId, displayName, phoneLast4 }`, VALIDATION_FAILED for a number
 that is not a mobile one, NOT_FOUND when no account has it (none is created). The typed number is read by
@@ -270,8 +273,8 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | path | `profiles`, `plan_settings`, `goal_changes`, `plan_says` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them, handwriting (strokes, the changes that made and erased them, note counters) | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
-| engagement | `reminders` | nothing |
-| messaging | `push_devices` | nothing |
+| engagement | `reminders`, `nudge_settings` | nothing |
+| messaging | `push_devices`, `deliveries` | nothing |
 | ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`, `delete_doctor_account`, `keep_doctor_account`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a keyed hash) |
 | content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
 
