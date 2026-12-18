@@ -22,6 +22,13 @@ describe('Find’s results', () => {
   it('gives a part, then its sections', () => {
     expect(text(blocks('part 5'))).toEqual(['head: Part', 'part 5', 'head: Sections in Part 5 · 19', 'more: Open Sections']);
   });
+  it('lists a covered chapter as the note that covers it, placed and opened where the note itself sits', () => {
+    // Fictional: AKI (Part 9, Ch 310) also covers Ch 139 of Part 5.
+    const covered = { ...contents21e, chapters: contents21e.chapters.map((x) => (x.number === 139 ? { ...x, coveredBy: 'acute-kidney-injury', nearest: null } : x)) };
+    const b = findBlocks(covered, findInLibrary(covered, '139'), '139', st, new Set(), null);
+    const row = b.find((x) => x.kind === 'row')!;
+    expect(row.kind === 'row' && row.row).toMatchObject({ kind: 'note', slug: 'acute-kidney-injury', part: 9, chapter: 310, line: 'Part 9 · Ch 310 · 7 min left', also: { text: `In Ch 139 · ${covered.chapters.find((x) => x.number === 139)!.title}` } });
+  });
   it('lists a chapter with no note as itself', () => {
     const t = text(blocks('139'));
     expect(t[1]).toMatch(/^chapter: .* \| Part 5 · Ch 139 · pp \d+–\d+ · no note yet$/);
