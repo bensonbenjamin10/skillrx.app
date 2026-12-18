@@ -1,10 +1,13 @@
 import { z } from 'zod';
 import { DailyMinutes, SegmentId } from './curriculum';
+import { Slug } from './content-blocks';
+import { ListeningResume } from './learning-listen';
 import { libraryRoutes } from './library';
 import { libraryBookRoutes } from './library-book';
 import { pathPlanRoutes } from './path-plan';
 import { pathWeeksRoutes } from './path-weeks';
 import { pathWeeksPreviewRoutes } from './path-weeks-preview';
+import { pathWeeksSayRoutes } from './path-weeks-say';
 import { route } from './route';
 
 /** Where a doctor resumes onboarding: the stage step, the goal step, or done (home). */
@@ -119,6 +122,18 @@ export const TodayTopic = z.object({
 export type TodayTopic = z.infer<typeof TodayTopic>;
 
 /**
+ * Today's "Resume listening from <section>" (R1-25 P7; server plan §6, v2 L7; approved board E1): the note the doctor
+ * stopped listening to part way, where, and when. `today` is true when it is the topic Today offers (session or next):
+ * that note's place wins whatever its age; otherwise it is the latest unfinished listen place of the last 7 days in any
+ * live note, with that note's `slug` and `title`. Opening it starts Listen at `sectionId` / `sentenceId` (the note's own
+ * state carries the same place). A note no longer live, finished by listening, or finished (Finish topic) after the
+ * place was saved is never offered; a sentence or section a republish removed falls back to its section's start or the
+ * note's start.
+ */
+export const TodayListening = ListeningResume.extend({ slug: Slug, title: z.string(), today: z.boolean() });
+export type TodayListening = z.infer<typeof TodayListening>;
+
+/**
  * Today (spine step 10): one ordered session (recall, then the topic, then questions) planned to the daily time, with
  * Rx's one-line reason, the exam countdown and the doctor's progress. Every number is the server's.
  *
@@ -188,6 +203,8 @@ export const Today = z.object({
   day: z.object({ minutes: z.number().int().nonnegative(), set: z.boolean(), resumes: z.iso.date().nullable() }).optional(),
   /** On a day off: a topic was finished today, so it was read ahead ("You read ahead today."). Always sent; optional for older fixtures. */
   readAhead: z.boolean().optional(),
+  /** "Resume listening from <section>" (R1-25 P7), or null. Always sent; optional here only until the app's own fixtures carry it. */
+  listening: TodayListening.nullable().optional(),
   /** The first mock on the plan, if it is still ahead. */
   firstMock: z.iso.date().nullable(),
   reminder: Reminder.nullable(),
@@ -252,4 +269,5 @@ export const pathRoutes = {
   ...pathPlanRoutes,
   ...pathWeeksRoutes,
   ...pathWeeksPreviewRoutes,
+  ...pathWeeksSayRoutes,
 } as const;

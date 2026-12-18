@@ -1,11 +1,12 @@
 import type { PlanView } from '../data/examples';
 import styles from './PlanCard.module.css';
-import { RxMark } from './RxMark';
+import { Watermark } from './Watermark';
 
-/** The dark block of the plan card: how long, by when, the two facts and tonight's note (when one is live). */
+/** The ink block of the plan card: how long, by when and the two facts, over the Rx watermark (brand board v1). */
 export function PlanResult({ plan, pending = false }: { plan: PlanView; pending?: boolean }) {
   return (
-    <div className={pending ? `${styles.result} ${styles.pending}` : styles.result}>
+    <div data-tone="ink" className={pending ? `${styles.result} ${styles.pending}` : styles.result}>
+      <Watermark className={styles.watermark} />
       <p className={styles.big}>
         <span className={styles.headline}>{plan.headline}</span>
         <span className={styles.toExam}>{plan.toExam}</span>
@@ -18,14 +19,6 @@ export function PlanResult({ plan, pending = false }: { plan: PlanView; pending?
           </div>
         ))}
       </dl>
-      {plan.tonight && (
-        <div className={styles.tonight}>
-          <RxMark size={32} />
-          <p className={styles.tonightText}>
-            <span className={styles.tonightLabel}>Tonight:</span> {plan.tonight}
-          </p>
-        </div>
-      )}
     </div>
   );
 }

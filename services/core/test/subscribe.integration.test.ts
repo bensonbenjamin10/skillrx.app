@@ -16,7 +16,6 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
-
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const RC = 'rc-test-secret';
 const run = String(Date.now()).slice(-8);
@@ -53,7 +52,7 @@ const put = (blockId: string, token = doctor) => {
   return call('PUT', `${L}/position`, { blockId, at: now, sentAt: now }, token);
 };
 const beat = (blockId: string) => call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug: slug, blockId, seconds: 30 });
-const rewind = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${doctorId} and last_beat_at is not null`;
+const rewind = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${doctorId} and last_beat_at is not null and starts_at <= now() and ends_at > now()`; // the day's start moves back too (review LOW 1)
 /** A gateway webhook, signed like the gateway signs it (HMAC over the exact bytes), or forged. `entity` is the payment's. */
 const paymentHook = async (event: string, entity: Json, eventId = randomUUID(), forge = false, extra: Json = {}) => {
   const raw = JSON.stringify({ entity: 'event', event, payload: { payment: { entity }, ...extra } });
@@ -125,7 +124,7 @@ describe('a free doctor at the limit subscribes on the web, and the reader opens
 
   it('sees checkout open and no plan; checkout and the webhooks need their own credentials', async () => {
     expect((await call('GET', '/v1/plans')).json).toMatchObject({ checkoutAvailable: true, storeAvailable: true });
-    expect(await entitlement()).toEqual({ entitlement: { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false });
+    expect(await entitlement()).toEqual({ entitlement: { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false, yourPlan: null });
     expect((await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, '')).status).toBe(401);
     expect((await call('POST', '/v1/billing/checkout', { planId: 'lifetime' })).status).toBe(404);
   });
@@ -152,7 +151,7 @@ describe('a free doctor at the limit subscribes on the web, and the reader opens
   it('a valid signature grants Yearly at once; the meter is unlimited and the place past the stop is accepted', async () => {
     const r = await call('POST', '/v1/billing/checkout/verify', { orderId: order.orderId, paymentId: order.dev.paymentId, signature: order.dev.signature });
     expect(r.status).toBe(200);
-    expect(r.json.entitlement).toMatchObject({ active: true, plan: 'yearly', planName: 'Yearly', source: 'web', willRenew: false });
+    expect(r.json).toMatchObject({ entitlement: { active: true, plan: 'yearly', planName: 'Yearly', source: 'web', willRenew: false }, yourPlan: { name: 'Yearly', source: 'web', store: null, willRenew: false, paidUntil: r.json.entitlement.periodEnd } });
     const days = (new Date(r.json.entitlement.periodEnd).getTime() - Date.now()) / DAY;
     expect(days).toBeGreaterThan(364);
     expect(days).toBeLessThan(367);
@@ -272,8 +271,9 @@ describe('store purchases arrive by the RevenueCat webhook', () => {
   });
 
   it('a purchase grants; a renewal extends; a redelivery changes nothing', async () => {
-    expect(await storeHook('INITIAL_PURCHASE', storeId, { expiration_at_ms: t(30), event_timestamp_ms: t(0) })).toBe(200);
-    expect((await entitlement(store)).entitlement).toMatchObject({ active: true, plan: 'monthly', source: 'store', willRenew: true });
+    expect(await storeHook('INITIAL_PURCHASE', storeId, { expiration_at_ms: t(30), event_timestamp_ms: t(0), store: 'PLAY_STORE' })).toBe(200);
+    const bought = await entitlement(store); // R1-180: Me's "Your plan" row reads yourPlan
+    expect(bought).toMatchObject({ entitlement: { active: true, plan: 'monthly', source: 'store', willRenew: true }, yourPlan: { source: 'store', store: 'play_store', willRenew: true, paidUntil: bought.entitlement.periodEnd } });
     const id = randomUUID();
     expect(await storeHook('RENEWAL', storeId, { id, expiration_at_ms: t(60), event_timestamp_ms: t(0) + 1000 })).toBe(200);
     const end = (await entitlement(store)).entitlement.periodEnd as string;

@@ -6,7 +6,10 @@ export { learning };
 // The context's second file (this one is at the size budget): saved items and labels. Read through this entry, like every learning table.
 export { savedItems, savedLabels } from './learning-saved';
 export { highlightBatches, highlights } from './learning-highlights';
+export { inkChanges, inkItems, inkRevs, inkStrokes } from './learning-ink';
 export { rxDemoCounts } from './learning-demo';
+export { sectionNotes } from './learning-notes';
+export { listenPlaces, watchLater, watchLaterSpent } from './learning-listen';
 
 /**
  * Where a doctor is in a topic's note: the block at the top of their screen, synced across devices. One row per
@@ -83,8 +86,9 @@ export const attempts = learning.table(
     /** 'warmup': the optional strip at the top; 'note': an in-note question or a case step. */
     phase: text('phase').notNull(),
     chosen: text('chosen').notNull(),
-    /** 'sure' or 'guess', given before the reveal. */
+    /** 'sure' or 'guess' before the reveal on a tap; 'unasked' for a 'voice' answer (Listen, R1-25 P5; attempts_source_ck). */
     confidence: text('confidence').notNull(),
+    source: text('source').notNull().default('tap'),
     correct: boolean('correct').notNull(),
     /** The right option when it was graded. Null only on answers recorded before migration 0007. */
     correctOption: text('correct_option'),
@@ -99,7 +103,7 @@ export const attempts = learning.table(
       .where(sql`${t.counted}`),
     index('attempts_doctor_topic_idx').on(t.doctorId, t.topicSlug, t.answeredAt),
     check('attempts_phase_ck', sql`${t.phase} in ('warmup', 'note')`),
-    check('attempts_confidence_ck', sql`${t.confidence} in ('sure', 'guess')`),
+    check('attempts_source_ck', sql`(${t.source} = 'tap' and ${t.confidence} in ('sure', 'guess')) or (${t.source} = 'voice' and ${t.confidence} = 'unasked')`),
     check('attempts_chosen_ck', sql`${t.chosen} in ('A', 'B', 'C', 'D', 'E')`),
     check('attempts_correct_option_ck', sql`${t.correctOption} in ('A', 'B', 'C', 'D', 'E')`),
   ],
@@ -127,9 +131,10 @@ export const completions = learning.table(
 );
 
 /**
- * A doctor's recall card (R1-07, canon 07 part 7). Made by the server, never by the app: from a finished topic's
- * pearls, mnemonics, traps and the cards written into its note (`source_kind` 'block' or 'card'), and at once from a
- * counted answer that was wrong or a guess ('question'). One card per (doctor, topic, source): making it again changes
+ * A doctor's recall card (R1-07, canon 07 part 7). Made by the server: from a finished topic's pearls, mnemonics,
+ * traps and the cards written into its note (`source_kind` 'block' or 'card'), and at once from a counted answer that
+ * was wrong or a guess ('question'); or saved by the doctor from a concept's peek ('concept': `source_id` the concept's
+ * slug, `topic_slug` its home note; R1-20b). One card per (doctor, topic, source): making it again changes
  * nothing, except that a stronger reason (a confident miss after a guess) raises its `priority` (0 strongest:
  * sureWrong, missed, guessed, note). `front` and `back` are pinned rich text as made from `topic_version`; the service
  * re-derives them from the live note while the source is still in it. `step` indexes the interval ladder (1, 3, 7, 16,
@@ -157,6 +162,8 @@ export const cards = learning.table(
     correctOption: text('correct_option'),
     optionKeys: jsonb('option_keys').$type<string[]>(),
     pickedText: jsonb('picked_text'),
+    /** A note's card: the type of its source block when it was made (a pearl, mnemonic or trap; for a written card, whatever block it was written from), so a card shown from its stored faces keeps its kind. Null on a question card and on cards made before R1-104. */
+    blockType: text('block_type'),
     /** Set by the doctor (POST /v1/cards/:id/suspend), cleared by unsuspend. */
     suspendedAt: timestamp('suspended_at', { withTimezone: true }),
     /** Set by the server when a corrected answer key makes the doctor's pick right: the card has nothing to teach. */
@@ -172,8 +179,10 @@ export const cards = learning.table(
   },
   (t) => [
     uniqueIndex('cards_source_uq').on(t.doctorId, t.topicSlug, t.sourceKind, t.sourceId),
+    // A concept card is one per doctor and concept, whichever note is its home (R1-20b).
+    uniqueIndex('cards_concept_uq').on(t.doctorId, t.sourceId).where(sql`${t.sourceKind} = 'concept'`),
     index('cards_due_idx').on(t.doctorId, t.dueOn),
-    check('cards_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question')`),
+    check('cards_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question', 'concept')`),
     check('cards_priority_ck', sql`${t.priority} between 0 and 3`),
     check('cards_step_ck', sql`${t.step} between 0 and 4`),
     check('cards_picked_ck', sql`${t.picked} in ('A', 'B', 'C', 'D', 'E')`),
@@ -219,9 +228,9 @@ export const recallAnswers = learning.table(
   },
   (t) => [
     index('recall_answers_session_idx').on(t.sessionId),
+    index('recall_answers_doctor_at_idx').on(t.doctorId, t.answeredAt), // engagement's last-study lookup (R1-211)
     index('recall_answers_card_day_idx').on(t.cardId, t.ratedOn),
-    check('recall_answers_rating_ck', sql`${t.rating} in ('forgot', 'hard', 'gotIt')`),
-    check('recall_answers_channel_ck', sql`${t.channel} in ('app', 'whatsapp')`),
+    check('recall_answers_rating_ck', sql`${t.rating} in ('forgot', 'hard', 'gotIt')`), check('recall_answers_channel_ck', sql`${t.channel} in ('app', 'whatsapp')`),
   ],
 );
 
@@ -252,7 +261,7 @@ export const cardReports = learning.table(
     uniqueIndex('card_reports_card_version_uq').on(t.doctorId, t.cardId, t.topicVersion),
     index('card_reports_doctor_time_idx').on(t.doctorId, t.createdAt),
     index('card_reports_topic_idx').on(t.topicSlug, t.topicVersion, t.sourceId),
-    check('card_reports_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question')`),
+    check('card_reports_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question', 'concept')`),
     check('card_reports_shown_ck', sql`${t.shown} in ('live', 'pinned')`),
     check('card_reports_reason_ck', sql`char_length(${t.reason}) <= 500`),
   ],

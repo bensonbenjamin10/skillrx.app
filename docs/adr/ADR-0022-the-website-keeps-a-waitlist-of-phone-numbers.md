@@ -51,8 +51,26 @@ WhatsApp message that needs an approved template.
 6. **The message is a later item.** When a specialty opens, each listed number gets one WhatsApp message through
    messaging's port, with a template Benson has approved; then `notified_at` is set. That send is not built here: no
    template exists yet, and the route stays off until it does or Benson decides the list may fill first.
+7. **The site's side (LEDGER R1-120).** The plan card's "not open yet" state offers "Tell me when it opens", and
+   `/take-my-number-off` is its own page, both from the boards in the row "Tell me when it opens" (canvas "SkillRx
+   website mockup"). The browser posts only to the site's `/waitlist` and `/waitlist/leave`; the site adds the key, the
+   consent wording's date (`WAITLIST_CONSENT_VERSION` in `apps/website/src/waitlist/reply.ts`; a new wording gets a
+   new date) and the trusted address, and answers the same for every number. All of it is behind the site's own
+   setting `SKILLRX_WAITLIST=on` (with `WEBSITE_API_KEY`): off, the card shows only the open specialty and the page
+   and routes answer 404. Both settings, the site's and the API's `WAITLIST_ENABLED`, are switched on together, only
+   once the release conditions above hold, and these three as well: (i) if Benson confirms double opt-in (open
+   question 3, answer b), the consent line and the "You're on the list" panel say two messages, not one (content
+   review M1's wording), `WAITLIST_CONSENT_VERSION` gets the new date and the changed boards are approved again;
+   (ii) the privacy paragraph that links `/take-my-number-off` is live, so the page can be found after the visit;
+   (iii) after switching on, one test join and one leave from the live site succeed (a missing trusted address shows
+   "That didn't go through." and logs `website.waitlist_join_failed code=NO_ADDRESS`, never a cap).
 
 ## Open for Benson
+
+On 14 Dec 2026 Benson asked the website thread to settle these itself and bring them to him on one list for his
+yes. The thread's answers, which this ADR adopts once he says yes (until then it stays Proposed and the route stays
+off): **1. yes, 2. yes, 3. (b) double opt-in.**
+
 
 - May the website collect numbers before the opening message's template is approved (the list fills, nothing is sent
   until it is)? Recommended: yes, once the privacy policy covers it.
@@ -68,6 +86,7 @@ WhatsApp message that needs an approved template.
 - The privacy policy must name the list (what is kept, why, for how long, how to leave) before the route is on.
 - The website's form needs its own board (phone field, consent line, done state, leave link) and Benson's approval
   before it is built (CLAUDE.md rule 10). Until then the site keeps "Plan Medicine instead".
-- Numbers are not doctors, and the list is not linked to accounts: leaving from the site removes a number. Release
-  condition before the route is on: account deletion also takes the doctor's phone off the list (identity hands the
-  phone to engagement when the erasure begins), so a doctor who deletes everything never gets the opening message.
+- Numbers are not doctors, and the list is not linked to accounts: leaving from the site removes a number. Account
+  deletion also takes the doctor's phone off the list (built 14 Dec 2026: identity hands the phone to engagement
+  through `PHONE_ERASERS` as the erasure begins), so a doctor who deletes everything never gets the opening message. A
+  number listed again after the deletion is a new request and stays.

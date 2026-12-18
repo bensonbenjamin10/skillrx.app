@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
+import type { AnswerSource, AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { attempts } from '@skillrx/db/schema/learning';
 import { and, asc, count, eq, gte, inArray } from 'drizzle-orm';
@@ -8,7 +8,7 @@ import type { CountedAnswer, CountedCheck, NewAttempt, StoredAttempt } from '../
 import type { Attempts } from './attempts';
 
 type Row = typeof attempts.$inferSelect;
-/** Phase, confidence and option were checked by the service (and by check constraints) before they were written. */
+/** Phase, confidence, source and option were checked by the service (and by check constraints) before they were written. */
 const toAttempt = (r: Row): StoredAttempt => ({
   id: r.id,
   doctorId: r.doctorId,
@@ -18,6 +18,7 @@ const toAttempt = (r: Row): StoredAttempt => ({
   phase: r.phase as AttemptPhase,
   chosen: r.chosen as OptionKey,
   confidence: r.confidence as Confidence,
+  source: r.source as AnswerSource,
   correct: r.correct,
   correctOption: r.correctOption as OptionKey | null,
   counted: r.counted,
@@ -65,10 +66,12 @@ export class DrizzleAttempts implements Attempts {
 
   async countedIn(doctorId: string, topicSlugs: readonly string[]): Promise<CountedAnswer[]> {
     if (!topicSlugs.length) return [];
-    return this.handle.db
-      .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, correct: attempts.correct, answeredAt: attempts.answeredAt })
+    const rows = await this.handle.db
+      .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, phase: attempts.phase, correct: attempts.correct, correctOption: attempts.correctOption, answeredAt: attempts.answeredAt })
       .from(attempts)
-      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), inArray(attempts.topicSlug, [...topicSlugs])));
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), inArray(attempts.topicSlug, [...topicSlugs])))
+      .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
+    return rows.map((r) => ({ ...r, phase: r.phase as AttemptPhase, correctOption: r.correctOption as OptionKey | null }));
   }
 
   async hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean> {

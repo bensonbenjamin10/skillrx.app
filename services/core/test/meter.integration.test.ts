@@ -26,7 +26,8 @@ const book = `meter-book-${run}`;
 const slug = `meter-topic-${run}`;
 const TASTER = 'fever-of-unknown-origin';
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
-const pack = JSON.parse(readFileSync(new URL('../../../content/medicine/fever-of-unknown-origin.json', import.meta.url), 'utf8')) as Json;
+// The taster less the concepts it declares: a concept has one live home, and other suites publish the same pack.
+const { concepts: _concepts, ...pack } = JSON.parse(readFileSync(new URL('../../../content/medicine/fever-of-unknown-origin.json', import.meta.url), 'utf8')) as Json;
 const A = '/v1/admin/content';
 const L = `/v1/learning/topics/${slug}`;
 
@@ -51,8 +52,13 @@ const publish = async (d: Json) => {
   const published = await call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Reviewed.' }, admin);
   expect(published.status, JSON.stringify(published.json)).toBe(200);
 };
-/** The doctor's last beat came `s` seconds ago (the clock is the server's): the next beat may count that much. */
-const rewind = (s: number, id = doctorId) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id} and last_beat_at is not null`;
+/**
+ * The doctor's last beat came `s` seconds ago (the clock is the server's): the next beat may count that much. The
+ * current day's start moves back with it (never forward), so the day's start (L3) never clips the rewound time when
+ * the run falls in the minute after 4 am IST (review LOW 1). Test-only: production code never writes the DB by hand.
+ */
+const rewind = (s: number, id = doctorId) =>
+  sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${id} and last_beat_at is not null and starts_at <= now() and ends_at > now()`;
 const beat = (blockId: string, topicSlug = slug, token = doctor, beatId: string = randomUUID()) =>
   call('POST', '/v1/meter/consume', { beatId, topicSlug, blockId, seconds: 30 }, token);
 /** Reads `minutes` in 30 s beats, each 30 s of real time after the one before. */
@@ -174,13 +180,12 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
   });
 
   it('the next reading day resets the meter and opens the rest of the note', async () => {
-    await sql`update billing.meter_days set starts_at = starts_at - interval '1 day', ends_at = now() - interval '1 second' where doctor_id = ${doctorId}`;
+    // The old day ended five minutes ago, so the new one (which starts where it ended) began then.
+    await sql`update billing.meter_days set starts_at = starts_at - interval '1 day', ends_at = now() - interval '5 minutes' where doctor_id = ${doctorId}`;
     expect((await call('GET', '/v1/meter')).json.meter).toMatchObject({ state: 'free', usedSeconds: 0 });
     expect((await put('b-trap')).status).toBe(200);
-    // The save opened the day and charged the second or so since it began; the beats add their minute.
-    const used = (await read(1, 'b-trap')).usedSeconds as number;
-    expect(used).toBeGreaterThanOrEqual(60);
-    expect(used).toBeLessThanOrEqual(62);
+    // The save opened the day and its first session, and counts nothing (R1-181); the beats add their minute.
+    expect((await read(1, 'b-trap')).usedSeconds).toBe(60);
     const days = await sql`select count(*)::int as n from billing.meter_days where doctor_id = ${doctorId}`;
     const credits = await sql`select source, seconds from billing.meter_credits where doctor_id = ${doctorId} order by created_at`;
     expect(days[0]!.n).toBe(2);
@@ -214,7 +219,7 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
 
 describe('the server charges progress itself: blocking the beats does not stop the meter (R1-08 review)', () => {
   /** This doctor's counting cursor is `s` seconds back: the next save or answer may count that much. */
-  const back = (id: string, s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id}`;
+  const back = (id: string, s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}), starts_at = least(starts_at, now() - make_interval(secs => ${s})) where doctor_id = ${id} and starts_at <= now() and ends_at > now()`;
   const putAs = (token: string, blockId: string) => {
     const now = new Date().toISOString();
     return call('PUT', `${L}/position`, { blockId, at: now, sentAt: now }, token);
@@ -223,8 +228,9 @@ describe('the server charges progress itself: blocking the beats does not stop t
   it('a reader that never sends a beat reaches the limit through position saves; scrolling back keeps what was reached', async () => {
     const token = await signIn(savesPhone);
     const id = (await call('GET', '/v1/me', undefined, token)).json.id as string;
-    // Fifteen saves a minute apart: the first opens the day, each counts the minute since the last.
-    const order = ['b-definition', 'b-kinds', 'b-pearl', ...Array<string>(11).fill('b-pearl'), 'b-definition'];
+    // Sixteen saves a minute apart: the first opens the day and its session and counts nothing (R1-181); each of the
+    // other fifteen counts the minute since the last.
+    const order = ['b-definition', 'b-definition', 'b-kinds', 'b-pearl', ...Array<string>(11).fill('b-pearl'), 'b-definition'];
     for (const b of order) {
       await back(id, 60);
       expect((await putAs(token, b)).status).toBe(200);

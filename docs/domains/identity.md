@@ -78,6 +78,14 @@ E.164 phone (for WhatsApp) and the first word of their display name (null before
 Billing asks `DirectoryService.exists(id)` before it makes an order, captures a payment or opens a plan: false for an
 id that is no doctor, which is what a deleted account's id is (`billing.md`, "An account that is gone").
 
+`DirectoryService.idByPhone(e164)` gives the doctor id for an exact E.164 number, or null: engagement uses it for a
+WhatsApp STOP or START reply (R1-212).
+
+Billing's admin plan grants (R1-185) find the account behind a number an admin typed through
+`DirectoryService.findByTypedPhone(typed)`: `{ doctorId, displayName, phoneLast4 }`, VALIDATION_FAILED for a number
+that is not a mobile one, NOT_FOUND when no account has it (none is created). The typed number is read by
+`typedPhoneToE164` (`service/phone.ts`), the same rule as the admin's account deletion preview.
+
 Where Rx names a doctor to others (a note's trust line, `content.md`), it uses `DirectoryService.publicName(id)` from
 identity's index, never identity's tables: the display name the doctor chose, then `, ` and the credentials, if any
 ("A. Rao, MD"); `null` until they have a display name. Credentials are set **only by an admin**, through the admin
@@ -241,9 +249,16 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
   exported from the context's index and bound as the list `DOCTOR_ERASERS` in `app.module.ts`. Each deletes in one
   transaction, returns how many rows it deleted itself (not those the database removes with them), and removes
   nothing when run again or for an id that holds nothing; they run in any order.
+- **What is kept by number, not by id** (the website's waitlist, ADR-0022) goes through `PHONE_ERASERS`
+  (`platform/erasure.ts`, bound in `app.module.ts`): as an erasure begins, while the doctor's row and so the number
+  still stand, each one forgets the number. A failure throws, so nothing is begun and the next tick tries again; it is
+  safe to repeat. A number listed again after the deletion is a new request and stays. An admin's account is held,
+  not deleted, so its number stays listed. Known and accepted: if the doctor presses Keep in the seconds between the
+  tick reading the request and beginning it, her number is already off the list while the account stays; she can list
+  herself again.
 - **An eraser waits for the doctor's own writes.** A phone whose access token still has minutes to live can go on
-  reading, saving and asking. Billing's eraser takes the meter's per-doctor lock and learning's takes its four
-  (reports, asks, saved, highlights), so such a write waits for the erasure instead of failing it (a beat landing between the
+  reading, saving and asking. Billing's eraser takes the meter's per-doctor lock and learning's takes its five
+  (reports, asks, saved, highlights, ink), so such a write waits for the erasure instead of failing it (a beat landing between the
   deletes would otherwise hold its day in place: PR 72 review, M1). What the write then adds is what the deletion's
   second pass is for.
 - **What happens to every table is written down in `services/core/test/erasure.integration.test.ts`**, which names
@@ -255,11 +270,11 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
 | identity | the `doctors` row with its refresh tokens and its ad measurement history (`ad_measurement_changes`, by cascade), and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
-| path | `profiles`, `plan_settings`, `goal_changes` | nothing |
-| learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them | nothing |
+| path | `profiles`, `plan_settings`, `goal_changes`, `plan_says` | nothing |
+| learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them, handwriting (strokes, the changes that made and erased them, note counters) | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
-| engagement | `reminders` | nothing |
-| messaging | `push_devices` | nothing |
+| engagement | `reminders`, `nudge_settings` | nothing |
+| messaging | `push_devices`, `deliveries` | nothing |
 | ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`, `delete_doctor_account`, `keep_doctor_account`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a keyed hash) |
 | content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
 
@@ -360,10 +375,10 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   page whenever it cannot read the file whole. A change to these files must still pass
   `apps/website/src/legal/parse.test.ts` (the site's reader takes only the tags and links it knows). Installed apps
   keep these addresses for good, so an address in that list never moves and an old terms version keeps its
-  page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). **Both pages are
-  placeholders today** (R1-45): they say the text is not published yet, and are marked `noindex`. The text comes from
-  Benson or a reviewed draft (website plan v2, section 9); until it is in, a doctor who signs up accepts terms they
-  cannot read, which must be closed before any doctor outside the preview is invited.
+  page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). The text is in
+  (R1-58, adapted from Medico's; the operator, grievance officer, 7-day refund and 18+ confirmed by Benson on 17 Dec
+  2026). The pages carry no robots line, so the website's copies are indexed (it follows the app page's line); the
+  app's host sends `X-Robots-Tag: noindex` on them so the text is indexed once, at skillrx.app.
 - Access token: HS256 JWT, 15 minutes, signed with `JWT_SECRET`. Refresh token: 256 random bits, 30 days, one use.
 - A refresh token's successor is derived from it with an HMAC under the server key, so a retry can be answered with
   the same successor while that one is unspent and its family live.
@@ -398,6 +413,19 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   tests). `APP_ENV` is required with no default; staging and production refuse to boot without all three Twilio keys,
   and `NODE_ENV=production` cannot run as `local`. There is no configurable test code any more: real WhatsApp sign-in
   was confirmed on staging on 11 Dec 2026, so `DEV_VERIFICATION_CODE` was removed from the code and the Railway staging variable deleted.
+- **Store review sign-in** (App Review and Google Play review cannot receive a WhatsApp code). `REVIEW_SIGN_IN_PHONE`
+  (E.164) and `REVIEW_SIGN_IN_CODE` (6 digits, not a repeated or running sequence), both or neither, set only in the
+  server's env: that ONE number signs in with that ONE code and nothing is sent to it. It is never a code for any other
+  number (`adapters/review`, wrapping the real sender). Everything in front of the vendor still applies: a code must be
+  asked for first, and wrong tries lock the number as for a doctor. Each use logs `REVIEW_SIGN_IN_START`,
+  `REVIEW_SIGN_IN_APPROVED` or `REVIEW_SIGN_IN_WRONG` (never the code); boot logs `REVIEW_SIGN_IN_ON`. Unset: off. The
+  number should be one the owner holds and uses for nothing else, since it can never get a real code while set. Boot
+  refuses a number that sign-in would rewrite or refuse (`normalisePhone` must return it unchanged: a mobile, canonical
+  E.164). Because the code does not change per send, wrong guesses add up (about 75 a day at the send and try caps), so
+  `REVIEW_SIGN_IN_WRONG` logs at error level, the code is rotated after each store review, and both keys are unset
+  between reviews. Anyone who learns the number can lock it with wrong tries, as for any doctor; the fix during a
+  review is a new `REVIEW_SIGN_IN_PHONE`. The reviewer's account is an ordinary doctor account (onboarding, reminders
+  go to the number if turned on). `start` still logs `CODE_SENT` beside `REVIEW_SIGN_IN_START` for that number.
 
 ## Clients
 

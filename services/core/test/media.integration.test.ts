@@ -113,11 +113,13 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect((await call('PUT', `/v1/admin/media/images/noise-${run}`, { data: noise, source })).status).toBe(200);
   });
 
-  it('a doctor cannot import or list; a url from another host is refused', async () => {
+  it('a doctor cannot import or list; a url on our own network is refused before any fetch', async () => {
     expect((await call('GET', '/v1/admin/media', undefined, doctor)).status).toBe(403);
     expect((await call('PUT', `/v1/admin/media/images/x-${run}`, { data: await png(800, 800, 1), source }, doctor)).status).toBe(403);
-    const r = await call('PUT', `/v1/admin/media/images/x-${run}`, { url: 'https://example.com/a.png', source });
-    expect(r.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'url' }] });
+    for (const url of ['https://core.railway.internal/a.png', 'https://localhost/a.png', 'https://127.0.0.1/a.png', 'https://example.com:8443/a.png']) {
+      const r = await call('PUT', `/v1/admin/media/images/x-${run}`, { url, source });
+      expect(r.json.error, url).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'url' }] });
+    }
   });
 
   it('says which pinned files it holds, with the size and credit they were imported with', async () => {

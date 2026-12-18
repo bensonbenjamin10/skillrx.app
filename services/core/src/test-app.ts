@@ -28,12 +28,19 @@ export async function buildTestApp(
     GEMINI_EMBED_MODEL: 'gemini-embedding-001',
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
+    STORAGE_CORS_ENSURE: false, // no real bucket in tests; BucketCheckService is unit-tested
     SEARCH_INDEXER_ENABLED: false, // tests call SearchIndexer.tick(now) themselves
+    LISTEN_RECORDER_ENABLED: false, // tests call ListenRecorder.tick(now) themselves
+    LISTEN_DAILY_CHARS_STANDARD: 1_000_000,
+    LISTEN_MAX_SECTION_CHARS: 20_000,
+    DEV_VOICE: false, // no voice unless a test binds the dev voice
+    GOOGLE_TTS_SPEAKING_RATE: 1, // no Google key in tests: no vendor is ever called
     ACCOUNT_DELETION_WINDOW_DAYS: 30,
     ACCOUNT_DELETION_TICK_ENABLED: false, // tests call AccountDeletionService.tick(now) themselves
     WEBSITE_API_KEY: [], // the website's demo is off unless a test sets a key
     ASK_DEMO_PER_DAY: 500,
     ASK_DEMO_PURGE_ENABLED: false, // tests call AskDemoService.purge(now) themselves
+    NOTES_PURGE_ENABLED: false, // tests call SectionNotesService.purge(now) themselves
     WAITLIST_ENABLED: false, // the website's waitlist is off unless a test turns it on
     WAITLIST_PER_DAY: 1000,
     WAITLIST_PURGE_ENABLED: false, // tests call WaitlistService.purge(now) themselves

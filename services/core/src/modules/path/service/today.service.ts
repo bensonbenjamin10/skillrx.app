@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { addDays, type Reminder, type Today, type TodayResponse } from '@skillrx/contracts';
+import { addDays, type Reminder, type Today, type TodayListening, type TodayResponse } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
-import { ProgressService, RecallService } from '../../learning';
+import { log } from '../../../platform/log';
+import { ListeningTodayService, ProgressService, RecallService } from '../../learning';
 import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { todayFrom } from '../domain/today';
@@ -24,6 +25,7 @@ export class TodayService {
     @Inject(ProgressService) private readonly progress: ProgressService,
     @Inject(TasterService) private readonly taster: TasterService,
     @Inject(RecallService) private readonly recall: RecallService,
+    @Inject(ListeningTodayService) private readonly listening: ListeningTodayService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -51,7 +53,7 @@ export class TodayService {
       // Today never opens the day's recall session.
       this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
-    return todayFrom({
+    const today = todayFrom({
       plan: laid.plan,
       tasterSlug: this.taster.slug(),
       today: when.today,
@@ -65,5 +67,19 @@ export class TodayService {
       offDates: offDates(laid.weeks.kept),
       chosen: firstToday(laid.weeks.kept, laid.weeks.topics, when.today),
     });
+    // "Resume listening from <section>" (R1-25 P7, v2 L7): today's topic's place first, so it is asked once the plan
+    // has picked the topic. Left out of a goal-switch preview, which does not show it (PR 199 review L2).
+    const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
+    return { ...today, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) };
+  }
+
+  /** The line only offers to resume: any failure in it is null, never a failed Today (PR 199 review M2). */
+  private async listeningLine(doctorId: string, offered: string | null, now: Date, finished: ReadonlyArray<{ topicSlug: string; completedAt: Date }>): Promise<TodayListening | null> {
+    try {
+      return await this.listening.forToday(doctorId, offered, now, finished);
+    } catch (e) {
+      log.warn('PATH_TODAY_LISTEN_FAILED', 'Today’s listening line could not be read; Today is sent without it', { error: e instanceof Error ? e.name : 'unknown' });
+      return null;
+    }
   }
 }

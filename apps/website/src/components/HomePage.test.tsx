@@ -1,11 +1,12 @@
-import type { PublicPathPreview, PublicPlansResponse } from '@skillrx/contracts';
+import type { PublicPathPreview, PublicPlansResponse, PublicPreviewParams } from '@skillrx/contracts';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { SiteConfig } from '../config';
 import { PREVIEW } from '../data/preview.fixture';
+import type { PublicSource } from '../data/source';
 import { HomePage } from './HomePage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, problems: [] };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, waitlist: false, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'year', name: 'Yearly', period: 'year', priceInr: 3999, perMonthInr: 333, perDayInr: 11, recommended: true, note: 'Paid once for a year' },
@@ -39,7 +40,9 @@ describe('the home page', () => {
     const html = await render(null);
     expect(text(html)).toContain('Prices are not loading right now.');
     expect(html).toContain('href="https://app.test/sign-in"');
-    expect(text(html)).not.toContain('What doctors ask us'); // its answer needs the server's numbers
+    expect(text(html)).toContain('What doctors ask us'); // answers that need no number still show (review of PR 134, L5)
+    expect(text(html)).toContain('you get free reading');
+    expect(text(html)).not.toContain('Which exams does it plan for?');
   });
 
   it('labels the stored plan an example, and claims no questions a visitor cannot ask', async () => {
@@ -55,8 +58,8 @@ describe('the home page', () => {
 
   it('every door leads into the app or to a section of this page', async () => {
     const hrefs = [...(await render(PLANS)).matchAll(/href="([^"]+)"/g)].map((m) => m[1]!);
-    for (const h of hrefs) expect(h).toMatch(/^(\/|#(main|plan|try-rx|plans)$|https:\/\/app\.test\/)/);
-    for (const id of ['plan', 'try-rx', 'plans']) expect(await render(PLANS)).toContain(`id="${id}"`);
+    for (const h of hrefs) expect(h).toMatch(/^(\/|#(main|plan|try-rx|skillrx-way|plans)$|https:\/\/app\.test\/)/);
+    for (const id of ['plan', 'try-rx', 'skillrx-way', 'plans']) expect(await render(PLANS)).toContain(`id="${id}"`);
   });
 });
 
@@ -78,13 +81,13 @@ describe('the live plan card', () => {
     expect(t).toContain('Your plan');
     expect(t).not.toContain('Example plan');
     expect(t).toMatch(/I am a.*Specialty.*Year of residency.*Each night/);
-    expect(t).toContain('Tonight: Fever of unknown origin');
-    expect(t).toContain('Start tonight’s topic');
+    expect(t).toMatch(/Tonight’s dose Resident · Medicine Rx Fever of unknown origin Sig: one note tonight, 15 min\. Then Community-acquired pneumonia on Monday\./);
+    expect(t).toContain('Start tonight’s dose');
   });
 
   it('with nothing live: no Tonight, no Up next, and the button says Start free', async () => {
     const t = await renderWith({ ...PREVIEW, tonight: null, upNext: [], live: { count: 0, line: 'Medicine notes are being written.' } });
-    expect(t).not.toMatch(/Tonight:|Start tonight/);
+    expect(t).not.toMatch(/Tonight’s dose|Sig:|Start tonight/);
     expect(t).toContain('Medicine notes are being written.');
   });
 
@@ -124,5 +127,62 @@ describe('the Ask Rx demo on the home page', () => {
     expect(t).not.toContain('Cookie choices');
     expect(html).not.toContain('s3cret-key');
     expect(t).not.toMatch(/\bRex\b/);
+  });
+});
+
+describe('the restyled home (boards of 17 Dec 2026)', () => {
+  const source = (preview: PublicPathPreview | null, onFor?: (p: PublicPreviewParams) => void): PublicSource => ({
+    plans: async () => PLANS,
+    pathPreview: async () => preview,
+    pathPreviewFor: async (p) => {
+      onFor?.(p);
+      return { ...PREVIEW, chosen: { ...PREVIEW.chosen, segment: p.segment as PublicPathPreview['chosen']['segment'], specialtyId: null, residencyYear: null }, headline: '9 months' };
+    },
+    askDemo: async () => ({ kind: 'unavailable' as const }),
+  });
+  const page = async (preview: PublicPathPreview | null, stage?: string, onFor?: (p: PublicPreviewParams) => void) =>
+    renderToStaticMarkup(await HomePage({ config, source: source(preview, onFor), now: new Date('2026-12-13T12:00:00Z'), stage }));
+
+  it('says the live count the API gives, and never a number of its own', async () => {
+    expect(text(await page(PREVIEW))).toContain('5 Medicine notes live');
+    const none = text(await page({ ...PREVIEW, live: { count: 0, line: 'Medicine notes are being written.' } }));
+    expect(none).not.toMatch(/\d+ Medicine notes live/);
+    expect(none).toContain('Signed off');
+    expect(text(await page(null))).not.toMatch(/notes live/);
+  });
+
+  it('opens a door per stage, with the API’s exams, a link to the planner on that stage, and nothing "coming"', async () => {
+    const html = await page(PREVIEW);
+    const t = text(html);
+    expect(t).toContain('Start from where you are.');
+    expect(t).toContain('exit exam, paced to your year of residency.');
+    expect(t).toContain('NEET PG, to your exam date.');
+    expect(html).toContain('href="/?stage=resident#plan-card"');
+    expect(html).toContain('href="/?stage=mbbs#plan-card"');
+    expect(t).not.toMatch(/\bcoming\b|Surgery and O&amp;G/i);
+  });
+
+  it('a door followed without script opens the plan card on its stage', async () => {
+    let asked: PublicPreviewParams | null = null;
+    const t = text(await page(PREVIEW, 'mbbs', (p) => (asked = p)));
+    expect(asked).toEqual({ segment: 'mbbs', specialtyId: '-', residencyYear: '-', examId: '-', minutes: '-' });
+    expect(t).toContain('9 months');
+    expect(t).toContain('5 Medicine notes live'); // the strip still counts the open subject
+  });
+
+  it('ignores a stage the API does not offer', async () => {
+    let asked = false;
+    await page(PREVIEW, 'astronaut', () => (asked = true));
+    expect(asked).toBe(false);
+  });
+
+  it('has the SkillRx way, the three steps and the end card, and no WhatsApp button until there is a number', async () => {
+    const t = text(await page(PREVIEW));
+    expect(t).toContain('The Skill Rx way');
+    for (const w of ['Paced to your date', 'Questions inside the reading', 'Your pen in the margin', 'Signed off by a doctor']) expect(t).toContain(w);
+    expect(t).toContain('Three steps to tonight’s note.');
+    expect(t).toContain('15 minutes of reading every day, no card.');
+    expect(t).toContain('Take as prescribed.');
+    expect(t).not.toMatch(/WhatsApp number|Ask us on WhatsApp/);
   });
 });

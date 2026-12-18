@@ -14,10 +14,14 @@ const Hash = z.string().regex(/^[0-9a-f]{64}$/, 'a sha256 is 64 lowercase hex ch
 const line = (max: number) => z.string().min(1).max(max);
 /** Seconds into a video. Two hours is far past the 30-minute budget, so a typo in minutes is caught by the budget. */
 export const Seconds = z.number().int().min(0).max(7200);
+/** Seconds into a whole lecture a part is taken from: up to the library's longest video (4 hours, `VIDEO_MAX_SECONDS`). */
+export const SourceSeconds = z.number().int().min(0).max(4 * 60 * 60);
 
 /**
- * Licences we accept (ADR-0008 §3, ADR-0011). Non-commercial and no-derivatives licences are accepted as Medico does:
- * Benson obtains the permission for each (12 Dec 2026), and the library lists them as needing it.
+ * The licences the library knows by name (ADR-0008 §3, ADR-0011). Non-commercial and no-derivatives licences are
+ * accepted as Medico does: Benson obtains the permission for each (12 Dec 2026), and the library lists them as needing
+ * it. A licence that is not here is never a refusal (ADR-0024): it is recorded as `agreement` / `LEGAL-PENDING` with
+ * the source's own words in `stated` (./media-licence).
  */
 export const MEDIA_LICENCES = [
   'agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc-by-3.0', 'cc-by-sa-3.0', 'cc0', 'public-domain', 'own', 'youtube-embed',
@@ -56,8 +60,13 @@ export function defineLinks(obj: Obj) {
     /** Where it came from (never where we serve it). */
     from: z.url({ protocol: /^https$/, error: 'a source url is https' }).optional(),
     licence: z.enum(MEDIA_LICENCES),
-    /** The legal team's agreement reference; required when `licence` is `agreement`. */
+    /** The legal team's agreement reference; required when `licence` is `agreement`. `LEGAL-PENDING`: waiting for them. */
     agreement: z.string().regex(/^[A-Z0-9-]{3,40}$/, 'an agreement reference is 3–40 capital letters, digits or dashes').optional(),
+    /**
+     * The licence in the source's own words ("CC BY 2.0"), kept when it is not one on our list: the content head's
+     * picture goes in all the same, as `agreement` / `LEGAL-PENDING`, for the legal team to clear (ADR-0024).
+     */
+    stated: line(120).optional(),
     /** What a Decode-style redraw was drawn from; required when `origin` is `redrawn`. */
     redrawnFrom: line(300).optional(),
     page: z.number().int().positive().optional(),
@@ -114,10 +123,17 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
 
   /** A chapter of a video, in seconds. */
   const VideoChapter = obj({ id: Id, from: Seconds, to: Seconds, title: line(120) });
+  /**
+   * Where a part sits in the lecture it was taken from (R1-105, ADR-0027): from and to in the lecture's own seconds,
+   * and the lecture's length, for "Plays 12:40 to 13:48 · of a 48 min lecture". The block's length, chapters and play
+   * links are in the part's own time (0 to `durationSec`). Required by sign-off exactly when the pinned entry is a part.
+   */
+  const VideoPart = obj({ from: SourceSeconds, to: SourceSeconds, sourceSec: SourceSeconds });
   /** A hosted video by our media id. Captions, transcript, poster and the provider reference live in the library entry. */
   const VideoBlock = block('video', {
     title: line(200),
     video: MediaPin,
+    part: VideoPart.optional(),
     durationSec: z.number().int().min(5).max(1800),
     chapters: z.array(VideoChapter).max(20).default([]),
     source: MediaSource,
@@ -129,7 +145,7 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
   /** Drafts only: where a picture, video or lesson should go before the asset is ready. Publish refuses any. */
   const MediaSlotBlock = block('media-slot', { wants: z.enum(MEDIA_WANTS), brief: line(600), teaches: line(200) });
 
-  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoBlock, MediaSlotBlock };
+  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoPart, VideoBlock, MediaSlotBlock };
 }
 
 /** The authoring (strict) links, for use outside a block schema. */

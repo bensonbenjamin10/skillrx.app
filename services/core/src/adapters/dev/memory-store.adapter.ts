@@ -11,4 +11,13 @@ export class MemoryStore implements ObjectStore {
   async get(key: string): Promise<StoredObject | null> {
     return this.objects.get(key) ?? null;
   }
+
+  async delete(key: string): Promise<void> {
+    this.objects.delete(key);
+  }
+
+  /** Nothing outside this process can open it: Listen serves its bytes through the local-only byte route instead. */
+  async signedGetUrl(): Promise<string | null> {
+    return null;
+  }
 }

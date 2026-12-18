@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminMedia, type HeldPicture, type HeldVideo, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths } from '@skillrx/contracts';
+import { type AdminMedia, type HeldPicture, type HeldVideo, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths, pictureSourceProblem } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { IMPORT_HOSTS, importHostAllowed, type ImageVariant, type MediaRecord, originalKey, pictureSourceProblem, variantKey } from '../domain/media';
+import { importUrlProblem, type ImageVariant, type MediaRecord, originalKey, variantKey } from '../domain/media';
 import type { Actor } from '../domain/model';
 import { MEDIA, type MediaLibrary } from '../repository/media';
 import { IMAGE_TOOLS, type ImageTools, ImageUnreadable, OBJECT_STORE, type ObjectStore, REMOTE_FILES, RemoteFileFailure, type RemoteFiles, type StoredObject } from './media-ports';
@@ -28,6 +28,7 @@ export const toAdminMedia = (m: MediaRecord): AdminMedia => ({
   providerRef: m.providerRef,
   title: m.title,
   durationSec: m.durationSec,
+  part: m.part ?? null,
   createdAt: m.createdAt.toISOString(),
   updatedAt: m.updatedAt.toISOString(),
 });
@@ -159,9 +160,10 @@ export class MediaService {
       return bytes;
     }
     const url = new URL(body.url!);
-    if (!importHostAllowed(url.hostname)) throw validationFailed([{ path: 'url', message: `pictures are imported by url only from ${IMPORT_HOSTS.join(', ')}; send any other picture as data` }]);
+    const problem = importUrlProblem(url);
+    if (problem) throw validationFailed([{ path: 'url', message: `${problem}; give the picture file's public https address, or send the picture as data` }]);
     try {
-      return await this.remote.fetch(url, { maxBytes: IMAGE_MAX_BYTES, allowHost: importHostAllowed });
+      return await this.remote.fetch(url, { maxBytes: IMAGE_MAX_BYTES, refuse: importUrlProblem });
     } catch (e) {
       if (!(e instanceof RemoteFileFailure)) throw e;
       log.warn(e.code, 'could not fetch a picture', { host: url.hostname, error: e.message });

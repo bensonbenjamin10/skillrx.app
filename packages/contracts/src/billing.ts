@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
+import { adminGrantRoutes } from './admin-grants';
 import { checkoutRoutes } from './checkout';
 import { route } from './route';
 
@@ -37,7 +38,22 @@ export type Meter = z.infer<typeof Meter>;
  * and the place the doctor had already reached in the topic (learning's saved position); anything further is refused
  * with 402 METER_LIMIT. Null when free time did not run out in this topic.
  */
-export const TopicMeter = Meter.extend({ topicSlug: Slug, stopBlockId: ContentId.nullable() });
+export const TopicMeter = Meter.extend({
+  topicSlug: Slug,
+  stopBlockId: ContentId.nullable(),
+  /**
+   * Listen (R1-25 P4): the seconds of counted time left before the last minutes start, so the app knows when to say
+   * the spoken warning once (0 once they have started; the device keeps the "said" flag). Null when nothing is counted
+   * (a plan, or the taster).
+   */
+  warnInSeconds: z.number().int().nonnegative().nullable(),
+  /**
+   * Where listening stops at the limit (server plan v2 M4): at the end of the `block` playing, the same rule as reading,
+   * or at the end of its `section`. One switch on the server. `stopBlockId` is always the block (reading stops there);
+   * with `section`, listening plays on to the end of `stopBlockId`'s section, and a listen-place save there is accepted.
+   */
+  listenStop: z.enum(['block', 'section']),
+});
 export type TopicMeter = z.infer<typeof TopicMeter>;
 
 /** A beat is at most this long: the reader sends one about every 30 s of active reading. */
@@ -50,9 +66,61 @@ export const MAX_BEAT_SECONDS = 60;
  * doctor's previous beat, so two devices or a fast client cannot count faster than real time.
  */
 export const MeterBeatBody = z
-  .object({ beatId: z.uuid(), topicSlug: Slug, blockId: ContentId, seconds: z.number().int().min(1).max(MAX_BEAT_SECONDS) })
+  .object({
+    beatId: z.uuid(),
+    topicSlug: Slug,
+    blockId: ContentId,
+    seconds: z.number().int().min(1).max(MAX_BEAT_SECONDS),
+    /**
+     * `listen` (R1-25 P4): a beat sent every 30 s while Listen plays, screen on or off; `blockId` is the block of the
+     * sentence playing. Counted by clock time like reading (same clamp, cursor and lock, so reading and listening at
+     * once never count twice); at the limit the stop follows `TopicMeter.listenStop`. Left out: `read`.
+     */
+    mode: z.enum(['read', 'listen']).optional(),
+  })
   .strict();
 export type MeterBeatBody = z.infer<typeof MeterBeatBody>;
+
+/** An offline listening span is at most this long; the app closes a span and starts another past it. */
+export const MAX_LISTEN_SPAN_SECONDS = 900;
+/** At most this many spans in one request. */
+export const MAX_LISTEN_SPANS = 50;
+
+/**
+ * Listening done offline from a downloaded note (R1-25 P4, server plan §4 and v2 M3), sent when the device is back.
+ * `spanId` is made by the app (a uuid): a span sent again is counted once. `startedAt` is on the device's clock and
+ * `sentAt` is the device's clock as it sends, so the server puts each span on its own clock (as position saves do).
+ * The server charges each span to the reading day that holds its start, never past that day's allowance, never for
+ * time that has not passed, never twice for the same minutes (spans may not overlap), and drops spans older than
+ * 7 days. Offline, the device enforces the last allowance it knew; the server counts what it can and caps it.
+ */
+export const ListenSpan = z
+  .object({ spanId: z.uuid(), topicSlug: Slug, blockId: ContentId, startedAt: z.iso.datetime(), seconds: z.number().int().min(1).max(MAX_LISTEN_SPAN_SECONDS) })
+  .strict();
+export type ListenSpan = z.infer<typeof ListenSpan>;
+
+export const ListenedBody = z
+  .object({ spans: z.array(ListenSpan).min(1).max(MAX_LISTEN_SPANS), sentAt: z.iso.datetime() })
+  .strict()
+  .refine((b) => new Set(b.spans.map((s) => s.spanId)).size === b.spans.length, { message: 'each span once', path: ['spans'] });
+export type ListenedBody = z.infer<typeof ListenedBody>;
+
+/**
+ * What happened to one span. `counted`: charged (`countedSeconds` may be less than sent: `reason` says why);
+ * `replayed`: this id was already counted (`countedSeconds` as it was then); `exempt`: the taster, or a plan open when
+ * it started (nothing counted, nothing kept); `dropped`: nothing counted (`reason`).
+ */
+export const ListenSpanOutcome = z.object({
+  spanId: z.uuid(),
+  outcome: z.enum(['counted', 'replayed', 'exempt', 'dropped']),
+  countedSeconds: z.number().int().nonnegative(),
+  reason: z.enum(['future', 'too_old', 'not_live', 'no_day', 'too_many', 'overlap', 'over_allowance']).nullable(),
+});
+export type ListenSpanOutcome = z.infer<typeof ListenSpanOutcome>;
+
+/** The spans' outcomes in the order sent, and the meter after them. */
+export const ListenedResponse = z.object({ spans: z.array(ListenSpanOutcome), meter: Meter });
+export type ListenedResponse = z.infer<typeof ListenedResponse>;
 
 export const MeterResponse = z.object({ meter: Meter });
 export type MeterResponse = z.infer<typeof MeterResponse>;
@@ -113,8 +181,11 @@ export const billingRoutes = {
   meter: route({ method: 'GET', path: '/v1/meter', response: MeterResponse, auth: true }),
   topicMeter: route({ method: 'GET', path: '/v1/meter/topics/:slug', params: SlugOnly, response: TopicMeterResponse, auth: true }),
   beat: route({ method: 'POST', path: '/v1/meter/consume', body: MeterBeatBody, response: TopicMeterResponse, auth: true }),
+  /** Offline listening, counted later (R1-25 P4). */
+  listened: route({ method: 'POST', path: '/v1/meter/listened', body: ListenedBody, response: ListenedResponse, auth: true }),
   plans: route({ method: 'GET', path: '/v1/plans', response: PlansResponse, auth: true }),
   /** No sign-in: for the public website. May be cached for five minutes. */
   publicPlans: route({ method: 'GET', path: '/v1/public/plans', response: PublicPlansResponse }),
   ...checkoutRoutes,
+  ...adminGrantRoutes,
 } as const;

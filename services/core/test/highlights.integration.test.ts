@@ -5,7 +5,8 @@ import { HIGHLIGHTS_PER_TOPIC_MAX, routes, TERMS_VERSION } from '@skillrx/contra
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { HIGHLIGHT_WRITES_PER_MINUTE, HighlightsService } from '../src/modules/learning/service/highlights.service';
+import { INK_COST } from '../src/modules/learning/domain/ink';
+import { HIGHLIGHT_MARK_COST, HighlightsService } from '../src/modules/learning/service/highlights.service';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -119,8 +120,8 @@ describe("Highlights (R1-51): a doctor keeps Rx's marks as their own highlights,
     expect(kept.status, JSON.stringify(kept.json)).toBe(200);
     expect(kept.json.dropped).toEqual([{ n: 3, reason: 'place' }]);
     expect(kept.json.kept).toEqual([
-      { n: 1, already: false, highlight: { id: expect.any(String), anchor: ROW, origin: 'rx', askId: turn, label: 'What a seed is for', version: 1, fits: true, at: expect.any(String) } },
-      { n: 2, already: false, highlight: { id: expect.any(String), anchor: WORDS, origin: 'rx', askId: turn, label: 'The definition', version: 1, fits: true, at: expect.any(String) } },
+      { n: 1, already: false, highlight: { id: expect.any(String), anchor: ROW, origin: 'rx', askId: turn, label: 'What a seed is for', style: 'highlight', colour: 'yellow', version: 1, fits: true, at: expect.any(String) } },
+      { n: 2, already: false, highlight: { id: expect.any(String), anchor: WORDS, origin: 'rx', askId: turn, label: 'The definition', style: 'highlight', colour: 'yellow', version: 1, fits: true, at: expect.any(String) } },
     ]);
     [rowId, wordsId] = kept.json.kept.map((k: Json) => k.highlight.id);
     // On the next open of the note, on any device: the same two, in the order made. No note text anywhere.
@@ -297,14 +298,16 @@ describe('Highlights: the limits', () => {
     expect(now.json.dropped).toEqual([]);
   });
 
-  it('13. sixty changes a minute for one doctor; an Undo is never the call that is refused', async () => {
+  // Timeout 30 s: it fires the whole burst bucket of service calls, each a database round trip, past vitest's 5 s default on a slow CI runner.
+  it('13. ink’s weighted rate (a mark or a removal costs as one ink change); an Undo is never the call that is refused', async () => {
     const service = app.get(HighlightsService);
     const doctorId = randomUUID();
     const at = new Date('2026-12-13T10:00:00Z');
     const body = { topic: slug, version: 1, origin: { by: 'doctor' as const }, marks: [{ n: 1, anchor: ROW }] };
     const sent = randomUUID();
     const firstAnswer = await service.keep(doctorId, sent, body, at);
-    for (let i = 1; i < HIGHLIGHT_WRITES_PER_MINUTE; i++) await service.remove(doctorId, randomUUID(), at);
+    const burst = INK_COST.burst / HIGHLIGHT_MARK_COST;
+    for (let i = 1; i < burst; i += 100) await Promise.all(Array.from({ length: Math.min(100, burst - i) }, () => service.remove(doctorId, randomUUID(), at)));
     await expect(service.remove(doctorId, randomUUID(), at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     await expect(service.keep(doctorId, randomUUID(), body, at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     // A call sent again is answered whatever the minute holds: it is not a new change.
@@ -313,10 +316,11 @@ describe('Highlights: the limits', () => {
     expect(await service.undo(doctorId, sent, at)).toEqual({ removed: 0 });
     await expect(service.undo(doctorId, randomUUID(), at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     expect((await sql`select count(*)::int as n from learning.highlight_batches where doctor_id = ${doctorId}`)[0]!.n).toBe(1);
-    expect(await service.remove(doctorId, randomUUID(), new Date(at.getTime() + 61_000))).toEqual({ removed: 0 });
+    // The bucket refills at 30,000 a minute: a removal goes through a second later.
+    expect(await service.remove(doctorId, randomUUID(), new Date(at.getTime() + 1_000))).toEqual({ removed: 0 });
     await sql`delete from learning.highlight_batches where doctor_id = ${doctorId}`;
     await sql`delete from learning.highlights where doctor_id = ${doctorId}`;
-  });
+  }, 30_000);
 
   it('14. an Undo is final however late its call is sent again; the record of a call that stands goes after a month, and only its own doctor\'s', async () => {
     const service = app.get(HighlightsService);
@@ -342,5 +346,40 @@ describe('Highlights: the limits', () => {
     expect(await service.undo(asha.id, young, later)).toEqual({ removed: 1 });
     expect(await service.remove(asha.id, kept.kept[0]!.highlight.id, later)).toEqual({ removed: 1 });
     expect((await ids(ravi.tok, fullSlug)).length).toBe(1);
+  });
+
+  it("15. word marks drawn with the pen (R1-24a): the app's id, a style and colour, a restyle its Undo puts back, an id that is not hers", async () => {
+    const service = app.get(HighlightsService);
+    const [me, them] = [randomUUID(), randomUUID()];
+    const at = new Date('2026-12-14T10:00:00Z');
+    const [mine, call1, call2] = [randomUUID(), randomUUID(), randomUUID()];
+    const { version } = await service.list(me, slug);
+    const body = (marks: Json[]) => ({ topic: slug, version, origin: { by: 'doctor' as const }, marks }) as Parameters<HighlightsService['keep']>[2];
+    const first = await service.keep(me, call1, body([{ n: 1, anchor: WORDS, id: mine, style: 'underline', colour: 'red' }]), at);
+    expect(first.kept).toEqual([{ n: 1, already: false, highlight: expect.objectContaining({ id: mine, style: 'underline', colour: 'red', fits: true }) }]);
+    // The same place in another look restyles it; the call's Undo puts the underline back and removes nothing.
+    const again = await service.keep(me, call2, body([{ n: 1, anchor: WORDS, style: 'circle', colour: 'blue' }]), at);
+    expect(again.kept).toEqual([{ n: 1, already: true, restyled: true, highlight: expect.objectContaining({ id: mine, style: 'circle', colour: 'blue' }) }]);
+    expect(await service.undo(me, call2, at)).toEqual({ removed: 0, restored: 1 });
+    expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ id: mine, style: 'underline', colour: 'red' })]);
+    // A mark that names no look (an older app, or "Keep them" from Rx) leaves her red underline as it is (review M1),
+    // and answers with her highlight's id, not the id it sent (review M4: the app rewrites what it queued).
+    const plain = await service.keep(me, randomUUID(), body([{ n: 1, anchor: WORDS, id: randomUUID() }]), at);
+    expect(plain.kept).toEqual([{ n: 1, already: true, highlight: expect.objectContaining({ id: mine, style: 'underline', colour: 'red' }) }]);
+    // Undo out of order (review M2): blue, then ink; undoing blue leaves ink, then undoing ink goes back to red, the look before both.
+    const [blue, ink] = [randomUUID(), randomUUID()];
+    await service.keep(me, blue, body([{ n: 1, anchor: WORDS, colour: 'blue' }]), at);
+    await service.keep(me, ink, body([{ n: 1, anchor: WORDS, colour: 'ink' }]), at);
+    expect(await service.undo(me, blue, at)).toEqual({ removed: 0 });
+    expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ style: 'underline', colour: 'ink' })]);
+    expect(await service.undo(me, ink, at)).toEqual({ removed: 0, restored: 1 });
+    expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ style: 'underline', colour: 'red' })]);
+    // Her id, sent by another doctor, or by her for another place: dropped, nothing written under it.
+    expect((await service.keep(them, randomUUID(), body([{ n: 1, anchor: WORDS, id: mine }]), at)).dropped).toEqual([{ n: 1, reason: 'idTaken' }]);
+    expect((await service.keep(me, randomUUID(), body([{ n: 1, anchor: ROW, id: mine }]), at)).dropped).toEqual([{ n: 1, reason: 'idTaken' }]);
+    expect((await service.list(them, slug)).highlights).toEqual([]);
+    expect((await keep([{ n: 1, anchor: ROW, style: 'scribble' }])).status).toBe(400);
+    await sql`delete from learning.highlight_batches where doctor_id in ${sql([me, them])}`;
+    await sql`delete from learning.highlights where doctor_id in ${sql([me, them])}`;
   });
 });

@@ -10,12 +10,15 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | --- | --- | --- |
 | `learning.positions` | `doctor_id`, `topic_slug` (pk together), `block_id`, `topic_version`, `at`, `furthest_block_id`, `furthest_at`, `updated_at` | One row per doctor and topic. `at` is when a device saw that block on its reading line, in server time. `furthest_block_id` is the furthest block reached and `furthest_at` its clock (below); both null on rows saved before 0012, where the saved block stands in. |
 | `learning.completions` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `reading_seconds` (0–14400), `completed_at` | A finished topic. The first finish wins (`on conflict do nothing`): a retry or a second device keeps the first row. |
-| `learning.cards` | `id`, `doctor_id`, `topic_slug`, `topic_version`, `source_kind` (`block` · `card` · `question`), `source_id`, `priority` (0–3), `front`, `back` (jsonb rich text, pinned as made), `picked` (A–E), `sure`, `correct_option` (A–E), `option_keys`, `picked_text` (a question card's pinned key and pick text), `step` (0–4), `due_on` (date), `reviews`, `last_rating`, `suspended_at` (the owner set it aside), `retired_at` (a corrected key made the pick right), `created_at`, `updated_at` | A recall card (R1-07; pinning, suspend and retire: migration 0015). Unique per (doctor, topic, source kind, source id). |
+| `learning.cards` | `id`, `doctor_id`, `topic_slug`, `topic_version`, `source_kind` (`block` · `card` · `question` · `concept`: one per doctor and concept, by the partial unique key `cards_concept_uq`, migration 0049), `source_id`, `priority` (0–3), `front`, `back` (jsonb rich text, pinned as made), `block_type` (a note's card: the type of its source block when made, for a written card whatever block it was written from, so a card shown from its stored faces keeps its kind; null on a question card and on cards made before R1-104), `picked` (A–E), `sure`, `correct_option` (A–E), `option_keys`, `picked_text` (a question card's pinned key and pick text), `step` (0–4), `due_on` (date), `reviews`, `last_rating`, `suspended_at` (the owner set it aside), `retired_at` (a corrected key made the pick right), `created_at`, `updated_at` | A recall card (R1-07; pinning, suspend and retire: migration 0015). Unique per (doctor, topic, source kind, source id). |
 | `learning.recall_sessions` | `id`, `doctor_id`, `local_date`, `queue` (jsonb card ids), `created_at` | One per (doctor, reading day). |
 | `learning.recall_answers` | `id` (made by the client), `doctor_id`, `session_id`, `card_id`, `rating` (`forgot` · `hard` · `gotIt`), `channel` (`app` · `whatsapp`), `due_on`, `again`, `rated_on` (the doctor's reading day it was given on), `answered_at` | Every rating, with the schedule it produced. |
 | `learning.card_reports` | `id`, `doctor_id`, `card_id`, `topic_slug`, `topic_version` (the topic's LIVE version when reported; the card's own creation version is on the card), `shown` (`live`: the live note's faces; `pinned`: the faces pinned when the card was made), `source_kind`, `source_id` (from the card), `reason` (≤ 500, optional), `created_at` | A doctor's report of a card (R1-07 revision 2). Unique per (doctor, card, live version): after a republish the card can be reported again; migrations 0022, 0023. The record a reviewer works from (canon 04 step 7; `GET /v1/admin/card-reports`); it changes nothing about the card. |
 | `learning.lesson_runs` | `doctor_id`, `topic_slug`, `block_id` (pk together), `topic_version`, `step_ids` (jsonb: the lesson's step ids in order when saved), `step_id`, `outcomes` (jsonb: step id → `first-try` · `after-hint` · `shown`), `finished_at`, `at`, `updated_at` | A doctor's run through one active lesson (ADR-0012 §3, migration 0029): the step reached, so Resume works on any device, and how each finished step went. A learning record, never a mark: the outcomes are the doctor's own account. Last write wins by `at` (server time), as for positions; "Run again" overwrites the row. The topic state leaves out a run whose lesson is gone or whose steps a later version changed or reordered, so the lesson starts again. `finished_at` is the server's time. |
-| `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
+| `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess` · `unasked`), `source` (`tap` · `voice`, default `tap`; R1-25 P5, migration 0057), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. `attempts_source_ck`: a tap is `sure` or `guess`, a spoken answer is `unasked`. |
+| `learning.listen_places` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `section_id`, `sentence_id`, `voice` (`standard` · `teacher`), `at`, `finished_at`, `updated_at` | Where a doctor stopped listening to a note (R1-25 P5, migration 0057): a section and a sentence of the live note's Listen script. Last write wins by `at` (server time), as for positions, except `finished_at` (the server's time), set only when the end was accepted and then kept by later saves in the same version (Listening, below); `topic_version` is the live version the ids were checked against. |
+| `learning.watch_later` | `doctor_id`, `topic_slug`, `block_id` (pk together), `add_id` (made by the app, unique), `kind` (`video` · `lesson`), `media_ref` (a video's library id, a lesson's block id), `title`, `duration_sec`, `topic_version`, `source` (`listen` · `tap`), `state` (`waiting` · `watched` · `removed` · `undone`), `prior_state`, `prior_at`, `added_at`, `state_at` | A doctor's Watch later (R1-25 P6, migration 0058): the videos and active lessons of a note she means to come back to, one row per block. `kind`, `media_ref`, `title` and `duration_sec` are the live note's at the last add, kept so an item a republish dropped still reads as itself. `add_id` is the add that last put it in her list; `prior_state` / `prior_at` are what that add replaced, so its Undo puts it back. At most 200 `waiting` a doctor (`WATCH_LATER_LIMIT`). Watch later, below. |
+| `learning.watch_later_spent` | `add_id` (pk), `doctor_id`, `topic_slug`, `block_id`, `at`, `undone_at` | Watch later add ids that no longer sit on the item's row (R1-25 P6, PR 197 review M1/L3; migration 0058): an add that was undone (`undone_at`; also an Undo that came before its add), one that changed nothing, and one a later add replaced. A send again of such an add never writes. Undone ids are kept; the others go after 30 days (swept under the doctor's Watch later lock). Watch later, below. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version for a segment (the doctor's own, '' for none) and shared by every doctor of that segment. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.rx_demo_counts` | `day` (India date), `kind` (`visitor` · `address` · `all`), `key` (pk together), `count` (0 or more) | The website's Ask Rx demo (ADR-0021): model calls made in a day for one visitor, for one network address and in all. `key` is a keyed hash whose key is the day's own (`''` for `all`), never an id or an address. A day's rows are deleted once that day is over (hourly, by `AskDemoScheduler`). Holds no doctor: account deletion does not touch it. Migration `0042`. |
@@ -25,7 +28,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.highlights` | `id`, `doctor_id`, `batch_id`, `n`, `topic_slug`, `topic_version`, `block`, `part`, `cell`, `range_start`, `range_end`, `print` (`v1:<hex>`; null without a range), `origin` (`doctor` · `rx`), `ask_id` (set exactly when `rx`), `label` (1–200, only with `rx`), `created_at`; unique per doctor, note and place; unique `(batch_id, n)` | A doctor's highlight in a note (R1-51): a place, never words. `print` is content's fingerprint of the words under a range when it was made. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them) and `0057` (`attempts.source`, `listen_places`) and `0058` (`watch_later`, `watch_later_spent`), generated.
 
 ## Endpoints
 
@@ -34,13 +37,18 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId, warmupReturns, lessons }`: `lessons` is the doctor's runs through this note's active lessons (`{ blockId, stepId, outcomes, finishedAt }`; a run whose lesson or steps the live version changed is left out, so it starts again); `warmupReturns` is rule L9 (below); `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
+| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId, warmupReturns, lessons, concepts?, listening }`: `listening` (R1-25 P5) is "Resume listening from <section>": `{ sectionId, sectionTitle, sentenceId, voice, at }` or null (Listening, below); `concepts` (R1-20b, left out when the note read lists none) is her standing on each concept of the note read, in its order: `{ slug, missed, right, carded, homeInYourBook, opensNow }` (Concept cards, below); `lessons` is the doctor's runs through this note's active lessons (`{ blockId, stepId, outcomes, finishedAt }`; a run whose lesson or steps the live version changed is left out, so it starts again); `warmupReturns` is rule L9 (below); `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
 | `PUT /v1/learning/topics/:slug/position` `{blockId, at, sentAt}` | Saves where the doctor is. `sentAt` is the device's clock as it sends. Returns `{ position, furthestBlockId }`: the position as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. A block not in the live version is `VALIDATION_FAILED` at `blockId`. |
 | `PUT /v1/learning/topics/:slug/lessons/:blockId` `{stepId, outcomes, finished, at, sentAt}` | Saves a run through an active lesson, whole (200): `{ run }` as stored (a newer device's when this save was older). The block must be an active lesson of the live version and every step id its own (`VALIDATION_FAILED` at `blockId`, `stepId` or `outcomes.<id>`); a finished run has an outcome for every step. A run counts as reading its note (D-39): it is metered as a reading place at the lesson's block, with no extra charge, and refused past the meter's stop (402 `METER_LIMIT`). |
-| `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct` and `counted`), the right option it was graded against, the marks after it, and the misses on this question. |
-
+| `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, source?, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct`, `counted` and `source`), the right option it was graded against, the marks after it, and the misses on this question. `source: 'voice'` is a check answered aloud in Listen, with `confidence: 'unasked'` (Listening, below). |
+| `PUT /v1/learning/topics/:slug/listen-place` `{sectionId, sentenceId, voice, at, sentAt, finished?}` | Saves where listening is (R1-25 P5; Listening, below). Returns `{ place, furthestBlockId }`: `place` `{ version, sectionId, sentenceId, voice, at, finishedAt }` as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. `NOT_FOUND` when the note is not live or its Listen script is not built yet; a section, or a sentence of that section, not in the live script at the doctor's depth is `VALIDATION_FAILED` at `sentenceId`; past the meter's stop, 402 `METER_LIMIT` and nothing written. |
+| `GET /v1/learning/topics/:slug/watch-later` | Her Watch later for the note (R1-25 P6; Watch later, below): `{ topic, version, items, waiting, limit: 200 }`, `items` `{ blockId, kind, title, durationSec, source, state, gone, version, addedAt, watchedAt }` waiting and watched, in the live note's order (gone ones last, oldest first). |
+| `PUT /v1/learning/topics/:slug/watch-later/:blockId` `{id, source}` | Adds a video or active lesson of the live note (`id`: the app's id of this add). `{ item, added }`. A send again of the same `id` is the same call; an add that was undone (also by an Undo that came first), changed nothing or was replaced never writes again (`added: false`, the item as it is now). `VALIDATION_FAILED` at `blockId` when the block is not a video or lesson of the live version; 409 `CONFLICT` for another doctor's or block's id; 409 `WATCH_LATER_LIMIT` at 200 waiting. |
+| `POST /v1/learning/topics/:slug/watch-later/:blockId/undo` `{id}` | Undo of that add: `{ undone }`, always 200, never refused by the write guard. |
+| `POST /v1/learning/topics/:slug/watch-later/:blockId/watched` | Marks it watched: `{ item }`; 404 when it is not in her list. |
+| `DELETE /v1/learning/topics/:slug/watch-later/:blockId` | Takes it out of her list: `{ removed: true }`, also when it was not there. |
 | `GET /v1/learning/topics/:slug/summary` | Read only: `{ completedAt, summary }` (`completedAt` null until finished). What First win shows after a reload; it never finishes anything. |
-| `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. `readingSeconds` (how long the note was open in this sitting) only makes the planner's estimates personal; the app sends it only for a sitting that began at the note's start (within its first tenth, not opened at a recall card), so the last sitting of a note read in pieces never passes for the whole note (path.md, planner rule 5). **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ sections, blocksRead, checks, checksAnswered, checksRight }` from the live version (`sections`: its top-level headings, the same list the reader shows as "In this note", never a count of blocks; `blocksRead` is deprecated, kept for builds before the section count and holding the same number; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
+| `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. `readingSeconds` (how long the note was open in this sitting) only makes the planner's estimates personal; the app sends it only for a sitting that began at the note's start (within its first tenth, not opened at a recall card), so the last sitting of a note read in pieces never passes for the whole note (path.md, planner rule 5). **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth), **or a listen place finished in the live version** (R1-25 P5: listening to the end counts as reading it); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ sections, blocksRead, checks, checksAnswered, checksRight }` from the live version (`sections`: its top-level headings, the same list the reader shows as "In this note", never a count of blocks; `blocksRead` is deprecated, kept for builds before the section count and holding the same number; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
 
 Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers 200 with a body.
 
@@ -65,9 +73,13 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 
 `ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
 and `activeDates(doctorId, tz, from, to)`: the reading days (they turn at 4 am in `tz`) with any answer, position save or finish.
+`StudyActivityService` (exported, R1-211) gives engagement `lastActive(ids)`: each doctor's latest moment of study, for
+its nudges ("away" days, "studied within 6 hours"). Study is a position save, a finish, a listen-place save, an active
+lesson's step, an answer, or a recall card rated, so a recall-only day is never "away". Every table is read by
+`doctor_id` first (`recall_answers_doctor_at_idx`, migration 0061).
 
-`ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in four queries
-(`domain/shelf.ts`, pure): finished or not, how far the saved place is through the live version's blocks (null on the
+`ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in five queries
+(`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version's blocks (null on the
 first block or with no place), when the place was saved, and how many of the note's checks they answered and got right
 first time, by the same rule as the summary (`stillApplies`: an answer counts only while its question is in the live
 note with the same right option). The Library is built from it; nothing here knows what a Library is.
@@ -77,8 +89,8 @@ note with the same right option). The Library is built from it; nothing here kno
 - **Account deletion.** `LearningEraser` (`platform/erasure.ts`) deletes everything learning holds by doctor id: places,
   lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, the cards
   they reported, what they asked Rx (with Rx's answers and their reports of an answer), what they saved with its
-  labels, and their highlights with the calls that kept them, under the four per-doctor locks (reports, asks, saved,
-  highlights) so that a write arriving meanwhile waits. Learning
+  labels, their highlights with the calls that kept them, where they stopped listening (`listen_places`) and their Watch later (`watch_later`, `watch_later_spent`), under learning's seven per-doctor locks (reports,
+  asks, saved, highlights, ink, notes, Watch later) so that a write arriving meanwhile waits. Learning
   keeps nothing about a doctor who is gone; `rx_openers` holds no doctor (`identity.md`, "Account
   deletion").
 
@@ -140,6 +152,175 @@ note with the same right option). The Library is built from it; nothing here kno
   The reader does not use the list yet (no screen change in R1-07).
 - **Not here yet:** peer % by cohort; block mastery.
 
+## Listening: spoken answers, resume and the finish (R1-25 P5; ADR-0028; server plan §5, §6, v2 L6)
+
+Flow (doctor): listens to a note → a check comes up and she answers aloud; the app repeats the option back ("B,
+colonoscopy?") and only the confirmed option is sent → recorded and graded like a tap → stops mid-section → on any
+device the note's top says "Resume listening from <section>" → resumes there → listens to the end → Finish topic.
+
+- **Spoken answers.** `POST …/attempts` with `source: 'voice'` and `confidence: 'unasked'` (the contract refuses voice
+  with Sure or Guess, a tap with `unasked`, and voice outside phase `note`: 400). The server never hears audio: the
+  device's recogniser picks the option. Same grading, same first-answer-counts rule, same meter charge and 402, same
+  marks and misses; the attempt keeps `source`. A spoken answer must be to a **check the note's Listen script asks
+  aloud** (an in-note question or a case step's, content's `ListenOutlineService`, at **any** depth, on purpose: her
+  depth may change mid-note, so a check of another depth's variant is accepted): otherwise `VALIDATION_FAILED` at
+  `questionId` (a question not in the note at all stays `NOT_FOUND`). While the live version's script is not built (the
+  seconds after a republish, or a failed build) any in-note question the grader accepts is taken, so a real spoken answer
+  synced late is never refused for good (PR 195 review L1). A spoken answer is gated by **listening's** stop rule
+  (`mode: 'listen'` with `sectionIds`), as a listen-place save is (review L2). A replayed `attemptId` with
+  another `source` is `CONFLICT`. Cards: wrong aloud is a plain miss, right aloud makes no card (above). The app's
+  explanation must not say "You were sure / guessing" for an `unasked` answer (app part; the recall face already says
+  nothing, `sure` false).
+- **Listen places.** `PUT …/listen-place`, sent on pause, stop, every section end, app background and about every 30 s.
+  The ids are checked against the live note's script at the doctor's depth (`ListenOutlineService.outline`, the same
+  variant as her manifest); a removed sentence later falls back to its section's first. The save goes through
+  `READING_GATE` at the sentence's block with `mode: 'listen'` and the note's `sectionIds` (billing's listen stop rule:
+  `billing.md`, Listening), charged like a position save, 402 past the stop. While the live version's script is not
+  built, or the built script is another version's than the answer key just read (a republish in between), the save is
+  `NOT_FOUND` "not ready" and nothing is written: the app sends it again (review L4).
+- **Reach while listening.** A listen-place save moves the furthest block reached by the reading reach clock
+  (`domain/reach.ts`: at most one block per 10 s for a metered doctor, a minute banked), so the meter's stop is capped
+  by how far she listened, as `billing.md` (Reach while listening) expects. Reach lives on `learning.positions`; a
+  doctor who has only listened gets a reading place opened at the note's **first** block (so listening never moves
+  where the reader opens, nor is a reading place at the end by itself), dated the **epoch** (PR 195 review L5, fixed in
+  P7), so any real reading save wins over it, even one made offline on another device before the listen save and
+  synced after it. So for a note she has only listened to, the note state's `position.at` is
+  `1970-01-01T00:00:00.000Z` (PR 199 review L5). It is sent as is, not as `position: null`: the reader opens at
+  `position.blockId` (with reach), and no client reads `position.at`. A client must not show it as a date. The Library's shelf reads listen places (below), so a note only listened to is not sorted last.
+- **Resume.** The note state's `listening`: the stored place, with its section's title; null when there is none, or
+  it is finished on the last sentence or in an older version (she listened that note to its end). A finished place
+  moved back by a replay in the same version resumes there. A sentence a republish removed falls back to its
+  section's first; a section a republish removed (R1-25 P7) to that sentence in the section it now sits in, else to
+  the note's start (its first section with something said). The script is read only when a place exists.
+- **Today's line** (R1-25 P7, v2 L7): `ListeningTodayService.forToday(doctorId, todaySlug, now, finished?)`, exported
+  for path's Today (path.md, Resume listening on Today): today's topic's place first, else the latest of the last 7
+  days (`domain/listen-place.ts` `todayListenOrder`, pure), skipping a note finished (Finish topic) after the place was
+  saved; unfinished places before places finished by listening (PR 199 review L1); at most `TODAY_LISTEN_TRIES` (3)
+  scripts read (through content's `ListenOutlineService.reader`, which reads the doctor's depth once), and the first
+  that still resumes (`resumeOf`, the same rule as the note state) is the line, with the note's title (content's
+  outline now carries it). A note not live has no outline and is passed over. A note whose script throws (wrong shape,
+  failed read) is logged `LEARNING_TODAY_LISTEN_FAILED` with its slug and passed over (PR 199 review M2).
+- **The shelf** (`ShelfService`, R1-36) reads listen places too (P7, review L5): each note is dated by the later of
+  its reading place and its listen place, and measured by the further of the two that the live version still has
+  (`domain/shelf.ts` `latestPlaces` and `furthestFacts`; PR 199 review M1: content's `noteFacts` is asked once per
+  place, still one query). A listen place stands at its section's heading block (a Listen section id is that block's
+  id; the opening is the note's first block and adds nothing), so a note listened far through reads as far through,
+  never further than her section; a replay of the opening or an earlier section never takes back how far she read;
+  a listen place on a heading a republish removed falls back to the reading place; `placedAt` is when she last read
+  or listened.
+- **The end (v2 L6).** `finished: true` is kept as `finished_at` only when the sentence is the last thing the doctor
+  hears in her variant (a sentence or one of our lines) **and** the server's reach after the save is at or past its
+  block; otherwise the place is saved without it (logged `LEARNING_LISTEN_END_NOT_ACCEPTED`). **Once kept, the end
+  stays for that version** (PR 195 review M1): a later save without it (the player's stop or background save after the
+  last sentence, a section replayed) keeps `finished_at`; only a save in another version drops it (a republish asks
+  for the end again). The place itself is still last-write-wins. **Finish topic** (`ListenPlaceService.ended`) accepts
+  as proof of reading a listen place finished in the live version, **or** a stored place on the last sentence of the
+  live script whose block the reach clock lets reach **at the Finish tap** (review M2: a metered doctor listening at 2×
+  through short blocks gets to the last sentence before reach may; Finish comes seconds later and the clock has caught
+  up). That check is gated and charged like a listen-place save at the last block (a 402 there is "not yet",
+  `TOPIC_NOT_READ`), moves reach and keeps the end. The app need not resend. For an unmetered doctor (a plan, the
+  taster) reach follows the save, so one save at the last sentence with `finished: true` is the end: the same strength
+  as reading's proof (one `PUT …/position` at an end block), no stronger (review L7).
+- **Active days.** A listen-place save is a day of study (`activeDates`, Today's streak), like a reading save.
+- **Minutes listened** (E9's end-of-note line) is the device's own count (v2 L8): it decides nothing.
+- **Cost (review L8, recorded).** Each listen-place save, spoken answer and note state with a place reads the whole
+  stored script (`liveScript`) and the doctor's study. Fine at pilot scale. P7 bounds Today's share instead of
+  caching: one query for her places, and at most three script reads a Today, none for a doctor who never listened. A
+  per-version outline cache in content is still the fix if listening grows (not built).
+
+## Watch later (R1-25 P6; server plan §7, v2 L5; ADR-0008 §7 as amended by ADR-0028)
+
+Flow (doctor): listens to a note → Listen reaches an active lesson (it needs the screen), or a video whose sound cannot
+be played alone, or one she lets pass, or any video or lesson with the screen off → the app says "Added to Watch
+later." with Undo in the caption line and sends `PUT …/watch-later/:blockId` `{ id, source: 'listen' }` → Undo sends
+`POST …/undo` `{ id }` → at the end of the note the end card reads `GET …/watch-later` and lists what waits → she
+watches one and marks it (`POST …/watched`), or removes it (`DELETE`) → My marks shows its "Watch later" heading only
+while `waiting` is above 0. She can also add one by hand (`source: 'tap'`). Watch later meters nothing and reads no
+note text (content's `WatchMediaReadService`: which blocks are videos and lessons, their library ids, titles and
+lengths); no depth check, as for Saved.
+
+- **One item per block.** A row per doctor, note and block, with the add that last put it in her list (`add_id`, the
+  app's uuid). Only a video or active lesson **of the live version** can be added (else `VALIDATION_FAILED` at
+  `blockId`; a note that is not live is 404).
+- **Adds are idempotent.** A send again of the same `id` answers the item as it is now, without asking the note or
+  charging the guard (`added: true` while the add stands; `false` once it is undone). A new add of the same video or
+  lesson already waiting changes nothing (`added: false`; its Undo undoes nothing). A new add of an item watched,
+  removed or undone puts it back waiting and remembers what it replaced (`prior_state`).
+- **A spent add never writes (PR 197 review M1, L3).** Add ids that no longer sit on the item's row are kept in
+  `watch_later_spent`: an add that was undone, an Undo that came before its add, an add that changed nothing, and an add
+  a later add replaced. Whatever the block's row holds by then (nothing, waiting, watched, removed or undone), a late
+  or retried send of such an add answers `added: false` with the item at that block as it is now (`undone`, from the
+  live facts, when she has none there) and writes nothing. So an Undo is final in every order: before its add, after
+  it, and after a newer add has replaced it on the row. Undone ids are kept for good; the others for 30 days.
+- **Undo** names the add's `id`: the item goes back to what that add replaced (out of the list as `undone`, or watched
+  again at its old time). `undone: false` when there is nothing to undo: another doctor's or block's add, an add that
+  changed nothing or was replaced, an Undo again, or she has marked, removed or undone it since (her later act wins).
+  An Undo of an id not known yet is the Undo that came first: `undone: true`, kept, and the add then changes nothing.
+  Undo is never refused by the 60-a-minute guard (review L1): the caption's Undo is never the call that is refused.
+- **Watched and removed.** `watched` only from `waiting` (again: the same answer; anything else 404). Remove takes a
+  waiting or watched item out (`removed`); it is never listed again until a new add. Neither asks the note, so a gone
+  item can be marked or removed.
+- **A republish that drops the block** (or puts another video at it: `media_ref` differs, or another block type) keeps
+  the item, read as `gone: true` with the title and length kept at its last add; it still waits until she removes it
+  (so it counts in `waiting`), and cannot be added again while the live note lacks it. If a later version puts the same
+  video back at that block, it is hers again, not gone. Nothing is written at publish: `gone` is read against the live
+  note.
+- **A republish that puts another video or block type at the block (review M2).** An add of the new one replaces a
+  waiting item of the old one (it is not `already` waiting: the live facts replace the kept ones, and the limit counts
+  it once). An add over a watched item of the old video remembers it as `removed`, not watched, so its Undo never
+  carries "watched" across to a video she has not seen.
+- **Limits.** At most 200 waiting a doctor over every note (`WATCH_LATER_MAX`, 409 `WATCH_LATER_LIMIT`); an add of an
+  item already waiting is never refused. Writes run under the doctor's lock `WATCH_LATER_LOCK` (2404), which the account
+  eraser takes after `NOTES_LOCK`. 60 adds, marks and removals a minute a doctor (`RATE_LIMITED`); a replay, a spent
+  add and an Undo are not counted. Items on a note that is withdrawn (not live) still count toward the 200, but
+  `GET …/watch-later` for that note is 404, so the app can neither see nor remove them until the note is live again or
+  the Library's list across notes is built (review L4; accepted as a guard).
+- **Access (review L7).** An add reaches any live, signed-off note by slug, with no depth or segment check (as Saved);
+  only titles and lengths cross. A Watch later add is a bookmark that reads no note text, so it neither counts against
+  nor is refused at the meter's limit: P4/P7 must not add a gate here. Playing the video later goes through the gated
+  media route.
+- **Not built here:** a list across notes (the Library), and the app's caption, end card and My marks rows (app part).
+  The video cue follows ADR-0028's amendment of 14 Dec 2026 (the approved board wins): the app waits 5 seconds; "skip"
+  or no answer passes the video and adds it ("Added to Watch later." with Undo); with the screen off it adds without
+  asking. To the server each is an add with `source: 'listen'`.
+
+**The app (R1-163, Listen app part 3).** Listen adds each video and lesson the reading line goes past, forward
+(`reader/listen/media.ts` `passedMedia`: the line leaving the block, a +15 s skip over it, or the note's end; never a
+move back or the first line), once its line has been said when the voice holds at a check just after it, or when she
+stops with its line said to the end (`watchFlow.ts` `dueAtStop`; a lesson before a check is added at the check, UX U2).
+Only cues in the sections the voice plays count (a jump over an unrecorded section adds nothing in it, review L2). Each
+is acted on once a visit (an Undo is never added back by passing again), with a fresh add id. Only an answer with
+`added: true` shows "Added to Watch later." (ADR-0028's caption) with Undo in the player's Rx line (an add that changed
+nothing says nothing, H1); the caption's time runs only while it shows and the voice plays, so it waits behind a check's
+verdict and stays while paused (U2, L4). Rx says the recorded `watchLater` phrase at the next sentence's start and the
+voice goes back to that start, so no sentence is cut (M3, U3). A failed add (no connection, time-out, 5xx) is sent again
+with the same id at the next line, at a stop and at the end (M1); `WATCH_LATER_LIMIT` puts "Your Watch later is full."
+in the line instead; a failed Undo says "Couldn't undo. Try again." with Undo again (M4). A video whose sound stands
+alone (`playable`) is added the same way for now: its "Play its sound (1 min) | Skip" needs a player for the video's own
+sound (Stream or Vimeo) that the app does not have, and silence adds it under ADR-0028. The end card ("That's the note")
+reads `GET …/watch-later` once every add and Undo on its way is through (L1), and lists what waits and is still in the
+note as loaded (L3; title · length: "1:08", "6 min"); a tap scrolls to its place. My marks shows the same list as its own "Watch later" card
+under the marks, read each time it opens, only when something waits (R1-164, board PenStates). Each row there has
+"Remove" (R1-165, design pass W1 ruling, My marks' own pattern): the item leaves the card at once with "Removed from
+Watch later." and Undo; `DELETE …/watch-later/:blockId` is sent only when the toast goes, My marks closes, another
+removal comes or she leaves the note, so Undo never calls the server; a failed removal puts the item back with "Not
+removed." ("It’s still in Watch later." / "You’re offline."). A video or lesson played to its end in the note (a part's
+end card, a whole video of our own reaching its end, a lesson's last step) is marked `POST …/watched` once a visit and
+leaves the card; no button. A whole YouTube video is not heard ending (its embed is listened to only for a part), so it
+stays waiting until removed. The end card keeps no Remove. A list across notes and any Watch later on Today or Saved
+wait for boards. Today's "Resume
+listening" (`path.md`) opens the note with `?listen=1` at the stored listen block (`resume.ts` `listenOpenAt`, as a
+recall card's `?at=`; UX U1), and Listen starts there at once (one tap; a refused autoplay waits for play). With no
+stored place it opens at the top and starts there; the start is used up either way (M2). The place's `at` is never
+shown as a date (a listen-made place can carry the epoch).
+
+**The limit's words (design pass of PRs 194/198, ruling 1, L1).** Rx's limit line and the meter pill name the block,
+not the section: "paragraph" for prose, the block's own word otherwise ("list", "table", "case", "box"), "section" only
+when the block is its section's last, or while listening under the server's `section` rule (`meter/stopWord.ts`). The
+pill reads the approved R1-08 wording with that word, "5 min of free reading left · you'll finish this paragraph", from
+the block on the reading line, or the one the voice says while listening. "enough to finish this section" came from the
+copy pass of PR 32 and is gone.
+
 ## Cards and recall (R1-07, canon 07 part 7)
 
 Boards Recall, RecallDone and RecallWeb (approved by Benson, 11 Dec 2026); the screens are in the learner app
@@ -155,6 +336,33 @@ recall can be taken off Today (`path.md`).
 | `POST /v1/cards/:id/report` `{reason?}` | The owner reports a card ("Report this card", 200): `{ id, cardId, reportedAt, created }`. One report per doctor, card and live version: a repeat returns the first (`created: false`, never limited) until the topic is republished, then the card can be reported again. At most `CARD_REPORTS_PER_DAY` (20) new reports per doctor in 24 hours, then 429 `RATE_LIMITED` (logged `RECALL_CARD_REPORT_RATE_LIMITED`), checked and written under one per-doctor advisory lock so reports sent at once never pass it together; a new report is logged `RECALL_CARD_REPORTED` with `topicSlug`, `topicVersion`, `sourceKind`, `sourceId` and `shown`. `reason` is trimmed, 1–500 characters; any other field is 400. Another doctor's card, or a malformed id, is 404. The row records the topic's live version, whether the doctor saw the live note's faces or the pinned ones, and the source, so it names the block after a republish. |
 | `GET /v1/admin/card-reports?limit=` | Admin only (`AdminGuard`; a doctor is 403, no token 401): `{ groups }`, reports grouped by topic, live version and source, the newest group first, at most `limit` (1–200, default 50; else 400). Each group: `topicSlug`, `topicVersion`, `sourceKind`, `sourceId`, `reports`, `doctors` (distinct), `shown` (which faces were seen), `reasons` (distinct, newest first, at most 20), `latestAt`. Never a doctor's id or phone. The ops connector's read tool `list_card_reports` calls it. |
 
+### Concept cards and her standing on a concept (R1-20b; content's Concepts, ADR-0025)
+
+| Route | Does |
+| --- | --- |
+| `POST /v1/cards/concepts/:slug` | Save as card (200): `{ cardId, created }`. One card per doctor and concept, whichever note is its home: saving again answers the same card (`created: false`) and moves it to the concept's current home, version and faces (a set-aside card stays set aside). Priority "note", first due on her next reading day. A concept with no live home is 404 `NOT_FOUND`. Never asks the meter. Logged `LEARNING_CONCEPT_CARD_MADE` when made. |
+| `DELETE /v1/cards/:id` | Undo a Save (204, no body): deletes her concept card only while it was never rated, reported or checked and no recall session lists it, under the card's row lock (the rating path's lock; a session opened, a report or a check at the same instant does not take that lock, and can be left naming a card that is gone, which every reader already passes over). Otherwise 409 `CONFLICT` (the app offers Set aside), as for a card the server made. Another doctor's card, none, or a malformed id: 404. Logged `LEARNING_CONCEPT_CARD_UNDONE`. |
+
+A concept card's `topic_slug` is its home note, `source_id` its slug; front its name, back its definition, no block
+type. Recall shows it from the home's declaration while that note is live and declares it, else from the faces saved
+with it, and holds it back while its home is not live (the existing rule). On the wire it is a card of its home note,
+`source: { kind: 'card', id: <slug> }`, plus `concept: <slug>`: an older build never meets a new kind and reads it as a
+card it cannot place (review H1). Rx in recall teaches from the declared block. A report keeps `source_kind` `concept`.
+
+`concepts` in the topic state (`ConceptStateService`) reads the note's concepts with live homes and the live questions
+naming them through content's `ConceptReadService`. `missed` and `right`: of those questions in any note, her latest
+counted answer (the note phase over the warm-up), counting only answers graded against the right option the live note
+signed (`concept_questions.correct`, migration 0049).
+`carded`: she has a concept card for it kept with its current home (after the home moves, her card stays with the
+old note and is held back, so the peek offers Save again, which moves it). `homeInYourBook`: its home's book is of the specialty she learns on
+(`DOCTOR_STUDY`); when false the term reads as plain text in other notes, with no peek and no Save as card, until the
+note is in her book again (D-77; the app's `linkLookFor`, which also reads a missing standing as false). `opensNow`: the reading gate would let her record a place at the home's block now (`READING_GATE`
+`opens`: the taster, a plan, free time left, or no further than where free time ran out or she had reached), asked
+without charging the meter. It runs on every note open, so it reads a fixed handful of queries whatever the number of
+concepts or notes (content's rows, her answers in those notes in one read with the key each was graded against, her
+concept cards, her subject, the meter once); only a doctor at today's limit also reads each home note's blocks and her
+place there. A failed read logs `LEARNING_CONCEPTS_READ_FAILED` and the state is served without them.
+
 `RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes, answered }` or null (nothing
 due and nothing rated today), read only, counting askable cards of live topics only; `answered` lets Today show
 recall done, and, as `GET /v1/recall/today`, leaves out the ratings of a card the doctor set aside.
@@ -169,14 +377,36 @@ twice (a retry, a replay or a second finish changes nothing):
 
 - **From a counted answer, at once.** It pins the answer key it was made against (`correct_option`, `option_keys`)
   and the picked option's text (`picked_text`), next to its faces. A counted warm-up or in-note answer that was wrong, or right on a guess, makes a
-  card for its question. Priority (0 first): `sureWrong` (wrong and Sure), `missed` (wrong on a guess), `guessed` (right
-  on a guess); right and Sure makes none, and practice answers make none. A stronger reason later (a confident miss in
+  card for its question. Priority (0 first): `sureWrong` (wrong and Sure), `missed` (wrong on a guess, or wrong aloud:
+  a spoken answer is `unasked`, never a confident miss), `guessed` (right on a guess); right and Sure makes none, right
+  aloud makes none, and practice answers make none. A spoken answer's card keeps `sure = false`, so its face says
+  nothing about confidence. A stronger reason later (a confident miss in
   the note after a guessed miss in the warm-up) raises the same card's priority, takes the new pick, keeps the earlier
   due day and puts it back on the first rung. Made on every replay of the answer too, so a crash between the two writes
   repairs itself.
 - **From a finished topic.** Every finish call makes the note's written cards (the document's `cards`, `source_kind`
   `card`), then a card for each `pearl`, `mnemonic` and `trap` block that no written card already covers by
-  `sourceBlockId` (`source_kind` `block`). Other block types never become cards on their own.
+  `sourceBlockId` (`source_kind` `block`). Other block types never become cards on their own. Only from what her
+  reader shows at her depth (R1-53, the one depth rule, `depthIn` and `visibleAt`, asked of content with her segment
+  from the `DOCTOR_STUDY` port): a block the note keeps for other doctors, and a written card made from such a block,
+  make her no card; a doctor whose segment the note does not serve read every block, so every card is theirs. A card
+  made from her wrong answer is not asked this: she saw the question. Known limits: cards made before this rule, and
+  cards made at a depth she has since left, stay (shown with the faces stored when they were made, see below); a block
+  that comes to be shown at her depth in a later version makes its card only when she finishes the note again.
+- **Shown as her reader shows the note** (R1-103, `CardNotesService`: one reader for a request, her depth read once
+  and each note once). Recall, a card's report and Rx in recall read the note behind a card at her depth, as the cards
+  were made from it. So a pearl's or trap's front names the nearest heading her reader shows above it, never one kept
+  for another depth; and a card whose source her depth hides (made before R1-53, or at a depth she has left, or
+  hidden by a later version) is still asked, with the faces stored when it was made, as a card whose source left the
+  note is: Rx offers it no new angle and no page, and a report records `pinned`. Such a card keeps its kind (R1-104):
+  the source block's type is stored on the card when it is made (`learning.cards.block_type`) and sent as its
+  `blockType`, so a trap stays a trap, with its tone, when its block has left her note (the design thread's reading,
+  14 Dec 2026). A card made before R1-104 has none stored: shown from its stored faces it carries `blockType: null`
+  and the app names it "From your note" (an accepted limit, with no fill: it shows only for a card made before
+  R1-104 whose block is later taken out of the note or kept for another depth, and such a card still asks what it
+  asked). A card from her own answer is always shown
+  live, since questions are not hidden by depth; what Rx reads beside it is the first block the question teaches that
+  her reader shows (`sourcePassage`), and none when it teaches only blocks kept for other depths.
 - **Faces** (rich text): pearl "Pearl · *section*" → the pearl; mnemonic "*letters* · what does it stand for?" → the
   expansion; trap "Where people go wrong · *title, else section*" → the trap; a written card its own front and back;
   a question its stem → "*key*. *right option* · *why it is right*", with `youPicked` (the option, its text, Sure or not).
@@ -274,7 +504,7 @@ Rx's slips line and blocks to re-read under the tiles.
 | Route | Behaviour |
 | --- | --- |
 | `POST /v1/search/quick` `{q}` (2–100 chars) | While the doctor types: topic titles and note headings containing the words, ranked whole title → starts with → every word starts a word → contains, at most 6 of each, with match ranges. Keywords only, no model. |
-| `POST /v1/search` `{q, scope, cursor?}` (2–300 chars) | The deep pass. `scope`: `all` (3 per section, at most 2 from one topic; `next: "0"` when there is more) or one of `notes`, `questions`, `saved` (10 a page; `next` is the opaque cursor, at most 100 deep), `concepts` (`unavailable` until R1-20). `all` carries `notes`, `questions` and `concepts`, never `saved` (its rows would repeat the other two). Each section has its own `state` (`ok`, `no_match`, `unavailable`). Note hits: topic, chapter, anchor `{block, part}`, block type, section, excerpt (≤ 180 chars around the first match, with ranges), page (`SM1 p.11`), `matchedBy`. Question hits: the stem only and the block that asks it. Saved hits (below): either of the two, with `kind` `note` or `question`. `book`: the book searched. `degraded: true` when the meaning leg did not run. |
+| `POST /v1/search` `{q, scope, cursor?}` (2–300 chars) | The deep pass. `scope`: `all` (3 per section, at most 2 from one topic; `next: "0"` when there is more) or one of `notes`, `questions`, `saved` (10 a page; `next` is the opaque cursor, at most 100 deep), `concepts` (`unavailable` until R1-20). `all` carries `notes`, `questions` and `concepts`, never `saved` (its rows would repeat the other two). Each section has its own `state` (`ok`, `no_match`, `unavailable`). Note hits: topic, chapter, anchor `{block, part}`, block type, section, excerpt (≤ 180 chars around the first match, with ranges), page (`SM1 p.11`), `matchedBy`, and `blockTitle` `{text, matches}`: a trap's own title ("Still's is a diagnosis of exclusion"), which the app shows as the row's title under the kicker "Trap · section · note" (design pass on the Search screen, 14 Dec 2026); null for a block with no title of its own, whose row keeps its section's name (optional in the contract, so an app reading an older server, and a hit built by hand, need not name it). With a title the excerpt is cut from the trap's body and does not repeat it (compared with white space flattened; empty when the passage holds nothing but the title; a later passage of a long trap is shown as it is, under the title). Content reads the title from the note's live version for the rows shown only (`SearchReads.blockTitles`, one read of at most a page of blocks, 500 ms, waiting at most 150 ms for a slot; if it fails the rows come without titles, never without results). Question hits: the stem only and the block that asks it, and `standing` (`right`, `wrong`, `notTried`): her latest counted answer to it, by Saved's own rule (`standings`; practice does not move it), read once for the questions found (`Attempts.countedIn`); it is the row's "got it wrong" (design pass on the Search screen, 14 Dec 2026) and never says which option was right. If that read fails the rows say `notTried` (`SEARCH_STANDING_FAILED`, with the error's name), never an error. Two counted answers with one time: the one stored later decides, as on the margin (`countedIn` reads oldest first, by time answered then time stored). Known limits, shared with Saved: the read has no time limit of its own (one indexed query over at most 10 notes); and it does not ask whether the answer still applies to the question as it is today (a question taken out and brought back under the same id with another right answer keeps her old result here, while the note's margin shows no mark). Saved hits (below): either of the two, with `kind` `note` or `question`. `book`: the book searched. `degraded: true` when the meaning leg did not run. |
 
 - **Scope before ranking.** The live notes of the books of the doctor's learning specialty (the planner's rule:
   their own, or the pilot subject's), at their depth (a passage for another depth never appears from a note that serves the doctor's segment; a note
@@ -531,6 +761,350 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   the highlight that is there, `already: true` (it keeps its own origin), and undoing this call leaves it. A second
   mark of one call on the same place is the first one's highlight. A highlight at that place that no longer fits is
   replaced by the new mark: it was not drawn, and left there nothing new could be made at that place.
+- **Word marks drawn with the pen (R1-24a; Pen plan v2.1, H8).** A highlighter stroke, or a pen underline or circle
+  that the app matches to whole words, is a highlight with a `style` ('highlight', 'underline', 'circle') and a
+  `colour` ('yellow', 'ink', 'red', 'blue'), so it holds on to its words at any width or text size. Left out: a yellow
+  highlight (every row before R1-24a; an older app draws every mark that way). A mark may carry the app's own `id`
+  (a uuid), so a gesture queued offline (an eraser sweep, R1-24b) can name it before the reply; an id that already
+  names another highlight (another place, or another doctor's) drops that mark with `idTaken`, and nothing is
+  written under it. A doctor's mark that names another style or colour on a place she already has restyles that
+  highlight (`already: true, restyled: true`); a mark that names none (an older app, today's highlighter) and every
+  mark of Rx's leave its look, so "Keep them" never turns her red underline yellow. The first mark of a call on a
+  place decides. The call's Undo removes nothing and puts the old look back (`restored` in its reply, so the app
+  redraws), only where the row still has the look this call gave it; if a later call restyled it since, this call
+  is taken out of that call's chain, so undoing the later one goes back to the look before both. A mark with no id or
+  look hashes as before, so a call queued by an older app still matches its record. Ids: any case, answered in lower
+  case, never the nil uuid; the reply's id is the one to use (a place she has answers with its highlight's id, not
+  the id sent), and the app rewrites queued gestures that named the sent id; after `idTaken` it sends the mark again
+  with a new mark id and a new batch id. A pen mark answered `noteChanged` stays free ink in the app. Still 60 calls a
+  minute (20 marks a call): the weighted cost of the Pen plan (v2.1, N-M6) comes with ink's sync (R1-24b, part 5),
+  and the pen app's offline flush waits for it.
+- **Ink and typed notes, contract (R1-24b, R1-24c; Pen plan v2.1; served in parts 4 to 6).** `contracts/src/ink.ts`,
+  `ink-codec.ts`, `section-notes.ts`. A stroke belongs to one block and is added by a change with the app's id; a
+  change adds (with the frame it was written in: column width, text scale, platform, layout version, device), erases,
+  hides word marks or keeps dimmed strokes where the block is now; Undo and Redo send the change again with the next
+  `step` (highest wins), so queued and out-of-order changes settle the same way. Points travel as one strict
+  base64url string per stroke (format byte, zigzag-delta varints, first point absolute, 1 to 2,000 points, bounds
+  checked as read); the server re-encodes what it keeps. `px` ink (text, tables, algorithms) shows in place only at
+  its frame, else as a card beside its section; `box` ink (pictures) scales. A stroke whose block changed since
+  (print differs) reads `fits: false` and is shown dimmed beside it, never over the words. Every change names its
+  note, an Undo too. Replies are read leniently (an older build skips a stroke it cannot draw). Limits per note per doctor:
+  1,500 strokes and 300,000 points that show. Typed notes: plain text per section, 1 to 2,000 characters, 200 a note
+  (`NOTES_LIMIT`). The routes join `routes` only when served (part 4: list, summary, change; part 5: sync, hide;
+  typed notes as `routes.notes`, R1-24c).
+- **Typed notes, served (R1-24c).** Table `learning.section_notes` (app id with the doctor in the key, note,
+  section: the level-1 heading's block id or '' before the first, text, the version on screen and the heading's ink
+  print there, `step`, the last send's body hash, `deleted_at`). `GET /v1/learning/topics/:slug/notes` lists hers that
+  are not deleted, in the live note's order of sections ('' first, a section the live note no longer has last), then
+  oldest first; `fits` is false where the live note has no such section or the heading's words changed ("from an
+  earlier version"); 404 when the note is not live. `PUT /v1/learning/notes/:id` creates (any step on a new id),
+  edits, deletes (`{step, deleted: true}`) or restores (the toast's Undo sends the text again with the next step). The
+  step it holds, or a lower one, with the body it holds is answered from the row; with another body, or another note
+  under the same id, `CONFLICT` (reload and show hers). A delete of a note she does not have is 404; a note never live
+  404; a version never published or a section the version lacks 400 (`version`, `section`). A new note past 200 is
+  `NOTES_LIMIT`; an edit never is, nor a restore within 10 minutes of its delete (the toast's Undo); a restore later
+  than that counts as a new note. A second delete keeps the first delete's time. The notes clock
+  (`SectionNotesScheduler`, hourly, `NOTES_PURGE_ENABLED`, on by default) deletes notes that have stood deleted 30
+  days, words and all; an Undo after that makes the note again as a new one. Past 200 deleted notes on one note, the
+  oldest deleted go at the next delete. Line breaks sent as CRLF are kept as LF; `step` is at most 2^31-1.
+  Under the doctor's lock `NOTES_LOCK` (2403); the account eraser takes it after `INK_LOCK` and deletes the table. Rate:
+  ink's weighted rate, a send costing as one ink change, a send already held never charged. `GET …/ink/summary`
+  counts them. Logs: `LEARNING_NOTE_SAVED` (kind and length only, never the words), `LEARNING_NOTE_CONFLICT`,
+  `LEARNING_NOTES_LIMIT`, `LEARNING_NOTES_RATE_LIMITED`, `LEARNING_NOTES_PURGED` (a count), `LEARNING_NOTES_PURGE_FAILED`. Content gives the sections and heading prints
+  (`PlaceReadService.noteSections`); no note text crosses. Rx reading them when she asks is not built. Tests:
+  `domain/section-notes.test.ts`, `test/section-notes.integration.test.ts` (narrative: write, edit, conflict, delete
+  and Undo, refusals, a heading changed, the limit and a late restore, the 30-day clock, the deleted cap),
+  `service/section-notes.scheduler.test.ts`. A send refused for its note or section is not charged to the rate.
+- **Ink, served (R1-24b part 4; ADR-0026).** Tables `learning.ink_changes` (one per change: app id with the doctor in
+  the key, note, version, body hash, frame, first-arrival outcome, `applied`, `step`), `ink_strokes` (one per stroke:
+  block, section, block before, version and block print written on, tool, colour, size, space, `side` (a margin
+  note's, R1-183; null on the column), points as bytes,
+  point count, the change that added it), `ink_items` (erase, hide, keep, each naming the change), `ink_revs` (her
+  counter per note: the list's ETag). Every write takes the doctor's INK lock (after HIGHLIGHT's where both are
+  needed). A change's first arrival is judged once (`domain/ink.ts` `judgeChange`: noteChanged, already, place,
+  space, invalid, limit; erase and hide of ids on another note `notFound`, and of ids not seen yet past 3,000 waiting on
+  the note; keep only her strokes on this note), its
+  outcome stored and answered again on every send; later sends only move `step` and `applied` (the highest step wins;
+  an Undo that arrives first is a record with no body, and the change's own send then writes nothing). What shows is
+  computed order-free (`shownInk`): a stroke whose change is applied and that no applied change erases; anchored to
+  the highest version among where it was written and its applied keeps; `fits` when the live block's print equals the
+  anchor's. The list reads her counter first, then the note's versions (no document) and answers 304 from those alone
+  (If-None-Match by weak comparison, `*` too); otherwise her strokes without points, the erase and keep items naming
+  them and their changes, and then the points of the strokes that show only. Hide items wait for part 5. Changes against a withdrawn note are still accepted for a published version she names; the list is 404
+  while it is withdrawn. `GET …/ink` sends `ETag "<rev>.<liveVersion>.b1"` and `Cache-Control: private, no-cache`
+  (304 on a match); `GET …/ink/summary` counts strokes and dimmed ones per block, and her typed notes on the note (`notes`). Rate:
+  the contract's weights (100 a change, 10 an id, 1 a point added; 30,000 a minute, burst 300,000), a token bucket per
+  doctor per process charged on a change's first send; 429 carries `retryAfterSeconds: 60`; an Undo or Redo of a held
+  change is never limited. `POST /v1/learning/ink/sync` runs up to 100 queued changes in order, each as its own PUT
+  in its own transaction; a change refused for its id (`CONFLICT`) or its note (`NOT_FOUND`) is an error in its place
+  and the rest go on; the guard stops the call where it runs out (`resumeAt`, `retryAfterSeconds`), and when that is
+  the first change the call is a 429. **Compaction** (part 5, `repository/ink-compaction.repository.ts`, under the INK lock at
+  her next first-arriving change on the note, at most once a day per note, `ink_revs.swept_at`): strokes whose adding
+  change has stood undone 30 days lose their points (a later Redo answers `gone`; with no new change on the note since,
+  a later Redo can still bring them back); erase and hide ids still naming nothing of hers after 30 days are deleted.
+  A change that would pass the 3,000 stored strokes (counting only the strokes it will keep) first clears the points
+  of her erased strokes there, those erased longest ago first, never a stroke whose drawing stands undone (an Undo of
+  that erase answers `gone`), and only what is left over drops with `limit`. Change records stay while the account lives.
+  **Hiding word marks** (part 5b): a highlight named by a `hide` item of an applied change on its note is hidden. It
+  is left out of the highlights list and of a keep sent again (as one removed since), it holds no room under the 300,
+  and a mark on its place replaces it (as a highlight that no longer fits is replaced). Undo of the sweep brings it
+  back as it was, even past the 300 (an Undo is never refused); the next keep then finds no room. Read inside the
+  highlight lock from ink's own tables (`highlights.repository.ts`, `hiddenByInk`); a change that hides takes the
+  highlight lock before the ink lock, so a keep is judged wholly before or after it. The app sends one note's ink and
+  highlight writes in the order she made them, and a mark made again takes a fresh id (the hidden mark's id is
+  `idTaken`). An Undo of the sweep answers `gone` for a mark no longer there (marked again, which replaced it, or
+  removed); its hide item then names nothing, counts as pending and is forgotten after 30 days. Marks hidden by a
+  sweep that has stood 30 days are deleted at the note's daily housekeeping (an Undo that late answers `gone`). Test:
+  `test/ink-hide.integration.test.ts` (narrative: hide, Undo, Redo, a call sent again, marking again, a full note).
+  Logs carry counts only (`LEARNING_INK_CHANGED`, `_CONFLICT`, `_RATE_LIMITED`). Only `InkService` reads ink (held by
+  `service/ink.service.test.ts`). Tests: `domain/ink.test.ts`, `domain/token-bucket.test.ts`,
+  `test/ink.integration.test.ts` (narrative, order-free erase, Undo first, republish and Keep here, withdrawn note,
+  ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound, a queue in
+  order with errors in place, the guard stopping a queue, room made on a full note, the 30-day cleanup).
+- **Margin notes (R1-183; pen margin boards, D-86).** A stroke may carry `side` (`left` or `right`): ink written in
+  the side margin beside the column. Its block is the paragraph beside where it starts (the one above, in a gap); the
+  app picks it and the server takes it as any stroke's block. It is always `px` (a margin note beside a picture too: it
+  is beside the picture, not on it); a `box` stroke with a side is refused by the contract (400 `VALIDATION_FAILED`),
+  so picture ink is unchanged. Its x is measured from that column edge instead of the block's left, in the same tenths
+  of a px growing to the right (a left note mostly negative, a right note mostly positive); y from the block's top.
+  Bounds are its own, from the column's width w (never a wide block's `blockWidths` entry) and its side
+  (`inkMarginBounds` in `contracts/src/ink-codec.ts`): the margin reaches m = min(2w, 4,000 px) past the edge, and a
+  stroke may cross the column into the far margin, so a left note's x is in [−m, w + m] and a right note's in
+  [−(w + m), m]. Why: the reader caps the column at 600 or 680 px, so a wide window (2,560 px with a 680 px column: a
+  940 px margin) has margins wider than the column, past the plain `px` bound of −w; 2w covers a window five columns
+  wide, and the 4,000 px cap (the frame's own width cap) keeps the bound a garbage check. It is
+  placed by the block's top and the column edge only, so it is exempt from the frame match: it never shows as a
+  "Written on your tablet" card for its frame, the web included (`inkFrameMatters` in `contracts/src/ink.ts`, the
+  shared test; the server never decides the frame match, it lists each change's frame). `fits` still holds (a changed
+  paragraph dims its margin notes; Keep here keeps the side). Stored in `ink_strokes.side` (nullable, migration 0059,
+  check: left or right, and only on `px`); the list returns `side` on margin notes only, the summary counts `margin`
+  per block (0 from an older server). Compaction clears points and never rewrites a stroke, so the side stays. A
+  change with no `side` hashes as before. Test: `test/ink-margin.integration.test.ts`.
+- **App: showing ink (R1-166, behind `EXPO_PUBLIC_PEN`).** The reader lists a note's ink once when it opens
+  (`useNoteInk`; a failed load logs `READER_INK_LOAD_FAILED` and never blocks reading). The opening cover waits for
+  the answer, at most 800 ms, so cards are in the first layout; a later answer (or a reload) holds the block she is
+  reading in place on screen (`keepInView`). One plan for the whole note (`ink/plan.ts`, pure, tested) sorts her
+  strokes with the shared engine (`apps/learner/src/reader/ink/engine`): `px` ink is measured from the block's ink
+  origin, the `InkLayer` view registered in the ink context (`origins`, where the pen writes from in R1-167): the
+  block's drawn view in `BlockView`, a table's scroll content (so ink moves with the columns), a picture's frame. It
+  shows over the words only where the platform, the reader's layout version (`INK_LAYOUT`) and the text scale are the
+  frame's and the width (the block's drawn width where `blockWidths` lists it, else the column's) is within 1 px of
+  it; a block with an entry is decided once measured, with no card first. Since the R1-167 device check the pen lists
+  every `px` block's drawn width, measured from its ink origin, so a stroke is judged on the very view it was drawn
+  over (frames before it list only a table drawn as a grid). In the apps a tablet reads at the tablet's 600 measure on
+  its side too (the Galaxy Tab S9 Ultra on its side is 1,690 wide and read at 680, upright 600: every line moved when
+  it turned and her fresh ink went into a card), upright too at any width (a smaller Screen zoom or DeX passes 1,200), and
+  a wide table runs to the tablet's 760 however it is held; the web keeps 680 (and 900 for a table) from 1,200 wide.
+  Below a 664 dp window (split screen, pop-up) the column itself narrows and such ink goes to its card, as it should. Elsewhere, and always on the web, a section's such ink is one card after the section's last block
+  ("Your ink · Written on your tablet", "See it as written"; stacked on a phone). `box` ink scales over its picture. A
+  stroke with `fits: false` on a block the note has is a dimmed card after that block with Delete (one change,
+  `erase`) and Keep it (one change, `keep`); on a block the note no longer has, a dimmed card after `after` (else the
+  end of its `section`, else the note's end) with Delete only. Each is a single PUT with a new change id and step 1 (no
+  queue before R1-168); a reply that drops any id is not taken ("Couldn't save. Try again.",
+  `READER_INK_SETTLE_DROPPED`), and the buttons stay off until the list is loaded again. Focus then goes to the next
+  card in the section, else its heading. A list judged on another version than the one on screen shows every stroke
+  in its section's card, without buttons.
+- **App: writing with the pen (R1-167, iOS and Android, behind `EXPO_PUBLIC_PEN`; saving is R1-168).** Pen or finger
+  is decided per pointer by a pure touch machine (`reader/ink/pen/touch.ts`, with `input.ts`), fed by the input
+  adapter (`PenSurface.native.tsx`, which with the app root's `GestureRoot.native.tsx` is the only code that loads
+  Gesture Handler, and only when the build flag is on: with it off neither is bundled). Gesture Handler reports one
+  pointer type per gesture (on Android the first touch's), so a pen that lands beside a resting thumb or palm is known
+  by its hover: a pointer that lands where the stylus hovered a moment ago (48 px, 500 ms) is the pen, and one that
+  lands while the pen is down is a finger. A finger first never decides for the pen. A pen always writes: with the
+  tools open from the moment it lands (a tap is a dot); with them closed it holds the page at once (the page never
+  moves under it) and draws once it moves 2 px (in window px, so a page moving under it is not a stroke), and a tap
+  that never moved is let go so the option or link under it is pressed; its first stroke opens the tools (board
+  PenStates) and a screen reader hears "Pen tools open". A finger scrolls, zooms, presses and selects as before,
+  unless the Aa menu's "Draw with a finger" is on (one finger draws once it moves 4 px, two scroll, links wait until
+  Done; a pen landing on a waiting finger takes over). While something draws, the touch is held: the page does not
+  move and other pointers do nothing until it lifts. With the tools closed a pen cannot select text (selection is a
+  finger's). The pen's surface is the whole of the note's scroll content (`ReaderScreen`'s `surface`: the column, its
+  gutters, the mark lane and the room below the note), so a stroke may start in a margin and goes to the nearest text
+  block. A hovering pen shows a dot where it will land. The live line is painted by one see-through Skia canvas over
+  the reader (`LiveInk.native.tsx`), made when a pen first comes near or the tools open and kept until Done; it stays a
+  few frames after the lift until the block's layer has drawn the stroke. On lift the stroke is smoothed and simplified
+  (0.5 px), belongs to the block under its first point (else the nearest text block, never a picture from outside its
+  frame; the blocks are measured once and those near the stroke afresh, `measure.ts` `originsNear`), is measured from
+  that block's ink origin (`px`, or `box` shares of a picture's frame), cut into pieces of at most 2,000 points,
+  encoded inside the codec's bounds for the width the block is drawn at (`blockWidths[block] ?? width`, as the server
+  checks them; part 1's decode reads them the same way), and written in a frame from `useInkHere()` (column width,
+  text scale, platform, `INK_LAYOUT`) with the device from the layout seam and `blockWidths` with the block's drawn
+  width for every `px` block (none for a picture). A stroke that cannot be placed logs `READER_PEN_NO_BLOCK`, `READER_PEN_NO_FRAME` or
+  `READER_PEN_STROKE_FAILED`. The eraser takes whole strokes over the words, one sweep one change ("3 strokes erased."
+  with Undo; the line goes once another change is made). The highlighter draws a see-through yellow stroke
+  (`tool: 'highlighter'`), not a word mark (a deviation from board PenStates pending Benson's decision, LEDGER
+  R1-167). Undo and Redo step the session's changes (`pen/steps.ts`: the same change again with the next `step`, Undo
+  as `applied: false`). Every change is kept, in the contract's shape, in the note's `PenStore` (`pen/store.ts`), the
+  one place R1-168 sends and queues from (below), drawn with her saved ink (a
+  saved line a local change added is drawn once). The strokes are read where the ink is planned (`usePenLines`) and by
+  the bar (`PenBar`), so a lift redraws the ink and the bar, not the reader. The bar (pen, highlighter, eraser, three
+  colours, Undo, Redo, Done) floats over the top of the column on a tablet and docks under the note on a phone, with
+  how it works, stacked over Listen's player or Rx's bar (never in their place). Done, Android's Back, or turning
+  "Draw with a finger" off closes the tools. The web shows no bar and writes nothing.
+- **App: saving the pen's ink (R1-168, behind `EXPO_PUBLIC_PEN`).** Every change of the note's `PenStore` is handed,
+  at each new step, to the doctor's one ink queue (`reader/ink/save/`: `queue.ts` `newSends`), in the order made for
+  every note, and sent at once: one change by `PUT …/ink/changes/:id` (an Undo as `{topic, step, applied: false}`, a
+  Redo or a resend as the first body with only `step` changed), several by `POST …/ink/sync` (at most 100 and the body
+  limit a call). A later step of a change still waiting takes its place (only the highest step matters; one on its way
+  is followed, never replaced). Retries: no network, 408, 429 (never sooner than its `retryAfterSeconds`) and 5xx are
+  sent again unchanged after 1, 2, 4… 30 s (the server holds each change by its id); offline tries are not counted.
+  Order holds per note: a change that gets no answer five times in a row online stops its note ("Couldn’t save your
+  last strokes." with Try again; its changes stay queued) and the other notes go on. Only a change's own refusal lets
+  it go: its PUT's 4xx from the core (`READER_PEN_SAVE_REFUSED`; the core's `NOT_FOUND` takes the note's) or its own
+  result in a sync. A sync that fails as a whole never lets go of ink: a refusal (400, 403, 404) sends one change at a
+  time, a 413 halves the batch, five failed tries fall back to PUTs; an answer that is not the core's (`BAD_RESPONSE`,
+  a proxy page) is tried again. `resumeAt` is sent on after its wait. Drops per id (`policy.ts` `judgeAnswer`): an
+  added stroke not kept (`limit`, `invalid`,
+  `space`, `place`, `noteChanged`) or one that cannot come back (`gone`) stops showing; `limit` makes the note full ("This
+  note is full of ink. Erase some to write more."): no stroke is made until she erases or undoes one (`gate.ts`; the
+  server stays the judge, and the pen draws no live stroke meanwhile); a `limit` answer to a send queued before her last
+  erase is ignored; a dropped erase or keep changes nothing; all logged as counts (`READER_PEN_DROPPED`). The queue is
+  kept on the device per doctor (`shelf.ts` behind the `InkDisk` port: on the apps `expo-file-system`, a folder
+  `skillrx-ink/<doctorId>/` with `index.json` rewritten whole through a temp file and one `b.<id>.json` per change; on
+  the web localStorage). A change counts as kept only once the write succeeded (`keeper.ts`): a failed write is logged
+  (`READER_PEN_KEEP_FAILED`) and tried again with every body; nothing is written until the kept queue has been read; a
+  read tidies files no index names. The queue stays when the server ends her session and when she signs in again; it
+  is deleted when she signs out herself, and another doctor signing in deletes every other doctor's (`whoseInk.ts`). It
+  is sent again when the network is back, the app comes to the front, a note opens, Done, or the note is left. A note
+  opened with changes waiting shows them as they will be (`lines.ts` `waitingInk`), held until a list asked for after
+  they were taken comes in (`afterList`: a list asked before is not trusted, and is asked again), so a stroke never
+  blinks, vanishes or draws twice; the open note's own changes are drawn by its store. Offline with changes of this
+  note waiting, the bar says "You’re offline. Your ink is saved on this device. It syncs when you’re back online." (with
+  the tools closed too). Delete and Keep it on a dimmed card go through the same queue: a Delete made offline shows at
+  once; a Keep it made offline says the offline line on its card (Delete stays on) and is announced only once taken; the
+  list is read again when it syncs.
+- **App: the pen's lasso (R1-169, iOS and Android, behind `EXPO_PUBLIC_PEN`; Decision Log D-78).** The fourth tool on
+  the pen's bar ("Circle ink or marks to act on" on a phone). She draws a free loop; on lift it is closed and tested
+  (`reader/ink/lasso/`, pure: `loop.ts` point-in-polygon, a stroke is caught when 60% of its points are inside; `words.ts`
+  a word or a word mark is caught when more than half of its sample points are inside, its place on screen estimated
+  from the part's `Text` lines (`onTextLayout`, characters shared evenly along a line; the characters the app draws
+  but the note does not store, a play link's ' ► ' and a missed concept's ' •', are skipped: `drawnPlaces`), registered
+  by `Rich` through `useLassoText` only round the pen's surface). Only ink over the words is caught (not ink in a card).
+  The live loop stays until the kept loop is drawn, so nothing blinks at the lift. What it caught decides the pill
+  (`caught.ts` `pillFor`), docked at the foot of the note like the selection pill: her ink alone → Delete alone; her
+  word marks, with or without ink → Ask Rx and Delete; printed words alone → those whole words are put in the note's
+  selection, **only those words are tinted** (`useSelectedWords`; a long press still tints the whole part), and the
+  selection pill comes (Ask Rx, Highlight, Save); nothing → the loop fades out after a second. Screen readers hear
+  "Circled on the note. Delete is ready." (or "…Ask Rx and Delete are ready."), "Words selected." or "Nothing circled."
+  **Word marks today are highlights only** (the selection pill's Highlight, and Rx's kept marks): a pen ring or
+  underline is free ink, like the highlighter (R1-167 M4), so a loop round it offers Delete alone, not Ask Rx; "ring
+  plus handwriting → Ask Rx" (PenLassoStates) waits for Benson's answer on the word match. Ask Rx asks about one place
+  through the reader's own Ask Rx start (the anchor is sent, never words): marks caught in one part are asked about
+  together (the range from the first to the last, `askAbout`); marks in several parts ask about the first. Delete is one
+  ink change (`erase` the strokes, `hide` the marks) through the same store and queue as an eraser sweep, with one
+  Undo: "1 stroke and a highlight deleted." (`deletedWords`); her hidden marks are held off the screen while it is
+  applied, come back on its Undo and go again on Redo (`HighlightList.hold/back`, `control.ts`). Once the server takes
+  the hide, the mark is off for good and counts as room made for "Keep them" (the server does not count a hidden
+  highlight); a hide it refuses brings the marks back and the list is read again (`READER_LASSO_HIDE_DROPPED`). A hide
+  waiting on the device keeps the mark off the note and out of My marks when the note is opened again before it syncs
+  (`WaitingInk.hidden`). Only one pill at a time: a new loop clears the note's selection, and a new selection lets go of
+  the loop. The loop is let go by a new loop, a pen or finger tap (not a scroll), a new selection, another tool, Done or
+  Back; Done puts the lasso down (the next pen touch writes). **Left out, not greyed (D-78):** Make a card
+  (`MAKE_A_CARD`: no route makes a card from a place in a note; R1-172) and Turn into text (`TURN_INTO_TEXT`: waits for a
+  handwriting vendor). Not yet: whole-thing marks (a ringed table row, a picture's label) are not caught.
+- **App: her ink in My marks, and "Show my ink" (R1-170, phone, tablet and web, behind `EXPO_PUBLIC_PEN`; boards
+  PenMarksPhone, PenMarksPortrait, PenMarksTablet, PenWeb2, PenStates "Ink hidden").** One row per block she wrote on,
+  "Your ink · <section>" over a small picture of the ink as written (`InkRowPreview`, part 1's `asWritten` and
+  `InkPreview`, at most 64 high), among her highlights and typed notes in the note's order: after the marks on its block,
+  before the typed notes at its section's end (`marks/inkRows.ts` `withInk`, which never moves her other rows: a note
+  before the first heading stays first, a highlight on a removed part stays at its block). A tap opens the block (My marks' `go`).
+  The rows come from the ink the reader already holds, **not a new call**: the list loaded when the note opened
+  (`GET …/ink`), the ink still waiting on the device (`useWaitingInk`, so offline ink is listed) and this visit's
+  strokes (the pen's store). The summary route (`GET …/ink/summary`) is not used: it has no points, so it cannot draw
+  the rows' pictures, and everything it counts is already in the loaded list. The reader is drawn again only when the
+  set of blocks with ink changes (`useInkMarks`: `useSyncExternalStore` over a string of the blocks), never at each
+  stroke. Ink written before its block changed is a dimmed, dashed row; ink on a block the note no longer has is "Your
+  ink · no longer in the note" and opens where its card stands; at another depth, "not in your note", opening nothing.
+  An ink row has **no Remove**: ink is erased on the note (eraser or lasso). The doors and the count count the rows
+  ("My marks (5)", "5 marks, in reading order"), the doors only once the list has loaded (`doorCount`). On the web a line over the list says "On the web you can read your
+  ink, highlight and write notes. Drawing needs the app on a phone or tablet." **"Show my ink"** is a switch at the foot
+  of My marks over the typed-note field, shown while she has ink in the note (or it is off): off, the note draws none
+  of her ink, cards included (`shownPlan`), and her highlights and typed notes stay; My marks still lists the rows. A
+  pen touching the note, or "Draw with a finger" turned on, turns it on again (`ink/pen/showInk.ts`): an event, never
+  the tools being open, so she can hide her ink with the tools open beside My marks. With the ink hidden, an eraser or
+  lasso touch only shows it (it acts on the next touch, on ink she can see); a pen or highlighter touch writes at once.
+  The switch reports its state on the web (`aria-checked`) and Space toggles it; its hint while off names only what
+  shows the ink on that platform (none on the web). It is each doctor's preference on the device
+  (`prefs.ts`, `skillrx.reader.inkhidden.v1.<doctorId>`; SecureStore in the apps, localStorage on the web), read before
+  the note shows so ink never flashes on and off; turning it holds her reading place. Not a server change. Not built:
+  Rx's line under an ink row ("You wrote a question. This trap answers it") needs handwriting read (no vendor yet).
+  Tests: `marks/inkRows.test.ts`, `ink/pen/showInk.test.ts`, narrative `marks/inkFlow.test.ts`.
+- **App: pen and touch, and the pen across the app (R1-173, behind `EXPO_PUBLIC_PEN`; boards PenTouch and PenAcrossApp,
+  Decision Log D-86).** *Touch* (iOS and Android; the touch machine `ink/pen/touch.ts` and `input.ts`, pure): while the
+  pen hovers over the glass (its hover has begun, not ended, and was heard of within 500 ms: `penHovering`), any other
+  touch that lands is held and does nothing (no ink, no scroll, no press) until it lifts; while the pen is down, the same,
+  as before. "When unsure, scroll": without the device's per-pointer answer (iOS, the web, an older build) a pointer is
+  the pen only by its own report (it landed alone) or the pen's hover where it lands; a pointer reported as the pen
+  beside others is a finger. That rule is on only once the pen's hover has been heard on the note (review H1): where the
+  device gives no per-pointer answer and no hover is heard (an iPad without Pencil hover, Android without the
+  `PointerTool` module), the reported type decides as before R1-173, so a pen beside a resting palm still writes; a
+  touch that starts where the pen was hovering is the pen's own landing and is not taken as a resting hand (`restsAt`,
+  review M2). A finger's stroke under 3 mm (19 dp) across and down, with the pen or highlighter in hand,
+  is thrown away, not saved (`strayDot`). Each time the pen is followed the machine says so (`pen`): on a tablet "Draw
+  with a finger" turns off (`penUsed`; the tools stay open), and the device remembers a pen was used
+  (`prefs.ts`, `skillrx.reader.penseen.v1`, device-wide, SecureStore), so the Aa row reads "Off on this tablet: a pen has
+  been used here. Turn on to draw without one." (`fingerLine`). A phone, or a tablet that has never seen a pen, keeps
+  "One finger draws, two scroll". *Across the app* (phone, tablet and web; the web reads, never writes): My marks has
+  chips All, Ink, Highlights, Notes over the list (`marks/filter.ts`; a lit row puts it back to All); a recall card's
+  back shows her ink on the card's source block under the answer, read-only and as written, "From the note:
+  <section>" (`recall/cardInk.ts`, `inkReads.ts`, `useCardInk`: the note's `GET …/ink` once per topic while recall is
+  open, asked by the recall screen as the card shows; whether a card shows ink is decided at the reveal, so ink that
+  arrives later never pushes the rating buttons down (review M3); with the pen on the source block is read at every
+  size, `useCardSource`), with the card's own "Open in note" going to that
+  paragraph; nothing when the card has no source block or no ink there. A Library part's note rows show a pen and the
+  number of parts of the note with her ink (`library/inkCounts.ts`, `useInkCounts`): today from each opened note's
+  `GET …/ink/summary` (`blocks.length`), three at a time, kept a minute per doctor, asked again when the Library comes
+  back into view, and at once for a note whose ink the server has just kept (the ink saver says so, `save/saved.ts`;
+  review M4: the old count shows until the new one lands, and a note she wrote in is asked about even if a cached list
+  still calls it new); **server change wanted** before
+  the switch comes off: one per-doctor call for every note with ink (for example `GET /v1/learning/ink/topics` →
+  `{ topics: [{ topic, blocks }] }`, from `ink_strokes` grouped by topic and block, counting what shows), so a part of
+  many read notes is one call. Today shows no ink (checked by the narrative test). Search for handwriting waits on the
+  handwriting-to-text decision. Margin notes (their rows, chips and the card's margin note): R1-174, below.
+  Tests: `ink/pen/touch.test.ts`, `ink/pen/input.test.ts`, `marks/filter.test.ts`, `recall/cardInk.test.ts`,
+  `library/inkCounts.test.ts`, narrative `ink/acrossFlow.test.ts`.
+- **App: margin notes (R1-174, behind `EXPO_PUBLIC_PEN`; pen margin boards Main, MarginPortrait, MarginPhone,
+  MarginPhoneOpen, MarginWeb, Decision Log D-86; server R1-183).** *Writing* (a tablet only; phones have no margin): a
+  pen or highlighter stroke that starts outside the column, beside a block and on no block's ink origin (a wide table
+  running into the margin keeps its own ink), is a margin note: its block is the block whose ROW holds the start's
+  height (a row is the block's whole view in the column, the space under it included, so a gap is the block above's;
+  above the first block, the first), x from that column edge, y from the row's top, `side` set, bounds
+  `inkMarginBounds(side, column width)`, no `blockWidths` entry (`ink/pen/margin.ts` `marginOf`, `commit.ts`,
+  `stroke.ts`). A stroke starting in the column is column ink as before. While the tools are out the margins show faint
+  lines (every 27 px of the note, 40 from the view's edge to 24 short of the column, where at least 48 px are left;
+  `pen/MarginRules.tsx`: one strip per side in the pen's surface, plain one-pixel views, only round the screen, never a
+  canvas or a strip per block), one hint line under the docked bar where a margin is wide enough to write in ("Write anywhere, the margins too. A margin note sticks to the paragraph beside it."), and the
+  block a margin stroke is being written beside shows a thin teal line at its edge. *Reading* (phone, tablet, web): the
+  plan puts a fitting stroke with a side in `margin` by block, never in a card or over the words, at any frame and on
+  the web (`inkFrameMatters`; a changed block dims it with Delete and Keep it, as any ink; a stale list cards it). Each
+  block's row layer (`ink/MarginInk.tsx`, laid over `BlockView`) draws a side's notes at their distance from the column
+  edge and the block's top where the seam's margin (`ReaderLayout.marginLeft`, `marginRight`, the room beside the
+  column inside the note's view) holds the side's whole reach (a note that runs across the column also needs the far
+  margin to hold its part there); else that side folds into a tab at the paragraph's right edge, beside its first line
+  (at the left edge when only the left side folds beside a right note in place) (`ink/margin.ts` `foldMargin`); a phone
+  folds all. The tab opens, on a
+  tablet and the web, a card under it: "Margin note", the ink as written, why it is folded (upright: "Written on this
+  tablet held sideways. Turn it to see it in the margin." only for ink written on a tablet of this platform, else the
+  other-frames tablet line), Edit with the pen (a tablet: opens the tools and shows that block's notes in place,
+  unfolded and moved just onto the screen with the page behind them, while the tools are out, so the eraser and the
+  lasso reach them; they fold again when the tools close) and Close (focus goes back to the tab); on
+  a phone, the sheet: the paragraph's first words, the ink, "Written on your tablet, <day>. Phones show margin notes
+  here; the pen writes margin notes on a tablet.", Next note (the next folded note in the note's order, round) and Done.
+  The web shows notes in place read-only, with "Written on your tablet" under the pointer or the keyboard's focus; only
+  the note's part in the margin takes the pointer, so words under an arrow stay clickable. A screen reader hears a note
+  in place as "Your margin note. Written on your tablet". With the tools out, a pen tap on a tab opens it. An open note
+  that unfolds (the tablet turned) closes. *Across*: the eraser and the lasso meet the notes standing in place (never
+  a folded one, except the block opened with Edit with the pen: `marginInPlace`); My marks lists a block's margin notes as
+  their own row, "Margin note · <section>" (`ink:margin:<block>`), after its ink on the page and in the Ink chip; a
+  recall card's back and every as-written preview place a note beside the column it was written at (`placeLine` →
+  `placeMargin` at `frame.width`); the Library's count is of parts with ink (the summary's `strokes` already include
+  `margin`). *Saving*: a 400 on a change is final as any 4xx (the queue never blocks); one carrying a side is logged
+  `READER_PEN_MARGIN_REFUSED` too: what a core from before R1-183 answers. Deploy the core with R1-183 first; **no pen-on
+  app build from before R1-174 goes past staging** (it reads a margin note as column ink and would draw a right note
+  over the paragraph's words at the same frame). Tests: `ink/margin.test.ts`, `ink/pen/margin.test.ts`,
+  `marks/inkRows.test.ts`, `packages/ui` `readerLayout.test.ts`, narrative `ink/marginFlow.test.ts` (write in the
+  right margin → saved with its side → beside its block upright, folded, on a phone and the web → My marks → erased;
+  and an older core's 400).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
@@ -549,10 +1123,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   otherwise). The marks are not compared with the answer's marks: the record is the doctor's own data. Rx's line
   for a mark (`label`) is kept only with `origin: rx`, trimmed; an empty one is not kept.
 - **Limits.** 300 highlights in one note for one doctor (`HIGHLIGHTS_PER_TOPIC_MAX`), 20 marks a call. Never an
-  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights that
+  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights her
+  eraser hid are not counted (Pen part 5b). Highlights that
   no longer fit are not counted (they are not drawn, and there is no screen yet to remove them from): content is
-  asked which those are only when the write finds the note near its limit. 60 keeps and removals a minute for one
-  doctor (`RATE_LIMITED`). The Undo of a call the server has is never refused for it; an Undo of an id it has never
+  asked which those are only when the write finds the note near its limit. Rate: ink's weighted bucket, each mark kept
+  and each removal costing as one ink change (100; 30,000 a minute, burst 300,000; Pen plan N-M6), so the pen's
+  queued word marks flush at the pace its strokes do (`RATE_LIMITED`, `retryAfterSeconds: 60`). The Undo of a call the server has is never refused for it; an Undo of an id it has never
   seen writes a record, so that one is counted.
 - **Concurrency.** Every keep, Undo and removal of one doctor runs under their advisory lock (namespace 2401), so
   the limit, "already there" and "sent before" are still true when the rows are written. The call's record is
@@ -666,6 +1242,62 @@ doctor has scrolled; then saves it (debounced, and at once on close, tab hidden 
 on the device until the server answers; and shows the server's verdict and the explanation. "Still confused?" is
 offered once `misses` on a question reaches two.
 
+**Listen in the reader** (R1-161, app part 1 of R1-25; boards Listen*, D-50; `apps/learner/src/reader/listen/`). Off
+unless the build sets `EXPO_PUBLIC_LISTEN=1` (staging; production once R1-162 merges and P2b's gate passes). The reader bar's Listen
+(Listen · Contents · Aa) starts at the first sentence of the first block whose top is in the reading area, never at a
+section the doctor scrolled past; a section in view that is not recorded passes on to the next recorded one ("This part
+isn't recorded yet" when none is). It reads content's manifest (`GET /v1/topics/:slug/listen`, again when the note's
+version changes) and plays each recorded section's file in turn to the note's end; the sentence being said is tinted
+(also inside marks and highlights, on headings, and on a case's later steps and reveals) and the page follows it until
+the doctor scrolls away ("Back to the reading line"); with reduced motion it steps, never glides. **Holds:** at a quick
+check the voice pauses and the check is answered on screen as ever (spoken answers are P5). A case's reveal (`reveals` /
+`reveal` on the manifest's sentence) is never said before the doctor's turn: the voice waits just before it until its
+question is answered (the voice then goes on by itself) or play is pressed; no time update and no ±15 s crosses an open
+reveal, and a skip back into one lands at its start. When the voice says a reveal, "What happened next" opens on screen.
+Rx's strip taking the phone's foot pauses the voice (one voice at a time). Ask on the player opens Ask Rx on the
+sentence just read, with its `RxAnchor`.
+
+**Listen in the reader, part 2** (R1-162; boards ListenCheck*, ListenStates2, D-50). *The meter:* while the voice
+plays, the reader's beats are billing's `listen` beats at the block being said, by the clock with no "moved lately"
+rule (`meter/beat.ts`); the seconds of one kind go as their own beat before the other kind counts. When the topic
+meter's `warnInSeconds` is 0, Rx says "five minutes left" once a reading day (the phrases file's `fiveLeft` when it is
+recorded; the bar's line "You have five minutes of free reading left today." always; the day is kept on the device).
+At the limit the voice stops where the server's `listenStop` says (`listen/stop.ts`: the end of the block, or of its
+section), says `limit` when recorded, and Listen ends on its limit card (Back to Today | See plans); the page following
+the voice does not open the plans meanwhile. *Checks:* at a quick check the bar becomes the check's bar (Rx's line ·
+Skip · Show answer · Stop listening); Rx reads the question's own file (`stem`) when it is recorded. A tap answers it
+as in reading (Sure / Guess). A spoken answer would be said back (`confirm.<key>`, "B, colonoscopy?" · Yes | Not what I
+said; two misses and the question waits in the note) and sent as `source: voice`, `confidence: unasked`; **no speech
+recogniser is installed**, so the recogniser port (`listen/speech/port.ts`) is bound to the "not available" adapter
+and every check is answered by tap ("Tap your answer. I'll wait."). After an answer Rx says `right` or `wrong.<key>`
+and reads on. Show answer shows the right option in the bar, records nothing, and waits for play. *Resume:* the place is
+saved (`PUT …/listen-place`) at each section change, about every 30 s, on pause, stop and background, with `finished`
+at the end of the last section; the note's top offers "Resume listening from <section>" from `state.listening`, and a
+tap listens on from that sentence (its section's first when the sentence is gone). *The end:* "That's the note", the
+minutes listened (the device's count, v2 L8) and the checks right of the checks the voice asked, Back to Today | Finish
+topic (the finish accepts the listen place). Not yet: the lock screen and screen-off play, a recogniser, Watch later (P6),
+Today's resume line (P7), the "spoken" label and "Heard" mark on the question card.
+
+*After review (R1-162):* a beat that failed is sent again on every tick, also across a change of kind (`meterTick`), and
+listen seconds count by the wall clock between ticks (a hidden tab's throttled timers), capped at the server's 60 s a
+beat. The stop mirrors the server's `mayRecordAtListen`: the later of the stop block (or, with `section`, the end of its
+section) and the furthest block reached; while Listen is on or its limit card stands, the page stays as it was laid out
+when Listen began (the whole note, if no limit was reached yet), growing only to that stop and the block the voice was
+in, so it never cuts what was said or jumps; the limit card is the only end then (the reader's own stop and See plans
+step aside, their room kept). While Listen is on or its limit card stands, the
+plans never open by themselves: a limit or a 402 (a listen-place save, a position save, an answer) ends Listen on its
+limit card ("…stopped at the end of this section", or "…of this paragraph" under the default block rule), which offers
+See plans. An answer given while listening never opens the reading explanation; the bar says the verdict with its
+takeaway ("Right. <first memory cue>" / "Not quite: it's B. <why it's right>"), and "See why" on the card opens it as when
+reading. Show answer closes that question for answering in this visit. The bar reads "Listening" with a pause control
+while Rx speaks (a phrase, a stem, a verdict); pause stops Rx and the voice then waits for play. Nothing is saved before
+the first sentence has played; in the last free minutes the place is saved at every block. "Resume listening" shows
+"<section> · N min left" (the reader head's figure, one source) at the note's top and, when the note opens further down, over the foot. Listen's end card
+replaces the note's own end block (its room kept, so the page does not move); a scroll at the note's foot with the line
+below the reading line is the page's, so "Back to the reading line" does not flash before the end. The end card shows a failed Finish with Try again, honours a topic finished before, and can be
+closed. "N minutes listened" is counted on the device per note across visits (reset when Listen starts from the top);
+"N of M checks right" counts the note's answers to the checks the voice asks, including answers given before Listen.
+
 **A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
 phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
 stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's
@@ -677,6 +1309,7 @@ stand at 34 and a box's lines are 322 wide (a pearl or a mnemonic has no right e
 note's right edge, 336 wide); a grid table gives its first column the one pixel its cell padding lacks
 (`firstColumnShort`), and chooses cards or a grid against the wider frame. What is drawn inside another box (a quick
 check in a case's step) fills no lane and keeps its own padding (`InsideBox`).
+A table drawn outside the reader (Search's opened result, Library › Saved's pane: `SectionWords`) is given the width it has (`TableView` `room`): no lane, no wider frame, so it fits there or scrolls sideways with the reader's fade and "Swipe for more"; cards or a grid are still chosen by the window's class (R1-148).
 A box fills the lane, so its margin mark is drawn inside it, at the right end of its label line (`BoxLabel`,
 `markInBox`: pearl, trap, India, mnemonic, summary, case, algorithm); beside plain text, a list or a table's title the
 mark stays in the lane. Rx's ring follows the box (3 px outside its edge, the number on the box's left edge; on a
@@ -684,11 +1317,86 @@ phone a pearl or a mnemonic on its rule takes the same 3 px ring, so the number 
 screen's edge; a list keeps its 6 px). On a
 tablet and the web nothing changes: there is no lane, the gutter holds the marks, and a box keeps the column's width
 and its own padding. Known: a table with no title line and a quick check keep their mark in the lane, where it meets
-the frame's edge (no note has a marked one today; the design thread has the rule for when one does); Rx's number on
-marked words is still drawn in the line, before the words, not in the lane (rule 2's second half, the next item); the
+the frame's edge (no note has a marked one today; the design thread has the rule for when one does); the
 looks of the boxes (a trap's rule, India's tint) stay as built (the board drew plain cards only to show edges and
 words: design pass); on Android a touch in the 20 to 34 strip of a moved block lands outside the column's own view
 (not checked on a device; pictures have moved the same way since they were built).
+
+**Rx's number stands beside the note** (R1-79; board ReaderLayout rule 2, and the design thread's ruling of 14 Dec
+2026 that makes it one rule at every size; `rx/lane.ts`, `rx/useLane.ts`, `RxMarkStart`, `rx/useMarkLines.ts`,
+`RxLaneNumbers`). No number is drawn inside a line of the note. Each block measures where its marks' first lines are
+against its own top, each time it is laid out. Beside plain text and a list, and beside a box on a tablet and the web,
+the number is 16 across in the mark lane, 21 left of the words, level with the first marked line; where the reader's
+own tick or dot has that place it steps down under the number (`markDrop`). On a phone a box fills the lane, so the
+number is 18 across in 2 px of the page's colour, centred on the box's left edge, as on a ring, and under the numbers
+of the box's own ring when Rx marks the box whole as well (`ringFoot`). Two numbers on one line: the second goes under
+the first; numbers never overlap each other or the reader's mark. A tap on a number makes it the step Rx shows, and a
+screen reader hears it with the words it marks ("Rx's mark 2, “salmon rash”: show this step"). A mark begins at its
+first word: a range that opens on a space is cut there (`cutSpans`). **How the line is found differs by platform.** On
+the web the line carries an anchor that takes no room, a run of its own holding a word joiner, which stays on the line
+of the mark's first word and is measured as an element. In the apps a run inside a text is not a view and cannot be
+measured (nor can a view put inside one: the new renderer answers zero), so the text that holds the part reports its
+lines (`onTextLayout`), the mark's line is found by counting characters (`startsOf`, `lineOf`), and that is added to
+the text's own place on screen; the same measure lets Rx bring the mark itself to the reading line in the apps, where
+it used to fall back to the block. Known: **the apps' path is written from the platform's documented behaviour and
+has not run on a device**; until it has, a number missing or a line off in the apps is the first thing to check. In
+the apps a mark on words of a heading or of an algorithm's step (`Anchored`, a run inside its caller's text) has its
+tint and line but no number beside it. On Android the number is outside its block's own view, as a margin mark is.
+
+**The note keeps its width when a panel opens** (R1-81; board ReaderLayout rule 3; `packages/ui/src/readerLayout.ts`,
+`SideSlot.tsx`, `readerMove.ts`). The reader's frame is the layout seam's (`readerLayoutFor`, now in its own file
+beside `layout.ts`). A panel beside the note (an explanation, or Ask Rx) is never given more than the full column
+leaves: the column stays 600 on a tablet and 680 on the web, so no line of the note is wrapped again when a panel opens
+or closes, and the doctor does not lose her line. What moves is the column: with no panel it is centred in the room
+right of the section list (at 407 of 1194, at 520 of 1440); with a panel open the list gives way and the note is
+centred in what is left (at 132 beside an explanation and at 77 beside Ask Rx at 1194; at 160 beside Ask Rx at 1440).
+The list stays beside an open panel only where the list, the full column and the panel all fit: the web from 1420 wide
+with an explanation (the note at 330 of 1440) and from 1480 with Ask Rx; no tablet. While the list is away the top
+bar's Contents button opens it as the drawer. There is no 48 rail any more (`SectionsRail` is gone). One line for
+the list and every panel (the design thread's rulings of 14 Dec 2026; no board draws these widths): a tablet under
+1000 wide has nothing beside the note, and an explanation and Ask Rx both open as the sheet there (an explanation was
+a panel from 900, beside a narrowed note); the web has its panels at every width. From 1000 an explanation's panel is
+always the drawn 330 (380 on the web). Ask Rx's 440 does not fit beside the full column on a tablet 1000 to 1103
+wide: its panel is then the window less 664 (336 to 439), never the note. The list, the note and the panel move
+together in one movement of 250 ms (`READER_MOVE`): each side slot's width moves and what it holds keeps its full
+width and slides with it, and the top bar's title and its width move with the column (`useReaderMoved`). The movement
+is only for a panel opening or closing: a window resized or turned is a cut (`useReaderCut`; a panel that becomes the
+sheet there is gone at once), and so is every change where the doctor has asked for less motion (`useReducedMotion`,
+one hook now for the Rx mark, the pill and the frame); a cut is made before the frame is painted. While a slot slides
+away it takes no touch and no key (`inert` on the web) and a screen reader skips it; if the keyboard was in it, it
+goes back to what opened the panel ("See why"), and where that is gone the note takes it as before. When one panel
+takes another's place (an explanation and Ask Rx) the new one fills the slot while it narrows, and is uncovered as it
+widens. The trust line is drawn in the note only where the
+window has no list beside the note at all (`listBeside`), so it does not come and go with a panel. Known: a table wider than the column still changes width when a panel opens (`wideWidth` is the room
+the panel leaves; wanted later: it keeps its columns and scrolls sideways in a narrower frame); Ask Rx's panel between
+336 and 439 wide has no board (the design thread has seen 360, 386 and 416); not run on a device.
+
+**The Contents list and its one button** (R1-82; board ReaderLayout rule 4, D-50; `SectionList.tsx`, `SectionRow.tsx`,
+`SectionMark.tsx`, `ReaderTopBar.tsx`, `packages/ui/src/ReaderScreen.tsx`). "In this note" is the note's sections on
+a short rail: one solid teal dot where the doctor is, an outlined tick on a section she has read, a ring
+(`reader.ring`, 3:1 on the page) on one ahead. Under each title, in the small text: "Read", "You are here" or the
+section's minutes, and in amber "1 check missed" for a quick check she answered wrongly there (`sectionMisses`).
+Every title has one weight and wraps, and the line under it is always one line, so no row changes height as she
+reads on: where the state and the amber count do not fit together (a 220 list, "You are here"), the count stands
+alone (the dot and the tint say where she is; the row's spoken name still says both). The row she is in stands on
+the teal tint and is kept in view, as she reads on and whenever the list is laid out again (it comes back, the drawer
+opens, Sources opens); a row the keyboard is on takes a teal ring. "My marks" shows no number when there are none. No wall stands between
+the list and the note. The rows scroll; at the foot, pinned, are "My marks" with its count and "Sources" with its
+count. Sources opens in place (its chevron turns down; a second tap closes it): who reviewed the note and when, the
+book with its chapter, then each guideline. Open, it takes at most half the list's height and scrolls inside itself,
+so My marks never leaves view; it is closed at the start of every note. The trust line under the note's title is
+drawn only where no list stands beside the note (`listBeside`): a phone, a tablet held upright, and a list put away.
+The top bar has ONE Contents button, beside Aa (`readerLayoutFor(...).contents`): where the list can stand beside
+the column (`toggle`) it puts the list away and brings it back, lit while the list shows, in the same 250 ms movement
+as a panel (a cut with reduced motion), and the choice is kept on the device (`prefs.ts`, `useListHidden`); the line
+she is reading stays where it is (`keepInView`). Where it cannot (`drawer`: a tablet held upright, or while an open
+panel has the list's room) it opens the same rows as the Contents drawer: from the right when upright, from the left
+over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. A
+phone has no button (`none`). Readings the board does not draw are the design thread's of 14 Dec 2026, not Benson's
+(`reviews/links-pen-listen-clip-plan-v2.md`, foot). Under an answer of Rx's, "Ask next" keeps its chips beside the
+label where they all fit; where they do not, the label takes its own line and the chips start at the left edge under
+it (`rx/AskNext.tsx`). Known: the foot's rows have no pen or book picture (the app has no icon set; not required);
+the list's choice is read with the theme in the apps and has not run on a device.
 
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
@@ -714,10 +1422,38 @@ changed". The frame is the layout seam's (`readerLayoutFor(...).rx`): sheet, 440
 no count and decides no limit: the field goes off when the server's `left` is 0 as a conversation opens, and
 `RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
 
+**Ask Rx opened from Search** (R1-83; D-76, option A; boards AskSearchOpen*, AskSearchAnswer*, AskSearchTap,
+AskSearchStates; `apps/learner/src/reader/rx/search/*`, placed in Search by `src/search`). Rx sums up a search only
+when she taps the row "Ask Rx about “…”" in the short answer's slot: that tap is an ordinary ask with no `topic`
+(`POST /v1/rx/ask`, counted as one of the day's 30 when it answers), and its answer is drawn in the slot, her words
+marked, with its sections as chips and "Only from your notes. Tap a section to open it.". If it could not answer the
+row stays, with "Rx couldn’t sum this up just now. Tap to try again."; with `left` 0 from `GET /v1/rx/today` (or the
+server's `RX_DAILY_LIMIT`) the row gives way to the day-used line. Searching is never limited. "Ask Rx a follow-up"
+opens the same Ask Rx layer the reader uses, over Search (the app's light surface): a phone's high sheet; an upright
+tablet's sheet held 96 from the top and as tall as the thread; on a tablet on its side and the web, Search's second
+pane in place of the preview. Its first turn is the short answer, word for word, under "From your search" (the same
+`askId`, so the first follow-up names it as `parentId`). With no note there is nothing to light: no numbers, Show
+me, Check me or Keep; sources are grouped by note, "From <note>" over that note's chips; the reading list names each
+section's note. Every answer that does not arrive reads as busy (an `unavailable` ask, a lost parent, a failed
+search); the reader's "the note was updated" lines never show here. A new search is a new thread (`useSearchRx`
+stops an ask still being read, so it does not count); closing the layer, a result, a note visited from a chip and a
+resize keep it; leaving Search drops it. Pure rules in `searchThread.ts` (15 tests).
+
+**Concept links in the reader** (R1-84; R1-20 part 1; boards LinkPeek*, LinkOpened*, LinkBack*, LinkStates, D-50;
+`apps/learner/src/reader/concepts/*`). A run with `concept` is a link only when the note read lists that concept in
+`TopicRead.concepts` (its home is live); otherwise it is plain text. Her standing (`TopicLearningState.concepts`) decides
+the look (a double underline and an amber dot from two misses), the record line, and the second button: "Go to section"
+when `here`, none when `homeInYourBook` is false, "Opens tomorrow" with See plans when `opensNow` is false, "Open in note"
+off offline, else "Open in note". With no standing yet the concept reads as new and open. "Open in note" pushes the home
+note at `home.block` with `from` (this note's title) and `depth`; the home note tints that block for a moment and its pill
+goes back. "Go to section" keeps where she was (the block at the top) on a stack of five and scrolls to the home block.
+The peek itself reads nothing from the server and is always free; the server decides what opens.
+
 **Show me** (R1-48; ADR-0009 section 6a; boards Rx2ShowPhone, Rx2ShowPortrait, Rx2ShowTablet; `reader/rx/showMe.ts`,
 `useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
 answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and
-the mark's number where the mark begins (`RxMarked`, `RxNoteNumber`). Marks may overlap (a quote inside a marked
+the mark's number beside the note, level with the line the mark begins on (`RxMarked`; "Rx's number stands beside
+the note", above). Marks may overlap (a quote inside a marked
 cell): the runs are cut at every edge and each mark keeps its own number and words (`cutSpans`). **Words keep the
 line; whole things get a ring** (R1-56; D-54; boards RxBlockRowPhone, RxBlockTablePhone, RxBlockTablePortrait,
 RxBlockRowTablet, RxBlockListWeb, RxBlockStates; `splitMarks`, `ring.ts`, `RxRing`). A mark on a whole table row, a
@@ -849,8 +1585,24 @@ other sheets do. On the web the tab in the note is a 44 px box (the web knows no
 Android, Back closes My marks. **Known limits:** a held removal is not sent if the app is killed or the browser tab
 closed while its toast is up (the toast waits while the pointer or the keyboard is on it), so the mark is there next
 time; a failure of the removal sent as the doctor leaves the note is not said; a highlight on a block type with no
-name here (a question) reads "The note has changed here". **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
-typed notes ("Your ink", "Your note", the "Note on …" field, the "Show my ink" switch), "Watch later", the doctor's own
+name here (a question) reads "The note has changed here". **Typed notes in the app (R1-158; `reader/notes/*`, `marks/NoteField.tsx`):** My marks lists her
+typed notes (`routes.notes`) among the marks, each after the marks of its section, as "Your note · <section>" over her
+words in the ink colour (the part before the first heading goes by the note's title; a note under a changed heading or
+a gone section adds "from an earlier version" and is dashed; a gone one opens nothing). The foot holds the field "Note
+on <section in view>…" with a round send (Enter sends on the web); a new note is a client uuid at step 1 on the
+section in view and the version on screen; a send again of the same words on the same section keeps its uuid, so a
+lost reply never makes a second note. Control characters other than line breaks and tabs are stripped before it goes.
+A saved note's row is scrolled to and lit once. Not kept: her words stay with "Couldn't save your note. Try again.",
+"This note can't be saved as written." (`VALIDATION_FAILED`), or the limit line at 200 (muted). The field waits until
+her notes are listed; a failed listing says "Couldn't load your typed notes." over it with Try again, and the
+highlights still show. Remove deletes at once with Undo, which sends her words on the version and section she wrote
+them on (so a note "from an earlier version" comes back as one) with the next step, back in its old place; a note whose
+delete is on its way is left out of any listing, and a Remove on a note whose Undo is on its way waits for it. 409
+`CONFLICT` or 404 reloads the list. In the note each note is a card ("Your note", grey left rule) after its section's last shown block, or at the
+head's foot when the note opens with a heading; on a phone the card runs into the mark lane as a boxed block does, and
+its words cannot be selected. Editing a note is not on the boards and not built.
+**Not built** (each comes with its own feature, and has no row or control here yet): handwriting ("Your ink", the
+"Show my ink" switch), "Watch later" in My marks (its server part is R1-25 P6, below), the doctor's own
 highlighter of the pen (Highlight in the selection pill is built, below), My marks across notes, and the new reader
 layout the boards draw round it (one Contents button, the list that gives way).
 
@@ -991,6 +1743,35 @@ goes to the part of the note at the top of the view (`focusNoteIfLost`), so Tab 
 Rx's tag keeps inside the picture as in the note: above the pin near the picture's lower edge or the room's. **Not built:** "More" under an answer (it waits for a board of the open menu).
 **Known:** a lit legend row can sit under the strip on a short tablet on its side; while a part plays, its row in the
 answer still draws a play triangle and a tap starts it again (pause is not offered there).
+
+**A video that plays only a part (R1-159; ADR-0027, plan F; boards ClipPhone, ClipEndPhone, ClipPlayingPhone,
+ClipPortrait, ClipTablet, ClipWeb, ClipStates; `video/videoPart.ts`, `useClip.ts`, `VideoEndCard`, `VideoNotice`,
+`ResumeChoice`).** The app says it knows parts (`parts: true` on play, `parts=1` on the poster); `VIDEO_NEEDS_UPDATE`
+reads "Update the app to play this clip." The block's `part` draws the meta: a clip of our own (Stream) is its own video
+("Clip · 1:08 · from a 48 min lecture · captions and transcript", chapters under "In this clip"); a YouTube part says
+"Plays 12:40 to 13:48 · of a 48 min lecture · YouTube, may show ads" and "Only this part was checked for your note.",
+its poster's corner "Plays 12:40 to 13:48", and the player's start and end come from `hostRange`. Chapters, play links,
+Rx's range and the transcript stay in the part's own time. At the part's end our card takes the player's place
+("That's the part for this section.", Replay | Keep reading). A YouTube part scrubbed outside shows "Outside the checked
+part." with "Back to 12:40" (its time comes from the embed's own postMessage reports, web and native). A part of 2
+minutes or more left part-way offers "Start again" | "Resume 1:20" (kept while the app runs, not across launches).
+Offline a part keeps its poster with "Offline. Plays when you're online." and Try again; a failed grant says "This
+clip won't play right now." A play link playing a part's range reads "Playing 0:12–0:40" (a YouTube part's in the
+lecture's time, as its player and board ClipPlayingPhone show); it goes back to "Play" when the range stops, the
+player pauses, the part ends or the block goes. ← → move a clip 5 s on the web, Space pauses, C captions, T the
+transcript, F full screen, and a hint row under the credit says so (board ClipWeb). Rx's "Whole video" reads "Whole
+clip". A whole video is unchanged.
+
+Decided on review (code review 1H 4M 6L, UX pass U1–U7): the end card shows only at the PART's end (near `part.to` on
+YouTube, the clip's end on Stream; `clipFlow.ts`, tested as a story in `clipFlow.test.ts`). A YouTube part's embed
+always ends at `part.to`; a play link's or Rx's range that ends earlier is paused by the app (the IFrame API's
+`pauseVideo`, `tubeRange`), as a Stream clip pauses, and keeps the resume point. A new play changes nothing on screen
+until its grant arrives, so Replay keeps the card till then. Rx's clip card ends a part on the same card. The resume
+point is keyed by note and block. "Start again" | "Resume 1:20" sit in a row under the poster, which is then a picture
+with no play button. The end card and the amber rows are said as they appear on every platform, and focus moves to
+Replay. The embed's messages are heard only from YouTube's frame at `https://www.youtube-nocookie.com`, and spoken only
+to it. A play link brings its player into view only when it is not already wholly in view (`playerOffset`). A YouTube
+part carries its credit line under the checked line. The offline row shows only over the poster.
 
 **Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
 `reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected

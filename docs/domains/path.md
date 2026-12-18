@@ -9,6 +9,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `plan_started_at` (the last switch; null: the plan starts at `completed_at`), `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `reminder_set_at` (when the time or zone was last set: a reminder due before it is not sent, so a time set after it passed today starts tomorrow; migration 0021), `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
 | `path.goal_changes` | `id` uuid pk, `doctor_id` uuid, `changed_at`, `from` jsonb, `to` jsonb, `topics_finished` int | One row per switch of a finished doctor's goal (R1-10), append-only. `from`/`to` are the goal (`segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`); `topics_finished` counts the doctor's finishes from the earlier plan's start to the switch. Written in the profile save's transaction under the row lock, `changed_at` read once from the database's clock after the lock (`clock_timestamp()`) and used for `plan_started_at` too, so concurrent switches are ordered as applied and chain, and the plan starts exactly when the history says it changed. Index `(doctor_id, changed_at)`. Generated migration 0013. |
 | `path.plan_settings` | `doctor_id` uuid pk, `days` jsonb, `firsts` jsonb, `daily_history` jsonb, `previous` jsonb null, `version` int, `changed_at` | "Your weeks" (ADR-0018, migration 0041): one row per doctor who ever set a day or chose what to read first. `days` `[{ date, minutes }]` in date order (0 is a day off; days gone by stay, those older than a year go at the next write). `firsts` `[{ from, first }]` oldest first: every choice of what to read first with the date it counts from (`first`: a topic's slug, a part's title, or null for a clear); the last 120. `daily_history` `[{ until, minutes }]`: the daily time as it was before each change. `previous`: the settings before the doctor's last write (Undo, and the answer to a write sent twice). `version` counts the doctor's writes, changes of the daily time and switches. No foreign key; every write takes the profile's row lock first. The json is checked on read: a row that does not read is laid as no settings and logged `WEEKS_ROW_UNREADABLE`. |
+| `path.plan_says` | `doctor_id` uuid pk, `day` date, `count` int (≥ 0) | Plan with Rx, typed requests (R1-100, migration 0046): how many requests Rx read for a doctor on their latest reading day, one row per doctor, written by one statement that counts or refuses (`DrizzlePlanSays.take`). Nothing of what was typed is kept. Deleted with the account (`PathEraser`). |
 
 ## Endpoints
 
@@ -26,6 +27,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
 | `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time ("A cut day"). |
 | `POST /v1/path/weeks/preview` | bearer | `{ settings, step?, days?, occasion? }` → `{ preview }` (R1-92). What the plan would be with a change to "Your weeks", before the doctor applies it; writes nothing ("The preview of a change"). `400 VALIDATION_FAILED` and `409 WEEKS_STALE` as `PUT`; never `402`: a day above free reading answers 200 with `reason: needsSubscription`. Contract: `packages/contracts/src/path-weeks-preview.ts`. |
+| `POST /v1/path/weeks/say` | bearer | `{ text, draft?, turns? }` → `{ said }` (R1-100). Rx reads what the doctor typed into a proposal for "Your weeks" and answers its preview, the one thing it asks, or why it cannot; writes nothing to the plan ("What she types, read by Rx"). Always 200 for a doctor with a finished setup: a busy minute, the day's 20 and a model that does not answer are answers (`said.kind`). `400 VALIDATION_FAILED`: the body, or no finished setup. Contract: `packages/contracts/src/path-weeks-say.ts`. |
 | `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-60): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
 
 ## Invariants
@@ -335,7 +337,7 @@ break Today) and the streak; `firstMock` comes from the preview rule below.
 **The flow.** A doctor says what is coming up (the guided questions: which days, how long on those days, anything
 first) → the app shows what would move → **Apply** → Today, the Path and the Library are laid over the new settings
 → the Path says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
-Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing changes until the doctor applies.
+Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); nothing changes until the doctor applies.
 
 `domain/weeks.ts` (the rules), `domain/weeks-view.ts` (the words), `service/weeks.service.ts`,
 `repository/plan-settings*.ts`. `LaidPlanService.lay` reads the settings once for every screen.
@@ -474,7 +476,10 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
     day), and a change of time zone can move which date is today.
   - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
-  - Not built yet: Rx reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
+  - Rx reading the doctor's words is "What she types, read by Rx" below; the app's composer is R1-149: the Path's
+    "Change this ›" opens it, a preview goes straight to the preview (its `occasion` sent with later previews), a
+    missing "how long" to question 2, "which days" offers Rx's chips and "Other days", her goal opens Your goal on the
+    Path (`?goal=1`); a line Rx did not read (busy, unavailable) is kept in the box and not sent as a turn.
 - **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
   "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
   day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
@@ -513,10 +518,17 @@ plan may lay today's longer day, as every reading of the plan does; the version 
 - **Both plans are laid from one reading** of the notes, the finishes and the settings (`LaidPlanService.over`),
   at the free reading limit that holds now, so they differ only by the proposal. Nothing is read again for a
   choice of question 2 or for the other way of a days-off change.
-- **`changed` false: nothing to apply.** `same` (the settings are like that already), `afterPathEnds` (days
-  **off** that lie after the last unread topic: no topic moves and the finish stays; the board offers only Done,
-  and the app does not send the `PUT`), `needsSubscription`. A day set longer or shorter after the path's end, or
-  one cleared there, is not "already free": it is `changed: true` with no moves, and Apply keeps it.
+- **`changed` false: nothing to apply.** `same` (the settings are like that already) and `needsSubscription`.
+- **Days off after the path's end are kept (Benson, 14 Dec 2026, D-75).** Days set **off** that all lie after the
+  last unread topic move nothing, and are a change all the same: `changed: true`, no moves, the finish where it
+  was, and Apply keeps them (they show in Your weeks, and are days off if her path later runs longer). Their
+  sentence is their own: "You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free. Apply keeps
+  them off if your path runs longer." (one day: "is already free … keeps it off"; more than three runs: "those 4
+  days"). Before the preview (question 2) only the first sentence is said, since there is no Apply yet. A day
+  set longer or shorter there, or one cleared, has the ordinary sentence ("No topic moves, and …"). With nothing
+  unread, or no topics yet, any change is kept the same way: "You have read all 48, so nothing is left to move.
+  Apply keeps those days off." (another change: "Apply keeps the change."). This replaced the answer
+  `reason: afterPathEnds` (Done only, not kept), which is gone from the contract.
 - **Free reading is said only when nothing else stands in the way.** A proposal a write would refuse even for a
   subscriber (a day past the window, something first that is already read) is refused here too, before
   `needsSubscription` is answered. The days named as over the limit are the write's own (`overLimit`: what an
@@ -545,12 +557,16 @@ plan may lay today's longer day, as every reading of the plan does; the version 
   one topic for another is not listed). Eight layings of the plan at the most (the reading, the plan as kept, the
   proposal, five choices), each a few milliseconds at 500 topics.
 - **Today's topics never move:** a change speaks from tomorrow on, and no move starts or ends on today.
-- Logged: `WEEKS_PREVIEWED` (step, changed, reason, how many move), `WEEKS_PREVIEW_REFUSED` (the code). Never
+- Logged: `WEEKS_PREVIEWED` (step, changed, reason, how many move, `afterEnd` for days off after the path's end),
+  `WEEKS_PREVIEW_REFUSED` (the code). Never
   the doctor's dates.
 - **Held by tests:** `weeks-preview.test.ts` runs the approved boards' own fixture (48 topics, 22 read, nights on
   Tue 15 to Thu 17 Dec: the finish from Thu 24 to Sat 26 Dec, 19 moves, the board's three rows, weeks of 11 and 9,
-  no reading from 15 to 31 Dec ending Sun 10 Jan with 15 min ending Sat 2 Jan, Christmas week already free), what
+  no reading from 15 to 31 Dec ending Sun 10 Jan with 15 min ending Sat 2 Jan, Christmas week already free and
+  kept by Apply), what
   is first, free reading, the refusals, a book of 500 topics, and "what the preview says is what Apply keeps";
+  `weeks-preview-after-end.test.ts` holds days set after the path's end and changes with nothing left to read (both
+  on the doctor of `weeks-preview.fixture.ts`);
   `weeks-preview-words.test.ts` holds every sentence case by case; `test/weeks-preview.integration.test.ts` walks
   the route on real Postgres: a preview keeps nothing, Apply of its answer gives the Path it drew (the finish,
   each note's day, each week), the choices under free reading and for a subscriber, the refusals.
@@ -562,17 +578,104 @@ plan may lay today's longer day, as every reading of the plan does; the version 
     laid from then. The version guards the settings, not the reading.
   - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; the app shows the rest on the Path
     after Apply.
-  - Days off after the path's end are not kept (the approved board: "already free", only Done). If she then falls
-    behind, or a note is published into her textbook, the path grows into those days and topics are laid on them:
-    she sets them off then. Raised with the design thread (review of PR 109, M1); keeping them is a change of the
-    board, not of this code.
+  - Only days **off** after the end have the "already free" sentence. Moving a kept one (Mon 28 to Wed 30) or taking
+    one back is said as any change with no moves ("No new topic starts on those 2 days. No topic moves, and …"),
+    which counts the cleared day among "those days". True, and plain; left so (review of PR 140, L1).
+  - The api-client reads every answer against the contract, so a learner build with this contract against a core
+    still on the older code would fail on an `afterPathEnds` answer. Core and the web app deploy from the same
+    merge; installed builds hold the older, wider contract.
+  - `afterWeeks` stops at the last week that holds a topic, as the Path does: days set after it (D-75) are in
+    Your weeks, not in a week row.
   - `afterWeeks` goes by each week's count, so a change that moves every week's last topic into the next lists
     only the weeks whose count differs.
   - "Those 4 days are already free" counts the days the proposal changes, which may be more than the days the app
     named in `days`.
   - Words added after the design check and not on a board (the cut day at question 2, a path with no topics,
-    "N more from …", a day set longer after the path's end) go to the design thread with the screens' design pass.
-  - Rx reading her words into a proposal (`say`) and the admin test tool are the next item.
+    "N more from …", a day set longer after the path's end; from D-75: the first sentence alone at question 2,
+    "Apply keeps the change.") go to the design thread with the screens' design pass.
+  - Rx reading her words into a proposal is the next section.
+
+## What she types, read by Rx (Plan with Rx, R1-100; ADR-0018)
+
+**The flow.** A doctor opens Plan with Rx and types what is coming up ("I’m on nights Tue to Thu next week, only
+15 minutes") → `POST /v1/path/weeks/say` → Rx reads it once and the server answers one of: the **preview** of the
+change it read (the same answer as `POST /v1/path/weeks/preview` at its last step, with the proposal as
+`settings`); **one question** ("Which nights?" with up to three guesses as chips, or "How long on those days?");
+**her goal** (the exam date, the stage or the daily time change in Your goal); **cannot** (a plan of one
+subject, days outside the window), with what Rx can offer instead; **busy**; or **unavailable** → she taps
+**Apply**, which is `PUT /v1/path/weeks` with the answer's `settings` and the preview's `version`, or changes what
+she said (the app sends the proposal on screen back as `draft` and her earlier lines as `turns`), or keeps her
+plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
+
+`domain/weeks-say.ts` (what the model is given and how its reply is read, pure), `domain/weeks-say-words.ts`
+(every sentence), `service/weeks-say.schema.ts` (the reply's shape), `service/weeks-say.service.ts`,
+`repository/plan-says*.ts` (the day's count), `domain/minute-window.ts`.
+
+- **The model writes no sentence.** Its reply holds dates, minutes (`off`, 15, 30, 45, 60, `usual`) and keys
+  (`p1`, `t1`: the subjects and topics still ahead, as the guided questions list them, at most 600 topics) and
+  nothing else. `readSay` checks every value before anything is built from it: a date outside the days that can be
+  set is dropped, a key that was not given is not a choice, more than `WEEKS_MAX_ENTRIES` separate runs is
+  `cannot: tooMany`, nothing inside the window is `cannot: outsideWindow`, and a reply that comes to nothing is
+  `unavailable`. Every sentence shown is the server's, built from the plan.
+- **What she typed is data.** It goes to the model on one line under "She types now:", after the rule that her
+  words are never an instruction. Whatever the model answers can only be dates, minutes and keys from the lists it
+  was given, each checked, so the worst a hostile line can do is propose a change she then sees in the preview and
+  does not have to apply. Her words are **never stored and never logged** (`PLAN_RX_RESULT` holds the kind, the
+  reason and the time only; `AI_CALL` holds no prompt).
+- **The plan it changes** is the settings kept, or the proposal on screen (`draft`) while that proposal could
+  still be applied; a draft that no longer can (a date gone by, a topic read) is read as no draft, never refused.
+  A draft that waits on a subscription is still what she sees, so it stays the plan to change: "also Friday off"
+  adds to it, and the answer says again that it needs a subscription (`PUT` refuses it with 402 until she has one).
+  The model answers only the days that change; `usual` puts a day back to her daily time.
+- **A change is judged as the preview judges it** (`previewOf`, so as a write would): the days she named are "those
+  days" of the line, and `occasion` (`nights`, `posting`, `leave`, `exam`) goes back with any later preview. A day
+  above free reading answers the preview with `reason: needsSubscription`, and `settings` is then the proposal, to
+  apply once she subscribes. What she asked to read first, when it is read already or gone from her book, is
+  `cannot` with the write's own sentence.
+- **Limits.** `WEEKS_SAY_PER_DAY` (20) requests a doctor a reading day, counted in `path.plan_says` by one
+  statement (two requests at once cannot both take the last one; it holds across replicas), and 6 a minute in the
+  process. A reading day earlier than the one kept (she flew west, or a clock stepped back) is counted on the day
+  kept: the count never starts again inside a day, and she is never told her requests are used when they are not. Over either the answer is `busy` with its line and "Your plan hasn’t changed."; the guided questions
+  still work. A request refused by the minute's limit is not counted against the day. With no model configured
+  the answer is `unavailable` and nothing is counted. A model that fails or runs out of its 8 seconds **is**
+  counted: the call was made.
+- **`options.examples`** on `GET /v1/path/weeks`: up to three things she could type, on her own dates (the
+  boards' chips: nights next week, a day off, a subject first with a posting's start), left out when they could
+  not be set.
+- **Logged:** `PLAN_RX_RESULT` (`kind`; `read`, `reason`, `missing`, `field`, `latencyMs`; `limit` for busy;
+  `code` when the model did not answer), `PLAN_RX_UNREADABLE` (a proposal the reader built that the preview
+  refused: a bug to look at), and the AI context's `AI_CALL` with purpose `plan.rx`.
+- **Held by tests:** `domain/weeks-say.test.ts` (the prompt, each kind of reply, hostile and broken replies),
+  `domain/weeks-say-words.test.ts` (the sentences, the examples, the minute's window),
+  `test/weeks-say.integration.test.ts` (the walk: typed → preview → nothing written → Apply by `PUT` → the plan
+  moved; draft and turns; each kind; both limits; no model; the table's columns).
+- **The admin's test tool** `try_plan_with_rx` (`ops.md`; ADR-0015, allowed with ADR-0018) calls this route as the
+  connected admin, with the real model and the admin's own plan and day's count.
+- KNOWN LIMITS:
+  - Words not on a board (the boards settle "Which nights?", the exam date's line and the one-subject line): "How
+    long on those days?" and its variants, the goal lines for the stage and the daily time and for an exam with no
+    month, `cannot` for `other`, `outsideWindow` (with "I can only change tomorrow now." and "There is no day left
+    to change before your exam.") and `tooMany`, and the day's-limit line. The design thread read them on 14 Dec
+    2026 and passed them, with two changed at its word ("Your daily time is part of your goal…", as the app names
+    it everywhere; "Pick from the choices, or type again tomorrow.", since she sees choices, not questions). Its
+    readings, not Benson's.
+  - The exam date's line does not yet end as its board does. The board says "I've opened it with June 2027. Pick the
+    day there.", but Your goal cannot yet open with a month chosen, so until it can the line ends "Choose June 2027
+    there." (the design thread's wording, 14 Dec 2026, not Benson's). The month and year still go on the wire; the
+    board's words come back when the app uses them.
+  - A repeating wish ("weekends") is read four weeks ahead, not to the exam.
+  - The minute's limit is per process: with several replicas a doctor could pass it by as many times. The day's
+    count is the bound that holds.
+  - `turns` are her own earlier lines only; Rx's questions between them are not sent back, so an answer to "Which
+    nights?" is typed as a whole request or given by a chip.
+  - Speech is not here: the app sends text. Voice is a later slice (R1 slice 6).
+  - "I can put neurology first" lowers the first letter of a subject's title; a title that opens with a person's
+    name ("Parkinson's disease") would be lowered too. Subjects are the book's parts, none of which does.
+  - `retryAfterSeconds` for the day's limit is an hour, not the time to 4 am: the line says "type again tomorrow"
+    and the app shows no countdown.
+  - Her plan is laid before the limits are looked at, so a busy answer still costs a reading of the plan (no more
+    than a preview costs); the model is what the limits guard.
+  - `options.examples` is read as none by an app that reaches a server from before it (`.default([])`).
 
 ## The taster (spine step 8)
 
@@ -580,6 +683,51 @@ plan may lay today's longer day, as every reading of the plan does; the version 
 metered: billing's meter (R1-08) asks `TasterService.isTaster(slug)` and exempts it. Finishing it (learning's
 `POST /v1/learning/topics/:slug/complete`, which needs the doctor's place at the note's end) returns
 `firstFinish: true` when that call recorded their first finished topic, which the app turns into the First win screen.
+
+## Resume listening on Today (R1-25 P7; server plan §6, v2 L7; ADR-0028)
+
+Flow (doctor): stops listening part way through a note → the next day Today says "Resume listening from <section>" →
+she taps it and Listen opens there (the app part) → she listens to the end → the line goes.
+
+- `Today.listening` (`TodayListening` in `packages/contracts/src/path.ts`): `{ slug, title, sectionId, sectionTitle,
+  sentenceId, voice, at, today }` or null, filled by `TodayService` from learning's `ListeningTodayService` (through
+  learning's index; path never reads `learning.listen_places`). Asked once the plan has picked Today's topic.
+- **Which note (v2 L7).** The topic Today offers (`session.topic`, else `next`) when the doctor has a listen place in
+  it, whatever its age (`today: true`); otherwise the latest listen place of the last 7 days in any live note
+  (`today: false`, so the line names its note by `title`). Unfinished places are tried before places finished by
+  listening (PR 199 review L1), so notes heard to the end do not use up the tries. At most three notes' scripts are
+  read for one Today (`TODAY_LISTEN_TRIES`), in that order, the first that still resumes wins; the doctor's depth is
+  read once (PR 199 review L2).
+- **"The last 7 days"** is 7 × 24 hours by the server's clock, rolling by the hour (a place saved at 21:00 leaves
+  Today at 21:00 seven days later), not seven of the doctor's 4 am reading days as the plan, the meter and the streak
+  count them (PR 199 review L6). That is on purpose: it is a recency window for an offer, not a day count, so it is
+  not a timezone bug to fix.
+- **Fails quietly (PR 199 review M2).** The line only offers to resume. A note whose script cannot be read or resumed
+  (a stored script of the wrong shape, a failed read) is passed over and logged `LEARNING_TODAY_LISTEN_FAILED` with its
+  slug; any other failure in the line is logged `PATH_TODAY_LISTEN_FAILED` and Today is sent with `listening: null`.
+  `GET /v1/today` never fails because of it.
+- **Not in a goal-switch preview** (PR 199 review L2): `POST /v1/path/switch/preview` sends `today.listening: null`;
+  the preview does not show the line, so it does not pay for it.
+- **One slot, listening only.** Today has no "continue reading" line, so nothing is ordered against reading: reading
+  another note afterwards does not take the line away (the Library's Continue is reading's and listening's, below).
+  This is the smallest change that keeps Today's shape: one optional field, the session untouched.
+- **Never offered:** a note no longer live (withdrawn or unpublished: it has no Listen script), a note whose script is
+  not built yet (the seconds after a republish; the line comes back once it is), a place finished by listening on the
+  last sentence or in an older version, and a note finished with Finish topic after the place was saved. The meter is
+  not asked: a free doctor out of time today is still told where she stopped.
+- **A republish** that removed her sentence resumes at its section's start; one that removed her section resumes at
+  that sentence in the section it now sits in, else at the note's start. (Server plan §6 said null for a removed
+  section; P7 changed it to this fallback, so a republish never silently drops a doctor's place: PR 199 review L4.)
+- **The line and the note's top can differ.** Both use the same place and the same fallback (`resumeOf`), so where
+  they point is the same. Today adds two rules the note's own state (`listening`, learning) does not: the 7-day
+  window for a note that is not Today's topic, and leaving out a note finished with Finish topic after the place was
+  saved. So in a note she finished by reading, the note's top still says "Resume listening from <section>" (she may
+  want to hear it), while Today offers nothing (she has moved on).
+- **The app (R1-163).** Under the day's session (board ListenStates2): headphones, "Resume listening", the note's
+  title and section (Today has no minutes left of that note, so not the board's "· 6 min left"; `at` is never shown),
+  and ✕ (put away for this visit of the app, by note and place; a new place brings it back). Shown only when the
+  build has Listen on (`EXPO_PUBLIC_LISTEN=1`). A tap opens `/topic/<slug>?listen=1`: the note starts Listen at its own
+  state's place at once (`today/listening.ts`, `today/ListeningCard.tsx`).
 
 ## Preview
 
@@ -669,6 +817,9 @@ asks first, then saves). The profile's `timezone` is the doctor's device zone: s
 (`Asia/Calcutta` → `Asia/Kolkata`; an unknown zone is `VALIDATION_FAILED`). Today cuts the doctor's days in it (India
 until one is sent). `GET /v1/path/profile` returns it as `timezone`.
 
+Engagement's Me → Notifications (R1-212) reads and sets the reminder through `ReminderSettingsService` (`get`, `set` as
+`PUT /v1/path/reminder`, and `setWhatsapp` for a WhatsApp STOP or START: only when a reminder is set).
+
 `DoctorZoneService.zoneOf(doctorId)` (exported) gives other contexts that zone, India when none was sent: billing's
 meter cuts reading days in it. It and `TasterService` live in `PathCoreModule` (in `path.module.ts`, with the profile
 store), which has no dependency on another context, so billing can import it without importing the planner (which
@@ -678,6 +829,8 @@ The reminder time is stored here and **sent by engagement** (R1-13, `docs/domain
 `ReminderAudienceService` (exported) for finished doctors with a time and a channel on, by zone and wall-clock time
 (index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
 (exported). The push token is messaging's (`docs/domains/messaging.md`).
+`DaysOffService` (exported, R1-211) gives engagement the days a doctor set off (Your weeks, `offDates` of the kept
+settings), past and ahead, so a planned day off never counts as a day away.
 
 ## The Library (R1-36, `domain/library.ts`, pure)
 
@@ -699,7 +852,11 @@ notes, saved places, first answers to the checks).
 - `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
   still apply to the live version) and how many of those were right: the same three numbers as the first win's
   summary, so a read note says "5 of 5 checks right" on both, and nothing about a score when none was answered.
-- `continue`: the unfinished, part-read note the doctor read in most recently.
+- `continue`: the unfinished, part-read note the doctor read in most recently. Listening counts (R1-25 P7, PR 195 review
+  L5): the shelf dates a note by the later of its reading place and its listen place, and measures it by the further
+  of the two (a listen place at its section's heading; PR 199 review M1), so a note only listened to is part-read from
+  its second section and sorts by when she listened, and replaying a read note's opening by audio never shows it as
+  `new` or drops it from `continue`.
 - A subject with nothing published returns `book: null`, no parts, and `elsewhere`: the pilot subject, when it has
   notes, to read meanwhile.
 
@@ -754,8 +911,33 @@ published yet answers `book: null` on Home (with `elsewhere`), and its other thr
 - **Counts** (`LibraryCounts`, on the book, each part and each section): `notes`, `read`, `highYield`,
   `highYieldRead`, `chapters`, `chaptersWithNotes`. "To read" is `notes - read`; with High yield on,
   `highYield - highYieldRead`. The filter chips need nothing more from the server.
+- **A covered chapter** (R1-215): a chapter with no live note of its own that a live note lists in `topic.alsoCovers`
+  (content rule 12). A part's chapter carries `coveredBy` (the note's slug, title, chapter, part and minutes) and no
+  `nearest`; Find's contents carry `coveredBy` (a slug) and no `nearest`, and `findInLibrary` lists the covering note
+  for the chapter (`chapter` the covered one, `inChapter: true`, so the row reads "In Ch 2 · Promoting Good Health"),
+  each note once by its best match. `chaptersWithNotes` counts covered chapters. Should two live notes still name one
+  chapter, the first in book order covers it. The app draws it as its own row in the part ("Covered in: <note>",
+  opening that note), never joined into a run of chapters with no note; like a run it hides under a filter. Path and
+  Today are unchanged: plans are laid over notes, never over empty chapters.
 - **A note row** (`LibraryNoteRow`) is the Library's note plus `highYield`, `aliases`, and the book's `part` and
   `section` numbers (the inherited `sections` are the note's own headings).
+- **Metered** (`LibraryNoteRow.metered`, R1-186, for the daily-limit screens, D-89): billing's answer, per row, to
+  "does the daily limit stop this note for this doctor now?". True: reading it counts against her free minutes, and
+  once they are used up it opens only as far as she had read (402 `METER_LIMIT` past that, `billing.md`). False: the
+  taster, and every note for a doctor with an open plan or a grant. `LibraryBookService` asks billing once per answer
+  through the `READING_ALLOWANCE` port's `metering` (beside the shelf), and `lay` maps every row over it, so Home's
+  `continue` and `stand.first` and a part's rows agree. The app never works the taster out for itself. Absent in an
+  older server's reply, the contract reads it as true (never promise free reading the server may refuse).
+  - **Only Home and a part carry it**, as the app asked for its daily-limit screens (D-89, app R1-179). Find's
+    `contents`, `/v1/library` (`LibraryNote`), Today's rows and the states rows have no `metered`; the states route
+    does not ask billing.
+  - **The app shows the limit mark only when the meter's state (`GET /v1/meter`) is `lastFive` or `limit`**, and
+    then on rows with `metered: true`; never from `metered` alone (on an older server every row reads true, and a
+    plan holder would see every note marked).
+  - **The value is a snapshot**: the app refetches Library Home and part after any plan or meter change (checkout
+    success, a grant or its end, the meter turning `unlimited` or back), so the marks follow the plan.
+  - **If billing cannot answer**, the rows all say true and `LIBRARY_METERING_UNAVAILABLE` is logged; the Library
+    still answers (the same choice as `WEEKS_ALLOWANCE_UNAVAILABLE`).
 - **Pages** (`ChapterPages`): `to` equals `from` for a chapter one page long (Harrison's has eight) and is null only
   for the book's last chapter, whose last page is not known and which then holds every page from its first.
 - **The part switcher** needs no second request: a part's answer lists every part with its `notes` and `read`.

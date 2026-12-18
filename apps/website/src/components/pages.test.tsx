@@ -9,7 +9,7 @@ import { GetAppPage } from './GetAppPage';
 import { NotFoundPage } from './NotFoundPage';
 import { PlansPage } from './PlansPage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, problems: [] };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, waitlist: false, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, perMonthInr: 499, perDayInr: 17, recommended: false, note: 'Cancel any time' },

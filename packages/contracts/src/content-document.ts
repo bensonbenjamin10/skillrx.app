@@ -5,6 +5,8 @@ import { SegmentId } from './curriculum';
 import { warmupReturnIssues } from './warmup';
 import { mediaIssues } from './content-media-issues';
 import { foldForFind } from './library-fold';
+import { ConceptDecl } from './concepts';
+import { conceptIssues } from './concept-issues';
 
 /** Option keys, in the order shown. */
 export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
@@ -44,6 +46,8 @@ function defineParts(obj: Obj, RichText: typeof AuthoringRichText) {
     tags: z.array(z.string().min(1).max(60)).max(20).default([]),
     /** The blocks that teach this. A wrong pick links back to the first. */
     teaches: z.array(ContentId).min(1).max(10),
+    /** The concepts it tests (R1-20): a doctor's record on a concept is read from her answers to the questions naming it. */
+    concepts: z.array(Slug).min(1).max(5).optional(),
   });
 
   /**
@@ -75,6 +79,8 @@ export const { Question: ReadQuestion, Card: ReadCard, TopicSegment: ReadTopicSe
 /** A note has at most this many other names, each this long at most. */
 export const TOPIC_ALIASES_MAX = 12;
 export const TOPIC_ALIAS_MAX = 60;
+/** The most other chapters one note may cover (`topic.alsoCovers`). */
+export const TOPIC_ALSO_COVERS_MAX = 12;
 
 /**
  * The canonical import format: one JSON document per topic version. It is what the pipeline writes, what an
@@ -100,6 +106,13 @@ export const TopicDocumentShape = z
          * Left out when there are none (an empty list is refused, so one meaning has one hash).
          */
         aliases: z.array(z.string().min(1).max(TOPIC_ALIAS_MAX)).min(1).max(TOPIC_ALIASES_MAX).optional(),
+        /**
+         * Other chapters of the same book this note also covers, by number (Benson, 18 Dec 2026: one note for short related chapters).
+         * The Library and the book's contents show each as covered, opening this note. Not the note's own chapter, no
+         * number twice; each must exist in the book, and no other note may cover it already (checked at import).
+         * Left out when there are none (an empty list is refused, so one meaning has one hash).
+         */
+        alsoCovers: z.array(z.number().int().positive()).min(1).max(TOPIC_ALSO_COVERS_MAX).optional(),
       })
       .strict(),
     source: z
@@ -123,6 +136,11 @@ export const TopicDocumentShape = z
     blocks: z.array(Block).min(1).max(300),
     questions: z.array(Question).max(100).default([]),
     cards: z.array(Card).max(200).default([]),
+    /**
+     * The concepts this note teaches (R1-20, ADR-0025): other notes link them, and the peek shows the definition.
+     * Left out when there are none (an empty list is refused, so one meaning has one hash).
+     */
+    concepts: z.array(ConceptDecl).min(1).max(30).optional(),
   })
   .strict();
 
@@ -188,6 +206,16 @@ function aliasIssues(d: Doc, add: (path: Issue['path'], m: string) => void): voi
   });
 }
 
+/** A covered chapter is another chapter, named once. */
+function coverIssues(d: Doc, add: (path: Issue['path'], m: string) => void): void {
+  const seen = new Set<number>();
+  d.topic.alsoCovers?.forEach((n, i) => {
+    if (n === d.topic.chapter) add(['topic', 'alsoCovers', i], `chapter ${n} is this note's own chapter`);
+    else if (seen.has(n)) add(['topic', 'alsoCovers', i], `chapter ${n} is listed more than once`);
+    seen.add(n);
+  });
+}
+
 /** The cross-reference rules a per-field schema cannot say. Pure; exported for tests. Paths point at the field to fix. */
 export function documentIssues(d: Doc): Issue[] {
   const out: Issue[] = [];
@@ -206,6 +234,7 @@ export function documentIssues(d: Doc): Issue[] {
   if (dupes(d.topic.segments.map((s) => s.segment)).size) add(['topic', 'segments'], 'a segment is listed more than once');
   if (d.source.pages.from < 1) add(['source', 'pages'], 'pages start at 1');
   aliasIssues(d, add);
+  coverIssues(d, add);
 
   d.blocks.forEach((b, i) => {
     b.segments?.forEach((s, j) => !segs.has(s) && add(['blocks', i, 'segments', j], `"${s}" is not one of the topic's segments`));
@@ -254,6 +283,7 @@ export function documentIssues(d: Doc): Issue[] {
   out.push(...warmupReturnIssues(d));
   d.cards.forEach((c, i) => !blockIdx.has(c.sourceBlockId) && add(['cards', i, 'sourceBlockId'], `no block "${c.sourceBlockId}" in this topic`));
   mediaIssues(d, add);
+  conceptIssues(d, add);
   return out;
 }
 

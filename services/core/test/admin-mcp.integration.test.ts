@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'publish_topics', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'check_concepts', 'rebuild_concepts', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx', 'listen_script', 'listen_status', 'record_listen']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -163,6 +163,16 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(retry.structuredContent.view.title).toMatch(/Retry refused passages for every note/);
     const noTopic = await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' });
     expect([noTopic.isError, noTopic.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    // Concept links (R1-20c): the rows of live notes against their documents; a rewrite refuses a note that is not live
+    // before proposing anything, and its Done card shows the rows it wrote (review M2).
+    const rows = await tool(conn.access, 'check_concepts');
+    expect([rows.isError ?? false, rows.structuredContent.view.facts.map((f: Json) => f.label)]).toEqual([false, expect.arrayContaining(['Live notes', 'Concepts taught', 'Links'])]);
+    const notLive = await tool(conn.access, 'rebuild_concepts', { topic: 'no-such-live-topic' });
+    expect([notLive.isError, notLive.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    const rewrite = await tool(conn.access, 'rebuild_concepts', {});
+    expect(rewrite.structuredContent.view.title).toBe('Write the concept links of every live note again');
+    const rewritten = (await tool(conn.access, 'confirm_change', { confirmationId: rewrite.structuredContent.view.confirmationId })).structuredContent.view;
+    expect([rewritten.title, rewritten.after?.facts?.[0]?.label]).toEqual(['Done', 'Live notes']);
     // Reported answers of Rx, read through the admin route with its limit as a query value.
     expect((await tool(conn.access, 'list_rx_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported Rx answers');
     // Trying search and Rx as the admin: the doctor's own routes. No AI key in tests, so search says words only and Rx does not answer.
@@ -176,12 +186,15 @@ describe('an admin connects Claude and runs content work through it', () => {
     // The Library's Find box reads the admin's own Library; this admin has not onboarded, so there is none to look in.
     const find = await tool(conn.access, 'try_library_find', { q: 'pneumonia' });
     expect([find.isError ?? false, find.structuredContent.view.title]).toEqual([false, 'No Library yet']);
+    // Plan with Rx reads the admin's own plan; this admin has none, so nothing is asked of the model or counted.
+    const planned = await tool(conn.access, 'try_plan_with_rx', { text: 'I’m off tomorrow' });
+    expect([planned.isError ?? false, planned.structuredContent.view.title, (await sql`select count(*)::int as n from path.plan_says where doctor_id = ${adminId}`)[0]!.n]).toEqual([false, 'No plan to try this on', 0]);
     const noTopicGiven = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?', block: 'b-1' });
     expect([noTopicGiven.isError, noTopicGiven.structuredContent.view.code]).toEqual([true, 'MCP_BAD_INPUT']);
     // A real ask each time (ADR-0015): never listed as read-only or repeatable, unlike a read.
     const listed = (await mcp(conn.access, 'tools/list')).json.result.tools as Json[];
     const hints = (n: string) => { const a = listed.find((t) => t.name === n)!.annotations; return [a.readOnlyHint, a.idempotentHint]; };
-    expect([hints('try_ask_rx'), hints('try_search')]).toEqual([[false, false], [true, true]]);
+    expect([hints('try_ask_rx'), hints('try_plan_with_rx'), hints('try_search')]).toEqual([[false, false], [false, false], [true, true]]);
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);
@@ -238,6 +251,20 @@ describe('an admin connects Claude and runs content work through it', () => {
     // One live note's index, by slug (a query value, never part of the path).
     const one = await tool(conn.access, 'check_search_index', { topic: slug });
     expect([one.isError ?? false, one.structuredContent.view.facts[0].label]).toEqual([false, 'Live notes indexed']);
+    // What Listen will say (R1-25 P1): read from the live version, nothing recorded; a note that is not live is NOT_FOUND.
+    const said = await tool(conn.access, 'listen_script', { slug, segment: 'pg' });
+    expect([said.isError ?? false, said.structuredContent.view.facts[0].label, said.structuredContent.view.table.columns]).toEqual([false, 'Sections', ['Section', 'Item', 'Kind', 'Says']]);
+    expect(said.structuredContent.view.table.rows.length).toBeGreaterThan(5);
+    const unsaid = await tool(conn.access, 'listen_script', { slug: 'no-such-live-topic' });
+    expect([unsaid.isError, unsaid.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    // Its recordings (R1-25 P2a): no voice is bound in this app, so the card says so; a re-record is previewed, and refused on confirm.
+    const heard = await tool(conn.access, 'listen_status', { slug });
+    expect([heard.isError ?? false, heard.structuredContent.view.facts[0]]).toEqual([false, { label: 'Standard voice', value: 'not bound on this server: nothing is recorded' }]);
+    const rerecord = await tool(conn.access, 'record_listen', { slug });
+    expect([rerecord.structuredContent.view.kind, rerecord.structuredContent.view.title]).toEqual(['confirm', `Try “${slug}”’s failed Listen files again`]);
+    const refused = await tool(conn.access, 'confirm_change', { confirmationId: rerecord.structuredContent.view.confirmationId });
+    expect([refused.structuredContent.view.title, refused.structuredContent.view.notes]).toEqual(['Not done', ['No standard voice is bound on this server.']]);
+    expect((await tool(conn.access, 'listen_status', { slug: 'no-such-live-topic' })).structuredContent.view.code).toBe('NOT_FOUND');
   });
 
   it('a draft holding media says it cannot be signed off yet, and its sign-off is refused before any code card', async () => {
@@ -341,11 +368,12 @@ describe('an admin connects Claude and runs content work through it', () => {
       const names = ((await mcp(conn.access, 'tools/list', {}, readOnly)).json.result.tools as Json[]).map((t) => t.name);
       expect(names).toContain('list_topics');
       expect(names).toContain('try_search');
-      expect(names).not.toContain('try_ask_rx'); // spends the admin's own answers: off with writes (ADR-0015)
+      expect(names.filter((n) => n === 'try_ask_rx' || n === 'try_plan_with_rx')).toEqual([]); // each spends the admin's own day's count: off with writes (ADR-0015)
       expect(names.filter((n) => /^(upsert|import|replace|discard|publish|withdraw|set_|confirm)/.test(n))).toEqual([]);
       const refused = await tool(conn.access, 'upsert_book', { slug: book, title: 'X', edition: '1e', shortLabel: 'X', specialtyId: 'general-medicine' }, readOnly);
       expect(refused.isError).toBe(true);
       expect((await tool(conn.access, 'try_ask_rx', { question: 'What is a fixture?' }, readOnly)).isError).toBe(true);
+      expect((await tool(conn.access, 'try_plan_with_rx', { text: 'I’m off tomorrow' }, readOnly)).isError).toBe(true);
       expect((await mcp(conn.access, 'tools/list', {}, off)).status).toBe(404);
       expect((await inject(off, { method: 'GET', url: '/.well-known/oauth-authorization-server' })).statusCode).toBe(404);
       expect((await mcp(conn.access, 'tools/list', {}, demoted)).status).toBe(401);

@@ -1,4 +1,4 @@
-import type { AttemptPhase, Confidence, OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
+import type { AnswerSource, AttemptPhase, Confidence, OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
 
 /** An answer as stored. `correct` was decided by the server when it was recorded. */
 export interface StoredAttempt {
@@ -10,6 +10,8 @@ export interface StoredAttempt {
   phase: AttemptPhase;
   chosen: OptionKey;
   confidence: Confidence;
+  /** Tap, or voice (a check answered aloud in Listen, always `unasked`: R1-25 P5). */
+  source: AnswerSource;
   correct: boolean;
   /** The right option when it was graded (null only on answers recorded before it was kept). */
   correctOption: OptionKey | null;
@@ -21,8 +23,8 @@ export type NewAttempt = Omit<StoredAttempt, 'counted'>;
 
 /** A counted answer to an in-note question, as a reading state needs it (domain/shelf.ts). */
 export type CountedCheck = Pick<StoredAttempt, 'topicSlug' | 'questionId' | 'correct' | 'correctOption'>;
-/** A counted answer of either phase, with when it was given. */
-export type CountedAnswer = Pick<StoredAttempt, 'topicSlug' | 'questionId' | 'correct' | 'answeredAt'>;
+/** A counted answer of either phase, with when it was given and what it was graded against. */
+export type CountedAnswer = Pick<StoredAttempt, 'topicSlug' | 'questionId' | 'phase' | 'correct' | 'correctOption' | 'answeredAt'>;
 
 export interface StoredPosition {
   blockId: string;
@@ -79,7 +81,7 @@ export interface StoredCard {
   doctorId: string;
   topicSlug: string;
   topicVersion: number;
-  sourceKind: 'block' | 'card' | 'question';
+  sourceKind: 'block' | 'card' | 'question' | 'concept';
   sourceId: string;
   priority: number;
   front: Span[];
@@ -90,6 +92,8 @@ export interface StoredCard {
   correctOption: OptionKey | null;
   optionKeys: OptionKey[] | null;
   pickedText: Span[] | null;
+  /** A note's card: its source block's type when it was made (null on a question card, and on cards made before R1-104). */
+  blockType: string | null;
   step: number;
   dueOn: string;
   /** Set aside by the doctor: never asked while set. */

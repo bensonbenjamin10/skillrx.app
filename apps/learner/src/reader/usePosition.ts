@@ -4,9 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, isDoctorsScroll, markLine, restoreOffset, revealOffset, wholeOffset } from './position';
+import { blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
+/** The note shows anyway if its place cannot be put back by then (its block is past the limit's cut, say). */
+const PLACE_WITHIN_MS = 800;
 
 /**
  * Where the doctor is in the note. On open it scrolls back to the place the server holds (which may have been saved on
@@ -44,6 +46,12 @@ export function usePosition(
   const pending = useRef<{ blockId: string; at: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [current, setCurrent] = useState(target.current ?? blockIds[0] ?? null);
+  /**
+   * The note is at its opening place (re-walk N3): false from the first paint until the first restore has scrolled to
+   * the saved, `?at=` or listen place, so the top of the note never flashes before it. Every way of opening at a place
+   * passes here; with none, or once the doctor moves, it is true.
+   */
+  const [placed, setPlaced] = useState(target.current === null);
   /** The scroll offset now (the doctor's last scroll, or where the reader last put it). */
   const y = useRef(0);
   /** The scroll view's visible height, from its last scroll (0 until the doctor scrolls). */
@@ -115,6 +123,7 @@ export function usePosition(
       expected.current = restoreOffset(base.current, top);
       y.current = expected.current;
       scrollRef.current?.scrollTo({ y: expected.current, animated: false });
+      setPlaced(true);
     });
   }, [blockIds]);
 
@@ -168,6 +177,11 @@ export function usePosition(
   useEffect(() => () => flush(), [flush]);
   useEffect(() => () => void (frame.current !== null && cancelAnimationFrame(frame.current)), []);
   useEffect(() => () => void (anchorFrame.current !== null && cancelAnimationFrame(anchorFrame.current)), []);
+  useEffect(() => {
+    if (placed) return;
+    const t = setTimeout(() => setPlaced(true), PLACE_WITHIN_MS);
+    return () => clearTimeout(t);
+  }, [placed]);
 
   // Web fonts can land after the first layout and reflow every block; put the place back once they have.
   useEffect(() => {
@@ -202,6 +216,7 @@ export function usePosition(
       if (!moved.current) {
         if (!isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) return;
         moved.current = true;
+        setPlaced(true);
       }
       const at = blockAtLine(blockIds, heights.current, base.current ?? 0, contentOffset.y);
       if (!at || at === current) return;
@@ -214,14 +229,21 @@ export function usePosition(
     [blockIds, current, flush, savable],
   );
 
-  /** Scrolls to a block (a section in the list, "Show me the pearl"): the doctor moving, so the restore stops. */
-  const scrollTo = useCallback((id: string) => {
+  /**
+   * Scrolls to a block (a section in the list, "Show me the pearl"): the doctor moving, so the restore stops.
+   * `animated: false` steps there (Listen's line with reduced motion).
+   */
+  const scrollTo = useCallback((id: string, animated = true) => {
     const top = blockTop(blockIds, heights.current, id);
     if (top === undefined || base.current === null) return;
     moved.current = true;
     anchor.current = null;
-    scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
+    scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated });
+    setPlaced(true);
   }, [blockIds]);
+
+  /** The first block whose top is in the reading area now (Listen's door). */
+  const firstInView = useCallback(() => firstBlockInView(blockIds, heights.current, base.current ?? 0, y.current, view.current) ?? null, [blockIds]);
 
   /**
    * Scrolls so a point `contentY` below the top of the note's content (one of Rx's marks, measured on screen) sits a
@@ -231,6 +253,16 @@ export function usePosition(
     moved.current = true;
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: Math.max(0, contentY - markLine(view.current)), animated: true });
+  }, []);
+
+  /** How far the note is scrolled now (a link's "Back to where you were" returns to it). */
+  const scrollY = useCallback(() => y.current, []);
+
+  /** Moves the note by `dy` points, as the doctor would (a peek's sheet keeps its term in sight above it). */
+  const scrollBy = useCallback((dy: number) => {
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: Math.max(0, y.current + dy), animated: true });
   }, []);
 
   /**
@@ -251,6 +283,20 @@ export function usePosition(
     scroller.measureInWindow((_x, _y, _width, h) => show(h > 0 ? (view.current = h) : view.current));
   }, []);
 
+  /**
+   * A play link plays a video block (review U1): its player (`height`, the block's top) comes into view only when it is
+   * not already wholly in view, and then with a little of the note above it, so the link's "Playing" chip is seen.
+   */
+  const showPlayer = useCallback((id: string, height: number) => {
+    const top = blockTop(blockIds, heights.current, id);
+    if (top === undefined || base.current === null) return;
+    const to = playerOffset(y.current, view.current, base.current + top, height);
+    if (to === null) return;
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: to, animated: true });
+  }, [blockIds]);
+
   /** The height of the view the note scrolls in, known before the first scroll. */
   const onViewHeight = useCallback((height: number) => void (view.current = height), []);
 
@@ -269,5 +315,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

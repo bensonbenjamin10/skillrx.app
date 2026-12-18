@@ -7,21 +7,22 @@
 @media (min-width: 600px) { .wrap { padding-inline: var(--gutter-portrait); } }
 @media (min-width: 1024px) { .wrap { padding-inline: max(var(--gutter-tablet), calc((100% - var(--content)) / 2)); } }
 
+/* Kickers are ink on paper and mint on ink (brand board v1, "Take as prescribed", Benson 16 Dec 2026). */
 .kicker {
-  font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--teal-text);
+  font-size: 12.5px; line-height: 18px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink);
 }
 .kickerOnInk { composes: kicker; color: var(--mint); }
 
 .h2 {
-  font-family: var(--font-head), sans-serif; font-weight: 600; line-height: 1.15; letter-spacing: -.015em;
-  color: var(--ink); text-wrap: balance; font-size: 28px;
+  font-family: var(--font-head), sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: -.02em;
+  color: var(--ink); text-wrap: balance; font-size: 32px;
 }
-@media (min-width: 600px) { .h2 { font-size: 36px; } }
-@media (min-width: 1024px) { .h2 { font-size: 40px; } }
+@media (min-width: 600px) { .h2 { font-size: 40px; } }
+@media (min-width: 1024px) { .h2 { font-size: 44px; } }
 @media (min-width: 1280px) { .h2 { font-size: 44px; } }
 /* An inner page's section heading (launch pages boards: 26 / 30 / 34 / 36). */
-.pageH2 { composes: h2; font-size: 26px; }
+.pageH2 { composes: h2; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; font-size: 26px; }
 @media (min-width: 600px) { .pageH2 { font-size: 30px; } }
 @media (min-width: 1024px) { .pageH2 { font-size: 34px; } }
 @media (min-width: 1280px) { .pageH2 { font-size: 36px; } }
@@ -30,13 +31,13 @@
 @media (min-width: 1024px) { .h2OnInk { font-size: 44px; } }
 @media (min-width: 1280px) { .h2OnInk { font-size: 48px; } }
 
-.sub { font-size: 17px; line-height: 1.55; color: var(--muted); }
+.sub { font-size: 17px; line-height: 1.55; color: var(--text); max-width: 560px; text-wrap: pretty; }
 @media (min-width: 600px) { .sub { font-size: 18px; } }
 
 .section { padding-block: 48px; }
 @media (min-width: 600px) { .section { padding-block: 88px; } }
 @media (min-width: 1024px) { .section { padding-block: 96px; } }
-@media (min-width: 1280px) { .section { padding-block: 112px; } }
+
 
 .btn {
   flex: 1 1 0; min-width: 0; height: 52px; padding: 0 20px; border-radius: 14px;

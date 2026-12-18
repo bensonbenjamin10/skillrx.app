@@ -6,12 +6,13 @@ import { and, count, desc, eq, gte, max, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { StoredCard } from '../domain/model';
 import type { CardReports, ReportedAs, ReportOutcome, StoredCardReport } from './card-reports';
+import { LOCKS } from '../../../platform/locks';
 
 type Row = typeof cardReports.$inferSelect;
 const toReport = (r: Row): StoredCardReport => ({ id: r.id, doctorId: r.doctorId, cardId: r.cardId, reason: r.reason, createdAt: r.createdAt });
 
 /** Advisory lock namespace for one doctor's card reports (the daily limit). */
-export const REPORT_LOCK = 2101;
+export const REPORT_LOCK = LOCKS.learningReports;
 
 @Injectable()
 export class DrizzleCardReports implements CardReports {

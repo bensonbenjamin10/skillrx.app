@@ -37,6 +37,10 @@ export const ErrorCode = z.enum([
   'LABEL_LIMIT',
   /** The doctor already has the most saved items (SAVED_ITEMS_MAX). They remove one to save another. */
   'SAVED_LIMIT',
+  /** The doctor already has the most typed notes on this note (SECTION_NOTES_PER_TOPIC_MAX). They delete one to add another. */
+  'NOTES_LIMIT',
+  /** The doctor already has the most videos and lessons waiting in Watch later (WATCH_LATER_MAX). She removes or watches one to add another. */
+  'WATCH_LATER_LIMIT',
   /**
    * A recall card that is held back and cannot be rated: its topic is not live (withdrawn), the doctor suspended it, or a
    * corrected answer key retired it. The app drops the card from the session and moves on.
@@ -60,6 +64,11 @@ export const ErrorCode = z.enum([
    */
   'VIDEO_NOT_READY',
   /**
+   * A part of a YouTube lecture asked for by an app that does not know parts (R1-105): it would play the lecture from
+   * its start. Nothing played. The screen says: "Update the app to play this clip."
+   */
+  'VIDEO_NEEDS_UPDATE',
+  /**
    * Delete my account, asked by an account that holds the admin role now. Nothing changed. The screen says: "An admin
    * account cannot be deleted here. Ask the SkillRx team to remove its admin role first."
    */
@@ -80,6 +89,11 @@ export const ErrorCode = z.enum([
   'WEEKS_STALE',
   /** Your weeks: a day was raised above what free reading allows. Nothing was written. The app shows the plans. */
   'NEEDS_SUBSCRIPTION',
+  /**
+   * An admin's grant of a plan (R1-185) on a server where grants are off (production, unless ADMIN_GRANTS_ENABLED
+   * says otherwise). Nothing was granted. The connector says so; no learner screen calls these routes.
+   */
+  'GRANTS_OFF',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);

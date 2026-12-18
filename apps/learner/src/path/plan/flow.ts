@@ -1,7 +1,7 @@
 import type { WeekMinutes, WeeksFirst, WeeksOptions, WeeksSettings, WeeksSettingsBody } from '@skillrx/contracts';
 
-/** The guided questions (boards PlanAsk*): which days, how long on them, anything first; then the preview. */
-export type PlanStep = 'days' | 'minutes' | 'first' | 'final';
+/** What she types (board PlanSayPhone), or the guided questions (boards PlanAsk*): which days, how long on them, anything first; then the preview. */
+export type PlanStep = 'say' | 'days' | 'minutes' | 'first' | 'final';
 
 const DAY_MS = 86_400_000;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;

@@ -35,12 +35,9 @@ export const sectionIndexAt = (sections: readonly Section[], blockIndex: number)
   return at;
 };
 
-/** Each section's worst mark, for the list: a missed check anywhere in it, else one known. */
-export const sectionMarks = (sections: readonly Section[], ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>): ('knew' | 'missed' | undefined)[] =>
-  sections.map((s, i) => {
-    const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
-    return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
-  });
+/** How many quick checks the doctor missed in each section (the section list says "1 check missed" in amber). */
+export const sectionMisses = (sections: readonly Section[], ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>): number[] =>
+  sections.map((s, i) => ids.slice(s.start, sections[i + 1]?.start ?? ids.length).filter((id) => markOf.get(id) === 'missed').length);
 
 /**
  * "About N min left", one number wherever the reader shows it: the topic's minutes for this doctor (the same estimate
@@ -101,12 +98,21 @@ export function newAttemptId(): string {
 export const askingBlock = (blocks: readonly Block[], qid: string): string | undefined =>
   blocks.find((b) => (b.type === 'question' && b.questionId === qid) || (b.type === 'case' && b.steps.some((s) => s.questionId === qid)))?.id;
 
+/** How a concept's card names its place to open at (`blockFor`): a slug can equal a block's, card's or question's id. */
+export const CONCEPT_AT = 'concept:';
+
 /**
  * The block to open a note at for a recall card's source (R1-07 "Open in note"): a block card's own block; a written
  * card's source block; for a question, the first block that teaches it (where a wrong pick is sent back to), else where
  * the note asks it. Null when none of those is among `shown` (another depth, a later version): the saved place then.
  */
 export function blockFor(topic: TopicRead, sourceId: string, shown: readonly string[]): string | null {
+  // A concept's card (R1-20b) opens at `concept:<slug>`: where the concept is taught in this note, and nothing else.
+  if (sourceId.startsWith(CONCEPT_AT)) {
+    const slug = sourceId.slice(CONCEPT_AT.length);
+    const home = topic.concepts?.find((c) => c.slug === slug && c.home.topic === topic.topic.slug)?.home.block;
+    return home && shown.includes(home) ? home : null;
+  }
   const q = topic.questions.find((x) => x.id === sourceId);
   const candidates = [
     sourceId,

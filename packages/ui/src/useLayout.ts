@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
-import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
+import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
+import { readerLayoutFor, type ReaderLayout } from './readerLayout';
 import { besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
@@ -23,18 +24,31 @@ export function useButtonRowStacks(): boolean {
   return buttonRowStacksAt(width);
 }
 
+/**
+ * A value that changes whenever the window is resized or turned, and at no other time: for telling a change inside the
+ * window (a panel opening) from the window itself changing. It says nothing of the window's size; the layouts do.
+ */
+export function useWindowShape(): string {
+  const { width, height } = useWindowDimensions();
+  return `${width}x${height}`;
+}
+
 /** Whether the reader's side panel is open, and whether it is Ask Rx's (wider): set by `ReaderScreen` for everything inside it. */
 export const ReaderPanelOpen = createContext<boolean | 'rx'>(false);
 
+/** Whether the doctor has put the section list away with the top bar's Contents button: set by `ReaderScreen` for everything inside it. */
+export const ReaderListHidden = createContext(false);
+
 /**
- * The note reader's frame for the current window and whether its panel is open: inside `ReaderScreen`, as it says;
- * outside it (the screen that renders `ReaderScreen`), pass `panelOpen` as that screen is about to render it, or the
- * frame is the closed one while the panel is open (review M3).
+ * The note reader's frame for the current window, whether its panel is open and whether the list is put away: inside
+ * `ReaderScreen`, as it says; outside it (the screen that renders `ReaderScreen`), pass `panelOpen` and `listHidden`
+ * as that screen is about to render it, or the frame is the closed one while the panel is open (review M3).
  */
-export function useReaderLayout(panelOpen?: boolean | 'rx'): ReaderLayout {
+export function useReaderLayout(panelOpen?: boolean | 'rx', listHidden?: boolean): ReaderLayout {
   const { width, height } = useWindowDimensions();
   const inside = useContext(ReaderPanelOpen);
-  return readerLayoutFor(width, panelOpen ?? inside, height, Platform.OS === 'web');
+  const hidden = useContext(ReaderListHidden);
+  return readerLayoutFor(width, panelOpen ?? inside, height, Platform.OS === 'web', listHidden ?? hidden);
 }
 
 /**

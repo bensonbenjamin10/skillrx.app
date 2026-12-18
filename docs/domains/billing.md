@@ -12,6 +12,7 @@ meter and on access: the app shows what it is told.
 | --- | --- | --- |
 | `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. 0 is allowed (no free reading: the meter is at its limit from the first beat), and `GET /v1/plans` says 0; the app then words the limit and the plans without a number. |
 | `meter.lastMinutes` | 5 | `lastFive` starts at this many minutes left (canon 07: the meter shows in the reader only then). |
+| `meter.listenStop` | `block` (`domain/meter.ts` `LISTEN_STOP`, the one-line switch) | Where **listening** stops at the limit (R1-25 P4, server plan v2 M4): `block`, the end of the block playing, the same rule as reading; or `section`, the end of its section (the approved design E8). A question to Benson is open (plan v2.10, 1); block is the default because a section end can give several free minutes. Applies only to listen beats, listen spans and listen-place saves (`mode: 'listen'`). |
 | `meter.dayStartsAtHour` | 4 (contracts `DAY_START_HOUR`, shared with recall, the reminder and the plan) | A reading day runs 4 am to 4 am in the doctor's zone (4 am since 13 Dec 2026, Benson, D-56; 6 am before. The board "Limit" draws "free time comes back tomorrow at 6 am": the app words the hour from the server's `resetsAt`). A day already open when the hour changed runs to its own end; the next starts there and ends at 4 am (`nextDay`), so no doctor gets a second day. |
 | `plans` | Yearly ₹3,999 (recommended, "Best value"), Monthly ₹499 | Placeholder prices (Benson, R1-09). Web checkout charges exactly this. Each plan lists its `storeProductIds` (placeholders `skillrx_yearly`, `skillrx_monthly`): a store event names one. |
 | `checkout` | name "SkillRx", a description line | What the web checkout shows. |
@@ -28,11 +29,13 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `billing.meter_days` | `id`, `doctor_id`, `local_date`, `timezone`, `starts_at`, `ends_at`, `used_seconds`, `last_beat_at`, `created_at` | One reading day per doctor; unique (`doctor_id`, `starts_at`). `last_beat_at` is the counting cursor. |
+| `billing.meter_days` | `id`, `doctor_id`, `local_date`, `timezone`, `starts_at`, `ends_at`, `used_seconds`, `last_beat_at`, `created_at` | One reading day per doctor; unique (`doctor_id`, `starts_at`). `last_beat_at` is the counting cursor: the end of what was counted, or where the current session began (R1-181). |
 | `billing.meter_credits` | `id`, `day_id` → `meter_days`, `doctor_id`, `source`, `seconds`, `created_at` | The allowance ledger. Allowance = sum of the day's credits. Source `free_daily` only (one per day, partial unique index); a future rule adds a source, never a rewrite. |
-| `billing.meter_beats` | `id` (the app's uuid), `doctor_id`, `day_id`, `topic_slug`, `block_id`, `claimed_seconds`, `counted_seconds`, `received_at` | Every counted (or limit-time) beat, once per id. Taster and plan beats are not stored, nor the time charged by a position save or an answer (it moves the day's `used_seconds` and cursor only). |
+| `billing.meter_beats` | `id` (the app's uuid), `doctor_id`, `day_id`, `topic_slug`, `block_id`, `claimed_seconds`, `counted_seconds`, `received_at`, `mode` (`read` · `listen`, migration `0056`) | Every counted (or limit-time) beat, once per id. Taster and plan beats are not stored, nor the time charged by a position save or an answer (it moves the day's `used_seconds` and cursor only). |
+| `billing.meter_listen_spans` | `id` (the app's span uuid), `doctor_id`, `day_id` → `meter_days`, `topic_slug`, `block_id`, `started_at` (server clock), `seconds` (as accepted, ≤ 900), `counted_seconds`, `received_at` | Offline listening sent later (R1-25 P4, generated migration `0056`), once per id. Taster and plan spans are not kept. Indexed by (`doctor_id`, `started_at`) for the overlap check. |
 | `billing.meter_stops` | (`day_id`, `topic_slug`) pk, `doctor_id`, `block_id`, `block_index`, `created_at` | Where free time ran out in a topic on a day. |
 | `billing.entitlements` | `id`, `doctor_id`, `plan`, `status` (`active` · `cancelled` · `expired` · `refunded`), `period_start`, `period_end`, `source` (`store` · `web` · `grant`), `external_ref`, `store` (`app_store` · `play_store` · null), `will_renew`, `last_event_at`, `created_at`, `updated_at` | One row per purchase: unique (`source`, `external_ref`) = the web order, or the store's original transaction (its renewals extend the row). **Open** (unlimited reading) while `status` is `active` or `cancelled` (cancelled = will not renew) and `period_start <= now < period_end` (a web plan queued after another is not open before it starts). `last_event_at`: the last store event applied. `anchor_day`: a web plan's day of the month (31 Jan → 28 Feb → 31 Mar); null for store plans. `store`: for a store plan, which store it was bought in, as its events say (kept from the purchase when a later event does not say); null for web and support plans and for store plans whose events never said. Generated migrations `0016`, `0017` (`anchor_day`) and `0037` (`store`). |
+| `billing.grant_audit` | `id`, `at`, `action` (`grant` · `revoke`), `doctor_id`, `admin_id`, `entitlement_id`, `plan`, `period_start`, `period_end`, `reason`, `trace_id` | Billing's own admin audit (R1-185): one row per plan an admin granted, and one per grant an admin ended, written in the transaction that writes the entitlement. `reason` is the admin's words. Erased with the doctor's account (`BillingEraser`); the grant's `entitlements` row is kept like every plan. Generated migration `0060`. |
 | `billing.checkouts` | `order_id` (pk, the gateway's), `doctor_id`, `plan`, `amount_paise`, `currency`, `provider`, `status` (`open` · `pending` · `paid` · `failed` · `refunded`), `payment_id` (unique), `created_at`, `updated_at` | One per web checkout, at the plan's price. Moves to `paid` once, under the doctor's lock, in the transaction that writes the entitlement. Migration `0016`. |
 | `billing.payment_events` | `id`, `provider` (`razorpay` · `revenuecat`), `event_id`, `type`, `doctor_id`, `ref`, `outcome`, `payload` (jsonb), `received_at` | Every webhook event, unique (`provider`, `event_id`): recorded and applied once, in the same transaction. `outcome` says what it did (`granted`, `already`, `extended`, `cancelled`, `ended`, `stale`, `ignored`, `no_doctor`, `unknown_order`, `partial_refund`, `other_payment`, `sandbox`, `unknown_product`, `transferred`, `nothing_to_transfer`, `erased`, `already_other`). **`payload` is not the vendor's body.** It is the adapter's summary of the event, a fixed set of fields named one by one: for the gateway the event, its time, the order, payment, refund and dispute ids, amounts, currency, statuses, the kind of instrument (`method`: upi, card), and a dispute's reason, phase and answer-by day; for the store the event, environment, store, product, the two transaction ids, period type, family sharing, times, price, currency and reasons, and for a transfer only how many app users it moved between. Never a contact, email, UPI id, card, bank, acquirer reference, notes, app user id, alias, attribute or country. This record is kept after the doctor's account is deleted; what then remains about the person is `doctor_id` (here, on `checkouts` and on `entitlements`): a random id that names nobody in SkillRx any more, and that the gateway (in the order's notes) and the store (as its app user id) also hold in their own records. So the kept record is pseudonymous, not anonymous; the privacy text says so. Migration `0016`. |
 
@@ -41,15 +44,19 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 | Route | Auth | Does |
 | --- | --- | --- |
 | `GET /v1/meter` | bearer | `{ meter: { state, allowanceSeconds, usedSeconds, remainingSeconds, lastMinutesSeconds, resetsAt, timezone } }`. A day not yet opened reads as unused. `state`: `free` · `lastFive` · `limit` · `unlimited`. |
-| `GET /v1/meter/topics/:slug` | bearer | The same plus `topicSlug` and `stopBlockId`, and `state: 'exempt'` for the taster. 404 for a topic that is not live. |
-| `POST /v1/meter/consume` `{beatId, topicSlug, blockId, seconds ≤ 60}` | bearer | One beat of active reading (below). Returns the topic meter after it. 404 unknown topic; 400 a block not in the live note; 409 a beat id another doctor used. |
+| `GET /v1/meter/topics/:slug` | bearer | The same plus `topicSlug`, `stopBlockId`, `warnInSeconds` (counted seconds before the last minutes start, 0 once they have, null for the taster or a plan: when Listen says its spoken warning, once a reading day, the device keeping the "said" flag) and `listenStop` (`block` · `section`, the configured rule), and `state: 'exempt'` for the taster. 404 for a topic that is not live. |
+| `POST /v1/meter/consume` `{beatId, topicSlug, blockId, seconds ≤ 60, mode?}` | bearer | One beat of active reading, or of listening with `mode: 'listen'` (below). Returns the topic meter after it. 404 unknown topic; 400 a block not in the live note; 409 a beat id another doctor used. |
+| `POST /v1/meter/listened` `{spans: [{spanId, topicSlug, blockId, startedAt, seconds ≤ 900}] (1–50), sentAt}` | bearer | Offline listening, counted when the device is back (R1-25 P4, below). `{ spans: [{ spanId, outcome: counted · replayed · exempt · dropped, countedSeconds, reason }], meter }`, in the order sent. `reason`: `overlap` or `over_allowance` (counted less), `future`, `too_old`, `not_live`, `no_day`, `too_many` (dropped). 400 a repeated span id, more than 50, a span over 900 s, unknown fields; 409 `CONFLICT` a span id another doctor used (nothing of the request is kept). |
 | `GET /v1/plans` | bearer | `{ plans: [{ id, name, period, priceInr, perMonthInr, perDayInr, recommended, note }], benefits, checkoutAvailable, freeMinutesPerDay }`. |
 | `GET /v1/public/plans` | none | The same body without `storeAvailable` and with the website's own `benefits`, for the public website (`website-plan-v2` §8): the configured prices and what a plan opens, also while checkout is not open. Configuration only: no table is read and nothing is said about any doctor or the stores. `cache-control: public, max-age=300` (a failure is `no-store`, as every error is). The website fetches it on its own server, never from the browser: the website's origin is not in `CORS_ORIGINS` for good, and an edge cache would not keep one copy per origin. The prices and benefits are the configured ones, so placeholders stay placeholders until `service/config.ts` holds the launch prices (D-20) and the benefits name only what has shipped. |
-| `GET /v1/billing/entitlement` | bearer | `{ entitlement: { active, plan, planName, periodEnd, source, willRenew }, pending }`. `pending`: a web payment reported in progress in the last 30 min and no plan yet. |
+| `GET /v1/billing/entitlement` | bearer | `{ entitlement: { active, plan, planName, periodEnd, source, willRenew }, pending, yourPlan }`. `pending`: a web payment reported in progress in the last 30 min and no plan yet. `yourPlan` (Me's "Your plan" row, R1-180, D-83) is the delete screen's `plan` answer, whole (`domain/account-plan.ts`: a renewing store plan first, else the web plans as one answer paid to the last one's end, else the running plan that lasts longest), so the row never mixes facts from two plans; `entitlement` stays the open plan, which decides access. |
 | `POST /v1/billing/checkout` `{planId}` | bearer | Creates a gateway order at the plan's price: `{ checkout: { provider, orderId, planId, planName, amountPaise, currency, keyId, scriptUrl, name, description, dev } }`. The doctor's open order for the same plan at the same price, created in the last 30 min, is reused (no new order). 404 unknown plan; 409 `STORE_PLAN_ACTIVE` while a store plan is open and renewing (it would charge twice); 429 `RATE_LIMITED` after 10 new checkouts in an hour; 503 `CHECKOUT_UNAVAILABLE` without a gateway; 401 `UNAUTHENTICATED` for a token whose account is gone (no order is made). Unknown fields (an amount) are refused. |
 | `POST /v1/billing/checkout/verify` `{orderId, paymentId, signature}` | bearer | The checkout's signed result. A valid signature is not payment: the server reads the payment from the gateway, and grants only a **captured** payment of this order at its price; an authorised one is captured first (`POST /payments/:id/capture` with the server's amount). A capture that fails, or a gateway that cannot be reached, leaves the order `pending` (`pending: true`), finished by the webhook or the status check. Idempotent (a second call, or the webhook, finds the order paid). 400 `PAYMENT_INVALID` for a forged or altered signature (nothing granted); 404 another doctor's order. Returns the entitlement. |
 | `GET /v1/billing/checkout/:orderId` | bearer | `{ status: open · pending · paid · failed, entitlement }`. While not paid here, asks the gateway: a captured payment is granted now (a late or missing webhook), an authorised one is captured then granted (or stays `pending` if the capture fails), a payment in progress is `pending` (UPI). |
-| `POST /v1/billing/webhooks/razorpay` | signature | Raw-body HMAC (`X-Razorpay-Signature`, `RAZORPAY_WEBHOOK_SECRET`), once per `X-Razorpay-Event-Id`. `payment.captured`, `order.paid` grant; `payment.failed` marks the checkout failed (never a paid one). `refund.processed` ends the plan only when its payment is the order's paying payment (`checkouts.payment_id`) and the payment is refunded in full (`amount_refunded >= amount`); a partial refund is `partial_refund`, a refund of another payment of the order `other_payment`, and neither changes access. `payment.dispute.lost` ends the plan its payment bought; a dispute opened (`created`), won or closed, and `refund.created`, are recorded and ignored. Ending a plan moves the web plans queued on from it without a gap earlier by what was cut (never into an open store plan's period), each anchored on its new end's day. Others are recorded and ignored. 401 on a bad signature. |
+| `POST /v1/admin/plan-grants/preview` `{phone}` | admin | The account behind a number as typed (`typedPhoneToE164` in identity: any spacing, India's 10 digits, or `+`/`00` and the country code), via identity's `DirectoryService.findByTypedPhone`: `{ doctorId, displayName, phoneLast4, grantsEnabled, closing, plans: [{ id, name, period, defaultEndsAt }], entitlement, yourPlan, grants: [{ id, plan, planName, periodStart, periodEnd }] }`. Writes nothing; never creates an account. 404 no account has it; 400 not a mobile number. The connector's `grant_plan`, `revoke_grant`, `show_doctor_plan` read it. |
+| `POST /v1/admin/doctors/:id/plan-grants` `{grantId, plan, endsAt, reason}` | admin | R1-185: an entitlement with source `grant`, `external_ref` = `grantId` (a repeat for the same account and plan answers `already`, nothing changes; the same `grantId` for another account or plan is 409 `CONFLICT`, path `grantId`, nothing granted, log `BILLING_GRANT_ID_REUSED`), from now to `endsAt`, plus its `grant_audit` row, under the doctor's plan lock. `{ outcome, ended, entitlement, yourPlan }`. 403 `GRANTS_OFF` where grants are off; 404 no such account or plan; 400 an end not in the future or more than `GRANT_MAX_DAYS` (731) ahead, a reason under 3 characters; 409 `ACCOUNT_CLOSING`. |
+| `POST /v1/admin/doctors/:id/plan-grants/revoke` `{reason}` | admin | Ends every open grant of the account now (`expired`, `period_end` cut to now; one set to start later ends before it starts), one `grant_audit` row each, and moves web plans queued on from a grant earlier by what was cut (as a refund does), never into a plan still running beside the grant (a web plan bought before it moves its successor to that plan's end; PR 217 review, M1). Paid plans are not touched. `outcome: revoked` with `ended`, or `none`. Works with grants off too, so a grant is never stuck. |
+| `POST /v1/billing/webhooks/razorpay` | signature | Raw-body HMAC (`X-Razorpay-Signature`, `RAZORPAY_WEBHOOK_SECRET`), once per `X-Razorpay-Event-Id`. `payment.captured`, `order.paid` grant; `payment.failed` marks the checkout failed (never a paid one). `refund.processed` ends the plan only when its payment is the order's paying payment (`checkouts.payment_id`) and the payment is refunded in full (`amount_refunded >= amount`); a partial refund is `partial_refund`, a refund of another payment of the order `other_payment`, and neither changes access. `payment.dispute.lost` ends the plan its payment bought; a dispute opened (`created`), won or closed, and `refund.created`, are recorded and ignored. Ending a plan moves the web plans queued on from it without a gap earlier by what was cut (never into the period of another open plan, of any source), each anchored on its new end's day. Others are recorded and ignored. 401 on a bad signature. |
 | `POST /v1/billing/webhooks/revenuecat` | shared secret | Authorization = `REVENUECAT_WEBHOOK_SECRET` (or `Bearer` it). `app_user_id` is our doctor id. Purchase, renewal, product change, uncancellation open the plan to `expiration_at_ms` (never shorter); cancellation keeps it to the period end, without renewal; cancellation by customer support (a refund) and expiration end it now; billing issue changes nothing. An event older than the last applied is `stale`; an anonymous app user id is recorded as `no_doctor`; a product not in the plans configuration opens nothing (`unknown_product`). With `APP_ENV=production` a `SANDBOX` event is recorded as `sandbox` and applied nowhere (staging and local apply them). `TRANSFER` moves the store plans of the `transferred_from` doctors to the first `transferred_to` doctor, under every doctor's lock, and sets their `last_event_at` to the transfer's time (no other event changes a store plan's doctor) (ids that are not our doctor uuids are ignored; none on a side is `no_doctor`). 401 without the secret. |
 
 `benefits` (the app's plans sheet) names only what a doctor gets today: unlimited notes and questions, every
@@ -69,20 +76,45 @@ sent on scroll); reading time is billing's and must be counted whether or not th
 reader sends a beat about every 30 s of *active* reading (the note in front of the doctor, moved in the last two
 minutes). Canon 01's `consume(doctorId, meterKey, amount, refId)` is this call: the meter key is reading time, the
 amount the beat's seconds, the ref the beat id. **The beat is not trusted to arrive** (review round 1, H1): every
-position save and every new answer in a metered topic is charged too, through the same `clampBeat` against the same
-cursor under the same lock (`MeterService.chargeProgress`, claimed as a full beat, so it counts the real time since
-the cursor, at most 60 s). Whichever arrives first takes the time; the other only fills the gap, so nothing is
-counted twice, and a client that blocks `/v1/meter/consume` still reaches the limit as it saves its place or answers.
+position save and every new answer in a metered topic is charged too, through the same `countCharge` against the
+same cursor under the same lock (`MeterService.chargeProgress`, with no claimed duration: within a session it counts
+the real time since the cursor, at most 60 s; at a session start nothing, below). Whichever arrives first takes the
+time; the other only fills the gap, so nothing is counted twice, and a client that blocks `/v1/meter/consume` still
+reaches the limit as it saves its place or answers.
 
 ## Invariants
 
-- **Counted once, never faster than the clock.** A beat id already recorded changes nothing. A beat counts at most
-  60 s and never more than the real time since the doctor's counting cursor (the end of what was last counted, or a
-  minute ago if older); the cursor moves by exactly what was counted (`domain/meter.ts` `clampBeat`). All of a
-  doctor's beats run under one advisory lock (namespace 1101), so two devices or parallel requests cannot double
-  count. The day's usage never passes its allowance.
-- **Counted from the day's start.** A day's first charge counts from no earlier than the day's `starts_at` (a beat at
-  4:00:20 counts 20 s, not a minute).
+- **Counted once, never faster than the clock.** A beat id already recorded changes nothing. Within a session (below)
+  a charge counts at most 60 s (a beat at most its claim) and never more than the real time since the doctor's
+  counting cursor (the end of what was last counted, or a minute ago if older); the cursor moves by exactly what was
+  counted (`domain/meter.ts` `countCharge`), so a beat claiming less than that time leaves the rest for the next save
+  (tiny beats cannot wipe what a save would charge). The cursor never moves back. All of a doctor's charges run under
+  one advisory lock (namespace 1101), so two devices or parallel requests cannot double count. The day's usage never
+  passes its allowance.
+- **Only real time at a session start (R1-181).** A session is a run of charges (beats, saves, answers, listen-place
+  saves, offline spans that counted something: a span wholly overlapped by counted time does not move the cursor, so
+  it neither starts nor extends a session) with no gap longer than `SESSION_GAP_SECONDS` (2 min, `domain/meter.ts`)
+  since the cursor; a reading day's first charge also starts one. At a session start nothing before it is counted: a
+  **beat** counts only its own claimed seconds back from now (at most 60), a **save or answer** (no claimed duration)
+  counts 0; either way the cursor moves to now (`meter_days.last_beat_at` is written even when 0 was counted), so the
+  session's next charge counts from its real start. Before R1-181 a save opened every session with a full 60 s, and a
+  short beat after a pause left up to 57 s for the next save: on a 2-minute free day, listening stopped after about
+  63 s. **Why 2 minutes:** a live reader or listener beats every 30 s (reading is active while the note moved in the
+  last two minutes), so any gap over 2 min is a pause, and the first charge after it counts nothing (a listener who
+  pauses five minutes and resumes is not charged for the pause; review M1, which found 10 min still charged up to
+  60 s for every 1 to 10 minute pause). A pause of up to 2 min still lets the next charge count up to 60 s of it.
+  The gap is a server constant, not a setting: Benson can change it, and the bypass bound below moves with it.
+  **The bypass bound.** A client that never beats and spaces every save and answer more than 2 min apart counts
+  nothing: it records at most one step of progress (a place or an answer) per 2 min, thirty an hour, for free. That
+  needs a modified client: the stock reader beats every 30 s and saves its place as the doctor scrolls. Any charge
+  within 2 min of the last counts real time, so a reader with beats blocked still reaches the limit through saves
+  alone (unit test). Text is not what the meter guards (the note is served whole for offline reading, above);
+  progress is, and a client spacing it two minutes apart gains little. The order of a session's first two charges
+  also matters, in the doctor's favour: a save sent just before a session-start beat makes the beat count only the
+  seconds since the save, so a modified client can avoid at most one beat’s claim (60 s) per session start, which
+  is within this bound.
+- **Counted from the day's start.** No charge counts time before the day's `starts_at` (a beat at 4:00:20 counts 20
+  s, not a minute; the previous day's cursor is never today's).
 - **Reading days in the doctor's zone, at least 20 h long.** The zone is path's (`DoctorZoneService`, India when the
   device never sent one). A day is fixed when it opens (`starts_at`, `ends_at`); a new one starts no earlier than the
   last one ended, and ends at the start hour in the (new) zone but **at least 20 h after it starts**, running on to
@@ -109,8 +141,69 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   for the furthest block reached, to cap a beat's stop) and `READING_ALLOWANCE` (path asks `ReadingAccessService`
   what a doctor may read in a day: `{ entitled, freeMinutesPerDay }`. "Your weeks", ADR-0018, uses it so a doctor on
   free reading cannot set a day longer than they can read, and such a day is laid at their limit: `path.md`, "Your
-  weeks"). No context imports another for these; billing reads path's core module (zone, taster) and content's
-  `AnswerKeyService` (block order).
+  weeks"; and `metering(doctorId)`, R1-186: one read of the doctor's plan, then a predicate per note by the gate's own
+  rule, none metered with a plan, else all but the taster, which the Library puts on every row as `metered`:
+  `path.md`, "The Library at full-book scale"). No context imports another for these; billing reads path's core
+  module (zone, taster) and content's `AnswerKeyService` (block order).
+- **Listening (R1-25 P4; server plan §4, v2 M3 and M4; ADR-0028).** Listening counts by clock time, the same as reading:
+  - **Listen beats.** The app sends a beat with `mode: 'listen'` every 30 s while audio plays, screen on or off (the
+    reader's "moved in the last two minutes" rule does not apply; that is the app's). `blockId` is the block of the
+    sentence playing. Same `countCharge`, cursor and lock (1101), so reading and listening at once never count twice;
+    kept with `mode` and `counted_from` (where its counted time began, so offline spans can see it) on `meter_beats`.
+    The topic meter's `warnInSeconds` says when the last minutes start, so the app says its one spoken warning then;
+    `stopBlockId` (at the limit) is the stop block: the last block to play under `block`, the block whose section end is
+    the last to play under `section`.
+  - **Where listening stops** (`meter.listenStop`, M4). The stop **kept** in `meter_stops` is always the block rule's
+    (`stopIndex`), whoever crossed the limit (PR 192 review L1), so reading never inherits the section rule through it.
+    The listen rule is applied when the stop is read for listening. `block` (default): the stop block, as reading.
+    `section`: `stopIndexListen`, the end of the section of the block `stopIndex` gives, so reach still bounds which section
+    (sections are content's level-1 headings, `LiveAnswerKey.sectionIds`; blocks before the first are a section of
+    their own, `sectionEnds`). A listen-place save (R1-25 P5, `learning.md` Listening) passes `mode: 'listen'` and `sectionIds` in its
+    `ReadingStep`, and the gate applies `mayRecordAtListen`: with the section rule a listener may finish the section of
+    the stop, whoever recorded it. Reading saves, answers and read beats keep the block rule whatever the switch says
+    (tested: a listen beat crosses under `section`, then a reading save past the block gets 402).
+    Both rules are unit-tested at 1× and 2× speed (`domain/meter.test.ts`): with blocks longer than the reach clock the
+    block rule stops where audio plays; with short blocks at 2× reach is the bound (one block past it).
+  - **Reach while listening.** The stop is capped by learning's furthest block reached, which moves only with saves.
+    Listen-place saves (R1-25 P5) move reach by the same reach clock, so a doctor who only listens moves it too
+    (`learning.md`, Listening). Offline spans still move no reach: the next online listen-place save does.
+  - **Offline spans** (`POST /v1/meter/listened`, `ListenedService`). The device, offline, plays downloaded notes and
+    stops at the last allowance it knew (the honest limit: the server cannot see it happen); when back it sends spans.
+    Each span is put on the server's clock (`startedAt` moved by the device's skew, `now − sentAt`, as position saves
+    are); a span that starts after the device's own `sentAt` is `future`; its seconds are cut to the time that has
+    really passed (a span still running counts only up to now); one older than 7 days is `too_old`. "Taster or plan" is
+    judged **at the span's start** (`exempt`, not kept): a plan bought later refunds nothing. The plan is judged by its
+    **dates**, not its status now (`Entitlements.openAt`, PR 192 review M2): `active`, `cancelled` or `expired` with
+    `period_start ≤ start < period_end` covers it, because an expiry cuts `period_end` to the real end; so a store plan
+    that lapsed while the doctor was offline still shelters what was listened inside it. A `refunded` plan covers
+    nothing (the money came back). A span covered at its start is exempt whole, even if the plan ended partway through
+    it (at most 900 s; review L5, accepted). "Now" (the meter, beats) still uses `active`. A note that is not live
+    is `not_live`. The rest are charged under the meter's lock (1101), in one transaction, in order of their start:
+    - a span id already kept is `replayed` (its counted seconds as then); another doctor's id is 409 and nothing is
+      kept;
+    - **the day**: the stored day that holds the start; else the day `domain/day.ts` `dayContaining` fits there (opened
+      with its free credit): after the last day, the day a beat at that time would have opened (`nextDay`); in a gap,
+      the zone's day clipped to its neighbours, **only if its start is at least 20 h after the previous day's start and
+      before the next one's**, so a back-dated day never gives a second credit inside 20 h; otherwise `no_day`. The
+      doctor's zone now is used. Tests: zone change between days, a DST day (23 h), a gap, a day overlapping both
+      neighbours;
+    - at most 200 spans a day (`too_many`);
+    - **never twice for the same minutes**: time another of the doctor's spans, or a beat, already counted counts once
+      (`overlap`; beats by `counted_from` + `counted_seconds`, PR 192 review M1), and **never past the day's
+      allowance** (`over_allowance`); the rest is dropped. Position-save and answer charges keep no interval (they are
+      not stored), so a span may still overlap those (at most a beat's 60 s each, capped by the allowance);
+    - the day's `used_seconds` grows and its cursor moves to the span's end (never back), so a beat just after a span
+      does not count the same minutes again;
+    - a span that uses up **today** (the day running now) records the stop in its topic at the span's block (the block
+      rule, capped by reach); for a past day the allowance cap alone applies.
+    Known limits (PR 192 review, recorded): a span is charged whole to the day that holds its start, so a span across
+    the day boundary charges up to 15 min of the new day to the old one (L2: under-charges, never over); a request of
+    50 spans is about 7 queries a span under the doctor's lock, with no request rate limit (L4: only the doctor's own
+    meter waits); a span overlapping a kept span that counted 0 still loses that overlap (L7: only a buggy client).
+    Two doctors racing the same span id get 409, not 500 (L3: insert `on conflict do nothing`, then the request rolls
+    back).
+  - Logged: `METER_OFFLINE_OVER` (spans counted in part: overlap or allowance), `METER_OFFLINE_SPAN_DROPPED` (with the
+    reasons), `METER_SPAN_ID_REUSED` (409), `METER_LIMIT_REACHED` (a span used up today).
 - Logged: `METER_LIMIT_REACHED` (a beat used up the day), `METER_LIMIT` (a refusal), `METER_BEAT_ID_REUSED`.
 - **Subscribing (R1-09, ADR-0005).** Nothing is granted on the app's word: only a signature checked with our secret
   (the checkout's result or the gateway's webhook) or the gateway's own record of the order. An order is granted once:
@@ -132,7 +225,7 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   plan's `last_event_at` to the transfer's time, so an older event for the old doctor is `stale` (L3). Logged:
   `PAYMENT_ALREADY_SETTLED`.
 - **Account deletion, what billing erases.** `BillingEraser` (`platform/erasure.ts`) deletes the doctor's reading days
-  (`meter_days`) with their credits, beats and stops, under the meter's per-doctor lock so that a beat arriving
+  (`meter_days`) with their credits, beats, offline listening spans and stops, under the meter's per-doctor lock so that a beat arriving
   meanwhile waits instead of failing the erasure. `entitlements`, `checkouts` and `payment_events` are kept, as
   the next bullet says (`identity.md`, "Account deletion").
 - **An account that is gone (account deletion, part 1).** An access token is checked without the database and lives 15
@@ -185,6 +278,24 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   `RAZORPAY_ERROR`, `RAZORPAY_WEBHOOK_UNSET`, `DEV_CHECKOUT_ACTIVE`, `PAYMENT_MISMATCH`, `PAYMENT_CAPTURE_FAILED`, `CHECKOUT_RATE_LIMITED`, `PAYMENT_FOR_ERASED_DOCTOR`, `PAYMENT_SECOND_CAPTURE`, `PAYMENT_FOR_CLOSING_ACCOUNT`.
   `env.ts` refuses to boot with `APP_ENV=production` and a `rzp_test_` key id.
 
+**Admin plan grants (R1-185).** For testing where no gateway is configured (Benson asked 16 Dec 2026 to be
+premium on staging), an admin gives an account a plan through the connector (`ops.md`, `grant_plan`). A grant is an
+ordinary entitlement with source `grant`: `active`, `paidAhead`, the meter, reading access and "Your plan" read it as a
+paid plan, and a web purchase during it queues after it (the queue's tail counts every source). Grants are allowed
+where `ADMIN_GRANTS_ENABLED` says so: unset, everywhere but `APP_ENV=production`; `true` or `false` outright. Off, the
+grant route answers `GRANTS_OFF` (log `BILLING_GRANT_REFUSED`); ending a grant always works. Logs
+`BILLING_GRANT_CREATED` and `BILLING_GRANT_REVOKED` name the doctor by id and the number by its last four digits only.
+
+Decisions (PR 217 review, m2 and m3, 16 Dec 2026):
+
+- **A grant pushes a later web purchase back.** The queue's tail counts every source, so a web plan bought while a
+  grant is open starts when the grant ends, up to `GRANT_MAX_DAYS` later; the checkout does not say so. Accepted: grants
+  are for testing on staging, and the `grant_plan` card says that a purchase meanwhile starts after the grant ends.
+  A support grant in production should be short, or revoked before the doctor buys (revoking moves the purchase up).
+- **Grants are off in production by default.** With `APP_ENV=production` they are on only with
+  `ADMIN_GRANTS_ENABLED=true`, and the server then logs `BILLING_GRANTS_ON_IN_PRODUCTION` (warn) once at boot. The
+  connector's consent page says "off in production unless the server sets ADMIN_GRANTS_ENABLED".
+
 ## Clients
 
 The reader (`apps/learner/src/meter/`) loads the topic meter with the note, sends beats (`useReadingMeter`), shows
@@ -207,17 +318,48 @@ checkout asks the server about the order: nothing paid is a cancellation (no err
 for your UPI app to confirm" with "Checking · 0:42", checked every 3 s while the doctor keeps reading; a failure shows
 "The payment didn't go through. You weren't charged." with Try again and Use another method. A verify that answers
 `pending` (paid, not yet captured) shows the same waiting state. A doctor whose store plan renews is told "Your plan
-from the App Store or Google Play already renews. Everything is open." (409 `STORE_PLAN_ACTIVE`). On native the checkout
-port has no purchase yet (`gateway.native.ts`): the main button reads "Checkout opens soon" and is disabled, with a line
-saying plans can't be bought in the app yet. Today shows "Free reading today · N of 15 min left ·
+from the App Store or Google Play already renews. Everything is open." (409 `STORE_PLAN_ACTIVE`). On iPhone and
+Android a plan is bought through the store (ADR-0007; `checkout/store/`, RevenueCat behind the app's `StorePurchases`
+port). **Store purchase on the plans (R1-160, boards "Store purchase", D-83):** in the apps the prices and the per-month
+line are the store's own (the RevenueCat offering's ANNUAL and MONTHLY products, `checkout/storeWords.ts`); plan names
+and the "Best value" badge stay the server's, and the web keeps the server's prices. The plans draw at once and only the
+prices wait (bones, "Getting prices from the App Store…"), at most 4 s, then "Couldn't reach the App Store" with Try
+again and no buy button. Under the button: the pay line, the renewal line at the store's price ("Yearly renews every
+year at ₹3,999 until you cancel. Cancel in your App Store subscriptions …"; Google Play words on Android), then Terms of
+use · Privacy; the web adds "Bought in the app? Sign in here with the same number and it opens here too." "Restore
+purchases" sits beside "Back to Today" / "Not now" in the apps: "Checking the App Store…" (buying waits); found: "Found
+your plan. Opening it…" with the running check, while the app reads `GET /v1/billing/entitlement` exactly as after a
+purchase (the server, told by RevenueCat's webhook or TRANSFER, is the only authority), then the Subscribed banner;
+if the server has not opened it after 30 s, the built "Your store is confirming the purchase" words with Try again
+(restore again), buying and Restore work again, and the app keeps checking every 30 s; nothing: "No SkillRx plan on
+this Apple ID" (Google account on Android); failed: "Couldn't check the App Store" with Try again; a store plan that
+belongs to another SkillRx account: the same compact notice with no Try again, the buy button and pay lines staying
+below it (Restore again from the link). A plan moved from another SkillRx number says nothing extra. Restore purchases
+is not offered to a doctor with an open plan of any kind (store, web or grant; "Not now" stays). A plan the store does
+not sell is left out of the plans in the apps, however late the store's prices arrive. The
+per-month line is the store's own per-month string; only without one is it worked out (en-IN, the store's currency,
+whole units from 100). In the apps the plans also read `GET /v1/billing/entitlement`: a doctor whose open plan is a web
+plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's buy button (the store cannot be refused,
+and its plan would start at once over the year already paid; review H1 of R1-160). With no store keys, no store product, or
+`storeAvailable: false`, the main button reads "Checkout opens soon" at the server's prices, with a line saying plans
+can't be bought in the app yet. **Me, "Your plan"** (first row, board MePlan): "Free · 15 minutes a day · see plans"
+(opens the plans), "Yearly · renews 11 Dec 2027 · App Store" or "open until …" once cancelled (opens the store's
+subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
+"Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's
+"open until …", it is information only, with no chevron). A plan bought or restored from Me's plans shows the
+Subscribed banner and Today reads its meter again. Me reads yourPlan from billing since R1-180: the row is one read
+of `GET /v1/billing/entitlement`'s `yourPlan` (the delete screen's own plan answer, naming the store and the queued
+paid-until), each time Me opens and again after a purchase or restore on the device; only a doctor with no plan also
+reads `GET /v1/plans`, for the free minutes. `GET /v1/account/deletion` is the delete screen's read alone.
+**Store listing** (App Store Connect and Play Console, D-83): product names "SkillRx Yearly", "SkillRx Monthly";
+descriptions "Unlimited reading on phone, tablet and web, for a year." and "Unlimited reading on phone, tablet and web,
+month by month." (the repo keeps no store metadata files; these are entered in the consoles). Today shows "Free reading today · N of 15 min left ·
 Plans" (board "Today"), hidden with a plan. At the limit the sheet also offers "Do your N due cards now · free" (board
 "Limit", R1-07: `src/recall/DueCardsButton.tsx`) when Today's `recall` has cards still to rate; it closes the sheet and
 opens recall, which never asks the meter.
 
 ## Not here yet
 
-Native store purchase and "Restore purchase" (RevenueCat's native SDK in the app: a dev build, a `check:vendors` rule
-change by ADR, and the store products; the server's webhook is ready); a Me line with the plan and its renewal date (no
-board shows it); UPI AutoPay renewals (ADR-0005); the "You read N topics and answered N
+UPI AutoPay renewals (ADR-0005); the "You read N topics and answered N
 questions today" line; earning minutes (canon 07: not agreed; only the credit ledger's shape exists); an admin route to
 change the configuration.

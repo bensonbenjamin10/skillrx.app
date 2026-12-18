@@ -28,6 +28,17 @@ describe('rx: what Rx reads from the note', () => {
     expect(sourcePassage(m, { sourceKind: 'card', sourceId: 'c1' })).toEqual({ blockId: 'b2', text: 'CAP: Cause, Acid, Pain', page: 'p.1045–1047' });
     expect(sourcePassage(m, { sourceKind: 'question', sourceId: 'q1' })?.blockId).toBe('b1');
   });
+  it('a concept card teaches from the block its home declares it in; a concept the note does not declare, from none', () => {
+    const home = { ...m, concepts: [{ slug: 'cx', name: 'CX', definition: [{ text: 'D.' }], block: 'b2' }] } as CardMaterial;
+    expect(sourcePassage(home, { sourceKind: 'concept', sourceId: 'cx' })?.blockId).toBe('b2');
+    expect(sourcePassage(home, { sourceKind: 'concept', sourceId: 'cy' })).toBeNull();
+    expect(sourcePassage(m, { sourceKind: 'concept', sourceId: 'cx' })).toBeNull();
+  });
+  it('a question that first teaches a block the note as given does not hold is read from the next one it does', () => {
+    const hers = { ...m, questions: [{ id: 'q1', teaches: ['b-hidden', 'b2', 'b1'] }, { id: 'q2', teaches: ['b-hidden'] }] } as unknown as CardMaterial;
+    expect(sourcePassage(hers, { sourceKind: 'question', sourceId: 'q1' })).toMatchObject({ blockId: 'b2', page: 'p.1045–1047' });
+    expect(sourcePassage(hers, { sourceKind: 'question', sourceId: 'q2' })).toBeNull();
+  });
   it('no block, or a block with no text, is no source', () => {
     expect(sourcePassage(m, { sourceKind: 'card', sourceId: 'gone' })).toBeNull();
     expect(sourcePassage(m, { sourceKind: 'block', sourceId: 'b3' })).toBeNull();

@@ -14,6 +14,8 @@ export interface BookInput {
   book: BookMap;
   plan: Plan;
   shelf: readonly ShelfEntry[];
+  /** Billing's answer for this doctor now (READING_ALLOWANCE `metering`, read once per answer): is reading `slug` metered? */
+  metered: (slug: string) => boolean;
 }
 
 type Chapter = BookMap['chapters'][number];
@@ -52,6 +54,7 @@ function lay(i: BookInput): Laid {
         aliases: t.aliases,
         part: partOf(c),
         section: c.sectionNumber,
+        metered: i.metered(t.slug),
       };
     });
     byChapter.set(c.number, notes);
@@ -60,7 +63,18 @@ function lay(i: BookInput): Laid {
   return { rows, byChapter, bySlug: new Map(rows.map((r) => [r.slug, r] as const)), todaySlug };
 }
 
-function countsOf(chapters: readonly Chapter[], laid: Laid): LibraryCounts {
+/**
+ * For each chapter with no live note of its own, the live note that covers it (`topic.alsoCovers`), by chapter number.
+ * Import lets one note cover a chapter; should two live ones still name it, the first in book order wins.
+ */
+function coversOf(book: BookMap): Map<number, string> {
+  const own = new Set(book.chapters.filter((c) => c.topics.length > 0).map((c) => c.number));
+  const out = new Map<number, string>();
+  for (const c of book.chapters) for (const t of c.topics) for (const n of t.alsoCovers) if (!own.has(n) && !out.has(n)) out.set(n, t.slug);
+  return out;
+}
+
+function countsOf(chapters: readonly Chapter[], laid: Laid, covered: ReadonlyMap<number, string>): LibraryCounts {
   const notes = chapters.flatMap((c) => laid.byChapter.get(c.number) ?? []);
   const read = notes.filter((n) => n.state === 'read');
   return {
@@ -69,7 +83,7 @@ function countsOf(chapters: readonly Chapter[], laid: Laid): LibraryCounts {
     highYield: notes.filter((n) => n.highYield).length,
     highYieldRead: read.filter((n) => n.highYield).length,
     chapters: chapters.length,
-    chaptersWithNotes: chapters.filter((c) => c.topics.length > 0).length,
+    chaptersWithNotes: chapters.filter((c) => c.topics.length > 0 || covered.has(c.number)).length,
   };
 }
 
@@ -93,6 +107,7 @@ export function emptyHome(subject: LibraryHome['subject'], own: boolean, elsewhe
  */
 export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
   const laid = lay(i);
+  const covered = coversOf(i.book);
   const placedAt = new Map(i.shelf.map((s) => [s.slug, s.placedAt?.getTime() ?? 0] as const));
   const partRead = laid.rows.filter((n) => n.minutesLeft !== null).sort((a, b) => (placedAt.get(b.slug) ?? 0) - (placedAt.get(a.slug) ?? 0) || a.slug.localeCompare(b.slug));
   const today = laid.todaySlug ? laid.bySlug.get(laid.todaySlug) : undefined;
@@ -107,10 +122,10 @@ export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
     book: bookRef(i.book.book),
     elsewhere: null,
     contentsHash,
-    counts: countsOf(i.book.chapters, laid),
+    counts: countsOf(i.book.chapters, laid, covered),
     continue: partRead[0] ?? null,
     today: today ? { slug: today.slug, title: today.title, part: today.part } : null,
-    parts: partsOf(i.book).map((p) => ({ number: p.number, title: p.title, counts: countsOf(p.chapters, laid), today: today?.part === p.number })),
+    parts: partsOf(i.book).map((p) => ({ number: p.number, title: p.title, counts: countsOf(p.chapters, laid, covered), today: today?.part === p.number })),
     stand: { slugs: stand.map((n) => n.slug), first: stand.slice(0, 3) },
   };
 }
@@ -133,11 +148,13 @@ export function partFrom(i: BookInput, number: number): LibraryPart | null {
   if (!part) return null;
   const laid = lay(i);
   const nearest = nearestOf(i.book);
+  const covered = coversOf(i.book);
+  const brief = (n: LibraryNoteRow) => ({ slug: n.slug, title: n.title, chapter: n.chapter.number, part: n.part, minutes: n.minutes });
   const today = laid.todaySlug ? laid.bySlug.get(laid.todaySlug) : undefined;
   const sections = (i.book.parts.find((p) => p.number === number)?.sections ?? []).flatMap((s) => {
     const chapters = part.chapters.filter((c) => c.sectionNumber === s.number);
     // A section the book names and no chapter sits in has nothing to list.
-    return chapters.length ? [{ number: s.number, title: s.title, counts: countsOf(chapters, laid), from: chapters[0]!.number, to: chapters[chapters.length - 1]!.number }] : [];
+    return chapters.length ? [{ number: s.number, title: s.title, counts: countsOf(chapters, laid, covered), from: chapters[0]!.number, to: chapters[chapters.length - 1]!.number }] : [];
   });
   return {
     subject: i.subject,
@@ -145,23 +162,25 @@ export function partFrom(i: BookInput, number: number): LibraryPart | null {
     book: bookRef(i.book.book),
     number: part.number,
     title: part.title,
-    counts: countsOf(part.chapters, laid),
+    counts: countsOf(part.chapters, laid, covered),
     today: today && today.part === number ? { slug: today.slug, title: today.title, section: today.section } : null,
     sections,
     chapters: part.chapters.map((c) => {
       const notes = laid.byChapter.get(c.number) ?? [];
-      const to = notes.length ? undefined : laid.bySlug.get(nearest.get(c.number) ?? '');
+      const by = notes.length ? undefined : laid.bySlug.get(covered.get(c.number) ?? '');
+      const to = notes.length || by ? undefined : laid.bySlug.get(nearest.get(c.number) ?? '');
       return {
         number: c.number,
         title: c.title,
         pages: c.pages,
         section: c.sectionNumber,
         notes,
-        nearest: to ? { slug: to.slug, title: to.title, chapter: to.chapter.number, part: to.part, minutes: to.minutes } : null,
+        coveredBy: by ? brief(by) : null,
+        nearest: to ? brief(to) : null,
       };
     }),
     parts: parts.map((p) => {
-      const counts = countsOf(p.chapters, laid);
+      const counts = countsOf(p.chapters, laid, covered);
       return { number: p.number, title: p.title, notes: counts.notes, read: counts.read };
     }),
   };
@@ -170,6 +189,7 @@ export function partFrom(i: BookInput, number: number): LibraryPart | null {
 /** What Find needs of the book, the same for every doctor; the service names it by its hash. */
 export function contentsFrom(book: BookMap): Omit<LibraryContents, 'hash'> {
   const nearest = nearestOf(book);
+  const covered = coversOf(book);
   return {
     book: bookRef(book.book),
     parts: book.parts.map((p) => ({
@@ -180,7 +200,7 @@ export function contentsFrom(book: BookMap): Omit<LibraryContents, 'hash'> {
         return chapters.length ? [{ number: s.number, title: s.title, from: chapters[0]!.number, to: chapters[chapters.length - 1]!.number }] : [];
       }),
     })),
-    chapters: book.chapters.map((c) => ({ number: c.number, title: c.title, part: partOf(c), section: c.sectionNumber, pages: c.pages, nearest: nearest.get(c.number) ?? null })),
+    chapters: book.chapters.map((c) => ({ number: c.number, title: c.title, part: partOf(c), section: c.sectionNumber, pages: c.pages, coveredBy: covered.get(c.number) ?? null, nearest: covered.has(c.number) ? null : (nearest.get(c.number) ?? null) })),
     notes: book.chapters.flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title, chapter: c.number, aliases: t.aliases, highYield: t.highYield, checks: t.checks }))),
   };
 }

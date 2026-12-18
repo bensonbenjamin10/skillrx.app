@@ -2,6 +2,16 @@ import { Module } from '@nestjs/common';
 import { AiModule } from '../ai';
 import { CurriculumModule } from '../curriculum';
 import { AdminSearchController } from './http/admin-search.controller';
+import { AdminListenController } from './http/admin-listen.controller';
+import { ListenScriptService } from './service/listen-script.service';
+import { ListenRecorder } from './service/listen-recorder.service';
+import { ListenService } from './service/listen.service';
+import { ListenOutlineService } from './service/listen-outline.service';
+import { BucketCheckService } from './service/bucket-check.service';
+import { ListenController } from './http/listen.controller';
+import { ListenFilesController } from './http/listen-files.controller';
+import { LISTEN_STORE } from './repository/listen';
+import { DrizzleListenStore } from './repository/listen.repository';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminContentsController } from './http/admin-contents.controller';
 import { AdminMediaController } from './http/admin-media.controller';
@@ -39,14 +49,21 @@ import { SearchReadService } from './service/search-read.service';
 import { GroundingReadService } from './service/grounding-read.service';
 import { PlaceReadService } from './service/place-read.service';
 import { SavedReadService } from './service/saved-read.service';
+import { WatchMediaReadService } from './service/watch-media-read.service';
 import { SEARCH_READS } from './repository/search-reads';
 import { DrizzleSearchReads } from './repository/search-reads.repository';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
+import { ConceptsService } from './service/concepts.service';
+import { ConceptReadService } from './service/concept-read.service';
+import { ConceptPlacesService } from './service/concept-places.service';
+import { ConceptsController } from './http/concepts.controller';
+import { CONCEPTS } from './repository/concepts';
+import { DrizzleConcepts } from './repository/concepts.repository';
 
-/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
+/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService), and Listen mode (R1-25): its script, and its recordings by an in-process recorder behind the VOICES port (ADR-0028). */
 @Module({
   imports: [CurriculumModule, AiModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController],
+  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController, AdminListenController, ListenController, ListenFilesController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -65,7 +82,18 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     SearchProbeService,
     GroundingReadService,
     SavedReadService,
+    WatchMediaReadService,
     PlaceReadService,
+    ConceptsService,
+    ConceptPlacesService,
+    ConceptReadService,
+    ListenScriptService,
+    ListenRecorder,
+    ListenService,
+    ListenOutlineService,
+    BucketCheckService,
+    { provide: LISTEN_STORE, useClass: DrizzleListenStore },
+    { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },
@@ -75,6 +103,6 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService],
+  exports: [ListenOutlineService, ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService, WatchMediaReadService],
 })
 export class ContentModule {}

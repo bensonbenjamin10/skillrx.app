@@ -10,6 +10,7 @@ import type { StoredCard, StoredRecallAnswer } from '../domain/model';
 import { composeSession, DEFAULT_CARDS_PER_DAY, gotItInDays, pendingTurns, ratedCounts, readingDate, recallMinutes, schedule } from '../domain/recall';
 import { CARD_REPORTS, type CardReports } from '../repository/card-reports';
 import { CARDS, type Cards } from '../repository/cards';
+import { CardNotesService, type NoteReader } from './card-notes.service';
 
 /** Question cards read per card wanted, so a card a corrected key retires can be passed over. */
 const LOOK_AHEAD = 2;
@@ -17,7 +18,8 @@ const LOOK_AHEAD = 2;
 /** A rating from any channel: the app's route always sends `app`; the WhatsApp adapter will send `whatsapp`. */
 export type RecallAnswerInput = Omit<PostRecallAnswerBody, 'channel'> & { channel: RecallChannel };
 
-type Materials = Map<string, Promise<CardMaterial | null>>;
+/** The notes behind one doctor's cards for one request, as her reader shows them (CardNotesService). */
+type Materials = NoteReader;
 
 /**
  * Daily recall (canon 07 part 7, R1-07): one session per doctor and reading day, built on the first ask and stable
@@ -25,7 +27,8 @@ type Materials = Map<string, Promise<CardMaterial | null>>;
  * Recall is free: nothing here asks the meter. Only askable cards of live topics count anywhere (picked, shown, the
  * session's numbers, `remaining`, Today's step, `dueToday`): a card of a withdrawn topic, a suspended card and a
  * retired card are held back, and rating one is CARD_HELD_BACK. A live topic's card shows the live text while its
- * source and answer key match (`cardView`), else the faces pinned when it was made.
+ * source and answer key match (`cardView`), else the faces pinned when it was made. The note is read as her reader
+ * shows it at her depth (CardNotesService, R1-103).
  */
 @Injectable()
 export class RecallService {
@@ -35,6 +38,7 @@ export class RecallService {
     @Inject(DOCTOR_ZONES) private readonly zones: DoctorZones,
     @Inject(ENV) private readonly env: Env,
     @Inject(CARD_REPORTS) private readonly reports: CardReports,
+    @Inject(CardNotesService) private readonly notes: CardNotesService,
   ) {}
 
   private get perDay(): number {
@@ -43,7 +47,7 @@ export class RecallService {
 
   async today(doctorId: string, now = new Date()): Promise<RecallToday> {
     const date = await this.dateOf(doctorId, now);
-    const materials: Materials = new Map();
+    const materials = this.notes.reader(doctorId);
     let session = await this.cards.session(doctorId, date);
     if (!session) {
       const picked = await this.pick(doctorId, date, materials, now);
@@ -64,7 +68,7 @@ export class RecallService {
     const prior = await this.cards.answerById(body.answerId);
     if (prior) return this.replay(doctorId, body, prior);
     const today = await this.dateOf(doctorId, now);
-    const materials: Materials = new Map();
+    const materials = this.notes.reader(doctorId);
     const [card] = await this.cards.byIds(doctorId, [body.cardId]);
     // Another doctor's session or card looks the same as none.
     if (!card) throw new AppError('NOT_FOUND', 'That card was not found.');
@@ -109,7 +113,7 @@ export class RecallService {
   async report(doctorId: string, cardId: string, reason: string | null, now = new Date()): Promise<CardReportResponse> {
     const [card] = await this.cards.byIds(doctorId, [cardId]);
     if (!card) throw new AppError('NOT_FOUND', 'That card was not found.');
-    const m = await this.material.material(card.topicSlug);
+    const m = await this.notes.reader(doctorId)(card.topicSlug);
     const as = { topicVersion: m?.version ?? card.topicVersion, shown: shownFaces(m, card) };
     const r = await this.reports.report(card, as, reason, now, { since: new Date(now.getTime() - 24 * 3600_000), max: CARD_REPORTS_PER_DAY });
     if (r.kind === 'limited') {
@@ -137,7 +141,7 @@ export class RecallService {
   async forToday(doctorId: string, now = new Date()): Promise<{ cards: number; minutes: number; answered: number } | null> {
     const date = await this.dateOf(doctorId, now);
     const session = await this.cards.session(doctorId, date);
-    const materials: Materials = new Map();
+    const materials = this.notes.reader(doctorId);
     const rated = session ? await this.cards.rated(session.id) : new Map<string, number>();
     const n = session
       ? (await this.shown(doctorId, pendingTurns(session.queue, rated), materials, null)).length
@@ -177,7 +181,7 @@ export class RecallService {
   /** The live material when the card can be asked (not suspended or retired, topic live, not retired by a key change). */
   private async askable(c: StoredCard, materials: Materials, retireAt: Date | null): Promise<CardMaterial | null> {
     if (c.suspendedAt || c.retiredAt) return null;
-    const m = await this.materialOf(c.topicSlug, materials);
+    const m = await materials(c.topicSlug);
     if (!m) return null;
     if (cardView(m, c).kind !== 'retire') return m;
     if (retireAt) {
@@ -194,7 +198,7 @@ export class RecallService {
       throw new AppError('CONFLICT', 'That answer id was already used for another rating.');
     }
     const session = await this.cards.sessionById(doctorId, a.sessionId);
-    const remaining = session ? (await this.shown(doctorId, pendingTurns(session.queue, await this.cards.rated(session.id)), new Map(), null)).length : 0;
+    const remaining = session ? (await this.shown(doctorId, pendingTurns(session.queue, await this.cards.rated(session.id)), this.notes.reader(doctorId), null)).length : 0;
     return { answer: this.answerWire(a), dueOn: a.dueOn, again: a.again, remaining, recorded: true };
   }
 
@@ -205,16 +209,13 @@ export class RecallService {
   private wire(c: StoredCard, m: CardMaterial): RecallCard {
     const v = cardView(m, c);
     const face = v.kind === 'show' ? v.face : { front: c.front, back: c.back, blockType: null, youPicked: null };
-    return { id: c.id, topicSlug: c.topicSlug, topicTitle: m.title, origin: ORIGINS[c.priority]!, source: { kind: c.sourceKind, id: c.sourceId }, ...face, gotItInDays: gotItInDays(c.step) };
+    // A concept card goes on the wire as a card of its home note plus `concept`: an older build knows no new kind (R1-20b).
+    const source = c.sourceKind === 'concept' ? { source: { kind: 'card' as const, id: c.sourceId }, concept: c.sourceId } : { source: { kind: c.sourceKind, id: c.sourceId } };
+    return { id: c.id, topicSlug: c.topicSlug, topicTitle: m.title, origin: ORIGINS[c.priority]!, ...source, ...face, gotItInDays: gotItInDays(c.step) };
   }
 
   private async liveSlugs(doctorId: string): Promise<string[]> {
     return this.material.liveSlugs(await this.cards.slugs(doctorId));
-  }
-
-  private materialOf(slug: string, cache: Materials): Promise<CardMaterial | null> {
-    if (!cache.has(slug)) cache.set(slug, this.material.material(slug));
-    return cache.get(slug)!;
   }
 
   private async dateOf(doctorId: string, now: Date): Promise<string> {

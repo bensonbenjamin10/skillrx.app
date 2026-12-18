@@ -12,23 +12,23 @@ interface Chapter {
 
 /**
  * A video's chapters under it (boards "Reader with media: video"): its start time and title; a tap plays the video from
- * there. Offline they stay as the video's outline, greyed, and do nothing.
+ * there. A clip's are headed "In this clip" (R1-159); the one playing now is lit teal (board ClipStates "Chapters"). Offline they stay as the video's outline, greyed, and do nothing.
  */
-export function VideoChapters({ chapters, inset, disabled, onPlay }: { chapters: readonly Chapter[]; inset: number; disabled: boolean; onPlay: (c: Chapter) => void }) {
+export function VideoChapters({ chapters, inset, disabled, onPlay, heading = 'Chapters', current = null }: { chapters: readonly Chapter[]; inset: number; disabled: boolean; onPlay: (c: Chapter) => void; heading?: string; current?: string | null }) {
   const t = useReaderTheme();
   if (!chapters.length) return null;
   return (
     <View style={[styles.wrap, { paddingHorizontal: inset }]}>
-      <Text accessibilityRole="header" style={[styles.label, { color: t.muted }]}>Chapters</Text>
+      <Text accessibilityRole="header" style={[styles.label, { color: t.muted }]}>{heading}</Text>
       {chapters.map((c) => (
         <Pressable
           key={c.id}
           accessibilityRole="button"
           accessibilityLabel={`Play from ${clock(c.from)}: ${c.title}`}
-          accessibilityState={{ disabled }}
+          accessibilityState={{ disabled, selected: c.id === current }}
           disabled={disabled}
           onPress={() => onPlay(c)}
-          style={({ pressed }) => [styles.row, pressed && { backgroundColor: t.tealTint }]}
+          style={({ pressed }) => [styles.row, (pressed || c.id === current) && { backgroundColor: t.tealTint }]}
         >
           <Text style={[styles.time, { color: disabled ? t.muted : t.tealText }]}>{clock(c.from)}</Text>
           <Text style={[styles.title, { color: disabled ? t.muted : t.ink }]}>{c.title}</Text>

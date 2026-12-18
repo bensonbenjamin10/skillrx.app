@@ -66,6 +66,7 @@ const paper = {
   muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick-check card
   bar: '#F1ECE5', // the line under the top bar, panel edges
   track: '#E6DFD6', // progress track, unanswered warm-up dots
+  ring: '#8A8275', // a section still ahead on the list's rail: a mark that carries meaning, 3:1 on the page
   border: '#EBE5DE', // tables, figures, cards on the page
   control: '#D0D5DD', // option outlines
   teal: '#0B7A6B',
@@ -91,13 +92,24 @@ const paper = {
   floatLit: 'rgba(255,255,255,0.14)', // under the pointer
   floatPressed: 'rgba(255,255,255,0.22)',
   floatShadow: 'rgba(15,27,45,0.25)', // 0 6px 20px, as every pill and toast that floats over the note
+  linkLit: '#E9DFD0', // the words that teach a concept, for a moment when a link opened the note there (board LinkOpenedPhone)
+  listenLine: '#DDF0EC', // the sentence Listen is reading (boards Listen*, D-50): the reading line, behind the words
   keptWash: '#FFF1C2', // the doctor's own highlight on words (Decision Log D-59): yellow, with no number
   keptTab: '#FFD54A', // the tab on a kept whole thing, and the disc under Rx's number on one
   keptEdge: '#B8860B', // their 1 px edge: 3:1 on the page
   onKept: '#0F1B2D',
+  // The doctor's own handwriting (boards PenTablet, PenStates; R1-166): the pen's three colours, 3:1 or more on the page.
+  penInk: '#0F1B2D',
+  penRed: '#C2410C',
+  penBlue: '#1D4ED8',
+  // The highlighter's yellow, drawn at PEN_HIGHLIGHTER_OPACITY over the words (a saturated yellow wash, never olive at night).
+  penHighlighter: '#FFD54A',
   scrim: 'rgba(15,27,45,0.32)',
   meter: '#EEF0F3', // the neutral meter pill in the last free minutes (never amber)
 } as const;
+
+/** How see-through a highlighter stroke is: the words under it still read (tested with `penHighlighter` per theme). */
+export const PEN_HIGHLIGHTER_OPACITY = 0.4;
 
 export type ReaderTheme = { readonly [K in keyof typeof paper]: string };
 export type ReaderThemeName = 'paper' | 'white' | 'night';
@@ -115,6 +127,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     muted: '#A19B90',
     bar: '#2E2C29',
     track: '#3A3835',
+    ring: '#8A8479',
     border: '#2E2C29',
     control: '#3A3835',
     teal: '#3FA595',
@@ -140,16 +153,39 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     floatLit: 'rgba(255,255,255,0.14)',
     floatPressed: 'rgba(255,255,255,0.22)',
     floatShadow: 'rgba(0,0,0,0.5)',
+    listenLine: '#1F3B36',
     keptWash: 'rgba(255,213,74,0.26)',
     keptTab: '#D9B23A',
     keptEdge: '#F0D36B',
     onKept: '#0F1B2D',
+    penInk: '#EDE8DF',
+    penRed: '#F2875E',
+    penBlue: '#8DB0FF',
+    penHighlighter: '#F5B800',
     scrim: 'rgba(0,0,0,0.5)',
     meter: '#2E2C29',
+    linkLit: '#4A4237',
   },
 };
 
 /** The four dots a doctor's own label can wear (board SavedLabelsPhone; contracts' `SavedLabelColour`). Dots, never text. */
+/**
+ * A video's own stage (boards "Reader with media: video", ClipStates): it sits on black in every reading theme, so
+ * these are the boards' colours, not the theme's. The poster, its play buttons and badges, and the player's box.
+ */
+export const stage = {
+  black: '#000000', // the player's box and the poster under its picture
+  onStage: '#FFFFFF', // words and marks on the poster
+  playFace: 'rgba(255,255,255,0.92)', // our play button
+  youtube: '#E62117', // YouTube's own play button (its brand, as the board draws it)
+  ink: '#0F1B2D', // the play mark and "Try again" on a white face
+  plate: 'rgba(15,27,45,0.85)', // a note over the poster ("Plays when you're online")
+  chip: 'rgba(15,27,45,0.78)', // "Rx · 0:12 to 0:40" over the picture
+  badge: 'rgba(0,0,0,0.75)', // the length in the corner
+  track: 'rgba(255,255,255,0.25)', // the foot's track under Rx's stretch
+  stretch: '#5FD0BE', // Rx's stretch of the video
+} as const;
+
 export const savedLabelDot = { purple: '#7A4CC2', amber: '#B45309', blue: '#2F5FD0', teal: '#0B7A6B' } as const;
 
 /**
@@ -183,6 +219,8 @@ export const type = {
   /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
   pageTitle: { size: 28, line: 34 },
   title: { size: 22, line: 28 },
+  /** A sheet's name in the display face on a phone (the concept peek, board LinkPeekPhone). */
+  headline: { size: 20, line: 26 },
   /** The large button's label, a card's lead line ("Community-acquired pneumonia"). */
   lead: { size: 17, line: 24 },
   body: { size: 16, line: 23 },

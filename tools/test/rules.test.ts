@@ -53,6 +53,11 @@ describe('vendors', () => {
   it('fails a vendor URL outside an adapter', () => {
     expect(vendors({ path: 'services/core/src/x.ts', text: "fetch('https://verify.twilio.com/v2')" })).toHaveLength(1);
   });
+  it('keeps Google Text-to-Speech in its adapter (Listen, R1-25 P2b)', () => {
+    const text = "const URL = 'https://texttospeech.googleapis.com/v1beta1/text:synthesize';";
+    expect(vendors({ path: 'services/core/src/modules/content/service/listen-recorder.service.ts', text })).toHaveLength(1);
+    expect(vendors({ path: 'services/core/src/adapters/google-tts/google-tts.adapter.ts', text })).toHaveLength(0);
+  });
   it('allows the checkout host in the learner checkout model only, and no other host there (ADR-0005 addendum)', () => {
     expect(vendors({ path: 'apps/learner/src/checkout/model.ts', text: "const H = 'checkout.razorpay.com';" })).toHaveLength(0);
     expect(vendors({ path: 'apps/learner/src/checkout/model.ts', text: "fetch('https://api.razorpay.com/v1')" })).toHaveLength(1);
@@ -125,6 +130,19 @@ describe('migrations', () => {
 describe('checkAll', () => {
   it('returns nothing for a clean file', () => {
     expect(checkAll([{ path: 'packages/contracts/src/a.ts', text: "import { z } from 'zod';\n" }])).toEqual([]);
+  });
+  it('leaves drizzle\'s generated journal out of the size budget (ADR-0029), but not a source file of the same length', () => {
+    const long = Array.from({ length: 450 }, () => '').join('\n');
+    const journal = JSON.stringify({ entries: [] }) + long;
+    expect(checkAll([{ path: 'packages/db/drizzle/meta/_journal.json', text: journal }]).filter((v) => v.rule === 'size')).toEqual([]);
+    expect(checkAll([{ path: 'packages/contracts/src/a.ts', text: long }]).map((v) => v.rule)).toContain('size');
+  });
+  it('the exemption is that one path and the size rule only (review L6)', () => {
+    const long = JSON.stringify({ entries: [] }) + Array.from({ length: 450 }, () => '').join('\n');
+    // Another JSON beside it, or a journal elsewhere, is still held to the budget.
+    for (const path of ['packages/db/drizzle/meta/notes.json', 'packages/other/drizzle/meta/_journal.json'])
+      expect(checkAll([{ path, text: long }]).map((v) => v.rule), path).toContain('size');
+    expect(fileSize({ path: 'packages/db/drizzle/meta/_journal.json', text: long })).toEqual([]);
   });
 });
 

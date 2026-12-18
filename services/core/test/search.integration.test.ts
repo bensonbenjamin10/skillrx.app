@@ -20,6 +20,8 @@ const run = String(Date.now()).slice(-8);
 const token = `zq${run}`;
 /** Only in the pearl as a whole word, and as the start of a longer word in another block: exact must rank first. */
 const exactWord = `zp${run}`;
+/** Only in the trap: once in its own title, once in its body. */
+const trapWord = `zt${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const med = `srch-med-${run}`;
 const surg = `srch-surg-${run}`;
@@ -34,6 +36,7 @@ const doc = (s: string, book: string, edit: (d: Json) => void = () => undefined)
   block('h-what').text = `Duke ${token} criteria`;
   block('b-pearl').content = `Blood cultures for ${token} come before the echo, ${exactWord}.`;
   block('b-cycle').content = `Write, then read, then ${exactWord}ide check.`;
+  Object.assign(block('b-trap'), { title: `A fixture is not ${trapWord} content`, content: `Thinking a fixture is real: the ${trapWord} never is.` });
   block('b-mnemonic').expansion = `Write, Read, Check ${token} depth`;
   d.questions.find((q: Json) => q.id === 'q-definition').stem = `Which ${token} test comes first?`;
   edit(d);
@@ -148,7 +151,7 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect(anchors).toEqual(expect.arrayContaining(['h-what', 'b-pearl']));
     expect(anchors).not.toContain('b-mnemonic'); // a pg-only block: not this resident's depth
     const pearl = (all.json.notes.items as Json[]).find((n) => n.anchor.block === 'b-pearl')!;
-    expect(pearl).toMatchObject({ page: 'SM1 p.11', blockType: 'pearl', matchedBy: 'keyword', chapter: { number: 1 } });
+    expect(pearl).toMatchObject({ page: 'SM1 p.11', blockType: 'pearl', blockTitle: null, matchedBy: 'keyword', chapter: { number: 1 } });
     const [from, to] = pearl.matches[0];
     expect(pearl.excerpt.slice(from, to)).toBe(token);
     const q = await search(token, 'questions');
@@ -157,6 +160,22 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect((q.json.questions.items as Json[]).find((x) => x.questionId === 'q-order')).toMatchObject({ block: 'b-case' });
     expect(JSON.stringify(q.json)).not.toContain('Fixed sample data'); // an option
     expect(q.json.notes).toBeUndefined();
+  });
+
+  it('a trap’s own title is sent apart from its passage, read from the live note, with her word marked in both', async () => {
+    const hit = ((await search(trapWord, 'notes')).json.notes.items as Json[]).find((n) => n.anchor.block === 'b-trap')!;
+    expect(hit).toMatchObject({ blockType: 'trap', blockTitle: { text: `A fixture is not ${trapWord} content` }, excerpt: `Thinking a fixture is real: the ${trapWord} never is.` });
+    expect([hit.blockTitle.text.slice(...(hit.blockTitle.matches[0] as [number, number])), hit.excerpt.slice(...(hit.matches[0] as [number, number]))]).toEqual([trapWord, trapWord]);
+  });
+
+  it('a question found says where she stands on it: not tried, then her counted answer; practice does not move it', async () => {
+    const standing = async () => ((await search(token, 'questions')).json.questions.items as Json[]).find((x) => x.questionId === 'q-definition')!.standing;
+    expect(await standing()).toBe('notTried');
+    const answer = (chosen: string) => call('POST', `/v1/learning/topics/${slug}/attempts`, { attemptId: randomUUID(), questionId: 'q-definition', phase: 'note', chosen, confidence: 'sure' });
+    expect((await answer('A')).json.attempt).toMatchObject({ counted: true, correct: false });
+    expect(await standing()).toBe('wrong');
+    expect((await answer('B')).json.attempt).toMatchObject({ counted: false, correct: true });
+    expect(await standing()).toBe('wrong');
   });
 
   it('meaning finds what shares no word with the note; nothing outside the floor is ever returned', async () => {

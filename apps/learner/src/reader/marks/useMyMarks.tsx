@@ -11,14 +11,19 @@ import { focusIfLost, focusIn, rememberFocus, watchEscape } from '../rx/domSelec
 import type { HighlightList, HighlightsStatus } from '../rx/useHighlights';
 import { useReaderTheme } from '../theme';
 import type { MarksDoor } from './MarksDoor';
-import { markRows, tabName, type MarkRow } from './markRows';
+import { LIT_MS, markRows, tabName, type MarkRow } from './markRows';
+import { placeNotes, sectionInView, withNotes } from '../notes/noteRows';
+import { useNoteField } from '../notes/useNoteField';
+import { useSectionNotes } from '../notes/useSectionNotes';
+import { WatchLaterList } from '../listen/WatchLaterList';
+import { NoteField } from './NoteField';
+import { useWaiting } from './useWaiting';
+import { REMOVED_WAITING } from './waitingHold';
 import { MY_MARKS_ID, MyMarks, type MarksFrame } from './MyMarks';
 
 const WEB = Platform.OS === 'web';
 /** The drawer's width on a tablet held upright (board PenMarksPortrait). */
 const DRAWER_WIDTH = 420;
-/** How long the row the note's tab opened stays edged. */
-const LIT_MS = 2400;
 
 interface Args {
   /** How Ask Rx opens in this window (the layout seam): My marks takes the same place beside the note, a drawer where Ask Rx docks, the sheet elsewhere. */
@@ -34,6 +39,8 @@ interface Args {
   go: (anchor: RxAnchor) => void;
   /** Loads the note again (it was republished while open). */
   onReload: () => void;
+  /** The open note, for her typed notes (R1-158): its slug, the version on screen, its title, and the block index in view. */
+  note: { slug: string; version: number; title: string; at: number };
   /** My marks is opening; `beside`: as the side panel, which takes the place of whatever is there. */
   onOpen: (beside: boolean) => void;
 }
@@ -47,26 +54,46 @@ interface Args {
  * marks while it is open (after the Undo on offer, if there is one), in the note's own floating slot once it has
  * closed. A mark that "Keep them" keeps again while its removal is held is kept: the removal is dropped.
  */
-export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onReload, onOpen }: Args) {
+export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onReload, onOpen, note }: Args) {
   const t = useReaderTheme();
   const { client } = useSession();
   const online = useOnline();
   const frame: MarksFrame = rx === 'panel' ? 'panel' : rx === 'dock' ? 'drawer' : 'sheet';
-  const { all, status, list } = mine;
-  const rows = useMemo(() => markRows(all, blocks, sections, every), [all, blocks, sections, every]);
+  const { all, list } = mine;
+  const notes = useSectionNotes(note.slug, note.version);
+  const rows = useMemo(() => withNotes(markRows(all, blocks, sections, every), notes.all, blocks, sections, note.title), [all, blocks, sections, every, notes.all, note.title]);
+  // The list is the highlights' listing; a republish seen by either is the list's. Her typed notes that could not be
+  // listed are said over the field, with their own Try again, and the highlights still show.
+  const status: HighlightsStatus = mine.status === 'stale' || notes.status === 'stale' ? 'stale' : mine.status;
+  const places = useMemo(() => placeNotes(notes.all, blocks, sections), [notes.all, blocks, sections]);
+  const inView = sectionInView(sections, note.at, note.title);
   const [isOpen, setOpen] = useState(false);
   const [lit, setLit] = useState<{ id: string; keys: boolean } | null>(null);
+  // A note just saved is lit once, and scrolled to, as an Undo's is.
+  const litSaved = useCallback((id: string) => setLit({ id, keys: false }), []);
+  const field = useNoteField(notes, inView.section, litSaved);
   const [toast, setToast] = useState<NoteToastLine | null>(null);
-  const now = useRef({ online, rows, isOpen, client, list, onOpen });
-  now.current = { online, rows, isOpen, client, list, onOpen };
+  // Watch later in this note (R1-165): its removal is held as a highlight's is, and a failure is said the same way.
+  const shownIds = useMemo(() => blocks.map((b) => b.id), [blocks]);
+  const failed = useRef<(line: { lead: string; text: string }) => void>(() => undefined);
+  const waiting = useWaiting(note.slug, shownIds, isOpen, (line) => failed.current(line));
+  const now = useRef({ online, rows, isOpen, client, list, onOpen, waiting });
+  now.current = { online, rows, isOpen, client, list, onOpen, waiting };
 
   const title = useRef<ComponentRef<typeof Text>>(null);
   /** The removal whose Undo is on offer. */
   const pending = useRef<Highlight | null>(null);
   /** A failure that came while another removal's Undo was on offer: said when that toast has gone. */
   const late = useRef<NoteToastLine | null>(null);
-  /** Tells the server of the held removal. If it does not get through, the mark is back, and the doctor is told where they are. */
+  /** A removal that did not get through, said where the doctor is: over the note, or in My marks after the Undo on offer. */
+  failed.current = (line) => {
+    if (!now.current.isOpen) toasts.say(line);
+    else if (pending.current || now.current.waiting.holding()) late.current = { kind: 'amber', ...line };
+    else setToast({ kind: 'amber', ...line });
+  };
+  /** Tells the server of the held removals (a mark's, a Watch later item's). If one does not get through, it is back, and the doctor is told where they are. */
   const flush = useCallback(() => {
+    now.current.waiting.flush();
     const h = pending.current;
     pending.current = null;
     const { client: api, list: marks } = now.current;
@@ -76,13 +103,10 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       () => marks.back(h.id),
       () => {
         marks.back(h.id, h);
-        const line = { lead: 'Not removed.', text: now.current.online ? 'The mark is still here.' : 'You’re offline.' };
-        if (!now.current.isOpen) toasts.say(line);
-        else if (pending.current) late.current = { kind: 'amber', ...line };
-        else setToast({ kind: 'amber', ...line });
+        failed.current({ lead: 'Not removed.', text: now.current.online ? 'The mark is still here.' : 'You’re offline.' });
       },
     );
-  }, [toasts]);
+  }, []);
   // Leaving the note sends what is held.
   useEffect(() => flush, [flush]);
   /** The toast goes: a failure that waited behind it is said now. */
@@ -114,8 +138,27 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     },
     [list, clear],
   );
+  /** A typed note goes at once (the server keeps it 30 days): its Undo sends her words again with the next step. */
+  const removeNote = useCallback(
+    (row: MarkRow, byKeys: boolean) => {
+      flush();
+      setLit(null);
+      const sent = notes.remove(row.id);
+      const say = (line: { lead: string; text: string }) => (now.current.isOpen ? setToast({ kind: 'amber', ...line }) : toasts.say(line));
+      const offline = () => !now.current.online;
+      const undoNote = (keys: boolean) => {
+        clear();
+        void sent.then((d) => d && notes.restore(d).then((ok) => (ok ? setLit({ id: d.id, keys }) : say({ lead: 'Not undone.', text: offline() ? 'You’re offline.' : 'Your note stays deleted.' }))));
+      };
+      void sent.then((d) => d || say({ lead: 'Not removed.', text: offline() ? 'You’re offline.' : 'The note is still here.' }));
+      toasts.take(settle);
+      setToast({ kind: 'toast', text: 'Removed from My marks.', action: { label: 'Undo', onPress: undoNote }, keys: byKeys });
+    },
+    [notes, flush, clear, settle, toasts],
+  );
   const remove = useCallback(
     (row: MarkRow, byKeys: boolean) => {
+      if (row.body.kind === 'note') return removeNote(row, byKeys);
       flush();
       const h = all.find((x) => x.id === row.id);
       if (!h) return;
@@ -125,7 +168,20 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       toasts.take(settle);
       setToast({ kind: 'toast', text: 'Removed from My marks.', action: { label: 'Undo', onPress: undo }, keys: byKeys });
     },
-    [all, list, flush, undo, settle, toasts],
+    [all, list, flush, undo, settle, toasts, removeNote],
+  );
+
+  /** A Watch later item leaves the card at once; its Undo puts it back without the server (design pass W1 ruling). */
+  const { remove: holdWaiting, undo: unholdWaiting } = waiting;
+  const removeWaiting = useCallback(
+    (block: string, byKeys: boolean) => {
+      flush();
+      holdWaiting(block);
+      setLit(null);
+      toasts.take(settle);
+      setToast({ kind: 'toast', text: REMOVED_WAITING, action: { label: 'Undo', onPress: () => void (unholdWaiting(), clear()) }, keys: byKeys });
+    },
+    [flush, holdWaiting, unholdWaiting, clear, settle, toasts],
   );
 
   const close = useCallback(() => {
@@ -144,9 +200,10 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       const at = key ? now.current.rows.find((r) => r.key === key) : undefined;
       setLit(at ? { id: at.id, keys: false } : null);
       setOpen(true);
-      if (status === 'failed') list.refresh();
+      if (mine.status === 'failed') list.refresh();
+      if (notes.status === 'failed') notes.refresh();
     },
-    [frame, status, list],
+    [frame, mine.status, notes, list],
   );
   useEffect(() => {
     if (!lit) return;
@@ -193,18 +250,38 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     },
     [frame, close, go],
   );
+  const { items: waitingItems, again: waitingAgain } = waiting;
+  const openWaiting = useCallback(
+    (block: string) => {
+      if (frame !== 'panel') close();
+      go({ block });
+    },
+    [frame, close, go],
+  );
+  const { refresh: notesAgain } = notes;
+  const retry = useCallback(() => {
+    list.refresh();
+    notesAgain();
+    waitingAgain();
+  }, [list, notesAgain, waitingAgain]);
   const surface = isOpen ? (
-    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={list.refresh} onReload={onReload} onClose={close} titleRef={title} />
+    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} watchLater={<WatchLaterList card items={waitingItems} onOpen={openWaiting} onRemove={removeWaiting} />} />
   ) : null;
   const door = useMemo<MarksDoor>(() => ({ open, nameOf: (key, byRx) => tabName(now.current.rows.find((r) => r.key === key), byRx) }), [open]);
 
   return {
     /** How many marks the list holds: the doors say it ("My marks (5)"). */
     count: status === 'ready' ? rows.length : 0,
+    /** The list has loaded: the doors count her ink with it only then (R1-170 review L5). */
+    ready: status === 'ready',
+    /** Where the note draws her typed notes (at the end of their sections). */
+    places,
     isOpen,
     open,
     close,
     door,
+    /** A video or lesson in the note played to its end: it leaves Watch later (R1-165). */
+    mediaDone: waiting.done,
     /** Beside the note (a tablet on its side, the web). */
     panel: frame === 'panel' ? surface : null,
     /** Over the note: the drawer on a tablet held upright, the sheet on a phone. */

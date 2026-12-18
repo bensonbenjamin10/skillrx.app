@@ -11,10 +11,13 @@ export interface StoredObject {
   contentType: string;
 }
 
-/** Typed failures. UNAVAILABLE: network or a 5xx (worth a retry). REJECTED: the store refused our request (keys, bucket). */
+/**
+ * Typed failures. UNAVAILABLE: network or a 5xx (worth a retry). REJECTED: the store refused our request (keys, bucket).
+ * CORS_UNSUPPORTED: the store does not implement the bucket CORS calls (501 NotImplemented; R1-182's boot check only).
+ */
 export class StorageFailure extends Error {
   constructor(
-    readonly code: 'STORAGE_UNAVAILABLE' | 'STORAGE_REJECTED',
+    readonly code: 'STORAGE_UNAVAILABLE' | 'STORAGE_REJECTED' | 'STORAGE_CORS_UNSUPPORTED',
     message: string,
   ) {
     super(message);
@@ -27,6 +30,14 @@ export interface ObjectStore {
   put(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
   /** The object, or null when there is none. */
   get(key: string): Promise<StoredObject | null>;
+  /** Deletes the object; deleting one that is not there is not an error. Listen's sweep and retired voices use it. */
+  delete(key: string): Promise<void>;
+  /**
+   * A link that GETs the object straight from the bucket (Range requests too) for `expiresInSec` seconds, signed so it
+   * opens that one object and nothing else; null when this store cannot sign one (the in-memory bucket). Listen's audio
+   * route answers a 302 to it, so the bytes never pass through the API.
+   */
+  signedGetUrl(key: string, expiresInSec: number): Promise<string | null>;
 }
 
 /** The image library: reads a picture's size and makes WebP sizes of it. */
@@ -57,7 +68,7 @@ export class ImageUnreadable extends Error {
   }
 }
 
-/** Fetches an open-licence original over https. The service decides which hosts are allowed. */
+/** Fetches an original over https from a public address. The service says what a url must look like; the adapter guards where it leads. */
 export const REMOTE_FILES = Symbol('REMOTE_FILES');
 
 export class RemoteFileFailure extends Error {
@@ -71,6 +82,9 @@ export class RemoteFileFailure extends Error {
 }
 
 export interface RemoteFiles {
-  /** The body of `url`, at most `maxBytes`; redirects are followed only to a host `allowHost` accepts. */
-  fetch(url: URL, opts: { maxBytes: number; allowHost: (host: string) => boolean }): Promise<Uint8Array>;
+  /**
+   * The body of `url`, at most `maxBytes`. `refuse` is asked for the url and for each redirect's: a reason stops the
+   * fetch there (REMOTE_REFUSED with that reason). The adapter connects only to public addresses.
+   */
+  fetch(url: URL, opts: { maxBytes: number; refuse: (url: URL) => string | null }): Promise<Uint8Array>;
 }

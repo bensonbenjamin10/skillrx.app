@@ -10,6 +10,7 @@ import { useReaderTheme } from '../../theme';
 import { LabelLegend } from './LabelLegend';
 import { LabelPins } from './LabelPins';
 import { MediaCaption } from './MediaCaption';
+import { PictureInk } from '../../ink/PictureInk';
 import { PictureFrame } from './PictureFrame';
 import { pictureBox } from './pictureUrl';
 import { usePictureWidth } from './usePictureWidth';
@@ -72,7 +73,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} lit={lit} kept={kept} />}
         onZoom={() => setZoomed(true)}
         zoomCorner={chipCorner(block.labels, box)}
-        around={<RxRing marks={rings} shape={ringOfBox(radius.lg)} />}
+        around={<><RxRing marks={rings} shape={ringOfBox(radius.lg)} /><PictureInk block={block.id} /></>}
       />
       {testing ? (
         <Text style={[styles.progress, { color: t.muted, paddingHorizontal: inset }]} accessibilityLiveRegion="polite">

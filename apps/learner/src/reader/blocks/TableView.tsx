@@ -3,6 +3,8 @@ import { font, radius, type } from '@skillrx/tokens';
 import { READER_TABLE, useFontScale, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
+import { PEN_ON } from '../ink/flag';
+import { InkLayer } from '../ink/InkLayer';
 import { tableRings } from '../rx/noteMarks';
 import { ringOfRow, ringOfTable } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
@@ -32,9 +34,14 @@ const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap
  * table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone, RxBlockRowTablet): round the table and its title
  * line; round a row on the row's own lines, 3 px outside the frame. Nothing inside the table changes.
  */
-export function TableView({ block, pageRef }: { block: TableBlock; pageRef: string | null }) {
+export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef: string | null; room?: number }) {
   const t = useReaderTheme();
-  const { contentWidth: column, wideWidth, layoutClass, markLane: lane } = useReaderLayout();
+  const layout = useReaderLayout();
+  // `room`: the width the table has outside the reader (a pane, a sheet): it fits there or scrolls sideways.
+  const { layoutClass } = layout;
+  const column = room ?? layout.contentWidth;
+  const lane = room === undefined ? layout.markLane : 0;
+  const wideWidth = room ?? layout.wideWidth;
   const scale = useFontScale();
   const n = block.columns.length;
   // On a phone the frame runs from margin to margin, into the mark lane (`BlockView` moves the block there), and the
@@ -62,6 +69,9 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   const rows = useRowBoxes(block.rows, rowRings.size > 0);
   // Drawn before the rows, so a row's waiting number stands whole on the lit ring's line.
   const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption)} /> : null;
+  // Her ink in the note (R1-166, pen on): as row cards the table is bound to the column, so its ink layer lies over it
+  // (no own width); as a grid it lies over the scroll content, moves with the columns and has the grid's own width.
+  const inNote = PEN_ON && room === undefined;
   const caption = block.caption ? <Text style={[styles.caption, { color: t.muted, paddingLeft: lane }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
   if (cards)
     return (
@@ -69,6 +79,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
         {caption}
         {tableRing}
         <TableCards block={block} rings={rowRings} />
+        {inNote ? <InkLayer block={block.id} space="px" /> : null}
       </View>
     );
   const nameLine = type.label.line * scale;
@@ -101,6 +112,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
                   ))}
                 </View>
               ))}
+              {inNote ? <InkLayer block={block.id} space="px" own /> : null}
             </View>
           </ScrollView>
           {runsOn && !atEnd ? (

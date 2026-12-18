@@ -21,6 +21,16 @@ describe('KeepHighlightsBody', () => {
     expect(ok(body({ marks: Array.from({ length: HIGHLIGHT_BATCH_MAX }, (_, i) => mark(i + 1)) }))).toBe(true);
     expect(ok(body({ marks: Array.from({ length: HIGHLIGHT_BATCH_MAX + 1 }, (_, i) => mark(i + 1)) }))).toBe(false);
   });
+  it('a word mark drawn with the pen names its style, colour and the app id; the ids are its own, any case, never nil (R1-24a)', () => {
+    const id = '3F2B1C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D';
+    expect(ok(body({ marks: [mark(1, { style: 'underline', colour: 'red', id })] }))).toBe(true);
+    expect(KeepHighlightsBody.parse(body({ marks: [mark(1, { id })] })).marks[0]!.id).toBe(id.toLowerCase());
+    expect(ok(body({ marks: [mark(1, { style: 'scribble' })] }))).toBe(false);
+    expect(ok(body({ marks: [mark(1, { colour: 'green' })] }))).toBe(false);
+    expect(ok(body({ marks: [mark(1, { id: 'not-an-id' })] }))).toBe(false);
+    expect(ok(body({ marks: [mark(1, { id: '00000000-0000-0000-0000-000000000000' })] }))).toBe(false);
+    expect(ok(body({ marks: [mark(1, { id }), mark(2, { id: id.toLowerCase() })] }))).toBe(false);
+  });
   it("Rx's marks name their ask; nothing else is an origin", () => {
     expect(ok(body({ origin: { by: 'rx' } }))).toBe(false);
     expect(ok(body({ origin: { by: 'rx', turn: 'not-an-id' } }))).toBe(false);
@@ -30,7 +40,7 @@ describe('KeepHighlightsBody', () => {
   it('a range runs forward, and nothing rides along that the contract does not name', () => {
     expect(ok(body({ marks: [mark(1, { anchor: { block: 'b1', range: [9, 3] } })] }))).toBe(false);
     expect(ok(body({ marks: [mark(1, { anchor: { block: 'b1', range: [3, 3] } })] }))).toBe(false);
-    expect(ok(body({ marks: [mark(1, { colour: 'red' })] }))).toBe(false);
+    expect(ok(body({ marks: [mark(1, { ink: 'red' })] }))).toBe(false);
     expect(ok(body({ words: 'the note text' }))).toBe(false);
     expect(ok(body({ marks: [mark(1, { label: 'x'.repeat(201) })] }))).toBe(false);
     expect(ok(body({ version: 0 }))).toBe(false);

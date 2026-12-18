@@ -1,7 +1,10 @@
 export * from './layout';
-export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontScale, useFormTop, hasFinePointer, useLayout, ReaderPanelOpen, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
+export * from './readerLayout';
+export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontScale, useFormTop, hasFinePointer, useLayout, ReaderListHidden, ReaderPanelOpen, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type Scroller } from './ReaderScreen';
+export { READER_MOVE, useReaderMoved } from './readerMove';
+export { useReducedMotion } from './useReducedMotion';
 export { ContentsDrawer, CONTENTS_DRAWER_WIDTH, ReaderContents, useReaderContents, type ContentsDrawerProps, type ReaderContentsValue } from './ContentsDrawer';
 export { SideDrawer, type SideDrawerProps } from './SideDrawer';
 export { Button, type ButtonProps } from './Button';

@@ -113,4 +113,16 @@ describe('mediaNotLiveYet with a pinned video', () => {
   it('lists the videos a document pins', () => {
     expect(videoPins([video, { type: 'image' }])).toEqual([pin]);
   });
+
+  it('a part (R1-105): the block says where it sits exactly as held; a whole video says nothing; a YouTube part has no chapters', () => {
+    const part = { from: 760, to: 828, sourceSec: 2880 };
+    const at = (b: object, h: Partial<HeldVideo>) => mediaNotLiveYet([{ ...video, durationSec: 68, ...b }], held({ durationSec: 68, ...h })).map((m) => m.message);
+    expect(at({ part }, { part, provider: 'youtube' })).toEqual([]);
+    expect(at({}, { part, provider: 'youtube' })).toEqual([expect.stringMatching(/is a part of a lecture; add "part": \{ "from": 760, "to": 828, "sourceSec": 2880 \}/)]);
+    expect(at({ part: { ...part, to: 829 } }, { part })).toEqual([expect.stringMatching(/runs from 760 s to 829 s of 2880 s; the library holds .* from 760 s to 828 s of 2880 s/)]);
+    expect(at({ part }, { part: null })).toEqual([expect.stringMatching(/is a whole video, so leave "part" out/)]);
+    const chapters = [{ id: 'c1', from: 0, to: 30, title: 'Apex' }];
+    expect(at({ part, chapters }, { part, provider: 'youtube' })).toEqual([expect.stringMatching(/YouTube lecture.*leave its chapters out/)]);
+    expect(at({ part, chapters }, { part, provider: 'cloudflare-stream' })).toEqual([]);
+  });
 });

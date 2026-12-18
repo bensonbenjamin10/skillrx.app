@@ -25,15 +25,20 @@ import { hasVerdict, RxVerdict } from './RxVerdict';
 import { RxWhy } from './RxWhy';
 import { useCardMenu } from './useCardMenu';
 import { useCardSource } from './useCardSource';
+import { CardInk } from './CardInk';
+import { useCardInk } from './useCardInk';
+import { PEN_ON } from '../reader/ink/flag';
 import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
 import { useRx } from './useRx';
 import { useSessionRx } from './useSessionRx';
+import { CONCEPT_AT } from '../reader/model';
 
 /** Back to Today from wherever recall was opened (Today, or the limit sheet over a note). */
 const toToday = () => router.dismissTo('/today');
 /** The note at the block the card came from. Recall stays under it, so back returns to this card as it was left. */
-const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.source.id } });
+/** A concept's card opens where its concept is taught (its source id is the concept's slug, which may equal another id). */
+const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.concept ? `${CONCEPT_AT}${c.concept}` : c.source.id } });
 /** A block Rx says to re-read after recall (board RecallDone2). */
 const openBlock = (r: { topicSlug: string; blockId: string }) => router.push({ pathname: '/topic/[slug]', params: { slug: r.topicSlug, at: r.blockId } });
 /**
@@ -81,8 +86,11 @@ export function RecallScreen() {
   const finished = useMemo(() => (run && done ? summary(run) : null), [run, done]);
   // The note's source block beside the card: in the wide tablet's split, and in the web's side column.
   const side = layout.noteWidth > 0;
-  const source = useCardSource(card, split || side);
+  // With the pen (R1-173) the source block is read at every size: the card's back shows her ink on it.
+  const source = useCardSource(card, split || side || PEN_ON);
   const turnKey = run && card ? `${card.id}:${run.answered}:${run.aside.length}` : '';
+  // Her ink on the card's source block (R1-173): read once per topic as the card shows, decided at the reveal (review M3).
+  const ink = useCardInk(PEN_ON && card ? card.topicSlug : null, source, turnKey, run?.revealed ?? false);
   const rx = useRx(run, card, turnKey, reveal);
   // Rx's slips are read once every rating has reached the server (and again when the line empties after being offline).
   const slips = useSessionRx(run?.sessionId ?? null, done && waiting === 0);
@@ -163,6 +171,7 @@ export function RecallScreen() {
       field={field}
       checked={checked}
       verdict={<RxWhy turn={rx.turn} onReport={onReportCheck} />}
+      ink={ink ? <CardInk shown={ink} /> : null}
     />
   );
   const cardMenu = <CardMenu open={menu.open} place={layout.menu} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;

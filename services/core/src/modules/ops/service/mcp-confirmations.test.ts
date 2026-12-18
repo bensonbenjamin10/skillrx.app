@@ -124,6 +124,17 @@ describe('ChangeExecutor', () => {
     expect([out.status, out.error?.code]).toEqual(['failed', 'CONFLICT']);
   });
 
+  it('a change of many steps stops at the first refusal, counts what ran and names the failed step', async () => {
+    const { ex } = setup();
+    let n = 0;
+    const api: ApiCaller = { call: async () => (++n === 2 ? { status: 409, body: { error: { code: 'CONFLICT', message: 'The draft changed.' } } } : { status: 200, body: {} }) };
+    const many = { ...prepared, steps: ['a', 'b', 'c'].map((s) => ({ method: 'POST' as const, path: `/v1/admin/content/topics/${s}/publish`, label: `Publish ${s}` })) };
+    const p = await ex.preview({ doctorId: ME, grantId: null, tool: 't', tier: 'draft', prepared: many });
+    const out = await ex.confirm(api, S, { confirmationId: p.confirmationId });
+    expect([out.status, out.done, out.total, out.error]).toEqual(['failed', 1, 3, { code: 'CONFLICT', message: 'Publish b: The draft changed.' }]);
+    expect(n).toBe(2);
+  });
+
   it('refuses to store a step outside /v1', async () => {
     const { ex } = setup();
     const bad = { ...prepared, steps: [{ method: 'POST' as const, path: '/v1/admin/../../oauth/token', label: 'x' }] };

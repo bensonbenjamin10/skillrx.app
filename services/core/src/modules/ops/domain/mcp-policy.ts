@@ -16,13 +16,14 @@ export const capabilitiesFor = (role: Role | null): readonly McpCapability[] => 
 
 /** What the consent page tells the admin the app will be able to do, in plain words. */
 export function abilitiesFor(writesEnabled: boolean): string[] {
-  const read = 'See books, topics, drafts, live notes, the audit trail, requests to delete an account, onboarding options and the API’s health';
+  const read = 'See books, topics, drafts, live notes, the audit trail, requests to delete an account, an account’s plan, onboarding options and the API’s health';
   if (!writesEnabled) return [read, 'Nothing it can change: changes through AI apps are switched off'];
   return [
     read,
     'Prepare changes to books, chapters, topic drafts and the picture library, which you confirm before anything is saved',
     'Prepare a sign-off (publish) or a withdrawal, which only you can confirm, on the card in the chat: the AI cannot confirm them for you',
     'Prepare the deletion of a doctor’s account when that doctor asked the team for it, which only you can confirm, on the card in the chat',
+    'Prepare giving an account a plan without payment, for testing, or ending one given, which only you can confirm, on the card in the chat (off in production unless the server sets ADMIN_GRANTS_ENABLED)',
     'Try Rx as you would in the app: each test question it asks Rx uses one of your own answers for the day',
   ];
 }

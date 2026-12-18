@@ -15,10 +15,15 @@ export const ALLOWLIST: ReadonlyArray<{ rule: string; path: string; reason: stri
 
 const lineCount = (text: string): number => text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
 
+/** The one generated file the size rule leaves out by path (ADR-0029); every other rule still reads it. */
+export const DRIZZLE_JOURNAL = 'packages/db/drizzle/meta/_journal.json';
+
 /** Rule 4: any file ≤ 400 lines. */
 export function fileSize(f: SourceFile): Violation[] {
   // Content packs are data checked against the import contract, not code (ADR-0003).
   if (/^content\/.+\.json$/.test(f.path)) return [];
+  // Drizzle's generated migration journal grows a few lines with every migration (ADR-0029): this one file, this rule.
+  if (f.path === DRIZZLE_JOURNAL) return [];
   const n = lineCount(f.text);
   return n > 400 ? [{ rule: 'size', path: f.path, message: `${n} lines (max 400)` }] : [];
 }
@@ -74,7 +79,7 @@ const HOST_EXCEPTIONS: Record<string, string[]> = { 'apps/learner/src/checkout/m
  * purchase must run on the device through the store's own billing, so it cannot sit on the server).
  */
 const CLIENT_SDK_ADAPTERS: Record<string, string[]> = { 'apps/learner/src/checkout/store/store.native.ts': ['react-native-purchases'] };
-const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host'];
+const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host', 'texttospeech.googleapis.com'];
 
 const importsOf = (text: string): string[] => {
   const out: string[] = [];
@@ -301,8 +306,9 @@ export function resolveRel(fromPath: string, spec: string): string {
 export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale, copyWords];
 
 export function checkAll(files: SourceFile[]): Violation[] {
-  // Size budgets apply to source, not to generated JSON snapshots; the migration rule reads the snapshots.
-  const snapshot = (f: SourceFile) => f.path.endsWith('.json') && f.path.includes('/drizzle/meta/') && !f.path.endsWith('_journal.json');
+  // Per-file rules apply to source, not to drizzle's generated snapshots (exactly `NNNN_snapshot.json` in the db
+  // package); the migration rule reads them. The journal is not a snapshot: only the size rule leaves it out (ADR-0029).
+  const snapshot = (f: SourceFile) => /^packages\/db\/drizzle\/meta\/\d{4}_snapshot\.json$/.test(f.path);
   const all = [...files.filter((f) => !snapshot(f)).flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];
   return all.filter((v) => !ALLOWLIST.some((a) => a.rule === v.rule && a.path === v.path));
 }

@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ChapterSheet } from './ChapterSheet';
+import { handWords } from '../../search/handoff';
 import { FindCard } from './FindCard';
 import { chapterOf, findBlocks, type FindRow } from './findView';
 import type { useFind } from './useFind';
@@ -22,10 +23,12 @@ export interface InPart {
 }
 
 /** A row, opened as a tap opens it. */
-export function openRow(row: FindRow, onChapter: (n: number) => void, wide = false, here?: InPart): void {
+export function openRow(row: FindRow, onChapter: (n: number) => void, wide = false, here?: InPart, onPeek?: (slug: string, part: number) => void): void {
   if (row.kind === 'section' && here && row.part === here.number) return here.onSection(row.number);
+  // On two columns a note found previews beside the results, and Find stays (design pass M3, board LibFindWeb).
+  if (row.kind === 'note' && wide && onPeek) return onPeek(row.slug, row.part);
   // On two columns a note is chosen in its part, beside the list (rule 8).
-  if (row.kind === 'note' && wide) router.push({ pathname: '/library/part/[number]', params: { number: String(row.part), note: row.slug } });
+  if (row.kind === 'note' && wide && !onPeek) router.push({ pathname: '/library/part/[number]', params: { number: String(row.part), note: row.slug } });
   else if (row.kind === 'note') openNote(row.slug);
   else if (row.kind === 'chapter') onChapter(row.number);
   else if (row.kind === 'section') openPart(row.part, row.number);
@@ -34,9 +37,9 @@ export function openRow(row: FindRow, onChapter: (n: number) => void, wide = fal
 }
 
 /** What Enter (or Search on the keyboard) opens: the first result, as a tap would (rule 11, LibFindMore). */
-export function submitFind(find: ReturnType<typeof useFind>, query: string, onChapter: (n: number) => void, wide: boolean, here?: InPart): void {
+export function submitFind(find: ReturnType<typeof useFind>, query: string, onChapter: (n: number) => void, wide: boolean, here?: InPart, onPeek?: (slug: string, part: number) => void): void {
   const first = find.contents && find.found ? findBlocks(find.contents, find.found, query, find.stateOf, new Set(), here?.number ?? null).find((b) => b.kind === 'row') : undefined;
-  if (first?.kind === 'row') openRow(first.row, onChapter, wide, here);
+  if (first?.kind === 'row') openRow(first.row, onChapter, wide, here, onPeek);
 }
 
 /**
@@ -44,7 +47,7 @@ export function submitFind(find: ReturnType<typeof useFind>, query: string, onCh
  * then the card. A note opens, a chapter with no note opens its card, a section opens its part at that section, a part
  * opens its page, a hit inside a note opens the note at that passage.
  */
-export function FindArea({ query, book, parts, find, chapter, onChapter, here, wide = false }: {
+export function FindArea({ query, book, parts, find, chapter, onChapter, here, wide = false, peeked = null, onPeek }: {
   query: string;
   book: string;
   parts: LibraryHome['parts'];
@@ -55,6 +58,9 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
   here?: InPart;
   /** Two columns: a note found is chosen in its part instead of opened. */
   wide?: boolean;
+  /** Two columns: the note previewed beside the results (lit in the list), and what previews one. */
+  peeked?: string | null;
+  onPeek?: (slug: string, part: number) => void;
 }) {
   const inPart = here?.number ?? null;
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
@@ -80,9 +86,18 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
         onRetry={find.retry}
         notes={find.notes}
         parts={parts}
-        onRow={(r) => openRow(r, onChapter, wide, here)}
+        onRow={(r) => openRow(r, onChapter, wide, here, onPeek)}
+        lit={peeked}
         onMore={onMore}
         onHit={(h) => openNote(h.topic.slug, h.anchor.block)}
+        onSeeAll={() => {
+          handWords(query.trim());
+          router.push({ pathname: '/search', params: { scope: 'notes' } });
+        }}
+        onAskRx={() => {
+          handWords(query.trim(), true);
+          router.push('/search');
+        }}
       />
       <ChapterSheet
         part={card?.part ?? 0}

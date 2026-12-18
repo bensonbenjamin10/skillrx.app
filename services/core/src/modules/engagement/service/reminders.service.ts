@@ -8,9 +8,13 @@ import { DirectoryService } from '../../identity';
 import { type DeliveryOutcome, ReminderDeliveryService } from '../../messaging';
 import { ReminderAudienceService, type ReminderSubscriber, TodayService } from '../../path';
 import { type DayWork, pushText, salutation, whatsappVariables, workOf } from '../domain/message';
-import { NOTHING_TO_DO, settle, type Settlement } from '../domain/outcome';
+import { AWAY, NOTHING_TO_DO, settle, type Settlement } from '../domain/outcome';
 import { planDue, windowTimes } from '../domain/schedule';
 import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders';
+import { NudgeGate } from './nudge-gate.service';
+import { ReceiptStamps } from './receipt-stamps.service';
+import { StudiedStamps } from './studied.service';
+import { WhatsAppRepliesService } from './whatsapp-replies.service';
 
 /**
  * At most this many reminders per tick; the rest wait for the next minute (the late window is two hours). Sized for the
@@ -82,6 +86,10 @@ export class RemindersService {
     @Inject(TodayService) private readonly today: TodayService,
     @Inject(DirectoryService) private readonly directory: DirectoryService,
     @Inject(ReminderDeliveryService) private readonly delivery: ReminderDeliveryService,
+    @Inject(NudgeGate) private readonly gate: NudgeGate,
+    @Inject(StudiedStamps) private readonly studied: StudiedStamps,
+    @Inject(ReceiptStamps) private readonly receipts: ReceiptStamps,
+    @Inject(WhatsAppRepliesService) private readonly replies: WhatsAppRepliesService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -111,7 +119,11 @@ export class RemindersService {
     // anything is claimed, so that a Keep later the same day still gets that day's reminder.
     const found = await this.findDue(now);
     const closing = await this.directory.closingAmong([...new Set(found.map((d) => d.sub.doctorId))]);
-    const due = found.filter((d) => !closing.has(d.sub.doctorId));
+    // A reminder due inside the doctor's pause is not claimed either (R1-211), so Resume inside the window still sends.
+    const due = await this.gate.unpaused(
+      found.filter((d) => !closing.has(d.sub.doctorId)),
+      (d) => d.sub.doctorId,
+    );
     const handled = await this.store.handled(due.map((d) => ({ doctorId: d.sub.doctorId, readingDay: d.readingDay })), staleBefore);
     const todo = due.filter((d) => !handled.has(pairKey(d.sub.doctorId, d.readingDay))).sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime());
     report.due = todo.length;
@@ -121,6 +133,10 @@ export class RemindersService {
       if (stop?.aborted || Date.now() - started > TICK_BUDGET_MS) break;
       await this.sendChunk(batch.slice(done, done + CHUNK), now, staleBefore, report);
     }
+    // "Studied within 6 hours" is stamped while each message's window is open (R1-211); never fails the tick.
+    await this.studied.sweep(now);
+    // What the providers said became of each message (Expo receipts, Twilio callbacks); never fails the tick.
+    await this.receipts.sweep(now);
     const left = todo.length - Math.min(done, batch.length);
     // Error level: a backlog means doctors get their reminder late (up to two hours), the signal to add a worker.
     if (left > 0)
@@ -153,14 +169,33 @@ export class RemindersService {
       now,
       staleBefore,
     );
-    const claimed = chunk.flatMap((d) => {
+    const mine = chunk.flatMap((d) => {
       const id = ids.get(pairKey(d.sub.doctorId, d.readingDay));
       return id ? [{ ...d, id }] : [];
     });
-    report.claimed += claimed.length;
+    report.claimed += mine.length;
     const settled = (s: Settlement) => {
       report[s.status] += 1;
     };
+    // More than 7 days away: the reminder has stopped until she opens the app (R1-211). The day is recorded as skipped.
+    // A failure here never stops the tick: nobody is treated as away (a reminder too many beats none at all).
+    const away = await this.gate
+      .away(mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })))
+      .catch((e: unknown) => {
+        log.error('NUDGE_AWAY_FAILED', e instanceof Error ? e.message : String(e), { doctors: mine.length });
+        return new Set<string>();
+      });
+    const claimed = mine.filter((c) => !away.has(c.sub.doctorId));
+    // She replied STOP on WhatsApp: no WhatsApp reminder until START, whatever the reminder's channels say (R1-212).
+    const stopped = await this.gate.whatsappStopped(claimed.map((c) => c.sub.doctorId));
+    await mapLimit(
+      mine.filter((c) => away.has(c.sub.doctorId)),
+      PARALLEL,
+      async (c) => {
+        await this.store.settle(c.id, AWAY, now);
+        settled(AWAY);
+      },
+    );
     const prepared = await mapLimit(claimed, PARALLEL, async (c): Promise<Ready | null> => {
       try {
         const work = workOf((await this.today.today(c.sub.doctorId, now)).today);
@@ -170,7 +205,8 @@ export class RemindersService {
           return null;
         }
         const contact = await this.directory.contactOf(c.sub.doctorId);
-        return { id: c.id, sub: c.sub, work, name: salutation(contact?.firstName ?? null), phone: contact?.phone ?? null };
+        const sub = stopped.has(c.sub.doctorId) ? { ...c.sub, whatsapp: false } : c.sub;
+        return { id: c.id, sub, work, name: salutation(contact?.firstName ?? null), phone: contact?.phone ?? null };
       } catch (e) {
         log.error('REMINDER_PREPARE_FAILED', e instanceof Error ? e.message : String(e), { doctorId: c.sub.doctorId });
         const s: Settlement = { status: 'failed', code: 'REMINDER_PREPARE_FAILED', pushOutcome: null, whatsappOutcome: null };
@@ -186,8 +222,12 @@ export class RemindersService {
       now,
     );
     const ready = prepared.filter((r): r is Ready => r !== null && sending.has(r.id));
-    const pushed = await this.push(ready.filter((r) => r.sub.push));
-    const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r));
+    const pushed = await this.push(ready.filter((r) => r.sub.push), now);
+    const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r, now));
+    // The provider holds an opt-out we never heard (21610): marked as her STOP, so tomorrow does not try again.
+    await this.replies
+      .optedOut(ready.flatMap((r, n) => (whatsapp[n] === 'WHATSAPP_OPTED_OUT' ? [r.sub.doctorId] : [])), now)
+      .catch((e: unknown) => log.error('NUDGE_OPTED_OUT_FAILED', e instanceof Error ? e.message : String(e)));
     const outcomes = ready.map((r, n) => ({ r, s: settle(r.sub.push ? (pushed.get(r.sub.doctorId) ?? 'PUSH_UNAVAILABLE') : null, whatsapp[n] ?? null) }));
     await mapLimit(outcomes, PARALLEL, async ({ r, s }) => {
       await this.store.settle(r.id, s, now);
@@ -196,21 +236,22 @@ export class RemindersService {
     });
   }
 
-  private async push(items: readonly Ready[]): Promise<Map<string, DeliveryOutcome>> {
+  private async push(items: readonly Ready[], now: Date): Promise<Map<string, DeliveryOutcome>> {
     if (!items.length) return new Map();
     try {
-      return await this.delivery.push(items.map((r) => ({ doctorId: r.sub.doctorId, ...pushText(r.name, r.work), url: '/today' })));
+      // The message id rides along (`data.m`): a tap tells the server which message opened the app.
+      return await this.delivery.push(items.map((r) => ({ doctorId: r.sub.doctorId, ...pushText(r.name, r.work), url: '/today', ref: r.id })), now);
     } catch (e) {
       log.error('REMINDER_PUSH_FAILED', e instanceof Error ? e.message : String(e));
       return new Map(items.map((r) => [r.sub.doctorId, 'PUSH_UNAVAILABLE' as const]));
     }
   }
 
-  private async whatsapp(r: Ready): Promise<string | null> {
+  private async whatsapp(r: Ready, now: Date): Promise<string | null> {
     if (!r.sub.whatsapp) return null;
     if (!r.phone) return 'NO_PHONE';
     try {
-      return await this.delivery.whatsapp(r.phone, whatsappVariables(r.name, r.work, this.webLink));
+      return await this.delivery.whatsapp({ doctorId: r.sub.doctorId, phone: r.phone, variables: whatsappVariables(r.name, r.work, `${this.webLink}?m=${r.id}`), ref: r.id }, now);
     } catch (e) {
       log.error('REMINDER_WHATSAPP_FAILED', e instanceof Error ? e.message : String(e));
       return 'WHATSAPP_UNAVAILABLE';

@@ -42,6 +42,8 @@ export interface Reminders {
   setReminder(doctorId: string, r: Reminder, now: Date): Promise<boolean>;
   /** Turns the reminder off: no time, no channels; the time zone stays. False when onboarding is not finished. */
   clearReminder(doctorId: string, now: Date): Promise<boolean>;
+  /** Turns the reminder's WhatsApp channel on or off, only while a reminder is set. True when a reminder was there. */
+  setReminderWhatsapp(doctorId: string, on: boolean, now: Date): Promise<boolean>;
   /** Records the device's time zone on an existing profile. */
   setTimezone(doctorId: string, timezone: string, now: Date): Promise<void>;
 }

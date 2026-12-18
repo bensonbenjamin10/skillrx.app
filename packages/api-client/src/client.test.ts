@@ -147,6 +147,18 @@ describe('path parameters', () => {
     await c.content.upsertBook({ slug: 'harrisons' }, { title: 'H', edition: '21e', shortLabel: 'H21', specialtyId: 'general-medicine' });
     expect(seen[0]).toEqual({ url: 'http://x/v1/admin/content/books/harrisons', body: { title: 'H', edition: '21e', shortLabel: 'H21', specialtyId: 'general-medicine' } });
   });
+  it("sends a GET's query after its path, leaving out keys it was not given", async () => {
+    const urls: string[] = [];
+    const f = (async (u: string) => {
+      urls.push(u);
+      return new Response(JSON.stringify({ inThisNote: [], otherNotes: [], otherNotesTotal: 0 }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const c = createClient({ baseUrl: 'http://x', fetch: f });
+    await c.concepts.places({ slug: 'duke-criteria' }, { from: 'infective-endocarditis' });
+    await c.concepts.places({ slug: 'duke-criteria' });
+    await c.concepts.places({ slug: 'duke-criteria' }, { from: undefined });
+    expect(urls).toEqual(['http://x/v1/concepts/duke-criteria/places?from=infective-endocarditis', 'http://x/v1/concepts/duke-criteria/places', 'http://x/v1/concepts/duke-criteria/places']);
+  });
   it('carries the issues of a refused import', async () => {
     const c = createClient({
       baseUrl: 'http://x',

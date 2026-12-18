@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { indianMobileToE164, type AdminDeletionPreview, type AdminErasure, type AdminErasures } from '@skillrx/contracts';
+import { type AdminDeletionPreview, type AdminErasure, type AdminErasures } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { SECOND_PASS_AFTER_MS } from '../domain/erasure';
 import { ACCOUNTS, type Accounts } from '../repository/accounts';
 import { ERASURES, type Erasure, type Erasures } from '../repository/erasures';
 import { AccountDeletionService } from './account-deletion.service';
-import { normalisePhone } from './phone';
+import { typedPhoneToE164 } from './phone';
 import { RolesService } from './roles.service';
 
 /** How far back the list shows deletions that are done. */
@@ -31,9 +31,7 @@ export class AccountDeletionAdminService {
 
   /** The account behind a number as an admin typed it, and what the delete screen would tell that doctor. */
   async preview(typed: string, now = new Date()): Promise<AdminDeletionPreview> {
-    // With a country code the number starts with + (or 00, as it is dialled); without one it is India's ten digits.
-    const t = typed.trim().replace(/^00(?=[1-9])/, '+');
-    const phone = t.length <= 24 ? normalisePhone(t.startsWith('+') ? t.replace(/[\s\-().]/g, '') : (indianMobileToE164(t) ?? '')) : null;
+    const phone = typedPhoneToE164(typed);
     if (!phone) throw new AppError('VALIDATION_FAILED', 'That is not a mobile number.');
     const doctor = await this.accounts.findByPhone(phone);
     if (!doctor) throw new AppError('NOT_FOUND', 'No SkillRx account has this number.');

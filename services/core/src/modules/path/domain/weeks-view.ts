@@ -126,6 +126,25 @@ export function minutesNote(limit: number | null, freeMinutesPerDay: number): st
 const TOPICS_LISTED = 600;
 
 /**
+ * What she could type, on her own dates (the board's chips: "Nights Tue 15 to Thu 17 Dec", "A day off on Fri 18
+ * Dec", "Neurology first, my posting starts 21 Dec"): the Tuesday to Thursday of next week, the Friday after them,
+ * and a later subject of her book with the Monday after. One is left out when its days cannot be set, and the
+ * third when her book has no second subject ahead.
+ */
+export function examplesOf(w: { today: string; from: string; to: string }, parts: ReadonlyArray<{ title: string }>): string[] {
+  // Next week's Monday: the first Monday after today.
+  const monday = addDays(w.today, ((8 - weekday(w.today)) % 7) || 7);
+  const [tue, thu, fri, next] = [addDays(monday, 1), addDays(monday, 3), addDays(monday, 4), addDays(monday, 7)];
+  const can = (d: string): boolean => d >= w.from && d <= w.to;
+  const later = parts[1]?.title ?? null;
+  return [
+    ...(can(tue) && can(thu) ? [`Nights ${runWord({ from: tue, to: thu })}`] : []),
+    ...(can(fri) ? [`A day off on ${dayWord(fri)}`] : []),
+    ...(later && can(next) ? [`${later} first, my posting starts ${formatDayMonth(next)}`] : []),
+  ];
+}
+
+/**
  * What the guided questions offer: the days that can be set, the minute choices with what free reading allows, and
  * the parts and topics still unread, in the path's order (`topics`; the taster is left out: it is first already).
  */
@@ -144,5 +163,6 @@ export function optionsOf(i: { context: WeeksContext; dailyMinutes: DailyMinutes
     note: minutesNote(c.limit, i.freeMinutesPerDay),
     parts: [...parts].map(([title, n]) => ({ title, unread: n })),
     topics: unread.slice(0, TOPICS_LISTED).map((t) => ({ slug: t.slug, title: t.title, part: t.part })),
+    examples: examplesOf({ today: c.today, ...windowOf(c) }, [...parts.keys()].map((title) => ({ title }))),
   };
 }

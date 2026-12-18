@@ -5,6 +5,7 @@ import { addDays, dateInZone, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { AesGcmPhoneSealer } from '../src/adapters/crypto/aes-gcm-phone-sealer';
 import { RemindersService } from '../src/modules/engagement';
 import { AccountDeletionService } from '../src/modules/identity';
 import { PUSH, WHATSAPP, type PushMessage, type PushPort, type WhatsAppPort } from '../src/modules/messaging';
@@ -27,6 +28,9 @@ const run = String(Date.now()).slice(-8);
 const phone = (n: number) => `+9195${n}${run.slice(1)}`;
 const book = `deletion-book-${run}`;
 const slug = `deletion-note-${run}`;
+// The website's waitlist keeps numbers with no account (ADR-0022): deleting her account takes hers off too.
+const WAITLIST_KEY = Buffer.alloc(32, 9).toString('base64');
+const sealer = new AesGcmPhoneSealer(WAITLIST_KEY);
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const MIN = 60_000;
 const NAME = `Asha Deleteme${run}`;
@@ -34,8 +38,8 @@ const NAME = `Asha Deleteme${run}`;
 const KEPT = ['billing.checkouts', 'billing.entitlements', 'billing.payment_events', 'identity.erasures'];
 
 const pushed: PushMessage[] = [];
-const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true })))) };
-const fakeWhatsApp: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true }) };
+const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true })))), receipts: () => Promise.resolve(new Map()) };
+const fakeWhatsApp: WhatsAppPort = { sendReminder: () => Promise.resolve({ ok: true }), readStatus: () => null, readInbound: () => null };
 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
@@ -84,7 +88,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [phone(0)], DEV_CHECKOUT: true, LEARNER_WEB_URL: 'https://app.example.test/' }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: fakeWhatsApp }]);
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [phone(0)], DEV_CHECKOUT: true, LEARNER_WEB_URL: 'https://app.example.test/', WAITLIST_KEY }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: fakeWhatsApp }]);
   deletion = app.get(AccountDeletionService);
   const admin = (await signIn(phone(0))).access;
   await ok(call('PATCH', '/v1/me', { displayName: 'Deletion Admin' }, admin));
@@ -100,6 +104,10 @@ afterAll(async () => {
   await app?.close();
   await sql?.end();
 });
+
+const listOnWebsite = (p: string) =>
+  sql`insert into engagement.waitlist (phone_key, phone_sealed, specialty_id, consent_version) values (${sealer.find(p)}, ${sealer.seal(p)}, 'general-surgery', '2026-12-14') on conflict do nothing`;
+const listed = async (p: string) => (await sql`select count(*)::int as n from engagement.waitlist where phone_key = ${sealer.find(p)}`)[0]!.n as number;
 
 describe('a doctor deletes their account', () => {
   let asha = { access: '', refresh: '', id: '', isNew: false, phone: '' };
@@ -187,6 +195,9 @@ describe('a doctor deletes their account', () => {
     expect((await deletion.tick(new Date(due.getTime() - 1))).locked).toBe(false);
     expect(await requestRow(asha.id)).toMatchObject({ state: 'pending' });
     expect((await ok(call('GET', '/v1/me', undefined, back.access))).id).toBe(asha.id);
+    // She and Ravi each asked the website to say when Surgery opens.
+    for (const p of [asha.phone, ravi.phone]) await listOnWebsite(p);
+    expect(await listed(asha.phone)).toBe(1);
   });
 
   it('9. on the date the server deletes her by itself: she is gone, her number is free, and her plan is logged', async () => {
@@ -204,6 +215,10 @@ describe('a doctor deletes their account', () => {
     expect(code(await call('POST', '/v1/account/deletion/keep', undefined, back.access))).toEqual([410, 'ACCOUNT_DELETED']);
     expect(code(await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, back.access))).toEqual([401, 'UNAUTHENTICATED']);
     expect(code(await call('POST', '/v1/auth/refresh', { refreshToken: back.refresh }, ''))).toEqual([401, 'UNAUTHENTICATED']);
+    // Her number is off the website's list too; Ravi's stays (ADR-0022, PHONE_ERASERS).
+    expect(await listed(asha.phone)).toBe(0);
+    expect(await listed(ravi.phone)).toBe(1);
+    expect(logged).toContain('ERASURE_PHONE_FORGOTTEN');
   });
 
   it('10. nothing of her is left but the records kept on purpose, and those hold neither her number nor her name', async () => {
@@ -235,6 +250,10 @@ describe('a doctor deletes their account', () => {
     expect(me).toMatchObject({ displayName: null, deletion: null });
     expect((await ok(call('GET', '/v1/account/deletion', undefined, again.access)))).toMatchObject({ request: null, plan: null });
     expect((await ok(call('GET', '/v1/saved', undefined, again.access))).items ?? []).toEqual([]);
+    // A number listed again after the deletion is a new request, and later ticks leave it.
+    await listOnWebsite(asha.phone);
+    await deletion.tick(new Date(due.getTime() + 120 * MIN));
+    expect(await listed(asha.phone)).toBe(1);
   });
 
   it('13. the doctor beside her lost nothing', async () => {

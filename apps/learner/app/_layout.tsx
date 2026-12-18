@@ -7,9 +7,11 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useAppOpened } from '../src/push/useAppOpened';
 import { usePushOpen } from '../src/push/usePushOpen';
 import { usePushRegistration } from '../src/push/usePushRegistration';
 import { SessionProvider } from '../src/session/SessionProvider';
+import { GestureRoot } from '../src/reader/ink/pen/GestureRoot';
 
 // Exactly the families named in @skillrx/tokens `font`.
 const FONTS = {
@@ -18,10 +20,14 @@ const FONTS = {
   SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold,
 };
 
-/** Registers this install's push token on every signed-in start, when notifications are already allowed; a tapped reminder opens Today. */
+/**
+ * Registers this install's push token on every signed-in start, when notifications are already allowed; a tapped
+ * reminder opens Today; and the server hears the app was opened (R1-211).
+ */
 function PushOnStart() {
   usePushRegistration();
   usePushOpen();
+  useAppOpened();
   return null;
 }
 
@@ -30,6 +36,7 @@ export default function RootLayout() {
   // Render with system fonts if a font file fails, rather than a blank app. Until the fonts arrive, the app frame colour.
   if (!loaded && !error) return <View style={{ flex: 1, backgroundColor: color.frame }} />;
   return (
+    <GestureRoot>
     <SafeAreaProvider>
       <SessionProvider>
         <PushOnStart />
@@ -42,5 +49,6 @@ export default function RootLayout() {
         </Stack>
       </SessionProvider>
     </SafeAreaProvider>
+    </GestureRoot>
   );
 }

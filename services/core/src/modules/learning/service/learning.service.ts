@@ -4,9 +4,11 @@ import type {
   LessonOutcome,
   LessonRun,
   LessonRunResponse,
+  ListenPlaceResponse,
   PositionResponse,
   PostAttemptBody,
   PutLessonRunBody,
+  PutListenPlaceBody,
   PutPositionBody,
   RecordedAttempt,
   TopicLearningState,
@@ -18,7 +20,7 @@ import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domai
 import { lessonRunProblem, runStillFits } from '../domain/lessons';
 import type { AnswerKey, StoredAttempt, StoredLessonRun, StoredPosition } from '../domain/model';
 import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
-import { advance, reachIn } from '../domain/reach';
+import { advance, furthestBlock, reachIn } from '../domain/reach';
 import { warmupReturns } from '../domain/warmup';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { LESSON_RUNS, type LessonRuns } from '../repository/lesson-runs';
@@ -26,12 +28,15 @@ import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 import { READING_GATE, type ReadingGate } from '../../../platform/reading';
 import { CardsService } from './cards.service';
+import { ConceptStateService } from './concept-state.service';
+import { ListenPlaceService } from './listen-place.service';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
   phase: a.phase,
   chosen: a.chosen,
   confidence: a.confidence,
+  source: a.source,
   correct: a.correct,
   counted: a.counted,
   answeredAt: a.answeredAt.toISOString(),
@@ -44,10 +49,7 @@ const runWire = (r: StoredLessonRun): LessonRun => ({
 });
 const positionWire = (p: StoredPosition) => ({ blockId: p.blockId, version: p.topicVersion, at: p.at.toISOString() });
 /** The furthest block reached, as a block of the live note (null if none). */
-const furthestOf = (key: AnswerKey, p: StoredPosition | null): string | null => {
-  const r = reachIn(key.blockIds, p?.furthestBlockId ?? null, p?.blockId ?? null, null);
-  return r.index < 0 ? null : key.blockIds[r.index]!;
-};
+const furthestOf = (key: AnswerKey, p: StoredPosition | null): string | null => furthestBlock(key.blockIds, p);
 
 /**
  * A doctor's reading of a topic (spine step 11): where they are, what they answered, and the margin marks that follow.
@@ -64,16 +66,20 @@ export class LearningService {
     @Inject(READING_GATE) private readonly access: ReadingGate,
     @Inject(CardsService) private readonly cards: CardsService,
     @Inject(LESSON_RUNS) private readonly runs: LessonRuns,
+    @Inject(ConceptStateService) private readonly concepts: ConceptStateService,
+    @Inject(ListenPlaceService) private readonly listening: ListenPlaceService,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
     const key = await this.key(slug);
-    const [position, counted, misses, finished, runs] = await Promise.all([
+    const [position, counted, misses, finished, runs, concepts, listening] = await Promise.all([
       this.positions.find(doctorId, slug),
       this.applying(doctorId, slug, key),
       this.attempts.misses(doctorId, slug),
       this.progress.completion(doctorId, slug),
       this.runs.list(doctorId, slug),
+      this.concepts.of(doctorId, slug),
+      this.listening.resume(doctorId, slug),
     ]);
     return {
       slug,
@@ -88,6 +94,9 @@ export class LearningService {
       warmupReturns: warmupReturns(key, counted),
       // A run whose lesson or steps a later version changed is no place to resume: the lesson starts again.
       lessons: runs.filter((r) => runStillFits(key, r)).map(runWire),
+      // One row per concept of the note read (R1-20b); left out when it has none, or they could not be read.
+      ...(concepts?.length ? { concepts } : {}),
+      listening,
     };
   }
 
@@ -114,6 +123,11 @@ export class LearningService {
       at,
     };
     return { run: runWire(await this.runs.save(doctorId, slug, run, now)) };
+  }
+
+  /** Where listening stopped (R1-25 P5): ListenPlaceService, against the live key. */
+  async saveListenPlace(doctorId: string, slug: string, body: PutListenPlaceBody, now = new Date()): Promise<ListenPlaceResponse> {
+    return this.listening.save(doctorId, slug, await this.key(slug), body, now);
   }
 
   async savePosition(doctorId: string, slug: string, body: PutPositionBody, now = new Date()): Promise<PositionResponse> {
@@ -149,7 +163,8 @@ export class LearningService {
       stored.topicSlug !== slug ||
       stored.questionId !== body.questionId ||
       stored.phase !== body.phase ||
-      stored.chosen !== body.chosen
+      stored.chosen !== body.chosen ||
+      stored.source !== (body.source ?? 'tap')
     ) {
       log.warn('LEARNING_ATTEMPT_ID_REUSED', 'an attempt id came back with a different answer');
       throw new AppError('CONFLICT', 'That answer id was already used for another answer.');
@@ -165,9 +180,14 @@ export class LearningService {
   private async record(doctorId: string, slug: string, key: AnswerKey, body: PostAttemptBody, now: Date): Promise<StoredAttempt> {
     const g = grade(key, body.questionId, body.phase, body.chosen);
     if (!g.ok) throw new AppError(g.code, g.message);
+    // A spoken answer (R1-25 P5) counts like a tap, but only to a check the note's Listen script asks aloud.
+    if (body.source === 'voice' && !(await this.listening.spokenCheck(doctorId, slug, key.version, body.questionId)))
+      throw new AppError('VALIDATION_FAILED', 'That question is not asked aloud in this note.', [{ path: 'questionId', message: 'not a check of the live Listen script' }]);
     const saved = await this.positions.find(doctorId, slug);
     const atBlockId = answerBlock(key, body.phase, body.questionId);
-    await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, furthestBlockId: furthestOf(key, saved) }, now);
+    // A spoken answer is given while listening, so it is gated by listening's stop rule, as a listen-place save is.
+    const listen = body.source === 'voice' ? ({ mode: 'listen', sectionIds: key.sectionIds } as const) : {};
+    await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, furthestBlockId: furthestOf(key, saved), ...listen }, now);
     // A practice answer (the question already has its counted one) is bounded per doctor (domain/practice.ts).
     if (
       (await this.attempts.hasCounted(doctorId, slug, body.questionId, body.phase)) &&
@@ -185,6 +205,7 @@ export class LearningService {
       phase: body.phase,
       chosen: body.chosen,
       confidence: body.confidence,
+      source: body.source ?? 'tap',
       correct: g.correct,
       correctOption: g.correctOption,
       answeredAt: notAfter(body.answeredAt ? new Date(body.answeredAt) : now, now),

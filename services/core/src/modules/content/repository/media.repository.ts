@@ -26,6 +26,7 @@ const toRecord = (r: Row): MediaRecord => ({
   providerRef: r.providerRef,
   title: r.title,
   durationSec: r.durationSec,
+  part: r.partOf === null ? null : { of: r.partOf, from: r.partFrom!, to: r.partTo!, sourceSec: r.sourceDurationSec! },
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
 });
@@ -45,20 +46,35 @@ export class DrizzleMedia implements MediaLibrary {
   }
 
   async create(r: Omit<MediaRecord, 'createdAt' | 'updatedAt'>, actor: Actor, now: Date): Promise<boolean> {
+    const { part, ...row } = r;
+    const partCols = part ? { partOf: part.of, partFrom: part.from, partTo: part.to, sourceDurationSec: part.sourceSec } : {};
     return this.handle.db.transaction(async (tx) => {
       const inserted = await tx
         .insert(media)
-        .values({ ...r, createdBy: actor.doctorId, createdAt: now, updatedAt: now })
+        .values({ ...row, ...partCols, createdBy: actor.doctorId, createdAt: now, updatedAt: now })
         .onConflictDoNothing()
         .returning({ id: media.id });
       if (!inserted.length) return false;
-      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, provider: r.provider, providerRef: r.providerRef, licence: r.provenance.licence } }, now);
+      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, provider: r.provider, providerRef: r.providerRef, ...(part ? { part } : {}), licence: r.provenance.licence, ...(r.provenance.agreement ? { agreement: r.provenance.agreement } : {}), ...(r.provenance.stated ? { stated: r.provenance.stated } : {}) } }, now);
       return true;
     });
   }
 
   async markReady(id: string, now: Date): Promise<void> {
     await this.handle.db.update(media).set({ status: 'ready', updatedAt: now }).where(and(eq(media.id, id), eq(media.status, 'processing')));
+  }
+
+  async recut(id: string, failedRef: string, ref: string, now: Date): Promise<boolean> {
+    const done = await this.handle.db
+      .update(media)
+      .set({ providerRef: ref, status: 'processing', updatedAt: now })
+      .where(and(eq(media.id, id), eq(media.status, 'unavailable'), eq(media.providerRef, failedRef)))
+      .returning({ id: media.id });
+    return done.length > 0;
+  }
+
+  async markUnavailable(id: string, now: Date): Promise<void> {
+    await this.handle.db.update(media).set({ status: 'unavailable', updatedAt: now }).where(and(eq(media.id, id), eq(media.status, 'processing')));
   }
 
   async list(limit: number): Promise<MediaRecord[]> {
@@ -77,6 +93,7 @@ export class DrizzleMedia implements MediaLibrary {
       width: m.width ?? 0,
       height: m.height ?? 0,
       licence: m.provenance.licence,
+      ...(m.provenance.agreement ? { agreement: m.provenance.agreement } : {}),
       credit: m.provenance.credit,
       tabletBytes: tabletBytes(m.variants),
     }));
@@ -94,7 +111,10 @@ export class DrizzleMedia implements MediaLibrary {
       status: m.status,
       durationSec: m.durationSec ?? 0,
       licence: m.provenance.licence,
+      ...(m.provenance.agreement ? { agreement: m.provenance.agreement } : {}),
       credit: m.provenance.credit,
+      provider: m.provider ?? undefined,
+      part: m.part ? { from: m.part.from, to: m.part.to, sourceSec: m.part.sourceSec } : null,
     }));
   }
 }

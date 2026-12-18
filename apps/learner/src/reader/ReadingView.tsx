@@ -1,43 +1,52 @@
 import type { Confidence, OptionKey, RxAnchor } from '@skillrx/contracts';
-import { font, readerTheme, type } from '@skillrx/tokens';
-import { ReaderScreen, StatePanel, useReaderLayout } from '@skillrx/ui';
+import { readerTheme } from '@skillrx/tokens';
+import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
-import { MarksDoorContext } from './marks/MarksDoor';
+import { doorCount } from './marks/inkRows';
 import { useMyMarks } from './marks/useMyMarks';
+import { InkMarksContext, useInkMarks } from './marks/useInkMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { beginsAtStart, laterOf } from './position';
-import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMarks, sectionsOf, topicMinutes, visibleBlocks } from './model';
-import { QuestionCard } from './QuestionCard';
+import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMisses, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { ReaderTopBar } from './ReaderTopBar';
-import { NOTE_MARK, RxSelectContext } from './rx/select';
+import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
 import { useNoteSelection } from './rx/useNoteSelection';
 import { useReaderRx } from './rx/useReaderRx';
 import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
-import { NoteEnd } from './NoteEnd';
+import { ReaderEnd } from './ReaderEnd';
+import { NoteContexts } from './NoteContexts';
+import { useConceptPeek } from './concepts/useConceptPeek';
 import { useNoteToasts } from './noteToasts';
-import { readerPalette, useReaderTheme, type ThemePref } from './theme';
-import { TrustLineView } from './TrustLineView';
+import { NoteTop } from './NoteTop';
+import { openingHidden, useOpeningCover } from './OpeningCover';
+import { ReaderStrip } from './ReaderStrip';
+import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
+import { useListHidden } from './useListHidden';
+import { useReaderInk } from './ink/useReaderInk';
+import { stackFoot, useReaderPen } from './ink/pen/useReaderPen';
+import { noteQuestion } from './noteQuestion';
+import { useListenInReader } from './listen/useListenInReader';
+import { LISTEN_ON } from './listen/flag';
+import { listenOpenAt } from './listen/resume';
+import { useHeldPage } from './listen/useHeldPage';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
-import { WarmupStrip } from './WarmupStrip';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
-import { LimitEnd } from '../meter/LimitEnd';
-import { MeterPill } from '../meter/MeterPill';
 import { PlansSheet } from '../meter/PlansSheet';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
@@ -48,6 +57,7 @@ interface Props {
   slug: string;
   /** A recall card's source to open the note at ("Open in note", R1-07), instead of the saved place. */
   openAt?: string;
+  /** Opened from Today's "Resume listening" at the listen place: `play` starts Listen there, `read` does not (R1-163). */ listenNow?: 'play' | 'read';
   data: TopicData;
   pref: ThemePref;
   onPref: (p: ThemePref) => void;
@@ -61,7 +71,7 @@ interface Props {
  * with quick checks inside it. Answers go to the server, which grades them; its verdict opens the explanation as a
  * sheet on phones and in the side panel on tablet and web. The place is saved as the doctor reads.
  */
-export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReload }: Props) {
+export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClose, onReload }: Props) {
   const { topic, state, segment } = data;
   const t = useReaderTheme();
   // Whether the window has room for the side panel at all (the same open or closed); the frame as drawn is below.
@@ -76,13 +86,16 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const onLimit = useCallback(() => limitRef.current(), []);
   const { answers, marks, misses, answer, retry, retryAll, waiting } = useAnswers(slug, state, onLimit);
   // Offline (board "States"): the note stays open, picks wait on the device and are sent by themselves once back.
-  const offline = readerBanner(useOnline(), waiting);
+  const online = useOnline();
+  const offline = readerBanner(online, waiting);
   useWhenBackOnline(retryAll, waiting > 0);
-  const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : null));
-  // Opened at a recall card: the doctor's own place (the later of where they were and the furthest they reached) is
-  // not moved back by reading around the card; saving starts only past it.
+  // Opened at a recall card, or at the listen place from Today's "Resume listening" (UX U1): the doctor's own place (the
+  // later of where they were and the furthest they reached) is not moved back by reading around it; saving starts past it.
+  const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : listenNow && LISTEN_ON ? listenOpenAt(state.listening, ids) : null));
   const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
   const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
+  const ink = useReaderInk(slug, topic.version.number, blocks, topic.blocks, pos);
+  const cover = useOpeningCover(ink.shown, t.track);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
@@ -91,9 +104,6 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     moved();
     return false;
   }, [moved]);
-  // At the limit the note ends after the block the doctor was in (or the furthest they had reached), never mid-block.
-  const shown = m.readable === null ? blocks : blocks.slice(0, m.readable + 1);
-  const cut = m.readable !== null && m.readable < ids.length - 1;
   const lastId = ids[ids.length - 1];
   const { saveAt } = pos;
   const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
@@ -110,6 +120,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   );
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
+  const [listHidden, setListHidden] = useListHidden();
 
   const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
   const at = Math.max(0, ids.indexOf(pos.current ?? ''));
@@ -120,6 +131,9 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
+    const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+    listen.onScroll({ y: contentOffset.y, view: layoutMeasurement.height, content: contentSize.height });
+    pen.scrolled?.({ y: contentOffset.y, height: layoutMeasurement.height });
     selection.reread();
   };
 
@@ -128,20 +142,20 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const { keepInView } = pos;
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
-  const videoLinks = useVideoLinkState(scrollTo);
+  const videoLinks = useVideoLinkState(pos.showPlayer);
   const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, showWhole: pos.showWhole, video: videoLinks });
   // "Check me" in Ask Rx: the note's own questions, answered by the same route as in the note.
   const checks = useMemo<CheckData>(
     () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
     [questions, answers, answer, retry],
   );
-  const mine = useHighlights(slug, topic.version.number, blocks);
+  const mine = useHighlights(slug, topic.version.number, blocks, ink.source?.hidden);
   const { dispatcher } = actions;
   const { current } = pos;
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
   // My marks, Ask Rx and the explanation share the side panel: opening one takes it, and Ask Rx, kept meanwhile, has it back after.
   const toasts = useNoteToasts();
-  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, every: topic.blocks, sections, toasts, go: openPlace, onReload, onOpen: (beside) => void (beside && (current && keepInView(current), setExplaining(null))) });
+  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, every: topic.blocks, sections, toasts, go: openPlace, onReload, note: { slug, version: topic.version.number, title: topic.topic.title, at }, onOpen: (beside) => void (beside && (current && keepInView(current), setExplaining(null))) });
   const { close: closeMarks } = myMarks;
   const onRxOpen = useCallback(
     (block: string, beside: boolean) => {
@@ -155,7 +169,18 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
+  const pen = useReaderPen({ slug, version: topic.version.number, blocks, ink: ink.source, say: picked.say, lasso: { ask: rx.asking.onAsk, selection: selection.store, all: mine.all, list: mine.list } });
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left, listenNow: listenNow === 'play' });
+  // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
+  // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
+  const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);
+  const shown = upTo === null ? blocks : blocks.slice(0, upTo + 1);
+  const cut = upTo !== null && upTo < ids.length - 1;
+  // Her ink in My marks (R1-170): a row per block she wrote on; the doors count them with her other marks.
+  const inkMarks = useInkMarks(pen.source, blocks, sections, topic.blocks);
+  const marksCount = doorCount(myMarks, inkMarks?.rows.length ?? 0);
+  const marksDoor = { label: doorLabel(marksCount), onOpen: () => myMarks.open() };
+  const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
@@ -171,28 +196,13 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     [blocks, keepInView, panel, closeMarks],
   );
   const answerInNote = useCallback(
-    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && explain(qid, qid)),
-    [answer, explain],
+    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && !listen.on && explain(qid, qid)),
+    [answer, explain, listen.on],
   );
-  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && explain(qid, qid)), [retry, explain]);
+  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && !listen.on && explain(qid, qid)), [retry, explain, listen.on]);
   const closeExplanation = useCallback(() => explain(null, explaining), [explain, explaining]);
 
-  const question = (qid: string) => {
-    const q = questions.get(qid);
-    if (!q) return null;
-    const warm = answers[answerKey('warmup', qid)];
-    return (
-      <QuestionCard
-        question={q}
-        answer={answers[answerKey('note', qid)]}
-        backFromWarmup={warm?.status === 'done' && warm.correct === false}
-        seenInWarmup={warm?.status === 'done'}
-        onAnswer={(chosen, c) => answerInNote(qid, chosen, c)}
-        onRetry={() => retryInNote(qid)}
-        onExplain={() => explain(qid, qid)}
-      />
-    );
-  };
+  const question = noteQuestion({ questions, answers, onAnswer: answerInNote, onRetry: retryInNote, onExplain: (qid) => explain(qid, qid), revealed: listen.revealed });
 
   const explained = explaining ? questions.get(explaining) : undefined;
   const explainedAnswer = explaining ? answers[answerKey('note', explaining)] : undefined;
@@ -211,44 +221,39 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     ) : null;
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
   const rxBeside = myMarks.panel ?? (explains ? null : rx.panel);
-  const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation);
+  const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation, listHidden);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
 
   return (
     <VideoLinksProvider topic={slug} links={videoLinks}>
+    <InkMarksContext.Provider value={inkMarks}>
     <ReaderScreen
       background={t.page}
       edge={t.bar}
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
-      onViewHeight={pos.onViewHeight}
+      onViewHeight={(h) => (pos.onViewHeight(h), pen.scrolled?.({ height: h }))}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
-      strip={
-        <>
-          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
-          {offline ? (
-            <View style={[styles.offline, { maxWidth: layout.contentWidth + 24 }]}>
-              <StatePanel fill announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
-            </View>
-          ) : null}
-        </>
-      }
-      muted={t.muted}
+      strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} place={{ blocks, reading: current, listening: listen.on, wholeSection: m.meter?.listenStop === 'section' }} offline={offline} contentWidth={layout.contentWidth} />}
+      top={pen.top}
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ ...marksDoor, onOpen: () => { close(); myMarks.open(); } }} />}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: marksCount, onOpen: () => { close(); myMarks.open(); } }} />}
+      listHidden={listHidden} onListHidden={(hidden) => { if (current) keepInView(current); setListHidden(hidden); }}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
-      foot={rx.foot}
-      pill={picked.pill}
+      foot={stackFoot(pen.foot, rx.foot ?? listen.foot)}
+      pill={<>{picked.pill}{concepts.pill}{listen.pill}{pen.pill}</>}
+      cover={cover}
+      surface={pen.surface}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -257,40 +262,36 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
               {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
             </ExplanationSheet>
           )}
-          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} />
+          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} pen={pen.aa} />
           {rx.overlay}
           {picked.overlay}
+          {concepts.overlay}
           {myMarks.overlay}
+          {pen.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
-      <MarksDoorContext.Provider value={myMarks.door}>
-      <RxSelectContext.Provider value={rx.select}>
+      <View {...openingHidden(ink.shown)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places} done={myMarks.mediaDone} ink={pen.source}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
-      <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
-        <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
-        {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}
-        {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
-      </View>
+      <NoteTop
+        title={topic.topic.title}
+        trust={topic.trust}
+        listBeside={layout.listBeside}
+        warmup={m.readable !== null && m.readable < 0 ? null : { questions: warmup, answers: warmAnswers, onAnswer: (qid, chosen, c) => void answer('warmup', qid, chosen, c), onRetry: (qid) => void retry('warmup', qid) }}
+        onHeight={pos.onTopLayout}
+        resume={listen.top}
+      />
       <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo} revealEnd={pos.revealEnd}>
         {shown.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
-      {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
+      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
-      </RxSelectContext.Provider>
-      </MarksDoorContext.Provider>
+      </NoteContexts></View>
     </ReaderScreen>
+    </InkMarksContext.Provider>
     </VideoLinksProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  // Padding, not margin: the column's start is measured as this view's height.
-  offline: { width: '100%', alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8 },
-  top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
-  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
-  titleWide: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
-});

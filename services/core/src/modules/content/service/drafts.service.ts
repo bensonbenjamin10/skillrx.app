@@ -12,6 +12,7 @@ import { MAX_ISSUES, validationFailed as failed } from './issues';
 import { resolveDocument } from './placement';
 import { DOCUMENT_SCHEMA, type DocumentSchema } from './rules';
 import { toDetail, toSummary } from './wire';
+import { ConceptsService } from './concepts.service';
 
 
 /** Admin: drafts of topic notes. Import, check, replace and discard; nothing here reaches a learner. */
@@ -22,6 +23,7 @@ export class DraftsService {
     @Inject(CATALOGUE) private readonly catalogue: Catalogue,
     /** The document schema with this deployment's rules; controllers parse import bodies with it. */
     @Inject(DOCUMENT_SCHEMA) readonly schema: DocumentSchema,
+    @Inject(ConceptsService) private readonly concepts: ConceptsService,
   ) {}
 
   /** A dry run: up to 50 problems with their paths, or what the import would write. Writes nothing. */
@@ -44,6 +46,7 @@ export class DraftsService {
         questions: doc.questions.length,
         cards: doc.cards.length,
         changes: blockIdChanges(doc, published),
+        concepts: await this.concepts.check(doc),
       },
     };
   }
@@ -107,6 +110,7 @@ export class DraftsService {
       topic: toSummary(s),
       draft: { version: d.version, contentHash: d.contentHash, updatedAt: d.updatedAt.toISOString(), document },
       changes: blockIdChanges(document, await this.publishedDocument(s)),
+      concepts: await this.concepts.check(document),
     };
   }
 }

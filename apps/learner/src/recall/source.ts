@@ -3,6 +3,8 @@ import { blockFor, pageLabel } from '../reader/model';
 
 /** The block of the note a card came from, as the tablet shows it beside the card (board "Recall, tablet"). */
 export interface SourceView {
+  /** The block's id: whose ink the card's back shows (R1-173). */
+  block: string;
   /** "Pearl · Infective endocarditis": the block's kind and its section. */
   label: string;
   /** The section it sits in ("What counts as FUO"): the panel's heading (round 3, A3-16). */
@@ -74,9 +76,12 @@ function wordsOf(b: Block): Span[] {
  * teaching block; `blockFor`, the same rule "Open in note" opens at), its kind and section, page and words. Null when
  * the note no longer has it (the card shows its own faces then, and Open in note opens at the saved place).
  */
-export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source'>): SourceView | null {
+export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source' | 'concept'>): SourceView | null {
   const ids = topic.blocks.map((b) => b.id);
-  const id = blockFor(topic, card.source.id, ids);
+  // A concept's card (R1-20b) names the concept's slug as its source, which may equal a written card's id: its block is
+  // the one the concept is taught in, asked first.
+  const home = card.concept ? topic.concepts?.find((c) => c.slug === card.concept && c.home.topic === topic.topic.slug)?.home.block : undefined;
+  const id = card.concept ? (home && ids.includes(home) ? home : null) : blockFor(topic, card.source.id, ids);
   const at = id ? ids.indexOf(id) : -1;
   const b = topic.blocks[at];
   if (!b) return null;
@@ -85,7 +90,7 @@ export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source'>): So
   const heading = topic.blocks.slice(0, at).reverse().find((x): x is Extract<Block, { type: 'heading' }> => x.type === 'heading' && x.level === 1);
   const section = heading ? heading.text.replace(/^\d+\s*·\s*/, '') : topic.topic.title;
   const kind = b.type === 'text' ? null : (KIND[b.type] ?? null);
-  return { label: `${KIND[b.type] ?? 'From your note'} · ${section}`, section, kind, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
+  return { block: b.id, label: `${KIND[b.type] ?? 'From your note'} · ${section}`, section, kind, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
 }
 
 /** What the source block shows: still loading, the block, or none (the note no longer has it, or it could not be read). */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -10,6 +10,15 @@ const heights = new Map([
 ]);
 
 describe('reading position', () => {
+  it('Listen’s door is the first block whose top is in view, not the one cut at the top edge (R1-161 review U2)', () => {
+    // b runs 120–420 under a base of 0: scrolled to 200, its top is gone and c (420) is the first top in view.
+    expect(firstBlockInView(ids, heights, 0, 200, 600)).toBe('c');
+    expect(firstBlockInView(ids, heights, 0, 0, 600)).toBe('a');
+    expect(firstBlockInView(ids, heights, 0, 108, 600)).toBe('b');
+    // One long block fills the view (d from 500, view 300 tall at 520): no top in view, the block on the reading line.
+    expect(firstBlockInView(ids, heights, 0, 520, 300)).toBe('d');
+  });
+
   it('a block’s top is the sum of the heights above it, unknown while one of them is unmeasured', () => {
     expect(blockTop(ids, heights, 'a')).toBe(0);
     expect(blockTop(ids, heights, 'c')).toBe(420);
@@ -115,5 +124,16 @@ describe('wholeOffset: where the page goes when Rx shows a whole thing (board Rx
 
   it('the view not measured yet: it goes to the block', () => {
     expect(wholeOffset(0, 0, 500, 100, 5)).toBe(465);
+  });
+});
+
+describe('a play link brings its video into view (R1-159, review U1)', () => {
+  it('does not move when the player is already wholly in view, so the link and its chip stay seen', () => {
+    expect(playerOffset(0, 844, 233, 197)).toBeNull();
+  });
+  it('otherwise keeps about two lines of the note above the player', () => {
+    expect(playerOffset(0, 844, 900, 197)).toBe(828);
+    expect(playerOffset(1000, 844, 900, 197)).toBe(828);
+    expect(playerOffset(0, 0, 40, 197)).toBe(0);
   });
 });

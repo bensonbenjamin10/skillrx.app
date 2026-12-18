@@ -6,6 +6,7 @@ import { CardMaterialService } from '../../content';
 import { faceOf, originOfAnswer, PRIORITY, topicCards } from '../domain/cards';
 import { readingDate } from '../domain/recall';
 import { CARDS, type Cards } from '../repository/cards';
+import { CardNotesService } from './card-notes.service';
 
 /** A counted answer, as the card maker needs it. */
 export interface AnsweredQuestion {
@@ -20,7 +21,8 @@ export interface AnsweredQuestion {
  * Cards without effort (canon 07 part 7): the server makes them, the doctor never does. From a counted answer that
  * was wrong or a guess, at once; from a finished topic, its written cards and its pearls, mnemonics and traps. Each is
  * made once per doctor and source (a retry or a replay makes nothing new) and is first due on the doctor's next
- * reading day. Material is read from the live version through content's CardMaterialService.
+ * reading day. Material is read from the live version through content's CardMaterialService; a finished topic's, as
+ * her reader shows the note at her depth (CardNotesService).
  */
 @Injectable()
 export class CardsService {
@@ -28,6 +30,7 @@ export class CardsService {
     @Inject(CardMaterialService) private readonly material: CardMaterialService,
     @Inject(CARDS) private readonly cards: Cards,
     @Inject(DOCTOR_ZONES) private readonly zones: DoctorZones,
+    @Inject(CardNotesService) private readonly notes: CardNotesService,
   ) {}
 
   /** A counted answer that was wrong, or right on a guess, makes (or strengthens) the question's card. */
@@ -42,17 +45,20 @@ export class CardsService {
     const dueOn = await this.firstDue(doctorId, now);
     // The key it was made against and the pick's text are pinned, so a later change of the key is noticed (review M3).
     const pin = { correctOption: q.correct, optionKeys: q.options.map((o) => o.key), pickedText: face.youPicked?.text ?? null };
-    await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: 'question', sourceId: a.questionId, priority: PRIORITY[origin], front: face.front, back: face.back, picked: a.chosen, sure, ...pin, dueOn });
+    await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: 'question', sourceId: a.questionId, priority: PRIORITY[origin], front: face.front, back: face.back, picked: a.chosen, sure, ...pin, blockType: null, dueOn });
     log.info('LEARNING_CARD_MADE', 'a card was made from an answer', { origin });
   }
 
-  /** A finished topic makes its cards: the note's written cards, then each pearl, mnemonic and trap no card covers. */
+  /**
+   * A finished topic makes its cards: the note's written cards, then each pearl, mnemonic and trap no card covers.
+   * Only from what her reader shows at her depth: a block the note keeps for other doctors makes her no card (R1-53).
+   */
   async fromTopic(doctorId: string, slug: string, now = new Date()): Promise<void> {
-    const m = await this.material.material(slug);
+    const m = await this.notes.reader(doctorId)(slug);
     if (!m) return;
     const dueOn = await this.firstDue(doctorId, now);
     for (const { source, face } of topicCards(m))
-      await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: source.kind, sourceId: source.id, priority: PRIORITY.note, front: face.front, back: face.back, picked: null, sure: null, correctOption: null, optionKeys: null, pickedText: null, dueOn });
+      await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: source.kind, sourceId: source.id, priority: PRIORITY.note, front: face.front, back: face.back, picked: null, sure: null, correctOption: null, optionKeys: null, pickedText: null, blockType: face.blockType, dueOn });
   }
 
   /** A new card is first due on the doctor's next reading day: recall is of yesterday's blocks (canon 07 part 7). */

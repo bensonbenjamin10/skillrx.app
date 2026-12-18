@@ -144,3 +144,18 @@ export const planSettings = path.table(
   },
   (t) => [check('plan_settings_version_ck', sql`${t.version} >= 0`)],
 );
+
+/**
+ * Plan with Rx: how many typed requests Rx read for a doctor on one reading day (ADR-0018, the cost guard of
+ * `POST /v1/path/weeks/say`). One row per doctor; a new day starts the count again. Never the words. Deleted with
+ * the account.
+ */
+export const planSays = path.table(
+  'plan_says',
+  {
+    doctorId: uuid('doctor_id').primaryKey(),
+    day: date('day').notNull(),
+    count: integer('count').notNull(),
+  },
+  (t) => [check('plan_says_count_ck', sql`${t.count} >= 0`)],
+);

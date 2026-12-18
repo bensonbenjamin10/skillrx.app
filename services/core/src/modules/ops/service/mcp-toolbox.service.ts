@@ -237,8 +237,10 @@ export class McpToolbox {
       }
     }
     const done = o.status === 'committed';
-    const text = done ? `Done${o.replayed ? ' (already applied earlier)' : ''}: ${o.headline}.${shows}` : `Not done: ${o.error?.message ?? 'unknown error'}. Nothing else was changed.`;
-    const view: CardView = { kind: 'notice', title: done ? 'Done' : 'Not done', subtitle: o.headline, tone: done ? 'good' : 'danger', notes: o.error ? [o.error.message] : [], after };
+    const text = done ? `Done${o.replayed ? ' (already applied earlier)' : ''}: ${o.headline}.${shows}` : o.done > 0
+        ? `Stopped after ${o.done} of ${o.total}: ${o.error?.message ?? 'unknown error'}. The first ${o.done} were applied; nothing after them was changed.`
+        : `Not done: ${o.error?.message ?? 'unknown error'}. Nothing else was changed.`;
+    const view: CardView = { kind: 'notice', title: done ? 'Done' : o.done > 0 ? `Stopped after ${o.done} of ${o.total}` : 'Not done', subtitle: o.headline, tone: done ? 'good' : 'danger', notes: o.error ? [o.error.message] : [], after };
     return result(text, view, { data, isError: !done });
   }
 }

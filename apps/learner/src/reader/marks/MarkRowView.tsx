@@ -1,16 +1,18 @@
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { useReducedMotion } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { KeptTab } from '../rx/KeptTab';
 import { useReaderTheme } from '../theme';
-import { bodyLine, spokenRow, type MarkRow } from './markRows';
+import { InkRowPreview } from './InkRowPreview';
+import { bodyLine, LIT_FADE, spokenRow, type MarkRow } from './markRows';
 
 const WEB = Platform.OS === 'web';
 type Focusable = { focus?: () => void; matches?: (selector: string) => boolean } | null;
 
 interface Props {
   row: MarkRow;
-  /** The tab in the note opened My marks at this row, or its Remove was undone: it is edged for a moment. `keys`: the keyboard is put on it (the web). */
+  /** The tab in the note opened My marks at this row, it is a note just sent, or its Remove was undone: it lights teal and fades. `keys`: the keyboard is put on it (the web). */
   lit?: { keys: boolean } | null;
   /** Opens the row's place in the note. */
   onOpen: () => void;
@@ -22,16 +24,37 @@ interface Props {
  * One row of My marks (boards PenMarksPhone and KeepLook, rules 10 to 12): where the mark came from and its section,
  * then the mark itself. Words stand on the highlight's yellow; a whole thing is named by what it is, after the yellow
  * tab it wears in the note, with Rx's line for it under the name. A highlight the note no longer has is a dashed row
- * that says so. The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
+ * that says so; a typed note is "Your note · <section>" over her words (R1-158); her ink is "Your ink · <section>" over
+ * a small picture of it, with no Remove (R1-170). The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
  * the row's.
  */
 export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   const t = useReaderTheme();
   const { body } = row;
-  const gone = body.kind !== 'words' && body.kind !== 'thing';
+  // A typed note is her words in the ink colour (the last branch below); one from an earlier version is dashed, as a changed mark.
+  const gone = body.kind === 'note' ? !body.fits : body.kind === 'ink' ? body.changed : body.kind !== 'words' && body.kind !== 'thing';
+  // Her ink is taken away on the note, with the eraser or the lasso, not here (R1-170): its row has no Remove.
+  const removable = body.kind !== 'ink';
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;
+  // A lit row wears teal (tealLine edge over tealTint) and fades back to a plain row; amber is only for traps and misses
+  // (design pass T1). The light sits behind the row's words, so nothing moves while it fades.
+  // With reduced motion the light holds, then goes at once, with no fade (as LitBlock; review M5).
+  const glow = useRef(new Animated.Value(0)).current;
+  const still = useReducedMotion();
+  const on = !!lit;
+  useEffect(() => {
+    glow.setValue(on ? 1 : 0);
+    if (!on) return;
+    const fade = still ? null : Animated.sequence([Animated.delay(LIT_FADE.holdMs), Animated.timing(glow, { toValue: 0, duration: LIT_FADE.fadeMs, useNativeDriver: !WEB })]);
+    fade?.start();
+    const off = still ? setTimeout(() => glow.setValue(0), LIT_FADE.holdMs + LIT_FADE.fadeMs) : null;
+    return () => {
+      fade?.stop();
+      if (off) clearTimeout(off);
+    };
+  }, [on, lit, still, glow]);
   useEffect(() => {
     if (keys) ((row.opens ? openRef.current : removeRef.current) as Focusable)?.focus?.();
   }, [keys, row.opens]);
@@ -51,6 +74,8 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
             <Text style={styles.what}>{body.what}</Text> · {body.name}
           </Text>
         </View>
+      ) : body.kind === 'ink' ? (
+        <InkRowPreview block={body.block} changed={body.changed} margin={body.margin} />
       ) : (
         <Text style={[styles.line, { color: t.ink }]}>{bodyLine(body)}</Text>
       )}
@@ -58,7 +83,8 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
     </>
   );
   return (
-    <View style={[styles.card, { backgroundColor: t.sheet, borderColor: lit ? t.keptEdge : t.sheetBorder }, gone && styles.dashed, lit && styles.lit]}>
+    <View style={[styles.card, { backgroundColor: t.sheet, borderColor: t.sheetBorder }, gone && styles.dashed]}>
+      <Animated.View pointerEvents="none" style={[styles.lit, { backgroundColor: t.tealTint, borderColor: t.tealLine, opacity: glow }]} />
       {row.opens ? (
         <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spokenRow(row)}. Opens in the note`} onPress={onOpen} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
           {inside}
@@ -68,15 +94,17 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
           {inside}
         </View>
       )}
-      <Pressable
-        ref={removeRef}
-        accessibilityRole="button"
-        accessibilityLabel={`Remove: ${bodyLine(body)}`}
-        onPress={() => onRemove(WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
-        style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
-      >
-        <Text style={[styles.removeText, { color: t.tealText }]}>Remove</Text>
-      </Pressable>
+      {removable ? (
+        <Pressable
+          ref={removeRef}
+          accessibilityRole="button"
+          accessibilityLabel={`Remove: ${bodyLine(body)}`}
+          onPress={() => onRemove(WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
+          style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+        >
+          <Text style={[styles.removeText, { color: t.tealText }]}>Remove</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -88,8 +116,8 @@ const PAD_TOP = 12;
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg },
   dashed: { borderStyle: 'dashed' },
-  // The edge is 1 px wider while lit: the padding gives it back, so nothing in the row moves.
-  lit: { borderWidth: 2, margin: -1 },
+  // The light covers the card's own 1 px edge with a 2 px teal one, behind the words.
+  lit: { position: 'absolute', left: -1, right: -1, top: -1, bottom: -1, borderWidth: 2, borderRadius: radius.lg },
   open: { paddingVertical: PAD_TOP, paddingHorizontal: PAD, gap: 6, borderRadius: radius.lg - 1 },
   // The heading's line ends clear of "Remove".
   heading: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, paddingRight: 72 },

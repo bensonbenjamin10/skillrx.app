@@ -29,7 +29,8 @@ const trySearch = readTool({
     const hits = [...(r.notes?.items ?? []).map((h) => ({ ...h, kind: 'note' as const })), ...(r.questions?.items ?? []).map((h) => ({ ...h, kind: 'question' as const })), ...(r.saved?.items ?? [])];
     const notes = hits.filter((h) => h.kind === 'note');
     const questions = hits.filter((h) => h.kind === 'question');
-    const rows = hits.map((h) => [h.kind === 'note' ? 'Note' : 'Question', h.topic.slug, h.section ?? '—', FOUND_BY[h.matchedBy], short(h.excerpt, 140)]);
+    // A callout's own title is the row's title in the app: shown before its passage.
+    const rows = hits.map((h) => [h.kind === 'note' ? 'Note' : 'Question', h.topic.slug, h.section ?? '—', FOUND_BY[h.matchedBy], short(h.kind === 'note' && h.blockTitle ? `“${h.blockTitle.text}” ${h.excerpt}` : h.excerpt, 140)]);
     return {
       summary: `${notes.length} passage${notes.length === 1 ? '' : 's'} and ${questions.length} question${questions.length === 1 ? '' : 's'} for “${input.q}”${r.degraded ? ', by words only (the meaning model did not answer)' : ''}.`,
       view: {

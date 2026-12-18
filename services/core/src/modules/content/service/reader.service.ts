@@ -3,6 +3,7 @@ import type { BookList, BookMap, BookToc, TopicRead } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CATALOGUE, type Catalogue } from '../repository/catalogue';
 import { TOPICS, type Topics } from '../repository/topics';
+import { ConceptsService } from './concepts.service';
 
 /** Learners: the live, signed-off note of a topic, and the books' tables of contents. Never a draft. */
 @Injectable()
@@ -10,6 +11,7 @@ export class ReaderService {
   constructor(
     @Inject(TOPICS) private readonly topics: Topics,
     @Inject(CATALOGUE) private readonly catalogue: Catalogue,
+    @Inject(ConceptsService) private readonly concepts: ConceptsService,
   ) {}
 
   async topic(slug: string): Promise<TopicRead> {
@@ -34,6 +36,7 @@ export class ReaderService {
       blocks: d.blocks,
       questions: d.questions,
       cards: d.cards,
+      concepts: await this.concepts.peeks(d, live.slug),
     };
   }
 
@@ -60,7 +63,7 @@ export class ReaderService {
           title: c.title,
           part: c.part,
           pages: { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) },
-          topics: c.topics.map(({ aliases: _aliases, ...t }) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
+          topics: c.topics.map(({ aliases: _aliases, alsoCovers: _alsoCovers, ...t }) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
         })),
     };
   }

@@ -193,6 +193,8 @@ export interface HeldPicture {
   width: number;
   height: number;
   licence: string;
+  /** The agreement reference it was imported under (`LEGAL-PENDING` while the legal team has not cleared it). */
+  agreement?: string | undefined;
   credit: string;
   /** Bytes of the size a tablet loads (the largest stored size no wider than 1280). */
   tabletBytes: number;
@@ -205,7 +207,12 @@ export interface HeldVideo {
   status: 'ready' | 'processing' | 'unavailable';
   durationSec: number;
   licence: string;
+  agreement?: string | undefined;
   credit: string;
+  /** Its host. */
+  provider?: string | undefined;
+  /** A part of a lecture (R1-105): where it sits in the lecture, and the lecture's length; null or absent for a whole video. */
+  part?: { from: number; to: number; sourceSec: number } | null | undefined;
 }
 
 /** The library lookups sign-off runs a document's pins against (each by sha256). Left out, nothing is held. */
@@ -231,8 +238,19 @@ export interface MediaCheckBlock {
   asset?: PictureAsset;
   video?: { id: string; sha256: string };
   durationSec?: number;
-  source?: { licence: string; credit: string };
+  part?: { from: number; to: number; sourceSec: number } | undefined;
+  chapters?: readonly unknown[];
+  source?: { licence: string; agreement?: string | undefined; credit: string };
 }
+
+/**
+ * A block may not name another agreement than its library entry: above all, a picture the library holds as
+ * `LEGAL-PENDING` (ADR-0024) cannot be credited in a note under a cleared reference.
+ */
+const agreementDiffers = (s: { agreement?: string | undefined }, h: { licence: string; agreement?: string | undefined }): boolean =>
+  h.licence === 'agreement' && h.agreement !== undefined && s.agreement !== h.agreement;
+const agreementLine = (id: string, what: string, s: { agreement?: string | undefined }, h: { agreement?: string | undefined }): string =>
+  `"${id}" credits the ${what} under agreement ${s.agreement ?? '(none)'}; it was imported under ${h.agreement}`;
 
 /**
  * A pinned video must be in our library under the same id, ready on its host, as long as the block says (within
@@ -243,12 +261,30 @@ function videoHeldIssues(b: MediaCheckBlock, h: HeldVideo | undefined): string[]
   if (!h) return [`"${b.id}" pins a video (${pin.id}, sha256 ${pin.sha256.slice(0, 12)}…) that is not in the media library; import it first (import_video)`];
   if (h.id !== pin.id) return [`"${b.id}" pins the video as ${pin.id}; the library holds that manifest as ${h.id}`];
   if (h.status === 'unavailable') return [`"${b.id}": video ${pin.id} is no longer available on its host; pin another or remove the block`];
-  if (h.status !== 'ready') return [`"${b.id}": video ${pin.id} is still processing on its host; import it again once it is ready`];
+  if (h.status !== 'ready') return [`"${b.id}": video ${pin.id} is still processing on its host; run check_video once the host has prepared it`];
   const out: string[] = [];
   if (b.durationSec !== undefined && Math.abs(b.durationSec - h.durationSec) > VIDEO_LENGTH_SLACK_SECONDS)
     out.push(`"${b.id}" says the video runs ${b.durationSec} s; the library measured ${h.durationSec} s`);
   if (b.source && b.source.licence !== h.licence) out.push(`"${b.id}" credits the video under ${b.source.licence}; it was imported under ${h.licence}`);
+  else if (b.source && agreementDiffers(b.source, h)) out.push(agreementLine(b.id, 'video', b.source, h));
   if (b.source && b.source.credit !== h.credit) out.push(`"${b.id}" credits the video as "${b.source.credit}"; the credit it was imported with is "${h.credit}"`);
+  return [...out, ...partIssues(b, h)];
+}
+
+const partWords = (p: { from: number; to: number; sourceSec: number }): string => `from ${p.from} s to ${p.to} s of ${p.sourceSec} s`;
+/**
+ * A part (R1-105, ADR-0027): the block says where it sits in its lecture, exactly as the library holds it, so every app
+ * can draw "Plays 12:40 to 13:48 · of a 48 min lecture" from the note alone; a whole video carries no part. A YouTube
+ * part plays in YouTube's own player with YouTube's times, so it has no chapters (design ruling, plan F).
+ */
+function partIssues(b: MediaCheckBlock, h: HeldVideo): string[] {
+  const held = h.part ?? null;
+  if (!held) return b.part ? [`"${b.id}" says it is a part of a lecture; video ${h.id} is a whole video, so leave "part" out`] : [];
+  const out: string[] = [];
+  if (!b.part) out.push(`"${b.id}": video ${h.id} is a part of a lecture; add "part": { "from": ${held.from}, "to": ${held.to}, "sourceSec": ${held.sourceSec} }`);
+  else if (b.part.from !== held.from || b.part.to !== held.to || b.part.sourceSec !== held.sourceSec)
+    out.push(`"${b.id}" says the part runs ${partWords(b.part)}; the library holds video ${h.id} as ${partWords(held)}`);
+  if (h.provider === 'youtube' && (b.chapters?.length ?? 0) > 0) out.push(`"${b.id}" is a part of a YouTube lecture, which plays in YouTube's own player: leave its chapters out`);
   return out;
 }
 
@@ -290,6 +326,7 @@ export function mediaNotLiveYet(
         return;
       }
       if (b.source && b.source.licence !== h.licence) add(`"${b.id}" credits the picture under ${b.source.licence}; it was imported under ${h.licence}`);
+      else if (b.source && agreementDiffers(b.source, h)) add(agreementLine(b.id, 'picture', b.source, h));
       if (b.source && b.source.credit !== h.credit) add(`"${b.id}" credits the picture as "${b.source.credit}"; the credit it was imported with is "${h.credit}"`);
       weighed.set(a.sha256, h.tabletBytes);
     }

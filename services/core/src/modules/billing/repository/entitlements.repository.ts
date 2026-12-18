@@ -7,13 +7,14 @@ import type { PaidPlan } from '../domain/account-plan';
 import type { ActiveEntitlement } from '../domain/model';
 import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type PlanTail, type StoreEvent, type StoreName } from '../domain/subscription';
 import type { Applied, Entitlements, RecordedEvent, Reversal, StoredCheckout, WebGrant } from './entitlements';
+import { LOCKS } from '../../../platform/locks';
 
-type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Conn = Db | Tx;
 /** Advisory-lock namespace for a doctor's plans (the meter uses 1101). */
-const PLAN_LOCK = 1102;
+const PLAN_LOCK = LOCKS.billingPlan;
 
-const lock = (tx: Tx, doctorId: string) => tx.execute(sql`select pg_advisory_xact_lock(${PLAN_LOCK}, hashtext(${doctorId}))`);
+export const lock = (tx: Tx, doctorId: string) => tx.execute(sql`select pg_advisory_xact_lock(${PLAN_LOCK}, hashtext(${doctorId}))`);
 
 /** Records the event once; false when it was recorded before (a redelivery). */
 async function firstTime(tx: Tx, e: RecordedEvent | undefined, outcome: string): Promise<boolean> {
@@ -47,16 +48,19 @@ async function tail(c: Conn, doctorId: string, now: Date): Promise<PlanTail | nu
  * After a web plan is cut from `oldEnd` back to `newEnd`, the web plans queued after it without a gap (each starting
  * where the one before ended) move earlier by what was cut, and take the day of their new end as their anchor (review
  * M1, L4). A plan after a gap (another source's plan between them) stays where it is, and the chain never moves into
- * a store or support plan's period: it starts no earlier than the end of an open one that covers the cut time.
+ * another open plan's period: it starts no earlier than the end of any open plan but the cut one that covers the cut
+ * time. Any source counts: a grant runs beside a web plan already running, so after a grant is revoked the web plan
+ * queued after it moves to the end of that running web plan, not on top of it (PR 217 review, M1). For a refund this
+ * changes nothing: the web plans before the cut one in its chain end at or before its new end.
  */
-async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd: Date, oldEnd: Date, now: Date): Promise<void> {
+export async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd: Date, oldEnd: Date, now: Date): Promise<void> {
   const [cover] = await tx
     .select({ end: sql<Date>`max(${entitlements.periodEnd})`.mapWith(entitlements.periodEnd) })
     .from(entitlements)
     .where(
       and(
         eq(entitlements.doctorId, doctorId),
-        ne(entitlements.source, 'web'),
+        ne(entitlements.id, cutId),
         inArray(entitlements.status, [...OPEN_STATUSES]),
         lt(entitlements.periodStart, oldEnd),
         gt(entitlements.periodEnd, newEnd),
@@ -120,6 +124,17 @@ export class DrizzleEntitlements implements Entitlements {
       .orderBy(desc(entitlements.periodEnd))
       .limit(1);
     return r ? { ...r, source: r.source as ActiveEntitlement['source'] } : null;
+  }
+
+  async openAt(doctorId: string, at: Date): Promise<boolean> {
+    const [r] = await this.handle.db
+      .select({ id: entitlements.id })
+      .from(entitlements)
+      .where(
+        and(eq(entitlements.doctorId, doctorId), inArray(entitlements.status, [...OPEN_STATUSES, 'expired']), lte(entitlements.periodStart, startedBy(at)), gt(entitlements.periodEnd, at)),
+      )
+      .limit(1);
+    return !!r;
   }
 
   async paidAhead(doctorId: string, now: Date): Promise<PaidPlan[]> {

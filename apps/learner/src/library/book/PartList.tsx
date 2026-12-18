@@ -2,6 +2,7 @@ import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useEffect, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { CoveredRow } from './CoveredRow';
 import { NoteLine } from './NoteLine';
 import type { PartItem } from './part';
 import { RunRow } from './RunRow';
@@ -16,6 +17,8 @@ interface Props {
   onRun: (from: number) => void;
   onNote: (note: LibraryNoteRow) => void;
   onChapter: (chapter: number) => void;
+  /** A covered chapter's row: open the note that covers it, by slug. */
+  onCovered: (slug: string) => void;
   /** Two columns: the note the pane shows (null: none yet). Undefined on one column, where a tap opens the note. */
   selected?: string | null;
   /** Where a section's head is held from the top of the scroller (the web; under the compact head). */
@@ -28,13 +31,13 @@ interface Props {
 
 /**
  * A part's list (boards LibPart*, LibStates): each section's head, then its notes in their own card; a chapter with two
- * or more notes heads them once; chapters with no note wait as one quiet line; sections a filter empties join one
+ * or more notes heads them once; a chapter another note covers opens that note; chapters with no note wait as one quiet line; sections a filter empties join one
  * line. The book's order throughout; sections never fold. The first rows are drawn at once and the rest a frame later,
  * so a part of 117 chapters opens without waiting for its last row.
  */
 const FIRST = 40;
 
-export function PartList({ items, highYield, opened, onRun, onNote, onChapter, headRef, stick, selected, onLayout }: Props) {
+export function PartList({ items, highYield, opened, onRun, onNote, onChapter, onCovered, headRef, stick, selected, onLayout }: Props) {
   const [all, setAll] = useState(items.length <= FIRST);
   useEffect(() => {
     if (all) return;
@@ -67,7 +70,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
         </Text>,
       );
     } else {
-      const gap = card.length > 0 && (item.kind === 'run' || item.kind === 'chapter') ? <View key={`${item.key}-gap`} style={styles.gap} /> : null;
+      const gap = card.length > 0 && (item.kind === 'run' || item.kind === 'chapter' || item.kind === 'covered') ? <View key={`${item.key}-gap`} style={styles.gap} /> : null;
       if (gap) card.push(gap);
       if (item.kind === 'note') card.push(<NoteLine key={item.key} note={item.note} hideHighYield={highYield} onPress={() => onNote(item.note)} selected={selected === undefined ? undefined : selected === item.note.slug} />);
       else if (item.kind === 'chapter')
@@ -76,6 +79,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
             {`Ch ${item.number} · ${item.title} · ${item.notes} notes`}
           </Text>,
         );
+      else if (item.kind === 'covered') card.push(<CoveredRow key={item.key} number={item.number} title={item.title} by={item.by} onPress={() => onCovered(item.by.slug)} />);
       else card.push(<RunRow key={item.key} from={item.from} to={item.to} chapters={item.chapters} open={opened.has(item.from)} onToggle={() => onRun(item.from)} onChapter={onChapter} />);
       if (cut.kind !== 'section' && cut.kind !== 'empty' && (cut.place === 'last' || cut.place === 'only')) {
         block.push(

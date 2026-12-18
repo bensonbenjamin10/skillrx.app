@@ -78,10 +78,48 @@ export const meterBeats = billing.table(
     claimedSeconds: integer('claimed_seconds').notNull(),
     countedSeconds: integer('counted_seconds').notNull(),
     receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+    /** `read` (the reader) or `listen` (Listen playing, R1-25 P4): both count by the same clock. */
+    mode: text('mode').notNull().default('read'),
+    /**
+     * Where the counted time began (`counted_from` + `counted_seconds` is the cursor after it), so an offline listening
+     * span never counts minutes a beat already counted (R1-25 P4 review M1). Null when the beat counted nothing, and
+     * for beats kept before this column.
+     */
+    countedFrom: timestamp('counted_from', { withTimezone: true }),
   },
   (t) => [
     index('meter_beats_day_idx').on(t.dayId),
+    index('meter_beats_doctor_counted_idx').on(t.doctorId, t.countedFrom),
     check('meter_beats_seconds_ck', sql`${t.countedSeconds} >= 0 and ${t.countedSeconds} <= ${t.claimedSeconds}`),
+    check('meter_beats_mode_ck', sql`${t.mode} in ('read', 'listen')`),
+  ],
+);
+
+/**
+ * Listening done offline and sent later (R1-25 P4), by the app's span id, so a span sent again is counted once. Charged
+ * to the reading day that holds `started_at` (on the server's clock). `seconds` is the span as accepted (cut to the
+ * time that had passed), `counted_seconds` what it counted after overlaps with the doctor's other spans and the day's
+ * allowance. Spans of the taster or of a doctor with a plan are not kept.
+ */
+export const meterListenSpans = billing.table(
+  'meter_listen_spans',
+  {
+    id: uuid('id').primaryKey(),
+    doctorId: uuid('doctor_id').notNull(),
+    dayId: uuid('day_id')
+      .notNull()
+      .references(() => meterDays.id),
+    topicSlug: text('topic_slug').notNull(),
+    blockId: text('block_id').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    seconds: integer('seconds').notNull(),
+    countedSeconds: integer('counted_seconds').notNull(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('meter_listen_spans_doctor_start_idx').on(t.doctorId, t.startedAt),
+    index('meter_listen_spans_day_idx').on(t.dayId),
+    check('meter_listen_spans_seconds_ck', sql`${t.seconds} > 0 and ${t.seconds} <= 900 and ${t.countedSeconds} >= 0 and ${t.countedSeconds} <= ${t.seconds}`),
   ],
 );
 
@@ -198,4 +236,28 @@ export const paymentEvents = billing.table(
     receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex('payment_events_provider_event_uq').on(t.provider, t.eventId), index('payment_events_ref_idx').on(t.ref)],
+);
+
+/**
+ * An admin's grant of a plan, or the end of one, with who did it, when and why (R1-185): billing's own admin audit,
+ * written in the transaction that writes the entitlement. `entitlement_id` is the grant's row in `entitlements`
+ * (source 'grant'); a revoke writes one row per grant it ended. `reason` is the admin's words, so the doctor's rows go
+ * with their account (the eraser); the entitlement itself stays, as every plan does.
+ */
+export const grantAudit = billing.table(
+  'grant_audit',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+    action: text('action').notNull(),
+    doctorId: uuid('doctor_id').notNull(),
+    adminId: uuid('admin_id').notNull(),
+    entitlementId: uuid('entitlement_id').notNull(),
+    plan: text('plan').notNull(),
+    periodStart: timestamp('period_start', { withTimezone: true }).notNull(),
+    periodEnd: timestamp('period_end', { withTimezone: true }).notNull(),
+    reason: text('reason').notNull(),
+    traceId: text('trace_id').notNull(),
+  },
+  (t) => [index('grant_audit_doctor_idx').on(t.doctorId, t.at), check('grant_audit_action_ck', sql`${t.action} in ('grant', 'revoke')`)],
 );

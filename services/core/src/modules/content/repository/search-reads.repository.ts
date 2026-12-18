@@ -4,7 +4,7 @@ import { type SQL, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { log } from '../../../platform/log';
 import { pgCode } from '../../../platform/pg-code';
-import { type KeywordQuery, type KeywordRow, type MeaningRow, type PassageHit, type QuickRow, SearchLegFailed, type SearchReads, type SearchScope, type Within } from './search-reads';
+import { blockKey, type KeywordQuery, type KeywordRow, type MeaningRow, type QuickRow, SearchLegFailed, type SearchReads, type SearchScope, type Within } from './search-reads';
 
 /** Each leg's own limit (plan M10): a slow leg loses its section, never the whole search. */
 const KEYWORD_TIMEOUT = '1500ms';
@@ -15,6 +15,10 @@ const KEYWORD_TIMEOUT = '1500ms';
 const LEGS_IN_FLIGHT = 4;
 const LEG_QUEUE_MS = 1500;
 const MEANING_TIMEOUT = '2500ms';
+/** A handful of blocks read out of their notes: quick, and a slow one only costs the rows their own titles. */
+const TITLES_TIMEOUT = '500ms';
+/** The results are already found: the titles do not hold them up for a slot. */
+const TITLES_QUEUE_MS = 150;
 
 const passageColumns = sql`
   t.id::text || ':' || p.kind || ':' || p.anchor_id as "key", t.slug as "topicSlug", p.title as "topicTitle",
@@ -108,11 +112,25 @@ export class DrizzleSearchReads implements SearchReads {
     return rows.map((r) => ({ ...r, distance: Number(r.distance) }));
   }
 
+  async blockTitles(blocks: ReadonlyArray<{ slug: string; block: string }>): Promise<Map<string, string>> {
+    if (!blocks.length) return new Map();
+    // Read from the live version's own document, so it is the title a doctor sees in the note now. The pairs travel
+    // as one json parameter; only the notes named are opened.
+    const rows = await this.leg<{ slug: string; block: string; title: string }>(TITLES_TIMEOUT, 'titles', sql`
+      select w.slug, w.block, x.title
+        from jsonb_to_recordset(${JSON.stringify(blocks)}::jsonb) as w(slug text, block text)
+        join content.topics t on t.slug = w.slug
+        join content.topic_versions v on v.id = t.live_version_id
+        cross join lateral (select b->>'title' as title from jsonb_array_elements(v.document->'blocks') b where b->>'id' = w.block limit 1) x
+       where x.title is not null and x.title <> ''`, TITLES_QUEUE_MS);
+    return new Map(rows.map((r) => [blockKey(r.slug, r.block), r.title]));
+  }
+
   /** One leg in its own transaction under its own statement timeout; any failure becomes SearchLegFailed. */
   private readonly slots = new Slots(LEGS_IN_FLIGHT);
 
-  private async leg<T extends PassageHit | QuickRow>(timeout: string, name: string, q: SQL): Promise<T[]> {
-    if (!(await this.slots.take(LEG_QUEUE_MS))) {
+  private async leg<T extends object>(timeout: string, name: string, q: SQL, queueMs = LEG_QUEUE_MS): Promise<T[]> {
+    if (!(await this.slots.take(queueMs))) {
       log.warn('SEARCH_LEG_FAILED', 'a search leg waited too long for a slot; its section is unavailable', { leg: name, pgCode: 'queue' });
       throw new SearchLegFailed(name);
     }

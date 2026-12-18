@@ -63,7 +63,9 @@ Every `image`, `labelled-image`, `video` and `active-lesson` carries a `source`:
 a `video` from `youtube`, which plays in YouTube's player and is never rehosted), the agreement reference when the licence is
 an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners see, and when it was retrieved.
 
-*Extended by ADR-0010 (origin `generated`) and ADR-0011 (non-commercial and no-derivatives licences), 12 Dec 2026.*
+*Extended by ADR-0010 (origin `generated`) and ADR-0011 (non-commercial and no-derivatives licences), 12 Dec 2026.
+Changed by ADR-0024 (14 Dec 2026): the licence list is no longer a gate, and a picture comes from any public address;
+a licence that is not on the list is recorded as `agreement` / `LEGAL-PENDING` with the source's words in `stated`.*
 
 - Non-commercial licences (any `-nc-`) are refused: SkillRx is paid. *(Superseded by ADR-0011: accepted with Benson's permission.)* The licence list is closed; adding one is a
   contracts change.
@@ -141,6 +143,14 @@ stuck, done; host commands point, show me, replay). Three ways to embed one:
   policy readings are Alpha's (Play's web-view exemption, Apple 4.7): re-read both before shipping.
 
 ### 7. Listen mode with pictures, video and lessons
+
+> **Superseded in part by [ADR-0028](ADR-0028-listen-audio-is-recorded-at-publish-behind-a-voice-port.md)** (14 Dec 2026):
+> the labelled-image spoken self-test is deferred (Listen reads each label), and a video's line is E7's "Video, 1 minute
+> 8 seconds." with a media cue asking "Play its sound? Say play, or skip." The app waits 5 seconds: "play" plays the
+> sound when it stands alone; "skip" or no answer passes the video and adds it to Watch later ("Added to Watch later."
+> with Undo); with the screen off it adds it without asking (ADR-0028's amendment of 14 Dec 2026: the approved board
+> wins; the add is the doctor's own player acting on her silence, not an Rx mark under ADR-0009 §3). The rest of this
+> section stands.
 
 Listen mode reads the note aloud and moves the reading line with it (an action, ADR-0009). With media:
 

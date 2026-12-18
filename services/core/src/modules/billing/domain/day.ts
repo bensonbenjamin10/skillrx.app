@@ -63,3 +63,37 @@ export function nextDay(now: Date, tz: string, startHour: number, last: { starts
   for (let k = 2; endsAt.getTime() - startsAt.getTime() < MIN_DAY_HOURS * HOUR_MS; k++) endsAt = zonedInstant(addDays(day.localDate, k), startHour, day.timezone);
   return { ...day, startsAt, endsAt };
 }
+
+/**
+ * The reading day an offline span that started at `t` belongs to (R1-25 P4, server plan v2 M3), when no stored day
+ * holds `t`. `prev` is the doctor's last day that ended at or before `t`, `next` their first day that starts after it
+ * (null for none). Days only ever opened forward (`nextDay`), so a span from a gap needs this rule:
+ * - with no later day, the day is the one {@link nextDay} would have opened at `t`, so the span is charged exactly as a
+ *   beat at `t` would have been;
+ * - between two days, it is the day in the zone that holds `t`, clipped to the gap, and only if its start is at least
+ *   {@link MIN_DAY_HOURS} after `prev`'s start and before `next`'s: a back-dated day can never give a second free credit
+ *   inside 20 h, which the server would not have given either.
+ * Null when no such day fits: the span is dropped (`METER_OFFLINE_SPAN_DROPPED`).
+ */
+export function dayContaining(
+  t: Date,
+  tz: string,
+  startHour: number,
+  prev: { startsAt: Date; endsAt: Date } | null,
+  next: { startsAt: Date } | null,
+): DayWindow | null {
+  const holds = (w: { startsAt: Date; endsAt: Date }) => w.startsAt <= t && t < w.endsAt;
+  if (!next) {
+    const w = nextDay(t, tz, startHour, prev);
+    return holds(w) ? w : null;
+  }
+  const day = dayAt(t, tz, startHour);
+  const startsAt = prev && prev.endsAt > day.startsAt ? prev.endsAt : day.startsAt;
+  const endsAt = next.startsAt < day.endsAt ? next.startsAt : day.endsAt;
+  const w = { ...day, startsAt, endsAt };
+  if (!(startsAt < endsAt) || !holds(w)) return null;
+  const apart = MIN_DAY_HOURS * HOUR_MS;
+  if (prev && startsAt.getTime() - prev.startsAt.getTime() < apart) return null;
+  if (next.startsAt.getTime() - startsAt.getTime() < apart) return null;
+  return w;
+}

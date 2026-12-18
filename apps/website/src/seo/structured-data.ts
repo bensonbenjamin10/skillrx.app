@@ -1,5 +1,5 @@
 import { COMPANY, SUPPORT_EMAIL } from '@skillrx/contracts';
-import type { FaqItem } from '../data/faq';
+import type { FaqAnswer } from '../data/faq';
 
 /**
  * Structured data (schema.org JSON-LD) for search engines and AI answer engines. Facts only, each one already shown on
@@ -39,14 +39,14 @@ export function website(siteUrl: string): JsonLdObject {
 }
 
 /** The questions a page shows, word for word, so the markup never says more than the page. */
-export function faqPage(items: readonly FaqItem[], freeMinutes: number | null): JsonLdObject {
+export function faqPage(items: readonly FaqAnswer[]): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: items.map((q) => ({
       '@type': 'Question',
       name: q.question,
-      acceptedAnswer: { '@type': 'Answer', text: q.answer({ freeMinutes }) },
+      acceptedAnswer: { '@type': 'Answer', text: q.answer },
     })),
   };
 }

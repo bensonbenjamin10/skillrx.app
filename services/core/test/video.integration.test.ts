@@ -135,3 +135,65 @@ describe('an admin pins a YouTube video and a doctor plays a range of it', () =>
     expect((await call('POST', `/v1/topics/x/videos/${id}/play`, { start: 90, end: 42 }, doctor)).status).toBe(400);
   });
 });
+
+describe('a part of a YouTube lecture (R1-105): imported as its own entry, signed off with where it sits, played inside it', () => {
+  const lecture = `lecture-${run}`;
+  const id = `mr-part-${run}`;
+  const part = { provider: 'youtube', title: 'MR murmur, the part', durationSec: 68, transcript: `The murmur at the apex, from the lecture (run ${run}).`, captions: true, source, part: { of: lecture, from: 760, to: 828 } };
+  const where = { from: 760, to: 828, sourceSec: 2880 };
+  const partNote = (slug: string, pin: Json, extra: Json = {}): Json => {
+    const d = structuredClone(fixture);
+    d.topic.slug = slug;
+    d.topic.book = book;
+    const at = d.blocks.findIndex((b: Json) => b.type === 'text');
+    d.blocks[at].content = [{ text: 'Listen for it. ' }, { text: 'Play 0:12–0:40', play: { block: 'b-part', from: 12, to: 40 } }];
+    d.blocks.splice(at + 1, 0, { type: 'video', id: 'b-part', title: 'MR murmur, the part', video: pin, durationSec: 68, source, ...extra });
+    return d;
+  };
+  const signOff = async (d: Json) => {
+    const imported = await call('POST', `${A}/import`, d);
+    expect(imported.status).toBe(200);
+    return call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Watched the part.' });
+  };
+  let pin: Json = {};
+
+  it('imports the part under its own id, on the lecture id, with where it sits; a retry is the same entry', async () => {
+    expect((await call('PUT', `/v1/admin/media/videos/${lecture}`, { ...body, durationSec: 2880, transcript: `The whole lecture (run ${run}).` })).status).toBe(200);
+    const a = await call('PUT', `/v1/admin/media/videos/${id}`, part);
+    expect(a.status).toBe(200);
+    expect(a.json).toMatchObject({ id, status: 'ready', provider: 'youtube', providerRef: 'abcdefghijk', durationSec: 68, part: { of: lecture, ...where } });
+    expect((await call('PUT', `/v1/admin/media/videos/${id}`, part)).json.sha256).toBe(a.json.sha256);
+    const [row] = await sql`select part_of, part_from, part_to, source_duration_sec from content.media where id = ${id}`;
+    expect(row).toEqual({ part_of: lecture, part_from: 760, part_to: 828, source_duration_sec: 2880 });
+    expect((await call('PUT', `/v1/admin/media/videos/x-${run}`, { ...part, durationSec: 70 })).status).toBe(400);
+    pin = { id, sha256: a.json.sha256 };
+  });
+
+  it('sign-off wants the part as held, and no chapters on a YouTube part', async () => {
+    for (const [slug, extra, why] of [
+      [`part-none-${run}`, {}, /is a part of a lecture; add "part"/],
+      [`part-wrong-${run}`, { part: { ...where, to: 829 } }, /the library holds .* from 760 s to 828 s of 2880 s/],
+      [`part-chapters-${run}`, { part: where, chapters: [{ id: 'c1', from: 0, to: 30, title: 'Apex' }] }, /leave its chapters out/],
+    ] as const) {
+      const p = await signOff(partNote(slug, pin, extra));
+      expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [expect.objectContaining({ message: expect.stringMatching(why) })] });
+    }
+  });
+
+  it('a live note plays the part inside the lecture to an app that knows parts, and refuses one that does not', async () => {
+    const slug = `part-note-${run}`;
+    expect((await signOff(partNote(slug, pin, { part: where }))).status).toBe(200);
+    const old = await call('POST', `/v1/topics/${slug}/videos/${id}/play`, {}, doctor);
+    expect([old.status, old.json.error?.code]).toEqual([409, 'VIDEO_NEEDS_UPDATE']);
+    expect((await call('GET', `/v1/topics/${slug}/videos/${id}/poster`, undefined, doctor)).status).toBe(409);
+    const g = await call('POST', `/v1/topics/${slug}/videos/${id}/play`, { start: 12, end: 40, parts: true }, doctor);
+    expect(g.status).toBe(200);
+    expect(g.json).toMatchObject({ durationSec: 68, start: 12, end: 40, part: where, play: { kind: 'youtube', videoId: 'abcdefghijk' } });
+    const q = new URL(g.json.play.embedUrl).searchParams;
+    expect([q.get('start'), q.get('end')]).toEqual(['772', '800']);
+    const poster = await call('GET', `/v1/topics/${slug}/videos/${id}/poster?parts=1`, undefined, doctor);
+    expect([poster.status, poster.json.part]).toEqual([200, where]);
+    const t = await call('GET', `/v1/topics/${slug}/videos/${id}/transcript`, undefined, doctor);
+    expect(t.json.text).toBe(part.transcript);
+  });
+});

@@ -34,6 +34,22 @@ export function blockAtLine(ids: readonly string[], heights: ReadonlyMap<string,
   return at;
 }
 
+/**
+ * The first block whose top is in the reading area at scroll offset `scrollY` (`view` tall): where Listen starts (PR 194
+ * review U2), not the block cut at the top edge, whose start the doctor has scrolled past. When no block's top is in
+ * view (one long block fills the screen), the block on the reading line.
+ */
+export function firstBlockInView(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, scrollY: number, view: number): string | undefined {
+  let y = base;
+  for (const id of ids) {
+    if (y >= scrollY - 1) return view > 0 && y > scrollY + view ? blockAtLine(ids, heights, base, scrollY) : id;
+    const h = heights.get(id);
+    if (h === undefined) break;
+    y += h;
+  }
+  return blockAtLine(ids, heights, base, scrollY);
+}
+
 /** The offset that puts a block's top just above the reading line, so the block read there is the block restored. */
 export const restoreOffset = (base: number, top: number): number => Math.max(0, base + top - READ_LINE + 1);
 
@@ -75,6 +91,20 @@ const NUMBER_REACH = 10;
 export function wholeOffset(y: number, view: number, top: number, height: number, lead: number, under = 40): number | null {
   if (view > 0 && top - NUMBER_REACH >= y && top + height <= y + view) return null;
   return Math.max(0, top + lead - under);
+}
+
+/** How much of the note stays above a video's player when a play link brings it into view: about two lines of text. */
+export const PLAYER_ABOVE = 72;
+
+/**
+ * Where to scroll when a play link plays a video (R1-159, review U1): null when the player is already wholly in view, so
+ * the page, and the link's chip that now reads "Playing 0:12–0:40", stay where they are; otherwise the offset that puts
+ * the player `above` px below the top of the view, so the line just above it (often the link's own) stays in sight.
+ * `top`, `height`: the player's box in the scroll content. `view` 0 (not known yet): it scrolls.
+ */
+export function playerOffset(y: number, view: number, top: number, height: number, above = PLAYER_ABOVE): number | null {
+  if (view > 0 && top >= y && top + height <= y + view) return null;
+  return Math.max(0, top - above);
 }
 
 /** Of two blocks (either may be missing), the one further into the note; null when neither is in it. */

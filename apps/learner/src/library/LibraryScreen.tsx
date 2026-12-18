@@ -10,6 +10,7 @@ import { useAppChrome } from '../today/useAppChrome';
 import { filterEmpty } from './book/empty';
 import { FindArea, submitFind } from './book/FindArea';
 import { FindField } from './book/FindField';
+import { FoundNote } from './book/FoundNote';
 import { HomeParts } from './book/HomeParts';
 import { showFrom, showParams } from './book/params';
 import { ShowChips } from './book/ShowChips';
@@ -21,6 +22,7 @@ import { useFind } from './book/useFind';
 import { useSlashFind } from './book/useSlashFind';
 import { ContinueCard } from './ContinueCard';
 import { LibraryHead } from './LibraryHead';
+import { LibrarySwitch } from './LibrarySwitch';
 import { LibraryStates } from './LibraryStates';
 import { useMeanwhileSubject } from './useMeanwhileSubject';
 import { useTabBack } from './useTabBack';
@@ -46,12 +48,16 @@ export function LibraryScreen() {
   const [query, setQuery] = useState(() => (typeof params.q === 'string' ? params.q : ''));
   const [finding, setFinding] = useState(false);
   const [chapter, setChapter] = useState<number | null>(null);
+  // Two columns: the note found that previews beside Find's results (design pass M3).
+  const [peek, setPeek] = useState<{ slug: string; part: number } | null>(null);
+  // Tapped again, the previewed note opens, as a chosen row does in a part (rule 8).
+  const onPeek = (slug: string, part: number) => (peek?.slug === slug ? open(slug) : setPeek({ slug, part }));
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const loaded = load.state === 'ready' ? load.data.home : null;
   const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null, finding, !!loaded?.book);
   // Web: "/" focuses Find (rule 9).
   useSlashFind(() => field.current?.focus());
-  const { nav, sheets } = useAppChrome('library', name, () => {
+  const { nav, sheets, banner } = useAppChrome('library', name, () => {
     setSubject(null);
     retry();
   });
@@ -77,6 +83,7 @@ export function LibraryScreen() {
       // The book's line under "Library" wherever there is room for it: upright tablets too (design pass L2).
       line={layout.layoutClass !== 'phone' && home ? `${home.book!.shortLabel} · ${home.own ? `your ${home.subject.name} textbook` : home.subject.name}` : null}
       meanwhile={subject && toOwn ? { name: home?.subject.name ?? subject.name, onBack: toOwn } : null}
+      switcher={<LibrarySwitch saved={false} onPick={() => router.setParams({ view: 'saved', show: undefined, hy: undefined, q: undefined })} />}
     />
   );
 
@@ -84,7 +91,7 @@ export function LibraryScreen() {
     const coming = data?.home ?? undefined;
     return (
       <>
-        <AppScreen nav={nav} header={header}>
+        <AppScreen nav={nav} header={header} overlay={banner}>
           <LibraryStates
             failure={load.state === 'failed' ? load.failure : null}
             onRetry={retry}
@@ -113,11 +120,12 @@ export function LibraryScreen() {
   const c = home.counts;
   function cancel() {
     setQuery('');
+    setPeek(null);
     setFinding(false);
     if (params.q) router.setParams({ q: undefined });
     field.current?.blur();
   }
-  const submit = () => submitFind(find, query, setChapter, two);
+  const submit = () => submitFind(find, query, setChapter, two, undefined, onPeek);
   const searching = query.trim().length > 0;
   const matching = home.parts.filter((p) => countOf(p.counts, show) > 0).length;
   const empty = filterEmpty(c, show, null, null, !!home.today);
@@ -127,10 +135,13 @@ export function LibraryScreen() {
       <AppScreen
         nav={nav}
         header={header}
+        overlay={banner}
         refreshing={refreshing}
         onRefresh={refresh}
         aside={
-          two ? (
+          two && peek && query.trim() ? (
+            <FoundNote subject={subject?.id ?? null} part={peek.part} slug={peek.slug} onClose={() => setPeek(null)} />
+          ) : two ? (
             <StandPane
               home={home}
               more={more}
@@ -144,8 +155,12 @@ export function LibraryScreen() {
         }
       >
         <View style={styles.list}>
-          <FindField ref={field} value={query} onChange={setQuery} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
-          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} wide={two} /> : null}
+          <FindField ref={field} value={query}
+                onChange={(q) => {
+                  setQuery(q);
+                  setPeek(null);
+                }} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
+          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} wide={two} peeked={two ? (peek?.slug ?? null) : null} onPeek={onPeek} /> : null}
           {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => open(carry.slug)} /> : null}
           {searching ? null : <ShowChips show={show} onShow={setShow} counts={wide ? c : undefined} />}
           {searching ? null : empty ? (

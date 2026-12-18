@@ -19,7 +19,11 @@ export type MarkBody =
   /** The place is gone: the row opens nothing. */
   | { kind: 'removed' }
   /** The place is in the note, in a part this doctor's depth does not show: the row opens nothing. */
-  | { kind: 'hidden' };
+  | { kind: 'hidden' }
+  /** A typed note on a section (R1-158, `notes/noteRows`): her words in the ink colour, no wash. `fits`: false when written on an earlier version. `section`: its section ('' before the first heading). */
+  | { kind: 'note'; text: string; fits: boolean; section: string }
+  /** Her handwriting on a block (R1-170, `inkRows`): drawn small from the reader's ink. `changed`: written before the block changed, or the block is gone. */
+  | { kind: 'ink'; block: string; changed: boolean; margin?: boolean };
 
 export interface MarkRow {
   /** The highlight's id. */
@@ -205,8 +209,10 @@ export const countLine = (n: number): string => (n === 1 ? '1 mark' : `${n} mark
 export const doorLabel = (n: number): string => (n > 0 ? `My marks (${n})` : 'My marks');
 
 const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note for where you stand.' } as const;
+/** An ink row as a screen reader says it: handwriting cannot be read out (no handwriting vendor yet). */
+const inkLine = (changed: boolean, margin = false): string => `Handwriting${margin ? ' in the margin' : ''}${changed ? ', written before the note changed here' : ''}`;
 /** The row's own line: its words, its name, or why it is not shown. */
-export const bodyLine = (b: MarkBody): string => (b.kind === 'words' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : NOT_SHOWN[b.kind]);
+export const bodyLine = (b: MarkBody): string => (b.kind === 'words' || b.kind === 'note' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : b.kind === 'ink' ? inkLine(b.changed, b.margin) : NOT_SHOWN[b.kind]);
 
 /** The tab's name in the note (rule 8): "Kept from Rx: Row, Inflammatory. Opens in My marks". */
 export function tabName(row: MarkRow | undefined, rx: boolean): string {
@@ -229,3 +235,11 @@ export function nudge(row: { y: number; h: number }, view: { y: number; h: numbe
   if (row.y + row.h > view.y + room) return Math.max(0, row.h + 12 > room ? row.y - 12 : row.y + row.h + 12 - room);
   return null;
 }
+
+/**
+ * How a lit row (a note just sent, a Remove undone, the row a tab opened) shows (design pass T1): teal, held long enough
+ * to be found, then faded back to a plain row. Never amber: amber is only for traps and misses.
+ */
+export const LIT_FADE = { holdMs: 1200, fadeMs: 1400 } as const;
+/** How long a row stays lit: its whole hold and fade, and a little more, so the fade ends before the light is cleared (review L2). */
+export const LIT_MS = LIT_FADE.holdMs + LIT_FADE.fadeMs + 200;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { PhoneEraser } from '../../../platform/erasure';
 import type { AccountPlans } from '../../../platform/account-plan';
 import type { DoctorZones } from '../../../platform/zones';
 import type { Accounts } from '../repository/accounts';
@@ -25,7 +26,7 @@ function setup(ids: readonly string[], held: ReadonlySet<string>) {
     withTickLock: async (fn: () => Promise<void>) => (await fn(), true),
   } as unknown as Erasures;
   const plans: AccountPlans = { planOf: async () => null };
-  const svc = new AccountDeletionService(erasures, {} as Accounts, { roleOfPhone: () => 'doctor' } as unknown as RolesService, {} as DoctorZones, plans, [], { ACCOUNT_DELETION_WINDOW_DAYS: 30 });
+  const svc = new AccountDeletionService(erasures, {} as Accounts, { roleOfPhone: () => 'doctor' } as unknown as RolesService, {} as DoctorZones, plans, [], [], { ACCOUNT_DELETION_WINDOW_DAYS: 30 });
   return { svc, begun };
 }
 
@@ -54,5 +55,64 @@ describe('the deletion tick and requests that cannot start (PR 73 review, L4)', 
       process.stdout.write = out;
     }
     expect(begun).toHaveLength(70);
+  });
+});
+
+describe("the doctor's number, forgotten as the erasure begins (PR 139 review, M1 and L1)", () => {
+  function withPhones(eraser: PhoneEraser, admins: ReadonlySet<string> = new Set()) {
+    const pending = new Set(['asha', 'ravi']);
+    const begun: string[] = [];
+    const erasures = {
+      due: async (_now: Date, limit: number, except: readonly string[] = []) => [...pending].filter((id) => !except.includes(id)).slice(0, limit).map(request),
+      begin: async (id: string) => {
+        if (admins.has(id)) return 'held' as const;
+        pending.delete(id);
+        begun.push(id);
+        return 'begun' as const;
+      },
+      awaitingSecondPass: async () => [],
+      withTickLock: async (fn: () => Promise<void>) => (await fn(), true),
+    } as unknown as Erasures;
+    const accounts = { findById: async (id: string) => ({ id, phoneE164: `+91${id}` }) } as unknown as Accounts;
+    const roles = { roleOfPhone: (p: string) => (admins.has(p.slice(3)) ? 'admin' : 'doctor') } as unknown as RolesService;
+    const svc = new AccountDeletionService(erasures, accounts, roles, {} as DoctorZones, { planOf: async () => null }, [], [eraser], { ACCOUNT_DELETION_WINDOW_DAYS: 30 });
+    return { svc, begun };
+  }
+  const quiet = async <T>(fn: () => Promise<T>): Promise<T> => {
+    const out = process.stdout.write.bind(process.stdout);
+    process.stdout.write = (() => true) as typeof process.stdout.write;
+    try {
+      return await fn();
+    } finally {
+      process.stdout.write = out;
+    }
+  };
+
+  it('a phone eraser that fails stops that account from beginning, and the next tick tries it again', async () => {
+    const seen: string[] = [];
+    let failing = true;
+    const eraser: PhoneEraser = {
+      context: 'engagement',
+      forgetPhone: async (p) => {
+        seen.push(p);
+        if (failing && p === '+91asha') throw new Error('down');
+        return 1;
+      },
+    };
+    const { svc, begun } = withPhones(eraser);
+    expect(await quiet(() => svc.tick(now))).toMatchObject({ begun: 1, failed: 1 });
+    expect(begun).toEqual(['ravi']);
+    failing = false;
+    expect(await quiet(() => svc.tick(now))).toMatchObject({ begun: 1, failed: 0 });
+    expect(begun).toEqual(['ravi', 'asha']);
+    expect(seen.filter((p) => p === '+91asha')).toHaveLength(2);
+  });
+
+  it("an admin's account is held, and what it keeps by number is not touched", async () => {
+    const seen: string[] = [];
+    const { svc, begun } = withPhones({ context: 'engagement', forgetPhone: async (p) => (seen.push(p), 0) }, new Set(['asha']));
+    expect(await quiet(() => svc.tick(now))).toMatchObject({ begun: 1, held: 1 });
+    expect(begun).toEqual(['ravi']);
+    expect(seen).toEqual(['+91ravi']);
   });
 });

@@ -10,7 +10,7 @@ const key = {
   ],
 };
 const a = (questionId: string, phase: 'warmup' | 'note', correct: boolean): StoredAttempt => ({
-  id: questionId + phase, doctorId: 'd', topicSlug: 't', topicVersion: 1, questionId, phase, chosen: correct ? 'A' : 'B', confidence: 'sure', correct, correctOption: 'A', counted: true, answeredAt: new Date(0),
+  id: questionId + phase, doctorId: 'd', topicSlug: 't', topicVersion: 1, questionId, phase, chosen: correct ? 'A' : 'B', confidence: 'sure', source: 'tap', correct, correctOption: 'A', counted: true, answeredAt: new Date(0),
 });
 
 describe('L9: a missed warm-up question comes back after the block that teaches it', () => {

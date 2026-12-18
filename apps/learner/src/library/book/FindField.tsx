@@ -12,17 +12,26 @@ interface Props {
   /** Find is open (focused, or words typed): the border is teal and Cancel shows. */
   active: boolean;
   onFocus: () => void;
+  onBlur?: () => void;
   onCancel: () => void;
   /** Enter (or Search on the keyboard) opens the first result. */
   onSubmit: () => void;
   placeholder: string;
+  /** Its name for a screen reader ("Find in Saved"). */
+  label?: string;
+  /** What a screen reader hears it does. */
+  hint?: string;
+  /** Search's field (board SearchStartPhone): a back arrow stands at its left, so no Cancel at its right. */
+  noCancel?: boolean;
+  /** Search sends up to 300 characters; Find takes 100. */
+  maxLength?: number;
 }
 
 /**
  * The Library's one search box (rule 5): "Find a chapter, topic or number", a ✕ that clears what was typed, and Cancel
  * while Find is open. Drawn without an icon font: the magnifier is a ring and a handle.
  */
-export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(function FindField({ value, onChange, active, onFocus, onCancel, onSubmit, placeholder }, ref) {
+export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(function FindField({ value, onChange, active, onFocus, onBlur, onCancel, onSubmit, placeholder, label = 'Find in the Library', hint = 'Finds a part, section, chapter or note as you type', noCancel = false, maxLength = 100 }, ref) {
   return (
     <View style={styles.row}>
       <View style={[styles.box, active && styles.active]}>
@@ -32,18 +41,19 @@ export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(funct
         </View>
         <TextInput
           ref={ref}
-          accessibilityLabel="Find in the Library"
-          accessibilityHint="Finds a part, section, chapter or note as you type"
+          accessibilityLabel={label}
+          accessibilityHint={hint}
           placeholder={placeholder}
           placeholderTextColor={color.muted}
           value={value}
           onChangeText={onChange}
           onFocus={onFocus}
+          onBlur={onBlur}
           onSubmitEditing={onSubmit}
           returnKeyType="search"
           autoCorrect={false}
           autoCapitalize="none"
-          maxLength={100}
+          maxLength={maxLength}
           style={[styles.input, NO_WEB_OUTLINE]}
           {...(WEB ? { onKeyPress: (e: { nativeEvent: { key: string } }) => e.nativeEvent.key === 'Escape' && onCancel() } : null)}
         />
@@ -53,7 +63,7 @@ export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(funct
           </Pressable>
         ) : null}
       </View>
-      {active ? (
+      {active && !noCancel ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Cancel" onPress={onCancel} style={styles.cancel}>
           <Text style={styles.cancelText}>Cancel</Text>
         </Pressable>

@@ -40,6 +40,8 @@ export const RecallCard = z.object({
   source: z.object({ kind: z.enum(['block', 'card', 'question']), id: ContentId }),
   /** The block type a block card came from (pearl, mnemonic, trap), else null. */
   blockType: z.string().nullable(),
+  /** A card saved from a concept's peek (R1-20b): its slug. Its `source` is { kind: 'card', id: <slug> }. */
+  concept: Slug.optional(),
   front: z.array(ReadSpan),
   back: z.array(ReadSpan),
   /** A question card: the option the doctor picked, its text, and whether they were sure. Null otherwise. */
@@ -136,7 +138,8 @@ export type CardReportsQuery = z.infer<typeof CardReportsQuery>;
 export const CardReportGroup = z.object({
   topicSlug: z.string(),
   topicVersion: z.number().int(),
-  sourceKind: z.enum(['block', 'card', 'question']),
+  /** `concept`: a card she saved from a concept's peek (R1-20b); admin only, so the new value is safe here. */
+  sourceKind: z.enum(['block', 'card', 'question', 'concept']),
   sourceId: z.string(),
   reports: z.number().int().min(1),
   doctors: z.number().int().min(1),

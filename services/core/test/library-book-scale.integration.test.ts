@@ -145,6 +145,8 @@ afterAll(async () => {
   // again: they are scaffolding no route wrote (the one real note stays, withdrawn).
   if (sql) {
     await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug like ${`ls-${run}-%`}`;
+    // A Listen tick on this shared database may have scripted them (listen_scripts keeps its rows: no cascade).
+    await sql`delete from content.listen_scripts where topic_id in (select id from content.topics where slug like ${`ls-${run}-%`} and slug <> ${seed})`;
     await sql`delete from content.topic_versions where topic_id in (select id from content.topics where slug like ${`ls-${run}-%`} and slug <> ${seed})`;
     await sql`delete from content.topics where slug like ${`ls-${run}-%`} and slug <> ${seed}`;
   }

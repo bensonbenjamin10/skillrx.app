@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -32,6 +32,7 @@ const fakePush: PushPort = {
     pushed.push(...ms);
     return Promise.resolve(ms.map((m) => (m.to.includes('dead') ? { ok: false, code: 'DEVICE_NOT_REGISTERED' } : { ok: true })));
   },
+  receipts: () => Promise.resolve(new Map()),
 };
 const whatsapped: Array<{ phone: string; variables: Record<string, string> }> = [];
 const fakeWhatsApp: WhatsAppPort = {
@@ -39,6 +40,8 @@ const fakeWhatsApp: WhatsAppPort = {
     whatsapped.push({ phone: p, variables: { ...variables } });
     return Promise.resolve({ ok: true });
   },
+  readStatus: () => null,
+  readInbound: () => null,
 };
 
 let app: NestFastifyApplication; // replica A, with WhatsApp configured
@@ -91,7 +94,7 @@ const make = async (key: string, n: number, name: string, reminder: Json | null,
 const tick = (now: Date, on = app) => on.get(RemindersService).tick(now);
 const pushesTo = (token: string) => pushed.filter((m) => m.to === token);
 const whatsappsTo = (d: Doc) => whatsapped.filter((w) => w.phone === d.phone);
-const rowOf = async (d: Doc) => (await sql`select reading_day::text, status, code, push_outcome, whatsapp_outcome from engagement.reminders where doctor_id = ${d.id}`)[0];
+const rowOf = async (d: Doc) => (await sql`select id, reading_day::text, status, code, push_outcome, whatsapp_outcome, kind from engagement.reminders where doctor_id = ${d.id}`)[0];
 const token = (key: string) => `ExponentPushToken[rem${key}${run}]`;
 
 beforeAll(async () => {
@@ -177,20 +180,22 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     await tick(at(10));
     const asha = doctors.asha!;
     const [p] = pushesTo(token('asha'));
-    expect(p).toMatchObject({ title: 'Your time with Rx', data: { url: '/today' } });
+    // Both links carry the message's id (R1-211): the row's own id.
+    const id = (await rowOf(asha))!.id as string;
+    expect(p).toMatchObject({ title: 'Your time with Rx', data: { url: '/today', m: id } });
     expect(p!.body).toMatch(/^Dr Asha, today: .+ · \d+ min$/);
     const [w] = whatsappsTo(asha);
-    expect(w!.variables).toEqual({ '1': 'Dr Asha', '2': p!.body.replace('Dr Asha, today: ', ''), '3': 'https://app.example.test/today' });
-    expect(await rowOf(asha)).toMatchObject({ status: 'sent', push_outcome: 'SENT', whatsapp_outcome: 'SENT' });
+    expect(w!.variables).toEqual({ '1': 'Dr Asha', '2': p!.body.replace('Dr Asha, today: ', ''), '3': `https://app.example.test/today?m=${id}` });
+    expect(await rowOf(asha)).toMatchObject({ status: 'sent', push_outcome: 'SENT', whatsapp_outcome: 'SENT', kind: 'reminder' });
     // Los Angeles: WhatsApp only, on the doctor's own reading day there.
     expect(whatsappsTo(doctors.ben!)).toHaveLength(1);
     expect(await rowOf(doctors.ben!)).toMatchObject({ status: 'sent', push_outcome: null, whatsapp_outcome: 'SENT' });
-    const laDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(at(10).getTime() - 6 * 60 * MIN));
+    const laDay = readingDate(at(10), 'America/Los_Angeles');
     expect((await rowOf(doctors.ben!))!.reading_day).toBe(laDay);
   });
 
   it('3b. a claim that never reached a vendor (the process died) is claimed again once stale; one mid-send is never retried', async () => {
-    const day = new Intl.DateTimeFormat('en-CA', { timeZone: calm }).format(new Date(at(30).getTime() - 6 * 60 * MIN));
+    const day = readingDate(at(30), calm);
     const row = (d: Doc, status: string, claimedAt: Date) =>
       sql`insert into engagement.reminders (doctor_id, reading_day, due_at, claimed_at, status) values (${d.id}, ${day}, ${at(30)}, ${claimedAt}, ${status})`;
     await row(doctors.crash!, 'claimed', at(24)); // six minutes before the tick: stale

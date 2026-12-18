@@ -5,11 +5,12 @@ import { savedItems, savedLabels } from '@skillrx/db/schema/learning';
 import { and, asc, count, desc, eq, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ChangeResult, NewItem, NewLabelResult, RestoreItemResult, RestoreResult, Saved, SaveResult, StoredItem, StoredLabel } from './saved';
+import { LOCKS } from '../../../platform/locks';
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
 /** Advisory lock namespace for one doctor's saved items and labels (the limits, and a label's use while it is deleted). */
-export const SAVED_LOCK = 2301;
+export const SAVED_LOCK = LOCKS.learningSaved;
 /** How long a removed item can still be brought back. The board's Undo lasts seconds; a day covers a send that waited offline. */
 export const REMOVED_KEPT_MS = 24 * 60 * 60 * 1000;
 

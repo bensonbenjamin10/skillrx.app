@@ -38,3 +38,9 @@ export function reachIn(blockIds: readonly string[], furthestBlockId: string | n
   if (f >= 0) return { index: f, at };
   return { index: savedBlockId ? blockIds.indexOf(savedBlockId) : -1, at };
 }
+
+/** The furthest block of the live note (`blockIds`) a doctor reached, by their stored place, or null. */
+export function furthestBlock(blockIds: readonly string[], p: { furthestBlockId?: string | null; blockId: string } | null): string | null {
+  const r = reachIn(blockIds, p?.furthestBlockId ?? null, p?.blockId ?? null, null);
+  return r.index < 0 ? null : blockIds[r.index]!;
+}

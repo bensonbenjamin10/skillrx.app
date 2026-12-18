@@ -18,6 +18,11 @@ export interface AppScreenProps {
    * on one column, where the page is `header` and `children` alone.
    */
   aside?: ReactNode;
+  /**
+   * The pane takes the whole room it has, however little it holds, so what sits at its foot stays at the foot (Ask Rx
+   * beside Search's results, its field at the pane's foot: design P3). Only with `aside`.
+   */
+  asideFills?: boolean;
   /** The app's navigation in the shape this window takes: a tab bar (phone) or the floating island (tablet, web). */
   nav: (kind: AppNav) => ReactNode;
   /** Pull to refresh, where the platform has it. */
@@ -41,12 +46,20 @@ const web = Platform.OS === 'web';
 
 /** The room under a page's last block. */
 const PAGE_END = 32;
+/** The least a pane that stays in view is ever held to: in a window too short for more it runs on, and the page scrolls to its foot. */
+const PANE_LEAST = 120;
 /**
- * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has there. A
- * pane whose own content can give way shrinks to that (the Library's preview keeps its button in view); any other
- * scrolls by itself.
+ * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has. A pane
+ * whose own content can give way shrinks to that (the Library's preview keeps its button in view); any other scrolls
+ * by itself. `room` is the page scroller's height less what is held over its foot, `ahead` how far below where it
+ * sticks the pane stands now: under the page's head until the page has scrolled past it. Without `ahead` its foot
+ * would start under the held island by the head's height.
  */
-const stuck = (top: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - PAGE_END, overflowY: 'auto' } : null) });
+const stuck = (top: number, room: number, ahead: number, fills?: boolean): object => ({
+  position: 'sticky',
+  top,
+  ...(room > 0 ? { [fills ? 'height' : 'maxHeight']: Math.max(PANE_LEAST, room - top - ahead - PAGE_END), overflowY: 'auto' } : null),
+});
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
 const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };
 /** Focus lands on the page from "Skip to content" and when a tab opens: the page itself shows no ring. */
@@ -85,7 +98,7 @@ function useKeyboardUp(): boolean {
  * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
  * opened) lands inside the scroller, so the keys that scroll keep working.
  */
-export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll }: AppScreenProps) {
+export function AppScreen({ children, header, aside, asideFills, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll }: AppScreenProps) {
   const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
   // The web page beside an open panel keeps its left edge and its island where they were (board PlanWebIsland).
   const beside = useBesidePanel();
@@ -110,6 +123,27 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
   // The held island's height: the room it takes from that pane, and from anything drawn over the page.
   const [strip, setStrip] = useState(0);
   const under = inScroll && l.navPinned ? strip : 0;
+  // The page's head, measured: it stands between the page's top and a pane that stays in view until the page has
+  // scrolled past it. Measured from the head itself, at one column too: a browser tells of a box that changes size
+  // (an offline strip added), never of one that only moves, and only of a box it has watched since it was mounted.
+  const [head, setHead] = useState<number | null>(null);
+  const lead = header ? (head ?? 0) + space.xl : 0;
+  // How much of that the page has scrolled past, and no further: nothing is drawn again once the pane is stuck.
+  const [past, setPast] = useState(0);
+  const track = web && aside !== undefined;
+  const scrolled = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      onScroll?.(e);
+      if (track) setPast(Math.max(0, Math.min(e.nativeEvent.contentOffset.y, lead)));
+    },
+    [onScroll, track, lead],
+  );
+  // The window's foot cuts the pane as the held island does (a page that draws no island: Search). Only a window too
+  // short to hold an island keeps the pane's whole room from the start, and the page scrolls to its foot. Until the
+  // head is measured the pane has no limit, as before the page's own room is known: never one frame at a height it
+  // then leaves.
+  const ahead = l.navPinned ? lead - Math.min(past, lead) : 0;
+  const measured = !header || head !== null;
   // Top-aligned at every size (round 2, A38): a centred column jumps whenever its content changes height.
   const scroller =
     two && !web ? (
@@ -121,17 +155,22 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
             <ScrollView ref={scrollRef} style={styles.fill} contentContainerStyle={styles.pane} refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={onScroll ? 16 : undefined}>
               {children}
             </ScrollView>
-            <ScrollView style={styles.fill} contentContainerStyle={styles.pane}>
-              {aside}
-            </ScrollView>
+            {asideFills ? (
+              // A pane that fills holds its own foot (Ask Rx's field) and scrolls inside itself.
+              <View style={[styles.fill, styles.pane]}>{aside}</View>
+            ) : (
+              <ScrollView style={styles.fill} contentContainerStyle={styles.pane}>
+                {aside}
+              </ScrollView>
+            )}
           </View>
         </View>
       </View>
     ) : (
       <ScrollView
         ref={scrollRef}
-        onScroll={onScroll}
-        scrollEventThrottle={onScroll ? 16 : undefined}
+        onScroll={track ? scrolled : onScroll}
+        scrollEventThrottle={track || onScroll ? 16 : undefined}
         // The held island's room is out of view to the browser: what it scrolls to, and a page of Page Down, stop above it.
         style={[styles.fill, under ? ({ scrollPaddingBottom: under } as object) : null]}
         contentContainerStyle={inScroll ? [styles.footUp, styles.apart, { paddingTop: top }] : [styles.scroll, pad]}
@@ -152,12 +191,12 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
           tabIndex={web ? -1 : undefined}
           style={[styles.page, header ? styles.headed : null, placed ? { alignSelf: 'flex-start', marginLeft: beside.left, width: beside.width } : { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
         >
-          {header}
+          {web && header ? <View onLayout={(e) => setHead(e.nativeEvent.layout.height)}>{header}</View> : header}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
               two (the web) the whole page scrolls, wheel and keys anywhere, and the pane sticks in view beside it. */}
           <View style={two ? styles.beside : null}>
             <View style={two ? styles.fill : null}>{children}</View>
-            {two ? <View style={[styles.fill, stuck(top, room - under)]}>{aside}</View> : null}
+            {two ? <View style={[styles.fill, stuck(top, measured ? room - under : 0, ahead, asideFills)]}>{aside}</View> : null}
           </View>
         </View>
       </ScrollView>

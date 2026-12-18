@@ -20,6 +20,8 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
   const [open, setOpen] = useState(false);
   // Beside the Path the moves are marked on the rail; the panel says how many and where (board PlanTablet).
   const onRail = usePlanInPanel() && !!preview.movesSummary;
+  // Anything moves at all, near or later (movesSummary counts the whole plan).
+  const moving = preview.moves.length > 0 || !!preview.movesSummary;
   const shown = open ? preview.moves : preview.moves.slice(0, SHOWN);
   const fold = preview.movesSummary?.rest ?? null;
   return (
@@ -30,7 +32,8 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           <Text style={styles.line}>{lastWordsTogether(preview.line)}</Text>
         </View>
       ) : null}
-      {preview.changed && preview.effect.tiles.length ? (
+      {/* A change in which no topic moves (days off after the path's end, D-75) shows no tiles and no clock line. */}
+      {preview.changed && moving && preview.effect.tiles.length ? (
         <View style={styles.tiles}>
           {preview.effect.tiles.map((t) => (
             <View key={t.label} style={styles.tile} accessible accessibilityLabel={[t.label, t.was ? `was ${t.was}, now ${t.value}` : t.value, t.note].filter(Boolean).join(', ')}>
@@ -42,10 +45,16 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           ))}
         </View>
       ) : null}
-      {preview.changed && preview.moves.length && onRail ? (
+      {preview.changed && moving && onRail ? (
         <View>
           <Text style={styles.head}>What moves</Text>
           <Text style={styles.railLine}>{`${preview.movesSummary?.line ?? ""}. They’re marked on your path, beside this panel.`}</Text>
+        </View>
+      ) : preview.changed && !preview.moves.length && preview.movesSummary ? (
+        // Every move lies past the listed weeks (leave next month): the summary as one sentence, no rows, no fold, no "more".
+        <View>
+          <Text style={styles.head}>What moves</Text>
+          <Text style={styles.railLine}>{`${preview.movesSummary.line}.`}</Text>
         </View>
       ) : preview.changed && preview.moves.length ? (
         <View>
@@ -76,7 +85,7 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           {open && preview.movesSummary?.more ? <Text style={styles.foldText}>{preview.movesSummary.more}</Text> : null}
         </View>
       ) : null}
-      {preview.changed ? (
+      {preview.changed && moving ? (
         <View style={styles.noteRow}>
           <ClockMark />
           <Text style={styles.note}>Today’s topics stay as they are. Changes start tomorrow.</Text>

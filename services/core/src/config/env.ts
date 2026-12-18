@@ -35,6 +35,13 @@ const Env = z.object({
   TWILIO_ACCOUNT_SID: z.string().optional(),
   TWILIO_AUTH_TOKEN: z.string().optional(),
   TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
+  /**
+   * The store reviewers' sign-in (App Review, Google Play): ONE number (E.164, a mobile the owner holds and uses for
+   * nothing else) that signs in with ONE fixed 6-digit code, no WhatsApp sent. Both set or neither; unset, it is off.
+   * Never a code for any other number. Every use is logged as REVIEW_SIGN_IN_* (adapters/review).
+   */
+  REVIEW_SIGN_IN_PHONE: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\+[1-9]\d{7,14}$/, 'REVIEW_SIGN_IN_PHONE is a number in E.164, like +919400000001').optional()),
+  REVIEW_SIGN_IN_CODE: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\d{6}$/, 'REVIEW_SIGN_IN_CODE is 6 digits').optional()),
   /** Gemini (content drafting, Ask about this). Read only by the AI adapter. Unset: AI calls answer AI_NOT_CONFIGURED. */
   GEMINI_API_KEY: z.string().optional(),
   /** The Gemini model (https://ai.google.dev/gemini-api/docs/models). Change it here when Google retires one. */
@@ -56,6 +63,12 @@ const Env = z.object({
    * signature over a dev secret. Refused outside APP_ENV=local, and ignored when Razorpay keys are set.
    */
   DEV_CHECKOUT: flag,
+  /**
+   * An admin may give a plan to an account through the connector (`grant_plan`, R1-185), for testing where no gateway
+   * is configured. Unset: on everywhere but APP_ENV=production. Set true or false to say so outright (production only
+   * with true). Off: the grant routes answer GRANTS_OFF and nothing is granted; ending a grant always works.
+   */
+  ADMIN_GRANTS_ENABLED: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['true', 'false']).transform((v) => v === 'true').optional()),
   /**
    * Who is an admin: a comma-separated list of E.164 phones. A doctor signed in with a listed phone gets role
    * `admin`, checked on every request, so removing a phone (and redeploying) demotes at once. Empty: no admins.
@@ -87,6 +100,11 @@ const Env = z.object({
   /** How the bucket is addressed: `virtual-host` (https://<bucket>.<endpoint host>, Railway and R2) or `path`. */
   STORAGE_S3_URL_STYLE: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['virtual-host', 'path']).default('virtual-host')),
   /**
+   * With a real bucket bound, each boot keeps its CORS rule for Listen's web player (origins from CORS_ORIGINS and
+   * LEARNER_WEB_URL, https only) and checks one recording answers Range with 206 (R1-182). Off: neither runs.
+   */
+  STORAGE_CORS_ENSURE: flagOn,
+  /**
    * The admin connector for Claude and ChatGPT (ADR-0004). Off: /mcp, /oauth/* and the discovery documents are 404.
    * Writes is a second switch: off, the connector reads only (write tools are neither listed nor callable).
    */
@@ -116,6 +134,29 @@ const Env = z.object({
    */
   SEARCH_INDEXER_ENABLED: flagOn,
   /**
+   * Listen's recorder (content, R1-25 P2a, ADR-0028): on, this process records the audio of live notes in each bound
+   * voice, each minute and right after a publish. On by default; tests turn it off and call the recorder's tick themselves.
+   */
+  LISTEN_RECORDER_ENABLED: flagOn,
+  /** Characters the Standard voice may record in a UTC day, all notes together: the cost guard. */
+  LISTEN_DAILY_CHARS_STANDARD: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).default(1_000_000)),
+  /** A section (or question, or phrases) file with more characters than this is not recorded: LISTEN_SECTION_TOO_LONG. */
+  LISTEN_MAX_SECTION_CHARS: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(1).default(20_000)),
+  /**
+   * Listen's Standard voice (R1-25 P2b, ADR-0028): Google Cloud Text-to-Speech. The key (restricted to the
+   * Text-to-Speech API; not GEMINI_API_KEY) and the voice together bind it; neither: no Standard voice, the manifest
+   * says `unavailable`. The voice and the pace are part of every recording's key: chosen by ear before the first paid
+   * run, then pinned (changing either records every note again). Chirp voices take no SSML marks and are refused.
+   */
+  GOOGLE_TTS_API_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().optional()),
+  GOOGLE_TTS_VOICE: z.preprocess(
+    (v) => (v === '' ? undefined : v),
+    z.string().regex(/^[a-z]{2,3}-[A-Z]{2}-(Neural2|Wavenet|Standard)-[A-Z]$/, 'GOOGLE_TTS_VOICE is a Neural2, Wavenet or Standard voice, like en-IN-Neural2-A').optional(),
+  ),
+  GOOGLE_TTS_SPEAKING_RATE: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().min(0.25).max(2).default(1)),
+  /** The local dev voice: silence in the shape of speech, so Listen works with no vendor. Refused outside APP_ENV=local. */
+  DEV_VOICE: flag,
+  /**
    * Delete my account (identity, R1-43, ADR-0019): days between a doctor's request and the deletion, during which
    * they can keep the account. 30 as the boards draw it; 0 deletes at once (and then there is no "Keep my account").
    */
@@ -143,6 +184,12 @@ const Env = z.object({
    * to stay on (the privacy text promises it); tests turn it off and call the purge themselves.
    */
   ASK_DEMO_PURGE_ENABLED: flagOn,
+  /**
+   * Typed notes' clock (R1-24c): on, this process deletes notes that have stood deleted 30 days, each hour, so their
+   * words go as the contract promises even when she never writes again. On by default and meant to stay on; tests
+   * turn it off and call the purge themselves.
+   */
+  NOTES_PURGE_ENABLED: flagOn,
   /**
    * The website's "Tell me when it opens" list (engagement, ADR-0022). Off by default: on, the site's server may add a
    * visitor's number to a specialty's list. Needs WAITLIST_KEY and WEBSITE_API_KEY. Turn on only once Benson has
@@ -189,12 +236,16 @@ function problems(env: Env): string[] {
   if (stream.some(Boolean) && !stream.every(Boolean)) out.push('CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_STREAM_API_TOKEN, CLOUDFLARE_STREAM_CUSTOMER_CODE, CLOUDFLARE_STREAM_SIGNING_KEY_ID, CLOUDFLARE_STREAM_SIGNING_KEY_PEM (set all five or none)');
   if (storage.some(Boolean) && !storage.every(Boolean)) out.push('STORAGE_S3_ENDPOINT, STORAGE_S3_BUCKET, STORAGE_S3_ACCESS_KEY_ID, STORAGE_S3_SECRET_ACCESS_KEY (set all four or none)');
   if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
+  if (!!env.REVIEW_SIGN_IN_PHONE !== !!env.REVIEW_SIGN_IN_CODE) out.push('REVIEW_SIGN_IN_PHONE, REVIEW_SIGN_IN_CODE (set both or neither)');
+  if (env.REVIEW_SIGN_IN_CODE && guessable(env.REVIEW_SIGN_IN_CODE)) out.push('REVIEW_SIGN_IN_CODE (too easy to guess: no repeated or running digits, not 000000 or 123456)');
   if (env.APP_ENV !== 'local' && !twilio.every(Boolean)) out.push(`TWILIO_* (required in ${env.APP_ENV}: real WhatsApp codes only)`);
   if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
   if (env.CORS_ORIGINS.split(',').some((o) => o.trim() === '*')) out.push('CORS_ORIGINS (list exact origins; * cannot carry the sign-in cookie)');
   if (!!env.RAZORPAY_KEY_ID !== !!env.RAZORPAY_KEY_SECRET) out.push('RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET (set both or neither)');
   if (env.APP_ENV === 'production' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) out.push('RAZORPAY_KEY_ID (test keys are not allowed in production)');
   if (env.DEV_CHECKOUT && env.APP_ENV !== 'local') out.push('DEV_CHECKOUT (allowed only with APP_ENV=local)');
+  if (env.DEV_VOICE && env.APP_ENV !== 'local') out.push('DEV_VOICE (allowed only with APP_ENV=local)');
+  if (!!env.GOOGLE_TTS_API_KEY !== !!env.GOOGLE_TTS_VOICE) out.push('GOOGLE_TTS_API_KEY, GOOGLE_TTS_VOICE (set both or neither: the voice is pinned, never defaulted)');
   if (env.ADMIN_MCP_ENABLED && env.APP_ENV !== 'local') {
     if (!env.PUBLIC_API_URL) out.push('PUBLIC_API_URL (required when ADMIN_MCP_ENABLED is on outside local)');
     if (!env.LEARNER_WEB_URL) out.push('LEARNER_WEB_URL (required when ADMIN_MCP_ENABLED is on outside local)');
@@ -203,6 +254,13 @@ function problems(env: Env): string[] {
     out.push('LEARNER_WEB_URL (required when REMINDERS_ENABLED is on outside local: the reminder links to <LEARNER_WEB_URL>/today)');
   if (env.WAITLIST_ENABLED && (!env.WAITLIST_KEY || env.WEBSITE_API_KEY.length === 0)) out.push('WAITLIST_KEY, WEBSITE_API_KEY (required when WAITLIST_ENABLED is on)');
   return out;
+}
+
+/** A review code anyone would try first: one digit six times, or six digits running up or down. */
+function guessable(code: string): boolean {
+  const d = [...code].map(Number);
+  const step = (k: number) => d.every((x, i) => i === 0 || x === (d[i - 1]! + k + 10) % 10);
+  return step(0) || step(1) || step(-1);
 }
 
 /** Reads and validates the environment once, at boot. A missing key stops the process with its name. */
@@ -225,3 +283,6 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
 }
 
 export const ENV = Symbol('ENV');
+
+/** Whether admins may grant plans here (ADMIN_GRANTS_ENABLED; unset: everywhere but production). */
+export const grantsEnabled = (env: Pick<Env, 'ADMIN_GRANTS_ENABLED' | 'APP_ENV'>): boolean => env.ADMIN_GRANTS_ENABLED ?? env.APP_ENV !== 'production';
