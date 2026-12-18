@@ -126,7 +126,7 @@ console (Messaging → Content Template Builder), submits it for WhatsApp approv
 ## Clients
 
 The learner app asks for notification permission only when the doctor chooses app notifications for their reminder
-(First win, or Me → Reminder; `apps/learner/src/push/`, a client port over `expo-notifications` on iOS and Android).
+(First win, or Me → Notifications; `apps/learner/src/push/`, a client port over `expo-notifications` on iOS and Android).
 On a device that allows it, the app reads the Expo push token and posts it here. On **every signed-in start**
 (`usePushRegistration`, mounted in the root layout) it registers the current token again if notifications are already
 allowed, so a changed token or a registration that failed offline is caught up; it never prompts there. The web

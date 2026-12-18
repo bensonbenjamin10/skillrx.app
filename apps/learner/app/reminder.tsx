@@ -1,11 +1,6 @@
-import { SignedInOnly } from '../src/onboarding/SignedInOnly';
-import { ReminderScreen } from '../src/reminder/ReminderScreen';
+import { Redirect } from 'expo-router';
 
-/** Me → Reminder: change the daily reminder or turn it off (spine step 9, after the first win). */
+/** The old Me → Reminder address (links, history): Me → Notifications replaced it (R1-212). */
 export default function ReminderRoute() {
-  return (
-    <SignedInOnly>
-      <ReminderScreen />
-    </SignedInOnly>
-  );
+  return <Redirect href="/notifications" />;
 }

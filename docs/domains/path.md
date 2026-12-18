@@ -1160,4 +1160,4 @@ and when they finish.
   checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;
   the reminder is then saved with `push` as the answer allows; a refusal shows the notifications-off state. The web
   offers no push and no browser prompt: it says reminders come by WhatsApp.
-- `/reminder` (Me → Reminder) changes the time and channels with the same picker, or turns the reminder off.
+- `/notifications` (Me → Notifications, engagement.md) changes the time and channels with the same picker, or turns the reminder off; `/reminder` redirects there.

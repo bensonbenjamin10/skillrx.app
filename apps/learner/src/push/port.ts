@@ -17,6 +17,11 @@ export interface PushAccess {
   readonly supported: boolean;
   /** Asks the doctor, if the platform still may; otherwise reports what they decided before. Never throws. */
   ask(): Promise<PushAnswer>;
+  /**
+   * What the doctor decided about notifications, without asking: `undetermined` until asked, `unavailable` where
+   * the platform has none (the web). Never throws.
+   */
+  permission(): Promise<'granted' | 'denied' | 'undetermined' | 'unavailable'>;
   /** The push address for this install if the doctor already allowed notifications; never asks. Never throws. */
   current(): Promise<PushAnswer['device']>;
   /**

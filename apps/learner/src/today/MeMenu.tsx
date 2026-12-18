@@ -14,7 +14,7 @@ import { ShortcutsRow } from './ShortcutsRow';
 /**
  * Me, for now: who is signed in, Your plan (R1-160, board MePlan: free, store or web plan; a store plan opens the
  * store's subscriptions page on its own store's device, free the plans; in the apps a web plan or a grant is
- * information only, `me/plan/words.ts`), change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
+ * information only, `me/plan/words.ts`), change the goal (the switch, R1-10), Your weeks (D-53), notifications (R1-212), the keyboard shortcuts'
  * switch on the web (board WebIslandKeys), delete my account (D-55), and sign out. A list sheet
  * from the bottom on phones and a centred card on tablet and web (the one `Sheet`); Sign out is the destructive row.
  * Tapping outside or Close dismisses it.
@@ -70,11 +70,11 @@ export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: b
           />
           <View style={styles.rule} />
           <MenuRow
-            label="Reminder"
-            detail="When Rx reminds you each day"
+            label="Notifications"
+            detail="Your daily reminder, nudges and pause"
             onPress={() => {
               onClose();
-              router.push('/reminder');
+              router.push('/notifications');
             }}
           />
           <View style={styles.rule} />
@@ -85,7 +85,7 @@ export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: b
               <View style={styles.rule} />
             </>
           ) : null}
-          {/* After Reminder (and the web's shortcuts), before Delete my account (D-70, rule 12). */}
+          {/* After Notifications (and the web's shortcuts), before Delete my account (D-70, rule 12). */}
           <AdMeasurementRow onOpen={onClose} />
           {/* Opens a screen that says what happens first; it does nothing by itself, so it is ink, not red (D-55). */}
           <MenuRow
