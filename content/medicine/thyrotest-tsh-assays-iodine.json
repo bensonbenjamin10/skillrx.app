@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "thyrotest-tsh-assays-iodine",
+    "title": "Thyroid tests: TSH first, assay traps, sick euthyroid and iodine in India",
+    "book": "harrisons-21e",
+    "chapter": 382,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 13
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Thyroid function tests",
+      "TSH and free T4 patterns",
+      "Biotin interference in thyroid tests",
+      "Sick euthyroid syndrome",
+      "Non-thyroidal illness",
+      "Wolff-Chaikoff effect",
+      "Iodine deficiency in India",
+      "Central hypothyroidism tests",
+      "Thyroid hormone synthesis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2926,
+      "to": 2932
+    },
+    "guidelines": [
+      "American Thyroid Association guidelines for the treatment of hypothyroidism, 2014",
+      "WHO/UNICEF/ICCIDD: assessment of iodine deficiency disorders, 3rd edition, 2007", "US FDA safety communication: biotin interference with laboratory tests, 2017 (updated 2019)",
+      "National Iodine Deficiency Disorders Control Programme (NIDDCP), MoHFW India"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T14:00:00Z"
+  },
+  "warmup": [
+    "q-tt-central",
+    "q-tt-biotin"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tt-phys",
+      "level": 1,
+      "text": "The physiology that explains the tests",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-tt-phys",
+      "content": [
+        {
+          "text": "The thyroid traps iodide through the sodium-iodide symporter, oxidises it and fixes it to thyroglobulin through "
+        },
+        {
+          "text": "thyroid peroxidase (TPO)",
+          "bold": true
+        },
+        {
+          "text": ", the enzyme that anti-TPO antibodies target and thionamides block. The gland makes mostly "
+        },
+        {
+          "text": "T4; about 80% of circulating T3, the active hormone, comes from deiodination of T4 in the tissues",
+          "bold": true
+        },
+        {
+          "text": ". More than 99% of both hormones is protein-bound (mostly to TBG), so free T4 and free T3 are what matter. T4 lasts about a week in blood, which is why a dose change takes about 6 weeks to settle."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tt-log",
+      "content": [
+        {
+          "text": "TSH moves logarithmically against free T4: a twofold change in free T4 shifts TSH about a hundredfold.",
+          "bold": true
+        },
+        {
+          "text": " That makes TSH the most sensitive test of thyroid status, as long as the pituitary is healthy and the patient is in a steady state."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-iodine",
+      "content": [
+        {
+          "text": "Iodine load matters in both directions. A sudden large load (CT contrast, amiodarone, povidone-iodine) normally switches hormone synthesis off for a few days, the "
+        },
+        {
+          "text": "Wolff-Chaikoff effect",
+          "bold": true
+        },
+        {
+          "text": "; a gland damaged by Hashimoto thyroiditis may fail to escape, giving hypothyroidism. A gland with autonomous nodules or a goitre grown under iodine deficiency may instead make too much, the "
+        },
+        {
+          "text": "Jod-Basedow effect",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Amiodarone is about 37% iodine by weight",
+          "bold": true
+        },
+        {
+          "text": " and does both, besides blocking T4 to T3 conversion."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tt-tsh",
+      "level": 1,
+      "text": "TSH first, and reading the patterns",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-tt-patterns",
+      "caption": "TSH and free T4 together",
+      "rowHeaders": true,
+      "columns": [
+        "TSH",
+        "Free T4",
+        "Usual meaning"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "High",
+            "Low",
+            [
+              {
+                "text": "Primary hypothyroidism",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "High",
+            "Normal",
+            "Subclinical hypothyroidism, or recovery from illness"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Low",
+            "High",
+            [
+              {
+                "text": "Thyrotoxicosis",
+                "bold": true
+              },
+              {
+                "text": " (Graves, toxic nodule, thyroiditis)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Low",
+            "Normal",
+            "Subclinical hyperthyroidism or T3 toxicosis (check free T3); steroids or dopamine; early pregnancy"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Low or normal",
+            "Low",
+            [
+              {
+                "text": "Central hypothyroidism",
+                "bold": true
+              },
+              {
+                "text": ", or severe non-thyroidal illness"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Normal or high",
+            "High",
+            "Assay interference first; then poor levothyroxine adherence, amiodarone, a TSH-secreting adenoma or thyroid hormone resistance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-mislead",
+      "content": [
+        {
+          "text": "A TSH alone is the right screen for an outpatient with a healthy pituitary. It misleads in four settings, where "
+        },
+        {
+          "text": "free T4 must be measured with it",
+          "bold": true
+        },
+        {
+          "text": ": pituitary or hypothalamic disease (TSH can be normal or even mildly raised, but inactive); "
+        },
+        {
+          "text": "the first months after treating thyrotoxicosis, when TSH stays suppressed long after free T4 has normalised",
+          "bold": true
+        },
+        {
+          "text": "; the first trimester, when hCG stimulates the TSH receptor and lowers TSH; and acute illness. In a patient on levothyroxine for central hypothyroidism, dose by free T4 alone, because TSH is useless there."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tt-q-central",
+      "questionId": "q-tt-central"
+    },
+    {
+      "type": "text",
+      "id": "b-tt-other",
+      "content": [
+        {
+          "text": "Other tests answer specific questions. "
+        },
+        {
+          "text": "Anti-TPO antibodies",
+          "bold": true
+        },
+        {
+          "text": " show autoimmune thyroiditis and predict progression in subclinical hypothyroidism. "
+        },
+        {
+          "text": "TSH-receptor antibodies (TRAb)",
+          "bold": true
+        },
+        {
+          "text": " diagnose Graves disease and, in pregnancy, predict fetal and neonatal thyrotoxicosis. "
+        },
+        {
+          "text": "Radioiodine or technetium uptake",
+          "bold": true
+        },
+        {
+          "text": " separates overproduction (high uptake: Graves, toxic nodule) from leakage (low uptake: thyroiditis, iodine load, exogenous hormone). "
+        },
+        {
+          "text": "Thyroglobulin",
+          "bold": true
+        },
+        {
+          "text": " is a tumour marker after thyroidectomy for cancer and is low when thyrotoxicosis comes from swallowed hormone. Patterns and treatment are in \"Hypothyroidism: causes, tests, levothyroxine and myxoedema coma\" and \"Thyrotoxicosis: causes, Graves disease and the work-up\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tt-q-graves",
+      "questionId": "q-tt-aftergraves"
+    },
+    {
+      "type": "heading",
+      "id": "h-tt-assay",
+      "level": 1,
+      "text": "Assay traps: when the numbers do not fit the patient",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tt-interf",
+      "content": [
+        {
+          "text": "Most thyroid tests are immunoassays, and some patients carry substances that fool them. Suspect interference when "
+        },
+        {
+          "text": "the results do not fit the clinical picture, or TSH and free T4 are both high or both low without a reason",
+          "bold": true
+        },
+        {
+          "text": ". The commonest causes are "
+        },
+        {
+          "text": "biotin",
+          "bold": true
+        },
+        {
+          "text": ", heterophile antibodies (from animal exposure or mouse monoclonal treatment), macro-TSH (TSH bound to an antibody, so it looks high), antibodies to T4 or T3, and "
+        },
+        {
+          "text": "heparin",
+          "bold": true
+        },
+        {
+          "text": ", which frees fatty acids in the sample tube that push T4 off its proteins and read falsely high. Ask the laboratory to repeat on a different platform, with dilution or blocking reagents."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tt-biotin",
+      "title": "Where people go wrong: biotin that looks like Graves disease",
+      "content": [
+        {
+          "text": "A woman taking a 10 mg 'hair, skin and nails' biotin supplement has a TSH below range, a high free T4 and free T3 and a positive TRAb. She is started on carbimazole. "
+        },
+        {
+          "text": "Many immunoassays use streptavidin-biotin capture: excess biotin makes sandwich assays (TSH) read low and competitive assays (free T4, free T3, TRAb) read high, a perfect fake Graves pattern.",
+          "bold": true
+        },
+        {
+          "text": " Ask about supplements before every thyroid test, and stop biotin for at least 2 days (longer after very high doses) before repeating."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tt-q-biotin",
+      "questionId": "q-tt-biotin"
+    },
+    {
+      "type": "heading",
+      "id": "h-tt-ill",
+      "level": 1,
+      "text": "Sick euthyroid, drugs and iodine in India",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tt-nti",
+      "content": [
+        {
+          "text": "In acute illness, starvation and after surgery, the thyroid tests change without thyroid disease: "
+        },
+        {
+          "text": "non-thyroidal illness (sick euthyroid)",
+          "bold": true
+        },
+        {
+          "text": ". T3 falls first as T4 to T3 conversion drops; in severe illness total and sometimes free T4 fall too, which signals a poor prognosis. TSH is normal or low, and may rise above range for a while during recovery. "
+        },
+        {
+          "text": "Do not check thyroid function in the ICU unless thyroid disease is truly suspected, and do not treat these changes with thyroid hormone.",
+          "bold": true
+        },
+        {
+          "text": " Retest 6 weeks after recovery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tt-drugs",
+      "content": [
+        {
+          "text": "Drugs change the numbers too. "
+        },
+        {
+          "text": "Glucocorticoids and dopamine suppress TSH.",
+          "bold": true
+        },
+        {
+          "text": " Oral oestrogen raises TBG, so total T4 rises (free T4 does not) and a woman on levothyroxine may need more. Amiodarone raises free T4 and lowers T3, with a transient TSH rise in the first months, and can cause either hypothyroidism or thyrotoxicosis. "
+        },
+        {
+          "text": "Lithium",
+          "bold": true
+        },
+        {
+          "text": " causes goitre and hypothyroidism. Phenytoin and carbamazepine lower measured free T4 on some assays. Iron, calcium, PPIs and soy reduce levothyroxine absorption."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tt-q-nti",
+      "questionId": "q-tt-nti"
+    },
+    {
+      "type": "india",
+      "id": "b-tt-india",
+      "content": [
+        {
+          "text": "India was once a land of endemic goitre and cretinism, from the Himalayan belt to many other districts. "
+        },
+        {
+          "text": "The National Goitre Control Programme (1962) became the National Iodine Deficiency Disorders Control Programme (1992), built on universal salt iodisation",
+          "bold": true
+        },
+        {
+          "text": ": salt must carry at least 30 ppm iodine at production and 15 ppm at the consumer. NFHS-5 (2019-21) found that about 94% of households use iodised salt. So in most Indian cities today "
+        },
+        {
+          "text": "a goitre or hypothyroidism is more often autoimmune than from deficiency",
+          "bold": true
+        },
+        {
+          "text": ", and iodine excess (contrast, amiodarone, iodine-rich supplements) is the newer problem. Iodine status of a population is judged by median urinary iodine (adequate 100 to 199 micrograms/L in adults; 150 to 249 in pregnancy), never in an individual patient."
+        }
+      ],
+      "sources": [
+        "NIDDCP, Ministry of Health and Family Welfare, Government of India",
+        "NFHS-5 (2019-21) India fact sheet, MoHFW and IIPS",
+        "WHO/UNICEF/ICCIDD. Assessment of iodine deficiency disorders, 3rd ed. 2007"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tt-q-amio",
+      "questionId": "q-tt-amio"
+    },
+    {
+      "type": "summary",
+      "id": "b-tt-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "TPO organifies iodine; the gland makes mostly T4; tissues make most T3. Only free hormone acts."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "TSH is log-linear against free T4, so it is the best screen, but only with a healthy pituitary in a steady state."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Measure free T4 with TSH in pituitary disease, early after treating thyrotoxicosis, early pregnancy and acute illness."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Results that do not fit the patient: suspect biotin, heterophile antibodies, macro-TSH or heparin before the gland."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Sick euthyroid: low T3 first; do not test or treat in the ICU without reason; retest after recovery."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "India: universal salt iodisation has made most goitre autoimmune; iodine excess is the newer problem."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tt-central",
+      "stem": "A 52-year-old woman with a known pituitary macroadenoma is tired and cold. TSH is 1.8 mIU/L (normal) and free T4 is 0.5 ng/dL (low). What does this show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Euthyroid: TSH is normal"
+        },
+        {
+          "key": "B",
+          "text": "Central hypothyroidism"
+        },
+        {
+          "key": "C",
+          "text": "Primary hypothyroidism, early"
+        },
+        {
+          "key": "D",
+          "text": "Lab error: TSH and free T4 cannot disagree"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal TSH reassures only when the pituitary is healthy; with a low free T4 it is inappropriately normal.",
+          "C": "Primary hypothyroidism would raise TSH as the pituitary responds.",
+          "D": "They disagree exactly when the pituitary fails."
+        },
+        "whyRight": "A low free T4 with a TSH that is low or normal means the pituitary is not responding. Check the other axes, cortisol first, before starting levothyroxine, and then dose by free T4.",
+        "memoryCues": [
+          "Low free T4 with a 'normal' TSH: suspect the pituitary."
+        ],
+        "allOptions": {
+          "A": "Misses central disease.",
+          "B": "Correct.",
+          "C": "TSH would be high.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Thyroid Gland Physiology and Testing"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "central hypothyroidism",
+        "TSH"
+      ],
+      "teaches": [
+        "b-tt-patterns"
+      ]
+    },
+    {
+      "id": "q-tt-aftergraves",
+      "stem": "A 30-year-old woman started carbimazole for Graves disease 8 weeks ago. She feels well. Free T4 is now low-normal, but TSH is still below 0.01 mIU/L. What should guide the next dose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The suppressed TSH: increase carbimazole"
+        },
+        {
+          "key": "B",
+          "text": "Free T4 and free T3: keep or reduce carbimazole"
+        },
+        {
+          "key": "C",
+          "text": "Repeat TSH weekly until it rises"
+        },
+        {
+          "key": "D",
+          "text": "TSH-receptor antibody level alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "TSH stays suppressed for weeks to months after the thyrotoxicosis is controlled; chasing it overtreats.",
+          "C": "TSH will lag for weeks; weekly repeats add nothing.",
+          "D": "TRAb helps predict remission at the end of a course, not the next dose."
+        },
+        "whyRight": "Thyrotrophs recover slowly after prolonged suppression, so in the first months of treatment titrate antithyroid drugs by free T4 and free T3. Increasing the dose here would make her hypothyroid.",
+        "memoryCues": [
+          "After treating thyrotoxicosis, TSH lags: dose by free T4 and T3."
+        ],
+        "allOptions": {
+          "A": "Overtreats.",
+          "B": "Correct.",
+          "C": "Not useful.",
+          "D": "Not for dosing."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Thyroid Gland Physiology and Testing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Graves",
+        "TSH lag"
+      ],
+      "teaches": [
+        "b-tt-mislead"
+      ]
+    },
+    {
+      "id": "q-tt-biotin",
+      "stem": "A 26-year-old woman has TSH 0.02 mIU/L and free T4 3.1 ng/dL but no symptoms, no goitre and a resting pulse of 70/min. She takes several supplements. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start carbimazole"
+        },
+        {
+          "key": "B",
+          "text": "Radioiodine uptake scan"
+        },
+        {
+          "key": "C",
+          "text": "Ask about biotin, stop it for 2 to 3 days and repeat on another platform"
+        },
+        {
+          "key": "D",
+          "text": "Thyroid ultrasound"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating a lab artefact exposes her to agranulocytosis and hypothyroidism for nothing.",
+          "B": "Uptake is for confirmed thyrotoxicosis; first confirm the numbers are real.",
+          "D": "Ultrasound does not test whether the hormone levels are true."
+        },
+        "whyRight": "A clinically euthyroid patient with a striking biochemical pattern needs the assay checked first. Biotin is the commonest culprit; stopping it and repeating, ideally on a platform that does not use streptavidin-biotin, usually normalises the results.",
+        "memoryCues": [
+          "Results that do not fit the patient: suspect the assay before the gland."
+        ],
+        "allOptions": {
+          "A": "Treats an artefact.",
+          "B": "Premature.",
+          "C": "Correct.",
+          "D": "Not helpful."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Thyroid Gland Physiology and Testing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biotin",
+        "assay interference"
+      ],
+      "teaches": [
+        "b-tt-interf"
+      ]
+    },
+    {
+      "id": "q-tt-nti",
+      "stem": "A 68-year-old man is on day 6 in the ICU with septic shock. Free T3 is low, free T4 low-normal and TSH 0.3 mIU/L. He has no history of thyroid disease. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start levothyroxine"
+        },
+        {
+          "key": "B",
+          "text": "Start liothyronine (T3)"
+        },
+        {
+          "key": "C",
+          "text": "Non-thyroidal illness: no thyroid treatment; repeat after recovery"
+        },
+        {
+          "key": "D",
+          "text": "Central hypothyroidism: start hydrocortisone and levothyroxine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Thyroid hormone in non-thyroidal illness has not improved outcome and may harm.",
+          "B": "T3 replacement has not shown benefit in sick euthyroid states.",
+          "D": "This pattern is typical of critical illness and dopamine or steroid exposure; central disease needs a pituitary reason and confirmation after recovery."
+        },
+        "whyRight": "Low T3 with low-normal T4 and a low-normal TSH in a critically ill patient is non-thyroidal illness. Treat the illness, avoid treating the numbers, and recheck about 6 weeks after recovery.",
+        "memoryCues": [
+          "ICU thyroid tests: low T3 is the illness, not the gland."
+        ],
+        "allOptions": {
+          "A": "No benefit.",
+          "B": "No benefit.",
+          "C": "Correct.",
+          "D": "Over-reads the pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Thyroid Gland Physiology and Testing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sick euthyroid",
+        "ICU"
+      ],
+      "teaches": [
+        "b-tt-nti"
+      ]
+    },
+    {
+      "id": "q-tt-amio",
+      "stem": "A 66-year-old man started amiodarone 3 months ago for atrial fibrillation. He is well. Free T4 is mildly high, T3 low-normal and TSH 6.1 mIU/L. What is the best course?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop amiodarone: it has caused thyrotoxicosis"
+        },
+        {
+          "key": "B",
+          "text": "Start carbimazole"
+        },
+        {
+          "key": "C",
+          "text": "These are expected early amiodarone changes; monitor TSH and free T4"
+        },
+        {
+          "key": "D",
+          "text": "Start prednisolone for destructive thyroiditis"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high TSH is not thyrotoxicosis; and amiodarone is not stopped for expected lab changes.",
+          "B": "There is no hyperthyroidism to treat.",
+          "D": "Destructive (type 2) thyroiditis gives a suppressed TSH and a sick patient."
+        },
+        "whyRight": "Amiodarone blocks T4 to T3 conversion and its iodine load causes a transient TSH rise in the first months. A mildly high free T4, lower T3 and slightly high TSH in a well patient need monitoring every few months, not treatment. Persistent high TSH with low free T4 means true hypothyroidism.",
+        "memoryCues": [
+          "Early amiodarone: T4 up, T3 down, TSH briefly up. Watch, do not treat."
+        ],
+        "allOptions": {
+          "A": "Wrong reading.",
+          "B": "Not hyperthyroid.",
+          "C": "Correct.",
+          "D": "TSH would be suppressed."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Thyroid Gland Physiology and Testing"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "amiodarone",
+        "drugs and thyroid tests"
+      ],
+      "teaches": [
+        "b-tt-drugs",
+        "b-tt-iodine"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tt-t3",
+      "front": "Where does most circulating T3 come from?",
+      "back": "About 80% from deiodination of T4 in the tissues.",
+      "sourceBlockId": "b-tt-phys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-log",
+      "front": "Why is TSH the most sensitive thyroid test?",
+      "back": "It moves logarithmically: a twofold change in free T4 shifts TSH about a hundredfold.",
+      "sourceBlockId": "b-tt-log",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-wc",
+      "front": "Wolff-Chaikoff vs Jod-Basedow?",
+      "back": "Wolff-Chaikoff: iodine load switches synthesis off (hypothyroidism if no escape). Jod-Basedow: iodine load drives an autonomous gland to thyrotoxicosis.",
+      "sourceBlockId": "b-tt-iodine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-central",
+      "front": "Low free T4 with low or normal TSH?",
+      "back": "Central hypothyroidism (or severe non-thyroidal illness). Dose levothyroxine by free T4.",
+      "sourceBlockId": "b-tt-patterns",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-lag",
+      "front": "Graves on treatment: TSH still suppressed, free T4 normal. Dose by?",
+      "back": "Free T4 and free T3; TSH lags for months.",
+      "sourceBlockId": "b-tt-mislead",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-uptake",
+      "front": "High vs low radioiodine uptake in thyrotoxicosis?",
+      "back": "High: Graves, toxic nodule. Low: thyroiditis, iodine load, exogenous hormone.",
+      "sourceBlockId": "b-tt-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-biotin",
+      "front": "Biotin effect on thyroid immunoassays?",
+      "back": "TSH falsely low; free T4, free T3 and TRAb falsely high: a fake Graves pattern.",
+      "sourceBlockId": "b-tt-biotin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-hep",
+      "front": "Heparin and free T4?",
+      "back": "Falsely high: in-tube lipolysis frees fatty acids that displace T4.",
+      "sourceBlockId": "b-tt-interf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-nti",
+      "front": "First change in non-thyroidal illness?",
+      "back": "Low T3; low T4 in severe illness means poor prognosis.",
+      "sourceBlockId": "b-tt-nti",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-tshdrugs",
+      "front": "Drugs that suppress TSH?",
+      "back": "Glucocorticoids, dopamine (and somatostatin analogues).",
+      "sourceBlockId": "b-tt-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tt-salt",
+      "front": "India's iodised salt standard?",
+      "back": "At least 30 ppm at production and 15 ppm at the consumer (NIDDCP).",
+      "sourceBlockId": "b-tt-india",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "acinetobacter-crab",
+    "title": "Acinetobacter: CRAB in the ICU, sulbactam-based treatment and polymyxins",
+    "book": "harrisons-21e",
+    "chapter": 162,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Acinetobacter baumannii",
+      "CRAB",
+      "Carbapenem-resistant Acinetobacter",
+      "Sulbactam-durlobactam",
+      "Colistin for Acinetobacter",
+      "Polymyxin B",
+      "Acinetobacter VAP",
+      "OXA-23 carbapenemase"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1275,
+      "to": 1278
+    },
+    "guidelines": [
+      "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019",
+      "International consensus guidelines for the optimal use of the polymyxins, 2019",
+      "WHO guidelines on carbapenem-resistant organisms, 2017"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-acin-colon",
+    "q-acin-cza"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-acin-who",
+      "level": 1,
+      "text": "An ICU organism that survives everywhere",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-acin-org",
+      "content": [
+        {
+          "text": "Acinetobacter baumannii",
+          "bold": true
+        },
+        {
+          "text": " is a non-fermenting Gram-negative coccobacillus. Its strength is "
+        },
+        {
+          "text": "survival",
+          "bold": true
+        },
+        {
+          "text": ": it lives for weeks on dry surfaces, bed rails, monitors, ventilator circuits and hands, and it gathers resistance genes easily. So it is above all a "
+        },
+        {
+          "text": "hospital and ICU organism",
+          "bold": true
+        },
+        {
+          "text": ", carried from patient to patient on equipment and hands."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acin-syndromes",
+      "content": [
+        {
+          "text": "The usual infections follow devices and breaches: "
+        },
+        {
+          "text": "ventilator-associated pneumonia",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "central line bloodstream infection",
+          "bold": true
+        },
+        {
+          "text": ", catheter urinary infection, and infection of "
+        },
+        {
+          "text": "burns, trauma and surgical wounds",
+          "bold": true
+        },
+        {
+          "text": " (it became known in soldiers wounded in Iraq and Afghanistan). After neurosurgery or an external ventricular drain it causes "
+        },
+        {
+          "text": "post-operative meningitis",
+          "bold": true
+        },
+        {
+          "text": ". Community pneumonia from Acinetobacter is rare but severe, reported in tropical Asia and Australia in heavy drinkers and people with diabetes, often in the rainy season."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-acin-colon",
+      "title": "Where people go wrong: treating a tracheal aspirate",
+      "content": [
+        {
+          "text": "Acinetobacter grows from the endotracheal aspirate of a ventilated patient who is stable, with no new infiltrate and no fever. "
+        },
+        {
+          "text": "A positive culture from a tube, a wound swab or a urinary catheter is often colonisation.",
+          "bold": true
+        },
+        {
+          "text": " Treat a patient with signs of infection, not a culture report; unnecessary colistin breeds the next resistant strain."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acin-risk",
+      "content": [
+        {
+          "text": "Risk factors for infection are "
+        },
+        {
+          "text": "long ICU stay, mechanical ventilation, central lines, recent surgery, and prior broad-spectrum antibiotics",
+          "bold": true
+        },
+        {
+          "text": ", especially carbapenems and cephalosporins. Crude ICU mortality with carbapenem-resistant bacteraemia or pneumonia is high, about 40 to 60%, though much of it reflects how sick these patients already are."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acin-colon",
+      "questionId": "q-acin-colon"
+    },
+    {
+      "type": "heading",
+      "id": "h-acin-resist",
+      "level": 1,
+      "text": "CRAB: why the usual drugs fail",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-acin-mech",
+      "content": [
+        {
+          "text": "Acinetobacter resists many drugs by nature and gains more by "
+        },
+        {
+          "text": "OXA-type carbapenemases",
+          "bold": true
+        },
+        {
+          "text": " (OXA-23 above all, also OXA-24/40 and OXA-58), sometimes "
+        },
+        {
+          "text": "NDM",
+          "bold": true
+        },
+        {
+          "text": ", plus efflux pumps and loss of porins. When it resists carbapenems it is called "
+        },
+        {
+          "text": "CRAB (carbapenem-resistant A. baumannii)",
+          "bold": true
+        },
+        {
+          "text": ", and it usually resists cephalosporins, piperacillin-tazobactam, quinolones and often aminoglycosides too. "
+        },
+        {
+          "text": "Ceftazidime-avibactam does not work",
+          "bold": true
+        },
+        {
+          "text": " against CRAB: avibactam does not block its OXA enzymes well."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-acin-india",
+      "content": [
+        {
+          "text": "CRAB is the norm, not the exception, in Indian ICUs. ICMR's AMR surveillance network reports "
+        },
+        {
+          "text": "carbapenem resistance in roughly 80 to 90% of A. baumannii",
+          "bold": true
+        },
+        {
+          "text": " isolates from tertiary hospitals, with "
+        },
+        {
+          "text": "OXA-23",
+          "bold": true
+        },
+        {
+          "text": " the dominant enzyme, and Acinetobacter among the leading causes of ICU bloodstream infection and VAP. The ICMR Treatment Guidelines for Antimicrobial Use advise polymyxin-based combinations where newer drugs are unavailable, and stress infection control: hand hygiene, cleaning of high-touch surfaces and early removal of devices. Read the companion note 'Hospital infections: lines, catheters, ventilators, wounds and resistant bugs' for the wider picture."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, Annual Report 2023",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-acin-sulb",
+      "content": [
+        {
+          "text": "Sulbactam kills Acinetobacter by itself.",
+          "bold": true
+        },
+        {
+          "text": " It is a beta-lactamase inhibitor that also binds the organism's penicillin-binding proteins, so in Acinetobacter it is the active drug, not just a partner. That is why ampicillin-sulbactam and sulbactam-durlobactam are the backbone for CRAB."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acin-cza",
+      "questionId": "q-acin-cza"
+    },
+    {
+      "type": "heading",
+      "id": "h-acin-rx",
+      "level": 1,
+      "text": "Treating CRAB",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-acin-rx-table",
+      "caption": "IDSA 2024 approach to CRAB infection",
+      "rowHeaders": true,
+      "columns": [
+        "Choice",
+        "Regimen",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-sd",
+          "cells": [
+            "Preferred",
+            "**Sulbactam-durlobactam plus a carbapenem** (imipenem or meropenem)",
+            "Durlobactam protects sulbactam from OXA enzymes. Availability in India is limited"
+          ]
+        },
+        {
+          "id": "r-amsul",
+          "cells": [
+            "Alternative",
+            "**High-dose ampicillin-sulbactam** (sulbactam 9 g a day) **plus at least one other active drug**",
+            "Partners: polymyxin B, minocycline (preferred over tigecycline), high-dose tigecycline, or cefiderocol (kept for when others fail), as tested"
+          ]
+        },
+        {
+          "id": "r-combo",
+          "cells": [
+            "Rule",
+            "**Combination therapy for every CRAB infection**, at least until clinical response",
+            "Even if one drug tests active"
+          ]
+        },
+        {
+          "id": "r-avoid",
+          "cells": [
+            "Avoid",
+            "Rifampicin; nebulised antibiotics as add-ons; meropenem or imipenem except as sulbactam-durlobactam's partner; a polymyxin or a tetracycline alone for bacteraemia",
+            "No benefit in trials or the organism resists"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acin-polymyxin",
+      "content": [
+        {
+          "text": "Polymyxins",
+          "bold": true
+        },
+        {
+          "text": " (colistin and polymyxin B) remain in daily use in India. Give "
+        },
+        {
+          "text": "polymyxin B",
+          "bold": true
+        },
+        {
+          "text": " for bloodstream and lung infection: it reaches a steady level without the kidney's help and is less nephrotoxic. Give "
+        },
+        {
+          "text": "colistin",
+          "bold": true
+        },
+        {
+          "text": " for lower urinary infection, since it reaches the urine as its active form. Colistin needs a "
+        },
+        {
+          "text": "loading dose",
+          "bold": true
+        },
+        {
+          "text": " (9 million units) then 4.5 million units 12-hourly, adjusted for kidney function. Watch creatinine daily: "
+        },
+        {
+          "text": "acute kidney injury",
+          "bold": true
+        },
+        {
+          "text": " occurs in about a third or more, and neuromuscular blockade is a risk. Polymyxins alone are weak, and in trials colistin plus meropenem was no better than colistin alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-acin-other",
+      "content": [
+        {
+          "text": "Cefiderocol",
+          "bold": true
+        },
+        {
+          "text": " works against many CRAB isolates, but in its main trial patients with Acinetobacter given cefiderocol died more often than those on best available therapy, so it is used as "
+        },
+        {
+          "text": "part of a combination",
+          "bold": true
+        },
+        {
+          "text": ", not alone. "
+        },
+        {
+          "text": "Tigecycline and minocycline",
+          "bold": true
+        },
+        {
+          "text": " reach low blood levels and are partners, not lone agents for bacteraemia. Course length for VAP or bacteraemia is usually 7 days once source control is achieved and the patient responds."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-acin-cza-trap",
+      "title": "Where people go wrong: reaching for ceftazidime-avibactam",
+      "content": [
+        {
+          "text": "It saves patients with KPC and OXA-48 Klebsiella, so it is tried for CRAB. "
+        },
+        {
+          "text": "Ceftazidime-avibactam has no useful activity against CRAB.",
+          "bold": true
+        },
+        {
+          "text": " For carbapenem-resistant Enterobacterales, see the note 'E. coli, Klebsiella and resistant enteric bacilli: ESBL and CRE'; Acinetobacter is a different problem with a different backbone: sulbactam."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acin-polyb",
+      "questionId": "q-acin-polyb"
+    },
+    {
+      "type": "text",
+      "id": "b-acin-ic",
+      "content": [
+        {
+          "text": "Prevention matters more than any drug.",
+          "bold": true
+        },
+        {
+          "text": " Hand hygiene before and after each patient, contact precautions and cohorting of colonised patients, cleaning of surfaces and equipment, daily review of every line and tube, and antibiotic stewardship to cut carbapenem use. Outbreaks in an ICU usually trace to a shared device or a gap in cleaning."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-acin-regimen",
+      "questionId": "q-acin-regimen"
+    },
+    {
+      "type": "question",
+      "id": "b-q-acin-ic",
+      "questionId": "q-acin-ic"
+    },
+    {
+      "type": "summary",
+      "id": "b-acin-summary",
+      "points": [
+        {
+          "id": "p-org",
+          "text": [
+            {
+              "text": "Gram-negative coccobacillus that survives on dry surfaces; ICU and device infections."
+            }
+          ]
+        },
+        {
+          "id": "p-colon",
+          "text": [
+            {
+              "text": "Positive tube, wound or catheter culture without signs of infection is often colonisation."
+            }
+          ]
+        },
+        {
+          "id": "p-crab",
+          "text": [
+            {
+              "text": "CRAB: OXA-23 carbapenemase; ceftazidime-avibactam does not work."
+            }
+          ]
+        },
+        {
+          "id": "p-sulb",
+          "text": [
+            {
+              "text": "Sulbactam is the active drug: sulbactam-durlobactam plus a carbapenem, or high-dose ampicillin-sulbactam plus a partner."
+            }
+          ]
+        },
+        {
+          "id": "p-poly",
+          "text": [
+            {
+              "text": "Polymyxin B for blood and lung, colistin for urine; loading dose; watch kidneys."
+            }
+          ]
+        },
+        {
+          "id": "p-ic",
+          "text": [
+            {
+              "text": "Hand hygiene, cleaning and device removal stop outbreaks."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-acin-colon",
+      "stem": "A 60-year-old ventilated for 6 days after a head injury is afebrile with stable oxygen needs and a clear chest film. Routine endotracheal aspirate grows carbapenem-resistant Acinetobacter baumannii. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start polymyxin B and meropenem"
+        },
+        {
+          "key": "B",
+          "text": "Start nebulised colistin"
+        },
+        {
+          "key": "C",
+          "text": "No antibiotic; continue infection control and watch"
+        },
+        {
+          "key": "D",
+          "text": "Change the endotracheal tube and start tigecycline"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A resistant organism feels like an emergency, but with no fever, no new infiltrate and stable oxygen, this is colonisation.",
+          "B": "Nebulised colistin seems a gentle middle path, but it treats nothing here and IDSA does not support it as an add-on.",
+          "D": "Acting on the tube feels practical, but without infection there is nothing to treat."
+        },
+        "whyRight": "**Colonisation of the airway is common** in ventilated patients. Treat VAP only when there is a new infiltrate with fever, purulent secretions, a changed white count or falling oxygenation. Keep contact precautions so it does not spread.",
+        "memoryCues": [
+          "Treat the patient, not the culture."
+        ],
+        "allOptions": {
+          "A": "Overtreatment.",
+          "B": "No indication.",
+          "C": "Correct.",
+          "D": "No indication."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acinetobacter Infections"
+          },
+          {
+            "source": "IDSA/ATS 2016 HAP/VAP guideline"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acinetobacter",
+        "colonisation"
+      ],
+      "teaches": [
+        "b-acin-colon"
+      ]
+    },
+    {
+      "id": "q-acin-cza",
+      "stem": "A ventilated patient has VAP from A. baumannii resistant to meropenem. The unit stocks ceftazidime-avibactam because it worked for their KPC Klebsiella. Why is it a poor choice here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It does not reach the lung"
+        },
+        {
+          "key": "B",
+          "text": "Avibactam does not reliably inhibit the OXA carbapenemases of Acinetobacter"
+        },
+        {
+          "key": "C",
+          "text": "It is too nephrotoxic"
+        },
+        {
+          "key": "D",
+          "text": "Acinetobacter is always susceptible to ceftazidime alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lung penetration worries are real for some drugs, such as colistin, but this is not the reason here.",
+          "C": "Kidney toxicity is the problem with polymyxins, not with ceftazidime-avibactam.",
+          "D": "Acinetobacter resistance to ceftazidime is the rule in CRAB."
+        },
+        "whyRight": "CRAB makes **OXA-type carbapenemases** (mostly **OXA-23**), which avibactam does not block well, and has other mechanisms besides. **Ceftazidime-avibactam is not active** against CRAB.",
+        "memoryCues": [
+          "CRAB: OXA; avibactam fails; sulbactam leads."
+        ],
+        "allOptions": {
+          "A": "Not the reason.",
+          "B": "Correct.",
+          "C": "Not the reason.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acinetobacter Infections"
+          },
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acinetobacter",
+        "resistance"
+      ],
+      "teaches": [
+        "b-acin-mech"
+      ]
+    },
+    {
+      "id": "q-acin-polyb",
+      "stem": "A patient with CRAB bloodstream infection must be treated with a polymyxin because nothing newer is available. Which is preferred, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colistin, because it reaches the urine as active drug"
+        },
+        {
+          "key": "B",
+          "text": "Polymyxin B, because it reaches steady blood levels without relying on the kidney and is less nephrotoxic"
+        },
+        {
+          "key": "C",
+          "text": "Either, they behave identically"
+        },
+        {
+          "key": "D",
+          "text": "Colistin without a loading dose to protect the kidneys"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the reason colistin is chosen for lower urinary infection, not for blood.",
+          "C": "They share a mechanism, but their kinetics differ in ways that matter.",
+          "D": "Skipping the loading dose leaves levels too low for days; colistin always gets one."
+        },
+        "whyRight": "**Polymyxin B** is preferred for **bloodstream and lung** infection: it is given as the active drug, reaches target levels quickly and depends less on the kidney. **Colistin** is preferred for **lower urinary** infection.",
+        "memoryCues": [
+          "Polymyxin B: blood and lung. Colistin: urine."
+        ],
+        "allOptions": {
+          "A": "For urine.",
+          "B": "Correct.",
+          "C": "They differ.",
+          "D": "Loading dose needed."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acinetobacter Infections"
+          },
+          {
+            "source": "International consensus guidelines for the optimal use of the polymyxins, Pharmacotherapy 2019"
+          },
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acinetobacter",
+        "polymyxin"
+      ],
+      "teaches": [
+        "b-acin-polymyxin"
+      ]
+    },
+    {
+      "id": "q-acin-regimen",
+      "stem": "Which regimen fits IDSA 2024 guidance for a CRAB pneumonia when sulbactam-durlobactam is not available?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meropenem alone by extended infusion"
+        },
+        {
+          "key": "B",
+          "text": "Ceftazidime-avibactam plus aztreonam"
+        },
+        {
+          "key": "C",
+          "text": "High-dose ampicillin-sulbactam plus polymyxin B"
+        },
+        {
+          "key": "D",
+          "text": "Cefiderocol alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Extended infusion works for borderline organisms, but CRAB resists carbapenems outright.",
+          "B": "This pairing is for metallo-beta-lactamase Enterobacterales, not CRAB.",
+          "D": "Cefiderocol is active in vitro, but alone it did poorly for Acinetobacter in its trial; it is a partner."
+        },
+        "whyRight": "Without sulbactam-durlobactam, give **high-dose ampicillin-sulbactam (sulbactam 9 g a day) with at least one other active drug**, such as polymyxin B, minocycline, tigecycline or cefiderocol.",
+        "memoryCues": [
+          "CRAB: sulbactam backbone, always a partner."
+        ],
+        "allOptions": {
+          "A": "Resisted.",
+          "B": "Wrong organism.",
+          "C": "Correct.",
+          "D": "Not alone."
+        },
+        "references": [
+          {
+            "source": "IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "acinetobacter",
+        "treatment"
+      ],
+      "teaches": [
+        "b-acin-rx-table",
+        "b-acin-sulb"
+      ]
+    },
+    {
+      "id": "q-acin-ic",
+      "stem": "Three patients in one ICU grow the same CRAB strain in a week. Which measure most reduces further spread?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giving colistin to every patient in the unit"
+        },
+        {
+          "key": "B",
+          "text": "Hand hygiene, contact precautions and cleaning of shared equipment"
+        },
+        {
+          "key": "C",
+          "text": "Changing every central line weekly"
+        },
+        {
+          "key": "D",
+          "text": "Adding tigecycline to all empirical regimens"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Treating everyone feels decisive, but it breeds polymyxin resistance and does not clean hands or surfaces.",
+          "C": "Lines should be removed when not needed, but routine scheduled changes do not cut infections.",
+          "D": "More antibiotics select more resistance."
+        },
+        "whyRight": "Acinetobacter spreads on **hands, surfaces and shared equipment**. Outbreaks stop with **hand hygiene, contact precautions, cohorting and cleaning**, plus removing devices early.",
+        "memoryCues": [
+          "Hands and surfaces, not more drugs."
+        ],
+        "allOptions": {
+          "A": "Harmful.",
+          "B": "Correct.",
+          "C": "Not effective.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acinetobacter Infections"
+          },
+          {
+            "source": "WHO Guidelines for the prevention and control of carbapenem-resistant Enterobacteriaceae, A. baumannii and P. aeruginosa, 2017"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "acinetobacter",
+        "infection control"
+      ],
+      "teaches": [
+        "b-acin-ic",
+        "b-acin-org"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-acin-surv",
+      "front": "What makes A. baumannii a hospital organism?",
+      "back": "It survives for weeks on dry surfaces and equipment and gathers resistance genes.",
+      "sourceBlockId": "b-acin-org",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-synd",
+      "front": "Main Acinetobacter infections?",
+      "back": "VAP, line bacteraemia, catheter UTI, burn and wound infection, post-neurosurgical meningitis.",
+      "sourceBlockId": "b-acin-syndromes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-colon",
+      "front": "A ventilated, stable patient grows CRAB from tracheal aspirate. Treat?",
+      "back": "No: likely colonisation. Treat infection, not the culture.",
+      "sourceBlockId": "b-acin-colon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-oxa23",
+      "front": "Main carbapenemase in CRAB in India?",
+      "back": "OXA-23.",
+      "sourceBlockId": "b-acin-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-cza",
+      "front": "Does ceftazidime-avibactam work against CRAB?",
+      "back": "No.",
+      "sourceBlockId": "b-acin-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-india",
+      "front": "Share of A. baumannii carbapenem-resistant in Indian tertiary hospitals (ICMR)?",
+      "back": "Roughly 80 to 90%.",
+      "sourceBlockId": "b-acin-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-sulb",
+      "front": "Why is sulbactam the backbone for CRAB?",
+      "back": "It binds Acinetobacter's penicillin-binding proteins and kills it on its own.",
+      "sourceBlockId": "b-acin-sulb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-pref",
+      "front": "Preferred CRAB regimen (IDSA 2024)?",
+      "back": "Sulbactam-durlobactam plus imipenem or meropenem.",
+      "sourceBlockId": "b-acin-rx-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-poly",
+      "front": "Polymyxin B or colistin: which for blood, which for urine?",
+      "back": "Polymyxin B for blood and lung; colistin for lower urinary infection.",
+      "sourceBlockId": "b-acin-polymyxin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-cefid",
+      "front": "How is cefiderocol used for CRAB?",
+      "back": "Only as part of a combination; alone it did poorly in its trial.",
+      "sourceBlockId": "b-acin-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-acin-ic",
+      "front": "What stops a CRAB outbreak?",
+      "back": "Hand hygiene, contact precautions, cleaning shared equipment, removing devices early.",
+      "sourceBlockId": "b-acin-ic",
+      "kind": "manual"
+    }
+  ]
+}

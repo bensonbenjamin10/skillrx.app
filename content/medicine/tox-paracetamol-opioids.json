@@ -1,0 +1,1392 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tox-paracetamol-opioids",
+    "title": "Paracetamol, opioid and sedative overdose",
+    "book": "harrisons-21e",
+    "chapter": 459,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Paracetamol poisoning",
+      "Acetaminophen overdose",
+      "Rumack-Matthew nomogram",
+      "N-acetylcysteine",
+      "SNAP regimen",
+      "Naloxone",
+      "Opioid overdose",
+      "Benzodiazepine overdose",
+      "Tramadol toxicity"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3582,
+      "to": 3595
+    },
+    "guidelines": [
+      "MHRA drug safety update 2012: treatment of paracetamol overdose with intravenous acetylcysteine",
+      "Bateman DN et al. SNAP 12-hour acetylcysteine regimen. Lancet 2014;383:697-704",
+      "Royal College of Emergency Medicine and UK poisons service (TOXBASE) paracetamol guidance",
+      "King's College criteria for liver transplantation in paracetamol-induced acute liver failure",
+      "AASLD position paper on acute liver failure",
+      "WHO community management of opioid overdose, 2014",
+      "National Action Plan for Drug Demand Reduction and NDPS Act (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T16:00:00Z"
+  },
+  "warmup": [
+    "q-tox-para-time",
+    "q-tox-naloxone"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tox-para-why",
+      "level": 1,
+      "text": "Paracetamol: why the safest drug on the shelf kills the liver",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-metab",
+      "content": [
+        {
+          "text": "At a normal dose, most paracetamol is conjugated with glucuronide and sulfate and leaves in the urine. A small share goes through "
+        },
+        {
+          "text": "CYP2E1 to NAPQI",
+          "bold": true
+        },
+        {
+          "text": ", a reactive metabolite that "
+        },
+        {
+          "text": "glutathione",
+          "bold": true
+        },
+        {
+          "text": " mops up at once. In overdose, conjugation saturates, more drug takes the CYP route, and glutathione runs out. Free NAPQI then binds liver cell proteins and kills "
+        },
+        {
+          "text": "centrilobular (zone 3) hepatocytes",
+          "bold": true
+        },
+        {
+          "text": ". N-acetylcysteine works by restoring glutathione, which is why it is useless once the cells are already dead and priceless before NAPQI accumulates."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-dose",
+      "content": [
+        {
+          "text": "The usual threshold for concern after a single acute ingestion is "
+        },
+        {
+          "text": "150 mg/kg, or 12 g in an adult, whichever is less",
+          "bold": true
+        },
+        {
+          "text": ". Some services use a more cautious 75 mg/kg in those at higher risk. Risk rises with anything that induces CYP2E1 or depletes glutathione: "
+        },
+        {
+          "text": "chronic alcohol use, isoniazid, carbamazepine, phenytoin, rifampicin, starvation, anorexia and chronic illness",
+          "bold": true
+        },
+        {
+          "text": ". A thin, malnourished patient on anti-tuberculosis treatment can be harmed by a dose a healthy adult tolerates."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tox-para-phases",
+      "caption": "The four phases, and why the patient looks well when it matters most",
+      "rowHeaders": true,
+      "columns": [
+        "Phase",
+        "Time",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-p1",
+          "cells": [
+            "1",
+            "0 to 24 hours",
+            "Nothing, or nausea, vomiting and sweating. Liver tests still normal."
+          ]
+        },
+        {
+          "id": "r-p2",
+          "cells": [
+            "2",
+            "24 to 72 hours",
+            "Right upper quadrant pain and tenderness; transaminases climbing; prothrombin time rising."
+          ]
+        },
+        {
+          "id": "r-p3",
+          "cells": [
+            "3",
+            "72 to 96 hours",
+            "Peak injury: ALT often in the thousands, jaundice, encephalopathy, acidosis, acute kidney injury, hypoglycaemia."
+          ]
+        },
+        {
+          "id": "r-p4",
+          "cells": [
+            "4",
+            "4 days to 2 weeks",
+            "Either complete recovery of liver architecture, or death and transplantation."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tox-para-well",
+      "content": [
+        {
+          "text": "The patient who feels fine is the one to treat.",
+          "bold": true
+        },
+        {
+          "text": " Through the first 24 hours paracetamol poisoning is silent, and that is exactly the window where N-acetylcysteine prevents almost all liver injury. Waiting for symptoms or for an abnormal ALT means waiting until the antidote works least."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-para-risk",
+      "questionId": "q-tox-para-risk"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-para-mech",
+      "questionId": "q-tox-para-mech"
+    },
+    {
+      "type": "heading",
+      "id": "h-tox-para-nomogram",
+      "level": 1,
+      "text": "The clock, the nomogram and who gets treated",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-level",
+      "content": [
+        {
+          "text": "Take the paracetamol level "
+        },
+        {
+          "text": "at 4 hours after ingestion or later",
+          "bold": true
+        },
+        {
+          "text": ", never before: absorption is incomplete and an early level misleads. Plot it against time on the treatment nomogram. The "
+        },
+        {
+          "text": "Rumack-Matthew nomogram",
+          "bold": true
+        },
+        {
+          "text": " starts at 4 hours and falls with the drug's half-life. Which line is used differs by country: the "
+        },
+        {
+          "text": "United Kingdom has used a single line from 100 mg/L (660 micromol/L) at 4 hours for everyone since 2012",
+          "bold": true
+        },
+        {
+          "text": ", while the United States, Australia and most Indian units use the "
+        },
+        {
+          "text": "150 mg/L line at 4 hours",
+          "bold": true
+        },
+        {
+          "text": ", with a separate high-risk line in some older protocols."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tox-para-when",
+      "caption": "When to give N-acetylcysteine without waiting for a level",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-stag",
+          "cells": [
+            "Staggered ingestion (doses over more than 1 hour)",
+            "Treat; the nomogram does not apply"
+          ]
+        },
+        {
+          "id": "r-unknown",
+          "cells": [
+            "Time of ingestion unknown or unreliable",
+            "Treat; take a level and liver tests anyway"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Presenting more than 8 hours after a significant ingestion",
+            "Start at once, stop later if the level is below the line and tests are normal"
+          ]
+        },
+        {
+          "id": "r-late24",
+          "cells": [
+            "Presenting after 24 hours, or already jaundiced or encephalopathic",
+            "Treat and manage as acute liver failure"
+          ]
+        },
+        {
+          "id": "r-abn",
+          "cells": [
+            "Any abnormal ALT or INR after a paracetamol ingestion",
+            "Treat"
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "Repeated supratherapeutic dosing in a child or a chronically ill adult",
+            "Treat on dose history and liver tests; the nomogram is for a single acute ingestion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tox-para-8h",
+      "content": [
+        {
+          "text": "Eight hours is the number to remember.",
+          "bold": true
+        },
+        {
+          "text": " Started within 8 hours of a single acute ingestion, N-acetylcysteine prevents serious liver injury in almost everyone. After that, its benefit falls with every hour, though it still helps even in established liver failure, where it improves survival without transplant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-charcoal",
+      "content": [
+        {
+          "text": "Activated charcoal 50 g is worth giving within about 1 to 2 hours of a large ingestion, and it does not stop oral or intravenous N-acetylcysteine being given afterwards. Do not delay the antidote to give charcoal, and do not give charcoal to a drowsy patient without a protected airway."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-para-time",
+      "questionId": "q-tox-para-time"
+    },
+    {
+      "type": "india",
+      "id": "b-tox-para-india",
+      "content": [
+        {
+          "text": "Paracetamol is sold over the counter everywhere in India, including as fixed-dose combinations with cough and cold remedies, so an overdose can hold more paracetamol than the patient knows. Two practical problems follow. "
+        },
+        {
+          "text": "Timed paracetamol levels are unavailable in many hospitals, especially outside large centres",
+          "bold": true
+        },
+        {
+          "text": ", which is why Indian practice leans on the dose history: an ingestion of "
+        },
+        {
+          "text": "150 mg/kg or more, or of unknown amount, is treated",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "N-acetylcysteine is cheap and widely stocked",
+          "bold": true
+        },
+        {
+          "text": ", intravenously and as oral sachets, so the cost of treating is far lower than the cost of missing a case. Where a level can be done, most Indian units plot it on the "
+        },
+        {
+          "text": "150 mg/L line",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "National Poisons Information Centre, AIIMS New Delhi",
+        "National List of Essential Medicines 2022, section 4 antidotes (acetylcysteine at primary, secondary and tertiary care)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tox-para-trap",
+      "title": "Where people go wrong: the level below the line at 2 hours",
+      "content": [
+        {
+          "text": "A level is sent on arrival at 2 hours, comes back at 90 mg/L, and the patient is sent home. Absorption is still going on, and the same patient may be far above the line at 4 hours. "
+        },
+        {
+          "text": "A level before 4 hours cannot be used to rule anything out.",
+          "bold": true
+        },
+        {
+          "text": " The other half of this trap is the level taken at 10 hours and plotted as if it were a 4-hour value: the line falls steeply with time, and the error goes the wrong way."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tox-para-nac",
+      "level": 1,
+      "text": "N-acetylcysteine: the regimens, the reactions, when to stop",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-nac-reg",
+      "content": [
+        {
+          "text": "The classic intravenous regimen gives a total of "
+        },
+        {
+          "text": "300 mg/kg over about 21 hours in three bags",
+          "bold": true
+        },
+        {
+          "text": ": a loading infusion, then two slower ones. The "
+        },
+        {
+          "text": "SNAP regimen",
+          "bold": true
+        },
+        {
+          "text": " gives the same total dose differently: "
+        },
+        {
+          "text": "100 mg/kg over 2 hours, then 200 mg/kg over 10 hours, a 12-hour course",
+          "bold": true
+        },
+        {
+          "text": " in two bags. In the randomised SNAP trial the shorter regimen caused "
+        },
+        {
+          "text": "far fewer vomiting and anaphylactoid reactions",
+          "bold": true
+        },
+        {
+          "text": " and simplified the infusions. An oral regimen (140 mg/kg loading, then 70 mg/kg 4-hourly for 17 doses) is an alternative where intravenous access or supply is a problem."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-anaph",
+      "content": [
+        {
+          "text": "Anaphylactoid reactions",
+          "bold": true
+        },
+        {
+          "text": " happen in a substantial minority, usually during the first, fastest bag: flushing, itch, urticaria, sometimes wheeze and hypotension. They are a "
+        },
+        {
+          "text": "direct histamine release, not an allergy",
+          "bold": true
+        },
+        {
+          "text": ". Stop or slow the infusion, give an antihistamine, treat wheeze as you would asthma, and then restart at a slower rate. A past reaction is not a reason to withhold the antidote."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tox-para-stop",
+      "caption": "When the course can be stopped, and when it continues",
+      "rowHeaders": true,
+      "columns": [
+        "Check at the end of the course",
+        "Stop",
+        "Continue"
+      ],
+      "rows": [
+        {
+          "id": "r-level",
+          "cells": [
+            "Paracetamol level",
+            "Undetectable or very low",
+            "Still detectable"
+          ]
+        },
+        {
+          "id": "r-alt",
+          "cells": [
+            "ALT",
+            "Normal, or clearly falling",
+            "Rising, or more than twice normal"
+          ]
+        },
+        {
+          "id": "r-inr",
+          "cells": [
+            "INR",
+            "Under about 1.3",
+            "Rising"
+          ]
+        },
+        {
+          "id": "r-clin",
+          "cells": [
+            "Patient",
+            "Well, eating, no acidosis",
+            "Vomiting, encephalopathy, acidosis, oliguria"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tox-para-alf",
+      "content": [
+        {
+          "text": "Paracetamol is the commonest single cause of acute liver failure in the United Kingdom and the United States. Manage it as liver failure: "
+        },
+        {
+          "text": "glucose infusions for hypoglycaemia, correct acidosis, N-acetylcysteine continued, no routine fresh frozen plasma",
+          "bold": true
+        },
+        {
+          "text": " (it hides the INR, the best prognostic marker), watch for cerebral oedema and talk to a transplant centre early. The "
+        },
+        {
+          "text": "King's College criteria",
+          "bold": true
+        },
+        {
+          "text": " flag the patients who die without transplantation: "
+        },
+        {
+          "text": "an arterial pH below 7.3 after fluid resuscitation",
+          "bold": true
+        },
+        {
+          "text": ", or the combination of "
+        },
+        {
+          "text": "INR above 6.5, creatinine above 300 micromol/L (about 3.4 mg/dL) and grade III or IV encephalopathy",
+          "bold": true
+        },
+        {
+          "text": ". A rising arterial lactate after resuscitation carries the same warning."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-para-nac-react",
+      "questionId": "q-tox-para-nac-react"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-para-kings",
+      "questionId": "q-tox-para-kings"
+    },
+    {
+      "type": "heading",
+      "id": "h-tox-opioid",
+      "level": 1,
+      "text": "Opioids: recognise, reverse, and watch for the rebound",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-tox-opioid-clin",
+      "content": [
+        {
+          "text": "The opioid toxidrome is "
+        },
+        {
+          "text": "pinpoint pupils, slow shallow breathing and a falling conscious level",
+          "bold": true
+        },
+        {
+          "text": ", with quiet bowel sounds. Death is by "
+        },
+        {
+          "text": "respiratory failure",
+          "bold": true
+        },
+        {
+          "text": ", so the measure that matters is the respiratory rate, not the pupil size. Two extras to look for: "
+        },
+        {
+          "text": "non-cardiogenic pulmonary oedema",
+          "bold": true
+        },
+        {
+          "text": " after heroin, and a long "
+        },
+        {
+          "text": "QT with torsades",
+          "bold": true
+        },
+        {
+          "text": " after methadone. "
+        },
+        {
+          "text": "Tramadol",
+          "bold": true
+        },
+        {
+          "text": " is the Indian outlier: it causes "
+        },
+        {
+          "text": "seizures and serotonin syndrome",
+          "bold": true
+        },
+        {
+          "text": " at doses that cause little respiratory depression, and naloxone does not prevent the seizures."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tox-opioid-pupils",
+      "kind": "photo",
+      "asset": {
+        "sha256": "17f95e0365539d32286b2e66e8b21c1e02a923677c6d99d7b282bef0211acc17",
+        "width": 750,
+        "height": 476
+      },
+      "alt": "Top panel: close-up of both eyes only, each pupil a tiny black dot in a brown iris, with reddened lids. Bottom panel: an EEG tracing that this note does not use.",
+      "caption": "Pinpoint pupils (top panel; this patient had organophosphate poisoning, and an opioid overdose looks the same). With slow breathing, think opioid and give naloxone.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bilateral pinpoint pupils in organophosphate poisoning, with EEG (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12803767/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2025;17(12):e99323, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-tox-naloxone-use",
+      "content": [
+        {
+          "text": "Naloxone is given to restore "
+        },
+        {
+          "text": "adequate breathing",
+          "bold": true
+        },
+        {
+          "text": ", not to wake the patient. In someone who may be opioid dependent, start at "
+        },
+        {
+          "text": "0.04 to 0.4 mg intravenously",
+          "bold": true
+        },
+        {
+          "text": " and repeat every few minutes, doubling if needed; in a child or a naive patient, larger initial doses are used. Intramuscular, intranasal and subcutaneous routes work when there is no vein. Because naloxone lasts "
+        },
+        {
+          "text": "30 to 90 minutes",
+          "bold": true
+        },
+        {
+          "text": " and tramadol, methadone and sustained-release morphine last far longer, patients are observed and many need an "
+        },
+        {
+          "text": "infusion at about two-thirds of the waking dose per hour",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tox-opioid-rebound",
+      "content": [
+        {
+          "text": "A patient who wakes with naloxone and asks to leave is the one who dies in the street an hour later. "
+        },
+        {
+          "text": "Reversal is not a cure.",
+          "bold": true
+        },
+        {
+          "text": " Observe for at least 4 to 6 hours after the last dose, and far longer after a long-acting opioid or a sustained-release preparation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-naloxone",
+      "questionId": "q-tox-naloxone"
+    },
+    {
+      "type": "text",
+      "id": "b-tox-benzo",
+      "content": [
+        {
+          "text": "Benzodiazepine overdose alone is rarely fatal: the patient is drowsy and ataxic but keeps breathing, and the treatment is the "
+        },
+        {
+          "text": "airway, oxygen and time",
+          "bold": true
+        },
+        {
+          "text": ". Danger comes from "
+        },
+        {
+          "text": "what was taken with it",
+          "bold": true
+        },
+        {
+          "text": ", especially alcohol, opioids and tricyclics, and from aspiration. "
+        },
+        {
+          "text": "Flumazenil",
+          "bold": true
+        },
+        {
+          "text": " reverses it but is used very selectively, for example in a child or a naive patient after a single agent: in a long-term user it precipitates withdrawal seizures, and after a tricyclic it removes the only thing holding the seizure threshold up. "
+        },
+        {
+          "text": "Never give flumazenil to a patient with an unknown overdose.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tox-opioid-india",
+      "content": [
+        {
+          "text": "India's opioid problem is not only heroin. The national household survey run for the Ministry of Social Justice and Empowerment found "
+        },
+        {
+          "text": "opioids to be the second commonest substance used after alcohol",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "heroin the commonest, then pharmaceutical opioids and opium or poppy husk (doda)",
+          "bold": true
+        },
+        {
+          "text": ", and use concentrated in the north and north-east. "
+        },
+        {
+          "text": "Tramadol",
+          "bold": true
+        },
+        {
+          "text": " is the one seen most in Indian emergency rooms, because it is prescribed widely and taken in overdose for its own sake: expect "
+        },
+        {
+          "text": "seizures",
+          "bold": true
+        },
+        {
+          "text": " rather than apnoea. Opioid substitution with "
+        },
+        {
+          "text": "buprenorphine or buprenorphine-naloxone",
+          "bold": true
+        },
+        {
+          "text": " is provided through government and NGO centres, and "
+        },
+        {
+          "text": "take-home naloxone",
+          "bold": true
+        },
+        {
+          "text": " programmes are growing but are still small."
+        }
+      ],
+      "sources": [
+        "Magnitude of Substance Use in India, NDDTC AIIMS for the Ministry of Social Justice and Empowerment, 2019",
+        "National Action Plan for Drug Demand Reduction"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tox-flumazenil",
+      "questionId": "q-tox-flumazenil"
+    },
+    {
+      "type": "summary",
+      "id": "b-tox-para-summary",
+      "points": [
+        {
+          "id": "p-napqi",
+          "text": [
+            {
+              "text": "Paracetamol injures through NAPQI once glutathione is exhausted; N-acetylcysteine replaces glutathione, so it works best before the injury starts."
+            }
+          ]
+        },
+        {
+          "id": "p-dose",
+          "text": [
+            {
+              "text": "Treat from 150 mg/kg or 12 g, lower in enzyme-induced, malnourished or chronically ill patients."
+            }
+          ]
+        },
+        {
+          "id": "p-silent",
+          "text": [
+            {
+              "text": "Phase 1 is silent; ALT and INR rise only after 24 hours. The well patient is the one to treat."
+            }
+          ]
+        },
+        {
+          "id": "p-4h",
+          "text": [
+            {
+              "text": "Level at 4 hours or later, never earlier. The UK uses one 100 mg/L line; most Indian and US units use 150 mg/L."
+            }
+          ]
+        },
+        {
+          "id": "p-nomo",
+          "text": [
+            {
+              "text": "Treat without the nomogram when the ingestion is staggered, the time is unknown, presentation is late, or ALT or INR is abnormal."
+            }
+          ]
+        },
+        {
+          "id": "p-8h",
+          "text": [
+            {
+              "text": "Within 8 hours, N-acetylcysteine prevents nearly all serious liver injury; it helps even in established failure."
+            }
+          ]
+        },
+        {
+          "id": "p-snap",
+          "text": [
+            {
+              "text": "SNAP: 100 mg/kg over 2 hours then 200 mg/kg over 10 hours, 300 mg/kg in 12 hours, with fewer anaphylactoid reactions."
+            }
+          ]
+        },
+        {
+          "id": "p-react",
+          "text": [
+            {
+              "text": "Anaphylactoid reactions are histamine release: slow the infusion, antihistamine, restart. Never abandon the antidote."
+            }
+          ]
+        },
+        {
+          "id": "p-kings",
+          "text": [
+            {
+              "text": "King's criteria: pH under 7.3 after resuscitation, or INR over 6.5 with creatinine over 300 micromol/L and grade III or IV encephalopathy. Refer early; do not give routine plasma."
+            }
+          ]
+        },
+        {
+          "id": "p-opioid",
+          "text": [
+            {
+              "text": "Opioids: titrate naloxone to breathing, watch for rebound, expect seizures with tramadol and torsades with methadone."
+            }
+          ]
+        },
+        {
+          "id": "p-benzo",
+          "text": [
+            {
+              "text": "Benzodiazepines need the airway and time; flumazenil only in selected single-agent cases, never in an unknown overdose."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tox-para-risk",
+      "stem": "A 48-year-old man on isoniazid, rifampicin and ethambutol for tuberculosis, weight 45 kg, took 10 g of paracetamol 5 hours ago. He has no symptoms. How should he be regarded?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low risk, because he has no symptoms and less than 12 g was taken"
+        },
+        {
+          "key": "B",
+          "text": "High risk: his dose is above 150 mg/kg and his enzymes are induced"
+        },
+        {
+          "key": "C",
+          "text": "No risk until the ALT rises"
+        },
+        {
+          "key": "D",
+          "text": "Risk cannot be judged without an ultrasound of the liver"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 12 g figure is an adult rule of thumb; the weight-based threshold matters more. At 45 kg, 10 g is 222 mg/kg, well above 150 mg/kg.",
+          "C": "A normal ALT at 5 hours is expected in everyone. By the time it rises, the window in which the antidote prevents injury has largely closed.",
+          "D": "Imaging adds nothing to acute risk assessment; the dose, the time and the level decide."
+        },
+        "whyRight": "Two things make him high risk: the dose is **above 150 mg/kg for his weight**, and **isoniazid and rifampicin induce CYP2E1** while chronic illness lowers glutathione. Send a level at 4 hours or later, plot it, and have N-acetylcysteine ready; with a history like this many services start treatment while waiting.",
+        "memoryCues": [
+          "Work the dose in mg/kg, not in tablets.",
+          "Enzyme inducers and starvation lower the bar for liver injury."
+        ],
+        "allOptions": {
+          "A": "Weight-based dose is above threshold.",
+          "B": "Correct: dose plus induction.",
+          "C": "ALT is a late marker.",
+          "D": "Imaging has no role in acute risk."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "Royal College of Emergency Medicine and TOXBASE paracetamol guidance"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "paracetamol",
+        "risk"
+      ],
+      "teaches": [
+        "b-tox-para-dose",
+        "b-tox-para-phases"
+      ]
+    },
+    {
+      "id": "q-tox-para-mech",
+      "stem": "Why does N-acetylcysteine lose much of its effect when given 24 hours after a large single paracetamol ingestion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is destroyed by the inflamed liver"
+        },
+        {
+          "key": "B",
+          "text": "Its job is to restore glutathione before NAPQI accumulates, and by then the hepatocyte damage is done"
+        },
+        {
+          "key": "C",
+          "text": "It only works by binding paracetamol in the gut"
+        },
+        {
+          "key": "D",
+          "text": "Paracetamol levels are undetectable, so there is nothing to treat"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The drug is not inactivated by hepatitis; the problem is timing, not metabolism.",
+          "C": "Gut binding is what activated charcoal does. N-acetylcysteine is a glutathione precursor and works systemically.",
+          "D": "An undetectable level does not mean safety: the metabolite has already done its work, and the antidote is still given, just with less to gain."
+        },
+        "whyRight": "N-acetylcysteine is a **glutathione precursor**. It prevents NAPQI from binding hepatocyte proteins, so its value is greatest before cells are injured. Given late it still helps, by supporting mitochondrial function and improving transplant-free survival in established failure, but it can no longer prevent the injury.",
+        "memoryCues": [
+          "NAC refills the glutathione tank; it cannot rebuild a dead cell.",
+          "Late NAC still helps; early NAC prevents."
+        ],
+        "allOptions": {
+          "A": "Not how it is cleared.",
+          "B": "Correct: a glutathione precursor works before the injury.",
+          "C": "That describes charcoal.",
+          "D": "A low level does not mean no injury."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "AASLD position paper on acute liver failure"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "paracetamol",
+        "mechanism"
+      ],
+      "teaches": [
+        "b-tox-para-metab"
+      ]
+    },
+    {
+      "id": "q-tox-para-time",
+      "stem": "A 19-year-old woman says she swallowed 30 paracetamol tablets. Her friend says the tablets were taken over an evening, between about 6 pm and 10 pm. She arrives at midnight, well. What is the correct approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take a level now and plot it on the nomogram from 10 pm"
+        },
+        {
+          "key": "B",
+          "text": "Start N-acetylcysteine now; the nomogram cannot be used for a staggered ingestion"
+        },
+        {
+          "key": "C",
+          "text": "Wait until 4 hours after the last tablet and then decide"
+        },
+        {
+          "key": "D",
+          "text": "Discharge her if the ALT is normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Plotting from the last dose feels like the safe assumption, but the nomogram was derived from single acute ingestions; with doses spread over hours it can read falsely reassuring.",
+          "C": "Four hours after the last dose has already passed, and in any case the nomogram does not apply to a staggered ingestion.",
+          "D": "A normal ALT at 2 hours after the last dose means nothing; transaminases rise after 24 hours."
+        },
+        "whyRight": "Doses spread over more than an hour make this a **staggered ingestion**: treat on the history. Start N-acetylcysteine now, and send a paracetamol level, ALT, INR, creatinine, bicarbonate and glucose to guide how long to continue.",
+        "memoryCues": [
+          "Staggered, unknown time or late: treat first, ask the nomogram later.",
+          "The nomogram is for one ingestion at one known time."
+        ],
+        "allOptions": {
+          "A": "The nomogram does not fit a staggered ingestion.",
+          "B": "Correct: treat on history.",
+          "C": "Delays an antidote that is already overdue.",
+          "D": "ALT is too early to be informative."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "MHRA 2012 guidance and TOXBASE staggered ingestion advice"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "paracetamol",
+        "nomogram"
+      ],
+      "teaches": [
+        "b-tox-para-level",
+        "b-tox-para-when"
+      ]
+    },
+    {
+      "id": "q-tox-para-nac-react",
+      "stem": "Twenty minutes into the first bag of intravenous N-acetylcysteine a 23-year-old man develops flushing, an itchy rash and mild wheeze. Blood pressure is 118/70 mmHg. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop the acetylcysteine permanently and record a drug allergy"
+        },
+        {
+          "key": "B",
+          "text": "Pause or slow the infusion, give an antihistamine, treat the wheeze, then restart more slowly"
+        },
+        {
+          "key": "C",
+          "text": "Give intramuscular adrenaline and admit to intensive care"
+        },
+        {
+          "key": "D",
+          "text": "Switch to oral methionine and discharge him"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It looks like an allergic reaction, so stopping for good feels safe. These are histamine-release reactions, dose-rate dependent, not IgE-mediated, and the antidote is still needed.",
+          "C": "Adrenaline is for true anaphylaxis with airway compromise or shock. He is normotensive with mild wheeze; adrenaline is not the first step.",
+          "D": "Oral methionine is largely historical, and discharging an untreated paracetamol overdose risks liver failure."
+        },
+        "whyRight": "This is the common **anaphylactoid reaction**, usually during the fastest part of the infusion. Slow or pause it, give an antihistamine, treat bronchospasm, then restart at a reduced rate. The **SNAP two-bag regimen causes fewer of these reactions** and is one reason it has replaced the old three-bag schedule in many units.",
+        "memoryCues": [
+          "Anaphylactoid, not allergic: slow it down, do not abandon it.",
+          "SNAP: 12 hours, two bags, same 300 mg/kg, fewer reactions."
+        ],
+        "allOptions": {
+          "A": "Unnecessary and dangerous.",
+          "B": "Correct: slow, treat, restart.",
+          "C": "Over-treatment for this severity.",
+          "D": "Leaves the poisoning untreated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "Bateman DN et al. Lancet 2014 (SNAP trial)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "paracetamol",
+        "nac"
+      ],
+      "teaches": [
+        "b-tox-para-nac-reg",
+        "b-tox-para-anaph"
+      ]
+    },
+    {
+      "id": "q-tox-para-kings",
+      "stem": "On day 3 after a large paracetamol overdose a 27-year-old woman has grade III encephalopathy, INR 7.2, creatinine 340 micromol/L and arterial pH 7.34 after resuscitation. What is the most important action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give fresh frozen plasma to correct the INR"
+        },
+        {
+          "key": "B",
+          "text": "Stop N-acetylcysteine, since the liver injury is established"
+        },
+        {
+          "key": "C",
+          "text": "Refer urgently to a liver transplant centre"
+        },
+        {
+          "key": "D",
+          "text": "Start lactulose and reassess in 24 hours"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An INR of 7.2 looks like something to fix, but plasma removes the best marker of liver function and prognosis without improving outcome, and it is reserved for active bleeding or a procedure.",
+          "B": "N-acetylcysteine still improves transplant-free survival in established paracetamol liver failure; it is continued, not stopped.",
+          "D": "Lactulose has a limited role in acute liver failure and reassessing in 24 hours wastes the window for transfer."
+        },
+        "whyRight": "She meets the **King's College criteria** by the second arm: INR above 6.5, creatinine above 300 micromol/L and grade III encephalopathy together. These patients die without transplantation, so the decision that matters is **early referral and transfer**, with N-acetylcysteine continued and glucose, acidosis and intracranial pressure managed meanwhile.",
+        "memoryCues": [
+          "King's: pH under 7.3, or INR over 6.5 with creatinine over 300 and grade III or IV encephalopathy.",
+          "Do not correct the INR in liver failure; it is the dial you are reading."
+        ],
+        "allOptions": {
+          "A": "Hides the prognostic marker.",
+          "B": "It still improves survival.",
+          "C": "Correct: urgent transplant referral.",
+          "D": "Delay costs the window."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "King's College criteria; AASLD acute liver failure guidance"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "paracetamol",
+        "liver-failure"
+      ],
+      "teaches": [
+        "b-tox-para-alf"
+      ]
+    },
+    {
+      "id": "q-tox-naloxone",
+      "stem": "A 30-year-old man who injects heroin is brought in with a respiratory rate of 5, pinpoint pupils and a GCS of 6. Which approach to naloxone is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 mg intravenously at once, repeated until he is fully alert"
+        },
+        {
+          "key": "B",
+          "text": "0.04 to 0.4 mg intravenously, repeated and titrated until he breathes adequately"
+        },
+        {
+          "key": "C",
+          "text": "No naloxone; intubate and ventilate"
+        },
+        {
+          "key": "D",
+          "text": "Naloxone only if a urine screen confirms opioids"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A big dose works fast, which is its attraction. In a dependent user it precipitates violent withdrawal, agitation, vomiting with aspiration risk, and sometimes pulmonary oedema.",
+          "C": "Intubation is the fallback if titrated naloxone fails. Reversing first often avoids the tube altogether.",
+          "D": "The clinical picture is diagnostic, and a urine screen would only delay treatment in a patient breathing 5 times a minute."
+        },
+        "whyRight": "Titrate naloxone to **breathing, not consciousness**: small repeated doses restore ventilation while keeping withdrawal tolerable. Plan for relapse when the naloxone wears off in 30 to 90 minutes, especially after a long-acting opioid, and have an infusion ready.",
+        "memoryCues": [
+          "Titrate to breathing, not to a conversation.",
+          "Naloxone is shorter than the opioid: watch for rebound."
+        ],
+        "allOptions": {
+          "A": "Precipitates severe withdrawal.",
+          "B": "Correct: titrated reversal.",
+          "C": "Reserved for failed reversal.",
+          "D": "Delays life-saving treatment."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "WHO community management of opioid overdose, 2014"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "opioid",
+        "naloxone"
+      ],
+      "teaches": [
+        "b-tox-opioid-clin",
+        "b-tox-naloxone-use"
+      ]
+    },
+    {
+      "id": "q-tox-flumazenil",
+      "stem": "A 60-year-old woman on long-term clonazepam for epilepsy is drowsy after taking extra tablets with alcohol. She breathes 14 times a minute with saturation 96% on air. What is the best management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flumazenil 0.2 mg intravenously, repeated"
+        },
+        {
+          "key": "B",
+          "text": "Airway care, oxygen if needed, observation and reassessment"
+        },
+        {
+          "key": "C",
+          "text": "Gastric lavage and activated charcoal"
+        },
+        {
+          "key": "D",
+          "text": "Naloxone, in case an opioid was also taken"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Reversal is tempting, but flumazenil in a long-term benzodiazepine user with epilepsy can precipitate withdrawal seizures that are then hard to treat, since the usual drug has just been blocked.",
+          "C": "Lavage has no routine role, and charcoal in a drowsy patient risks aspiration for little benefit.",
+          "D": "Naloxone is harmless but pointless here: she breathes 14 times a minute with normal pupils and no history of opioid use."
+        },
+        "whyRight": "Isolated benzodiazepine overdose is treated with **supportive care**. Watch the airway and breathing, give oxygen if it is needed, and let the drug wear off. Flumazenil is reserved for selected cases, and an epileptic patient on long-term clonazepam is exactly the one in whom it is contraindicated.",
+        "memoryCues": [
+          "Benzodiazepines kill by what is taken with them.",
+          "Flumazenil: not in a user, not in an unknown overdose."
+        ],
+        "allOptions": {
+          "A": "Risks withdrawal seizures.",
+          "B": "Correct: supportive care.",
+          "C": "No benefit, aspiration risk.",
+          "D": "No opioid features."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Poisoning and Drug Overdose"
+          },
+          {
+            "source": "Position statements on flumazenil use in benzodiazepine overdose"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "benzodiazepine",
+        "flumazenil"
+      ],
+      "teaches": [
+        "b-tox-benzo"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tox-napqi",
+      "front": "How does paracetamol injure the liver?",
+      "back": "CYP2E1 makes NAPQI; glutathione is exhausted; free NAPQI kills centrilobular hepatocytes. NAC restores glutathione.",
+      "sourceBlockId": "b-tox-para-metab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-threshold",
+      "front": "What dose of paracetamol prompts treatment?",
+      "back": "150 mg/kg or 12 g, whichever is less; lower in enzyme induction, malnutrition or chronic illness.",
+      "sourceBlockId": "b-tox-para-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-phase",
+      "front": "When do liver tests rise after paracetamol overdose?",
+      "back": "After 24 hours; peak injury at 72 to 96 hours. The first day is silent.",
+      "sourceBlockId": "b-tox-para-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-silent",
+      "front": "Why treat an asymptomatic paracetamol overdose?",
+      "back": "Because NAC prevents injury only before it happens; symptoms mean the window has closed.",
+      "sourceBlockId": "b-tox-para-well",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-4h",
+      "front": "When is the paracetamol level taken?",
+      "back": "At 4 hours after ingestion or later; an earlier level cannot rule anything out.",
+      "sourceBlockId": "b-tox-para-level",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-lines",
+      "front": "Which nomogram line is used where?",
+      "back": "UK: a single 100 mg/L at 4 hours line since 2012. US, Australia and most Indian units: 150 mg/L at 4 hours.",
+      "sourceBlockId": "b-tox-para-level",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-nonomo",
+      "front": "When is NAC given without a nomogram?",
+      "back": "Staggered ingestion, unknown time, late presentation, abnormal ALT or INR, or repeated supratherapeutic dosing.",
+      "sourceBlockId": "b-tox-para-when",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-8h",
+      "front": "What is special about 8 hours?",
+      "back": "NAC started within 8 hours of a single acute ingestion prevents almost all serious liver injury.",
+      "sourceBlockId": "b-tox-para-8h",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-snap",
+      "front": "What is the SNAP regimen?",
+      "back": "100 mg/kg over 2 hours then 200 mg/kg over 10 hours: 300 mg/kg in 12 hours, with fewer anaphylactoid reactions than the 21-hour schedule.",
+      "sourceBlockId": "b-tox-para-nac-reg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-anaphylactoid",
+      "front": "How are NAC anaphylactoid reactions managed?",
+      "back": "Slow or pause the infusion, antihistamine, treat wheeze, then restart slower. They are histamine release, not allergy.",
+      "sourceBlockId": "b-tox-para-anaph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-stop-nac",
+      "front": "When can the NAC course be stopped?",
+      "back": "Paracetamol undetectable, ALT normal or falling, INR under about 1.3, and the patient well.",
+      "sourceBlockId": "b-tox-para-stop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-kings",
+      "front": "What are the King's College criteria for paracetamol liver failure?",
+      "back": "pH under 7.3 after resuscitation; or INR over 6.5 plus creatinine over 300 micromol/L plus grade III or IV encephalopathy.",
+      "sourceBlockId": "b-tox-para-alf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-no-ffp",
+      "front": "Why avoid routine fresh frozen plasma in acute liver failure?",
+      "back": "It hides the INR, the best marker of liver function and prognosis, without improving outcome.",
+      "sourceBlockId": "b-tox-para-alf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-para-india",
+      "front": "Why does Indian practice lean on the dose history in paracetamol overdose?",
+      "back": "Timed levels are unavailable in many hospitals, and NAC is cheap: 150 mg/kg or an unknown amount is treated.",
+      "sourceBlockId": "b-tox-para-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-opioid-signs",
+      "front": "What is the opioid toxidrome?",
+      "back": "Pinpoint pupils, slow shallow breathing, falling conscious level, quiet bowel sounds. Death is by respiratory failure.",
+      "sourceBlockId": "b-tox-opioid-clin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-tramadol",
+      "front": "How does tramadol overdose differ?",
+      "back": "Seizures and serotonin syndrome with little respiratory depression; naloxone does not prevent the seizures.",
+      "sourceBlockId": "b-tox-opioid-clin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-opioid-watch",
+      "front": "How long is a reversed opioid overdose watched?",
+      "back": "At least 4 to 6 hours after the last naloxone dose, longer for methadone, tramadol or sustained-release opioids; an infusion is often needed.",
+      "sourceBlockId": "b-tox-opioid-rebound",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-ost",
+      "front": "What opioid substitution is used in India?",
+      "back": "Buprenorphine or buprenorphine-naloxone through government and NGO centres; take-home naloxone programmes are growing.",
+      "sourceBlockId": "b-tox-opioid-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tox-flumazenil2",
+      "front": "When is flumazenil contraindicated?",
+      "back": "Unknown overdose, co-ingested tricyclic, long-term benzodiazepine use or epilepsy: it precipitates seizures.",
+      "sourceBlockId": "b-tox-benzo",
+      "kind": "manual"
+    }
+  ]
+}

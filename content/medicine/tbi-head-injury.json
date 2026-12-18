@@ -1,0 +1,1678 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tbi-head-injury",
+    "title": "Head injury: GCS, who needs a CT, concussion and severe TBI",
+    "book": "harrisons-21e",
+    "chapter": 443,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Traumatic brain injury",
+      "TBI",
+      "Head injury",
+      "Glasgow Coma Scale",
+      "Canadian CT Head Rule",
+      "Concussion",
+      "Return to play",
+      "Extradural haematoma",
+      "Subdural haematoma",
+      "Diffuse axonal injury",
+      "CRASH-3 tranexamic acid",
+      "Brain Trauma Foundation guidelines"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3456,
+      "to": 3461
+    },
+    "guidelines": [
+      "Brain Trauma Foundation: Guidelines for the management of severe traumatic brain injury, 4th edition, 2016",
+      "Canadian CT Head Rule (Stiell et al., Lancet 2001)",
+      "NICE guideline NG232: head injury, assessment and early management, 2023",
+      "Consensus statement on concussion in sport, 6th International Conference, Amsterdam 2022",
+      "CRASH-3 trial (Lancet 2019) and WHO/ATLS trauma guidance",
+      "Ministry of Road Transport and Highways, Road Accidents in India 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-tbi-gcs",
+    "q-tbi-ccthr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tbi-grade",
+      "level": 1,
+      "text": "Grading the injury and reading the CT",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-primary",
+      "content": [
+        {
+          "text": "Traumatic brain injury (TBI) does harm twice. The "
+        },
+        {
+          "text": "primary injury",
+          "bold": true
+        },
+        {
+          "text": " happens at impact: contusion, laceration, bleeding and the shearing of axons. It can only be prevented, by helmets, seat belts and safer roads. The "
+        },
+        {
+          "text": "secondary injury",
+          "bold": true
+        },
+        {
+          "text": " follows over hours and days, from "
+        },
+        {
+          "text": "hypoxia, hypotension",
+          "bold": true
+        },
+        {
+          "text": ", raised intracranial pressure, fever, seizures, hypo- or hyperglycaemia and low sodium. Secondary injury is what treatment prevents, and "
+        },
+        {
+          "text": "one episode of hypoxia or of low blood pressure after a severe TBI roughly doubles the risk of death",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbi-gcs",
+      "caption": "The Glasgow Coma Scale (score the best response)",
+      "rowHeaders": true,
+      "columns": [
+        "Component",
+        "Score: response"
+      ],
+      "rows": [
+        {
+          "id": "r-eyes-e",
+          "cells": [
+            "Eyes (E)",
+            "4 spontaneous; 3 to sound; 2 to pressure; 1 none"
+          ]
+        },
+        {
+          "id": "r-verbal-v",
+          "cells": [
+            "Verbal (V)",
+            "5 oriented; 4 confused; 3 words; 2 sounds; 1 none (record VT if intubated)"
+          ]
+        },
+        {
+          "id": "r-motor-m",
+          "cells": [
+            "Motor (M)",
+            "6 obeys commands; 5 localises; 4 normal flexion (withdraws); 3 abnormal flexion; 2 extension; 1 none"
+          ]
+        },
+        {
+          "id": "r-severity-by-total",
+          "cells": [
+            "Severity by total",
+            "**Mild 13 to 15; moderate 9 to 12; severe 3 to 8**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbi-gcs-pearl",
+      "content": [
+        {
+          "text": "Report the GCS as its three parts (E3 V4 M5 = 12), not just the total, and add the pupils.",
+          "bold": true
+        },
+        {
+          "text": " The motor score carries the most prognostic weight, and a falling motor score or a newly dilated pupil is a neurosurgical emergency."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbi-lesions",
+      "caption": "What the CT shows",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Source and shape",
+        "Typical story"
+      ],
+      "rows": [
+        {
+          "id": "r-extradural-haematoma",
+          "cells": [
+            "Extradural haematoma",
+            "Usually the **middle meningeal artery** torn by a temporal bone fracture; **biconvex (lens-shaped)**, does not cross suture lines",
+            "Young adult; brief loss of consciousness, a **lucid interval**, then headache, vomiting, falling GCS and a dilated pupil on the same side"
+          ]
+        },
+        {
+          "id": "r-acute-subdural-haematoma",
+          "cells": [
+            "Acute subdural haematoma",
+            "**Bridging veins**; **crescent-shaped**, crosses sutures, stops at the falx",
+            "Elderly, alcohol, anticoagulants; often with underlying brain injury, so the outlook is worse"
+          ]
+        },
+        {
+          "id": "r-chronic-subdural-haematoma",
+          "cells": [
+            "Chronic subdural haematoma",
+            "Bridging veins; crescent, darker than brain (old blood)",
+            "Older person on antiplatelets, a minor fall weeks ago forgotten; confusion, headache, a mild hemiparesis"
+          ]
+        },
+        {
+          "id": "r-contusion",
+          "cells": [
+            "Contusion",
+            "Bruised cortex at the **frontal and temporal poles** (coup and contrecoup)",
+            "Can enlarge (blossom) over 24 to 72 hours: repeat the CT if the patient worsens"
+          ]
+        },
+        {
+          "id": "r-traumatic-subarachnoid-haemorrhage",
+          "cells": [
+            "Traumatic subarachnoid haemorrhage",
+            "Blood in the sulci over the convexity",
+            "Common; does not need angiography unless the pattern suggests an aneurysm"
+          ]
+        },
+        {
+          "id": "r-diffuse-axonal-injury",
+          "cells": [
+            "Diffuse axonal injury",
+            "Shearing at the grey-white junction, corpus callosum and brainstem; CT may look nearly normal",
+            "High-speed acceleration-deceleration; deep coma out of proportion to the CT; MRI (susceptibility-weighted) shows small bleeds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tbi-edh-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f94a807bbcd65d163d1cb232b027bd62727e73cea61b666d8eecae67215b4e5e",
+        "width": 750,
+        "height": 556
+      },
+      "alt": "Axial non-contrast CT of the head. A bright, lens-shaped collection lies against the inner skull at the back of the left side, with a few black dots of air in it (solid arrow). The left lateral ventricle is squashed and pushed across (dotted arrow).",
+      "caption": "Extradural haematoma on CT: a lens-shaped (biconvex) bright collection against the skull at the back of the left side, pressing on the brain and narrowing the left lateral ventricle (dotted arrow). The small black dots are air (solid arrow), which can enter through the overlying skull fracture. The woman had been struck by a flying pressure-cooker lid; the clot was evacuated urgently.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Extradural haematoma with air foci and mass effect on non-contrast CT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12994094/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(2):e103641, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-gcs",
+      "questionId": "q-tbi-gcs"
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-herniation",
+      "content": [
+        {
+          "text": "As a mass grows, the brain shifts. "
+        },
+        {
+          "text": "Uncal (transtentorial) herniation",
+          "bold": true
+        },
+        {
+          "text": " pushes the medial temporal lobe over the tentorium onto the third nerve and midbrain: a "
+        },
+        {
+          "text": "dilated, unreactive pupil on the side of the mass",
+          "bold": true
+        },
+        {
+          "text": ", then a falling GCS and a hemiparesis, usually on the opposite side. The "
+        },
+        {
+          "text": "Cushing response",
+          "bold": true
+        },
+        {
+          "text": " (high blood pressure, slow pulse, irregular breathing) is a late sign of brainstem compression. How raised intracranial pressure is treated, step by step, is in the neuro-ICU notes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-edh",
+      "questionId": "q-tbi-edh"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbi-ct",
+      "level": 1,
+      "text": "Mild head injury: who needs a CT",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-ccthr",
+      "content": [
+        {
+          "text": "Most head injuries are mild, and most mild injuries need no scan. The "
+        },
+        {
+          "text": "Canadian CT Head Rule",
+          "bold": true
+        },
+        {
+          "text": " picks out the few that do. It applies to patients aged 16 or more with a GCS of 13 to 15 who "
+        },
+        {
+          "text": "lost consciousness, have amnesia for the event or were disoriented",
+          "bold": true
+        },
+        {
+          "text": ". It does not apply to children, to patients on anticoagulants or with a bleeding disorder, to those with a seizure after the injury, or to an obvious open skull injury. "
+        },
+        {
+          "text": "Any one finding below means a CT.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbi-ccthr-table",
+      "caption": "Canadian CT Head Rule",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Findings",
+        "What it predicts"
+      ],
+      "rows": [
+        {
+          "id": "r-high-risk",
+          "cells": [
+            "High risk",
+            "GCS below 15 at 2 hours after injury; suspected open or depressed skull fracture; any sign of basal skull fracture (haemotympanum, raccoon eyes, CSF from nose or ear, Battle sign); vomiting twice or more; **age 65 or over**",
+            "Need for neurosurgery"
+          ]
+        },
+        {
+          "id": "r-medium-risk",
+          "cells": [
+            "Medium risk",
+            "Amnesia for more than 30 minutes before the impact; dangerous mechanism (pedestrian hit by a vehicle, occupant thrown from a vehicle, fall from more than 3 feet or 5 stairs)",
+            "A brain injury on CT"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tbi-anticoag-trap",
+      "title": "Where people go wrong: sending home the well-looking patient on a blood thinner",
+      "content": [
+        {
+          "text": "An older patient on warfarin, a DOAC or antiplatelets who bumped their head and looks fine falls outside the Canadian rule, and that tempts a discharge. "
+        },
+        {
+          "text": "Anticoagulated patients bleed late and silently.",
+          "bold": true
+        },
+        {
+          "text": " NICE (NG232, 2023) advises considering a CT within 8 hours of injury for anyone on an anticoagulant, or on an antiplatelet other than aspirin alone, even with no other risk factor; check the INR, and reverse at once if there is a bleed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-ccthr",
+      "questionId": "q-tbi-ccthr"
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-discharge",
+      "content": [
+        {
+          "text": "A patient discharged after a mild head injury goes home "
+        },
+        {
+          "text": "with a responsible adult and written advice",
+          "bold": true
+        },
+        {
+          "text": ": come back at once for worsening headache, repeated vomiting, drowsiness, confusion, a seizure, weakness, clear fluid from the nose or ear, or unequal pupils. Children use their own rules (PECARN, CATCH or CHALICE), built to keep CT radiation in children low. A patient who is drunk is assessed again when sober; alcohol must never be the explanation for a low GCS until the CT says so."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-tbi-lesson",
+      "title": "One rider, from the roadside to the decision",
+      "minutes": 5,
+      "reason": "Sorting real findings into the Canadian CT Head Rule's groups, then acting on a deteriorating CT, teaches which findings count and the order of actions better than reading the rule.",
+      "intro": "Walk one patient through the GCS, the CT head rule and what to do when the CT shows a bleed.",
+      "case": [
+        {
+          "text": "A 42-year-old pillion rider without a helmet fell when the motorcycle skidded. She was unconscious for about a minute. In the emergency department 2 hours later she opens her eyes when spoken to, is confused about the date and obeys commands."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-gcs",
+          "prompt": "What is her GCS, and how is the injury graded?",
+          "hint": "Eyes to voice; confused speech; obeys.",
+          "why": [
+            {
+              "text": "Eyes to sound is E3, confused speech V4, obeys commands M6: "
+            },
+            {
+              "text": "GCS 13, a mild TBI",
+              "bold": true
+            },
+            {
+              "text": ". Mild by number, but a GCS below 15 two hours after injury is itself a high-risk finding."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-13",
+              "text": "E3 V4 M6 = 13: mild TBI",
+              "right": true
+            },
+            {
+              "id": "op-12",
+              "text": "E3 V4 M5 = 12: moderate TBI",
+              "why": "She obeys commands, which is M6; localising is M5."
+            },
+            {
+              "id": "op-14",
+              "text": "E4 V4 M6 = 14: mild TBI",
+              "why": "Opening the eyes only when spoken to is E3; E4 is spontaneous opening."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Put each finding in its Canadian CT Head Rule group.",
+          "adds": [
+            {
+              "text": "She has vomited twice, has bruising behind the right ear, and cannot remember the 40 minutes before the fall. She has a headache and a scalp cut."
+            }
+          ],
+          "hint": "High risk predicts the need for neurosurgery; medium risk predicts a brain injury on CT.",
+          "why": [
+            {
+              "text": "High risk:",
+              "bold": true
+            },
+            {
+              "text": " GCS below 15 at 2 hours, two or more vomits, signs of a basal skull fracture (Battle sign here), suspected open or depressed fracture, age 65 or over. "
+            },
+            {
+              "text": "Medium risk:",
+              "bold": true
+            },
+            {
+              "text": " amnesia for more than 30 minutes before impact, and a dangerous mechanism. Headache and a scalp cut are not in the rule. Any one finding in either group means a CT."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-high",
+              "label": "High risk"
+            },
+            {
+              "id": "bin-medium",
+              "label": "Medium risk"
+            },
+            {
+              "id": "bin-none",
+              "label": "Not in the rule"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-gcs",
+              "text": "GCS 13 at 2 hours after the injury",
+              "bin": "bin-high",
+              "why": "A GCS below 15 at 2 hours is a high-risk finding."
+            },
+            {
+              "id": "it-vomit",
+              "text": "Vomited twice",
+              "bin": "bin-high",
+              "why": "Two or more episodes of vomiting is high risk."
+            },
+            {
+              "id": "it-battle",
+              "text": "Bruising behind the ear (Battle sign)",
+              "bin": "bin-high",
+              "why": "A sign of basal skull fracture is high risk."
+            },
+            {
+              "id": "it-amnesia",
+              "text": "No memory of the 40 minutes before the fall",
+              "bin": "bin-medium",
+              "why": "Retrograde amnesia over 30 minutes is medium risk."
+            },
+            {
+              "id": "it-headache",
+              "text": "Headache",
+              "bin": "bin-none",
+              "why": "Common after any head injury; not one of the rule's predictors."
+            },
+            {
+              "id": "it-scalp",
+              "text": "Scalp laceration",
+              "bin": "bin-none",
+              "why": "A scalp cut alone is not in the rule, unless it suggests an open or depressed fracture."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-ct",
+          "prompt": "What does the CT show, and what does it need?",
+          "adds": [
+            {
+              "text": "CT: a 20 mm biconvex hyperdense collection over the right temporal lobe, under a skull fracture, with 6 mm midline shift."
+            }
+          ],
+          "why": [
+            {
+              "text": "A lens-shaped collection under a temporal fracture is an extradural haematoma from the middle meningeal artery. One thicker than 15 mm with more than 5 mm of midline shift is past the limits for watching and waiting, and needs evacuation."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Right temporal extradural haematoma. Call the neurosurgeon now for urgent evacuation",
+              "bold": true
+            },
+            {
+              "text": "; keep her oxygenated and normotensive, stop and reverse any anticoagulant, and give tranexamic acid if within 3 hours of injury."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-worse",
+          "prompt": "Twenty minutes later, before theatre, her GCS falls to 8 and her right pupil dilates. What now?",
+          "hint": "Protect the airway, then buy time for the operation.",
+          "why": [
+            {
+              "text": "A falling GCS with a dilated pupil on the side of the clot is uncal herniation. "
+            },
+            {
+              "text": "Secure the airway, keep SpO2 and blood pressure up, give mannitol or hypertonic saline, and go straight to theatre.",
+              "bold": true
+            },
+            {
+              "text": " Brief hyperventilation is only a bridge for a few minutes."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-bridge",
+              "text": "Intubate, head up 30 degrees, hyperosmolar therapy, straight to theatre",
+              "right": true
+            },
+            {
+              "id": "op-repeat",
+              "text": "Repeat the CT to see if the clot has grown",
+              "why": "The clinical signs already show herniation; a scan delays the only treatment."
+            },
+            {
+              "id": "op-steroid",
+              "text": "High-dose IV dexamethasone for brain swelling",
+              "why": "Steroids do not help in TBI and raised mortality in the CRASH trial."
+            },
+            {
+              "id": "op-lp",
+              "text": "Lumbar puncture to measure the pressure",
+              "why": "With a mass and midline shift, an LP can provoke fatal herniation."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Score the GCS in parts: eyes to voice E3, confused V4, obeys M6, total 13, a mild TBI. Then apply the Canadian CT Head Rule. High risk: GCS below 15 at 2 hours, two or more vomits, signs of basal skull fracture (Battle sign, raccoon eyes, haemotympanum, CSF leak), suspected open or depressed fracture, age 65 or over. Medium risk: amnesia over 30 minutes before impact, dangerous mechanism. Headache and a scalp cut are not predictors. Her CT shows a right temporal extradural haematoma with midline shift: urgent evacuation. When the GCS falls to 8 with a dilated right pupil, she is herniating: intubate, head up, mannitol or hypertonic saline, straight to theatre. No repeat CT, no steroids, no lumbar puncture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-anticoag",
+      "questionId": "q-tbi-anticoag"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbi-concussion",
+      "level": 1,
+      "text": "Concussion and return to play",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-concussion",
+      "content": [
+        {
+          "text": "Concussion",
+          "bold": true
+        },
+        {
+          "text": " is a mild TBI caused by a direct blow, or a force transmitted to the head, that produces a rapid, usually short-lived disturbance of brain function, with a "
+        },
+        {
+          "text": "normal standard CT or MRI",
+          "bold": true
+        },
+        {
+          "text": ". It does not need loss of consciousness; most concussed players never black out. Signs include headache, dizziness, nausea, a dazed look, slowness, poor balance, memory loss for the event, irritability and sensitivity to light and noise. The "
+        },
+        {
+          "text": "SCAT6",
+          "bold": true
+        },
+        {
+          "text": " (Sport Concussion Assessment Tool, 2023) structures the sideline and clinic assessment; the Child SCAT6 is for ages 8 to 12."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbi-same-day",
+      "content": [
+        {
+          "text": "If in doubt, sit them out. A player with suspected concussion never returns to play on the same day",
+          "bold": true
+        },
+        {
+          "text": ", however well they say they feel."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-rest",
+      "content": [
+        {
+          "text": "The old advice of dark-room rest is gone. After "
+        },
+        {
+          "text": "24 to 48 hours of relative rest",
+          "bold": true
+        },
+        {
+          "text": ", light physical and mental activity that does not more than mildly worsen symptoms speeds recovery. Most adults recover within 2 weeks and most children within 4. "
+        },
+        {
+          "text": "Return to learn (or work) comes before return to sport",
+          "bold": true
+        },
+        {
+          "text": ", with shorter days and breaks at first. Symptoms beyond 4 weeks are "
+        },
+        {
+          "text": "persisting post-concussive symptoms",
+          "bold": true
+        },
+        {
+          "text": ": assess for headache type, vestibular and neck problems, sleep, mood and anxiety, and treat each."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbi-rtp",
+      "caption": "Graded return to sport (Amsterdam 2022): at least 24 hours per step",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Activity",
+        "Goal"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "1",
+            "Symptom-limited daily activities",
+            "Gradual return to work or school"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "2",
+            "Aerobic exercise: 2A light (up to about 55% of maximum heart rate), then 2B moderate (up to about 70%)",
+            "Raise heart rate"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "3",
+            "Individual sport-specific exercise, away from team and contact",
+            "Add movement and orientation"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "4",
+            "Non-contact training drills, at full intensity",
+            "Exercise, coordination and thinking together"
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            "5",
+            "Full-contact practice, **after medical clearance**",
+            "Restore confidence; staff assess skills"
+          ]
+        },
+        {
+          "id": "r-6",
+          "cells": [
+            "6",
+            "Return to sport",
+            "Normal game play"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-second-impact",
+      "content": [
+        {
+          "text": "A second blow before the brain has recovered can cause sudden catastrophic brain swelling, the rare "
+        },
+        {
+          "text": "second impact syndrome",
+          "bold": true
+        },
+        {
+          "text": ", mostly reported in adolescents. Repeated head blows over a career are linked to "
+        },
+        {
+          "text": "chronic traumatic encephalopathy (CTE)",
+          "bold": true
+        },
+        {
+          "text": ", a tauopathy found at autopsy in contact-sport athletes and soldiers, with mood, behaviour and cognitive decline. These are the reasons for the slow, staged return."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-rtp",
+      "questionId": "q-tbi-rtp"
+    },
+    {
+      "type": "trap",
+      "id": "b-tbi-rtp-trap",
+      "title": "Where people go wrong: clearing a player because the headache has gone",
+      "content": [
+        {
+          "text": "Feeling well at rest is not recovery. Symptoms often return with exertion, and reaction time and balance can lag behind the symptoms. A player moves up one step at a time, at least 24 hours apart, drops back if symptoms worsen more than mildly, and "
+        },
+        {
+          "text": "gets medical clearance before full-contact practice",
+          "bold": true
+        },
+        {
+          "text": ". The full progression usually takes about a month."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-same-day",
+      "questionId": "q-tbi-same-day"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbi-severe",
+      "level": 1,
+      "text": "Severe TBI: the first hours, BTF 2016 and tranexamic acid",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-first",
+      "content": [
+        {
+          "text": "For a patient with severe TBI (GCS 8 or below), the first hours decide much of the outcome. "
+        },
+        {
+          "text": "Intubate to protect the airway",
+          "bold": true
+        },
+        {
+          "text": ", with a rapid sequence that avoids hypotension and keeps the neck in line until the cervical spine is cleared. "
+        },
+        {
+          "text": "Avoid hypoxia (SpO2 below 90%) and hypotension",
+          "bold": true
+        },
+        {
+          "text": ", the two big drivers of secondary injury. Ventilate to a "
+        },
+        {
+          "text": "normal PaCO2 (35 to 45 mmHg)",
+          "bold": true
+        },
+        {
+          "text": ". Raise the head of the bed to 30 degrees. Keep the sodium normal, the glucose between about 140 and 180 mg/dL, and the temperature normal. CT the head and the cervical spine and call the neurosurgeon."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbi-btf",
+      "caption": "Brain Trauma Foundation, 4th edition (2016): the main numbers",
+      "rowHeaders": true,
+      "columns": [
+        "Topic",
+        "Recommendation"
+      ],
+      "rows": [
+        {
+          "id": "r-blood-pressure",
+          "cells": [
+            "Blood pressure",
+            "Systolic **at least 100 mmHg at ages 50 to 69; at least 110 mmHg at 15 to 49 and over 70**"
+          ]
+        },
+        {
+          "id": "r-icp-monitoring",
+          "cells": [
+            "ICP monitoring",
+            "In severe TBI with an abnormal CT, to guide treatment and lower in-hospital and 2-week mortality"
+          ]
+        },
+        {
+          "id": "r-icp-threshold",
+          "cells": [
+            "ICP threshold",
+            "Treat ICP **above 22 mmHg**"
+          ]
+        },
+        {
+          "id": "r-cerebral-perfusion-pressure",
+          "cells": [
+            "Cerebral perfusion pressure",
+            "Target **60 to 70 mmHg**; pushing CPP above 70 with fluids and pressors raises the risk of lung injury"
+          ]
+        },
+        {
+          "id": "r-hyperventilation",
+          "cells": [
+            "Hyperventilation",
+            "Prophylactic hyperventilation to PaCO2 25 mmHg or below is not recommended; brief use only as a bridge for herniation"
+          ]
+        },
+        {
+          "id": "r-steroids",
+          "cells": [
+            "Steroids",
+            "**Not recommended**; high-dose methylprednisolone increased mortality (CRASH)"
+          ]
+        },
+        {
+          "id": "r-seizure-prophylaxis",
+          "cells": [
+            "Seizure prophylaxis",
+            "Phenytoin (levetiracetam is used as an alternative) for 7 days lowers early seizures; it does not prevent late epilepsy"
+          ]
+        },
+        {
+          "id": "r-hypothermia",
+          "cells": [
+            "Hypothermia",
+            "Prophylactic hypothermia is not recommended"
+          ]
+        },
+        {
+          "id": "r-decompressive-craniectomy",
+          "cells": [
+            "Decompressive craniectomy",
+            "Large frontotemporoparietal craniectomy (at least 12 by 15 cm) when needed; early bifrontal craniectomy for diffuse injury did not improve outcome (DECRA)"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-crash3",
+      "content": [
+        {
+          "text": "CRASH-3 (2019)",
+          "bold": true
+        },
+        {
+          "text": " gave tranexamic acid (TXA) to adults with TBI within 3 hours of injury, a GCS of 12 or less or any bleed on CT, and no major extracranial bleeding. TXA "
+        },
+        {
+          "text": "reduced head injury-related death in patients with mild to moderate TBI (GCS 9 to 15)",
+          "bold": true
+        },
+        {
+          "text": ", with no rise in vascular events or seizures. It did not help patients with a GCS of 3, or with both pupils unreactive, and benefit fell with every minute of delay. The dose is "
+        },
+        {
+          "text": "1 g IV over 10 minutes, then 1 g over 8 hours, started within 3 hours",
+          "bold": true
+        },
+        {
+          "text": "; earlier is better. CRASH-2 established the same drug for bleeding trauma patients in general."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbi-txa-pearl",
+      "content": [
+        {
+          "text": "Tranexamic acid in TBI is a 3-hour drug: 1 g over 10 minutes, then 1 g over 8 hours.",
+          "bold": true
+        },
+        {
+          "text": " It saves the most lives when given early to patients who are not already in deep coma; after 3 hours it is not given."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-icp-ref",
+      "content": [
+        {
+          "text": "Once an ICP monitor is in, raised pressure is treated in tiers: sedation, analgesia, CSF drainage, hyperosmolar therapy (mannitol or hypertonic saline), then higher tiers such as barbiturate coma or decompressive craniectomy. "
+        },
+        {
+          "text": "RESCUE-ICP",
+          "bold": true
+        },
+        {
+          "text": " showed that craniectomy as a last tier lowers death but leaves more survivors severely disabled, a trade to discuss with the family. The tiers and their doses are in the neuro-ICU notes and are not repeated here."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-txa",
+      "questionId": "q-tbi-txa"
+    },
+    {
+      "type": "india",
+      "id": "b-tbi-india",
+      "content": [
+        {
+          "text": "Road traffic injury is the leading cause of TBI in India.",
+          "bold": true
+        },
+        {
+          "text": " The Ministry of Road Transport and Highways recorded about 4.6 lakh road crashes and over 1.68 lakh deaths in 2022; "
+        },
+        {
+          "text": "riders of two-wheelers were the largest group of those killed",
+          "bold": true
+        },
+        {
+          "text": ", many without helmets. NIMHANS studies attribute about half or more of TBI in India to road crashes, with falls and assault next, and alcohol involved in a large share. The Motor Vehicles (Amendment) Act 2019 requires helmets for riders and pillion riders, and protects Good Samaritans who bring the injured to hospital. Under the Cashless Treatment of Road Accident Victims Scheme, 2025, any road crash victim can be treated without payment, up to Rs 1.5 lakh, for the first 7 days at a designated hospital. For the doctor: the pre-hospital delay is long, so secondary injury from hypoxia and hypotension is common on arrival, and TXA is often given too late."
+        }
+      ],
+      "sources": [
+        "Ministry of Road Transport and Highways. Road Accidents in India 2022",
+        "Gururaj G. Epidemiology of traumatic brain injuries: Indian scenario. Neurol Res 2002;24:24-8",
+        "Motor Vehicles (Amendment) Act 2019 (helmets; Good Samaritan protection)",
+        "MoRTH. Cashless Treatment of Road Accident Victims Scheme, 2025 (notified May 2025)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-steroids",
+      "questionId": "q-tbi-steroids"
+    },
+    {
+      "type": "text",
+      "id": "b-tbi-outcome",
+      "content": [
+        {
+          "text": "Recovery after moderate and severe TBI goes on for months. Outcome is described with the "
+        },
+        {
+          "text": "Glasgow Outcome Scale (Extended)",
+          "bold": true
+        },
+        {
+          "text": ", and prognosis can be estimated with the IMPACT and CRASH models (age, motor score, pupils, CT findings, hypoxia, hypotension). Problems after discharge include post-traumatic epilepsy, hydrocephalus, pituitary failure (check cortisol and other axes if recovery stalls), depression, and cognitive and behavioural change. Early rehabilitation and support for the family matter as much as the acute care."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbi-hypotension",
+      "questionId": "q-tbi-hypotension"
+    },
+    {
+      "type": "summary",
+      "id": "b-tbi-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": [
+            {
+              "text": "GCS: mild 13 to 15, moderate 9 to 12, severe 8 or less; report E, V and M and the pupils."
+            }
+          ]
+        },
+        {
+          "id": "p-2",
+          "text": [
+            {
+              "text": "Extradural: middle meningeal artery, biconvex, lucid interval. Subdural: bridging veins, crescent, elderly and anticoagulated. DAI: coma with a near-normal CT."
+            }
+          ]
+        },
+        {
+          "id": "p-3",
+          "text": [
+            {
+              "text": "Canadian CT Head Rule: high risk (GCS below 15 at 2 hours, open or basal fracture signs, 2 or more vomits, 65 or over) or medium risk (amnesia over 30 minutes, dangerous mechanism) means CT. On an anticoagulant: consider CT within 8 hours even with no other finding."
+            }
+          ]
+        },
+        {
+          "id": "p-4",
+          "text": [
+            {
+              "text": "Concussion: never back on the same day; 24 to 48 hours of relative rest, return to learn first, 6 steps of at least 24 hours each, medical clearance before contact."
+            }
+          ]
+        },
+        {
+          "id": "p-5",
+          "text": [
+            {
+              "text": "Severe TBI: avoid hypoxia and hypotension (SBP at least 100 to 110), normal PaCO2, treat ICP above 22, CPP 60 to 70, no steroids, 7 days of seizure prophylaxis."
+            }
+          ]
+        },
+        {
+          "id": "p-6",
+          "text": [
+            {
+              "text": "CRASH-3: TXA within 3 hours (1 g, then 1 g over 8 hours) saves lives in mild to moderate TBI. In India, two-wheeler crashes cause most TBI; helmets prevent it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tbi-gcs",
+      "stem": "A 30-year-old man is brought in after a fall from a scaffold. His eyes open only to a pressure stimulus, he says inappropriate words, and he pulls his arm away from a nail-bed stimulus without localising it. What is his GCS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "9"
+        },
+        {
+          "key": "D",
+          "text": "10"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Scoring withdrawal as abnormal flexion (M3) gives 7, but a normal withdrawal is M4.",
+          "B": "Scoring the words as sounds (V2) gives 8, but recognisable words are V3.",
+          "D": "Scoring eyes to pressure as E3 gives 10, but E3 is opening to sound; to pressure is E2."
+        },
+        "whyRight": "Eyes to pressure E2, inappropriate words V3, normal flexion (withdrawal) M4: GCS 9, a moderate TBI.",
+        "memoryCues": [
+          "Words V3, sounds V2. Withdraws M4, abnormal flexion M3."
+        ],
+        "allOptions": {
+          "A": "M scored as 3.",
+          "B": "V scored as 2.",
+          "C": "Correct.",
+          "D": "E scored as 3."
+        },
+        "references": [
+          {
+            "source": "Teasdale G et al. The Glasgow Coma Scale at 40 years. Lancet Neurol 2014;13:844-54"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tbi",
+        "gcs"
+      ],
+      "teaches": [
+        "b-tbi-gcs"
+      ]
+    },
+    {
+      "id": "q-tbi-edh",
+      "stem": "A 22-year-old was hit on the side of the head by a cricket ball, was knocked out for a minute, then chatted normally for 2 hours. He now has a severe headache, vomits and is drowsy, and his left pupil is larger than the right. What is the most likely CT finding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A crescent-shaped collection over the left hemisphere crossing suture lines"
+        },
+        {
+          "key": "B",
+          "text": "A biconvex collection under a left temporal fracture"
+        },
+        {
+          "key": "C",
+          "text": "Blood in the basal cisterns from a ruptured aneurysm"
+        },
+        {
+          "key": "D",
+          "text": "A normal CT with diffuse axonal injury"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A crescent is a subdural haematoma, from bridging veins, usually in older or anticoagulated patients and often without a lucid interval.",
+          "C": "Sudden headache and vomiting suggest aneurysmal subarachnoid haemorrhage, but this followed a blow and has a lucid interval.",
+          "D": "Diffuse axonal injury causes immediate, deep coma, not a lucid interval."
+        },
+        "whyRight": "A temporal blow, a lucid interval, then deterioration with a dilated pupil on the same side is an extradural haematoma from the middle meningeal artery: biconvex, limited by the sutures.",
+        "memoryCues": [
+          "Lucid interval, temporal blow: extradural, biconvex."
+        ],
+        "allOptions": {
+          "A": "Subdural.",
+          "B": "Correct.",
+          "C": "Aneurysmal SAH.",
+          "D": "Immediate coma, near-normal CT."
+        },
+        "references": [
+          {
+            "source": "Brain Trauma Foundation: Surgical management of acute epidural hematomas, 2006"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tbi",
+        "imaging"
+      ],
+      "teaches": [
+        "b-tbi-lesions",
+        "b-tbi-edh-image"
+      ]
+    },
+    {
+      "id": "q-tbi-ccthr",
+      "stem": "A 68-year-old man tripped on a step and hit his head. He was briefly confused but now has a GCS of 15, has not vomited and has no signs of a skull fracture. He takes no blood thinners. Under the Canadian CT Head Rule, does he need a CT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: his GCS is 15 and he has no other risk factor"
+        },
+        {
+          "key": "B",
+          "text": "Yes: his age alone is a high-risk factor"
+        },
+        {
+          "key": "C",
+          "text": "Only if he develops a headache"
+        },
+        {
+          "key": "D",
+          "text": "Yes, but only a skull X-ray"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal GCS feels reassuring, but age 65 or over is itself a high-risk factor.",
+          "C": "Headache is not part of the rule; age already decides it.",
+          "D": "Skull X-rays miss intracranial bleeding; CT is the test."
+        },
+        "whyRight": "He qualifies for the rule (confusion after injury, GCS 13 to 15), and age 65 or over is a high-risk finding. He needs a CT.",
+        "memoryCues": [
+          "65 or over after a head injury with confusion or LOC: CT."
+        ],
+        "allOptions": {
+          "A": "Ignores age.",
+          "B": "Correct.",
+          "C": "Not a rule finding.",
+          "D": "Wrong test."
+        },
+        "references": [
+          {
+            "source": "Canadian CT Head Rule (Stiell et al., Lancet 2001)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tbi",
+        "imaging"
+      ],
+      "teaches": [
+        "b-tbi-ccthr-table"
+      ]
+    },
+    {
+      "id": "q-tbi-anticoag",
+      "stem": "A 74-year-old woman on apixaban for atrial fibrillation bumped her forehead on a cupboard. No loss of consciousness, no amnesia, no vomiting, GCS 15. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discharge with head-injury advice, as she has no risk factors"
+        },
+        {
+          "key": "B",
+          "text": "CT head within 8 hours of the injury"
+        },
+        {
+          "key": "C",
+          "text": "Stop apixaban for a week and review"
+        },
+        {
+          "key": "D",
+          "text": "Observe for 24 hours without imaging"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is well and has no Canadian rule finding, but the rule excludes anticoagulated patients, who bleed late.",
+          "C": "Stopping the drug feels protective, but it misses a bleed that may already be there and raises stroke risk.",
+          "D": "Observation helps, but it does not replace imaging in a patient whose bleed could be silent."
+        },
+        "whyRight": "NICE advises considering a CT head within 8 hours for anyone on an anticoagulant after a head injury, even without other risk factors. In an older patient on a DOAC the balance favours the scan.",
+        "memoryCues": [
+          "Blood thinner plus head knock: CT."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Misses a bleed.",
+          "D": "Not enough alone."
+        },
+        "references": [
+          {
+            "source": "NICE guideline NG232: head injury, 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tbi",
+        "anticoagulation"
+      ],
+      "teaches": [
+        "b-tbi-anticoag-trap"
+      ]
+    },
+    {
+      "id": "q-tbi-rtp",
+      "stem": "A 17-year-old footballer was concussed on Saturday. By Monday he has no symptoms at rest. He wants to play in Friday's match. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He can play on Friday because he has no symptoms"
+        },
+        {
+          "key": "B",
+          "text": "Start the graded return, a step at least every 24 hours, with medical clearance before full contact; Friday is unlikely"
+        },
+        {
+          "key": "C",
+          "text": "Strict rest in a dark room for two weeks, then play"
+        },
+        {
+          "key": "D",
+          "text": "A CT scan; if normal, he can play"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Feeling well at rest feels like recovery, but symptoms often return with exertion, and a teenager is at risk of a second impact.",
+          "C": "Long dark-room rest was the old advice; after 24 to 48 hours, light activity speeds recovery.",
+          "D": "A normal CT is expected in concussion and says nothing about readiness to play."
+        },
+        "whyRight": "He moves up one step at a time, at least 24 hours apart, and needs medical clearance before full-contact practice. Six steps in four days is not possible, and the full return usually takes about a month.",
+        "memoryCues": [
+          "Concussion: steps of 24 hours, cleared before contact."
+        ],
+        "allOptions": {
+          "A": "Too soon.",
+          "B": "Correct.",
+          "C": "Outdated and slower.",
+          "D": "CT is normal in concussion."
+        },
+        "references": [
+          {
+            "source": "Consensus statement on concussion in sport, Amsterdam 2022 (Br J Sports Med 2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tbi",
+        "concussion",
+        "sports"
+      ],
+      "teaches": [
+        "b-tbi-rtp",
+        "b-tbi-rtp-trap"
+      ]
+    },
+    {
+      "id": "q-tbi-same-day",
+      "stem": "During a college rugby match, a player is dazed after a tackle, holds his head and is slow to answer the physio. Five minutes later he says he feels fine and wants to go back on. What is the right decision?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Let him return if he passes a quick memory test"
+        },
+        {
+          "key": "B",
+          "text": "Remove him from play for the rest of the day and assess him for concussion"
+        },
+        {
+          "key": "C",
+          "text": "Let him return after 15 minutes of rest"
+        },
+        {
+          "key": "D",
+          "text": "Let him return if he did not lose consciousness"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A sideline memory test helps assessment, but passing it does not clear a player on the day.",
+          "C": "Rest feels like enough, but symptoms of concussion can evolve over hours.",
+          "D": "Most concussions happen without loss of consciousness."
+        },
+        "whyRight": "Any suspected concussion means removal from play with no return on the same day. Assess him with the SCAT6 and watch for red flags.",
+        "memoryCues": [
+          "If in doubt, sit them out."
+        ],
+        "allOptions": {
+          "A": "Never clears on the day.",
+          "B": "Correct.",
+          "C": "Not on the same day.",
+          "D": "LOC not needed for concussion."
+        },
+        "references": [
+          {
+            "source": "Consensus statement on concussion in sport, Amsterdam 2022 (Br J Sports Med 2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tbi",
+        "concussion",
+        "sports"
+      ],
+      "teaches": [
+        "b-tbi-same-day",
+        "b-tbi-concussion"
+      ]
+    },
+    {
+      "id": "q-tbi-txa",
+      "stem": "A 35-year-old man with a GCS of 11 after a road crash arrives 90 minutes after injury. CT shows small contusions and traumatic subarachnoid blood. He has no other bleeding. Which treatment, given now, lowers his risk of death from the head injury?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tranexamic acid 1 g IV over 10 minutes, then 1 g over 8 hours"
+        },
+        {
+          "key": "B",
+          "text": "Methylprednisolone in high dose"
+        },
+        {
+          "key": "C",
+          "text": "Prophylactic hyperventilation to PaCO2 25 mmHg"
+        },
+        {
+          "key": "D",
+          "text": "Prophylactic hypothermia to 33 degrees"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids reduce swelling around tumours, but in TBI they increased mortality.",
+          "C": "Lowering CO2 shrinks the brain for a while but causes ischaemia; it is not used as prophylaxis.",
+          "D": "Cooling sounds protective, but prophylactic hypothermia did not improve outcome in TBI."
+        },
+        "whyRight": "In CRASH-3, tranexamic acid within 3 hours reduced head injury-related death in mild to moderate TBI. He is at 90 minutes with a GCS of 11.",
+        "memoryCues": [
+          "TBI within 3 hours, GCS 9 to 15: TXA."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Harmful (CRASH).",
+          "C": "Causes ischaemia.",
+          "D": "No benefit."
+        },
+        "references": [
+          {
+            "source": "CRASH-3 trial collaborators. Lancet 2019;394:1713-23"
+          },
+          {
+            "source": "Brain Trauma Foundation guidelines, 4th edition, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tbi",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-tbi-crash3",
+        "b-tbi-txa-pearl"
+      ]
+    },
+    {
+      "id": "q-tbi-steroids",
+      "stem": "A resident suggests high-dose dexamethasone for a patient with severe TBI and diffuse brain swelling on CT, \"as for a brain tumour\". What is the evidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Steroids reduce ICP and improve outcome in TBI"
+        },
+        {
+          "key": "B",
+          "text": "Steroids are not recommended; in a large trial they increased mortality"
+        },
+        {
+          "key": "C",
+          "text": "Steroids help only if given within 1 hour"
+        },
+        {
+          "key": "D",
+          "text": "Steroids help diffuse axonal injury but not contusions"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroids do reduce vasogenic oedema around tumours, but TBI swelling is mostly cytotoxic, and the trial showed harm.",
+          "C": "Timing matters for TXA, not steroids; early steroids still raised mortality.",
+          "D": "No subgroup of TBI benefits from steroids."
+        },
+        "whyRight": "The CRASH trial of methylprednisolone in about 10,000 patients with TBI showed higher mortality. BTF 2016 recommends against steroids.",
+        "memoryCues": [
+          "TBI: no steroids."
+        ],
+        "allOptions": {
+          "A": "Wrong; harm shown.",
+          "B": "Correct.",
+          "C": "No time window.",
+          "D": "No subgroup benefits."
+        },
+        "references": [
+          {
+            "source": "CRASH trial collaborators. Lancet 2004;364:1321-8"
+          },
+          {
+            "source": "Brain Trauma Foundation guidelines, 4th edition, 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tbi",
+        "pharmacology"
+      ],
+      "teaches": [
+        "b-tbi-btf"
+      ]
+    },
+    {
+      "id": "q-tbi-hypotension",
+      "stem": "A 55-year-old with severe TBI after a two-wheeler crash has a blood pressure of 92/60 mmHg and an SpO2 of 88% on arrival. Why do these numbers matter so much?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are expected after head injury and settle on their own"
+        },
+        {
+          "key": "B",
+          "text": "Each episode of hypotension or hypoxia roughly doubles the risk of death after severe TBI, so both are corrected at once"
+        },
+        {
+          "key": "C",
+          "text": "Low blood pressure protects against brain swelling"
+        },
+        {
+          "key": "D",
+          "text": "They matter only if the ICP is above 22 mmHg"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Isolated head injury rarely causes hypotension; look for bleeding elsewhere and correct it.",
+          "C": "Lower pressure feels like less bleeding, but it lowers cerebral perfusion and adds ischaemia.",
+          "D": "Hypoxia and hypotension harm the brain whatever the ICP."
+        },
+        "whyRight": "Hypoxia and hypotension are the main causes of secondary brain injury. BTF 2016 sets a systolic target of at least 100 mmHg at ages 50 to 69 and an SpO2 of 90% or more.",
+        "memoryCues": [
+          "Severe TBI: no hypoxia, no hypotension."
+        ],
+        "allOptions": {
+          "A": "Not expected; find the cause.",
+          "B": "Correct.",
+          "C": "Lowers perfusion.",
+          "D": "Harm is independent of ICP."
+        },
+        "references": [
+          {
+            "source": "Brain Trauma Foundation guidelines, 4th edition, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tbi",
+        "resuscitation"
+      ],
+      "teaches": [
+        "b-tbi-primary",
+        "b-tbi-first",
+        "b-tbi-btf"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tbi-secondary",
+      "front": "Two main causes of secondary brain injury?",
+      "back": "Hypoxia and hypotension; each roughly doubles mortality after severe TBI.",
+      "sourceBlockId": "b-tbi-primary",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-gcs-motor",
+      "front": "GCS motor scores 1 to 6?",
+      "back": "1 none, 2 extension, 3 abnormal flexion, 4 withdrawal, 5 localises, 6 obeys.",
+      "sourceBlockId": "b-tbi-gcs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-edh",
+      "front": "Extradural haematoma: vessel, shape, story?",
+      "back": "Middle meningeal artery; biconvex, does not cross sutures; lucid interval.",
+      "sourceBlockId": "b-tbi-lesions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-sdh",
+      "front": "Subdural haematoma: vessel and shape?",
+      "back": "Bridging veins; crescent, crosses sutures; elderly, alcohol, anticoagulants.",
+      "sourceBlockId": "b-tbi-lesions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-uncal",
+      "front": "Uncal herniation sign?",
+      "back": "Dilated unreactive pupil on the side of the mass (third nerve), falling GCS.",
+      "sourceBlockId": "b-tbi-herniation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-ccthr-high",
+      "front": "Canadian CT Head Rule high-risk findings?",
+      "back": "GCS below 15 at 2 h; suspected open or depressed fracture; basal skull fracture signs; 2 or more vomits; age 65 or over.",
+      "sourceBlockId": "b-tbi-ccthr-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-ccthr-medium",
+      "front": "Canadian CT Head Rule medium-risk findings?",
+      "back": "Retrograde amnesia over 30 minutes; dangerous mechanism (pedestrian hit, ejected, fall over 3 ft or 5 stairs).",
+      "sourceBlockId": "b-tbi-ccthr-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-anticoag",
+      "front": "Head injury on an anticoagulant, otherwise well?",
+      "back": "Consider CT within 8 hours (NICE NG232), also for antiplatelets other than aspirin alone; reverse if bleeding.",
+      "sourceBlockId": "b-tbi-anticoag-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-concussion",
+      "front": "Does concussion need loss of consciousness?",
+      "back": "No; most concussions have none. Imaging is normal.",
+      "sourceBlockId": "b-tbi-concussion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-same-day",
+      "front": "Suspected concussion in a match?",
+      "back": "Remove from play; no return the same day.",
+      "sourceBlockId": "b-tbi-same-day",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-rtp",
+      "front": "Graded return to sport?",
+      "back": "6 steps, at least 24 hours each; medical clearance before full contact; return to learn first.",
+      "sourceBlockId": "b-tbi-rtp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-ppcs",
+      "front": "Persisting post-concussive symptoms: when?",
+      "back": "Symptoms beyond 4 weeks.",
+      "sourceBlockId": "b-tbi-rest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-btf-numbers",
+      "front": "BTF 2016 key numbers?",
+      "back": "Treat ICP above 22 mmHg; CPP 60 to 70; SBP at least 100 (50 to 69 y) or 110 (15 to 49, over 70).",
+      "sourceBlockId": "b-tbi-btf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-no",
+      "front": "Three things not to do in severe TBI?",
+      "back": "Steroids, prophylactic hyperventilation, prophylactic hypothermia.",
+      "sourceBlockId": "b-tbi-btf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-txa",
+      "front": "CRASH-3 tranexamic acid?",
+      "back": "1 g IV over 10 min then 1 g over 8 h, within 3 hours; reduces head injury death in GCS 9 to 15.",
+      "sourceBlockId": "b-tbi-txa-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-rescue",
+      "front": "RESCUE-ICP result?",
+      "back": "Last-tier craniectomy lowers death but leaves more survivors severely disabled.",
+      "sourceBlockId": "b-tbi-icp-ref",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbi-india",
+      "front": "Leading cause of TBI in India, and the commonest road victim?",
+      "back": "Road traffic crashes; two-wheeler riders.",
+      "sourceBlockId": "b-tbi-india",
+      "kind": "manual"
+    }
+  ]
+}

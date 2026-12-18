@@ -1,0 +1,2220 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cshock-scai",
+    "title": "Cardiogenic shock: stage it, open the artery, support the pump",
+    "book": "harrisons-21e",
+    "chapter": 305,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Cardiogenic shock",
+      "SCAI shock stages",
+      "Cardiac power output",
+      "DanGer Shock",
+      "ECLS-SHOCK",
+      "Impella",
+      "Intra-aortic balloon pump",
+      "VA-ECMO in shock"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2250,
+      "to": 2256
+    },
+    "guidelines": [
+      "SCAI SHOCK Stage Classification Expert Consensus Update (2022)",
+      "ESC 2023 Guidelines for the management of acute coronary syndromes",
+      "2025 ACC/AHA ACS guideline",
+      "ESC 2021 Guidelines for heart failure (2023 focused update)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-cshock-stage",
+    "q-cshock-pressor"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cshock-what",
+      "level": 1,
+      "text": "What cardiogenic shock is, and why it spirals",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-def",
+      "content": [
+        {
+          "text": "Cardiogenic shock",
+          "bold": true
+        },
+        {
+          "text": " is a failing heart that cannot keep the organs perfused, although the circuit holds enough volume. The bedside definition has three parts: a "
+        },
+        {
+          "text": "systolic pressure below 90 mmHg for 30 minutes or more",
+          "bold": true
+        },
+        {
+          "text": " (or vasopressors needed to hold it there); "
+        },
+        {
+          "text": "signs of poor perfusion",
+          "bold": true
+        },
+        {
+          "text": " such as cold, clammy limbs, confusion, urine below 30 mL an hour or a lactate above 2 mmol/L; and "
+        },
+        {
+          "text": "high filling pressures",
+          "bold": true
+        },
+        {
+          "text": ", shown by crackles, a raised JVP or a high wedge pressure. When it is measured, the cardiac index is below 2.2 L/min/m2 on support, or below 1.8 without it, with a pulmonary capillary wedge pressure above 15 to 18 mmHg."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cshock-causes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ami",
+          "text": [
+            {
+              "text": "Acute MI with LV failure:",
+              "bold": true
+            },
+            {
+              "text": " the classic cause. A large, usually anterior, infarct or a smaller one on top of old damage; about 40% or more of the LV muscle is lost."
+            }
+          ]
+        },
+        {
+          "id": "i-hf",
+          "text": [
+            {
+              "text": "Decompensated chronic heart failure:",
+              "bold": true
+            },
+            {
+              "text": " now at least as common as MI as a cause of shock in cardiac intensive care units."
+            }
+          ]
+        },
+        {
+          "id": "i-mech",
+          "text": [
+            {
+              "text": "Mechanical complications of MI:",
+              "bold": true
+            },
+            {
+              "text": " papillary muscle rupture, ventricular septal rupture, free wall rupture (taught in the STEMI complications note)."
+            }
+          ]
+        },
+        {
+          "id": "i-rv",
+          "text": [
+            {
+              "text": "Right ventricular failure:",
+              "bold": true
+            },
+            {
+              "text": " RV infarction, massive pulmonary embolism, decompensated pulmonary hypertension."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Other:",
+              "bold": true
+            },
+            {
+              "text": " fulminant myocarditis, takotsubo syndrome, acute valve failure (endocarditis, prosthetic valve thrombosis), severe aortic stenosis, tachy- or bradyarrhythmia, myocardial depression after cardiac surgery or cardiac arrest, drug toxicity (beta-blocker, calcium channel blocker)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-spiral",
+      "content": [
+        {
+          "text": "The danger is a "
+        },
+        {
+          "text": "downward spiral",
+          "bold": true
+        },
+        {
+          "text": ". Low output lowers the aortic pressure, so coronary perfusion falls and the ischaemic heart pumps even less. The body clamps down: sympathetic drive and vasoconstriction raise afterload, salt and water retention raise the filling pressures, and the lungs fill. Many patients then add a "
+        },
+        {
+          "text": "systemic inflammatory response",
+          "bold": true
+        },
+        {
+          "text": ": cytokines and nitric oxide dilate the vessels, so the resistance that should be high is inappropriately normal or low, and vasopressors are needed. "
+        },
+        {
+          "text": "Lactate, kidney failure and acidosis",
+          "bold": true
+        },
+        {
+          "text": " follow, and acidosis itself depresses the myocardium."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cshock-normotensive",
+      "content": [
+        {
+          "text": "Shock is perfusion, not pressure.",
+          "bold": true
+        },
+        {
+          "text": " A patient with a systolic pressure of 100 mmHg who is cold, confused and anuric, with a rising lactate, is in shock: vasoconstriction is holding the pressure up. Call it early, while it can still be reversed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-epi",
+      "content": [
+        {
+          "text": "Shock complicates about "
+        },
+        {
+          "text": "5 to 10% of acute MIs",
+          "bold": true
+        },
+        {
+          "text": " and still kills "
+        },
+        {
+          "text": "40 to 50%",
+          "bold": true
+        },
+        {
+          "text": " of those patients, most within the first days. In the SHOCK registry, most patients were not in shock on arrival: shock developed "
+        },
+        {
+          "text": "hours after admission",
+          "bold": true
+        },
+        {
+          "text": ", which gives a window to spot the patient who is sliding. Risk is higher with older age, diabetes, previous infarction, an anterior infarct, and a fast heart rate or low pressure at presentation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-def",
+      "questionId": "q-cshock-def"
+    },
+    {
+      "type": "india",
+      "id": "b-cshock-india",
+      "content": [
+        {
+          "text": "In India the patient with shock after MI is often "
+        },
+        {
+          "text": "younger",
+          "bold": true
+        },
+        {
+          "text": " and reaches care "
+        },
+        {
+          "text": "later",
+          "bold": true
+        },
+        {
+          "text": ". Registries of acute coronary syndrome in India (CREATE, Kerala ACS) found long delays from pain to hospital and low use of primary PCI, especially in poorer patients, so many arrive already in shock or develop it after missing timely reperfusion. Cath labs, intensive care beds and mechanical support are concentrated in cities. Every doctor should know the signs of a heart that is failing, start a vasopressor safely, and "
+        },
+        {
+          "text": "transfer early to a PCI centre",
+          "bold": true
+        },
+        {
+          "text": ": the artery still needs to be opened."
+        }
+      ],
+      "sources": [
+        "Xavier D et al. CREATE registry. Lancet 2008",
+        "Mohanan PP et al. Kerala ACS Registry. Eur Heart J 2013"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-spiral",
+      "questionId": "q-cshock-spiral"
+    },
+    {
+      "type": "heading",
+      "id": "h-cshock-stage",
+      "level": 1,
+      "text": "Stage it: SCAI stages and the numbers that matter",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-scai-intro",
+      "content": [
+        {
+          "text": "The Society for Cardiovascular Angiography and Interventions (SCAI) gave shock "
+        },
+        {
+          "text": "five stages, A to E",
+          "bold": true
+        },
+        {
+          "text": ", like a cancer stage. Each stage is defined by three things: the "
+        },
+        {
+          "text": "physical examination",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "biochemical markers",
+          "bold": true
+        },
+        {
+          "text": " (lactate, kidney and liver function) and "
+        },
+        {
+          "text": "haemodynamics",
+          "bold": true
+        },
+        {
+          "text": " (pressure, output, filling). The stage is set when the patient is first seen and is "
+        },
+        {
+          "text": "re-staged as the patient responds",
+          "bold": true
+        },
+        {
+          "text": ", because the direction of travel matters as much as the stage. In-hospital death rises steeply with each stage in every cohort tested."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cshock-scai-table",
+      "caption": "SCAI shock stages (2022 update): what each looks like",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Name",
+        "What the patient looks like",
+        "Markers and haemodynamics"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            [
+              {
+                "text": "A"
+              }
+            ],
+            [
+              {
+                "text": "At risk"
+              }
+            ],
+            [
+              {
+                "text": "Not in shock yet, but at risk: a large acute MI, or acute or chronic heart failure. Warm, well perfused."
+              }
+            ],
+            [
+              {
+                "text": "Normal lactate; normal pressure."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "B"
+              }
+            ],
+            [
+              {
+                "text": "Beginning (pre-shock)"
+              }
+            ],
+            [
+              {
+                "text": "Hypotension or tachycardia "
+              },
+              {
+                "text": "without",
+                "bold": true
+              },
+              {
+                "text": " hypoperfusion. Warm limbs, mental state normal."
+              }
+            ],
+            [
+              {
+                "text": "Systolic below 90 mmHg or MAP below 60, or a fall of more than 30 mmHg from baseline; lactate below 2 mmol/L."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "C"
+              }
+            ],
+            [
+              {
+                "text": "Classic"
+              }
+            ],
+            [
+              {
+                "text": "Hypoperfusion",
+                "bold": true
+              },
+              {
+                "text": " that needs one intervention beyond fluid: one vasopressor, an inotrope or mechanical support. Cold, clammy, oliguric, confused."
+              }
+            ],
+            [
+              {
+                "text": "Lactate 2 mmol/L or more; rising creatinine; cardiac index below 2.2; wedge above 15."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "D"
+              }
+            ],
+            [
+              {
+                "text": "Deteriorating"
+              }
+            ],
+            [
+              {
+                "text": "Classic shock that is "
+              },
+              {
+                "text": "not responding",
+                "bold": true
+              },
+              {
+                "text": " to the first measures: worsening perfusion or escalating support after about 30 minutes."
+              }
+            ],
+            [
+              {
+                "text": "Lactate persistently above 2 or rising; a second drug or a device needed."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            [
+              {
+                "text": "E"
+              }
+            ],
+            [
+              {
+                "text": "Extremis"
+              }
+            ],
+            [
+              {
+                "text": "Circulatory collapse",
+                "bold": true
+              },
+              {
+                "text": ": refractory arrest, CPR in progress, or several drugs and devices failing."
+              }
+            ],
+            [
+              {
+                "text": "Lactate often above 8 mmol/L; pH below 7.2; pressure held only by CPR or ECMO."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-modifiers",
+      "content": [
+        {
+          "text": "Two modifiers are added to the letter. "
+        },
+        {
+          "text": "Cardiac arrest",
+          "bold": true
+        },
+        {
+          "text": " is marked (for example C with arrest), and the 2022 update asks whether the patient is "
+        },
+        {
+          "text": "comatose after the arrest",
+          "bold": true
+        },
+        {
+          "text": ", because brain injury, not the heart, then decides much of the outcome. "
+        },
+        {
+          "text": "Age and frailty",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "cause",
+          "bold": true
+        },
+        {
+          "text": " (acute MI or chronic heart failure) and the "
+        },
+        {
+          "text": "phenotype",
+          "bold": true
+        },
+        {
+          "text": " are noted next to the stage, since the same stage carries a different risk in each."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cshock-bp-trap",
+      "title": "Where people go wrong: staging by the blood pressure",
+      "content": [
+        {
+          "text": "A normal pressure feels reassuring, so a cold, oliguric patient on a high dose of noradrenaline is filed as stable. But SCAI stages "
+        },
+        {
+          "text": "perfusion and the support needed to keep it",
+          "bold": true
+        },
+        {
+          "text": ", not the number on the monitor. One rising lactate on noradrenaline alone is stage C; the same lactate despite a second drug is D. Equally, a patient with a systolic of 85 mmHg who is warm and passing urine is "
+        },
+        {
+          "text": "B, not C",
+          "bold": true
+        },
+        {
+          "text": ": hypotension alone is pre-shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-pac",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "pulmonary artery catheter",
+          "bold": true
+        },
+        {
+          "text": " (Swan-Ganz) measures what the examination only guesses: right atrial pressure, wedge pressure, cardiac output and mixed venous saturation. Observational data link early catheter use in cardiogenic shock with better survival, and guidelines advise it when the diagnosis or the response is unclear and before mechanical support is chosen. From its numbers come two indices worth knowing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-stage",
+      "questionId": "q-cshock-stage"
+    },
+    {
+      "type": "table",
+      "id": "b-cshock-indices",
+      "caption": "Haemodynamic indices that guide treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Index",
+        "How to work it out",
+        "What it tells you"
+      ],
+      "rows": [
+        {
+          "id": "r-cpo",
+          "cells": [
+            [
+              {
+                "text": "Cardiac power output (CPO)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "MAP x cardiac output / 451 (watts)"
+              }
+            ],
+            [
+              {
+                "text": "The heart's pumping power, and the strongest haemodynamic predictor of in-hospital death in the SHOCK trial registry. "
+              },
+              {
+                "text": "Below about 0.6 W",
+                "bold": true
+              },
+              {
+                "text": " marks a high risk of death."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-papi",
+          "cells": [
+            [
+              {
+                "text": "Pulmonary artery pulsatility index (PAPi)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "(PA systolic minus PA diastolic) / right atrial pressure"
+              }
+            ],
+            [
+              {
+                "text": "Right ventricular function. "
+              },
+              {
+                "text": "Below about 1.0",
+                "bold": true
+              },
+              {
+                "text": " in shock points to RV failure, which a left-sided pump will not fix."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rapw",
+          "cells": [
+            [
+              {
+                "text": "RA to wedge ratio",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Right atrial pressure / wedge pressure"
+              }
+            ],
+            [
+              {
+                "text": "Above about 0.6 to 0.8 means the right side is failing out of proportion to the left."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-svo2",
+          "cells": [
+            [
+              {
+                "text": "Mixed venous saturation (SvO2)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Measured from the PA catheter tip"
+              }
+            ],
+            [
+              {
+                "text": "Low (below about 60%) when output is too low for demand; rises as output improves."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-phenotypes",
+      "content": [
+        {
+          "text": "The numbers sort patients into "
+        },
+        {
+          "text": "phenotypes",
+          "bold": true
+        },
+        {
+          "text": " that change treatment. "
+        },
+        {
+          "text": "LV-dominant",
+          "bold": true
+        },
+        {
+          "text": " shock has a high wedge with a normal RA pressure: give pressure, output and LV unloading. "
+        },
+        {
+          "text": "RV-dominant",
+          "bold": true
+        },
+        {
+          "text": " shock has a high RA pressure with a normal or low wedge and clear lungs: keep the systemic pressure up, avoid overfilling, lower pulmonary resistance, and consider an RV device. "
+        },
+        {
+          "text": "Biventricular",
+          "bold": true
+        },
+        {
+          "text": " shock has both high and the worst outcome. A fourth group is "
+        },
+        {
+          "text": "normotensive",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "euvolaemic",
+          "bold": true
+        },
+        {
+          "text": " (cold and dry), and some are "
+        },
+        {
+          "text": "vasoplegic",
+          "bold": true
+        },
+        {
+          "text": " (warm, low resistance) from added inflammation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-cpo",
+      "questionId": "q-cshock-cpo"
+    },
+    {
+      "type": "heading",
+      "id": "h-cshock-treat",
+      "level": 1,
+      "text": "Treat: open the artery, then pressure and output",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-revasc",
+      "content": [
+        {
+          "text": "When an acute MI causes shock, "
+        },
+        {
+          "text": "coronary angiography and revascularisation come first, whatever the time since onset",
+          "bold": true
+        },
+        {
+          "text": ". In the SHOCK trial, early revascularisation (mostly PCI, some bypass surgery) did not lower death significantly at 30 days, but by 6 months "
+        },
+        {
+          "text": "13 more patients in every 100 were alive",
+          "bold": true
+        },
+        {
+          "text": ", and the gain lasted for years. Treat the "
+        },
+        {
+          "text": "culprit lesion only",
+          "bold": true
+        },
+        {
+          "text": " at the first sitting: CULPRIT-SHOCK showed less death or dialysis at 30 days than immediate multivessel PCI (taught in the STEMI complications note). If PCI is far away, fibrinolyse and transfer. Bypass surgery is for anatomy PCI cannot treat, or a mechanical complication."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cshock-echo-pearl",
+      "content": [
+        {
+          "text": "Echo every shocked patient at once.",
+          "bold": true
+        },
+        {
+          "text": " A ruptured papillary muscle, a septal rupture, tamponade or a dilated right ventricle each needs a different treatment, and none of them is helped by a stronger inotrope."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-revasc",
+      "questionId": "q-cshock-revasc"
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-pressor",
+      "content": [
+        {
+          "text": "Drugs buy time; none has been shown to save lives. Aim for a "
+        },
+        {
+          "text": "MAP of about 65 mmHg",
+          "bold": true
+        },
+        {
+          "text": " with improving perfusion, not a normal pressure. "
+        },
+        {
+          "text": "Noradrenaline (norepinephrine) is the first vasopressor",
+          "bold": true
+        },
+        {
+          "text": ": in SOAP II, dopamine caused more arrhythmias overall and, in the cardiogenic shock subgroup, more deaths. When output stays low despite an adequate pressure, add an "
+        },
+        {
+          "text": "inotrope",
+          "bold": true
+        },
+        {
+          "text": ": dobutamine or milrinone. The DOREMI trial found "
+        },
+        {
+          "text": "no difference",
+          "bold": true
+        },
+        {
+          "text": " in outcome between milrinone and dobutamine, so choose by the patient: milrinone works despite a beta-blocker but lowers pressure and builds up in kidney failure. Levosimendan has not shown a survival gain. Doses are in the shock resuscitation note."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cshock-adrenaline-trap",
+      "title": "Where people go wrong: adrenaline as the first drug",
+      "content": [
+        {
+          "text": "Adrenaline raises both pressure and output, so it looks like the ideal single drug. In infarct-related shock it was compared with noradrenaline in the OptimaCC trial, which was "
+        },
+        {
+          "text": "stopped early for more refractory shock",
+          "bold": true
+        },
+        {
+          "text": " with adrenaline, with more tachycardia and lactic acidosis; pooled data link it with higher death in cardiogenic shock. "
+        },
+        {
+          "text": "Noradrenaline first, then an inotrope",
+          "bold": true
+        },
+        {
+          "text": " for output. Dopamine is avoided for the same reason."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cshock-support",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-volume",
+          "text": [
+            {
+              "text": "Fluids:",
+              "bold": true
+            },
+            {
+              "text": " only if filling is low (a cold, dry patient, RV infarction with a low RA pressure). Most cardiogenic shock is already wet; extra fluid worsens oedema."
+            }
+          ]
+        },
+        {
+          "id": "i-vent",
+          "text": [
+            {
+              "text": "Ventilation:",
+              "bold": true
+            },
+            {
+              "text": " intubate for hypoxaemia, exhaustion or coma. Positive pressure lowers LV afterload and helps a wet left heart, but can drop the pressure in RV failure: induce with care."
+            }
+          ]
+        },
+        {
+          "id": "i-rhythm",
+          "text": [
+            {
+              "text": "Rhythm:",
+              "bold": true
+            },
+            {
+              "text": " cardiovert a fast arrhythmia that is driving the shock; pace a slow one. Correct potassium and magnesium."
+            }
+          ]
+        },
+        {
+          "id": "i-kidney",
+          "text": [
+            {
+              "text": "Kidneys and acidosis:",
+              "bold": true
+            },
+            {
+              "text": " treat volume overload and acidosis; start kidney replacement when needed. Avoid nephrotoxins."
+            }
+          ]
+        },
+        {
+          "id": "i-stopdrugs",
+          "text": [
+            {
+              "text": "Stop",
+              "bold": true
+            },
+            {
+              "text": " beta-blockers, ACE inhibitors, ARNI, SGLT2 inhibitors and other vasodilators until the patient is out of shock."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-pressor",
+      "questionId": "q-cshock-pressor"
+    },
+    {
+      "type": "heading",
+      "id": "h-cshock-mcs",
+      "level": 1,
+      "text": "Mechanical support and the shock team",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-mcs-intro",
+      "content": [
+        {
+          "text": "When drugs and an open artery are not enough, "
+        },
+        {
+          "text": "temporary mechanical circulatory support",
+          "bold": true
+        },
+        {
+          "text": " can take over part of the work. The devices differ in how much flow they give and which side they support. Each also brings harm: "
+        },
+        {
+          "text": "bleeding, limb ischaemia, haemolysis, stroke and infection",
+          "bold": true
+        },
+        {
+          "text": " from large arterial cannulas. The question is never whether a device can raise the pressure, but whether it lets more patients leave hospital alive."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cshock-devices",
+      "caption": "Temporary mechanical support devices",
+      "rowHeaders": true,
+      "columns": [
+        "Device",
+        "How it works",
+        "Flow added",
+        "What the trials show"
+      ],
+      "rows": [
+        {
+          "id": "r-iabp",
+          "cells": [
+            [
+              {
+                "text": "Intra-aortic balloon pump (IABP)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A balloon in the descending aorta inflates in diastole (more coronary flow) and deflates in systole (less afterload)"
+              }
+            ],
+            [
+              {
+                "text": "About 0.5 L/min"
+              }
+            ],
+            [
+              {
+                "text": "IABP-SHOCK II",
+                "bold": true
+              },
+              {
+                "text": ": no fall in death at 30 days, 1 year or 6 years. Not routine. Still bridges a mechanical complication to surgery."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mfp",
+          "cells": [
+            [
+              {
+                "text": "Microaxial flow pump",
+                "bold": true
+              },
+              {
+                "text": " (Impella)"
+              }
+            ],
+            [
+              {
+                "text": "A catheter pump across the aortic valve moves blood from the LV into the aorta: unloads the LV"
+              }
+            ],
+            [
+              {
+                "text": "About 2.5 to 5 L/min, by model"
+              }
+            ],
+            [
+              {
+                "text": "DanGer Shock",
+                "bold": true
+              },
+              {
+                "text": ": lower death at 180 days in selected STEMI shock, with more bleeding, limb ischaemia and kidney failure."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ecmo",
+          "cells": [
+            [
+              {
+                "text": "Veno-arterial ECMO",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Drains venous blood, oxygenates it, returns it into an artery: supports heart and lungs"
+              }
+            ],
+            [
+              {
+                "text": "Up to 4 to 6 L/min"
+              }
+            ],
+            [
+              {
+                "text": "ECLS-SHOCK",
+                "bold": true
+              },
+              {
+                "text": ": no fall in death at 30 days in infarct shock, with more bleeding and vascular complications. Raises LV afterload."
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rvad",
+          "cells": [
+            [
+              {
+                "text": "Right-sided devices",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "A pump or cannula from the RA or a vein to the pulmonary artery"
+              }
+            ],
+            [
+              {
+                "text": "Varies"
+              }
+            ],
+            [
+              {
+                "text": "For RV-dominant shock; no large randomised trial."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-danger",
+      "content": [
+        {
+          "text": "Read the trials closely, because the patients chosen decide the answer. "
+        },
+        {
+          "text": "DanGer Shock",
+          "bold": true
+        },
+        {
+          "text": " (2024) enrolled patients with "
+        },
+        {
+          "text": "STEMI and shock",
+          "bold": true
+        },
+        {
+          "text": ", a lactate of at least 2.5 mmol/L and a low ejection fraction, and "
+        },
+        {
+          "text": "left out comatose patients after out-of-hospital arrest",
+          "bold": true
+        },
+        {
+          "text": ". The pump lowered death at 180 days from about 59% to 46%, roughly one life saved for every 8 treated, but serious device complications and kidney replacement were more common. "
+        },
+        {
+          "text": "ECLS-SHOCK",
+          "bold": true
+        },
+        {
+          "text": " (2023) took all-comers with infarct shock planned for revascularisation, many after a cardiac arrest, and found VA-ECMO no better than usual care at 30 days, with more bleeding. "
+        },
+        {
+          "text": "IABP-SHOCK II",
+          "bold": true
+        },
+        {
+          "text": " (2012) had already closed the door on the routine balloon pump."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cshock-mcs-pearl",
+      "content": [
+        {
+          "text": "Support is chosen, not reflex.",
+          "bold": true
+        },
+        {
+          "text": " The microaxial pump helps the patient who resembles DanGer Shock: STEMI, LV failure, rising lactate, not comatose after arrest. Routine balloon pump and routine VA-ECMO do not lower death in infarct shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-ecmo-lv",
+      "content": [
+        {
+          "text": "VA-ECMO returns blood into the aorta "
+        },
+        {
+          "text": "against the failing LV",
+          "bold": true
+        },
+        {
+          "text": ". The afterload rises, the aortic valve may stop opening, and the LV distends, the lungs flood and clot can form in the LV. Teams watch for this on echo and "
+        },
+        {
+          "text": "vent the LV",
+          "bold": true
+        },
+        {
+          "text": " with a microaxial pump or an IABP when it occurs. ECMO is still used as a "
+        },
+        {
+          "text": "bridge",
+          "bold": true
+        },
+        {
+          "text": " in extremis (stage E, refractory arrest) and in shock from causes where the heart may recover, such as fulminant myocarditis, while a decision is made."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-danger",
+      "questionId": "q-cshock-danger"
+    },
+    {
+      "type": "text",
+      "id": "b-cshock-team",
+      "content": [
+        {
+          "text": "Many centres now run a "
+        },
+        {
+          "text": "shock team",
+          "bold": true
+        },
+        {
+          "text": ": an interventional cardiologist, a heart failure cardiologist, a cardiac surgeon and an intensivist, called together on one page. The team stages the patient, places a PA catheter, decides on support and "
+        },
+        {
+          "text": "escalates or stops",
+          "bold": true
+        },
+        {
+          "text": " by protocol, and plans the exit: recovery, a durable LV assist device, transplant, or palliation. Observational registries report better survival with such protocols, though no randomised trial has tested them. A hub-and-spoke network moves patients from small hospitals to a centre that can offer every option."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cshock-q-ecmo",
+      "questionId": "q-cshock-ecmo"
+    },
+    {
+      "type": "trap",
+      "id": "b-cshock-device-trap",
+      "title": "Where people go wrong: the device that hides the failure",
+      "content": [
+        {
+          "text": "A device that lifts the MAP to 75 mmHg looks like success. But if the lactate keeps rising and the urine does not come, the patient is still deteriorating (stage D), and a pump on the left will not rescue a failing right ventricle. "
+        },
+        {
+          "text": "Re-stage at 30 to 60 minutes",
+          "bold": true
+        },
+        {
+          "text": ", look at the RA pressure and PAPi, and decide early on the next step or on the limits of care."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cshock-lesson",
+      "title": "Anterior STEMI going into shock",
+      "minutes": 6,
+      "reason": "Shock care is a run of bedside calls: stage the patient, choose the drug, open the artery, then decide on support. Making each call in order teaches it better than reading the trials.",
+      "intro": "Walk one patient from the emergency room to the cath lab, making each call.",
+      "case": [
+        {
+          "text": "A 61-year-old man with "
+        },
+        {
+          "text": "5 hours of chest pain",
+          "bold": true
+        },
+        {
+          "text": " and an "
+        },
+        {
+          "text": "anterior STEMI",
+          "bold": true
+        },
+        {
+          "text": " has a BP of 82/60 mmHg, a pulse of 118, cold clammy hands and crackles to the mid-zones. He is awake and talking."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-stage",
+          "prompt": "His lactate is 4.2 mmol/L and he has passed 10 mL of urine in an hour. Which SCAI stage is he in now?",
+          "adds": [
+            {
+              "text": "Lactate 4.2 mmol/L; urine 10 mL in the last hour."
+            }
+          ],
+          "hint": "Hypotension plus hypoperfusion needing treatment beyond fluid.",
+          "why": [
+            {
+              "text": "Low pressure with "
+            },
+            {
+              "text": "hypoperfusion",
+              "bold": true
+            },
+            {
+              "text": " (cold, oliguric, lactate above 2) that will need a drug: "
+            },
+            {
+              "text": "stage C, classic shock",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-b",
+              "text": "B: beginning shock",
+              "why": "B is hypotension without hypoperfusion; he is cold, oliguric and acidotic."
+            },
+            {
+              "id": "op-c",
+              "text": "C: classic shock",
+              "right": true
+            },
+            {
+              "id": "op-d",
+              "text": "D: deteriorating",
+              "why": "D is failure to respond to the first measures; nothing has been tried yet."
+            },
+            {
+              "id": "op-e",
+              "text": "E: extremis",
+              "why": "E is circulatory collapse or ongoing CPR; he is awake with a pressure."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-drugs",
+          "prompt": "Sort these drugs for him now: give, or avoid?",
+          "hint": "Think pressure first, output next, and what lowers either.",
+          "why": [
+            {
+              "text": "Noradrenaline",
+              "bold": true
+            },
+            {
+              "text": " for pressure and an inotrope for output if needed. Fluid boluses worsen his wet lungs, and nitrates, beta-blockers and dopamine harm a shocked heart."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-give",
+              "label": "Give"
+            },
+            {
+              "id": "bin-avoid",
+              "label": "Avoid"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-nor",
+              "text": "Noradrenaline infusion to a MAP of about 65 mmHg",
+              "bin": "bin-give",
+              "why": "The first vasopressor in cardiogenic shock."
+            },
+            {
+              "id": "it-dobu",
+              "text": "Dobutamine if output stays low once the MAP is reached",
+              "bin": "bin-give",
+              "why": "The inotrope for low output with an adequate pressure."
+            },
+            {
+              "id": "it-fluid",
+              "text": "A 1 L saline bolus",
+              "bin": "bin-avoid",
+              "why": "He is wet: crackles to the mid-zones. Fluid only when filling is low."
+            },
+            {
+              "id": "it-ntg",
+              "text": "IV nitroglycerin for the chest pain",
+              "bin": "bin-avoid",
+              "why": "A vasodilator will drop his pressure further."
+            },
+            {
+              "id": "it-metop",
+              "text": "IV metoprolol for the tachycardia",
+              "bin": "bin-avoid",
+              "why": "The fast rate is holding up his output; a beta-blocker can tip him into collapse."
+            },
+            {
+              "id": "it-dopa",
+              "text": "Dopamine as the first pressor",
+              "bin": "bin-avoid",
+              "why": "More arrhythmias and, in SOAP II's cardiogenic subgroup, more deaths than noradrenaline."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the next steps in order.",
+          "hint": "Find a mechanical cause before the cath lab, then the artery.",
+          "why": [
+            {
+              "text": "Echo first to exclude a mechanical complication, then "
+            },
+            {
+              "text": "immediate angiography and culprit-only PCI",
+              "bold": true
+            },
+            {
+              "text": ", then re-stage once the artery is open."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-echo",
+              "text": "Bedside echo for a mechanical complication or RV failure"
+            },
+            {
+              "id": "o-cath",
+              "text": "Immediate coronary angiography"
+            },
+            {
+              "id": "o-pci",
+              "text": "PCI of the culprit artery only"
+            },
+            {
+              "id": "o-restage",
+              "text": "Re-stage with lactate, urine and haemodynamics"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-device",
+          "prompt": "After culprit PCI on noradrenaline and dobutamine, his lactate is 5.8 and rising. He has not arrested. Echo shows an EF of 20% with a normal RV. Which support has trial evidence for him?",
+          "adds": [
+            {
+              "text": "After PCI: lactate 5.8 mmol/L and rising; EF 20%; RV normal; no cardiac arrest."
+            }
+          ],
+          "hint": "He looks like the patients in the 2024 trial.",
+          "why": [
+            {
+              "text": "STEMI shock with LV failure, a rising lactate and no coma after arrest matches "
+            },
+            {
+              "text": "DanGer Shock",
+              "bold": true
+            },
+            {
+              "text": ": a "
+            },
+            {
+              "text": "microaxial flow pump",
+              "bold": true
+            },
+            {
+              "text": " lowered death at 180 days, at the cost of more complications."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-iabp",
+              "text": "Intra-aortic balloon pump",
+              "why": "IABP-SHOCK II showed no fall in death; it is not routine."
+            },
+            {
+              "id": "op-mfp",
+              "text": "Microaxial flow pump",
+              "right": true
+            },
+            {
+              "id": "op-ecmo",
+              "text": "Routine VA-ECMO",
+              "why": "ECLS-SHOCK showed no fall in death at 30 days and more bleeding."
+            },
+            {
+              "id": "op-adr",
+              "text": "Switch noradrenaline to adrenaline",
+              "why": "Adrenaline caused more refractory shock in OptimaCC."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-rv",
+          "prompt": "A different patient: inferior STEMI with shock, RA pressure 18 mmHg, wedge 10 mmHg, PAPi 0.7, clear lungs. Will a left-sided pump fix this?",
+          "adds": [
+            {
+              "text": "RA 18 mmHg, wedge 10 mmHg, PAPi 0.7, clear lungs."
+            }
+          ],
+          "why": [
+            {
+              "text": "A high RA with a low wedge and PAPi below 1.0 is "
+            },
+            {
+              "text": "RV-dominant shock",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "answer": [
+            {
+              "text": "No.",
+              "bold": true
+            },
+            {
+              "text": " This is RV failure. Open the right coronary, keep the systemic pressure up with noradrenaline, give fluid only if the RA pressure is low, avoid nitrates and high airway pressures, and consider an "
+            },
+            {
+              "text": "RV support device",
+              "bold": true
+            },
+            {
+              "text": " if it persists."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Stage the patient first: hypotension with hypoperfusion (cold, oliguric, lactate above 2) needing a drug is "
+        },
+        {
+          "text": "SCAI stage C",
+          "bold": true
+        },
+        {
+          "text": ". Start "
+        },
+        {
+          "text": "noradrenaline",
+          "bold": true
+        },
+        {
+          "text": " to a MAP of about 65 mmHg and add dobutamine for low output; avoid fluid boluses in a wet patient, nitrates, beta-blockers and dopamine. Echo for a mechanical cause, then "
+        },
+        {
+          "text": "immediate angiography with culprit-only PCI",
+          "bold": true
+        },
+        {
+          "text": ". If the lactate keeps rising after PCI in STEMI shock with LV failure and no coma after arrest, a "
+        },
+        {
+          "text": "microaxial flow pump",
+          "bold": true
+        },
+        {
+          "text": " has trial support (DanGer Shock); routine IABP and routine VA-ECMO do not lower death. A high RA with a low wedge and PAPi below 1.0 means RV-dominant shock, which needs right-sided treatment."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cshock-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Cardiogenic shock: systolic below 90 mmHg for 30 minutes (or pressors), hypoperfusion, high filling pressures; CI below 2.2 on support."
+            }
+          ]
+        },
+        {
+          "id": "p-cause",
+          "text": [
+            {
+              "text": "Acute MI with LV failure is the classic cause; decompensated chronic HF is now as common. Echo for mechanical causes and RV failure."
+            }
+          ]
+        },
+        {
+          "id": "p-spiral",
+          "text": [
+            {
+              "text": "The spiral: low output, low coronary perfusion, more ischaemia; added inflammation can make the vessels dilate."
+            }
+          ]
+        },
+        {
+          "id": "p-scai",
+          "text": [
+            {
+              "text": "SCAI A at risk, B hypotension without hypoperfusion, C hypoperfusion needing treatment, D not responding, E extremis. Mark arrest and coma; re-stage often."
+            }
+          ]
+        },
+        {
+          "id": "p-cpo",
+          "text": [
+            {
+              "text": "CPO = MAP x CO / 451; below 0.6 W predicts death. PAPi below about 1.0 means RV failure."
+            }
+          ]
+        },
+        {
+          "id": "p-revasc",
+          "text": [
+            {
+              "text": "Infarct shock: immediate angiography, culprit-only PCI (SHOCK, CULPRIT-SHOCK)."
+            }
+          ]
+        },
+        {
+          "id": "p-drugs",
+          "text": [
+            {
+              "text": "Noradrenaline first, then dobutamine or milrinone (equal in DOREMI). Not adrenaline (OptimaCC) or dopamine (SOAP II)."
+            }
+          ]
+        },
+        {
+          "id": "p-mcs",
+          "text": [
+            {
+              "text": "IABP-SHOCK II and ECLS-SHOCK: no fall in death. DanGer Shock: microaxial pump lowered death in selected STEMI shock, with more complications."
+            }
+          ]
+        },
+        {
+          "id": "p-team",
+          "text": [
+            {
+              "text": "A shock team stages, measures, supports and plans the exit."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cshock-def",
+      "stem": "A 70-year-old man two days after an anterior MI has a BP of 102/70 mmHg on noradrenaline 0.1 µg/kg/min. His hands are cold, he is newly confused, urine is 15 mL/h and lactate is 3.8 mmol/L. How should his state be described?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not in shock, because his systolic pressure is above 90 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "Cardiogenic shock, because he needs a vasopressor and is hypoperfused"
+        },
+        {
+          "key": "C",
+          "text": "Hypovolaemic shock until a fluid challenge proves otherwise"
+        },
+        {
+          "key": "D",
+          "text": "Septic shock, because shock began after admission"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 90 mmHg cut-off feels decisive. But the definition counts a pressure held up by vasopressors, and his hypoperfusion is obvious.",
+          "C": "Fluid challenges suit a cold, dry patient. After a large anterior MI the likely problem is the pump, and fluid may flood his lungs.",
+          "D": "Shock that begins in hospital is common after MI; the SHOCK registry found most cases develop after admission. Nothing here points to infection."
+        },
+        "whyRight": "He needs a **vasopressor to keep the pressure** and has clear **hypoperfusion** (cold, confused, oliguric, lactate 3.8) after a large MI: that is cardiogenic shock. Shock is defined by perfusion; the pressure is only one clue.",
+        "memoryCues": [
+          "A pressure on pressors still counts as shock.",
+          "Cold, confused, dry nappy, high lactate: perfusion has failed."
+        ],
+        "allOptions": {
+          "A": "Wrong: pressor-supported pressure.",
+          "B": "Correct.",
+          "C": "Wrong: pump failure after MI.",
+          "D": "Wrong: no sign of sepsis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          },
+          {
+            "source": "SCAI SHOCK Stage Classification Expert Consensus Update (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cardiogenic-shock",
+        "definition"
+      ],
+      "teaches": [
+        "b-cshock-def",
+        "b-cshock-normotensive"
+      ]
+    },
+    {
+      "id": "q-cshock-spiral",
+      "stem": "In some patients with cardiogenic shock after MI the systemic vascular resistance is normal or low rather than high. What explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The pulmonary artery catheter was misread"
+        },
+        {
+          "key": "B",
+          "text": "A systemic inflammatory response that dilates the vessels"
+        },
+        {
+          "key": "C",
+          "text": "Excess sympathetic drive"
+        },
+        {
+          "key": "D",
+          "text": "Right ventricular failure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A low resistance in a pump problem does look like an error. But it is a real and recognised finding.",
+          "C": "Sympathetic drive constricts vessels and raises resistance, the opposite of what is seen.",
+          "D": "RV failure raises the RA pressure and lowers left-sided filling; it does not by itself dilate systemic vessels."
+        },
+        "whyRight": "Large infarcts release cytokines and induce nitric oxide, so many patients develop an **inflammatory vasodilatation** on top of pump failure. The resistance is inappropriately low and they need more vasopressor.",
+        "memoryCues": [
+          "Shock after MI can be cold and then vasoplegic.",
+          "Cytokines and nitric oxide open the vessels."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong: raises resistance.",
+          "D": "Wrong: not the mechanism."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cardiogenic-shock",
+        "pathophysiology"
+      ],
+      "teaches": [
+        "b-cshock-spiral"
+      ]
+    },
+    {
+      "id": "q-cshock-stage",
+      "stem": "A woman with acute decompensated heart failure has a BP of 84/56 mmHg. Her hands are warm, she is alert, urine is 60 mL/h and lactate is 1.4 mmol/L. Which SCAI stage fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A"
+        },
+        {
+          "key": "B",
+          "text": "B"
+        },
+        {
+          "key": "C",
+          "text": "C"
+        },
+        {
+          "key": "D",
+          "text": "D"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stage A is at risk with a normal pressure. She is already hypotensive.",
+          "C": "Stage C needs hypoperfusion. She is warm, alert and passing urine with a normal lactate.",
+          "D": "Stage D is failure of the first treatment; nothing has failed yet."
+        },
+        "whyRight": "Hypotension **without hypoperfusion** is **stage B, beginning shock**. It is a warning: treat the cause and watch for the slide into C.",
+        "memoryCues": [
+          "B is a low pressure with a warm, well-perfused patient.",
+          "C begins when perfusion fails."
+        ],
+        "allOptions": {
+          "A": "At risk, normal pressure.",
+          "B": "Correct: hypotension, perfusion kept.",
+          "C": "Hypoperfusion needing treatment.",
+          "D": "Not responding to treatment."
+        },
+        "references": [
+          {
+            "source": "SCAI SHOCK Stage Classification Expert Consensus Update (2022)"
+          },
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "scai",
+        "staging"
+      ],
+      "teaches": [
+        "b-cshock-scai-table",
+        "b-cshock-bp-trap"
+      ]
+    },
+    {
+      "id": "q-cshock-cpo",
+      "stem": "A patient in shock after MI has a MAP of 60 mmHg and a cardiac output of 3.0 L/min. What is the cardiac power output, and what does it mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.4 W: a high risk of death"
+        },
+        {
+          "key": "B",
+          "text": "0.8 W: adequate pump function"
+        },
+        {
+          "key": "C",
+          "text": "1.8 W: normal"
+        },
+        {
+          "key": "D",
+          "text": "180 W: cannot be interpreted without the wedge pressure"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "0.8 W would be above the 0.6 W danger mark. The arithmetic gives 180 / 451, about 0.4 W.",
+          "C": "A normal resting CPO is about 1 W; this heart is far below it.",
+          "D": "The product must be divided by 451 to give watts. No wedge pressure is needed."
+        },
+        "whyRight": "CPO = MAP x CO / 451 = 60 x 3.0 / 451, about **0.4 W**. CPO was the strongest haemodynamic predictor of in-hospital death in the SHOCK registry, and a value **below about 0.6 W** marks high risk.",
+        "memoryCues": [
+          "Power = pressure x flow / 451.",
+          "Below 0.6 W: the pump is failing."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong arithmetic.",
+          "C": "Wrong: normal is about 1 W.",
+          "D": "Divide by 451."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "haemodynamics",
+        "cpo"
+      ],
+      "teaches": [
+        "b-cshock-indices"
+      ]
+    },
+    {
+      "id": "q-cshock-pressor",
+      "stem": "A patient with cardiogenic shock after MI has a MAP of 55 mmHg and cold limbs. Which drug should be started first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline"
+        },
+        {
+          "key": "B",
+          "text": "Dopamine"
+        },
+        {
+          "key": "C",
+          "text": "Noradrenaline"
+        },
+        {
+          "key": "D",
+          "text": "Levosimendan"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adrenaline raises both pressure and output, so it seems the perfect single drug. In OptimaCC it caused more refractory shock than noradrenaline.",
+          "B": "Dopamine was once the classic choice. In SOAP II it caused more arrhythmias, and more deaths in the cardiogenic subgroup.",
+          "D": "Levosimendan is an inodilator; it lowers the pressure further and has not improved survival."
+        },
+        "whyRight": "**Noradrenaline** restores pressure with fewer arrhythmias. An inotrope (dobutamine or milrinone) is added if output stays low once the MAP is about 65 mmHg.",
+        "memoryCues": [
+          "Pressure first: noradrenaline. Output next: dobutamine.",
+          "Not adrenaline, not dopamine."
+        ],
+        "allOptions": {
+          "A": "OptimaCC: more refractory shock.",
+          "B": "SOAP II: more arrhythmias and deaths.",
+          "C": "Correct.",
+          "D": "Vasodilating inotrope, no survival gain."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vasopressors",
+        "cardiogenic-shock"
+      ],
+      "teaches": [
+        "b-cshock-pressor",
+        "b-cshock-adrenaline-trap"
+      ]
+    },
+    {
+      "id": "q-cshock-revasc",
+      "stem": "A 58-year-old man arrives 16 hours after the onset of an anterior STEMI, in cardiogenic shock. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Medical therapy only, because he is past 12 hours"
+        },
+        {
+          "key": "B",
+          "text": "Fibrinolysis at once, then observe"
+        },
+        {
+          "key": "C",
+          "text": "Immediate angiography and revascularisation of the culprit"
+        },
+        {
+          "key": "D",
+          "text": "Immediate PCI of every significant lesion in all arteries"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 12-hour window applies to stable STEMI. Shock is an indication for angiography whatever the delay.",
+          "B": "Fibrinolysis works poorly in shock and is a fallback only when PCI cannot be reached.",
+          "D": "Fixing everything at once feels thorough. CULPRIT-SHOCK showed more death or dialysis with immediate multivessel PCI."
+        },
+        "whyRight": "Shock after MI is an indication for **immediate angiography and revascularisation regardless of time**. In the SHOCK trial this saved about 13 lives per 100 at 6 months. Treat the **culprit only** in the first sitting.",
+        "memoryCues": [
+          "In shock, the clock does not close the cath lab.",
+          "Culprit only in shock."
+        ],
+        "allOptions": {
+          "A": "Wrong: shock overrides the window.",
+          "B": "Fallback only.",
+          "C": "Correct.",
+          "D": "CULPRIT-SHOCK: harmful."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA ACS guideline"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "revascularisation",
+        "shock-trial"
+      ],
+      "teaches": [
+        "b-cshock-revasc"
+      ]
+    },
+    {
+      "id": "q-cshock-danger",
+      "stem": "Which patient most resembles those who benefited from a microaxial flow pump in DanGer Shock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "STEMI with shock, lactate 4 mmol/L, EF 25%, awake"
+        },
+        {
+          "key": "B",
+          "text": "Comatose after out-of-hospital cardiac arrest from STEMI, in shock"
+        },
+        {
+          "key": "C",
+          "text": "Shock from a ventricular septal rupture"
+        },
+        {
+          "key": "D",
+          "text": "RV infarction with shock and a PAPi of 0.6"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Comatose arrest survivors are a large share of real shock patients, so they feel included. DanGer Shock left them out, because brain injury decides their outcome.",
+          "C": "A septal rupture needs surgery; a pump across the aortic valve can pull right-to-left flow and is not the tested use.",
+          "D": "A left-sided pump does not support a failing RV; this patient needs right-sided treatment."
+        },
+        "whyRight": "DanGer Shock enrolled **STEMI with shock, a lactate of at least 2.5 mmol/L and LV failure**, and excluded comatose survivors of out-of-hospital arrest. In such patients the pump lowered death at 180 days, with more bleeding, limb ischaemia and kidney replacement.",
+        "memoryCues": [
+          "DanGer: STEMI, LV failure, lactate up, not comatose.",
+          "The trial's patients decide who benefits."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Excluded from the trial.",
+          "C": "Surgery; not the tested use.",
+          "D": "RV failure: left pump does not help."
+        },
+        "references": [
+          {
+            "source": "Møller JE et al. DanGer Shock. N Engl J Med 2024"
+          },
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "mechanical-support",
+        "danger-shock"
+      ],
+      "teaches": [
+        "b-cshock-danger",
+        "b-cshock-mcs-pearl"
+      ]
+    },
+    {
+      "id": "q-cshock-ecmo",
+      "stem": "A patient on VA-ECMO for infarct-related shock develops worsening pulmonary oedema. Echo shows a distended LV and an aortic valve that no longer opens. What is happening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The ECMO flow is too low"
+        },
+        {
+          "key": "B",
+          "text": "The ECMO return is raising LV afterload, so the LV cannot eject"
+        },
+        {
+          "key": "C",
+          "text": "A new ventricular septal rupture"
+        },
+        {
+          "key": "D",
+          "text": "The oxygenator has failed"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low flow would cause poor perfusion, not a distended LV with a shut aortic valve.",
+          "C": "A septal rupture would show a shunt on colour Doppler; this picture is of an LV that cannot eject against the circuit.",
+          "D": "Oxygenator failure lowers the blood oxygen; it does not distend the LV."
+        },
+        "whyRight": "VA-ECMO pumps blood into the aorta **against the failing LV**. Afterload rises, the valve stays shut, the LV distends and the lungs flood. The fix is to **vent the LV**, often with a microaxial pump or an IABP.",
+        "memoryCues": [
+          "ECMO pushes against the LV.",
+          "A shut aortic valve on ECMO: vent the LV."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Thiele H et al. ECLS-SHOCK. N Engl J Med 2023"
+          },
+          {
+            "source": "Harrison's 21e, Cardiogenic Shock and Pulmonary Edema"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ecmo",
+        "mechanical-support"
+      ],
+      "teaches": [
+        "b-cshock-ecmo-lv"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cshock-def",
+      "front": "Bedside definition of cardiogenic shock?",
+      "back": "Systolic below 90 mmHg for 30 minutes or pressors needed, signs of hypoperfusion, and high filling pressures.",
+      "sourceBlockId": "b-cshock-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-causes",
+      "front": "Causes of cardiogenic shock beyond LV failure after MI?",
+      "back": "Decompensated chronic HF, mechanical complications, RV failure, myocarditis, takotsubo, valve failure, arrhythmia, drug toxicity.",
+      "sourceBlockId": "b-cshock-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-sirs",
+      "front": "Why is resistance sometimes low in cardiogenic shock?",
+      "back": "An added inflammatory response (cytokines, nitric oxide) dilates the vessels.",
+      "sourceBlockId": "b-cshock-spiral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-normo",
+      "front": "Can cardiogenic shock have a normal pressure?",
+      "back": "Yes: hypoperfusion with a pressure held by vasoconstriction is still shock.",
+      "sourceBlockId": "b-cshock-normotensive",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cshock-epi",
+      "front": "How often does shock complicate MI, and how many die?",
+      "back": "About 5 to 10% of MIs; 40 to 50% die. Most develop shock after admission.",
+      "sourceBlockId": "b-cshock-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-scai",
+      "front": "SCAI stages A to E?",
+      "back": "A at risk, B beginning (hypotension without hypoperfusion), C classic, D deteriorating, E extremis.",
+      "sourceBlockId": "b-cshock-scai-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-mod",
+      "front": "SCAI 2022 modifiers?",
+      "back": "Cardiac arrest, and whether the patient is comatose after it; also age, cause and phenotype.",
+      "sourceBlockId": "b-cshock-modifiers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-cpo",
+      "front": "Cardiac power output formula and cut-off?",
+      "back": "MAP x CO / 451; below 0.6 W predicts death.",
+      "sourceBlockId": "b-cshock-indices",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-papi",
+      "front": "PAPi formula and meaning?",
+      "back": "(PA systolic minus PA diastolic) / RA pressure; below about 1.0 suggests RV failure.",
+      "sourceBlockId": "b-cshock-indices",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-pheno",
+      "front": "Haemodynamic phenotypes of cardiogenic shock?",
+      "back": "LV-dominant (high wedge), RV-dominant (high RA, low wedge), biventricular, cold-dry, vasoplegic.",
+      "sourceBlockId": "b-cshock-phenotypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-shocktrial",
+      "front": "SHOCK trial finding?",
+      "back": "Early revascularisation: no significant 30-day difference, but 13 more alive per 100 at 6 months.",
+      "sourceBlockId": "b-cshock-revasc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-culprit",
+      "front": "PCI strategy in infarct shock?",
+      "back": "Culprit lesion only at first (CULPRIT-SHOCK).",
+      "sourceBlockId": "b-cshock-revasc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-echo",
+      "front": "First test in every shocked MI patient?",
+      "back": "Echo: mechanical complication, tamponade, RV failure.",
+      "sourceBlockId": "b-cshock-echo-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cshock-drugs",
+      "front": "Vasoactive order in cardiogenic shock?",
+      "back": "Noradrenaline first (MAP about 65), then dobutamine or milrinone for low output (equal in DOREMI).",
+      "sourceBlockId": "b-cshock-pressor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-adr",
+      "front": "Why not adrenaline first in infarct shock?",
+      "back": "OptimaCC: more refractory shock than noradrenaline, with tachycardia and lactic acidosis.",
+      "sourceBlockId": "b-cshock-adrenaline-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-iabp",
+      "front": "IABP-SHOCK II result?",
+      "back": "No fall in death at 30 days, 1 year or 6 years; no routine IABP.",
+      "sourceBlockId": "b-cshock-devices",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-danger",
+      "front": "DanGer Shock result and patients?",
+      "back": "Microaxial pump lowered 180-day death in STEMI shock with LV failure, not comatose; more bleeding, limb ischaemia, dialysis.",
+      "sourceBlockId": "b-cshock-danger",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-ecls",
+      "front": "ECLS-SHOCK result?",
+      "back": "VA-ECMO did not lower 30-day death in infarct shock; more bleeding and vascular complications.",
+      "sourceBlockId": "b-cshock-danger",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cshock-vent",
+      "front": "LV problem on VA-ECMO?",
+      "back": "Raised afterload: LV distends, valve stays shut, lungs flood; vent the LV.",
+      "sourceBlockId": "b-cshock-ecmo-lv",
+      "kind": "manual"
+    }
+  ]
+}

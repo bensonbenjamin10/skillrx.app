@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "coag-haemophilia",
+    "title": "Reading the clotting screen, and haemophilia",
+    "book": "harrisons-21e",
+    "chapter": 116,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Haemophilia A",
+      "Haemophilia B",
+      "Christmas disease",
+      "Clotting screen",
+      "Mixing study",
+      "Emicizumab",
+      "Factor VIII inhibitor",
+      "Acquired haemophilia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 910,
+      "to": 918
+    },
+    "guidelines": [
+      "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020",
+      "International recommendations on the diagnosis and treatment of acquired hemophilia A, Haematologica 2020",
+      "ISTH SSC definitions of haemophilia severity (2014, kept in WFH 2020)",
+      "UKHCDO guidance: treatment of bleeding in haemophilia A with inhibitors on emicizumab (Collins et al, Haemophilia 2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-coa-pattern",
+    "q-coa-emi"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-coa-screen",
+      "level": 1,
+      "text": "Reading the clotting screen",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-coa-cascade",
+      "content": [
+        {
+          "text": "Two tests read the clotting factors. The "
+        },
+        {
+          "text": "prothrombin time (PT)",
+          "bold": true
+        },
+        {
+          "text": " starts clotting with tissue factor and reads factor VII and the common pathway (X, V, prothrombin and fibrinogen); the INR is the PT corrected for warfarin monitoring. The "
+        },
+        {
+          "text": "activated partial thromboplastin time (aPTT)",
+          "bold": true
+        },
+        {
+          "text": " starts with a contact activator and reads XII, XI, IX and VIII, then the common pathway. Fibrinogen (Clauss) and the thrombin time read the last step. In the body, tissue factor and VIIa start clotting and IX and VIII amplify it, which is why lack of VIII or IX bleeds and lack of XII does not."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-coa-patterns",
+      "caption": "What a long PT or aPTT means",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Common causes"
+      ],
+      "rows": [
+        {
+          "id": "r-pt",
+          "cells": [
+            "PT long, aPTT normal",
+            "Warfarin, early vitamin K deficiency, early liver disease, factor VII deficiency"
+          ]
+        },
+        {
+          "id": "r-aptt",
+          "cells": [
+            "aPTT long, PT normal",
+            "Heparin; haemophilia A or B; factor XI or XII deficiency; von Willebrand disease; lupus anticoagulant; acquired factor VIII inhibitor"
+          ]
+        },
+        {
+          "id": "r-both",
+          "cells": [
+            "Both long",
+            "Severe vitamin K deficiency or warfarin, liver disease, DIC, massive transfusion, direct factor Xa or thrombin inhibitors, deficiency of X, V, II or fibrinogen"
+          ]
+        },
+        {
+          "id": "r-normal",
+          "cells": [
+            "Both normal, but bleeding",
+            "Platelet disorders, von Willebrand disease (often), factor XIII deficiency, mild factor deficiencies, vessel wall disorders"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-coa-mixing",
+      "content": [
+        {
+          "text": "A long aPTT is tested with a "
+        },
+        {
+          "text": "mixing study",
+          "bold": true
+        },
+        {
+          "text": ": patient plasma mixed 1:1 with normal plasma. If the time corrects, a factor is missing (50% of any factor gives a normal time). If it does not correct, an "
+        },
+        {
+          "text": "inhibitor",
+          "bold": true
+        },
+        {
+          "text": " is present: a lupus anticoagulant (corrects poorly at once; causes clots, not bleeding) or an antibody against factor VIII, which typically corrects at first and lengthens again after 1 to 2 hours at 37°C."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-coa-xii",
+      "content": [
+        {
+          "text": "Factor XII deficiency",
+          "bold": true
+        },
+        {
+          "text": " gives a very long aPTT and "
+        },
+        {
+          "text": "no bleeding at all",
+          "bold": true
+        },
+        {
+          "text": ". Before cancelling an operation for a long aPTT, take a bleeding history: a lifetime of uneventful surgery and extractions matters more than the number."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-coa-sample-trap",
+      "title": "Where people go wrong: the sample, not the patient",
+      "content": [
+        {
+          "text": "A long aPTT in a patient with no bleeding history is often the sample: drawn from a "
+        },
+        {
+          "text": "heparinised line",
+          "bold": true
+        },
+        {
+          "text": ", an under-filled citrate tube, or a very high haematocrit (polycythaemia) that leaves too little plasma for the citrate. "
+        },
+        {
+          "text": "Repeat a surprising result from a clean venepuncture",
+          "bold": true
+        },
+        {
+          "text": " before calling the haematologist or delaying surgery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-pattern",
+      "questionId": "q-coa-pattern"
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-mix",
+      "questionId": "q-coa-mix"
+    },
+    {
+      "type": "heading",
+      "id": "h-coa-haemophilia",
+      "level": 1,
+      "text": "Haemophilia A and B",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-coa-hem-what",
+      "content": [
+        {
+          "text": "Haemophilia A (lack of "
+        },
+        {
+          "text": "factor VIII",
+          "bold": true
+        },
+        {
+          "text": ") and haemophilia B (lack of "
+        },
+        {
+          "text": "factor IX",
+          "bold": true
+        },
+        {
+          "text": ", Christmas disease) are "
+        },
+        {
+          "text": "X-linked recessive",
+          "bold": true
+        },
+        {
+          "text": ": boys are affected, their mothers are often carriers, and about a third of cases arise from a new mutation with no family history. Haemophilia A is about five times commoner than B. In severe haemophilia A, nearly half of patients carry an inversion in intron 22 of the factor VIII gene. Carrier women can have low levels and bleed, and are then said to have mild haemophilia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-coa-severity",
+      "caption": "Haemophilia severity (WFH 2020)",
+      "rowHeaders": true,
+      "columns": [
+        "Severity",
+        "Factor level",
+        "Bleeding"
+      ],
+      "rows": [
+        {
+          "id": "r-severe",
+          "cells": [
+            "Severe",
+            "Below 1 IU/dL (below 1%)",
+            "Spontaneous joint and muscle bleeds from infancy"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Moderate",
+            "1 to 5 IU/dL",
+            "Occasional spontaneous bleeds; bleeds after minor injury"
+          ]
+        },
+        {
+          "id": "r-mild",
+          "cells": [
+            "Mild",
+            "Above 5 to below 40 IU/dL",
+            "Bleeds after surgery, extraction or major injury; may be found late"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-coa-hem-clinical",
+      "content": [
+        {
+          "text": "The hallmark is "
+        },
+        {
+          "text": "bleeding into joints",
+          "bold": true
+        },
+        {
+          "text": " (knees, elbows, ankles): tingling, then pain, swelling and a joint held bent. Repeated bleeds into one \"target joint\" inflame the synovium, which bleeds more, until "
+        },
+        {
+          "text": "haemophilic arthropathy",
+          "bold": true
+        },
+        {
+          "text": " destroys the joint. Muscle bleeds can compress nerves, and an "
+        },
+        {
+          "text": "iliopsoas bleed",
+          "bold": true
+        },
+        {
+          "text": " traps the femoral nerve. Intracranial bleeding is the leading cause of death from bleeding. Rarely, repeated bleeds form a "
+        },
+        {
+          "text": "pseudotumour",
+          "bold": true
+        },
+        {
+          "text": ", a blood cyst that erodes bone. The aPTT is long; PT, platelets and fibrinogen are normal."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-coa-pseudotumour-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "93381e4b85f76ab37afa772af0e151085ef0f55e2c79194d696fb8c2df7fed49",
+        "width": 760,
+        "height": 1652
+      },
+      "alt": "Six panels of the same knee, labelled A to F. A and B are frontal and lateral X-rays showing a large, bubbly lytic lesion with thin walls expanding the lower femur above a narrowed, irregular knee joint. C and D are CT images of the lesion with scattered calcification. E and F are MRI images with an asterisk on a large mass of mixed signal in the lower thigh and arrows on its rim.",
+      "caption": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "haemophilic pseudotumour",
+          "bold": true
+        },
+        {
+          "text": " of the lower femur: a bubbly, expanding lytic lesion (A, B) above a joint already destroyed by arthropathy, with the blood-filled mass shown on CT and MRI (C to F). It comes from years of untreated bleeds, the damage that early prophylaxis prevents."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Haemophilic pseudotumour of the distal femur with severe knee arthropathy on X-ray, CT and MRI (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11216753/",
+        "licence": "cc-by-4.0",
+        "credit": "Imaging: BJR Case Rep 2024;10(4):uaae019, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-coa-ilio-trap",
+      "title": "Where people go wrong: the iliopsoas bleed",
+      "content": [
+        {
+          "text": "A boy with haemophilia has right groin pain and holds his hip flexed; it looks like appendicitis or a septic hip. "
+        },
+        {
+          "text": "Pain on hip extension with numbness over the front of the thigh is an iliopsoas bleed",
+          "bold": true
+        },
+        {
+          "text": " until an ultrasound or CT says otherwise. Give factor first; operating for \"appendicitis\" without factor cover is dangerous."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-coa-factor-first",
+      "content": [
+        {
+          "text": "In haemophilia, "
+        },
+        {
+          "text": "treat first, investigate later",
+          "bold": true
+        },
+        {
+          "text": ". After a head injury, a suspected joint or muscle bleed, or before any procedure, give factor before the scan or the procedure. A doubtful bleed treated costs a dose; an untreated head bleed costs a life."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-hem-severe",
+      "questionId": "q-coa-hem-severe"
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-head",
+      "questionId": "q-coa-head"
+    },
+    {
+      "type": "heading",
+      "id": "h-coa-hem-tx",
+      "level": 1,
+      "text": "Treating haemophilia: factor, emicizumab and inhibitors",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-coa-replace",
+      "content": [
+        {
+          "text": "Factor concentrate replaces what is missing. "
+        },
+        {
+          "text": "Factor VIII",
+          "bold": true
+        },
+        {
+          "text": ": 1 IU/kg raises the level by about 2 IU/dL, with a half-life of about 8 to 12 hours. "
+        },
+        {
+          "text": "Factor IX",
+          "bold": true
+        },
+        {
+          "text": ": 1 IU/kg raises it by about 1 IU/dL, half-life about 18 to 24 hours. Extended half-life products need fewer doses. As a guide, a joint bleed needs a level of about 40 to 60%, and a head or other life-threatening bleed, or major surgery, about 80 to 100% at first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-coa-prophylaxis",
+      "content": [
+        {
+          "text": "WFH 2020 recommends "
+        },
+        {
+          "text": "prophylaxis for everyone with severe haemophilia",
+          "bold": true
+        },
+        {
+          "text": " (and moderate disease that bleeds like severe), started early in childhood before joints are damaged; treating each bleed on demand does not save the joints. "
+        },
+        {
+          "text": "Emicizumab",
+          "bold": true
+        },
+        {
+          "text": " is a bispecific antibody that bridges activated factor IX and factor X, doing the job of factor VIII. It is given under the skin weekly to monthly, prevents most bleeds in "
+        },
+        {
+          "text": "haemophilia A with or without inhibitors",
+          "bold": true
+        },
+        {
+          "text": ", and does not work in haemophilia B. Gene therapy and rebalancing drugs (fitusiran, concizumab) are newer options."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-coa-adjunct",
+      "content": [
+        {
+          "text": "Supportive care matters too: "
+        },
+        {
+          "text": "tranexamic acid",
+          "bold": true
+        },
+        {
+          "text": " for mouth, nose and menstrual bleeding (not for blood in the urine, where clots can block the ureter), "
+        },
+        {
+          "text": "desmopressin",
+          "bold": true
+        },
+        {
+          "text": " for mild haemophilia A, rest, ice and early physiotherapy after a joint bleed. No intramuscular injections, aspirin or NSAIDs; give vaccines under the skin."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-coa-inhibitor",
+      "content": [
+        {
+          "text": "About a quarter to a third of people with severe haemophilia A develop "
+        },
+        {
+          "text": "inhibitors",
+          "bold": true
+        },
+        {
+          "text": ", antibodies against infused factor VIII, mostly in the first 50 exposure days; inhibitors are rarer in haemophilia B. A bleed that no longer responds to the usual dose is the clue; the "
+        },
+        {
+          "text": "Bethesda assay",
+          "bold": true
+        },
+        {
+          "text": " measures them, and 5 BU/mL or more is high-responding. Bleeds are treated with "
+        },
+        {
+          "text": "bypassing agents",
+          "bold": true
+        },
+        {
+          "text": ", recombinant factor VIIa or activated prothrombin complex concentrate (aPCC); emicizumab prevents bleeds; immune tolerance induction (frequent high doses of factor VIII) can clear the inhibitor."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-coa-emi-trap",
+      "title": "Where people go wrong: emicizumab and the laboratory",
+      "content": [
+        {
+          "text": "Emicizumab "
+        },
+        {
+          "text": "shortens the aPTT to normal",
+          "bold": true
+        },
+        {
+          "text": " and makes one-stage factor VIII assays read falsely high, so a \"normal\" aPTT does not mean protection from a big bleed or surgery. A breakthrough bleed on emicizumab is treated with factor VIII or recombinant VIIa; "
+        },
+        {
+          "text": "aPCC above 100 U/kg a day for more than a day has caused thrombotic microangiopathy and thrombosis",
+          "bold": true
+        },
+        {
+          "text": " with emicizumab."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-dose",
+      "questionId": "q-coa-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-emi",
+      "questionId": "q-coa-emi"
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-inhib",
+      "questionId": "q-coa-inhib"
+    },
+    {
+      "type": "heading",
+      "id": "h-coa-acquired",
+      "level": 1,
+      "text": "Acquired haemophilia, rare deficiencies and haemophilia in India",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-coa-acq",
+      "content": [
+        {
+          "text": "Acquired haemophilia A",
+          "bold": true
+        },
+        {
+          "text": " is an autoantibody against factor VIII in someone with no bleeding history: mostly older adults, and women after childbirth, with autoimmune disease or cancer. Bleeding is sudden and into "
+        },
+        {
+          "text": "skin and muscle",
+          "bold": true
+        },
+        {
+          "text": " (large bruises, haematomas), rarely joints, and can be fatal. The aPTT is long and does not stay corrected on mixing. Treat bleeds with bypassing agents or recombinant porcine factor VIII, and remove the antibody with steroids, with cyclophosphamide or rituximab."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-coa-rare",
+      "content": [
+        {
+          "text": "Rarer deficiencies fill the gaps. "
+        },
+        {
+          "text": "Factor XI",
+          "bold": true
+        },
+        {
+          "text": " deficiency bleeds after surgery in tissues with high fibrinolysis (mouth, nose, urinary tract) and poorly matches its level. "
+        },
+        {
+          "text": "Factor XIII",
+          "bold": true
+        },
+        {
+          "text": " deficiency gives normal PT and aPTT but bleeding from the umbilical stump, poor wound healing and brain bleeds; it needs a specific factor XIII test. Factor VII deficiency lengthens only the PT."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-coa-india",
+      "content": [
+        {
+          "text": "India has one of the largest haemophilia populations in the world: about 1.4 lakh people are expected, but the WFH Annual Global Survey 2024 counts only about 26,000 diagnosed, and many are found late with joints already damaged. A few states (Kerala, Karnataka, Tamil Nadu and Maharashtra among them) run state-funded programmes that give factor concentrates at district hospitals, and Kerala has added emicizumab for some patients; elsewhere care is often episodic. "
+        },
+        {
+          "text": "Joint damage from on-demand treatment",
+          "bold": true
+        },
+        {
+          "text": " remains a leading cause of disability in Indian adults with haemophilia."
+        }
+      ],
+      "sources": [
+        "World Federation of Hemophilia Annual Global Survey 2024 (India data)",
+        "Yanamandra U, Sidharthan N, John MJ. Evolving landscape of haemophilia care in India. Indian J Med Res 2026;163(4):423-6",
+        "Hemophilia Federation (India)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-coa-acq",
+      "questionId": "q-coa-acq"
+    },
+    {
+      "type": "summary",
+      "id": "b-coa-summary",
+      "points": [
+        {
+          "id": "p-screen",
+          "text": [
+            {
+              "text": "PT: VII and common pathway. aPTT: XII, XI, IX, VIII and common. Mixing corrects: deficiency; does not: inhibitor."
+            }
+          ]
+        },
+        {
+          "id": "p-sample",
+          "text": [
+            {
+              "text": "A surprising long aPTT with no bleeding: repeat from a clean stab; think factor XII or lupus anticoagulant."
+            }
+          ]
+        },
+        {
+          "id": "p-haem",
+          "text": [
+            {
+              "text": "Haemophilia: X-linked; A (VIII) five times commoner than B (IX); severe below 1%; joints, muscles, head."
+            }
+          ]
+        },
+        {
+          "id": "p-tx",
+          "text": [
+            {
+              "text": "Factor first, then investigate. VIII: kg x rise / 2. Prophylaxis for all severe (WFH 2020)."
+            }
+          ]
+        },
+        {
+          "id": "p-emi",
+          "text": [
+            {
+              "text": "Emicizumab: VIII mimic for A with or without inhibitors; aPTT unreliable; avoid high-dose aPCC."
+            }
+          ]
+        },
+        {
+          "id": "p-acq",
+          "text": [
+            {
+              "text": "Acquired haemophilia A: old or postpartum, skin and muscle bleeds, aPTT not corrected; bypassing agents and immunosuppression."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-coa-pattern",
+      "stem": "A 4-year-old boy has a swollen, painful knee after a fall. His maternal uncle had \"a bleeding problem\". Platelets are normal, the PT is normal and the aPTT is long. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemophilia A or B"
+        },
+        {
+          "key": "B",
+          "text": "Von Willebrand disease type 1"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin K deficiency"
+        },
+        {
+          "key": "D",
+          "text": "Immune thrombocytopenia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "VWD is the commonest inherited bleeding disorder, so it feels like the safe bet. But it bleeds from skin and mucosa, not into joints, except in type 3.",
+          "C": "Vitamin K deficiency lengthens the PT first, and nothing in his story suggests it.",
+          "D": "ITP gives petechiae with a low count; his platelets are normal."
+        },
+        "whyRight": "A joint bleed in a boy, an affected maternal uncle (X-linked) and an isolated long aPTT point to haemophilia. Factor VIII and IX levels tell A from B.",
+        "memoryCues": [
+          "Boy, joint bleed, uncle on mother's side, long aPTT: haemophilia."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Mucosal pattern; rarely joints.",
+          "C": "PT would be long.",
+          "D": "Platelets normal."
+        },
+        "references": [
+          {
+            "source": "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haemophilia",
+        "coagulation"
+      ],
+      "teaches": [
+        "b-coa-patterns"
+      ]
+    },
+    {
+      "id": "q-coa-mix",
+      "stem": "A 70-year-old woman with no past bleeding has sudden large bruises on her arms and a forearm haematoma. aPTT is 78 s, PT normal. A 1:1 mix with normal plasma corrects the aPTT at once but it lengthens again after 2 hours at 37°C. What does this show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A time-dependent inhibitor against factor VIII: acquired haemophilia A"
+        },
+        {
+          "key": "B",
+          "text": "Factor VIII deficiency from mild haemophilia A"
+        },
+        {
+          "key": "C",
+          "text": "A lupus anticoagulant"
+        },
+        {
+          "key": "D",
+          "text": "Contamination of the sample with heparin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low factor VIII fits, and a deficiency does correct on mixing. But it stays corrected; a time-dependent loss of correction means an antibody.",
+          "C": "A lupus anticoagulant is the commonest inhibitor, but it does not cause bleeding and acts at once, not after incubation.",
+          "D": "Heparin does not correct on mixing and she has real bleeding."
+        },
+        "whyRight": "Antibodies against factor VIII act slowly, so the mix corrects first and then lengthens after incubation. With new bleeding in an older person and no family history, this is acquired haemophilia A, a haematological emergency.",
+        "memoryCues": [
+          "Corrects then lengthens on incubation: factor VIII antibody."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "A deficiency stays corrected.",
+          "C": "Causes clots, acts at once.",
+          "D": "Would not correct."
+        },
+        "references": [
+          {
+            "source": "International recommendations on acquired hemophilia A, Haematologica 2020"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "coagulation",
+        "inhibitor"
+      ],
+      "teaches": [
+        "b-coa-mixing"
+      ]
+    },
+    {
+      "id": "q-coa-hem-severe",
+      "stem": "A 2-year-old boy has a factor VIII level of 0.6 IU/dL. How is his haemophilia classified and what is the expected pattern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Severe: spontaneous joint and muscle bleeds"
+        },
+        {
+          "key": "B",
+          "text": "Moderate: bleeds after minor injury only"
+        },
+        {
+          "key": "C",
+          "text": "Mild: bleeds only after surgery"
+        },
+        {
+          "key": "D",
+          "text": "Carrier state: no bleeding expected"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Moderate sounds right for a level that is not zero, but moderate begins at 1 IU/dL.",
+          "C": "Mild haemophilia begins above 5 IU/dL.",
+          "D": "Carrier describes women with one affected X; he is a boy with a low level."
+        },
+        "whyRight": "A factor level below 1 IU/dL is severe haemophilia: spontaneous bleeds into joints and muscles from the time a child starts to crawl and walk. WFH 2020 recommends regular prophylaxis started early.",
+        "memoryCues": [
+          "Severe under 1, moderate 1 to 5, mild above 5 to under 40."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Starts at 1.",
+          "C": "Starts above 5.",
+          "D": "Not a carrier."
+        },
+        "references": [
+          {
+            "source": "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haemophilia"
+      ],
+      "teaches": [
+        "b-coa-severity"
+      ]
+    },
+    {
+      "id": "q-coa-head",
+      "stem": "A 15-year-old with severe haemophilia A fell off his bicycle and hit his head 2 hours ago. He is alert with a GCS of 15 and a mild headache. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Factor VIII to a level of about 100%, then a CT head"
+        },
+        {
+          "key": "B",
+          "text": "CT head, and give factor only if it shows a bleed"
+        },
+        {
+          "key": "C",
+          "text": "Observe at home with head injury advice"
+        },
+        {
+          "key": "D",
+          "text": "Fresh frozen plasma"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Scanning first feels evidence-based: why treat a bleed you have not seen? In haemophilia an early bleed grows while you wait.",
+          "C": "He is alert, so observation feels reasonable; in severe haemophilia even a minor head injury can bleed hours later.",
+          "D": "FFP contains factor VIII, but too little in a safe volume; concentrate is the treatment."
+        },
+        "whyRight": "In haemophilia, a head injury gets factor first: correct factor VIII to about 80 to 100% at once, then scan. The level is kept up for days if a bleed is found.",
+        "memoryCues": [
+          "Haemophilia and a head knock: factor first, scan second."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delays treatment.",
+          "C": "Unsafe.",
+          "D": "Not enough factor."
+        },
+        "references": [
+          {
+            "source": "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haemophilia",
+        "emergency"
+      ],
+      "teaches": [
+        "b-coa-factor-first"
+      ]
+    },
+    {
+      "id": "q-coa-dose",
+      "stem": "A 60 kg man with severe haemophilia A (baseline below 1%) has an acute knee bleed. Roughly how many units of factor VIII raise his level to about 50%?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 1,500 IU"
+        },
+        {
+          "key": "B",
+          "text": "About 3,000 IU"
+        },
+        {
+          "key": "C",
+          "text": "About 6,000 IU"
+        },
+        {
+          "key": "D",
+          "text": "About 500 IU"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "3,000 IU is the dose if you use the factor IX rule (1 IU/kg raises 1%); factor VIII raises about 2%.",
+          "C": "6,000 IU would raise him to about 200%, far above what a joint bleed needs.",
+          "D": "500 IU would raise him to only about 17%."
+        },
+        "whyRight": "Factor VIII dose = weight x desired rise / 2: 60 x 50 / 2 = 1,500 IU. For factor IX, divide by 1 instead of 2.",
+        "memoryCues": [
+          "Factor VIII: kg x rise / 2. Factor IX: kg x rise."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Factor IX arithmetic.",
+          "C": "Four times too much.",
+          "D": "Too little."
+        },
+        "references": [
+          {
+            "source": "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemophilia",
+        "dosing"
+      ],
+      "teaches": [
+        "b-coa-replace"
+      ]
+    },
+    {
+      "id": "q-coa-emi",
+      "stem": "Which statement about emicizumab is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It mimics factor VIII by bridging activated factor IX and factor X, and works in haemophilia A with or without inhibitors"
+        },
+        {
+          "key": "B",
+          "text": "It replaces factor IX and is used in haemophilia B"
+        },
+        {
+          "key": "C",
+          "text": "It is given intravenously twice a day"
+        },
+        {
+          "key": "D",
+          "text": "It is monitored by keeping the aPTT at 1.5 to 2 times normal"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is an antibody to clotting factors, so it can feel like a general haemophilia drug; it does the job of factor VIII only, so B does not respond.",
+          "C": "Factor VIII itself is given intravenously several times a week; emicizumab is under the skin weekly to monthly.",
+          "D": "aPTT targets are for heparin; emicizumab makes the aPTT normal whatever the protection."
+        },
+        "whyRight": "Emicizumab is a bispecific antibody that brings factors IXa and X together, as factor VIII does. Inhibitors against factor VIII do not touch it, which is why it changed care for patients with inhibitors.",
+        "memoryCues": [
+          "Emicizumab: VIII mimic; A only; under the skin; aPTT useless."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not for B.",
+          "C": "Subcutaneous, weekly to monthly.",
+          "D": "aPTT is not usable."
+        },
+        "references": [
+          {
+            "source": "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020"
+          },
+          {
+            "source": "UKHCDO guidance on bleeding in haemophilia A on emicizumab (Collins et al, Haemophilia 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemophilia",
+        "emicizumab"
+      ],
+      "teaches": [
+        "b-coa-prophylaxis"
+      ]
+    },
+    {
+      "id": "q-coa-inhib",
+      "stem": "A boy with severe haemophilia A on factor VIII prophylaxis starts having bleeds that do not respond to his usual doses. Which test is next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bethesda assay for factor VIII inhibitor"
+        },
+        {
+          "key": "B",
+          "text": "Repeat factor VIII level in a year"
+        },
+        {
+          "key": "C",
+          "text": "Platelet aggregation studies"
+        },
+        {
+          "key": "D",
+          "text": "Bone marrow aspirate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A level shows his baseline, which is already known to be severe.",
+          "C": "Platelet function does not explain loss of response to factor.",
+          "D": "A marrow does not test for antibodies to factor VIII."
+        },
+        "whyRight": "Loss of response to factor in severe haemophilia A means an inhibitor until proved otherwise. The Bethesda assay measures it; high-responding inhibitors (5 BU/mL or more) need bypassing agents and emicizumab prophylaxis.",
+        "memoryCues": [
+          "Factor stops working: think inhibitor, send a Bethesda assay."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not informative.",
+          "C": "Irrelevant.",
+          "D": "Irrelevant."
+        },
+        "references": [
+          {
+            "source": "WFH Guidelines for the Management of Hemophilia, 3rd edition, 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haemophilia",
+        "inhibitor"
+      ],
+      "teaches": [
+        "b-coa-inhibitor"
+      ]
+    },
+    {
+      "id": "q-coa-acq",
+      "stem": "A 32-year-old woman 6 weeks after a normal delivery has large spreading bruises and a thigh haematoma. She has never bled before. aPTT 82 s, PT normal, platelets normal. What is the likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acquired haemophilia A"
+        },
+        {
+          "key": "B",
+          "text": "Von Willebrand disease"
+        },
+        {
+          "key": "C",
+          "text": "Haemophilia A carrier"
+        },
+        {
+          "key": "D",
+          "text": "Disseminated intravascular coagulation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "VWD can present around childbirth, but it bleeds from mucosa, is lifelong and rarely gives large muscle haematomas.",
+          "C": "Carriers have lifelong mild bleeding, not a new severe bleed after delivery.",
+          "D": "DIC after delivery happens at the time of an obstetric catastrophe, with a low platelet count and long PT."
+        },
+        "whyRight": "New bleeding into skin and muscle with an isolated long aPTT in the postpartum period is acquired haemophilia A. A mixing study and a factor VIII level with a Bethesda titre confirm it.",
+        "memoryCues": [
+          "New big bruises, isolated long aPTT, old or postpartum: acquired haemophilia."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Mucosal, lifelong.",
+          "C": "Lifelong, mild.",
+          "D": "Platelets and PT would be abnormal."
+        },
+        "references": [
+          {
+            "source": "International recommendations on acquired hemophilia A, Haematologica 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acquired-haemophilia"
+      ],
+      "teaches": [
+        "b-coa-acq"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-coa-pt",
+      "front": "What does the PT read?",
+      "back": "Factor VII and the common pathway (X, V, II, fibrinogen).",
+      "sourceBlockId": "b-coa-cascade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-aptt",
+      "front": "What does the aPTT read?",
+      "back": "XII, XI, IX, VIII and the common pathway.",
+      "sourceBlockId": "b-coa-cascade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-mix",
+      "front": "Mixing study: corrects versus does not?",
+      "back": "Corrects: a factor deficiency. Does not, or lengthens again on incubation: an inhibitor (lupus anticoagulant, factor VIII antibody).",
+      "sourceBlockId": "b-coa-mixing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-xii",
+      "front": "Very long aPTT, no bleeding ever?",
+      "back": "Factor XII deficiency (or a lupus anticoagulant): no bleeding risk.",
+      "sourceBlockId": "b-coa-xii",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-xlinked",
+      "front": "Inheritance and factors in haemophilia A and B?",
+      "back": "X-linked recessive. A: factor VIII; B: factor IX (Christmas disease). A is about five times commoner. About a third are new mutations.",
+      "sourceBlockId": "b-coa-hem-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-severity",
+      "front": "Haemophilia severity levels?",
+      "back": "Severe below 1 IU/dL; moderate 1 to 5; mild above 5 to below 40.",
+      "sourceBlockId": "b-coa-severity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-ilio",
+      "front": "Iliopsoas bleed in haemophilia: signs?",
+      "back": "Groin pain, hip held flexed, pain on extension, numb anterior thigh (femoral nerve); mimics appendicitis.",
+      "sourceBlockId": "b-coa-ilio-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-pseudo",
+      "front": "Haemophilic pseudotumour?",
+      "back": "A blood cyst from repeated bleeds that expands and erodes bone; prevented by prophylaxis.",
+      "sourceBlockId": "b-coa-pseudotumour-image",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-dose",
+      "front": "Factor VIII and IX dose rules?",
+      "back": "Factor VIII: 1 IU/kg raises about 2%, half-life 8 to 12 hours. Factor IX: 1 IU/kg raises about 1%, half-life 18 to 24 hours.",
+      "sourceBlockId": "b-coa-replace",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-proph",
+      "front": "WFH 2020 on prophylaxis?",
+      "back": "Regular prophylaxis for all with severe haemophilia (and moderate with a severe pattern), started early before joint damage.",
+      "sourceBlockId": "b-coa-prophylaxis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-emi",
+      "front": "Emicizumab?",
+      "back": "Bispecific antibody bridging FIXa and FX (factor VIII mimic); haemophilia A with or without inhibitors; under the skin weekly to monthly.",
+      "sourceBlockId": "b-coa-prophylaxis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-emi-trap",
+      "front": "Emicizumab: two cautions?",
+      "back": "It normalises the aPTT (unreliable for monitoring); avoid aPCC above 100 U/kg a day for over 24 hours (TMA, thrombosis).",
+      "sourceBlockId": "b-coa-emi-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-bypass",
+      "front": "Bleeding with a factor VIII inhibitor?",
+      "back": "Bypassing agents: recombinant factor VIIa or aPCC. Prophylaxis: emicizumab. Clearance: immune tolerance induction.",
+      "sourceBlockId": "b-coa-inhibitor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-acq",
+      "front": "Acquired haemophilia A?",
+      "back": "Autoantibody to factor VIII in older adults or postpartum women; skin and muscle bleeds, isolated long aPTT not corrected; bypassing agents and steroids with cyclophosphamide or rituximab.",
+      "sourceBlockId": "b-coa-acq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-xiii",
+      "front": "Normal PT and aPTT, umbilical stump bleeding and brain bleed in a baby?",
+      "back": "Factor XIII deficiency; needs a specific factor XIII assay.",
+      "sourceBlockId": "b-coa-rare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coa-india",
+      "front": "Leading disability in Indian adults with haemophilia?",
+      "back": "Joint damage (haemophilic arthropathy) from on-demand rather than prophylactic treatment.",
+      "sourceBlockId": "b-coa-india",
+      "kind": "manual"
+    }
+  ]
+}

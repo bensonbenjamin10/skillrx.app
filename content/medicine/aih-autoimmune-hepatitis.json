@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "aih-autoimmune-hepatitis",
+    "title": "Autoimmune hepatitis and drug-induced chronic hepatitis",
+    "book": "harrisons-21e",
+    "chapter": 341,
+    "order": 4,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "AIH",
+      "Lupoid hepatitis",
+      "Type 2 autoimmune hepatitis",
+      "Anti-LKM1",
+      "Drug-induced autoimmune-like hepatitis",
+      "Interface hepatitis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2591,
+      "to": 2616
+    },
+    "guidelines": [
+      "EASL clinical practice guidelines: autoimmune hepatitis (2015)",
+      "EASL clinical practice guidelines on the management of autoimmune hepatitis (2025)",
+      "AASLD practice guidance and guidelines: autoimmune hepatitis (2019)",
+      "IAIHG simplified diagnostic criteria for autoimmune hepatitis (2008)",
+      "IAIHG consensus on response criteria in autoimmune hepatitis (2022)",
+      "EASL clinical practice guidelines: drug-induced liver injury (2019)",
+      "Indian Network of Drug-Induced Liver Injury (Devarbhavi et al.)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-aih-types",
+    "q-aih-induction"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aih-what",
+      "level": 1,
+      "text": "What autoimmune hepatitis is",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-aih-defn",
+      "content": [
+        {
+          "text": "Autoimmune hepatitis (AIH) is a chronic hepatitis in which the immune system attacks hepatocytes, with "
+        },
+        {
+          "text": "raised IgG, circulating autoantibodies and interface hepatitis",
+          "bold": true
+        },
+        {
+          "text": " on biopsy, and a brisk response to immunosuppression. It is commoner in women (about 4 to 1) and occurs at every age, with peaks in adolescence and in middle age. Genetic risk (HLA-DR3 and DR4 in type 1) meets a trigger, sometimes a virus or a drug. Other autoimmune diseases come with it: thyroiditis, type 1 diabetes, coeliac disease, rheumatoid arthritis, and ulcerative colitis when there is sclerosing cholangitis too. Untreated severe AIH kills a large share of patients within a few years; treated, survival is close to normal."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aih-types",
+      "caption": "Type 1 and type 2 autoimmune hepatitis",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Type 1",
+        "Type 2"
+      ],
+      "rows": [
+        {
+          "id": "r-t-who",
+          "cells": [
+            "Who",
+            "Most cases; all ages, mostly adult women",
+            "Children and young adults"
+          ]
+        },
+        {
+          "id": "r-t-ab",
+          "cells": [
+            "Antibodies",
+            "ANA and anti-smooth muscle (anti-actin); anti-SLA in some, with more severe, relapsing disease",
+            "Anti-LKM1 (against CYP2D6) and anti-LC1"
+          ]
+        },
+        {
+          "id": "r-t-course",
+          "cells": [
+            "Course",
+            "Often insidious; cirrhosis in about a third at diagnosis",
+            "Often acute or severe; rarely stays in remission off treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aih-present",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pr-chronic",
+          "text": "Insidious: tiredness, joint pains, amenorrhoea, a raised ALT found by chance."
+        },
+        {
+          "id": "i-pr-acute",
+          "text": [
+            {
+              "text": "Acute hepatitis",
+              "bold": true
+            },
+            {
+              "text": " with jaundice, in up to a third, which looks like viral hepatitis."
+            }
+          ]
+        },
+        {
+          "id": "i-pr-severe",
+          "text": "Acute severe AIH or acute liver failure, with INR rising and sometimes encephalopathy."
+        },
+        {
+          "id": "i-pr-cirr",
+          "text": "Cirrhosis or its complications at first presentation."
+        },
+        {
+          "id": "i-pr-none",
+          "text": "No symptoms at all, in about a quarter."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aih-present-trap",
+      "title": "Where people go wrong: ruling it out too early",
+      "content": [
+        {
+          "text": "AIH is missed when the picture does not fit the textbook. "
+        },
+        {
+          "text": "Acute AIH may have a normal IgG and negative or low-titre antibodies",
+          "bold": true
+        },
+        {
+          "text": ", especially early, in children and in acute severe disease. Elderly men get it. A patient with unexplained raised ALT, viral markers negative and no drug history needs a biopsy, not reassurance."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aih-q-types",
+      "questionId": "q-aih-types"
+    },
+    {
+      "type": "heading",
+      "id": "h-aih-diagnose",
+      "level": 1,
+      "text": "Making the diagnosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-aih-dx",
+      "content": [
+        {
+          "text": "There is no single test for AIH. The diagnosis rests on four pieces together: "
+        },
+        {
+          "text": "autoantibodies, raised IgG, typical histology and the exclusion of other causes",
+          "bold": true
+        },
+        {
+          "text": ", above all viral hepatitis, Wilson disease in the young, drugs and alcohol, and metabolic fatty liver. A biopsy is needed in almost every adult before treatment, both to confirm the diagnosis and to stage fibrosis. The simplified score below combines the four pieces for routine use."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aih-score",
+      "caption": "Simplified diagnostic score (IAIHG 2008)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "1 point",
+        "2 points"
+      ],
+      "rows": [
+        {
+          "id": "r-s-ab",
+          "cells": [
+            "Autoantibodies (count the highest, at most 2 points)",
+            "ANA or anti-smooth muscle 1:40",
+            "ANA or anti-smooth muscle 1:80 or more, or anti-LKM1 1:40 or more, or anti-SLA positive"
+          ]
+        },
+        {
+          "id": "r-s-igg",
+          "cells": [
+            "IgG",
+            "Above the upper limit",
+            "More than 1.1 times the upper limit"
+          ]
+        },
+        {
+          "id": "r-s-hist",
+          "cells": [
+            "Histology",
+            "Compatible with AIH",
+            "Typical of AIH"
+          ]
+        },
+        {
+          "id": "r-s-virus",
+          "cells": [
+            "Viral hepatitis",
+            "(none)",
+            "Absent"
+          ]
+        },
+        {
+          "id": "r-s-total",
+          "cells": [
+            "Total",
+            "6: probable AIH",
+            "7 or more: definite AIH"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aih-histo",
+      "content": [
+        {
+          "text": "Interface hepatitis",
+          "bold": true
+        },
+        {
+          "text": " is the hallmark: a portal infiltrate of lymphocytes and "
+        },
+        {
+          "text": "plasma cells",
+          "bold": true
+        },
+        {
+          "text": " that spills across the limiting plate and destroys hepatocytes at the edge of the lobule. Typical AIH adds "
+        },
+        {
+          "text": "emperipolesis",
+          "bold": true
+        },
+        {
+          "text": " (a lymphocyte inside a hepatocyte) and "
+        },
+        {
+          "text": "hepatocyte rosettes",
+          "bold": true
+        },
+        {
+          "text": ", small rings of liver cells around a tiny lumen. Severe or acute disease shows bridging or lobular necrosis. Plasma cells are suggestive, not specific: drug injury and viral hepatitis can look similar."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aih-histo-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "b48bc4bcd20082c72dc514632c7dd54075bfc2af2967b030e22b3d4da42e61f9",
+        "width": 1600,
+        "height": 1594
+      },
+      "alt": "H&E-stained liver at high power: a dense blue-purple infiltrate of inflammatory cells on the left spills into the pink plates of hepatocytes on the right. Two red arrows are labelled interface hepatitis and plasma cells.",
+      "caption": "Interface hepatitis in autoimmune hepatitis: lymphocytes and plasma cells cross the portal limiting plate and surround hepatocytes at the edge of the lobule.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Liver biopsy showing interface hepatitis and focally prominent plasma cells (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13806315/",
+        "licence": "cc-by-4.0",
+        "credit": "Biopsy: Cureus 2026;18(10):e118599, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-aih-overlap",
+      "content": [
+        {
+          "text": "AIH can share a patient with cholestatic disease. With "
+        },
+        {
+          "text": "raised ALP or GGT and anti-mitochondrial antibodies",
+          "bold": true
+        },
+        {
+          "text": ", think AIH with primary biliary cholangitis features; with "
+        },
+        {
+          "text": "ulcerative colitis, itch or a cholestatic pattern",
+          "bold": true
+        },
+        {
+          "text": ", get an MRCP for primary sclerosing cholangitis (in children, autoimmune sclerosing cholangitis). These overlap or variant syndromes are treated for both components, usually ursodeoxycholic acid plus immunosuppression."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aih-q-score",
+      "questionId": "q-aih-score"
+    },
+    {
+      "type": "question",
+      "id": "b-aih-q-histo",
+      "questionId": "q-aih-histo"
+    },
+    {
+      "type": "heading",
+      "id": "h-aih-treat",
+      "level": 1,
+      "text": "Treatment",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-aih-goal",
+      "content": [
+        {
+          "text": "Treat "
+        },
+        {
+          "text": "everyone with active AIH",
+          "bold": true
+        },
+        {
+          "text": "; the only patients who may be watched are those with mild disease, no fibrosis and no symptoms, and even they usually do better treated. The target, by the IAIHG 2022 definition, is "
+        },
+        {
+          "text": "complete biochemical response: normal transaminases and normal IgG, ideally within 6 months",
+          "bold": true
+        },
+        {
+          "text": ". Patients who reach it rarely progress; those who keep a slightly raised ALT keep inflaming and scarring."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aih-induction",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-i-pred",
+          "text": [
+            {
+              "text": "Prednisolone",
+              "bold": true
+            },
+            {
+              "text": " 0.5 to 1 mg/kg a day (often 40 to 60 mg), tapered over weeks as ALT falls, to 5 to 10 mg."
+            }
+          ]
+        },
+        {
+          "id": "i-i-aza",
+          "text": [
+            {
+              "text": "Azathioprine",
+              "bold": true
+            },
+            {
+              "text": " added after about 2 weeks, once the response confirms the diagnosis and the bilirubin is falling, at 50 mg, rising to 1 to 2 mg/kg. Check TPMT activity (or genotype) first where available."
+            }
+          ]
+        },
+        {
+          "id": "i-i-bud",
+          "text": [
+            {
+              "text": "Alternatives: mycophenolate mofetil (1.5 to 2 g a day) in place of azathioprine with prednisolone, which EASL 2025 accepts as first line after a trial showed more complete responses (avoid in women who may conceive); or "
+            },
+            {
+              "text": "budesonide",
+              "bold": true
+            },
+            {
+              "text": " 9 mg a day with azathioprine, for patients without cirrhosis; fewer steroid side effects (AASLD accepts it first line; EASL 2025 keeps it for switching from prednisolone)."
+            }
+          ]
+        },
+        {
+          "id": "i-i-bone",
+          "text": "Protect bone (calcium, vitamin D, a bone scan) and check glucose, blood pressure and eyes on steroids."
+        },
+        {
+          "id": "i-i-vacc",
+          "text": "Vaccinate against hepatitis A and B, and screen for latent TB and HBV before immunosuppression."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aih-bud-trap",
+      "title": "Where people go wrong: budesonide in cirrhosis",
+      "content": [
+        {
+          "text": "Budesonide works because the liver removes about 90% of it on first pass, so little reaches the body. In "
+        },
+        {
+          "text": "cirrhosis, portosystemic shunting",
+          "bold": true
+        },
+        {
+          "text": " lets it escape into the circulation, with full steroid side effects and a risk of portal vein thrombosis. It is for patients without cirrhosis only. In acute severe AIH, prednisolone is used."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aih-maint",
+      "content": [
+        {
+          "text": "Once in remission, steroids are tapered off where possible and "
+        },
+        {
+          "text": "azathioprine alone (up to 2 mg/kg)",
+          "bold": true
+        },
+        {
+          "text": " maintains it. Treatment continues for "
+        },
+        {
+          "text": "at least 2 years of complete biochemical remission (older EASL advice: and at least 3 years in all)",
+          "bold": true
+        },
+        {
+          "text": "; withdrawal is then considered in selected patients on low-dose monotherapy, after checking for residual activity (transaminases, IgG, often a biopsy). "
+        },
+        {
+          "text": "Relapse after withdrawal is common",
+          "bold": true
+        },
+        {
+          "text": ", in about half or more, mostly within a year, so ALT and IgG are checked every 1 to 3 months after stopping. After a relapse, withdrawal is not tried again: maintenance is lifelong."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aih-q-induction",
+      "questionId": "q-aih-induction"
+    },
+    {
+      "type": "list",
+      "id": "b-aih-special",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-sp-second",
+          "text": [
+            {
+              "text": "Incomplete response or intolerance",
+              "bold": true
+            },
+            {
+              "text": ": mycophenolate mofetil if not already used; tacrolimus or ciclosporin after that, in a specialist centre. Recheck adherence and the diagnosis first."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-severe",
+          "text": [
+            {
+              "text": "Acute severe AIH",
+              "bold": true
+            },
+            {
+              "text": " (INR 1.5 or more): high-dose steroids early, with transplant assessment from the start. No improvement in bilirubin or INR (or MELD) within about 7 days, or encephalopathy, means listing for transplant."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-preg",
+          "text": [
+            {
+              "text": "Pregnancy",
+              "bold": true
+            },
+            {
+              "text": ": continue azathioprine and steroids; stop mycophenolate before conception, as it causes birth defects. Flares are common after delivery."
+            }
+          ]
+        },
+        {
+          "id": "i-sp-tx",
+          "text": [
+            {
+              "text": "Transplant",
+              "bold": true
+            },
+            {
+              "text": " for liver failure or end-stage cirrhosis; AIH recurs in about a fifth to a third of grafts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aih-follow",
+      "content": [
+        {
+          "text": "AIH with cirrhosis carries a risk of "
+        },
+        {
+          "text": "hepatocellular carcinoma",
+          "bold": true
+        },
+        {
+          "text": ", lower than in viral cirrhosis but real: ultrasound every 6 months, and variceal screening as for any cirrhosis. On long-term azathioprine, check the blood count every 3 months and look at the skin yearly, as non-melanoma skin cancer is commoner."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aih-q-severe",
+      "questionId": "q-aih-severe"
+    },
+    {
+      "type": "heading",
+      "id": "h-aih-drug",
+      "level": 1,
+      "text": "Drug-induced chronic hepatitis and other causes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-aih-dili",
+      "content": [
+        {
+          "text": "Drugs can cause a chronic hepatitis that looks like AIH, with antibodies, a raised IgG and interface hepatitis on biopsy. The classic culprits are "
+        },
+        {
+          "text": "nitrofurantoin and minocycline",
+          "bold": true
+        },
+        {
+          "text": ", then methyldopa, hydralazine, statins, anti-TNF drugs and immune checkpoint inhibitors; isoniazid and diclofenac can cause chronic injury too. The key difference is the course: "
+        },
+        {
+          "text": "drug-induced AIH-like injury settles when the drug is stopped",
+          "bold": true
+        },
+        {
+          "text": ", and if steroids are needed they can be withdrawn without relapse. Drug-induced liver injury as a whole, its patterns and causality scoring, is covered in the chapter on toxic and drug-induced hepatitis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aih-dili-table",
+      "caption": "AIH or drug-induced AIH-like injury?",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Autoimmune hepatitis",
+        "Drug-induced AIH-like"
+      ],
+      "rows": [
+        {
+          "id": "r-x-drug",
+          "cells": [
+            "Drug exposure",
+            "None relevant",
+            "Weeks to months (nitrofurantoin, minocycline: often years)"
+          ]
+        },
+        {
+          "id": "r-x-stop",
+          "cells": [
+            "Stopping the drug",
+            "No effect",
+            "Improvement over weeks"
+          ]
+        },
+        {
+          "id": "r-x-fib",
+          "cells": [
+            "Fibrosis or cirrhosis at diagnosis",
+            "Common",
+            "Uncommon"
+          ]
+        },
+        {
+          "id": "r-x-wd",
+          "cells": [
+            "Steroid withdrawal",
+            "Relapse in most",
+            "No relapse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aih-dili-trap",
+      "title": "Where people go wrong: the long-term drug",
+      "content": [
+        {
+          "text": "The drug that causes chronic hepatitis is often one taken for a long time and never thought of as a risk: "
+        },
+        {
+          "text": "nitrofurantoin for recurrent urinary infections, minocycline for acne",
+          "bold": true
+        },
+        {
+          "text": ". Patients rarely mention them. Ask specifically about antibiotics taken for months, supplements and herbal medicines in every unexplained chronic hepatitis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aih-other",
+      "content": [
+        {
+          "text": "Before calling a chronic hepatitis autoimmune or drug-induced, check the remaining causes. "
+        },
+        {
+          "text": "Wilson disease",
+          "bold": true
+        },
+        {
+          "text": " in anyone under 40 (caeruloplasmin, 24-hour urine copper, Kayser-Fleischer rings); "
+        },
+        {
+          "text": "alpha-1 antitrypsin deficiency",
+          "bold": true
+        },
+        {
+          "text": " (level and phenotype), especially with emphysema; haemochromatosis (transferrin saturation, ferritin); coeliac disease (tissue transglutaminase antibody); and metabolic dysfunction-associated steatohepatitis, which may also raise ANA modestly."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aih-india",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "anti-tuberculosis drugs are the commonest cause of drug-induced liver injury",
+          "bold": true
+        },
+        {
+          "text": " in the Indian DILI network, and "
+        },
+        {
+          "text": "herbal and dietary supplements",
+          "bold": true
+        },
+        {
+          "text": ", including Ayurvedic and other traditional preparations and over-the-counter products, are a growing second cause, some with an AIH-like picture. Indian series also describe AIH presenting late, with cirrhosis or as "
+        },
+        {
+          "text": "acute-on-chronic liver failure",
+          "bold": true
+        },
+        {
+          "text": ", and seronegative AIH that is diagnosed only on biopsy. Ask every patient with chronic hepatitis about supplements by name, and test IgG and autoantibodies in unexplained ACLF."
+        }
+      ],
+      "sources": [
+        "Indian Network of Drug-Induced Liver Injury (Devarbhavi et al.)",
+        "INASL position statements on herbal and dietary supplement liver injury",
+        "APASL ACLF consensus (2019)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aih-q-dili",
+      "questionId": "q-aih-dili"
+    },
+    {
+      "type": "summary",
+      "id": "b-aih-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": "AIH: women about 4 to 1, raised IgG, autoantibodies, interface hepatitis, steroid response. Can present acutely with normal IgG."
+        },
+        {
+          "id": "p-types",
+          "text": "Type 1: ANA, anti-smooth muscle, anti-SLA. Type 2: anti-LKM1, anti-LC1; children, severe, rarely off treatment."
+        },
+        {
+          "id": "p-score",
+          "text": "Simplified score: antibodies, IgG, histology, no viral hepatitis. 6 probable, 7 or more definite."
+        },
+        {
+          "id": "p-histo",
+          "text": "Biopsy: interface hepatitis with plasma cells, emperipolesis, rosettes."
+        },
+        {
+          "id": "p-rx",
+          "text": "Prednisolone then azathioprine (TPMT first); budesonide only without cirrhosis. Target normal ALT and IgG within 6 months."
+        },
+        {
+          "id": "p-maint",
+          "text": "At least 2 years in complete remission before trying withdrawal; relapse common. Mycophenolate is an alternative to azathioprine, not in pregnancy."
+        },
+        {
+          "id": "p-severe",
+          "text": "Acute severe AIH: steroids early, transplant listing if no response in about 7 days."
+        },
+        {
+          "id": "p-dili",
+          "text": "Drug-induced AIH-like (nitrofurantoin, minocycline): settles off the drug, no relapse after steroids. In India think anti-TB drugs and herbal supplements."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aih-types",
+      "stem": "A 12-year-old girl presents with jaundice and an INR of 1.8. Viral markers are negative. IgG is raised; ANA and anti-smooth muscle are negative. Which antibody is most likely to be positive?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anti-LKM1"
+        },
+        {
+          "key": "B",
+          "text": "Anti-mitochondrial antibody"
+        },
+        {
+          "key": "C",
+          "text": "Anti-SLA"
+        },
+        {
+          "key": "D",
+          "text": "p-ANCA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "AMA is the classic liver autoantibody, but it marks primary biliary cholangitis, a disease of middle-aged women with cholestasis.",
+          "C": "Anti-SLA is specific for AIH, but it belongs with type 1 and is usually found with ANA or anti-smooth muscle.",
+          "D": "Atypical p-ANCA occurs in type 1 AIH and PSC, not as the defining marker of AIH in a child negative for ANA and SMA."
+        },
+        "whyRight": "Type 2 AIH affects children and young adults, often presents acutely or severely, and is defined by anti-LKM1 (and anti-LC1), with ANA and SMA usually negative.",
+        "memoryCues": [
+          "LKM: little kids, more severe."
+        ],
+        "allOptions": {
+          "A": "Correct: type 2.",
+          "B": "PBC.",
+          "C": "Type 1 marker.",
+          "D": "Type 1 and PSC."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines: autoimmune hepatitis (2015)"
+          },
+          {
+            "source": "AASLD practice guidance and guidelines: autoimmune hepatitis (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aih",
+        "type-2",
+        "antibodies"
+      ],
+      "teaches": [
+        "b-aih-types"
+      ]
+    },
+    {
+      "id": "q-aih-score",
+      "stem": "A 45-year-old woman has ALT 310 U/L. ANA 1:160, IgG 1.3 times the upper limit, biopsy typical of AIH, and HBsAg and anti-HCV (with HCV RNA) negative. What is her simplified score and what does it mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8: definite AIH"
+        },
+        {
+          "key": "B",
+          "text": "6: probable AIH"
+        },
+        {
+          "key": "C",
+          "text": "10: definite AIH"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be scored without anti-SLA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Six is reached by scoring one point each for antibodies, IgG and histology; each here earns two.",
+          "C": "Adding every antibody separately gives a higher total, but antibodies score at most 2 points in all.",
+          "D": "Anti-SLA adds points if positive, but is not required to use the score."
+        },
+        "whyRight": "Antibodies 2 (ANA 1:80 or more), IgG 2 (above 1.1 times the limit), histology 2 (typical), no viral hepatitis 2: 8 points. Seven or more is definite AIH.",
+        "memoryCues": [
+          "Four items, two points each at most: 7 or 8 is definite."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Underscored.",
+          "C": "Antibodies capped at 2.",
+          "D": "Not needed."
+        },
+        "references": [
+          {
+            "source": "IAIHG simplified diagnostic criteria for autoimmune hepatitis (2008)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aih",
+        "diagnosis",
+        "score"
+      ],
+      "teaches": [
+        "b-aih-score"
+      ]
+    },
+    {
+      "id": "q-aih-histo",
+      "stem": "Which biopsy finding is most typical of autoimmune hepatitis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Interface hepatitis with plasma cells and hepatocyte rosettes"
+        },
+        {
+          "key": "B",
+          "text": "Ground-glass hepatocytes"
+        },
+        {
+          "key": "C",
+          "text": "Florid duct lesion with granulomas"
+        },
+        {
+          "key": "D",
+          "text": "Macrovesicular steatosis with ballooning and Mallory-Denk bodies"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ground-glass hepatocytes are a classic liver histology slide, but they reflect HBsAg in the endoplasmic reticulum in chronic HBV.",
+          "C": "Granulomatous destruction of bile ducts is the florid duct lesion of primary biliary cholangitis.",
+          "D": "These are the features of steatohepatitis, alcohol-related or metabolic."
+        },
+        "whyRight": "Interface hepatitis with a lymphoplasmacytic infiltrate, emperipolesis and rosettes is the typical pattern of AIH.",
+        "memoryCues": [
+          "AIH: plasma cells at the interface, rosettes, emperipolesis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Chronic HBV.",
+          "C": "PBC.",
+          "D": "Steatohepatitis."
+        },
+        "references": [
+          {
+            "source": "IAIHG simplified diagnostic criteria for autoimmune hepatitis (2008)"
+          },
+          {
+            "source": "Harrison's 21e, Chronic Hepatitis (ch. 341)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aih",
+        "histology"
+      ],
+      "teaches": [
+        "b-aih-histo"
+      ]
+    },
+    {
+      "id": "q-aih-induction",
+      "stem": "A 35-year-old woman with newly diagnosed AIH and compensated cirrhosis needs induction. Which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prednisolone, adding azathioprine after about 2 weeks once TPMT is known"
+        },
+        {
+          "key": "B",
+          "text": "Budesonide 9 mg with azathioprine"
+        },
+        {
+          "key": "C",
+          "text": "Azathioprine alone"
+        },
+        {
+          "key": "D",
+          "text": "Mycophenolate mofetil alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Budesonide spares steroid side effects, which appeals, but in cirrhosis it bypasses the liver through shunts.",
+          "C": "Azathioprine is the maintenance drug but acts slowly and does not induce remission on its own.",
+          "D": "Mycophenolate can replace azathioprine alongside prednisolone (EASL 2025), but it is not used on its own to induce remission."
+        },
+        "whyRight": "Prednisolone induces remission; azathioprine is added after about 2 weeks as a steroid-sparing drug, after TPMT testing. Budesonide is unsuitable in cirrhosis.",
+        "memoryCues": [
+          "Prednisolone first, azathioprine second, budesonide never in cirrhosis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not in cirrhosis.",
+          "C": "Too slow alone.",
+          "D": "Not alone."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines: autoimmune hepatitis (2015)"
+          },
+          {
+            "source": "AASLD practice guidance and guidelines: autoimmune hepatitis (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aih",
+        "treatment"
+      ],
+      "teaches": [
+        "b-aih-induction",
+        "b-aih-bud-trap"
+      ]
+    },
+    {
+      "id": "q-aih-severe",
+      "stem": "A 28-year-old woman with acute severe AIH (bilirubin 14 mg/dL, INR 2.2, no encephalopathy) has been on IV methylprednisolone for 7 days. Bilirubin and INR have not improved. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Assess and list for liver transplant"
+        },
+        {
+          "key": "B",
+          "text": "Double the steroid dose for another week"
+        },
+        {
+          "key": "C",
+          "text": "Add azathioprine 2 mg/kg now"
+        },
+        {
+          "key": "D",
+          "text": "Plasma exchange and continue steroids for a month"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "More steroid feels logical when the disease is immune, but non-response by a week predicts death without transplant, and steroids add sepsis.",
+          "C": "Azathioprine is avoided while bilirubin is very high, and acts too slowly to rescue failure.",
+          "D": "Plasma exchange is used as a bridge in some centres, but it does not replace a transplant decision."
+        },
+        "whyRight": "In acute severe AIH, lack of improvement within about a week of steroids means transplant listing; continuing steroids invites sepsis and makes transplant less likely to succeed.",
+        "memoryCues": [
+          "Acute severe AIH: a week of steroids, then decide."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delays and adds sepsis.",
+          "C": "Wrong timing.",
+          "D": "Bridge, not answer."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines: autoimmune hepatitis (2015)"
+          },
+          {
+            "source": "AASLD practice guidance and guidelines: autoimmune hepatitis (2019)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "aih",
+        "acute-severe",
+        "transplant"
+      ],
+      "teaches": [
+        "b-aih-special"
+      ]
+    },
+    {
+      "id": "q-aih-dili",
+      "stem": "A 58-year-old woman has had a raised ALT (220 U/L) for 4 months, ANA 1:160 and IgG mildly raised. She has taken nitrofurantoin nightly for 2 years for recurrent cystitis. Biopsy shows interface hepatitis without fibrosis. What is the first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop nitrofurantoin and follow ALT closely"
+        },
+        {
+          "key": "B",
+          "text": "Start prednisolone and azathioprine for life"
+        },
+        {
+          "key": "C",
+          "text": "Start budesonide and continue nitrofurantoin"
+        },
+        {
+          "key": "D",
+          "text": "Diagnose AIH and add ursodeoxycholic acid"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The antibodies, IgG and biopsy fit AIH, and lifelong treatment is right for AIH. But a long-term nitrofurantoin user should first have the drug stopped.",
+          "C": "Continuing the culprit drug keeps the injury going whatever the steroid.",
+          "D": "Ursodeoxycholic acid treats cholestatic overlap, not drug-induced hepatitis."
+        },
+        "whyRight": "Nitrofurantoin causes AIH-like chronic hepatitis. Stop it; most improve over weeks. A short course of steroids is used only if injury persists or is severe, and can be withdrawn without relapse.",
+        "memoryCues": [
+          "AIH-like with nitrofurantoin or minocycline: stop the drug first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Premature.",
+          "C": "Keeps the cause.",
+          "D": "Wrong drug."
+        },
+        "references": [
+          {
+            "source": "EASL clinical practice guidelines: drug-induced liver injury (2019)"
+          },
+          {
+            "source": "AASLD practice guidance and guidelines: autoimmune hepatitis (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aih",
+        "dili",
+        "nitrofurantoin"
+      ],
+      "teaches": [
+        "b-aih-dili",
+        "b-aih-dili-table"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aih-defn",
+      "front": "AIH: four features?",
+      "back": "Raised IgG, autoantibodies, interface hepatitis, response to immunosuppression.",
+      "sourceBlockId": "b-aih-defn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-type1",
+      "front": "Type 1 AIH antibodies?",
+      "back": "ANA, anti-smooth muscle (anti-actin); anti-SLA marks severe, relapsing disease.",
+      "sourceBlockId": "b-aih-types",
+      "kind": "manual",
+      "sourcePart": "r-t-ab"
+    },
+    {
+      "id": "c-aih-type2",
+      "front": "Type 2 AIH?",
+      "back": "Anti-LKM1 (CYP2D6), anti-LC1; children, acute or severe, rarely off treatment.",
+      "sourceBlockId": "b-aih-types",
+      "kind": "manual",
+      "sourcePart": "r-t-who"
+    },
+    {
+      "id": "c-aih-acute",
+      "front": "Can AIH have a normal IgG?",
+      "back": "Yes: acute AIH, children and acute severe disease; biopsy if suspected.",
+      "sourceBlockId": "b-aih-present-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-score",
+      "front": "Simplified AIH score cut-offs?",
+      "back": "6 probable, 7 or more definite (antibodies, IgG, histology, no viral hepatitis; 2 each at most).",
+      "sourceBlockId": "b-aih-score",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-histo",
+      "front": "Typical AIH histology?",
+      "back": "Interface hepatitis with plasma cells, emperipolesis, hepatocyte rosettes.",
+      "sourceBlockId": "b-aih-histo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-overlap",
+      "front": "AIH with raised ALP and colitis?",
+      "back": "Think PSC overlap: MRCP; treat both (ursodeoxycholic acid plus immunosuppression).",
+      "sourceBlockId": "b-aih-overlap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-target",
+      "front": "AIH treatment target (IAIHG 2022)?",
+      "back": "Complete biochemical response: normal transaminases and IgG within 6 months.",
+      "sourceBlockId": "b-aih-goal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-induction",
+      "front": "AIH induction?",
+      "back": "Prednisolone 0.5 to 1 mg/kg, azathioprine added after about 2 weeks (TPMT first).",
+      "sourceBlockId": "b-aih-induction",
+      "kind": "manual",
+      "sourcePart": "i-i-pred"
+    },
+    {
+      "id": "c-aih-bud",
+      "front": "Budesonide in AIH: when not?",
+      "back": "Cirrhosis: shunting removes the first-pass effect.",
+      "sourceBlockId": "b-aih-bud-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-duration",
+      "front": "How long before trying AIH withdrawal?",
+      "back": "At least 2 years of complete biochemical remission (older advice: 3 years in all); relapse common; no second attempt after a relapse.",
+      "sourceBlockId": "b-aih-maint",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-severe",
+      "front": "Acute severe AIH not improving at 7 days?",
+      "back": "List for liver transplant.",
+      "sourceBlockId": "b-aih-special",
+      "kind": "manual",
+      "sourcePart": "i-sp-severe"
+    },
+    {
+      "id": "c-aih-dili",
+      "front": "Drugs causing AIH-like hepatitis?",
+      "back": "Nitrofurantoin, minocycline; methyldopa, hydralazine, statins, anti-TNF, checkpoint inhibitors.",
+      "sourceBlockId": "b-aih-dili",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-dili-vs",
+      "front": "Drug-induced AIH-like versus AIH?",
+      "back": "Drug-induced settles off the drug and does not relapse after steroids stop.",
+      "sourceBlockId": "b-aih-dili-table",
+      "kind": "manual",
+      "sourcePart": "r-x-wd"
+    },
+    {
+      "id": "c-aih-other",
+      "front": "Other causes to exclude in chronic hepatitis?",
+      "back": "Wilson (under 40), alpha-1 antitrypsin, haemochromatosis, coeliac, MASH.",
+      "sourceBlockId": "b-aih-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aih-india",
+      "front": "Commonest cause of DILI in India?",
+      "back": "Anti-TB drugs; herbal and dietary supplements rising.",
+      "sourceBlockId": "b-aih-india",
+      "kind": "manual"
+    }
+  ]
+}

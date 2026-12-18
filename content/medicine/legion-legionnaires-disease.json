@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "legion-legionnaires-disease",
+    "title": "Legionnaires' disease: clues, urinary antigen and azithromycin or levofloxacin",
+    "book": "harrisons-21e",
+    "chapter": 159,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 11
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 8
+      }
+    ],
+    "aliases": [
+      "Legionella",
+      "Legionella pneumophila",
+      "Legionnaires disease",
+      "Pontiac fever",
+      "Legionella urinary antigen",
+      "Atypical pneumonia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1249,
+      "to": 1256
+    },
+    "guidelines": [
+      "ATS/IDSA 2019 guideline for community-acquired pneumonia in adults",
+      "ICS/NCCP (India) 2012 guidelines for pneumonia in adults",
+      "ICMR Treatment guidelines for antimicrobial use in common syndromes, 2022",
+      "WHO 2007: Legionella and the prevention of legionellosis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-leg-clues",
+    "q-leg-rx"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-leg-water",
+      "level": 1,
+      "text": "Where Legionella lives and who it hits",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-leg-intro",
+      "content": [
+        {
+          "text": "Legionella is a "
+        },
+        {
+          "text": "gram-negative rod that lives in water",
+          "bold": true
+        },
+        {
+          "text": ", inside free-living amoebae and slime, and thrives in "
+        },
+        {
+          "text": "warm water between about 25 and 45 °C",
+          "bold": true
+        },
+        {
+          "text": ". People catch it by "
+        },
+        {
+          "text": "breathing aerosols",
+          "bold": true
+        },
+        {
+          "text": " from cooling towers, hot-water tanks, showers, hot tubs, decorative fountains and humidifiers. In the lung it lives "
+        },
+        {
+          "text": "inside alveolar macrophages",
+          "bold": true
+        },
+        {
+          "text": ", which is why drugs that enter cells are needed. "
+        },
+        {
+          "text": "L. pneumophila serogroup 1",
+          "bold": true
+        },
+        {
+          "text": " causes most cases. Risk is highest in "
+        },
+        {
+          "text": "smokers, people over 50, and those with chronic lung disease, diabetes, kidney failure, cancer, transplants or steroids",
+          "bold": true
+        },
+        {
+          "text": ". The general approach to pneumonia is in \"Community-acquired pneumonia\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-leg-forms",
+      "caption": "Two illnesses from one organism",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Legionnaires' disease",
+        "Pontiac fever"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "What it is"
+              }
+            ],
+            [
+              {
+                "text": "Pneumonia",
+                "bold": true
+              },
+              {
+                "text": ", often severe"
+              }
+            ],
+            [
+              {
+                "text": "Flu-like illness without pneumonia",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Incubation"
+              }
+            ],
+            [
+              {
+                "text": "2 to 10 days",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 to 3 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Attack rate in an outbreak"
+              }
+            ],
+            [
+              {
+                "text": "Low (a few percent of those exposed)"
+              }
+            ],
+            [
+              {
+                "text": "High",
+                "bold": true
+              },
+              {
+                "text": " (most of those exposed)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Course"
+              }
+            ],
+            [
+              {
+                "text": "Needs antibiotics; can kill"
+              }
+            ],
+            [
+              {
+                "text": "Settles in a few days without treatment",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-leg-water-pearl",
+      "content": [
+        {
+          "text": "Legionella does not spread from person to person; it spreads from water.",
+          "bold": true
+        },
+        {
+          "text": " A cluster after a hotel stay, a building with a new cooling tower, or a case acquired in hospital means a water source to find and fix. Notify public health."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-leg-pontiac",
+      "questionId": "q-leg-pontiac"
+    },
+    {
+      "type": "heading",
+      "id": "h-leg-clues",
+      "level": 1,
+      "text": "Clues and the one test",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-leg-clues-table",
+      "caption": "Clues that point to Legionella in a pneumonia",
+      "rowHeaders": true,
+      "columns": [
+        "Area",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "History"
+              }
+            ],
+            [
+              {
+                "text": "Travel and hotel stays",
+                "bold": true
+              },
+              {
+                "text": ", recent plumbing work, hot tubs, "
+              },
+              {
+                "text": "hospital stay",
+                "bold": true
+              },
+              {
+                "text": ", immunosuppression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Examination"
+              }
+            ],
+            [
+              {
+                "text": "High fever (often above 39 °C)",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "relative bradycardia",
+                "bold": true
+              },
+              {
+                "text": ", confusion"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Gut"
+              }
+            ],
+            [
+              {
+                "text": "Diarrhoea",
+                "bold": true
+              },
+              {
+                "text": ", abdominal pain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Blood"
+              }
+            ],
+            [
+              {
+                "text": "Hyponatraemia",
+                "bold": true
+              },
+              {
+                "text": ", raised liver enzymes, raised CK, low phosphate, very high CRP"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Urine"
+              }
+            ],
+            [
+              {
+                "text": "Haematuria, proteinuria"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            [
+              {
+                "text": "Course"
+              }
+            ],
+            [
+              {
+                "text": "No response to a beta-lactam alone",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-leg-sodium",
+      "content": [
+        {
+          "text": "Pneumonia plus diarrhoea, confusion and a low sodium is Legionella until tested.",
+          "bold": true
+        },
+        {
+          "text": " None of these is specific alone, but together, in a severely ill patient, they should prompt the test and atypical cover."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-leg-tests",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "urinary antigen test",
+          "bold": true
+        },
+        {
+          "text": " is the quickest, simplest test: results within an hour, "
+        },
+        {
+          "text": "specific (over 95%)",
+          "bold": true
+        },
+        {
+          "text": ", and positive from early in the illness for weeks. Its limit is that it "
+        },
+        {
+          "text": "detects only L. pneumophila serogroup 1",
+          "bold": true
+        },
+        {
+          "text": ", so a negative result does not exclude other serogroups or species. "
+        },
+        {
+          "text": "PCR on sputum or lower respiratory samples",
+          "bold": true
+        },
+        {
+          "text": " detects all species and is the most sensitive test where available. "
+        },
+        {
+          "text": "Culture on buffered charcoal yeast extract (BCYE) agar",
+          "bold": true
+        },
+        {
+          "text": " is slow but lets an outbreak isolate be matched to the water source. Sputum Gram stain shows neutrophils but few or no organisms. ATS/IDSA 2019 advises testing in "
+        },
+        {
+          "text": "severe pneumonia",
+          "bold": true
+        },
+        {
+          "text": " and when there is an "
+        },
+        {
+          "text": "outbreak or recent travel",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-leg-neg-trap",
+      "title": "Where people go wrong: \"urinary antigen negative, so not Legionella\"",
+      "content": [
+        {
+          "text": "A transplant patient with pneumonia, diarrhoea and a sodium of 126 has a negative urinary antigen, and azithromycin is stopped. "
+        },
+        {
+          "text": "The test misses non-serogroup 1 strains and other species, which are relatively common in the immunosuppressed.",
+          "bold": true
+        },
+        {
+          "text": " Keep cover and send a respiratory sample for PCR and culture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-leg-clues",
+      "questionId": "q-leg-clues"
+    },
+    {
+      "type": "question",
+      "id": "b-q-leg-uat",
+      "questionId": "q-leg-uat"
+    },
+    {
+      "type": "heading",
+      "id": "h-leg-treat",
+      "level": 1,
+      "text": "Treatment and prevention",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-leg-rx-table",
+      "caption": "Treating Legionella",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Regimen",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Most adults"
+              }
+            ],
+            [
+              {
+                "text": "Azithromycin",
+                "bold": true
+              },
+              {
+                "text": " 500 mg daily, IV or oral, "
+              },
+              {
+                "text": "or levofloxacin",
+                "bold": true
+              },
+              {
+                "text": " 750 mg daily"
+              }
+            ],
+            [
+              {
+                "text": "7 to 10 days; azithromycin often 5 days in mild disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Severe or immunosuppressed",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Levofloxacin or azithromycin",
+                "bold": true
+              },
+              {
+                "text": ", IV at first"
+              }
+            ],
+            [
+              {
+                "text": "14 to 21 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Alternatives"
+              }
+            ],
+            [
+              {
+                "text": "Doxycycline; moxifloxacin"
+              }
+            ],
+            [
+              {
+                "text": "As above"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Not effective",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Beta-lactams and aminoglycosides",
+                "bold": true
+              },
+              {
+                "text": ": they do not reach the intracellular organism"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-leg-beta",
+      "content": [
+        {
+          "text": "Ceftriaxone alone does not treat Legionella.",
+          "bold": true
+        },
+        {
+          "text": " It cannot reach bacteria inside macrophages. That is why severe pneumonia regimens pair a beta-lactam with a macrolide or a respiratory fluoroquinolone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-leg-rx",
+      "questionId": "q-leg-rx"
+    },
+    {
+      "type": "india",
+      "id": "b-leg-india",
+      "content": [
+        {
+          "text": "Legionella is reported in a small share of adult community-acquired pneumonia in Indian studies, and has been grown from "
+        },
+        {
+          "text": "hospital and hotel water systems",
+          "bold": true
+        },
+        {
+          "text": " in India; it is "
+        },
+        {
+          "text": "likely under-diagnosed",
+          "bold": true
+        },
+        {
+          "text": " because the urinary antigen and PCR are not widely available. "
+        },
+        {
+          "text": "ICS/NCCP guidance discourages empiric fluoroquinolones for pneumonia in India",
+          "bold": true
+        },
+        {
+          "text": ", because they can partly treat and "
+        },
+        {
+          "text": "mask tuberculosis",
+          "bold": true
+        },
+        {
+          "text": " and select resistance. So "
+        },
+        {
+          "text": "azithromycin is the usual atypical cover",
+          "bold": true
+        },
+        {
+          "text": "; keep levofloxacin for severe or confirmed Legionella, after sending sputum for TB testing. Hospitals with central hot-water and cooling systems need a water safety plan."
+        }
+      ],
+      "sources": [
+        "ICS/NCCP (India) 2012 guidelines for pneumonia in adults",
+        "ICMR Treatment guidelines for antimicrobial use in common syndromes, 2022"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-leg-prevent",
+      "content": [
+        {
+          "text": "Prevention is engineering: keep hot water "
+        },
+        {
+          "text": "above 50 to 60 °C",
+          "bold": true
+        },
+        {
+          "text": " at the tank and cold water "
+        },
+        {
+          "text": "below 20 to 25 °C",
+          "bold": true
+        },
+        {
+          "text": ", flush little-used outlets, clean and treat cooling towers, and maintain hot tubs. "
+        },
+        {
+          "text": "One case of hospital-acquired Legionnaires' disease should trigger a search of the hospital water",
+          "bold": true
+        },
+        {
+          "text": ", because others, especially transplant and ICU patients, share the exposure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-leg-hosp",
+      "questionId": "q-leg-hosp"
+    },
+    {
+      "type": "summary",
+      "id": "b-leg-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Water-borne, aerosol-spread, intracellular gram-negative rod; "
+            },
+            {
+              "text": "no person-to-person spread",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Legionnaires' disease: pneumonia after 2 to 10 days. Pontiac fever: brief flu-like illness, no pneumonia, no treatment."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Clues: "
+            },
+            {
+              "text": "high fever, relative bradycardia, diarrhoea, confusion, hyponatraemia, raised liver enzymes",
+              "bold": true
+            },
+            {
+              "text": ", beta-lactam failure."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Urinary antigen",
+              "bold": true
+            },
+            {
+              "text": ": fast and specific but "
+            },
+            {
+              "text": "serogroup 1 only",
+              "bold": true
+            },
+            {
+              "text": "; PCR on respiratory samples catches the rest."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Azithromycin or levofloxacin",
+              "bold": true
+            },
+            {
+              "text": "; beta-lactams fail. In India prefer azithromycin and test sputum for TB before a fluoroquinolone. A hospital case means check the water."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-leg-pontiac",
+      "stem": "Thirty office workers develop fever, headache and myalgia 1 to 2 days after the building's air conditioning is serviced. Chest X-rays are clear and all recover within 4 days without antibiotics. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Legionnaires' disease"
+        },
+        {
+          "key": "B",
+          "text": "Pontiac fever"
+        },
+        {
+          "key": "C",
+          "text": "Influenza"
+        },
+        {
+          "key": "D",
+          "text": "Q fever"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A building water source points to Legionella, but Legionnaires' disease is pneumonia, with a longer incubation and a low attack rate.",
+          "C": "Influenza causes fever and myalgia, but not a sudden point-source outbreak after servicing work.",
+          "D": "Q fever follows exposure to animals and birth products, not air conditioning."
+        },
+        "whyRight": "A **high attack rate**, **short incubation**, **no pneumonia** and **recovery without treatment** after aerosol exposure is **Pontiac fever**, the non-pneumonic form of Legionella infection.",
+        "memoryCues": [
+          "Pontiac: many ill, briefly, no pneumonia."
+        ],
+        "allOptions": {
+          "A": "Pneumonia, low attack rate.",
+          "B": "Correct.",
+          "C": "No point source.",
+          "D": "Animal exposure."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Legionella Infections"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "legionella",
+        "pontiac-fever"
+      ],
+      "teaches": [
+        "b-leg-forms"
+      ]
+    },
+    {
+      "id": "q-leg-clues",
+      "stem": "A 58-year-old smoker returns from a week in a hotel with fever of 39.8 °C, cough, watery diarrhoea and confusion. Pulse is 88/min. Sodium is 127 mmol/L and ALT is 140 U/L. Chest X-ray shows right lower lobe consolidation. He has worsened after 2 days of ceftriaxone. Which test is most useful now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sputum Gram stain"
+        },
+        {
+          "key": "B",
+          "text": "Legionella urinary antigen"
+        },
+        {
+          "key": "C",
+          "text": "Blood film for malaria parasites"
+        },
+        {
+          "key": "D",
+          "text": "Serum procalcitonin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sputum Gram stain suits pneumococcus, but Legionella stains poorly and shows few organisms.",
+          "C": "Fever, confusion and raised enzymes after travel suggest malaria in India, but this is lobar pneumonia after a hotel stay.",
+          "D": "Procalcitonin helps decide whether to stop antibiotics, not which organism this is."
+        },
+        "whyRight": "**Travel, high fever with relative bradycardia, diarrhoea, confusion, hyponatraemia, raised liver enzymes and beta-lactam failure** point to **Legionella**. The **urinary antigen** gives a quick, specific answer; add **azithromycin or levofloxacin** now.",
+        "memoryCues": [
+          "Hotel, diarrhoea, low sodium, no ceftriaxone response: Legionella."
+        ],
+        "allOptions": {
+          "A": "Few organisms seen.",
+          "B": "Correct.",
+          "C": "Different picture.",
+          "D": "Not diagnostic."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Legionella Infections"
+          },
+          {
+            "source": "ATS/IDSA 2019 guideline for community-acquired pneumonia in adults"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "legionella",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-leg-clues-table"
+      ]
+    },
+    {
+      "id": "q-leg-uat",
+      "stem": "What is the main limitation of the Legionella urinary antigen test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It becomes positive only after 2 weeks of illness"
+        },
+        {
+          "key": "B",
+          "text": "It detects only Legionella pneumophila serogroup 1"
+        },
+        {
+          "key": "C",
+          "text": "It is often falsely positive in pneumococcal pneumonia"
+        },
+        {
+          "key": "D",
+          "text": "It turns negative within a day of antibiotics"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Antibody tests need weeks; the antigen is positive early.",
+          "C": "The test is highly specific; cross-reaction with pneumococcus is not a problem.",
+          "D": "The antigen often stays positive for weeks, even after treatment starts."
+        },
+        "whyRight": "The urinary antigen is **fast and specific** but **detects only L. pneumophila serogroup 1**, so a negative result does not rule out Legionella. Use **respiratory PCR** when suspicion remains.",
+        "memoryCues": [
+          "Urine antigen: serogroup 1 only."
+        ],
+        "allOptions": {
+          "A": "Wrong test.",
+          "B": "Correct.",
+          "C": "Specific test.",
+          "D": "Stays positive."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Legionella Infections"
+          },
+          {
+            "source": "ATS/IDSA 2019 guideline for community-acquired pneumonia in adults"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "legionella",
+        "urinary-antigen"
+      ],
+      "teaches": [
+        "b-leg-tests"
+      ]
+    },
+    {
+      "id": "q-leg-rx",
+      "stem": "A 64-year-old woman has Legionella pneumonia confirmed by urinary antigen. She is on the ward, not in ICU. Sputum for TB is negative on molecular testing. Which treatment is appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone alone"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin or levofloxacin"
+        },
+        {
+          "key": "C",
+          "text": "Amoxicillin-clavulanate"
+        },
+        {
+          "key": "D",
+          "text": "Gentamicin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ceftriaxone is the backbone of pneumonia treatment, but it cannot reach Legionella inside macrophages.",
+          "C": "Amoxicillin-clavulanate covers typical pathogens, but no beta-lactam treats Legionella.",
+          "D": "Aminoglycosides do not reach intracellular bacteria well."
+        },
+        "whyRight": "**Azithromycin or levofloxacin** reach Legionella inside macrophages and are the drugs of choice. Beta-lactams and aminoglycosides do not work.",
+        "memoryCues": [
+          "Inside the cell: macrolide or quinolone."
+        ],
+        "allOptions": {
+          "A": "Does not enter cells.",
+          "B": "Correct.",
+          "C": "Beta-lactam.",
+          "D": "Ineffective."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Legionella Infections"
+          },
+          {
+            "source": "ATS/IDSA 2019 guideline for community-acquired pneumonia in adults"
+          },
+          {
+            "source": "ICS/NCCP (India) 2012 guidelines for pneumonia in adults"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "legionella",
+        "treatment"
+      ],
+      "teaches": [
+        "b-leg-rx-table"
+      ]
+    },
+    {
+      "id": "q-leg-hosp",
+      "stem": "Two kidney transplant recipients on the same ward develop Legionnaires' disease 10 days after admission. What is the most important next step for prevention?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isolate both patients in negative-pressure rooms"
+        },
+        {
+          "key": "B",
+          "text": "Give azithromycin prophylaxis to all ward staff"
+        },
+        {
+          "key": "C",
+          "text": "Investigate and treat the hospital water supply"
+        },
+        {
+          "key": "D",
+          "text": "Screen visitors for Legionella"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Isolation is the reflex for an infectious cluster, but Legionella does not spread from person to person.",
+          "B": "Prophylaxis does not address the source and staff are not the reservoir.",
+          "D": "Visitors are not a source; the organism comes from water."
+        },
+        "whyRight": "Hospital-acquired Legionella means a **hospital water source** (hot-water system, showers, cooling towers). **Investigate and treat the water**, restrict showers for high-risk patients and notify public health.",
+        "memoryCues": [
+          "Hospital Legionella: find the water, not the patient."
+        ],
+        "allOptions": {
+          "A": "No person-to-person spread.",
+          "B": "Wrong target.",
+          "C": "Correct.",
+          "D": "Not a source."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Legionella Infections"
+          },
+          {
+            "source": "WHO 2007: Legionella and the prevention of legionellosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "legionella",
+        "infection-control"
+      ],
+      "teaches": [
+        "b-leg-water-pearl",
+        "b-leg-intro"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-leg-source",
+      "front": "How is Legionella caught?",
+      "back": "Breathing aerosols of warm water (cooling towers, hot-water systems, showers, hot tubs); no person-to-person spread.",
+      "sourceBlockId": "b-leg-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-forms",
+      "front": "Legionnaires' disease vs Pontiac fever?",
+      "back": "Legionnaires': pneumonia, 2 to 10 days, low attack rate. Pontiac: flu-like, no pneumonia, 1 to 3 days, high attack rate, self-limited.",
+      "sourceBlockId": "b-leg-forms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-cluster",
+      "front": "Meaning of a hospital-acquired Legionella case?",
+      "back": "A hospital water source: investigate and treat the water and notify public health.",
+      "sourceBlockId": "b-leg-water-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-clues",
+      "front": "Clinical and lab clues to Legionella?",
+      "back": "High fever, relative bradycardia, diarrhoea, confusion, hyponatraemia, raised liver enzymes and CK, beta-lactam failure.",
+      "sourceBlockId": "b-leg-clues-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-uat",
+      "front": "Legionella urinary antigen: strength and limit?",
+      "back": "Fast and specific; detects only L. pneumophila serogroup 1.",
+      "sourceBlockId": "b-leg-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-culture",
+      "front": "Culture medium for Legionella?",
+      "back": "Buffered charcoal yeast extract (BCYE) agar.",
+      "sourceBlockId": "b-leg-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-rx",
+      "front": "Drugs of choice for Legionella?",
+      "back": "Azithromycin or levofloxacin (alternatives doxycycline, moxifloxacin); beta-lactams fail.",
+      "sourceBlockId": "b-leg-rx-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-why",
+      "front": "Why does ceftriaxone fail in Legionella?",
+      "back": "The organism lives inside macrophages, which beta-lactams do not enter.",
+      "sourceBlockId": "b-leg-beta",
+      "kind": "manual"
+    },
+    {
+      "id": "c-leg-india",
+      "front": "Atypical cover in Indian CAP and why?",
+      "back": "Azithromycin; empiric fluoroquinolones can mask TB (ICS/NCCP). Test sputum for TB before using one.",
+      "sourceBlockId": "b-leg-india",
+      "kind": "manual"
+    }
+  ]
+}

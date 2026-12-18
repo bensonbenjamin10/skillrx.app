@@ -1,0 +1,910 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "micropath-virulence-genomics-virology",
+    "title": "How microbes cause disease: virulence, genomics and virus biology at the bedside",
+    "book": "harrisons-21e",
+    "chapter": 120,
+    "alsoCovers": [121, 190],
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Microbial pathogenesis",
+      "Virulence factors",
+      "Bacterial toxins",
+      "Superantigens",
+      "Biofilm",
+      "Microbial genomics",
+      "Medical virology",
+      "Enveloped viruses",
+      "Antiviral drug targets"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 948,
+      "to": 959
+    },
+    "guidelines": [
+      "ICMR Antimicrobial Resistance Research and Surveillance Network, Annual Report 2024",
+      "WHO Bacterial Priority Pathogens List, 2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-mp-biofilm",
+    "q-mp-noro"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mp-virulence",
+      "level": 1,
+      "text": "Why some microbes make people sick",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mp-steps",
+      "content": [
+        {
+          "text": "A pathogen has to do four things: "
+        },
+        {
+          "text": "stick, evade, invade and damage",
+          "bold": true
+        },
+        {
+          "text": ". Pili and adhesins let it stick to a mucosa or a catheter. A "
+        },
+        {
+          "text": "polysaccharide capsule",
+          "bold": true
+        },
+        {
+          "text": " lets it evade phagocytes, which is why pneumococcus, meningococcus and Haemophilus influenzae type b kill people without a spleen, and why vaccines are built against capsules. Much of the damage is not done by the microbe itself but by "
+        },
+        {
+          "text": "the host's own inflammatory response",
+          "bold": true
+        },
+        {
+          "text": ", as in sepsis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mp-toxins",
+      "caption": "Toxins that explain a bedside picture",
+      "rowHeaders": true,
+      "columns": [
+        "Toxin",
+        "What it does",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Cholera toxin",
+            "Raises cyclic AMP in gut cells; chloride and water pour out",
+            "Painless rice-water diarrhoea, shock"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Diphtheria toxin",
+            "Stops protein synthesis (elongation factor 2)",
+            "Membrane, myocarditis, neuropathy; give antitoxin"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Tetanus and botulinum toxins",
+            "Block neurotransmitter release",
+            "Tetanus: spasms; botulism: descending flaccid paralysis"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Shiga toxin",
+            "Stops protein synthesis in endothelium",
+            "Bloody diarrhoea, then haemolytic uraemic syndrome"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Superantigens (TSST-1, streptococcal exotoxins)",
+            "Switch on huge numbers of T cells without antigen processing",
+            "Fever, red rash, shock: toxic shock syndrome"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Endotoxin (lipopolysaccharide)",
+            "Triggers innate immune receptors (TLR4)",
+            "Gram-negative sepsis, DIC"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mp-pearl-tox",
+      "content": [
+        {
+          "text": "When a toxin drives the disease, stop the toxin, not just the bacterium.",
+          "bold": true
+        },
+        {
+          "text": " Clindamycin halts toxin synthesis in toxic shock and necrotising fasciitis; antitoxin neutralises circulating diphtheria and botulinum toxin; antibiotics may increase Shiga toxin release in E. coli O157 infection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mp-biofilm",
+      "content": [
+        {
+          "text": "Bacteria on a line, prosthetic valve or joint grow as a "
+        },
+        {
+          "text": "biofilm",
+          "bold": true
+        },
+        {
+          "text": ": a slimy community that antibiotics and phagocytes barely reach, and that signals within itself (quorum sensing). This is why a line infection with Staphylococcus aureus or Candida needs "
+        },
+        {
+          "text": "the device removed",
+          "bold": true
+        },
+        {
+          "text": ", and why prosthetic-joint infection often needs surgery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mp-tss",
+      "questionId": "q-mp-tss"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mp-biofilm",
+      "questionId": "q-mp-biofilm"
+    },
+    {
+      "type": "heading",
+      "id": "h-mp-genomics",
+      "level": 1,
+      "text": "Genomics: from culture plate to sequence",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mp-lab",
+      "content": [
+        {
+          "text": "The laboratory now reads genes as well as growing colonies. "
+        },
+        {
+          "text": "MALDI-TOF",
+          "bold": true
+        },
+        {
+          "text": " names a colony in minutes. "
+        },
+        {
+          "text": "Multiplex PCR panels",
+          "bold": true
+        },
+        {
+          "text": " identify organisms from a positive blood culture, CSF or a nasal swab within hours. "
+        },
+        {
+          "text": "Xpert MTB/RIF",
+          "bold": true
+        },
+        {
+          "text": " finds TB and the rpoB mutation of rifampicin resistance in two hours. "
+        },
+        {
+          "text": "Whole-genome sequencing",
+          "bold": true
+        },
+        {
+          "text": " links cases in an outbreak and tracks variants, and "
+        },
+        {
+          "text": "metagenomic sequencing",
+          "bold": true
+        },
+        {
+          "text": " can find an unexpected cause of encephalitis when all else is negative."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mp-amr",
+      "content": [
+        {
+          "text": "Resistance spreads in two ways. "
+        },
+        {
+          "text": "Mutation under drug pressure",
+          "bold": true
+        },
+        {
+          "text": " (rpoB in TB, gyrA in typhoid fluoroquinolone resistance). And "
+        },
+        {
+          "text": "horizontal gene transfer",
+          "bold": true
+        },
+        {
+          "text": ": plasmids, transposons and integrons carry resistance genes, such as extended-spectrum beta-lactamases and carbapenemases (NDM, OXA-48), "
+        },
+        {
+          "text": "between bacteria of different species",
+          "bold": true
+        },
+        {
+          "text": ". One plasmid can make several species resistant in a ward."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mp-trap-pcr",
+      "title": "Where people go wrong: a gene is not a disease",
+      "content": [
+        {
+          "text": "A positive PCR detects nucleic acid, not a living, invading organism. It can come from colonisation, from a dead organism after treatment, or from contamination. And "
+        },
+        {
+          "text": "finding a resistance gene predicts resistance, but not finding one does not prove the drug will work",
+          "bold": true
+        },
+        {
+          "text": ", because other genes and mechanisms exist. Read every molecular result against the patient."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mp-india",
+      "content": [
+        {
+          "text": "India sits at the centre of the antimicrobial resistance story. "
+        },
+        {
+          "text": "NDM-1",
+          "bold": true
+        },
+        {
+          "text": " was named in 2009 from a Klebsiella in a patient treated in India. ICMR's "
+        },
+        {
+          "text": "AMR Surveillance and Research Network (AMRSN)",
+          "bold": true
+        },
+        {
+          "text": " found in 2024 that about two-thirds of Klebsiella pneumoniae and about nine in ten Acinetobacter baumannii isolates were resistant to meropenem, with Klebsiella worse in ICUs. Genomics also became routine public health here: "
+        },
+        {
+          "text": "INSACOG",
+          "bold": true
+        },
+        {
+          "text": " sequenced SARS-CoV-2 across the country from 2020 to track variants."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, Annual Report 2024 (January to December 2024)",
+        "Yong D et al. Characterization of a new metallo-beta-lactamase gene, blaNDM-1. Antimicrob Agents Chemother 2009",
+        "INSACOG (Indian SARS-CoV-2 Genomics Consortium), Department of Biotechnology"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mp-pcr",
+      "questionId": "q-mp-pcr"
+    },
+    {
+      "type": "heading",
+      "id": "h-mp-virus",
+      "level": 1,
+      "text": "Viruses: what they are made of and why antivirals work",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mp-envelope",
+      "content": [
+        {
+          "text": "A virus is a genome (DNA or RNA) in a protein capsid, sometimes wrapped in a lipid "
+        },
+        {
+          "text": "envelope",
+          "bold": true
+        },
+        {
+          "text": ". The envelope matters at the bedside: "
+        },
+        {
+          "text": "enveloped viruses",
+          "bold": true
+        },
+        {
+          "text": " (influenza, SARS-CoV-2, HIV, HSV) are killed by alcohol hand rub and soap. "
+        },
+        {
+          "text": "Non-enveloped viruses",
+          "bold": true
+        },
+        {
+          "text": " (norovirus, rotavirus, hepatitis A and E, adenovirus, polio) "
+        },
+        {
+          "text": "resist alcohol",
+          "bold": true
+        },
+        {
+          "text": ": in an outbreak use soap and water and chlorine-based cleaning."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mp-targets",
+      "caption": "Each step of the viral life cycle is a drug target",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Example drug",
+        "Virus"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Entry and fusion",
+            "Maraviroc (CCR5)",
+            "HIV"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Genome copying, DNA polymerase",
+            "Aciclovir, ganciclovir",
+            "HSV, VZV, CMV"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Reverse transcription",
+            "Tenofovir, efavirenz",
+            "HIV; tenofovir also for hepatitis B"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "RNA polymerase",
+            "Sofosbuvir, remdesivir",
+            "Hepatitis C, SARS-CoV-2"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Integration",
+            "Dolutegravir",
+            "HIV"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Protein processing (protease)",
+            "Nirmatrelvir, darunavir",
+            "SARS-CoV-2, HIV"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Release (neuraminidase)",
+            "Oseltamivir",
+            "Influenza"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mp-pearl-acv",
+      "content": [
+        {
+          "text": "Aciclovir is selective because the virus activates it.",
+          "bold": true
+        },
+        {
+          "text": " HSV and VZV thymidine kinase adds the first phosphate, so uninfected cells are spared. A virus that loses its thymidine kinase becomes aciclovir-resistant; foscarnet, which needs no activation, still works."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mp-latency",
+      "content": [
+        {
+          "text": "Some viruses never leave. "
+        },
+        {
+          "text": "Herpesviruses become latent",
+          "bold": true
+        },
+        {
+          "text": ": HSV in sensory ganglia, VZV returning as shingles, EBV in B cells, CMV reactivating after transplant. "
+        },
+        {
+          "text": "HIV integrates",
+          "bold": true
+        },
+        {
+          "text": " into the host genome and "
+        },
+        {
+          "text": "hepatitis B keeps cccDNA",
+          "bold": true
+        },
+        {
+          "text": " in the nucleus, which is why treatment controls but rarely cures them. Several viruses cause cancer: HPV, hepatitis B and C, EBV, HHV-8 and HTLV-1. Details are in \"HIV: the virus, its spread and its natural course\" and \"Influenza: drift, shift, antivirals and vaccines\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mp-noro",
+      "questionId": "q-mp-noro"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mp-acv",
+      "questionId": "q-mp-acv"
+    },
+    {
+      "type": "summary",
+      "id": "b-mp-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Pathogens stick, evade, invade and damage; capsules defeat phagocytes, so the asplenic patient is at risk from encapsulated bacteria."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Toxin-driven disease: switch off or neutralise the toxin (clindamycin, antitoxin)."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Biofilm on a device: remove the device."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Molecular tests are fast; a gene is not a disease, and a missing resistance gene does not prove susceptibility."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Resistance spreads by mutation and by plasmids between species; NDM carbapenemase is common in India."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Non-enveloped viruses resist alcohol: soap, water and chlorine. Aciclovir needs viral thymidine kinase."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mp-tss",
+      "stem": "A 25-year-old woman has fever, a diffuse red rash and BP 80/50 mmHg four days after a skin abscess was drained. Cultures grow Staphylococcus aureus sensitive to cloxacillin. Why is clindamycin added to cloxacillin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To widen cover against anaerobes"
+        },
+        {
+          "key": "B",
+          "text": "To suppress synthesis of the superantigen toxin"
+        },
+        {
+          "key": "C",
+          "text": "Because cloxacillin does not penetrate skin"
+        },
+        {
+          "key": "D",
+          "text": "To prevent nephrotoxicity"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Clindamycin is known for anaerobic cover, but that is not why it is added in toxic shock.",
+          "C": "Penetration sounds plausible, but cloxacillin reaches skin well.",
+          "D": "Clindamycin has no protective effect on the kidney."
+        },
+        "whyRight": "Toxic shock is driven by a superantigen that activates huge numbers of T cells. Clindamycin inhibits bacterial protein synthesis and so stops toxin production; the beta-lactam kills the organism.",
+        "memoryCues": [
+          "Toxin disease: stop the toxin."
+        ],
+        "allOptions": {
+          "A": "Not the reason.",
+          "B": "Correct.",
+          "C": "False.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Molecular Mechanisms of Microbial Pathogenesis; Microbial Genomics and Infectious Disease; Principles of Medical Virology"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "toxins"
+      ],
+      "teaches": [
+        "b-mp-pearl-tox",
+        "b-mp-toxins"
+      ]
+    },
+    {
+      "id": "q-mp-biofilm",
+      "stem": "A patient on haemodialysis through a tunnelled catheter has Staphylococcus aureus bacteraemia. Fever persists on appropriate IV antibiotics. What is the key step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add a second antibiotic"
+        },
+        {
+          "key": "B",
+          "text": "Remove the catheter"
+        },
+        {
+          "key": "C",
+          "text": "Lock the catheter with heparin"
+        },
+        {
+          "key": "D",
+          "text": "Switch to oral therapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More drugs feel stronger, but they cannot reach bacteria protected in a biofilm.",
+          "C": "Heparin locks prevent clots, not established biofilm infection.",
+          "D": "Oral therapy is never adequate for S. aureus bacteraemia with a retained line."
+        },
+        "whyRight": "S. aureus on a catheter lives in a biofilm that antibiotics do not clear. The line must come out.",
+        "memoryCues": [
+          "Biofilm: remove the device."
+        ],
+        "allOptions": {
+          "A": "Does not clear biofilm.",
+          "B": "Correct.",
+          "C": "Prevention only.",
+          "D": "Inadequate."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Molecular Mechanisms of Microbial Pathogenesis; Microbial Genomics and Infectious Disease; Principles of Medical Virology"
+          },
+          {
+            "source": "IDSA guideline for intravascular catheter-related infection, 2009"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "biofilm"
+      ],
+      "teaches": [
+        "b-mp-biofilm"
+      ]
+    },
+    {
+      "id": "q-mp-pcr",
+      "stem": "A multiplex PCR on a positive blood culture identifies Klebsiella pneumoniae and reports that no carbapenemase gene was detected. What follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The isolate is certainly susceptible to meropenem"
+        },
+        {
+          "key": "B",
+          "text": "Await phenotypic susceptibility testing before calling it susceptible"
+        },
+        {
+          "key": "C",
+          "text": "The result is a contaminant"
+        },
+        {
+          "key": "D",
+          "text": "Stop antibiotics"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No gene sounds like no resistance, but the panel tests a few genes; other mechanisms can still cause resistance.",
+          "C": "Klebsiella in blood is a pathogen, not a contaminant.",
+          "D": "Identification of a pathogen is a reason to treat, not to stop."
+        },
+        "whyRight": "Finding a resistance gene predicts resistance, but not finding one does not prove susceptibility. Use the panel to choose empirical therapy and confirm with culture-based testing.",
+        "memoryCues": [
+          "Gene found: resistant. Gene not found: not yet proven susceptible."
+        ],
+        "allOptions": {
+          "A": "Overreads a negative.",
+          "B": "Correct.",
+          "C": "Wrong.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Molecular Mechanisms of Microbial Pathogenesis; Microbial Genomics and Infectious Disease; Principles of Medical Virology"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "genomics",
+        "amr"
+      ],
+      "teaches": [
+        "b-mp-trap-pcr",
+        "b-mp-lab"
+      ]
+    },
+    {
+      "id": "q-mp-noro",
+      "stem": "Twelve patients and four nurses on a medical ward develop vomiting and watery diarrhoea within 48 hours. Norovirus is suspected. What hand hygiene should be emphasised?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alcohol hand rub only"
+        },
+        {
+          "key": "B",
+          "text": "Soap and water"
+        },
+        {
+          "key": "C",
+          "text": "Chlorhexidine mouthwash"
+        },
+        {
+          "key": "D",
+          "text": "No change; it is food-borne"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Alcohol rub is the standard in most wards, but norovirus has no envelope and resists it.",
+          "C": "Mouthwash does not prevent faecal-oral spread.",
+          "D": "Nurses falling ill points to person-to-person spread, which hand hygiene stops."
+        },
+        "whyRight": "Norovirus is non-enveloped, so alcohol hand rub works poorly. Use soap and water, and clean surfaces with chlorine-based agents.",
+        "memoryCues": [
+          "No envelope: no alcohol. Soap and bleach."
+        ],
+        "allOptions": {
+          "A": "Weak against norovirus.",
+          "B": "Correct.",
+          "C": "Irrelevant.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Molecular Mechanisms of Microbial Pathogenesis; Microbial Genomics and Infectious Disease; Principles of Medical Virology"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "virology",
+        "infection-control"
+      ],
+      "teaches": [
+        "b-mp-envelope"
+      ]
+    },
+    {
+      "id": "q-mp-acv",
+      "stem": "A man with advanced HIV has genital HSV lesions that keep spreading despite high-dose aciclovir. The virus lacks thymidine kinase activity. Which drug is most likely to work?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Valaciclovir"
+        },
+        {
+          "key": "B",
+          "text": "Famciclovir"
+        },
+        {
+          "key": "C",
+          "text": "Foscarnet"
+        },
+        {
+          "key": "D",
+          "text": "Oseltamivir"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Valaciclovir gives higher levels, but it is a prodrug of aciclovir and needs the same viral enzyme.",
+          "B": "Famciclovir is a different molecule, but it also needs viral thymidine kinase.",
+          "D": "Oseltamivir is an influenza neuraminidase inhibitor."
+        },
+        "whyRight": "Aciclovir, valaciclovir and famciclovir need phosphorylation by viral thymidine kinase. Foscarnet acts directly on the viral DNA polymerase and works against thymidine kinase-deficient virus.",
+        "memoryCues": [
+          "No TK: foscarnet."
+        ],
+        "allOptions": {
+          "A": "Same mechanism.",
+          "B": "Same dependence.",
+          "C": "Correct.",
+          "D": "Influenza drug."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Molecular Mechanisms of Microbial Pathogenesis; Microbial Genomics and Infectious Disease; Principles of Medical Virology"
+          },
+          {
+            "source": "CDC Sexually Transmitted Infections Treatment Guidelines, 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "antivirals"
+      ],
+      "teaches": [
+        "b-mp-pearl-acv"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mp-steps",
+      "front": "Four things a pathogen must do?",
+      "back": "Stick, evade, invade, damage.",
+      "sourceBlockId": "b-mp-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-capsule",
+      "front": "Why do asplenic patients die of pneumococcus and meningococcus?",
+      "back": "Capsules defeat phagocytes; the spleen clears opsonised encapsulated bacteria.",
+      "sourceBlockId": "b-mp-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-superag",
+      "front": "How does a superantigen cause shock?",
+      "back": "It links MHC class II to T-cell receptors outside the antigen groove, switching on huge numbers of T cells.",
+      "sourceBlockId": "b-mp-toxins",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-clinda",
+      "front": "Why add clindamycin in toxic shock?",
+      "back": "It stops bacterial toxin synthesis.",
+      "sourceBlockId": "b-mp-pearl-tox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-device",
+      "front": "S. aureus or Candida on a line?",
+      "back": "Remove the line: biofilm protects the organism.",
+      "sourceBlockId": "b-mp-biofilm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-hgt",
+      "front": "How does resistance jump between species?",
+      "back": "Horizontal gene transfer: plasmids, transposons, integrons.",
+      "sourceBlockId": "b-mp-amr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-negpcr",
+      "front": "Resistance gene not detected by PCR: susceptible?",
+      "back": "Not proven; other mechanisms exist. Confirm by phenotypic testing.",
+      "sourceBlockId": "b-mp-trap-pcr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-ndm",
+      "front": "NDM-1: what and where?",
+      "back": "A carbapenemase (metallo-beta-lactamase) first described in 2009 from a patient treated in India.",
+      "sourceBlockId": "b-mp-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-alcohol",
+      "front": "Which viruses resist alcohol hand rub?",
+      "back": "Non-enveloped: norovirus, rotavirus, hepatitis A and E, adenovirus, polio.",
+      "sourceBlockId": "b-mp-envelope",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-acv",
+      "front": "Why is aciclovir selective?",
+      "back": "Viral thymidine kinase adds the first phosphate; TK-deficient virus is resistant (use foscarnet).",
+      "sourceBlockId": "b-mp-pearl-acv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mp-latent",
+      "front": "Why can HIV and hepatitis B be controlled but rarely cured?",
+      "back": "HIV integrates into the genome; HBV keeps cccDNA in the nucleus.",
+      "sourceBlockId": "b-mp-latency",
+      "kind": "manual"
+    }
+  ]
+}

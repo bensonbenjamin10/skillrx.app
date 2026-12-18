@@ -13,6 +13,14 @@ export const chapterLine = (c: ContentsChapterState): string => `${c.title} · $
 const tally = (t: { total: number; added: number; changed: number }): string => `${t.total} (${t.added} new, ${t.changed} changed)`;
 const plural = (n: number, one: string): string => `${n} ${one}${n === 1 ? '' : 's'}`;
 
+/** A chapter's Notes cell: its own notes, else the note that covers it (`topic.alsoCovers`), else a dash. */
+export const notesCell = (x: Pick<StoredBookContents['chapters'][number], 'notes' | 'coveredBy'>): string => {
+  if (x.notes.live + x.notes.drafts) return `${x.notes.live} live · ${x.notes.drafts} draft`;
+  const live = x.coveredBy.find((c) => c.kind === 'live');
+  const by = live ?? x.coveredBy[0];
+  return by ? `Covered in ${by.slug}${live ? '' : ' (draft)'}` : '—';
+};
+
 /**
  * The confirm card of a contents import, from the route's preview alone: nothing on it is taken from what the model
  * sent (a file's notes about its source and who checked it are not part of its hash, so they are not shown).
@@ -75,7 +83,7 @@ const getContents = readTool({
   name: 'get_book_contents',
   title: 'Show a book’s contents',
   description:
-    'Shows a book’s contents as stored: its numbered parts with their sections and how many chapters each holds, and when its contents file was last imported. Pass "part" to list that part’s chapters (number, printed name, pages, section, notes).',
+    'Shows a book’s contents as stored: its numbered parts with their sections and how many chapters each holds, and when its contents file was last imported. Pass "part" to list that part’s chapters (number, printed name, pages, section, notes; a chapter another note covers names that note).',
   capability: 'content.read',
   tier: 'read',
   input: z.object({ book: Slug, part: z.number().int().min(1).max(999).optional() }),
@@ -95,7 +103,7 @@ const getContents = readTool({
           subtitle: `${book} · ${imported}`,
           table: {
             columns: ['Ch.', 'Chapter', 'Pages', 'Section', 'Notes'],
-            rows: rows.map((x) => [String(x.number), x.title, pages(x), x.section === null ? '—' : String(x.section), x.notes.live + x.notes.drafts ? `${x.notes.live} live · ${x.notes.drafts} draft` : '—']),
+            rows: rows.map((x) => [String(x.number), x.title, pages(x), x.section === null ? '—' : String(x.section), notesCell(x)]),
           },
           notes: p.sections.map((s) => `Section ${s.number}: ${s.title} (${plural(s.chapters, 'chapter')})`),
         },

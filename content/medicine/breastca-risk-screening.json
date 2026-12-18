@@ -1,0 +1,1778 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "breastca-risk-screening",
+    "title": "Breast cancer: risk, BRCA, screening and the breast lump",
+    "book": "harrisons-21e",
+    "chapter": 79,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "BRCA1 and BRCA2",
+      "Hereditary breast cancer",
+      "Breast cancer screening",
+      "Mammography",
+      "Triple assessment",
+      "BI-RADS",
+      "Breast lump"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 611,
+      "to": 625
+    },
+    "guidelines": [
+      "USPSTF: Screening for breast cancer, JAMA 2024",
+      "NCCN Guidelines: Genetic/familial high-risk assessment: breast, ovarian, pancreatic and prostate (2025)",
+      "NCCN Guidelines: Breast cancer screening and diagnosis (2025)",
+      "ACR BI-RADS Atlas, 5th edition",
+      "MoHFW: Operational guidelines for prevention, screening and control of common NCDs (NP-NCD)",
+      "AJCC Cancer Staging Manual, 8th edition"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-bcr-brca",
+    "q-bcr-lump"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bcr-who",
+      "level": 1,
+      "text": "Who gets breast cancer",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-bcr-epi",
+      "content": [
+        {
+          "text": "Breast cancer is the commonest cancer in women worldwide and in India. Risk climbs with age; about 1 in 8 women in the United States will have it in her lifetime. Most of the risk comes from "
+        },
+        {
+          "text": "oestrogen exposure over a lifetime",
+          "bold": true
+        },
+        {
+          "text": ": the longer and less interrupted the exposure of breast tissue to ovarian hormones, the higher the risk. Only about 5 to 10% of cases are driven by a single inherited gene."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bcr-factors",
+      "caption": "Risk factors, grouped by what they act through",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Factor",
+        "Direction"
+      ],
+      "rows": [
+        {
+          "id": "r-hormonal",
+          "cells": [
+            [
+              {
+                "text": "Reproductive and hormonal"
+              }
+            ],
+            [
+              {
+                "text": "Early menarche, late menopause, no children, first full-term pregnancy after 30, not breastfeeding"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk; an early first pregnancy and long breastfeeding lower it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hrt",
+          "cells": [
+            [
+              {
+                "text": "Hormone therapy"
+              }
+            ],
+            [
+              {
+                "text": "Combined oestrogen plus progestin after menopause"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk while taken (WHI); oestrogen alone after hysterectomy did not"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-body",
+          "cells": [
+            [
+              {
+                "text": "Body and habits"
+              }
+            ],
+            [
+              {
+                "text": "Weight gain and obesity after menopause, alcohol, inactivity"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk; fat makes oestrogen through aromatase after the ovaries stop"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-breast",
+          "cells": [
+            [
+              {
+                "text": "The breast itself"
+              }
+            ],
+            [
+              {
+                "text": "Dense breasts on mammography, atypical hyperplasia, lobular carcinoma in situ"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk, and density also hides cancers on the film"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rt",
+          "cells": [
+            [
+              {
+                "text": "Radiation"
+              }
+            ],
+            [
+              {
+                "text": "Chest radiotherapy before 30, for example mantle fields for Hodgkin lymphoma"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk sharply; screen these women like gene carriers"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-family",
+          "cells": [
+            [
+              {
+                "text": "Family"
+              }
+            ],
+            [
+              {
+                "text": "A first-degree relative, more so if young or bilateral; known variant in the family"
+              }
+            ],
+            [
+              {
+                "text": "Raises risk; see the genes below"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bcr-india",
+      "content": [
+        {
+          "text": "Breast cancer overtook cervical cancer as the commonest cancer in Indian women, with about 1.9 lakh new cases a year (GLOBOCAN 2022). Indian women present about a decade younger than Western women: the average age is in the late 40s, not the early 60s, and a larger share are premenopausal. Much of this reflects a younger population, not only a different disease. "
+        },
+        {
+          "text": "About half or more still present late",
+          "bold": true
+        },
+        {
+          "text": ", with stage III or IV disease, because of a painless lump ignored, fear and cost; downstaging at presentation is the biggest lever on survival here."
+        }
+      ],
+      "sources": [
+        "GLOBOCAN 2022 (IARC)",
+        "ICMR-NCDIR National Cancer Registry Programme report 2020",
+        "Mehrotra R, Yadav K. Breast cancer in India. Indian J Med Res 2022"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bcr-age-pearl",
+      "content": [
+        {
+          "text": "The strongest risk factors are "
+        },
+        {
+          "text": "being a woman and getting older",
+          "bold": true
+        },
+        {
+          "text": ". Most women with breast cancer have no other risk factor, so an empty risk history never excuses a lump from work-up."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bcr-pill-trap",
+      "title": "Where people go wrong: the pill and HRT",
+      "content": [
+        {
+          "text": "Combined oral contraceptives add at most a small risk while taken, which fades after stopping. The risk that matters is "
+        },
+        {
+          "text": "combined HRT for years after menopause",
+          "bold": true
+        },
+        {
+          "text": ". Do not refuse contraception to a young woman on breast grounds; do weigh HRT in an older one."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-risk",
+      "questionId": "q-bcr-risk"
+    },
+    {
+      "type": "heading",
+      "id": "h-bcr-genes",
+      "level": 1,
+      "text": "Inherited risk: BRCA and the other genes",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bcr-brca",
+      "content": [
+        {
+          "text": "BRCA1",
+          "bold": true
+        },
+        {
+          "text": " (chromosome 17) and "
+        },
+        {
+          "text": "BRCA2",
+          "bold": true
+        },
+        {
+          "text": " (chromosome 13) are tumour suppressors that repair double-strand DNA breaks by homologous recombination. A carrier inherits one faulty copy; cancer follows when the second copy is lost in a breast or ovarian cell. Inheritance is "
+        },
+        {
+          "text": "autosomal dominant",
+          "bold": true
+        },
+        {
+          "text": ", so it can come through the father. BRCA1 cancers are often "
+        },
+        {
+          "text": "triple-negative",
+          "bold": true
+        },
+        {
+          "text": " and occur young; BRCA2 cancers are more often ER-positive, and BRCA2 also causes "
+        },
+        {
+          "text": "male breast cancer",
+          "bold": true
+        },
+        {
+          "text": ", prostate and pancreatic cancer."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bcr-genes-table",
+      "caption": "Genes behind hereditary breast cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Gene",
+        "Breast risk to 80",
+        "What else to look for"
+      ],
+      "rows": [
+        {
+          "id": "r-brca1",
+          "cells": [
+            [
+              {
+                "text": "BRCA1"
+              }
+            ],
+            [
+              {
+                "text": "About 70%"
+              }
+            ],
+            [
+              {
+                "text": "Ovarian cancer about 40%; triple-negative tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brca2",
+          "cells": [
+            [
+              {
+                "text": "BRCA2"
+              }
+            ],
+            [
+              {
+                "text": "About 70%"
+              }
+            ],
+            [
+              {
+                "text": "Ovarian about 15%; male breast, prostate, pancreas, melanoma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-palb2",
+          "cells": [
+            [
+              {
+                "text": "PALB2"
+              }
+            ],
+            [
+              {
+                "text": "About 50%"
+              }
+            ],
+            [
+              {
+                "text": "Pancreas; partner of BRCA2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tp53",
+          "cells": [
+            [
+              {
+                "text": "TP53 (Li-Fraumeni)"
+              }
+            ],
+            [
+              {
+                "text": "Very high, often before 35"
+              }
+            ],
+            [
+              {
+                "text": "Sarcoma, brain tumours, adrenocortical cancer; avoid radiation where possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pten",
+          "cells": [
+            [
+              {
+                "text": "PTEN (Cowden)"
+              }
+            ],
+            [
+              {
+                "text": "High"
+              }
+            ],
+            [
+              {
+                "text": "Thyroid and endometrial cancer, macrocephaly, skin hamartomas"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cdh1",
+          "cells": [
+            [
+              {
+                "text": "CDH1"
+              }
+            ],
+            [
+              {
+                "text": "Raised, lobular type"
+              }
+            ],
+            [
+              {
+                "text": "Hereditary diffuse gastric cancer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            [
+              {
+                "text": "CHEK2, ATM"
+              }
+            ],
+            [
+              {
+                "text": "Moderate, about 20 to 30%"
+              }
+            ],
+            [
+              {
+                "text": "Screen with MRI; risk-reducing surgery not routine"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bcr-whotest",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-young",
+          "text": [
+            {
+              "text": "Breast cancer at "
+            },
+            {
+              "text": "50 or younger",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-tnbc",
+          "text": [
+            {
+              "text": "Triple-negative",
+              "bold": true
+            },
+            {
+              "text": " breast cancer at any age"
+            }
+          ]
+        },
+        {
+          "id": "i-male",
+          "text": [
+            {
+              "text": "Male",
+              "bold": true
+            },
+            {
+              "text": " breast cancer"
+            }
+          ]
+        },
+        {
+          "id": "i-ovary",
+          "text": [
+            {
+              "text": "Ovarian, fallopian tube or primary peritoneal cancer, in her or a close relative"
+            }
+          ]
+        },
+        {
+          "id": "i-multi",
+          "text": [
+            {
+              "text": "Two breast primaries, or close relatives with breast, ovarian, pancreatic or high-grade prostate cancer"
+            }
+          ]
+        },
+        {
+          "id": "i-known",
+          "text": [
+            {
+              "text": "A known pathogenic variant in the family"
+            }
+          ]
+        },
+        {
+          "id": "i-rx",
+          "text": [
+            {
+              "text": "Anyone in whom a result would change treatment, such as olaparib for high-risk HER2-negative disease"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bcr-reduce",
+      "content": [
+        {
+          "text": "For a carrier, the options are surveillance, drugs or surgery. "
+        },
+        {
+          "text": "Surveillance",
+          "bold": true
+        },
+        {
+          "text": ": annual breast MRI from 25, adding mammography from 30. "
+        },
+        {
+          "text": "Risk-reducing mastectomy",
+          "bold": true
+        },
+        {
+          "text": " cuts breast cancer risk by about 90% or more. "
+        },
+        {
+          "text": "Risk-reducing salpingo-oophorectomy",
+          "bold": true
+        },
+        {
+          "text": " at 35 to 40 for BRCA1 and 40 to 45 for BRCA2 cuts ovarian cancer risk sharply, since no screening finds ovarian cancer early, and it lowers mortality. "
+        },
+        {
+          "text": "Tamoxifen",
+          "bold": true
+        },
+        {
+          "text": " (pre- or postmenopausal), "
+        },
+        {
+          "text": "raloxifene",
+          "bold": true
+        },
+        {
+          "text": " or an "
+        },
+        {
+          "text": "aromatase inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (postmenopausal) roughly halve ER-positive cancers in women at high risk, but have not been shown to lower deaths."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bcr-vus-trap",
+      "title": "Where people go wrong: reading a gene report",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "variant of uncertain significance",
+          "bold": true
+        },
+        {
+          "text": " is not a positive result: manage by family history, not by the variant. And a negative panel in an unaffected woman is truly reassuring only when the family's own variant is known and she lacks it; otherwise the family may carry a gene the test missed."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bcr-ovary-pearl",
+      "content": [
+        {
+          "text": "In a BRCA carrier the life-saving operation is often the "
+        },
+        {
+          "text": "ovaries, not the breasts",
+          "bold": true
+        },
+        {
+          "text": ": breast cancer can be screened for, ovarian cancer cannot."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-brca",
+      "questionId": "q-bcr-brca"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-rrso",
+      "questionId": "q-bcr-rrso"
+    },
+    {
+      "type": "heading",
+      "id": "h-bcr-screen",
+      "level": 1,
+      "text": "Screening",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-bcr-mammo",
+      "content": [
+        {
+          "text": "Screening mammography finds cancers before they can be felt and lowers breast cancer deaths, most clearly between 50 and 74. In 2024 the "
+        },
+        {
+          "text": "USPSTF",
+          "bold": true
+        },
+        {
+          "text": " lowered its starting age: "
+        },
+        {
+          "text": "mammography every 2 years from 40 to 74",
+          "bold": true
+        },
+        {
+          "text": " for women at average risk, because cancers in women in their 40s were rising. The costs are false positives, biopsies and overdiagnosis, chiefly of low-grade DCIS. Dense breasts hide cancers; whether to add ultrasound or MRI for density alone is not settled."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bcr-mammo-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "98e5f8121b77290c07b9b4d4f15367e6de2f600b26aa6f367f11ef8d5453ade8",
+        "width": 750,
+        "height": 598
+      },
+      "alt": "Two mediolateral oblique mammograms of fatty breasts. A: two bright, irregular masses with spiky strands radiating into the fat, arrowed. B: one bright oval mass with a smooth edge, arrowed.",
+      "caption": "On a mammogram, an irregular mass with spicules (A) is the classic cancer. A smooth oval mass (B) looks gentler, but this one was a cancer too: shape raises suspicion, and biopsy decides.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Mammography: irregular spiculated masses beside a circumscribed oval mass, MLO views (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12789837/",
+        "licence": "cc-by-4.0",
+        "credit": "Mammogram: Cureus 2025;17(12):e98937, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-bcr-screen-table",
+      "caption": "Who is screened, and how",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "What",
+        "From when"
+      ],
+      "rows": [
+        {
+          "id": "r-avg",
+          "cells": [
+            [
+              {
+                "text": "Average risk (USPSTF 2024)"
+              }
+            ],
+            [
+              {
+                "text": "Mammography every 2 years"
+              }
+            ],
+            [
+              {
+                "text": "40 to 74"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "Gene carriers, lifetime risk 20% or more, chest radiation before 30"
+              }
+            ],
+            [
+              {
+                "text": "Annual MRI plus annual mammography"
+              }
+            ],
+            [
+              {
+                "text": "MRI from about 25; mammography from 30; after radiation, 8 years after it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-india",
+          "cells": [
+            [
+              {
+                "text": "India, NP-NCD"
+              }
+            ],
+            [
+              {
+                "text": "Clinical breast examination by a trained health worker, every 5 years; suspicious findings referred for imaging"
+              }
+            ],
+            [
+              {
+                "text": "Women 30 to 65"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-bcr-india-cbe",
+      "content": [
+        {
+          "text": "India has no population mammography programme. Under the "
+        },
+        {
+          "text": "NP-NCD",
+          "bold": true
+        },
+        {
+          "text": " (formerly NPCDCS), ASHAs and ANMs at Ayushman Arogya Mandirs offer "
+        },
+        {
+          "text": "clinical breast examination to women aged 30 to 65",
+          "bold": true
+        },
+        {
+          "text": ", with breast awareness, and refer a lump to a medical officer and then to imaging and biopsy. The evidence is Indian: a cluster-randomised trial in Mumbai slums (Tata Memorial, 1998 to 2019) found that CBE by trained primary health workers every 2 years "
+        },
+        {
+          "text": "downstaged",
+          "bold": true
+        },
+        {
+          "text": " cancers and lowered breast cancer deaths in women 50 and over."
+        }
+      ],
+      "sources": [
+        "MoHFW: Operational guidelines for prevention, screening and control of common NCDs (NP-NCD)",
+        "Mittra I et al. BMJ 2021;372:n256 (Mumbai CBE trial)"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bcr-bse-trap",
+      "title": "Where people go wrong: self-examination as screening",
+      "content": [
+        {
+          "text": "Taught breast self-examination did not lower deaths in large trials and added benign biopsies. What helps is "
+        },
+        {
+          "text": "breast awareness",
+          "bold": true
+        },
+        {
+          "text": ": a woman who knows her breasts and reports a new lump promptly. A clinical breast examination by a trained worker is different, and it is what India screens with."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bcr-screen-pearl",
+      "content": [
+        {
+          "text": "Screening is for women "
+        },
+        {
+          "text": "without symptoms",
+          "bold": true
+        },
+        {
+          "text": ". A woman with a lump is not being screened: she needs diagnostic imaging and a biopsy, whatever her age."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-screen",
+      "questionId": "q-bcr-screen"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-cbe",
+      "questionId": "q-bcr-cbe"
+    },
+    {
+      "type": "heading",
+      "id": "h-bcr-lump",
+      "level": 1,
+      "text": "The breast lump: triple assessment",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-bcr-triple",
+      "content": [
+        {
+          "text": "Every new breast lump gets "
+        },
+        {
+          "text": "triple assessment",
+          "bold": true
+        },
+        {
+          "text": ": clinical examination, imaging and a needle biopsy. Each limb checks the others; the lump is called benign only when all three agree. "
+        },
+        {
+          "text": "Imaging",
+          "bold": true
+        },
+        {
+          "text": ": ultrasound alone under about 30 (dense breasts), and diagnostic mammography plus ultrasound from about 30 to 40 upwards. "
+        },
+        {
+          "text": "Biopsy",
+          "bold": true
+        },
+        {
+          "text": ": an image-guided "
+        },
+        {
+          "text": "core needle biopsy",
+          "bold": true
+        },
+        {
+          "text": ", which gives histology and the ER, PR and HER2 status. Fine-needle aspiration gives cells only and cannot tell in situ from invasive cancer. A simple cyst seen on ultrasound can be aspirated; bloody fluid or a mass left after aspiration needs a biopsy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bcr-birads",
+      "caption": "BI-RADS final categories",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-b0",
+          "cells": [
+            [
+              {
+                "text": "0"
+              }
+            ],
+            [
+              {
+                "text": "Incomplete"
+              }
+            ],
+            [
+              {
+                "text": "More views or ultrasound"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b1",
+          "cells": [
+            [
+              {
+                "text": "1 or 2"
+              }
+            ],
+            [
+              {
+                "text": "Negative or benign"
+              }
+            ],
+            [
+              {
+                "text": "Routine screening"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "Probably benign, malignancy 2% or less"
+              }
+            ],
+            [
+              {
+                "text": "Short-interval follow-up, usually 6 months"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Suspicious"
+              }
+            ],
+            [
+              {
+                "text": "Biopsy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b5",
+          "cells": [
+            [
+              {
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "text": "Highly suggestive, 95% or more"
+              }
+            ],
+            [
+              {
+                "text": "Biopsy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            [
+              {
+                "text": "6"
+              }
+            ],
+            [
+              {
+                "text": "Cancer already proven on biopsy"
+              }
+            ],
+            [
+              {
+                "text": "Treat"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bcr-neg-trap",
+      "title": "Where people go wrong: a palpable lump with a normal mammogram",
+      "content": [
+        {
+          "text": "Mammography misses 10 to 15% of palpable cancers, more in dense or young breasts and in lobular cancer. "
+        },
+        {
+          "text": "A lump the clinician can feel is biopsied even if the imaging is normal.",
+          "bold": true
+        },
+        {
+          "text": " Triple assessment fails when one limb is allowed to overrule the other two."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-bcr-algo",
+      "title": "A new breast lump",
+      "nodes": [
+        {
+          "id": "n-age",
+          "text": "Clinical examination, then imaging. Is she under about 30?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-usg"
+            },
+            {
+              "label": "No",
+              "to": "n-mammo"
+            }
+          ]
+        },
+        {
+          "id": "n-usg",
+          "text": "Breast ultrasound. What does it show?",
+          "branches": [
+            {
+              "label": "Simple cyst",
+              "outcome": "Aspirate if painful. Clear fluid and no lump left: reassure. Bloody fluid or residual mass: core biopsy."
+            },
+            {
+              "label": "Solid lesion",
+              "to": "n-core"
+            }
+          ]
+        },
+        {
+          "id": "n-mammo",
+          "text": "Diagnostic mammography with ultrasound. Any lesion, or a normal film with a lump still felt?",
+          "branches": [
+            {
+              "label": "Lesion seen, or lump felt despite normal imaging",
+              "to": "n-core"
+            },
+            {
+              "label": "No lump on re-examination and normal imaging",
+              "outcome": "Re-examine after the next period in a premenopausal woman; return at once if it persists."
+            }
+          ]
+        },
+        {
+          "id": "n-core",
+          "text": "Image-guided core needle biopsy. Do clinic, imaging and histology agree?",
+          "branches": [
+            {
+              "label": "All three benign",
+              "outcome": "Benign, for example fibroadenoma: reassure and follow."
+            },
+            {
+              "label": "Cancer",
+              "outcome": "Report ER, PR, HER2 and grade; stage and take to a multidisciplinary meeting before any surgery."
+            },
+            {
+              "label": "They disagree",
+              "outcome": "Discordant: repeat the biopsy or excise the lump."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bcr-stage",
+      "content": [
+        {
+          "text": "Staging uses AJCC TNM (8th edition), which adds grade and receptor status to the anatomic stage. Stage the axilla by examination and ultrasound, with a needle biopsy of any abnormal node. "
+        },
+        {
+          "text": "Body imaging is not needed in early, symptom-free disease",
+          "bold": true
+        },
+        {
+          "text": " (stage I and II): it finds false positives, not metastases. Image the chest, abdomen and bones (CT and bone scan, or PET-CT) in stage III, in inflammatory cancer, or when symptoms or blood tests point to spread. "
+        },
+        {
+          "text": "Inflammatory breast cancer",
+          "bold": true
+        },
+        {
+          "text": " (T4d) is a clinical diagnosis: a red, warm, swollen breast with peau d'orange over a third or more of the skin, often without a lump; it is not mastitis, and it starts with chemotherapy, not surgery."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bcr-core-pearl",
+      "content": [
+        {
+          "text": "Get the "
+        },
+        {
+          "text": "core biopsy before the operation",
+          "bold": true
+        },
+        {
+          "text": ". It names the cancer and its receptors, and many tumours, HER2-positive and triple-negative above all, start with chemotherapy, not surgery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-lump",
+      "questionId": "q-bcr-lump"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-birads",
+      "questionId": "q-bcr-birads"
+    },
+    {
+      "type": "question",
+      "id": "b-q-bcr-staging",
+      "questionId": "q-bcr-staging"
+    },
+    {
+      "type": "summary",
+      "id": "b-bcr-summary",
+      "points": [
+        {
+          "id": "p-risk",
+          "text": [
+            {
+              "text": "Risk comes mainly from age and lifetime oestrogen exposure; combined HRT, obesity after menopause, alcohol, dense breasts, atypia and chest radiation before 30 add to it."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: commonest cancer in women, presenting a decade younger and often at stage III or IV."
+            }
+          ]
+        },
+        {
+          "id": "p-brca",
+          "text": [
+            {
+              "text": "BRCA1: young, triple-negative, ovary. BRCA2: also male breast, prostate, pancreas. Test at 50 or under, any triple-negative, any male, ovarian cancer, or a strong family."
+            }
+          ]
+        },
+        {
+          "id": "p-reduce",
+          "text": [
+            {
+              "text": "Carriers: MRI from 25, mammography from 30, risk-reducing mastectomy, and salpingo-oophorectomy at 35 to 40 (BRCA1) or 40 to 45 (BRCA2)."
+            }
+          ]
+        },
+        {
+          "id": "p-screen",
+          "text": [
+            {
+              "text": "USPSTF 2024: mammography every 2 years from 40 to 74. India NP-NCD: clinical breast examination for women 30 to 65."
+            }
+          ]
+        },
+        {
+          "id": "p-triple",
+          "text": [
+            {
+              "text": "A lump gets triple assessment; a core biopsy before surgery; a palpable lump is biopsied even with normal imaging."
+            }
+          ]
+        },
+        {
+          "id": "p-stage",
+          "text": [
+            {
+              "text": "No body scans in early, symptom-free disease; image in stage III, inflammatory cancer or symptoms."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bcr-risk",
+      "stem": "A 52-year-old woman asks which of these raises her breast cancer risk the most. Which one?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chest radiotherapy for Hodgkin lymphoma at age 19"
+        },
+        {
+          "key": "B",
+          "text": "Combined oral contraceptive pill from 20 to 25"
+        },
+        {
+          "key": "C",
+          "text": "A first child at 24 and breastfeeding for 2 years"
+        },
+        {
+          "key": "D",
+          "text": "Menarche at 13"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The pill sounds hormonal and risky, but its small excess risk fades within years of stopping.",
+          "C": "Pregnancy is a hormonal event, so it feels like a risk; an early first birth and breastfeeding actually protect.",
+          "D": "Early menarche raises risk, but 13 is average and the effect is small."
+        },
+        "whyRight": "Chest radiation in youth, while the breast is still developing, gives a risk close to that of a BRCA carrier. These women begin MRI and mammography screening about 8 years after the radiation, or at 25, whichever is later.",
+        "memoryCues": [
+          "Young breast plus radiation: screen like a gene carrier."
+        ],
+        "allOptions": {
+          "A": "Correct: the largest effect.",
+          "B": "Small, temporary effect.",
+          "C": "Protective.",
+          "D": "Average age; little effect."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e ch. 79"
+          },
+          {
+            "source": "NCCN Guidelines: Genetic/familial high-risk assessment: breast, ovarian, pancreatic and prostate (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "risk"
+      ],
+      "teaches": [
+        "b-bcr-factors"
+      ]
+    },
+    {
+      "id": "q-bcr-brca",
+      "stem": "A 34-year-old woman has a grade 3 breast cancer that is ER-negative, PR-negative and HER2-negative. Her mother is well and there is no family history of cancer. Should she be offered germline testing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because her cancer is triple-negative and she is under 50"
+        },
+        {
+          "key": "B",
+          "text": "No, because there is no family history"
+        },
+        {
+          "key": "C",
+          "text": "Only if her sister agrees to be tested first"
+        },
+        {
+          "key": "D",
+          "text": "Only after she finishes her chemotherapy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Family history feels like the gate to testing, but many carriers have small families or inherit through the father's side.",
+          "C": "Testing an affected relative first is ideal in a family workup, but she is the affected person.",
+          "D": "Waiting seems tidy, but the result can change her surgery and her systemic treatment now."
+        },
+        "whyRight": "Breast cancer at 50 or younger and triple-negative breast cancer at any age are each a reason to test, without any family history. A positive result changes her surgery, her ovaries and her relatives' care, and may add olaparib.",
+        "memoryCues": [
+          "Under 50, triple-negative, male: test without asking about the family."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Family history is not required.",
+          "C": "She is the right person to test first.",
+          "D": "The result guides treatment now."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Genetic/familial high-risk assessment: breast, ovarian, pancreatic and prostate (2025)"
+          },
+          {
+            "source": "ASCO-SSO guideline: germline testing in patients with breast cancer (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "breast-cancer",
+        "brca",
+        "genetics"
+      ],
+      "teaches": [
+        "b-bcr-whotest",
+        "b-bcr-brca"
+      ]
+    },
+    {
+      "id": "q-bcr-rrso",
+      "stem": "A 38-year-old BRCA1 carrier has finished her family. She has annual MRI and mammography, both normal. What intervention most lowers her risk of dying of cancer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Risk-reducing salpingo-oophorectomy now"
+        },
+        {
+          "key": "B",
+          "text": "Yearly CA-125 and transvaginal ultrasound"
+        },
+        {
+          "key": "C",
+          "text": "Tamoxifen for 5 years"
+        },
+        {
+          "key": "D",
+          "text": "Adding breast ultrasound every 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Screening sounds like the safe middle path, but CA-125 and ultrasound do not find ovarian cancer early enough to save lives.",
+          "C": "Tamoxifen halves ER-positive cancers, but BRCA1 cancers are often ER-negative and it has not lowered deaths.",
+          "D": "More imaging feels thorough, but her breasts are already screened by MRI."
+        },
+        "whyRight": "Ovarian cancer in a BRCA1 carrier cannot be screened for and kills most women it strikes. Removing tubes and ovaries at 35 to 40 lowers ovarian cancer and overall mortality.",
+        "memoryCues": [
+          "BRCA1: ovaries out by 35 to 40; BRCA2: by 40 to 45."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not lower mortality.",
+          "C": "Lowers ER-positive incidence only.",
+          "D": "Adds little to MRI."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Genetic/familial high-risk assessment: breast, ovarian, pancreatic and prostate (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "brca",
+        "prevention"
+      ],
+      "teaches": [
+        "b-bcr-reduce"
+      ]
+    },
+    {
+      "id": "q-bcr-screen",
+      "stem": "A 42-year-old woman at average risk asks about screening. She has no lump and no family history. What does the USPSTF 2024 recommendation say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mammography every 2 years from now until 74"
+        },
+        {
+          "key": "B",
+          "text": "Annual breast MRI from 40"
+        },
+        {
+          "key": "C",
+          "text": "Start mammography at 50"
+        },
+        {
+          "key": "D",
+          "text": "Monthly breast self-examination is enough"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "MRI is more sensitive, so it feels better, but it is kept for high-risk women; in average-risk women it adds false positives.",
+          "C": "50 was the older USPSTF starting age, replaced in 2024.",
+          "D": "Self-examination feels empowering, but it has not lowered deaths in trials."
+        },
+        "whyRight": "The 2024 USPSTF statement recommends biennial screening mammography for all women at average risk aged 40 to 74.",
+        "memoryCues": [
+          "USPSTF 2024: 40 to 74, every 2 years."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For high-risk women only.",
+          "C": "The pre-2024 advice.",
+          "D": "Not effective as screening."
+        },
+        "references": [
+          {
+            "source": "USPSTF: Screening for breast cancer, JAMA 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "breast-cancer",
+        "screening"
+      ],
+      "teaches": [
+        "b-bcr-mammo",
+        "b-bcr-screen-table"
+      ]
+    },
+    {
+      "id": "q-bcr-cbe",
+      "stem": "Under India's NP-NCD, how is breast cancer screened for at a primary care level?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clinical breast examination by a trained health worker for women 30 to 65"
+        },
+        {
+          "key": "B",
+          "text": "Mammography every 2 years for women 40 to 74"
+        },
+        {
+          "key": "C",
+          "text": "Annual breast ultrasound for women over 35"
+        },
+        {
+          "key": "D",
+          "text": "Serum CA 15-3 for women over 40"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is the US screening rule, and it is easy to assume it applies everywhere.",
+          "C": "Ultrasound is used for young dense breasts, but as a diagnostic test, not a screening programme.",
+          "D": "A blood test sounds scalable, but tumour markers have no role in screening."
+        },
+        "whyRight": "Indian primary care screens with clinical breast examination by trained ASHAs and ANMs, for women aged 30 to 65, and refers lumps for imaging and biopsy.",
+        "memoryCues": [
+          "India screens with hands: CBE from 30 to 65."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "USPSTF, not NP-NCD.",
+          "C": "Not a screening programme.",
+          "D": "Never for screening."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Operational guidelines for prevention, screening and control of common NCDs (NP-NCD)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "breast-cancer",
+        "screening",
+        "india"
+      ],
+      "teaches": [
+        "b-bcr-india-cbe"
+      ]
+    },
+    {
+      "id": "q-bcr-lump",
+      "stem": "A 38-year-old woman has a firm, 2 cm, mobile lump in the upper outer quadrant. Mammography and ultrasound are reported as normal. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Core needle biopsy of the lump"
+        },
+        {
+          "key": "B",
+          "text": "Reassure, and repeat the mammogram in a year"
+        },
+        {
+          "key": "C",
+          "text": "Fine-needle aspiration and stop if benign cells are seen"
+        },
+        {
+          "key": "D",
+          "text": "PET-CT to look for occult disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Two normal imaging tests feel like a clean bill of health, but imaging misses a share of palpable cancers.",
+          "C": "FNA is quicker, but it cannot tell in situ from invasive cancer and gives no receptor status.",
+          "D": "More imaging seems to answer the doubt, but PET has no role in finding a primary that can be felt."
+        },
+        "whyRight": "Triple assessment requires all three limbs to agree. A clinically suspicious lump is biopsied, with a core needle, even when the imaging is normal.",
+        "memoryCues": [
+          "Felt but not seen: still biopsy it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Lets a missed cancer grow.",
+          "C": "Inferior to core biopsy.",
+          "D": "No role here."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e ch. 79"
+          },
+          {
+            "source": "NCCN Guidelines: Breast cancer screening and diagnosis (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "breast-cancer",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-bcr-triple",
+        "b-bcr-neg-trap"
+      ]
+    },
+    {
+      "id": "q-bcr-birads",
+      "stem": "A mammogram is reported BI-RADS 3. What does this mean for the patient?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Probably benign; repeat imaging in about 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Suspicious; biopsy now"
+        },
+        {
+          "key": "C",
+          "text": "Cancer proven on biopsy"
+        },
+        {
+          "key": "D",
+          "text": "Incomplete; she needs more views"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Three sounds like the middle of a five-point scale, so it feels like 'suspicious'; that is category 4.",
+          "C": "Category 6 is the proven cancer; the numbers do not rise with stage.",
+          "D": "Incomplete is category 0, easy to forget at the bottom of the scale."
+        },
+        "whyRight": "BI-RADS 3 is probably benign, with a malignancy risk of 2% or less, and is managed by short-interval follow-up, usually at 6 months, unless the lump is palpable or the woman is high-risk.",
+        "memoryCues": [
+          "3 = wait and see; 4 and 5 = needle."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "BI-RADS 4.",
+          "C": "BI-RADS 6.",
+          "D": "BI-RADS 0."
+        },
+        "references": [
+          {
+            "source": "ACR BI-RADS Atlas, 5th edition"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "breast-cancer",
+        "imaging"
+      ],
+      "teaches": [
+        "b-bcr-birads"
+      ]
+    },
+    {
+      "id": "q-bcr-staging",
+      "stem": "A 45-year-old woman has a 1.8 cm ER-positive, HER2-negative cancer with a clinically and sonographically normal axilla. She is well. Which staging test should she have before surgery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None beyond the breast and axillary imaging already done"
+        },
+        {
+          "key": "B",
+          "text": "PET-CT"
+        },
+        {
+          "key": "C",
+          "text": "Bone scan"
+        },
+        {
+          "key": "D",
+          "text": "CA 15-3 and CEA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "PET-CT feels like the thorough choice before major surgery, but in stage I it mainly finds false positives.",
+          "C": "Bone is the commonest site of spread, but a bone scan in early disease finds almost nothing.",
+          "D": "Tumour markers look cheap and simple, but they neither stage nor screen."
+        },
+        "whyRight": "In early, symptom-free breast cancer (stage I and II) systemic staging scans find metastases very rarely and lead to more tests and delay. Image the body in stage III, inflammatory cancer, or with symptoms.",
+        "memoryCues": [
+          "Stage I and II, no symptoms: no body scans."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For stage III or symptoms.",
+          "C": "For stage III or bone pain.",
+          "D": "No role in staging."
+        },
+        "references": [
+          {
+            "source": "NCCN Guidelines: Breast cancer (2025)"
+          },
+          {
+            "source": "ASCO Choosing Wisely"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breast-cancer",
+        "staging"
+      ],
+      "teaches": [
+        "b-bcr-stage"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bcr-risk",
+      "front": "Strongest risk factors for breast cancer?",
+      "back": "Female sex and age. Then lifetime oestrogen exposure, family history and chest radiation before 30.",
+      "sourceBlockId": "b-bcr-age-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-hrt",
+      "front": "Which hormone therapy raises breast cancer risk?",
+      "back": "Combined oestrogen plus progestin after menopause (WHI). Oestrogen alone after hysterectomy did not.",
+      "sourceBlockId": "b-bcr-factors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-india-age",
+      "front": "How does breast cancer in India differ from the West?",
+      "back": "Presents about a decade younger, more often premenopausal, and often at stage III or IV.",
+      "sourceBlockId": "b-bcr-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-brca1",
+      "front": "BRCA1 versus BRCA2 breast cancers?",
+      "back": "BRCA1 (17q): young, triple-negative, high ovarian risk. BRCA2 (13q): often ER-positive; male breast, prostate and pancreatic cancer.",
+      "sourceBlockId": "b-bcr-brca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-whotest",
+      "front": "Who gets germline testing without any family history?",
+      "back": "Breast cancer at 50 or under, triple-negative at any age, male breast cancer, ovarian cancer, or when a result would change treatment.",
+      "sourceBlockId": "b-bcr-whotest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-rrso",
+      "front": "Timing of risk-reducing salpingo-oophorectomy?",
+      "back": "BRCA1: 35 to 40. BRCA2: 40 to 45. It lowers ovarian cancer and overall mortality.",
+      "sourceBlockId": "b-bcr-reduce",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-cdh1",
+      "front": "Which breast cancer gene also causes stomach cancer?",
+      "back": "CDH1: lobular breast cancer and hereditary diffuse gastric cancer.",
+      "sourceBlockId": "b-bcr-genes-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-uspstf",
+      "front": "USPSTF 2024 breast screening?",
+      "back": "Mammography every 2 years, ages 40 to 74, average risk.",
+      "sourceBlockId": "b-bcr-mammo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-npncd",
+      "front": "India's breast screening under NP-NCD?",
+      "back": "Clinical breast examination by trained health workers, women 30 to 65, every 5 years, with referral for imaging and biopsy.",
+      "sourceBlockId": "b-bcr-india-cbe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-high-screen",
+      "front": "Screening for a BRCA carrier?",
+      "back": "Annual breast MRI from 25, adding annual mammography from 30.",
+      "sourceBlockId": "b-bcr-screen-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-triple",
+      "front": "Triple assessment of a breast lump?",
+      "back": "Clinical examination, imaging (ultrasound under about 30, mammography plus ultrasound above), and core needle biopsy.",
+      "sourceBlockId": "b-bcr-triple",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-birads3",
+      "front": "BI-RADS 3?",
+      "back": "Probably benign, 2% or less malignant: follow up in about 6 months.",
+      "sourceBlockId": "b-bcr-birads",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-normal-mammo",
+      "front": "Palpable lump, normal mammogram?",
+      "back": "Biopsy it. Mammography misses 10 to 15% of palpable cancers.",
+      "sourceBlockId": "b-bcr-neg-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-ibc",
+      "front": "Inflammatory breast cancer?",
+      "back": "T4d: red, warm, oedematous breast with peau d'orange over a third or more of the skin. Starts with chemotherapy, not surgery.",
+      "sourceBlockId": "b-bcr-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-scans",
+      "front": "When are body staging scans done in breast cancer?",
+      "back": "Stage III, inflammatory cancer, or symptoms or blood tests suggesting spread. Not in stage I and II without symptoms.",
+      "sourceBlockId": "b-bcr-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bcr-ovary-pearl",
+      "front": "Which operation most lowers mortality in a BRCA1 carrier?",
+      "back": "Salpingo-oophorectomy: ovarian cancer cannot be screened for.",
+      "sourceBlockId": "b-bcr-ovary-pearl",
+      "kind": "manual"
+    }
+  ]
+}

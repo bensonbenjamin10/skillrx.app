@@ -1,11 +1,13 @@
-import type { LibraryCounts, LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
+import type { CoveringNote, LibraryCounts, LibraryNoteRow, LibraryPart } from '@skillrx/contracts';
 import { countOf, emptySections, filtered, shows, type Show } from './show';
 
 /**
  * A part as one flat list (boards LibPart*, LibStates; rules 2, 4 and 6), so a part of 117 chapters can be windowed:
- * a section's head, then its card of rows (notes; a chapter with two or more notes heads them once; chapters with no
- * note joined into one quiet run), then the next section. Under a filter runs hide, rows that do not match hide, and
- * sections left with nothing join one line ("Sections 3 and 4 · none to read").
+ * a section's head, then its card of rows (notes; a chapter with two or more notes heads them once; a chapter another
+ * chapter's note covers, opening that note; other chapters with no note joined into one quiet run), then the next
+ * section. Under a filter runs and covered chapters hide (a covered chapter is a chapter, not a note: its note shows
+ * in its own chapter), rows that do not match hide, and sections left with nothing join one line ("Sections 3 and 4 ·
+ * none to read").
  */
 export type Place = 'only' | 'first' | 'mid' | 'last';
 export type PartItem =
@@ -13,6 +15,7 @@ export type PartItem =
   | { kind: 'chapter'; key: string; place: Place; number: number; title: string; notes: number }
   | { kind: 'note'; key: string; place: Place; note: LibraryNoteRow; headed: boolean }
   | { kind: 'run'; key: string; place: Place; from: number; to: number; chapters: { number: number; title: string }[] }
+  | { kind: 'covered'; key: string; place: Place; number: number; title: string; by: CoveringNote }
   | { kind: 'empty'; key: string; text: string };
 
 type Placed = Extract<PartItem, { place: Place }>;
@@ -37,6 +40,11 @@ function bodyOf(chapters: LibraryPart['chapters'], s: Show): Body[] {
     run = null;
   };
   for (const ch of chapters) {
+    if (ch.notes.length === 0 && ch.coveredBy) {
+      close();
+      if (!filtered(s)) out.push({ kind: 'covered', key: `cov-${ch.number}`, number: ch.number, title: ch.title, by: ch.coveredBy });
+      continue;
+    }
     if (ch.notes.length === 0) {
       if (!run) run = { from: ch.number, to: ch.number, chapters: [] };
       run.to = ch.number;

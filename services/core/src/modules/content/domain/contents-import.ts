@@ -32,6 +32,8 @@ export interface StoredNote {
   chapterTitle: string;
   pageFrom: number;
   pageTo: number | null;
+  /** Other chapters this version covers (`topic.alsoCovers`); empty when none. Not part of the import's base. */
+  alsoCovers: number[];
 }
 
 export interface ImportPlan {

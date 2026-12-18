@@ -10,7 +10,7 @@ import { type PlanSources, topicsOf } from './plan-sources.service';
 
 const topic = (slug: string) => ({
   slug, title: slug, order: 1, highYield: true, segments: [{ segment: 'resident' as const, minutes: 12 }], version: 1,
-  sections: ['One'], checks: 2, reviewedBy: 'Dr Rao, MD', reviewedAt: null, liveSince: '2026-11-20T08:00:00.000Z', aliases: [],
+  sections: ['One'], checks: 2, reviewedBy: 'Dr Rao, MD', reviewedAt: null, liveSince: '2026-11-20T08:00:00.000Z', aliases: [], alsoCovers: [],
 });
 // One chapter in no part (part 0), holding the taster and one other note.
 const book: BookMap = {

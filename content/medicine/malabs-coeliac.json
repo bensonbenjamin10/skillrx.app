@@ -1,0 +1,1609 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "malabs-coeliac",
+    "title": "Malabsorption and coeliac disease",
+    "book": "harrisons-21e",
+    "chapter": 325,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Coeliac disease",
+      "Celiac disease",
+      "Gluten-sensitive enteropathy",
+      "Steatorrhoea",
+      "Anti-tTG antibody",
+      "Malabsorption syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2458,
+      "to": 2468
+    },
+    "guidelines": [
+      "ACG clinical guideline: diagnosis and management of celiac disease (2023)",
+      "ESsCD guideline for coeliac disease and other gluten-related disorders (2019)",
+      "ESPGHAN guidelines for diagnosing coeliac disease in children (2020)",
+      "Indian task force for celiac disease (Makharia et al., World J Gastroenterol 2009)",
+      "Multicentre study of adult coeliac disease prevalence in India with ICMR (Ramakrishna et al., 2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-mc-site",
+    "q-mc-iga"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mc-approach",
+      "level": 1,
+      "text": "How malabsorption shows itself",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mc-steps",
+      "content": [
+        {
+          "text": "Absorbing a meal takes three steps. In the lumen, pancreatic enzymes and bile acids break down and dissolve fat, protein and starch. At the "
+        },
+        {
+          "text": "mucosa",
+          "bold": true
+        },
+        {
+          "text": ", brush-border enzymes finish the job and enterocytes take up the products. Then fat leaves through the lacteals as chylomicrons. Malabsorption follows a fault at any step: pancreatic insufficiency or bile-acid loss in the lumen, coeliac disease or tropical sprue at the mucosa, lymphangiectasia or lymphoma in the lymphatics. Naming the step tells you which test to order."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mc-sites",
+      "caption": "Where each nutrient is absorbed, and what its loss looks like",
+      "rowHeaders": true,
+      "columns": [
+        "Nutrient",
+        "Main site",
+        "Deficiency shows as"
+      ],
+      "rows": [
+        {
+          "id": "r-iron",
+          "cells": [
+            [
+              {
+                "text": "Iron, calcium, folate"
+              }
+            ],
+            [
+              {
+                "text": "Duodenum and proximal jejunum"
+              }
+            ],
+            [
+              {
+                "text": "Iron-deficiency anaemia that does not respond to oral iron; low bone density; macrocytosis from folate"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sugar",
+          "cells": [
+            [
+              {
+                "text": "Sugars, amino acids, fat"
+              }
+            ],
+            [
+              {
+                "text": "Jejunum, with reserve along the whole small bowel"
+              }
+            ],
+            [
+              {
+                "text": "Weight loss, bloating, steatorrhoea"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b12",
+          "cells": [
+            [
+              {
+                "text": "Vitamin B12 and bile acids"
+              }
+            ],
+            [
+              {
+                "text": "Terminal ileum"
+              }
+            ],
+            [
+              {
+                "text": "Megaloblastic anaemia, neuropathy; bile-acid diarrhoea"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fatsol",
+          "cells": [
+            [
+              {
+                "text": "Vitamins A, D, E, K"
+              }
+            ],
+            [
+              {
+                "text": "Need bile and micelles, so follow fat"
+              }
+            ],
+            [
+              {
+                "text": "Night blindness, osteomalacia and tetany, ataxia, a raised INR and bruising"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mc-steatorrhoea",
+      "content": [
+        {
+          "text": "Steatorrhoea",
+          "bold": true
+        },
+        {
+          "text": " is the signature: pale, bulky, greasy stools that float, smell foul and are hard to flush. Quantitative faecal fat above 7 g a day, measured over 72 hours on a 100 g fat diet, confirms it, but few labs still do the collection. A Sudan stain on a spot sample is a quick screen. Faecal elastase below 200 μg/g points to the pancreas (below 100 is severe). The D-xylose test, now rarely used, separates the two old causes: xylose needs no enzymes, so it is absorbed normally in pancreatic disease and poorly when the mucosa is damaged."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-site",
+      "questionId": "q-mc-site"
+    },
+    {
+      "type": "pearl",
+      "id": "b-mc-ileum-pearl",
+      "content": [
+        {
+          "text": "Think of the ileum as the "
+        },
+        {
+          "text": "B12 and bile-acid",
+          "bold": true
+        },
+        {
+          "text": " segment. Lose the terminal ileum to Crohn disease, TB or surgery and you get B12 deficiency and bile-acid diarrhoea, however healthy the jejunum is."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mc-india-lactose",
+      "content": [
+        {
+          "text": "Lactase non-persistence is the rule, not the exception, in adult Indians, and more so in the south than in the north. Lactose intolerance gives bloating and watery diarrhoea after milk but no steatorrhoea, no weight loss and no deficiencies. Curd and paneer, where bacteria have already digested much of the lactose, are usually tolerated. A patient whose only trouble is milk does not need a malabsorption work-up; one who is losing weight does."
+        }
+      ],
+      "sources": [
+        "Indian studies of lactose malabsorption by hydrogen breath test (Babu et al., 2010)",
+        "Harrison's 21e, Disorders of Absorption (ch. 325)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-xylose",
+      "questionId": "q-mc-xylose"
+    },
+    {
+      "type": "heading",
+      "id": "h-mc-coeliac",
+      "level": 1,
+      "text": "Coeliac disease: who gets it and how it presents",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mc-patho",
+      "content": [
+        {
+          "text": "Coeliac disease is an immune enteropathy set off by "
+        },
+        {
+          "text": "gluten",
+          "bold": true
+        },
+        {
+          "text": " (the gliadin and glutenin proteins of wheat, and similar proteins in barley and rye) in people who carry "
+        },
+        {
+          "text": "HLA-DQ2 or HLA-DQ8",
+          "bold": true
+        },
+        {
+          "text": ". Tissue transglutaminase (tTG) deamidates gliadin peptides, which then bind DQ2 or DQ8 tightly and drive a CD4 T-cell response. Antibodies to tTG follow. Intraepithelial lymphocytes kill enterocytes, villi flatten and crypts deepen. The damage is worst in the duodenum and fades distally. Almost everyone with the disease carries DQ2 or DQ8, but so does about a third of the general population, so the genes are necessary but far from enough."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mc-hla-pearl",
+      "content": [
+        {
+          "text": "HLA-DQ2/DQ8 typing is useful only when "
+        },
+        {
+          "text": "negative",
+          "bold": true
+        },
+        {
+          "text": ": it then all but excludes coeliac disease. A positive result proves nothing, because so many healthy people carry these genes."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mc-presentations",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-classic",
+          "text": [
+            {
+              "text": "Classical: diarrhoea, steatorrhoea, weight loss, abdominal distension; in a child, failure to thrive and short stature."
+            }
+          ]
+        },
+        {
+          "id": "i-nonclassic",
+          "text": [
+            {
+              "text": "Non-classical, now the commonest in adults: iron deficiency that resists oral iron, bloating or an IBS-like picture, early osteoporosis, raised transaminases, infertility or recurrent miscarriage, aphthous ulcers, dental enamel defects."
+            }
+          ]
+        },
+        {
+          "id": "i-dh",
+          "text": [
+            {
+              "text": "Dermatitis herpetiformis: intensely itchy grouped vesicles on the elbows, knees and buttocks, with granular IgA at the dermal papillae on skin biopsy. It is coeliac disease of the skin; nearly all have gluten-sensitive enteropathy even without gut symptoms, and it responds to a gluten-free diet (dapsone for the itch meanwhile)."
+            }
+          ]
+        },
+        {
+          "id": "i-neuro",
+          "text": [
+            {
+              "text": "Neurological: gluten ataxia, peripheral neuropathy."
+            }
+          ]
+        },
+        {
+          "id": "i-silent",
+          "text": [
+            {
+              "text": "Subclinical: found by screening a high-risk group, with no symptoms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mc-risk",
+      "caption": "Who to test even without gut symptoms",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-fdr",
+          "cells": [
+            [
+              {
+                "text": "First-degree relatives"
+              }
+            ],
+            [
+              {
+                "text": "About 1 in 10 to 1 in 15 has coeliac disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t1d",
+          "cells": [
+            [
+              {
+                "text": "Type 1 diabetes, autoimmune thyroid disease"
+              }
+            ],
+            [
+              {
+                "text": "Shared HLA risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-syn",
+          "cells": [
+            [
+              {
+                "text": "Down and Turner syndromes"
+              }
+            ],
+            [
+              {
+                "text": "Higher prevalence"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-igad",
+          "cells": [
+            [
+              {
+                "text": "Selective IgA deficiency"
+              }
+            ],
+            [
+              {
+                "text": "IgA deficiency is about 10 times commoner in coeliac disease (2 to 3% of patients); and IgA tests will be falsely negative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-unexp",
+          "cells": [
+            [
+              {
+                "text": "Unexplained iron deficiency, osteoporosis, raised transaminases, short stature"
+              }
+            ],
+            [
+              {
+                "text": "Common silent presentations"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-dh",
+      "questionId": "q-mc-dh"
+    },
+    {
+      "type": "india",
+      "id": "b-mc-india-wheat",
+      "content": [
+        {
+          "text": "Coeliac disease is common in "
+        },
+        {
+          "text": "north India's wheat belt",
+          "bold": true
+        },
+        {
+          "text": ". A large multicentre study across Indian regions found coeliac autoimmunity in about 1.2% of adults in the north, but only about 0.1% in the south, where rice is the staple. HLA-DQ2/DQ8 carriage was similar in all regions (about a third of people), so the difference follows wheat intake, not genes. A community study in north India put the prevalence near 1%, similar to Europe. Children and young adults in Punjab, Haryana, Delhi, Rajasthan and western Uttar Pradesh often present with short stature, delayed puberty and anaemia rather than diarrhoea. Most cases remain undiagnosed: test early in any north Indian child or adult with unexplained anaemia or poor growth."
+        }
+      ],
+      "sources": [
+        "Ramakrishna et al., Am J Gastroenterol 2016 (multicentre, with ICMR)",
+        "Makharia et al., J Gastroenterol Hepatol 2011 (north Indian community study)",
+        "Indian task force for celiac disease (Makharia et al., World J Gastroenterol 2009)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-hla",
+      "questionId": "q-mc-hla"
+    },
+    {
+      "type": "heading",
+      "id": "h-mc-diagnosis",
+      "level": 1,
+      "text": "Diagnosing coeliac disease",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mc-serology",
+      "content": [
+        {
+          "text": "Test while the patient is "
+        },
+        {
+          "text": "still eating gluten",
+          "bold": true
+        },
+        {
+          "text": ". The first test is "
+        },
+        {
+          "text": "tTG-IgA together with total serum IgA",
+          "bold": true
+        },
+        {
+          "text": ". tTG-IgA is cheap, automated and both sensitive and specific. Endomysial antibody (EMA-IgA) is the most specific test but needs a pathologist to read it, so it is used to confirm a positive. If total IgA is low, every IgA test is falsely negative: use an IgG-based test instead, deamidated gliadin peptide (DGP) IgG or tTG-IgG. In children under about 2 years, DGP antibodies add sensitivity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mc-biopsy",
+      "content": [
+        {
+          "text": "In adults a positive serology is followed by upper endoscopy and "
+        },
+        {
+          "text": "duodenal biopsy",
+          "bold": true
+        },
+        {
+          "text": ": at least four from the second part of the duodenum and one or two from the bulb, because the damage can be patchy. Endoscopy may show scalloped folds, a mosaic pattern or loss of folds, but a normal-looking duodenum does not exclude the disease. The pathologist grades the damage by the Marsh-Oberhuber scale. A patient already on a gluten-free diet needs a "
+        },
+        {
+          "text": "gluten challenge",
+          "bold": true
+        },
+        {
+          "text": " first: ACG 2023 suggests about 3 g of gluten a day (about two slices of wheat bread) for at least 2 weeks, then serology and biopsy; longer (up to 6 to 8 weeks) if tolerated makes a negative result more reliable."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mc-biopsy-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "b2951ce5d9bd60a44204bbf6c16cf91f1cc6bb5006815f023911aa80bee3621e",
+        "width": 1600,
+        "height": 1275
+      },
+      "alt": "H&E section of duodenal mucosa: short, broad, blunted villi at the surface, long tubular crypts below them, and a lamina propria crowded with small dark inflammatory cells.",
+      "caption": "Coeliac disease on duodenal biopsy: villi shortened and broadened, crypts elongated, and many lymphocytes in the epithelium and lamina propria. The villi are still present but blunted, so this is partial villous atrophy, Marsh 3a.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Duodenal biopsy with villous atrophy and intraepithelial lymphocytes, Marsh 3a coeliac disease (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634197/",
+        "licence": "cc-by-4.0",
+        "credit": "Histology: Oxf Med Case Reports 2026;2026(10):omag180, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-mc-marsh",
+      "caption": "The Marsh-Oberhuber grades",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Intraepithelial lymphocytes",
+        "Crypts",
+        "Villi"
+      ],
+      "rows": [
+        {
+          "id": "r-m0",
+          "cells": [
+            [
+              {
+                "text": "0"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "Raised, above 25 per 100 enterocytes"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "Raised"
+              }
+            ],
+            [
+              {
+                "text": "Hyperplastic"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m3",
+          "cells": [
+            [
+              {
+                "text": "3a, 3b, 3c"
+              }
+            ],
+            [
+              {
+                "text": "Raised"
+              }
+            ],
+            [
+              {
+                "text": "Hyperplastic"
+              }
+            ],
+            [
+              {
+                "text": "Partial, subtotal and total villous atrophy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mc-trap-iel",
+      "title": "Where people go wrong: villous atrophy is not a diagnosis",
+      "content": [
+        {
+          "text": "Flat villi with many intraepithelial lymphocytes are typical of coeliac disease but not specific to it. "
+        },
+        {
+          "text": "Tropical sprue, giardiasis, olmesartan and other drugs, common variable immunodeficiency, autoimmune enteropathy, Crohn disease, TB and HIV enteropathy",
+          "bold": true
+        },
+        {
+          "text": " can all look the same. In India, tropical sprue and giardia are the commonest mimics. Seronegative villous atrophy needs a careful search for these before a gluten-free diet is started for life."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-iga",
+      "questionId": "q-mc-iga"
+    },
+    {
+      "type": "text",
+      "id": "b-mc-nobiopsy",
+      "content": [
+        {
+          "text": "Children can be diagnosed "
+        },
+        {
+          "text": "without a biopsy",
+          "bold": true
+        },
+        {
+          "text": ". ESPGHAN 2020 accepts tTG-IgA at 10 or more times the upper limit of normal, with a positive EMA-IgA on a second blood sample, in a child with or without symptoms; HLA typing is no longer needed. In adults, ACG 2023 and the European guidelines keep biopsy as the standard. A no-biopsy diagnosis may be considered in an adult with the same very high values who cannot or will not have an endoscopy, after discussing it."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-mc-lesson",
+      "title": "Is it coeliac disease? One patient, test by test",
+      "minutes": 5,
+      "reason": "Choosing tests in order, and seeing how IgA levels, diet and biopsy change the answer, teaches the diagnostic pathway by doing it, which the paragraphs alone do not.",
+      "intro": "Take one patient from the first blood test to a firm diagnosis.",
+      "case": [
+        {
+          "text": "A 24-year-old woman from Ludhiana has had tiredness, bloating and loose stools for 2 years. Haemoglobin 8.9 g/dL, MCV 68 fL, ferritin 4 ng/mL. Two courses of oral iron did not help. She eats wheat chapatis every day."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What is the first test for coeliac disease?",
+          "hint": "One antibody, and one thing that makes antibodies meaningful.",
+          "why": "tTG-IgA is the screening test of choice; total IgA is sent with it because IgA deficiency is common in coeliac disease and makes the IgA test falsely negative.",
+          "options": [
+            {
+              "id": "op-ttg",
+              "text": "tTG-IgA with total serum IgA",
+              "right": true
+            },
+            {
+              "id": "op-hla",
+              "text": "HLA-DQ2/DQ8 typing",
+              "why": "Useful to rule out, not to rule in: a third of healthy people carry these genes."
+            },
+            {
+              "id": "op-agg",
+              "text": "Native anti-gliadin IgA and IgG",
+              "why": "Older tests with poor accuracy, no longer recommended."
+            },
+            {
+              "id": "op-trial",
+              "text": "A month off gluten to see if she improves",
+              "why": "A diet trial proves nothing and makes later tests falsely normal."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-mimics",
+          "prompt": "Her tTG-IgA is 9 times the upper limit; total IgA is normal. Endoscopy is planned. Sort each into true or false for her biopsy.",
+          "hint": "Think about patchiness, diet and the mimics.",
+          "why": "Patchy damage needs several biopsies, including the bulb. She must keep eating gluten until biopsy. Villous atrophy has mimics, so the pathologist and the serology are read together.",
+          "bins": [
+            {
+              "id": "bn-true",
+              "label": "True"
+            },
+            {
+              "id": "bn-false",
+              "label": "False"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-four",
+              "text": "Take at least four biopsies from the distal duodenum and one or two from the bulb",
+              "bin": "bn-true",
+              "why": "Damage is patchy; fewer biopsies miss it."
+            },
+            {
+              "id": "it-gfd",
+              "text": "She should start a gluten-free diet now so she feels better before the scope",
+              "bin": "bn-false",
+              "why": "The mucosa starts to heal off gluten, and the biopsy may then be falsely normal."
+            },
+            {
+              "id": "it-normal",
+              "text": "A normal-looking duodenum at endoscopy means no biopsy is needed",
+              "bin": "bn-false",
+              "why": "The mucosa often looks normal; histology decides."
+            },
+            {
+              "id": "it-mimic",
+              "text": "Giardiasis or tropical sprue could also flatten her villi",
+              "bin": "bn-true",
+              "why": "Both are common mimics in India; positive serology makes coeliac disease far more likely."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-marsh",
+          "prompt": "Biopsy: 60 intraepithelial lymphocytes per 100 enterocytes, crypt hyperplasia and subtotal villous atrophy. Grade it.",
+          "adds": [
+            {
+              "text": "No giardia seen. Serology and histology agree."
+            }
+          ],
+          "why": "Raised IELs with crypt hyperplasia and villous atrophy is Marsh 3; subtotal atrophy is 3b.",
+          "answer": [
+            {
+              "text": "Marsh 3b: coeliac disease confirmed.",
+              "bold": true
+            },
+            {
+              "text": " Positive serology with matching histology is the adult diagnosis."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-after",
+          "prompt": "What else does she need now, beyond the diet?",
+          "hint": "Think of what the disease has already taken, and what it does to the spleen.",
+          "why": "At diagnosis: dietitian review, correct iron, folate, B12, calcium and vitamin D; bone density in adults; pneumococcal vaccination for hyposplenism; screen first-degree relatives; repeat tTG-IgA at 6 and 12 months.",
+          "options": [
+            {
+              "id": "op-bundle",
+              "text": "Dietitian, iron and vitamin D repletion, bone density scan, pneumococcal vaccine, test her siblings",
+              "right": true
+            },
+            {
+              "id": "op-ppi",
+              "text": "A proton pump inhibitor and repeat endoscopy in 3 months",
+              "why": "Not needed; a repeat biopsy is kept for non-response, and a PPI has no role."
+            },
+            {
+              "id": "op-steroid",
+              "text": "Budesonide for 8 weeks to speed healing",
+              "why": "Steroids are for refractory disease, not a new diagnosis."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Test for coeliac disease while the patient eats gluten: tTG-IgA with total IgA. If IgA is low, use DGP-IgG or tTG-IgG. In adults, a positive test leads to endoscopy with at least four distal duodenal and one or two bulb biopsies, even if the mucosa looks normal. Raised intraepithelial lymphocytes, crypt hyperplasia and subtotal villous atrophy is Marsh 3b. Giardiasis and tropical sprue can mimic it, so serology and histology are read together. After diagnosis: dietitian, replace iron, folate, B12, calcium and vitamin D, bone density, pneumococcal vaccine for hyposplenism, test first-degree relatives, and repeat tTG-IgA at 6 and 12 months."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-gfd-test",
+      "questionId": "q-mc-gfd-test"
+    },
+    {
+      "type": "heading",
+      "id": "h-mc-treatment",
+      "level": 1,
+      "text": "Treating coeliac disease, and when it does not respond",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-mc-gfd",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-avoid",
+          "text": [
+            {
+              "text": "Avoid wheat (including atta, maida, sooji, dalia and seviyan), barley and rye for life. Rice, maize, millets such as jowar, bajra and ragi, pulses, potato, milk, meat, fruit and vegetables are safe."
+            }
+          ]
+        },
+        {
+          "id": "i-oats",
+          "text": [
+            {
+              "text": "Pure, uncontaminated oats are tolerated by most patients; commercial oats are often contaminated with wheat."
+            }
+          ]
+        },
+        {
+          "id": "i-ppm",
+          "text": [
+            {
+              "text": "Gluten-free food means 20 parts per million (20 mg/kg) of gluten or less, the Codex standard."
+            }
+          ]
+        },
+        {
+          "id": "i-hidden",
+          "text": [
+            {
+              "text": "Hidden gluten hides in soy sauce, packaged soups, processed foods and asafoetida (hing), which is often mixed with wheat flour."
+            }
+          ]
+        },
+        {
+          "id": "i-diet",
+          "text": [
+            {
+              "text": "Refer to a dietitian at diagnosis; adherence is the whole treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-mc-mn-brow",
+      "mnemonic": "BROW",
+      "expansion": [
+        {
+          "text": "The grains of a gluten diet: "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "arley, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "ye, "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "ats, "
+        },
+        {
+          "text": "W",
+          "bold": true
+        },
+        {
+          "text": "heat. Oats are the exception in practice: pure, uncontaminated oats are safe for most."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mc-followup",
+      "content": [
+        {
+          "text": "Symptoms improve within weeks. Antibodies fall over 6 to 12 months; recheck tTG-IgA at 6 and 12 months, then yearly. Adult mucosa heals slowly and sometimes incompletely. At diagnosis, measure iron, folate, B12, vitamin D and calcium, check bone density in adults, and give "
+        },
+        {
+          "text": "pneumococcal vaccine",
+          "bold": true
+        },
+        {
+          "text": ", because coeliac disease causes "
+        },
+        {
+          "text": "hyposplenism",
+          "bold": true
+        },
+        {
+          "text": " (Howell-Jolly bodies on the film). Lactose intolerance is common at first and fades as the villi recover. If symptoms or antibodies persist, the commonest reason by far is continued gluten, often hidden."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mc-refractory",
+      "content": [
+        {
+          "text": "Refractory coeliac disease",
+          "bold": true
+        },
+        {
+          "text": " means symptoms and villous atrophy persist after at least 12 months of a strict, checked gluten-free diet, with other causes excluded. Type 1 has intraepithelial lymphocytes of normal (polyclonal) phenotype and usually responds to budesonide or other steroids. Type 2 has an "
+        },
+        {
+          "text": "aberrant, clonal intraepithelial lymphocyte",
+          "bold": true
+        },
+        {
+          "text": " population (loss of surface CD3 and CD8, with a monoclonal T-cell receptor rearrangement); it carries a high risk of enteropathy-associated T-cell lymphoma (EATL) and needs a specialist centre. Long-standing untreated disease also raises the risk of small-bowel adenocarcinoma."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-nonresp",
+      "questionId": "q-mc-nonresp"
+    },
+    {
+      "type": "trap",
+      "id": "b-mc-trap-steroid",
+      "title": "Where people go wrong: calling it refractory too soon",
+      "content": [
+        {
+          "text": "A patient still unwell after a few months is not refractory. The label needs 12 months of a diet that a dietitian has checked, persistent villous atrophy on a repeat biopsy, and the mimics ruled out. Most 'refractory' patients turn out to be eating gluten, to have a second diagnosis, or to have been wrongly diagnosed at the start."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mc-rcd2",
+      "questionId": "q-mc-rcd2"
+    },
+    {
+      "type": "summary",
+      "id": "b-mc-summary",
+      "points": [
+        {
+          "id": "p-steps",
+          "text": [
+            {
+              "text": "Malabsorption: luminal (pancreas, bile acids), mucosal (coeliac, sprue) or lymphatic. Iron and folate go in high, B12 and bile acids in the terminal ileum."
+            }
+          ]
+        },
+        {
+          "id": "p-tests",
+          "text": [
+            {
+              "text": "Steatorrhoea: faecal fat over 7 g a day. Faecal elastase below 200 μg/g points to the pancreas; D-xylose is normal in pancreatic disease."
+            }
+          ]
+        },
+        {
+          "id": "p-hla",
+          "text": [
+            {
+              "text": "Coeliac disease: gluten plus HLA-DQ2/DQ8. A negative HLA test all but excludes it."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "Test unexplained iron deficiency, short stature, osteoporosis, type 1 diabetes, thyroid disease, Down and Turner syndromes, IgA deficiency and first-degree relatives."
+            }
+          ]
+        },
+        {
+          "id": "p-sero",
+          "text": [
+            {
+              "text": "tTG-IgA with total IgA, on gluten. Low IgA: DGP-IgG or tTG-IgG."
+            }
+          ]
+        },
+        {
+          "id": "p-biopsy",
+          "text": [
+            {
+              "text": "Adults: at least four distal duodenal plus one or two bulb biopsies; Marsh 3 is villous atrophy. Children: no biopsy if tTG-IgA 10 times normal plus EMA."
+            }
+          ]
+        },
+        {
+          "id": "p-gfd",
+          "text": [
+            {
+              "text": "Lifelong gluten-free diet: no wheat, barley, rye; pure oats usually fine. Vaccinate against pneumococcus; check bone density."
+            }
+          ]
+        },
+        {
+          "id": "p-nonresp",
+          "text": [
+            {
+              "text": "Not responding: hidden gluten first. Refractory type 2 has clonal IELs and leads to EATL."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "North India's wheat belt has coeliac disease at about 1%; the rice-eating south far less."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mc-site",
+      "stem": "A 34-year-old woman has had iron-deficiency anaemia for 3 years. It has not improved with 6 months of oral ferrous sulphate taken as advised. She has no bleeding and no bowel symptoms. Which part of the gut is most likely to be at fault?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Terminal ileum"
+        },
+        {
+          "key": "B",
+          "text": "Duodenum and proximal jejunum"
+        },
+        {
+          "key": "C",
+          "text": "Colon"
+        },
+        {
+          "key": "D",
+          "text": "Stomach body, from atrophic gastritis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The ileum is the classic site for a malabsorbed vitamin, but that vitamin is B12, not iron.",
+          "C": "Colonic blood loss is the first cause of iron deficiency to exclude in an older adult, but she has no bleeding and the problem is that oral iron fails.",
+          "D": "Atrophic gastritis does reduce iron absorption, and it is worth thinking of, but the commonest silent cause of iron that will not go in at her age is a duodenal mucosal disease, coeliac disease."
+        },
+        "whyRight": "Iron is absorbed in the duodenum and upper jejunum, exactly where coeliac disease does most damage. Iron deficiency that fails oral iron, with no bleeding, is a classic silent presentation of coeliac disease, and a tTG-IgA test is due.",
+        "memoryCues": [
+          "Iron goes in high, B12 goes in low: duodenum for iron, ileum for B12."
+        ],
+        "allOptions": {
+          "A": "B12 and bile acids.",
+          "B": "Correct: iron, calcium and folate.",
+          "C": "Water and salt; bleeding source to exclude.",
+          "D": "Possible, but less likely than duodenal disease at 34."
+        },
+        "references": [
+          {
+            "source": "AGA clinical practice guideline on the GI evaluation of iron-deficiency anaemia (2020)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of Absorption (ch. 325)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malabsorption",
+        "iron"
+      ],
+      "teaches": [
+        "b-mc-sites"
+      ]
+    },
+    {
+      "id": "q-mc-xylose",
+      "stem": "A 50-year-old man with chronic alcohol use has greasy stools and weight loss. Faecal elastase is 45 μg/g. If a D-xylose test were done, what would you expect, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low urinary xylose, because the mucosa is damaged"
+        },
+        {
+          "key": "B",
+          "text": "Normal urinary xylose, because xylose needs no pancreatic enzymes"
+        },
+        {
+          "key": "C",
+          "text": "Low urinary xylose, because there is no lipase"
+        },
+        {
+          "key": "D",
+          "text": "High urinary xylose, because of rapid transit"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steatorrhoea and weight loss make mucosal disease feel likely, but the very low elastase places the fault in the pancreas.",
+          "C": "Lipase matters for fat, which is why he has steatorrhoea; xylose is a sugar absorbed without any enzyme.",
+          "D": "Transit does not raise xylose absorption above normal; the test is read as normal or low."
+        },
+        "whyRight": "Faecal elastase below 100 μg/g means severe pancreatic exocrine insufficiency, here from chronic pancreatitis. D-xylose is a pentose that the intact mucosa absorbs without digestion, so the result is normal. A low xylose would point to the mucosa instead.",
+        "memoryCues": [
+          "Xylose asks the mucosa, not the pancreas."
+        ],
+        "allOptions": {
+          "A": "Fits coeliac disease or sprue.",
+          "B": "Correct: pancreatic cause, normal mucosa.",
+          "C": "Mixes up fat and sugar handling.",
+          "D": "Not how the test reads."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Disorders of Absorption (ch. 325)"
+          },
+          {
+            "source": "ACG clinical guideline: chronic pancreatitis (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "malabsorption",
+        "pancreas"
+      ],
+      "teaches": [
+        "b-mc-steatorrhoea"
+      ]
+    },
+    {
+      "id": "q-mc-dh",
+      "stem": "A 26-year-old man has very itchy small blisters, mostly excoriated, in clusters over both elbows and knees and on the buttocks. He has no diarrhoea. Skin biopsy of normal skin next to a lesion shows granular IgA deposits in the dermal papillae. What is the long-term treatment that controls both skin and gut disease?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dapsone alone, lifelong"
+        },
+        {
+          "key": "B",
+          "text": "A strict lifelong gluten-free diet"
+        },
+        {
+          "key": "C",
+          "text": "Topical clobetasol and oral antihistamines"
+        },
+        {
+          "key": "D",
+          "text": "Oral prednisolone tapered over 3 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dapsone relieves the itch within days and is used at the start, but it does nothing for the enteropathy and has haemolysis and methaemoglobinaemia as costs.",
+          "C": "Itchy blisters invite a steroid cream, but this is not eczema: granular IgA means dermatitis herpetiformis, which is driven by gluten.",
+          "D": "Blisters and an immune deposit make bullous pemphigoid feel similar, but pemphigoid has linear IgG and C3 at the basement membrane, and this is a gluten disease."
+        },
+        "whyRight": "Dermatitis herpetiformis is the skin form of coeliac disease. Granular IgA in the dermal papillae is diagnostic. Nearly all patients have gluten-sensitive enteropathy, even without symptoms. A gluten-free diet treats both and lets dapsone be tapered over months to years.",
+        "memoryCues": [
+          "Granular IgA in the papillae: gluten under the skin."
+        ],
+        "allOptions": {
+          "A": "Bridge, not cure.",
+          "B": "Correct.",
+          "C": "Wrong disease.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "ESsCD guideline for coeliac disease and other gluten-related disorders (2019)"
+          },
+          {
+            "source": "ACG clinical guideline: diagnosis and management of celiac disease (2023)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of Absorption (ch. 325)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coeliac",
+        "dermatitis herpetiformis"
+      ],
+      "teaches": [
+        "b-mc-presentations"
+      ]
+    },
+    {
+      "id": "q-mc-hla",
+      "stem": "A 30-year-old woman whose sister has coeliac disease asks to be tested. She has been on a gluten-free diet for a year because she felt better on it. Her tTG-IgA is normal. Which test most usefully guides what to do next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat tTG-IgA in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "HLA-DQ2/DQ8 typing"
+        },
+        {
+          "key": "C",
+          "text": "Duodenal biopsy now, still gluten-free"
+        },
+        {
+          "key": "D",
+          "text": "Anti-gliadin IgG antibodies"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Serology is the first test in most people, but on a gluten-free diet it falls to normal, so a repeat proves nothing.",
+          "C": "Biopsy is the gold standard, but on a gluten-free diet the mucosa may have healed and a normal result would mislead.",
+          "D": "Antibody tests feel like more serology, but native anti-gliadin antibodies are inaccurate and no longer recommended."
+        },
+        "whyRight": "On a gluten-free diet both serology and histology can be falsely normal. HLA typing is unaffected by diet. If she lacks both DQ2 and DQ8, coeliac disease is effectively excluded and no gluten challenge is needed. If she carries one, a supervised gluten challenge before serology and biopsy is the next step.",
+        "memoryCues": [
+          "Diet hides antibodies and heals villi; it does not change genes."
+        ],
+        "allOptions": {
+          "A": "Falsely reassuring on the diet.",
+          "B": "Correct: a negative result ends the question.",
+          "C": "May be falsely normal.",
+          "D": "Obsolete test."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: diagnosis and management of celiac disease (2023)"
+          },
+          {
+            "source": "ESsCD guideline for coeliac disease and other gluten-related disorders (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coeliac",
+        "HLA"
+      ],
+      "teaches": [
+        "b-mc-hla-pearl"
+      ]
+    },
+    {
+      "id": "q-mc-iga",
+      "stem": "A 9-year-old girl from Haryana has short stature and iron-deficiency anaemia. tTG-IgA is reported as negative. Total serum IgA is 4 mg/dL (very low). What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coeliac disease is excluded; look for another cause of short stature"
+        },
+        {
+          "key": "B",
+          "text": "Send deamidated gliadin peptide IgG or tTG-IgG"
+        },
+        {
+          "key": "C",
+          "text": "Repeat tTG-IgA in 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Start a gluten-free diet as a therapeutic trial"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A negative tTG-IgA usually does exclude it, which is why this feels safe; but with almost no IgA the test cannot turn positive.",
+          "C": "Repeating an IgA test in someone who makes no IgA gives the same false negative.",
+          "D": "A trial diet feels practical, but it commits a child to a lifelong diet without a diagnosis and makes later testing unreliable."
+        },
+        "whyRight": "Selective IgA deficiency affects 2 to 3% of people with coeliac disease, about 10 times the background rate, and it makes every IgA-based antibody falsely negative. That is why total IgA is always measured with tTG-IgA. When IgA is low, use an IgG test (DGP-IgG or tTG-IgG). If positive, confirm with duodenal biopsy.",
+        "memoryCues": [
+          "Always order total IgA with tTG-IgA: no IgA, no IgA antibody."
+        ],
+        "allOptions": {
+          "A": "False reassurance.",
+          "B": "Correct.",
+          "C": "Same false negative.",
+          "D": "Diet before diagnosis spoils the tests."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: diagnosis and management of celiac disease (2023)"
+          },
+          {
+            "source": "ESPGHAN guidelines for diagnosing coeliac disease in children (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coeliac",
+        "IgA deficiency"
+      ],
+      "teaches": [
+        "b-mc-serology",
+        "b-mc-risk"
+      ]
+    },
+    {
+      "id": "q-mc-gfd-test",
+      "stem": "A 28-year-old man went gluten-free 6 months ago after reading about it online. He now wants to know whether he has coeliac disease. tTG-IgA is normal. He carries HLA-DQ2. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coeliac disease is excluded by the normal tTG-IgA"
+        },
+        {
+          "key": "B",
+          "text": "A gluten challenge of about 3 g a day for at least 2 weeks, then serology and biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Duodenal biopsy now, without changing his diet"
+        },
+        {
+          "key": "D",
+          "text": "Coeliac disease is confirmed by the DQ2 result"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal tTG-IgA usually reassures, but after 6 months gluten-free it is expected to be normal even in coeliac disease.",
+          "C": "Going straight to the gold standard feels efficient, but a healed mucosa can be normal on the diet.",
+          "D": "Finding the gene feels like a positive result, but DQ2 is present in about a third of the healthy population."
+        },
+        "whyRight": "On a gluten-free diet both antibodies and histology may normalise. Because he carries DQ2, coeliac disease is still possible. ACG 2023 suggests a challenge with about 3 g of gluten a day for at least 2 weeks before biopsy, longer for serology. If he cannot tolerate it, he should know the diagnosis remains unproven.",
+        "memoryCues": [
+          "Diet first spoils the tests: challenge before you test."
+        ],
+        "allOptions": {
+          "A": "Falsely reassuring.",
+          "B": "Correct.",
+          "C": "May be falsely normal.",
+          "D": "Genes do not diagnose."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: diagnosis and management of celiac disease (2023)"
+          },
+          {
+            "source": "ESsCD guideline for coeliac disease and other gluten-related disorders (2019)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "coeliac",
+        "gluten challenge"
+      ],
+      "teaches": [
+        "b-mc-biopsy",
+        "b-mc-hla-pearl"
+      ]
+    },
+    {
+      "id": "q-mc-nonresp",
+      "stem": "A 40-year-old woman with biopsy-proven coeliac disease still has diarrhoea 12 months after diagnosis. She says she is strictly gluten-free. tTG-IgA has fallen but is still twice the upper limit. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refractory coeliac disease type 2"
+        },
+        {
+          "key": "B",
+          "text": "Ongoing gluten exposure, often hidden"
+        },
+        {
+          "key": "C",
+          "text": "Enteropathy-associated T-cell lymphoma"
+        },
+        {
+          "key": "D",
+          "text": "Small intestinal bacterial overgrowth"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Refractory disease is the frightening answer, but it is rare and needs persistent atrophy despite a proven strict diet for 12 months; a still-raised tTG-IgA points to ongoing gluten.",
+          "C": "Lymphoma is a real complication, but it usually brings weight loss, pain or bleeding, and it is uncommon.",
+          "D": "SIBO is a real cause of non-response and worth testing for later, but it does not keep the tTG-IgA raised."
+        },
+        "whyRight": "The commonest cause of non-responsive coeliac disease, by far, is continued gluten intake, usually unknowing. A tTG-IgA that stays raised supports it. A dietitian review comes first. Only after that are microscopic colitis, SIBO, pancreatic insufficiency, lactose intolerance and finally refractory disease sought.",
+        "memoryCues": [
+          "Not better on the diet? Check the diet before the diagnosis."
+        ],
+        "allOptions": {
+          "A": "Rare; needs a proven strict diet.",
+          "B": "Correct.",
+          "C": "Rare; look for alarm features.",
+          "D": "Later step."
+        },
+        "references": [
+          {
+            "source": "ACG clinical guideline: diagnosis and management of celiac disease (2023)"
+          },
+          {
+            "source": "ESsCD guideline for coeliac disease and other gluten-related disorders (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coeliac",
+        "non-responsive"
+      ],
+      "teaches": [
+        "b-mc-followup",
+        "b-mc-gfd"
+      ]
+    },
+    {
+      "id": "q-mc-rcd2",
+      "stem": "A 62-year-old man with coeliac disease for 15 years has new weight loss and diarrhoea despite a dietitian-confirmed strict diet. Repeat biopsy shows total villous atrophy; intraepithelial lymphocytes lack surface CD3 and CD8 and show a monoclonal T-cell receptor rearrangement. What is the main danger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dermatitis herpetiformis"
+        },
+        {
+          "key": "B",
+          "text": "Enteropathy-associated T-cell lymphoma"
+        },
+        {
+          "key": "C",
+          "text": "Collagenous colitis"
+        },
+        {
+          "key": "D",
+          "text": "Hepatocellular carcinoma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Dermatitis herpetiformis is linked to coeliac disease, but it is a gluten-driven rash, not a consequence of clonal lymphocytes.",
+          "C": "Microscopic colitis is a common cause of non-response, but it lives in the colon and does not explain clonal small-bowel lymphocytes.",
+          "D": "Raised transaminases are common in coeliac disease, but liver cancer is not its signature malignancy."
+        },
+        "whyRight": "Aberrant, clonal intraepithelial lymphocytes despite a strict diet define refractory coeliac disease type 2. It is a low-grade lymphoproliferative state and progresses to enteropathy-associated T-cell lymphoma in a large share of patients within 5 years.",
+        "memoryCues": [
+          "Type 2 refractory: the lymphocytes have gone clonal, and lymphoma follows."
+        ],
+        "allOptions": {
+          "A": "Gluten rash, unrelated.",
+          "B": "Correct.",
+          "C": "A non-response cause, not this.",
+          "D": "Not the link."
+        },
+        "references": [
+          {
+            "source": "ESsCD guideline for coeliac disease and other gluten-related disorders (2019)"
+          },
+          {
+            "source": "ACG clinical guideline: diagnosis and management of celiac disease (2023)"
+          },
+          {
+            "source": "Harrison's 21e, Disorders of Absorption (ch. 325)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "coeliac",
+        "refractory",
+        "EATL"
+      ],
+      "teaches": [
+        "b-mc-refractory"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mc-sites",
+      "front": "Where are iron, folate and B12 absorbed?",
+      "back": "Iron and folate: duodenum and upper jejunum. B12 and bile acids: terminal ileum.",
+      "sourceBlockId": "b-mc-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-elastase",
+      "front": "Faecal elastase cut-offs?",
+      "back": "Below 200 μg/g: pancreatic exocrine insufficiency; below 100: severe.",
+      "sourceBlockId": "b-mc-steatorrhoea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-xylose",
+      "front": "What does the D-xylose test separate?",
+      "back": "Mucosal disease (low xylose) from pancreatic disease (normal xylose: no enzymes needed).",
+      "sourceBlockId": "b-mc-steatorrhoea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-hla",
+      "front": "What does HLA-DQ2/DQ8 typing do in coeliac disease?",
+      "back": "A negative result all but excludes it; a positive one proves nothing.",
+      "sourceBlockId": "b-mc-hla-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-dh",
+      "front": "Dermatitis herpetiformis: biopsy finding and treatment?",
+      "back": "Granular IgA in the dermal papillae. Gluten-free diet; dapsone for itch meanwhile.",
+      "sourceBlockId": "b-mc-presentations",
+      "kind": "manual",
+      "sourcePart": "i-dh"
+    },
+    {
+      "id": "c-mc-risk",
+      "front": "Which groups get coeliac testing without gut symptoms?",
+      "back": "First-degree relatives, type 1 diabetes, autoimmune thyroid, Down and Turner syndromes, IgA deficiency, unexplained iron deficiency or osteoporosis.",
+      "sourceBlockId": "b-mc-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-india",
+      "front": "Coeliac disease prevalence in India?",
+      "back": "About 1% in the wheat-eating north; in the rice-eating south only about 0.1% even have the antibodies.",
+      "sourceBlockId": "b-mc-india-wheat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-first",
+      "front": "First test for coeliac disease?",
+      "back": "tTG-IgA with total IgA, while eating gluten. Low IgA: DGP-IgG or tTG-IgG.",
+      "sourceBlockId": "b-mc-serology",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-biopsy",
+      "front": "How many duodenal biopsies in suspected coeliac disease?",
+      "back": "At least four from the distal duodenum and one or two from the bulb.",
+      "sourceBlockId": "b-mc-biopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-marsh",
+      "front": "Marsh grades 1, 2 and 3?",
+      "back": "1: raised IELs (above 25 per 100). 2: plus crypt hyperplasia. 3a to 3c: plus partial, subtotal, total villous atrophy.",
+      "sourceBlockId": "b-mc-marsh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-mimics",
+      "front": "Mimics of coeliac villous atrophy?",
+      "back": "Tropical sprue, giardiasis, olmesartan, CVID, autoimmune enteropathy, Crohn, TB, HIV.",
+      "sourceBlockId": "b-mc-trap-iel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-nobiopsy",
+      "front": "No-biopsy coeliac diagnosis in children (ESPGHAN 2020)?",
+      "back": "tTG-IgA 10 or more times the upper limit, plus positive EMA on a second sample.",
+      "sourceBlockId": "b-mc-nobiopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-gfd",
+      "front": "Safe grains on a gluten-free diet?",
+      "back": "Rice, maize, jowar, bajra, ragi; pure oats in most. Avoid wheat, barley, rye; watch hing.",
+      "sourceBlockId": "b-mc-gfd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-spleen",
+      "front": "Why give pneumococcal vaccine in coeliac disease?",
+      "back": "It causes hyposplenism (Howell-Jolly bodies on the film).",
+      "sourceBlockId": "b-mc-followup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-nonresp",
+      "front": "Commonest cause of non-responsive coeliac disease?",
+      "back": "Ongoing, often hidden, gluten exposure.",
+      "sourceBlockId": "b-mc-trap-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mc-rcd",
+      "front": "Refractory coeliac disease type 2?",
+      "back": "Clonal, aberrant IELs (surface CD3 and CD8 lost) after 12 months of a strict diet; high risk of EATL.",
+      "sourceBlockId": "b-mc-refractory",
+      "kind": "manual"
+    }
+  ]
+}

@@ -37,15 +37,18 @@ export function statesOf(states: LibraryStates | null): StateOf {
 
 function noteRow(c: LibraryContents, r: Extract<FoundRow, { kind: 'note' }>, query: string, st: StateOf, withPart: boolean, withPages: boolean): FindRow {
   const note = c.notes.find((n) => n.slug === r.slug)!;
+  // Found through a chapter the note covers (`coveredBy`), `r` names that chapter: the row says where the note itself
+  // sits, and opens it in its own part; the "In Ch …" line names the chapter that matched.
   const ch = c.chapters.find((x) => x.number === r.chapter)!;
+  const own = c.chapters.find((x) => x.number === note.chapter) ?? ch;
   const s = st(r.slug);
   const time = s.state === 'read' ? 'Read' : s.minutesLeft !== null ? `${s.minutesLeft} min left` : s.minutes !== null ? `${s.minutes} min` : null;
-  const where = [withPart && r.part > 0 ? `Part ${r.part}` : null, `Ch ${r.chapter}`, withPages ? pages(ch.pages) : null];
+  const where = [withPart && own.part > 0 ? `Part ${own.part}` : null, `Ch ${own.number}`, withPages ? pages(own.pages) : null];
   const line = [...where, time].filter(Boolean).join(' · ');
   // A phone keeps one meta line (design pass M1): a page result drops its time.
   const short = withPages ? where.filter(Boolean).join(' · ') : line;
   const also = r.also !== null ? { text: `Also called ${r.also}`, marks: findMarks(r.also, query).map(([a, b]) => [a + 12, b + 12] as [number, number]) } : r.inChapter ? { text: `In Ch ${r.chapter} · ${ch.title}`, marks: findMarks(ch.title, query).map(([a, b]) => [a + `In Ch ${r.chapter} · `.length, b + `In Ch ${r.chapter} · `.length] as [number, number]) } : null;
-  return { kind: 'note', key: `n-${r.slug}`, slug: r.slug, title: note.title, marks: r.also || r.inChapter ? [] : findMarks(note.title, query), also, line, short, state: s.state, highYield: note.highYield, part: r.part, chapter: r.chapter };
+  return { kind: 'note', key: `n-${r.slug}`, slug: r.slug, title: note.title, marks: r.also || r.inChapter ? [] : findMarks(note.title, query), also, line, short, state: s.state, highYield: note.highYield, part: own.part, chapter: own.number };
 }
 
 function chapterRow(c: LibraryContents, r: Extract<FoundRow, { kind: 'chapter' }>, query: string, withPart: boolean): FindRow {

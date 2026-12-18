@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "resphys-pft-abg-procedures",
+    "title": "Respiratory physiology at the bedside: spirometry, DLCO, the A-a gradient and chest procedures",
+    "book": "harrisons-21e",
+    "chapter": 284,
+    "alsoCovers": [285, 286],
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Pulmonary function tests",
+      "Spirometry",
+      "DLCO",
+      "A-a gradient",
+      "Alveolar gas equation",
+      "Hypoxaemia mechanisms",
+      "Bronchoscopy",
+      "EBUS-TBNA",
+      "Thoracentesis",
+      "V/Q mismatch"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2131,
+      "to": 2132
+    },
+    "guidelines": [
+      "ERS/ATS technical standard on interpretive strategies for routine lung function tests, 2022",
+      "GOLD 2025 report",
+      "BTS clinical statement on pleural procedures, 2023; BTS guideline for pleural disease, 2023",
+      "ACCP lung cancer guidelines (3rd ed): staging, 2013; ESTS mediastinal staging guideline, 2014"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-rp-fvc",
+    "q-rp-aa"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rp-approach",
+      "level": 1,
+      "text": "The breathless patient: history, signs and first tests",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-rp-history",
+      "content": [
+        {
+          "text": "Most chest complaints come down to a few symptoms: "
+        },
+        {
+          "text": "breathlessness, cough, sputum, haemoptysis, wheeze and chest pain",
+          "bold": true
+        },
+        {
+          "text": ". Ask how fast each came (minutes, days, months), and take an exposure history as carefully as a drug history: smoking in pack-years, "
+        },
+        {
+          "text": "cooking smoke from a chulha",
+          "bold": true
+        },
+        {
+          "text": ", the job and the dust in it, birds and air coolers at home, TB contacts and travel. Examine for clubbing, cyanosis, the pattern of crackles and wheeze, and signs of right heart strain."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp-pearl-sort",
+      "content": [
+        {
+          "text": "Ask where the disease sits: airways, alveoli and interstitium, pulmonary vessels, or the pump (pleura, chest wall, respiratory muscles, drive).",
+          "bold": true
+        },
+        {
+          "text": " A chest X-ray, spirometry, pulse oximetry or an arterial blood gas, and a CT when needed, place most patients in one of these four."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-pft",
+      "level": 1,
+      "text": "Spirometry, lung volumes and DLCO",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-rp-pattern",
+      "caption": "Lung function patterns",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "FEV1/FVC",
+        "TLC",
+        "DLCO",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Obstructive",
+            "Low (below the lower limit of normal)",
+            "Normal or high (air trapping)",
+            "Low in emphysema; normal or high in asthma",
+            "COPD, asthma, bronchiectasis"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Restrictive, lung tissue",
+            "Normal or high",
+            "Low",
+            "Low",
+            "ILD, pneumoconiosis, sarcoidosis"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Restrictive, outside the lung",
+            "Normal",
+            "Low",
+            "Normal (KCO often high)",
+            "Obesity, kyphoscoliosis, neuromuscular weakness, pleural thickening"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Isolated low DLCO",
+            "Normal",
+            "Normal",
+            "Low, often alone",
+            "Pulmonary hypertension, CTEPH; also anaemia, early emphysema, early ILD"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rp-fvl-shapes",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "1ff6e625a038355b9ac486f3b2265d5665dee107ceb9952abf3628d94aad9eea",
+        "width": 733,
+        "height": 789
+      },
+      "alt": "Four flow-volume loop drawings with flow on the vertical axis and volume on the horizontal. A: normal grey loop with a sharp peak. B: a dark loop with a scooped, concave expiratory limb. C: a dark loop with a flattened expiratory limb. D: a dark loop flattened in both expiration and inspiration.",
+      "longDescription": "Four panels, each a flow-volume loop with flow on the vertical axis (expiration above the line, inspiration below) and volume on the horizontal axis. A, normal: a grey loop whose expiratory limb rises steeply to a sharp peak and then falls in a straight line to the volume axis; the inspiratory limb is a smooth semicircle below. B, small airway obstruction: a dark loop over the normal grey one, with the same early peak but an expiratory limb that sags inward in a concave, scooped curve. C, variable intrathoracic obstruction: the expiratory limb is cut off flat in a plateau while the inspiratory limb stays nearly normal. D, fixed upper airway obstruction: both the expiratory and the inspiratory limbs are flattened into plateaus, giving a box-like loop.",
+      "caption": "Flow-volume loops: normal (A); small airway obstruction, as in COPD, with a scooped expiratory limb (B); a flat expiratory limb in variable intrathoracic obstruction (C); both limbs flat in fixed upper airway obstruction (D).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Flow-volume loop shapes: normal, small airway, variable intrathoracic and fixed upper airway obstruction (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12301971/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Respir Med Case Rep 2025;57:102262, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-rp-steps",
+      "content": [
+        {
+          "text": "Read spirometry in order. First, is the "
+        },
+        {
+          "text": "FEV1/FVC ratio below the lower limit of normal",
+          "bold": true
+        },
+        {
+          "text": " (the ERS/ATS 2022 standard; GOLD still uses a fixed post-bronchodilator 0.70 for COPD)? If yes, there is obstruction. Second, is the FVC low? A low FVC with a normal ratio only "
+        },
+        {
+          "text": "suggests",
+          "bold": true
+        },
+        {
+          "text": " restriction: "
+        },
+        {
+          "text": "restriction is proven by a low total lung capacity (TLC)",
+          "bold": true
+        },
+        {
+          "text": " on body box or gas dilution. Third, a bronchodilator response is now defined as a rise in FEV1 or FVC of "
+        },
+        {
+          "text": "more than 10% of the predicted value",
+          "bold": true
+        },
+        {
+          "text": " (GINA still uses more than 12% and 200 mL from baseline for asthma). Compare results with GLI reference values and grade severity by the FEV1 z-score (mild -1.65 to -2.5, moderate -2.5 to -4, severe below -4), not by percent predicted alone."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rp-fvc-trap",
+      "title": "Where people go wrong: calling a low FVC 'restrictive'",
+      "content": [
+        {
+          "text": "In COPD, air trapping lowers the FVC, and in a poor effort it falls too. Labelling these as restriction sends patients for an ILD work-up they do not need. "
+        },
+        {
+          "text": "A low FVC is not restriction until the TLC is low.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rp-q-fvc",
+      "questionId": "q-rp-fvc"
+    },
+    {
+      "type": "text",
+      "id": "b-rp-dlco",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "diffusing capacity for carbon monoxide (DLCO)",
+          "bold": true
+        },
+        {
+          "text": " measures how well gas crosses from alveoli into blood. It is "
+        },
+        {
+          "text": "low",
+          "bold": true
+        },
+        {
+          "text": " when alveolar surface or capillary blood is lost: emphysema, ILD, pulmonary vascular disease, anaemia (correct for haemoglobin). It is "
+        },
+        {
+          "text": "high",
+          "bold": true
+        },
+        {
+          "text": " with more blood in the lung: alveolar haemorrhage, polycythaemia, left-to-right shunt, asthma and obesity."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp-dlco-pearl",
+      "content": [
+        {
+          "text": "Normal spirometry and lung volumes with a low DLCO: think of the pulmonary vessels",
+          "bold": true
+        },
+        {
+          "text": " (pulmonary hypertension, chronic thromboembolic disease), after excluding anaemia, early emphysema and early ILD."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rp-q-dlco",
+      "questionId": "q-rp-dlco"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-hypox",
+      "level": 1,
+      "text": "Hypoxaemia: the A-a gradient finds the cause",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-rp-aa",
+      "content": [
+        {
+          "text": "The alveolar gas equation gives the oxygen the alveoli should hold: "
+        },
+        {
+          "text": "PAO2 = FiO2 x (barometric pressure - 47) - PaCO2/0.8",
+          "bold": true
+        },
+        {
+          "text": ". Breathing room air at sea level this is about "
+        },
+        {
+          "text": "150 - 1.25 x PaCO2",
+          "bold": true
+        },
+        {
+          "text": " (mmHg). Subtract the measured PaO2 to get the "
+        },
+        {
+          "text": "alveolar-arterial (A-a) gradient",
+          "bold": true
+        },
+        {
+          "text": ". It is normally under about 15 mmHg in the young and rises with age (roughly age/4 + 4). A "
+        },
+        {
+          "text": "normal gradient",
+          "bold": true
+        },
+        {
+          "text": " means the lung itself is working: the problem is low inspired oxygen or hypoventilation. A "
+        },
+        {
+          "text": "raised gradient",
+          "bold": true
+        },
+        {
+          "text": " means the lung is the problem. A woman with a pulmonary embolism on room air with PaCO2 30 and PaO2 60 has PAO2 = 150 - 37.5 = 112, so her gradient is about 50: a lung problem."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rp-mech",
+      "caption": "The five mechanisms of hypoxaemia",
+      "rowHeaders": true,
+      "columns": [
+        "Mechanism",
+        "A-a gradient",
+        "Response to oxygen",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Low inspired oxygen",
+            "Normal",
+            "Corrects",
+            "High altitude"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Hypoventilation",
+            "Normal (PaCO2 high)",
+            "Corrects",
+            "Opioids, neuromuscular disease, obesity hypoventilation"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "V/Q mismatch (the commonest)",
+            "Raised",
+            "Corrects well",
+            "COPD, asthma, pneumonia, PE"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Shunt",
+            "Raised",
+            [
+              {
+                "text": "Poor",
+                "bold": true
+              },
+              {
+                "text": " (blood bypasses ventilated alveoli)"
+              }
+            ],
+            "ARDS, lobar collapse, intracardiac or pulmonary AV shunt"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Diffusion limitation",
+            "Raised",
+            "Corrects; worse on exercise",
+            "ILD, emphysema"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rp-spo2",
+      "title": "Where people go wrong: trusting a good saturation",
+      "content": [
+        {
+          "text": "A patient on high-flow oxygen can keep an SpO2 of 98% while the PaCO2 climbs, so "
+        },
+        {
+          "text": "oximetry on oxygen hides hypoventilation",
+          "bold": true
+        },
+        {
+          "text": ": check a gas when drowsiness appears. And in carbon monoxide poisoning the oximeter reads carboxyhaemoglobin as oxyhaemoglobin and looks falsely normal."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rp-q-aa",
+      "questionId": "q-rp-aa"
+    },
+    {
+      "type": "question",
+      "id": "b-rp-q-shunt",
+      "questionId": "q-rp-shunt"
+    },
+    {
+      "type": "heading",
+      "id": "h-rp-proc",
+      "level": 1,
+      "text": "Procedures: bronchoscopy, EBUS and thoracentesis",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-rp-bronch",
+      "content": [
+        {
+          "text": "Flexible bronchoscopy",
+          "bold": true
+        },
+        {
+          "text": " under local anaesthesia and light sedation lets the operator inspect the airways, wash a segment ("
+        },
+        {
+          "text": "bronchoalveolar lavage, BAL",
+          "bold": true
+        },
+        {
+          "text": "), and take endobronchial, transbronchial or cryobiopsies. Common reasons: a suspected central tumour, unexplained or recurrent haemoptysis, non-resolving pneumonia, infection in the immunocompromised, and suspected TB with no or negative sputum. Transbronchial biopsy carries a small risk of pneumothorax and bleeding. "
+        },
+        {
+          "text": "Rigid bronchoscopy",
+          "bold": true
+        },
+        {
+          "text": " under general anaesthesia is used for massive haemoptysis, large foreign bodies, stents and central airway obstruction."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-ebus",
+      "content": [
+        {
+          "text": "Endobronchial ultrasound with transbronchial needle aspiration (EBUS-TBNA)",
+          "bold": true
+        },
+        {
+          "text": " samples lymph nodes and masses next to the trachea and main bronchi under ultrasound guidance. It is the "
+        },
+        {
+          "text": "first test to stage the mediastinum",
+          "bold": true
+        },
+        {
+          "text": " in lung cancer, ahead of mediastinoscopy, and it often gives the diagnosis and the stage in one sitting. It also finds granulomas in sarcoidosis and TB in mediastinal nodes. Staging is covered in \"Lung cancer: risk, screening, the nodule and staging\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-tap",
+      "content": [
+        {
+          "text": "Thoracentesis",
+          "bold": true
+        },
+        {
+          "text": " taps a pleural effusion to find its cause or relieve breathlessness. Use image guidance every time, in practice "
+        },
+        {
+          "text": "ultrasound guidance",
+          "bold": true
+        },
+        {
+          "text": ", which cuts the risk of pneumothorax and of a dry or wrong-site tap. When draining for relief, by convention stop at about "
+        },
+        {
+          "text": "1.5 L at a time",
+          "bold": true
+        },
+        {
+          "text": " or sooner if the patient gets chest tightness or cough, because of re-expansion pulmonary oedema. What to send and how to read it is in \"Pleural effusion: Light's criteria, tuberculous, parapneumonic and malignant effusions\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rp-india",
+      "content": [
+        {
+          "text": "In India, the commonest question a bronchoscopy answers is "
+        },
+        {
+          "text": "'is this TB?'",
+          "bold": true
+        },
+        {
+          "text": ". When a patient cannot produce sputum or the smear and NAAT are negative, "
+        },
+        {
+          "text": "BAL fluid can go for Xpert MTB/RIF or Truenat",
+          "bold": true
+        },
+        {
+          "text": " and culture under NTEP, and EBUS-TBNA of enlarged mediastinal nodes gives tissue for NAAT, culture and histology. "
+        },
+        {
+          "text": "Get a microbiological diagnosis before starting anti-TB treatment",
+          "bold": true
+        },
+        {
+          "text": ": lung cancer, sarcoidosis and nontuberculous mycobacteria are treated as TB far too often. Diagnosis of TB is covered in \"Diagnosing tuberculosis, active and latent\"."
+        }
+      ],
+      "sources": [
+        "Central TB Division, MoHFW. NTEP Training Modules for Programme Managers and Medical Officers, 2021",
+        "ICMR. INDEX-TB Guidelines: guidelines on extra-pulmonary tuberculosis for India, 2016"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-rp-q-ebus",
+      "questionId": "q-rp-ebus"
+    },
+    {
+      "type": "summary",
+      "id": "b-rp-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Sort chest disease into airways, lung tissue, vessels or the pump, with history, X-ray, spirometry and a gas."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Obstruction: FEV1/FVC below the lower limit of normal. Restriction: only a low TLC proves it. Bronchodilator response: more than 10% of predicted (ERS/ATS); GINA keeps 12% and 200 mL for asthma."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Low DLCO with normal spirometry and volumes: pulmonary vascular disease, anaemia, early emphysema or ILD. High DLCO: haemorrhage, polycythaemia, asthma, obesity."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "A-a gradient = (150 - 1.25 x PaCO2) - PaO2 on room air. Normal gradient: hypoventilation or low inspired O2. Raised: V/Q mismatch, shunt, diffusion. Shunt barely responds to oxygen."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "EBUS-TBNA stages the mediastinum first; thoracentesis under ultrasound, no more than about 1.5 L at a time; in India, prove TB before treating it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rp-fvc",
+      "stem": "A 58-year-old man has breathlessness. Spirometry: FEV1 62% predicted, FVC 60% predicted, FEV1/FVC 0.80 (above the lower limit of normal). What is the next step to confirm a restrictive defect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnose ILD and order an HRCT"
+        },
+        {
+          "key": "B",
+          "text": "Measure total lung capacity"
+        },
+        {
+          "key": "C",
+          "text": "Repeat spirometry after a bronchodilator"
+        },
+        {
+          "key": "D",
+          "text": "Measure DLCO alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A low FVC with a normal ratio looks like restriction, and ILD is the restriction people remember, but restriction is not yet proven.",
+          "C": "A bronchodilator test answers a question about obstruction and reversibility, not whether TLC is low.",
+          "D": "DLCO helps sort the cause once restriction is shown, but it does not measure lung volume."
+        },
+        "whyRight": "A low FVC with a normal FEV1/FVC only suggests restriction. Air trapping and poor effort also lower FVC. Restriction is confirmed by a low TLC.",
+        "memoryCues": [
+          "Low FVC is a hint; low TLC is the proof."
+        ],
+        "allOptions": {
+          "A": "Premature.",
+          "B": "Correct.",
+          "C": "Tests reversibility.",
+          "D": "Does not measure volume."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Disease of the Respiratory System; Disturbances of Respiratory Function; Diagnostic Procedures"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "spirometry"
+      ],
+      "teaches": [
+        "b-rp-steps",
+        "b-rp-pattern"
+      ]
+    },
+    {
+      "id": "q-rp-dlco",
+      "stem": "A 34-year-old woman has 8 months of exertional breathlessness. Haemoglobin is normal. Spirometry and lung volumes are normal; DLCO is 48% predicted. Chest X-ray is clear. Which is the most useful next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HRCT for early ILD only"
+        },
+        {
+          "key": "B",
+          "text": "Echocardiography, then a V/Q scan"
+        },
+        {
+          "key": "C",
+          "text": "Methacholine challenge"
+        },
+        {
+          "key": "D",
+          "text": "Sweat chloride"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Early ILD can lower DLCO first, so an HRCT feels thorough, but an isolated low DLCO in a young woman points most strongly to the pulmonary vessels.",
+          "C": "Unexplained breathlessness with normal spirometry suggests asthma testing, but asthma keeps the DLCO normal or high.",
+          "D": "Cystic fibrosis gives obstruction and bronchiectasis, not an isolated DLCO fall."
+        },
+        "whyRight": "Normal volumes and spirometry with a low DLCO, after anaemia is excluded, suggests pulmonary vascular disease. Echocardiography screens for pulmonary hypertension and a V/Q scan looks for chronic thromboembolic disease.",
+        "memoryCues": [
+          "Isolated low DLCO: look at the vessels."
+        ],
+        "allOptions": {
+          "A": "Reasonable later; misses the vessels.",
+          "B": "Correct.",
+          "C": "Asthma does not lower DLCO.",
+          "D": "Not this pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Disease of the Respiratory System; Disturbances of Respiratory Function; Diagnostic Procedures"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "DLCO",
+        "pulmonary hypertension"
+      ],
+      "teaches": [
+        "b-rp-dlco"
+      ]
+    },
+    {
+      "id": "q-rp-aa",
+      "stem": "A 30-year-old man is found drowsy after injecting heroin. On room air: pH 7.22, PaCO2 80 mmHg, PaO2 50 mmHg. What explains his hypoxaemia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aspiration pneumonia with V/Q mismatch"
+        },
+        {
+          "key": "B",
+          "text": "Hypoventilation"
+        },
+        {
+          "key": "C",
+          "text": "Shunt from pulmonary oedema"
+        },
+        {
+          "key": "D",
+          "text": "Diffusion limitation"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Aspiration is common in overdose and a PaO2 of 50 looks like lung disease, but the gradient here is close to zero.",
+          "C": "Opioids can cause pulmonary oedema, but that would widen the A-a gradient.",
+          "D": "Diffusion limitation widens the gradient and is a feature of ILD, not of an overdose."
+        },
+        "whyRight": "PAO2 = 150 - 80/0.8 = 50 mmHg; measured PaO2 is 50, so the A-a gradient is about 0. The lungs are fine; he is not breathing enough. Give naloxone and support ventilation.",
+        "memoryCues": [
+          "High CO2 with normal A-a gradient: hypoventilation."
+        ],
+        "allOptions": {
+          "A": "Would widen the gradient.",
+          "B": "Correct.",
+          "C": "Would widen the gradient.",
+          "D": "Would widen the gradient."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Disease of the Respiratory System; Disturbances of Respiratory Function; Diagnostic Procedures"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ABG",
+        "A-a gradient"
+      ],
+      "teaches": [
+        "b-rp-aa"
+      ]
+    },
+    {
+      "id": "q-rp-shunt",
+      "stem": "A patient with ARDS has a PaO2 of 55 mmHg on FiO2 0.4. FiO2 is raised to 1.0 and PaO2 rises only to 62 mmHg. Which mechanism dominates?",
+      "options": [
+        {
+          "key": "A",
+          "text": "V/Q mismatch"
+        },
+        {
+          "key": "B",
+          "text": "Shunt"
+        },
+        {
+          "key": "C",
+          "text": "Hypoventilation"
+        },
+        {
+          "key": "D",
+          "text": "Low inspired oxygen"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "V/Q mismatch is the commonest mechanism of hypoxaemia, so it feels like the safe answer, but it corrects well with oxygen.",
+          "C": "Ventilated ARDS patients can retain CO2, but hypoventilation corrects easily with oxygen.",
+          "D": "The FiO2 was raised to 1.0, so inspired oxygen is not low."
+        },
+        "whyRight": "Blood that passes through collapsed or flooded alveoli never meets the added oxygen, so a shunt barely responds to more FiO2. The answer is to open the alveoli (PEEP, prone position).",
+        "memoryCues": [
+          "Oxygen fails: shunt."
+        ],
+        "allOptions": {
+          "A": "Corrects with O2.",
+          "B": "Correct.",
+          "C": "Corrects with O2.",
+          "D": "FiO2 is 1.0."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Disease of the Respiratory System; Disturbances of Respiratory Function; Diagnostic Procedures"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypoxaemia",
+        "shunt"
+      ],
+      "teaches": [
+        "b-rp-mech"
+      ]
+    },
+    {
+      "id": "q-rp-ebus",
+      "stem": "A 62-year-old smoker has a 4 cm right upper lobe mass. PET-CT shows an avid subcarinal node of 2 cm and no distant spread. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT-guided biopsy of the lung mass only"
+        },
+        {
+          "key": "B",
+          "text": "EBUS-TBNA of the mediastinal nodes"
+        },
+        {
+          "key": "C",
+          "text": "Mediastinoscopy first"
+        },
+        {
+          "key": "D",
+          "text": "Start anti-TB treatment because of the node"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Biopsying the mass gives a diagnosis, but leaves the stage unknown and needs a second procedure.",
+          "C": "Mediastinoscopy was the old standard, but EBUS-TBNA is now the first test and is less invasive.",
+          "D": "Enlarged nodes in India often mean TB, but a smoker with a mass needs tissue first."
+        },
+        "whyRight": "EBUS-TBNA of the subcarinal node can give the diagnosis and the N stage at one sitting, which decides between surgery and combined treatment. Mediastinoscopy is kept for a negative EBUS when suspicion stays high.",
+        "memoryCues": [
+          "Mass plus mediastinal node: EBUS first, diagnosis and stage together."
+        ],
+        "allOptions": {
+          "A": "Incomplete staging.",
+          "B": "Correct.",
+          "C": "Second line now.",
+          "D": "Tissue before treatment."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Approach to the Patient with Disease of the Respiratory System; Disturbances of Respiratory Function; Diagnostic Procedures"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "EBUS",
+        "lung cancer"
+      ],
+      "teaches": [
+        "b-rp-ebus"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rp-sort",
+      "front": "Four places chest disease sits?",
+      "back": "Airways; alveoli and interstitium; pulmonary vessels; the pump (pleura, chest wall, muscles, drive).",
+      "sourceBlockId": "b-rp-pearl-sort",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-obstr",
+      "front": "How is obstruction defined on spirometry (ERS/ATS 2022)?",
+      "back": "FEV1/FVC below the lower limit of normal (GOLD uses post-bronchodilator 0.70 for COPD).",
+      "sourceBlockId": "b-rp-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-restr",
+      "front": "What proves restriction?",
+      "back": "A low total lung capacity, not a low FVC.",
+      "sourceBlockId": "b-rp-fvc-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-bdr",
+      "front": "Bronchodilator response, ERS/ATS 2022?",
+      "back": "FEV1 or FVC rises by more than 10% of the predicted value.",
+      "sourceBlockId": "b-rp-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-dlco-high",
+      "front": "Causes of a high DLCO?",
+      "back": "Alveolar haemorrhage, polycythaemia, left-to-right shunt, asthma, obesity.",
+      "sourceBlockId": "b-rp-dlco",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-dlco-iso",
+      "front": "Isolated low DLCO, normal volumes: think of?",
+      "back": "Pulmonary vascular disease (PH, CTEPH), after anaemia, early emphysema and early ILD.",
+      "sourceBlockId": "b-rp-dlco-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-pao2",
+      "front": "PAO2 on room air at sea level?",
+      "back": "About 150 - 1.25 x PaCO2 (mmHg).",
+      "sourceBlockId": "b-rp-aa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-normal-aa",
+      "front": "Hypoxaemia with a normal A-a gradient?",
+      "back": "Hypoventilation (high PaCO2) or low inspired oxygen (altitude).",
+      "sourceBlockId": "b-rp-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-shunt",
+      "front": "Which hypoxaemia barely responds to 100% oxygen?",
+      "back": "Shunt.",
+      "sourceBlockId": "b-rp-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-ebus",
+      "front": "First test to stage the mediastinum in lung cancer?",
+      "back": "EBUS-TBNA; mediastinoscopy if negative and suspicion stays high.",
+      "sourceBlockId": "b-rp-ebus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rp-tap",
+      "front": "Thoracentesis: guidance and safe volume?",
+      "back": "Image (ultrasound) guidance every time; stop at about 1.5 L or at chest tightness or cough.",
+      "sourceBlockId": "b-rp-tap",
+      "kind": "manual"
+    }
+  ]
+}

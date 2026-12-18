@@ -1,0 +1,1504 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "copd-diagnosis",
+    "title": "COPD: causes, diagnosis and assessment",
+    "book": "harrisons-21e",
+    "chapter": 292,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Chronic bronchitis",
+      "Emphysema",
+      "Spirometry in COPD",
+      "GOLD ABE groups",
+      "Alpha-1 antitrypsin deficiency",
+      "Biomass smoke COPD",
+      "Post-TB lung disease"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2180,
+      "to": 2189
+    },
+    "guidelines": [
+      "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD",
+      "GOLD 2026 report",
+      "ICS/NCCP(I) evidence-based guidelines for COPD (Lung India 2013)",
+      "ATS/ERS 2022 technical standard: interpretive strategies for lung function tests",
+      "ATS/ERS statement on alpha-1 antitrypsin deficiency (2003)",
+      "International post-tuberculosis lung disease standards (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T20:00:00Z"
+  },
+  "warmup": [
+    "q-cpd-spiro",
+    "q-cpd-group-e"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cpd-causes",
+      "level": 1,
+      "text": "Who gets COPD and why",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-def",
+      "content": [
+        {
+          "text": "COPD is a lung condition of many causes in which chronic symptoms (breathlessness, cough, sputum, flare-ups) come from damaged airways, damaged alveoli or both, and the airflow obstruction that results is "
+        },
+        {
+          "text": "persistent and usually progressive",
+          "bold": true
+        },
+        {
+          "text": ". Chronic bronchitis (cough with sputum for 3 months in each of 2 years) is a symptom label. Emphysema is a structural label: enlarged airspaces with destroyed walls. A patient can have either, both or neither and still have COPD, because the spirometer, not the label, makes the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cpd-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-smoking",
+          "text": "Tobacco smoke is the leading cause worldwide: cigarettes, bidis, hookah and heavy second-hand exposure. Risk rises with pack-years, yet only a minority of smokers develop clinical COPD, so host factors matter."
+        },
+        {
+          "id": "i-biomass",
+          "text": "Household air pollution from burning wood, dung, crop waste or coal in poorly ventilated kitchens. The main cause in never-smoking women in low- and middle-income countries."
+        },
+        {
+          "id": "i-occupation",
+          "text": "Occupational dusts, vapours and fumes: mining, construction, textile, stone and agricultural work."
+        },
+        {
+          "id": "i-outdoor",
+          "text": "Outdoor air pollution, especially fine particulate matter (PM2.5)."
+        },
+        {
+          "id": "i-early-life",
+          "text": "Poor lung growth: preterm birth, low birth weight, maternal smoking, childhood infections. A person who never reaches a normal peak FEV1 by early adulthood can develop COPD with a normal rate of decline."
+        },
+        {
+          "id": "i-infection",
+          "text": "Infections: tuberculosis, HIV, and severe childhood respiratory infections. Treated TB often leaves fixed airflow obstruction."
+        },
+        {
+          "id": "i-asthma",
+          "text": "Long-standing asthma, especially poorly controlled, can lead to fixed obstruction."
+        },
+        {
+          "id": "i-genes",
+          "text": "Genes: severe alpha-1 antitrypsin deficiency is the best known; many common variants add small effects."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cpd-india",
+      "content": [
+        {
+          "text": "Indian estimates put COPD among the top causes of death in the country, and a large share of Indian patients "
+        },
+        {
+          "text": "have never smoked",
+          "bold": true
+        },
+        {
+          "text": ". Three exposures account for much of this. "
+        },
+        {
+          "text": "Biomass smoke",
+          "bold": true
+        },
+        {
+          "text": ": a large minority of households, mostly rural, still cook on wood, dung or crop waste, and the women who cook breathe it for hours a day from childhood. "
+        },
+        {
+          "text": "Bidis",
+          "bold": true
+        },
+        {
+          "text": ", which deliver more tar and carbon monoxide than cigarettes. And "
+        },
+        {
+          "text": "treated tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ": India has the largest TB burden in the world, and a fixed obstructive defect after cure (post-TB lung disease, sometimes called TB-associated obstructive pulmonary disease) is common. Ask every breathless patient about the kitchen fuel and past TB treatment, not only cigarettes."
+        }
+      ],
+      "sources": [
+        "India State-Level Disease Burden Initiative, Lancet Glob Health 2018",
+        "National Family Health Survey 5 (2019 to 2021): cooking fuel",
+        "Global Adult Tobacco Survey India 2 (2016 to 2017)",
+        "ICS/NCCP(I) COPD guidelines, Lung India 2013"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cpd-etiotypes",
+      "caption": "GOLD 2023 onward: COPD types by main cause",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-g",
+          "cells": [
+            "Genetic (COPD-G)",
+            "Severe alpha-1 antitrypsin deficiency"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Abnormal lung development (COPD-D)",
+            "Preterm birth, low birth weight"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Cigarette and vaping (COPD-C)",
+            "Cigarettes, bidis, second-hand smoke, cannabis"
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            "Pollution (COPD-P)",
+            "Biomass smoke, outdoor air, occupational dust"
+          ]
+        },
+        {
+          "id": "r-i",
+          "cells": [
+            "Infection (COPD-I)",
+            "Childhood infections, TB-associated COPD, HIV"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "Asthma (COPD-A)",
+            "Long-standing asthma, especially from childhood"
+          ]
+        },
+        {
+          "id": "r-u",
+          "cells": [
+            "Unknown (COPD-U)",
+            "No cause identified"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-biomass",
+      "questionId": "q-cpd-biomass"
+    },
+    {
+      "type": "trap",
+      "id": "b-cpd-nonsmoker-trap",
+      "title": "Where people go wrong: no cigarettes, so not COPD",
+      "content": [
+        {
+          "text": "A 55-year-old woman from a village who has never smoked, with years of cough and breathlessness, is often labelled asthma or 'old TB' and treated with courses of antibiotics. "
+        },
+        {
+          "text": "Spirometry decides, not the smoking history.",
+          "bold": true
+        },
+        {
+          "text": " Never-smoker COPD from biomass smoke tends to show more airway disease and less emphysema than smoker's COPD, but it is still COPD and is treated the same way."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cpd-pathology",
+      "level": 1,
+      "text": "What goes wrong in the lung",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-mech",
+      "content": [
+        {
+          "text": "Inhaled particles trigger an inflammatory response that persists in COPD even after the exposure stops. Macrophages, neutrophils and CD8 T cells gather in the airways and alveolar walls. Three mechanisms then do the damage: "
+        },
+        {
+          "text": "protease-antiprotease imbalance",
+          "bold": true
+        },
+        {
+          "text": " (neutrophil elastase and matrix metalloproteinases outrun their inhibitors, chiefly alpha-1 antitrypsin), "
+        },
+        {
+          "text": "oxidative stress",
+          "bold": true
+        },
+        {
+          "text": " from smoke and from the inflammatory cells, and failed repair, with loss of alveolar cells by apoptosis. Mucus glands enlarge, goblet cells multiply and cilia work poorly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cpd-sites",
+      "caption": "Where the damage sits",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "What happens",
+        "What it causes"
+      ],
+      "rows": [
+        {
+          "id": "r-large",
+          "cells": [
+            "Large airways (chronic bronchitis)",
+            "Mucous gland hyperplasia (raised Reid index), goblet cell metaplasia",
+            "Cough and sputum; little of the airflow obstruction"
+          ]
+        },
+        {
+          "id": "r-small",
+          "cells": [
+            "Small airways under 2 mm",
+            "Wall inflammation, fibrosis, mucus plugs, and loss of airways before emphysema appears",
+            "The main site of fixed airflow obstruction"
+          ]
+        },
+        {
+          "id": "r-cle",
+          "cells": [
+            "Centriacinar (centrilobular) emphysema",
+            "Destruction of respiratory bronchioles in the centre of the acinus",
+            "Smokers; upper lobes"
+          ]
+        },
+        {
+          "id": "r-ple",
+          "cells": [
+            "Panacinar (panlobular) emphysema",
+            "Even destruction of the whole acinus",
+            "Alpha-1 antitrypsin deficiency; lower lobes"
+          ]
+        },
+        {
+          "id": "r-pse",
+          "cells": [
+            "Paraseptal emphysema",
+            "Damage at the edge of the lobule, under the pleura",
+            "Bullae and spontaneous pneumothorax"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-physio",
+      "content": [
+        {
+          "text": "Airflow falls because the small airways narrow and because emphysema removes the elastic recoil and the alveolar attachments that hold them open in expiration. Air is trapped: residual volume and functional residual capacity rise ("
+        },
+        {
+          "text": "hyperinflation",
+          "bold": true
+        },
+        {
+          "text": "), and total lung capacity rises in emphysema. Loss of alveolar-capillary surface lowers the "
+        },
+        {
+          "text": "diffusing capacity (DLCO)",
+          "bold": true
+        },
+        {
+          "text": " in emphysema, while it stays near normal in chronic bronchitis and asthma. Ventilation-perfusion mismatch causes hypoxaemia; hypercapnia comes late. Chronic hypoxic vasoconstriction and loss of capillaries lead to pulmonary hypertension and right heart failure (cor pulmonale). Systemic effects include muscle wasting, weight loss, anaemia, osteoporosis and depression."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cpd-hyper-pearl",
+      "content": [
+        {
+          "text": "During exercise the breathing rate rises and the time to breathe out shortens, so air is trapped further: "
+        },
+        {
+          "text": "dynamic hyperinflation",
+          "bold": true
+        },
+        {
+          "text": ". The patient breathes near total lung capacity, where each breath costs more work for less volume. This, more than the FEV1, explains exertional breathlessness, and it is why long-acting bronchodilators and rehabilitation help symptoms even when the FEV1 barely moves."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-site",
+      "questionId": "q-cpd-site"
+    },
+    {
+      "type": "trap",
+      "id": "b-cpd-puffer-trap",
+      "title": "Where people go wrong: pink puffers and blue bloaters",
+      "content": [
+        {
+          "text": "The 'pink puffer' (thin, emphysema, preserved oxygen) and 'blue bloater' (stout, bronchitis, hypoxic and oedematous) are caricatures from an era before CT. Most patients have a mix. Use them to remember the physiology, not to classify a patient. Phenotype today means exacerbation history, eosinophil count and CT pattern."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-dlco",
+      "questionId": "q-cpd-dlco"
+    },
+    {
+      "type": "heading",
+      "id": "h-cpd-diagnosis",
+      "level": 1,
+      "text": "Making the diagnosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-suspect",
+      "content": [
+        {
+          "text": "Think of COPD in anyone with breathlessness that is progressive and worse on effort, chronic cough or sputum, or repeated chest infections, together with a risk exposure (smoking, biomass, dust, past TB). Signs are late: prolonged expiration, wheeze, a barrel chest, pursed-lip breathing, use of accessory muscles, Hoover sign, and in advanced disease cyanosis and oedema. "
+        },
+        {
+          "text": "A normal examination does not exclude COPD.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-spiro",
+      "content": [
+        {
+          "text": "Spirometry is required. The test is done 10 to 15 minutes after an inhaled short-acting bronchodilator (for example salbutamol 400 micrograms). A "
+        },
+        {
+          "text": "post-bronchodilator FEV1/FVC below 0.70",
+          "bold": true
+        },
+        {
+          "text": " confirms persistent airflow obstruction. GOLD keeps this fixed ratio because it is simple; it over-diagnoses in the elderly and under-diagnoses in the young, so some laboratories use the lower limit of normal (the fifth centile) instead. Repeat a borderline ratio (0.60 to 0.80) on another day. Two in-between states matter: "
+        },
+        {
+          "text": "PRISm",
+          "bold": true
+        },
+        {
+          "text": " (ratio 0.70 or more but FEV1 below 80% predicted) and "
+        },
+        {
+          "text": "pre-COPD",
+          "bold": true
+        },
+        {
+          "text": " (symptoms, CT change, a low DLCO or fast FEV1 decline without an obstructive ratio; GOLD 2027 counts PRISm as one of its types). Both carry higher risk and are watched, not labelled COPD."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cpd-spiro-pearl",
+      "content": [
+        {
+          "text": "The one number: "
+        },
+        {
+          "text": "post-bronchodilator FEV1/FVC below 0.70",
+          "bold": true
+        },
+        {
+          "text": ". FEV1 % predicted then grades severity; it does not make the diagnosis. Peak flow cannot diagnose COPD."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cpd-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cxr",
+          "text": "Chest X-ray: rules out other causes (TB, cancer, heart failure, bronchiectasis). In advanced disease it shows hyperinflation: flat diaphragms, more than 6 to 7 anterior ribs above the diaphragm, a narrow heart and a large retrosternal air space. A normal film does not exclude COPD."
+        },
+        {
+          "id": "i-ct",
+          "text": "CT chest: GOLD 2027 suggests it at least once in every patient where available. It shows emphysema type and extent, mucus plugs, bronchiectasis, lung cancer and clues to comorbidity (coronary calcium, a wide pulmonary artery, low bone density); needed before lung volume reduction and in frequent exacerbators."
+        },
+        {
+          "id": "i-oximetry",
+          "text": "Pulse oximetry at every visit; arterial blood gas if SpO2 is below 92%, or in severe disease, to look for hypoxaemia and hypercapnia."
+        },
+        {
+          "id": "i-eos",
+          "text": "Blood eosinophil count: guides inhaled corticosteroids (see the management topic)."
+        },
+        {
+          "id": "i-aat",
+          "text": "Alpha-1 antitrypsin level: once in every patient with COPD, as WHO and GOLD advise."
+        },
+        {
+          "id": "i-other",
+          "text": "ECG, echocardiogram and BNP if heart failure or pulmonary hypertension is suspected; haemoglobin for anaemia or polycythaemia; DLCO and lung volumes when the picture is unclear."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cpd-cxr-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "4b2fbd5b8e09c250f18f90668ab88dccb78813baff39c768e74c77d012e34173",
+        "width": 750,
+        "height": 1001
+      },
+      "alt": "Frontal chest X-ray with large, dark lung fields. Solid yellow arrows point at the over-expanded lower lungs, dotted arrows at both flattened diaphragm domes, and a dashed double arrow spans a narrow heart.",
+      "caption": "Hyperinflation in advanced COPD: large lucent lungs (solid arrows), flattened diaphragms (dotted arrows) and a long, narrow heart with a low cardiothoracic ratio (dashed arrow).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiograph of advanced COPD with hyperinflation and flattened diaphragms (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12477075/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2025;17(8):e91178, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-spiro",
+      "questionId": "q-cpd-spiro"
+    },
+    {
+      "type": "table",
+      "id": "b-cpd-ddx",
+      "caption": "Telling COPD from its look-alikes",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Points towards it"
+      ],
+      "rows": [
+        {
+          "id": "r-asthma",
+          "cells": [
+            "Asthma",
+            "Onset in childhood or youth, atopy, symptoms that vary by day and season, night symptoms, large bronchodilator response, high FeNO"
+          ]
+        },
+        {
+          "id": "r-hf",
+          "cells": [
+            "Heart failure",
+            "Orthopnoea, basal crackles, raised JVP; X-ray with a large heart and congestion; restrictive spirometry; raised BNP"
+          ]
+        },
+        {
+          "id": "r-bronchiectasis",
+          "cells": [
+            "Bronchiectasis",
+            "Large volumes of purulent sputum, recurrent infections, coarse crackles; dilated thick-walled bronchi on CT"
+          ]
+        },
+        {
+          "id": "r-posttb",
+          "cells": [
+            "Post-TB lung disease",
+            "Past TB treatment, upper-zone fibrosis, cavities or bronchiectasis on imaging; mixed obstructive and restrictive defect"
+          ]
+        },
+        {
+          "id": "r-ob",
+          "cells": [
+            "Obliterative bronchiolitis",
+            "Younger non-smoker; after transplant, rheumatoid arthritis or fume exposure; mosaic attenuation on expiratory CT"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cpd-reversibility-trap",
+      "title": "Where people go wrong: reversibility means asthma",
+      "content": [
+        {
+          "text": "Many people with COPD improve their FEV1 by more than 12% and 200 mL after a bronchodilator, and the response varies from day to day. "
+        },
+        {
+          "text": "A bronchodilator response does not exclude COPD",
+          "bold": true
+        },
+        {
+          "text": ", and a flat response does not exclude asthma. What matters is whether the post-bronchodilator ratio stays below 0.70. When features of both are present, treat the asthma side first: such a patient needs an inhaled corticosteroid, never a long-acting bronchodilator alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-ddx",
+      "questionId": "q-cpd-posttb"
+    },
+    {
+      "type": "heading",
+      "id": "h-cpd-assess",
+      "level": 1,
+      "text": "Assessing severity: GOLD grades and the ABE groups",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-assess-intro",
+      "content": [
+        {
+          "text": "Once spirometry confirms COPD, assess four things separately: the "
+        },
+        {
+          "text": "severity of obstruction",
+          "bold": true
+        },
+        {
+          "text": " (FEV1), the "
+        },
+        {
+          "text": "symptom burden",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "history of exacerbations",
+          "bold": true
+        },
+        {
+          "text": ", and the "
+        },
+        {
+          "text": "comorbidities",
+          "bold": true
+        },
+        {
+          "text": ". Exacerbation history predicts future exacerbations better than any other measure. The blood eosinophil count is added when deciding on inhaled corticosteroids."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cpd-grades",
+      "caption": "GOLD grades of airflow obstruction (post-bronchodilator FEV1/FVC below 0.70)",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Severity",
+        "FEV1, % predicted"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            "GOLD 1",
+            "Mild",
+            "80 or more"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "GOLD 2",
+            "Moderate",
+            "50 to 79"
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            "GOLD 3",
+            "Severe",
+            "30 to 49"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            "GOLD 4",
+            "Very severe",
+            "Below 30"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cpd-abe",
+      "title": "The GOLD ABE groups (from 2023)",
+      "nodes": [
+        {
+          "id": "n-exac",
+          "text": "In the past year: 1 or more moderate or severe exacerbations?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Group E, whatever the symptoms."
+            },
+            {
+              "label": "No",
+              "to": "n-symp"
+            }
+          ]
+        },
+        {
+          "id": "n-symp",
+          "text": "Symptoms: mMRC grade 2 or more, or CAT score 10 or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Group B: more symptoms, no exacerbations."
+            },
+            {
+              "label": "No",
+              "outcome": "Group A: few symptoms, no exacerbations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cpd-tools",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mmrc",
+          "text": "mMRC dyspnoea scale, 0 to 4: grade 2 means walking slower than people of the same age on level ground because of breathlessness, or stopping for breath at their own pace."
+        },
+        {
+          "id": "i-cat",
+          "text": "COPD Assessment Test (CAT): 8 items scored 0 to 5, total 0 to 40; covers cough, sputum, chest tightness, breathlessness, activity, confidence, sleep and energy."
+        },
+        {
+          "id": "i-moderate",
+          "text": "A moderate exacerbation needs a short course of oral corticosteroid or antibiotic; a severe one needs a hospital or emergency visit."
+        },
+        {
+          "id": "i-comorbid",
+          "text": "Comorbidities to look for: ischaemic heart disease, heart failure, arrhythmia, lung cancer, osteoporosis, anxiety and depression, anaemia, diabetes, sleep apnoea, reflux. Treat each as if the patient had no COPD."
+        },
+        {
+          "id": "i-bode",
+          "text": "Prognosis: the BODE index (BMI, FEV1, mMRC dyspnoea, 6-minute walk distance) predicts death better than FEV1 alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-abe",
+      "questionId": "q-cpd-abe"
+    },
+    {
+      "type": "trap",
+      "id": "b-cpd-grade-trap",
+      "title": "Where people go wrong: treating the FEV1",
+      "content": [
+        {
+          "text": "The GOLD grade (1 to 4) describes the lungs; the group (A, B or E) chooses the first treatment. A patient with an FEV1 of 35% and no exacerbations, CAT 8, is GOLD 3, group A. A patient with an FEV1 of 70% admitted once last year is GOLD 2, "
+        },
+        {
+          "text": "group E",
+          "bold": true
+        },
+        {
+          "text": ". Since 2023, the old C and D groups are merged into E because exacerbations, not symptoms, drive that decision; since GOLD 2026, a single moderate exacerbation is enough."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cpd-eos-pearl",
+      "content": [
+        {
+          "text": "The blood eosinophil count is a cheap marker of who benefits from an inhaled corticosteroid. Read it as cells per microlitre: below 100 predicts little benefit, 300 or more predicts the most. In India, look for worms and other causes of eosinophilia before reading a high count as COPD biology."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-group-e",
+      "questionId": "q-cpd-group-e"
+    },
+    {
+      "type": "heading",
+      "id": "h-cpd-aatd",
+      "level": 1,
+      "text": "Alpha-1 antitrypsin deficiency",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-aatd",
+      "content": [
+        {
+          "text": "Alpha-1 antitrypsin is a protease inhibitor made in the liver; its main job is to block neutrophil elastase in the lung. The gene, "
+        },
+        {
+          "text": "SERPINA1",
+          "bold": true
+        },
+        {
+          "text": " on chromosome 14, is co-dominant. The normal allele is M. The "
+        },
+        {
+          "text": "Z allele",
+          "bold": true
+        },
+        {
+          "text": " makes a misfolded protein that polymerises and is trapped in hepatocytes, so serum levels fall to about 10 to 15% of normal in PiZZ. The lung, left unprotected, develops "
+        },
+        {
+          "text": "panacinar emphysema, worst in the lower lobes",
+          "bold": true
+        },
+        {
+          "text": ", often before 45 years and especially in smokers. The trapped polymers injure the liver: neonatal cholestasis, cirrhosis and liver cancer, with PAS-positive, diastase-resistant globules on biopsy. Other features include bronchiectasis, necrotising panniculitis and ANCA-positive vasculitis."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cpd-aatd-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "00844da89131a5aac5938ea57c3de819ee2a74cde24a66d03bf0ebbc356c5318",
+        "width": 698,
+        "height": 863
+      },
+      "alt": "Two axial CT slices of the chest on lung windows. Both lungs are mostly black, with very few vessels and thin, sparse septal lines, more marked in the lower slice. There is a patch of consolidation at the right base in the upper slice.",
+      "caption": "Panlobular emphysema in PiZZ alpha-1 antitrypsin deficiency: diffuse low attenuation with loss of whole lobules and few remaining vessels, marked in the lower zones (B). A right lower lobe consolidation (A) was a pneumonia.",
+      "source": {
+        "origin": "open-licence",
+        "title": "HRCT of extensive bilateral panlobular emphysema in alpha-1 antitrypsin deficiency (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163515/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Diagnostics (Basel) 2026;16(9):1329, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-cpd-aatd-test",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-who",
+          "text": "Who to test: every person with COPD once (WHO, GOLD), and especially COPD before 45, in a light smoker or never-smoker, with lower-lobe emphysema or a family history; also unexplained liver disease, bronchiectasis or panniculitis."
+        },
+        {
+          "id": "i-level",
+          "text": "First test: serum AAT level. A severe deficiency is below about 11 micromol/L (roughly 50 to 57 mg/dL). AAT is an acute-phase protein, so measure a CRP at the same time: inflammation can lift a low level into the normal range."
+        },
+        {
+          "id": "i-geno",
+          "text": "If low: phenotype by isoelectric focusing or genotype for Z and S, then sequence SERPINA1 if the result does not fit."
+        },
+        {
+          "id": "i-family",
+          "text": "Test siblings and children once a case is found."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cpd-aatd-rx",
+      "content": [
+        {
+          "text": "Treatment starts with "
+        },
+        {
+          "text": "complete smoking cessation",
+          "bold": true
+        },
+        {
+          "text": ", which matters more here than in any other COPD. Usual COPD care follows: bronchodilators, rehabilitation, vaccines. "
+        },
+        {
+          "text": "Intravenous augmentation therapy",
+          "bold": true
+        },
+        {
+          "text": " with pooled human AAT, given weekly, slows the loss of lung density on CT in severe deficiency with emphysema; it does not treat the liver. It is expensive and seldom available in India. Lung transplant is an option in end-stage disease, and liver transplant cures the liver disease and restores the serum level."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cpd-q-aatd",
+      "questionId": "q-cpd-aatd"
+    },
+    {
+      "type": "summary",
+      "id": "b-cpd-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": "COPD: chronic symptoms with persistent airflow obstruction from airway disease, emphysema or both."
+        },
+        {
+          "id": "p-cause",
+          "text": "Causes: tobacco, biomass smoke, dust, poor lung growth, TB, asthma, AATD. Many Indian patients have never smoked."
+        },
+        {
+          "id": "p-path",
+          "text": "Main obstruction in the small airways. Centriacinar emphysema in smokers (upper lobes), panacinar in AATD (lower lobes)."
+        },
+        {
+          "id": "p-dlco",
+          "text": "Emphysema lowers DLCO; asthma and chronic bronchitis do not."
+        },
+        {
+          "id": "p-spiro",
+          "text": "Diagnosis: post-bronchodilator FEV1/FVC below 0.70. Reversibility does not exclude COPD."
+        },
+        {
+          "id": "p-grade",
+          "text": "GOLD grades by FEV1: 80, 50, 30 are the cut-offs."
+        },
+        {
+          "id": "p-abe",
+          "text": "Group E: 1 or more moderate or severe exacerbations in a year (GOLD 2026 onward). Otherwise B if mMRC 2 or more or CAT 10 or more; A if not."
+        },
+        {
+          "id": "p-aatd",
+          "text": "Check AAT once in every COPD patient. PiZZ: early basal panacinar emphysema plus liver disease. Stop smoking; augmentation in selected patients."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cpd-biomass",
+      "stem": "A 52-year-old woman from rural Odisha has had cough and breathlessness on exertion for 6 years. She has never smoked; her husband does not smoke. She has cooked on a wood-and-dung chulha in an indoor kitchen since she was 12. She completed treatment for pulmonary TB 15 years ago and her sputum NAAT is now negative. Post-bronchodilator FEV1/FVC is 0.58. What is the best conclusion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She cannot have COPD because she has never smoked"
+        },
+        {
+          "key": "B",
+          "text": "This is COPD, with biomass smoke and past TB as likely causes"
+        },
+        {
+          "key": "C",
+          "text": "This is relapsed tuberculosis until proven otherwise"
+        },
+        {
+          "key": "D",
+          "text": "This is asthma, because women who have never smoked get asthma, not COPD"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Smoking is the best-known cause, so a never-smoker feels safe. But biomass smoke and past TB cause COPD too, and many Indian patients never smoked.",
+          "C": "Past TB makes relapse feel likely, and it must be excluded. Her negative NAAT and years of slow progression point to fixed post-TB and biomass damage instead.",
+          "D": "Asthma is the usual label for a breathless non-smoking woman, but a fixed post-bronchodilator ratio of 0.58 with lifelong smoke exposure fits COPD."
+        },
+        "whyRight": "A post-bronchodilator FEV1/FVC below 0.70 with chronic symptoms and an exposure confirms COPD. Her exposures are decades of household biomass smoke and treated TB, two of the commonest causes in never-smokers in India.",
+        "memoryCues": [
+          "Ask three questions in every breathless patient: tobacco, kitchen fuel, past TB."
+        ],
+        "allOptions": {
+          "A": "Wrong: smoking is not required.",
+          "B": "Correct: COPD-P and COPD-I types.",
+          "C": "Exclude it, but the evidence here does not support relapse.",
+          "D": "Fixed obstruction with this exposure is COPD."
+        },
+        "references": [
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          },
+          {
+            "source": "ICS/NCCP(I) COPD guidelines, Lung India 2013"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "copd",
+        "risk-factors",
+        "biomass",
+        "india"
+      ],
+      "teaches": [
+        "b-cpd-risk",
+        "b-cpd-india"
+      ]
+    },
+    {
+      "id": "q-cpd-site",
+      "stem": "In COPD from smoking, where does most of the fixed airflow obstruction arise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The trachea and main bronchi, from mucous gland enlargement"
+        },
+        {
+          "key": "B",
+          "text": "Small airways under 2 mm in diameter"
+        },
+        {
+          "key": "C",
+          "text": "The alveolar-capillary membrane"
+        },
+        {
+          "key": "D",
+          "text": "Smooth muscle spasm in medium bronchi"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Chronic bronchitis is the classic COPD picture, and gland enlargement is real, but it causes cough and sputum, not much obstruction.",
+          "C": "Emphysema destroys alveoli, so the membrane feels central; but its loss lowers DLCO, and it limits airflow only by removing recoil and attachments to the small airways.",
+          "D": "Spasm explains asthma and is partly reversible; COPD obstruction is mostly fixed."
+        },
+        "whyRight": "Inflammation, fibrosis and mucus plugging of the small conducting airways, with their loss even before emphysema is visible, are the main cause of fixed obstruction. Emphysema adds to it by removing the elastic tethering that holds small airways open.",
+        "memoryCues": [
+          "Big airways make sputum; small airways make the obstruction."
+        ],
+        "allOptions": {
+          "A": "Cough and sputum.",
+          "B": "Correct.",
+          "C": "Lowers DLCO, not the main obstruction.",
+          "D": "Asthma; reversible."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chronic Obstructive Pulmonary Disease (ch. 292)"
+          },
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "copd",
+        "pathology"
+      ],
+      "teaches": [
+        "b-cpd-sites"
+      ]
+    },
+    {
+      "id": "q-cpd-dlco",
+      "stem": "Two patients have the same FEV1/FVC of 0.55. Patient 1 has a DLCO of 42% predicted; patient 2 has a DLCO of 95% predicted. Which is most likely in patient 1?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chronic asthma"
+        },
+        {
+          "key": "B",
+          "text": "Emphysema-predominant COPD"
+        },
+        {
+          "key": "C",
+          "text": "Chronic bronchitis without emphysema"
+        },
+        {
+          "key": "D",
+          "text": "Obesity"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Asthma also causes obstruction, but its DLCO is normal or even high.",
+          "C": "Chronic bronchitis is a COPD picture, so it feels right, but airway disease alone spares the gas-exchange surface.",
+          "D": "Obesity can raise DLCO and does not cause an obstructive ratio."
+        },
+        "whyRight": "DLCO measures the alveolar-capillary surface available for gas transfer. Emphysema destroys alveolar walls and their capillaries, so DLCO falls. In asthma and pure airway disease the surface is intact.",
+        "memoryCues": [
+          "Obstruction with a low DLCO: emphysema. Obstruction with a normal DLCO: asthma or bronchitis."
+        ],
+        "allOptions": {
+          "A": "DLCO normal or high.",
+          "B": "Correct.",
+          "C": "DLCO near normal.",
+          "D": "Not obstructive."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Chronic Obstructive Pulmonary Disease (ch. 292)"
+          },
+          {
+            "source": "ATS/ERS 2022 technical standard: interpretive strategies for lung function tests"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "copd",
+        "physiology",
+        "dlco"
+      ],
+      "teaches": [
+        "b-cpd-physio"
+      ]
+    },
+    {
+      "id": "q-cpd-spiro",
+      "stem": "A 60-year-old former smoker with exertional breathlessness has spirometry. Before salbutamol: FEV1 1.50 L, FVC 2.60 L (ratio 0.58). Fifteen minutes after 400 micrograms of salbutamol: FEV1 1.75 L, FVC 2.70 L (ratio 0.65). What do you conclude?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asthma: the FEV1 rose by more than 12% and 200 mL"
+        },
+        {
+          "key": "B",
+          "text": "COPD: the post-bronchodilator ratio is still below 0.70"
+        },
+        {
+          "key": "C",
+          "text": "No obstruction, because the FEV1 improved"
+        },
+        {
+          "key": "D",
+          "text": "Restrictive disease, because the FVC is low"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The FEV1 rose by 250 mL (17%), which meets the classic reversibility cut-off and feels like asthma. But many people with COPD reach it; reversibility does not decide the diagnosis.",
+          "C": "An improving FEV1 feels reassuring, but the obstruction persists after the bronchodilator.",
+          "D": "A low FVC suggests restriction only when the ratio is normal or high; here the ratio is low."
+        },
+        "whyRight": "The post-bronchodilator FEV1/FVC is 1.75/2.70 = 0.65, still below 0.70: persistent airflow obstruction, which with his history is COPD. The bronchodilator response does not change that.",
+        "memoryCues": [
+          "Diagnose on the post-bronchodilator ratio, never the pre-bronchodilator one."
+        ],
+        "allOptions": {
+          "A": "Reversibility does not exclude COPD.",
+          "B": "Correct.",
+          "C": "Obstruction persists.",
+          "D": "The ratio is low, so this is obstruction."
+        },
+        "references": [
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          },
+          {
+            "source": "ATS/ERS 2022 technical standard: interpretive strategies for lung function tests"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "copd",
+        "spirometry"
+      ],
+      "teaches": [
+        "b-cpd-spiro"
+      ]
+    },
+    {
+      "id": "q-cpd-posttb",
+      "stem": "A 45-year-old man completed treatment for cavitary pulmonary TB 3 years ago. He now has exertional breathlessness and a daily cough. Sputum NAAT and culture are negative. Spirometry: post-bronchodilator FEV1/FVC 0.62, FVC 58% predicted. The chest X-ray shows right upper-zone fibrosis with volume loss. What best explains this pattern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Smoker's COPD with centrilobular emphysema"
+        },
+        {
+          "key": "B",
+          "text": "Post-TB lung disease with mixed obstruction and restriction"
+        },
+        {
+          "key": "C",
+          "text": "Active TB, needing a fresh course of treatment"
+        },
+        {
+          "key": "D",
+          "text": "Asthma triggered by TB"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An obstructive ratio makes COPD of the usual kind feel right, but the low FVC with upper-zone fibrosis and volume loss points to scarring after TB.",
+          "C": "Upper-zone shadows on a film in India suggest active TB, but negative NAAT and culture with old fibrosis argue against it.",
+          "D": "Wheeze after an infection can feel like asthma, but the obstruction is fixed and there is a restrictive element."
+        },
+        "whyRight": "Fibrosis, bronchiectasis and airway stenosis after TB cause a fixed obstructive defect, often with restriction from volume loss. This is post-TB lung disease (TB-associated obstructive pulmonary disease); it is managed with COPD measures, rehabilitation and vaccines.",
+        "memoryCues": [
+          "Cured of TB is not cured of lung damage."
+        ],
+        "allOptions": {
+          "A": "Possible, but the restriction and fibrosis fit TB damage.",
+          "B": "Correct.",
+          "C": "Microbiology is negative.",
+          "D": "Fixed, not variable, obstruction."
+        },
+        "references": [
+          {
+            "source": "International post-tuberculosis lung disease standards (Int J Tuberc Lung Dis 2021)"
+          },
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "copd",
+        "tuberculosis",
+        "india"
+      ],
+      "teaches": [
+        "b-cpd-ddx"
+      ]
+    },
+    {
+      "id": "q-cpd-abe",
+      "stem": "A 66-year-old man with COPD has a post-bronchodilator FEV1 of 38% predicted. His CAT score is 7 and he has had no exacerbations in the past year. What are his GOLD grade and group?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GOLD 3, group A"
+        },
+        {
+          "key": "B",
+          "text": "GOLD 3, group E"
+        },
+        {
+          "key": "C",
+          "text": "GOLD 4, group B"
+        },
+        {
+          "key": "D",
+          "text": "GOLD 2, group A"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A low FEV1 feels like it should put him in the highest-risk group, but group E is decided only by exacerbations.",
+          "C": "38% feels very severe, but GOLD 4 is below 30%; and a CAT of 7 is below the cut-off of 10 for group B.",
+          "D": "Group A is right, but an FEV1 of 38% is grade 3, not 2."
+        },
+        "whyRight": "FEV1 30 to 49% is GOLD 3. With a CAT below 10 (or mMRC 0 to 1) and no exacerbations, he is group A. The grade and the group are reported separately.",
+        "memoryCues": [
+          "Grade from FEV1, group from symptoms and exacerbations: two separate questions."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No exacerbations, so not E.",
+          "C": "Wrong grade and group.",
+          "D": "Wrong grade."
+        },
+        "references": [
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "copd",
+        "gold",
+        "abe"
+      ],
+      "teaches": [
+        "b-cpd-grades",
+        "b-cpd-abe"
+      ]
+    },
+    {
+      "id": "q-cpd-group-e",
+      "stem": "A 58-year-old woman with COPD (FEV1 72% predicted, mMRC 1) was admitted once last year with an exacerbation. She had no other flare-ups. Which group is she in?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Group A, because she has few symptoms"
+        },
+        {
+          "key": "B",
+          "text": "Group B, because she was admitted"
+        },
+        {
+          "key": "C",
+          "text": "Group E"
+        },
+        {
+          "key": "D",
+          "text": "Group C"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Few symptoms and a good FEV1 feel low risk, but a single exacerbation, let alone an admission, is enough for group E.",
+          "B": "Group B is about symptoms, not admissions.",
+          "D": "Group C was part of the old ABCD scheme; since 2023 C and D are merged into E."
+        },
+        "whyRight": "Since GOLD 2026, group E needs only 1 or more moderate or severe exacerbations in the past year (before that: 2 moderate or 1 admission). Her admission qualifies under either rule, whatever the symptoms or FEV1.",
+        "memoryCues": [
+          "E is for exacerbations: since GOLD 2026, one is enough."
+        ],
+        "allOptions": {
+          "A": "Not with an admission.",
+          "B": "Symptoms, not admissions.",
+          "C": "Correct.",
+          "D": "No longer exists."
+        },
+        "references": [
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "copd",
+        "gold",
+        "abe"
+      ],
+      "teaches": [
+        "b-cpd-abe",
+        "b-cpd-grade-trap"
+      ]
+    },
+    {
+      "id": "q-cpd-aatd",
+      "stem": "A 39-year-old man who smoked 10 cigarettes a day for 15 years has severe breathlessness. CT shows emphysema most marked in both lower lobes. His liver enzymes are mildly raised. Which test is most useful next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sweat chloride"
+        },
+        {
+          "key": "B",
+          "text": "Serum alpha-1 antitrypsin level, with a CRP"
+        },
+        {
+          "key": "C",
+          "text": "Serum IgE and aspergillus serology"
+        },
+        {
+          "key": "D",
+          "text": "Serum angiotensin-converting enzyme"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cystic fibrosis causes early lung disease in the young, but it produces bronchiectasis, mostly upper zone, not lower-lobe emphysema.",
+          "C": "ABPA is a cause of lung damage to test for in India, but it causes central bronchiectasis and asthma, not basal emphysema.",
+          "D": "Sarcoidosis involves lung and liver, but it does not cause emphysema."
+        },
+        "whyRight": "Early emphysema in a light smoker, worst at the bases, with liver involvement, is the classic picture of alpha-1 antitrypsin deficiency. Measure the serum level, and a CRP because AAT rises in inflammation; then phenotype or genotype if it is low.",
+        "memoryCues": [
+          "Young, basal, liver: check the alpha-1."
+        ],
+        "allOptions": {
+          "A": "Cystic fibrosis.",
+          "B": "Correct.",
+          "C": "ABPA.",
+          "D": "Sarcoidosis."
+        },
+        "references": [
+          {
+            "source": "ATS/ERS statement on alpha-1 antitrypsin deficiency (2003)"
+          },
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "copd",
+        "aatd"
+      ],
+      "teaches": [
+        "b-cpd-aatd",
+        "b-cpd-aatd-test"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cpd-def",
+      "front": "What defines COPD?",
+      "back": "Chronic respiratory symptoms from airway disease, emphysema or both, with persistent (post-bronchodilator) airflow obstruction.",
+      "sourceBlockId": "b-cpd-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-causes",
+      "front": "Causes of COPD besides cigarettes?",
+      "back": "Biomass smoke, bidis, occupational dust, outdoor pollution, poor lung growth in early life, TB and other infections, long-standing asthma, alpha-1 antitrypsin deficiency.",
+      "sourceBlockId": "b-cpd-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-india",
+      "front": "Three questions for every breathless Indian patient?",
+      "back": "Tobacco (including bidis), kitchen fuel (biomass), and past TB treatment.",
+      "sourceBlockId": "b-cpd-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-types",
+      "front": "GOLD COPD types by cause?",
+      "back": "G genetic, D developmental, C cigarette, P pollution, I infection, A asthma, U unknown.",
+      "sourceBlockId": "b-cpd-etiotypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-small",
+      "front": "Main site of fixed obstruction in COPD?",
+      "back": "Small airways under 2 mm: inflammation, fibrosis, mucus plugs and loss of airways.",
+      "sourceBlockId": "b-cpd-sites",
+      "kind": "manual",
+      "sourcePart": "r-small"
+    },
+    {
+      "id": "c-cpd-emph",
+      "front": "Centriacinar vs panacinar emphysema?",
+      "back": "Centriacinar: smokers, upper lobes. Panacinar: alpha-1 antitrypsin deficiency, lower lobes. Paraseptal: bullae and pneumothorax.",
+      "sourceBlockId": "b-cpd-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-dlco",
+      "front": "Obstruction with a low DLCO suggests?",
+      "back": "Emphysema. DLCO is normal or high in asthma and normal in chronic bronchitis.",
+      "sourceBlockId": "b-cpd-physio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-dynamic",
+      "front": "Why are COPD patients breathless on exertion?",
+      "back": "Dynamic hyperinflation: a faster rate shortens expiration, air is trapped and they breathe near TLC.",
+      "sourceBlockId": "b-cpd-hyper-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-spiro",
+      "front": "Spirometric diagnosis of COPD?",
+      "back": "Post-bronchodilator FEV1/FVC below 0.70 (or below the lower limit of normal).",
+      "sourceBlockId": "b-cpd-spiro-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-prism",
+      "front": "What is PRISm?",
+      "back": "Preserved ratio impaired spirometry: FEV1/FVC 0.70 or more but FEV1 below 80% predicted. Higher risk; not yet COPD.",
+      "sourceBlockId": "b-cpd-spiro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-cxr",
+      "front": "X-ray signs of hyperinflation?",
+      "back": "Flat diaphragms, more than 6 to 7 anterior ribs above the diaphragm, narrow heart, large retrosternal air space.",
+      "sourceBlockId": "b-cpd-tests",
+      "kind": "manual",
+      "sourcePart": "i-cxr"
+    },
+    {
+      "id": "c-cpd-reversible",
+      "front": "Does a bronchodilator response exclude COPD?",
+      "back": "No. Many COPD patients improve more than 12% and 200 mL. The post-bronchodilator ratio decides.",
+      "sourceBlockId": "b-cpd-reversibility-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-grades",
+      "front": "GOLD grades by FEV1 % predicted?",
+      "back": "1: 80 or more. 2: 50 to 79. 3: 30 to 49. 4: below 30.",
+      "sourceBlockId": "b-cpd-grades",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-groupe",
+      "front": "What puts a patient in GOLD group E?",
+      "back": "In the past year, 1 or more moderate or severe exacerbations (GOLD 2026 onward; previously 2 moderate or 1 admission).",
+      "sourceBlockId": "b-cpd-abe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-groupb",
+      "front": "Group A vs B?",
+      "back": "B: mMRC 2 or more, or CAT 10 or more. A: below both. Both have had no moderate or severe exacerbation in the past year.",
+      "sourceBlockId": "b-cpd-abe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-bode",
+      "front": "What does BODE stand for?",
+      "back": "BMI, Obstruction (FEV1), Dyspnoea (mMRC), Exercise (6-minute walk). Predicts death better than FEV1.",
+      "sourceBlockId": "b-cpd-tools",
+      "kind": "manual",
+      "sourcePart": "i-bode"
+    },
+    {
+      "id": "c-cpd-aatd",
+      "front": "Classic picture of alpha-1 antitrypsin deficiency?",
+      "back": "Panacinar emphysema in the lower lobes before 45, often a light smoker, with liver disease (PiZZ).",
+      "sourceBlockId": "b-cpd-aatd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-aatd-test",
+      "front": "Testing for AATD?",
+      "back": "Serum level (with CRP) once in every COPD patient; then phenotype or genotype if low; test relatives.",
+      "sourceBlockId": "b-cpd-aatd-test",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cpd-augment",
+      "front": "What does AAT augmentation therapy do?",
+      "back": "Weekly IV AAT slows loss of lung density in severe deficiency with emphysema; it does not help the liver.",
+      "sourceBlockId": "b-cpd-aatd-rx",
+      "kind": "manual"
+    }
+  ]
+}

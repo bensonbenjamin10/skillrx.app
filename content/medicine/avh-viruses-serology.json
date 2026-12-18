@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "avh-viruses-serology",
+    "title": "Hepatitis viruses A to E and reading the serology",
+    "book": "harrisons-21e",
+    "chapter": 339,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Hepatitis B serology",
+      "HBsAg",
+      "IgM anti-HBc",
+      "Window period",
+      "Hepatitis delta",
+      "Hepatitis E virus"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2562,
+      "to": 2583
+    },
+    "guidelines": [
+      "WHO guidelines for the prevention, diagnosis, care and treatment of chronic hepatitis B, 2024",
+      "CDC: Interpretation of hepatitis B serologic test results; Clinical overview of hepatitis C, 2023 to 2025",
+      "AASLD/IDSA HCV guidance: recommendations for testing, managing and treating hepatitis C",
+      "INASL consensus statements on hepatitis B and C",
+      "MoHFW NVHCP: National guidelines for diagnosis and management of viral hepatitis, 2018"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-avh1-window",
+    "q-avh1-route"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-avh1-five",
+      "level": 1,
+      "text": "Five viruses, two routes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-overview",
+      "content": [
+        {
+          "text": "Five unrelated viruses cause nearly all acute viral hepatitis, and they all produce the same illness: a prodrome, then jaundice and a high ALT. The letters matter because of what follows. "
+        },
+        {
+          "text": "Hepatitis A and E spread by the faecal-oral route and do not become chronic in a healthy host. Hepatitis B, C and D spread through blood and body fluids, and can become chronic",
+          "bold": true
+        },
+        {
+          "text": " and lead to cirrhosis and liver cancer. Only hepatitis B is a DNA virus; the other four carry RNA. Hepatitis D cannot live alone: it needs hepatitis B's surface antigen for its coat."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avh1-compare",
+      "caption": "The five hepatitis viruses side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Virus",
+        "Family and genome",
+        "Incubation",
+        "Main route",
+        "Chronic?",
+        "Vaccine"
+      ],
+      "rows": [
+        {
+          "id": "r-hav",
+          "cells": [
+            "HAV",
+            "Picornavirus (hepatovirus); single-stranded RNA, no envelope",
+            "15 to 45 days (about 4 weeks)",
+            "Faecal-oral: water, food, close contact",
+            "No",
+            "Yes: inactivated (2 doses) or live attenuated"
+          ]
+        },
+        {
+          "id": "r-hbv",
+          "cells": [
+            "HBV",
+            "Hepadnavirus; partly double-stranded circular DNA, copied through reverse transcription",
+            "30 to 180 days (about 60 to 90)",
+            "Mother to child, blood, sex, household contact in childhood",
+            "Yes: about 90% of infected newborns, under 5% of adults",
+            "Yes: recombinant HBsAg"
+          ]
+        },
+        {
+          "id": "r-hcv",
+          "cells": [
+            "HCV",
+            "Flavivirus (hepacivirus); single-stranded RNA, enveloped",
+            "15 to 160 days (about 7 weeks)",
+            "Blood: unsafe injections, old transfusions, shared needles",
+            "Yes: about 55 to 85%",
+            "No"
+          ]
+        },
+        {
+          "id": "r-hdv",
+          "cells": [
+            "HDV",
+            "Deltavirus; small circular RNA wrapped in HBsAg",
+            "Like HBV",
+            "Blood and sex, only with HBV",
+            "Yes, especially after superinfection",
+            "Hepatitis B vaccine protects"
+          ]
+        },
+        {
+          "id": "r-hev",
+          "cells": [
+            "HEV",
+            "Hepevirus; single-stranded RNA, no envelope",
+            "15 to 60 days (about 6 weeks)",
+            "Faecal-oral, mainly contaminated water; genotypes 3 and 4 also from undercooked pork",
+            "Only in the immunosuppressed (genotype 3)",
+            "Licensed in China and Pakistan; not in India"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-avh1-vowels",
+      "mnemonic": "Vowels hit your bowels",
+      "expansion": [
+        {
+          "text": "Hepatitis "
+        },
+        {
+          "text": "A and E",
+          "bold": true
+        },
+        {
+          "text": ", the vowels, spread by the faecal-oral route and do not become chronic in a healthy host. The consonants "
+        },
+        {
+          "text": "B, C and D",
+          "bold": true
+        },
+        {
+          "text": " travel in blood and can become chronic."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hav",
+      "content": [
+        {
+          "text": "Hepatitis A",
+          "bold": true
+        },
+        {
+          "text": " is a small, tough RNA virus that survives in water, on hands and in food, and resists stomach acid. It is shed in stool in large amounts for about two weeks "
+        },
+        {
+          "text": "before jaundice appears",
+          "bold": true
+        },
+        {
+          "text": ", so a patient is most infectious before anyone suspects the diagnosis. There is one serotype, and infection gives lifelong immunity. "
+        },
+        {
+          "text": "Age decides how ill a person gets",
+          "bold": true
+        },
+        {
+          "text": ": most infected children under 6 have no jaundice at all, while most adults are jaundiced, and the risk of liver failure rises with age and with any existing liver disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-route",
+      "questionId": "q-avh1-route"
+    },
+    {
+      "type": "india",
+      "id": "b-avh1-india-shift",
+      "content": [
+        {
+          "text": "Most Indian children used to meet hepatitis A early, while it was mild and silent. With better water and sanitation in towns, "
+        },
+        {
+          "text": "more Indians now reach adolescence or adulthood without immunity",
+          "bold": true
+        },
+        {
+          "text": ", and meet the virus at an age when it causes jaundice and, rarely, liver failure. Outbreaks in schools, hostels and housing colonies are now reported from many states. India also gave the world hepatitis E: the waterborne epidemic in Delhi in 1955 to 1956 and the one in Kashmir in 1978, where the virus was first recognised as a separate cause of epidemic hepatitis."
+        }
+      ],
+      "sources": [
+        "Indian seroprevalence studies of hepatitis A (shift to adolescents and adults), 2000s to 2020s",
+        "Khuroo MS, Kashmir epidemic of non-A non-B hepatitis, 1978 to 1980",
+        "IDSP outbreak reports, MoHFW"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-hav",
+      "questionId": "q-avh1-hav"
+    },
+    {
+      "type": "heading",
+      "id": "h-avh1-hbv",
+      "level": 1,
+      "text": "Hepatitis B: the virus and its markers",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hbv-virus",
+      "content": [
+        {
+          "text": "The complete hepatitis B virion is the 42 nm "
+        },
+        {
+          "text": "Dane particle",
+          "bold": true
+        },
+        {
+          "text": ": an outer coat of surface antigen (HBsAg) around a core (HBcAg) that holds the DNA and its polymerase. Infected cells release far more empty 22 nm spheres and filaments of HBsAg than whole virions, which is why HBsAg is so easy to detect. In the nucleus the viral DNA is turned into "
+        },
+        {
+          "text": "cccDNA",
+          "bold": true
+        },
+        {
+          "text": " (covalently closed circular DNA), a stable template that drugs do not remove; it is why hepatitis B can reactivate years later. The virus copies itself through an RNA step and reverse transcription. Its four genes make the surface proteins (S, with pre-S1 and pre-S2), the core and the secreted e antigen (C, with precore), the polymerase (P) and the X protein (X)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avh1-markers",
+      "caption": "Hepatitis B markers: what each one tells you",
+      "rowHeaders": true,
+      "columns": [
+        "Marker",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-hbsag",
+          "cells": [
+            "HBsAg",
+            "Infected now, acute or chronic. Present for more than 6 months means chronic infection"
+          ]
+        },
+        {
+          "id": "r-antihbs",
+          "cells": [
+            "Anti-HBs",
+            "Immune: after recovery (with anti-HBc) or after vaccination (alone). Protective at 10 mIU/mL or more"
+          ]
+        },
+        {
+          "id": "r-igm",
+          "cells": [
+            "IgM anti-HBc",
+            "Recent infection: the marker of acute hepatitis B, and the only one present in the window period. Can reappear at low level in a flare of chronic hepatitis B"
+          ]
+        },
+        {
+          "id": "r-total",
+          "cells": [
+            "Total (IgG) anti-HBc",
+            "Infected at some time, past or present. Never made by the vaccine"
+          ]
+        },
+        {
+          "id": "r-hbeag",
+          "cells": [
+            "HBeAg",
+            "Active replication and high infectivity"
+          ]
+        },
+        {
+          "id": "r-antihbe",
+          "cells": [
+            "Anti-HBe",
+            "Replication usually lower; but precore mutants make no HBeAg and can still replicate"
+          ]
+        },
+        {
+          "id": "r-dna",
+          "cells": [
+            "HBV DNA",
+            "Amount of virus in blood: guides treatment and mother-to-child prophylaxis"
+          ]
+        },
+        {
+          "id": "r-hbcag",
+          "cells": [
+            "HBcAg",
+            "Found in liver cells, never free in serum, so it is not a blood test"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-avh1-vaccine-pearl",
+      "content": [
+        {
+          "text": "Anti-HBs alone means vaccinated. Anti-HBs with anti-HBc means recovered from infection.",
+          "bold": true
+        },
+        {
+          "text": " The vaccine contains only surface antigen, so it never makes anti-HBc."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hbv-course",
+      "content": [
+        {
+          "text": "In acute hepatitis B, "
+        },
+        {
+          "text": "HBsAg appears first",
+          "bold": true
+        },
+        {
+          "text": ", 1 to 10 weeks after exposure, before symptoms and before the ALT rises; HBeAg and HBV DNA rise with it. "
+        },
+        {
+          "text": "IgM anti-HBc appears with the first symptoms",
+          "bold": true
+        },
+        {
+          "text": " and the rise in ALT. In the 95% or more of adults who recover, HBsAg falls and is usually gone within 4 to 6 months of infection. Anti-HBs appears only weeks to months after that. The gap between the loss of HBsAg and the appearance of anti-HBs is the "
+        },
+        {
+          "text": "window period",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-markers",
+      "questionId": "q-avh1-markers"
+    },
+    {
+      "type": "pearl",
+      "id": "b-avh1-window-pearl",
+      "content": [
+        {
+          "text": "In the window period IgM anti-HBc is the only marker of acute hepatitis B.",
+          "bold": true
+        },
+        {
+          "text": " HBsAg is gone and anti-HBs is not yet detectable."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-avh1-window-trap",
+      "title": "Where people go wrong: a negative HBsAg",
+      "content": [
+        {
+          "text": "HBsAg is the first test for hepatitis B, but "
+        },
+        {
+          "text": "a negative HBsAg does not exclude acute hepatitis B",
+          "bold": true
+        },
+        {
+          "text": ". A patient who comes late in the illness may already have cleared HBsAg, and in fulminant hepatitis B the brisk immune attack clears it early. This is why the acute hepatitis panel always includes IgM anti-HBc."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avh1-patterns",
+      "caption": "Reading a hepatitis B panel",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "HBsAg",
+        "IgM anti-HBc",
+        "Total anti-HBc",
+        "Anti-HBs",
+        "Reading"
+      ],
+      "rows": [
+        {
+          "id": "r-acute",
+          "cells": [
+            "Acute infection",
+            "Positive",
+            "Positive",
+            "Positive",
+            "Negative",
+            "Acute hepatitis B"
+          ]
+        },
+        {
+          "id": "r-window",
+          "cells": [
+            "Window period",
+            "Negative",
+            "Positive",
+            "Positive",
+            "Negative",
+            "Recovering from acute hepatitis B"
+          ]
+        },
+        {
+          "id": "r-recovered",
+          "cells": [
+            "Recovered",
+            "Negative",
+            "Negative",
+            "Positive",
+            "Positive",
+            "Past infection, now immune"
+          ]
+        },
+        {
+          "id": "r-vaccinated",
+          "cells": [
+            "Vaccinated",
+            "Negative",
+            "Negative",
+            "Negative",
+            "Positive",
+            "Immune from vaccine"
+          ]
+        },
+        {
+          "id": "r-chronic",
+          "cells": [
+            "Chronic infection",
+            "Positive for more than 6 months",
+            "Usually negative",
+            "Positive",
+            "Negative",
+            "Chronic hepatitis B"
+          ]
+        },
+        {
+          "id": "r-isolated",
+          "cells": [
+            "Isolated anti-HBc",
+            "Negative",
+            "Negative",
+            "Positive",
+            "Negative",
+            "Remote infection with waned anti-HBs, occult HBV, a false positive, or rarely the late window; check HBV DNA when it matters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-window",
+      "questionId": "q-avh1-window"
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-chronicity",
+      "content": [
+        {
+          "text": "The younger the patient at infection, the likelier hepatitis B becomes chronic",
+          "bold": true
+        },
+        {
+          "text": ": about 90% of infected newborns, about 25 to 50% of children infected at 1 to 5 years, and fewer than 5% of adults. A newborn's immune system tolerates the virus; an adult's attacks it, which is why adults get jaundiced and then clear it. This single fact explains why the birth dose of vaccine matters more than any other dose. In much of India and Asia the virus passes at birth or in early childhood, so most chronic carriers were infected before they could remember."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-pattern",
+      "questionId": "q-avh1-pattern"
+    },
+    {
+      "type": "heading",
+      "id": "h-avh1-cd",
+      "level": 1,
+      "text": "Hepatitis C and hepatitis D",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hcv",
+      "content": [
+        {
+          "text": "Hepatitis C",
+          "bold": true
+        },
+        {
+          "text": " is an enveloped RNA virus with eight genotypes; "
+        },
+        {
+          "text": "genotype 3 is the commonest in India",
+          "bold": true
+        },
+        {
+          "text": ", followed by genotype 1. It spreads through blood: unsafe medical injections and reused syringes, transfusion before donor screening, dialysis, and shared needles in people who inject drugs. Sexual and mother-to-child spread are uncommon (about 5% for a baby of a viraemic mother). "
+        },
+        {
+          "text": "Acute hepatitis C is usually silent",
+          "bold": true
+        },
+        {
+          "text": ": only a minority become jaundiced, and acute liver failure is rare. But "
+        },
+        {
+          "text": "55 to 85% of those infected stay infected",
+          "bold": true
+        },
+        {
+          "text": ", which makes hepatitis C a chronic disease that is found by testing, not by symptoms."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hcv-tests",
+      "content": [
+        {
+          "text": "Testing runs in two steps. "
+        },
+        {
+          "text": "Anti-HCV",
+          "bold": true
+        },
+        {
+          "text": " (an enzyme immunoassay or a rapid test) screens for exposure; it appears about 8 to 12 weeks after infection and stays positive for life even after cure. "
+        },
+        {
+          "text": "HCV RNA",
+          "bold": true
+        },
+        {
+          "text": " (or HCV core antigen, which WHO accepts where RNA testing is hard to reach) shows current infection and is detectable within 1 to 2 weeks of exposure. Acute hepatitis C is shown by HCV RNA with a negative anti-HCV, or by a new anti-HCV in someone known to be negative before."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-avh1-antihcv-trap",
+      "title": "Where people go wrong: calling every anti-HCV positive a current infection",
+      "content": [
+        {
+          "text": "Anti-HCV is a scar, not a fire. About one in four people with a positive anti-HCV cleared the virus on their own, and everyone cured by treatment stays antibody-positive. "
+        },
+        {
+          "text": "Anti-HCV is not protective, and a positive result is not a diagnosis until HCV RNA is positive.",
+          "bold": true
+        },
+        {
+          "text": " Reflex RNA testing on the same sample saves a second visit, which is where many patients are lost."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-hcv",
+      "questionId": "q-avh1-hcv"
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hdv",
+      "content": [
+        {
+          "text": "Hepatitis D",
+          "bold": true
+        },
+        {
+          "text": " (delta) is a defective RNA virus. It cannot make its own coat and borrows HBsAg, so "
+        },
+        {
+          "text": "it infects only people who have hepatitis B",
+          "bold": true
+        },
+        {
+          "text": ". It meets hepatitis B in two ways. In "
+        },
+        {
+          "text": "coinfection",
+          "bold": true
+        },
+        {
+          "text": ", both viruses arrive together in a person with no previous infection: the illness can be more severe and liver failure more likely, but most adults clear both. In "
+        },
+        {
+          "text": "superinfection",
+          "bold": true
+        },
+        {
+          "text": ", delta lands on someone who already carries hepatitis B: the carrier gets a new acute hepatitis, often severe, and most go on to chronic delta hepatitis, the fastest route to cirrhosis among the viral hepatitides. Test for anti-HDV in everyone with HBsAg, and confirm with HDV RNA."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avh1-hdv-table",
+      "caption": "Delta coinfection and superinfection",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Coinfection",
+        "Superinfection"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            "No previous hepatitis B",
+            "A chronic hepatitis B carrier"
+          ]
+        },
+        {
+          "id": "r-igm-d",
+          "cells": [
+            "IgM anti-HBc",
+            "Positive (the HBV is new too)",
+            "Negative (the HBV is old)"
+          ]
+        },
+        {
+          "id": "r-course",
+          "cells": [
+            "Course",
+            "Acute hepatitis, sometimes in two peaks; most recover",
+            "Severe acute flare on chronic hepatitis B"
+          ]
+        },
+        {
+          "id": "r-chronic-d",
+          "cells": [
+            "Chronic delta",
+            "Under 5%",
+            "Most (about 70 to 90%)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-avh1-hdv-pearl",
+      "content": [
+        {
+          "text": "IgM anti-HBc tells coinfection from superinfection",
+          "bold": true
+        },
+        {
+          "text": ": positive when hepatitis B is new too, negative when delta has landed on an old carrier. Preventing hepatitis B prevents hepatitis D."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-avh1-india-hcv",
+      "content": [
+        {
+          "text": "India carries a large share of the world's hepatitis C, and much of it came from health care: "
+        },
+        {
+          "text": "reused syringes and needles, unsafe injections by unqualified practitioners, and transfusion before donor screening",
+          "bold": true
+        },
+        {
+          "text": ". Pockets of very high prevalence, such as parts of Punjab, Haryana and the north-east among people who inject drugs, show this. Screening of donated blood for anti-HCV, auto-disable syringes and free testing and treatment under the National Viral Hepatitis Control Programme target these routes."
+        }
+      ],
+      "sources": [
+        "MoHFW NVHCP: National guidelines for diagnosis and management of viral hepatitis, 2018",
+        "WHO Global hepatitis report, 2024",
+        "Indian state seroprevalence surveys of hepatitis C (Punjab, north-east)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-hdv",
+      "questionId": "q-avh1-hdv"
+    },
+    {
+      "type": "heading",
+      "id": "h-avh1-hev",
+      "level": 1,
+      "text": "Hepatitis E",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hev",
+      "content": [
+        {
+          "text": "Hepatitis E",
+          "bold": true
+        },
+        {
+          "text": " is the commonest cause of acute viral hepatitis in Indian adults and of waterborne epidemics. It is a non-enveloped RNA virus with four main genotypes that infect people. "
+        },
+        {
+          "text": "Genotypes 1 and 2 infect only humans",
+          "bold": true
+        },
+        {
+          "text": " and spread through faecally contaminated drinking water: they cause the large outbreaks of South Asia and Africa, often after floods or a broken pipeline mixes sewage into water. "
+        },
+        {
+          "text": "Genotypes 3 and 4 are zoonoses",
+          "bold": true
+        },
+        {
+          "text": " from pigs, wild boar and deer, caught from undercooked meat, and cause sporadic cases in Europe, the Americas and East Asia. Person-to-person spread within a household is low, unlike hepatitis A."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-avh1-hev-genotypes",
+      "caption": "Two faces of hepatitis E",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Genotypes 1 and 2",
+        "Genotypes 3 and 4"
+      ],
+      "rows": [
+        {
+          "id": "r-where",
+          "cells": [
+            "Where",
+            "South Asia (India), Africa, Mexico",
+            "Europe, the Americas, Japan, China"
+          ]
+        },
+        {
+          "id": "r-source",
+          "cells": [
+            "Source",
+            "Contaminated drinking water; humans only",
+            "Pigs, boar, deer; undercooked meat; transfusion"
+          ]
+        },
+        {
+          "id": "r-who-e",
+          "cells": [
+            "Who gets ill",
+            "Young adults; pregnant women worst",
+            "Older men; people with existing liver disease"
+          ]
+        },
+        {
+          "id": "r-chronic-e",
+          "cells": [
+            "Chronic infection",
+            "No",
+            "Yes, in transplant recipients and other immunosuppressed people"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-avh1-hev-tests",
+      "content": [
+        {
+          "text": "IgM anti-HEV",
+          "bold": true
+        },
+        {
+          "text": " diagnoses acute hepatitis E in most patients. "
+        },
+        {
+          "text": "HEV RNA",
+          "bold": true
+        },
+        {
+          "text": " in blood or stool confirms it, and is the test to use in an immunosuppressed patient, who may never make antibodies. Chronic hepatitis E is defined by HEV RNA persisting for more than 3 months. Anti-HEV IgG shows past infection."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-avh1-india-hev",
+      "content": [
+        {
+          "text": "In India, hepatitis E outbreaks follow the monsoon and failures of piped water, and recur in the same towns. In pregnancy it is the cause of jaundice that kills most often (the illness, liver failure and treatment are covered in the next note of this chapter). "
+        },
+        {
+          "text": "Boiling or chlorinating water, and keeping sewage lines apart from water lines, prevent it",
+          "bold": true
+        },
+        {
+          "text": "; there is no vaccine licensed in India."
+        }
+      ],
+      "sources": [
+        "IDSP outbreak reports, MoHFW",
+        "MoHFW NVHCP: National guidelines for diagnosis and management of viral hepatitis, 2018",
+        "Indian Council of Medical Research: hepatitis E outbreak investigations"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-avh1-hev",
+      "questionId": "q-avh1-hev"
+    },
+    {
+      "type": "summary",
+      "id": "b-avh1-summary",
+      "points": [
+        {
+          "id": "p-routes",
+          "text": [
+            {
+              "text": "A and E: faecal-oral, never chronic in a healthy host. B, C and D: blood and body fluids, can become chronic. Only B is a DNA virus."
+            }
+          ]
+        },
+        {
+          "id": "p-hav",
+          "text": [
+            {
+              "text": "HAV is shed most before jaundice; children are silent, adults jaundiced."
+            }
+          ]
+        },
+        {
+          "id": "p-markers",
+          "text": [
+            {
+              "text": "HBsAg: infected now. Anti-HBs: immune. IgM anti-HBc: acute. Total anti-HBc: ever infected. Vaccine makes only anti-HBs."
+            }
+          ]
+        },
+        {
+          "id": "p-window",
+          "text": [
+            {
+              "text": "Window period: HBsAg gone, anti-HBs not yet up; only IgM anti-HBc is positive."
+            }
+          ]
+        },
+        {
+          "id": "p-age",
+          "text": [
+            {
+              "text": "Chronic HBV: about 90% of newborns, 25 to 50% at 1 to 5 years, under 5% of adults."
+            }
+          ]
+        },
+        {
+          "id": "p-hcv",
+          "text": [
+            {
+              "text": "HCV: mostly silent, 55 to 85% chronic, genotype 3 commonest in India; anti-HCV screens, RNA confirms."
+            }
+          ]
+        },
+        {
+          "id": "p-hdv",
+          "text": [
+            {
+              "text": "HDV needs HBsAg. Coinfection: IgM anti-HBc positive, mostly clears. Superinfection: IgM anti-HBc negative, mostly chronic."
+            }
+          ]
+        },
+        {
+          "id": "p-hev",
+          "text": [
+            {
+              "text": "HEV genotypes 1 and 2: water, epidemics, pregnancy. Genotype 3: pork, chronic in transplant recipients; test HEV RNA."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-avh1-route",
+      "stem": "A 26-year-old man is jaundiced three weeks after a flood in his town, where several neighbours are also yellow. Which pair of viruses is most likely, and what do they share?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hepatitis A or E: faecal-oral, and they do not become chronic in a healthy host"
+        },
+        {
+          "key": "B",
+          "text": "Hepatitis B or D: blood-borne, and they become chronic in most adults"
+        },
+        {
+          "key": "C",
+          "text": "Hepatitis C or E: waterborne RNA viruses that become chronic"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis A or B: both prevented by water chlorination"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hepatitis B is common in India, but it does not cause clusters after floods, and fewer than 5% of infected adults become chronic.",
+          "C": "Both are RNA viruses, which makes them sound alike, but hepatitis C spreads through blood, and hepatitis E is chronic only in the immunosuppressed.",
+          "D": "Hepatitis A is waterborne, but hepatitis B is not, so chlorination does nothing for it."
+        },
+        "whyRight": "A cluster after a flood points to a waterborne, faecal-oral virus: hepatitis A or E. In a young adult in India, E is the likelier of the two. Neither becomes chronic in a healthy host.",
+        "memoryCues": [
+          "Vowels hit your bowels: A and E.",
+          "A flood and a cluster mean water."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Blood-borne; does not cause flood clusters; rarely chronic in adults.",
+          "C": "HCV is blood-borne and HEV chronic only in the immunosuppressed.",
+          "D": "HBV is not waterborne."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, chapter 339"
+          },
+          {
+            "source": "WHO hepatitis E fact sheet"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hepatitis",
+        "virology"
+      ],
+      "teaches": [
+        "b-avh1-compare",
+        "b-avh1-overview"
+      ]
+    },
+    {
+      "id": "q-avh1-hav",
+      "stem": "A hepatitis A outbreak is traced to a school canteen. Why do children in the school spread it so efficiently even before anyone is diagnosed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Virus is shed in stool in large amounts before jaundice, and most young children never become jaundiced"
+        },
+        {
+          "key": "B",
+          "text": "Hepatitis A spreads by droplets from coughing children"
+        },
+        {
+          "key": "C",
+          "text": "Children become chronic carriers and shed for years"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis A is shed only after jaundice, when children return to school too early"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Outbreaks in classrooms feel like a respiratory spread, but hepatitis A is faecal-oral.",
+          "C": "Chronic carriage explains spread for hepatitis B, but hepatitis A never becomes chronic.",
+          "D": "Return to school sounds like a plausible gap, but shedding peaks before jaundice and falls after it."
+        },
+        "whyRight": "Shedding peaks in the two weeks before jaundice, and most children under 6 have no jaundice at all. So the source is invisible until the adults around them fall ill.",
+        "memoryCues": [
+          "Hepatitis A: most infectious before it shows.",
+          "Silent children, jaundiced adults."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a droplet infection.",
+          "C": "No chronic state.",
+          "D": "Shedding is highest before jaundice."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, chapter 339"
+          },
+          {
+            "source": "CDC: Hepatitis A clinical overview"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hepatitis A",
+        "transmission"
+      ],
+      "teaches": [
+        "b-avh1-hav"
+      ]
+    },
+    {
+      "id": "q-avh1-markers",
+      "stem": "A nursing student's pre-placement blood test shows HBsAg negative, anti-HBs 120 mIU/mL and total anti-HBc negative. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immune from vaccination"
+        },
+        {
+          "key": "B",
+          "text": "Recovered from past hepatitis B infection"
+        },
+        {
+          "key": "C",
+          "text": "Window period of acute hepatitis B"
+        },
+        {
+          "key": "D",
+          "text": "Chronic hepatitis B with low replication"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Recovery also gives anti-HBs, but it always leaves anti-HBc too, and hers is negative.",
+          "C": "The window period has no anti-HBs and a positive IgM anti-HBc, the opposite of this.",
+          "D": "Chronic infection needs HBsAg, which is negative here."
+        },
+        "whyRight": "Anti-HBs alone, with no anti-HBc, can only come from the vaccine, which holds surface antigen and nothing else. A level above 10 mIU/mL is protective.",
+        "memoryCues": [
+          "Anti-HBs alone: vaccine.",
+          "Anti-HBs plus anti-HBc: recovered."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Would also show anti-HBc.",
+          "C": "Window has IgM anti-HBc and no anti-HBs.",
+          "D": "HBsAg would be positive."
+        },
+        "references": [
+          {
+            "source": "CDC: Interpretation of hepatitis B serologic test results"
+          },
+          {
+            "source": "WHO guidelines on chronic hepatitis B, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hepatitis B",
+        "serology"
+      ],
+      "teaches": [
+        "b-avh1-markers",
+        "b-avh1-vaccine-pearl"
+      ]
+    },
+    {
+      "id": "q-avh1-window",
+      "stem": "A 30-year-old man had jaundice four months ago that has settled. He now has HBsAg negative, anti-HBs negative, IgM anti-HBc positive and ALT 70 U/L. What is the best reading?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recovering acute hepatitis B in the window period"
+        },
+        {
+          "key": "B",
+          "text": "No hepatitis B: HBsAg is negative"
+        },
+        {
+          "key": "C",
+          "text": "Chronic hepatitis B"
+        },
+        {
+          "key": "D",
+          "text": "A false-positive IgM anti-HBc; repeat in a year"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "HBsAg is the usual first test, so a negative one feels like the end of it. But HBsAg clears before anti-HBs appears.",
+          "C": "Chronic infection needs HBsAg persisting for more than 6 months; his is already gone.",
+          "D": "An isolated antibody can be false, but here it fits a recent jaundiced illness exactly."
+        },
+        "whyRight": "HBsAg has gone and anti-HBs has not yet appeared: the window period. IgM anti-HBc is the only marker of the acute infection, and anti-HBs should follow.",
+        "memoryCues": [
+          "Window: only IgM anti-HBc.",
+          "Negative HBsAg does not end the story."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Misses the window period.",
+          "C": "HBsAg is negative.",
+          "D": "Fits recent acute infection."
+        },
+        "references": [
+          {
+            "source": "CDC: Interpretation of hepatitis B serologic test results"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, chapter 339"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hepatitis B",
+        "serology",
+        "window period"
+      ],
+      "teaches": [
+        "b-avh1-hbv-course",
+        "b-avh1-window-pearl"
+      ]
+    },
+    {
+      "id": "q-avh1-pattern",
+      "stem": "A 45-year-old woman with known HBsAg positivity for ten years is screened before chemotherapy. Which result pattern is expected?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HBsAg positive, total anti-HBc positive, IgM anti-HBc usually negative, anti-HBs negative"
+        },
+        {
+          "key": "B",
+          "text": "HBsAg positive, IgM anti-HBc positive, total anti-HBc negative"
+        },
+        {
+          "key": "C",
+          "text": "HBsAg negative, anti-HBs positive, total anti-HBc positive"
+        },
+        {
+          "key": "D",
+          "text": "HBsAg positive, anti-HBs positive, total anti-HBc negative"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "IgM anti-HBc feels like a marker of any active infection, but it marks recent infection; and total anti-HBc includes IgM, so it cannot be negative while IgM is positive.",
+          "C": "This is the recovered pattern; she still has HBsAg.",
+          "D": "Anti-HBs and HBsAg together can occur but are unusual, and anti-HBc is always positive after infection."
+        },
+        "whyRight": "Chronic hepatitis B shows HBsAg for more than 6 months with total anti-HBc positive. IgM anti-HBc is usually negative, though it can rise in a flare. Anti-HBs is absent.",
+        "memoryCues": [
+          "Chronic: HBsAg plus IgG anti-HBc.",
+          "Total anti-HBc is never negative after infection."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Total anti-HBc includes IgM; this pattern is impossible.",
+          "C": "Recovered.",
+          "D": "Anti-HBc must be positive."
+        },
+        "references": [
+          {
+            "source": "CDC: Interpretation of hepatitis B serologic test results"
+          },
+          {
+            "source": "WHO guidelines on chronic hepatitis B, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hepatitis B",
+        "serology"
+      ],
+      "teaches": [
+        "b-avh1-patterns"
+      ]
+    },
+    {
+      "id": "q-avh1-hcv",
+      "stem": "A 38-year-old man who had dialysis in 2012 has a positive anti-HCV on routine testing. ALT is normal. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HCV RNA on the same or a fresh sample"
+        },
+        {
+          "key": "B",
+          "text": "Start direct-acting antivirals now"
+        },
+        {
+          "key": "C",
+          "text": "Reassure: anti-HCV shows he is immune"
+        },
+        {
+          "key": "D",
+          "text": "Liver biopsy to stage the disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Treatment is the goal, but about a quarter of antibody-positive people have cleared the virus and need no drugs.",
+          "C": "Antibodies protect against hepatitis B; anti-HCV does not protect against hepatitis C.",
+          "D": "Staging matters later and is done with elastography, not biopsy, and only once infection is proven."
+        },
+        "whyRight": "Anti-HCV shows exposure. HCV RNA shows current infection and decides treatment. Reflex RNA testing on the same sample saves a visit.",
+        "memoryCues": [
+          "Anti-HCV is a scar; RNA is the fire."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Confirm viraemia first.",
+          "C": "Not protective.",
+          "D": "Not needed; staging is non-invasive."
+        },
+        "references": [
+          {
+            "source": "CDC: Clinical testing and diagnosis for hepatitis C"
+          },
+          {
+            "source": "AASLD/IDSA HCV guidance: testing"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hepatitis C",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-avh1-hcv-tests"
+      ]
+    },
+    {
+      "id": "q-avh1-hdv",
+      "stem": "A man known to carry HBsAg for years becomes suddenly jaundiced with ALT 1,800 U/L. IgM anti-HBc is negative and anti-HDV is positive. What has happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delta superinfection of chronic hepatitis B"
+        },
+        {
+          "key": "B",
+          "text": "Delta and hepatitis B coinfection"
+        },
+        {
+          "key": "C",
+          "text": "Reactivation of hepatitis B alone"
+        },
+        {
+          "key": "D",
+          "text": "Acute hepatitis B in the window period"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Coinfection means both viruses are new, which would make IgM anti-HBc positive.",
+          "C": "A flare of hepatitis B is common, but the positive anti-HDV names delta as the cause.",
+          "D": "The window period has no HBsAg; he has carried it for years."
+        },
+        "whyRight": "A known carrier with a new hepatitis, positive anti-HDV and a negative IgM anti-HBc has delta superinfection. Most go on to chronic delta hepatitis.",
+        "memoryCues": [
+          "IgM anti-HBc positive: coinfection. Negative: superinfection."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "IgM anti-HBc would be positive.",
+          "C": "Anti-HDV is positive.",
+          "D": "HBsAg present for years."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, chapter 339"
+          },
+          {
+            "source": "WHO guidelines on chronic hepatitis B, 2024"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hepatitis D",
+        "serology"
+      ],
+      "teaches": [
+        "b-avh1-hdv",
+        "b-avh1-hdv-pearl"
+      ]
+    },
+    {
+      "id": "q-avh1-hev",
+      "stem": "A kidney transplant recipient on tacrolimus has had a raised ALT for five months. He eats pork. IgM anti-HEV is negative. What test should come next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HEV RNA in blood or stool"
+        },
+        {
+          "key": "B",
+          "text": "Nothing more: negative IgM anti-HEV excludes hepatitis E"
+        },
+        {
+          "key": "C",
+          "text": "Anti-HAV IgM"
+        },
+        {
+          "key": "D",
+          "text": "Repeat IgM anti-HEV in a year"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "In most patients IgM anti-HEV is enough, which makes a negative result feel final. Immunosuppressed patients may make no antibody.",
+          "C": "Hepatitis A is acute and short; it cannot explain five months of raised ALT.",
+          "D": "Waiting lets chronic hepatitis E progress to fibrosis."
+        },
+        "whyRight": "Genotype 3 hepatitis E from pork can become chronic in transplant recipients, who may not make antibodies. HEV RNA is the test; RNA for more than 3 months defines chronic hepatitis E.",
+        "memoryCues": [
+          "Immunosuppressed: test the virus, not the antibody."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Antibody may never appear.",
+          "C": "HAV is never chronic.",
+          "D": "Delays diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine, 21e, chapter 339"
+          },
+          {
+            "source": "EASL Clinical Practice Guidelines on hepatitis E virus infection, 2018"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hepatitis E",
+        "transplant"
+      ],
+      "teaches": [
+        "b-avh1-hev-tests",
+        "b-avh1-hev"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-avh1-routes",
+      "front": "Which hepatitis viruses spread faecal-orally and never become chronic in a healthy host?",
+      "back": "A and E (vowels hit your bowels). B, C and D are blood-borne and can become chronic.",
+      "sourceBlockId": "b-avh1-vowels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-dna",
+      "front": "Which hepatitis virus is a DNA virus?",
+      "back": "Hepatitis B (hepadnavirus, copied through reverse transcription). A, C, D and E are RNA viruses.",
+      "sourceBlockId": "b-avh1-overview",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hav-shed",
+      "front": "When does a hepatitis A patient shed the most virus?",
+      "back": "In the two weeks before jaundice appears.",
+      "sourceBlockId": "b-avh1-hav",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-dane",
+      "front": "What is the Dane particle?",
+      "back": "The complete 42 nm hepatitis B virion: HBsAg coat around the core with DNA and polymerase.",
+      "sourceBlockId": "b-avh1-hbv-virus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-vaccine",
+      "front": "Anti-HBs positive, anti-HBc negative: what does it mean?",
+      "back": "Immune from vaccination. Recovery from infection leaves anti-HBc as well.",
+      "sourceBlockId": "b-avh1-vaccine-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-window",
+      "front": "Window period of hepatitis B: which marker is positive?",
+      "back": "Only IgM anti-HBc. HBsAg is gone and anti-HBs is not yet up.",
+      "sourceBlockId": "b-avh1-window-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-chronic-def",
+      "front": "When is hepatitis B called chronic?",
+      "back": "HBsAg present for more than 6 months.",
+      "sourceBlockId": "b-avh1-markers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-age",
+      "front": "Risk of chronic hepatitis B by age at infection?",
+      "back": "About 90% of newborns, 25 to 50% at 1 to 5 years, under 5% of adults.",
+      "sourceBlockId": "b-avh1-chronicity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hcv-chronic",
+      "front": "What share of hepatitis C infections become chronic?",
+      "back": "About 55 to 85%. Acute infection is usually silent.",
+      "sourceBlockId": "b-avh1-hcv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hcv-genotype",
+      "front": "Commonest hepatitis C genotype in India?",
+      "back": "Genotype 3, then genotype 1.",
+      "sourceBlockId": "b-avh1-hcv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-antihcv",
+      "front": "Positive anti-HCV: what next?",
+      "back": "HCV RNA (or core antigen). Anti-HCV is not protective and stays positive after cure.",
+      "sourceBlockId": "b-avh1-antihcv-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hdv",
+      "front": "Delta coinfection or superinfection: which marker separates them?",
+      "back": "IgM anti-HBc: positive in coinfection, negative in superinfection.",
+      "sourceBlockId": "b-avh1-hdv-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hdv-chronic",
+      "front": "Which delta infection usually becomes chronic?",
+      "back": "Superinfection of a hepatitis B carrier (most); coinfection under 5%.",
+      "sourceBlockId": "b-avh1-hdv-table",
+      "kind": "manual",
+      "sourcePart": "r-chronic-d"
+    },
+    {
+      "id": "c-avh1-hev-g3",
+      "front": "Which hepatitis E genotype becomes chronic, and in whom?",
+      "back": "Genotype 3 (zoonotic, from pork), in transplant recipients and other immunosuppressed people.",
+      "sourceBlockId": "b-avh1-hev-genotypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hev-rna",
+      "front": "Best test for hepatitis E in an immunosuppressed patient?",
+      "back": "HEV RNA in blood or stool; they may never make antibodies.",
+      "sourceBlockId": "b-avh1-hev-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-avh1-hev-india",
+      "front": "How do hepatitis E outbreaks start in India?",
+      "back": "Sewage mixing with drinking water, often after the monsoon or a broken pipeline (genotype 1).",
+      "sourceBlockId": "b-avh1-india-hev",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,3027 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "nste-acs",
+    "title": "NSTE-ACS: troponin, risk and timing",
+    "book": "harrisons-21e",
+    "chapter": 274,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "NSTEMI",
+      "Unstable angina",
+      "NSTE-ACS",
+      "Non-STEMI",
+      "hs-troponin 0/1-hour algorithm",
+      "GRACE score",
+      "TIMI risk score",
+      "MINOCA",
+      "SCAD"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2046,
+      "to": 2052
+    },
+    "guidelines": [
+      "ESC 2023 Guidelines for the management of acute coronary syndromes",
+      "2025 ACC/AHA ACS guideline",
+      "Fourth Universal Definition of Myocardial Infarction (2018)",
+      "Kerala ACS Registry; ACS QUIK"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T21:00:00Z"
+  },
+  "warmup": [
+    "q-nste-01h",
+    "q-nste-grace"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nste-what",
+      "level": 1,
+      "text": "What NSTE-ACS is, and how it shows",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nste-spectrum",
+      "content": [
+        {
+          "text": "Acute coronary syndromes run on one spectrum. In "
+        },
+        {
+          "text": "NSTE-ACS",
+          "bold": true
+        },
+        {
+          "text": " the culprit plaque ruptures or erodes, but the thrombus usually leaves the artery "
+        },
+        {
+          "text": "partly open",
+          "bold": true
+        },
+        {
+          "text": ", or opens and closes. So the ECG shows no persistent ST elevation, and the treatment is not emergency reperfusion but "
+        },
+        {
+          "text": "risk stratification, antithrombotic drugs and timed angiography",
+          "bold": true
+        },
+        {
+          "text": ". Two conditions sit here: "
+        },
+        {
+          "text": "NSTEMI",
+          "bold": true
+        },
+        {
+          "text": ", where troponin shows that muscle has died, and "
+        },
+        {
+          "text": "unstable angina",
+          "bold": true
+        },
+        {
+          "text": ", where ischaemia occurs at rest or is accelerating but no troponin rises. The types of infarct (type 1 plaque, type 2 supply and demand) are set out in the STEMI note and apply here unchanged."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nste-definitions",
+      "caption": "Telling the conditions apart",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Troponin",
+        "ECG",
+        "What is happening"
+      ],
+      "rows": [
+        {
+          "id": "r-ua",
+          "cells": [
+            "Unstable angina",
+            "No rise above the 99th percentile",
+            "ST depression, T inversion or normal",
+            "Ischaemia at rest or crescendo, no necrosis"
+          ]
+        },
+        {
+          "id": "r-nstemi",
+          "cells": [
+            "NSTEMI",
+            "Rise or fall, at least one value above the 99th percentile",
+            "ST depression, T inversion or normal; no persistent ST elevation",
+            "Ischaemia with necrosis"
+          ]
+        },
+        {
+          "id": "r-stemi",
+          "cells": [
+            "STEMI",
+            "Rises, but never awaited",
+            "Persistent ST elevation or an equivalent",
+            "Occluded artery: reperfuse now (see the STEMI note)"
+          ]
+        },
+        {
+          "id": "r-injury",
+          "cells": [
+            "Non-ischaemic myocardial injury",
+            "Raised; rising or falling if acute, steady if chronic",
+            "Any",
+            "Injury without ischaemia: sepsis, myocarditis, renal failure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nste-presentation",
+      "content": [
+        {
+          "text": "The pain is the same squeezing, central discomfort as stable angina, with one of four patterns: "
+        },
+        {
+          "text": "rest angina",
+          "bold": true
+        },
+        {
+          "text": " usually lasting more than 20 minutes, "
+        },
+        {
+          "text": "new-onset",
+          "bold": true
+        },
+        {
+          "text": " angina that is severe from the start, "
+        },
+        {
+          "text": "crescendo",
+          "bold": true
+        },
+        {
+          "text": " angina that comes more often, lasts longer or needs less effort, and angina in the weeks "
+        },
+        {
+          "text": "after an MI",
+          "bold": true
+        },
+        {
+          "text": ". The examination is often normal. Older patients, women, people with diabetes and those with kidney disease more often present with breathlessness, fatigue, epigastric pain or collapse instead of chest pain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-ua",
+      "questionId": "q-nste-ua"
+    },
+    {
+      "type": "india",
+      "id": "b-nste-india-epi",
+      "content": [
+        {
+          "text": "In the national "
+        },
+        {
+          "text": "CREATE",
+          "bold": true
+        },
+        {
+          "text": " registry, about 4 in 10 Indian ACS admissions were NSTEMI or unstable angina and 6 in 10 were STEMI. In the "
+        },
+        {
+          "text": "Kerala ACS Registry",
+          "bold": true
+        },
+        {
+          "text": ", a state with better access to care, NSTEMI and unstable angina made up the majority. As access improves, NSTE-ACS becomes the commoner admission, and Indian patients are often in their fifties, with diabetes, smoking and atherogenic dyslipidaemia as the main drivers."
+        }
+      ],
+      "sources": [
+        "Xavier D et al. CREATE registry. Lancet 2008",
+        "Mohanan PP et al. Kerala ACS Registry. Eur Heart J 2013"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nste-ecg",
+      "content": [
+        {
+          "text": "Record an ECG "
+        },
+        {
+          "text": "within 10 minutes",
+          "bold": true
+        },
+        {
+          "text": " of arrival and repeat it with each new pain. The patterns that point to NSTE-ACS are "
+        },
+        {
+          "text": "new horizontal or downsloping ST depression",
+          "bold": true
+        },
+        {
+          "text": " of 0.5 mm or more in two contiguous leads, and "
+        },
+        {
+          "text": "T-wave inversion",
+          "bold": true
+        },
+        {
+          "text": " of more than 1 mm in leads with a dominant R wave. "
+        },
+        {
+          "text": "Transient ST elevation",
+          "bold": true
+        },
+        {
+          "text": " that settles is a high-risk sign, not a reason to relax. ST depression of 1 mm or more in "
+        },
+        {
+          "text": "six or more leads",
+          "bold": true
+        },
+        {
+          "text": " with ST elevation in "
+        },
+        {
+          "text": "aVR",
+          "bold": true
+        },
+        {
+          "text": " (and often V1) suggests "
+        },
+        {
+          "text": "left main or three-vessel disease",
+          "bold": true
+        },
+        {
+          "text": ", especially if the patient is hypotensive. ST depression confined to V1 to V3 needs V7 to V9 to look for a posterior STEMI."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nste-avr-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "4ea294cc9e5d0fbb612d859c9cb5f13413ee776f23092b01220e85e56443ec6a",
+        "width": 1600,
+        "height": 375
+      },
+      "alt": "Left: a 12-lead ECG with sinus tachycardia, ST elevation in aVR and ST depression across the limb and chest leads. Right: a coronary angiogram of the left system with a red arrow on a tight narrowing of the left main stem.",
+      "caption": "Diffuse ST depression with ST elevation in aVR (left) and the cause found at angiography: a severe left main stenosis (right, arrow). Everyone down and aVR up means think left main.",
+      "source": {
+        "origin": "open-licence",
+        "title": "ECG with ST elevation in aVR and diffuse ST depression, and left main stenosis on angiography (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13657451/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG and angiogram: Medicine (Baltimore) 2026;105(41):e51001, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-nste-ecg-pearl",
+      "content": [
+        {
+          "text": "A normal ECG does not exclude NSTE-ACS.",
+          "bold": true
+        },
+        {
+          "text": " About a third of patients have a normal tracing at presentation, and a circumflex occlusion can be nearly silent on the standard 12 leads. Repeat the ECG, add V7 to V9, and let troponin decide."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-avr",
+      "questionId": "q-nste-avr"
+    },
+    {
+      "type": "heading",
+      "id": "h-nste-troponin",
+      "level": 1,
+      "text": "High-sensitivity troponin and the 0/1-hour algorithm",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nste-hstn",
+      "content": [
+        {
+          "text": "High-sensitivity troponin assays measure troponin in most healthy people, so their cut-off is the "
+        },
+        {
+          "text": "99th percentile",
+          "bold": true
+        },
+        {
+          "text": " of a healthy population. That makes them sensitive early: a small rise is visible within the first hour or two of pain. Two things follow. First, a single raised value is not an infarct; the diagnosis needs a "
+        },
+        {
+          "text": "rise or fall",
+          "bold": true
+        },
+        {
+          "text": " with symptoms or signs of ischaemia. Second, because small infarcts are now detected, "
+        },
+        {
+          "text": "unstable angina has become uncommon",
+          "bold": true
+        },
+        {
+          "text": ", and those who have it carry a lower risk than NSTEMI. The numbers in any rapid algorithm belong to "
+        },
+        {
+          "text": "one assay",
+          "bold": true
+        },
+        {
+          "text": ": read the cut-offs written for the assay your laboratory runs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nste-01h",
+      "caption": "The ESC 0/1-hour algorithm, with the hs-cTnT (Elecsys) cut-offs as the example",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Blood at arrival (0 h)",
+        "Change over the first hour",
+        "What happens"
+      ],
+      "rows": [
+        {
+          "id": "r-ruleout",
+          "cells": [
+            "Rule out",
+            "Below 5 ng/L, if the pain began more than 3 hours ago; or below 12 ng/L",
+            "With a 1-hour change under 3 ng/L when the 0 h value is below 12",
+            "Consider discharge with outpatient review, if the clinical picture fits"
+          ]
+        },
+        {
+          "id": "r-rulein",
+          "cells": [
+            "Rule in",
+            "52 ng/L or more",
+            "Or a 1-hour change of 5 ng/L or more",
+            "Admit as NSTEMI; plan angiography"
+          ]
+        },
+        {
+          "id": "r-observe",
+          "cells": [
+            "Observe",
+            "Everything else",
+            "Everything else",
+            "Troponin again at 3 hours, echocardiography, clinical review"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nste-early-pearl",
+      "content": [
+        {
+          "text": "A single very low troponin rules out only if the pain began more than 3 hours ago.",
+          "bold": true
+        },
+        {
+          "text": " Troponin takes time to leak; an early presenter needs the 1-hour sample before anyone is sent home."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nste-observe",
+      "content": [
+        {
+          "text": "The algorithm is safe: rule-out carries a negative predictive value for MI above 99.5%. Rule-in is less certain: about "
+        },
+        {
+          "text": "7 in 10",
+          "bold": true
+        },
+        {
+          "text": " patients ruled in have an MI, and the rest have another cause of a rising troponin. A quarter or so land in the "
+        },
+        {
+          "text": "observe zone",
+          "bold": true
+        },
+        {
+          "text": ": they need a 3-hour troponin, an echo, and a doctor's judgement, because their risk sits between the two. When the 1-hour sample cannot be drawn on time, the ESC 0/2-hour algorithm, with its own cut-offs, is the alternative."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-01h",
+      "questionId": "q-nste-01h"
+    },
+    {
+      "type": "trap",
+      "id": "b-nste-ckd-trap",
+      "title": "Where people go wrong: a raised troponin in kidney disease",
+      "content": [
+        {
+          "text": "Many patients on dialysis or with advanced CKD have a "
+        },
+        {
+          "text": "steadily raised troponin",
+          "bold": true
+        },
+        {
+          "text": " from chronic myocardial injury. Calling every such value an NSTEMI sends them for angiography they do not need; dismissing every value as \"renal\" misses real infarcts, which are common in CKD. The answer is the "
+        },
+        {
+          "text": "change",
+          "bold": true
+        },
+        {
+          "text": ": a stable value over 1 to 3 hours points to chronic injury, a clear rise or fall with ischaemic symptoms points to an acute event."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nste-other-trop",
+      "caption": "Troponin rises that are not type 1 MI",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-cardiac",
+          "cells": [
+            "Other heart disease",
+            "Myocarditis, Takotsubo syndrome, heart failure, tachyarrhythmia, cardiac contusion, cardiotoxic drugs"
+          ]
+        },
+        {
+          "id": "r-vascular",
+          "cells": [
+            "Vascular",
+            "Pulmonary embolism, aortic dissection, hypertensive emergency"
+          ]
+        },
+        {
+          "id": "r-systemic",
+          "cells": [
+            "Systemic",
+            "Sepsis, critical illness, severe anaemia, CKD, stroke or subarachnoid haemorrhage, very strenuous exercise"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-ckd",
+      "questionId": "q-nste-ckd"
+    },
+    {
+      "type": "heading",
+      "id": "h-nste-risk",
+      "level": 1,
+      "text": "Risk, and when to go to the cath lab",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nste-grace",
+      "content": [
+        {
+          "text": "Once NSTE-ACS is likely, the next question is how soon to look at the arteries, and that depends on "
+        },
+        {
+          "text": "risk",
+          "bold": true
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "GRACE score",
+          "bold": true
+        },
+        {
+          "text": " predicts death in hospital and over the following months from eight items: age, heart rate, systolic blood pressure, creatinine, Killip class, cardiac arrest at admission, ST deviation and a raised troponin. A "
+        },
+        {
+          "text": "GRACE score above 140",
+          "bold": true
+        },
+        {
+          "text": " marks high risk. It is calculated with an online or app calculator, and it is the score the ESC uses to set timing."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nste-timi",
+      "caption": "TIMI risk score for UA/NSTEMI: one point each",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Counts when"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            "65 years or older"
+          ]
+        },
+        {
+          "id": "r-rf",
+          "cells": [
+            "Risk factors",
+            "Three or more (family history, hypertension, dyslipidaemia, diabetes, smoking)"
+          ]
+        },
+        {
+          "id": "r-cad",
+          "cells": [
+            "Known coronary disease",
+            "A previous stenosis of 50% or more"
+          ]
+        },
+        {
+          "id": "r-asa",
+          "cells": [
+            "Aspirin",
+            "Taken in the last 7 days"
+          ]
+        },
+        {
+          "id": "r-angina",
+          "cells": [
+            "Severe angina",
+            "Two or more episodes in the last 24 hours"
+          ]
+        },
+        {
+          "id": "r-st",
+          "cells": [
+            "ST deviation",
+            "0.5 mm or more on the presenting ECG"
+          ]
+        },
+        {
+          "id": "r-markers",
+          "cells": [
+            "Markers",
+            "Raised troponin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-nste-timi-mnemonic",
+      "mnemonic": "AMERICA",
+      "expansion": [
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ge 65 or over, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "arkers raised, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "CG ST deviation, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "isk factors three or more, "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "schaemia (two or more anginal episodes in 24 hours), "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "oronary disease known (stenosis 50% or more), "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "spirin in the last 7 days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-timi",
+      "questionId": "q-nste-timi"
+    },
+    {
+      "type": "table",
+      "id": "b-nste-timing",
+      "caption": "When to take the patient to angiography (ESC 2023)",
+      "rowHeaders": true,
+      "columns": [
+        "Strategy",
+        "Who",
+        "Timing"
+      ],
+      "rows": [
+        {
+          "id": "r-immediate",
+          "cells": [
+            "Immediate invasive",
+            "Very high risk: haemodynamic instability or cardiogenic shock; recurrent or refractory pain despite medical treatment; life-threatening arrhythmia; mechanical complication; acute heart failure from ongoing ischaemia; recurrent dynamic ST changes, especially intermittent ST elevation",
+            "Within 2 hours, as for STEMI"
+          ]
+        },
+        {
+          "id": "r-early",
+          "cells": [
+            "Early invasive",
+            "High risk: NSTEMI confirmed by the troponin algorithm; dynamic ST or T changes; transient ST elevation; GRACE above 140",
+            "Within 24 hours (ESC class IIa); all should have angiography during the admission"
+          ]
+        },
+        {
+          "id": "r-selective",
+          "cells": [
+            "Selective invasive",
+            "Low risk and low suspicion: no troponin rise, no ECG change, no recurrent pain",
+            "Non-invasive test first (CT coronary angiography or stress imaging); angiography if it shows ischaemia or disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nste-bleeding",
+      "content": [
+        {
+          "text": "Bleeding risk is weighed next to ischaemic risk, because a major bleed after ACS carries a mortality close to that of a new infarct. The "
+        },
+        {
+          "text": "ARC-HBR",
+          "bold": true
+        },
+        {
+          "text": " criteria (for example age 75 or over, anaemia, CKD, oral anticoagulation, previous bleeding, low platelets) or "
+        },
+        {
+          "text": "PRECISE-DAPT",
+          "bold": true
+        },
+        {
+          "text": " guide the length of dual antiplatelet therapy; the older CRUSADE score predicts in-hospital bleeding. Two habits cut bleeding at angiography: "
+        },
+        {
+          "text": "radial access",
+          "bold": true
+        },
+        {
+          "text": " as the default, and the right dose of anticoagulant for weight and kidney function."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-grace",
+      "questionId": "q-nste-grace"
+    },
+    {
+      "type": "text",
+      "id": "b-nste-selective",
+      "content": [
+        {
+          "text": "The ACC/AHA 2025 guideline uses the same three tiers: immediate angiography for shock, refractory angina or electrical or haemodynamic instability, an early invasive approach within 24 hours for high risk, and an invasive or selective approach for the rest by risk. Early angiography mostly cuts "
+        },
+        {
+          "text": "recurrent ischaemia and length of stay",
+          "bold": true
+        },
+        {
+          "text": "; the mortality gain is seen mainly in the highest-risk patients. Age alone is no bar: older patients also benefit, and the decision rests on "
+        },
+        {
+          "text": "frailty, comorbidity and the patient's wishes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-immediate",
+      "questionId": "q-nste-immediate"
+    },
+    {
+      "type": "text",
+      "id": "b-nste-revasc",
+      "content": [
+        {
+          "text": "At angiography, the culprit lesion is usually treated by "
+        },
+        {
+          "text": "PCI with a drug-eluting stent",
+          "bold": true
+        },
+        {
+          "text": " through the radial artery. When the anatomy is complex, a "
+        },
+        {
+          "text": "Heart Team",
+          "bold": true
+        },
+        {
+          "text": " of cardiologist and cardiac surgeon decides: "
+        },
+        {
+          "text": "CABG",
+          "bold": true
+        },
+        {
+          "text": " is favoured for significant left main disease or multivessel disease, especially with diabetes, and PCI for simpler anatomy. With multivessel disease, complete revascularisation of the other significant lesions should be considered, preferably at the same procedure (ESC 2023). About 1 in 10 patients have no significant narrowing at all, which leads to MINOCA, below."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nste-drugs",
+      "level": 1,
+      "text": "Antithrombotic and anti-ischaemic drugs",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-nste-antiplatelets",
+      "caption": "Antiplatelet drugs in NSTE-ACS",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Loading dose",
+        "Maintenance",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-aspirin",
+          "cells": [
+            "Aspirin",
+            "150 to 300 mg orally",
+            "75 to 100 mg daily, lifelong",
+            "Give to all at diagnosis unless truly allergic"
+          ]
+        },
+        {
+          "id": "r-ticagrelor",
+          "cells": [
+            "Ticagrelor",
+            "180 mg",
+            "90 mg twice daily",
+            "Reversible; dyspnoea in some; keep aspirin at 100 mg or less"
+          ]
+        },
+        {
+          "id": "r-prasugrel",
+          "cells": [
+            "Prasugrel",
+            "60 mg",
+            "10 mg daily; 5 mg if 75 or older or under 60 kg",
+            "Only once the anatomy is known and PCI is planned; never after stroke or TIA"
+          ]
+        },
+        {
+          "id": "r-clopidogrel",
+          "cells": [
+            "Clopidogrel",
+            "300 to 600 mg",
+            "75 mg daily",
+            "When the others cannot be used, with an oral anticoagulant, or for high bleeding risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nste-pretreat",
+      "content": [
+        {
+          "text": "Pre-treatment",
+          "bold": true
+        },
+        {
+          "text": " means giving the P2Y12 inhibitor before the coronary anatomy is known. In NSTE-ACS it gains little: up to 1 in 10 patients go on to CABG, where a loaded P2Y12 inhibitor delays surgery, and some have no coronary disease at all. So the ESC 2023 guideline advises "
+        },
+        {
+          "text": "against routine pre-treatment when angiography is planned within 24 hours",
+          "bold": true
+        },
+        {
+          "text": ": give aspirin, then the P2Y12 inhibitor in the cath lab once the anatomy is seen. When angiography will be later than 24 hours, pre-treatment with ticagrelor or clopidogrel may be considered if bleeding risk is not high. For NSTE-ACS going to PCI, the ESC suggests "
+        },
+        {
+          "text": "prasugrel in preference to ticagrelor",
+          "bold": true
+        },
+        {
+          "text": " (ISAR-REACT 5); the ACC/AHA prefers either over clopidogrel."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nste-lysis-trap",
+      "title": "Where people go wrong: treating NSTE-ACS like STEMI with drugs",
+      "content": [
+        {
+          "text": "Three moves that help in STEMI harm in NSTE-ACS. "
+        },
+        {
+          "text": "Fibrinolysis",
+          "bold": true
+        },
+        {
+          "text": " gives no benefit and adds bleeding and MI, because the artery is not occluded. "
+        },
+        {
+          "text": "Prasugrel loaded before angiography",
+          "bold": true
+        },
+        {
+          "text": " doubled major bleeding with no ischaemic gain (ACCOAST). "
+        },
+        {
+          "text": "Upstream glycoprotein IIb/IIIa inhibitors",
+          "bold": true
+        },
+        {
+          "text": " add bleeding; they are kept for bail-out in the cath lab, such as no-reflow or a thrombotic complication."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-pretreat",
+      "questionId": "q-nste-pretreat"
+    },
+    {
+      "type": "table",
+      "id": "b-nste-anticoag",
+      "caption": "Parenteral anticoagulants: one for every patient at diagnosis",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "When it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-ufh",
+          "cells": [
+            "Unfractionated heparin",
+            "70 to 100 units/kg IV bolus at PCI",
+            "The default in the cath lab; immediate or early angiography"
+          ]
+        },
+        {
+          "id": "r-enox",
+          "cells": [
+            "Enoxaparin",
+            "1 mg/kg subcutaneously twice daily; once daily if creatinine clearance 15 to 30 mL/min",
+            "An alternative to heparin; do not switch between the two"
+          ]
+        },
+        {
+          "id": "r-fonda",
+          "cells": [
+            "Fondaparinux",
+            "2.5 mg subcutaneously once daily",
+            "Preferred when angiography is not early; avoid if eGFR under 20; add a heparin bolus at PCI"
+          ]
+        },
+        {
+          "id": "r-biv",
+          "cells": [
+            "Bivalirudin",
+            "Bolus and infusion during PCI",
+            "An alternative to heparin in the cath lab, for example with heparin-induced thrombocytopenia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nste-fonda-pearl",
+      "content": [
+        {
+          "text": "Fondaparinux matched enoxaparin for ischaemic events and roughly halved major bleeding",
+          "bold": true
+        },
+        {
+          "text": " (OASIS-5), so it is the anticoagulant for a patient managed on the ward while waiting. Its catch is "
+        },
+        {
+          "text": "catheter thrombosis",
+          "bold": true
+        },
+        {
+          "text": ": a full heparin bolus is given if the patient goes to PCI."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nste-af",
+      "content": [
+        {
+          "text": "About 1 in 15 ACS patients also need an "
+        },
+        {
+          "text": "oral anticoagulant",
+          "bold": true
+        },
+        {
+          "text": ", most often for atrial fibrillation. The ESC default is short "
+        },
+        {
+          "text": "triple therapy",
+          "bold": true
+        },
+        {
+          "text": ": oral anticoagulant, aspirin and clopidogrel for "
+        },
+        {
+          "text": "up to 1 week",
+          "bold": true
+        },
+        {
+          "text": " after PCI, then the anticoagulant with clopidogrel to 12 months, then the anticoagulant alone. A DOAC is preferred over warfarin. Ticagrelor and prasugrel are not used in triple therapy, because they add bleeding."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-fonda",
+      "questionId": "q-nste-fonda"
+    },
+    {
+      "type": "text",
+      "id": "b-nste-anti-ischaemic",
+      "content": [
+        {
+          "text": "For ongoing pain, give "
+        },
+        {
+          "text": "nitrates",
+          "bold": true
+        },
+        {
+          "text": " (sublingual, then IV if pain persists, if blood pressure is high or with heart failure), but not after a phosphodiesterase-5 inhibitor (sildenafil within 24 hours, tadalafil within 48) or with hypotension. Start an oral "
+        },
+        {
+          "text": "beta-blocker",
+          "bold": true
+        },
+        {
+          "text": " early unless there is heart failure, shock or heart block. Give "
+        },
+        {
+          "text": "oxygen only if SpO2 is below 90%",
+          "bold": true
+        },
+        {
+          "text": ". Use morphine sparingly: it slows absorption of oral P2Y12 inhibitors. A "
+        },
+        {
+          "text": "high-intensity statin",
+          "bold": true
+        },
+        {
+          "text": " starts in hospital. The long-term plan (12 months of dual antiplatelet therapy by default, ACE inhibitor, rehabilitation, risk factors) is the same as after STEMI: see the secondary prevention section of the STEMI complications note."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-nste-lesson",
+      "title": "Chest pain at night: troponin, risk and the first drugs",
+      "minutes": 6,
+      "reason": "NSTE-ACS care is a run of decisions in order: read the troponin pair, grade the risk, set the timing, then choose drugs that fit that timing. Making each call teaches the sequence better than reading the tables.",
+      "intro": "Take one patient from the first troponin to the cath lab, making each call in turn.",
+      "case": [
+        {
+          "text": "A 62-year-old woman with diabetes arrives at 2 am with "
+        },
+        {
+          "text": "90 minutes of chest pressure at rest",
+          "bold": true
+        },
+        {
+          "text": ". BP 138/84 mmHg, pulse 92. The ECG shows "
+        },
+        {
+          "text": "1 mm horizontal ST depression in V4 to V6",
+          "bold": true
+        },
+        {
+          "text": ". The lab runs hs-cTnT."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-zero",
+          "prompt": "Her 0-hour hs-cTnT is 18 ng/L. What does it tell you?",
+          "adds": [
+            {
+              "text": "hs-cTnT at 0 hours: 18 ng/L."
+            }
+          ],
+          "hint": "Check it against the two 0-hour cut-offs, 12 and 52.",
+          "why": [
+            {
+              "text": "18 ng/L is above the rule-out values and below 52, so the "
+            },
+            {
+              "text": "0-hour value alone decides nothing",
+              "bold": true
+            },
+            {
+              "text": ". The 1-hour sample will."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-out",
+              "text": "NSTEMI ruled out; she can go home",
+              "why": "Rule-out needs a 0-hour value below 5 (pain over 3 hours) or below 12 with a small 1-hour change."
+            },
+            {
+              "id": "op-in",
+              "text": "NSTEMI ruled in",
+              "why": "Rule-in at 0 hours needs 52 ng/L or more."
+            },
+            {
+              "id": "op-wait",
+              "text": "Neither yet: take the 1-hour sample",
+              "right": true
+            },
+            {
+              "id": "op-ck",
+              "text": "Send CK-MB to decide",
+              "why": "CK-MB adds nothing once high-sensitivity troponin is available."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-one",
+          "prompt": "At 1 hour the value is 29 ng/L. Now?",
+          "adds": [
+            {
+              "text": "hs-cTnT at 1 hour: 29 ng/L."
+            }
+          ],
+          "hint": "Look at the change, not the level.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "1-hour rise of 11 ng/L",
+              "bold": true
+            },
+            {
+              "text": " (5 or more) rules her in: NSTEMI."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-nstemi",
+              "text": "NSTEMI ruled in",
+              "right": true
+            },
+            {
+              "id": "op-observe",
+              "text": "Observe zone; repeat at 3 hours",
+              "why": "The observe zone is for small changes; a rise of 5 or more is a rule-in."
+            },
+            {
+              "id": "op-renal",
+              "text": "A renal leak; ignore it",
+              "why": "Nothing suggests kidney disease, and a rising value is acute, not chronic."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-tier",
+          "prompt": "Sort these findings by the timing of angiography each one sets.",
+          "hint": "Immediate means the patient is unstable now.",
+          "why": [
+            {
+              "text": "Shock, refractory pain and life-threatening arrhythmia set "
+            },
+            {
+              "text": "immediate",
+              "bold": true
+            },
+            {
+              "text": " angiography. A confirmed NSTEMI, dynamic ST change and GRACE above 140 set "
+            },
+            {
+              "text": "early",
+              "bold": true
+            },
+            {
+              "text": " angiography within 24 hours. Risk factors alone set no timing."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-imm",
+              "label": "Immediate, within 2 hours"
+            },
+            {
+              "id": "bin-early",
+              "label": "Early, within 24 hours"
+            },
+            {
+              "id": "bin-none",
+              "label": "Sets no timing on its own"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-refractory",
+              "text": "Pain returns despite IV nitrate",
+              "bin": "bin-imm",
+              "why": "Refractory pain is very high risk: immediate angiography."
+            },
+            {
+              "id": "it-shock",
+              "text": "BP 80/50 mmHg with cold peripheries",
+              "bin": "bin-imm",
+              "why": "Cardiogenic shock: immediate angiography."
+            },
+            {
+              "id": "it-vt",
+              "text": "Sustained ventricular tachycardia",
+              "bin": "bin-imm",
+              "why": "A life-threatening arrhythmia: immediate angiography."
+            },
+            {
+              "id": "it-nstemi",
+              "text": "NSTEMI ruled in by the 0/1-hour algorithm",
+              "bin": "bin-early",
+              "why": "A confirmed NSTEMI is a high-risk criterion: within 24 hours."
+            },
+            {
+              "id": "it-grace",
+              "text": "GRACE score 152",
+              "bin": "bin-early",
+              "why": "GRACE above 140 is high risk: within 24 hours."
+            },
+            {
+              "id": "it-rf",
+              "text": "Smoker with a family history of heart disease",
+              "bin": "bin-none",
+              "why": "Risk factors count in TIMI but set no timing by themselves."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drugs",
+          "prompt": "She is pain-free and stable. Angiography is booked for 9 am, 7 hours away. She has had aspirin. What else now?",
+          "hint": "Think about what the anatomy might still show.",
+          "why": [
+            {
+              "text": "With angiography inside 24 hours, ESC 2023 advises "
+            },
+            {
+              "text": "no routine P2Y12 pre-treatment",
+              "bold": true
+            },
+            {
+              "text": ": give a parenteral anticoagulant now and the P2Y12 inhibitor in the cath lab once the anatomy is known."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-anticoag",
+              "text": "A parenteral anticoagulant now; P2Y12 inhibitor at angiography",
+              "right": true
+            },
+            {
+              "id": "op-prasugrel",
+              "text": "Prasugrel 60 mg now",
+              "why": "Prasugrel before the anatomy is known doubled major bleeding with no benefit (ACCOAST)."
+            },
+            {
+              "id": "op-lysis",
+              "text": "Tenecteplase now",
+              "why": "Fibrinolysis does not help in NSTE-ACS and adds bleeding."
+            },
+            {
+              "id": "op-gp",
+              "text": "A glycoprotein IIb/IIIa infusion now",
+              "why": "Upstream IIb/IIIa inhibitors add bleeding; they are for bail-out in the cath lab."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-anatomy",
+          "prompt": "Angiography shows severe left main and three-vessel disease. Who decides the next step?",
+          "adds": [
+            {
+              "text": "Angiography: 70% left main stenosis and three-vessel disease; she has diabetes."
+            }
+          ],
+          "why": [
+            {
+              "text": "Complex anatomy with diabetes goes to the "
+            },
+            {
+              "text": "Heart Team",
+              "bold": true
+            },
+            {
+              "text": "; CABG is favoured here, which is also why the P2Y12 inhibitor was held."
+            }
+          ],
+          "answer": [
+            {
+              "text": "The Heart Team: CABG is likely.",
+              "bold": true
+            },
+            {
+              "text": " Because no P2Y12 inhibitor was loaded, surgery need not wait for it to wear off."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Read the hs-troponin pair against the assay's cut-offs: with hs-cTnT, below 12 ng/L at 0 hours with a 1-hour change under 3 rules out, and 52 or more at 0 hours or a 1-hour change of 5 or more rules in; everything else is observed with a 3-hour sample. Then set the timing of angiography: within 2 hours for shock, refractory pain, life-threatening arrhythmia or acute heart failure; within 24 hours for a confirmed NSTEMI, dynamic ST change or GRACE above 140; a non-invasive test first for low risk. Give aspirin and a parenteral anticoagulant at once; when angiography is within 24 hours, hold the P2Y12 inhibitor until the anatomy is known, never give prasugrel early, and never give a fibrinolytic. Complex anatomy, such as left main and three-vessel disease with diabetes, goes to the Heart Team, often for CABG."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nste-minoca",
+      "level": 1,
+      "text": "MINOCA, SCAD and care in India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nste-minoca",
+      "content": [
+        {
+          "text": "MINOCA",
+          "bold": true
+        },
+        {
+          "text": " (myocardial infarction with non-obstructive coronary arteries) is a "
+        },
+        {
+          "text": "working diagnosis",
+          "bold": true
+        },
+        {
+          "text": ": the patient meets the definition of MI, angiography shows "
+        },
+        {
+          "text": "no stenosis of 50% or more",
+          "bold": true
+        },
+        {
+          "text": " in a major epicardial artery, and there is no obvious other cause. It accounts for roughly 5 to 10% of infarcts and is commoner in "
+        },
+        {
+          "text": "women",
+          "bold": true
+        },
+        {
+          "text": " and younger patients. It is not benign: its outlook is better than that of an MI with obstructive disease, but deaths and reinfarctions in the following year are far from rare. The job is to find the cause, because the treatment follows it. Myocarditis and Takotsubo syndrome are "
+        },
+        {
+          "text": "mimics",
+          "bold": true
+        },
+        {
+          "text": ": once one is found, the diagnosis is no longer MINOCA. A type 2 MI from anaemia, hypoxia or tachyarrhythmia is treated by fixing that cause, as set out in the STEMI note."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nste-cmr-pearl",
+      "content": [
+        {
+          "text": "Cardiac MRI is the key test in MINOCA.",
+          "bold": true
+        },
+        {
+          "text": " Late gadolinium enhancement in the subendocardium means infarction; patchy mid-wall or epicardial enhancement means myocarditis; oedema without enhancement and apical ballooning means Takotsubo. ESC 2023 recommends it whenever the cause is not obvious."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nste-minoca-causes",
+      "caption": "Causes of MINOCA and its mimics",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue",
+        "Test that shows it",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-plaque",
+          "cells": [
+            "Plaque disruption",
+            "Typical MI with risk factors",
+            "Intracoronary imaging (OCT or IVUS)",
+            "As for type 1 MI: DAPT, statin"
+          ]
+        },
+        {
+          "id": "r-spasm",
+          "cells": [
+            "Coronary spasm",
+            "Pain at rest, at night or early morning; smokers; young",
+            "Provocation test with acetylcholine",
+            "Calcium channel blocker, nitrate; stop smoking; avoid beta-blocker alone"
+          ]
+        },
+        {
+          "id": "r-micro",
+          "cells": [
+            "Microvascular dysfunction",
+            "Angina with normal arteries",
+            "Coronary flow reserve and microvascular resistance",
+            "Anti-anginal drugs, risk factors"
+          ]
+        },
+        {
+          "id": "r-embolus",
+          "cells": [
+            "Coronary embolism",
+            "AF, prosthetic valve, endocarditis, PFO",
+            "Angiography, echo, thrombophilia work-up",
+            "Anticoagulation and the source"
+          ]
+        },
+        {
+          "id": "r-mimics",
+          "cells": [
+            "Myocarditis or Takotsubo (mimics)",
+            "Recent viral illness; or apical ballooning after emotional or physical stress",
+            "Cardiac MRI",
+            "Treat as the condition found, not as MI"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-minoca",
+      "questionId": "q-nste-minoca"
+    },
+    {
+      "type": "trap",
+      "id": "b-nste-scad-trap",
+      "title": "Where people go wrong: stenting a dissection",
+      "content": [
+        {
+          "text": "Spontaneous coronary artery dissection (SCAD)",
+          "bold": true
+        },
+        {
+          "text": " causes ACS in young and middle-aged "
+        },
+        {
+          "text": "women",
+          "bold": true
+        },
+        {
+          "text": ", often around pregnancy or with fibromuscular dysplasia, and usually without risk factors. The angiogram may show a long smooth narrowing, not a plaque. Most dissections "
+        },
+        {
+          "text": "heal on their own",
+          "bold": true
+        },
+        {
+          "text": ", and PCI in a dissected wall can extend the tear. So a stable patient with good flow is treated "
+        },
+        {
+          "text": "conservatively",
+          "bold": true
+        },
+        {
+          "text": "; PCI or CABG is kept for ongoing ischaemia, shock or left main involvement. Do not give a fibrinolytic."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nste-india-practice",
+      "content": [
+        {
+          "text": "Most first contacts in India are in hospitals with "
+        },
+        {
+          "text": "no cath lab and no high-sensitivity assay",
+          "bold": true
+        },
+        {
+          "text": ". There, use the tools at hand: serial ECGs, a conventional or point-of-care troponin repeated at 3 to 6 hours, and a risk score, then "
+        },
+        {
+          "text": "transfer high-risk patients for angiography within 24 hours",
+          "bold": true
+        },
+        {
+          "text": " and very high-risk patients at once. In the Kerala ACS Registry, use of evidence-based drugs and angiography in NSTE-ACS fell short of guidelines, and the cluster-randomised "
+        },
+        {
+          "text": "ACS QUIK",
+          "bold": true
+        },
+        {
+          "text": " trial showed that a quality-improvement toolkit raised process measures without a clear fall in 30-day events. "
+        },
+        {
+          "text": "Pradhan Mantri Jan Arogya Yojana",
+          "bold": true
+        },
+        {
+          "text": " (PM-JAY) covers coronary angiography and angioplasty for eligible families, which makes transfer for invasive care possible for many who could not pay."
+        }
+      ],
+      "sources": [
+        "Mohanan PP et al. Kerala ACS Registry. Eur Heart J 2013",
+        "Huffman MD et al. ACS QUIK trial. JAMA 2018",
+        "Ayushman Bharat PM-JAY health benefit packages"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nste-q-scad",
+      "questionId": "q-nste-scad"
+    },
+    {
+      "type": "summary",
+      "id": "b-nste-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "NSTE-ACS: a partly occlusive thrombus, no persistent ST elevation. NSTEMI if troponin rises or falls above the 99th percentile; unstable angina if not."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "ECG within 10 minutes and with each pain. A normal ECG does not exclude it; ST depression in 6 or more leads with aVR elevation suggests left main or three-vessel disease."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "hs-cTnT 0/1-hour: rule out below 5 (pain over 3 hours) or below 12 with a change under 3; rule in at 52 or more, or a change of 5 or more; observe the rest."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "A raised troponin needs a rise or fall plus ischaemia to be an MI; in CKD, look at the change."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "GRACE above 140 is high risk. TIMI: AMERICA, seven points."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Immediate angiography (2 hours) for shock, refractory pain, arrhythmia, acute heart failure; early (24 hours) for confirmed NSTEMI, dynamic ST change or GRACE above 140; a non-invasive test first for low risk."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Aspirin and a parenteral anticoagulant for all. No routine P2Y12 pre-treatment before early angiography; no prasugrel before the anatomy; no fibrinolysis; IIb/IIIa only for bail-out."
+            }
+          ]
+        },
+        {
+          "id": "p8",
+          "text": [
+            {
+              "text": "Fondaparinux when angiography is not early (less bleeding), with a heparin bolus at PCI. With AF: triple therapy up to 1 week, then anticoagulant plus clopidogrel."
+            }
+          ]
+        },
+        {
+          "id": "p9",
+          "text": [
+            {
+              "text": "MINOCA: MI with no stenosis of 50% or more; find the cause, cardiac MRI first. SCAD in young women: conservative if stable."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nste-ua",
+      "stem": [
+        {
+          "text": "A 58-year-old man has had three episodes of central chest tightness at rest in the last 24 hours, each lasting 20 to 30 minutes. The ECG during pain shows 1 mm ST depression in V4 to V6, which resolves. High-sensitivity troponin at 0, 1 and 3 hours stays below the 99th percentile. What is the diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "NSTEMI"
+        },
+        {
+          "key": "B",
+          "text": "Unstable angina"
+        },
+        {
+          "key": "C",
+          "text": "Stable angina"
+        },
+        {
+          "key": "D",
+          "text": "Type 2 myocardial infarction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Rest pain with ST depression sounds like an infarct. But NSTEMI needs troponin to rise above the 99th percentile, and his never did."
+            }
+          ],
+          "C": [
+            {
+              "text": "The pain is anginal, but stable angina comes on with effort and settles with rest. Rest pain that is recurring is unstable by definition."
+            }
+          ],
+          "D": [
+            {
+              "text": "Type 2 MI is a supply and demand infarct and, like any MI, needs a troponin rise. There is also no trigger such as anaemia or tachycardia."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Ischaemic pain at rest with dynamic ST change, but "
+          },
+          {
+            "text": "no troponin rise",
+            "bold": true
+          },
+          {
+            "text": " on serial high-sensitivity testing: "
+          },
+          {
+            "text": "unstable angina",
+            "bold": true
+          },
+          {
+            "text": ". He is still treated as NSTE-ACS, and dynamic ST change makes him high risk."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Troponin up: NSTEMI. Troponin flat: unstable angina."
+            }
+          ],
+          [
+            {
+              "text": "Rest, new or crescendo: the three faces of unstable angina."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Needs a troponin rise or fall above the 99th percentile."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: ischaemia at rest without necrosis."
+            }
+          ],
+          "C": [
+            {
+              "text": "Effort angina that is predictable."
+            }
+          ],
+          "D": [
+            {
+              "text": "Supply-demand infarct; needs a troponin rise."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "Fourth Universal Definition of Myocardial Infarction (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nste-acs",
+        "definition"
+      ],
+      "teaches": [
+        "b-nste-definitions"
+      ]
+    },
+    {
+      "id": "q-nste-avr",
+      "stem": [
+        {
+          "text": "A 70-year-old man with chest pain is hypotensive. His ECG shows 2 mm ST depression in I, II, aVL and V3 to V6, with 1.5 mm ST elevation in aVR. What does this pattern most suggest?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Inferior STEMI"
+        },
+        {
+          "key": "B",
+          "text": "Left main or three-vessel disease"
+        },
+        {
+          "key": "C",
+          "text": "Pericarditis"
+        },
+        {
+          "key": "D",
+          "text": "Posterior STEMI"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Inferior STEMI shows ST elevation in II, III and aVF. Here II shows depression, and the only elevation is in aVR."
+            }
+          ],
+          "C": [
+            {
+              "text": "Pericarditis gives widespread concave ST elevation with PR depression, not widespread ST depression."
+            }
+          ],
+          "D": [
+            {
+              "text": "A posterior STEMI shows ST depression confined to V1 to V3 with tall R waves. This depression is in the lateral and limb leads."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "ST depression in "
+          },
+          {
+            "text": "six or more leads",
+            "bold": true
+          },
+          {
+            "text": " with ST elevation in "
+          },
+          {
+            "text": "aVR",
+            "bold": true
+          },
+          {
+            "text": " reflects diffuse subendocardial ischaemia, the pattern of "
+          },
+          {
+            "text": "left main or three-vessel disease",
+            "bold": true
+          },
+          {
+            "text": ". With hypotension this is very high-risk NSTE-ACS: immediate angiography."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Everyone down, aVR up: think left main."
+            }
+          ],
+          [
+            {
+              "text": "Diffuse depression plus aVR elevation plus shock: cath lab within 2 hours."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Elevation in II, III, aVF."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: diffuse subendocardial ischaemia."
+            }
+          ],
+          "C": [
+            {
+              "text": "Diffuse elevation with PR depression."
+            }
+          ],
+          "D": [
+            {
+              "text": "Depression only in V1 to V3 with tall R."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nste-acs",
+        "ecg"
+      ],
+      "teaches": [
+        "b-nste-ecg"
+      ]
+    },
+    {
+      "id": "q-nste-01h",
+      "stem": [
+        {
+          "text": "A 45-year-old woman arrives 1 hour after the start of chest pain. Her hs-cTnT (Elecsys) at arrival is 4 ng/L and her ECG is normal. What is the next step under the ESC 0/1-hour algorithm?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Discharge: NSTEMI is ruled out"
+        },
+        {
+          "key": "B",
+          "text": "Repeat hs-cTnT at 1 hour"
+        },
+        {
+          "key": "C",
+          "text": "Admit as NSTEMI"
+        },
+        {
+          "key": "D",
+          "text": "Coronary angiography within 24 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A value below 5 is the very-low single-sample rule-out. But it applies only when the pain began more than 3 hours ago; at 1 hour, troponin may not have risen yet."
+            }
+          ],
+          "C": [
+            {
+              "text": "A low value cannot rule in. Rule-in needs 52 ng/L or more, or a rise of 5 or more in the first hour."
+            }
+          ],
+          "D": [
+            {
+              "text": "Early angiography is for high-risk NSTE-ACS. Nothing here is high risk yet."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "She is an "
+          },
+          {
+            "text": "early presenter",
+            "bold": true
+          },
+          {
+            "text": ": the single very-low rule-out does not apply within 3 hours of pain. Take the "
+          },
+          {
+            "text": "1-hour sample",
+            "bold": true
+          },
+          {
+            "text": ". If it is still under 12 with a change under 3, she is ruled out."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Very low once rules out only after 3 hours of pain."
+            }
+          ],
+          [
+            {
+              "text": "0/1-hour hs-cTnT: 5, 12, 3 out; 52, 5 in."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Only if the pain began more than 3 hours ago."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: early presenter."
+            }
+          ],
+          "C": [
+            {
+              "text": "Rule-in needs 52 or a change of 5."
+            }
+          ],
+          "D": [
+            {
+              "text": "For high-risk patients."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nste-acs",
+        "troponin"
+      ],
+      "teaches": [
+        "b-nste-01h",
+        "b-nste-early-pearl"
+      ]
+    },
+    {
+      "id": "q-nste-ckd",
+      "stem": [
+        {
+          "text": "A 66-year-old man on haemodialysis has 30 minutes of atypical chest discomfort that has now settled. ECG is unchanged from last month. hs-cTnT is 44 ng/L at 0 hours and 45 ng/L at 1 hour. How do you read the troponin?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "NSTEMI: the level is raised"
+        },
+        {
+          "key": "B",
+          "text": "A stable raised value: likely chronic myocardial injury; repeat and judge clinically"
+        },
+        {
+          "key": "C",
+          "text": "Troponin is meaningless on dialysis; ignore it"
+        },
+        {
+          "key": "D",
+          "text": "Unstable angina"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The level is above the 99th percentile, which is tempting. But an infarct needs a rise or fall, and a change of 1 ng/L is none."
+            }
+          ],
+          "C": [
+            {
+              "text": "Troponin still works in CKD; infarcts are common in these patients. Ignoring it would miss them. It is the change that matters."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unstable angina means a normal troponin with ischaemic pain. His troponin is raised, and the pain is atypical."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A raised but "
+          },
+          {
+            "text": "flat",
+            "bold": true
+          },
+          {
+            "text": " troponin on dialysis fits "
+          },
+          {
+            "text": "chronic myocardial injury",
+            "bold": true
+          },
+          {
+            "text": ". The 0/1-hour rule-out is not met, so he is in the observe zone: repeat at 3 hours and weigh the clinical picture. A clear rise or fall would make it acute."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "In CKD, read the delta, not the level."
+            }
+          ],
+          [
+            {
+              "text": "Flat and raised: chronic injury. Rising or falling: acute."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Needs a dynamic change."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: stable value, observe."
+            }
+          ],
+          "C": [
+            {
+              "text": "Troponin keeps its value; read the change."
+            }
+          ],
+          "D": [
+            {
+              "text": "Troponin is normal in unstable angina."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "Fourth Universal Definition of Myocardial Infarction (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nste-acs",
+        "troponin",
+        "ckd"
+      ],
+      "teaches": [
+        "b-nste-ckd-trap"
+      ]
+    },
+    {
+      "id": "q-nste-timi",
+      "stem": [
+        {
+          "text": "A 67-year-old man takes aspirin daily for a coronary stent placed 3 years ago. He has had two episodes of rest pain today. ECG and troponin are normal. He has hypertension only. What is his TIMI risk score?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Counting only age and the stent misses two items: aspirin in the last 7 days and two anginal episodes in 24 hours."
+            }
+          ],
+          "B": [
+            {
+              "text": "Easy to miss one of the four. Age, known coronary disease, aspirin and two episodes each score."
+            }
+          ],
+          "D": [
+            {
+              "text": "Risk factors score only when there are three or more; hypertension alone does not count."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Age 65 or over (1), known coronary disease (1), aspirin in the last 7 days (1), two or more episodes in 24 hours (1). One risk factor, normal ECG and normal markers score nothing: "
+          },
+          {
+            "text": "TIMI 4",
+            "bold": true
+          },
+          {
+            "text": ", intermediate risk."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "AMERICA: Age, Markers, ECG, Risk factors (three), Ischaemia (two episodes), CAD, Aspirin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Undercount."
+            }
+          ],
+          "B": [
+            {
+              "text": "Undercount by one."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Counts a single risk factor."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "Antman EM et al. TIMI risk score for UA/NSTEMI. JAMA 2000"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nste-acs",
+        "risk"
+      ],
+      "teaches": [
+        "b-nste-timi"
+      ]
+    },
+    {
+      "id": "q-nste-grace",
+      "stem": [
+        {
+          "text": "A 72-year-old woman has NSTEMI ruled in on the 0/1-hour algorithm. She is pain-free and haemodynamically stable on the ward. Her GRACE score is 158. When should she have coronary angiography under ESC 2023?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Within 2 hours"
+        },
+        {
+          "key": "B",
+          "text": "Within 24 hours"
+        },
+        {
+          "key": "C",
+          "text": "Before discharge, with no time target"
+        },
+        {
+          "key": "D",
+          "text": "Only if a stress test is positive"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Immediate angiography sounds safest for a confirmed infarct, but it is kept for very high risk: shock, refractory pain, arrhythmia or acute heart failure. She has none."
+            }
+          ],
+          "C": [
+            {
+              "text": "An in-hospital invasive approach suits patients at lower risk. A GRACE score above 140 and a confirmed NSTEMI make her high risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "A stress test first is the selective approach for low-risk patients without a troponin rise."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A confirmed NSTEMI and a "
+          },
+          {
+            "text": "GRACE score above 140",
+            "bold": true
+          },
+          {
+            "text": " are high-risk criteria: an "
+          },
+          {
+            "text": "early invasive strategy within 24 hours",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Very high: 2 hours. High: 24 hours. Low: test first."
+            }
+          ],
+          [
+            {
+              "text": "GRACE 140 is the line."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Very high risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: high risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lower risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "Low risk, selective approach."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA ACS guideline"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nste-acs",
+        "risk",
+        "invasive"
+      ],
+      "teaches": [
+        "b-nste-grace",
+        "b-nste-timing"
+      ]
+    },
+    {
+      "id": "q-nste-immediate",
+      "stem": [
+        {
+          "text": "A 64-year-old man with NSTEMI has recurrent chest pain with 2 mm ST depression despite IV nitrate and beta-blocker. BP is 100/70 mmHg. The cath lab is in the same hospital. What is the next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Add IV morphine and reassess in the morning"
+        },
+        {
+          "key": "B",
+          "text": "Fibrinolysis"
+        },
+        {
+          "key": "C",
+          "text": "Immediate angiography, within 2 hours"
+        },
+        {
+          "key": "D",
+          "text": "Angiography within 24 hours"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "More analgesia treats the symptom but not the artery. Pain that returns despite full medical treatment is very high risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Fibrinolysis opens occluded arteries in STEMI; in NSTE-ACS it gives no benefit and adds bleeding."
+            }
+          ],
+          "D": [
+            {
+              "text": "A 24-hour window is for high-risk patients who are stable. Refractory pain moves him to the very-high-risk tier."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Refractory ischaemia despite medical treatment",
+            "bold": true
+          },
+          {
+            "text": " is a very-high-risk criterion: "
+          },
+          {
+            "text": "immediate invasive strategy",
+            "bold": true
+          },
+          {
+            "text": ", within 2 hours, as for STEMI."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "NSTE-ACS that will not settle is treated like STEMI."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Delays the needed angiography."
+            }
+          ],
+          "B": [
+            {
+              "text": "No role in NSTE-ACS."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: very high risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "For stable high-risk patients."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA ACS guideline"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nste-acs",
+        "invasive"
+      ],
+      "teaches": [
+        "b-nste-timing"
+      ]
+    },
+    {
+      "id": "q-nste-pretreat",
+      "stem": [
+        {
+          "text": "A 55-year-old man has NSTEMI and is stable. Angiography is planned in 6 hours. He has received aspirin and enoxaparin. Which further antiplatelet step fits ESC 2023?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Prasugrel 60 mg now"
+        },
+        {
+          "key": "B",
+          "text": "Ticagrelor 180 mg now, routinely"
+        },
+        {
+          "key": "C",
+          "text": "Give the P2Y12 inhibitor at angiography, once the anatomy is known"
+        },
+        {
+          "key": "D",
+          "text": "Start a glycoprotein IIb/IIIa infusion now"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Prasugrel is the preferred P2Y12 inhibitor for PCI in NSTE-ACS, so giving it early feels efficient. But loaded before angiography it doubled major bleeding without benefit (ACCOAST)."
+            }
+          ],
+          "B": [
+            {
+              "text": "Loading at first contact is routine in STEMI and was common practice. In NSTE-ACS with angiography inside 24 hours, ESC 2023 advises against routine pre-treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "IIb/IIIa inhibitors are potent, but upstream use adds bleeding; they are for bail-out in the cath lab."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With angiography within 24 hours, "
+          },
+          {
+            "text": "hold the P2Y12 inhibitor until the anatomy is known",
+            "bold": true
+          },
+          {
+            "text": ". Some patients will need CABG and some have no coronary disease; loading them only adds bleeding or delays surgery."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Early cath lab: no routine pre-load."
+            }
+          ],
+          [
+            {
+              "text": "Prasugrel only once the anatomy is seen."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Harm in ACCOAST."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not routine before early angiography."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Bail-out only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "Montalescot G et al. ACCOAST. N Engl J Med 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nste-acs",
+        "antiplatelets"
+      ],
+      "teaches": [
+        "b-nste-pretreat"
+      ]
+    },
+    {
+      "id": "q-nste-fonda",
+      "stem": [
+        {
+          "text": "A 74-year-old woman with NSTEMI is stable. Angiography is not possible for 3 days. Her eGFR is 45 mL/min/1.73 m². Which anticoagulant does ESC 2023 favour for her stay on the ward?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Fondaparinux 2.5 mg subcutaneously once daily"
+        },
+        {
+          "key": "B",
+          "text": "Unfractionated heparin infusion for 3 days"
+        },
+        {
+          "key": "C",
+          "text": "Warfarin"
+        },
+        {
+          "key": "D",
+          "text": "No anticoagulant until angiography"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Heparin is the default in the cath lab, so it feels standard. But days of infusion need monitoring and bleed more than fondaparinux."
+            }
+          ],
+          "C": [
+            {
+              "text": "Oral anticoagulants are for AF or other indications, not for the acute treatment of ACS."
+            }
+          ],
+          "D": [
+            {
+              "text": "Every patient with ACS gets a parenteral anticoagulant at diagnosis; waiting leaves the thrombus untreated."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "When angiography is not early, "
+          },
+          {
+            "text": "fondaparinux",
+            "bold": true
+          },
+          {
+            "text": " is preferred: as effective as enoxaparin with about "
+          },
+          {
+            "text": "half the major bleeding",
+            "bold": true
+          },
+          {
+            "text": " (OASIS-5). Her eGFR is above 20, so it can be used. If she goes to PCI, she gets a "
+          },
+          {
+            "text": "heparin bolus",
+            "bold": true
+          },
+          {
+            "text": " to prevent catheter thrombosis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Waiting on the ward: fondaparinux. In the cath lab: add heparin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Cath lab default; not for days on the ward."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not an ACS treatment."
+            }
+          ],
+          "D": [
+            {
+              "text": "All patients need one."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "OASIS-5 Investigators. N Engl J Med 2006"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nste-acs",
+        "anticoagulants"
+      ],
+      "teaches": [
+        "b-nste-anticoag",
+        "b-nste-fonda-pearl"
+      ]
+    },
+    {
+      "id": "q-nste-minoca",
+      "stem": [
+        {
+          "text": "A 41-year-old woman has chest pain, a troponin rise and fall, and T inversion in V2 to V4. Angiography shows smooth coronary arteries with no stenosis. What is the most useful next test?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Exercise treadmill test"
+        },
+        {
+          "key": "B",
+          "text": "Cardiac MRI"
+        },
+        {
+          "key": "C",
+          "text": "Repeat coronary angiography in 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Holter monitoring"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A stress test looks for flow-limiting stenoses, and she has none. It would not find the cause of her infarct."
+            }
+          ],
+          "C": [
+            {
+              "text": "A repeat angiogram may be used in suspected SCAD, but on its own it does not tell infarct from myocarditis or Takotsubo."
+            }
+          ],
+          "D": [
+            {
+              "text": "Holter looks for arrhythmia; it does not show the myocardium."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is a "
+          },
+          {
+            "text": "working diagnosis of MINOCA",
+            "bold": true
+          },
+          {
+            "text": ". "
+          },
+          {
+            "text": "Cardiac MRI",
+            "bold": true
+          },
+          {
+            "text": " separates infarction (subendocardial enhancement), myocarditis (mid-wall or epicardial enhancement) and Takotsubo (oedema with apical ballooning, no enhancement), and the treatment follows the cause."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Normal arteries, raised troponin: get the MRI."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Finds stenoses, not causes."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not the first test."
+            }
+          ],
+          "D": [
+            {
+              "text": "Finds arrhythmia only."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nste-acs",
+        "minoca"
+      ],
+      "teaches": [
+        "b-nste-minoca",
+        "b-nste-cmr-pearl"
+      ]
+    },
+    {
+      "id": "q-nste-scad",
+      "stem": [
+        {
+          "text": "A 34-year-old woman, 3 weeks after delivery, has chest pain and a troponin rise. She is stable with no ongoing pain. Angiography shows a long, smooth narrowing of the mid LAD with good flow. What is the best management?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "PCI with a long drug-eluting stent"
+        },
+        {
+          "key": "B",
+          "text": "Fibrinolysis"
+        },
+        {
+          "key": "C",
+          "text": "Conservative medical management with close observation"
+        },
+        {
+          "key": "D",
+          "text": "Urgent CABG"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A narrowed LAD invites a stent, but this is a dissection, not a plaque. Wiring and stenting a torn wall can spread the tear, and most heal on their own."
+            }
+          ],
+          "B": [
+            {
+              "text": "Lysis can extend the intramural haematoma; it has no place in SCAD."
+            }
+          ],
+          "D": [
+            {
+              "text": "Surgery is kept for left main involvement, shock or ongoing ischaemia that PCI cannot handle; she is stable with good flow."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A young peripartum woman with a long smooth narrowing is "
+          },
+          {
+            "text": "SCAD",
+            "bold": true
+          },
+          {
+            "text": " until shown otherwise. In a stable patient with good flow, "
+          },
+          {
+            "text": "conservative care",
+            "bold": true
+          },
+          {
+            "text": " is best: most dissections heal within weeks."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Young woman, peripartum, smooth narrowing: SCAD. Leave it alone if stable."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Risks extending the dissection."
+            }
+          ],
+          "B": [
+            {
+              "text": "Contraindicated."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "For left main or failed PCI."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Non-ST-Segment Elevation Acute Coronary Syndrome"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nste-acs",
+        "scad"
+      ],
+      "teaches": [
+        "b-nste-scad-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nste-ua-vs-nstemi",
+      "front": "Unstable angina vs NSTEMI?",
+      "back": "Both: ischaemia without persistent ST elevation. NSTEMI has a troponin rise or fall above the 99th percentile; unstable angina does not.",
+      "sourceBlockId": "b-nste-definitions",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-ua-forms",
+      "front": "Three forms of unstable angina?",
+      "back": "Rest angina (usually over 20 minutes), severe new-onset angina, crescendo angina. Also angina after a recent MI.",
+      "sourceBlockId": "b-nste-presentation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-avr",
+      "front": "ST depression in 6 or more leads with ST elevation in aVR suggests?",
+      "back": "Left main or three-vessel disease, especially with hypotension.",
+      "sourceBlockId": "b-nste-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-normal-ecg",
+      "front": "Does a normal ECG exclude NSTE-ACS?",
+      "back": "No. About a third have a normal ECG; repeat it, add V7 to V9, and use troponin.",
+      "sourceBlockId": "b-nste-ecg-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-nste-01h-out",
+      "front": "hs-cTnT 0/1-hour rule-out?",
+      "back": "0 h below 5 ng/L if pain began over 3 hours ago, or 0 h below 12 with a 1-hour change under 3.",
+      "sourceBlockId": "b-nste-01h",
+      "kind": "manual",
+      "sourcePart": "r-ruleout"
+    },
+    {
+      "id": "c-nste-01h-in",
+      "front": "hs-cTnT 0/1-hour rule-in?",
+      "back": "0 h 52 ng/L or more, or a 1-hour change of 5 or more.",
+      "sourceBlockId": "b-nste-01h",
+      "kind": "manual",
+      "sourcePart": "r-rulein"
+    },
+    {
+      "id": "c-nste-early",
+      "front": "When does a single very-low troponin not rule out MI?",
+      "back": "When the pain began less than 3 hours ago: take the 1-hour sample.",
+      "sourceBlockId": "b-nste-early-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-nste-ckd",
+      "front": "Raised troponin in CKD: how to read it?",
+      "back": "By the change. Flat and raised means chronic injury; a rise or fall with ischaemia means acute MI.",
+      "sourceBlockId": "b-nste-ckd-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-grace-items",
+      "front": "The eight GRACE items?",
+      "back": "Age, heart rate, systolic BP, creatinine, Killip class, cardiac arrest at admission, ST deviation, raised troponin. Above 140 is high risk.",
+      "sourceBlockId": "b-nste-grace",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-timi",
+      "front": "TIMI risk score items (AMERICA)?",
+      "back": "Age 65 or over, Markers, ECG ST deviation 0.5 mm, Risk factors three or more, Ischaemia two episodes in 24 h, CAD known, Aspirin in 7 days.",
+      "sourceBlockId": "b-nste-timi-mnemonic",
+      "kind": "auto"
+    },
+    {
+      "id": "c-nste-immediate",
+      "front": "Criteria for immediate (2-hour) angiography in NSTE-ACS?",
+      "back": "Shock or instability, refractory pain, life-threatening arrhythmia, mechanical complication, acute heart failure from ischaemia, recurrent dynamic or intermittent ST elevation.",
+      "sourceBlockId": "b-nste-timing",
+      "kind": "manual",
+      "sourcePart": "r-immediate"
+    },
+    {
+      "id": "c-nste-early-inv",
+      "front": "Criteria for early (24-hour) angiography?",
+      "back": "Confirmed NSTEMI, dynamic ST or T change, transient ST elevation, GRACE above 140.",
+      "sourceBlockId": "b-nste-timing",
+      "kind": "manual",
+      "sourcePart": "r-early"
+    },
+    {
+      "id": "c-nste-heart-team",
+      "front": "Who decides PCI or CABG with left main or multivessel disease?",
+      "back": "The Heart Team; CABG is favoured for left main or multivessel disease, especially with diabetes.",
+      "sourceBlockId": "b-nste-revasc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-pretreat",
+      "front": "P2Y12 pre-treatment before angiography within 24 hours?",
+      "back": "Not routinely (ESC 2023). Give it in the cath lab once the anatomy is known.",
+      "sourceBlockId": "b-nste-pretreat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-no",
+      "front": "Three STEMI-style drugs that harm in NSTE-ACS?",
+      "back": "Fibrinolysis, prasugrel before the anatomy is known (ACCOAST), upstream IIb/IIIa inhibitors.",
+      "sourceBlockId": "b-nste-lysis-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-fonda",
+      "front": "Why fondaparinux when angiography is not early, and its catch?",
+      "back": "Same efficacy as enoxaparin, about half the major bleeding (OASIS-5). Catheter thrombosis: give a heparin bolus at PCI.",
+      "sourceBlockId": "b-nste-fonda-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-nste-af",
+      "front": "ACS with AF after PCI: the default regimen?",
+      "back": "OAC (DOAC) plus aspirin plus clopidogrel up to 1 week, then OAC plus clopidogrel to 12 months, then OAC alone.",
+      "sourceBlockId": "b-nste-af",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-minoca-def",
+      "front": "Criteria for MINOCA?",
+      "back": "MI by the universal definition, no stenosis of 50% or more in a major epicardial artery, and no other obvious cause.",
+      "sourceBlockId": "b-nste-minoca",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nste-cmr",
+      "front": "The key test in MINOCA?",
+      "back": "Cardiac MRI: subendocardial enhancement is infarct, mid-wall or epicardial is myocarditis, oedema without enhancement is Takotsubo.",
+      "sourceBlockId": "b-nste-cmr-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-nste-spasm",
+      "front": "Treatment of coronary spasm?",
+      "back": "Calcium channel blocker and nitrate; stop smoking; avoid a beta-blocker alone.",
+      "sourceBlockId": "b-nste-minoca-causes",
+      "kind": "manual",
+      "sourcePart": "r-spasm"
+    },
+    {
+      "id": "c-nste-scad",
+      "front": "SCAD in a stable patient with good flow: management?",
+      "back": "Conservative. Most dissections heal; PCI can extend the tear. No fibrinolysis.",
+      "sourceBlockId": "b-nste-scad-trap",
+      "kind": "manual"
+    }
+  ]
+}

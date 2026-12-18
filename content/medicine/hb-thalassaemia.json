@@ -1,0 +1,1317 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hb-thalassaemia",
+    "title": "Thalassaemias, HbE and methaemoglobinaemia",
+    "book": "harrisons-21e",
+    "chapter": 98,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Thalassaemia",
+      "Thalassemia",
+      "Beta-thalassaemia major",
+      "Thalassaemia trait",
+      "HbE",
+      "HbH disease",
+      "Iron chelation",
+      "Methaemoglobinaemia",
+      "Methemoglobinemia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 754,
+      "to": 765
+    },
+    "guidelines": [
+      "TIF Guidelines for the Management of Transfusion Dependent Thalassaemia, 4th edition 2021",
+      "TIF Guidelines for the Management of Non-Transfusion-Dependent beta-Thalassaemia, 3rd edition 2023",
+      "National Health Mission: Prevention and Control of Haemoglobinopathies in India, guidelines 2016",
+      "ICMR multicentre study on haemoglobinopathies (Mohanty 2013; Colah 2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-hbt-trait",
+    "q-hbt-methb"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hbt-genetics",
+      "level": 1,
+      "text": "Thalassaemia: too little of one chain",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-mechanism",
+      "content": [
+        {
+          "text": "In thalassaemia the globin is normal but there is too little of one chain. The harm comes less from the shortage than from "
+        },
+        {
+          "text": "the unmatched partner chain",
+          "bold": true
+        },
+        {
+          "text": ". In beta-thalassaemia, spare alpha chains cannot form tetramers; they precipitate inside red cell precursors, which die in the marrow ("
+        },
+        {
+          "text": "ineffective erythropoiesis",
+          "bold": true
+        },
+        {
+          "text": "), and the few cells that escape are destroyed early in the spleen. The marrow expands in response, deforming the skull and face and widening the bones, and the anaemia switches off hepcidin, so the gut absorbs too much iron even without transfusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-beta-genes",
+      "content": [
+        {
+          "text": "Beta-thalassaemia comes mostly from point mutations",
+          "bold": true
+        },
+        {
+          "text": ", more than 300 of them. A beta0 allele makes no beta chain; a beta+ allele makes some. In India five mutations account for most alleles, led by IVS1-5 (G to C). Two faulty genes give beta-thalassaemia major or intermedia; one gives the trait."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hbt-alpha-table",
+      "caption": "The four alpha-thalassaemia states (normal is four working genes)",
+      "rowHeaders": true,
+      "columns": [
+        "Genes working",
+        "Name",
+        "What it looks like"
+      ],
+      "rows": [
+        {
+          "id": "r-a3",
+          "cells": [
+            [
+              {
+                "text": "3 of 4 (-α/αα)"
+              }
+            ],
+            [
+              {
+                "text": "Silent carrier"
+              }
+            ],
+            [
+              {
+                "text": "Normal blood count, at most slightly low MCV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a2",
+          "cells": [
+            [
+              {
+                "text": "2 of 4 (-α/-α or --/αα)"
+              }
+            ],
+            [
+              {
+                "text": "Alpha-thalassaemia trait"
+              }
+            ],
+            [
+              {
+                "text": "Low MCV and MCH, normal or near-normal haemoglobin, normal HbA2; diagnosed by DNA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a1",
+          "cells": [
+            [
+              {
+                "text": "1 of 4 (--/-α)"
+              }
+            ],
+            [
+              {
+                "text": "HbH disease",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Moderate haemolytic anaemia, splenomegaly; beta-chain tetramers (HbH, β4) seen as golf-ball inclusions on supravital stain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-a0",
+          "cells": [
+            [
+              {
+                "text": "0 of 4 (--/--)"
+              }
+            ],
+            [
+              {
+                "text": "Hb Bart's hydrops fetalis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Gamma-chain tetramers (Bart's, γ4) cannot release oxygen: hydrops and death in utero without intrauterine transfusion"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hbt-hbh-inclusions",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "7658cb3695fec97c80dd645d62eb4f850cef7f22d96480795923373d4fcd0f21",
+        "width": 738,
+        "height": 500
+      },
+      "alt": "Blood film stained with brilliant cresyl blue: many blue-grey red cells, and one red cell (red arrow) filled with fine, evenly spaced dark-blue dots, like a golf ball.",
+      "caption": "HbH inclusions: after incubation with brilliant cresyl blue, the beta-4 tetramers precipitate as fine, evenly spaced dots that make the cell look like a golf ball. Finding them points to HbH disease, with three of four alpha genes not working.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Brilliant cresyl blue stain showing golf-ball HbH inclusion bodies in alpha-thalassaemia (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11872431/",
+        "licence": "cc-by-4.0",
+        "credit": "Stain: Hematol Transfus Cell Ther 2025;47(1):103739, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-alpha-cis",
+      "content": [
+        {
+          "text": "Alpha-thalassaemia comes mostly from deletions.",
+          "bold": true
+        },
+        {
+          "text": " Where the two-gene deletion on one chromosome (--/αα, the cis form) is common, as in South-East Asia and parts of the Mediterranean, two carriers can have a hydropic baby. In India and Africa the single-gene deletion (-α) is common, so trait is usually -α/-α (trans), and HbH disease and hydrops are rare."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbt-q-hbh",
+      "questionId": "q-hbt-hbh"
+    },
+    {
+      "type": "heading",
+      "id": "h-hbt-beta",
+      "level": 1,
+      "text": "Beta-thalassaemia: carriers, major and the spectrum between",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-trait",
+      "content": [
+        {
+          "text": "Beta-thalassaemia trait",
+          "bold": true
+        },
+        {
+          "text": " is a well person with a haemoglobin that is normal or slightly low, a "
+        },
+        {
+          "text": "low MCV (often 60 to 70 fL) and MCH, and a red cell count that is normal or high",
+          "bold": true
+        },
+        {
+          "text": ", often above 5 million/µL. The smear shows microcytes, target cells and basophilic stippling. "
+        },
+        {
+          "text": "HbA2 above 3.5% on HPLC confirms the trait.",
+          "bold": true
+        },
+        {
+          "text": " Ferritin is normal."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hbt-mentzer",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Mentzer index",
+          "bold": true
+        },
+        {
+          "text": " (MCV divided by red cell count in millions/µL) is a quick bedside sort: "
+        },
+        {
+          "text": "under 13 favours thalassaemia trait, over 13 favours iron deficiency",
+          "bold": true
+        },
+        {
+          "text": ". It is a screening clue, not a diagnosis; HPLC and ferritin decide."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hbt-iron-trap",
+      "title": "Where people go wrong: iron for every small red cell",
+      "content": [
+        {
+          "text": "Do not give iron to a microcytic patient until the ferritin is known.",
+          "bold": true
+        },
+        {
+          "text": " Thalassaemia carriers given iron for years gain nothing and load iron. The opposite error also happens: "
+        },
+        {
+          "text": "iron deficiency lowers HbA2",
+          "bold": true
+        },
+        {
+          "text": ", so a carrier who is also iron deficient can show a normal HbA2. Correct the iron, then repeat the HPLC before calling them a non-carrier, especially in pregnancy screening."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbt-q-trait",
+      "questionId": "q-hbt-trait"
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-major",
+      "content": [
+        {
+          "text": "Beta-thalassaemia major",
+          "bold": true
+        },
+        {
+          "text": " presents between 6 months and 2 years with pallor, poor feeding and growth, and a large liver and spleen. Untreated, marrow expansion gives frontal bossing and a prominent maxilla (thalassaemic facies) and a hair-on-end skull X-ray. The smear shows severe microcytosis, target cells, nucleated red cells and fragments. "
+        },
+        {
+          "text": "HPLC shows mostly HbF, with no HbA in beta0/beta0",
+          "bold": true
+        },
+        {
+          "text": ", and raised HbA2. Without transfusion most children die in the first decade."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hbt-skull-xray",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bff3f75186d9a52c36c13689128f41f997eaeb54cc2cc32aec29b6dc16571b45",
+        "width": 750,
+        "height": 769
+      },
+      "alt": "Lateral skull X-ray: the frontal and parietal bones of the vault are thickened, with fine vertical striations running outward like bristles across the widened bone (white and blue arrows).",
+      "caption": "Hair-on-end skull in beta-thalassaemia: expanding marrow widens the space between the skull tables and the bony struts line up like bristles. It is the mark of an under-transfused child, rarely seen where transfusion starts early.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Lateral skull X-ray with a hair-on-end appearance in beta-thalassaemia (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11299045/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2024;16(7):e63945, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-tdt",
+      "content": [
+        {
+          "text": "Today the disease is sorted by need, not by the old labels. "
+        },
+        {
+          "text": "Transfusion-dependent thalassaemia (TDT)",
+          "bold": true
+        },
+        {
+          "text": " needs regular blood for life: beta-thalassaemia major and severe HbE/beta-thalassaemia. "
+        },
+        {
+          "text": "Non-transfusion-dependent thalassaemia (NTDT)",
+          "bold": true
+        },
+        {
+          "text": ", which includes thalassaemia intermedia, HbH disease and mild HbE/beta-thalassaemia, needs blood only at times (infection, pregnancy, surgery). NTDT patients still load iron from the gut, and they get extramedullary haematopoiesis masses, leg ulcers, gallstones, pulmonary hypertension and venous thrombosis, especially after splenectomy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-hbe",
+      "content": [
+        {
+          "text": "HbE",
+          "bold": true
+        },
+        {
+          "text": " (glutamic acid to lysine at beta 26) is both a variant and a thalassaemia: the mutation creates a splice site that cuts how much beta chain is made. HbE trait and HbEE are mild, with microcytosis and target cells. "
+        },
+        {
+          "text": "HbE/beta-thalassaemia",
+          "bold": true
+        },
+        {
+          "text": " ranges from mild to transfusion-dependent, and is the commonest severe thalassaemia in eastern and north-eastern India and South-East Asia."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hbt-india",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "3% of Indians carry beta-thalassaemia",
+          "bold": true
+        },
+        {
+          "text": ", with pockets of 5 to 17% in communities such as Sindhis, Punjabis, Gujaratis (Kutchi Bhanushali, Lohana), Bengalis and some tribal groups; the ICMR six-city study of 56,780 people found 2.8% overall (1.5 to 4% by city) and HbE trait in about a quarter of people screened in Dibrugarh, Assam. National guidelines estimate 10,000 to 15,000 children born with thalassaemia major each year. They advise carrier screening by HPLC in pregnancy (with partner testing if positive), in college students and before marriage, and prenatal diagnosis by chorionic villus sampling at 10 to 12 weeks when both partners carry. The Thalassemia Bal Sewa Yojana, funded by Coal India, pays for matched sibling stem cell transplants in children from poor families."
+        }
+      ],
+      "sources": [
+        "National Health Mission: Prevention and Control of Haemoglobinopathies in India, guidelines 2016",
+        "ICMR six-city study: Mohanty D et al., J Community Genet 2013;4:33-42", "Colah R et al., Burden of thalassemia in India, Pediatr Hematol Oncol J 2017",
+        "Ministry of Health and Family Welfare: Thalassemia Bal Sewa Yojana"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hbt-treat",
+      "level": 1,
+      "text": "Treating thalassaemia: blood, chelation and cure",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-transfuse",
+      "content": [
+        {
+          "text": "The Thalassaemia International Federation guideline (TIF 2021, 4th edition) sets the transfusion plan for TDT. "
+        },
+        {
+          "text": "Start regular transfusion when a confirmed diagnosis comes with a haemoglobin below 7 g/dL on two occasions two weeks apart",
+          "bold": true
+        },
+        {
+          "text": ", or with a higher haemoglobin when there is poor growth, facial or bone changes, or a large spleen. "
+        },
+        {
+          "text": "Keep the pre-transfusion haemoglobin at 9.5 to 10.5 g/dL",
+          "bold": true
+        },
+        {
+          "text": " (11 to 12 g/dL with heart disease), transfusing every 2 to 5 weeks, with the post-transfusion level not above 14 to 15 g/dL. This target suppresses the marrow and its expansion without adding more iron than needed. Use leucoreduced red cells matched at least for ABO, Rh (C, c, D, E, e) and Kell, and extend phenotyping before the first transfusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-iron",
+      "content": [
+        {
+          "text": "Every unit carries about 200 to 250 mg of iron, and the body has no way to excrete it. Free iron damages the "
+        },
+        {
+          "text": "heart (the leading cause of death), the liver and the endocrine glands",
+          "bold": true
+        },
+        {
+          "text": " (diabetes, hypogonadism, hypothyroidism, short stature). Start chelation after about 10 to 20 transfusions or when serum ferritin rises above 1,000 µg/L. Follow ferritin every 3 months, liver iron by MRI yearly, and **cardiac MRI T2* yearly from about age 10: a T2* below 20 ms means iron in the heart, and below 10 ms a high risk of heart failure**."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hbt-chelators",
+      "caption": "The three iron chelators",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How given",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-dfx",
+          "cells": [
+            [
+              {
+                "text": "Deferasirox",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "By mouth once a day (film-coated tablet about 14 to 28 mg/kg)"
+              }
+            ],
+            [
+              {
+                "text": "Rising creatinine, proteinuria, raised liver enzymes, GI upset"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dfp",
+          "cells": [
+            [
+              {
+                "text": "Deferiprone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "By mouth three times a day (75 to 100 mg/kg/day)"
+              }
+            ],
+            [
+              {
+                "text": "Agranulocytosis: weekly neutrophil count",
+                "bold": true
+              },
+              {
+                "text": "; arthropathy; best at clearing cardiac iron"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dfo",
+          "cells": [
+            [
+              {
+                "text": "Desferrioxamine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Subcutaneous infusion over 8 to 12 hours, 5 to 7 nights a week (20 to 60 mg/kg)"
+              }
+            ],
+            [
+              {
+                "text": "Hearing and vision loss, growth delay at high doses, Yersinia infection"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hbt-cardiac",
+      "content": [
+        {
+          "text": "Thalassaemia patients die of the heart.",
+          "bold": true
+        },
+        {
+          "text": " Heart failure from iron can reverse with intensive combined chelation (desferrioxamine with deferiprone), so a falling cardiac T2* is an emergency, not a note for next year."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbt-q-chelate",
+      "questionId": "q-hbt-chelate"
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-newer",
+      "content": [
+        {
+          "text": "Splenectomy is now kept for a spleen that raises the blood need (yearly red cell need above about 200 to 220 mL/kg), causes symptoms or risks rupture, done after age 5 with vaccines and penicillin cover, because it raises the risk of thrombosis and pulmonary hypertension. "
+        },
+        {
+          "text": "Luspatercept",
+          "bold": true
+        },
+        {
+          "text": ", an injection given every 3 weeks that traps ligands of the TGF-beta family and lets red cell precursors mature, cut transfusion needs by a third or more in about 70% of adults with TDT over some 12-week period, against about 30% on placebo (BELIEVE, 2020), and raised haemoglobin by 1 g/dL or more in most adults with NTDT (BEYOND). Hydroxyurea raises HbF in some NTDT patients, especially with HbE/beta-thalassaemia."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-cure",
+      "content": [
+        {
+          "text": "Allogeneic stem cell transplantation from an HLA-matched sibling cures about 90% of children",
+          "bold": true
+        },
+        {
+          "text": " transplanted early, before iron damages the liver, with the best results in young children with little iron (Pesaro class 1 and 2). Matched unrelated and half-matched family donors are used increasingly. Gene therapies (betibeglogene autotemcel, which adds a working beta gene, and exagamglogene autotemcel, which switches HbF back on) make most treated patients transfusion-free, but cost keeps them out of reach in India."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbt-q-start",
+      "questionId": "q-hbt-start"
+    },
+    {
+      "type": "heading",
+      "id": "h-hbt-methb",
+      "level": 1,
+      "text": "Methaemoglobinaemia and the variants that change colour or count",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-methb",
+      "content": [
+        {
+          "text": "Methaemoglobin holds iron in the ferric (Fe3+) state, which cannot carry oxygen and makes the other haems on the same molecule hold their oxygen tighter. Normally a red cell enzyme, "
+        },
+        {
+          "text": "cytochrome b5 reductase",
+          "bold": true
+        },
+        {
+          "text": ", keeps methaemoglobin below 1 to 2%. Most cases are "
+        },
+        {
+          "text": "acquired, from oxidant drugs and chemicals: dapsone, local anaesthetics (benzocaine, prilocaine, lidocaine sprays), nitrates and nitrites, primaquine, rasburicase, and aniline dyes",
+          "bold": true
+        },
+        {
+          "text": ". Infants given water from wells high in nitrate are at special risk. Rarer inherited forms are cytochrome b5 reductase deficiency and HbM variants."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-methb-clues",
+      "content": [
+        {
+          "text": "The clues: "
+        },
+        {
+          "text": "cyanosis that does not improve with oxygen",
+          "bold": true
+        },
+        {
+          "text": ", blood the colour of chocolate that stays brown in air, a normal arterial PO2 on the blood gas, and a pulse oximeter stuck near 85% whatever the true level (a saturation gap). "
+        },
+        {
+          "text": "Co-oximetry measures methaemoglobin and makes the diagnosis.",
+          "bold": true
+        },
+        {
+          "text": " Symptoms follow the level: cyanosis from about 15%, headache, breathlessness and fatigue from 20 to 30%, confusion from 30 to 50%, seizures and arrhythmia above 50%, and death above about 70%. Anaemia lowers the level a patient can tolerate."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hbt-methb-trap",
+      "title": "Where people go wrong: trusting the oximeter",
+      "content": [
+        {
+          "text": "A saturation of 85% that does not rise with oxygen, in a patient whose PO2 is normal, is not a lung problem.",
+          "bold": true
+        },
+        {
+          "text": " Check the drug list (dapsone, a recent topical anaesthetic before endoscopy, primaquine) and send a co-oximetry sample before escalating oxygen or intubating."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbt-q-methb",
+      "questionId": "q-hbt-methb"
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-methb-tx",
+      "content": [
+        {
+          "text": "Treatment: stop the agent and give oxygen. "
+        },
+        {
+          "text": "Give methylene blue 1 to 2 mg/kg IV over 5 minutes when the level is above about 20% with symptoms, or above 30% without",
+          "bold": true
+        },
+        {
+          "text": "; repeat once after an hour if needed. Methylene blue works through NADPH from the G6PD pathway, so "
+        },
+        {
+          "text": "in G6PD deficiency it fails and can cause haemolysis",
+          "bold": true
+        },
+        {
+          "text": ": use exchange transfusion, high-dose ascorbic acid or hyperbaric oxygen. It is also a monoamine oxidase inhibitor and can cause serotonin syndrome in patients on SSRIs."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hbt-methb-india",
+      "content": [
+        {
+          "text": "In India, methaemoglobinaemia is met most often with "
+        },
+        {
+          "text": "dapsone",
+          "bold": true
+        },
+        {
+          "text": ", used in multidrug therapy for leprosy and for skin disease, and with "
+        },
+        {
+          "text": "primaquine",
+          "bold": true
+        },
+        {
+          "text": " for vivax malaria, which also needs a G6PD test before its 14-day course. Nitrate-rich groundwater in parts of Rajasthan and other states is a cause in infants fed formula made with well water. Self-poisoning with nitrobenzene or aniline-containing agricultural products also presents with deep cyanosis."
+        }
+      ],
+      "sources": [
+        "National Leprosy Eradication Programme: multidrug therapy guidelines",
+        "National Center for Vector Borne Diseases Control: National Drug Policy on Malaria 2013 and treatment guidelines",
+        "Bureau of Indian Standards IS 10500:2012 (nitrate limit in drinking water)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hbt-q-mb",
+      "questionId": "q-hbt-mb-g6pd"
+    },
+    {
+      "type": "text",
+      "id": "b-hbt-other",
+      "content": [
+        {
+          "text": "Other variants change counts or colour. "
+        },
+        {
+          "text": "High-affinity haemoglobins",
+          "bold": true
+        },
+        {
+          "text": " release oxygen poorly, so the kidney makes more erythropoietin: a young person with "
+        },
+        {
+          "text": "familial erythrocytosis, normal EPO and a low P50",
+          "bold": true
+        },
+        {
+          "text": " has one until proved otherwise. "
+        },
+        {
+          "text": "Low-affinity haemoglobins",
+          "bold": true
+        },
+        {
+          "text": " give cyanosis with a mildly low haemoglobin and no harm. "
+        },
+        {
+          "text": "Unstable haemoglobins",
+          "bold": true
+        },
+        {
+          "text": " precipitate as Heinz bodies, giving haemolysis that worsens with oxidant drugs and fever. "
+        },
+        {
+          "text": "HbC",
+          "bold": true
+        },
+        {
+          "text": " (lysine at beta 6) forms crystals, with target cells and mild haemolysis; HbSC behaves as a mild sickle disease."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hbt-summary",
+      "points": [
+        {
+          "id": "p-mech",
+          "text": [
+            {
+              "text": "Thalassaemia: too little of one chain; the unmatched partner chain kills precursors (ineffective erythropoiesis); hepcidin falls and iron is absorbed."
+            }
+          ]
+        },
+        {
+          "id": "p-alpha",
+          "text": [
+            {
+              "text": "Alpha (deletions): 3 genes silent, 2 trait, 1 HbH (β4), 0 Bart's hydrops (γ4). India: mostly -α, so HbH and hydrops are rare."
+            }
+          ]
+        },
+        {
+          "id": "p-trait",
+          "text": [
+            {
+              "text": "Beta trait: low MCV, high red cell count, Mentzer under 13, HbA2 above 3.5%, normal ferritin. Iron deficiency hides a raised HbA2."
+            }
+          ]
+        },
+        {
+          "id": "p-major",
+          "text": [
+            {
+              "text": "Major: 6 to 24 months, hepatosplenomegaly, facies; HPLC mostly HbF; TDT versus NTDT by need."
+            }
+          ]
+        },
+        {
+          "id": "p-hbe",
+          "text": [
+            {
+              "text": "HbE: beta 26, a variant that behaves as thalassaemia; HbE/beta-thalassaemia is common in eastern and north-eastern India."
+            }
+          ]
+        },
+        {
+          "id": "p-tif",
+          "text": [
+            {
+              "text": "TIF 2021: start if Hb under 7 g/dL twice, or growth or bone changes; pre-transfusion 9.5 to 10.5 g/dL every 2 to 5 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-iron",
+          "text": [
+            {
+              "text": "Chelate after 10 to 20 transfusions or ferritin over 1,000; cardiac T2* under 20 ms is iron, under 10 ms high risk; deferiprone needs weekly neutrophils."
+            }
+          ]
+        },
+        {
+          "id": "p-cure",
+          "text": [
+            {
+              "text": "Matched sibling HSCT cures about 90% of young children; luspatercept cuts transfusion need."
+            }
+          ]
+        },
+        {
+          "id": "p-methb",
+          "text": [
+            {
+              "text": "Methaemoglobin: dapsone, local anaesthetics, nitrites; chocolate blood, oximeter near 85%, normal PO2; co-oximetry; methylene blue 1 to 2 mg/kg, not in G6PD deficiency."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hbt-hbh",
+      "stem": "A 30-year-old woman has moderate anaemia (Hb 8.6 g/dL), MCV 62 fL, splenomegaly and reticulocytes 6%. A brilliant cresyl blue stain shows many red cells with fine, evenly spread inclusions like a golf ball. How many working alpha genes does she most likely have?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One"
+        },
+        {
+          "key": "B",
+          "text": "Three"
+        },
+        {
+          "key": "C",
+          "text": "Two"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "One missing gene is the commonest alpha-thalassaemia in India, so it comes to mind, but a silent carrier has a normal blood count.",
+          "C": "Two missing genes give a low MCV, but the haemoglobin is near normal and there is no haemolysis or spleen.",
+          "D": "No alpha genes at all is Hb Bart's hydrops, which is fatal before birth without intrauterine transfusion."
+        },
+        "whyRight": "Golf-ball inclusions are precipitated HbH (four beta chains), and haemolytic anaemia with splenomegaly is HbH disease: one working alpha gene out of four (--/-α).",
+        "memoryCues": [
+          "Count down the genes: 3 silent, 2 trait, 1 HbH, 0 Bart's."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Silent carrier.",
+          "C": "Trait.",
+          "D": "Hydrops."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          },
+          {
+            "source": "TIF Guidelines for the Management of Non-Transfusion-Dependent beta-Thalassaemia, 3rd edition 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thalassaemia",
+        "alpha"
+      ],
+      "teaches": [
+        "b-hbt-alpha-table"
+      ]
+    },
+    {
+      "id": "q-hbt-trait",
+      "stem": "In an antenatal clinic, a 24-year-old has Hb 10.8 g/dL, MCV 64 fL, red cell count 5.6 million/µL and ferritin 48 µg/L. What is the most appropriate next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemoglobin HPLC, and test her partner if she is a carrier"
+        },
+        {
+          "key": "B",
+          "text": "Oral iron for three months, then repeat the count"
+        },
+        {
+          "key": "C",
+          "text": "Intravenous ferric carboxymaltose"
+        },
+        {
+          "key": "D",
+          "text": "Reassure; mild anaemia is normal in pregnancy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Microcytic anaemia in pregnancy is usually iron deficiency, so iron feels routine, but her ferritin is normal and her red cell count is high: the pattern of thalassaemia trait (Mentzer 11).",
+          "C": "IV iron is the modern answer for iron deficiency in pregnancy, but she is not iron deficient.",
+          "D": "Haemoglobin does fall a little in pregnancy, but an MCV of 64 fL is never physiological."
+        },
+        "whyRight": "Low MCV, high red cell count and normal ferritin point to beta-thalassaemia trait. HPLC confirms it with an HbA2 above 3.5%, and if positive her partner is tested at once so that prenatal diagnosis can be offered in time.",
+        "memoryCues": [
+          "Small cells, many of them, normal ferritin: think thalassaemia trait and test the partner."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Ferritin is normal.",
+          "C": "Not iron deficient.",
+          "D": "MCV 64 is abnormal."
+        },
+        "references": [
+          {
+            "source": "National Health Mission: Prevention and Control of Haemoglobinopathies in India, guidelines 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thalassaemia",
+        "screening",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-hbt-trait",
+        "b-hbt-mentzer"
+      ]
+    },
+    {
+      "id": "q-hbt-chelate",
+      "stem": "A 16-year-old with transfusion-dependent beta-thalassaemia takes deferasirox. Ferritin is 2,400 µg/L and cardiac MRI T2* is 8 ms; her heart function is normal. What is the best change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intensify to combined chelation with desferrioxamine and deferiprone"
+        },
+        {
+          "key": "B",
+          "text": "Continue the same dose and repeat MRI in a year"
+        },
+        {
+          "key": "C",
+          "text": "Reduce transfusions to a pre-transfusion haemoglobin of 7 g/dL"
+        },
+        {
+          "key": "D",
+          "text": "Splenectomy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Her heart still pumps normally, so it feels safe to wait, but a T2* below 10 ms means a high risk of heart failure within a year.",
+          "C": "Fewer transfusions do mean less iron, but letting the haemoglobin fall lets the marrow expand and the gut absorb more iron.",
+          "D": "Splenectomy can reduce blood need, but it does nothing for iron already in the heart."
+        },
+        "whyRight": "Cardiac T2* under 10 ms is severe cardiac siderosis. Intensify chelation now, usually combining desferrioxamine with deferiprone, which reaches cardiac iron well, while watching the neutrophil count weekly.",
+        "memoryCues": [
+          "T2* below 20 is iron; below 10 is danger."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unsafe delay.",
+          "C": "Undertransfusion harms.",
+          "D": "Does not treat heart iron."
+        },
+        "references": [
+          {
+            "source": "TIF Guidelines for the Management of Transfusion Dependent Thalassaemia, 4th edition 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thalassaemia",
+        "chelation"
+      ],
+      "teaches": [
+        "b-hbt-iron",
+        "b-hbt-chelators"
+      ]
+    },
+    {
+      "id": "q-hbt-start",
+      "stem": "A 10-month-old with HPLC-confirmed beta-thalassaemia major has Hb 6.4 g/dL and 6.6 g/dL two weeks apart, with poor weight gain. What transfusion plan does TIF 2021 advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Regular transfusion keeping pre-transfusion Hb at 9.5 to 10.5 g/dL"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse only when Hb falls below 5 g/dL"
+        },
+        {
+          "key": "C",
+          "text": "Transfuse to keep Hb at 14 g/dL at all times"
+        },
+        {
+          "key": "D",
+          "text": "Wait for a matched sibling transplant without transfusion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Avoiding transfusions sounds like it protects against iron overload, but low haemoglobin drives marrow expansion, bone deformity and gut iron absorption.",
+          "C": "More blood sounds like better suppression, but a high target adds iron without added benefit.",
+          "D": "Transplant is the cure, but a child cannot wait anaemic; transfusion and chelation keep the child fit for it."
+        },
+        "whyRight": "A confirmed diagnosis with Hb below 7 g/dL on two occasions, and poor growth, means regular transfusion. A pre-transfusion target of 9.5 to 10.5 g/dL suppresses the marrow while limiting iron.",
+        "memoryCues": [
+          "9.5 to 10.5 before each transfusion."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Allows marrow expansion.",
+          "C": "Excess iron.",
+          "D": "Unsafe wait."
+        },
+        "references": [
+          {
+            "source": "TIF Guidelines for the Management of Transfusion Dependent Thalassaemia, 4th edition 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thalassaemia",
+        "transfusion"
+      ],
+      "teaches": [
+        "b-hbt-transfuse"
+      ]
+    },
+    {
+      "id": "q-hbt-methb",
+      "stem": "A 35-year-old on dapsone for dermatitis herpetiformis is breathless and blue. SpO2 is 85% on room air and stays 85% on 10 L of oxygen. Arterial PO2 is 110 mmHg on oxygen. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methaemoglobinaemia"
+        },
+        {
+          "key": "B",
+          "text": "Pulmonary embolism"
+        },
+        {
+          "key": "C",
+          "text": "Carbon monoxide poisoning"
+        },
+        {
+          "key": "D",
+          "text": "Dapsone hypersensitivity pneumonitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sudden breathlessness with low saturation makes embolism feel likely, but the PO2 is high and the saturation does not respond to oxygen.",
+          "C": "Carbon monoxide also fools the oximeter, but it reads falsely normal or high, not stuck at 85%, and there is no exposure.",
+          "D": "Dapsone can cause a hypersensitivity syndrome, so the drug link fits, but pneumonitis lowers the PO2."
+        },
+        "whyRight": "Cyanosis, a saturation fixed near 85% despite oxygen and a normal PO2 (a saturation gap) on dapsone is methaemoglobinaemia. Co-oximetry confirms it, and methylene blue treats it if G6PD is normal.",
+        "memoryCues": [
+          "Blue with a normal PO2: think of the haemoglobin, not the lung."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "PO2 would be low.",
+          "C": "Oximeter reads high.",
+          "D": "PO2 would be low."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "methaemoglobinaemia",
+        "toxicology"
+      ],
+      "teaches": [
+        "b-hbt-methb",
+        "b-hbt-methb-clues"
+      ]
+    },
+    {
+      "id": "q-hbt-mb-g6pd",
+      "stem": "A 20-year-old with methaemoglobin of 38% after a nitrite exposure is given methylene blue. The level does not fall and he becomes jaundiced with dark urine. What is the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "G6PD deficiency"
+        },
+        {
+          "key": "B",
+          "text": "Cytochrome b5 reductase deficiency"
+        },
+        {
+          "key": "C",
+          "text": "The dose of methylene blue was too low"
+        },
+        {
+          "key": "D",
+          "text": "HbM variant"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This enzyme deficiency causes congenital methaemoglobinaemia, so it fits the topic, but methylene blue works well in it and does not cause haemolysis.",
+          "C": "Underdosing explains a poor response, but not jaundice and dark urine.",
+          "D": "HbM does not respond to methylene blue, but it is lifelong cyanosis, not a nitrite exposure, and it does not cause haemolysis after treatment."
+        },
+        "whyRight": "Methylene blue needs NADPH from the G6PD pathway to reduce methaemoglobin. In G6PD deficiency it fails and acts as an oxidant itself, causing haemolysis. Use exchange transfusion or ascorbic acid instead.",
+        "memoryCues": [
+          "Methylene blue needs G6PD."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Responds to methylene blue.",
+          "C": "No haemolysis from underdosing.",
+          "D": "Congenital, not after exposure."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 98"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "methaemoglobinaemia",
+        "G6PD"
+      ],
+      "teaches": [
+        "b-hbt-methb-tx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hbt-mech",
+      "front": "Why do red cell precursors die in beta-thalassaemia?",
+      "back": "Excess alpha chains precipitate inside them: ineffective erythropoiesis.",
+      "sourceBlockId": "b-hbt-mechanism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-alpha",
+      "front": "Alpha-thalassaemia by genes working",
+      "back": "3: silent carrier; 2: trait; 1: HbH disease (β4); 0: Hb Bart's hydrops (γ4).",
+      "sourceBlockId": "b-hbt-alpha-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-cis",
+      "front": "Why is Hb Bart's hydrops rare in India?",
+      "back": "Indian alpha-thalassaemia is mostly the single-gene deletion (-α); the cis two-gene deletion (--) is a South-East Asian pattern.",
+      "sourceBlockId": "b-hbt-alpha-cis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-trait",
+      "front": "Beta-thalassaemia trait on the count and HPLC",
+      "back": "Low MCV and MCH, normal or high red cell count, normal ferritin, HbA2 above 3.5%.",
+      "sourceBlockId": "b-hbt-trait",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-mentzer",
+      "front": "Mentzer index",
+      "back": "MCV / red cell count (millions/µL): under 13 favours thalassaemia trait, over 13 iron deficiency.",
+      "sourceBlockId": "b-hbt-mentzer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-a2-iron",
+      "front": "What can hide a raised HbA2 in a beta carrier?",
+      "back": "Coexisting iron deficiency; correct iron and repeat HPLC.",
+      "sourceBlockId": "b-hbt-iron-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-hbe",
+      "front": "HbE: mutation and behaviour",
+      "back": "Glu to Lys at beta 26; a variant made in reduced amounts, so it behaves as a mild beta-thalassaemia. HbE/beta-thalassaemia is common in eastern and north-eastern India.",
+      "sourceBlockId": "b-hbt-hbe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-india",
+      "front": "Beta-thalassaemia carrier rate in India",
+      "back": "About 3% overall (2.8% in the ICMR six-city study), 5 to 17% in some communities; 10,000 to 15,000 affected births a year.",
+      "sourceBlockId": "b-hbt-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-tif-start",
+      "front": "TIF 2021: when to start regular transfusion in TDT",
+      "back": "Hb below 7 g/dL on two occasions two weeks apart, or poor growth, bone or facial changes, large spleen.",
+      "sourceBlockId": "b-hbt-transfuse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-tif-target",
+      "front": "TIF 2021 pre-transfusion haemoglobin target",
+      "back": "9.5 to 10.5 g/dL (11 to 12 with heart disease), every 2 to 5 weeks; post-transfusion not above 14 to 15.",
+      "sourceBlockId": "b-hbt-transfuse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-t2",
+      "front": "Cardiac MRI T2* in thalassaemia",
+      "back": "Below 20 ms: cardiac iron. Below 10 ms: high risk of heart failure; intensify chelation.",
+      "sourceBlockId": "b-hbt-iron",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-dfp",
+      "front": "Deferiprone's dangerous side effect and its check",
+      "back": "Agranulocytosis: weekly neutrophil count.",
+      "sourceBlockId": "b-hbt-chelators",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-lusp",
+      "front": "Luspatercept in thalassaemia",
+      "back": "A ligand trap of the TGF-beta family that lets red cell precursors mature; cuts transfusion need in TDT and raises Hb in NTDT.",
+      "sourceBlockId": "b-hbt-newer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-methb-causes",
+      "front": "Common causes of acquired methaemoglobinaemia",
+      "back": "Dapsone, local anaesthetics (benzocaine, prilocaine), nitrates and nitrites, primaquine, rasburicase, aniline dyes.",
+      "sourceBlockId": "b-hbt-methb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-methb-clue",
+      "front": "Methaemoglobinaemia at the bedside",
+      "back": "Cyanosis unresponsive to oxygen, chocolate-brown blood, SpO2 near 85%, normal PO2; co-oximetry confirms.",
+      "sourceBlockId": "b-hbt-methb-clues",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-mb",
+      "front": "Methylene blue dose and contraindication",
+      "back": "1 to 2 mg/kg IV over 5 minutes; fails and causes haemolysis in G6PD deficiency; serotonin syndrome with SSRIs.",
+      "sourceBlockId": "b-hbt-methb-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hbt-high-aff",
+      "front": "Familial erythrocytosis with normal EPO and low P50?",
+      "back": "A high-affinity haemoglobin variant.",
+      "sourceBlockId": "b-hbt-other",
+      "kind": "manual"
+    }
+  ]
+}

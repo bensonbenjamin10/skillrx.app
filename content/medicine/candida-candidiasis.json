@@ -1,0 +1,1667 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "candida-candidiasis",
+    "title": "Candidiasis: mucosal disease, candidaemia and C. auris",
+    "book": "harrisons-21e",
+    "chapter": 216,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Candidaemia",
+      "Invasive candidiasis",
+      "Oral thrush",
+      "Candida auris",
+      "Oesophageal candidiasis",
+      "Vulvovaginal candidiasis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1670,
+      "to": 1675
+    },
+    "guidelines": [
+      "IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016",
+      "ECMM global guideline for the diagnosis and management of candidiasis (with ISHAM and ASM), Lancet Infect Dis 2025",
+      "CDC clinical and infection-control guidance on Candida auris",
+      "WHO fungal priority pathogens list, 2022"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-cand-contaminant",
+    "q-cand-firstdrug"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cand-host",
+      "level": 1,
+      "text": "The yeast, the host and the species",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cand-organism",
+      "content": [
+        {
+          "text": "Candida is a yeast that lives in the mouth, gut, vagina and skin of most healthy people. It grows as budding oval cells and, in tissue, as "
+        },
+        {
+          "text": "pseudohyphae and true hyphae",
+          "bold": true
+        },
+        {
+          "text": ". C. albicans forms a germ tube within a few hours in serum, a quick bench clue to its identity. Disease follows when the barrier breaks or the defences that keep the yeast in place are lost. Most invasive infection is endogenous: the patient's own gut or skin yeast gets into the blood."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cand-defence-pearl",
+      "content": [
+        {
+          "text": "Two defences, two kinds of disease.",
+          "bold": true
+        },
+        {
+          "text": " T cells (the Th17 and IL-17 arm) guard the surface, so HIV, inhaled or systemic steroids and inborn IL-17 defects give mucosal candidiasis. Neutrophils and intact barriers guard the blood, so neutropenia, central lines and gut surgery give candidaemia. Thrush in AIDS rarely becomes candidaemia; a neutropenic patient can have candidaemia with no thrush at all."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cand-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-cvc",
+          "text": [
+            {
+              "text": "Central venous catheter",
+              "bold": true
+            },
+            {
+              "text": ", the commonest portal, and total parenteral nutrition."
+            }
+          ]
+        },
+        {
+          "id": "i-abx",
+          "text": [
+            {
+              "text": "Broad-spectrum antibiotics",
+              "bold": true
+            },
+            {
+              "text": ", which clear the bacteria that keep Candida in check."
+            }
+          ]
+        },
+        {
+          "id": "i-icu",
+          "text": [
+            {
+              "text": "Long ICU stay",
+              "bold": true
+            },
+            {
+              "text": ", mechanical ventilation, dialysis and high illness scores."
+            }
+          ]
+        },
+        {
+          "id": "i-surgery",
+          "text": [
+            {
+              "text": "Abdominal surgery",
+              "bold": true
+            },
+            {
+              "text": ", especially repeated surgery, anastomotic leak and necrotising pancreatitis."
+            }
+          ]
+        },
+        {
+          "id": "i-neutro",
+          "text": [
+            {
+              "text": "Neutropenia",
+              "bold": true
+            },
+            {
+              "text": " and its gut mucositis, after chemotherapy or stem cell transplant."
+            }
+          ]
+        },
+        {
+          "id": "i-neonate",
+          "text": [
+            {
+              "text": "Preterm and low-birthweight newborns",
+              "bold": true
+            },
+            {
+              "text": " in neonatal units."
+            }
+          ]
+        },
+        {
+          "id": "i-colonise",
+          "text": [
+            {
+              "text": "Candida colonising several body sites, and diabetes or steroids as general contributors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-defence",
+      "questionId": "q-cand-defence"
+    },
+    {
+      "type": "table",
+      "id": "b-cand-species",
+      "caption": "The species decide the drug",
+      "rowHeaders": true,
+      "columns": [
+        "Species",
+        "Where you meet it",
+        "Drug point"
+      ],
+      "rows": [
+        {
+          "id": "r-albicans",
+          "cells": [
+            "C. albicans",
+            "Still the commonest worldwide; mucosal disease",
+            "Usually fluconazole-susceptible"
+          ]
+        },
+        {
+          "id": "r-tropicalis",
+          "cells": [
+            "C. tropicalis",
+            "Neutropenia and haematological cancer; the commonest species in Indian ICUs",
+            "Usually susceptible; some fluconazole resistance"
+          ]
+        },
+        {
+          "id": "r-glabrata",
+          "cells": [
+            "C. (Nakaseomyces) glabrata",
+            "Older patients, prior azole use",
+            "Reduced fluconazole susceptibility; echinocandin resistance is rising"
+          ]
+        },
+        {
+          "id": "r-parapsilosis",
+          "cells": [
+            "C. parapsilosis",
+            "Lines, parenteral nutrition, neonates; spread on hands",
+            "Higher echinocandin MICs; fluconazole usually works"
+          ]
+        },
+        {
+          "id": "r-krusei",
+          "cells": [
+            "C. (Pichia) krusei",
+            "Patients on fluconazole prophylaxis",
+            "Intrinsically resistant to fluconazole"
+          ]
+        },
+        {
+          "id": "r-auris",
+          "cells": [
+            "C. auris",
+            "ICU outbreaks; colonised skin",
+            "Fluconazole-resistant in most; echinocandin first"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cand-india",
+      "content": [
+        {
+          "text": "Indian ICUs see a different candidaemia.",
+          "bold": true
+        },
+        {
+          "text": " A national study of ICU-acquired candidaemia across 27 Indian ICUs found a rate several times that reported from Western ICUs, onset early in the ICU stay, and patients who were younger and less sick than the textbook picture. "
+        },
+        {
+          "text": "C. tropicalis, not C. albicans, was the commonest species",
+          "bold": true
+        },
+        {
+          "text": ", more than 30 species were found, C. auris made up about one in twenty isolates, and close to half the patients died. Fluconazole is often started first in India because it is cheap; the species mix is the reason to send every isolate for identification and susceptibility."
+        }
+      ],
+      "sources": [
+        "Chakrabarti A et al. Incidence, characteristics and outcome of ICU-acquired candidemia in India, Intensive Care Med 2015",
+        "Rudramurthy SM et al. Candida auris candidaemia in Indian ICUs, J Antimicrob Chemother 2017"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-krusei",
+      "questionId": "q-cand-krusei"
+    },
+    {
+      "type": "heading",
+      "id": "h-cand-mucosal",
+      "level": 1,
+      "text": "Mucosal candidiasis: mouth, oesophagus, vagina",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cand-oral",
+      "content": [
+        {
+          "text": "Oropharyngeal candidiasis (thrush)",
+          "bold": true
+        },
+        {
+          "text": " has white plaques that scrape off to leave a red, raw base. Other forms are a red, sore atrophic tongue or palate (often under dentures or with inhaled steroids) and angular cheilitis. It marks a T-cell defect: in an adult with no obvious cause, test for HIV. Mild disease is treated with clotrimazole troches or miconazole buccal tablets (nystatin is an alternative); moderate or severe disease with "
+        },
+        {
+          "text": "oral fluconazole 100 to 200 mg daily for 7 to 14 days",
+          "bold": true
+        },
+        {
+          "text": ". Rinsing the mouth after an inhaled steroid prevents it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cand-oeso",
+      "content": [
+        {
+          "text": "Oesophageal candidiasis",
+          "bold": true
+        },
+        {
+          "text": " causes pain on swallowing (odynophagia) and a feeling of food sticking behind the sternum. In HIV with a low CD4 count it is AIDS-defining. Oral thrush is often, but not always, present. It always needs "
+        },
+        {
+          "text": "systemic therapy",
+          "bold": true
+        },
+        {
+          "text": ": oral fluconazole 200 to 400 mg daily for 14 to 21 days. In a patient with HIV, thrush and odynophagia, the IDSA 2016 guideline accepts an empirical trial of fluconazole; endoscopy is done if symptoms do not settle within a few days, looking for CMV, herpes or another cause."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cand-oeso-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "62e68937188686fec0abb2c692b3f2f7cb5ee461c5d7cf1f910cef0a5f4ea479",
+        "width": 1600,
+        "height": 639
+      },
+      "alt": "Two round endoscopy views of the oesophagus. Left: the lumen is lined by confluent creamy-white plaques with red patches between them and the lumen is narrowed. Right: red, raw, bleeding mucosa with white plaques stuck to it.",
+      "caption": "Severe Candida oesophagitis at endoscopy: confluent white plaques coat the wall and narrow the lumen (A), over red, friable mucosa that bleeds on contact (B). Milder disease shows a few scattered raised white plaques.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Endoscopy of severe Candida oesophagitis: confluent white plaques and friable mucosa (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13654568/",
+        "licence": "cc-by-4.0",
+        "credit": "Endoscopy: IDCases 2026;46:e02789, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-cand-vvc",
+      "content": [
+        {
+          "text": "Vulvovaginal candidiasis",
+          "bold": true
+        },
+        {
+          "text": " gives itching, soreness and a thick white discharge with a normal vaginal pH (4.5 or less). Uncomplicated disease is treated with a topical azole or a "
+        },
+        {
+          "text": "single oral dose of fluconazole 150 mg",
+          "bold": true
+        },
+        {
+          "text": ". Severe disease takes fluconazole 150 mg every 72 hours for two or three doses. "
+        },
+        {
+          "text": "Recurrent disease",
+          "bold": true
+        },
+        {
+          "text": " (four or more episodes a year in IDSA 2016; three or more in newer guidance) takes 10 to 14 days of induction and then "
+        },
+        {
+          "text": "fluconazole 150 mg weekly for 6 months",
+          "bold": true
+        },
+        {
+          "text": ". C. glabrata, which shrugs off azoles, responds to intravaginal boric acid for 14 days. In pregnancy use a topical azole for 7 days, not oral fluconazole."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-oeso",
+      "questionId": "q-cand-oeso"
+    },
+    {
+      "type": "trap",
+      "id": "b-cand-colonise-trap",
+      "title": "Where people go wrong: treating a culture, not a patient",
+      "content": [
+        {
+          "text": "Candida grown from sputum, a tracheal aspirate, a drain or a catheter urine is "
+        },
+        {
+          "text": "usually colonisation",
+          "bold": true
+        },
+        {
+          "text": ". Candida pneumonia is rare, and the IDSA guideline advises against treating Candida from respiratory secretions. "
+        },
+        {
+          "text": "Asymptomatic candiduria",
+          "bold": true
+        },
+        {
+          "text": " is treated only in neutropenia, in very low birthweight infants, or before a urological procedure; otherwise remove or change the catheter. The exception that matters: Candida from a sterile site, above all blood, is always disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cand-cmc",
+      "content": [
+        {
+          "text": "Chronic mucocutaneous candidiasis",
+          "bold": true
+        },
+        {
+          "text": " is persistent thrush, nail and skin infection from childhood with no invasion of the blood. It points to an inborn defect of the IL-17 pathway: STAT1 gain-of-function variants, AIRE deficiency (autoimmune polyendocrine syndrome type 1, with hypoparathyroidism and adrenal failure) and others. CARD9 deficiency is different: it lets Candida invade the brain and eye in an otherwise well person. Skin candidiasis in moist folds (intertrigo), nail folds (paronychia) and the nappy area is common and treated with a topical azole and keeping the area dry."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-colonise",
+      "questionId": "q-cand-colonise"
+    },
+    {
+      "type": "heading",
+      "id": "h-cand-dx",
+      "level": 1,
+      "text": "Candidaemia and invasive candidiasis: finding it",
+      "minutes": 5
+    },
+    {
+      "type": "pearl",
+      "id": "b-cand-bc-pearl",
+      "content": [
+        {
+          "text": "Candida in a blood culture is never a contaminant.",
+          "bold": true
+        },
+        {
+          "text": " One positive bottle means candidaemia. Start treatment, pull the line and look for seeding, even if the patient seems well."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cand-dx",
+      "content": [
+        {
+          "text": "Invasive candidiasis",
+          "bold": true
+        },
+        {
+          "text": " is candidaemia, deep-seated infection (abdomen, bone, heart valve, eye, liver and spleen) or both. Blood cultures pick up only about half of all invasive candidiasis, because deep-seated infection may never seed the blood at a detectable level. "
+        },
+        {
+          "text": "Serum beta-D-glucan",
+          "bold": true
+        },
+        {
+          "text": " helps: a negative result in a high-risk ICU patient argues against invasive candidiasis, while a positive result is not specific to Candida. Blood PCR panels add speed where available. Species identification (MALDI-TOF where available) and "
+        },
+        {
+          "text": "antifungal susceptibility testing",
+          "bold": true
+        },
+        {
+          "text": " on every blood isolate guide the drug."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cand-bundle",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-line",
+          "text": [
+            {
+              "text": "Remove the central line",
+              "bold": true
+            },
+            {
+              "text": " early when it is the likely source, which in a non-neutropenic patient it usually is."
+            }
+          ]
+        },
+        {
+          "id": "i-repeat",
+          "text": [
+            {
+              "text": "Repeat blood cultures",
+              "bold": true
+            },
+            {
+              "text": " every day or every other day until they are negative; the day of the first negative culture starts the clock."
+            }
+          ]
+        },
+        {
+          "id": "i-eye",
+          "text": [
+            {
+              "text": "Dilated fundus examination",
+              "bold": true
+            },
+            {
+              "text": " by an ophthalmologist within the first week (in neutropenia, after the counts recover)."
+            }
+          ]
+        },
+        {
+          "id": "i-echo",
+          "text": [
+            {
+              "text": "Echocardiography",
+              "bold": true
+            },
+            {
+              "text": " if cultures stay positive, or the patient has a prosthetic valve or a new murmur."
+            }
+          ]
+        },
+        {
+          "id": "i-id",
+          "text": [
+            {
+              "text": "Species and susceptibility",
+              "bold": true
+            },
+            {
+              "text": " on every isolate; send an infectious diseases consult if you have one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-contaminant",
+      "questionId": "q-cand-contaminant"
+    },
+    {
+      "type": "text",
+      "id": "b-cand-hepatosplenic",
+      "content": [
+        {
+          "text": "Chronic disseminated (hepatosplenic) candidiasis",
+          "bold": true
+        },
+        {
+          "text": " follows neutropenic chemotherapy. It shows itself as the neutrophils return: persistent fever despite antibiotics, right upper abdominal pain and a raised alkaline phosphatase. Ultrasound, CT or MRI shows many small 'bull's-eye' lesions in the liver and spleen, which appear only once neutrophils come back. Blood cultures are usually negative. It is treated for months, first with liposomal amphotericin B or an echinocandin and then fluconazole, and chemotherapy need not stop."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cand-eye",
+      "content": [
+        {
+          "text": "Ocular candidiasis",
+          "bold": true
+        },
+        {
+          "text": " is chorioretinitis (fluffy white lesions in the retina), sometimes spreading into the vitreous as endophthalmitis. It is often painless at first, which is why the fundus is examined in every patient with candidaemia. "
+        },
+        {
+          "text": "Echinocandins penetrate the eye poorly",
+          "bold": true
+        },
+        {
+          "text": ", so eye involvement is treated with fluconazole or voriconazole (or liposomal amphotericin B), with intravitreal antifungal and vitrectomy for vitritis, for at least 4 to 6 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-hepatosplenic",
+      "questionId": "q-cand-hepatosplenic"
+    },
+    {
+      "type": "heading",
+      "id": "h-cand-treat",
+      "level": 1,
+      "text": "Treating candidaemia, and Candida auris",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cand-rx",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "IDSA 2016 guideline",
+          "bold": true
+        },
+        {
+          "text": " makes an "
+        },
+        {
+          "text": "echinocandin the first drug for candidaemia",
+          "bold": true
+        },
+        {
+          "text": ": caspofungin 70 mg on day 1 then 50 mg daily, micafungin 100 mg daily, or anidulafungin 200 mg on day 1 then 100 mg daily. Echinocandins kill Candida, are safe and cover most fluconazole-resistant species. Fluconazole (800 mg loading, then 400 mg daily) is an acceptable first drug only in a patient who is not critically ill and is unlikely to have a resistant species. Liposomal amphotericin B 3 to 5 mg/kg daily is the alternative when neither can be used. In neutropenia an echinocandin or liposomal amphotericin B is preferred."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cand-stepdown",
+      "content": [
+        {
+          "text": "Step down to oral fluconazole after about 5 to 7 days",
+          "bold": true
+        },
+        {
+          "text": " if the patient is stable, the isolate is susceptible and repeat blood cultures are negative. C. glabrata steps down only to high-dose fluconazole or voriconazole if susceptible. "
+        },
+        {
+          "text": "Treat for 2 weeks after the first negative blood culture",
+          "bold": true
+        },
+        {
+          "text": " and the end of symptoms, when there is no deep focus. Endocarditis, bone, eye and central nervous system infection need longer courses. In an ICU patient in septic shock with risk factors and no other cause, an empirical echinocandin is reasonable; stop it after 4 to 5 days if there is no response and no evidence of Candida."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cand-echino-trap",
+      "title": "Where people go wrong: one drug for every site",
+      "content": [
+        {
+          "text": "An echinocandin is first for candidaemia, but it "
+        },
+        {
+          "text": "barely reaches the urine, the eye or the brain",
+          "bold": true
+        },
+        {
+          "text": ". Candida cystitis or pyelonephritis is treated with fluconazole (amphotericin B or flucytosine for resistant species), eye disease with fluconazole or voriconazole, and central nervous system disease with liposomal amphotericin B plus flucytosine. The opposite mistake is starting fluconazole in a shocked ICU patient with candidaemia, before the species is known."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-firstdrug",
+      "questionId": "q-cand-firstdrug"
+    },
+    {
+      "type": "text",
+      "id": "b-cand-auris",
+      "content": [
+        {
+          "text": "Candida auris",
+          "bold": true
+        },
+        {
+          "text": " is a multidrug-resistant yeast first described in 2009 and reported from Indian hospitals in 2013 (isolates from 2009 onwards). Four things make it dangerous. It is "
+        },
+        {
+          "text": "misidentified",
+          "bold": true
+        },
+        {
+          "text": " by older biochemical systems (often as C. haemulonii); MALDI-TOF with an updated library or sequencing names it. Most isolates are "
+        },
+        {
+          "text": "fluconazole-resistant",
+          "bold": true
+        },
+        {
+          "text": ", some resist amphotericin B and a few resist echinocandins. It "
+        },
+        {
+          "text": "colonises skin",
+          "bold": true
+        },
+        {
+          "text": " (axilla, groin) for months and survives on beds, monitors and equipment. And it spreads between patients in ICUs. An "
+        },
+        {
+          "text": "echinocandin is the first drug",
+          "bold": true
+        },
+        {
+          "text": " for C. auris infection; colonisation alone is not treated."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cand-auris-control",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-contact",
+          "text": [
+            {
+              "text": "Single room and contact precautions",
+              "bold": true
+            },
+            {
+              "text": " for colonised or infected patients; flag the record so the next admission is isolated too."
+            }
+          ]
+        },
+        {
+          "id": "i-screen",
+          "text": [
+            {
+              "text": "Screen contacts",
+              "bold": true
+            },
+            {
+              "text": " with axilla and groin swabs when a case is found."
+            }
+          ]
+        },
+        {
+          "id": "i-clean",
+          "text": [
+            {
+              "text": "Clean with chlorine-based or hydrogen peroxide disinfectants",
+              "bold": true
+            },
+            {
+              "text": "; quaternary ammonium products used alone do not reliably kill it."
+            }
+          ]
+        },
+        {
+          "id": "i-notify",
+          "text": [
+            {
+              "text": "Tell infection control and the laboratory network",
+              "bold": true
+            },
+            {
+              "text": " at once; one case in an ICU often means more."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cand-india-auris",
+      "content": [
+        {
+          "text": "C. auris has deep roots in India.",
+          "bold": true
+        },
+        {
+          "text": " One of its four original clades (clade I) is the South Asian clade, and Indian groups at VPCI Delhi and PGIMER Chandigarh described some of the earliest hospital clusters. In the national ICU candidaemia study, about one in twenty isolates was C. auris, linked to longer ICU stays, underlying lung disease and invasive procedures. "
+        },
+        {
+          "text": "WHO placed C. auris in the critical group",
+          "bold": true
+        },
+        {
+          "text": " of its first fungal priority pathogens list (2022), with C. albicans, Aspergillus fumigatus and Cryptococcus neoformans."
+        }
+      ],
+      "sources": [
+        "Chowdhary A et al. New clonal strain of Candida auris, Delhi, India, Emerg Infect Dis 2013",
+        "Rudramurthy SM et al. Candida auris candidaemia in Indian ICUs, J Antimicrob Chemother 2017",
+        "WHO fungal priority pathogens list to guide research, development and public health action, 2022"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-auris",
+      "questionId": "q-cand-auris"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-cand-lesson",
+      "title": "A yeast in the blood on day 9 of ICU: candidaemia step by step",
+      "minutes": 5,
+      "reason": "Candidaemia is managed as a bundle of actions in the right order. Working one patient through the bundle teaches it better than a list.",
+      "intro": "Manage one ICU patient from the laboratory's phone call to the end of treatment.",
+      "case": [
+        {
+          "text": "A 58-year-old man is on day 9 in the ICU after surgery for a perforated bowel. He has a central line, is on parenteral nutrition and has had meropenem for a week. He spikes a fever and his blood pressure falls. Next morning the laboratory calls: "
+        },
+        {
+          "text": "one of two blood culture bottles grows a yeast.",
+          "bold": true
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-first",
+          "prompt": "What do you say to the laboratory's call?",
+          "hint": "Think about what a yeast in blood means.",
+          "why": [
+            {
+              "text": "Candida in blood is never a contaminant. A shocked patient with candidaemia needs an echinocandin now, before the species is back."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-echino",
+              "text": "Treat as candidaemia: start an echinocandin today",
+              "right": true
+            },
+            {
+              "id": "op-repeat",
+              "text": "Probable contaminant: repeat the cultures and wait",
+              "why": "One positive bottle is enough. Waiting in a shocked patient costs lives."
+            },
+            {
+              "id": "op-flu",
+              "text": "Start fluconazole 400 mg daily",
+              "why": "Fluconazole is not the first drug in a critically ill patient before the species is known; C. glabrata, C. krusei or C. auris may resist it."
+            },
+            {
+              "id": "op-vori",
+              "text": "Start voriconazole",
+              "why": "Voriconazole is the drug for Aspergillus; it is not first line for candidaemia."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-bundle",
+          "prompt": "Put the first 48 hours in order.",
+          "why": [
+            {
+              "text": "Drug first, then remove the source, then prove clearance, then look for seeding in the eye."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-drug",
+              "text": "Give the first dose of caspofungin"
+            },
+            {
+              "id": "o-line",
+              "text": "Remove the central line and site a new one elsewhere"
+            },
+            {
+              "id": "o-repeat",
+              "text": "Repeat blood cultures daily until negative"
+            },
+            {
+              "id": "o-eye",
+              "text": "Dilated fundus examination within the week"
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "The isolate is back. Sort each species to the plan it needs.",
+          "why": [
+            {
+              "text": "Susceptible C. albicans and C. tropicalis can step down to fluconazole; C. krusei never can, and C. auris stays on an echinocandin and needs isolation."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-step",
+              "label": "Can step down to fluconazole if stable and susceptible"
+            },
+            {
+              "id": "bin-stay",
+              "label": "Stay off fluconazole"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-alb",
+              "text": "C. albicans, fluconazole-susceptible",
+              "bin": "bin-step",
+              "why": "A susceptible isolate in a stable patient steps down."
+            },
+            {
+              "id": "it-trop",
+              "text": "C. tropicalis, fluconazole-susceptible",
+              "bin": "bin-step",
+              "why": "Susceptibility, not the species name, decides."
+            },
+            {
+              "id": "it-krusei",
+              "text": "C. krusei",
+              "bin": "bin-stay",
+              "why": "Intrinsically resistant to fluconazole."
+            },
+            {
+              "id": "it-auris",
+              "text": "C. auris, fluconazole-resistant",
+              "bin": "bin-stay",
+              "why": "Most C. auris resist fluconazole; it also needs contact precautions."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-eye",
+          "prompt": "The ophthalmologist finds fluffy white retinal lesions with no vitritis. What changes?",
+          "adds": [
+            {
+              "text": "The isolate is fluconazole-susceptible C. albicans; repeat cultures are negative from day 3."
+            }
+          ],
+          "why": [
+            {
+              "text": "Echinocandins reach the eye poorly. Chorioretinitis is treated with fluconazole (or voriconazole) for at least 4 to 6 weeks."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-flu-eye",
+              "text": "Switch to fluconazole and treat for at least 4 to 6 weeks",
+              "right": true
+            },
+            {
+              "id": "op-same",
+              "text": "Continue caspofungin for 2 weeks from the negative culture",
+              "why": "Two weeks is for candidaemia without a deep focus, and caspofungin barely reaches the eye."
+            },
+            {
+              "id": "op-stop",
+              "text": "Stop antifungals; the blood is clear",
+              "why": "Clear blood does not mean a clear eye; untreated chorioretinitis can cost vision."
+            },
+            {
+              "id": "op-dex",
+              "text": "Add intravitreal steroid",
+              "why": "Steroid without antifungal worsens a fungal infection of the eye."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-end",
+          "prompt": "Had the eye been clear, when could treatment have stopped?",
+          "why": [
+            {
+              "text": "The clock runs from clearance, not from the first dose."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Two weeks after the first negative blood culture",
+              "bold": true
+            },
+            {
+              "text": " (here, day 3), with symptoms resolved and no deep focus, stepping down to oral fluconazole once he was stable."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Candida in blood is never a contaminant. In a critically ill patient start an echinocandin before the species is known, remove the central line, repeat blood cultures until negative and examine the fundus within the week. Step down to fluconazole after 5 to 7 days if the patient is stable and the isolate susceptible (never for C. krusei; C. auris stays on an echinocandin). Treat for 2 weeks after the first negative culture, or 4 to 6 weeks or more if the eye is involved, using fluconazole or voriconazole because echinocandins reach the eye poorly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cand-duration",
+      "questionId": "q-cand-duration"
+    },
+    {
+      "type": "summary",
+      "id": "b-cand-summary",
+      "points": [
+        {
+          "id": "p-defence",
+          "text": [
+            {
+              "text": "T cells guard the mucosa (HIV, steroids: thrush); neutrophils and barriers guard the blood (lines, ICU, neutropenia: candidaemia)."
+            }
+          ]
+        },
+        {
+          "id": "p-species",
+          "text": [
+            {
+              "text": "C. tropicalis leads in Indian ICUs; C. krusei resists fluconazole; C. glabrata is less susceptible; C. auris resists most."
+            }
+          ]
+        },
+        {
+          "id": "p-mucosal",
+          "text": [
+            {
+              "text": "Thrush: topical or fluconazole 7 to 14 days. Oesophageal: systemic fluconazole 14 to 21 days. Vaginal: fluconazole 150 mg once; weekly for 6 months if recurrent."
+            }
+          ]
+        },
+        {
+          "id": "p-colonise",
+          "text": [
+            {
+              "text": "Candida in sputum or catheter urine is usually colonisation; Candida in blood is never a contaminant."
+            }
+          ]
+        },
+        {
+          "id": "p-bundle",
+          "text": [
+            {
+              "text": "Candidaemia bundle: echinocandin, remove the line, repeat cultures, fundus exam, echo if persistent."
+            }
+          ]
+        },
+        {
+          "id": "p-stepdown",
+          "text": [
+            {
+              "text": "Step down to fluconazole at 5 to 7 days if stable and susceptible; treat 2 weeks after the first negative culture."
+            }
+          ]
+        },
+        {
+          "id": "p-auris",
+          "text": [
+            {
+              "text": "C. auris: misidentified, resistant, sticks to skin and surfaces; echinocandin, isolation, chlorine cleaning."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cand-defence",
+      "stem": "A 30-year-old man with untreated HIV and a CD4 count of 90 per microlitre has had oral thrush for a month. Which complication of Candida is he most likely to develop next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oesophageal candidiasis"
+        },
+        {
+          "key": "B",
+          "text": "Candidaemia"
+        },
+        {
+          "key": "C",
+          "text": "Hepatosplenic candidiasis"
+        },
+        {
+          "key": "D",
+          "text": "Candida endocarditis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Severe immunosuppression feels like the setting for bloodstream infection, but HIV removes the T-cell defence of the mucosa, not the neutrophils that guard the blood.",
+          "C": "Hepatosplenic candidiasis sounds like a disease of the profoundly immunosuppressed, but it follows neutropenic chemotherapy and appears as the counts recover.",
+          "D": "Endocarditis is a deep Candida infection, but it needs the yeast in the blood first, usually from a line, a prosthetic valve or injecting drug use."
+        },
+        "whyRight": "T cells, through the Th17 and IL-17 arm, guard the mucosa. Advanced HIV therefore causes thrush and oesophageal candidiasis, which is AIDS-defining. Neutrophils, which guard the blood, are intact, so candidaemia is uncommon unless there is a line or neutropenia.",
+        "memoryCues": [
+          "T cells guard the surface; neutrophils guard the blood.",
+          "HIV: thrush and oesophagus. Neutropenia and lines: blood."
+        ],
+        "allOptions": {
+          "A": "Correct: a mucosal disease of T-cell failure.",
+          "B": "Needs a breach (line, gut) or neutropenia.",
+          "C": "Follows neutropenic chemotherapy.",
+          "D": "Needs candidaemia first."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "candidiasis",
+        "host defence"
+      ],
+      "teaches": [
+        "b-cand-defence-pearl"
+      ]
+    },
+    {
+      "id": "q-cand-krusei",
+      "stem": "A patient with acute leukaemia has been on fluconazole prophylaxis for three weeks. Blood cultures now grow a Candida species that is resistant to fluconazole by nature, not by acquired resistance. Which species is it most likely to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "C. krusei"
+        },
+        {
+          "key": "B",
+          "text": "C. albicans"
+        },
+        {
+          "key": "C",
+          "text": "C. parapsilosis"
+        },
+        {
+          "key": "D",
+          "text": "C. tropicalis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "C. albicans is the commonest species overall, so it feels the safe answer, but it is usually fluconazole-susceptible and any resistance is acquired.",
+          "C": "C. parapsilosis is known for a drug quirk, but its problem is higher echinocandin MICs, not intrinsic fluconazole resistance.",
+          "D": "C. tropicalis is common in leukaemia and in Indian ICUs, which makes it tempting, but it is usually susceptible to fluconazole."
+        },
+        "whyRight": "C. krusei (now Pichia kudriavzevii) is intrinsically resistant to fluconazole, and fluconazole prophylaxis selects it out. It is treated with an echinocandin, and never stepped down to fluconazole.",
+        "memoryCues": [
+          "Krusei: fluconazole was never going to work.",
+          "Prophylaxis selects the resistant species."
+        ],
+        "allOptions": {
+          "A": "Correct: intrinsic fluconazole resistance.",
+          "B": "Usually susceptible.",
+          "C": "Higher echinocandin MICs.",
+          "D": "Usually susceptible; common in Indian ICUs."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "candidiasis",
+        "species",
+        "resistance"
+      ],
+      "teaches": [
+        "b-cand-species"
+      ]
+    },
+    {
+      "id": "q-cand-oeso",
+      "stem": "A 34-year-old man with newly diagnosed HIV (CD4 60 per microlitre) has white plaques on his palate and pain on swallowing for a week. He is eating little but is not dehydrated. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral fluconazole for 14 to 21 days, with endoscopy only if he does not improve"
+        },
+        {
+          "key": "B",
+          "text": "Clotrimazole troches for 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Endoscopy with biopsy before any treatment"
+        },
+        {
+          "key": "D",
+          "text": "Start antiretroviral therapy alone and review in a month"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Clotrimazole works well for thrush in the mouth, so it feels enough, but a topical drug cannot treat the oesophagus; oesophageal disease always needs a systemic drug.",
+          "C": "Endoscopy is the test that proves it, so it feels the careful choice, but with thrush and odynophagia in advanced HIV the guideline accepts an empirical trial first.",
+          "D": "Antiretroviral therapy will restore immunity over months, but it does not treat the infection that is stopping him eating now."
+        },
+        "whyRight": "Thrush with odynophagia in advanced HIV is oesophageal candidiasis until proved otherwise. It needs systemic treatment: oral fluconazole 200 to 400 mg daily for 14 to 21 days. Endoscopy is kept for failure to improve within a few days, to look for CMV, herpes or ulcers of another cause.",
+        "memoryCues": [
+          "Thrush plus pain on swallowing: treat the oesophagus, not just the mouth.",
+          "Oesophagus: always systemic, 14 to 21 days."
+        ],
+        "allOptions": {
+          "A": "Correct: empirical systemic fluconazole.",
+          "B": "Topical; does not reach the oesophagus.",
+          "C": "Kept for treatment failure.",
+          "D": "Needed, but not alone and not first for the pain."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "candidiasis",
+        "oesophagus",
+        "HIV"
+      ],
+      "teaches": [
+        "b-cand-oeso"
+      ]
+    },
+    {
+      "id": "q-cand-colonise",
+      "stem": "A man on a ventilator for 6 days after a road accident has a tracheal aspirate that grows Candida albicans in moderate numbers. He is improving, his white count is falling and he has no new infiltrate. What should be done about the Candida?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No antifungal: it is colonisation"
+        },
+        {
+          "key": "B",
+          "text": "Start fluconazole for Candida pneumonia"
+        },
+        {
+          "key": "C",
+          "text": "Start an echinocandin for presumed invasive candidiasis"
+        },
+        {
+          "key": "D",
+          "text": "Give nebulised amphotericin B"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A ventilated patient with a positive culture feels like a pneumonia, but Candida pneumonia is rare and Candida in respiratory secretions is nearly always colonisation.",
+          "C": "An echinocandin is the drug for invasive candidiasis, but nothing here suggests invasion: he is improving and has no sterile-site culture.",
+          "D": "Nebulised amphotericin sounds targeted, but it treats nothing here and is not recommended."
+        },
+        "whyRight": "Candida in sputum or tracheal aspirate is usually colonisation from the mouth. The IDSA guideline advises against treating it. Treating cultures from non-sterile sites adds cost, side effects and resistance, and does not help the patient.",
+        "memoryCues": [
+          "Sputum Candida: colonisation. Blood Candida: disease.",
+          "Treat the patient, not the culture."
+        ],
+        "allOptions": {
+          "A": "Correct: colonisation.",
+          "B": "Candida pneumonia is rare.",
+          "C": "No evidence of invasion.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "candidiasis",
+        "colonisation",
+        "ICU"
+      ],
+      "teaches": [
+        "b-cand-colonise-trap"
+      ]
+    },
+    {
+      "id": "q-cand-contaminant",
+      "stem": "A woman on day 5 after a hip replacement has a peripheral cannula and a urinary catheter. One of two blood culture bottles taken for a low-grade fever grows Candida albicans. She looks well. What is the right response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as candidaemia: start an antifungal and look for a source and seeding"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the cultures; treat only if a second set is positive"
+        },
+        {
+          "key": "C",
+          "text": "Call it a skin contaminant, as only one bottle is positive"
+        },
+        {
+          "key": "D",
+          "text": "Remove the urinary catheter and observe"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A repeat set feels prudent for a single positive bottle, as it would be for coagulase-negative staphylococci, but Candida is never a contaminant and delay raises mortality.",
+          "C": "One positive bottle often means skin flora, so the reflex is understandable, but that rule does not apply to Candida.",
+          "D": "The catheter may be the source, but removing it alone leaves a bloodstream infection untreated and the eye and valves unchecked."
+        },
+        "whyRight": "Candida in any blood culture bottle means candidaemia. Start an antifungal, remove lines, repeat cultures until negative and examine the fundus. A well-looking patient can still seed the eye or a prosthetic joint.",
+        "memoryCues": [
+          "Candida in blood: never a contaminant.",
+          "One bottle is enough."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Delay harms.",
+          "C": "Wrong rule for Candida.",
+          "D": "Incomplete."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "candidaemia",
+        "blood culture"
+      ],
+      "teaches": [
+        "b-cand-bc-pearl"
+      ]
+    },
+    {
+      "id": "q-cand-hepatosplenic",
+      "stem": "A 24-year-old with acute myeloid leukaemia recovers his neutrophil count after induction chemotherapy, but fever persists despite broad-spectrum antibiotics. Alkaline phosphatase is rising and ultrasound shows many small target-like lesions in the liver and spleen. Blood cultures are negative. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chronic disseminated (hepatosplenic) candidiasis"
+        },
+        {
+          "key": "B",
+          "text": "Invasive aspergillosis"
+        },
+        {
+          "key": "C",
+          "text": "Liver metastases from leukaemia"
+        },
+        {
+          "key": "D",
+          "text": "Pyogenic liver abscess"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Invasive aspergillosis is the classic fungal infection after AML induction, but it is a lung disease with a halo sign, not target lesions in the liver and spleen.",
+          "C": "Leukaemic infiltration of the liver is possible, but target lesions appearing as neutrophils recover, with fever, fit an infection.",
+          "D": "A pyogenic abscess causes fever and liver lesions, but it is usually one or a few larger lesions, often with positive blood cultures, not many small ones in liver and spleen."
+        },
+        "whyRight": "Hepatosplenic candidiasis is seeded during neutropenia and becomes visible when neutrophils return and form granulomas around the yeast: fever, raised ALP and bull's-eye lesions. Blood cultures are usually negative. Treatment lasts months, and chemotherapy can continue.",
+        "memoryCues": [
+          "Lesions appear when neutrophils return.",
+          "Bull's-eye liver and spleen after AML induction: hepatosplenic candidiasis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "A lung disease.",
+          "C": "Less likely with this timing.",
+          "D": "Usually larger and fewer."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "candidiasis",
+        "neutropenia"
+      ],
+      "teaches": [
+        "b-cand-hepatosplenic"
+      ]
+    },
+    {
+      "id": "q-cand-firstdrug",
+      "stem": "A man in septic shock in the ICU has Candida in two blood cultures. The species is not yet known. Under the IDSA 2016 guideline, what is the first drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An echinocandin such as caspofungin"
+        },
+        {
+          "key": "B",
+          "text": "Fluconazole 400 mg daily"
+        },
+        {
+          "key": "C",
+          "text": "Amphotericin B deoxycholate"
+        },
+        {
+          "key": "D",
+          "text": "Voriconazole"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fluconazole is cheap, oral and widely used for Candida in India, but in a critically ill patient before the species is known it may miss C. glabrata, C. krusei or C. auris.",
+          "C": "Amphotericin covers nearly every Candida, but the deoxycholate form is toxic and is not first line when an echinocandin is available.",
+          "D": "Voriconazole is active against many Candida, but it is the drug for Aspergillus, has many interactions and is not first line for candidaemia."
+        },
+        "whyRight": "An echinocandin is the first drug for candidaemia, above all in the critically ill: it is fungicidal, safe, and covers most fluconazole-resistant species. Step down to fluconazole after 5 to 7 days if the patient is stable, cultures are clear and the isolate is susceptible.",
+        "memoryCues": [
+          "Sick and species unknown: echinocandin.",
+          "Fluconazole comes later, as step-down."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Only in the stable patient unlikely to have resistance.",
+          "C": "Toxic; an alternative only.",
+          "D": "Not first line for Candida."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "candidaemia",
+        "treatment"
+      ],
+      "teaches": [
+        "b-cand-rx"
+      ]
+    },
+    {
+      "id": "q-cand-auris",
+      "stem": "A yeast from the blood of an ICU patient is reported by an older automated biochemical system as C. haemulonii. It is resistant to fluconazole. Two more patients in the same ICU grew similar yeasts last month. What should you suspect and do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "C. auris: confirm by MALDI-TOF or sequencing, start an echinocandin and isolate the patient"
+        },
+        {
+          "key": "B",
+          "text": "C. haemulonii: switch to fluconazole at a higher dose"
+        },
+        {
+          "key": "C",
+          "text": "A laboratory contaminant: repeat the culture"
+        },
+        {
+          "key": "D",
+          "text": "C. krusei: start voriconazole"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The report says C. haemulonii, so trusting it feels right, but older biochemical systems often call C. auris C. haemulonii, and a cluster of resistant yeasts in one ICU is the C. auris pattern.",
+          "C": "Yeasts in blood are never contaminants, and three in one unit is an outbreak signal, not chance.",
+          "D": "C. krusei is fluconazole-resistant too, but it is not misread as C. haemulonii and does not spread in clusters on surfaces."
+        },
+        "whyRight": "C. auris is misidentified by older biochemical systems, is usually fluconazole-resistant and spreads in ICUs on skin and surfaces. Confirm the identity, treat infection with an echinocandin, and put contact precautions, contact screening and chlorine-based cleaning in place.",
+        "memoryCues": [
+          "Resistant yeast, ICU cluster, odd name: think C. auris.",
+          "Echinocandin for the patient; isolation and chlorine for the ward."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Trusts a wrong identification.",
+          "C": "Never a contaminant.",
+          "D": "Wrong species and drug."
+        },
+        "references": [
+          {
+            "source": "CDC clinical and infection-control guidance on Candida auris (current)"
+          },
+          {
+            "source": "Chowdhary A et al. Emerg Infect Dis 2013"
+          },
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "candida auris",
+        "infection control"
+      ],
+      "teaches": [
+        "b-cand-auris",
+        "b-cand-auris-control"
+      ]
+    },
+    {
+      "id": "q-cand-duration",
+      "stem": "A patient with C. albicans candidaemia and a central line had the line removed on day 1. Repeat blood cultures are negative from day 4, the fundus is normal and she is well. How long should antifungal treatment last?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 weeks after day 4, the first negative culture"
+        },
+        {
+          "key": "B",
+          "text": "2 weeks from the first dose"
+        },
+        {
+          "key": "C",
+          "text": "Until the line is removed"
+        },
+        {
+          "key": "D",
+          "text": "6 weeks, as for deep-seated infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Counting from the first dose feels natural, but the clock starts at clearance of the blood, not at the start of treatment.",
+          "C": "Removing the line removes the source, which feels like the cure, but the yeast may already have seeded other sites; a full course is still needed.",
+          "D": "Six weeks feels safer, but it is for eye, bone or valve disease; she has none of these."
+        },
+        "whyRight": "For candidaemia without a deep focus, treat for 2 weeks after the first negative blood culture and the end of symptoms. That is why repeat cultures are taken until negative.",
+        "memoryCues": [
+          "The clock starts at the first negative culture.",
+          "Two weeks after clearance."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong starting point.",
+          "C": "Too short.",
+          "D": "For deep foci only."
+        },
+        "references": [
+          {
+            "source": "Pappas PG et al. IDSA clinical practice guideline for the management of candidiasis, Clin Infect Dis 2016"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "candidaemia",
+        "duration"
+      ],
+      "teaches": [
+        "b-cand-stepdown"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cand-defence",
+      "front": "Which defence keeps Candida off the mucosa, and which keeps it out of the blood?",
+      "back": "T cells (Th17, IL-17) guard the mucosa; neutrophils and intact barriers guard the blood.",
+      "sourceBlockId": "b-cand-defence-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-germtube",
+      "front": "Which Candida forms a germ tube in serum?",
+      "back": "C. albicans (and C. dubliniensis).",
+      "sourceBlockId": "b-cand-organism",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-portal",
+      "front": "Commonest portal for candidaemia?",
+      "back": "A central venous catheter.",
+      "sourceBlockId": "b-cand-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-krusei",
+      "front": "Candida species intrinsically resistant to fluconazole?",
+      "back": "C. krusei (Pichia kudriavzevii).",
+      "sourceBlockId": "b-cand-species",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-india-icu",
+      "front": "Commonest Candida species in Indian ICU candidaemia?",
+      "back": "C. tropicalis.",
+      "sourceBlockId": "b-cand-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-oral-rx",
+      "front": "Moderate to severe oral thrush: drug and length?",
+      "back": "Oral fluconazole 100 to 200 mg daily for 7 to 14 days.",
+      "sourceBlockId": "b-cand-oral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-oeso-rx",
+      "front": "Oesophageal candidiasis: treatment?",
+      "back": "Always systemic: fluconazole 200 to 400 mg daily for 14 to 21 days.",
+      "sourceBlockId": "b-cand-oeso",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-vvc",
+      "front": "Uncomplicated vulvovaginal candidiasis: oral treatment?",
+      "back": "Fluconazole 150 mg as a single dose.",
+      "sourceBlockId": "b-cand-vvc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-rvvc",
+      "front": "Recurrent vulvovaginal candidiasis: maintenance?",
+      "back": "Fluconazole 150 mg weekly for 6 months after 10 to 14 days of induction.",
+      "sourceBlockId": "b-cand-vvc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-candiduria",
+      "front": "Asymptomatic candiduria: who is treated?",
+      "back": "Only neutropenic patients, very low birthweight infants and those about to have a urological procedure.",
+      "sourceBlockId": "b-cand-colonise-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-contaminant",
+      "front": "Candida in one blood culture bottle?",
+      "back": "Candidaemia. Never a contaminant.",
+      "sourceBlockId": "b-cand-bc-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-bc-yield",
+      "front": "What share of invasive candidiasis do blood cultures detect?",
+      "back": "About half.",
+      "sourceBlockId": "b-cand-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-bundle",
+      "front": "The candidaemia bundle?",
+      "back": "Antifungal, remove the line, repeat cultures until negative, dilated fundus exam in week 1, echo if persistent or valve risk.",
+      "sourceBlockId": "b-cand-bundle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-hepatosplenic",
+      "front": "When does hepatosplenic candidiasis show itself?",
+      "back": "As neutrophils recover after chemotherapy: fever, raised ALP, bull's-eye lesions in liver and spleen.",
+      "sourceBlockId": "b-cand-hepatosplenic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-first",
+      "front": "First drug for candidaemia (IDSA 2016)?",
+      "back": "An echinocandin: caspofungin, micafungin or anidulafungin.",
+      "sourceBlockId": "b-cand-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-stepdown",
+      "front": "Step-down in candidaemia: when?",
+      "back": "To fluconazole after about 5 to 7 days if stable, isolate susceptible and repeat cultures negative.",
+      "sourceBlockId": "b-cand-stepdown",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-duration",
+      "front": "Candidaemia without a deep focus: how long?",
+      "back": "2 weeks after the first negative blood culture and resolution of symptoms.",
+      "sourceBlockId": "b-cand-stepdown",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-echino-gap",
+      "front": "Three sites echinocandins reach poorly?",
+      "back": "Urine, eye and central nervous system.",
+      "sourceBlockId": "b-cand-echino-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cand-auris",
+      "front": "C. auris: four dangers?",
+      "back": "Misidentified, multidrug-resistant, colonises skin and surfaces, spreads in ICUs.",
+      "sourceBlockId": "b-cand-auris",
+      "kind": "manual"
+    }
+  ]
+}

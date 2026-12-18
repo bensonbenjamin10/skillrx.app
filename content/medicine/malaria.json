@@ -1,0 +1,2105 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "malaria",
+    "title": "Malaria: the parasite, the mosquito and the disease",
+    "book": "harrisons-21e",
+    "chapter": 224,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Plasmodium",
+      "Falciparum malaria",
+      "Vivax malaria",
+      "Hypnozoites",
+      "Tropical splenomegaly syndrome",
+      "Anopheles"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1719,
+      "to": 1734
+    },
+    "guidelines": [
+      "WHO Guidelines for malaria (consolidated, 2024/2025)",
+      "WHO World Malaria Report 2024",
+      "NCVBDC: National Drug Policy on Malaria, India",
+      "NCVBDC: Diagnosis and Treatment of Malaria, operational manual",
+      "National Framework for Malaria Elimination in India 2016-2030 (NCVBDC)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-mal-relapse",
+    "q-mal-sequestration"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mal-parasite",
+      "level": 1,
+      "text": "Five parasites and their life cycle",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mal-intro",
+      "content": [
+        {
+          "text": "Malaria is caused by protozoa of the genus "
+        },
+        {
+          "text": "Plasmodium",
+          "bold": true
+        },
+        {
+          "text": ", carried from person to person by the bite of an infected "
+        },
+        {
+          "text": "female Anopheles mosquito",
+          "bold": true
+        },
+        {
+          "text": ". Five species infect humans. "
+        },
+        {
+          "text": "P. falciparum",
+          "bold": true
+        },
+        {
+          "text": " causes almost all deaths. "
+        },
+        {
+          "text": "P. vivax",
+          "bold": true
+        },
+        {
+          "text": " is the commonest species outside Africa and the one that keeps coming back. In India these two cause nearly all cases."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-species",
+      "caption": "The five human malaria parasites",
+      "rowHeaders": true,
+      "columns": [
+        "Species",
+        "Where",
+        "Blood cycle and fever",
+        "Comes back by",
+        "What to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-falciparum",
+          "cells": [
+            "P. falciparum",
+            "Tropics worldwide; most of Africa's malaria; India's forested and tribal belts and the north-east",
+            "48 h, but fever often irregular or continuous",
+            "Recrudescence only (no hypnozoites)",
+            [
+              {
+                "text": "Invades red cells of every age; sequesters; causes severe malaria and death",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vivax",
+          "cells": [
+            "P. vivax",
+            "Asia, Latin America, Horn of Africa; India's plains and cities",
+            "48 h (tertian)",
+            [
+              {
+                "text": "Relapse from hypnozoites",
+                "bold": true
+              }
+            ],
+            "Prefers reticulocytes; needs the Duffy antigen; can also be severe"
+          ]
+        },
+        {
+          "id": "r-ovale",
+          "cells": [
+            "P. ovale (curtisi and wallikeri)",
+            "Mainly West Africa; rare in India",
+            "48 h (tertian)",
+            [
+              {
+                "text": "Relapse from hypnozoites",
+                "bold": true
+              }
+            ],
+            "Mild; oval, fimbriated infected cells"
+          ]
+        },
+        {
+          "id": "r-malariae",
+          "cells": [
+            "P. malariae",
+            "Scattered worldwide, low numbers",
+            "72 h (quartan)",
+            "Recrudescence, even decades later",
+            [
+              {
+                "text": "Low parasitaemia; "
+              },
+              {
+                "text": "nephrotic syndrome",
+                "bold": true
+              },
+              {
+                "text": " in children"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-knowlesi",
+          "cells": [
+            "P. knowlesi",
+            "South-East Asia, above all Malaysian Borneo; a zoonosis of macaque monkeys",
+            [
+              {
+                "text": "24 h (quotidian)",
+                "bold": true
+              }
+            ],
+            "No relapse",
+            [
+              {
+                "text": "Looks like P. malariae on the smear but multiplies fast and "
+              },
+              {
+                "text": "can be severe",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mal-smear-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "0e217216d7fef0aed59a1313be43a0c68810eead163344f73e9f8352aa7faf25",
+        "width": 1599,
+        "height": 1102
+      },
+      "alt": "Thin blood film at high power: pale round red cells, one holding a small dark ring-form parasite near the top, and in the centre a curved, banana-shaped purple gametocyte with dark pigment.",
+      "caption": "Plasmodium falciparum on a thin film: a small ring form inside a normal-sized red cell (top) and a crescent, banana-shaped gametocyte (centre). The crescent is seen with no other species.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Peripheral smear with a ring-form trophozoite and a crescent-shaped gametocyte of P. falciparum (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13809708/",
+        "licence": "cc-by-4.0",
+        "credit": "Smear: Cureus 2026;18(10):e118650, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-mal-lifecycle",
+      "content": [
+        {
+          "text": "The mosquito injects "
+        },
+        {
+          "text": "sporozoites",
+          "bold": true
+        },
+        {
+          "text": ", which reach the liver within an hour and enter hepatocytes. There each one grows silently into a "
+        },
+        {
+          "text": "liver schizont",
+          "bold": true
+        },
+        {
+          "text": " holding tens of thousands of "
+        },
+        {
+          "text": "merozoites",
+          "bold": true
+        },
+        {
+          "text": " (the exo-erythrocytic stage, about 1 to 2 weeks, with no symptoms). The merozoites burst into the blood and invade red cells: "
+        },
+        {
+          "text": "ring, trophozoite, schizont",
+          "bold": true
+        },
+        {
+          "text": ", then rupture of the red cell and new merozoites. Each cycle of rupture releases parasite material and causes the "
+        },
+        {
+          "text": "fever",
+          "bold": true
+        },
+        {
+          "text": ". A few parasites become male and female "
+        },
+        {
+          "text": "gametocytes",
+          "bold": true
+        },
+        {
+          "text": "; a biting Anopheles takes these up and the sexual cycle runs in the mosquito, which is the "
+        },
+        {
+          "text": "definitive host",
+          "bold": true
+        },
+        {
+          "text": ". Humans are the intermediate host. In "
+        },
+        {
+          "text": "P. vivax and P. ovale",
+          "bold": true
+        },
+        {
+          "text": " some sporozoites stop in the hepatocyte as dormant "
+        },
+        {
+          "text": "hypnozoites",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-knowlesi",
+      "questionId": "q-mal-knowlesi",
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-hypnozoite-pearl",
+      "content": [
+        {
+          "text": "Relapse comes from the liver; recrudescence comes from the blood.",
+          "bold": true
+        },
+        {
+          "text": " A relapse is new blood infection from hypnozoites waking weeks to months later (vivax, ovale), and only a drug that kills liver stages (primaquine or tafenoquine) prevents it. A recrudescence is the same blood infection surviving at low level and rising again (falciparum after failed treatment, malariae after years). Blood-stage drugs alone, however good, do not stop a vivax relapse."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-incubation",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "incubation period",
+          "bold": true
+        },
+        {
+          "text": " is the liver stage plus the first blood cycles: about "
+        },
+        {
+          "text": "9 to 14 days for falciparum",
+          "bold": true
+        },
+        {
+          "text": " and somewhat longer for vivax and ovale, which can also first appear months after exposure. So malaria can present after a traveller has come home, and a fever within a few months of being in an endemic area keeps malaria on the list. Malaria caught from "
+        },
+        {
+          "text": "blood",
+          "bold": true
+        },
+        {
+          "text": ", a shared needle, an organ or across the placenta begins in the red cell: it has "
+        },
+        {
+          "text": "no liver stage, so no hypnozoites and no relapse",
+          "bold": true
+        },
+        {
+          "text": ", and its incubation can be short."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-relapse",
+      "questionId": "q-mal-relapse"
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-transmission",
+      "level": 1,
+      "text": "Transmission, and India's road to elimination",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-mal-transmission",
+      "content": [
+        {
+          "text": "Only the "
+        },
+        {
+          "text": "female Anopheles",
+          "bold": true
+        },
+        {
+          "text": " transmits malaria, because only she takes blood meals. Most Indian vectors bite "
+        },
+        {
+          "text": "from dusk to dawn",
+          "bold": true
+        },
+        {
+          "text": ", which is why bed nets work. Transmission needs warmth (the parasite cannot develop in the mosquito below about 16°C), standing water to breed and people to bite, so it rises with the "
+        },
+        {
+          "text": "monsoon",
+          "bold": true
+        },
+        {
+          "text": " and after it. Other routes are rare but tested: "
+        },
+        {
+          "text": "blood transfusion",
+          "bold": true
+        },
+        {
+          "text": ", shared needles, organ transplant and "
+        },
+        {
+          "text": "congenital",
+          "bold": true
+        },
+        {
+          "text": " malaria. Malaria is not spread by person-to-person contact, and an Aedes or Culex bite does not transmit it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-vectors",
+      "caption": "India's main malaria vectors",
+      "rowHeaders": true,
+      "columns": [
+        "Vector",
+        "Where it works",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-culicifacies",
+          "cells": [
+            "Anopheles culicifacies",
+            "Rural plains and peninsular India",
+            [
+              {
+                "text": "The main rural vector",
+                "bold": true
+              },
+              {
+                "text": "; breeds in irrigation channels, rice fields, rain pools"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stephensi",
+          "cells": [
+            "Anopheles stephensi",
+            "Towns and cities",
+            [
+              {
+                "text": "The urban vector",
+                "bold": true
+              },
+              {
+                "text": "; breeds in overhead tanks, wells, coolers and construction sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fluviatilis",
+          "cells": [
+            "Anopheles fluviatilis",
+            "Hills and foothills, forests of the east and centre",
+            "Breeds in slow streams; efficient vector in Odisha's forests"
+          ]
+        },
+        {
+          "id": "r-minimus",
+          "cells": [
+            "Anopheles minimus, Anopheles baimaii (dirus group)",
+            "North-east forests and foothills",
+            "Forest vectors that drive falciparum in the north-east"
+          ]
+        },
+        {
+          "id": "r-sundaicus",
+          "cells": [
+            "Anopheles sundaicus",
+            "Coastal areas, Andaman and Nicobar Islands",
+            "Breeds in brackish water"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-transfusion",
+      "questionId": "q-mal-transfusion"
+    },
+    {
+      "type": "india",
+      "id": "b-mal-india-epi",
+      "content": [
+        {
+          "text": "India still has "
+        },
+        {
+          "text": "the largest malaria burden in South-East Asia",
+          "bold": true
+        },
+        {
+          "text": ", but its cases and deaths have fallen steeply since 2015, and India left WHO's group of high-burden countries in 2024. What remains is concentrated: "
+        },
+        {
+          "text": "forested, hilly and tribal districts",
+          "bold": true
+        },
+        {
+          "text": " of Odisha, Chhattisgarh, Jharkhand, Madhya Pradesh, Maharashtra's Gadchiroli, and the "
+        },
+        {
+          "text": "north-east",
+          "bold": true
+        },
+        {
+          "text": " (Meghalaya, Mizoram, Tripura) carry most of it, and most of the falciparum. Vivax dominates in the plains and cities. "
+        },
+        {
+          "text": "Urban malaria",
+          "bold": true
+        },
+        {
+          "text": " follows An. stephensi in building sites and water tanks. Malaria is notifiable in most states, and every case is reported to the programme."
+        }
+      ],
+      "sources": [
+        "WHO World Malaria Report 2024",
+        "NCVBDC (National Center for Vector Borne Diseases Control), malaria situation reports",
+        "National Framework for Malaria Elimination in India 2016-2030 (NCVBDC)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-vector",
+      "questionId": "q-mal-vector"
+    },
+    {
+      "type": "india",
+      "id": "b-mal-india-elimination",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "National Framework for Malaria Elimination (2016-2030)",
+          "bold": true
+        },
+        {
+          "text": " aims at "
+        },
+        {
+          "text": "zero indigenous cases by 2027 and elimination by 2030",
+          "bold": true
+        },
+        {
+          "text": ", the National Strategic Plan setting the steps. Districts and states are graded by their annual parasite incidence (cases per 1,000 people a year) and given matched work: in high-burden areas, case finding, testing every fever and long-lasting insecticidal nets; in low-burden areas, "
+        },
+        {
+          "text": "investigating every case",
+          "bold": true
+        },
+        {
+          "text": " and its contacts to stop local spread. ASHAs test fever cases with a "
+        },
+        {
+          "text": "rapid diagnostic test",
+          "bold": true
+        },
+        {
+          "text": " in the village and start treatment the same day. For an elimination programme, each case of "
+        },
+        {
+          "text": "vivax not given radical cure",
+          "bold": true
+        },
+        {
+          "text": " is a future relapse and a new source of transmission."
+        }
+      ],
+      "sources": [
+        "National Framework for Malaria Elimination in India 2016-2030 (NCVBDC)",
+        "National Strategic Plan for Malaria Elimination 2023-2027 (NCVBDC)",
+        "NCVBDC: National Drug Policy on Malaria, India"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-pathogenesis",
+      "level": 1,
+      "text": "Inside the red cell: why falciparum kills",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mal-invasion",
+      "content": [
+        {
+          "text": "Each species chooses its red cells. "
+        },
+        {
+          "text": "P. falciparum invades red cells of every age",
+          "bold": true
+        },
+        {
+          "text": ", so parasitaemia can climb past 10% or more. "
+        },
+        {
+          "text": "P. vivax",
+          "bold": true
+        },
+        {
+          "text": " (and ovale) "
+        },
+        {
+          "text": "prefer young red cells (reticulocytes)",
+          "bold": true
+        },
+        {
+          "text": ", and vivax enters them by binding the "
+        },
+        {
+          "text": "Duffy antigen",
+          "bold": true
+        },
+        {
+          "text": " (the Duffy blood group, a chemokine receptor) through its Duffy-binding protein; so vivax parasitaemia rarely passes 2%. "
+        },
+        {
+          "text": "P. malariae",
+          "bold": true
+        },
+        {
+          "text": " prefers old cells and stays low. Inside the cell the parasite digests haemoglobin, stores the haem as "
+        },
+        {
+          "text": "haemozoin",
+          "bold": true
+        },
+        {
+          "text": " (malaria pigment), and remodels the cell's membrane."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mal-pathogenesis",
+      "content": [
+        {
+          "text": "Falciparum's weapon is "
+        },
+        {
+          "text": "cytoadherence",
+          "bold": true
+        },
+        {
+          "text": ". From about 12 to 16 hours into its 48-hour cycle the infected cell grows knobs carrying "
+        },
+        {
+          "text": "PfEMP1",
+          "bold": true
+        },
+        {
+          "text": " (P. falciparum erythrocyte membrane protein 1). PfEMP1 binds receptors on venular endothelium: "
+        },
+        {
+          "text": "CD36",
+          "bold": true
+        },
+        {
+          "text": " in most organs, "
+        },
+        {
+          "text": "ICAM-1",
+          "bold": true
+        },
+        {
+          "text": " in the brain, "
+        },
+        {
+          "text": "EPCR",
+          "bold": true
+        },
+        {
+          "text": " (endothelial protein C receptor) and, in the placenta, "
+        },
+        {
+          "text": "chondroitin sulphate A",
+          "bold": true
+        },
+        {
+          "text": ". Mature parasites are thus "
+        },
+        {
+          "text": "sequestered",
+          "bold": true
+        },
+        {
+          "text": " in the small vessels of the brain, gut, kidney and placenta, where they escape the spleen. Infected cells also stick to uninfected ones ("
+        },
+        {
+          "text": "rosetting",
+          "bold": true
+        },
+        {
+          "text": ") and to each other through platelets (agglutination), and all red cells become stiffer. Together these "
+        },
+        {
+          "text": "block the microcirculation",
+          "bold": true
+        },
+        {
+          "text": ", cause tissue hypoxia and lactic acidosis, and set off endothelial activation and cytokines (TNF-alpha). Vivax does not sequester in the same way, so it is less often lethal. Anaemia comes from destruction of parasitised cells, "
+        },
+        {
+          "text": "removal of many unparasitised cells by the spleen",
+          "bold": true
+        },
+        {
+          "text": ", and marrow suppression; thrombocytopenia is almost universal."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-sequestration-pearl",
+      "content": [
+        {
+          "text": "In falciparum the smear shows the rings; the danger is hidden in the vessels.",
+          "bold": true
+        },
+        {
+          "text": " Because mature trophozoites and schizonts are sequestered, a peripheral smear usually shows only rings (and gametocytes). The count underestimates the true parasite load, and "
+        },
+        {
+          "text": "mature forms or schizonts in the peripheral blood of a falciparum patient",
+          "bold": true
+        },
+        {
+          "text": " mean a heavy load and a worse outlook."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-sequestration",
+      "questionId": "q-mal-sequestration"
+    },
+    {
+      "type": "text",
+      "id": "b-mal-immunity",
+      "content": [
+        {
+          "text": "Immunity to malaria is "
+        },
+        {
+          "text": "partial, slow to build and quick to fade",
+          "bold": true
+        },
+        {
+          "text": ". After many infections, people in high-transmission areas gain "
+        },
+        {
+          "text": "anti-disease immunity",
+          "bold": true
+        },
+        {
+          "text": " first (they carry parasites without severe illness) and anti-parasite immunity later. It never sterilises, it is largely species- and strain-specific, and it "
+        },
+        {
+          "text": "wanes within a few years away from exposure",
+          "bold": true
+        },
+        {
+          "text": ". Newborns are shielded for a few months by maternal IgG and fetal haemoglobin. Where transmission is intense (much of Africa), severe malaria falls on "
+        },
+        {
+          "text": "young children",
+          "bold": true
+        },
+        {
+          "text": "; where it is low or unstable, as in most of India, "
+        },
+        {
+          "text": "adults of every age",
+          "bold": true
+        },
+        {
+          "text": " have little immunity and get cerebral malaria, kidney injury and lung injury. "
+        },
+        {
+          "text": "Pregnant women",
+          "bold": true
+        },
+        {
+          "text": ", above all in a first pregnancy, lose protection because parasites bind the placenta through chondroitin sulphate A."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mal-immunity-trap",
+      "title": "Where people go wrong: 'he grew up with malaria, so he is immune'",
+      "content": [
+        {
+          "text": "A man raised in an endemic area who has lived for years in a city or abroad comes back to visit and gets falciparum. Clinicians and the patient both assume he is protected. He is not: "
+        },
+        {
+          "text": "immunity wanes without exposure",
+          "bold": true
+        },
+        {
+          "text": ", and returning migrants visiting friends and relatives are among the travellers who most often get severe malaria and take no prophylaxis. Judge his risk as you would a newcomer's."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-immunity",
+      "questionId": "q-mal-immunity"
+    },
+    {
+      "type": "table",
+      "id": "b-mal-protective",
+      "caption": "Inherited red cell traits that protect against malaria",
+      "rowHeaders": true,
+      "columns": [
+        "Trait",
+        "Protects against",
+        "How"
+      ],
+      "rows": [
+        {
+          "id": "r-hbs",
+          "cells": [
+            [
+              {
+                "text": "Sickle cell trait (HbAS)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Severe falciparum malaria",
+                "bold": true
+              },
+              {
+                "text": " (strong protection, about 90%)"
+              }
+            ],
+            "Infected cells sickle at low oxygen and are cleared early; reduced cytoadherence"
+          ]
+        },
+        {
+          "id": "r-thal",
+          "cells": [
+            "Alpha- and beta-thalassaemia traits, HbC, HbE",
+            "Severe falciparum",
+            "Altered red cells support less parasite growth and adhesion"
+          ]
+        },
+        {
+          "id": "r-g6pd",
+          "cells": [
+            [
+              {
+                "text": "G6PD deficiency",
+                "bold": true
+              }
+            ],
+            "Severe falciparum",
+            "Oxidant stress damages infected cells, which are removed early"
+          ]
+        },
+        {
+          "id": "r-duffy",
+          "cells": [
+            [
+              {
+                "text": "Duffy-negative (Fy a-b-)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "P. vivax",
+                "bold": true
+              }
+            ],
+            "No Duffy receptor for vivax to enter; why vivax is rare in West and Central Africa (though not absolute)"
+          ]
+        },
+        {
+          "id": "r-ovalocytosis",
+          "cells": [
+            "South-East Asian ovalocytosis (band 3 deletion)",
+            "Cerebral falciparum malaria",
+            "Rigid membrane resists invasion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mal-india-genes",
+      "content": [
+        {
+          "text": "These traits are not textbook curiosities in India. The "
+        },
+        {
+          "text": "sickle gene",
+          "bold": true
+        },
+        {
+          "text": " is common among tribal communities of central, western and southern India (Chhattisgarh, Odisha, Madhya Pradesh, Maharashtra, Gujarat, the Nilgiris), the same forest belts where falciparum has been heaviest, which fits malaria selecting for it. "
+        },
+        {
+          "text": "G6PD deficiency",
+          "bold": true
+        },
+        {
+          "text": " is also common in many communities, and it matters most at treatment: "
+        },
+        {
+          "text": "primaquine can cause haemolysis",
+          "bold": true
+        },
+        {
+          "text": " in a G6PD-deficient patient, so the programme does not give primaquine to anyone known to be G6PD deficient, and testing before vivax radical cure is advised wherever a test is available (the details are in the treatment note). Screening under the National Sickle Cell Anaemia Elimination Mission (2023) is reaching the same districts."
+        }
+      ],
+      "sources": [
+        "National Sickle Cell Anaemia Elimination Mission, Ministry of Health and Family Welfare, 2023",
+        "NCVBDC: National Drug Policy on Malaria, India",
+        "ICMR: population studies of G6PD deficiency in India"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-duffy",
+      "questionId": "q-mal-duffy",
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mal-clinical",
+      "level": 1,
+      "text": "Uncomplicated malaria at the bedside",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-mal-clinical",
+      "content": [
+        {
+          "text": "Malaria starts like many fevers: "
+        },
+        {
+          "text": "fever, headache, myalgia, malaise",
+          "bold": true
+        },
+        {
+          "text": ", often with nausea, vomiting, abdominal pain or loose stools, and sometimes a dry cough. The classic "
+        },
+        {
+          "text": "paroxysm",
+          "bold": true
+        },
+        {
+          "text": " runs through a "
+        },
+        {
+          "text": "cold stage",
+          "bold": true
+        },
+        {
+          "text": " (shaking chills and rigors), a "
+        },
+        {
+          "text": "hot stage",
+          "bold": true
+        },
+        {
+          "text": " (high fever, flushed, headache) and a "
+        },
+        {
+          "text": "sweating stage",
+          "bold": true
+        },
+        {
+          "text": " as the fever breaks, over several hours. A regular rhythm appears only once the blood cycles synchronise: "
+        },
+        {
+          "text": "every 48 hours (tertian) in vivax and ovale, every 72 hours (quartan) in malariae, daily in knowlesi",
+          "bold": true
+        },
+        {
+          "text": "; falciparum is often irregular or continuous. Look for "
+        },
+        {
+          "text": "pallor, a palpable spleen",
+          "bold": true
+        },
+        {
+          "text": ", mild jaundice and a tender liver. Malaria gives "
+        },
+        {
+          "text": "no rash and no lymph node enlargement",
+          "bold": true
+        },
+        {
+          "text": ". Bloods show "
+        },
+        {
+          "text": "thrombocytopenia",
+          "bold": true
+        },
+        {
+          "text": " (very common, rarely with bleeding), anaemia, a normal or low white count, a raised bilirubin and LDH. "
+        },
+        {
+          "text": "Uncomplicated malaria",
+          "bold": true
+        },
+        {
+          "text": " is a symptomatic infection with parasites and no feature of severe malaria (those features are in the next note)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mal-test-pearl",
+      "content": [
+        {
+          "text": "Fever in an endemic area, or within months of being in one, is malaria until a blood test says otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Test the same day with a smear or rapid test; do not treat on a guess and do not wait for the fever pattern. A single negative test in a patient who stays febrile is repeated (every 12 to 24 hours, up to three times)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mal-periodicity-trap",
+      "title": "Where people go wrong: waiting for the tertian fever",
+      "content": [
+        {
+          "text": "Textbooks teach the 48- and 72-hour rhythms, so a continuous or daily fever seems to argue against malaria. Early in the illness, and in "
+        },
+        {
+          "text": "falciparum",
+          "bold": true
+        },
+        {
+          "text": " above all, the cycles are not synchronised and the fever has no pattern. A patient waiting for the rhythm can be in cerebral malaria by the time it shows. "
+        },
+        {
+          "text": "No fever pattern rules malaria in or out; only a blood test does.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-periodicity",
+      "questionId": "q-mal-periodicity"
+    },
+    {
+      "type": "list",
+      "id": "b-mal-chronic",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hms",
+          "text": [
+            {
+              "text": "Hyperreactive malarial splenomegaly",
+              "bold": true
+            },
+            {
+              "text": " (tropical splenomegaly syndrome): in people repeatedly infected, an exaggerated immune response gives a "
+            },
+            {
+              "text": "massive spleen",
+              "bold": true
+            },
+            {
+              "text": ", very high "
+            },
+            {
+              "text": "IgM",
+              "bold": true
+            },
+            {
+              "text": " and high malaria antibodies, with few or no parasites in the blood. It shrinks over months on long-term antimalarial prophylaxis."
+            }
+          ]
+        },
+        {
+          "id": "i-nephropathy",
+          "text": [
+            {
+              "text": "Quartan malarial nephropathy",
+              "bold": true
+            },
+            {
+              "text": ": immune-complex glomerulonephritis from chronic "
+            },
+            {
+              "text": "P. malariae",
+              "bold": true
+            },
+            {
+              "text": ", a "
+            },
+            {
+              "text": "nephrotic syndrome",
+              "bold": true
+            },
+            {
+              "text": " in children that does not respond to steroids or to clearing the parasite."
+            }
+          ]
+        },
+        {
+          "id": "i-burkitt",
+          "text": [
+            {
+              "text": "Endemic Burkitt lymphoma",
+              "bold": true
+            },
+            {
+              "text": ": in African children, repeated falciparum with "
+            },
+            {
+              "text": "Epstein-Barr virus",
+              "bold": true
+            },
+            {
+              "text": " drives the jaw tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-anaemia",
+          "text": [
+            {
+              "text": "Chronic anaemia",
+              "bold": true
+            },
+            {
+              "text": " in children and pregnant women in endemic areas, and low birth weight from placental malaria."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mal-differential",
+      "caption": "Fever in an Indian monsoon: what else it could be",
+      "rowHeaders": true,
+      "columns": [
+        "Illness",
+        "Clue that points to it",
+        "Test"
+      ],
+      "rows": [
+        {
+          "id": "r-dengue",
+          "cells": [
+            "Dengue",
+            [
+              {
+                "text": "Retro-orbital pain, rash, "
+              },
+              {
+                "text": "leucopenia with a falling platelet count and rising haematocrit",
+                "bold": true
+              }
+            ],
+            "NS1 antigen early, IgM later"
+          ]
+        },
+        {
+          "id": "r-scrub",
+          "cells": [
+            "Scrub typhus",
+            [
+              {
+                "text": "Eschar",
+                "bold": true
+              },
+              {
+                "text": " (look in the groin, axilla, under the breasts), regional nodes, rural work"
+              }
+            ],
+            "IgM ELISA; responds to doxycycline"
+          ]
+        },
+        {
+          "id": "r-enteric",
+          "cells": [
+            "Enteric fever",
+            "Step-ladder fever, relative bradycardia, coated tongue, constipation or diarrhoea",
+            "Blood culture"
+          ]
+        },
+        {
+          "id": "r-lepto",
+          "cells": [
+            "Leptospirosis",
+            [
+              {
+                "text": "Wading in flood water, "
+              },
+              {
+                "text": "calf pain, conjunctival suffusion",
+                "bold": true
+              },
+              {
+                "text": ", jaundice with kidney injury"
+              }
+            ],
+            "IgM ELISA, MAT"
+          ]
+        },
+        {
+          "id": "r-malaria",
+          "cells": [
+            "Malaria",
+            [
+              {
+                "text": "Rigors, spleen, thrombocytopenia, "
+              },
+              {
+                "text": "no rash, no nodes",
+                "bold": true
+              }
+            ],
+            "Smear or RDT, the same day"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-tss",
+      "questionId": "q-mal-tss",
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mal-india-fever",
+      "content": [
+        {
+          "text": "In India's rainy season malaria, dengue, scrub typhus, leptospirosis and enteric fever share the same wards and can "
+        },
+        {
+          "text": "coexist in one patient",
+          "bold": true
+        },
+        {
+          "text": ". A positive malaria test does not end the work-up if the picture does not fit (an eschar, leucopenia with haemoconcentration, or no response to treatment). Under the national programme "
+        },
+        {
+          "text": "every fever case in an endemic area is tested for malaria",
+          "bold": true
+        },
+        {
+          "text": ", and an ASHA with an RDT is often the first test the patient gets."
+        }
+      ],
+      "sources": [
+        "NCVBDC: National Drug Policy on Malaria, India",
+        "NCVBDC: Diagnosis and Treatment of Malaria, operational manual",
+        "ICMR/NCVBDC guidance on acute febrile illness"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-mal-q-differential",
+      "questionId": "q-mal-differential"
+    },
+    {
+      "type": "summary",
+      "id": "b-mal-summary",
+      "points": [
+        {
+          "id": "p-species",
+          "text": [
+            {
+              "text": "Five species: falciparum kills, vivax relapses, ovale relapses, malariae is quartan and nephrotic, knowlesi is daily and can be severe."
+            }
+          ]
+        },
+        {
+          "id": "p-cycle",
+          "text": [
+            {
+              "text": "Sporozoite, liver schizont, blood cycle (ring, trophozoite, schizont), gametocytes; the mosquito is the definitive host."
+            }
+          ]
+        },
+        {
+          "id": "p-relapse",
+          "text": [
+            {
+              "text": "Hypnozoites (vivax, ovale) cause relapse; blood-borne malaria has no liver stage and no relapse."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: largest burden in South-East Asia but falling fast; forest, tribal and north-eastern districts; elimination by 2030 (NFME)."
+            }
+          ]
+        },
+        {
+          "id": "p-seq",
+          "text": [
+            {
+              "text": "Falciparum: PfEMP1 cytoadherence (CD36, ICAM-1, EPCR, CSA), sequestration and rosetting; the smear shows rings and underestimates the load."
+            }
+          ]
+        },
+        {
+          "id": "p-immunity",
+          "text": [
+            {
+              "text": "Immunity is partial and wanes; in low-transmission India adults get severe disease; returning migrants are not immune."
+            }
+          ]
+        },
+        {
+          "id": "p-traits",
+          "text": [
+            {
+              "text": "HbAS, thalassaemia and G6PD deficiency protect against severe falciparum; Duffy-negative cells resist vivax."
+            }
+          ]
+        },
+        {
+          "id": "p-clinical",
+          "text": [
+            {
+              "text": "Fever, rigors, spleen, thrombocytopenia, no rash or nodes; no fever pattern rules malaria in or out: test the same day."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mal-knowlesi",
+      "stem": "A 40-year-old returns from a forest trek in Malaysian Borneo with daily fevers. The smear shows band forms that look like P. malariae, but the parasite count is high and rising each day. Which species is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plasmodium malariae"
+        },
+        {
+          "key": "B",
+          "text": "Plasmodium knowlesi"
+        },
+        {
+          "key": "C",
+          "text": "Plasmodium ovale"
+        },
+        {
+          "key": "D",
+          "text": "Plasmodium vivax"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The smear does look like P. malariae, which is why knowlesi was missed for years. But malariae has a 72-hour cycle and a low count; a daily fever with a fast-rising count does not fit.",
+          "C": "Ovale is tertian, mild and mostly West African.",
+          "D": "Vivax is tertian and its count stays low because it needs reticulocytes."
+        },
+        "whyRight": "P. knowlesi, a monkey parasite of South-East Asian forests, has a 24-hour blood cycle, so it multiplies fast and can cause severe malaria. Under the microscope it mimics P. malariae; PCR tells them apart.",
+        "memoryCues": [
+          "Knowlesi: monkey, Borneo, 24 hours, looks like malariae.",
+          "Malariae-like smear plus a high count: think knowlesi."
+        ],
+        "allOptions": {
+          "A": "Looks similar; quartan and low count.",
+          "B": "Correct.",
+          "C": "Tertian, mild.",
+          "D": "Tertian, low count."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "parasitology"
+      ],
+      "teaches": [
+        "b-mal-species"
+      ]
+    },
+    {
+      "id": "q-mal-relapse",
+      "stem": "A soldier treated with a full 3-day course of chloroquine for P. vivax malaria in Assam, without primaquine, is well for 3 months, then has fever again in Delhi, where he has not been bitten in an endemic area. The smear again shows P. vivax. What explains it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recrudescence from parasites the blood treatment failed to clear"
+        },
+        {
+          "key": "B",
+          "text": "Relapse from dormant liver hypnozoites"
+        },
+        {
+          "key": "C",
+          "text": "Reinfection from a local mosquito"
+        },
+        {
+          "key": "D",
+          "text": "Gametocytes left in the blood after treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Recrudescence is real, and is the word for falciparum coming back. But chloroquine still clears vivax blood stages in India, and returning after months with no new exposure points to the liver.",
+          "C": "Delhi has some vivax, but the story rules out exposure, and a relapse at about 3 months is classic.",
+          "D": "Gametocytes do not cause illness; they only infect mosquitoes."
+        },
+        "whyRight": "Vivax and ovale leave dormant hypnozoites in the liver that wake weeks to months later. Blood-stage drugs do not touch them, so without a liver-stage drug (primaquine or tafenoquine) relapse is common.",
+        "memoryCues": [
+          "Liver comes back: relapse. Blood comes back: recrudescence.",
+          "V and O hide in the liver."
+        ],
+        "allOptions": {
+          "A": "Recrudescence: blood stage survives; falciparum, malariae.",
+          "B": "Correct.",
+          "C": "Excluded by the history.",
+          "D": "Gametocytes cause no symptoms."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "NCVBDC: National Drug Policy on Malaria, India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "life-cycle"
+      ],
+      "teaches": [
+        "b-mal-lifecycle",
+        "b-mal-hypnozoite-pearl"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why did it come back?",
+          "body": "Ask where the surviving parasites hid: in the liver or in the blood."
+        },
+        {
+          "kind": "concept",
+          "title": "Relapse",
+          "body": "Hypnozoites of vivax and ovale wake in the liver weeks to months later. Only primaquine or tafenoquine kills them."
+        },
+        {
+          "kind": "concept",
+          "title": "Recrudescence",
+          "body": "Blood-stage parasites that survived treatment rise again. Falciparum after failed treatment; malariae even decades later."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Vivax months later, no new exposure: relapse. Fix it with radical cure."
+        }
+      ]
+    },
+    {
+      "id": "q-mal-transfusion",
+      "stem": "A woman develops P. vivax malaria 10 days after a blood transfusion in a non-endemic city. After she is treated for the blood stage, what about relapse?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She needs primaquine because vivax always relapses"
+        },
+        {
+          "key": "B",
+          "text": "She needs no liver-stage drug: transfused parasites have no liver stage"
+        },
+        {
+          "key": "C",
+          "text": "She needs lifelong chloroquine prophylaxis"
+        },
+        {
+          "key": "D",
+          "text": "She needs a repeat transfusion to dilute the parasites"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vivax does relapse when a mosquito injects sporozoites, which seed the liver. Transfusion gives blood-stage parasites straight into the circulation; they never form hypnozoites.",
+          "C": "There is nothing left to prevent once the blood stage is cleared.",
+          "D": "Exchange transfusion has no role here."
+        },
+        "whyRight": "Malaria from blood, needles, organs or the placenta starts in the red cell. With no liver stage there are no hypnozoites, so it cannot relapse and does not need primaquine.",
+        "memoryCues": [
+          "No mosquito, no liver, no relapse.",
+          "Transfusion malaria: treat the blood stage only."
+        ],
+        "allOptions": {
+          "A": "Wrong for transfusion.",
+          "B": "Correct.",
+          "C": "Not needed.",
+          "D": "No role."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "transmission"
+      ],
+      "teaches": [
+        "b-mal-incubation",
+        "b-mal-transmission"
+      ]
+    },
+    {
+      "id": "q-mal-vector",
+      "stem": "A city in Gujarat has rising malaria in new apartment blocks, with larvae found in overhead water tanks and construction-site pools. Which vector is most likely responsible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anopheles culicifacies"
+        },
+        {
+          "key": "B",
+          "text": "Anopheles stephensi"
+        },
+        {
+          "key": "C",
+          "text": "Anopheles minimus"
+        },
+        {
+          "key": "D",
+          "text": "Aedes aegypti"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Culicifacies is India's main malaria vector overall, but it is rural: rice fields and irrigation channels.",
+          "C": "Minimus is a forest vector of the north-east.",
+          "D": "Aedes breeds in the same containers and spreads dengue and chikungunya, not malaria."
+        },
+        "whyRight": "Anopheles stephensi is India's urban malaria vector. It breeds in man-made water stores: overhead tanks, wells, coolers and construction sites.",
+        "memoryCues": [
+          "Stephensi stays in the city.",
+          "Culicifacies: the countryside."
+        ],
+        "allOptions": {
+          "A": "Rural vector.",
+          "B": "Correct: urban vector.",
+          "C": "North-east forest vector.",
+          "D": "Dengue vector."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "NCVBDC: Urban Malaria Scheme"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "vectors",
+        "india"
+      ],
+      "teaches": [
+        "b-mal-vectors"
+      ]
+    },
+    {
+      "id": "q-mal-sequestration",
+      "stem": "A thin smear from a man with falciparum malaria shows only ring forms, at a parasitaemia of 2%. Why are mature trophozoites and schizonts not seen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They have been destroyed by the spleen"
+        },
+        {
+          "key": "B",
+          "text": "They are sequestered in small venules by PfEMP1 binding to endothelium"
+        },
+        {
+          "key": "C",
+          "text": "Falciparum has no schizont stage in humans"
+        },
+        {
+          "key": "D",
+          "text": "They are in the liver as hypnozoites"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The spleen does remove parasites, and that is the very reason falciparum hides: sequestered cells escape the spleen.",
+          "C": "Falciparum makes schizonts; they are simply in the deep vessels.",
+          "D": "Falciparum has no hypnozoites, and liver stages are not blood forms."
+        },
+        "whyRight": "From mid-cycle, falciparum-infected cells express PfEMP1 on surface knobs and stick to endothelium (CD36, ICAM-1, EPCR, CSA). The mature forms are sequestered in deep venules, so the peripheral smear shows rings and the count underestimates the total load.",
+        "memoryCues": [
+          "Rings in the blood, the rest in the vessels.",
+          "PfEMP1 sticks; the spleen misses."
+        ],
+        "allOptions": {
+          "A": "Sequestration avoids the spleen.",
+          "B": "Correct.",
+          "C": "False.",
+          "D": "Falciparum has no hypnozoites."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "pathogenesis"
+      ],
+      "teaches": [
+        "b-mal-pathogenesis"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Where did the older parasites go?",
+          "body": "They are still in the body, stuck to the walls of small vessels."
+        },
+        {
+          "kind": "concept",
+          "title": "Cytoadherence",
+          "body": "PfEMP1 on knobs binds CD36, ICAM-1 in the brain, EPCR, and CSA in the placenta."
+        },
+        {
+          "kind": "concept",
+          "title": "What it costs",
+          "body": "Blocked microvessels, hypoxia, lactic acidosis: the basis of cerebral and severe malaria."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Falciparum smear: rings. Mature forms in the blood mean a heavy load."
+        }
+      ]
+    },
+    {
+      "id": "q-mal-immunity",
+      "stem": "Which patient is most at risk of severe falciparum malaria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 30-year-old farmer in a high-transmission African village, infected many times"
+        },
+        {
+          "key": "B",
+          "text": "A 35-year-old engineer born in Odisha's forest belt, living in Europe for 10 years, visiting home"
+        },
+        {
+          "key": "C",
+          "text": "A 3-month-old in a high-transmission area, born to an immune mother"
+        },
+        {
+          "key": "D",
+          "text": "A man with sickle cell trait living in an endemic area"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He has been infected many times, so he has anti-disease immunity; he may carry parasites with few symptoms.",
+          "C": "Young infants are partly protected for the first months by maternal IgG and fetal haemoglobin.",
+          "D": "Sickle cell trait protects strongly against severe falciparum malaria."
+        },
+        "whyRight": "Malaria immunity is partial and wanes within a few years away from exposure. A migrant returning to visit has lost it, often takes no prophylaxis, and is treated as non-immune.",
+        "memoryCues": [
+          "Immunity fades away from home.",
+          "Visiting friends and relatives: high risk."
+        ],
+        "allOptions": {
+          "A": "Semi-immune adult.",
+          "B": "Correct: lost immunity.",
+          "C": "Protected in early infancy.",
+          "D": "Protected trait."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "WHO International travel and health: malaria"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "immunity"
+      ],
+      "teaches": [
+        "b-mal-immunity"
+      ]
+    },
+    {
+      "id": "q-mal-duffy",
+      "stem": "Why is P. vivax rare among people of West and Central African ancestry?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Most have sickle cell trait"
+        },
+        {
+          "key": "B",
+          "text": "Most lack the Duffy blood group antigen that vivax uses to enter red cells"
+        },
+        {
+          "key": "C",
+          "text": "Most have G6PD deficiency"
+        },
+        {
+          "key": "D",
+          "text": "Vivax cannot survive in hot climates"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sickle trait is common there and protects strongly, but against severe falciparum, not vivax.",
+          "C": "G6PD deficiency also protects mainly against severe falciparum.",
+          "D": "Vivax thrives in the tropics; climate is not the reason."
+        },
+        "whyRight": "P. vivax enters reticulocytes by binding the Duffy antigen through its Duffy-binding protein. Most West and Central Africans are Duffy-negative, so vivax is rare there. Protection is strong but not absolute: Duffy-negative vivax infections are now reported.",
+        "memoryCues": [
+          "Duffy is vivax's door.",
+          "Sickle and G6PD: falciparum. Duffy: vivax."
+        ],
+        "allOptions": {
+          "A": "Falciparum protection.",
+          "B": "Correct.",
+          "C": "Falciparum protection.",
+          "D": "False."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "WHO Guidelines for malaria: P. vivax"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "genetics"
+      ],
+      "teaches": [
+        "b-mal-protective",
+        "b-mal-invasion"
+      ]
+    },
+    {
+      "id": "q-mal-periodicity",
+      "stem": "A 25-year-old in Raipur has had continuous fever for 3 days with headache and myalgia. There is no fever-free interval and no rigors. His platelets are 90,000/µL. What should you do about malaria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rule it out: malaria needs a tertian or quartan pattern"
+        },
+        {
+          "key": "B",
+          "text": "Test today with a smear or RDT, because no fever pattern excludes malaria"
+        },
+        {
+          "key": "C",
+          "text": "Wait 48 hours to see if the fever becomes periodic"
+        },
+        {
+          "key": "D",
+          "text": "Treat for malaria without testing"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The rhythms are real but come late, after the blood cycles synchronise, and falciparum is often irregular or continuous.",
+          "C": "Waiting for a pattern can cost a falciparum patient his brain.",
+          "D": "Treatment follows a positive test; RDTs make testing possible almost everywhere."
+        },
+        "whyRight": "Early malaria, and falciparum above all, has no regular fever pattern. Fever in an endemic area means a smear or RDT the same day; thrombocytopenia makes it more likely, not less.",
+        "memoryCues": [
+          "No pattern rules it out; only a test does.",
+          "Fever plus low platelets in Chhattisgarh: test for malaria today."
+        ],
+        "allOptions": {
+          "A": "Wrong: patterns are late and unreliable.",
+          "B": "Correct.",
+          "C": "Dangerous delay.",
+          "D": "Test first."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "NCVBDC: National Drug Policy on Malaria, India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "clinical"
+      ],
+      "teaches": [
+        "b-mal-clinical"
+      ]
+    },
+    {
+      "id": "q-mal-tss",
+      "stem": "A 32-year-old from a tribal district in Jharkhand, with many past malaria attacks, has a spleen reaching his umbilicus. Smears are negative. Serum IgM is markedly raised and malaria antibody titres are high. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chronic myeloid leukaemia"
+        },
+        {
+          "key": "B",
+          "text": "Hyperreactive malarial splenomegaly"
+        },
+        {
+          "key": "C",
+          "text": "Visceral leishmaniasis"
+        },
+        {
+          "key": "D",
+          "text": "Cirrhosis with portal hypertension"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CML gives a massive spleen, but with a very high white count and myelocytes, not high IgM and malaria antibodies.",
+          "C": "Kala-azar also gives a huge spleen in eastern India, with fever and pancytopenia; it raises IgG, and parasites or rK39 antibodies point to it.",
+          "D": "Portal hypertension gives a moderate spleen with liver disease and varices, not high IgM."
+        },
+        "whyRight": "Hyperreactive malarial splenomegaly (tropical splenomegaly syndrome) is an exaggerated immune response to repeated malaria: massive spleen, very high IgM, high malaria antibodies, few or no parasites. The spleen shrinks on long-term antimalarial prophylaxis.",
+        "memoryCues": [
+          "Huge spleen, high IgM, many old malarias: HMS.",
+          "Proof: it shrinks on prophylaxis."
+        ],
+        "allOptions": {
+          "A": "Blood count shows it.",
+          "B": "Correct.",
+          "C": "Huge spleen, but IgG and rK39.",
+          "D": "Not this profile."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "malaria",
+        "complications"
+      ],
+      "teaches": [
+        "b-mal-chronic"
+      ]
+    },
+    {
+      "id": "q-mal-differential",
+      "stem": "A 28-year-old farmer from Tamil Nadu has 6 days of fever, headache and cough. His platelets are low, and his smear for malaria is negative. On examination there is a painless black-crusted ulcer in the groin with a tender regional node. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Falciparum malaria with a false-negative smear"
+        },
+        {
+          "key": "B",
+          "text": "Scrub typhus"
+        },
+        {
+          "key": "C",
+          "text": "Dengue fever"
+        },
+        {
+          "key": "D",
+          "text": "Leptospirosis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A single negative smear does not exclude malaria and is repeated, but malaria gives no eschar and no enlarged node.",
+          "C": "Dengue gives fever and low platelets, but a rash and no eschar.",
+          "D": "Leptospirosis gives calf pain, conjunctival suffusion and kidney or liver injury, not an eschar."
+        },
+        "whyRight": "An eschar, usually in a hidden fold, with regional nodes in a rural worker is scrub typhus (Orientia tsutsugamushi). It shares fever and thrombocytopenia with malaria and dengue, so look for the eschar in every monsoon fever.",
+        "memoryCues": [
+          "Look in the folds for the black crust.",
+          "Malaria: spleen, no rash, no nodes."
+        ],
+        "allOptions": {
+          "A": "No eschar or nodes in malaria.",
+          "B": "Correct.",
+          "C": "Rash, no eschar.",
+          "D": "Calf pain, suffusion."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Malaria"
+          },
+          {
+            "source": "ICMR/NCVBDC guidance on acute febrile illness"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "differential",
+        "india"
+      ],
+      "teaches": [
+        "b-mal-differential"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mal-species-falci",
+      "front": "Which malaria species causes almost all deaths, and why?",
+      "back": "P. falciparum: invades red cells of every age and sequesters in small vessels.",
+      "sourceBlockId": "b-mal-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-knowlesi",
+      "front": "Malaria species with a 24-hour cycle?",
+      "back": "P. knowlesi (macaques, Malaysian Borneo); looks like malariae, can be severe.",
+      "sourceBlockId": "b-mal-species",
+      "kind": "manual",
+      "sourcePart": "r-knowlesi"
+    },
+    {
+      "id": "c-mal-definitive",
+      "front": "Definitive host of Plasmodium?",
+      "back": "The female Anopheles mosquito (sexual cycle); humans are intermediate hosts.",
+      "sourceBlockId": "b-mal-lifecycle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-relapse",
+      "front": "Relapse vs recrudescence?",
+      "back": "Relapse: hypnozoites in the liver (vivax, ovale). Recrudescence: surviving blood stages (falciparum, malariae).",
+      "sourceBlockId": "b-mal-hypnozoite-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-mal-transfusion",
+      "front": "Does transfusion malaria relapse?",
+      "back": "No: no liver stage, no hypnozoites, no need for primaquine.",
+      "sourceBlockId": "b-mal-incubation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-stephensi",
+      "front": "India's urban malaria vector?",
+      "back": "Anopheles stephensi: tanks, wells, coolers, construction sites.",
+      "sourceBlockId": "b-mal-vectors",
+      "kind": "manual",
+      "sourcePart": "r-stephensi"
+    },
+    {
+      "id": "c-mal-culicifacies",
+      "front": "India's main rural malaria vector?",
+      "back": "Anopheles culicifacies.",
+      "sourceBlockId": "b-mal-vectors",
+      "kind": "manual",
+      "sourcePart": "r-culicifacies"
+    },
+    {
+      "id": "c-mal-nfme",
+      "front": "India's malaria elimination targets (NFME 2016-2030)?",
+      "back": "Zero indigenous cases by 2027; elimination by 2030.",
+      "sourceBlockId": "b-mal-india-elimination",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-pfemp1",
+      "front": "Falciparum adhesion protein and its receptors?",
+      "back": "PfEMP1: CD36, ICAM-1 (brain), EPCR, chondroitin sulphate A (placenta).",
+      "sourceBlockId": "b-mal-pathogenesis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-rings",
+      "front": "Why only rings on a falciparum smear?",
+      "back": "Mature forms are sequestered; schizonts in the smear mean a heavy load.",
+      "sourceBlockId": "b-mal-sequestration-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-mal-immunity",
+      "front": "Who gets severe malaria in low-transmission India?",
+      "back": "Adults of every age; also returning migrants whose immunity has waned.",
+      "sourceBlockId": "b-mal-immunity",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-hbs",
+      "front": "Trait giving strongest protection from severe falciparum?",
+      "back": "Sickle cell trait (HbAS), about 90%.",
+      "sourceBlockId": "b-mal-protective",
+      "kind": "manual",
+      "sourcePart": "r-hbs"
+    },
+    {
+      "id": "c-mal-duffy",
+      "front": "Duffy-negative red cells protect against?",
+      "back": "P. vivax.",
+      "sourceBlockId": "b-mal-protective",
+      "kind": "manual",
+      "sourcePart": "r-duffy"
+    },
+    {
+      "id": "c-mal-paroxysm",
+      "front": "Stages of the malarial paroxysm?",
+      "back": "Cold (rigors), hot, sweating.",
+      "sourceBlockId": "b-mal-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mal-test",
+      "front": "Fever in an endemic area?",
+      "back": "Malaria until a smear or RDT says otherwise; test the same day; repeat a negative if still febrile.",
+      "sourceBlockId": "b-mal-test-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-mal-hms",
+      "front": "Massive spleen, high IgM, negative smears, many past malarias?",
+      "back": "Hyperreactive malarial splenomegaly; shrinks on long-term prophylaxis.",
+      "sourceBlockId": "b-mal-chronic",
+      "kind": "manual",
+      "sourcePart": "i-hms"
+    },
+    {
+      "id": "c-mal-no-rash",
+      "front": "Two signs malaria does not give?",
+      "back": "A rash and lymph node enlargement; look for an eschar or rash to find another cause.",
+      "sourceBlockId": "b-mal-differential",
+      "kind": "manual",
+      "sourcePart": "r-malaria"
+    }
+  ]
+}

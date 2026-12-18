@@ -1,0 +1,1588 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cmp-dcm-arvc",
+    "title": "Cardiomyopathies: naming the phenotype, dilated and arrhythmogenic",
+    "book": "harrisons-21e",
+    "chapter": 259,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Dilated cardiomyopathy",
+      "DCM",
+      "Peripartum cardiomyopathy",
+      "ARVC",
+      "Arrhythmogenic right ventricular cardiomyopathy",
+      "Non-dilated left ventricular cardiomyopathy",
+      "Alcoholic cardiomyopathy",
+      "Tachycardia-induced cardiomyopathy",
+      "LV non-compaction"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1954,
+      "to": 1972
+    },
+    "guidelines": [
+      "ESC 2023 Guidelines for the management of cardiomyopathies",
+      "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death",
+      "2010 Task Force criteria for ARVC; Padua criteria 2020",
+      "ESC 2025 Guidelines for the management of cardiovascular disease and pregnancy",
+      "ESC Heart Failure Association position statement on peripartum cardiomyopathy, 2019",
+      "ESC 2021 Guidelines for heart failure and 2023 focused update"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-cmpd-lmna",
+    "q-cmpd-arvc-ecg"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cmpd-classify",
+      "level": 1,
+      "text": "Naming a cardiomyopathy: the phenotype first",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-define",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": " is a disease of the heart muscle itself: the muscle is structurally and functionally abnormal, and the change is "
+        },
+        {
+          "text": "not explained by coronary disease, hypertension, valve disease or congenital heart disease",
+          "bold": true
+        },
+        {
+          "text": " of a degree that could cause it. So a heart scarred by infarcts is not a cardiomyopathy in this sense, even though 'ischaemic cardiomyopathy' is common shorthand on the ward. The ESC 2023 guideline names each cardiomyopathy by what imaging shows (the "
+        },
+        {
+          "text": "phenotype",
+          "bold": true
+        },
+        {
+          "text": "), then hunts for the cause, genetic or acquired."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cmpd-phenotypes",
+      "caption": "The five phenotypes (ESC 2023)",
+      "rowHeaders": true,
+      "columns": [
+        "Phenotype",
+        "What defines it",
+        "Causes to think of"
+      ],
+      "rows": [
+        {
+          "id": "r-hcm",
+          "cells": [
+            "Hypertrophic (HCM)",
+            "LV wall 15 mm or more (13 mm or more in a relative of a patient) not explained by loading",
+            "Sarcomere gene variants; phenocopies such as amyloid, Fabry disease, Danon disease"
+          ]
+        },
+        {
+          "id": "r-dcm",
+          "cells": [
+            "Dilated (DCM)",
+            "LV dilated with global systolic dysfunction, not explained by loading or coronary disease",
+            "Genes (TTN, LMNA and others), alcohol, chemotherapy, tachycardia, pregnancy, myocarditis"
+          ]
+        },
+        {
+          "id": "r-ndlvc",
+          "cells": [
+            "Non-dilated LV cardiomyopathy (NDLVC)",
+            "Non-ischaemic LV scar or fat, or global hypokinesia without scar, in an LV that is not dilated",
+            "Often the same genes as DCM and ARVC (DSP, FLNC, LMNA), sarcoidosis, healed myocarditis"
+          ]
+        },
+        {
+          "id": "r-arvc",
+          "cells": [
+            "Arrhythmogenic right ventricular (ARVC)",
+            "Mainly RV dilatation and dysfunction with fibrofatty replacement and typical ECG changes",
+            "Desmosome genes, PKP2 most often"
+          ]
+        },
+        {
+          "id": "r-rcm",
+          "cells": [
+            "Restrictive (RCM)",
+            "Stiff, non-dilated ventricles with restrictive filling and large atria",
+            "Amyloid, iron, sarcoid, endomyocardial fibrosis, rare sarcomere variants"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cmpd-lvnc-pearl",
+      "content": [
+        {
+          "text": "Left ventricular non-compaction is no longer a cardiomyopathy of its own.",
+          "bold": true
+        },
+        {
+          "text": " ESC 2023 calls deep trabeculation a trait (hypertrabeculation), seen in athletes, pregnancy and many normal hearts. It matters only when it sits with a dilated, hypertrophied or poorly contracting ventricle, and then that phenotype names the disease."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-workup",
+      "content": [
+        {
+          "text": "The same work-up suits every phenotype. Take a "
+        },
+        {
+          "text": "three-generation family history",
+          "bold": true
+        },
+        {
+          "text": " (sudden death under 50, heart failure, pacemakers in the young, unexplained drowning or road accidents). Then an ECG, an echo and "
+        },
+        {
+          "text": "cardiac MRI with late gadolinium enhancement (LGE)",
+          "bold": true
+        },
+        {
+          "text": ", which shows scar, fat, oedema and infiltration. Add the bloods that point to an acquired cause. ESC 2023 advises "
+        },
+        {
+          "text": "genetic testing for every patient",
+          "bold": true
+        },
+        {
+          "text": " who meets the criteria for a cardiomyopathy, ideally through a specialist team, and offers "
+        },
+        {
+          "text": "cascade testing",
+          "bold": true
+        },
+        {
+          "text": " to first-degree relatives once a disease-causing variant is found."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-lvnc-q",
+      "questionId": "q-cmpd-lvnc"
+    },
+    {
+      "type": "pearl",
+      "id": "b-cmpd-gene-pearl",
+      "content": [
+        {
+          "text": "Phenotype first, then the gene. "
+        },
+        {
+          "text": "A gene result changes who in the family needs screening, and sometimes who needs an ICD",
+          "bold": true
+        },
+        {
+          "text": ", as with LMNA, where sudden death can come before the EF falls."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-ndlvc-q",
+      "questionId": "q-cmpd-ndlvc"
+    },
+    {
+      "type": "heading",
+      "id": "h-cmpd-dcm",
+      "level": 1,
+      "text": "Dilated cardiomyopathy: causes and the work-up",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-dcm-def",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "DCM",
+          "bold": true
+        },
+        {
+          "text": " the left ventricle is enlarged and contracts poorly throughout, without enough coronary disease or loading to explain it. It is one of the commonest reasons for heart failure with reduced EF in young and middle-aged adults and a leading reason for heart transplant. It presents as "
+        },
+        {
+          "text": "heart failure",
+          "bold": true
+        },
+        {
+          "text": ", as "
+        },
+        {
+          "text": "arrhythmia",
+          "bold": true
+        },
+        {
+          "text": " (AF, ventricular tachycardia, conduction block), as "
+        },
+        {
+          "text": "embolism",
+          "bold": true
+        },
+        {
+          "text": " from an LV thrombus, or as "
+        },
+        {
+          "text": "sudden death",
+          "bold": true
+        },
+        {
+          "text": ". The dilated ring of the mitral valve leaks: the murmur of functional mitral regurgitation often leads to the echo."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cmpd-causes",
+      "caption": "Causes of a dilated, poorly contracting LV",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "The clue"
+      ],
+      "rows": [
+        {
+          "id": "r-genetic",
+          "cells": [
+            "Genetic",
+            "TTN truncating variants (the commonest single gene), LMNA, FLNC, DSP, RBM20, SCN5A; Duchenne, Becker and myotonic dystrophy",
+            "Family history; LMNA: AV block and arrhythmia before the EF falls; raised CK in muscular dystrophy"
+          ]
+        },
+        {
+          "id": "r-toxic",
+          "cells": [
+            "Toxic",
+            "Alcohol, anthracyclines, trastuzumab, cocaine and amphetamines, immune checkpoint inhibitors",
+            "Drinking history; chemotherapy months or years before"
+          ]
+        },
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rate",
+            "Tachycardia-induced: AF or flutter with a fast rate, incessant SVT, frequent PVCs",
+            "EF recovers once the rhythm or rate is controlled"
+          ]
+        },
+        {
+          "id": "r-pregnancy",
+          "cells": [
+            "Pregnancy",
+            "Peripartum cardiomyopathy",
+            "Late pregnancy or the months after delivery"
+          ]
+        },
+        {
+          "id": "r-inflammatory",
+          "cells": [
+            "Inflammatory and infective",
+            "Healed viral myocarditis, HIV, sarcoidosis, Chagas disease (Latin America)",
+            "Preceding viral illness; heart block in sarcoid"
+          ]
+        },
+        {
+          "id": "r-metabolic",
+          "cells": [
+            "Endocrine, nutritional, storage",
+            "Thyroid disease, acromegaly, phaeochromocytoma, thiamine deficiency, iron overload",
+            "Abnormal TSH; alcohol and poor diet; transfusion-dependent anaemia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-alcohol",
+      "content": [
+        {
+          "text": "Alcoholic cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": " usually follows years of heavy drinking (the figure quoted is more than about 80 g of alcohol a day for over 5 years). Ethanol and acetaldehyde injure the myocyte directly, and thiamine deficiency may add a high-output component. "
+        },
+        {
+          "text": "Complete abstinence",
+          "bold": true
+        },
+        {
+          "text": " often brings a striking recovery of the EF over months; continued drinking carries a poor outlook. Treat the heart failure as for any HFrEF while the patient stops."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-lmna-q",
+      "questionId": "q-cmpd-lmna"
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-tachy",
+      "content": [
+        {
+          "text": "Tachycardia-induced cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": " is the reversible DCM. A ventricle driven fast for weeks (AF or flutter at 130 to 150 a minute, incessant atrial tachycardia, or very frequent PVCs, usually more than about 10% of all beats) dilates and fails. Control the rate or restore rhythm, by drugs or ablation, and the EF usually recovers within weeks to months. "
+        },
+        {
+          "text": "Ask whether the tachycardia caused the failure, or the failure caused the tachycardia",
+          "bold": true
+        },
+        {
+          "text": ": in practice, control the rhythm and re-image."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-tests",
+      "content": [
+        {
+          "text": "Work-up of a new DCM: an ECG (conduction disease, low voltage, Q waves), echo, and "
+        },
+        {
+          "text": "exclusion of coronary disease",
+          "bold": true
+        },
+        {
+          "text": " by angiography or CT coronary angiography. Bloods: TSH, ferritin and transferrin saturation, HIV, calcium and phosphate, CK, renal and liver function. "
+        },
+        {
+          "text": "Cardiac MRI",
+          "bold": true
+        },
+        {
+          "text": " separates ischaemic from non-ischaemic scar and finds myocarditis, sarcoid and iron. Endomyocardial biopsy is kept for a few: suspected giant cell myocarditis, sarcoid or a storage disease that will change treatment."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cmpd-lge-pearl",
+      "content": [
+        {
+          "text": "Read the "
+        },
+        {
+          "text": "pattern of late gadolinium enhancement",
+          "bold": true
+        },
+        {
+          "text": ". Ischaemic scar starts at the "
+        },
+        {
+          "text": "subendocardium",
+          "bold": true
+        },
+        {
+          "text": " and follows a coronary territory. Non-ischaemic scar sits in the "
+        },
+        {
+          "text": "mid-wall",
+          "bold": true
+        },
+        {
+          "text": " (the septal stripe of DCM) or under the "
+        },
+        {
+          "text": "epicardium",
+          "bold": true
+        },
+        {
+          "text": " (myocarditis). A mid-wall septal stripe in DCM also marks a higher risk of ventricular arrhythmia."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cmpd-cad-trap",
+      "title": "Where people go wrong: every dilated LV is 'DCM'",
+      "content": [
+        {
+          "text": "A diabetic man of 48 with a dilated, poorly contracting LV and no chest pain is often labelled DCM. Indians develop coronary disease young, and diabetes silences the angina. "
+        },
+        {
+          "text": "Image the coronary arteries before you call it a cardiomyopathy.",
+          "bold": true
+        },
+        {
+          "text": " Hibernating muscle from multivessel disease can recover with revascularisation; DCM cannot."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-lge-q",
+      "questionId": "q-cmpd-lge"
+    },
+    {
+      "type": "heading",
+      "id": "h-cmpd-treat",
+      "level": 1,
+      "text": "Treating DCM, sudden death risk and peripartum cardiomyopathy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-gdmt",
+      "content": [
+        {
+          "text": "Treat DCM as "
+        },
+        {
+          "text": "HFrEF",
+          "bold": true
+        },
+        {
+          "text": ": the four drug classes (ARNI or ACE inhibitor, beta-blocker, MRA, SGLT2 inhibitor) and diuretics for congestion, with CRT when the QRS is wide (see the chronic heart failure management note). Add the cause-specific step: stop alcohol, control the rate, stop or switch the cardiotoxic drug, replace thiamine, chelate iron. Many patients improve ("
+        },
+        {
+          "text": "heart failure with improved EF",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Keep the drugs going after the EF recovers",
+          "bold": true
+        },
+        {
+          "text": ": in the TRED-HF trial nearly half (44%) of patients with recovered DCM relapsed within 6 months of stopping them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-icd",
+      "content": [
+        {
+          "text": "Sudden death and the ICD.",
+          "bold": true
+        },
+        {
+          "text": " For DCM with an "
+        },
+        {
+          "text": "LVEF of 35% or less after at least 3 months of optimal drug treatment",
+          "bold": true
+        },
+        {
+          "text": ", a primary-prevention ICD should be considered (ESC). The DANISH trial found no overall survival gain in non-ischaemic patients, with a possible benefit in younger patients, so age, frailty and wishes count. The EF alone misses risk: ESC guidance also considers an ICD at an "
+        },
+        {
+          "text": "EF above 35%",
+          "bold": true
+        },
+        {
+          "text": " (and below 50%) when risk markers add up, such as unexplained syncope, extensive LGE, inducible sustained VT, or a "
+        },
+        {
+          "text": "high-risk gene (LMNA, FLNC truncating, PLN, DSP, RBM20)",
+          "bold": true
+        },
+        {
+          "text": ". For LMNA there is a dedicated risk calculator."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cmpd-icd-pearl",
+      "content": [
+        {
+          "text": "In DCM, the gene can matter more than the EF.",
+          "bold": true
+        },
+        {
+          "text": " A young LMNA carrier with AV block and runs of NSVT can die suddenly with an EF of 45%; a TTN carrier with an EF of 30% may recover on drugs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-ppcm",
+      "content": [
+        {
+          "text": "Peripartum cardiomyopathy (PPCM)",
+          "bold": true
+        },
+        {
+          "text": " is heart failure from LV systolic dysfunction arising "
+        },
+        {
+          "text": "towards the end of pregnancy or in the months after delivery",
+          "bold": true
+        },
+        {
+          "text": ", most often in the first month after birth, with no other cause found. The EF is nearly always "
+        },
+        {
+          "text": "below 45%",
+          "bold": true
+        },
+        {
+          "text": "; the LV may not be dilated. Risk rises with older maternal age, multiparity, twins, "
+        },
+        {
+          "text": "pre-eclampsia and hypertension",
+          "bold": true
+        },
+        {
+          "text": ", and African ancestry. One mechanism: oxidative stress cleaves prolactin into a "
+        },
+        {
+          "text": "16 kDa fragment that injures the endothelium and myocytes",
+          "bold": true
+        },
+        {
+          "text": ", which is why blocking prolactin is being tried. Some women carry DCM gene variants (often TTN), so PPCM can be a first sign of familial disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cmpd-ppcm-tx",
+      "caption": "PPCM: treatment before and after delivery",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Before delivery",
+        "After delivery"
+      ],
+      "rows": [
+        {
+          "id": "r-hf",
+          "cells": [
+            "Heart failure drugs",
+            "Beta-blocker (metoprolol), hydralazine with a nitrate, loop diuretic for congestion. **No ACE inhibitor, ARB, ARNI, MRA or SGLT2 inhibitor**: harmful to the fetus",
+            "Full HFrEF treatment. If breastfeeding: enalapril or captopril, metoprolol; avoid ARNI, MRA and SGLT2 inhibitors"
+          ]
+        },
+        {
+          "id": "r-brom",
+          "cells": [
+            "Bromocriptine",
+            "Not used",
+            "May be considered to aid LV recovery (ESC 2025, class IIb); stops breastfeeding; give with at least prophylactic LMWH"
+          ]
+        },
+        {
+          "id": "r-anticoag",
+          "cells": [
+            "Anticoagulation",
+            "LMWH if LV thrombus, embolism or AF",
+            "At least prophylactic LMWH with bromocriptine; consider it too when the EF is very low"
+          ]
+        },
+        {
+          "id": "r-delivery",
+          "cells": [
+            "Delivery",
+            "Vaginal if stable; urgent delivery if she deteriorates; plan with obstetrics and anaesthesia",
+            "Monitor closely; ICD decisions wait, as many recover (wearable defibrillator meanwhile)"
+          ]
+        },
+        {
+          "id": "r-future",
+          "cells": [
+            "Next pregnancy",
+            "Counsel early: the risk carries into later pregnancies",
+            "Advise against if the EF has not recovered; relapse can occur even when it has"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cmpd-ppcm-trap",
+      "title": "Where people go wrong: breathlessness in late pregnancy is just pregnancy",
+      "content": [
+        {
+          "text": "Breathlessness, ankle swelling and tiredness are common in the third trimester, and anaemia adds to them. "
+        },
+        {
+          "text": "Orthopnoea, paroxysmal nocturnal dyspnoea, a resting tachycardia above 100 or a raised JVP are not normal pregnancy.",
+          "bold": true
+        },
+        {
+          "text": " Check a natriuretic peptide and get an echo; a delayed diagnosis is what makes PPCM lethal."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-ppcm-q",
+      "questionId": "q-cmpd-ppcm"
+    },
+    {
+      "type": "india",
+      "id": "b-cmpd-india",
+      "content": [
+        {
+          "text": "In India, the cause of a dilated LV is often found at the bedside. Ask about "
+        },
+        {
+          "text": "alcohol",
+          "bold": true
+        },
+        {
+          "text": " (including country liquor) and diet: thiamine deficiency still causes wet beriberi in heavy drinkers and the malnourished, and "
+        },
+        {
+          "text": "thiamine before glucose",
+          "bold": true
+        },
+        {
+          "text": " costs almost nothing. "
+        },
+        {
+          "text": "PPCM",
+          "bold": true
+        },
+        {
+          "text": " must be looked for in every breathless woman in late pregnancy or after delivery, where anaemia and pre-eclampsia confuse the picture. Rheumatic valve disease and premature coronary disease must be excluded before a dilated LV is called DCM. Genetic testing is available in a few centres and costs more than many families can pay; a careful family history and "
+        },
+        {
+          "text": "echo screening of first-degree relatives",
+          "bold": true
+        },
+        {
+          "text": " remains the practical first step."
+        }
+      ],
+      "sources": [
+        "Harikrishnan S et al. Trivandrum Heart Failure Registry, Eur J Heart Fail 2015",
+        "ESC 2023 Guidelines for the management of cardiomyopathies",
+        "ESC 2025 Guidelines for the management of cardiovascular disease and pregnancy"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-tred-q",
+      "questionId": "q-cmpd-tred"
+    },
+    {
+      "type": "heading",
+      "id": "h-cmpd-arvc",
+      "level": 1,
+      "text": "Arrhythmogenic right ventricular cardiomyopathy",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-arvc-what",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "ARVC",
+          "bold": true
+        },
+        {
+          "text": ", variants in the "
+        },
+        {
+          "text": "desmosome",
+          "bold": true
+        },
+        {
+          "text": " (the glue between myocytes; PKP2 most often, also DSP, DSG2, DSC2 and JUP) let cells come apart under stretch. Muscle is replaced by "
+        },
+        {
+          "text": "fibrous and fatty tissue",
+          "bold": true
+        },
+        {
+          "text": ", first in the right ventricle, and the scar is the substrate for re-entry. It shows in adolescents and young adults as palpitations, syncope or "
+        },
+        {
+          "text": "ventricular tachycardia with a left bundle branch block shape",
+          "bold": true
+        },
+        {
+          "text": ", and is an important cause of sudden death in young athletes. "
+        },
+        {
+          "text": "Endurance and competitive exercise speed it up",
+          "bold": true
+        },
+        {
+          "text": " and bring the arrhythmias earlier. Left-dominant and biventricular forms exist (the Padua criteria of 2020 add them)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cmpd-arvc-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "1fa1c35b935e15b8666c0a9ee299c7affc211e74f4a3413c5b5cdbad8347bf7e",
+        "width": 1600,
+        "height": 532
+      },
+      "alt": "Three H&E-stained sections of right ventricular wall at increasing magnification: sheets of large clear fat cells and pale fibrous strands replace much of the pink heart muscle, leaving islands and thin strands of surviving muscle cells.",
+      "caption": "Fibrofatty replacement in ARVC: fat (white cells) and fibrous tissue invade the right ventricular wall and leave islands of surviving muscle. This patchy scar is the substrate for re-entrant ventricular tachycardia.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Fibrofatty replacement of right ventricular myocardium in arrhythmogenic cardiomyopathy, H&E (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13712164/",
+        "licence": "cc-by-4.0",
+        "credit": "Histology: Cureus 2026;18(9):e116999, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-cmpd-arvc-ecg",
+      "caption": "Features that build the diagnosis (2010 Task Force criteria)",
+      "rowHeaders": true,
+      "columns": [
+        "Domain",
+        "Major",
+        "Minor"
+      ],
+      "rows": [
+        {
+          "id": "r-repol",
+          "cells": [
+            "Repolarisation",
+            "T inversion in V1 to V3 or beyond after age 14, without complete RBBB",
+            "T inversion in V1 and V2 only, or V4 to V6"
+          ]
+        },
+        {
+          "id": "r-depol",
+          "cells": [
+            "Depolarisation",
+            "Epsilon wave in V1 to V3",
+            "Terminal activation of the QRS 55 ms or more; late potentials on signal-averaged ECG"
+          ]
+        },
+        {
+          "id": "r-arrhythmia",
+          "cells": [
+            "Arrhythmia",
+            "VT with LBBB shape and superior axis",
+            "VT with LBBB shape and inferior axis; more than 500 PVCs in 24 hours"
+          ]
+        },
+        {
+          "id": "r-structure",
+          "cells": [
+            "Structure",
+            "RV regional akinesia, dyskinesia or aneurysm with a dilated or poorly contracting RV",
+            "Lesser degrees of the same"
+          ]
+        },
+        {
+          "id": "r-family",
+          "cells": [
+            "Family and genes",
+            "ARVC proven in a first-degree relative, or a pathogenic variant",
+            "Suspected ARVC or sudden death under 35 in a relative"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cmpd-arvc-pearl",
+      "content": [
+        {
+          "text": "VT with a left bundle branch block shape in a young person: think ARVC.",
+          "bold": true
+        },
+        {
+          "text": " The benign mimic is idiopathic RV outflow tract VT, which has an inferior axis and a structurally normal heart on MRI. A superior axis, T inversion across V1 to V3 or an epsilon wave points to ARVC."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cmpd-arvc-tx",
+      "content": [
+        {
+          "text": "Management. "
+        },
+        {
+          "text": "Stop competitive and high-intensity endurance sport",
+          "bold": true
+        },
+        {
+          "text": " (a class I advice). Beta-blockers for everyone with the phenotype; sotalol or amiodarone for recurrent arrhythmia, and "
+        },
+        {
+          "text": "catheter ablation",
+          "bold": true
+        },
+        {
+          "text": ", often epicardial, for VT that keeps coming back. An "
+        },
+        {
+          "text": "ICD",
+          "bold": true
+        },
+        {
+          "text": " after cardiac arrest or sustained VT, and considered after arrhythmic syncope or when the ARVC risk calculator predicts a high risk. Heart failure drugs when the ventricles fail; transplant rarely. Offer genetic testing and screen relatives with ECG and imaging, repeated through adolescence."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-arvc-ecg-q",
+      "questionId": "q-cmpd-arvc-ecg"
+    },
+    {
+      "type": "trap",
+      "id": "b-cmpd-arvc-trap",
+      "title": "Where people go wrong: fibrofatty scar on MRI always means ARVC",
+      "content": [
+        {
+          "text": "Cardiac sarcoidosis",
+          "bold": true
+        },
+        {
+          "text": " and healed myocarditis can mimic ARVC, with RV scar and VT. Clues to sarcoid: AV block, mid-wall or septal LGE, enlarged hilar nodes and patchy uptake on FDG-PET. The distinction matters: sarcoid needs immunosuppression, and exercise does not drive it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cmpd-arvc-exercise-q",
+      "questionId": "q-cmpd-arvc-exercise"
+    },
+    {
+      "type": "summary",
+      "id": "b-cmpd-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Name the "
+            },
+            {
+              "text": "phenotype",
+              "bold": true
+            },
+            {
+              "text": " (HCM, DCM, NDLVC, ARVC, RCM), then find the cause; LV non-compaction is now a trait, not a disease."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Every cardiomyopathy: family history, ECG, echo, "
+            },
+            {
+              "text": "cardiac MRI with LGE",
+              "bold": true
+            },
+            {
+              "text": ", genetic testing and cascade screening."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "DCM: exclude coronary disease first; look for alcohol, tachycardia, chemotherapy, pregnancy, LMNA."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Treat as HFrEF; "
+            },
+            {
+              "text": "keep drugs after recovery",
+              "bold": true
+            },
+            {
+              "text": " (TRED-HF). ICD at EF 35% or less after 3 months, or earlier with LMNA and other high-risk genes."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "PPCM: EF below 45% late in pregnancy or after delivery; no ACE inhibitor, ARNI, MRA or SGLT2 inhibitor before delivery; bromocriptine may be considered after."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "ARVC: desmosome genes, RV fibrofatty scar, T inversion V1 to V3, epsilon wave, LBBB-shaped VT; "
+            },
+            {
+              "text": "stop endurance sport",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cmpd-lvnc",
+      "stem": "A 24-year-old athlete has an echo for a murmur. The LV is normal in size, wall thickness and EF (62%), but the apex shows prominent trabeculations with deep recesses. He has no symptoms and no family history. What is the best description?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left ventricular non-compaction cardiomyopathy needing an ICD"
+        },
+        {
+          "key": "B",
+          "text": "Hypertrabeculation, a trait that is not a cardiomyopathy on its own"
+        },
+        {
+          "key": "C",
+          "text": "Dilated cardiomyopathy at an early stage"
+        },
+        {
+          "key": "D",
+          "text": "Apical hypertrophic cardiomyopathy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Older classifications called this non-compaction cardiomyopathy, so the label feels right. ESC 2023 dropped it as a separate disease, and nothing here suggests arrhythmic risk.",
+          "C": "DCM needs a dilated ventricle with global systolic dysfunction; his LV is normal in size and function.",
+          "D": "Apical HCM thickens the apex, giving giant negative T waves; trabeculation is not thickened compact muscle."
+        },
+        "whyRight": "Deep trabeculation is common in athletes, in pregnancy and in normal hearts. ESC 2023 treats it as a **trait (hypertrabeculation)**. It matters only alongside a cardiomyopathy phenotype, which then names the disease. With a normal LV he needs no treatment.",
+        "memoryCues": [
+          "Trabeculation is a trait; the phenotype names the disease."
+        ],
+        "allOptions": {
+          "A": "An outdated label; no indication for an ICD.",
+          "B": "Correct.",
+          "C": "LV is not dilated or hypokinetic.",
+          "D": "Apical wall is not thick."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cardiomyopathy",
+        "classification"
+      ],
+      "teaches": [
+        "b-cmpd-lvnc-pearl"
+      ]
+    },
+    {
+      "id": "q-cmpd-ndlvc",
+      "stem": "A 35-year-old woman has frequent PVCs. Her LV is normal in size with an EF of 52%, but cardiac MRI shows a ring of subepicardial late gadolinium enhancement in the LV free wall. Coronary arteries are normal and there is no history of myocarditis. Under the ESC 2023 classification, which phenotype fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dilated cardiomyopathy"
+        },
+        {
+          "key": "B",
+          "text": "Non-dilated left ventricular cardiomyopathy"
+        },
+        {
+          "key": "C",
+          "text": "Hypertrophic cardiomyopathy"
+        },
+        {
+          "key": "D",
+          "text": "Restrictive cardiomyopathy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Scar and arrhythmia suggest a DCM-type disease, but DCM requires a dilated LV, and hers is normal in size.",
+          "C": "There is no hypertrophy described; scar alone does not make HCM.",
+          "D": "Restrictive disease shows stiff ventricles and big atria; nothing here suggests restrictive filling."
+        },
+        "whyRight": "**NDLVC** is the 2023 category for non-ischaemic LV scar or fatty replacement (or global hypokinesia) in a ventricle that is not dilated. A ring-like LGE pattern raises the question of DSP or FLNC variants, which carry arrhythmic risk; she needs genetic testing.",
+        "memoryCues": [
+          "Scar without dilatation: NDLVC.",
+          "Ring-like LGE: think DSP or FLNC."
+        ],
+        "allOptions": {
+          "A": "Needs a dilated LV.",
+          "B": "Correct.",
+          "C": "Needs wall 15 mm or more.",
+          "D": "Needs restrictive physiology."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cardiomyopathy",
+        "classification",
+        "ndlvc"
+      ],
+      "teaches": [
+        "b-cmpd-phenotypes"
+      ]
+    },
+    {
+      "id": "q-cmpd-lmna",
+      "stem": "A 38-year-old man has palpitations. ECG shows first-degree AV block with runs of non-sustained VT on Holter. The LV is mildly dilated with an EF of 44%. His father had a pacemaker at 45 and died suddenly at 50. Which gene is most likely, and why does it matter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TTN; it predicts recovery on drugs"
+        },
+        {
+          "key": "B",
+          "text": "LMNA; it carries a high risk of sudden death even before the EF falls to 35%"
+        },
+        {
+          "key": "C",
+          "text": "MYH7; he needs a myosin inhibitor"
+        },
+        {
+          "key": "D",
+          "text": "PKP2; he must stop all exercise"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "TTN is the commonest DCM gene, so it is the reflex answer. But TTN rarely brings early conduction disease; the pacemaker and sudden death in a young father point elsewhere.",
+          "C": "MYH7 is a sarcomere gene, mainly linked with HCM; myosin inhibitors are for obstructive HCM, not DCM.",
+          "D": "PKP2 causes ARVC, mainly in the right ventricle; conduction disease in the family is not its signature."
+        },
+        "whyRight": "**Conduction disease, arrhythmia and a family history of pacing and sudden death in a DCM** is the LMNA pattern. LMNA carriers die suddenly before the EF falls to 35%, so ESC guidance considers an ICD earlier, guided by the LMNA risk calculator.",
+        "memoryCues": [
+          "LMNA: the block comes first, then the dead relative, then the low EF."
+        ],
+        "allOptions": {
+          "A": "Commonest DCM gene; less arrhythmic.",
+          "B": "Correct.",
+          "C": "HCM gene.",
+          "D": "ARVC gene."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          },
+          {
+            "source": "ESC 2022 Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dcm",
+        "genetics",
+        "lmna"
+      ],
+      "teaches": [
+        "b-cmpd-causes"
+      ]
+    },
+    {
+      "id": "q-cmpd-lge",
+      "stem": "Cardiac MRI in a 50-year-old with an EF of 30% shows late gadolinium enhancement in a thin stripe in the middle of the interventricular septum, sparing the subendocardium. What does this pattern suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An old anterior infarct"
+        },
+        {
+          "key": "B",
+          "text": "Non-ischaemic dilated cardiomyopathy"
+        },
+        {
+          "key": "C",
+          "text": "Cardiac amyloidosis"
+        },
+        {
+          "key": "D",
+          "text": "Acute viral myocarditis of the lateral wall"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Any scar in a failing heart sounds like infarction, but infarct scar always involves the subendocardium and follows a coronary territory.",
+          "C": "Amyloid gives diffuse, often global subendocardial LGE with a dark blood pool, not a focal septal stripe.",
+          "D": "Myocarditis typically enhances the subepicardium of the lateral wall, not a mid-septal stripe."
+        },
+        "whyRight": "A **mid-wall septal stripe** is the classic non-ischaemic DCM pattern, and it predicts ventricular arrhythmias and sudden death. Ischaemic scar starts at the subendocardium.",
+        "memoryCues": [
+          "Subendocardial: ischaemic. Mid-wall: DCM. Subepicardial: myocarditis."
+        ],
+        "allOptions": {
+          "A": "Subendocardial, territorial.",
+          "B": "Correct.",
+          "C": "Diffuse subendocardial.",
+          "D": "Subepicardial lateral wall."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dcm",
+        "imaging"
+      ],
+      "teaches": [
+        "b-cmpd-lge-pearl"
+      ]
+    },
+    {
+      "id": "q-cmpd-ppcm",
+      "stem": "A 29-year-old woman, 3 weeks after delivering twins (her pregnancy complicated by pre-eclampsia), has orthopnoea and a heart rate of 112. Echo shows an LVEF of 30%. She wishes to breastfeed. Which drug plan is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sacubitril-valsartan, spironolactone and dapagliflozin"
+        },
+        {
+          "key": "B",
+          "text": "Enalapril, metoprolol and furosemide"
+        },
+        {
+          "key": "C",
+          "text": "Hydralazine and nitrate only, as all others are unsafe after delivery"
+        },
+        {
+          "key": "D",
+          "text": "Digoxin and furosemide alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "These are the strongest HFrEF drugs, so they feel right. But ARNI, MRA and SGLT2 inhibitors lack safety data in breastfeeding and are avoided while she nurses.",
+          "C": "Hydralazine with nitrate replaces ACE inhibitors before delivery, when ACE inhibitors harm the fetus. After delivery enalapril is safe, even in breastfeeding.",
+          "D": "Digoxin does not improve survival in HFrEF and leaves out the drugs that do."
+        },
+        "whyRight": "After delivery, PPCM is treated as HFrEF. **Enalapril or captopril and metoprolol are compatible with breastfeeding**; a loop diuretic treats the congestion. ARNI, MRA and SGLT2 inhibitors are held while she breastfeeds.",
+        "memoryCues": [
+          "Before delivery: no ACE inhibitor. After delivery: enalapril, even if breastfeeding."
+        ],
+        "allOptions": {
+          "A": "Avoided while breastfeeding.",
+          "B": "Correct.",
+          "C": "Only needed before delivery.",
+          "D": "No survival gain."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "ESC 2025 Guidelines for the management of cardiovascular disease and pregnancy"
+          },
+          {
+            "source": "ESC Heart Failure Association position statement on peripartum cardiomyopathy, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ppcm",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-cmpd-ppcm-tx"
+      ]
+    },
+    {
+      "id": "q-cmpd-tred",
+      "stem": "A 42-year-old man with idiopathic DCM had an EF of 25% two years ago. On ARNI, bisoprolol, spironolactone and dapagliflozin his EF is now 55% and he feels well. He asks to stop his tablets. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop all drugs, as the EF is normal"
+        },
+        {
+          "key": "B",
+          "text": "Stop the beta-blocker only, as his heart rate is low"
+        },
+        {
+          "key": "C",
+          "text": "Continue treatment, as relapse is common when drugs are withdrawn"
+        },
+        {
+          "key": "D",
+          "text": "Stop the drugs and repeat the echo in 2 years"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal EF feels like cure. In TRED-HF nearly half relapsed within 6 months of stopping.",
+          "B": "Stopping one drug seems a cautious compromise, but withdrawal of any pillar risks relapse; a low rate is managed by dose adjustment.",
+          "D": "Relapse comes within months, not years; a 2-year gap would miss it."
+        },
+        "whyRight": "Recovered DCM is **remission, not cure**. TRED-HF showed that phased withdrawal led to relapse in 44% within 6 months. Continue the drugs indefinitely (heart failure with improved EF).",
+        "memoryCues": [
+          "Improved EF is remission; keep the drugs."
+        ],
+        "allOptions": {
+          "A": "High relapse risk.",
+          "B": "Still risky.",
+          "C": "Correct.",
+          "D": "Relapse happens within months."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "Halliday BP et al. TRED-HF, Lancet 2019"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dcm",
+        "treatment"
+      ],
+      "teaches": [
+        "b-cmpd-gdmt"
+      ]
+    },
+    {
+      "id": "q-cmpd-arvc-ecg",
+      "stem": "A 22-year-old footballer faints during a match. ECG in sinus rhythm shows T inversion in V1 to V3 with a QRS of 100 ms and a small notch after the QRS in V1. Holter shows VT with an LBBB shape and a superior axis. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Idiopathic RV outflow tract VT"
+        },
+        {
+          "key": "B",
+          "text": "Arrhythmogenic right ventricular cardiomyopathy"
+        },
+        {
+          "key": "C",
+          "text": "Brugada syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Hypertrophic cardiomyopathy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "RVOT VT also has an LBBB shape in a young person, so it tempts. But it has an inferior axis and a normal resting ECG; here the axis is superior and V1 to V3 are abnormal.",
+          "C": "Brugada gives coved ST elevation in V1 and V2 and polymorphic VT or VF, not monomorphic LBBB-shaped VT.",
+          "D": "HCM can cause exertional syncope, but the ECG shows LV hypertrophy, and its VT has no RV origin pattern."
+        },
+        "whyRight": "T inversion in V1 to V3 after age 14 without RBBB, an **epsilon wave** (the notch after the QRS) and **LBBB-shaped VT with a superior axis** are major Task Force criteria: **ARVC**.",
+        "memoryCues": [
+          "LBBB VT plus superior axis plus epsilon: ARVC."
+        ],
+        "allOptions": {
+          "A": "Inferior axis, normal heart.",
+          "B": "Correct.",
+          "C": "Coved ST elevation.",
+          "D": "LVH pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "Marcus FI et al. 2010 Task Force criteria for ARVC, Circulation 2010"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "arvc",
+        "ecg"
+      ],
+      "teaches": [
+        "b-cmpd-arvc-ecg",
+        "b-cmpd-arvc-pearl"
+      ]
+    },
+    {
+      "id": "q-cmpd-arvc-exercise",
+      "stem": "A 19-year-old cyclist is found to carry a pathogenic PKP2 variant after his brother's ARVC diagnosis. His ECG and MRI are normal. What advice about exercise is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No restriction, as he has no phenotype"
+        },
+        {
+          "key": "B",
+          "text": "Avoid competitive and high-intensity endurance sport"
+        },
+        {
+          "key": "C",
+          "text": "Exercise is safe once he takes a beta-blocker"
+        },
+        {
+          "key": "D",
+          "text": "Only isometric weight training is restricted"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal heart feels like no disease. But in desmosomal carriers, endurance exercise brings on the phenotype and arrhythmias earlier.",
+          "C": "Beta-blockers do not cancel the effect of exercise on the desmosome.",
+          "D": "Isometric loads matter in HCM and aortic disease; in ARVC the harm comes from endurance and high-intensity exercise."
+        },
+        "whyRight": "In ARVC, **exercise accelerates the disease**. Gene carriers, even without a phenotype, are advised against competitive and high-intensity endurance sport, and are followed with ECG and imaging.",
+        "memoryCues": [
+          "Desmosome plus endurance sport: earlier, worse ARVC."
+        ],
+        "allOptions": {
+          "A": "Exercise drives penetrance.",
+          "B": "Correct.",
+          "C": "Does not make exercise safe.",
+          "D": "Wrong kind of exercise."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cardiomyopathy and Myocarditis"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of cardiomyopathies"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "arvc",
+        "exercise"
+      ],
+      "teaches": [
+        "b-cmpd-arvc-what",
+        "b-cmpd-arvc-tx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cmpd-define",
+      "front": "What makes a heart muscle disease a cardiomyopathy?",
+      "back": "Structurally and functionally abnormal muscle not explained by coronary, hypertensive, valve or congenital disease.",
+      "sourceBlockId": "b-cmpd-define",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-five",
+      "front": "The five ESC 2023 cardiomyopathy phenotypes?",
+      "back": "HCM, DCM, NDLVC, ARVC, RCM.",
+      "sourceBlockId": "b-cmpd-phenotypes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-lvnc",
+      "front": "Is LV non-compaction a cardiomyopathy in ESC 2023?",
+      "back": "No. Hypertrabeculation is a trait; the accompanying phenotype names the disease.",
+      "sourceBlockId": "b-cmpd-lvnc-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cmpd-genetic",
+      "front": "Who gets genetic testing in ESC 2023?",
+      "back": "Every patient meeting cardiomyopathy criteria; then cascade testing of first-degree relatives.",
+      "sourceBlockId": "b-cmpd-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-ttn",
+      "front": "Commonest single gene in DCM?",
+      "back": "TTN (titin) truncating variants.",
+      "sourceBlockId": "b-cmpd-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-lmna",
+      "front": "LMNA cardiomyopathy: the warning sign?",
+      "back": "AV block and arrhythmia, with sudden death before the EF falls.",
+      "sourceBlockId": "b-cmpd-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-alcohol",
+      "front": "Alcoholic cardiomyopathy: the one treatment that most improves EF?",
+      "back": "Complete abstinence.",
+      "sourceBlockId": "b-cmpd-alcohol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-tachy",
+      "front": "Which DCM reverses when the rhythm is controlled?",
+      "back": "Tachycardia-induced cardiomyopathy (AF, flutter, incessant SVT, frequent PVCs).",
+      "sourceBlockId": "b-cmpd-tachy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-lge",
+      "front": "LGE patterns: ischaemic vs DCM vs myocarditis?",
+      "back": "Subendocardial territorial; mid-wall septal stripe; subepicardial.",
+      "sourceBlockId": "b-cmpd-lge-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cmpd-tred",
+      "front": "TRED-HF lesson?",
+      "back": "Stopping drugs after EF recovery in DCM: nearly half (44%) relapsed within 6 months.",
+      "sourceBlockId": "b-cmpd-gdmt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-icd",
+      "front": "DCM primary-prevention ICD threshold?",
+      "back": "LVEF 35% or less after at least 3 months of optimal drugs; earlier with high-risk genes or risk markers.",
+      "sourceBlockId": "b-cmpd-icd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-ppcm-def",
+      "front": "PPCM definition?",
+      "back": "LV systolic dysfunction (EF nearly always below 45%) late in pregnancy or in the months after delivery, no other cause.",
+      "sourceBlockId": "b-cmpd-ppcm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-ppcm-preg",
+      "front": "PPCM before delivery: which drugs are avoided?",
+      "back": "ACE inhibitor, ARB, ARNI, MRA, SGLT2 inhibitor. Use beta-blocker, hydralazine-nitrate, diuretic.",
+      "sourceBlockId": "b-cmpd-ppcm-tx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-ppcm-sign",
+      "front": "Which symptoms are not normal pregnancy?",
+      "back": "Orthopnoea, PND, resting tachycardia above 100, raised JVP.",
+      "sourceBlockId": "b-cmpd-ppcm-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-arvc-gene",
+      "front": "ARVC: the protein and commonest gene?",
+      "back": "Desmosome; PKP2.",
+      "sourceBlockId": "b-cmpd-arvc-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-arvc-ecg",
+      "front": "ARVC ECG major criteria?",
+      "back": "T inversion V1 to V3 after age 14 without RBBB; epsilon wave; LBBB-shaped VT with superior axis.",
+      "sourceBlockId": "b-cmpd-arvc-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cmpd-rvot",
+      "front": "LBBB-shaped VT with inferior axis and normal heart?",
+      "back": "Idiopathic RVOT VT, the benign mimic of ARVC.",
+      "sourceBlockId": "b-cmpd-arvc-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cmpd-sarcoid",
+      "front": "Which disease mimics ARVC and needs immunosuppression?",
+      "back": "Cardiac sarcoidosis (AV block, septal LGE, FDG-PET uptake).",
+      "sourceBlockId": "b-cmpd-arvc-trap",
+      "kind": "manual"
+    }
+  ]
+}
