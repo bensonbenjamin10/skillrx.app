@@ -25,7 +25,7 @@ const MIN = 60_000;
 const DAY = 24 * 60 * MIN;
 
 const pushed: PushMessage[] = [];
-const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true as const })))) };
+const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true as const })))), receipts: () => Promise.resolve(new Map()) };
 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;

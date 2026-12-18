@@ -46,6 +46,12 @@ export const reminders = engagement.table(
      * card), stamped by the tick while that window is open; null: none seen. The report's "studied within 6 hours".
      */
     studiedAt: timestamp('studied_at', { withTimezone: true }),
+    /**
+     * What the provider later said happened (R1-211 part 2, messaging's receipts): DELIVERED when any device or the
+     * WhatsApp number got it, else the first typed failure (NO_RECEIPT when Expo never answered); null: not known yet.
+     */
+    pushReceipt: text('push_receipt'),
+    whatsappReceipt: text('whatsapp_receipt'),
   },
   (t) => [
     uniqueIndex('reminders_doctor_day_uq').on(t.doctorId, t.readingDay),
