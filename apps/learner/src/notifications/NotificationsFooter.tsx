@@ -1,5 +1,5 @@
-import { color, font, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { color, font, space, type } from '@skillrx/tokens';
+import { Button, useLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
 interface Props {
@@ -16,8 +16,10 @@ interface Props {
 
 /** Save and Cancel under the form (board NotifPhone), and the question when she leaves with changes unsaved. */
 export function NotificationsFooter({ saving, busy, error, asking, onSave, onCancel, onDiscard }: Props) {
+  // Pinned under the form on a phone, so rows scroll under it: a hairline at its top edge (board NotifPhone).
+  const pinned = useLayout('form').layoutClass === 'phone';
   return (
-    <View style={styles.footer}>
+    <View style={[styles.footer, pinned && styles.pinned]}>
       {error ? <Text style={styles.error} accessibilityRole="alert">{error}</Text> : null}
       {asking && !saving ? <Text style={styles.ask} accessibilityRole="alert">Save your changes?</Text> : null}
       <Button label={saving ? 'Saving…' : 'Save'} busy={saving} disabled={busy && !saving} onPress={onSave} />
@@ -28,6 +30,7 @@ export function NotificationsFooter({ saving, busy, error, asking, onSave, onCan
 
 const styles = StyleSheet.create({
   footer: { gap: 6 },
+  pinned: { borderTopWidth: 1, borderTopColor: color.border, paddingTop: space.sm },
   error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, textAlign: 'center' },
   ask: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink, textAlign: 'center' },
 });

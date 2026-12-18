@@ -104,7 +104,7 @@ export function useNotifications() {
       void run('pause', () => client.engagement.pause({ for: span })).then((s) => {
         if (!s) return;
         setLoad({ state: 'ready', settings: s });
-        if (s.pausedUntil) setToast(pausedTitle(new Date(s.pausedUntil)));
+        if (s.pausedUntil) setToast(`${pausedTitle(new Date(s.pausedUntil))}.`);
       });
     },
     [client, run],
