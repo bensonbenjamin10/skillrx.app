@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
@@ -17,7 +18,9 @@ type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-ex
 
 const CODE = '000000';
 const run = String(Date.now()).slice(-8);
-const phone = (n: number) => `+919${70 + n}${run.slice(1)}`; // 970…: a mobile range
+const phone = (n: number) => `+919${80 + n}${run.slice(1)}`; // 980…: a mobile range
+const book = `rxline-book-${run}`;
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const MIN = 60_000;
 const pushed: PushMessage[] = [];
 const fakePush: PushPort = { send: (ms) => (pushed.push(...ms), Promise.resolve(ms.map(() => ({ ok: true as const })))), receipts: () => Promise.resolve(new Map()) };
@@ -67,11 +70,24 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, NUDGE_AI_LINES: 'on', LEARNER_WEB_URL: 'https://app.example.test' }, [
+  app = await buildTestApp({ DATABASE_URL: url, NUDGE_AI_LINES: 'on', ADMIN_PHONES: [phone(0)], LEARNER_WEB_URL: 'https://app.example.test' }, [
     { token: PUSH, value: fakePush },
     { token: WHATSAPP, value: null },
     { token: AI, value: fakeAi },
   ]);
+  // Her own published note, so her Today has a topic whatever else the database holds (a fresh CI database has none).
+  await call('POST', '/v1/auth/start', { phone: phone(0) }, '');
+  const admin = (await call('POST', '/v1/auth/verify', { phone: phone(0), code: CODE, termsVersion: TERMS_VERSION }, '')).json!.accessToken as string;
+  await call('PATCH', '/v1/me', { displayName: 'Line Admin' }, admin);
+  await call('PUT', `/v1/admin/content/books/${book}`, { title: 'Line Textbook', edition: '1e', shortLabel: 'LN1', specialtyId: 'obgyn' }, admin);
+  await call('PUT', `/v1/admin/content/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } }, admin);
+  const d = structuredClone(fixture);
+  d.topic.slug = `rxline-${run}`;
+  d.topic.book = book;
+  d.topic.order = 1;
+  const imported = await call('POST', '/v1/admin/content/import', d, admin);
+  expect(imported.status).toBe(200);
+  expect((await call('POST', `/v1/admin/content/topics/${d.topic.slug}/publish`, { contentHash: imported.json!.draft.contentHash, note: 'Signed off.' }, admin)).status).toBe(200);
   await make(1, -10);
   await make(2, -5);
 });
