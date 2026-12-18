@@ -1,14 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { addDays, type Reminder, type Today, type TodayListening, type TodayResponse } from '@skillrx/contracts';
+import { addDays, type BookMap, type Reminder, type Today, type TodayListening, type TodayResponse, tocOfBook } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { log } from '../../../platform/log';
 import { ListeningTodayService, ProgressService, RecallService } from '../../learning';
 import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { todayFrom } from '../domain/today';
+import { type NudgeWin, winOf } from '../domain/wins';
 import type { ReminderSettings } from '../repository/profiles';
 import { firstToday, offDates } from '../domain/weeks';
 import { LaidPlanService, type GoalPreview } from './laid-plan.service';
+import { PlanSources } from './plan-sources.service';
 import { TasterService } from './taster.service';
 
 /** Look this far back for the streak: the week card shows a run, and a longer one reads the same. */
@@ -26,6 +28,7 @@ export class TodayService {
     @Inject(TasterService) private readonly taster: TasterService,
     @Inject(RecallService) private readonly recall: RecallService,
     @Inject(ListeningTodayService) private readonly listening: ListeningTodayService,
+    @Inject(PlanSources) private readonly sources: PlanSources,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -33,6 +36,17 @@ export class TodayService {
   async today(doctorId: string, now = new Date()): Promise<TodayResponse> {
     const mine = await this.plans.saved(doctorId, now);
     return { today: mine ? await this.todayOf(doctorId, mine.goal, mine.when, mine.settings.reminder, now) : null };
+  }
+
+  /**
+   * Today and the win of the reading day before `day` (her nudge's day), for the doctor's nudge at her reminder time
+   * (R1-213): one read of her whole book, and one plan laid over it for both. Null Today (and no win) as `today`.
+   */
+  async forNudge(doctorId: string, day: string, now = new Date()): Promise<{ today: Today | null; win: NudgeWin | null }> {
+    const mine = await this.plans.saved(doctorId, now);
+    if (!mine) return { today: null, win: null };
+    const book = await this.sources.book(mine.goal.specialtyId);
+    return this.compose(doctorId, mine.goal, mine.when, mine.settings.reminder, now, null, { book, day: addDays(day, -1) });
   }
 
   /**
@@ -46,13 +60,19 @@ export class TodayService {
   }
 
   private async todayOf(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null = null): Promise<Today> {
+    return (await this.compose(doctorId, goal, when, reminder, now, preview, null)).today;
+  }
+
+  /** Today, and with `win` the win of its day, read from `win.book` (the plan is laid over that same book). */
+  private async compose(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null, win: { book: BookMap | null; day: string } | null): Promise<{ today: Today; win: NudgeWin | null }> {
     const [laid, active, recall] = await Promise.all([
-      this.plans.lay(doctorId, goal, when, goal.specialtyId, preview),
+      this.plans.lay(doctorId, goal, when, goal.specialtyId, preview, win ? { map: win.book ? tocOfBook(win.book) : null } : undefined),
       this.progress.activeDates(doctorId, when.tz, addDays(when.today, -STREAK_DAYS), when.today),
       // Recall leads Today's session while RECALL_IN_TODAY is on (the default; false takes it off Today). Read only:
       // Today never opens the day's recall session.
       this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
+    const off = offDates(laid.weeks.kept);
     const today = todayFrom({
       plan: laid.plan,
       tasterSlug: this.taster.slug(),
@@ -64,13 +84,14 @@ export class TodayService {
       reminder,
       firstDay: laid.finished.length === 0,
       recall,
-      offDates: offDates(laid.weeks.kept),
+      offDates: off,
       chosen: firstToday(laid.weeks.kept, laid.weeks.topics, when.today),
     });
     // "Resume listening from <section>" (R1-25 P7, v2 L7): today's topic's place first, so it is asked once the plan
     // has picked the topic. Left out of a goal-switch preview, which does not show it (PR 199 review L2).
     const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
-    return { ...today, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) };
+    const won = win ? winOf({ book: win.book, finished: laid.finished, tz: when.tz, day: win.day, active: new Set(active), off }) : null;
+    return { today: { ...today, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) }, win: won };
   }
 
   /** The line only offers to resume: any failure in it is null, never a failed Today (PR 199 review M2). */

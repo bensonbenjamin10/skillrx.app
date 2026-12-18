@@ -7,7 +7,9 @@ import { runWithTrace } from '../../../platform/trace';
 import { DirectoryService } from '../../identity';
 import { type DeliveryOutcome, ReminderDeliveryService } from '../../messaging';
 import { ReminderAudienceService, type ReminderSubscriber, TodayService } from '../../path';
-import { type DayWork, pushText, salutation, whatsappVariables, workOf } from '../domain/message';
+import { reminderStopped } from '../domain/away';
+import { type DayWork, salutation, whatsappVariables, workOf } from '../domain/message';
+import { type Nudge, nudgeOf } from '../domain/nudge';
 import { AWAY, NOTHING_TO_DO, settle, type Settlement } from '../domain/outcome';
 import { planDue, windowTimes } from '../domain/schedule';
 import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders';
@@ -43,7 +45,9 @@ interface Due {
 interface Ready {
   id: string;
   sub: ReminderSubscriber;
-  work: DayWork;
+  /** The day's nudge (R1-213): the reminder, the comeback push or a win alone. */
+  nudge: Nudge;
+  work: DayWork | null;
   name: string | null;
   phone: string | null;
 }
@@ -73,10 +77,12 @@ async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (t: T) => 
 }
 
 /**
- * Rx's daily reminder (spine step 9 → 10, R1-13; ADR-0006). Each tick finds the doctors whose reminder time has come in
- * their own zone on their reading day (up to two hours late), claims each one's reminder for that day before calling
- * any vendor, reads their real Today, skips a doctor with nothing left to do, and sends on the channels they chose.
- * Engagement decides what and when; messaging delivers.
+ * Rx's daily reminder (spine step 9 → 10, R1-13; ADR-0006) and the nudges that share its one message a day (R1-213,
+ * D-97). Each tick finds the doctors whose reminder time has come in their own zone on their reading day (up to two
+ * hours late), claims each one's day before calling any vendor, reads their real Today and yesterday's win, and sends
+ * the day's one nudge (`nudgeOf`): the reminder on the channels they chose, a win leading its push; on day 3 or 7 away
+ * the comeback push instead; with nothing to do, a win alone; otherwise nothing. Engagement decides what and when;
+ * messaging delivers.
  */
 @Injectable()
 export class RemindersService {
@@ -177,36 +183,56 @@ export class RemindersService {
     const settled = (s: Settlement) => {
       report[s.status] += 1;
     };
-    // More than 7 days away: the reminder has stopped until she opens the app (R1-211). The day is recorded as skipped.
-    // A failure here never stops the tick: nobody is treated as away (a reminder too many beats none at all).
+    // Days away (R1-213): more than 7 and the reminder has stopped until she opens the app (R1-211), the day recorded
+    // as skipped; day 3 or 7 and the comeback push goes instead. A failure here never stops the tick: nobody is treated
+    // as away (a reminder too many beats none at all).
+    // Her comeback and wins switches, and STOP (no WhatsApp reminder until START, R1-212), read once for the chunk. A
+    // failure here fails the tick, as before: a doctor who replied STOP is never sent WhatsApp on a guess.
+    const settings = await this.gate.settingsOf(mine.map((c) => c.sub.doctorId));
     const away = await this.gate
-      .away(mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })))
+      .awayDays(
+        mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })),
+        settings,
+      )
       .catch((e: unknown) => {
         log.error('NUDGE_AWAY_FAILED', e instanceof Error ? e.message : String(e), { doctors: mine.length });
-        return new Set<string>();
+        return new Map<string, number>();
       });
-    const claimed = mine.filter((c) => !away.has(c.sub.doctorId));
-    // She replied STOP on WhatsApp: no WhatsApp reminder until START, whatever the reminder's channels say (R1-212).
-    const stopped = await this.gate.whatsappStopped(claimed.map((c) => c.sub.doctorId));
-    await mapLimit(
-      mine.filter((c) => away.has(c.sub.doctorId)),
-      PARALLEL,
-      async (c) => {
-        await this.store.settle(c.id, AWAY, now);
-        settled(AWAY);
-      },
-    );
+    const gone = (c: (typeof mine)[number]) => reminderStopped(away.get(c.sub.doctorId) ?? 0);
+    const claimed = mine.filter((c) => !gone(c));
+    // Comeback and wins go only to a phone push reaches (review M1); a failure reads as none (the reminder then goes).
+    const reachable = await this.delivery.reachableByPush(claimed.filter((c) => c.sub.push).map((c) => c.sub.doctorId)).catch(() => new Set<string>());
+    await mapLimit(mine.filter(gone), PARALLEL, async (c) => {
+      await this.store.settle(c.id, AWAY, now);
+      settled(AWAY);
+    });
     const prepared = await mapLimit(claimed, PARALLEL, async (c): Promise<Ready | null> => {
       try {
-        const work = workOf((await this.today.today(c.sub.doctorId, now)).today);
-        if (!work) {
+        const nothing = async () => {
           await this.store.settle(c.id, NOTHING_TO_DO, now);
           settled(NOTHING_TO_DO);
           return null;
-        }
+        };
+        const { today, win } = await this.today.forNudge(c.sub.doctorId, c.readingDay, now);
+        const work = workOf(today);
+        if (!work && !win) return nothing();
         const contact = await this.directory.contactOf(c.sub.doctorId);
-        const sub = stopped.has(c.sub.doctorId) ? { ...c.sub, whatsapp: false } : c.sub;
-        return { id: c.id, sub, work, name: salutation(contact?.firstName ?? null), phone: contact?.phone ?? null };
+        const name = salutation(contact?.firstName ?? null);
+        const s = settings.get(c.sub.doctorId)!;
+        const nudge = nudgeOf({
+          away: away.get(c.sub.doctorId) ?? 0,
+          work,
+          win,
+          next: today?.next?.title ?? null,
+          comeback: s.comeback,
+          wins: s.wins,
+          push: c.sub.push,
+          reachable: reachable.has(c.sub.doctorId),
+          whatsapp: c.sub.whatsapp && !s.whatsappStopped,
+          name,
+        });
+        if (!nudge) return nothing();
+        return { id: c.id, sub: c.sub, nudge, work, name, phone: contact?.phone ?? null };
       } catch (e) {
         log.error('REMINDER_PREPARE_FAILED', e instanceof Error ? e.message : String(e), { doctorId: c.sub.doctorId });
         const s: Settlement = { status: 'failed', code: 'REMINDER_PREPARE_FAILED', pushOutcome: null, whatsappOutcome: null };
@@ -218,21 +244,21 @@ export class RemindersService {
     // `sending` just before the first vendor call: from here a crash leaves the row unretried (a vendor may have it).
     // A row a later tick claimed again meanwhile (this one was stale) is no longer ours and is not sent.
     const sending = await this.store.markSending(
-      prepared.flatMap((r) => (r ? [r.id] : [])),
+      prepared.flatMap((r) => (r ? [{ id: r.id, kind: r.nudge.kind }] : [])),
       now,
     );
     const ready = prepared.filter((r): r is Ready => r !== null && sending.has(r.id));
-    const pushed = await this.push(ready.filter((r) => r.sub.push), now);
+    const pushed = await this.push(ready.filter((r) => r.nudge.push), now);
     const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r, now));
     // The provider holds an opt-out we never heard (21610): marked as her STOP, so tomorrow does not try again.
     await this.replies
       .optedOut(ready.flatMap((r, n) => (whatsapp[n] === 'WHATSAPP_OPTED_OUT' ? [r.sub.doctorId] : [])), now)
       .catch((e: unknown) => log.error('NUDGE_OPTED_OUT_FAILED', e instanceof Error ? e.message : String(e)));
-    const outcomes = ready.map((r, n) => ({ r, s: settle(r.sub.push ? (pushed.get(r.sub.doctorId) ?? 'PUSH_UNAVAILABLE') : null, whatsapp[n] ?? null) }));
+    const outcomes = ready.map((r, n) => ({ r, s: settle(r.nudge.push ? (pushed.get(r.sub.doctorId) ?? 'PUSH_UNAVAILABLE') : null, whatsapp[n] ?? null) }));
     await mapLimit(outcomes, PARALLEL, async ({ r, s }) => {
       await this.store.settle(r.id, s, now);
       settled(s);
-      log.info(s.code, 'daily reminder', { doctorId: r.sub.doctorId, push: s.pushOutcome, whatsapp: s.whatsappOutcome });
+      log.info(s.code, 'daily nudge', { doctorId: r.sub.doctorId, kind: r.nudge.kind, push: s.pushOutcome, whatsapp: s.whatsappOutcome });
     });
   }
 
@@ -240,7 +266,7 @@ export class RemindersService {
     if (!items.length) return new Map();
     try {
       // The message id rides along (`data.m`): a tap tells the server which message opened the app.
-      return await this.delivery.push(items.map((r) => ({ doctorId: r.sub.doctorId, ...pushText(r.name, r.work), url: '/today', ref: r.id })), now);
+      return await this.delivery.push(items.map((r) => ({ doctorId: r.sub.doctorId, ...r.nudge.push!, url: '/today', ref: r.id })), now);
     } catch (e) {
       log.error('REMINDER_PUSH_FAILED', e instanceof Error ? e.message : String(e));
       return new Map(items.map((r) => [r.sub.doctorId, 'PUSH_UNAVAILABLE' as const]));
@@ -248,7 +274,8 @@ export class RemindersService {
   }
 
   private async whatsapp(r: Ready, now: Date): Promise<string | null> {
-    if (!r.sub.whatsapp) return null;
+    // Only the daily reminder goes on WhatsApp, and only on a day with something to do.
+    if (!r.nudge.whatsapp || !r.work) return null;
     if (!r.phone) return 'NO_PHONE';
     try {
       return await this.delivery.whatsapp({ doctorId: r.sub.doctorId, phone: r.phone, variables: whatsappVariables(r.name, r.work, `${this.webLink}?m=${r.id}`), ref: r.id }, now);

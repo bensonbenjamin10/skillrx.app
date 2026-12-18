@@ -42,6 +42,12 @@ export class ReminderDeliveryService {
     return this.whatsappPort !== null;
   }
 
+  /** The doctors among these with a phone registered for push: a push to anyone else ends `NO_DEVICE`. */
+  async reachableByPush(doctorIds: readonly string[]): Promise<Set<string>> {
+    if (!doctorIds.length) return new Set();
+    return new Set((await this.devices.tokensOf(doctorIds)).map((t) => t.doctorId));
+  }
+
   /** Pushes each reminder to all of its doctor's devices. Returns each doctor's outcome. */
   async push(items: readonly PushReminder[], now = new Date()): Promise<Map<string, DeliveryOutcome>> {
     const tokens = await this.devices.tokensOf(items.map((i) => i.doctorId));
