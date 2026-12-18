@@ -1,0 +1,1507 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hypogon-male-hypogonadism",
+    "title": "Male hypogonadism, Klinefelter syndrome and gynaecomastia",
+    "book": "harrisons-21e",
+    "chapter": 391,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "Male hypogonadism",
+      "Testosterone deficiency",
+      "Klinefelter syndrome",
+      "Gynaecomastia",
+      "Gynecomastia",
+      "Testosterone replacement therapy",
+      "Kallmann syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3006,
+      "to": 3026
+    },
+    "guidelines": [
+      "Endocrine Society Clinical Practice Guideline: Testosterone Therapy in Men with Hypogonadism, 2018",
+      "TRAVERSE trial (Lincoff et al., N Engl J Med 2023)",
+      "European Academy of Andrology guideline on Klinefelter syndrome, 2021",
+      "EAU Guidelines on Sexual and Reproductive Health, 2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T10:00:00Z"
+  },
+  "warmup": [
+    "q-hg-diagnose",
+    "q-hg-klinefelter"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hg-diagnose",
+      "level": 1,
+      "text": "The axis, and making the diagnosis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hg-axis",
+      "content": [
+        {
+          "text": "GnRH from the hypothalamus comes in pulses. Each pulse releases "
+        },
+        {
+          "text": "LH, which drives the Leydig cells to make testosterone",
+          "bold": true
+        },
+        {
+          "text": ", and FSH, which acts on the Sertoli cells to support spermatogenesis. Testosterone feeds back on both the hypothalamus and the pituitary; inhibin B from the Sertoli cells feeds back on FSH alone. So a failing testis shows as high gonadotrophins, and a failing pituitary or hypothalamus as low or inappropriately normal ones."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hg-binding",
+      "content": [
+        {
+          "text": "Most circulating testosterone is bound: a large share tightly to sex hormone-binding globulin (SHBG), most of the rest loosely to albumin, and only about 2% is free. Free plus albumin-bound testosterone is the "
+        },
+        {
+          "text": "bioavailable",
+          "bold": true
+        },
+        {
+          "text": " fraction. Anything that moves SHBG moves total testosterone without changing what the tissues see."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hg-shbg-table",
+      "caption": "Conditions that move SHBG, and with it total testosterone",
+      "rowHeaders": true,
+      "columns": [
+        "SHBG",
+        "Common causes"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              },
+              {
+                "text": " (total T reads falsely low)"
+              }
+            ],
+            [
+              {
+                "text": "Obesity, type 2 diabetes, glucocorticoids, androgen use, hypothyroidism, nephrotic syndrome, acromegaly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High",
+                "bold": true
+              },
+              {
+                "text": " (total T reads falsely normal)"
+              }
+            ],
+            [
+              {
+                "text": "Ageing, liver disease and hepatitis, hyperthyroidism, HIV infection, oestrogens, some anticonvulsants"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hg-es-dx",
+      "content": [
+        {
+          "text": "The Endocrine Society (2018) diagnoses hypogonadism only when "
+        },
+        {
+          "text": "symptoms or signs go with an unequivocally and consistently low testosterone",
+          "bold": true
+        },
+        {
+          "text": ". Measure total testosterone on a fasting, early-morning sample, and "
+        },
+        {
+          "text": "repeat it",
+          "bold": true
+        },
+        {
+          "text": " to confirm. In a lab standardised to the CDC method, the harmonised lower limit in healthy young non-obese men is about 264 ng/dL (9.2 nmol/L). When SHBG is likely to be abnormal, or total testosterone sits near the limit, measure free testosterone by equilibrium dialysis or calculate it from total testosterone, SHBG and albumin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-shbg",
+      "questionId": "q-hg-shbg"
+    },
+    {
+      "type": "list",
+      "id": "b-hg-symptoms",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-specific",
+          "text": [
+            {
+              "text": "More specific:",
+              "bold": true
+            },
+            {
+              "text": " reduced libido, fewer morning erections, loss of body hair, small or shrinking testes, gynaecomastia, hot flushes, low-trauma fracture, infertility."
+            }
+          ]
+        },
+        {
+          "id": "i-nonspecific",
+          "text": [
+            {
+              "text": "Less specific:",
+              "bold": true
+            },
+            {
+              "text": " fatigue, low mood, poor concentration, reduced muscle bulk and strength, increased body fat, mild normocytic anaemia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hg-test-trap",
+      "title": "Where people go wrong: testing at the wrong time",
+      "content": [
+        {
+          "text": "Testosterone peaks in the morning and falls after a meal, during acute illness and with opioids or high-dose glucocorticoids. "
+        },
+        {
+          "text": "A single random, afternoon or in-hospital value does not diagnose hypogonadism.",
+          "bold": true
+        },
+        {
+          "text": " Treat the illness, wait, and repeat a fasting morning sample. Do not screen men who have no symptoms."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-diagnose",
+      "questionId": "q-hg-diagnose"
+    },
+    {
+      "type": "heading",
+      "id": "h-hg-causes",
+      "level": 1,
+      "text": "Primary or secondary: finding the cause",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hg-lhfsh",
+      "content": [
+        {
+          "text": "Once low testosterone is confirmed, "
+        },
+        {
+          "text": "LH and FSH split the causes",
+          "bold": true
+        },
+        {
+          "text": ". High gonadotrophins mean the testis has failed (primary, hypergonadotropic). Low or normal gonadotrophins with low testosterone mean the signal is missing (secondary, hypogonadotropic). A normal LH is not reassuring: with a low testosterone it is inappropriately normal."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hg-causes-table",
+      "caption": "Causes of male hypogonadism by level",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Congenital",
+        "Acquired"
+      ],
+      "rows": [
+        {
+          "id": "r-primary",
+          "cells": [
+            [
+              {
+                "text": "Primary",
+                "bold": true
+              },
+              {
+                "text": " (testis)"
+              }
+            ],
+            [
+              {
+                "text": "Klinefelter syndrome, cryptorchidism, myotonic dystrophy, anorchia"
+              }
+            ],
+            [
+              {
+                "text": "Mumps orchitis, chemotherapy and radiation, torsion or trauma, alcohol"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-secondary",
+          "cells": [
+            [
+              {
+                "text": "Secondary",
+                "bold": true
+              },
+              {
+                "text": " (pituitary or hypothalamus)"
+              }
+            ],
+            [
+              {
+                "text": "Kallmann syndrome and other isolated hypogonadotropic hypogonadism"
+              }
+            ],
+            [
+              {
+                "text": "Opioids, glucocorticoids, anabolic steroids, hyperprolactinaemia, pituitary tumours or surgery, haemochromatosis, obesity and diabetes, severe systemic illness"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hg-klinefelter",
+      "content": [
+        {
+          "text": "Klinefelter syndrome (47,XXY)",
+          "bold": true
+        },
+        {
+          "text": " is the commonest chromosomal cause of male hypogonadism, about 1 in 600 to 700 male births, and most cases are never diagnosed. Expect "
+        },
+        {
+          "text": "small firm testes (usually under 4 mL), azoospermia, high FSH and LH",
+          "bold": true
+        },
+        {
+          "text": ", a testosterone that ranges from low to low-normal, gynaecomastia and long legs. Karyotype confirms it. The risks to plan for are breast cancer, mediastinal germ cell tumours, metabolic syndrome and diabetes, venous thrombosis, osteoporosis and language or learning difficulties."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-hg-xxy-mnemonic",
+      "mnemonic": "XXY: small, tall, no sperm at all",
+      "expansion": [
+        {
+          "text": "Small",
+          "bold": true
+        },
+        {
+          "text": " firm testes, "
+        },
+        {
+          "text": "tall",
+          "bold": true
+        },
+        {
+          "text": " with long legs, and azoospermia. The two hormones of the pituitary are high because the testis cannot answer them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hg-kallmann",
+      "content": [
+        {
+          "text": "Kallmann syndrome",
+          "bold": true
+        },
+        {
+          "text": " is hypogonadotropic hypogonadism with "
+        },
+        {
+          "text": "anosmia or hyposmia",
+          "bold": true
+        },
+        {
+          "text": ": the GnRH neurons fail to migrate with the olfactory neurons from the nasal placode. The X-linked form (ANOS1) is the classic one; FGFR1 and other genes cause autosomal forms. Look for absent or delayed puberty, a small penis, cleft lip or palate, a missing kidney and mirror movements of the hands."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-klinefelter",
+      "questionId": "q-hg-klinefelter"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hg-secondary-pearl",
+      "content": [
+        {
+          "text": "In secondary hypogonadism, check "
+        },
+        {
+          "text": "prolactin and iron studies (transferrin saturation)",
+          "bold": true
+        },
+        {
+          "text": " and the other pituitary axes. The Endocrine Society advises a pituitary MRI when testosterone is very low (below about 150 ng/dL), when other pituitary hormones are low, prolactin stays high, or there are headache or field defects."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hg-algo",
+      "title": "Confirmed low morning testosterone: finding the cause",
+      "nodes": [
+        {
+          "id": "n-lh",
+          "text": "Two fasting morning testosterone values are low. What are LH and FSH?",
+          "branches": [
+            {
+              "label": "High",
+              "to": "n-primary"
+            },
+            {
+              "label": "Low or normal",
+              "to": "n-secondary"
+            }
+          ]
+        },
+        {
+          "id": "n-primary",
+          "text": "Primary hypogonadism. Are the testes small and firm, under about 4 mL?",
+          "branches": [
+            {
+              "label": "Yes, or unexplained",
+              "outcome": "Karyotype for Klinefelter syndrome and its variants."
+            },
+            {
+              "label": "No, clear cause",
+              "outcome": "Treat by cause: orchitis, chemotherapy, radiation or trauma history explains it."
+            }
+          ]
+        },
+        {
+          "id": "n-secondary",
+          "text": "Secondary hypogonadism. Prolactin, transferrin saturation and other pituitary hormones: any abnormal, or testosterone below about 150 ng/dL, or mass symptoms?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Pituitary MRI and treat the cause."
+            },
+            {
+              "label": "No",
+              "outcome": "Look for a functional cause: opioids, glucocorticoids, anabolic steroids, obesity, diabetes, severe illness. Remove it first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hg-india-steroids",
+      "content": [
+        {
+          "text": "In Indian gyms, "
+        },
+        {
+          "text": "injectable testosterone and other anabolic steroids",
+          "bold": true
+        },
+        {
+          "text": " are often used without a prescription, though they are Schedule H drugs. After they stop, the axis stays suppressed for months: small testes, low LH and FSH, low sperm count and gynaecomastia in a muscular young man. Ask directly about gym supplements and injections before ordering an MRI."
+        }
+      ],
+      "sources": [
+        "Drugs and Cosmetics Rules 1945, Schedule H, Government of India",
+        "National Anti Doping Agency (NADA) India, prohibited list guidance"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-secondary",
+      "questionId": "q-hg-secondary"
+    },
+    {
+      "type": "heading",
+      "id": "h-hg-treat",
+      "level": 1,
+      "text": "Testosterone treatment: who, how and the risks",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hg-who-treat",
+      "content": [
+        {
+          "text": "Offer testosterone to men with "
+        },
+        {
+          "text": "symptoms and confirmed low testosterone",
+          "bold": true
+        },
+        {
+          "text": ", aiming for the mid-normal range. Do not start it in a man "
+        },
+        {
+          "text": "planning a child soon",
+          "bold": true
+        },
+        {
+          "text": ", or with breast or prostate cancer, a palpable prostate nodule or unexplained raised PSA, a raised haematocrit, untreated severe obstructive sleep apnoea, severe urinary symptoms, uncontrolled heart failure, a myocardial infarction or stroke in the last 6 months, or a thrombophilia. In older men with low-normal levels, decide case by case after weight loss and treating the comorbidity."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hg-forms",
+      "caption": "Testosterone preparations",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "Usual adult regimen",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-ena",
+          "cells": [
+            [
+              {
+                "text": "Testosterone enanthate or cypionate, IM",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "75 to 100 mg weekly, or 150 to 200 mg every 2 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Cheap; peaks and troughs swing mood and libido; highest haematocrit rise"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-und",
+          "cells": [
+            [
+              {
+                "text": "Testosterone undecanoate, long-acting IM",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1000 mg at 0 and 6 weeks, then every 10 to 14 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Steady levels; rare oil embolism, so observe after the injection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gel",
+          "cells": [
+            [
+              {
+                "text": "Transdermal gel",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Daily, dose adjusted to level"
+              }
+            ],
+            [
+              {
+                "text": "Steady levels; can transfer to partner and children by skin contact"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oral",
+          "cells": [
+            [
+              {
+                "text": "Oral testosterone undecanoate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Twice daily with food"
+              }
+            ],
+            [
+              {
+                "text": "Variable absorption; avoids injections"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hg-fertility-trap",
+      "title": "Where people go wrong: testosterone for a man who wants a child",
+      "content": [
+        {
+          "text": "Exogenous testosterone suppresses LH and FSH and so suppresses spermatogenesis",
+          "bold": true
+        },
+        {
+          "text": ", often to azoospermia. It is a contraceptive, not a fertility drug. A man with secondary hypogonadism who wants a child needs "
+        },
+        {
+          "text": "hCG, adding FSH",
+          "bold": true
+        },
+        {
+          "text": " if sperm do not return. In primary failure, the option is sperm retrieval (micro-TESE) for ICSI."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hg-monitor",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-level",
+          "text": [
+            {
+              "text": "Testosterone:",
+              "bold": true
+            },
+            {
+              "text": " 3 to 6 months after starting, then yearly; aim for the mid-normal range."
+            }
+          ]
+        },
+        {
+          "id": "i-hct",
+          "text": [
+            {
+              "text": "Haematocrit:",
+              "bold": true
+            },
+            {
+              "text": " at baseline, 3 to 6 months and yearly. Above 54%, stop until it falls, then restart at a lower dose."
+            }
+          ]
+        },
+        {
+          "id": "i-psa",
+          "text": [
+            {
+              "text": "PSA and prostate:",
+              "bold": true
+            },
+            {
+              "text": " in men 55 to 69 (40 to 69 at high risk), at baseline and 3 to 12 months; refer if PSA rises more than 1.4 ng/mL in a year, is confirmed above 4 ng/mL, or the prostate is abnormal."
+            }
+          ]
+        },
+        {
+          "id": "i-bmd",
+          "text": [
+            {
+              "text": "Bone density:",
+              "bold": true
+            },
+            {
+              "text": " at 1 to 2 years in men with osteoporosis or a low-trauma fracture."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-fertility",
+      "questionId": "q-hg-fertility"
+    },
+    {
+      "type": "text",
+      "id": "b-hg-traverse",
+      "content": [
+        {
+          "text": "TRAVERSE (2023)",
+          "bold": true
+        },
+        {
+          "text": " randomised 5,246 men aged 45 to 80 with hypogonadism and established or high risk of cardiovascular disease to testosterone gel or placebo. Testosterone was "
+        },
+        {
+          "text": "non-inferior for major cardiovascular events",
+          "bold": true
+        },
+        {
+          "text": ". It did bring more atrial fibrillation, acute kidney injury and pulmonary embolism, and a sub-study found more fractures, not fewer. The trial settled the safety worry, not the benefit question. In 2025 the US FDA removed the boxed cardiovascular warning from testosterone labels and added a warning on raised blood pressure."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hg-traverse-pearl",
+      "content": [
+        {
+          "text": "After TRAVERSE: testosterone "
+        },
+        {
+          "text": "does not raise heart attack or stroke risk",
+          "bold": true
+        },
+        {
+          "text": " in hypogonadal men, but "
+        },
+        {
+          "text": "watch the haematocrit, AF and venous thrombosis",
+          "bold": true
+        },
+        {
+          "text": ", and do not prescribe it to prevent fractures."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-traverse",
+      "questionId": "q-hg-traverse"
+    },
+    {
+      "type": "heading",
+      "id": "h-hg-gyn",
+      "level": 1,
+      "text": "Gynaecomastia",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hg-gyn-what",
+      "content": [
+        {
+          "text": "Gynaecomastia is a "
+        },
+        {
+          "text": "firm, rubbery disc of glandular tissue under the areola",
+          "bold": true
+        },
+        {
+          "text": ", from a rise in the oestrogen to androgen ratio. Fat alone (pseudogynaecomastia) is soft and has no disc. It is physiological in the newborn, at puberty in many boys, settling within about two years, and common in older men."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hg-gyn-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "82515a4999c48feb54d8d0b46ec3063fb11fc0e68d114916c2210d0b887fec5d",
+        "width": 750,
+        "height": 461
+      },
+      "alt": "Front view of an adult man's chest from the collarbones to the upper abdomen: both breasts are enlarged and rounded around the nipples, with chest hair; a thin cable crosses the chest.",
+      "caption": "Bilateral gynaecomastia in an older man; here the cause was Graves disease. Feel for a disc under each areola to tell gland from fat.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bilateral gynaecomastia, anterior view (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10292151/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2023;15(5):e39286, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-hg-gyn-causes",
+      "caption": "Causes of gynaecomastia",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-phys",
+          "cells": [
+            [
+              {
+                "text": "Physiological",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Newborn, puberty, older age"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drugs",
+          "cells": [
+            [
+              {
+                "text": "Drugs",
+                "bold": true
+              },
+              {
+                "text": " (a common cause in adults)"
+              }
+            ],
+            [
+              {
+                "text": "Spironolactone, antiandrogens and 5-alpha reductase inhibitors, oestrogens, anabolic steroids and hCG, ketoconazole, cimetidine, digoxin, some antiretrovirals, antipsychotics, imatinib and dasatinib"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-systemic",
+          "cells": [
+            [
+              {
+                "text": "Systemic disease",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cirrhosis, chronic kidney disease, hyperthyroidism, refeeding after starvation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            [
+              {
+                "text": "Hypogonadism",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Klinefelter syndrome, other primary and secondary causes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tumour",
+          "cells": [
+            [
+              {
+                "text": "Tumours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Testicular Leydig and Sertoli cell tumours, hCG-secreting germ cell tumours, feminising adrenal tumours, hCG-secreting lung cancer"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hg-gyn-workup",
+      "content": [
+        {
+          "text": "Take a drug and alcohol history and "
+        },
+        {
+          "text": "examine the testes",
+          "bold": true
+        },
+        {
+          "text": " in every case. Red flags are a breast mass that is "
+        },
+        {
+          "text": "hard, fixed, eccentric or unilateral, over 5 cm, growing fast, with skin change or nipple discharge",
+          "bold": true
+        },
+        {
+          "text": ": these need mammography and biopsy for breast cancer. For new, unexplained gynaecomastia, check testosterone, LH, FSH, oestradiol, hCG, prolactin, TSH, liver and kidney function, and scan the testes if hCG or oestradiol is high or a mass is felt."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hg-gyn-trap",
+      "title": "Where people go wrong: reassuring without looking",
+      "content": [
+        {
+          "text": "A painful breast in a young man is usually benign, but "
+        },
+        {
+          "text": "a testicular tumour can present as gynaecomastia",
+          "bold": true
+        },
+        {
+          "text": ". Never reassure without examining the testes. A raised hCG or oestradiol sends him for a scrotal ultrasound the same week."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hg-q-gyn",
+      "questionId": "q-hg-gyn"
+    },
+    {
+      "type": "text",
+      "id": "b-hg-gyn-treat",
+      "content": [
+        {
+          "text": "Stop the offending drug and treat the cause; pubertal gynaecomastia is watched. "
+        },
+        {
+          "text": "Tamoxifen",
+          "bold": true
+        },
+        {
+          "text": " helps recent, tender gynaecomastia. After about a year the tissue turns fibrotic and only "
+        },
+        {
+          "text": "surgery",
+          "bold": true
+        },
+        {
+          "text": " reduces it. Men starting antiandrogen therapy for prostate cancer can be given tamoxifen to prevent it."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hg-summary",
+      "points": [
+        {
+          "id": "p-dx",
+          "text": [
+            {
+              "text": "Diagnose hypogonadism only with symptoms plus two low fasting morning testosterone values; free T by equilibrium dialysis when SHBG is off."
+            }
+          ]
+        },
+        {
+          "id": "p-lh",
+          "text": [
+            {
+              "text": "High LH and FSH: primary (testis). Low or normal: secondary. A normal LH with low T is inappropriate."
+            }
+          ]
+        },
+        {
+          "id": "p-ks",
+          "text": [
+            {
+              "text": "Klinefelter 47,XXY: small firm testes, azoospermia, high FSH; risks of breast cancer, mediastinal germ cell tumour, diabetes, VTE."
+            }
+          ]
+        },
+        {
+          "id": "p-kallmann",
+          "text": [
+            {
+              "text": "Kallmann: hypogonadotropic hypogonadism with anosmia; ANOS1 X-linked."
+            }
+          ]
+        },
+        {
+          "id": "p-secondary",
+          "text": [
+            {
+              "text": "Secondary: prolactin, transferrin saturation, pituitary axes; MRI if T below about 150 ng/dL or other red flags."
+            }
+          ]
+        },
+        {
+          "id": "p-fert",
+          "text": [
+            {
+              "text": "Testosterone kills sperm production; for fertility use hCG with or without FSH."
+            }
+          ]
+        },
+        {
+          "id": "p-monitor",
+          "text": [
+            {
+              "text": "Monitor T, haematocrit (stop above 54%) and PSA."
+            }
+          ]
+        },
+        {
+          "id": "p-traverse",
+          "text": [
+            {
+              "text": "TRAVERSE 2023: no excess MACE; more AF, PE and AKI; no fracture benefit."
+            }
+          ]
+        },
+        {
+          "id": "p-gyn",
+          "text": [
+            {
+              "text": "Gynaecomastia: drugs, cirrhosis, hypogonadism, hyperthyroidism, tumours. Examine the testes; check hCG and oestradiol."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hg-diagnose",
+      "stem": "A 52-year-old man with type 2 diabetes and a BMI of 33 has tiredness and low libido. A total testosterone taken at 4 pm in clinic is 240 ng/dL. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat a fasting early-morning total testosterone, with SHBG"
+        },
+        {
+          "key": "B",
+          "text": "Start testosterone gel"
+        },
+        {
+          "key": "C",
+          "text": "Order a pituitary MRI"
+        },
+        {
+          "key": "D",
+          "text": "Check a karyotype"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Symptoms plus a low number feels like enough. But one afternoon value is not a diagnosis.",
+          "C": "A low testosterone can come from a pituitary lesion, but the MRI comes only after confirmed low testosterone and low gonadotrophins with red flags.",
+          "D": "Karyotype fits a man with small firm testes and high FSH, which has not been shown."
+        },
+        "whyRight": "Testosterone falls through the day, and obesity and diabetes lower SHBG, which lowers total testosterone. The diagnosis needs a fasting morning sample repeated, and SHBG lets free testosterone be calculated.",
+        "memoryCues": [
+          "One low T is a question; two morning lows are an answer.",
+          "Fat lowers SHBG: think free T."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats a number that may be normal.",
+          "C": "Too early.",
+          "D": "No reason yet."
+        },
+        "references": [
+          {
+            "source": "Endocrine Society Clinical Practice Guideline: Testosterone Therapy in Men with Hypogonadism, 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypogonadism",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-hg-es-dx"
+      ]
+    },
+    {
+      "id": "q-hg-shbg",
+      "stem": "Which of these men is most likely to have a falsely normal total testosterone that hides true hypogonadism?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 60-year-old man with alcohol-related cirrhosis"
+        },
+        {
+          "key": "B",
+          "text": "A 45-year-old man with obesity"
+        },
+        {
+          "key": "C",
+          "text": "A 50-year-old man on prednisolone for asthma"
+        },
+        {
+          "key": "D",
+          "text": "A 40-year-old man with nephrotic syndrome"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Obesity is linked to low testosterone, so it comes to mind, but it lowers SHBG and so makes total T look low, not normal.",
+          "C": "Glucocorticoids suppress the axis, but they also lower SHBG.",
+          "D": "Nephrotic syndrome loses SHBG in the urine, lowering total T."
+        },
+        "whyRight": "Liver disease raises SHBG. More testosterone is bound, so total testosterone can look normal while free testosterone is low. Measure free testosterone.",
+        "memoryCues": [
+          "High SHBG hides low free T: liver, age, thyroid, HIV.",
+          "Low SHBG makes total T look low: obesity, diabetes, steroids."
+        ],
+        "allOptions": {
+          "A": "Correct: high SHBG.",
+          "B": "Low SHBG.",
+          "C": "Low SHBG.",
+          "D": "Low SHBG."
+        },
+        "references": [
+          {
+            "source": "Endocrine Society Clinical Practice Guideline: Testosterone Therapy in Men with Hypogonadism, 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypogonadism",
+        "SHBG"
+      ],
+      "teaches": [
+        "b-hg-shbg-table"
+      ]
+    },
+    {
+      "id": "q-hg-klinefelter",
+      "stem": "A 31-year-old man is seen for 2 years of infertility. He is tall, with bilateral gynaecomastia and testes of 3 mL each. Semen shows no sperm. FSH and LH are high; testosterone is low-normal. Which test confirms the likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Karyotype"
+        },
+        {
+          "key": "B",
+          "text": "Pituitary MRI"
+        },
+        {
+          "key": "C",
+          "text": "Scrotal Doppler for varicocele"
+        },
+        {
+          "key": "D",
+          "text": "Serum prolactin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Gonadotrophins are high, so the pituitary is working; an MRI looks for secondary disease.",
+          "C": "Varicocele is a common finding in infertile men, but it does not cause tiny testes with high FSH and gynaecomastia.",
+          "D": "Prolactin matters in secondary hypogonadism, where LH is low."
+        },
+        "whyRight": "Small firm testes, azoospermia, gynaecomastia, tall build and high gonadotrophins are Klinefelter syndrome. A karyotype shows 47,XXY or a mosaic.",
+        "memoryCues": [
+          "XXY: small, tall, no sperm at all.",
+          "High FSH plus tiny testes: karyotype."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong level.",
+          "C": "Does not explain the picture.",
+          "D": "For low LH."
+        },
+        "references": [
+          {
+            "source": "European Academy of Andrology guideline on Klinefelter syndrome, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Klinefelter syndrome"
+      ],
+      "teaches": [
+        "b-hg-klinefelter"
+      ]
+    },
+    {
+      "id": "q-hg-secondary",
+      "stem": "A 42-year-old man has low libido. Two morning testosterone values are 160 and 175 ng/dL; LH is 1.2 IU/L. He has diabetes, is tanned and his liver is palpable. Which blood test is most useful next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transferrin saturation and ferritin"
+        },
+        {
+          "key": "B",
+          "text": "Karyotype"
+        },
+        {
+          "key": "C",
+          "text": "Repeat testosterone in 6 months"
+        },
+        {
+          "key": "D",
+          "text": "HbA1c"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A karyotype looks for Klinefelter syndrome, which gives high LH, not low.",
+          "C": "The low value is already confirmed twice; waiting adds nothing.",
+          "D": "Diabetes is part of the clue, but HbA1c will not explain the low LH."
+        },
+        "whyRight": "Low testosterone with a low LH is secondary hypogonadism. Diabetes, pigmentation and a big liver point to haemochromatosis, which deposits iron in the pituitary gonadotrophs.",
+        "memoryCues": [
+          "Bronze diabetes with low LH: iron in the pituitary.",
+          "Secondary hypogonadism: prolactin and iron studies first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For primary failure.",
+          "C": "Already confirmed.",
+          "D": "Does not find the cause."
+        },
+        "references": [
+          {
+            "source": "Endocrine Society Clinical Practice Guideline: Testosterone Therapy in Men with Hypogonadism, 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypogonadism",
+        "haemochromatosis"
+      ],
+      "teaches": [
+        "b-hg-secondary-pearl",
+        "b-hg-causes-table"
+      ]
+    },
+    {
+      "id": "q-hg-fertility",
+      "stem": "A 28-year-old man with Kallmann syndrome has been well on testosterone enanthate for 8 years. He and his wife now want a child. What should you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop testosterone and start hCG, adding FSH if sperm do not appear"
+        },
+        {
+          "key": "B",
+          "text": "Double the testosterone dose to boost sperm production"
+        },
+        {
+          "key": "C",
+          "text": "Continue testosterone and add clomiphene"
+        },
+        {
+          "key": "D",
+          "text": "Proceed directly to donor sperm"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "More testosterone feels like more male function, but it suppresses FSH and LH further and lowers sperm output.",
+          "C": "Clomiphene raises gonadotrophins only if the hypothalamus can make GnRH; in Kallmann it cannot, and testosterone would still suppress the axis.",
+          "D": "Donor sperm skips an effective treatment: most men with secondary hypogonadism can make sperm with gonadotrophins."
+        },
+        "whyRight": "Testosterone suppresses spermatogenesis. In hypogonadotropic hypogonadism, hCG acts as LH on the Leydig cells, raising testicular testosterone; FSH is added if sperm do not return. Many men become fertile this way.",
+        "memoryCues": [
+          "Testosterone in, sperm out.",
+          "Secondary: replace the signal with hCG and FSH."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Worsens it.",
+          "C": "No GnRH to stimulate.",
+          "D": "Premature."
+        },
+        "references": [
+          {
+            "source": "Endocrine Society Clinical Practice Guideline: Testosterone Therapy in Men with Hypogonadism, 2018"
+          },
+          {
+            "source": "EAU Guidelines on Sexual and Reproductive Health, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypogonadism",
+        "fertility"
+      ],
+      "teaches": [
+        "b-hg-fertility-trap"
+      ]
+    },
+    {
+      "id": "q-hg-traverse",
+      "stem": "A 64-year-old man with confirmed hypogonadism had a myocardial infarction 3 years ago. He asks whether testosterone gel will raise his risk of another. What did TRAVERSE show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No increase in major cardiovascular events, but more atrial fibrillation and pulmonary embolism"
+        },
+        {
+          "key": "B",
+          "text": "A clear increase in myocardial infarction and stroke"
+        },
+        {
+          "key": "C",
+          "text": "Fewer cardiovascular events and fewer fractures"
+        },
+        {
+          "key": "D",
+          "text": "No difference in any adverse event"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Older observational studies and an early trial suggested harm, so many still believe it.",
+          "C": "Testosterone improves some risk factors, so benefit feels plausible, but the trial was for safety and the fracture sub-study found more fractures.",
+          "D": "MACE was similar, but AF, AKI and PE were more common."
+        },
+        "whyRight": "TRAVERSE found testosterone non-inferior to placebo for major cardiovascular events in high-risk hypogonadal men, with more AF, acute kidney injury and pulmonary embolism.",
+        "memoryCues": [
+          "TRAVERSE: MACE same; AF, PE, AKI up.",
+          "Safe for the heart is not the same as good for the bones."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not found.",
+          "C": "Not found.",
+          "D": "Some events were more common."
+        },
+        "references": [
+          {
+            "source": "TRAVERSE trial (Lincoff et al., N Engl J Med 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "testosterone",
+        "cardiovascular risk"
+      ],
+      "teaches": [
+        "b-hg-traverse"
+      ]
+    },
+    {
+      "id": "q-hg-gyn",
+      "stem": "A 24-year-old man has noticed a tender swelling under his left nipple for 2 months. He takes no drugs or supplements. There is a 3 cm subareolar disc. Which part of the examination matters most next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Examination of the testes"
+        },
+        {
+          "key": "B",
+          "text": "Measuring his arm span"
+        },
+        {
+          "key": "C",
+          "text": "Checking his sense of smell"
+        },
+        {
+          "key": "D",
+          "text": "Looking for spider naevi"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Long limbs suggest Klinefelter syndrome, but in that syndrome the testes are small, and you would find it by examining them anyway.",
+          "C": "Anosmia points to Kallmann syndrome, which causes absent puberty more than new gynaecomastia in an adult.",
+          "D": "Cirrhosis causes gynaecomastia, but a young man with no alcohol history is far less likely to have it than a testicular tumour."
+        },
+        "whyRight": "New gynaecomastia in a young adult with no drug cause may come from an hCG- or oestrogen-secreting testicular tumour. Feel both testes, and check hCG and oestradiol.",
+        "memoryCues": [
+          "New gynaecomastia: feel the testes.",
+          "High hCG or oestradiol: scrotal ultrasound."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Lower yield.",
+          "C": "Wrong presentation.",
+          "D": "Less likely here."
+        },
+        "references": [
+          {
+            "source": "EAU Guidelines on Sexual and Reproductive Health, 2024"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "gynaecomastia"
+      ],
+      "teaches": [
+        "b-hg-gyn-workup"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hg-lh",
+      "front": "Which hormone drives Leydig cells, and which supports spermatogenesis?",
+      "back": "LH drives testosterone from Leydig cells; FSH acts on Sertoli cells for spermatogenesis. Inhibin B feeds back on FSH.",
+      "sourceBlockId": "b-hg-axis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-shbg-low",
+      "front": "Name four causes of low SHBG.",
+      "back": "Obesity, type 2 diabetes, glucocorticoids, hypothyroidism (also androgens, nephrotic syndrome, acromegaly).",
+      "sourceBlockId": "b-hg-shbg-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-shbg-high",
+      "front": "Name four causes of high SHBG.",
+      "back": "Ageing, liver disease, hyperthyroidism, HIV (also oestrogens, anticonvulsants).",
+      "sourceBlockId": "b-hg-shbg-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-dx",
+      "front": "How does the Endocrine Society diagnose male hypogonadism?",
+      "back": "Symptoms or signs plus unequivocally low fasting morning total testosterone on two occasions; free T when SHBG is altered.",
+      "sourceBlockId": "b-hg-es-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-split",
+      "front": "Low testosterone with high LH and FSH means?",
+      "back": "Primary (testicular) hypogonadism. Low or normal LH and FSH means secondary.",
+      "sourceBlockId": "b-hg-lhfsh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-ks",
+      "front": "Klinefelter syndrome: karyotype and the four classic findings?",
+      "back": "47,XXY. Small firm testes under 4 mL, azoospermia, high FSH and LH, gynaecomastia with tall stature.",
+      "sourceBlockId": "b-hg-klinefelter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-ks-risks",
+      "front": "Cancers to remember in Klinefelter syndrome?",
+      "back": "Male breast cancer and mediastinal (extragonadal) germ cell tumours.",
+      "sourceBlockId": "b-hg-klinefelter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-kallmann",
+      "front": "Kallmann syndrome?",
+      "back": "Hypogonadotropic hypogonadism with anosmia; GnRH neurons fail to migrate. Classic gene ANOS1 (X-linked).",
+      "sourceBlockId": "b-hg-kallmann",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-mri",
+      "front": "When does the Endocrine Society advise pituitary MRI in secondary hypogonadism?",
+      "back": "Testosterone below about 150 ng/dL, other pituitary deficits, persistent high prolactin, or headache or field defects.",
+      "sourceBlockId": "b-hg-secondary-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-fert",
+      "front": "Man on testosterone wants a child: what to do?",
+      "back": "Stop testosterone; give hCG and add FSH if needed (secondary). Testosterone suppresses spermatogenesis.",
+      "sourceBlockId": "b-hg-fertility-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-hct",
+      "front": "Haematocrit threshold to stop testosterone?",
+      "back": "Above 54%: stop, let it fall, restart at a lower dose. Do not start if the baseline haematocrit is raised.",
+      "sourceBlockId": "b-hg-monitor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-traverse",
+      "front": "TRAVERSE 2023 in one line?",
+      "back": "Testosterone gel was non-inferior to placebo for MACE in high-risk hypogonadal men; more AF, AKI and PE.",
+      "sourceBlockId": "b-hg-traverse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-gyn-red",
+      "front": "Red flags in a male breast lump?",
+      "back": "Hard, fixed, eccentric or unilateral, over 5 cm, rapid growth, skin change, nipple discharge: image and biopsy.",
+      "sourceBlockId": "b-hg-gyn-workup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-gyn-tumour",
+      "front": "Which testicular tumours cause gynaecomastia?",
+      "back": "Leydig and Sertoli cell tumours (oestrogen) and hCG-secreting germ cell tumours.",
+      "sourceBlockId": "b-hg-gyn-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hg-gyn-treat",
+      "front": "Gynaecomastia over a year old: what works?",
+      "back": "Surgery; it is fibrotic. Tamoxifen helps only recent, tender gynaecomastia.",
+      "sourceBlockId": "b-hg-gyn-treat",
+      "kind": "manual"
+    }
+  ]
+}

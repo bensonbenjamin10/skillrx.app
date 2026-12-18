@@ -1,0 +1,2289 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ssc-diagnosis",
+    "title": "Systemic sclerosis: classification, subsets, antibodies and Raynaud's",
+    "book": "harrisons-21e",
+    "chapter": 360,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "SSc",
+      "Scleroderma",
+      "CREST syndrome",
+      "Raynaud phenomenon",
+      "Mixed connective tissue disease",
+      "MCTD",
+      "Nailfold capillaroscopy",
+      "Eosinophilic fasciitis",
+      "Anti-Scl-70",
+      "Morphoea"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2771,
+      "to": 2786
+    },
+    "guidelines": [
+      "ACR/EULAR classification criteria for systemic sclerosis, 2013",
+      "EULAR recommendations for the treatment of systemic sclerosis, 2023 update",
+      "ACR/CHEST guideline for screening and monitoring of ILD in systemic autoimmune rheumatic diseases, 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-sscd-subset",
+    "q-sscd-rnap"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sscd-what",
+      "level": 1,
+      "text": "What systemic sclerosis is: vessels, immunity, scar",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-triad",
+      "content": [
+        {
+          "text": "Systemic sclerosis (SSc) is a chronic autoimmune disease built on three linked processes. "
+        },
+        {
+          "text": "Small-vessel injury",
+          "bold": true
+        },
+        {
+          "text": " comes first: endothelial damage, intimal thickening and loss of capillaries. "
+        },
+        {
+          "text": "Autoimmunity",
+          "bold": true
+        },
+        {
+          "text": " follows: more than 95% of patients carry antinuclear antibodies. "
+        },
+        {
+          "text": "Fibrosis",
+          "bold": true
+        },
+        {
+          "text": " is the end result: activated fibroblasts and myofibroblasts lay down excess collagen in the skin and the internal organs. TGF-beta and IL-6 drive much of the scarring, which is why IL-6 blockade appears later in the lung treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-who",
+      "content": [
+        {
+          "text": "SSc is rare, with women affected about four times as often as men, usually between 30 and 50 years. Men, an older onset and African ancestry go with more diffuse disease and a worse outlook. Silica dust and some organic solvents are linked exposures. SSc has the "
+        },
+        {
+          "text": "highest case fatality of the rheumatic diseases",
+          "bold": true
+        },
+        {
+          "text": ". Since ACE inhibitors made renal crisis treatable, "
+        },
+        {
+          "text": "lung disease (ILD and pulmonary arterial hypertension) is the leading cause of death",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sscd-rp-first",
+      "content": [
+        {
+          "text": "Raynaud's phenomenon is present in more than 95% of patients",
+          "bold": true
+        },
+        {
+          "text": " and is usually the first sign, often years before the skin changes in limited disease. Raynaud's in an adult with puffy fingers is SSc until shown otherwise."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sscd-organs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-skin",
+          "text": [
+            {
+              "text": "Skin:",
+              "bold": true
+            },
+            {
+              "text": " puffy fingers, then thickening that spreads from the fingers inwards; tight face, small mouth, telangiectasia, calcinosis."
+            }
+          ]
+        },
+        {
+          "id": "i-vessels",
+          "text": [
+            {
+              "text": "Vessels:",
+              "bold": true
+            },
+            {
+              "text": " Raynaud's, digital pitting scars and ulcers, gangrene."
+            }
+          ]
+        },
+        {
+          "id": "i-lung",
+          "text": [
+            {
+              "text": "Lungs:",
+              "bold": true
+            },
+            {
+              "text": " interstitial lung disease and pulmonary arterial hypertension."
+            }
+          ]
+        },
+        {
+          "id": "i-gut",
+          "text": [
+            {
+              "text": "Gut, in about 90%:",
+              "bold": true
+            },
+            {
+              "text": " reflux and a stiff oesophagus, gastric antral vascular ectasia, bacterial overgrowth, constipation and incontinence."
+            }
+          ]
+        },
+        {
+          "id": "i-kidney",
+          "text": [
+            {
+              "text": "Kidney:",
+              "bold": true
+            },
+            {
+              "text": " scleroderma renal crisis, early in diffuse disease."
+            }
+          ]
+        },
+        {
+          "id": "i-heart-msk",
+          "text": [
+            {
+              "text": "Heart and joints:",
+              "bold": true
+            },
+            {
+              "text": " myocardial fibrosis, arrhythmia and effusion; arthritis, tendon friction rubs, myopathy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-death",
+      "questionId": "q-sscd-death"
+    },
+    {
+      "type": "heading",
+      "id": "h-sscd-classify",
+      "level": 1,
+      "text": "Classification and the two subsets",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-sscd-criteria",
+      "caption": "ACR/EULAR 2013 classification criteria for SSc: add the highest score in each item; 9 or more classifies as SSc",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Finding",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-sufficient",
+          "cells": [
+            [
+              {
+                "text": "Skin thickening of the fingers of both hands, reaching proximal to the MCP joints"
+              }
+            ],
+            [
+              {
+                "text": "Sufficient on its own",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fingers",
+          "cells": [
+            [
+              {
+                "text": "Skin thickening of the fingers (count the higher only)"
+              }
+            ],
+            [
+              {
+                "text": "Puffy fingers; or sclerodactyly (distal to the MCPs, proximal to the PIPs)"
+              }
+            ],
+            [
+              {
+                "text": "2; or 4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tips",
+          "cells": [
+            [
+              {
+                "text": "Fingertip lesions (count the higher only)"
+              }
+            ],
+            [
+              {
+                "text": "Digital tip ulcers; or fingertip pitting scars"
+              }
+            ],
+            [
+              {
+                "text": "2; or 3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-telang",
+          "cells": [
+            [
+              {
+                "text": "Telangiectasia"
+              }
+            ],
+            [
+              {
+                "text": "Matted, flat vessel marks on face, hands, lips"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nfc",
+          "cells": [
+            [
+              {
+                "text": "Abnormal nailfold capillaries"
+              }
+            ],
+            [
+              {
+                "text": "Giant loops, haemorrhages, loss of capillaries"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            [
+              {
+                "text": "Lung"
+              }
+            ],
+            [
+              {
+                "text": "Pulmonary arterial hypertension and/or interstitial lung disease"
+              }
+            ],
+            [
+              {
+                "text": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rp",
+          "cells": [
+            [
+              {
+                "text": "Raynaud's phenomenon"
+              }
+            ],
+            [
+              {
+                "text": "Self-reported or seen"
+              }
+            ],
+            [
+              {
+                "text": "3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-abs",
+          "cells": [
+            [
+              {
+                "text": "SSc-related antibodies"
+              }
+            ],
+            [
+              {
+                "text": "Anti-centromere, anti-topoisomerase I (Scl-70) or anti-RNA polymerase III"
+              }
+            ],
+            [
+              {
+                "text": "3"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-criteria-use",
+      "content": [
+        {
+          "text": "Two exclusions keep the criteria honest: they do not apply to skin thickening that "
+        },
+        {
+          "text": "spares the fingers",
+          "bold": true
+        },
+        {
+          "text": ", nor when a scleroderma-like disorder (nephrogenic systemic fibrosis, eosinophilic fasciitis, scleromyxoedema, diabetic cheiroarthropathy) explains the picture better. They were built for classification, but their structure is a good bedside checklist: Raynaud's, fingers, fingertips, capillaries, antibodies."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sscd-hands-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "ffb1a980433fad74eca34fc92e708170d4f7d80668c1a844e129c338048d2944",
+        "width": 1600,
+        "height": 1241
+      },
+      "alt": "Both hands of a patient with systemic sclerosis resting on a white table: the skin of the fingers and hands looks tight and shiny, and the fingers of the left hand are fixed in a curled, flexed position.",
+      "caption": "Sclerodactyly: tight, shiny skin over the fingers, with fixed flexion of the fingers as thickened skin and tendons shorten. Hand physiotherapy from early on aims to prevent this.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Skin thickening and finger curling of the hand in systemic sclerosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13744362/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(10):e117638, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-criteria",
+      "questionId": "q-sscd-criteria"
+    },
+    {
+      "type": "table",
+      "id": "b-sscd-subsets",
+      "caption": "Limited and diffuse cutaneous SSc: the two subsets, set by how far the skin thickens",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Limited cutaneous",
+        "Diffuse cutaneous"
+      ],
+      "rows": [
+        {
+          "id": "r-extent",
+          "cells": [
+            [
+              {
+                "text": "Skin"
+              }
+            ],
+            [
+              {
+                "text": "Distal to elbows and knees, plus face and neck"
+              }
+            ],
+            [
+              {
+                "text": "Also proximal limbs and trunk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-onset",
+          "cells": [
+            [
+              {
+                "text": "Raynaud's"
+              }
+            ],
+            [
+              {
+                "text": "Years, often a decade, before the skin"
+              }
+            ],
+            [
+              {
+                "text": "Within about a year of the skin, or after it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            [
+              {
+                "text": "Usual antibody"
+              }
+            ],
+            [
+              {
+                "text": "Anti-centromere"
+              }
+            ],
+            [
+              {
+                "text": "Anti-Scl-70 or anti-RNA polymerase III"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-organ",
+          "cells": [
+            [
+              {
+                "text": "Organ risk"
+              }
+            ],
+            [
+              {
+                "text": "PAH (late)",
+                "bold": true
+              },
+              {
+                "text": ", digital ischaemia, calcinosis, telangiectasia, gut"
+              }
+            ],
+            [
+              {
+                "text": "ILD, renal crisis and heart",
+                "bold": true
+              },
+              {
+                "text": ", early; tendon friction rubs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-course",
+          "cells": [
+            [
+              {
+                "text": "Skin course"
+              }
+            ],
+            [
+              {
+                "text": "Slow, little change"
+              }
+            ],
+            [
+              {
+                "text": "Spreads fast in the first 3 years, then often softens"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prog",
+          "cells": [
+            [
+              {
+                "text": "Outlook"
+              }
+            ],
+            [
+              {
+                "text": "Better, but PAH kills late"
+              }
+            ],
+            [
+              {
+                "text": "Worse; most organ damage is done in the first 5 years"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sscd-crest",
+      "mnemonic": "CREST",
+      "expansion": [
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "alcinosis, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "aynaud's, o"
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "sophageal dysmotility, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "clerodactyly, "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "elangiectasia: the old name for limited cutaneous SSc. The name is out of use because these features also occur in diffuse disease and because it leaves out the lungs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-sine",
+      "content": [
+        {
+          "text": "Two more groups matter. "
+        },
+        {
+          "text": "SSc sine scleroderma",
+          "bold": true
+        },
+        {
+          "text": " has the antibodies, Raynaud's and organ disease (often ILD or PAH) with no skin thickening. "
+        },
+        {
+          "text": "Very early SSc",
+          "bold": true
+        },
+        {
+          "text": " is Raynaud's with puffy fingers, an SSc antibody and an abnormal nailfold pattern, before the criteria are met: the window to screen the lungs and treat early."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-mrss",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "modified Rodnan skin score",
+          "bold": true
+        },
+        {
+          "text": " grades skin thickness by pinch at 17 sites from 0 to 3 (maximum 51). It tracks diffuse disease and is the main end point of skin trials. A rising score in the first years of diffuse disease marks the patient at highest risk of renal crisis and of heart and lung involvement."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-subset",
+      "questionId": "q-sscd-subset"
+    },
+    {
+      "type": "trap",
+      "id": "b-sscd-limited-trap",
+      "title": "Where people go wrong: \"limited\" means mild",
+      "content": [
+        {
+          "text": "\"Limited\" describes how far the "
+        },
+        {
+          "text": "skin",
+          "bold": true
+        },
+        {
+          "text": " reaches, not how far the "
+        },
+        {
+          "text": "disease",
+          "bold": true
+        },
+        {
+          "text": " reaches. Limited SSc still causes ILD, and it is the main setting for PAH, which can appear 10 to 20 years in. Every patient, limited or diffuse, needs lung screening at diagnosis and a yearly PAH screen."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sscd-antibodies",
+      "level": 1,
+      "text": "Autoantibodies: a map to the organs",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-ana",
+      "content": [
+        {
+          "text": "Antinuclear antibodies are positive in more than 95%; a "
+        },
+        {
+          "text": "nucleolar",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "centromere",
+          "bold": true
+        },
+        {
+          "text": " pattern on HEp-2 cells points to SSc. The SSc-specific antibodies are largely "
+        },
+        {
+          "text": "mutually exclusive",
+          "bold": true
+        },
+        {
+          "text": ": a patient usually carries one. They do not track disease activity, so they are not repeated, but the one a patient has predicts the organs at risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sscd-ab-table",
+      "caption": "SSc antibodies, their subset and the organs to watch",
+      "rowHeaders": true,
+      "columns": [
+        "Antibody",
+        "Subset",
+        "Organs and risks to watch"
+      ],
+      "rows": [
+        {
+          "id": "r-aca",
+          "cells": [
+            [
+              {
+                "text": "Anti-centromere"
+              }
+            ],
+            [
+              {
+                "text": "Limited"
+              }
+            ],
+            [
+              {
+                "text": "PAH",
+                "bold": true
+              },
+              {
+                "text": ", digital ulcers and ischaemia, calcinosis; ILD less often"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-scl70",
+          "cells": [
+            [
+              {
+                "text": "Anti-topoisomerase I (Scl-70)"
+              }
+            ],
+            [
+              {
+                "text": "Mostly diffuse"
+              }
+            ],
+            [
+              {
+                "text": "ILD",
+                "bold": true
+              },
+              {
+                "text": ", the highest risk; digital ulcers; heart"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rnap",
+          "cells": [
+            [
+              {
+                "text": "Anti-RNA polymerase III"
+              }
+            ],
+            [
+              {
+                "text": "Diffuse, rapid skin spread"
+              }
+            ],
+            [
+              {
+                "text": "Scleroderma renal crisis",
+                "bold": true
+              },
+              {
+                "text": "; cancer near onset; gastric antral vascular ectasia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-u3",
+          "cells": [
+            [
+              {
+                "text": "Anti-U3-RNP (fibrillarin)"
+              }
+            ],
+            [
+              {
+                "text": "Diffuse"
+              }
+            ],
+            [
+              {
+                "text": "PAH, heart, muscle; more common in men and people of African ancestry"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-thto",
+          "cells": [
+            [
+              {
+                "text": "Anti-Th/To"
+              }
+            ],
+            [
+              {
+                "text": "Limited"
+              }
+            ],
+            [
+              {
+                "text": "ILD and PAH"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pmscl",
+          "cells": [
+            [
+              {
+                "text": "Anti-PM/Scl"
+              }
+            ],
+            [
+              {
+                "text": "Overlap with myositis"
+              }
+            ],
+            [
+              {
+                "text": "Myositis, ILD, calcinosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-u1",
+          "cells": [
+            [
+              {
+                "text": "Anti-U1-RNP"
+              }
+            ],
+            [
+              {
+                "text": "Overlap; mixed connective tissue disease"
+              }
+            ],
+            [
+              {
+                "text": "PAH, myositis, arthritis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sscd-ab-pearl",
+      "content": [
+        {
+          "text": "Scl-70 means the lungs, centromere means the pulmonary arteries, RNA polymerase III means the kidneys",
+          "bold": true
+        },
+        {
+          "text": " (and a search for cancer)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-rnap-cancer",
+      "content": [
+        {
+          "text": "Anti-RNA polymerase III goes with a cancer, often breast, arising within a few years of the onset of SSc, as if the tumour set off the autoimmunity. Age-appropriate cancer screening is worth doing at diagnosis in these patients. The same antibody marks rapid skin spread and renal crisis, so their blood pressure is checked often, ideally at home."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-rnap",
+      "questionId": "q-sscd-rnap"
+    },
+    {
+      "type": "india",
+      "id": "b-sscd-india-abs",
+      "content": [
+        {
+          "text": "Indian SSc cohorts differ from Western ones: "
+        },
+        {
+          "text": "diffuse disease and anti-Scl-70 are more common, anti-centromere is less common, and ILD is the leading organ problem",
+          "bold": true
+        },
+        {
+          "text": ". Many Indian patients first reach a rheumatologist with breathlessness or digital ulcers rather than with skin change. A line-immunoassay SSc panel is available in most large laboratories; an ANA by immunofluorescence on HEp-2 cells with the pattern reported is the first test, not an ELISA screen alone."
+        }
+      ],
+      "sources": [
+        "Janardana R et al. Large Asian Indian scleroderma cohort, CMC Vellore. Clin Rheumatol 2019;38(11)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-scl70",
+      "questionId": "q-sscd-scl70"
+    },
+    {
+      "type": "heading",
+      "id": "h-sscd-raynaud",
+      "level": 1,
+      "text": "Raynaud's phenomenon, capillaroscopy and digital ulcers",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-rp-def",
+      "content": [
+        {
+          "text": "Raynaud's phenomenon is episodic vasospasm of the digits on cold or stress. The colour change is sharply demarcated: "
+        },
+        {
+          "text": "white",
+          "bold": true
+        },
+        {
+          "text": " (ischaemia), then "
+        },
+        {
+          "text": "blue",
+          "bold": true
+        },
+        {
+          "text": " (deoxygenation), then "
+        },
+        {
+          "text": "red",
+          "bold": true
+        },
+        {
+          "text": " (reperfusion); two colours are enough. "
+        },
+        {
+          "text": "Primary",
+          "bold": true
+        },
+        {
+          "text": " Raynaud's is common, mostly in young women, and harmless. "
+        },
+        {
+          "text": "Secondary",
+          "bold": true
+        },
+        {
+          "text": " Raynaud's marks a disease, SSc above all, and in SSc the vessel is structurally narrowed, not only in spasm."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sscd-rp-table",
+      "caption": "Primary or secondary Raynaud's",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Primary",
+        "Secondary (think SSc)"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            [
+              {
+                "text": "Onset"
+              }
+            ],
+            [
+              {
+                "text": "Teens to 20s"
+              }
+            ],
+            [
+              {
+                "text": "After 30 to 40"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pattern",
+          "cells": [
+            [
+              {
+                "text": "Attacks"
+              }
+            ],
+            [
+              {
+                "text": "Symmetric, mild"
+              }
+            ],
+            [
+              {
+                "text": "Severe, painful, may be asymmetric"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tissue",
+          "cells": [
+            [
+              {
+                "text": "Tissue damage"
+              }
+            ],
+            [
+              {
+                "text": "None"
+              }
+            ],
+            [
+              {
+                "text": "Pitting scars, ulcers, gangrene"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ana",
+          "cells": [
+            [
+              {
+                "text": "ANA"
+              }
+            ],
+            [
+              {
+                "text": "Negative or low titre"
+              }
+            ],
+            [
+              {
+                "text": "Positive, with a specific antibody"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cap",
+          "cells": [
+            [
+              {
+                "text": "Nailfold capillaries"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Abnormal: giant loops, haemorrhages, dropout"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-capillaroscopy",
+      "content": [
+        {
+          "text": "Nailfold capillaroscopy",
+          "bold": true
+        },
+        {
+          "text": " looks at the capillaries of the nail fold, best on the fourth and fifth fingers, with a videocapillaroscope at 200 times or a dermatoscope at the bedside. Normal capillaries are regular hairpin loops. The "
+        },
+        {
+          "text": "scleroderma pattern",
+          "bold": true
+        },
+        {
+          "text": " runs early (a few giant capillaries and haemorrhages), active (many giant capillaries and haemorrhages, some loss) and late (marked capillary loss, avascular areas and branched new vessels). Raynaud's with an SSc antibody and an SSc pattern predicts that most patients will go on to definite SSc."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sscd-rp-treat",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-general",
+          "text": [
+            {
+              "text": "Everyone:",
+              "bold": true
+            },
+            {
+              "text": " keep the whole body warm, gloves, stop smoking, avoid vasoconstrictors (decongestants, ergots, sumatriptan)."
+            }
+          ]
+        },
+        {
+          "id": "i-ccb",
+          "text": [
+            {
+              "text": "First line:",
+              "bold": true
+            },
+            {
+              "text": " a dihydropyridine calcium channel blocker, usually slow-release nifedipine (amlodipine is an alternative). EULAR 2023 names this class first line."
+            }
+          ]
+        },
+        {
+          "id": "i-pde5",
+          "text": [
+            {
+              "text": "Add or switch:",
+              "bold": true
+            },
+            {
+              "text": " a PDE5 inhibitor (sildenafil, tadalafil), which EULAR 2023 also recommends when a calcium channel blocker is not enough or not tolerated."
+            }
+          ]
+        },
+        {
+          "id": "i-iloprost",
+          "text": [
+            {
+              "text": "Severe attacks or ulcers:",
+              "bold": true
+            },
+            {
+              "text": " intravenous iloprost, a prostacyclin analogue, over several days, when oral treatment has failed."
+            }
+          ]
+        },
+        {
+          "id": "i-du",
+          "text": [
+            {
+              "text": "Digital ulcers:",
+              "bold": true
+            },
+            {
+              "text": " PDE5 inhibitors and iloprost help them heal; "
+            },
+            {
+              "text": "bosentan reduces new ulcers",
+              "bold": true
+            },
+            {
+              "text": " in patients with many. Treat infection; suspect osteomyelitis in a deep or long-standing ulcer."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Others:",
+              "bold": true
+            },
+            {
+              "text": " fluoxetine (in the 2017 EULAR list, dropped without a verdict in 2023) and losartan have only weak evidence; botulinum toxin injection or digital sympathectomy for refractory ischaemia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-rp",
+      "questionId": "q-sscd-rp"
+    },
+    {
+      "type": "trap",
+      "id": "b-sscd-cdi-trap",
+      "title": "Where people go wrong: a white, painful finger that stays white",
+      "content": [
+        {
+          "text": "An attack that does not reverse with warming is "
+        },
+        {
+          "text": "critical digital ischaemia",
+          "bold": true
+        },
+        {
+          "text": ", not Raynaud's. Admit, give intravenous iloprost, relieve pain, look for a large-vessel cause or an embolus, and consider short-term anticoagulation. Waiting for the next clinic loses the finger."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-ulcer",
+      "questionId": "q-sscd-ulcer"
+    },
+    {
+      "type": "heading",
+      "id": "h-sscd-related",
+      "level": 1,
+      "text": "Mixed connective tissue disease and the scleroderma look-alikes",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sscd-mctd",
+      "content": [
+        {
+          "text": "Mixed connective tissue disease (MCTD)",
+          "bold": true
+        },
+        {
+          "text": " combines features of SLE, SSc and myositis with a "
+        },
+        {
+          "text": "high titre of anti-U1-RNP",
+          "bold": true
+        },
+        {
+          "text": ". The typical picture is Raynaud's, "
+        },
+        {
+          "text": "puffy hands",
+          "bold": true
+        },
+        {
+          "text": ", arthritis, myositis and ILD. Severe kidney and brain disease are uncommon; trigeminal neuropathy is a known clue. "
+        },
+        {
+          "text": "PAH is the leading cause of death",
+          "bold": true
+        },
+        {
+          "text": ", so these patients are screened for it as in SSc. Over years many evolve into a defined disease, most often SSc or SLE."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sscd-mctd-pearl",
+      "content": [
+        {
+          "text": "High-titre anti-U1-RNP with puffy hands and Raynaud's: think MCTD, and screen for PAH.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-mctd",
+      "questionId": "q-sscd-mctd"
+    },
+    {
+      "type": "table",
+      "id": "b-sscd-mimics",
+      "caption": "Skin thickening that is not systemic sclerosis",
+      "rowHeaders": true,
+      "columns": [
+        "Disorder",
+        "Clues",
+        "Key point"
+      ],
+      "rows": [
+        {
+          "id": "r-morphoea",
+          "cells": [
+            [
+              {
+                "text": "Localised scleroderma (morphoea, linear, en coup de sabre)"
+              }
+            ],
+            [
+              {
+                "text": "Plaques or bands of thick skin; no Raynaud's, no sclerodactyly"
+              }
+            ],
+            [
+              {
+                "text": "Skin and the tissue under it only; no internal organs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ef",
+          "cells": [
+            [
+              {
+                "text": "Eosinophilic fasciitis"
+              }
+            ],
+            [
+              {
+                "text": "Sudden woody swelling of the limbs after exertion, "
+              },
+              {
+                "text": "hands and face spared",
+                "bold": true
+              },
+              {
+                "text": ", groove sign along veins, blood eosinophilia"
+              }
+            ],
+            [
+              {
+                "text": "Full-thickness biopsy down to fascia; responds to glucocorticoids"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-scleredema",
+          "cells": [
+            [
+              {
+                "text": "Scleredema"
+              }
+            ],
+            [
+              {
+                "text": "Thick, hard skin of the upper back and neck"
+              }
+            ],
+            [
+              {
+                "text": "Long-standing diabetes; after a streptococcal infection; paraprotein"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-scleromyx",
+          "cells": [
+            [
+              {
+                "text": "Scleromyxoedema"
+              }
+            ],
+            [
+              {
+                "text": "Waxy papules, thick skin, deep furrows on the brow"
+              }
+            ],
+            [
+              {
+                "text": "Monoclonal IgG lambda; treated with IVIG"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nsf",
+          "cells": [
+            [
+              {
+                "text": "Nephrogenic systemic fibrosis"
+              }
+            ],
+            [
+              {
+                "text": "Thick skin of the limbs in advanced kidney disease"
+              }
+            ],
+            [
+              {
+                "text": "Gadolinium contrast in eGFR below 30"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            [
+              {
+                "text": "Others"
+              }
+            ],
+            [
+              {
+                "text": "Chronic graft-versus-host disease; diabetic cheiroarthropathy; bleomycin, vinyl chloride, silica"
+              }
+            ],
+            [
+              {
+                "text": "The history names the cause"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sscd-mimic-trap",
+      "title": "Where people go wrong: thick skin without the fingers",
+      "content": [
+        {
+          "text": "Thick skin that "
+        },
+        {
+          "text": "spares the fingers",
+          "bold": true
+        },
+        {
+          "text": ", with no Raynaud's and normal nailfold capillaries, is not SSc. Look again for eosinophilic fasciitis, scleredema, scleromyxoedema or nephrogenic systemic fibrosis before starting SSc treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sscd-q-ef",
+      "questionId": "q-sscd-ef"
+    },
+    {
+      "type": "summary",
+      "id": "b-sscd-summary",
+      "points": [
+        {
+          "id": "p-triad",
+          "text": [
+            {
+              "text": "SSc: vasculopathy, autoimmunity, fibrosis. Raynaud's in more than 95%; lung disease is the leading cause of death."
+            }
+          ]
+        },
+        {
+          "id": "p-criteria",
+          "text": [
+            {
+              "text": "ACR/EULAR 2013: 9 points classifies; finger skin thickening proximal to the MCPs of both hands is sufficient alone."
+            }
+          ]
+        },
+        {
+          "id": "p-subsets",
+          "text": [
+            {
+              "text": "Limited: distal skin, anti-centromere, late PAH. Diffuse: proximal and trunk, Scl-70 or RNA polymerase III, early ILD, kidney and heart."
+            }
+          ]
+        },
+        {
+          "id": "p-abs",
+          "text": [
+            {
+              "text": "Scl-70: lungs. Centromere: pulmonary arteries. RNA polymerase III: kidneys and cancer. U1-RNP: MCTD."
+            }
+          ]
+        },
+        {
+          "id": "p-rp",
+          "text": [
+            {
+              "text": "Secondary Raynaud's: older onset, tissue damage, positive ANA, abnormal capillaroscopy. Treat with a calcium channel blocker first, then a PDE5 inhibitor; iloprost when severe; bosentan to prevent new ulcers."
+            }
+          ]
+        },
+        {
+          "id": "p-mimics",
+          "text": [
+            {
+              "text": "Skin thickening that spares the fingers is not SSc: eosinophilic fasciitis, scleredema, scleromyxoedema, NSF."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sscd-death",
+      "stem": "A rheumatology registrar asks the team what now kills most people with systemic sclerosis. Which answer is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scleroderma renal crisis"
+        },
+        {
+          "key": "B",
+          "text": "Lung disease: interstitial lung disease and pulmonary arterial hypertension"
+        },
+        {
+          "key": "C",
+          "text": "Malabsorption from bacterial overgrowth"
+        },
+        {
+          "key": "D",
+          "text": "Infection on immunosuppression"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Renal crisis was the leading killer before ACE inhibitors, and textbooks still dwell on it. It is now treatable.",
+          "C": "Gut disease is almost universal and malnutrition is real, but it is not the main cause of death.",
+          "D": "Infection matters on immunosuppression, but SSc deaths are mostly from the disease itself."
+        },
+        "whyRight": [
+          {
+            "text": "Since ACE inhibitors changed the outlook of renal crisis, "
+          },
+          {
+            "text": "ILD and PAH together cause most SSc deaths",
+            "bold": true
+          },
+          {
+            "text": ". That is why every patient has lung screening at diagnosis and a yearly PAH screen."
+          }
+        ],
+        "memoryCues": [
+          "Before ACE inhibitors: the kidney. Now: the lung."
+        ],
+        "allOptions": {
+          "A": "Former leading cause; now treatable.",
+          "B": "Correct.",
+          "C": "Common, rarely fatal.",
+          "D": "Contributes, but not the leading cause."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 360"
+          },
+          {
+            "source": "EULAR recommendations for the treatment of systemic sclerosis, 2023 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic-sclerosis",
+        "prognosis"
+      ],
+      "teaches": [
+        "b-sscd-who"
+      ]
+    },
+    {
+      "id": "q-sscd-criteria",
+      "stem": "A 44-year-old woman has thick, tight skin over the fingers of both hands that reaches up over the backs of the hands, past the knuckles. She has no Raynaud's and her ANA is pending. How does she score on the ACR/EULAR 2013 criteria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "9 points: she is classified as SSc on this finding alone"
+        },
+        {
+          "key": "B",
+          "text": "4 points: sclerodactyly only, so more findings are needed"
+        },
+        {
+          "key": "C",
+          "text": "She cannot be classified without Raynaud's phenomenon"
+        },
+        {
+          "key": "D",
+          "text": "She cannot be classified without an SSc antibody"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sclerodactyly scores 4, but thickening that reaches proximal to the MCP joints of both hands is a separate, higher item.",
+          "C": "Raynaud's is almost universal in SSc, so it feels required. In the criteria it is worth 3 points, not a gate.",
+          "D": "Antibodies help, but they are worth 3 points, not a requirement."
+        },
+        "whyRight": [
+          {
+            "text": "Skin thickening of the fingers of "
+          },
+          {
+            "text": "both hands extending proximal to the MCP joints",
+            "bold": true
+          },
+          {
+            "text": " scores 9 and is sufficient on its own, provided no scleroderma-like disorder explains it better. Raynaud's and antibodies should still be sought: they predict organ risk."
+          }
+        ],
+        "memoryCues": [
+          "Past the knuckles, both hands: 9 points, enough alone."
+        ],
+        "allOptions": {
+          "A": "Correct: the sufficient criterion.",
+          "B": "Undercounts: the proximal extension is the sufficient item.",
+          "C": "Raynaud's scores 3; it is not required.",
+          "D": "Antibodies score 3; they are not required."
+        },
+        "references": [
+          {
+            "source": "ACR/EULAR classification criteria for systemic sclerosis, 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "systemic-sclerosis",
+        "classification"
+      ],
+      "teaches": [
+        "b-sscd-criteria"
+      ]
+    },
+    {
+      "id": "q-sscd-subset",
+      "stem": "A 56-year-old woman has had Raynaud's for 15 years. Skin thickening is limited to her fingers and the backs of her hands, with telangiectasia on her face. Anti-centromere antibody is positive. Her lung function is normal today. Which complication is she most at risk of, and so needs yearly screening for?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pulmonary arterial hypertension"
+        },
+        {
+          "key": "B",
+          "text": "Scleroderma renal crisis"
+        },
+        {
+          "key": "C",
+          "text": "Rapidly progressive interstitial lung disease"
+        },
+        {
+          "key": "D",
+          "text": "Myocarditis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Renal crisis is the famous SSc emergency, but it belongs to early diffuse disease, not 15 years of limited disease.",
+          "C": "ILD is the commonest serious lung problem in SSc overall, but anti-centromere carries a low ILD risk.",
+          "D": "Heart muscle disease belongs to diffuse SSc and anti-Scl-70 or anti-U3-RNP."
+        },
+        "whyRight": [
+          {
+            "text": "Long-standing "
+          },
+          {
+            "text": "limited cutaneous SSc with anti-centromere",
+            "bold": true
+          },
+          {
+            "text": " is the classic setting for "
+          },
+          {
+            "text": "PAH",
+            "bold": true
+          },
+          {
+            "text": ", which appears late. She needs a yearly screen: echo, lung function with DLCO and NT-proBNP, or the DETECT algorithm."
+          }
+        ],
+        "memoryCues": [
+          "Centromere: pulmonary arteries.",
+          "Limited skin is not limited risk."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Early diffuse disease and anti-RNA polymerase III.",
+          "C": "Anti-Scl-70 and diffuse disease.",
+          "D": "Diffuse disease, anti-Scl-70, anti-U3-RNP."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS guidelines for pulmonary hypertension, 2022"
+          },
+          {
+            "source": "EULAR recommendations for the treatment of systemic sclerosis, 2023 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic-sclerosis",
+        "pah"
+      ],
+      "teaches": [
+        "b-sscd-subsets"
+      ]
+    },
+    {
+      "id": "q-sscd-rnap",
+      "stem": "A 41-year-old man developed Raynaud's 8 months ago; his skin has thickened quickly from the hands to the upper arms and chest. Anti-RNA polymerase III antibody is positive. Which single step protects him most over the next year?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Regular blood pressure checks, ideally at home, with a plan to act on a rise"
+        },
+        {
+          "key": "B",
+          "text": "Start an ACE inhibitor now to prevent renal crisis"
+        },
+        {
+          "key": "C",
+          "text": "Start prednisolone 40 mg a day to stop the skin spreading"
+        },
+        {
+          "key": "D",
+          "text": "Yearly right heart catheterisation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "ACE inhibitors treat renal crisis, so giving them early feels protective. They do not prevent it, and patients already on one when it strikes have done worse.",
+          "C": "Rapid skin spread looks like inflammation that steroids should calm. High-dose steroids are a trigger of renal crisis.",
+          "D": "Screening is right in principle, but PAH is a late, limited-disease problem; his early risk is the kidney."
+        },
+        "whyRight": [
+          {
+            "text": "Early, rapidly spreading "
+          },
+          {
+            "text": "diffuse SSc with anti-RNA polymerase III",
+            "bold": true
+          },
+          {
+            "text": " carries the highest risk of "
+          },
+          {
+            "text": "scleroderma renal crisis",
+            "bold": true
+          },
+          {
+            "text": ". Frequent blood pressure checks catch it early, when an ACE inhibitor works best. Avoid high-dose steroids, and screen for cancer near onset."
+          }
+        ],
+        "memoryCues": [
+          "RNA polymerase III: watch the pressure.",
+          "ACE inhibitor treats renal crisis; it does not prevent it."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No preventive benefit; may mask early crisis.",
+          "C": "A known trigger of renal crisis.",
+          "D": "Not the early risk here."
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations for the treatment of systemic sclerosis, 2023 update"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 360"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "systemic-sclerosis",
+        "renal-crisis",
+        "antibodies"
+      ],
+      "teaches": [
+        "b-sscd-ab-table"
+      ]
+    },
+    {
+      "id": "q-sscd-scl70",
+      "stem": "Which SSc antibody carries the highest risk of interstitial lung disease?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anti-centromere"
+        },
+        {
+          "key": "B",
+          "text": "Anti-topoisomerase I (Scl-70)"
+        },
+        {
+          "key": "C",
+          "text": "Anti-RNA polymerase III"
+        },
+        {
+          "key": "D",
+          "text": "Anti-U1-RNP"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Anti-centromere is the best-known SSc antibody, but it marks limited disease and PAH, and is relatively protective against ILD.",
+          "C": "Anti-RNA polymerase III marks diffuse disease, which feels like lung risk; its signature organ is the kidney.",
+          "D": "Anti-U1-RNP patients can get ILD, but its hallmark is MCTD and PAH."
+        },
+        "whyRight": [
+          {
+            "text": "Anti-topoisomerase I (Scl-70)",
+            "bold": true
+          },
+          {
+            "text": " carries the highest risk of ILD, usually early in diffuse disease. A patient with this antibody needs HRCT and full lung function at diagnosis."
+          }
+        ],
+        "memoryCues": [
+          "Scl-70: scar in the lungs."
+        ],
+        "allOptions": {
+          "A": "Limited disease, PAH.",
+          "B": "Correct.",
+          "C": "Renal crisis, cancer.",
+          "D": "MCTD, PAH."
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations for the treatment of systemic sclerosis, 2023 update"
+          },
+          {
+            "source": "ACR/CHEST guideline for screening and monitoring of ILD in systemic autoimmune rheumatic diseases, 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "systemic-sclerosis",
+        "antibodies",
+        "ild"
+      ],
+      "teaches": [
+        "b-sscd-ab-table"
+      ]
+    },
+    {
+      "id": "q-sscd-rp",
+      "stem": "A 42-year-old woman has new Raynaud's phenomenon this winter. She has no skin thickening and no ulcers. Which test best separates primary from secondary Raynaud's?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nailfold capillaroscopy, with an ANA"
+        },
+        {
+          "key": "B",
+          "text": "Cold provocation test with thermography"
+        },
+        {
+          "key": "C",
+          "text": "Upper limb arterial Doppler"
+        },
+        {
+          "key": "D",
+          "text": "Rheumatoid factor"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Provoking an attack seems the obvious way to study Raynaud's, but it confirms spasm without telling primary from secondary.",
+          "C": "Doppler finds large-vessel disease; SSc Raynaud's is a disease of small vessels.",
+          "D": "Rheumatoid factor is a familiar rheumatology screen but is non-specific here."
+        },
+        "whyRight": [
+          {
+            "text": "Onset after 40 is a red flag. "
+          },
+          {
+            "text": "Nailfold capillaroscopy",
+            "bold": true
+          },
+          {
+            "text": " (giant loops, haemorrhages, capillary loss) with an "
+          },
+          {
+            "text": "ANA and SSc antibodies",
+            "bold": true
+          },
+          {
+            "text": " separates secondary from primary Raynaud's and predicts progression to SSc."
+          }
+        ],
+        "memoryCues": [
+          "New Raynaud's after 30 to 40: look at the nail fold."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Confirms spasm only.",
+          "C": "Large vessels; useful for asymmetric or one-hand ischaemia.",
+          "D": "Non-specific."
+        },
+        "references": [
+          {
+            "source": "ACR/EULAR classification criteria for systemic sclerosis, 2013"
+          },
+          {
+            "source": "EULAR recommendations for the treatment of systemic sclerosis, 2023 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "raynaud",
+        "capillaroscopy"
+      ],
+      "teaches": [
+        "b-sscd-capillaroscopy"
+      ]
+    },
+    {
+      "id": "q-sscd-ulcer",
+      "stem": "A woman with limited SSc has had five new digital ulcers this year despite nifedipine and sildenafil at full dose. Which drug reduces the number of new ulcers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bosentan"
+        },
+        {
+          "key": "B",
+          "text": "Propranolol"
+        },
+        {
+          "key": "C",
+          "text": "Prednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Warfarin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Propranolol is not a Raynaud's drug; beta-blockers may make vasospasm worse.",
+          "C": "Ulcers look inflamed, but steroids do not heal them and add risk of renal crisis and poor healing.",
+          "D": "Clot seems a cause of ischaemia, but long-term anticoagulation has no role in preventing SSc digital ulcers."
+        },
+        "whyRight": [
+          {
+            "text": "The endothelin receptor antagonist "
+          },
+          {
+            "text": "bosentan reduces new digital ulcers",
+            "bold": true
+          },
+          {
+            "text": " in patients with many ulcers despite other treatment (RAPIDS trials). It does not heal existing ulcers; PDE5 inhibitors and iloprost do. Check liver tests monthly on bosentan."
+          }
+        ],
+        "memoryCues": [
+          "Bosentan prevents, iloprost and PDE5 inhibitors heal."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No benefit; may worsen spasm.",
+          "C": "No benefit; risks renal crisis.",
+          "D": "No role in prevention."
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations for the treatment of systemic sclerosis, 2023 update"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "raynaud",
+        "digital-ulcers"
+      ],
+      "teaches": [
+        "b-sscd-rp-treat"
+      ]
+    },
+    {
+      "id": "q-sscd-mctd",
+      "stem": "A 29-year-old woman has Raynaud's, puffy hands, arthritis of the small joints, proximal weakness with a raised CK, and a very high titre of anti-U1-RNP. Anti-dsDNA and SSc antibodies are negative. Which complication is the leading cause of death in her condition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pulmonary arterial hypertension"
+        },
+        {
+          "key": "B",
+          "text": "Lupus nephritis"
+        },
+        {
+          "key": "C",
+          "text": "Scleroderma renal crisis"
+        },
+        {
+          "key": "D",
+          "text": "Cerebral vasculitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The SLE features invite thoughts of nephritis, but severe kidney disease is uncommon in MCTD.",
+          "C": "The SSc features suggest renal crisis, but it is rare in MCTD.",
+          "D": "Serious brain disease is uncommon; trigeminal neuropathy is the classic nervous system feature."
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "mixed connective tissue disease",
+            "bold": true
+          },
+          {
+            "text": ": high-titre anti-U1-RNP with puffy hands, Raynaud's, arthritis and myositis. "
+          },
+          {
+            "text": "PAH is its leading cause of death",
+            "bold": true
+          },
+          {
+            "text": ", so screen as in SSc."
+          }
+        ],
+        "memoryCues": [
+          "U1-RNP: MCTD, mind the pulmonary arteries."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Uncommon in MCTD.",
+          "C": "Rare in MCTD.",
+          "D": "Uncommon; trigeminal neuropathy instead."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 360"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mctd"
+      ],
+      "teaches": [
+        "b-sscd-mctd"
+      ]
+    },
+    {
+      "id": "q-sscd-ef",
+      "stem": "A 35-year-old man has woody, painful swelling of both forearms and calves that began weeks after starting heavy gym training. His hands and face are normal, there is no Raynaud's, a groove runs along the forearm veins, and eosinophils are 18%. What confirms the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Full-thickness biopsy from skin down to the fascia"
+        },
+        {
+          "key": "B",
+          "text": "Anti-topoisomerase I antibody"
+        },
+        {
+          "key": "C",
+          "text": "Nailfold capillaroscopy"
+        },
+        {
+          "key": "D",
+          "text": "Punch biopsy of the skin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Thick skin makes SSc antibodies feel like the next test, but the spared hands and no Raynaud's point away from SSc.",
+          "C": "Capillaroscopy helps when Raynaud's is present; here it will be normal and confirms nothing.",
+          "D": "A punch biopsy is the usual skin test, but it is too shallow to reach the fascia where the disease is."
+        },
+        "whyRight": [
+          {
+            "text": "Sudden woody limbs after exertion, "
+          },
+          {
+            "text": "sparing the hands and face",
+            "bold": true
+          },
+          {
+            "text": ", the groove sign and blood eosinophilia point to "
+          },
+          {
+            "text": "eosinophilic fasciitis",
+            "bold": true
+          },
+          {
+            "text": ". A "
+          },
+          {
+            "text": "full-thickness biopsy to the fascia",
+            "bold": true
+          },
+          {
+            "text": " shows thickened, inflamed fascia; MRI can guide the site. It responds to glucocorticoids, often with methotrexate."
+          }
+        ],
+        "memoryCues": [
+          "Hands spared, eosinophils high, groove along the veins: fascia, not skin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Negative in eosinophilic fasciitis.",
+          "C": "Normal; no Raynaud's.",
+          "D": "Too shallow."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 360"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "eosinophilic-fasciitis",
+        "mimics"
+      ],
+      "teaches": [
+        "b-sscd-mimics"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sscd-triad",
+      "front": "Three processes of systemic sclerosis?",
+      "back": "Small-vessel vasculopathy, autoimmunity, fibrosis.",
+      "sourceBlockId": "b-sscd-triad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-death",
+      "front": "Leading cause of death in SSc today?",
+      "back": "Lung disease: ILD and pulmonary arterial hypertension (renal crisis is now treatable with ACE inhibitors).",
+      "sourceBlockId": "b-sscd-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-rp-first",
+      "front": "How often is Raynaud's present in SSc?",
+      "back": "In more than 95%; usually the first sign.",
+      "sourceBlockId": "b-sscd-rp-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-sufficient",
+      "front": "The sufficient criterion in ACR/EULAR 2013 for SSc?",
+      "back": "Skin thickening of the fingers of both hands extending proximal to the MCP joints (9 points). Threshold for SSc: 9.",
+      "sourceBlockId": "b-sscd-criteria",
+      "kind": "manual",
+      "sourcePart": "r-sufficient"
+    },
+    {
+      "id": "c-sscd-criteria-items",
+      "front": "ACR/EULAR 2013 SSc items besides skin?",
+      "back": "Fingertip lesions, telangiectasia, abnormal nailfold capillaries, PAH or ILD, Raynaud's, SSc antibodies.",
+      "sourceBlockId": "b-sscd-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-limited-diffuse",
+      "front": "Limited vs diffuse SSc: where does the skin stop?",
+      "back": "Limited: distal to elbows and knees, plus face. Diffuse: also proximal limbs and trunk.",
+      "sourceBlockId": "b-sscd-subsets",
+      "kind": "manual",
+      "sourcePart": "r-extent"
+    },
+    {
+      "id": "c-sscd-diffuse-organs",
+      "front": "Which organs are at early risk in diffuse SSc?",
+      "back": "Lungs (ILD), kidney (renal crisis), heart.",
+      "sourceBlockId": "b-sscd-subsets",
+      "kind": "manual",
+      "sourcePart": "r-organ"
+    },
+    {
+      "id": "c-sscd-sine",
+      "front": "SSc sine scleroderma?",
+      "back": "SSc antibodies, Raynaud's and organ disease without skin thickening.",
+      "sourceBlockId": "b-sscd-sine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-ab-map",
+      "front": "Scl-70, centromere, RNA polymerase III: organ for each?",
+      "back": "Scl-70: ILD. Centromere: PAH. RNA polymerase III: renal crisis (and cancer).",
+      "sourceBlockId": "b-sscd-ab-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-u1",
+      "front": "High-titre anti-U1-RNP?",
+      "back": "Mixed connective tissue disease.",
+      "sourceBlockId": "b-sscd-ab-table",
+      "kind": "manual",
+      "sourcePart": "r-u1"
+    },
+    {
+      "id": "c-sscd-rnap-cancer",
+      "front": "Extra screen in anti-RNA polymerase III SSc?",
+      "back": "Cancer near onset (often breast), and frequent blood pressure checks for renal crisis.",
+      "sourceBlockId": "b-sscd-rnap-cancer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-secondary-rp",
+      "front": "Features of secondary Raynaud's?",
+      "back": "Onset after 30 to 40, ulcers or pitting scars, positive ANA, abnormal nailfold capillaries.",
+      "sourceBlockId": "b-sscd-rp-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-nfc",
+      "front": "Scleroderma pattern on nailfold capillaroscopy?",
+      "back": "Giant capillaries, microhaemorrhages, capillary loss, then branched new vessels (early, active, late).",
+      "sourceBlockId": "b-sscd-capillaroscopy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-rp-first-line",
+      "front": "Drug treatment of SSc Raynaud's (EULAR 2023)?",
+      "back": "First line a dihydropyridine calcium channel blocker (usually nifedipine); a PDE5 inhibitor next; IV iloprost if severe after oral treatment fails.",
+      "sourceBlockId": "b-sscd-rp-treat",
+      "kind": "manual",
+      "sourcePart": "i-pde5"
+    },
+    {
+      "id": "c-sscd-bosentan",
+      "front": "Drug that reduces new digital ulcers in SSc?",
+      "back": "Bosentan (it prevents; PDE5 inhibitors and iloprost heal).",
+      "sourceBlockId": "b-sscd-rp-treat",
+      "kind": "manual",
+      "sourcePart": "i-du"
+    },
+    {
+      "id": "c-sscd-mctd",
+      "front": "Leading cause of death in MCTD?",
+      "back": "Pulmonary arterial hypertension.",
+      "sourceBlockId": "b-sscd-mctd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sscd-ef",
+      "front": "Eosinophilic fasciitis: clues and test?",
+      "back": "Woody limbs after exertion, hands and face spared, groove sign, eosinophilia; full-thickness biopsy to fascia.",
+      "sourceBlockId": "b-sscd-mimics",
+      "kind": "manual",
+      "sourcePart": "r-ef"
+    },
+    {
+      "id": "c-sscd-nsf",
+      "front": "Nephrogenic systemic fibrosis: cause?",
+      "back": "Gadolinium contrast with eGFR below 30.",
+      "sourceBlockId": "b-sscd-mimics",
+      "kind": "manual",
+      "sourcePart": "r-nsf"
+    }
+  ]
+}

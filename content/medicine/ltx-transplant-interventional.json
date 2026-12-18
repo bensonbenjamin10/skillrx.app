@@ -1,0 +1,894 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ltx-transplant-interventional",
+    "title": "Lung transplant and interventional pulmonology: CLAD, stents, valves and EBUS",
+    "book": "harrisons-21e",
+    "chapter": 298,
+    "alsoCovers": [299],
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Lung transplant referral",
+      "Chronic lung allograft dysfunction",
+      "CLAD",
+      "Bronchiolitis obliterans syndrome",
+      "Primary graft dysfunction",
+      "EBUS-TBNA",
+      "Airway stent",
+      "Endobronchial valves",
+      "Medical thoracoscopy",
+      "Central airway obstruction"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2209,
+      "to": 2213
+    },
+    "guidelines": [
+      "ISHLT consensus document for the selection of lung transplant candidates, 2021",
+      "ISHLT/ERS/ATS consensus on CLAD definition and phenotypes, 2019",
+      "GOLD 2025 report (lung volume reduction)",
+      "BTS guideline for pleural disease, 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-ltx-ipf",
+    "q-ltx-stent"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ltx-who",
+      "level": 1,
+      "text": "Who gets new lungs, and when to refer",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ltx-who",
+      "content": [
+        {
+          "text": "Lung transplant is for "
+        },
+        {
+          "text": "end-stage lung disease with a high risk of death within two years",
+          "bold": true
+        },
+        {
+          "text": " despite the best treatment, in a patient fit enough to survive the operation and keep to lifelong immunosuppression. The main diseases are "
+        },
+        {
+          "text": "interstitial lung disease (now the commonest)",
+          "bold": true
+        },
+        {
+          "text": ", COPD, cystic fibrosis, pulmonary arterial hypertension and alpha-1 antitrypsin deficiency. Most centres do "
+        },
+        {
+          "text": "bilateral",
+          "bold": true
+        },
+        {
+          "text": " transplants; "
+        },
+        {
+          "text": "septic lungs (CF, bronchiectasis) always need both lungs replaced",
+          "bold": true
+        },
+        {
+          "text": ", or the remaining lung reinfects the new one. Median survival is about 6 to 7 years, the shortest of the solid organs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ltx-refer",
+      "caption": "When to refer: the ISHLT 2021 triggers, simplified",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Refer when"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "IPF and progressive fibrosis",
+            "**At diagnosis** if any of: FVC below 80%, DLCO below 40%, oxygen need, or progression; IPF moves fast"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "COPD",
+            "Progressive disease despite full treatment, **BODE 5 to 6**, FEV1 below 25%, hypercapnia, pulmonary hypertension"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Cystic fibrosis",
+            "FEV1 below 30%, or falling fast; severe exacerbations; massive haemoptysis; pneumothorax; hypercapnia"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Pulmonary arterial hypertension",
+            "Intermediate or high risk on full therapy, or needing parenteral prostanoids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ltx-contra",
+      "content": [
+        {
+          "text": "Absolute barriers include recent cancer, "
+        },
+        {
+          "text": "active smoking or substance use",
+          "bold": true
+        },
+        {
+          "text": ", uncontrolled infection, severe disease of another organ that cannot be fixed or co-transplanted, a "
+        },
+        {
+          "text": "BMI of 35 or more",
+          "bold": true
+        },
+        {
+          "text": ", poor function with little hope of rehabilitation, and repeated non-adherence or no support. Frailty and age add risk. Age above about 65 to 70 is a relative barrier. Many barriers are fixable, which is another reason to "
+        },
+        {
+          "text": "refer early",
+          "bold": true
+        },
+        {
+          "text": ": a patient referred at the end has no time to lose weight, stop smoking or rehabilitate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ltx-ipf",
+      "questionId": "q-ltx-ipf"
+    },
+    {
+      "type": "india",
+      "id": "b-ltx-india",
+      "content": [
+        {
+          "text": "Lung transplant in India is young and concentrated.",
+          "bold": true
+        },
+        {
+          "text": " Programmes are mainly in Chennai and Hyderabad, with a few in other cities, almost all in private hospitals, funded out of pocket or by state schemes in some states. Organs come from deceased donors through NOTTO and state networks under the THOTA rules; deceased donation is under one donor per million people (1,128 donors in 2024), and India did 228 lung transplants that year. The COVID-19 years brought a wave of transplants for post-COVID fibrosis. Referral is usually late, and TB and fungal infection add to the risk after transplant."
+        }
+      ],
+      "sources": [
+        "National Organ and Tissue Transplant Organisation (NOTTO), annual reports",
+        "Transplantation of Human Organs and Tissues Act, 1994 (amended 2011), and Rules, 2014",
+        "Transplant Authority of Tamil Nadu (TRANSTAN)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ltx-after",
+      "level": 1,
+      "text": "After transplant: graft dysfunction, rejection and CLAD",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ltx-early",
+      "content": [
+        {
+          "text": "In the first 72 hours the threat is "
+        },
+        {
+          "text": "primary graft dysfunction",
+          "bold": true
+        },
+        {
+          "text": ": hypoxaemia and diffuse infiltrates from injury to the donor lung, graded by the PaO2/FiO2 ratio. Then come infections, airway anastomosis problems and "
+        },
+        {
+          "text": "acute cellular rejection",
+          "bold": true
+        },
+        {
+          "text": ", diagnosed on "
+        },
+        {
+          "text": "transbronchial biopsy",
+          "bold": true
+        },
+        {
+          "text": " and treated with pulse steroids. The lung faces the outside world, so infections, especially "
+        },
+        {
+          "text": "CMV and Aspergillus",
+          "bold": true
+        },
+        {
+          "text": ", are commoner than after other organs; see \"Infections after transplant: the timeline, CMV, BK and prophylaxis\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ltx-clad",
+      "content": [
+        {
+          "text": "Chronic lung allograft dysfunction (CLAD)",
+          "bold": true
+        },
+        {
+          "text": " is the main reason grafts fail after the first year. It is defined as a "
+        },
+        {
+          "text": "sustained fall in FEV1 of 20% or more",
+          "bold": true
+        },
+        {
+          "text": " from the best values after transplant, with other causes excluded. Two main types: "
+        },
+        {
+          "text": "bronchiolitis obliterans syndrome (BOS)",
+          "bold": true
+        },
+        {
+          "text": ", obstructive with air trapping, and "
+        },
+        {
+          "text": "restrictive allograft syndrome (RAS)",
+          "bold": true
+        },
+        {
+          "text": ", with a falling total lung capacity and upper-lobe fibrosis, which carries the worse outlook. Treatment is limited: "
+        },
+        {
+          "text": "azithromycin",
+          "bold": true
+        },
+        {
+          "text": ", look for and treat "
+        },
+        {
+          "text": "gastro-oesophageal reflux",
+          "bold": true
+        },
+        {
+          "text": ", adjust immunosuppression, extracorporeal photopheresis, and retransplant for a few."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ltx-clad-trap",
+      "title": "Where people go wrong: calling every FEV1 drop CLAD",
+      "content": [
+        {
+          "text": "Infection, acute rejection, an anastomotic stricture, a pleural effusion or weight gain can all lower the FEV1. "
+        },
+        {
+          "text": "CLAD is a diagnosis made after these are excluded",
+          "bold": true
+        },
+        {
+          "text": ", usually with bronchoscopy, lavage and biopsy. Treating infection as rejection, or the reverse, loses the graft."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ltx-cf",
+      "questionId": "q-ltx-cf"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ltx-clad",
+      "questionId": "q-ltx-clad"
+    },
+    {
+      "type": "heading",
+      "id": "h-ltx-ip",
+      "level": 1,
+      "text": "Interventional pulmonology: what the bronchoscope can now do",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-ltx-ip",
+      "caption": "The procedures and when to use them",
+      "rowHeaders": true,
+      "columns": [
+        "Procedure",
+        "What it does",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "**EBUS-guided needle aspiration**",
+            "Needle sampling of mediastinal and hilar nodes under ultrasound, through the bronchus",
+            "Lung cancer staging; TB and sarcoid nodes; done under sedation"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Navigational or robotic bronchoscopy, radial EBUS",
+            "Reaches small peripheral nodules",
+            "Biopsy of a nodule too small or deep for standard bronchoscopy"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "**Rigid bronchoscopy with debulking** (laser, electrocautery, argon plasma coagulation, cryotherapy)",
+            "Opens a blocked central airway",
+            "Malignant central airway obstruction with stridor or collapse; foreign body"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "**Airway stents**: silicone or self-expanding metal",
+            "Hold the airway open",
+            "Malignant obstruction or compression; silicone preferred for benign disease"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "**Endobronchial valves**",
+            "One-way valves collapse a hyperinflated lobe",
+            "Severe emphysema with **intact fissures** (no collateral ventilation); see \"Managing COPD: stable disease and exacerbations\""
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "**Medical thoracoscopy**",
+            "Camera in the pleural space under local anaesthesia",
+            "Undiagnosed exudative effusion; pleural biopsy; talc poudrage"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "**Indwelling pleural catheter**",
+            "Tunnelled drain the patient uses at home",
+            "Recurrent malignant effusion, non-expandable lung; see \"Pleural effusion: Light's criteria, tuberculous, parapneumonic and malignant effusions\""
+          ]
+        },
+        {
+          "id": "r8",
+          "cells": [
+            "Whole-lung lavage",
+            "Washes out surfactant material",
+            "Autoimmune pulmonary alveolar proteinosis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ltx-cao-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "f215a01c7dbbd1baec7d17f83b803103c3b95875261f71781a497dcda6364fa7",
+        "width": 710,
+        "height": 362
+      },
+      "alt": "Two bronchoscopic views of the trachea. Left: a smooth pink mass bulges from the wall and leaves only a small dark opening, about a fifth of the lumen. Right: after resection the lumen is much wider, with raw, bleeding tumour base along the wall.",
+      "caption": "Malignant central airway obstruction from thyroid cancer: about 80% of the tracheal lumen blocked (left), then reopened by rigid bronchoscopic resection (right).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bronchoscopy, malignant tracheal obstruction before and after rigid bronchoscopic resection (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13272029/",
+        "licence": "cc-by-4.0",
+        "credit": "Bronchoscopy: Front Surg 2026;13:1801805, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-ltx-stent-trap",
+      "title": "Where people go wrong: a metal stent for a benign stricture",
+      "content": [
+        {
+          "text": "Post-intubation or post-TB tracheal and bronchial stenosis is "
+        },
+        {
+          "text": "benign",
+          "bold": true
+        },
+        {
+          "text": ". A metal stent placed there grows into the wall, causes granulation and new strictures, and is very hard to remove. "
+        },
+        {
+          "text": "Benign stenosis is treated by surgery, dilatation or a removable silicone stent",
+          "bold": true
+        },
+        {
+          "text": "; metal stents are for cancer, where life is short."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ltx-india-ip",
+      "content": [
+        {
+          "text": "EBUS and thoracoscopy matter more in India because of TB.",
+          "bold": true
+        },
+        {
+          "text": " EBUS-guided aspiration with Xpert diagnoses mediastinal TB and separates it from sarcoid and lymphoma, and medical thoracoscopy gives pleural biopsies that confirm tuberculous pleurisy when fluid ADA and cytology leave doubt. "
+        },
+        {
+          "text": "Post-tubercular and post-intubation tracheobronchial stenosis",
+          "bold": true
+        },
+        {
+          "text": " are common reasons for rigid bronchoscopy in Indian centres."
+        }
+      ],
+      "sources": [
+        "Madan K, Mohan A et al., EBUS-TBNA and medical thoracoscopy series, AIIMS New Delhi (Lung India)",
+        "National TB Elimination Programme (NTEP), diagnostic algorithms"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ltx-stent",
+      "questionId": "q-ltx-stent"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ltx-cao",
+      "questionId": "q-ltx-cao"
+    },
+    {
+      "type": "summary",
+      "id": "b-ltx-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Lung transplant: end-stage disease, high 2-year death risk, fit enough to survive and adhere. ILD now commonest."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Refer IPF at diagnosis; CF at FEV1 below 30%; refer early so barriers can be fixed."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "CF and bronchiectasis need both lungs replaced. Median survival about 6 to 7 years."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Early: primary graft dysfunction (72 hours), cellular rejection, CMV and Aspergillus."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "CLAD: sustained FEV1 fall of 20% or more, others excluded; BOS obstructive, RAS restrictive and worse."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "EBUS for nodes; rigid bronchoscopy and stents for malignant central obstruction; valves for emphysema with intact fissures."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Benign stenosis: no metal stent. India: EBUS and thoracoscopy for TB."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ltx-ipf",
+      "stem": "A 58-year-old man is newly diagnosed with IPF. FVC is 68% and DLCO 38% predicted. He walks 300 m without oxygen. He is starting nintedanib. When should he be referred to a lung transplant centre?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Now, at diagnosis"
+        },
+        {
+          "key": "B",
+          "text": "When he needs oxygen at rest"
+        },
+        {
+          "key": "C",
+          "text": "Only if nintedanib fails over 2 years"
+        },
+        {
+          "key": "D",
+          "text": "Never: IPF is a contraindication"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting for oxygen feels like waiting for need, but IPF can fall fast and the window closes.",
+          "C": "Antifibrotics slow decline but do not stop it, and 2 years is longer than many patients have.",
+          "D": "IPF is now the commonest reason for lung transplant."
+        },
+        "whyRight": "ISHLT 2021 advises referring IPF at diagnosis when FVC is below 80% or DLCO below 40%. Early referral leaves time for assessment and fixing barriers before a sudden decline.",
+        "memoryCues": [
+          "IPF: refer at diagnosis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too late.",
+          "C": "Too late.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "ISHLT consensus document for the selection of lung transplant candidates, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lung transplant",
+        "IPF"
+      ],
+      "teaches": [
+        "b-ltx-refer",
+        "b-ltx-who"
+      ]
+    },
+    {
+      "id": "q-ltx-cf",
+      "stem": "A 24-year-old woman with CF has FEV1 26% predicted and chronic Pseudomonas. She is listed for transplant. Which operation is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bilateral lung transplant"
+        },
+        {
+          "key": "B",
+          "text": "Single lung transplant of the worse side"
+        },
+        {
+          "key": "C",
+          "text": "Lobectomy of the worst lobes"
+        },
+        {
+          "key": "D",
+          "text": "Heart-lung transplant as routine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Single lung transplant is used in some COPD and fibrosis, but in CF the infected native lung would seed the new one.",
+          "C": "Resection does not help diffuse disease and wastes reserve.",
+          "D": "Heart-lung is for lung disease with an irreparable heart, not routine CF."
+        },
+        "whyRight": "Suppurative lung disease such as CF and bronchiectasis needs both lungs removed, so that no infected lung remains to contaminate the graft.",
+        "memoryCues": [
+          "Septic lungs: replace both."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Reinfects.",
+          "C": "Diffuse disease.",
+          "D": "Not routine."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Lung Transplantation"
+          },
+          {
+            "source": "ISHLT consensus document for the selection of lung transplant candidates, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lung transplant",
+        "cystic fibrosis"
+      ],
+      "teaches": [
+        "b-ltx-who"
+      ]
+    },
+    {
+      "id": "q-ltx-clad",
+      "stem": "A 45-year-old man 3 years after bilateral lung transplant has an FEV1 that has fallen from a best of 3.2 L to 2.4 L over 6 months, with an obstructive pattern and air trapping on expiratory CT. Cultures and biopsies are negative and there is no stricture. What is the diagnosis and a reasonable first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CLAD of the BOS type; azithromycin and treatment of reflux"
+        },
+        {
+          "key": "B",
+          "text": "Acute cellular rejection; pulse steroids alone"
+        },
+        {
+          "key": "C",
+          "text": "Restrictive allograft syndrome; nothing helps"
+        },
+        {
+          "key": "D",
+          "text": "Asthma; inhaled steroids"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rejection is the first worry after transplant, but biopsy excluded it and the pattern is chronic.",
+          "C": "RAS is the other CLAD type, but it is restrictive with upper-lobe fibrosis, not obstructive with air trapping.",
+          "D": "Obstruction suggests asthma, but in a transplanted lung a sustained FEV1 fall is CLAD until shown otherwise."
+        },
+        "whyRight": "A sustained FEV1 fall of 25%, obstructive, with air trapping and other causes excluded, is CLAD of the bronchiolitis obliterans type. Azithromycin and controlling reflux are the usual first steps.",
+        "memoryCues": [
+          "FEV1 down 20%, causes excluded: CLAD."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Biopsy negative.",
+          "C": "Wrong pattern.",
+          "D": "Wrong disease."
+        },
+        "references": [
+          {
+            "source": "ISHLT consensus on CLAD definition and phenotypes, 2019"
+          },
+          {
+            "source": "Harrison's 21e, Lung Transplantation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CLAD",
+        "lung transplant"
+      ],
+      "teaches": [
+        "b-ltx-clad",
+        "b-ltx-clad-trap"
+      ]
+    },
+    {
+      "id": "q-ltx-stent",
+      "stem": "A 32-year-old woman was ventilated through a tracheostomy for 3 weeks after an accident. Two months later she has stridor on exertion. Bronchoscopy shows a 1.5 cm web-like stenosis of the upper trachea. What should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A self-expanding metal stent"
+        },
+        {
+          "key": "B",
+          "text": "Referral for tracheal resection"
+        },
+        {
+          "key": "C",
+          "text": "Rigid bronchoscopic dilatation"
+        },
+        {
+          "key": "D",
+          "text": "A silicone stent if surgery is not possible"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Surgery sounds like the drastic choice, but resection is the definitive treatment for a short benign stenosis.",
+          "C": "Dilatation is a reasonable bridge or first step for a web.",
+          "D": "A removable silicone stent is acceptable in benign disease when surgery cannot be done."
+        },
+        "whyRight": "Post-intubation stenosis is benign. Metal stents become embedded, cause granulation and restenosis and are hard to remove, so they are avoided in benign airway disease.",
+        "memoryCues": [
+          "Benign airway: no metal."
+        ],
+        "allOptions": {
+          "A": "Correct: avoid.",
+          "B": "Definitive.",
+          "C": "Reasonable.",
+          "D": "Acceptable."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Interventional Pulmonary Medicine"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "airway stenosis",
+        "stents"
+      ],
+      "teaches": [
+        "b-ltx-stent-trap",
+        "b-ltx-ip"
+      ]
+    },
+    {
+      "id": "q-ltx-cao",
+      "stem": "A 62-year-old smoker with known squamous cell lung cancer comes in with stridor and SpO2 90%. CT shows tumour filling 80% of the distal trachea and right main bronchus. What will relieve him fastest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rigid bronchoscopy with debulking and an airway stent"
+        },
+        {
+          "key": "B",
+          "text": "External beam radiotherapy alone"
+        },
+        {
+          "key": "C",
+          "text": "Tracheostomy"
+        },
+        {
+          "key": "D",
+          "text": "Start chemotherapy and review in a week"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Radiotherapy shrinks the tumour, but over days to weeks; he is obstructed now.",
+          "C": "A tracheostomy bypasses a high obstruction, but this one is below it, in the distal trachea.",
+          "D": "Chemotherapy may help later but does not open the airway today."
+        },
+        "whyRight": "Malignant central airway obstruction is opened by rigid bronchoscopy: core out the tumour with laser, electrocautery or cryotherapy, then hold the airway with a stent. Radiotherapy or systemic treatment follows.",
+        "memoryCues": [
+          "Malignant central obstruction: core out and stent."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too slow.",
+          "C": "Wrong level.",
+          "D": "Too slow."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Interventional Pulmonary Medicine"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "central airway obstruction"
+      ],
+      "teaches": [
+        "b-ltx-ip"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ltx-common",
+      "front": "Commonest indication for lung transplant now?",
+      "back": "Interstitial lung disease, especially IPF.",
+      "sourceBlockId": "b-ltx-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-bilat",
+      "front": "Which diseases need bilateral lung transplant?",
+      "back": "Suppurative ones: CF and bronchiectasis.",
+      "sourceBlockId": "b-ltx-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-surv",
+      "front": "Median survival after lung transplant?",
+      "back": "About 6 to 7 years, the shortest of the solid organs.",
+      "sourceBlockId": "b-ltx-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-ipf",
+      "front": "When to refer IPF for transplant?",
+      "back": "At diagnosis if FVC below 80%, DLCO below 40%, oxygen need or progression.",
+      "sourceBlockId": "b-ltx-refer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-bmi",
+      "front": "BMI that bars lung transplant at most centres?",
+      "back": "35 or more.",
+      "sourceBlockId": "b-ltx-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-pgd",
+      "front": "Graft problem of the first 72 hours?",
+      "back": "Primary graft dysfunction: hypoxaemia with diffuse infiltrates.",
+      "sourceBlockId": "b-ltx-early",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-clad",
+      "front": "CLAD definition?",
+      "back": "Sustained FEV1 fall of 20% or more from post-transplant best, other causes excluded.",
+      "sourceBlockId": "b-ltx-clad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-ras",
+      "front": "BOS versus RAS?",
+      "back": "BOS obstructive with air trapping; RAS restrictive (TLC falls) with upper-lobe fibrosis, worse outlook.",
+      "sourceBlockId": "b-ltx-clad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-valve",
+      "front": "Endobronchial valves work only when?",
+      "back": "Severe emphysema with intact fissures (no collateral ventilation).",
+      "sourceBlockId": "b-ltx-ip",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-metal",
+      "front": "Metal stent for benign tracheal stenosis?",
+      "back": "Avoid; use surgery, dilatation or a silicone stent.",
+      "sourceBlockId": "b-ltx-stent-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ltx-ebus",
+      "front": "EBUS-guided aspiration is used for?",
+      "back": "Mediastinal and hilar nodes: cancer staging, TB, sarcoid.",
+      "sourceBlockId": "b-ltx-ip",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1819 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "sepsis-recognition",
+    "title": "Sepsis: what it is and how to spot it early",
+    "book": "harrisons-21e",
+    "chapter": 304,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Sepsis-3",
+      "SOFA score",
+      "qSOFA",
+      "Septic shock definition",
+      "Pathogenesis of sepsis",
+      "Cryptic shock"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2241,
+      "to": 2249
+    },
+    "guidelines": [
+      "Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 2016",
+      "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021",
+      "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019",
+      "ICMR Antimicrobial Resistance Research and Surveillance Network, annual report 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T10:00:00Z"
+  },
+  "warmup": [
+    "q-sep-qsofa",
+    "q-sep-lactate"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sep-define",
+      "level": 1,
+      "text": "Sepsis-3: infection plus organ dysfunction",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sep-def",
+      "content": [
+        {
+          "text": "Sepsis is "
+        },
+        {
+          "text": "life-threatening organ dysfunction caused by a dysregulated host response to infection",
+          "bold": true
+        },
+        {
+          "text": " (Sepsis-3, 2016). Infection alone is not sepsis; the organ damage is. At the bedside this means a suspected or proven infection with an acute rise in the SOFA score of "
+        },
+        {
+          "text": "2 points or more",
+          "bold": true
+        },
+        {
+          "text": " from the patient's baseline. Assume the baseline is 0 unless you know of earlier organ disease. In the cohorts used to build the definition, a rise of 2 points carried an in-hospital mortality of about 10%."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sep-sofa",
+      "caption": "The SOFA score: six organs, 0 to 4 points each",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "What is measured",
+        "1 point",
+        "4 points"
+      ],
+      "rows": [
+        {
+          "id": "r-resp",
+          "cells": [
+            [
+              {
+                "text": "Lungs"
+              }
+            ],
+            [
+              {
+                "text": "PaO2/FiO2 (mmHg)"
+              }
+            ],
+            [
+              {
+                "text": "Below 400"
+              }
+            ],
+            [
+              {
+                "text": "Below 100 on respiratory support"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-coag",
+          "cells": [
+            [
+              {
+                "text": "Clotting"
+              }
+            ],
+            [
+              {
+                "text": "Platelets (per microlitre)"
+              }
+            ],
+            [
+              {
+                "text": "Below 150,000"
+              }
+            ],
+            [
+              {
+                "text": "Below 20,000"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            [
+              {
+                "text": "Liver"
+              }
+            ],
+            [
+              {
+                "text": "Bilirubin (mg/dL)"
+              }
+            ],
+            [
+              {
+                "text": "1.2 to 1.9"
+              }
+            ],
+            [
+              {
+                "text": "12 or more"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cvs",
+          "cells": [
+            [
+              {
+                "text": "Circulation"
+              }
+            ],
+            [
+              {
+                "text": "MAP or vasopressor dose"
+              }
+            ],
+            [
+              {
+                "text": "MAP below 70 mmHg"
+              }
+            ],
+            [
+              {
+                "text": "Noradrenaline or adrenaline above 0.1 µg/kg/min (or dopamine above 15)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cns",
+          "cells": [
+            [
+              {
+                "text": "Brain"
+              }
+            ],
+            [
+              {
+                "text": "Glasgow Coma Scale"
+              }
+            ],
+            [
+              {
+                "text": "13 to 14"
+              }
+            ],
+            [
+              {
+                "text": "Below 6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-renal",
+          "cells": [
+            [
+              {
+                "text": "Kidney"
+              }
+            ],
+            [
+              {
+                "text": "Creatinine (mg/dL) or urine output"
+              }
+            ],
+            [
+              {
+                "text": "1.2 to 1.9"
+              }
+            ],
+            [
+              {
+                "text": "5.0 or more, or urine below 200 mL a day"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-shock",
+      "content": [
+        {
+          "text": "Septic shock",
+          "bold": true
+        },
+        {
+          "text": " is the subset of sepsis in which the circulatory and cellular changes are deep enough to raise mortality substantially. It is identified by two things together, "
+        },
+        {
+          "text": "after adequate fluid resuscitation",
+          "bold": true
+        },
+        {
+          "text": ": a vasopressor is needed to keep the mean arterial pressure (MAP) at 65 mmHg or more, "
+        },
+        {
+          "text": "and",
+          "bold": true
+        },
+        {
+          "text": " serum lactate is above 2 mmol/L. Hospital mortality in septic shock is above 40%. Shock in general (types, the four mechanisms and the bedside approach) is covered in the chapter on the approach to shock; this note keeps to what is particular to sepsis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sep-def-pearl",
+      "content": [
+        {
+          "text": "Sepsis = infection + a SOFA rise of 2 or more. Septic shock = vasopressor for MAP 65 + lactate above 2 mmol/L, despite fluids.",
+          "bold": true
+        },
+        {
+          "text": " Both parts of the shock definition are needed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-shockdef",
+      "questionId": "q-sep-shockdef"
+    },
+    {
+      "type": "text",
+      "id": "b-sep-sirs",
+      "content": [
+        {
+          "text": "Older definitions called sepsis an infection with two or more "
+        },
+        {
+          "text": "SIRS",
+          "bold": true
+        },
+        {
+          "text": " criteria (temperature above 38 °C or below 36 °C, heart rate above 90, respiratory rate above 20 or PaCO2 below 32 mmHg, white cells above 12,000 or below 4,000 or more than 10% bands). SIRS was dropped from the definition because it is "
+        },
+        {
+          "text": "too sensitive and not specific",
+          "bold": true
+        },
+        {
+          "text": ": most ward patients meet it at some point, and it fires after surgery, burns and pancreatitis. It also misses about 1 in 8 patients with infection and organ failure. The term \"severe sepsis\" was retired at the same time: all sepsis now means organ dysfunction."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-qsofa",
+      "content": [
+        {
+          "text": "qSOFA",
+          "bold": true
+        },
+        {
+          "text": " (quick SOFA) gives one point each for a "
+        },
+        {
+          "text": "respiratory rate of 22 or more",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "altered mentation",
+          "bold": true
+        },
+        {
+          "text": " (GCS below 15) and "
+        },
+        {
+          "text": "systolic BP of 100 mmHg or less",
+          "bold": true
+        },
+        {
+          "text": ". Outside the ICU, a score of 2 or more flags a patient with infection who is at higher risk of death or a long ICU stay. It was built to predict outcome, not to diagnose, and it is "
+        },
+        {
+          "text": "insensitive",
+          "bold": true
+        },
+        {
+          "text": ": many patients with sepsis score 0 or 1 early on. Surviving Sepsis 2021 advised against qSOFA as a single screening tool, and the 2026 guideline recommends using NEWS, NEWS2, MEWS or SIRS rather than qSOFA alone to screen."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sep-qsofa-trap",
+      "title": "Where people go wrong: a low qSOFA as reassurance",
+      "content": [
+        {
+          "text": "A febrile patient with a qSOFA of 1 is often sent back to the ward as \"not septic\". "
+        },
+        {
+          "text": "A low qSOFA does not rule sepsis out.",
+          "bold": true
+        },
+        {
+          "text": " qSOFA marks risk once organ failure is under way; sepsis is defined by SOFA, which needs blood tests (platelets, bilirubin, creatinine) and a blood gas. Check lactate and the SOFA organs in any patient with infection who looks unwell, whatever the qSOFA."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-qsofa",
+      "questionId": "q-sep-qsofa"
+    },
+    {
+      "type": "heading",
+      "id": "h-sep-mech",
+      "level": 1,
+      "text": "How infection becomes organ failure",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sep-recog",
+      "content": [
+        {
+          "text": "Sepsis starts with recognition. Microbial molecules ("
+        },
+        {
+          "text": "PAMPs",
+          "bold": true
+        },
+        {
+          "text": ": lipopolysaccharide of Gram-negative bacteria, lipoteichoic acid and peptidoglycan of Gram-positives, flagellin, fungal beta-glucan) and molecules from damaged host cells ("
+        },
+        {
+          "text": "DAMPs",
+          "bold": true
+        },
+        {
+          "text": ": HMGB1, mitochondrial DNA, histones) bind pattern-recognition receptors on innate immune cells. "
+        },
+        {
+          "text": "Toll-like receptor 4 (TLR4)",
+          "bold": true
+        },
+        {
+          "text": " with CD14 and MD-2 senses lipopolysaccharide; NOD-like receptors and inflammasomes sense other signals. NF-kB switches on, and TNF-alpha, IL-1beta and IL-6 are released. "
+        },
+        {
+          "text": "Superantigens",
+          "bold": true
+        },
+        {
+          "text": " (staphylococcal TSST-1, streptococcal pyrogenic exotoxins) skip antigen processing: they link MHC class II to T-cell receptors directly and activate up to a fifth of all T cells at once, which is why toxic shock is so abrupt."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-endo",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "endothelium",
+          "bold": true
+        },
+        {
+          "text": " is where much of the harm happens. Its glycocalyx is shed, capillaries leak, and fluid moves into tissues. Inducible nitric oxide synthase drives vasodilatation, vasopressin levels fall relative to need, and adrenergic receptors respond less to catecholamines: the result is "
+        },
+        {
+          "text": "distributive shock",
+          "bold": true
+        },
+        {
+          "text": " with a warm periphery early on. In the microcirculation, some capillaries are blocked while others shunt flow, so tissues can be short of oxygen even when the MAP looks acceptable. Cells also use oxygen poorly because mitochondria are injured."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-coag",
+      "content": [
+        {
+          "text": "Inflammation and clotting drive each other. Monocytes and endothelium express "
+        },
+        {
+          "text": "tissue factor",
+          "bold": true
+        },
+        {
+          "text": "; the natural anticoagulants (protein C, antithrombin, tissue factor pathway inhibitor) fall; fibrinolysis is shut down by PAI-1; neutrophil extracellular traps (NETs) add scaffolding for clot. Microthrombi block small vessels, and in the worst cases this becomes "
+        },
+        {
+          "text": "disseminated intravascular coagulation",
+          "bold": true
+        },
+        {
+          "text": ". Falling platelets are an early sign. At the extreme end is "
+        },
+        {
+          "text": "purpura fulminans",
+          "bold": true
+        },
+        {
+          "text": ", classically in meningococcal sepsis: skin haemorrhage and necrosis from thrombosis of dermal vessels, with acquired protein C deficiency."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-immuno",
+      "content": [
+        {
+          "text": "The host response is not only too much inflammation. "
+        },
+        {
+          "text": "Immunosuppression runs alongside it",
+          "bold": true
+        },
+        {
+          "text": ": lymphocytes die by apoptosis, monocytes lose HLA-DR, and T cells become exhausted. This is why patients who survive the first days catch secondary infections (resistant Gram-negatives, Candida) and reactivate CMV and herpes simplex. It also explains why decades of drugs aimed at one mediator (anti-endotoxin antibodies, anti-TNF, IL-1 receptor antagonist) failed in trials; "
+        },
+        {
+          "text": "activated protein C (drotrecogin alfa) was withdrawn in 2011",
+          "bold": true
+        },
+        {
+          "text": " after PROWESS-SHOCK showed no benefit."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-tlr",
+      "questionId": "q-sep-tlr"
+    },
+    {
+      "type": "table",
+      "id": "b-sep-organs",
+      "caption": "Organ by organ: what fails and how it shows",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "What happens",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-o-lung",
+          "cells": [
+            [
+              {
+                "text": "Lungs"
+              }
+            ],
+            [
+              {
+                "text": "Leaky alveolar capillaries: ARDS"
+              }
+            ],
+            [
+              {
+                "text": "Tachypnoea, falling PaO2/FiO2, bilateral infiltrates"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-kidney",
+          "cells": [
+            [
+              {
+                "text": "Kidneys"
+              }
+            ],
+            [
+              {
+                "text": "AKI from inflammation and microvascular injury, often without much tubular necrosis"
+              }
+            ],
+            [
+              {
+                "text": "Oliguria, rising creatinine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-brain",
+          "cells": [
+            [
+              {
+                "text": "Brain"
+              }
+            ],
+            [
+              {
+                "text": "Sepsis-associated encephalopathy"
+              }
+            ],
+            [
+              {
+                "text": "Confusion, agitation or drowsiness; often the first sign in the elderly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart"
+              }
+            ],
+            [
+              {
+                "text": "Septic cardiomyopathy: reversible depression of both ventricles"
+              }
+            ],
+            [
+              {
+                "text": "Low ejection fraction on echo that recovers in 7 to 10 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-liver",
+          "cells": [
+            [
+              {
+                "text": "Liver"
+              }
+            ],
+            [
+              {
+                "text": "Cholestasis; hypoxic hepatitis in shock"
+              }
+            ],
+            [
+              {
+                "text": "Rising bilirubin; very high transaminases if shocked"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-blood",
+          "cells": [
+            [
+              {
+                "text": "Blood"
+              }
+            ],
+            [
+              {
+                "text": "Consumption, DIC"
+              }
+            ],
+            [
+              {
+                "text": "Falling platelets, prolonged PT, low fibrinogen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o-metab",
+          "cells": [
+            [
+              {
+                "text": "Metabolism and adrenal"
+              }
+            ],
+            [
+              {
+                "text": "Stress hyperglycaemia; critical illness-related corticosteroid insufficiency"
+              }
+            ],
+            [
+              {
+                "text": "High glucose; shock that needs ever more vasopressor"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-lactate",
+      "content": [
+        {
+          "text": "Lactate rises in sepsis for more than one reason. Tissue hypoperfusion is one, but "
+        },
+        {
+          "text": "adrenergic stimulation of glycolysis",
+          "bold": true
+        },
+        {
+          "text": " (through beta-2 receptors) and "
+        },
+        {
+          "text": "slower clearance by a sick liver",
+          "bold": true
+        },
+        {
+          "text": " also raise it. So a high lactate is not proof that tissues are starved of oxygen; it is a strong marker of risk. A lactate of 4 mmol/L or more marks a patient at high risk of death, even with a normal blood pressure."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sep-lactate-pearl",
+      "content": [
+        {
+          "text": "Lactate in sepsis is a risk signal, not a pure oxygen-debt meter.",
+          "bold": true
+        },
+        {
+          "text": " Measure it early, repeat it, and treat the patient, not the number."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-dic",
+      "questionId": "q-sep-dic"
+    },
+    {
+      "type": "heading",
+      "id": "h-sep-recognise",
+      "level": 1,
+      "text": "Recognising sepsis at the bedside",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sep-sources",
+      "content": [
+        {
+          "text": "The usual sources are the "
+        },
+        {
+          "text": "lungs",
+          "bold": true
+        },
+        {
+          "text": " (about half of cases), the "
+        },
+        {
+          "text": "abdomen",
+          "bold": true
+        },
+        {
+          "text": ", the "
+        },
+        {
+          "text": "urinary tract",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "skin and soft tissue",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "devices",
+          "bold": true
+        },
+        {
+          "text": " (central lines, urinary catheters). Blood cultures grow an organism in only about a third of patients, and in a large minority no organism is ever found. Gram-negative bacteria now match or outnumber Gram-positives in most series, and in Indian ICUs "
+        },
+        {
+          "text": "Gram-negatives dominate",
+          "bold": true
+        },
+        {
+          "text": ": E. coli, Klebsiella pneumoniae, Acinetobacter baumannii and Pseudomonas aeruginosa."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-clinical",
+      "content": [
+        {
+          "text": "Early sepsis is easy to miss because the signs are ordinary. Look for fever or "
+        },
+        {
+          "text": "hypothermia",
+          "bold": true
+        },
+        {
+          "text": ", tachycardia, "
+        },
+        {
+          "text": "tachypnoea",
+          "bold": true
+        },
+        {
+          "text": " (often the earliest sign and the one most often not counted), "
+        },
+        {
+          "text": "new confusion",
+          "bold": true
+        },
+        {
+          "text": ", mottled skin, a "
+        },
+        {
+          "text": "capillary refill time above 3 seconds",
+          "bold": true
+        },
+        {
+          "text": ", and falling urine output. Fever may be absent in the elderly, in patients on steroids, and in cirrhosis or CKD; "
+        },
+        {
+          "text": "hypothermia carries a worse outlook than fever",
+          "bold": true
+        },
+        {
+          "text": ". Ask about recent surgery, lines, chemotherapy (neutropenic sepsis), splenectomy, travel, animal contact and recent antibiotics."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-skin",
+      "content": [
+        {
+          "text": "The skin can point to the organism. "
+        },
+        {
+          "text": "Petechiae and purpura",
+          "bold": true
+        },
+        {
+          "text": " that spread fast suggest meningococcaemia; ecthyma gangrenosum (a necrotic ulcer with a black centre) suggests Pseudomonas in a neutropenic patient; a diffuse \"sunburn\" erythroderma suggests toxic shock; an "
+        },
+        {
+          "text": "eschar",
+          "bold": true
+        },
+        {
+          "text": " suggests scrub typhus; and "
+        },
+        {
+          "text": "pain out of proportion to what you see",
+          "bold": true
+        },
+        {
+          "text": ", with tense swelling or bullae, suggests necrotising fasciitis, which needs a surgeon now."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sep-purpura-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "6d603b7ca7a72f8cddef10ecd7f5b4220aa032ee29440282d435b637818d3ef8",
+        "width": 709,
+        "height": 474
+      },
+      "alt": "Two clinical photographs of a child's lower leg and arm with many scattered dark purple-red non-blanching purpuric spots and irregular patches, some merging, on pale skin; intravenous lines lie across the arm.",
+      "caption": "Spreading non-blanching purpura on the leg and arm in suspected meningococcal sepsis. Purpura with fever is sepsis until proved otherwise: give antibiotics before any test.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Non-blanching petechiae and purpura on the leg and arm in suspected invasive meningococcal disease (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354754/",
+        "licence": "cc-by-4.0",
+        "credit": "Photographs: Clin Case Rep 2026;14(7):e73144, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-hypothermia",
+      "questionId": "q-sep-hypothermia"
+    },
+    {
+      "type": "table",
+      "id": "b-sep-labs",
+      "caption": "The first tests and what each adds",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-l-lactate",
+          "cells": [
+            [
+              {
+                "text": "Lactate"
+              }
+            ],
+            [
+              {
+                "text": "Risk; 4 mmol/L or more is high risk; part of the septic shock definition; repeat if above 2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-bc",
+          "cells": [
+            [
+              {
+                "text": "Blood cultures, two or more sets"
+              }
+            ],
+            [
+              {
+                "text": "Before antibiotics, as long as this does not delay them"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-cbc",
+          "cells": [
+            [
+              {
+                "text": "Blood count"
+              }
+            ],
+            [
+              {
+                "text": "White cells high or low; platelets for SOFA and DIC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-chem",
+          "cells": [
+            [
+              {
+                "text": "Creatinine, bilirubin, glucose, electrolytes"
+              }
+            ],
+            [
+              {
+                "text": "Kidney and liver SOFA points; stress hyperglycaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-abg",
+          "cells": [
+            [
+              {
+                "text": "Arterial blood gas"
+              }
+            ],
+            [
+              {
+                "text": "PaO2/FiO2, acidosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-coag",
+          "cells": [
+            [
+              {
+                "text": "PT, aPTT, fibrinogen"
+              }
+            ],
+            [
+              {
+                "text": "DIC"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-pct",
+          "cells": [
+            [
+              {
+                "text": "Procalcitonin"
+              }
+            ],
+            [
+              {
+                "text": "Not to decide whether to start antibiotics; with clinical review, can help decide when to stop"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l-img",
+          "cells": [
+            [
+              {
+                "text": "Chest X-ray, ultrasound (POCUS), CT as needed"
+              }
+            ],
+            [
+              {
+                "text": "Find the source, and drain it"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sep-cryptic-trap",
+      "title": "Where people go wrong: a normal blood pressure",
+      "content": [
+        {
+          "text": "A patient with pneumonia, BP 118/70 and a lactate of 4.6 mmol/L looks stable on the chart. "
+        },
+        {
+          "text": "This is cryptic shock",
+          "bold": true
+        },
+        {
+          "text": ", and its mortality is close to that of overt septic shock. A normal BP does not mean normal perfusion: young patients hold their pressure until late. Treat a lactate of 4 or more with the same urgency as hypotension."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-screen",
+      "content": [
+        {
+          "text": "Hospitals catch sepsis earlier when they screen everyone, not when they wait for a doctor to think of it. Surviving Sepsis recommends that hospitals run "
+        },
+        {
+          "text": "sepsis performance improvement programmes",
+          "bold": true
+        },
+        {
+          "text": " with screening of acutely ill patients. Early warning scores do this work: "
+        },
+        {
+          "text": "NEWS2",
+          "bold": true
+        },
+        {
+          "text": " adds points for respiratory rate, oxygen saturation, supplemental oxygen, temperature, systolic BP, heart rate and consciousness; a score of 5 or more calls for urgent review, and 7 or more for an emergency response. A positive screen starts the clock on the hour-1 bundle (see the management note)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-lactate",
+      "questionId": "q-sep-lactate"
+    },
+    {
+      "type": "heading",
+      "id": "h-sep-india",
+      "level": 1,
+      "text": "Sepsis in India: burden, resistance and tropical look-alikes",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sep-burden",
+      "content": [
+        {
+          "text": "Sepsis is one of the commonest causes of death in the world. The Global Burden of Disease estimate for 2017 counted about "
+        },
+        {
+          "text": "49 million cases and 11 million sepsis-related deaths",
+          "bold": true
+        },
+        {
+          "text": ", roughly one death in five worldwide, with the heaviest burden in low- and middle-income countries, South Asia among them. Survivors often do not return to where they were: new cognitive and physical problems, readmissions and higher mortality in the year after discharge (the post-sepsis syndrome)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sep-india-amr",
+      "content": [
+        {
+          "text": "Resistance shapes sepsis in India more than in most textbooks.",
+          "bold": true
+        },
+        {
+          "text": " ICMR's national surveillance network finds that most Acinetobacter baumannii and a large share of Klebsiella pneumoniae from ICUs are "
+        },
+        {
+          "text": "resistant to carbapenems",
+          "bold": true
+        },
+        {
+          "text": ", and that ESBL production is common in E. coli and Klebsiella from the community as well as hospitals. This is why Indian empirical regimens for septic shock reach further than Western ones, and why local antibiograms matter. The Indian Society of Critical Care Medicine's multicentre point-prevalence study (INDICAPS) found infection in a large share of ICU patients and higher mortality in those with sepsis."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, annual report 2023",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019",
+        "Divatia JV et al. INDICAPS: Intensive Care in India, Crit Care Med 2016"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sep-tropical",
+      "content": [
+        {
+          "text": "In India, fever with shock is not always bacterial sepsis. "
+        },
+        {
+          "text": "Falciparum malaria",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "dengue",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "scrub typhus",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "leptospirosis",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "enteric fever",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "melioidosis",
+          "bold": true
+        },
+        {
+          "text": " all present as fever with organ failure, and several need treatment the usual sepsis regimen does not give. Scrub typhus needs "
+        },
+        {
+          "text": "doxycycline",
+          "bold": true
+        },
+        {
+          "text": " (look for the eschar in the groin, axilla or under the waistband); leptospirosis brings jaundice, AKI and lung haemorrhage after water exposure; melioidosis (Burkholderia pseudomallei) hits people with diabetes and needs ceftazidime or a carbapenem. "
+        },
+        {
+          "text": "Dengue shock is plasma leakage, not sepsis",
+          "bold": true
+        },
+        {
+          "text": ": it is managed with careful, haematocrit-guided fluid, not antibiotics. Send a malaria test, dengue NS1 or IgM and a scrub typhus IgM with the cultures in acute febrile illness, and ask about the season and exposure."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sep-india-aufi",
+      "content": [
+        {
+          "text": "ICMR's sepsis guidance adds doxycycline",
+          "bold": true
+        },
+        {
+          "text": " to the empirical regimen where scrub typhus or rickettsial infection is possible, which in practice is much of India, especially in the monsoon and after it. The National Center for Vector Borne Diseases Control asks that every fever be tested for malaria. A febrile patient in shock in an endemic district should not be left with a carbapenem alone while the tropical tests are pending."
+        }
+      ],
+      "sources": [
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019",
+        "National Center for Vector Borne Diseases Control (NCVBDC): malaria and dengue guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-scrub",
+      "questionId": "q-sep-scrub"
+    },
+    {
+      "type": "question",
+      "id": "b-sep-q-dengue",
+      "questionId": "q-sep-dengue"
+    },
+    {
+      "type": "summary",
+      "id": "b-sep-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Sepsis: life-threatening organ dysfunction from a dysregulated host response to infection; a SOFA rise of 2 or more (about 10% mortality)."
+            }
+          ]
+        },
+        {
+          "id": "p-shock",
+          "text": [
+            {
+              "text": "Septic shock: vasopressor to keep MAP at 65 or more AND lactate above 2 mmol/L despite adequate fluid; mortality above 40%."
+            }
+          ]
+        },
+        {
+          "id": "p-qsofa",
+          "text": [
+            {
+              "text": "qSOFA (RR 22 or more, altered mentation, SBP 100 or less) predicts death but is not a screening tool; screen with NEWS2, MEWS or SIRS."
+            }
+          ]
+        },
+        {
+          "id": "p-mech",
+          "text": [
+            {
+              "text": "PAMPs and DAMPs on TLRs (TLR4 for LPS) start the cascade; superantigens activate T cells directly; endothelial leak, vasodilatation and microthrombi follow."
+            }
+          ]
+        },
+        {
+          "id": "p-immuno",
+          "text": [
+            {
+              "text": "Hyperinflammation and immunosuppression run together; single-mediator drugs failed."
+            }
+          ]
+        },
+        {
+          "id": "p-lactate",
+          "text": [
+            {
+              "text": "Lactate is a risk marker; 4 or more with a normal BP is cryptic shock."
+            }
+          ]
+        },
+        {
+          "id": "p-signs",
+          "text": [
+            {
+              "text": "Tachypnoea and confusion come early; hypothermia is worse than fever."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: Gram-negatives and carbapenem resistance dominate; test for malaria, dengue and scrub typhus, and add doxycycline where scrub typhus is possible."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sep-shockdef",
+      "stem": "A 60-year-old man with a perforated duodenal ulcer has had 30 mL/kg of crystalloid. His MAP is 68 mmHg on noradrenaline 0.1 µg/kg/min. Lactate is 1.6 mmol/L. By Sepsis-3, how is he classed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sepsis, not septic shock"
+        },
+        {
+          "key": "B",
+          "text": "Septic shock"
+        },
+        {
+          "key": "C",
+          "text": "Severe sepsis"
+        },
+        {
+          "key": "D",
+          "text": "SIRS with hypotension"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He needs a vasopressor, which feels like shock. But Sepsis-3 also needs a lactate above 2 mmol/L after fluids; his is 1.6.",
+          "C": "Severe sepsis was the old name for sepsis with organ failure. Sepsis-3 retired the term.",
+          "D": "SIRS describes the inflammatory response, not organ failure; it is no longer part of the definition."
+        },
+        "whyRight": "Septic shock needs both a vasopressor to hold MAP at 65 or more and a lactate above 2 mmol/L after adequate fluid. He has one of the two, so he has sepsis (a cardiovascular SOFA rise) but not septic shock by definition. He is still very sick and is treated as such.",
+        "memoryCues": [
+          "Shock in Sepsis-3 is a pair: pressor AND lactate above 2.",
+          "Severe sepsis is a retired term."
+        ],
+        "allOptions": {
+          "A": "Correct: organ dysfunction from infection, without the lactate criterion for shock.",
+          "B": "Needs lactate above 2 mmol/L as well.",
+          "C": "Retired in 2016.",
+          "D": "SIRS is no longer the definition."
+        },
+        "references": [
+          {
+            "source": "Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "definitions"
+      ],
+      "teaches": [
+        "b-sep-shock"
+      ]
+    },
+    {
+      "id": "q-sep-qsofa",
+      "stem": "A 70-year-old woman with a urinary infection has a respiratory rate of 20, GCS 15 and systolic BP 110 mmHg. Her platelets are 80,000 and creatinine 2.4 mg/dL (both normal last month). What is the right reading?",
+      "options": [
+        {
+          "key": "A",
+          "text": "qSOFA is 0, so she does not have sepsis"
+        },
+        {
+          "key": "B",
+          "text": "She has sepsis: her SOFA has risen by 2 or more"
+        },
+        {
+          "key": "C",
+          "text": "She needs a qSOFA of 2 before sepsis can be diagnosed"
+        },
+        {
+          "key": "D",
+          "text": "She has septic shock"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "qSOFA feels like a sepsis test, but it only flags risk. She already has organ dysfunction on her blood tests.",
+          "C": "qSOFA is often taught alongside the definition, but the definition rests on SOFA, not on qSOFA.",
+          "D": "She is unwell, but she is not on a vasopressor and no lactate is given."
+        },
+        "whyRight": "Platelets of 80,000 score 2 coagulation points and a creatinine of 2.4 scores 2 renal points: a SOFA rise of 4 from a normal baseline, with infection. That is sepsis, whatever the qSOFA. qSOFA is insensitive and was never meant to define sepsis.",
+        "memoryCues": [
+          "SOFA defines; qSOFA only warns.",
+          "A low qSOFA never rules sepsis out."
+        ],
+        "allOptions": {
+          "A": "A low qSOFA does not exclude sepsis.",
+          "B": "Correct.",
+          "C": "qSOFA is not part of the definition.",
+          "D": "No vasopressor or lactate criterion."
+        },
+        "references": [
+          {
+            "source": "Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 2016"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "qsofa",
+        "sofa"
+      ],
+      "teaches": [
+        "b-sep-sofa",
+        "b-sep-qsofa"
+      ]
+    },
+    {
+      "id": "q-sep-tlr",
+      "stem": "Which receptor on innate immune cells is the main sensor of lipopolysaccharide from Gram-negative bacteria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Toll-like receptor 4"
+        },
+        {
+          "key": "B",
+          "text": "Toll-like receptor 2"
+        },
+        {
+          "key": "C",
+          "text": "NOD2"
+        },
+        {
+          "key": "D",
+          "text": "The T-cell receptor via MHC class II"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "TLR2 is a Toll-like receptor too, but it senses Gram-positive lipoteichoic acid and lipoproteins.",
+          "C": "NOD2 senses a peptidoglycan fragment inside the cell, not LPS.",
+          "D": "Cross-linking MHC II and the T-cell receptor is how superantigens act, not endotoxin."
+        },
+        "whyRight": "TLR4, with its partners CD14 and MD-2, recognises lipopolysaccharide and drives NF-kB signalling and the release of TNF-alpha, IL-1beta and IL-6.",
+        "memoryCues": [
+          "Gram-negative LPS: TLR4. Gram-positive wall: TLR2."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Gram-positive ligands.",
+          "C": "Intracellular peptidoglycan sensor.",
+          "D": "Superantigen mechanism."
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 304"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "pathogenesis"
+      ],
+      "teaches": [
+        "b-sep-recog"
+      ]
+    },
+    {
+      "id": "q-sep-dic",
+      "stem": "Why did drugs aimed at one inflammatory mediator, such as anti-TNF antibodies, fail to improve survival in sepsis trials?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The host response combines hyperinflammation with immunosuppression and many redundant pathways"
+        },
+        {
+          "key": "B",
+          "text": "TNF plays no part in sepsis"
+        },
+        {
+          "key": "C",
+          "text": "The drugs could not reach the bloodstream"
+        },
+        {
+          "key": "D",
+          "text": "Sepsis is caused only by the microbe's toxins, not by the host"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "TNF is released early and in large amounts, so it seemed the obvious target. It does take part; blocking it alone was not enough.",
+          "C": "Delivery sounds like a plausible failure, but these were intravenous drugs that reached their targets.",
+          "D": "Toxins start the process, but Sepsis-3 defines the harm as a dysregulated host response."
+        },
+        "whyRight": "Many mediators act in parallel, and immunosuppression (lymphocyte apoptosis, low monocyte HLA-DR) runs alongside the inflammation. Blocking one signal leaves the rest, and may deepen immune paralysis. Activated protein C was withdrawn in 2011 for the same lack of benefit.",
+        "memoryCues": [
+          "Sepsis is a storm and a drought at once.",
+          "One mediator, one failed trial."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "TNF is involved.",
+          "C": "Delivery was not the problem.",
+          "D": "The host response is central."
+        },
+        "references": [
+          {
+            "source": "Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 2016"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, ch. 304"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "pathogenesis"
+      ],
+      "teaches": [
+        "b-sep-immuno"
+      ]
+    },
+    {
+      "id": "q-sep-hypothermia",
+      "stem": "An 82-year-old man from a nursing home is brought with confusion. Temperature 35.4 °C, pulse 112, respiratory rate 26, BP 104/62 mmHg. Urine is cloudy. What is the most important first reading of this picture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Probable sepsis: hypothermia, tachypnoea and new confusion are warning signs"
+        },
+        {
+          "key": "B",
+          "text": "Sepsis is unlikely because he has no fever"
+        },
+        {
+          "key": "C",
+          "text": "Delirium from dementia; observe overnight"
+        },
+        {
+          "key": "D",
+          "text": "Hypothermia from exposure; rewarm and review"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fever is what most people expect in infection, but the elderly often cannot mount one; hypothermia is a worse sign.",
+          "C": "Confusion in an old man is often put down to dementia, but new confusion with tachypnoea is acute brain dysfunction.",
+          "D": "His temperature is low, but a nursing-home resident with cloudy urine and tachycardia needs infection excluded first."
+        },
+        "whyRight": "New confusion, a respiratory rate of 26 and hypothermia in an elderly man with a likely urinary source mean sepsis until shown otherwise. Hypothermia predicts a worse outcome than fever. Start the hour-1 bundle.",
+        "memoryCues": [
+          "Old, cold and confused: think sepsis.",
+          "Count the respiratory rate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Absence of fever does not exclude sepsis.",
+          "C": "Acute confusion is organ dysfunction.",
+          "D": "Infection first."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "recognition"
+      ],
+      "teaches": [
+        "b-sep-clinical"
+      ]
+    },
+    {
+      "id": "q-sep-lactate",
+      "stem": "A 25-year-old woman with pyelonephritis has BP 116/72 mmHg, pulse 118 and a lactate of 4.4 mmol/L. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She has a high risk of death and needs the full hour-1 bundle now"
+        },
+        {
+          "key": "B",
+          "text": "With a normal BP, lactate can be ignored"
+        },
+        {
+          "key": "C",
+          "text": "She has septic shock by Sepsis-3"
+        },
+        {
+          "key": "D",
+          "text": "Lactate of 4.4 proves tissue hypoxia, so give blood"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A normal BP is reassuring on a chart, but young patients keep their pressure until late. This is cryptic shock.",
+          "C": "Her lactate is high, but septic shock also needs a vasopressor to hold the MAP after fluid.",
+          "D": "Lactate rises from adrenergic glycolysis and poor clearance as well as hypoxia; it does not prove oxygen debt, and she is not anaemic."
+        },
+        "whyRight": "A lactate of 4 mmol/L or more marks high risk even with a normal BP (cryptic shock). It triggers 30 mL/kg of crystalloid and urgent antibiotics as part of the hour-1 bundle.",
+        "memoryCues": [
+          "Lactate 4: treat like hypotension.",
+          "Normal BP is not normal perfusion."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Cryptic shock is dangerous.",
+          "C": "Needs a vasopressor too.",
+          "D": "Lactate is not a pure hypoxia marker."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021"
+          },
+          {
+            "source": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "lactate"
+      ],
+      "teaches": [
+        "b-sep-lactate",
+        "b-sep-cryptic-trap"
+      ]
+    },
+    {
+      "id": "q-sep-scrub",
+      "stem": "A 35-year-old farmer from Tamil Nadu presents in October with 7 days of fever, hypotension, jaundice and a creatinine of 2.8 mg/dL. A painless black scab is found in his left axilla. Which drug must be part of his empirical treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doxycycline"
+        },
+        {
+          "key": "B",
+          "text": "Vancomycin"
+        },
+        {
+          "key": "C",
+          "text": "Fluconazole"
+        },
+        {
+          "key": "D",
+          "text": "Oseltamivir"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vancomycin is the reflex add-on in septic shock, but it covers MRSA, not rickettsiae.",
+          "C": "Antifungals feel like broad cover for a very sick patient, but nothing here suggests Candida, and empirical antifungals are not routine.",
+          "D": "Influenza can cause severe illness, but an eschar points elsewhere."
+        },
+        "whyRight": "An eschar after the monsoon in a febrile, shocked patient with organ failure means scrub typhus until proved otherwise. Orientia tsutsugamushi is intracellular and is not covered by beta-lactams. Doxycycline (or azithromycin in pregnancy) must be added; ICMR's sepsis guidance lists doxycycline for this reason.",
+        "memoryCues": [
+          "Eschar = scrub typhus = doxycycline.",
+          "Beta-lactams miss intracellular bugs."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "MRSA cover only.",
+          "C": "No Candida risk.",
+          "D": "No influenza clue."
+        },
+        "references": [
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition, 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sepsis",
+        "india",
+        "scrub typhus"
+      ],
+      "teaches": [
+        "b-sep-tropical"
+      ]
+    },
+    {
+      "id": "q-sep-dengue",
+      "stem": "A 22-year-old student has fever for 5 days, a rising haematocrit, platelets of 30,000, cold extremities and a narrow pulse pressure. Dengue NS1 is positive. What best describes his shock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plasma leakage from dengue; treat with careful, haematocrit-guided fluid"
+        },
+        {
+          "key": "B",
+          "text": "Bacterial septic shock; start meropenem and 30 mL/kg fluid at once"
+        },
+        {
+          "key": "C",
+          "text": "Cardiogenic shock from myocarditis; start dobutamine"
+        },
+        {
+          "key": "D",
+          "text": "Haemorrhagic shock; transfuse platelets"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fever with shock triggers the sepsis reflex, but dengue shock is a capillary leak with its own fluid rules; antibiotics do not treat it.",
+          "C": "Dengue can cause myocarditis, but a rising haematocrit with a narrow pulse pressure is the signature of plasma leak.",
+          "D": "Low platelets feel like a bleeding problem, but prophylactic platelets do not treat leakage."
+        },
+        "whyRight": "Dengue shock syndrome comes from plasma leakage during the critical phase. It is managed with graded crystalloid boluses guided by haematocrit and perfusion, then cut back as the leak ends, to avoid fluid overload. It is a tropical mimic of septic shock, and it changes management.",
+        "memoryCues": [
+          "Rising haematocrit + narrow pulse pressure = dengue leak.",
+          "Not every febrile shock is sepsis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats the wrong illness.",
+          "C": "Not the main mechanism here.",
+          "D": "Platelets do not stop leakage."
+        },
+        "references": [
+          {
+            "source": "National Center for Vector Borne Diseases Control (NCVBDC): National guidelines for clinical management of dengue fever"
+          },
+          {
+            "source": "WHO Dengue guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "india",
+        "dengue"
+      ],
+      "teaches": [
+        "b-sep-tropical"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sep-def",
+      "front": "Sepsis-3 definition of sepsis?",
+      "back": "Life-threatening organ dysfunction from a dysregulated host response to infection; clinically, infection with a SOFA rise of 2 or more.",
+      "sourceBlockId": "b-sep-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-sofa",
+      "front": "The six SOFA organ systems?",
+      "back": "Lungs (PaO2/FiO2), clotting (platelets), liver (bilirubin), circulation (MAP, vasopressors), brain (GCS), kidney (creatinine or urine output).",
+      "sourceBlockId": "b-sep-sofa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-shock",
+      "front": "Sepsis-3 septic shock criteria?",
+      "back": "After adequate fluid: vasopressor needed to keep MAP 65 mmHg or more AND lactate above 2 mmol/L. Mortality above 40%.",
+      "sourceBlockId": "b-sep-shock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-sirs",
+      "front": "Why was SIRS dropped from the sepsis definition?",
+      "back": "Too sensitive, not specific (fires after surgery, burns, pancreatitis), and misses about 1 in 8 infected patients with organ failure.",
+      "sourceBlockId": "b-sep-sirs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-qsofa",
+      "front": "qSOFA criteria and its role?",
+      "back": "RR 22 or more, altered mentation, SBP 100 or less. Predicts death outside the ICU; not a screening tool or a definition.",
+      "sourceBlockId": "b-sep-qsofa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-tlr4",
+      "front": "Receptor for lipopolysaccharide?",
+      "back": "TLR4 with CD14 and MD-2, signalling through NF-kB.",
+      "sourceBlockId": "b-sep-recog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-superantigen",
+      "front": "How do superantigens cause toxic shock?",
+      "back": "They bind MHC class II and the T-cell receptor directly, outside the groove, activating up to a fifth of T cells at once.",
+      "sourceBlockId": "b-sep-recog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-coag",
+      "front": "Three clotting changes in sepsis?",
+      "back": "Tissue factor up; protein C, antithrombin and TFPI down; fibrinolysis shut off by PAI-1. Result: microthrombi and DIC.",
+      "sourceBlockId": "b-sep-coag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-immuno",
+      "front": "Signs of immunosuppression in sepsis?",
+      "back": "Lymphocyte apoptosis, low monocyte HLA-DR, T-cell exhaustion: secondary infections and CMV or HSV reactivation.",
+      "sourceBlockId": "b-sep-immuno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-lactate-cause",
+      "front": "Why does lactate rise in sepsis besides hypoxia?",
+      "back": "Beta-2 adrenergic stimulation of glycolysis and reduced hepatic clearance.",
+      "sourceBlockId": "b-sep-lactate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-hypothermia",
+      "front": "Fever or hypothermia: which predicts worse in sepsis?",
+      "back": "Hypothermia.",
+      "sourceBlockId": "b-sep-clinical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-skin",
+      "front": "Skin clue and organism: ecthyma gangrenosum?",
+      "back": "Pseudomonas aeruginosa, usually in neutropenia.",
+      "sourceBlockId": "b-sep-skin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-cryptic",
+      "front": "What is cryptic shock?",
+      "back": "Lactate 4 mmol/L or more with a normal blood pressure; mortality close to overt septic shock.",
+      "sourceBlockId": "b-sep-cryptic-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-pct",
+      "front": "What is procalcitonin used for in sepsis?",
+      "back": "Not to decide whether to start antibiotics; with clinical review, to help decide when to stop.",
+      "sourceBlockId": "b-sep-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-burden",
+      "front": "Global sepsis burden (GBD 2017)?",
+      "back": "About 49 million cases and 11 million deaths a year, about 1 in 5 deaths worldwide.",
+      "sourceBlockId": "b-sep-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-tropical",
+      "front": "Tropical causes of fever with shock in India to test for?",
+      "back": "Falciparum malaria, dengue, scrub typhus, leptospirosis, enteric fever, melioidosis.",
+      "sourceBlockId": "b-sep-tropical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sep-doxy",
+      "front": "Why does ICMR add doxycycline in Indian sepsis?",
+      "back": "To cover scrub typhus and rickettsiae, which beta-lactams miss.",
+      "sourceBlockId": "b-sep-india-aufi",
+      "kind": "manual"
+    }
+  ]
+}

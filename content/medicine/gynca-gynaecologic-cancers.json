@@ -1,0 +1,1788 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gynca-gynaecologic-cancers",
+    "title": "Cervical, ovarian and endometrial cancer",
+    "book": "harrisons-21e",
+    "chapter": 89,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Cervical cancer",
+      "Carcinoma cervix",
+      "HPV vaccine",
+      "Cervavac",
+      "VIA screening",
+      "Ovarian cancer",
+      "Endometrial cancer",
+      "CA-125"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 695,
+      "to": 700
+    },
+    "guidelines": [
+      "WHO guideline for screening and treatment of cervical pre-cancer lesions, 2nd edition, 2021",
+      "WHO position paper on HPV vaccines, 2022 (single-dose schedule)",
+      "FIGO staging of cancer of the cervix uteri (2018) and endometrium (2023)",
+      "NCCN Guidelines: Cervical, Ovarian and Uterine Neoplasms, 2025",
+      "ESGO-ESTRO-ESP endometrial carcinoma guidelines, 2025"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-gyn-who",
+    "q-gyn-ca125"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gyn-cervix",
+      "level": 1,
+      "text": "Cervical cancer: HPV, presentation and treatment",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-hpv",
+      "content": [
+        {
+          "text": "Almost every cervical cancer is caused by "
+        },
+        {
+          "text": "persistent infection with high-risk HPV",
+          "bold": true
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "types 16 and 18 cause about 70%",
+          "bold": true
+        },
+        {
+          "text": ". Most infections clear within two years. The few that persist, usually at the "
+        },
+        {
+          "text": "transformation zone",
+          "bold": true
+        },
+        {
+          "text": ", cause cervical intraepithelial neoplasia (CIN), and CIN3 can become invasive over 10 to 20 years. That long, visible pre-cancer stage is why cervical cancer can be prevented by vaccination and by screening. Factors that help the virus persist or progress: "
+        },
+        {
+          "text": "HIV",
+          "bold": true
+        },
+        {
+          "text": " (cancer comes earlier and faster), smoking, many pregnancies, early first intercourse and many partners, and long use of combined oral contraceptives. About 75% are squamous cell carcinomas, the rest mostly adenocarcinomas."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gyn-india-burden",
+      "content": [
+        {
+          "text": "Cervical cancer is the "
+        },
+        {
+          "text": "second commonest cancer in Indian women",
+          "bold": true
+        },
+        {
+          "text": " after breast cancer. GLOBOCAN 2022 estimates about "
+        },
+        {
+          "text": "1.27 lakh new cases and 80,000 deaths a year in India",
+          "bold": true
+        },
+        {
+          "text": ", about a fifth of the world's total. Incidence has fallen in urban registries over three decades as age at marriage and education rose and parity fell, but most women still present at "
+        },
+        {
+          "text": "stage III or later",
+          "bold": true
+        },
+        {
+          "text": ", when cure rates fall sharply."
+        }
+      ],
+      "sources": [
+        "GLOBOCAN 2022 (IARC), India fact sheet",
+        "ICMR-NCDIR, Report of National Cancer Registry Programme 2020"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-cx-present",
+      "content": [
+        {
+          "text": "Early disease has no symptoms, which is why screening matters. Symptoms, when they come: "
+        },
+        {
+          "text": "postcoital bleeding",
+          "bold": true
+        },
+        {
+          "text": ", intermenstrual or postmenopausal bleeding, and a watery or foul discharge. Late disease brings pelvic or back pain, leg swelling, "
+        },
+        {
+          "text": "ureteric obstruction with renal failure",
+          "bold": true
+        },
+        {
+          "text": " (a common way women with cervical cancer die), and vesicovaginal or rectovaginal fistula. A visible lesion on the cervix is "
+        },
+        {
+          "text": "biopsied, not screened",
+          "bold": true
+        },
+        {
+          "text": ": a smear or VIA is for a cervix that looks normal."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gyn-cx-stage",
+      "caption": "FIGO 2018 staging of cervical cancer, and treatment by stage",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Extent",
+        "Usual treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-ia",
+          "cells": [
+            "IA",
+            "Microscopic, invasion up to 5 mm deep",
+            "Cone biopsy or simple hysterectomy"
+          ]
+        },
+        {
+          "id": "r-ib",
+          "cells": [
+            "IB1 to IB2, IIA1",
+            "Confined to cervix (or upper vagina), up to 4 cm",
+            "**Radical hysterectomy** with pelvic nodes (open surgery), or chemoradiation"
+          ]
+        },
+        {
+          "id": "r-ib3",
+          "cells": [
+            "IB3 to IVA",
+            "Over 4 cm, parametrium, lower vagina, pelvic wall, hydronephrosis, nodes, bladder or rectum",
+            "**Concurrent cisplatin chemoradiation with brachytherapy**"
+          ]
+        },
+        {
+          "id": "r-ivb",
+          "cells": [
+            "IVB",
+            "Distant spread",
+            "Platinum, paclitaxel, often bevacizumab and pembrolizumab; palliative radiotherapy"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-visible",
+      "questionId": "q-gyn-visible"
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-cx-rx",
+      "content": [
+        {
+          "text": "Two details matter. FIGO 2018 allows imaging and pathology to stage, and "
+        },
+        {
+          "text": "any pelvic or para-aortic node is stage IIIC",
+          "bold": true
+        },
+        {
+          "text": ", whatever the size of the tumour. And radical hysterectomy is done "
+        },
+        {
+          "text": "open",
+          "bold": true
+        },
+        {
+          "text": ": the LACC trial (2018) found minimally invasive radical hysterectomy had more recurrences and deaths. For locally advanced disease, "
+        },
+        {
+          "text": "cisplatin with external beam radiotherapy and brachytherapy",
+          "bold": true
+        },
+        {
+          "text": " is the standard; brachytherapy cannot be left out without losing cure. Recent trials added to it: a short course of induction carboplatin and paclitaxel (INTERLACE) and pembrolizumab with chemoradiation for stage III to IVA (KEYNOTE-A18)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gyn-cx-trap",
+      "title": "Where people go wrong: screening a cervix that looks abnormal",
+      "content": [
+        {
+          "text": "A woman with postcoital bleeding and a friable growth on the cervix is often sent for a Pap smear 'to rule out cancer'. A smear of a necrotic tumour can come back as inflammation only. "
+        },
+        {
+          "text": "A visible or suspicious lesion is biopsied directly",
+          "bold": true
+        },
+        {
+          "text": "; screening tests are for women with no symptoms and a normal-looking cervix."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-iiic",
+      "questionId": "q-gyn-iiic"
+    },
+    {
+      "type": "heading",
+      "id": "h-gyn-prevent",
+      "level": 1,
+      "text": "Preventing cervical cancer: HPV vaccine and screening",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-vaccine",
+      "content": [
+        {
+          "text": "HPV vaccines are made of virus-like particles and "
+        },
+        {
+          "text": "prevent infection; they do not treat it",
+          "bold": true
+        },
+        {
+          "text": ", so they work best before sexual debut. Bivalent (16, 18), quadrivalent (6, 11, 16, 18) and nonavalent (adds 31, 33, 45, 52, 58) vaccines are available. "
+        },
+        {
+          "text": "Cervavac",
+          "bold": true
+        },
+        {
+          "text": ", a quadrivalent vaccine made by the Serum Institute of India, was licensed in 2022 and launched in 2023. In 2022 "
+        },
+        {
+          "text": "WHO endorsed a single dose",
+          "bold": true
+        },
+        {
+          "text": " for girls and young women aged 9 to 20, with at least two doses for those who are immunocompromised, including people living with HIV. A Swedish register study found that girls vaccinated before 17 had nearly 90% less invasive cervical cancer."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gyn-india-vaccine",
+      "content": [
+        {
+          "text": "India's "
+        },
+        {
+          "text": "national HPV vaccination programme began on 28 February 2026",
+          "bold": true
+        },
+        {
+          "text": ": a free single dose of quadrivalent vaccine (Gardasil 4, procured through India's partnership with Gavi) for girls aged 14, at government health facilities, starting with a 90-day campaign and then on routine immunisation days. The interim Union Budget of February 2024 had promised to encourage vaccination of girls aged 9 to 14, and Sikkim ran the first state school-based programme in 2018. The "
+        },
+        {
+          "text": "NTAGI",
+          "bold": true
+        },
+        {
+          "text": " recommended HPV vaccine for girls in 2022. Outside the programme's age group, the vaccine is available privately, and Cervavac costs far less than imported brands."
+        }
+      ],
+      "sources": [
+        "PIB, MoHFW: Cervical cancer vaccination campaign launched, 28 February 2026; Interim Union Budget 2024-25 speech",
+        "NTAGI recommendation on HPV vaccine, 2022",
+        "Gavi and Government of India partnership, 2023"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-vaccine",
+      "questionId": "q-gyn-vaccine"
+    },
+    {
+      "type": "table",
+      "id": "b-gyn-screen-table",
+      "caption": "Screening tests for cervical cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "How it works",
+        "Where it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-hpvdna",
+          "cells": [
+            "HPV DNA test",
+            "Detects high-risk HPV in a clinician- or self-collected sample",
+            "**WHO 2021 preferred primary test**: from 30, every 5 to 10 years (from 25, every 3 to 5 years, in women with HIV)"
+          ]
+        },
+        {
+          "id": "r-via",
+          "cells": [
+            "VIA",
+            "3 to 5% acetic acid on the cervix; dense **acetowhite** area at the transformation zone after 1 minute is positive",
+            "Cheap, immediate, allows screen-and-treat; less sensitive and needs trained, supervised providers. WHO: an option only until HPV testing is available"
+          ]
+        },
+        {
+          "id": "r-cyto",
+          "cells": [
+            "Cytology (Pap)",
+            "Cells scraped from the transformation zone, read in a laboratory",
+            "Every 3 years; needs labs and recall, which limited its reach in India"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-gyn-acetowhite-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "a498640dc67c9cc291befc03e8122074b1d9fa9a1dd90e55618949e6549c40dc",
+        "width": 798,
+        "height": 263
+      },
+      "alt": "Two colposcopic views of a cervix. A: after acetic acid, a dense white area at the transformation zone (black arrow). B: after iodine, the same area stays yellow and unstained (black arrow) while surrounding tissue stains dark brown.",
+      "caption": "A positive visual test: dense acetowhite epithelium after acetic acid (A) and an iodine-negative area after Lugol's iodine (B), in a woman with HIV; the authors read it as suggesting a high-grade lesion. Dense white at the transformation zone is what VIA looks for.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Dense acetowhite epithelium and an iodine-negative area at colposcopy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298013/",
+        "licence": "cc-by-4.0",
+        "credit": "Colposcopy: Diagnostics (Basel) 2026;16(12):1932, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-who2021",
+      "content": [
+        {
+          "text": "WHO 2021 favours "
+        },
+        {
+          "text": "screen, triage and treat",
+          "bold": true
+        },
+        {
+          "text": ". A positive HPV test can go straight to treatment (screen-and-treat), or be triaged with VIA, colposcopy, HPV 16/18 genotyping or cytology first. Pre-cancer is treated by "
+        },
+        {
+          "text": "ablation",
+          "bold": true
+        },
+        {
+          "text": " (thermal ablation or cryotherapy) when the whole lesion and the squamocolumnar junction are visible and there is no suspicion of cancer; otherwise by "
+        },
+        {
+          "text": "excision (LEEP)",
+          "bold": true
+        },
+        {
+          "text": ". WHO's "
+        },
+        {
+          "text": "90-70-90",
+          "bold": true
+        },
+        {
+          "text": " targets for 2030: 90% of girls vaccinated by 15, 70% of women screened with a high-performance test by 35 and again by 45, and 90% of women with pre-cancer or cancer treated."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-who",
+      "questionId": "q-gyn-who"
+    },
+    {
+      "type": "india",
+      "id": "b-gyn-india-screen",
+      "content": [
+        {
+          "text": "Under "
+        },
+        {
+          "text": "NP-NCD",
+          "bold": true
+        },
+        {
+          "text": ", women aged "
+        },
+        {
+          "text": "30 to 65",
+          "bold": true
+        },
+        {
+          "text": " are offered screening "
+        },
+        {
+          "text": "every 5 years by VIA",
+          "bold": true
+        },
+        {
+          "text": ", done by a trained staff nurse or medical officer at a primary health centre-level Ayushman Arogya Mandir; VIA-positive women are referred to a community health centre or district hospital for colposcopy and ablation or excision. Indian trials built the evidence: in "
+        },
+        {
+          "text": "Mumbai",
+          "bold": true
+        },
+        {
+          "text": " (Shastri, JNCI 2014) four rounds of VIA by primary health workers cut cervical cancer deaths by about 31%, and in "
+        },
+        {
+          "text": "Osmanabad",
+          "bold": true
+        },
+        {
+          "text": " (Sankaranarayanan, NEJM 2009) a single round of HPV testing halved advanced cancers and deaths. Indigenous low-cost HPV tests are now being brought into programmes."
+        }
+      ],
+      "sources": [
+        "Operational Framework: Management of Common Cancers, MoHFW 2016; NP-NCD Operational Guidelines 2023-2030, MoHFW",
+        "Shastri SS et al. J Natl Cancer Inst 2014;106:dju009",
+        "Sankaranarayanan R et al. N Engl J Med 2009;360:1385-94"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gyn-screen-pearl",
+      "content": [
+        {
+          "text": "HPV test from 30, every 5 to 10 years; VIA every 5 years where HPV testing is not yet available.",
+          "bold": true
+        },
+        {
+          "text": " Women with HIV start at 25 and are screened more often."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-gyn-lesson",
+      "title": "Screen and treat at a community health centre",
+      "minutes": 5,
+      "reason": "Screen-and-treat works only if each step is decided on the spot: who to screen, how to read the test, whether ablation is safe, and what follows. Deciding them in order teaches the pathway better than reading it.",
+      "intro": "Run one screening visit at a community health centre's screening clinic.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "34-year-old",
+          "bold": true
+        },
+        {
+          "text": " woman, mother of three, comes to a community health centre's cervical screening clinic. She has "
+        },
+        {
+          "text": "no symptoms",
+          "bold": true
+        },
+        {
+          "text": ". Her HIV test last year was negative."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-gyn-test",
+          "prompt": "The centre has VIA and, from this month, a point-of-care HPV DNA test. Which should she have?",
+          "hint": "Think of WHO 2021's preferred test.",
+          "why": [
+            {
+              "text": "WHO 2021 prefers "
+            },
+            {
+              "text": "HPV DNA testing",
+              "bold": true
+            },
+            {
+              "text": " as the primary test from 30; VIA is an option only where HPV testing is unavailable."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-hpv",
+              "text": "HPV DNA test",
+              "right": true
+            },
+            {
+              "id": "op-pap",
+              "text": "Pap smear sent to the district laboratory",
+              "why": "Cytology needs a lab and a recall visit; HPV testing is more sensitive and is preferred."
+            },
+            {
+              "id": "op-none",
+              "text": "No screening: she has no symptoms",
+              "why": "Screening is for women without symptoms; she is in the 30 to 65 band."
+            },
+            {
+              "id": "op-ca125",
+              "text": "CA-125",
+              "why": "CA-125 is not a screening test for any gynaecological cancer."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-gyn-eligible",
+          "prompt": "Her HPV test is positive; VIA triage shows an acetowhite lesion. Sort these findings: ablation today, or refer for colposcopy and excision?",
+          "hint": "Ablation needs the whole lesion and the junction in view, and no hint of cancer.",
+          "why": [
+            {
+              "text": "Thermal ablation is safe only when the "
+            },
+            {
+              "text": "whole lesion and the squamocolumnar junction are visible",
+              "bold": true
+            },
+            {
+              "text": ", the lesion covers less than three quarters of the cervix and there is "
+            },
+            {
+              "text": "no suspicion of invasive cancer",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-ablate",
+              "label": "Ablation today"
+            },
+            {
+              "id": "bin-refer",
+              "label": "Refer: colposcopy, LEEP or biopsy"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-small",
+              "text": "Small acetowhite area, fully visible, junction seen",
+              "bin": "bin-ablate",
+              "why": "Eligible: treat in the same visit."
+            },
+            {
+              "id": "it-canal",
+              "text": "Lesion runs up into the canal out of view",
+              "bin": "bin-refer",
+              "why": "The upper edge is unseen: excision (LEEP) is needed."
+            },
+            {
+              "id": "it-growth",
+              "text": "Irregular raised growth that bleeds on touch",
+              "bin": "bin-refer",
+              "why": "Suspicion of cancer: biopsy, never ablate."
+            },
+            {
+              "id": "it-large",
+              "text": "Lesion covering most of the cervix",
+              "bin": "bin-refer",
+              "why": "Over three quarters of the cervix: too large for ablation."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-gyn-order",
+          "prompt": "Her lesion is small and fully visible. Put the visit in order.",
+          "hint": "Consent before treatment; advice before she leaves.",
+          "why": [
+            {
+              "text": "Counsel and consent, treat, then give aftercare advice and a date to retest."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-consent",
+              "text": "Explain the result and take consent"
+            },
+            {
+              "id": "o-ablate",
+              "text": "Thermal ablation of the transformation zone"
+            },
+            {
+              "id": "o-advice",
+              "text": "Advise on discharge and no intercourse for 4 weeks"
+            },
+            {
+              "id": "o-retest",
+              "text": "Book a repeat HPV test in 1 year"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-gyn-daughter",
+          "prompt": "She asks what she can do for her 11-year-old daughter.",
+          "why": [
+            {
+              "text": "Vaccination before sexual debut prevents most cervical cancers; WHO now accepts one dose for girls."
+            }
+          ],
+          "answer": [
+            {
+              "text": "HPV vaccination",
+              "bold": true
+            },
+            {
+              "text": ": one dose is enough for a healthy girl of 9 to 14 under WHO 2022. The national programme gives a free single dose at 14; she can have it then, or earlier privately (Cervavac is the low-cost Indian vaccine). She will still need screening from 30."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Screen women aged 30 to 65 without symptoms; WHO 2021 prefers an HPV DNA test, with VIA where HPV testing is not available. A positive test is triaged or treated: thermal ablation in the same visit if the whole lesion and the squamocolumnar junction are visible, it covers under three quarters of the cervix and there is no suspicion of cancer; otherwise colposcopy and LEEP or biopsy. Retest at 1 year. Vaccinate daughters: one dose for girls of 9 to 14."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gyn-ovary",
+      "level": 1,
+      "text": "Ovarian cancer: CA-125, BRCA and PARP inhibitors",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-ov-types",
+      "content": [
+        {
+          "text": "Ovarian cancers are of three families. "
+        },
+        {
+          "text": "Epithelial",
+          "bold": true
+        },
+        {
+          "text": " (about 90%), mostly "
+        },
+        {
+          "text": "high-grade serous",
+          "bold": true
+        },
+        {
+          "text": ", which arises mainly from the "
+        },
+        {
+          "text": "fallopian tube",
+          "bold": true
+        },
+        {
+          "text": ", in women over 50. "
+        },
+        {
+          "text": "Germ cell",
+          "bold": true
+        },
+        {
+          "text": " tumours in girls and young women: dysgerminoma (LDH), yolk sac tumour (AFP), choriocarcinoma (hCG); they are very chemosensitive and usually curable with fertility kept. "
+        },
+        {
+          "text": "Sex cord-stromal",
+          "bold": true
+        },
+        {
+          "text": " tumours: granulosa cell tumour makes oestrogen (inhibin is its marker) and can cause endometrial hyperplasia; Sertoli-Leydig tumours virilise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-ov-risk",
+      "content": [
+        {
+          "text": "Risk rises with age, nulliparity, endometriosis (clear cell and endometrioid types) and, above all, inherited mutations: "
+        },
+        {
+          "text": "BRCA1",
+          "bold": true
+        },
+        {
+          "text": " (lifetime risk about 40%), "
+        },
+        {
+          "text": "BRCA2",
+          "bold": true
+        },
+        {
+          "text": " (about 15 to 20%) and "
+        },
+        {
+          "text": "Lynch syndrome",
+          "bold": true
+        },
+        {
+          "text": ". Things that lower risk: the "
+        },
+        {
+          "text": "combined oral contraceptive pill",
+          "bold": true
+        },
+        {
+          "text": ", pregnancy, breastfeeding, tubal ligation and "
+        },
+        {
+          "text": "salpingectomy",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Every woman with epithelial ovarian cancer is offered germline BRCA testing",
+          "bold": true
+        },
+        {
+          "text": ", because the result guides her treatment and her relatives' prevention. Carriers are offered risk-reducing salpingo-oophorectomy after childbearing, around 35 to 40 for BRCA1 and 40 to 45 for BRCA2."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-germ",
+      "questionId": "q-gyn-germ"
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-ov-present",
+      "content": [
+        {
+          "text": "Symptoms are vague and late: "
+        },
+        {
+          "text": "bloating, early satiety, pelvic or abdominal pain, urinary frequency",
+          "bold": true
+        },
+        {
+          "text": ", persisting for weeks, in a woman over 50. Most present at stage III with ascites and omental disease. Work-up: pelvic examination, "
+        },
+        {
+          "text": "transvaginal ultrasound",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "CA-125",
+          "bold": true
+        },
+        {
+          "text": ", CT of chest, abdomen and pelvis, and tissue (surgery, or image-guided biopsy or ascitic cytology when surgery is not first). In women under 40 with a solid mass, add AFP, hCG and LDH."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gyn-ca125-trap",
+      "title": "Where people go wrong: treating CA-125 as a cancer test",
+      "content": [
+        {
+          "text": "CA-125 is raised in about 80% of advanced epithelial cancers but "
+        },
+        {
+          "text": "in only about half of stage I",
+          "bold": true
+        },
+        {
+          "text": ", and it rises with anything that irritates the peritoneum: menstruation, pregnancy, endometriosis, fibroids, PID, cirrhosis with ascites, heart failure, and "
+        },
+        {
+          "text": "tuberculous peritonitis",
+          "bold": true
+        },
+        {
+          "text": ". In India, a young woman with ascites, a pelvic mass and a high CA-125 may have abdominal TB: get tissue (ascitic ADA, laparoscopy with biopsy) before radical surgery. CA-125 is best for "
+        },
+        {
+          "text": "following a known cancer",
+          "bold": true
+        },
+        {
+          "text": ". Neither CA-125 nor ultrasound screening lowers ovarian cancer deaths (UKCTOCS, 2021)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-ov-rx",
+      "content": [
+        {
+          "text": "Treatment is "
+        },
+        {
+          "text": "surgery plus platinum",
+          "bold": true
+        },
+        {
+          "text": ". Staging laparotomy with "
+        },
+        {
+          "text": "cytoreduction to no visible residual disease",
+          "bold": true
+        },
+        {
+          "text": " is the strongest prognostic factor that a surgeon controls. When complete resection is not possible up front, three cycles of neoadjuvant carboplatin and paclitaxel are followed by interval surgery. After first-line chemotherapy, "
+        },
+        {
+          "text": "maintenance",
+          "bold": true
+        },
+        {
+          "text": " improves outcome: "
+        },
+        {
+          "text": "PARP inhibitors",
+          "bold": true
+        },
+        {
+          "text": " (olaparib, niraparib) work best in "
+        },
+        {
+          "text": "BRCA-mutated or homologous recombination deficient",
+          "bold": true
+        },
+        {
+          "text": " tumours, because the cancer cell has lost one DNA repair route and PARP blockade removes the other (synthetic lethality); in SOLO-1, at 7 years about 45% of BRCA-mutated women on olaparib were alive without needing further treatment, versus about 21% on placebo. Bevacizumab is another option. Recurrence within 6 months of platinum (platinum-resistant) carries a poor outlook."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-ca125",
+      "questionId": "q-gyn-ca125"
+    },
+    {
+      "type": "pearl",
+      "id": "b-gyn-ov-pearl",
+      "content": [
+        {
+          "text": "Every woman with epithelial ovarian cancer gets a germline BRCA test.",
+          "bold": true
+        },
+        {
+          "text": " It decides PARP maintenance for her and risk-reducing surgery for her sisters and daughters."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-parp",
+      "questionId": "q-gyn-parp"
+    },
+    {
+      "type": "heading",
+      "id": "h-gyn-endo",
+      "level": 1,
+      "text": "Endometrial cancer",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-endo-types",
+      "content": [
+        {
+          "text": "Endometrial cancer is the commonest gynaecological cancer in high-income countries and is rising in urban India. Most are "
+        },
+        {
+          "text": "endometrioid",
+          "bold": true
+        },
+        {
+          "text": " cancers driven by "
+        },
+        {
+          "text": "unopposed oestrogen",
+          "bold": true
+        },
+        {
+          "text": ": obesity (the main driver), nulliparity, late menopause, PCOS, diabetes, "
+        },
+        {
+          "text": "tamoxifen",
+          "bold": true
+        },
+        {
+          "text": " and oestrogen-only HRT. Serous and clear cell cancers occur in older, often thin women, spread early and do worse. Pathologists now add a "
+        },
+        {
+          "text": "molecular class",
+          "bold": true
+        },
+        {
+          "text": " (POLE-mutated, mismatch repair deficient, p53-abnormal, no specific profile), which FIGO 2023 uses in staging: POLE does very well and p53-abnormal does worst. "
+        },
+        {
+          "text": "All endometrial cancers are tested for mismatch repair",
+          "bold": true
+        },
+        {
+          "text": " to find Lynch syndrome."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-pmb",
+      "content": [
+        {
+          "text": "Postmenopausal bleeding is endometrial cancer until shown otherwise",
+          "bold": true
+        },
+        {
+          "text": "; about 1 in 10 women with it has cancer. Do a "
+        },
+        {
+          "text": "transvaginal ultrasound",
+          "bold": true
+        },
+        {
+          "text": ": an endometrium of "
+        },
+        {
+          "text": "4 mm or less",
+          "bold": true
+        },
+        {
+          "text": " makes cancer unlikely. A thicker lining, or persistent bleeding whatever the thickness, needs an "
+        },
+        {
+          "text": "endometrial biopsy",
+          "bold": true
+        },
+        {
+          "text": " (office pipelle, or hysteroscopy with biopsy). In women on tamoxifen the ultrasound is less reliable, so bleeding goes straight to sampling."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gyn-endo-rx",
+      "content": [
+        {
+          "text": "Most present early because of bleeding and are cured by "
+        },
+        {
+          "text": "total hysterectomy with bilateral salpingo-oophorectomy",
+          "bold": true
+        },
+        {
+          "text": ", often laparoscopic, with "
+        },
+        {
+          "text": "sentinel lymph node",
+          "bold": true
+        },
+        {
+          "text": " mapping. Adjuvant vaginal brachytherapy, pelvic radiotherapy or chemotherapy are chosen by stage, grade, type and molecular class. Advanced or recurrent disease: carboplatin and paclitaxel with an "
+        },
+        {
+          "text": "immune checkpoint inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (dostarlimab or pembrolizumab; durvalumab for mismatch repair deficient disease), which helps most in "
+        },
+        {
+          "text": "mismatch repair deficient",
+          "bold": true
+        },
+        {
+          "text": " tumours (RUBY, NRG-GY018, DUO-E). Young women with grade 1 disease who want children may be treated with progestins (oral or a levonorgestrel IUS) under close follow-up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-pmb",
+      "questionId": "q-gyn-pmb"
+    },
+    {
+      "type": "pearl",
+      "id": "b-gyn-endo-pearl",
+      "content": [
+        {
+          "text": "Endometrial cancer bleeds early, so most are found at stage I and cured by surgery; ovarian cancer is silent, so most are found at stage III.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gyn-lynch",
+      "questionId": "q-gyn-lynch"
+    },
+    {
+      "type": "summary",
+      "id": "b-gyn-summary",
+      "points": [
+        {
+          "id": "p-hpv",
+          "text": [
+            {
+              "text": "Persistent high-risk HPV causes cervical cancer; 16 and 18 cause about 70%."
+            }
+          ]
+        },
+        {
+          "id": "p-india",
+          "text": [
+            {
+              "text": "India: second commonest cancer in women, about 1.27 lakh cases a year, mostly stage III or later."
+            }
+          ]
+        },
+        {
+          "id": "p-figo",
+          "text": [
+            {
+              "text": "FIGO 2018: any node is IIIC. Radical hysterectomy open (LACC); IB3 to IVA: cisplatin chemoradiation with brachytherapy."
+            }
+          ]
+        },
+        {
+          "id": "p-visible",
+          "text": [
+            {
+              "text": "A visible cervical lesion is biopsied, not screened."
+            }
+          ]
+        },
+        {
+          "id": "p-vaccine",
+          "text": [
+            {
+              "text": "HPV vaccine: before debut; WHO 2022 single dose 9 to 20; Cervavac is Indian; national programme from February 2026, one dose for girls of 14."
+            }
+          ]
+        },
+        {
+          "id": "p-who",
+          "text": [
+            {
+              "text": "WHO 2021: HPV DNA from 30, every 5 to 10 years (HIV: from 25, every 3 to 5); screen, triage, treat; 90-70-90."
+            }
+          ]
+        },
+        {
+          "id": "p-npncd",
+          "text": [
+            {
+              "text": "NP-NCD: VIA every 5 years, 30 to 65; VIA-positive women referred for colposcopy and treatment."
+            }
+          ]
+        },
+        {
+          "id": "p-ovary",
+          "text": [
+            {
+              "text": "Ovary: high-grade serous from the tube; BRCA1 about 40%; OCP and salpingectomy protect; test BRCA in all."
+            }
+          ]
+        },
+        {
+          "id": "p-ca125",
+          "text": [
+            {
+              "text": "CA-125 is non-specific (TB peritonitis, endometriosis) and is for follow-up; no screening benefit."
+            }
+          ]
+        },
+        {
+          "id": "p-parp",
+          "text": [
+            {
+              "text": "Cytoreduction to no residual plus carboplatin-paclitaxel; PARP maintenance in BRCA or HRD."
+            }
+          ]
+        },
+        {
+          "id": "p-endo",
+          "text": [
+            {
+              "text": "Postmenopausal bleeding: TVS, over 4 mm or persistent bleeding means biopsy; test every tumour for MMR."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gyn-visible",
+      "stem": "A 45-year-old woman has 3 months of postcoital bleeding. On speculum examination there is a 2 cm friable growth on the anterior lip of the cervix. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pap smear and review the report"
+        },
+        {
+          "key": "B",
+          "text": "VIA with same-visit thermal ablation"
+        },
+        {
+          "key": "C",
+          "text": "Punch biopsy of the growth"
+        },
+        {
+          "key": "D",
+          "text": "HPV DNA test"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A smear is the test people link with cervical cancer, but a smear of a necrotic growth can show only inflammation and falsely reassure.",
+          "B": "Screen-and-treat suits a normal-looking cervix; ablating a possible cancer undertreats it and destroys the tissue needed for diagnosis.",
+          "D": "HPV testing is a screening test for women without symptoms; it does not tell you whether this growth is cancer."
+        },
+        "whyRight": "**A visible lesion is biopsied directly.** Screening tests (cytology, VIA, HPV) are for women with no symptoms and a normal-looking cervix. Biopsy, then stage with examination and MRI.",
+        "memoryCues": [
+          "See a growth: biopsy it."
+        ],
+        "allOptions": {
+          "A": "Can be falsely negative.",
+          "B": "Never ablate a suspicious lesion.",
+          "C": "Correct.",
+          "D": "Screening, not diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Gynecologic Malignancies"
+          },
+          {
+            "source": "WHO guideline for screening and treatment of cervical pre-cancer lesions, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cervix",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-gyn-cx-present"
+      ]
+    },
+    {
+      "id": "q-gyn-iiic",
+      "stem": "A woman has a 3 cm cervical squamous cancer confined to the cervix. MRI and PET-CT show a 2 cm pelvic lymph node. What is her FIGO 2018 stage and usual treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IB2; radical hysterectomy"
+        },
+        {
+          "key": "B",
+          "text": "IIIC1; concurrent cisplatin chemoradiation with brachytherapy"
+        },
+        {
+          "key": "C",
+          "text": "IIB; laparoscopic radical hysterectomy"
+        },
+        {
+          "key": "D",
+          "text": "IVB; palliative chemotherapy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The tumour alone is IB2 and would suit surgery. FIGO 2018 lets imaging upstage: a pelvic node makes it IIIC1.",
+          "C": "IIB means parametrial spread, which she does not have; and laparoscopic radical hysterectomy had worse survival in the LACC trial.",
+          "D": "Pelvic nodes are regional, not distant, disease."
+        },
+        "whyRight": "In FIGO 2018, **any pelvic node is IIIC1 and any para-aortic node IIIC2**, whatever the tumour size. Treatment is **cisplatin chemoradiation with brachytherapy**.",
+        "memoryCues": [
+          "Node anywhere in the pelvis: IIIC1."
+        ],
+        "allOptions": {
+          "A": "Ignores the node.",
+          "B": "Correct.",
+          "C": "Wrong stage and route.",
+          "D": "Not distant."
+        },
+        "references": [
+          {
+            "source": "FIGO staging of cancer of the cervix uteri, 2018"
+          },
+          {
+            "source": "NCCN Guidelines: Cervical Cancer, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cervix",
+        "staging"
+      ],
+      "teaches": [
+        "b-gyn-cx-rx",
+        "b-gyn-cx-stage"
+      ]
+    },
+    {
+      "id": "q-gyn-vaccine",
+      "stem": "Which statement about HPV vaccination is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It treats existing CIN and is offered after an abnormal smear"
+        },
+        {
+          "key": "B",
+          "text": "WHO 2022 accepts a single dose for girls and young women aged 9 to 20"
+        },
+        {
+          "key": "C",
+          "text": "Vaccinated women no longer need screening"
+        },
+        {
+          "key": "D",
+          "text": "Cervavac is a nonavalent vaccine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Vaccines are sometimes given after treatment for CIN, which makes it look like therapy. They prevent new infection; they do not clear an existing one.",
+          "C": "Vaccines cover most but not all high-risk types and many women were infected before vaccination, so screening continues.",
+          "D": "Cervavac is quadrivalent (6, 11, 16, 18); the nonavalent vaccine is a different, imported product."
+        },
+        "whyRight": "In 2022 **WHO endorsed a single dose** for those aged 9 to 20, with at least two doses for the immunocompromised. Vaccines **prevent** infection and work best before sexual debut.",
+        "memoryCues": [
+          "One dose, before debut, prevents."
+        ],
+        "allOptions": {
+          "A": "Prevents, does not treat.",
+          "B": "Correct.",
+          "C": "Screening continues.",
+          "D": "Quadrivalent."
+        },
+        "references": [
+          {
+            "source": "WHO position paper on HPV vaccines, 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hpv-vaccine"
+      ],
+      "teaches": [
+        "b-gyn-vaccine"
+      ]
+    },
+    {
+      "id": "q-gyn-who",
+      "stem": "Under WHO 2021, what is the preferred cervical screening approach for a woman of 32 without HIV?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cytology every year from 21"
+        },
+        {
+          "key": "B",
+          "text": "HPV DNA test from 30, repeated every 5 to 10 years"
+        },
+        {
+          "key": "C",
+          "text": "VIA every year from 25"
+        },
+        {
+          "key": "D",
+          "text": "Colposcopy every 3 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Yearly smears from 21 were once routine in high-income countries. WHO now prefers HPV DNA testing from 30, at long intervals.",
+          "C": "VIA is used in India and allowed by WHO where HPV testing is unavailable, but it is not preferred, and not yearly.",
+          "D": "Colposcopy is a triage and diagnostic step, not a screening test."
+        },
+        "whyRight": "WHO 2021: **HPV DNA as the primary test from 30, every 5 to 10 years**; in women living with HIV from 25, every 3 to 5 years.",
+        "memoryCues": [
+          "HPV at 30, then 5 to 10 years."
+        ],
+        "allOptions": {
+          "A": "Outdated.",
+          "B": "Correct.",
+          "C": "Not preferred; wrong interval.",
+          "D": "Not screening."
+        },
+        "references": [
+          {
+            "source": "WHO guideline for screening and treatment of cervical pre-cancer lesions, 2nd edition, 2021"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "screening"
+      ],
+      "teaches": [
+        "b-gyn-screen-table"
+      ]
+    },
+    {
+      "id": "q-gyn-germ",
+      "stem": "A 19-year-old has a rapidly growing 12 cm solid pelvic mass. Serum AFP is very high; hCG is normal. What is the likeliest tumour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High-grade serous carcinoma"
+        },
+        {
+          "key": "B",
+          "text": "Yolk sac tumour"
+        },
+        {
+          "key": "C",
+          "text": "Dysgerminoma"
+        },
+        {
+          "key": "D",
+          "text": "Granulosa cell tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the commonest ovarian cancer overall, which makes it a default guess. It occurs in older women and is marked by CA-125, not AFP.",
+          "C": "Dysgerminoma is the commonest germ cell tumour in young women, but its marker is LDH, not AFP.",
+          "D": "Granulosa cell tumours make oestrogen and inhibin, not AFP."
+        },
+        "whyRight": "A young woman with a solid mass and a **high AFP** has a **yolk sac (endodermal sinus) tumour**. Germ cell tumours are very chemosensitive (BEP), and fertility-sparing surgery is usual.",
+        "memoryCues": [
+          "AFP: yolk sac. LDH: dysgerminoma. hCG: choriocarcinoma. Inhibin: granulosa."
+        ],
+        "allOptions": {
+          "A": "Older women; CA-125.",
+          "B": "Correct.",
+          "C": "LDH.",
+          "D": "Inhibin, oestrogen."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Gynecologic Malignancies"
+          },
+          {
+            "source": "NCCN Guidelines: Ovarian Cancer, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ovary",
+        "germ-cell"
+      ],
+      "teaches": [
+        "b-gyn-ov-types"
+      ]
+    },
+    {
+      "id": "q-gyn-ca125",
+      "stem": "A 28-year-old woman from rural Bihar has 2 months of fever, weight loss and abdominal distension. Ultrasound shows ascites and thickened peritoneum with adnexal fullness; CA-125 is 640 U/mL. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Staging laparotomy and cytoreductive surgery"
+        },
+        {
+          "key": "B",
+          "text": "Ascitic fluid analysis with ADA and laparoscopic peritoneal biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Start carboplatin and paclitaxel"
+        },
+        {
+          "key": "D",
+          "text": "Repeat CA-125 in 3 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ascites, a pelvic fullness and a CA-125 over 600 look like advanced ovarian cancer. But fever and weight loss in a young woman in India fit tuberculous peritonitis, which raises CA-125 just as high.",
+          "C": "Chemotherapy without tissue risks treating TB with cytotoxics.",
+          "D": "Waiting leaves a treatable disease untreated."
+        },
+        "whyRight": "**CA-125 rises with any peritoneal irritation**, including **tuberculous peritonitis**. Get tissue first: ascitic ADA and cytology, and laparoscopy with peritoneal biopsy for histology and mycobacterial culture.",
+        "memoryCues": [
+          "CA-125 is a peritoneum marker, not a cancer marker.",
+          "Young woman, fever, ascites: think TB."
+        ],
+        "allOptions": {
+          "A": "Radical surgery without a diagnosis.",
+          "B": "Correct.",
+          "C": "No tissue diagnosis.",
+          "D": "Delays diagnosis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Gynecologic Malignancies"
+          },
+          {
+            "source": "NTEP Training Modules 2021 (extrapulmonary TB)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ovary",
+        "ca125",
+        "tb"
+      ],
+      "teaches": [
+        "b-gyn-ca125-trap"
+      ]
+    },
+    {
+      "id": "q-gyn-parp",
+      "stem": "A 52-year-old woman with stage IIIC high-grade serous ovarian cancer has had complete cytoreduction and six cycles of carboplatin and paclitaxel, with complete response. Germline testing shows a BRCA1 mutation. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation only"
+        },
+        {
+          "key": "B",
+          "text": "Maintenance olaparib"
+        },
+        {
+          "key": "C",
+          "text": "Six more cycles of carboplatin"
+        },
+        {
+          "key": "D",
+          "text": "Tamoxifen"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A complete response feels like the end of treatment, but most advanced ovarian cancers relapse; maintenance changes that for BRCA carriers.",
+          "C": "More platinum adds toxicity without benefit once a complete response is achieved.",
+          "D": "Hormonal therapy has a small role in low-grade serous disease, not here."
+        },
+        "whyRight": "In **BRCA-mutated** advanced ovarian cancer after response to platinum, **PARP inhibitor maintenance** (olaparib, SOLO-1) greatly prolongs progression-free survival, with long-term remissions. The mechanism is **synthetic lethality**.",
+        "memoryCues": [
+          "BRCA plus platinum response: PARP maintenance."
+        ],
+        "allOptions": {
+          "A": "Misses a major benefit.",
+          "B": "Correct.",
+          "C": "No benefit.",
+          "D": "Wrong disease."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Gynecologic Malignancies"
+          },
+          {
+            "source": "Moore K et al. N Engl J Med 2018;379:2495-505 (SOLO-1)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ovary",
+        "parp",
+        "brca"
+      ],
+      "teaches": [
+        "b-gyn-ov-rx",
+        "b-gyn-ov-risk"
+      ]
+    },
+    {
+      "id": "q-gyn-pmb",
+      "stem": "A 58-year-old woman, BMI 34 with diabetes, has had two episodes of postmenopausal spotting. Transvaginal ultrasound shows an endometrial thickness of 9 mm. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure: spotting after menopause is common"
+        },
+        {
+          "key": "B",
+          "text": "Endometrial biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Start oestrogen-only HRT"
+        },
+        {
+          "key": "D",
+          "text": "CA-125"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Atrophy is the commonest cause of postmenopausal bleeding, so reassurance is tempting. A lining over 4 mm needs sampling.",
+          "C": "Oestrogen alone would stimulate the endometrium and raise cancer risk.",
+          "D": "CA-125 is not a diagnostic test for endometrial cancer."
+        },
+        "whyRight": "**Postmenopausal bleeding with an endometrium over 4 mm** needs an **endometrial biopsy** (pipelle or hysteroscopy). Her obesity and diabetes add to the oestrogen-driven risk.",
+        "memoryCues": [
+          "Bleeding after menopause plus over 4 mm: sample."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Harmful.",
+          "D": "Not diagnostic."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Gynecologic Malignancies"
+          },
+          {
+            "source": "ESGO-ESTRO-ESP endometrial carcinoma guidelines, 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "endometrium",
+        "pmb"
+      ],
+      "teaches": [
+        "b-gyn-pmb"
+      ]
+    },
+    {
+      "id": "q-gyn-lynch",
+      "stem": "A 44-year-old woman has endometrioid endometrial cancer. Immunohistochemistry shows loss of MSH2 and MSH6. Her father had colon cancer at 48. What does this suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lynch syndrome: refer for germline testing"
+        },
+        {
+          "key": "B",
+          "text": "BRCA1 carrier"
+        },
+        {
+          "key": "C",
+          "text": "A POLE-mutated tumour with excellent prognosis"
+        },
+        {
+          "key": "D",
+          "text": "Nothing beyond the endometrial cancer"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Inherited cancer in a woman brings BRCA to mind, but BRCA mainly drives breast and ovarian cancer, and MMR loss is not its sign.",
+          "C": "POLE is another molecular class, found by sequencing, not by loss of MMR proteins.",
+          "D": "MSH2/MSH6 loss is rarely sporadic; with a family history of early colon cancer it is a strong signal."
+        },
+        "whyRight": "Loss of **MSH2 and MSH6** with early colon cancer in a parent points to **Lynch syndrome**. Every endometrial cancer is tested for mismatch repair, and loss leads to germline testing and colonoscopy for her and her relatives.",
+        "memoryCues": [
+          "Endometrium plus colon plus MMR loss: Lynch."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong syndrome.",
+          "C": "Different class.",
+          "D": "Misses inherited risk."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Gynecologic Malignancies"
+          },
+          {
+            "source": "ESGO-ESTRO-ESP endometrial carcinoma guidelines, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "endometrium",
+        "lynch"
+      ],
+      "teaches": [
+        "b-gyn-endo-types"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gyn-1618",
+      "front": "HPV types behind about 70% of cervical cancers?",
+      "back": "16 and 18.",
+      "sourceBlockId": "b-gyn-hpv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-india",
+      "front": "Cervical cancer in India?",
+      "back": "Second commonest cancer in women; about 1.27 lakh cases and 80,000 deaths a year (GLOBOCAN 2022); mostly stage III or later.",
+      "sourceBlockId": "b-gyn-india-burden",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-visible",
+      "front": "Visible cervical growth: screen or biopsy?",
+      "back": "Biopsy. Screening tests are for a normal-looking cervix.",
+      "sourceBlockId": "b-gyn-cx-trap",
+      "kind": "auto"
+    },
+    {
+      "id": "c-gyn-iiic",
+      "front": "FIGO 2018: pelvic node in cervical cancer?",
+      "back": "Stage IIIC1 (para-aortic IIIC2), whatever the tumour size.",
+      "sourceBlockId": "b-gyn-cx-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-single",
+      "front": "WHO 2022 HPV vaccine schedule?",
+      "back": "One dose for 9 to 20; at least two for the immunocompromised.",
+      "sourceBlockId": "b-gyn-vaccine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-cervavac",
+      "front": "Cervavac?",
+      "back": "Quadrivalent (6, 11, 16, 18) HPV vaccine by the Serum Institute of India, launched 2023.",
+      "sourceBlockId": "b-gyn-vaccine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-who",
+      "front": "WHO 2021 screening?",
+      "back": "HPV DNA from 30, every 5 to 10 years; HIV: from 25, every 3 to 5 years.",
+      "sourceBlockId": "b-gyn-screen-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-gyn-ablate",
+      "front": "When is thermal ablation allowed?",
+      "back": "Whole lesion and squamocolumnar junction visible, under three quarters of the cervix, no suspicion of cancer.",
+      "sourceBlockId": "b-gyn-who2021",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-9070",
+      "front": "WHO 90-70-90?",
+      "back": "90% girls vaccinated by 15; 70% women screened by 35 and 45; 90% treated.",
+      "sourceBlockId": "b-gyn-who2021",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-tube",
+      "front": "Where does high-grade serous ovarian cancer start?",
+      "back": "Mostly in the fallopian tube (fimbria).",
+      "sourceBlockId": "b-gyn-ov-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-markers",
+      "front": "Ovarian germ cell markers?",
+      "back": "Yolk sac: AFP. Dysgerminoma: LDH. Choriocarcinoma: hCG. Granulosa (stromal): inhibin.",
+      "sourceBlockId": "b-gyn-ov-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-ca125",
+      "front": "Non-cancer causes of a high CA-125?",
+      "back": "Menstruation, pregnancy, endometriosis, fibroids, PID, cirrhosis, heart failure, TB peritonitis.",
+      "sourceBlockId": "b-gyn-ca125-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-parp",
+      "front": "Why do PARP inhibitors work in BRCA tumours?",
+      "back": "Synthetic lethality: the cell has lost homologous recombination, and PARP blockade removes the backup repair.",
+      "sourceBlockId": "b-gyn-ov-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-brca",
+      "front": "Ovarian cancer and BRCA testing?",
+      "back": "Every epithelial ovarian cancer: germline BRCA test.",
+      "sourceBlockId": "b-gyn-ov-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-gyn-pmb",
+      "front": "Postmenopausal bleeding: endometrial thickness cut-off?",
+      "back": "4 mm or less: cancer unlikely. Over 4 mm or persistent bleeding: biopsy.",
+      "sourceBlockId": "b-gyn-pmb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-oestrogen",
+      "front": "Risk factors for endometrioid endometrial cancer?",
+      "back": "Unopposed oestrogen: obesity, nulliparity, PCOS, late menopause, diabetes, tamoxifen, oestrogen-only HRT; Lynch.",
+      "sourceBlockId": "b-gyn-endo-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-mmr",
+      "front": "Why test every endometrial cancer for mismatch repair?",
+      "back": "To find Lynch syndrome and choose immunotherapy in advanced disease.",
+      "sourceBlockId": "b-gyn-endo-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gyn-stage",
+      "front": "Why is endometrial cancer usually found early, ovarian late?",
+      "back": "Endometrial bleeds early; ovarian is silent until ascites.",
+      "sourceBlockId": "b-gyn-endo-pearl",
+      "kind": "auto"
+    }
+  ]
+}

@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "enterococ-vre-endocarditis",
+    "title": "Enterococci: ampicillin, endocarditis and VRE",
+    "book": "harrisons-21e",
+    "chapter": 149,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ],
+    "aliases": [
+      "Enterococcus faecalis",
+      "Enterococcus faecium",
+      "VRE",
+      "Vancomycin-resistant enterococci",
+      "Enterococcal endocarditis",
+      "High-level aminoglycoside resistance",
+      "Ampicillin plus ceftriaxone"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1197,
+      "to": 1202
+    },
+    "guidelines": [
+      "ESC 2023 guidelines for the management of endocarditis",
+      "AHA 2015 scientific statement on infective endocarditis in adults",
+      "IDSA 2009 guideline on catheter-associated urinary tract infection",
+      "ICMR Antimicrobial Resistance Surveillance Network annual report 2024"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-ent-ceph",
+    "q-ent-vre"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ent-bugs",
+      "level": 1,
+      "text": "Two species, and the drugs they ignore",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-ent-intro",
+      "content": [
+        {
+          "text": "Enterococci are gut commensals that turn into hospital pathogens. They are "
+        },
+        {
+          "text": "gram-positive cocci in pairs and short chains",
+          "bold": true
+        },
+        {
+          "text": ", hardy enough to survive on bed rails and in bile and salt. Two species matter: "
+        },
+        {
+          "text": "E. faecalis",
+          "bold": true
+        },
+        {
+          "text": ", the common one, and "
+        },
+        {
+          "text": "E. faecium",
+          "bold": true
+        },
+        {
+          "text": ", the resistant one. They cause urinary infection, bacteraemia, endocarditis and mixed abdominal infection, mostly in older, sicker patients who have had antibiotics. Streptococci and the wider endocarditis workup are in \"Treating and preventing infective endocarditis\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-species",
+      "caption": "E. faecalis and E. faecium",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "E. faecalis",
+        "E. faecium"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Share of clinical isolates"
+              }
+            ],
+            [
+              {
+                "text": "Most",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fewer worldwide; in Indian surveillance now about as common, especially in ICUs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Ampicillin"
+              }
+            ],
+            [
+              {
+                "text": "Usually susceptible",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Usually resistant",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Vancomycin"
+              }
+            ],
+            [
+              {
+                "text": "Usually susceptible"
+              }
+            ],
+            [
+              {
+                "text": "Most VRE are E. faecium",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Endocarditis"
+              }
+            ],
+            [
+              {
+                "text": "The usual enterococcal cause",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Uncommon"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-intrinsic",
+      "content": [
+        {
+          "text": "No cephalosporin treats an enterococcus.",
+          "bold": true
+        },
+        {
+          "text": " Their penicillin-binding proteins ignore cephalosporins, and they are also intrinsically resistant to clindamycin and to low-level aminoglycoside on its own. This is why enterococci break through in patients on ceftriaxone or cefoperazone."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ent-break-trap",
+      "title": "Where people go wrong: escalating the cephalosporin",
+      "content": [
+        {
+          "text": "A patient on ceftriaxone for 5 days spikes a fever with gram-positive cocci in chains in the urine and blood. The ceftriaxone is changed to cefepime. "
+        },
+        {
+          "text": "Enterococci were selected by the cephalosporin and are untouched by any other one.",
+          "bold": true
+        },
+        {
+          "text": " Add ampicillin, or vancomycin if ampicillin-resistant, while the culture is speciated."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-ceph",
+      "questionId": "q-ent-ceph"
+    },
+    {
+      "type": "heading",
+      "id": "h-ent-disease",
+      "level": 1,
+      "text": "Where enterococci cause disease",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-ent-sites",
+      "caption": "Common enterococcal infections",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Usual setting",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Urinary tract",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Catheter, instrumentation, prostate disease"
+              }
+            ],
+            [
+              {
+                "text": "Commonest infection; much is colonisation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Bacteraemia",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lines, urinary or biliary source, ICU, neutropenia"
+              }
+            ],
+            [
+              {
+                "text": "Look for a source and for endocarditis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Endocarditis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Older men after urinary or bowel procedures",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Subacute course; native or prosthetic valve"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Intra-abdominal and wound"
+              }
+            ],
+            [
+              {
+                "text": "Usually mixed with gut flora"
+              }
+            ],
+            [
+              {
+                "text": "Matters after surgery, in the immunosuppressed, or when isolated alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            [
+              {
+                "text": "Neonatal"
+              }
+            ],
+            [
+              {
+                "text": "Preterm, line-dependent babies"
+              }
+            ],
+            [
+              {
+                "text": "Sepsis, sometimes meningitis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-colon",
+      "content": [
+        {
+          "text": "E. faecalis endocarditis without an obvious urinary source: look at the colon.",
+          "bold": true
+        },
+        {
+          "text": " An association with colorectal adenoma and cancer is described, and many experts advise colonoscopy in these patients, as for Streptococcus gallolyticus."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ent-colonise",
+      "content": [
+        {
+          "text": "Growing an enterococcus is not the same as infection.",
+          "bold": true
+        },
+        {
+          "text": " Enterococci in the urine of a catheterised patient without fever or urinary symptoms are "
+        },
+        {
+          "text": "asymptomatic bacteriuria",
+          "bold": true
+        },
+        {
+          "text": ": change or remove the catheter and do not treat. In community-acquired abdominal infection, routine enterococcal cover is not needed. Cover them when the infection is hospital-acquired, the patient is immunosuppressed or has a prosthetic valve, or blood cultures grow them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-colon",
+      "questionId": "q-ent-colon"
+    },
+    {
+      "type": "heading",
+      "id": "h-ent-treat",
+      "level": 1,
+      "text": "Treating ampicillin-susceptible infection and endocarditis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ent-faecalis",
+      "content": [
+        {
+          "text": "For most E. faecalis infections "
+        },
+        {
+          "text": "ampicillin (or amoxicillin) is the drug of choice",
+          "bold": true
+        },
+        {
+          "text": "; it beats vancomycin. Uncomplicated cystitis responds to "
+        },
+        {
+          "text": "amoxicillin, nitrofurantoin or fosfomycin",
+          "bold": true
+        },
+        {
+          "text": ". Use vancomycin when ampicillin resistance or a true penicillin allergy rules ampicillin out. Remove infected lines and catheters."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-ie",
+      "caption": "E. faecalis endocarditis: the regimens",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "When",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Ampicillin 2 g IV 4-hourly plus ceftriaxone 2 g IV 12-hourly, 6 weeks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Usual first choice",
+                "bold": true
+              },
+              {
+                "text": "; essential if high-level aminoglycoside resistance"
+              }
+            ],
+            [
+              {
+                "text": "No nephrotoxicity; double beta-lactam synergy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Ampicillin plus gentamicin"
+              }
+            ],
+            [
+              {
+                "text": "Gentamicin-susceptible strain, good kidneys"
+              }
+            ],
+            [
+              {
+                "text": "Gentamicin often limited to 2 weeks; watch creatinine and hearing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Vancomycin plus gentamicin, 6 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Severe penicillin allergy (consider desensitisation)"
+              }
+            ],
+            [
+              {
+                "text": "Most nephrotoxic option"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-hlar",
+      "content": [
+        {
+          "text": "Ampicillin alone only stops enterococci; killing them on a valve needs synergy.",
+          "bold": true
+        },
+        {
+          "text": " Gentamicin gives synergy only if the lab reports "
+        },
+        {
+          "text": "no high-level aminoglycoside resistance",
+          "bold": true
+        },
+        {
+          "text": ". Ceftriaxone gives synergy whatever the aminoglycoside result, by binding the penicillin-binding proteins ampicillin leaves free."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-ie",
+      "questionId": "q-ent-ie"
+    },
+    {
+      "type": "heading",
+      "id": "h-ent-vre",
+      "level": 1,
+      "text": "VRE: daptomycin, linezolid and what not to treat",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ent-vre-text",
+      "content": [
+        {
+          "text": "Vancomycin-resistant enterococci",
+          "bold": true
+        },
+        {
+          "text": " carry van genes (vanA, vanB) that change the cell-wall target. Most are "
+        },
+        {
+          "text": "E. faecium",
+          "bold": true
+        },
+        {
+          "text": ", and most are also ampicillin-resistant. Risk factors are long ICU stays, prior vancomycin or cephalosporins, dialysis, transplant and haematological cancer. VRE spreads on hands and surfaces, so "
+        },
+        {
+          "text": "contact precautions",
+          "bold": true
+        },
+        {
+          "text": " matter as much as the drug."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-vre-table",
+      "caption": "Drugs for VRE",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Use it for",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Linezolid",
+                "bold": true
+              },
+              {
+                "text": " 600 mg 12-hourly, IV or oral"
+              }
+            ],
+            [
+              {
+                "text": "Bacteraemia, pneumonia, soft tissue; switches to oral"
+              }
+            ],
+            [
+              {
+                "text": "Marrow suppression after about 2 weeks",
+                "bold": true
+              },
+              {
+                "text": ", serotonin syndrome with SSRIs, neuropathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Daptomycin",
+                "bold": true
+              },
+              {
+                "text": " at high dose (8 to 12 mg/kg daily)"
+              }
+            ],
+            [
+              {
+                "text": "Bacteraemia and endocarditis",
+                "bold": true
+              },
+              {
+                "text": "; bactericidal"
+              }
+            ],
+            [
+              {
+                "text": "Not for pneumonia",
+                "bold": true
+              },
+              {
+                "text": " (surfactant inactivates it); weekly CK, eosinophilic pneumonia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Nitrofurantoin or fosfomycin"
+              }
+            ],
+            [
+              {
+                "text": "VRE cystitis only",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Poor tissue and blood levels"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "Tigecycline"
+              }
+            ],
+            [
+              {
+                "text": "Mixed abdominal infection"
+              }
+            ],
+            [
+              {
+                "text": "Low blood levels: avoid for bacteraemia"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-vre-pearl",
+      "content": [
+        {
+          "text": "For VRE in the blood, think daptomycin at high dose; for VRE in the lung, think linezolid.",
+          "bold": true
+        },
+        {
+          "text": " For VRE endocarditis ESC 2023 advises daptomycin 10 to 12 mg/kg, always combined with ampicillin, ertapenem, ceftaroline or fosfomycin to prevent daptomycin resistance; get infectious-disease advice."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-vre",
+      "questionId": "q-ent-vre"
+    },
+    {
+      "type": "india",
+      "id": "b-ent-india",
+      "content": [
+        {
+          "text": "Indian surveillance shows enterococci as a common cause of urinary and bloodstream infection in hospitals. "
+        },
+        {
+          "text": "High-level gentamicin resistance is common",
+          "bold": true
+        },
+        {
+          "text": ", so the gentamicin result must be checked before relying on ampicillin plus gentamicin, and "
+        },
+        {
+          "text": "ampicillin plus ceftriaxone is the practical choice",
+          "bold": true
+        },
+        {
+          "text": " for E. faecalis endocarditis. "
+        },
+        {
+          "text": "About a third of E. faecium are vancomycin-resistant (34% in 2024)",
+          "bold": true
+        },
+        {
+          "text": " in the ICMR network. Linezolid is cheap and oral, and its overuse is already producing linezolid-resistant enterococci; keep it for proven need."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Research and Surveillance Network, annual report 2024",
+        "ICMR Treatment guidelines for antimicrobial use in common syndromes, 2022"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-asb",
+      "questionId": "q-ent-asb"
+    },
+    {
+      "type": "summary",
+      "id": "b-ent-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "E. faecalis: common, ampicillin-susceptible, causes endocarditis. E. faecium: ampicillin-resistant, most VRE."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "No cephalosporin covers enterococci",
+              "bold": true
+            },
+            {
+              "text": "; they break through on ceftriaxone."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Enterococci in a catheter urine without symptoms: remove or change the catheter, do not treat."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "E. faecalis endocarditis: "
+            },
+            {
+              "text": "ampicillin plus ceftriaxone for 6 weeks",
+              "bold": true
+            },
+            {
+              "text": "; gentamicin only if no high-level resistance. Look at the colon."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "VRE: "
+            },
+            {
+              "text": "high-dose daptomycin for bacteraemia",
+              "bold": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "linezolid for pneumonia",
+              "bold": true
+            },
+            {
+              "text": ", nitrofurantoin or fosfomycin for cystitis; contact precautions."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ent-ceph",
+      "stem": "A 70-year-old woman has been on ceftriaxone for 6 days for pyelonephritis. She becomes febrile again. Urine and blood grow gram-positive cocci in pairs and short chains. What is the best change while the organism is identified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch ceftriaxone to cefepime"
+        },
+        {
+          "key": "B",
+          "text": "Add ampicillin, or vancomycin if the unit's enterococci are ampicillin-resistant"
+        },
+        {
+          "key": "C",
+          "text": "Add clindamycin"
+        },
+        {
+          "key": "D",
+          "text": "Add gentamicin alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A broader cephalosporin feels like escalation, but enterococci are intrinsically resistant to all cephalosporins.",
+          "C": "Clindamycin covers many gram-positive cocci, but enterococci are intrinsically resistant to it.",
+          "D": "Gentamicin works against enterococci only as a synergy partner; alone it has low-level activity."
+        },
+        "whyRight": "Gram-positive cocci in pairs and chains breaking through a cephalosporin are **enterococci until proved otherwise**. **No cephalosporin covers them.** Add **ampicillin**, or **vancomycin** where ampicillin resistance is likely, and narrow when the species and susceptibilities return.",
+        "memoryCues": [
+          "On a cephalosporin and new gram-positive cocci in chains: think enterococcus."
+        ],
+        "allOptions": {
+          "A": "Still a cephalosporin.",
+          "B": "Correct.",
+          "C": "Intrinsic resistance.",
+          "D": "Not alone."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Enterococcal Infections"
+          },
+          {
+            "source": "ICMR Treatment guidelines for antimicrobial use in common syndromes, 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "enterococcus",
+        "resistance"
+      ],
+      "teaches": [
+        "b-ent-intrinsic",
+        "b-ent-species"
+      ]
+    },
+    {
+      "id": "q-ent-colon",
+      "stem": "A 68-year-old man has 6 weeks of fever and weight loss. Three blood cultures grow Enterococcus faecalis and echocardiography shows an aortic valve vegetation. He has no urinary symptoms and no recent procedure. Besides treating the endocarditis, what should be arranged?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cystoscopy"
+        },
+        {
+          "key": "B",
+          "text": "Colonoscopy"
+        },
+        {
+          "key": "C",
+          "text": "Upper GI endoscopy"
+        },
+        {
+          "key": "D",
+          "text": "Dental extraction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The urinary tract is the classic portal for enterococci, which makes cystoscopy tempting, but he has no urinary symptoms or procedure.",
+          "C": "Endoscopy is reasonable for anaemia, but the described link is with the colon, not the stomach.",
+          "D": "Dental sources fit viridans streptococci, not enterococci."
+        },
+        "whyRight": "E. faecalis endocarditis without an obvious source is linked to **colorectal adenoma and cancer**, and **colonoscopy** is advised by many experts, as for Streptococcus gallolyticus (the IE guidelines make no formal recommendation for E. faecalis).",
+        "memoryCues": [
+          "Bowel bugs on a valve: look in the bowel."
+        ],
+        "allOptions": {
+          "A": "No urinary clue.",
+          "B": "Correct.",
+          "C": "Wrong organ.",
+          "D": "Viridans streptococci."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Enterococcal Infections"
+          },
+          {
+            "source": "ESC 2023 guidelines for the management of endocarditis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "endocarditis",
+        "colorectal"
+      ],
+      "teaches": [
+        "b-ent-colon"
+      ]
+    },
+    {
+      "id": "q-ent-ie",
+      "stem": "A 74-year-old man with diabetes and a creatinine of 1.8 mg/dL has native mitral valve E. faecalis endocarditis. The isolate is ampicillin-susceptible and shows high-level gentamicin resistance. Which regimen is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ampicillin plus gentamicin for 4 to 6 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Ampicillin plus ceftriaxone for 6 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Vancomycin plus gentamicin for 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Ceftriaxone alone for 4 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the classic regimen, but high-level gentamicin resistance removes the synergy and his kidneys add risk.",
+          "C": "Vancomycin is for penicillin allergy; it is less active and adds nephrotoxicity, and the gentamicin still gives no synergy.",
+          "D": "Ceftriaxone works here only as a partner to ampicillin; alone it has no activity against enterococci."
+        },
+        "whyRight": "**Ampicillin plus ceftriaxone for 6 weeks** gives bactericidal synergy **regardless of aminoglycoside resistance**, without nephrotoxicity. ESC 2023 recommends it (class I) and calls it the combination of choice when there is high-level aminoglycoside resistance.",
+        "memoryCues": [
+          "Double beta-lactam: ampicillin plus ceftriaxone.",
+          "High-level gentamicin resistance: gentamicin adds nothing."
+        ],
+        "allOptions": {
+          "A": "No synergy.",
+          "B": "Correct.",
+          "C": "Allergy option.",
+          "D": "Inactive alone."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Enterococcal Infections"
+          },
+          {
+            "source": "ESC 2023 guidelines for the management of endocarditis"
+          },
+          {
+            "source": "AHA 2015 scientific statement on infective endocarditis in adults"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "endocarditis",
+        "enterococcus"
+      ],
+      "teaches": [
+        "b-ent-ie"
+      ]
+    },
+    {
+      "id": "q-ent-vre",
+      "stem": "A 55-year-old man in the ICU after liver transplant has persistent bacteraemia with vancomycin-resistant E. faecium, ampicillin-resistant. Echocardiography is normal and the central line has been removed. Which drug is the best choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Daptomycin at 8 to 12 mg/kg daily"
+        },
+        {
+          "key": "B",
+          "text": "Tigecycline"
+        },
+        {
+          "key": "C",
+          "text": "Nitrofurantoin"
+        },
+        {
+          "key": "D",
+          "text": "Ceftriaxone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tigecycline is active against VRE, but its blood levels are low, so it is a poor choice for bacteraemia.",
+          "C": "Nitrofurantoin is active against VRE, but only reaches useful levels in the bladder.",
+          "D": "No cephalosporin covers enterococci."
+        },
+        "whyRight": "For **VRE bacteraemia** use **daptomycin at high dose**, which is bactericidal; **linezolid** is the alternative. Daptomycin is not used for pneumonia, where surfactant inactivates it.",
+        "memoryCues": [
+          "VRE blood: daptomycin. VRE lung: linezolid. VRE bladder: nitrofurantoin or fosfomycin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Low blood levels.",
+          "C": "Bladder only.",
+          "D": "Intrinsic resistance."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Enterococcal Infections"
+          },
+          {
+            "source": "Britt NS et al. Clin Infect Dis 2015: linezolid vs daptomycin in VRE bloodstream infection"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vre",
+        "daptomycin"
+      ],
+      "teaches": [
+        "b-ent-vre-table"
+      ]
+    },
+    {
+      "id": "q-ent-asb",
+      "stem": "An 80-year-old woman with a long-term urinary catheter has a routine urine culture growing more than 100,000 CFU/mL of vancomycin-resistant Enterococcus faecium. She has no fever, no new confusion and no flank pain. What is the right action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start linezolid for 7 days"
+        },
+        {
+          "key": "B",
+          "text": "Start nitrofurantoin for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "Change the catheter, review whether it is needed, and do not treat"
+        },
+        {
+          "key": "D",
+          "text": "Start daptomycin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "VRE sounds dangerous and linezolid is active, but she has no infection, and treating colonisation breeds resistance and marrow toxicity.",
+          "B": "Nitrofurantoin is the right drug for VRE cystitis, but she has no cystitis.",
+          "D": "Daptomycin is for VRE bacteraemia, not colonised urine."
+        },
+        "whyRight": "Enterococci in catheter urine without symptoms is **asymptomatic bacteriuria**. **Do not treat**; change or remove the catheter and keep contact precautions for VRE.",
+        "memoryCues": [
+          "A culture is not a diagnosis: treat the patient, not the urine."
+        ],
+        "allOptions": {
+          "A": "Overtreatment.",
+          "B": "No cystitis.",
+          "C": "Correct.",
+          "D": "Wrong setting."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Enterococcal Infections"
+          },
+          {
+            "source": "IDSA 2009 guideline on catheter-associated urinary tract infection"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asymptomatic-bacteriuria",
+        "stewardship"
+      ],
+      "teaches": [
+        "b-ent-colonise"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ent-species",
+      "front": "E. faecalis vs E. faecium: which is ampicillin-resistant and which causes most VRE?",
+      "back": "E. faecium on both counts. E. faecalis is the commoner, usually ampicillin-susceptible, and the usual endocarditis cause.",
+      "sourceBlockId": "b-ent-species",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-ceph",
+      "front": "Do cephalosporins cover enterococci?",
+      "back": "No, never. Enterococci break through on ceftriaxone; they also resist clindamycin.",
+      "sourceBlockId": "b-ent-intrinsic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-ie-who",
+      "front": "Typical patient with enterococcal endocarditis?",
+      "back": "An older man after a urinary or bowel procedure; subacute course.",
+      "sourceBlockId": "b-ent-sites",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-colon",
+      "front": "E. faecalis endocarditis with no clear source: which test?",
+      "back": "Colonoscopy, for colorectal adenoma or cancer.",
+      "sourceBlockId": "b-ent-colon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-asb",
+      "front": "Enterococci in catheter urine, no symptoms: treat?",
+      "back": "No. Asymptomatic bacteriuria: change or remove the catheter.",
+      "sourceBlockId": "b-ent-colonise",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-drug",
+      "front": "Drug of choice for ampicillin-susceptible E. faecalis?",
+      "back": "Ampicillin or amoxicillin; better than vancomycin.",
+      "sourceBlockId": "b-ent-faecalis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-ie",
+      "front": "First-choice regimen for E. faecalis endocarditis?",
+      "back": "Ampicillin 2 g 4-hourly plus ceftriaxone 2 g 12-hourly IV for 6 weeks.",
+      "sourceBlockId": "b-ent-ie",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-hlar",
+      "front": "What does high-level aminoglycoside resistance mean for treatment?",
+      "back": "Gentamicin gives no synergy; use ampicillin plus ceftriaxone.",
+      "sourceBlockId": "b-ent-hlar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-vre",
+      "front": "VRE bacteraemia vs VRE pneumonia vs VRE cystitis: drugs?",
+      "back": "Bacteraemia: high-dose daptomycin. Pneumonia: linezolid. Cystitis: nitrofurantoin or fosfomycin.",
+      "sourceBlockId": "b-ent-vre-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-linezolid",
+      "front": "Main toxicities of linezolid?",
+      "back": "Marrow suppression after about 2 weeks, serotonin syndrome with SSRIs, peripheral and optic neuropathy.",
+      "sourceBlockId": "b-ent-vre-table",
+      "kind": "manual"
+    }
+  ]
+}

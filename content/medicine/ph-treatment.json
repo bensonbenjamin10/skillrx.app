@@ -1,0 +1,1752 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ph-treatment",
+    "title": "Pulmonary hypertension: risk, treatment and CTEPH",
+    "book": "harrisons-21e",
+    "chapter": 283,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "PAH treatment",
+      "Sotatercept",
+      "Sildenafil in pulmonary hypertension",
+      "Bosentan",
+      "Riociguat",
+      "Pulmonary endarterectomy",
+      "Balloon pulmonary angioplasty",
+      "CTEPH",
+      "High-altitude pulmonary oedema"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2121,
+      "to": 2130
+    },
+    "guidelines": [
+      "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension",
+      "7th World Symposium on Pulmonary Hypertension 2024: treatment algorithm for PAH (Eur Respir J 2024)",
+      "7th World Symposium on Pulmonary Hypertension 2024: risk stratification and treatment goals (Eur Respir J 2024)",
+      "Hoeper MM et al, Phase 3 trial of sotatercept for PAH (STELLAR), NEJM 2023",
+      "Humbert M et al, Sotatercept in patients with PAH at high risk of death (ZENITH), NEJM 2025",
+      "ESC 2019 Guidelines on acute pulmonary embolism",
+      "Wilderness Medical Society guidelines on acute altitude illness, 2024 update"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T12:00:00Z"
+  },
+  "warmup": [
+    "q-pht-combo",
+    "q-pht-cteph-dx"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pht-risk",
+      "level": 1,
+      "text": "Risk: the number that drives treatment",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pht-goal",
+      "content": [
+        {
+          "text": "Treatment in PAH is steered by "
+        },
+        {
+          "text": "risk",
+          "bold": true
+        },
+        {
+          "text": ": the estimated chance of dying within a year. Risk is scored at diagnosis, when the full catheter data are to hand, with "
+        },
+        {
+          "text": "three strata",
+          "bold": true
+        },
+        {
+          "text": ", and again every 3 to 6 months on treatment with a simpler "
+        },
+        {
+          "text": "four-strata",
+          "bold": true
+        },
+        {
+          "text": " score that needs only the functional class, the six-minute walk and BNP or NT-proBNP. "
+        },
+        {
+          "text": "The goal of treatment is to reach and stay at low risk.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pht-risk3-table",
+      "caption": "Risk at diagnosis: the three-strata model (ESC/ERS 2022; main variables)",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Low (1-year mortality under 5%)",
+        "Intermediate (5 to 20%)",
+        "High (over 20%)"
+      ],
+      "rows": [
+        {
+          "id": "r-rvf",
+          "cells": [
+            "Signs of right heart failure",
+            "Absent",
+            "Absent",
+            "Present"
+          ]
+        },
+        {
+          "id": "r-sync",
+          "cells": [
+            "Syncope",
+            "None",
+            "Occasional",
+            "Repeated"
+          ]
+        },
+        {
+          "id": "r-fc",
+          "cells": [
+            "WHO functional class",
+            "I or II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "id": "r-6mwd",
+          "cells": [
+            "Six-minute walk",
+            "Over 440 m",
+            "165 to 440 m",
+            "Under 165 m"
+          ]
+        },
+        {
+          "id": "r-bnp",
+          "cells": [
+            "BNP / NT-proBNP (ng/L)",
+            "Under 50 / under 300",
+            "50 to 800 / 300 to 1,100",
+            "Over 800 / over 1,100"
+          ]
+        },
+        {
+          "id": "r-rap",
+          "cells": [
+            "Right atrial pressure",
+            "Under 8 mmHg",
+            "8 to 14 mmHg",
+            "Over 14 mmHg"
+          ]
+        },
+        {
+          "id": "r-ci",
+          "cells": [
+            "Cardiac index",
+            "2.5 L/min/m2 or more",
+            "2.0 to 2.4",
+            "Under 2.0"
+          ]
+        },
+        {
+          "id": "r-svo2",
+          "cells": [
+            "Mixed venous saturation",
+            "Over 65%",
+            "60 to 65%",
+            "Under 60%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pht-risk4-table",
+      "caption": "Risk on treatment: the four-strata model (each variable scores 1 to 4; the rounded mean gives the stratum)",
+      "rowHeaders": true,
+      "columns": [
+        "Variable",
+        "Low (1)",
+        "Intermediate-low (2)",
+        "Intermediate-high (3)",
+        "High (4)"
+      ],
+      "rows": [
+        {
+          "id": "r-fc4",
+          "cells": [
+            "WHO functional class",
+            "I or II",
+            "(no class scores 2)",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "id": "r-6mwd4",
+          "cells": [
+            "Six-minute walk",
+            "Over 440 m",
+            "320 to 440 m",
+            "165 to 319 m",
+            "Under 165 m"
+          ]
+        },
+        {
+          "id": "r-bnp4",
+          "cells": [
+            "BNP (ng/L)",
+            "Under 50",
+            "50 to 199",
+            "200 to 800",
+            "Over 800"
+          ]
+        },
+        {
+          "id": "r-ntp4",
+          "cells": [
+            "NT-proBNP (ng/L)",
+            "Under 300",
+            "300 to 649",
+            "650 to 1,100",
+            "Over 1,100"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pht-risk-pearl",
+      "content": [
+        {
+          "text": "The target is low risk, not \"better\".",
+          "bold": true
+        },
+        {
+          "text": " A patient who moves from high to intermediate-high risk has improved but is still under-treated, and needs more therapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-risk",
+      "questionId": "q-pht-risk"
+    },
+    {
+      "type": "text",
+      "id": "b-pht-prognosis",
+      "content": [
+        {
+          "text": "Other markers add to the score: right atrial size, the TAPSE to systolic PA pressure ratio and a pericardial effusion on echo, right ventricular volumes and function on cardiac MRI, and a rapid tempo of symptoms. The cause matters too: PAH with "
+        },
+        {
+          "text": "systemic sclerosis",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "portal hypertension",
+          "bold": true
+        },
+        {
+          "text": " does worse, and Eisenmenger syndrome lives longer than idiopathic PAH with the same pressures. The US REVEAL 2.0 and REVEAL Lite 2 scores are alternatives to the European tables."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-highrisk",
+      "questionId": "q-pht-highrisk"
+    },
+    {
+      "type": "heading",
+      "id": "h-pht-general",
+      "level": 1,
+      "text": "General measures, and the few who need only a calcium channel blocker",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-pht-general-list",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ex",
+          "text": [
+            {
+              "text": "Supervised exercise training",
+              "bold": true
+            },
+            {
+              "text": " once on medical therapy; avoid heavy exertion that brings on symptoms."
+            }
+          ]
+        },
+        {
+          "id": "i-vacc",
+          "text": [
+            {
+              "text": "Vaccines:",
+              "bold": true
+            },
+            {
+              "text": " influenza, pneumococcal and COVID-19."
+            }
+          ]
+        },
+        {
+          "id": "i-diur",
+          "text": [
+            {
+              "text": "Diuretics",
+              "bold": true
+            },
+            {
+              "text": " for fluid retention from right heart failure."
+            }
+          ]
+        },
+        {
+          "id": "i-o2",
+          "text": [
+            {
+              "text": "Oxygen",
+              "bold": true
+            },
+            {
+              "text": " when PaO2 is repeatedly below 8 kPa (60 mmHg); in-flight oxygen for those in class III or IV or with a low PaO2."
+            }
+          ]
+        },
+        {
+          "id": "i-iron",
+          "text": [
+            {
+              "text": "Iron",
+              "bold": true
+            },
+            {
+              "text": ": check and correct iron deficiency, usually with IV iron."
+            }
+          ]
+        },
+        {
+          "id": "i-surg",
+          "text": [
+            {
+              "text": "Surgery and anaesthesia",
+              "bold": true
+            },
+            {
+              "text": " are high-risk: elective procedures at a PH centre where possible."
+            }
+          ]
+        },
+        {
+          "id": "i-psych",
+          "text": [
+            {
+              "text": "Psychological and social support",
+              "bold": true
+            },
+            {
+              "text": ", and an emergency plan for those on infusions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pht-preg-trap",
+      "title": "Where people go wrong: pregnancy in PAH",
+      "content": [
+        {
+          "text": "Pregnancy in PAH still carries a high maternal mortality, because the right ventricle cannot cope with the rise in blood volume and the swings at delivery. "
+        },
+        {
+          "text": "Women with PAH are advised against pregnancy and need reliable contraception",
+          "bold": true
+        },
+        {
+          "text": ": an intrauterine device or a combination of methods, because "
+        },
+        {
+          "text": "bosentan makes hormonal pills less reliable",
+          "bold": true
+        },
+        {
+          "text": ". Endothelin receptor antagonists and riociguat harm the fetus and need monthly pregnancy tests. If a woman becomes pregnant she is counselled at once and cared for at a PH centre."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pht-anticoag",
+      "content": [
+        {
+          "text": "Anticoagulation is not routine in PAH.",
+          "bold": true
+        },
+        {
+          "text": " The ESC/ERS 2022 guidelines make no general recommendation; it is decided case by case in idiopathic and heritable PAH, and it is given when there is another reason, such as atrial fibrillation. In "
+        },
+        {
+          "text": "CTEPH it is lifelong",
+          "bold": true
+        },
+        {
+          "text": " and not optional."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-preg",
+      "questionId": "q-pht-preg"
+    },
+    {
+      "type": "text",
+      "id": "b-pht-ccb",
+      "content": [
+        {
+          "text": "The small group of "
+        },
+        {
+          "text": "vasoreactive responders",
+          "bold": true
+        },
+        {
+          "text": " (positive test in idiopathic, heritable or drug-associated PAH) are treated with "
+        },
+        {
+          "text": "high-dose calcium channel blockers",
+          "bold": true
+        },
+        {
+          "text": ": nifedipine, diltiazem or amlodipine, built up slowly. Choose by heart rate: diltiazem for a fast resting rate, nifedipine or amlodipine for a slow one. "
+        },
+        {
+          "text": "Avoid verapamil",
+          "bold": true
+        },
+        {
+          "text": ", which depresses the heart. Re-check at 3 to 4 months, with a catheter. Only those in functional class I or II with a marked and lasting haemodynamic gain stay on a calcium channel blocker alone; the others add PAH drugs."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pht-ccb-pearl",
+      "content": [
+        {
+          "text": "A calcium channel blocker only after a positive vasoreactivity test, never as a trial.",
+          "bold": true
+        },
+        {
+          "text": " In a non-responder it lowers the systemic pressure and the blood supply to the right ventricle, and can cause collapse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-ccb",
+      "questionId": "q-pht-ccb"
+    },
+    {
+      "type": "heading",
+      "id": "h-pht-drugs",
+      "level": 1,
+      "text": "PAH drugs: four pathways, and how to combine them",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-pht-pathways-table",
+      "caption": "PAH drugs by pathway",
+      "rowHeaders": true,
+      "columns": [
+        "Pathway",
+        "Drugs",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-era",
+          "cells": [
+            "Endothelin: receptor antagonists (ERA)",
+            "Bosentan, ambrisentan, macitentan (oral)",
+            "All harm the fetus. Bosentan: liver enzymes monthly, many interactions, weakens hormonal contraception. Ambrisentan: oedema. Macitentan: anaemia."
+          ]
+        },
+        {
+          "id": "r-pde5",
+          "cells": [
+            "Nitric oxide: PDE5 inhibitors",
+            "Sildenafil, tadalafil (oral)",
+            "Headache, flushing, nosebleeds. Never with nitrates or riociguat."
+          ]
+        },
+        {
+          "id": "r-sgc",
+          "cells": [
+            "Nitric oxide: soluble guanylate cyclase stimulator",
+            "Riociguat (oral)",
+            "For PAH and for inoperable or persistent CTEPH. Hypotension; harms the fetus; never with a PDE5 inhibitor or nitrates."
+          ]
+        },
+        {
+          "id": "r-pgi",
+          "cells": [
+            "Prostacyclin",
+            "Epoprostenol (continuous IV), treprostinil (SC, IV, inhaled, oral), iloprost (inhaled), selexipag (oral IP-receptor agonist)",
+            "Jaw pain, headache, diarrhoea, flushing. With IV epoprostenol: line infection, and dangerous rebound if the infusion stops."
+          ]
+        },
+        {
+          "id": "r-act",
+          "cells": [
+            "Activin signalling inhibitor",
+            "Sotatercept (SC every 3 weeks)",
+            "Raises haemoglobin, lowers platelets; telangiectasia and bleeding (nose, gums). Check haemoglobin and platelets before the early doses."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pht-combo",
+      "content": [
+        {
+          "text": "Initial treatment depends on risk and on what else the patient has (ESC/ERS 2022). In idiopathic, heritable, drug-associated or connective tissue PAH "
+        },
+        {
+          "text": "without cardiopulmonary comorbidity",
+          "bold": true
+        },
+        {
+          "text": ": at low or intermediate risk, start "
+        },
+        {
+          "text": "two oral drugs together, an ERA and a PDE5 inhibitor",
+          "bold": true
+        },
+        {
+          "text": "; the AMBITION trial showed ambrisentan with tadalafil roughly halved clinical failure compared with either alone. At "
+        },
+        {
+          "text": "high risk",
+          "bold": true
+        },
+        {
+          "text": ", start "
+        },
+        {
+          "text": "triple therapy including IV or SC prostacyclin",
+          "bold": true
+        },
+        {
+          "text": " (epoprostenol or treprostinil) and refer early for transplant assessment. Older patients with "
+        },
+        {
+          "text": "cardiopulmonary comorbidity",
+          "bold": true
+        },
+        {
+          "text": " (obesity, hypertension, diabetes, coronary disease, or a low DLCO) start with one drug, a PDE5 inhibitor or an ERA, and drugs are added case by case."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pht-algorithm",
+      "title": "PAH: choosing and stepping up treatment (after ESC/ERS 2022 and the 7th World Symposium 2024)",
+      "nodes": [
+        {
+          "id": "n-vaso",
+          "text": "Idiopathic, heritable or drug-associated PAH: vasoreactivity test positive?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "High-dose calcium channel blocker; recheck at 3 to 4 months. Stay on it alone only if class I or II with a lasting haemodynamic gain; otherwise add PAH drugs."
+            },
+            {
+              "label": "No, or not tested",
+              "to": "n-comorb"
+            }
+          ]
+        },
+        {
+          "id": "n-comorb",
+          "text": "Cardiopulmonary comorbidity (HFpEF risk factors, low DLCO)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Start a PDE5 inhibitor or an ERA alone; add drugs case by case at a PH centre."
+            },
+            {
+              "label": "No",
+              "to": "n-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Risk at diagnosis (three strata)?",
+          "branches": [
+            {
+              "label": "Low or intermediate",
+              "to": "n-follow"
+            },
+            {
+              "label": "High",
+              "outcome": "Triple therapy: ERA plus PDE5 inhibitor plus IV or SC prostacyclin; refer for lung transplant assessment."
+            }
+          ]
+        },
+        {
+          "id": "n-follow",
+          "text": "ERA plus PDE5 inhibitor. Four-strata risk at 3 to 4 months?",
+          "branches": [
+            {
+              "label": "Low",
+              "outcome": "Continue; reassess every 3 to 6 months."
+            },
+            {
+              "label": "Intermediate-low",
+              "outcome": "Add sotatercept or an oral prostacyclin-pathway drug (selexipag), or switch the PDE5 inhibitor to riociguat."
+            },
+            {
+              "label": "Intermediate-high or high",
+              "outcome": "Add IV or SC prostacyclin, or sotatercept; at the highest risk, IV or SC prostacyclin. Refer for lung transplant assessment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-combo",
+      "questionId": "q-pht-combo"
+    },
+    {
+      "type": "text",
+      "id": "b-pht-sotatercept",
+      "content": [
+        {
+          "text": "Sotatercept",
+          "bold": true
+        },
+        {
+          "text": " is the first PAH drug aimed at the remodelling rather than the tone of the vessels. It is a fusion protein that traps activins and related growth factors, tilting the balance back towards the growth-restraining BMP signal that BMPR2 carries. In "
+        },
+        {
+          "text": "STELLAR",
+          "bold": true
+        },
+        {
+          "text": " (2023), added to background therapy, it raised the six-minute walk by about 41 m and cut death or clinical worsening by about 84%. In "
+        },
+        {
+          "text": "ZENITH",
+          "bold": true
+        },
+        {
+          "text": " (2025), in high-risk patients already on two or three drugs, it cut death, lung transplant or PAH admission by about 76%. It is given under the skin every 3 weeks, starting at 0.3 mg/kg and going up to 0.7 mg/kg, with a blood count before the early doses."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pht-pde5-trap",
+      "title": "Where people go wrong: two drugs that must never meet",
+      "content": [
+        {
+          "text": "A PDE5 inhibitor and riociguat must never be given together",
+          "bold": true
+        },
+        {
+          "text": ": both raise cyclic GMP and together cause dangerous hypotension. Stop sildenafil at least 24 hours (tadalafil 48 hours) before starting riociguat. Nor may either be given with a "
+        },
+        {
+          "text": "nitrate",
+          "bold": true
+        },
+        {
+          "text": ": a PAH patient on sildenafil with chest pain in casualty must not get sublingual GTN. And "
+        },
+        {
+          "text": "IV epoprostenol must never be stopped abruptly",
+          "bold": true
+        },
+        {
+          "text": ": its half-life is minutes, and a blocked line can cause rebound PH and death."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pht-transplant",
+      "content": [
+        {
+          "text": "When drugs fail, "
+        },
+        {
+          "text": "bilateral lung transplant",
+          "bold": true
+        },
+        {
+          "text": " (heart-lung for some complex congenital disease) is the last treatment. Refer early: at intermediate-high or high risk despite optimal therapy, because the wait can be long. "
+        },
+        {
+          "text": "Balloon atrial septostomy",
+          "bold": true
+        },
+        {
+          "text": ", a deliberate right-to-left shunt that unloads the right ventricle at the cost of some oxygen, is a bridge or palliation in experienced hands."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-riociguat",
+      "questionId": "q-pht-riociguat"
+    },
+    {
+      "type": "india",
+      "id": "b-pht-india-cost",
+      "content": [
+        {
+          "text": "In India the choice of drugs is often set by cost. "
+        },
+        {
+          "text": "Sildenafil, tadalafil, bosentan and ambrisentan are sold here as low-cost generics",
+          "bold": true
+        },
+        {
+          "text": ", and sildenafil alone is still the commonest PAH drug: in the Kerala PH registry (PRO-KERALA) only about a third of PAH patients were on any PAH drug at one year, almost all on a PDE5 inhibitor, and very few on two drugs; cost, supply and access to a catheter were the barriers. The newer oral drugs cost more. "
+        },
+        {
+          "text": "Prostacyclins are not marketed in India",
+          "bold": true
+        },
+        {
+          "text": ": inhaled iloprost has to be imported on a named-patient basis at a high monthly cost, and continuous IV epoprostenol or SC treprostinil is rarely possible, so the high-risk triple therapy of the guidelines often cannot be given. Sotatercept is approved in India (CDSCO) but is costly; check access before planning on it. Above all, "
+        },
+        {
+          "text": "insist on a right heart catheter before lifelong PAH drugs",
+          "bold": true
+        },
+        {
+          "text": ": many patients in India are started on sildenafil on an echo report alone."
+        }
+      ],
+      "sources": [
+        "Harikrishnan S et al, PH Registry of Kerala (PRO-KERALA): one-year outcomes, Indian Heart J 2022;74(1):34-39",
+        "Bobhate P et al, Inhaled iloprost add-on in advanced PAH: an Indian perspective, Natl Med J India 2022;35(6):338-43",
+        "CDSCO Subject Expert Committee (Cardiovascular), recommendations on sotatercept (MSD), 10 July 2025"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-sotatercept",
+      "questionId": "q-pht-sotatercept"
+    },
+    {
+      "type": "heading",
+      "id": "h-pht-cteph",
+      "level": 1,
+      "text": "CTEPH, and PH from the heart, the lung and altitude",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pht-cteph",
+      "content": [
+        {
+          "text": "Chronic thromboembolic PH (CTEPH)",
+          "bold": true
+        },
+        {
+          "text": " is clot that organises into fibrous webs, bands and plugs in the proximal and segmental arteries, plus a small-vessel disease in the open areas. It follows perhaps 2 to 4% of acute pulmonary emboli, but a quarter or more of patients never had a known PE. Risk factors: recurrent or large PE, antiphospholipid syndrome, splenectomy, ventriculo-atrial shunts and infected pacing leads, cancer, inflammatory bowel disease and non-O blood group. It is diagnosed after "
+        },
+        {
+          "text": "at least 3 months of proper anticoagulation",
+          "bold": true
+        },
+        {
+          "text": ": mismatched perfusion defects on V/Q, plus pre-capillary PH at catheter. CTPA and pulmonary angiography show webs, bands, abrupt narrowing and mosaic perfusion, and map the clot for surgery. The same changes without PH at rest are called chronic thromboembolic pulmonary disease."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pht-vq-pearl",
+      "content": [
+        {
+          "text": "A normal perfusion scan virtually rules out CTEPH; a normal CTPA does not.",
+          "bold": true
+        },
+        {
+          "text": " In every patient still breathless months after a PE, an echo and then a V/Q scan (see the venous thromboembolism notes)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pht-vq-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1f8a56b1aa8bc210698339e09cee86425677fc0e053a19f4bc1ce48f702df6b7",
+        "width": 750,
+        "height": 1052
+      },
+      "alt": "Lung scintigraphy in two parts. Top (A): ventilation images of both lungs with fairly even grey tracer throughout. Bottom (B): perfusion images in six views with patchy tracer and large areas of missing uptake, most marked in the right lung.",
+      "caption": "V/Q mismatch in chronic thromboembolic disease: ventilation (A) is fairly even in both lungs, while perfusion (B) shows several segmental defects, worse on the right, where air enters but blood does not. This patient also had sarcoidosis and a weak left ventricle.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ventilation-perfusion scan with mismatched segmental perfusion defects (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13229385/",
+        "licence": "cc-by-4.0",
+        "credit": "Scintigraphy: Cureus 2026;18(5):e108187, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-cteph-dx",
+      "questionId": "q-pht-cteph-dx"
+    },
+    {
+      "type": "text",
+      "id": "b-pht-cteph-rx",
+      "content": [
+        {
+          "text": "Every patient goes to a "
+        },
+        {
+          "text": "CTEPH team",
+          "bold": true
+        },
+        {
+          "text": ": surgeon, interventionist, PH physician and radiologist decide together. "
+        },
+        {
+          "text": "Lifelong therapeutic anticoagulation",
+          "bold": true
+        },
+        {
+          "text": " for all (a vitamin K antagonist in antiphospholipid syndrome). "
+        },
+        {
+          "text": "Pulmonary endarterectomy",
+          "bold": true
+        },
+        {
+          "text": " is the treatment of choice for operable disease: a bilateral endarterectomy through a sternotomy under deep hypothermic circulatory arrest, which peels the organised clot and lining out of the arteries. At expert centres death after surgery is low, and many patients are cured. "
+        },
+        {
+          "text": "Balloon pulmonary angioplasty",
+          "bold": true
+        },
+        {
+          "text": " treats inoperable distal disease or PH that persists after surgery. "
+        },
+        {
+          "text": "Riociguat",
+          "bold": true
+        },
+        {
+          "text": " (CHEST-1) is the drug for inoperable or persistent CTEPH; macitentan and SC treprostinil are alternatives."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pht-pea-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "addb1dc7e955c1d7dd4a9d76f6143526c2c5b2817208089338eb07a277774558",
+        "width": 750,
+        "height": 752
+      },
+      "alt": "A pale yellow-tan branching cast of tissue laid on blue-grey surgical gauze, shaped like a small tree with a trunk and several thin branches; a yellow arrow points to a thick branch at the lower right.",
+      "caption": "What pulmonary endarterectomy removes: a branching cast of organised thromboembolic material peeled from the left pulmonary artery, with a large piece from the left lower lobe artery (arrow). The branches match the segmental arteries it blocked.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Specimen of organised thromboembolic material removed at pulmonary endarterectomy (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033612/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(2):e104418, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-cteph-rx",
+      "questionId": "q-pht-cteph-rx"
+    },
+    {
+      "type": "text",
+      "id": "b-pht-group23",
+      "content": [
+        {
+          "text": "Group 2",
+          "bold": true
+        },
+        {
+          "text": ": treat the left heart: diuretics, blood pressure, rhythm, and correct valve disease. In rheumatic mitral stenosis, "
+        },
+        {
+          "text": "balloon valvotomy or surgery",
+          "bold": true
+        },
+        {
+          "text": " often brings the PA pressure down a long way. "
+        },
+        {
+          "text": "Group 3",
+          "bold": true
+        },
+        {
+          "text": ": treat the lung disease; give "
+        },
+        {
+          "text": "oxygen for chronic hypoxaemia",
+          "bold": true
+        },
+        {
+          "text": " (see the COPD management note for long-term oxygen criteria), CPAP for sleep apnoea and non-invasive ventilation for hypoventilation. Refer "
+        },
+        {
+          "text": "severe PH in lung disease",
+          "bold": true
+        },
+        {
+          "text": " (PVR above 5 Wood units), or PH out of proportion to the lung disease, to a PH centre."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pht-group23-trap",
+      "title": "Where people go wrong: PAH drugs for the common groups",
+      "content": [
+        {
+          "text": "Sildenafil prescribed for an echo pressure in heart failure or COPD looks logical: the pressure is high and the drug lowers it. But "
+        },
+        {
+          "text": "PAH drugs are not recommended in groups 2 and 3",
+          "bold": true
+        },
+        {
+          "text": ". In left heart disease they can raise the left atrial pressure and flood the lungs; ERAs cause fluid retention. In lung disease they dilate vessels in poorly ventilated lung and can worsen hypoxaemia. The exceptions are narrow and specialist: "
+        },
+        {
+          "text": "inhaled treprostinil in PH with interstitial lung disease",
+          "bold": true
+        },
+        {
+          "text": " (INCREASE trial), and a PDE5 inhibitor case by case in severe PH with COPD."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pht-india-altitude",
+      "content": [
+        {
+          "text": "Thousands of Indian soldiers, pilgrims and tourists fly into Leh (about 3,500 m) or go up to Sikkim and the high passes every year. "
+        },
+        {
+          "text": "High-altitude pulmonary oedema (HAPE)",
+          "bold": true
+        },
+        {
+          "text": " comes from an exaggerated hypoxic pulmonary vasoconstriction, usually 2 to 5 days after arrival: breathlessness at rest, cough, crackles. Treat with "
+        },
+        {
+          "text": "descent and oxygen",
+          "bold": true
+        },
+        {
+          "text": "; nifedipine is added when descent or oxygen is delayed. Prevent with a slow ascent and rest days; slow-release nifedipine (or tadalafil) is for those who had HAPE before. In long-term highland residents, "
+        },
+        {
+          "text": "chronic mountain sickness",
+          "bold": true
+        },
+        {
+          "text": " brings excessive erythrocytosis, hypoxaemia and PH; it improves with descent."
+        }
+      ],
+      "sources": [
+        "Wilderness Medical Society guidelines on acute altitude illness, 2024 update",
+        "Singh I et al, High-altitude pulmonary oedema (Indian Army series), Lancet 1965",
+        "Consensus statement on chronic and subacute high altitude diseases, High Alt Med Biol 2005"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pht-group3",
+      "questionId": "q-pht-group3"
+    },
+    {
+      "type": "summary",
+      "id": "b-pht-summary",
+      "points": [
+        {
+          "id": "p-goal",
+          "text": [
+            {
+              "text": "Treat to low risk: three strata at diagnosis, four strata (class, walk, BNP or NT-proBNP) every 3 to 6 months."
+            }
+          ]
+        },
+        {
+          "id": "p-general",
+          "text": [
+            {
+              "text": "Exercise training, vaccines, diuretics, oxygen if PaO2 below 8 kPa, iron; avoid pregnancy; anticoagulation not routine in PAH."
+            }
+          ]
+        },
+        {
+          "id": "p-ccb",
+          "text": [
+            {
+              "text": "High-dose calcium channel blockers only for vasoreactive responders; never verapamil."
+            }
+          ]
+        },
+        {
+          "id": "p-combo",
+          "text": [
+            {
+              "text": "No comorbidity, low or intermediate risk: ERA plus PDE5 inhibitor. High risk: add IV or SC prostacyclin and refer for transplant."
+            }
+          ]
+        },
+        {
+          "id": "p-escalate",
+          "text": [
+            {
+              "text": "Not at low risk on treatment: add sotatercept, selexipag or prostacyclin, or switch PDE5 inhibitor to riociguat. Never PDE5 inhibitor with riociguat or nitrates."
+            }
+          ]
+        },
+        {
+          "id": "p-cteph",
+          "text": [
+            {
+              "text": "CTEPH: V/Q to screen; lifelong anticoagulation; endarterectomy if operable, balloon angioplasty or riociguat if not."
+            }
+          ]
+        },
+        {
+          "id": "p-groups",
+          "text": [
+            {
+              "text": "Groups 2 and 3: treat the heart or lung, not with PAH drugs. HAPE: descend, oxygen, nifedipine."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pht-risk",
+      "stem": "A woman with PAH on ambrisentan and tadalafil for 4 months is in WHO functional class III, walks 380 m in six minutes and has an NT-proBNP of 520 ng/L. What is her four-strata risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intermediate-low"
+        },
+        {
+          "key": "B",
+          "text": "Low"
+        },
+        {
+          "key": "C",
+          "text": "Intermediate-high"
+        },
+        {
+          "key": "D",
+          "text": "High"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Her walk and NT-proBNP are not bad, so she may feel low risk. Low needs every variable in the lowest band, and class III scores 3.",
+          "C": "Class III scores 3, which tempts you to call the whole patient intermediate-high. The stratum is the rounded mean of all three scores.",
+          "D": "Class III feels serious, but high risk needs class IV-level findings across the board."
+        },
+        "whyRight": "Class III scores 3, a walk of 380 m scores 2 and NT-proBNP 520 scores 2. The mean is 2.33, which rounds to 2: intermediate-low. She is not at goal and needs more treatment.",
+        "memoryCues": [
+          "Four strata: score each of class, walk and BNP 1 to 4, take the mean, round it."
+        ],
+        "allOptions": {
+          "A": "Correct: mean 2.33.",
+          "B": "Needs all three in the lowest band.",
+          "C": "The mean is 2.33, not 3.",
+          "D": "Needs much worse numbers."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          },
+          {
+            "source": "7th World Symposium on Pulmonary Hypertension 2024: risk stratification and treatment goals (Eur Respir J 2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pulmonary hypertension",
+        "risk stratification"
+      ],
+      "teaches": [
+        "b-pht-risk4-table"
+      ]
+    },
+    {
+      "id": "q-pht-highrisk",
+      "stem": "A man is newly diagnosed with idiopathic PAH. Which finding on its own places him in the high-risk band of the three-strata model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeated syncope"
+        },
+        {
+          "key": "B",
+          "text": "WHO functional class III"
+        },
+        {
+          "key": "C",
+          "text": "A six-minute walk of 300 m"
+        },
+        {
+          "key": "D",
+          "text": "A right atrial pressure of 10 mmHg"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Class III sounds serious, and it is. But it sits in the intermediate band; class IV is high.",
+          "C": "300 m feels short, but anything from 165 to 440 m is intermediate.",
+          "D": "Any raised atrial pressure sounds bad, but 8 to 14 mmHg is intermediate; high is above 14."
+        },
+        "whyRight": "Repeated syncope, signs of right heart failure, class IV, a walk under 165 m, BNP above 800 ng/L, cardiac index under 2.0 or mixed venous saturation under 60% are the high-risk findings.",
+        "memoryCues": [
+          "High risk: faints, failing right heart, class IV, under 165 m."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Intermediate.",
+          "C": "Intermediate.",
+          "D": "Intermediate."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "risk stratification"
+      ],
+      "teaches": [
+        "b-pht-risk3-table"
+      ]
+    },
+    {
+      "id": "q-pht-preg",
+      "stem": "A 26-year-old woman with PAH on bosentan and tadalafil asks about contraception. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An intrauterine device, because bosentan makes hormonal pills unreliable"
+        },
+        {
+          "key": "B",
+          "text": "The combined oral pill is enough"
+        },
+        {
+          "key": "C",
+          "text": "No contraception is needed, because PAH lowers fertility"
+        },
+        {
+          "key": "D",
+          "text": "Stop bosentan and plan a pregnancy now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The combined pill is the commonest contraceptive. But bosentan speeds its breakdown, and oestrogen adds clot risk.",
+          "C": "Severe illness can lower fertility, which makes this sound plausible. Women with PAH conceive, and pregnancy is dangerous.",
+          "D": "Some women hope to plan around the drug. But pregnancy in PAH carries a high maternal mortality, whatever the drug."
+        },
+        "whyRight": "Pregnancy is advised against in PAH. Reliable contraception is needed, and bosentan induces the enzymes that clear hormonal contraceptives; an intrauterine device (or combined methods) is the reliable choice. ERAs also harm the fetus.",
+        "memoryCues": [
+          "Bosentan breaks the pill; PAH breaks the mother."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Unreliable with bosentan.",
+          "C": "Fertility is not reliably reduced.",
+          "D": "Pregnancy is advised against."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-pht-preg-trap"
+      ]
+    },
+    {
+      "id": "q-pht-ccb",
+      "stem": "A man with idiopathic PAH has a positive vasoreactivity test and a resting heart rate of 54. Which treatment fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High-dose nifedipine, with a catheter recheck at 3 to 4 months"
+        },
+        {
+          "key": "B",
+          "text": "Verapamil"
+        },
+        {
+          "key": "C",
+          "text": "Low-dose amlodipine 5 mg as for hypertension"
+        },
+        {
+          "key": "D",
+          "text": "Diltiazem"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Verapamil is a calcium channel blocker, so it sounds right. It depresses the heart and is avoided in PH.",
+          "C": "Amlodipine is a reasonable drug, but responders need high doses; 5 mg is a hypertension dose.",
+          "D": "Diltiazem is used, but it slows the heart; with a rate of 54, a dihydropyridine is the choice."
+        },
+        "whyRight": "Responders get high-dose calcium channel blockers chosen by heart rate: nifedipine or amlodipine for a slow rate, diltiazem for a fast one. Recheck at 3 to 4 months; only lasting class I or II responders stay on it alone.",
+        "memoryCues": [
+          "Slow heart: nifedipine. Fast heart: diltiazem. Never verapamil."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Negative inotrope; avoid.",
+          "C": "Dose too low.",
+          "D": "Slows an already slow heart."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "calcium channel blockers"
+      ],
+      "teaches": [
+        "b-pht-ccb"
+      ]
+    },
+    {
+      "id": "q-pht-combo",
+      "stem": "A 38-year-old woman has idiopathic PAH: non-vasoreactive, no other illness, intermediate risk at diagnosis. What is the recommended initial treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ambrisentan plus tadalafil from the start"
+        },
+        {
+          "key": "B",
+          "text": "Sildenafil alone, adding a second drug if she worsens"
+        },
+        {
+          "key": "C",
+          "text": "Continuous IV epoprostenol"
+        },
+        {
+          "key": "D",
+          "text": "High-dose diltiazem"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Starting with one drug and adding later was standard for years and is still used in older patients with comorbidity. For her, initial combination therapy is better.",
+          "C": "IV epoprostenol is the most powerful drug, so it feels right for a serious disease. It is for high risk; she is intermediate.",
+          "D": "Calcium channel blockers lower pressure, but only in vasoreactive responders; she is not one."
+        },
+        "whyRight": "Without cardiopulmonary comorbidity, at low or intermediate risk, guidelines advise starting an ERA and a PDE5 inhibitor together. AMBITION showed ambrisentan plus tadalafil roughly halved clinical failure compared with monotherapy.",
+        "memoryCues": [
+          "Young and no comorbidity: two oral drugs from day one."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Monotherapy is for those with comorbidity.",
+          "C": "For high risk.",
+          "D": "Only for vasoreactive responders."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          },
+          {
+            "source": "7th World Symposium on Pulmonary Hypertension 2024: treatment algorithm for PAH (Eur Respir J 2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "treatment"
+      ],
+      "teaches": [
+        "b-pht-combo"
+      ]
+    },
+    {
+      "id": "q-pht-riociguat",
+      "stem": "A patient with PAH on sildenafil and ambrisentan is at intermediate-low risk. The team decides to switch to riociguat. What must be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop sildenafil at least 24 hours before starting riociguat"
+        },
+        {
+          "key": "B",
+          "text": "Add riociguat to sildenafil and ambrisentan"
+        },
+        {
+          "key": "C",
+          "text": "Stop ambrisentan before starting riociguat"
+        },
+        {
+          "key": "D",
+          "text": "Start riociguat with a sublingual nitrate cover"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Adding a drug is how escalation usually works, so B feels natural. But riociguat with a PDE5 inhibitor causes dangerous hypotension; riociguat replaces it.",
+          "C": "Interactions sound like the issue, but the clash is between the two drugs that raise cyclic GMP, not with the ERA.",
+          "D": "Nitrates also act on the nitric oxide pathway and are banned with riociguat."
+        },
+        "whyRight": "Riociguat and PDE5 inhibitors both raise cyclic GMP; together they drop the blood pressure. Riociguat is a switch for the PDE5 inhibitor, after a washout of at least 24 hours for sildenafil (48 for tadalafil).",
+        "memoryCues": [
+          "One cGMP drug at a time."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Contraindicated combination.",
+          "C": "The ERA stays.",
+          "D": "Nitrates are contraindicated."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "drug interactions"
+      ],
+      "teaches": [
+        "b-pht-pde5-trap"
+      ]
+    },
+    {
+      "id": "q-pht-sotatercept",
+      "stem": "A patient starting sotatercept for PAH asks what will be monitored. Which pair of tests matters most in the early doses?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemoglobin and platelet count"
+        },
+        {
+          "key": "B",
+          "text": "Liver enzymes and bilirubin"
+        },
+        {
+          "key": "C",
+          "text": "Serum potassium and creatinine"
+        },
+        {
+          "key": "D",
+          "text": "Thyroid function and glucose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Monthly liver tests are part of PAH care because of bosentan, which makes B familiar. Sotatercept is not known for liver injury.",
+          "C": "Potassium and creatinine are checked with many cardiac drugs, but they are not sotatercept's problem.",
+          "D": "No particular thyroid or glucose effect is expected."
+        },
+        "whyRight": "Sotatercept raises haemoglobin and lowers platelets, and causes telangiectasia and bleeding. Haemoglobin and platelets are checked before the early doses, and the dose is held or reduced if they move too far.",
+        "memoryCues": [
+          "Sotatercept: red cells up, platelets down."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Liver tests belong to bosentan.",
+          "C": "Not its main concern.",
+          "D": "Not its main concern."
+        },
+        "references": [
+          {
+            "source": "Hoeper MM et al, Phase 3 trial of sotatercept for PAH (STELLAR), NEJM 2023"
+          },
+          {
+            "source": "Humbert M et al, Sotatercept in patients with PAH at high risk of death (ZENITH), NEJM 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "sotatercept"
+      ],
+      "teaches": [
+        "b-pht-sotatercept",
+        "b-pht-pathways-table"
+      ]
+    },
+    {
+      "id": "q-pht-cteph-dx",
+      "stem": "A 50-year-old man remains breathless 5 months after a pulmonary embolism, despite taking apixaban. Echo shows an intermediate probability of PH. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A ventilation-perfusion scan"
+        },
+        {
+          "key": "B",
+          "text": "A repeat CT pulmonary angiogram, and stop if it is clear"
+        },
+        {
+          "key": "C",
+          "text": "A D-dimer"
+        },
+        {
+          "key": "D",
+          "text": "No test: post-PE breathlessness is expected"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "CTPA diagnosed his PE, so repeating it feels logical. But a normal CTPA does not exclude CTEPH.",
+          "C": "D-dimer is the screening test for acute clot, but organised clot does not raise it reliably.",
+          "D": "Some breathlessness after PE is common and deconditioning plays a part, but 5 months on it must be explained."
+        },
+        "whyRight": "Persistent breathlessness after at least 3 months of anticoagulation calls for a CTEPH screen. The V/Q scan is the test: a normal perfusion scan virtually rules it out, and mismatched defects lead to CTPA and catheter at a CTEPH centre.",
+        "memoryCues": [
+          "Breathless months after a PE: V/Q scan."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "May miss chronic clot.",
+          "C": "Not useful.",
+          "D": "Must be explained."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          },
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "CTEPH",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-pht-cteph",
+        "b-pht-vq-pearl"
+      ]
+    },
+    {
+      "id": "q-pht-cteph-rx",
+      "stem": "A 45-year-old woman has CTEPH with organised clot in both main and lobar pulmonary arteries; the CTEPH team judges it operable. What is the treatment of choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pulmonary endarterectomy, with lifelong anticoagulation"
+        },
+        {
+          "key": "B",
+          "text": "Riociguat"
+        },
+        {
+          "key": "C",
+          "text": "Balloon pulmonary angioplasty"
+        },
+        {
+          "key": "D",
+          "text": "Systemic thrombolysis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Riociguat is approved for CTEPH, so it feels like the standard drug. It is for inoperable or persistent disease, not a substitute for surgery.",
+          "C": "Balloon angioplasty is a real option for CTEPH, but for distal, inoperable disease or residual PH after surgery.",
+          "D": "Thrombolysis dissolves fresh clot; organised fibrous clot does not respond."
+        },
+        "whyRight": "Proximal, operable CTEPH is treated by pulmonary endarterectomy at an expert centre, which can cure it. Anticoagulation continues for life.",
+        "memoryCues": [
+          "Operable CTEPH: cut it out. Inoperable: balloon or riociguat."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For inoperable or persistent CTEPH.",
+          "C": "For distal or residual disease.",
+          "D": "Does not work on organised clot."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CTEPH",
+        "treatment"
+      ],
+      "teaches": [
+        "b-pht-cteph-rx"
+      ]
+    },
+    {
+      "id": "q-pht-group3",
+      "stem": "A 68-year-old man with COPD (FEV1 38%) has an echo estimated PA systolic pressure of 50 mmHg and a resting PaO2 of 54 mmHg. A colleague suggests sildenafil. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Optimise COPD treatment and start long-term oxygen; no routine PAH drug"
+        },
+        {
+          "key": "B",
+          "text": "Start sildenafil, since the pressure is high"
+        },
+        {
+          "key": "C",
+          "text": "Start bosentan"
+        },
+        {
+          "key": "D",
+          "text": "Start high-dose nifedipine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The pressure is high and sildenafil lowers it, which feels logical. In lung disease it can worsen V/Q matching and oxygenation, and it is not recommended routinely.",
+          "C": "ERAs work in PAH, but not in COPD-related PH, and they cause fluid retention.",
+          "D": "Nifedipine lowers PA pressure only in vasoreactive PAH; in COPD it worsens oxygenation."
+        },
+        "whyRight": "This is group 3 PH. Treat the COPD, and give long-term oxygen for a PaO2 of 55 mmHg or less (see the COPD management note). Refer only if the PH is severe (PVR above 5 Wood units) or out of proportion.",
+        "memoryCues": [
+          "Lung PH: treat the lung and the oxygen, not the vessels."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not recommended routinely in group 3.",
+          "C": "Not for group 3.",
+          "D": "Not for group 3."
+        },
+        "references": [
+          {
+            "source": "ESC/ERS 2022 Guidelines for the diagnosis and treatment of pulmonary hypertension"
+          },
+          {
+            "source": "GOLD 2027 report: global strategy for prevention, diagnosis and management of COPD"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary hypertension",
+        "COPD"
+      ],
+      "teaches": [
+        "b-pht-group23",
+        "b-pht-group23-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pht-goal",
+      "front": "The goal of treatment in PAH?",
+      "back": "Reach and stay at low risk (estimated 1-year mortality under 5%), not just improve.",
+      "sourceBlockId": "b-pht-risk-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-risk3",
+      "front": "Three-strata cut-offs for the six-minute walk and BNP?",
+      "back": "Walk: over 440 m low, 165 to 440 intermediate, under 165 high. BNP: under 50, 50 to 800, over 800 ng/L.",
+      "sourceBlockId": "b-pht-risk3-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-risk4",
+      "front": "Four-strata model: which variables?",
+      "back": "WHO class, six-minute walk, BNP or NT-proBNP; each scored 1 to 4, rounded mean gives low, intermediate-low, intermediate-high or high.",
+      "sourceBlockId": "b-pht-risk4-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-preg",
+      "front": "Contraception with bosentan?",
+      "back": "An intrauterine device or combined methods: bosentan makes hormonal pills unreliable. Pregnancy is advised against in PAH.",
+      "sourceBlockId": "b-pht-preg-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-anticoag",
+      "front": "Anticoagulation in PAH versus CTEPH?",
+      "back": "PAH: not routine, case by case. CTEPH: lifelong.",
+      "sourceBlockId": "b-pht-anticoag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-ccb",
+      "front": "Calcium channel blockers in vasoreactive PAH?",
+      "back": "High-dose nifedipine or amlodipine (slow rate) or diltiazem (fast rate); never verapamil; recheck at 3 to 4 months.",
+      "sourceBlockId": "b-pht-ccb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-era",
+      "front": "Side effects of the ERAs?",
+      "back": "All teratogenic. Bosentan: liver toxicity and weaker hormonal contraception. Ambrisentan: oedema. Macitentan: anaemia.",
+      "sourceBlockId": "b-pht-pathways-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-initial",
+      "front": "Initial therapy in PAH without comorbidity, low or intermediate risk?",
+      "back": "ERA plus PDE5 inhibitor together (AMBITION: ambrisentan plus tadalafil).",
+      "sourceBlockId": "b-pht-combo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-high",
+      "front": "Initial therapy in high-risk PAH?",
+      "back": "Triple therapy including IV or SC prostacyclin (epoprostenol or treprostinil); refer for transplant assessment.",
+      "sourceBlockId": "b-pht-combo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-sota",
+      "front": "Sotatercept: what it is and its side effects?",
+      "back": "An activin signalling inhibitor (ligand trap), SC every 3 weeks. Raises haemoglobin, lowers platelets, telangiectasia and bleeding.",
+      "sourceBlockId": "b-pht-sotatercept",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-cgmp",
+      "front": "Which PAH drug combinations are forbidden?",
+      "back": "PDE5 inhibitor with riociguat, and either with nitrates: severe hypotension.",
+      "sourceBlockId": "b-pht-pde5-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-cteph-time",
+      "front": "When is CTEPH diagnosed?",
+      "back": "After at least 3 months of therapeutic anticoagulation: mismatched perfusion defects on V/Q plus pre-capillary PH at catheter.",
+      "sourceBlockId": "b-pht-cteph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-vq",
+      "front": "Best screening test for CTEPH?",
+      "back": "V/Q scan: a normal perfusion scan virtually excludes it; a normal CTPA does not.",
+      "sourceBlockId": "b-pht-vq-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-pea",
+      "front": "Treatment of CTEPH, operable and not?",
+      "back": "Pulmonary endarterectomy under deep hypothermic circulatory arrest, plus lifelong anticoagulation. Inoperable or persistent: balloon pulmonary angioplasty and/or riociguat.",
+      "sourceBlockId": "b-pht-cteph-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-g23",
+      "front": "PAH drugs in groups 2 and 3?",
+      "back": "Not recommended: they can flood the lungs in left heart disease and worsen hypoxaemia in lung disease. Exception: inhaled treprostinil in ILD-PH.",
+      "sourceBlockId": "b-pht-group23-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pht-hape",
+      "front": "Treatment of HAPE?",
+      "back": "Descent and oxygen; nifedipine if descent or oxygen is delayed. Prevent with slow ascent.",
+      "sourceBlockId": "b-pht-india-altitude",
+      "kind": "manual"
+    }
+  ]
+}

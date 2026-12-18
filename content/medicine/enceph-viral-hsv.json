@@ -1,0 +1,2116 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "enceph-viral-hsv",
+    "title": "Viral encephalitis: recognising it and treating HSV first",
+    "book": "harrisons-21e",
+    "chapter": 137,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "HSV encephalitis",
+      "Herpes simplex encephalitis",
+      "HSE",
+      "Acyclovir",
+      "Aciclovir",
+      "Rabies",
+      "Nipah virus",
+      "VZV encephalitis",
+      "Encephalitis criteria"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1094,
+      "to": 1099
+    },
+    "guidelines": [
+      "IDSA: The management of encephalitis, clinical practice guidelines (Tunkel et al., Clin Infect Dis 2008)",
+      "ABN and BIA national encephalitis guidelines (Solomon et al., J Infect 2012)",
+      "International Encephalitis Consortium case definitions (Venkatesan et al., Clin Infect Dis 2013)",
+      "National Guidelines for Rabies Prophylaxis, NCDC 2019; National Action Plan for Dog Mediated Rabies Elimination",
+      "ICMR and Kerala State: Nipah virus disease guidelines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T15:00:00Z"
+  },
+  "warmup": [
+    "q-env-acyclovir",
+    "q-env-pcr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-env-recognise",
+      "level": 1,
+      "text": "Encephalitis or encephalopathy?",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-env-what",
+      "content": [
+        {
+          "text": "Encephalitis",
+          "bold": true
+        },
+        {
+          "text": " is inflammation of the brain parenchyma. It shows as an "
+        },
+        {
+          "text": "altered mental state",
+          "bold": true
+        },
+        {
+          "text": " (drowsiness, confusion, a change of personality or behaviour) with fever, seizures or focal signs. It differs from "
+        },
+        {
+          "text": "encephalopathy",
+          "bold": true
+        },
+        {
+          "text": ", which is diffuse brain dysfunction without inflammation (sepsis, uraemia, liver failure, hypoglycaemia, drugs). Meningitis and encephalitis often overlap (meningoencephalitis), but the altered mind, seizures and focal signs belong to the brain. The causes are "
+        },
+        {
+          "text": "infection",
+          "bold": true
+        },
+        {
+          "text": " (viruses above all) and "
+        },
+        {
+          "text": "autoimmunity",
+          "bold": true
+        },
+        {
+          "text": "; in many series no cause is found in about half."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-env-iec",
+      "caption": "International Encephalitis Consortium criteria (2013): presumed encephalitis",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Criteria"
+      ],
+      "rows": [
+        {
+          "id": "r-major",
+          "cells": [
+            [
+              {
+                "text": "Major (required)"
+              }
+            ],
+            [
+              {
+                "text": "Altered mental status for 24 hours or more",
+                "bold": true
+              },
+              {
+                "text": " (reduced or altered consciousness, lethargy or personality change) with no other cause found"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-minor",
+          "cells": [
+            [
+              {
+                "text": "Minor (2 for possible, 3 or more for probable or confirmed)"
+              }
+            ],
+            [
+              {
+                "text": "Fever of 38 C or more within 72 hours of presentation; new seizures; new focal neurological signs; "
+              },
+              {
+                "text": "CSF white cells 5 per microlitre or more",
+                "bold": true
+              },
+              {
+                "text": "; new parenchymal abnormality on imaging consistent with encephalitis; EEG abnormality consistent with encephalitis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-env-pearl",
+      "content": [
+        {
+          "text": "Fever plus a changed mind is encephalitis until proven otherwise",
+          "bold": true
+        },
+        {
+          "text": ", and HSV is the one cause you cannot afford to miss. In a patient with fever and new confusion, seizures or odd behaviour, start acyclovir before any test result comes back."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-env-hist",
+      "content": [
+        {
+          "text": "The history finds the cause. Ask about "
+        },
+        {
+          "text": "the season and the place",
+          "bold": true
+        },
+        {
+          "text": " (monsoon and paddy fields: Japanese encephalitis; scrub typhus), "
+        },
+        {
+          "text": "animal bites",
+          "bold": true
+        },
+        {
+          "text": " (rabies), "
+        },
+        {
+          "text": "bats or fruit eaten",
+          "bold": true
+        },
+        {
+          "text": " (Nipah), "
+        },
+        {
+          "text": "travel",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "immune state",
+          "bold": true
+        },
+        {
+          "text": " (HIV, transplant, chemotherapy), "
+        },
+        {
+          "text": "rash",
+          "bold": true
+        },
+        {
+          "text": " (VZV, measles, dengue), "
+        },
+        {
+          "text": "recent infection or vaccination",
+          "bold": true
+        },
+        {
+          "text": " (ADEM), and "
+        },
+        {
+          "text": "psychiatric symptoms, abnormal movements or seizures",
+          "bold": true
+        },
+        {
+          "text": " without much fever (autoimmune encephalitis). Examine for a rash, an eschar, a parotid swelling and lymph nodes."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-env-mimic-trap",
+      "title": "Where people go wrong: missing the mimics that are quick to fix",
+      "content": [
+        {
+          "text": "A febrile, confused patient is labelled encephalitis and the bedside checks are skipped. "
+        },
+        {
+          "text": "Check glucose, sodium and calcium, give thiamine to anyone at risk, look at a malaria smear or rapid test, review the drug chart, and think of non-convulsive status.",
+          "bold": true
+        },
+        {
+          "text": " Sepsis, hepatic and uraemic encephalopathy, Wernicke encephalopathy, cerebral malaria and drug toxicity all look like encephalitis and each has its own treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-iec",
+      "questionId": "q-env-iec"
+    },
+    {
+      "type": "heading",
+      "id": "h-env-tests",
+      "level": 1,
+      "text": "Investigations: CSF, PCR, MRI and EEG",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-env-csf",
+      "content": [
+        {
+          "text": "Lumbar puncture",
+          "bold": true
+        },
+        {
+          "text": " is done as soon as it is safe; CT first if there is reduced consciousness, a focal deficit, papilloedema or a new seizure. The usual CSF in viral encephalitis: a "
+        },
+        {
+          "text": "lymphocytic pleocytosis",
+          "bold": true
+        },
+        {
+          "text": " (often 10 to 500 cells per microlitre), raised protein, and "
+        },
+        {
+          "text": "normal glucose",
+          "bold": true
+        },
+        {
+          "text": ". In HSV the CSF may contain red cells or be xanthochromic from haemorrhagic necrosis. The CSF can be normal early, especially in the immunocompromised: a normal count does not exclude encephalitis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-env-pcr",
+      "content": [
+        {
+          "text": "CSF PCR for HSV",
+          "bold": true
+        },
+        {
+          "text": " is the key test: sensitivity and specificity are both about 95% or more. But it can be "
+        },
+        {
+          "text": "negative in the first 72 hours",
+          "bold": true
+        },
+        {
+          "text": ". If the first PCR is negative and suspicion remains, keep acyclovir going and "
+        },
+        {
+          "text": "repeat the lumbar puncture in 3 to 7 days",
+          "bold": true
+        },
+        {
+          "text": ". Send CSF also for VZV and enterovirus PCR, and test according to the setting: JE IgM, dengue, scrub typhus, cryptococcal antigen, TB NAAT, and autoimmune antibodies. Every patient with encephalitis gets an "
+        },
+        {
+          "text": "HIV test",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-env-pcr-trap",
+      "title": "Where people go wrong: stopping acyclovir on a day-1 negative PCR",
+      "content": [
+        {
+          "text": "A negative HSV PCR from a lumbar puncture done on the first day of symptoms is not reassuring. "
+        },
+        {
+          "text": "Stopping acyclovir on an early negative PCR in a patient with temporal lobe signs is the classic error.",
+          "bold": true
+        },
+        {
+          "text": " Acyclovir may be stopped when an alternative diagnosis is made, or when HSV PCR is negative on CSF taken more than 72 hours after onset in a patient with unaltered consciousness, a normal MRI and fewer than 5 white cells in the CSF."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-pcr",
+      "questionId": "q-env-pcr"
+    },
+    {
+      "type": "text",
+      "id": "b-env-empiric",
+      "content": [
+        {
+          "text": "While the cause is unknown, treat the dangerous possibilities together. Alongside acyclovir, give "
+        },
+        {
+          "text": "ceftriaxone",
+          "bold": true
+        },
+        {
+          "text": " if bacterial meningitis is possible, adding "
+        },
+        {
+          "text": "ampicillin",
+          "bold": true
+        },
+        {
+          "text": " for Listeria in those over 50, pregnant or immunocompromised. In India, add "
+        },
+        {
+          "text": "doxycycline or azithromycin",
+          "bold": true
+        },
+        {
+          "text": " where scrub typhus is possible (monsoon and post-monsoon, rural, an eschar), and treat "
+        },
+        {
+          "text": "malaria",
+          "bold": true
+        },
+        {
+          "text": " with artesunate if the smear or rapid test is positive. Stop each drug as its cause is excluded."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-env-mri",
+      "content": [
+        {
+          "text": "MRI with diffusion and FLAIR",
+          "bold": true
+        },
+        {
+          "text": " is the imaging of choice and is far more sensitive than CT. HSV gives "
+        },
+        {
+          "text": "T2 and FLAIR high signal in the medial temporal lobes, insula and orbitofrontal cortex",
+          "bold": true
+        },
+        {
+          "text": ", often on both sides but asymmetric, with restricted diffusion early and later haemorrhage. Thalamic and basal ganglia involvement suggests Japanese encephalitis, flaviviruses or EBV; brainstem involvement (rhombencephalitis) suggests enterovirus 71 or Listeria."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-env-mri-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b6a6def580ae4eb268226249fe5df3fc2d262d7cc367221c8d9cfbb451b121cd",
+        "width": 1600,
+        "height": 799
+      },
+      "alt": "Two axial FLAIR MRI slices of the brain: A, bright signal in the medial part of the right temporal lobe (red arrow); B, bright signal in the right insular cortex (red arrow). The left side looks normal.",
+      "caption": "HSV encephalitis on FLAIR: high signal in one medial temporal lobe (A) spreading to the insula (B), with the other side spared. One-sided limbic signal with fever means acyclovir now, whatever the PCR says.",
+      "source": {
+        "origin": "open-licence",
+        "title": "FLAIR MRI in HSV encephalitis, right mesial temporal and insular high signal (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13672815/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Radiol Case Rep 2026;21(12):6422-7, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-env-eeg",
+      "content": [
+        {
+          "text": "EEG",
+          "bold": true
+        },
+        {
+          "text": " is abnormal in most patients, usually with diffuse slowing. In HSV it may show "
+        },
+        {
+          "text": "lateralised periodic discharges over a temporal lobe",
+          "bold": true
+        },
+        {
+          "text": ". Its most practical use is to find "
+        },
+        {
+          "text": "non-convulsive seizures",
+          "bold": true
+        },
+        {
+          "text": " in a patient who is not waking up, which are common in encephalitis and need treating. An EEG with extreme delta brush suggests anti-NMDA receptor encephalitis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-mri",
+      "questionId": "q-env-mri"
+    },
+    {
+      "type": "heading",
+      "id": "h-env-hsv",
+      "level": 1,
+      "text": "HSV encephalitis: treat first",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-env-hsv",
+      "content": [
+        {
+          "text": "Herpes simplex virus type 1",
+          "bold": true
+        },
+        {
+          "text": " causes about 90% of adult HSV encephalitis and is the commonest cause of sporadic fatal encephalitis worldwide. It occurs at any age and any season, mostly from reactivation. It attacks the "
+        },
+        {
+          "text": "temporal and frontal lobes",
+          "bold": true
+        },
+        {
+          "text": ": fever, headache, confusion, "
+        },
+        {
+          "text": "behavioural change, olfactory or gustatory hallucinations, aphasia, focal seizures",
+          "bold": true
+        },
+        {
+          "text": " and memory loss. Untreated, about 70% die; with acyclovir, mortality falls to around 10 to 20%, but many survivors have memory or behavioural problems. "
+        },
+        {
+          "text": "Time to acyclovir is the factor you control.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-env-acv",
+      "content": [
+        {
+          "text": "Acyclovir 10 mg/kg IV every 8 hours",
+          "bold": true
+        },
+        {
+          "text": " (based on ideal body weight in obesity), started within hours of arrival, ideally before the lumbar puncture result and without waiting for imaging if these are delayed. Give it for "
+        },
+        {
+          "text": "14 to 21 days",
+          "bold": true
+        },
+        {
+          "text": " in confirmed HSV encephalitis; 21 days in the immunocompromised. The British guideline advises a repeat lumbar puncture at the end of the course to confirm the PCR is negative, and continuing acyclovir (with weekly PCR) if it is still positive. "
+        },
+        {
+          "text": "Acyclovir crystallises in the renal tubules",
+          "bold": true
+        },
+        {
+          "text": ": keep the patient well hydrated, infuse over an hour, check creatinine every few days, and reduce the dose in renal impairment. Oral valacyclovir is not a substitute for IV acyclovir in the acute phase."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-env-support",
+      "content": [
+        {
+          "text": "Supportive care decides much of the outcome. Treat "
+        },
+        {
+          "text": "seizures",
+          "bold": true
+        },
+        {
+          "text": " promptly (and look for non-convulsive status); manage "
+        },
+        {
+          "text": "raised intracranial pressure",
+          "bold": true
+        },
+        {
+          "text": " (head up, avoid hypotonic fluids, osmotherapy, and decompressive surgery in selected patients with a swollen temporal lobe); watch the airway and the sodium, because SIADH is common. "
+        },
+        {
+          "text": "Corticosteroids are not routine",
+          "bold": true
+        },
+        {
+          "text": " in HSV encephalitis: the DexEnceph trial (Lancet Neurol 2026) found adjunctive dexamethasone safe but no better for memory at 26 weeks. They are still used for severe oedema or mass effect on specialist advice."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-acyclovir",
+      "questionId": "q-env-acyclovir"
+    },
+    {
+      "type": "text",
+      "id": "b-env-anti-nmdar",
+      "content": [
+        {
+          "text": "About a quarter of patients develop "
+        },
+        {
+          "text": "autoimmune encephalitis after HSV encephalitis",
+          "bold": true
+        },
+        {
+          "text": ", usually with NMDA receptor antibodies, within 2 to 3 months. Children aged 4 or under present with choreoathetosis and falling consciousness; older children and adults mostly with psychiatric and behavioural change. It looks like an HSV relapse, but the PCR is negative and the MRI shows no new necrosis. It responds to immunotherapy, not to more acyclovir (see "
+        },
+        {
+          "text": "Autoimmune encephalitis and acute encephalitis syndrome in India",
+          "bold": true
+        },
+        {
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-env-relapse-trap",
+      "title": "Where people go wrong: 'relapse' after HSV",
+      "content": [
+        {
+          "text": "A patient recovering from HSV encephalitis becomes agitated with abnormal movements a month later. Restarting acyclovir alone misses the point. "
+        },
+        {
+          "text": "Test CSF and serum for NMDA receptor antibodies and repeat the HSV PCR",
+          "bold": true
+        },
+        {
+          "text": "; if the antibodies are positive and PCR negative, treat with immunotherapy."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-env-lesson",
+      "title": "Fever and strange behaviour in a young teacher",
+      "minutes": 6,
+      "reason": "HSV encephalitis is lost by delay and by misreading early results. Making the calls in order on one patient (treat before tests, hold course on a negative PCR, protect the kidneys, recognise the late autoimmune turn) teaches the sequence better than reading it.",
+      "intro": "Take one woman with suspected HSV encephalitis through her first weeks, deciding each step.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "32-year-old",
+          "bold": true
+        },
+        {
+          "text": " teacher has had "
+        },
+        {
+          "text": "3 days of fever and headache",
+          "bold": true
+        },
+        {
+          "text": ". Today she is confused, complains of a smell of burning rubber that no one else notices, and has a "
+        },
+        {
+          "text": "focal seizure",
+          "bold": true
+        },
+        {
+          "text": " of her right arm. GCS 13."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-env-first",
+          "prompt": "What comes first?",
+          "hint": "Which treatment loses value with every hour?",
+          "why": [
+            {
+              "text": "IV acyclovir now.",
+              "bold": true
+            },
+            {
+              "text": " CT before the lumbar puncture is reasonable after a seizure, but neither the scan nor the tap should delay acyclovir."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-acv",
+              "text": "IV acyclovir 10 mg/kg now, then CT and lumbar puncture",
+              "right": true
+            },
+            {
+              "id": "op-lp-first",
+              "text": "Lumbar puncture, and acyclovir only if the HSV PCR is positive",
+              "why": "PCR takes a day or more and every hour of delay worsens the outcome."
+            },
+            {
+              "id": "op-valacv",
+              "text": "Oral valacyclovir and review tomorrow",
+              "why": "Oral treatment is not adequate for acute encephalitis."
+            },
+            {
+              "id": "op-mri-wait",
+              "text": "Wait for an MRI tomorrow before any treatment",
+              "why": "Imaging must not delay acyclovir."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-env-pcr",
+          "prompt": "CSF: 90 white cells (95% lymphocytes), protein 0.9 g/L, glucose normal, some red cells. HSV PCR is negative. What now?",
+          "adds": [
+            {
+              "text": "CSF taken on "
+            },
+            {
+              "text": "day 3",
+              "bold": true
+            },
+            {
+              "text": " of illness: 90 lymphocytes, red cells present, "
+            },
+            {
+              "text": "HSV PCR negative",
+              "bold": true
+            },
+            {
+              "text": ". MRI: FLAIR signal in the left medial temporal lobe and insula."
+            }
+          ],
+          "hint": "How long after onset was the CSF taken?",
+          "why": [
+            {
+              "text": "Early PCR can be falsely negative. With a temporal lobe picture on MRI, "
+            },
+            {
+              "text": "continue acyclovir and repeat the lumbar puncture in 3 to 7 days",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-continue",
+              "text": "Continue acyclovir and repeat the lumbar puncture in a few days",
+              "right": true
+            },
+            {
+              "id": "op-stop",
+              "text": "Stop acyclovir: PCR is negative",
+              "why": "An early negative PCR does not exclude HSV, and the MRI fits it."
+            },
+            {
+              "id": "op-steroid",
+              "text": "Switch to high-dose steroids for autoimmune encephalitis",
+              "why": "Autoimmune causes are considered later; HSV is not excluded."
+            },
+            {
+              "id": "op-ampho",
+              "text": "Add amphotericin for fungal infection",
+              "why": "Nothing here suggests fungal infection."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-env-kidney",
+          "prompt": "Repeat PCR is positive for HSV-1. On day 5 her creatinine has risen from 0.7 to 1.8 mg/dL. What do you do?",
+          "hint": "The drug is right; the kidneys need help.",
+          "why": [
+            {
+              "text": "Acyclovir crystal nephropathy is usually reversible. "
+            },
+            {
+              "text": "Hydrate, infuse slowly and adjust the dose to the creatinine clearance",
+              "bold": true
+            },
+            {
+              "text": "; do not stop treating a confirmed HSV encephalitis."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-adjust",
+              "text": "IV fluids, slower infusion, and adjust the acyclovir dose to renal function",
+              "right": true
+            },
+            {
+              "id": "op-stopacv",
+              "text": "Stop acyclovir until the creatinine is normal",
+              "why": "Untreated HSV encephalitis is far more dangerous than reversible kidney injury."
+            },
+            {
+              "id": "op-ganc",
+              "text": "Switch to ganciclovir",
+              "why": "Ganciclovir is for CMV; it is not less nephrotoxic in a useful way here."
+            },
+            {
+              "id": "op-oral",
+              "text": "Switch to oral acyclovir",
+              "why": "Oral acyclovir does not reach adequate CNS levels."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-env-late",
+          "prompt": "She finishes 21 days and goes home. Five weeks later she is agitated, mute at times, with odd mouth movements. HSV PCR is negative. What is happening?",
+          "why": [
+            {
+              "text": "About a quarter of HSV survivors develop autoimmune encephalitis within weeks, and it responds to immunotherapy."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Autoimmune (anti-NMDA receptor) encephalitis after HSV.",
+              "bold": true
+            },
+            {
+              "text": " Test CSF and serum for NMDA receptor antibodies and treat with steroids plus IVIg or plasma exchange."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Fever, headache, confusion, olfactory hallucinations and a focal seizure suggest HSV encephalitis: give IV acyclovir 10 mg/kg every 8 hours at once, then CT and lumbar puncture. An HSV PCR in the first 72 hours can be negative: with a temporal lobe MRI, continue acyclovir and repeat the lumbar puncture in 3 to 7 days. If creatinine rises, hydrate, slow the infusion and adjust the dose; do not stop. Weeks after recovery, new behavioural change and abnormal movements with a negative PCR suggest anti-NMDA receptor encephalitis, treated with immunotherapy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-postnmdar",
+      "questionId": "q-env-postnmdar"
+    },
+    {
+      "type": "heading",
+      "id": "h-env-others",
+      "level": 1,
+      "text": "Other viruses: VZV, CMV, rabies, Nipah and more",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-env-others-table",
+      "caption": "Viral causes beyond HSV",
+      "rowHeaders": true,
+      "columns": [
+        "Virus",
+        "Who and clue",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-vzv",
+          "cells": [
+            [
+              {
+                "text": "VZV"
+              }
+            ],
+            [
+              {
+                "text": "Older or immunocompromised; may follow zoster by weeks or come without a rash; "
+              },
+              {
+                "text": "vasculopathy",
+                "bold": true
+              },
+              {
+                "text": " with strokes"
+              }
+            ],
+            [
+              {
+                "text": "IV acyclovir; steroids are often added for vasculopathy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cmv",
+          "cells": [
+            [
+              {
+                "text": "CMV"
+              }
+            ],
+            [
+              {
+                "text": "Advanced HIV or transplant; ventriculitis with periventricular enhancement"
+              }
+            ],
+            [
+              {
+                "text": "Ganciclovir",
+                "bold": true
+              },
+              {
+                "text": " with or without foscarnet; restore immunity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hhv6",
+          "cells": [
+            [
+              {
+                "text": "HHV-6"
+              }
+            ],
+            [
+              {
+                "text": "After stem cell transplant; limbic encephalitis with memory loss and hyponatraemia"
+              }
+            ],
+            [
+              {
+                "text": "Ganciclovir or foscarnet"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-entero",
+          "cells": [
+            [
+              {
+                "text": "Enteroviruses"
+              }
+            ],
+            [
+              {
+                "text": "Children, summer; EV71 with hand, foot and mouth disease and brainstem encephalitis"
+              }
+            ],
+            [
+              {
+                "text": "Supportive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ebv",
+          "cells": [
+            [
+              {
+                "text": "EBV, measles, mumps"
+              }
+            ],
+            [
+              {
+                "text": "Young people; measles may cause acute or delayed encephalitis (SSPE years later)"
+              }
+            ],
+            [
+              {
+                "text": "Supportive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-arbo",
+          "cells": [
+            [
+              {
+                "text": "Arboviruses (JE, West Nile, dengue)"
+              }
+            ],
+            [
+              {
+                "text": "Monsoon, rural; thalamic and basal ganglia lesions, parkinsonism"
+              }
+            ],
+            [
+              {
+                "text": "Supportive; JE vaccine prevents"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rabies",
+          "cells": [
+            [
+              {
+                "text": "Rabies"
+              }
+            ],
+            [
+              {
+                "text": "An animal bite weeks to months earlier; "
+              },
+              {
+                "text": "hydrophobia, aerophobia",
+                "bold": true
+              },
+              {
+                "text": ", agitation alternating with lucidity; or ascending paralysis"
+              }
+            ],
+            [
+              {
+                "text": "No proven treatment; prevention by post-exposure prophylaxis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nipah",
+          "cells": [
+            [
+              {
+                "text": "Nipah"
+              }
+            ],
+            [
+              {
+                "text": "Kerala clusters; contact with bats, fallen fruit or sick patients; encephalitis with respiratory illness"
+              }
+            ],
+            [
+              {
+                "text": "Supportive; strict isolation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-env-rabies",
+      "content": [
+        {
+          "text": "Rabies",
+          "bold": true
+        },
+        {
+          "text": " is almost always fatal once symptoms begin. The furious form gives hydrophobia (spasms of the throat at the sight or attempt of drinking), aerophobia, agitation and autonomic instability; the paralytic form (about a fifth) looks like Guillain-Barre syndrome. Diagnosis in life uses RT-PCR on saliva, a nuchal skin biopsy and CSF. Care is palliative in most cases, with barrier precautions. "
+        },
+        {
+          "text": "Prevention is everything: wound washing, vaccine and rabies immunoglobulin after every category III exposure.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-env-india",
+      "content": [
+        {
+          "text": "India accounts for about a third of global rabies deaths",
+          "bold": true
+        },
+        {
+          "text": ", mostly from dog bites, and the National Action Plan for Dog Mediated Rabies Elimination aims for zero deaths by 2030. Intradermal post-exposure vaccine schedules (Updated Thai Red Cross, days 0, 3, 7 and 28) save vaccine and are approved in India; rabies immunoglobulin or a rabies monoclonal antibody is infiltrated into category III wounds. "
+        },
+        {
+          "text": "Nipah virus",
+          "bold": true
+        },
+        {
+          "text": " has caused repeated outbreaks in Kerala since 2018 and earlier in West Bengal (2001 and 2007), with high mortality; any cluster of fever with encephalitis or respiratory illness in Kerala is isolated and tested at NIV Pune or its field units. Japanese encephalitis and other causes of acute encephalitis syndrome are covered in "
+        },
+        {
+          "text": "Autoimmune encephalitis and acute encephalitis syndrome in India",
+          "bold": true
+        },
+        {
+          "text": " and in "
+        },
+        {
+          "text": "Viral meningitis, CSF patterns and Indian look-alikes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "National Guidelines for Rabies Prophylaxis, NCDC 2019",
+        "National Action Plan for Dog Mediated Rabies Elimination from India by 2030",
+        "ICMR-NIV Pune and Kerala Health Department: Nipah outbreak reports"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-vzv",
+      "questionId": "q-env-cmv"
+    },
+    {
+      "type": "question",
+      "id": "b-env-q-rabies",
+      "questionId": "q-env-rabies"
+    },
+    {
+      "type": "summary",
+      "id": "b-env-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Encephalitis: altered mental state for 24 hours or more plus fever, seizures, focal signs, CSF cells, MRI or EEG changes (IEC 2013)."
+            }
+          ]
+        },
+        {
+          "id": "p-acv",
+          "text": [
+            {
+              "text": "Suspected encephalitis: IV acyclovir 10 mg/kg every 8 hours at once; do not wait for CT, LP or PCR."
+            }
+          ]
+        },
+        {
+          "id": "p-pcr",
+          "text": [
+            {
+              "text": "HSV PCR can be negative in the first 72 hours: continue acyclovir and repeat the LP in 3 to 7 days."
+            }
+          ]
+        },
+        {
+          "id": "p-mri",
+          "text": [
+            {
+              "text": "HSV MRI: medial temporal, insula and orbitofrontal FLAIR signal. Thalami suggest JE."
+            }
+          ]
+        },
+        {
+          "id": "p-course",
+          "text": [
+            {
+              "text": "Treat HSV encephalitis 14 to 21 days (21 if immunocompromised); hydrate and dose for the kidneys."
+            }
+          ]
+        },
+        {
+          "id": "p-nmdar",
+          "text": [
+            {
+              "text": "About a quarter develop anti-NMDA receptor encephalitis weeks after HSV: immunotherapy."
+            }
+          ]
+        },
+        {
+          "id": "p-others",
+          "text": [
+            {
+              "text": "VZV: acyclovir; CMV: ganciclovir with or without foscarnet; rabies and Nipah: prevention and isolation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-env-iec",
+      "stem": [
+        {
+          "text": "A 50-year-old man has been confused for 2 days. Which pair of findings would make 'possible encephalitis' by the International Encephalitis Consortium criteria?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Fever of 38.6 C and CSF white cells of 25 per microlitre"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Headache and neck stiffness"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Serum sodium 122 and a raised urea"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A blood glucose of 40 mg/dL and sweating"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Headache and neck stiffness feel like brain infection, but they are signs of meningism, not minor criteria for encephalitis."
+            }
+          ],
+          "C": [
+            {
+              "text": "These explain confusion as metabolic encephalopathy, which excludes the major criterion."
+            }
+          ],
+          "D": [
+            {
+              "text": "Hypoglycaemia causes confusion; it is an alternative cause, not evidence of encephalitis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Altered mental status for 24 hours or more with no other cause is the major criterion. Two minor criteria (here fever and CSF pleocytosis) make it possible encephalitis; three make it probable."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Changed mind for a day, plus two of fever, fits, focal signs, CSF cells, MRI, EEG."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Meningism."
+            }
+          ],
+          "C": [
+            {
+              "text": "Metabolic cause."
+            }
+          ],
+          "D": [
+            {
+              "text": "Metabolic cause."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "International Encephalitis Consortium, Clin Infect Dis 2013"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "encephalitis",
+        "criteria"
+      ],
+      "teaches": [
+        "b-env-iec"
+      ]
+    },
+    {
+      "id": "q-env-pcr",
+      "stem": [
+        {
+          "text": "A woman with fever, confusion and a left temporal lesion on MRI has a lumbar puncture on day 2 of illness. HSV PCR is negative. What should happen to acyclovir?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Continue it and repeat the lumbar puncture in 3 to 7 days"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stop it; PCR has ruled out HSV"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Halve the dose until the repeat test"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to oral valacyclovir"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "PCR is the best test, so a negative result feels final. But it can be negative in the first 72 hours, and her MRI fits HSV."
+            }
+          ],
+          "C": [
+            {
+              "text": "A lower dose feels like a compromise, but under-treatment of possible HSV is not safe."
+            }
+          ],
+          "D": [
+            {
+              "text": "Oral treatment is not enough for acute encephalitis."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "An early negative PCR does not exclude HSV encephalitis. Continue acyclovir at full dose and repeat CSF PCR in 3 to 7 days."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Early PCR negative: keep treating, tap again."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Early false negatives happen."
+            }
+          ],
+          "C": [
+            {
+              "text": "Under-treats."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inadequate."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "IDSA encephalitis guideline, 2008"
+          },
+          {
+            "source": "ABN and BIA national guidelines, 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "encephalitis",
+        "hsv"
+      ],
+      "teaches": [
+        "b-env-pcr"
+      ]
+    },
+    {
+      "id": "q-env-mri",
+      "stem": [
+        {
+          "text": "Which MRI pattern most suggests HSV encephalitis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Asymmetric FLAIR high signal in both medial temporal lobes and the insula"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Bilateral thalamic high signal"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Periventricular enhancement"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Multiple ring-enhancing lesions"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Thalamic involvement is an encephalitis pattern too, but it points to Japanese encephalitis or other flaviviruses."
+            }
+          ],
+          "C": [
+            {
+              "text": "Periventricular enhancement suggests CMV ventriculitis in the immunocompromised."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ring lesions suggest tuberculomas, toxoplasma, cysticerci or abscesses."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "HSV prefers the limbic system: medial temporal lobes, insula and orbitofrontal cortex, often both sides but asymmetric."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "HSV: temporal and insula. JE: thalamus."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "JE."
+            }
+          ],
+          "C": [
+            {
+              "text": "CMV."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mass lesions."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 137"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "encephalitis",
+        "imaging"
+      ],
+      "teaches": [
+        "b-env-mri"
+      ]
+    },
+    {
+      "id": "q-env-acyclovir",
+      "stem": [
+        {
+          "text": "A 45-year-old man has fever, confusion and a focal seizure. The CT scanner is down for 4 hours. What should be done now?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start IV acyclovir 10 mg/kg every 8 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Wait for CT, then lumbar puncture, then decide"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give IV ceftriaxone alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Load phenytoin and observe"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Doing things in order feels safe, but acyclovir must not wait for imaging or CSF."
+            }
+          ],
+          "C": [
+            {
+              "text": "Bacterial meningitis must be covered too, which is why ceftriaxone feels right, but it does not treat HSV."
+            }
+          ],
+          "D": [
+            {
+              "text": "The seizure needs treating, but so does its likely cause."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Fever with altered mentation and a focal seizure is HSV encephalitis until proved otherwise. Start IV acyclovir at once; add empirical bacterial cover while meningitis is possible."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fever plus a changed mind: acyclovir now."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Delays treatment."
+            }
+          ],
+          "C": [
+            {
+              "text": "Misses HSV."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not enough alone."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "IDSA encephalitis guideline, 2008"
+          },
+          {
+            "source": "ABN and BIA national guidelines, 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "encephalitis",
+        "hsv",
+        "treatment"
+      ],
+      "teaches": [
+        "b-env-pearl",
+        "b-env-acv"
+      ]
+    },
+    {
+      "id": "q-env-postnmdar",
+      "stem": [
+        {
+          "text": "A 3-year-old who recovered from HSV encephalitis 4 weeks ago develops restless choreiform movements and irritability. Repeat HSV PCR is negative. What is the most useful test?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "NMDA receptor antibodies in CSF and serum"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Repeat MRI for new necrosis, and restart acyclovir"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Serum copper and ceruloplasmin"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Antistreptolysin O titre"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A relapse of HSV is the first fear, but a negative PCR and this timing point to autoimmunity."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wilson disease causes movement disorders but is almost unknown at 3 and is not triggered by HSV."
+            }
+          ],
+          "D": [
+            {
+              "text": "Sydenham chorea follows streptococcal infection, which feels likely in a child with chorea, but the HSV history is the clue."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Choreoathetosis weeks after HSV encephalitis in a young child is classic post-HSV anti-NMDA receptor encephalitis; it responds to immunotherapy."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "After HSV, new movements: think NMDA receptor antibodies."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "PCR negative."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong context."
+            }
+          ],
+          "D": [
+            {
+              "text": "Wrong context."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Armangue et al., Lancet Neurol 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "encephalitis",
+        "autoimmune"
+      ],
+      "teaches": [
+        "b-env-anti-nmdar"
+      ]
+    },
+    {
+      "id": "q-env-cmv",
+      "stem": [
+        {
+          "text": "A man with HIV and a CD4 count of 20 has confusion and periventricular enhancement on MRI. CSF PCR is positive for CMV. What is the treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ganciclovir, with or without foscarnet, and ART"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Acyclovir alone"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Amphotericin B and flucytosine"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Pyrimethamine and sulfadiazine"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Acyclovir treats herpes viruses, so it feels close, but CMV lacks the thymidine kinase that activates it."
+            }
+          ],
+          "C": [
+            {
+              "text": "These treat cryptococcal meningitis, the other common CNS infection at this CD4 count."
+            }
+          ],
+          "D": [
+            {
+              "text": "These treat toxoplasmosis, which gives ring-enhancing lesions."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "CMV ventriculoencephalitis is treated with ganciclovir, often with foscarnet, and immune recovery with ART."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CMV: ganciclovir, not acyclovir."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Inactive against CMV."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cryptococcus."
+            }
+          ],
+          "D": [
+            {
+              "text": "Toxoplasma."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "IDSA encephalitis guideline, 2008"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "encephalitis",
+        "hiv"
+      ],
+      "teaches": [
+        "b-env-others-table"
+      ]
+    },
+    {
+      "id": "q-env-rabies",
+      "stem": [
+        {
+          "text": "A 30-year-old man has 3 days of fever and agitation. When offered water, his throat goes into spasm. He was bitten by a street dog 2 months ago and had no vaccine. What is the outlook and the priority?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Almost certainly fatal; palliative care, barrier precautions and prophylaxis for exposed contacts"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Good with rabies vaccine now"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Good with IV acyclovir"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Good with rabies immunoglobulin into the old wound"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Vaccine prevents rabies after a bite, which makes it feel like the answer, but it does not treat established disease."
+            }
+          ],
+          "C": [
+            {
+              "text": "Acyclovir treats HSV, the treatable encephalitis, but not rabies."
+            }
+          ],
+          "D": [
+            {
+              "text": "Immunoglobulin neutralises virus at the wound before it reaches nerves; once symptoms start it is too late."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Hydrophobia after an unvaccinated dog bite is furious rabies, almost always fatal once symptoms begin. Care is palliative; staff use barrier precautions and close contacts with exposure get prophylaxis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rabies: prevent, because you cannot cure."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too late."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not active."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too late."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "National Guidelines for Rabies Prophylaxis, NCDC 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "encephalitis",
+        "rabies",
+        "india"
+      ],
+      "teaches": [
+        "b-env-rabies"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-env-def",
+      "front": [
+        {
+          "text": "Encephalitis versus encephalopathy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Encephalitis is brain inflammation (infection, autoimmune); encephalopathy is diffuse dysfunction without inflammation (metabolic, toxic, septic)."
+        }
+      ],
+      "sourceBlockId": "b-env-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-iec",
+      "front": [
+        {
+          "text": "IEC 2013 major criterion for encephalitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Altered mental status for 24 hours or more with no other cause; plus 2 minor for possible, 3 for probable."
+        }
+      ],
+      "sourceBlockId": "b-env-iec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-hist",
+      "front": [
+        {
+          "text": "History clues: hydrophobia, bats in Kerala, monsoon in paddy areas?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Rabies; Nipah; Japanese encephalitis (and scrub typhus)."
+        }
+      ],
+      "sourceBlockId": "b-env-hist",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-csf",
+      "front": [
+        {
+          "text": "Typical CSF in viral encephalitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lymphocytic pleocytosis, raised protein, normal glucose; red cells in HSV."
+        }
+      ],
+      "sourceBlockId": "b-env-csf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-pcr",
+      "front": [
+        {
+          "text": "When can HSV PCR be falsely negative?"
+        }
+      ],
+      "back": [
+        {
+          "text": "In the first 72 hours; repeat in 3 to 7 days if suspicion remains."
+        }
+      ],
+      "sourceBlockId": "b-env-pcr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-mri",
+      "front": [
+        {
+          "text": "MRI of HSV encephalitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "FLAIR high signal in medial temporal lobes, insula and orbitofrontal cortex, asymmetric."
+        }
+      ],
+      "sourceBlockId": "b-env-mri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-hsv-mort",
+      "front": [
+        {
+          "text": "HSV encephalitis mortality untreated and treated?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 70% untreated; about 10 to 20% with acyclovir."
+        }
+      ],
+      "sourceBlockId": "b-env-hsv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-acv",
+      "front": [
+        {
+          "text": "Acyclovir dose and duration in HSV encephalitis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 mg/kg IV every 8 hours for 14 to 21 days (21 if immunocompromised)."
+        }
+      ],
+      "sourceBlockId": "b-env-acv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-acv-kidney",
+      "front": [
+        {
+          "text": "Main toxicity of IV acyclovir and its prevention?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Crystal nephropathy; hydrate, infuse over an hour, dose for renal function."
+        }
+      ],
+      "sourceBlockId": "b-env-acv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-post",
+      "front": [
+        {
+          "text": "What follows HSV encephalitis in about a quarter of patients?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Autoimmune (anti-NMDA receptor) encephalitis within 2 to 3 months."
+        }
+      ],
+      "sourceBlockId": "b-env-anti-nmdar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-cmv",
+      "front": [
+        {
+          "text": "CMV encephalitis treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Ganciclovir with or without foscarnet; ART."
+        }
+      ],
+      "sourceBlockId": "b-env-others-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-vzv",
+      "front": [
+        {
+          "text": "VZV in the CNS: who and what?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Older or immunocompromised; encephalitis and vasculopathy with strokes, sometimes without rash."
+        }
+      ],
+      "sourceBlockId": "b-env-others-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-rabies",
+      "front": [
+        {
+          "text": "Furious rabies signs?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hydrophobia, aerophobia, agitation alternating with lucidity, autonomic instability."
+        }
+      ],
+      "sourceBlockId": "b-env-rabies",
+      "kind": "manual"
+    },
+    {
+      "id": "c-env-nipah",
+      "front": [
+        {
+          "text": "Nipah virus in India?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Kerala outbreaks since 2018; bats and fallen fruit; encephalitis with respiratory illness; isolate and test."
+        }
+      ],
+      "sourceBlockId": "b-env-india",
+      "kind": "manual"
+    }
+  ]
+}

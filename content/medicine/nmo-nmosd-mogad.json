@@ -1,0 +1,1736 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "nmo-nmosd-mogad",
+    "title": "NMOSD and MOGAD: diagnosis, attacks and prevention",
+    "book": "harrisons-21e",
+    "chapter": 445,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "NMOSD",
+      "Neuromyelitis optica spectrum disorder",
+      "Devic disease",
+      "Aquaporin-4 antibody disease",
+      "MOGAD",
+      "MOG antibody-associated disease",
+      "Area postrema syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 3477,
+      "to": 3479
+    },
+    "guidelines": [
+      "International consensus diagnostic criteria for NMOSD, IPND 2015 (Wingerchuk et al., Neurology 2015)",
+      "International MOGAD Panel proposed diagnostic criteria (Banwell et al., Lancet Neurol 2023)",
+      "PREVENT trial of eculizumab in AQP4-IgG-positive NMOSD (Pittock et al., N Engl J Med 2019)",
+      "N-MOmentum trial of inebilizumab (Cree et al., Lancet 2019)",
+      "SAkuraSky and SAkuraStar trials of satralizumab (Yamamura, NEJM 2019; Traboulsee, Lancet Neurol 2020)",
+      "CHAMPION-NMOSD trial of ravulizumab (Pittock et al., Ann Neurol 2023)",
+      "NEMOS (German Neuromyelitis Optica Study Group) recommendations on NMOSD treatment (Kümpfel et al., J Neurol 2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-nmo-aps",
+    "q-nmo-drug"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nmo-disease",
+      "level": 1,
+      "text": "An antibody disease of astrocytes",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-what",
+      "content": [
+        {
+          "text": "Neuromyelitis optica spectrum disorder (NMOSD) is an autoimmune disease of the central nervous system in which an IgG1 antibody binds "
+        },
+        {
+          "text": "aquaporin-4 (AQP4), the water channel on astrocyte foot processes",
+          "bold": true
+        },
+        {
+          "text": ". The bound antibody fixes complement, astrocytes die, and myelin and axons are lost as bystanders. It is "
+        },
+        {
+          "text": "an astrocytopathy, not a primary demyelinating disease",
+          "bold": true
+        },
+        {
+          "text": ", which is why attacks are so destructive and why drugs aimed at complement, B cells and IL-6 work."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-who",
+      "content": [
+        {
+          "text": "About 70 to 80% of patients carry AQP4-IgG. They are "
+        },
+        {
+          "text": "mostly women (about 9 to 1)",
+          "bold": true
+        },
+        {
+          "text": ", with onset in the late 30s on average, though children and older adults are affected too. Asian and African populations have a higher share of NMOSD among demyelinating diseases than white Europeans. "
+        },
+        {
+          "text": "Other autoimmune diseases travel with it",
+          "bold": true
+        },
+        {
+          "text": ": SLE, Sjögren syndrome, autoimmune thyroid disease and myasthenia gravis. Of the AQP4-negative patients, a part carry antibodies to "
+        },
+        {
+          "text": "myelin oligodendrocyte glycoprotein (MOG)",
+          "bold": true
+        },
+        {
+          "text": ": this is MOGAD, a separate disease with its own criteria."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nmo-core",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-c-on",
+          "text": [
+            {
+              "text": "Optic neuritis",
+              "bold": true
+            },
+            {
+              "text": ": severe, often bilateral or rapidly sequential, may reach the chiasm."
+            }
+          ]
+        },
+        {
+          "id": "i-c-myel",
+          "text": [
+            {
+              "text": "Acute myelitis",
+              "bold": true
+            },
+            {
+              "text": ": usually a longitudinally extensive lesion of 3 or more vertebral segments, with paraparesis, a sensory level and sphincter loss."
+            }
+          ]
+        },
+        {
+          "id": "i-c-aps",
+          "text": [
+            {
+              "text": "Area postrema syndrome",
+              "bold": true
+            },
+            {
+              "text": ": unexplained hiccups or nausea and vomiting for days to weeks, from a lesion in the dorsal medulla."
+            }
+          ]
+        },
+        {
+          "id": "i-c-bs",
+          "text": [
+            {
+              "text": "Acute brainstem syndrome",
+              "bold": true
+            },
+            {
+              "text": ": lesions around the fourth ventricle."
+            }
+          ]
+        },
+        {
+          "id": "i-c-dien",
+          "text": [
+            {
+              "text": "Symptomatic narcolepsy or acute diencephalic syndrome",
+              "bold": true
+            },
+            {
+              "text": ", with hypothalamic lesions; sometimes with SIADH."
+            }
+          ]
+        },
+        {
+          "id": "i-c-cer",
+          "text": [
+            {
+              "text": "Symptomatic cerebral syndrome",
+              "bold": true
+            },
+            {
+              "text": " with typical NMOSD brain lesions (large, confluent or along the corpus callosum)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-course",
+      "content": [
+        {
+          "text": "Attacks build over days and recover incompletely. "
+        },
+        {
+          "text": "Disability in NMOSD comes from attacks",
+          "bold": true
+        },
+        {
+          "text": ", one after another; a secondary progressive phase, as in MS, is rare. Untreated, most AQP4-positive patients relapse, often within the first year or two, and many are blind in one eye or need help to walk within 5 to 10 years. So the first attack is the moment to diagnose and start prevention."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-aps",
+      "questionId": "q-nmo-aps"
+    },
+    {
+      "type": "image",
+      "id": "b-nmo-ap-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "113a7003d6021b69193fa8e1f82a793b865f32dafb2049a552cbe3f294093c35",
+        "width": 1533,
+        "height": 740
+      },
+      "alt": "Two T2-weighted MRI images. Left, a sagittal view of the head and cervical spine with a red arrow pointing to a bright signal in the back of the lower medulla, at the floor of the fourth ventricle. Right, an axial view through the medulla with a red arrow at a bright spot in its dorsal part, just in front of the cerebellum.",
+      "caption": "Area postrema lesion: T2 bright signal in the dorsal medulla at the floor of the fourth ventricle (arrows), sagittal and axial. In a patient with days of unexplained hiccups or vomiting, this lesion is a core NMOSD syndrome.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sagittal and axial T2 MRI showing a dorsal medullary lesion in area postrema syndrome of NMOSD (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9798654/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Eur J Med Res 2022;27:315, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-nmo-aps-trap",
+      "title": "Where people go wrong: the vomiting that is not gastric",
+      "content": [
+        {
+          "text": "A young woman with two weeks of hiccups and vomiting is scoped, given proton pump inhibitors and called functional. A month later she has a myelitis. "
+        },
+        {
+          "text": "Intractable hiccups or vomiting with a normal gut work-up is a neurological symptom until the medulla is imaged.",
+          "bold": true
+        },
+        {
+          "text": " Ask for MRI of the brainstem, and test AQP4-IgG."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nmo-xref",
+      "content": [
+        {
+          "text": "How NMOSD, MOGAD and MS differ, side by side, is taught in the note on MS diagnosis, with the three syndromes that should make you test AQP4. "
+        },
+        {
+          "text": "This note picks up at the criteria and the treatment.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nmo-criteria",
+      "level": 1,
+      "text": "Diagnosis: IPND 2015 and the MOGAD 2023 criteria",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-ipnd",
+      "content": [
+        {
+          "text": "The 2015 International Panel for NMO Diagnosis (IPND) criteria split patients by antibody. "
+        },
+        {
+          "text": "With AQP4-IgG positive",
+          "bold": true
+        },
+        {
+          "text": " (by the best assay available, ideally a cell-based assay), "
+        },
+        {
+          "text": "one core clinical characteristic is enough",
+          "bold": true
+        },
+        {
+          "text": ", once other diagnoses are excluded. "
+        },
+        {
+          "text": "With AQP4-IgG negative or untested",
+          "bold": true
+        },
+        {
+          "text": ", the bar is higher: two core characteristics, one of them optic neuritis, LETM-type myelitis or area postrema syndrome, in different parts of the CNS, each backed by the matching MRI finding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nmo-ipnd-table",
+      "caption": "IPND 2015: the MRI that must back each syndrome when AQP4-IgG is negative or unknown",
+      "rowHeaders": true,
+      "columns": [
+        "Core syndrome",
+        "Required MRI finding"
+      ],
+      "rows": [
+        {
+          "id": "r-mri-on",
+          "cells": [
+            [
+              {
+                "text": "Optic neuritis"
+              }
+            ],
+            [
+              {
+                "text": "Brain MRI normal or only non-specific white matter lesions, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " an optic nerve lesion over half the nerve's length or involving the chiasm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mri-my",
+          "cells": [
+            [
+              {
+                "text": "Acute myelitis"
+              }
+            ],
+            [
+              {
+                "text": "Intramedullary lesion over "
+              },
+              {
+                "text": "3 or more contiguous segments",
+                "bold": true
+              },
+              {
+                "text": " (LETM), or 3 or more segments of focal cord atrophy after an old myelitis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mri-aps",
+          "cells": [
+            [
+              {
+                "text": "Area postrema syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Lesion in the dorsal medulla or area postrema"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mri-bs",
+          "cells": [
+            [
+              {
+                "text": "Acute brainstem syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Periependymal brainstem lesions"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-test",
+      "content": [
+        {
+          "text": "Test "
+        },
+        {
+          "text": "serum AQP4-IgG by a cell-based assay",
+          "bold": true
+        },
+        {
+          "text": ": it is the most sensitive and specific method, and serum beats CSF. ELISA gives more false positives and negatives. "
+        },
+        {
+          "text": "Test before plasma exchange or high-dose immunotherapy where you can",
+          "bold": true
+        },
+        {
+          "text": ", since treatment can turn a weak result negative. If the first test is negative and the picture fits, repeat it later, especially after a relapse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-ipnd",
+      "questionId": "q-nmo-ipnd"
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-mogad",
+      "content": [
+        {
+          "text": "MOGAD was defined by an international panel in 2023. It needs three things: "
+        },
+        {
+          "text": "a core demyelinating event, a positive MOG-IgG by cell-based assay, and no better diagnosis",
+          "bold": true
+        },
+        {
+          "text": ", MS included. The core events are optic neuritis, myelitis, ADEM, cerebral monofocal or polyfocal deficits, brainstem or cerebellar deficits, and "
+        },
+        {
+          "text": "cerebral cortical encephalitis, often with seizures",
+          "bold": true
+        },
+        {
+          "text": ". A clearly positive serum titre is enough. A low positive titre, a positive result with no titre given, or a positive CSF with negative serum, needs more: "
+        },
+        {
+          "text": "AQP4-IgG negative plus at least one supporting clinical or MRI feature",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nmo-mog-support",
+      "caption": "MOGAD 2023: supporting features needed when the MOG-IgG result is low positive",
+      "rowHeaders": true,
+      "columns": [
+        "Event",
+        "Supporting features"
+      ],
+      "rows": [
+        {
+          "id": "r-sup-on",
+          "cells": [
+            [
+              {
+                "text": "Optic neuritis"
+              }
+            ],
+            [
+              {
+                "text": "Bilateral simultaneous; longitudinal involvement of more than half the optic nerve; "
+              },
+              {
+                "text": "perineural optic sheath enhancement",
+                "bold": true
+              },
+              {
+                "text": "; marked optic disc swelling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-my",
+          "cells": [
+            [
+              {
+                "text": "Myelitis"
+              }
+            ],
+            [
+              {
+                "text": "LETM; central cord lesion or "
+              },
+              {
+                "text": "H sign",
+                "bold": true
+              },
+              {
+                "text": " on axial images; "
+              },
+              {
+                "text": "conus medullaris lesion",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sup-brain",
+          "cells": [
+            [
+              {
+                "text": "Brain, brainstem or cerebral events"
+              }
+            ],
+            [
+              {
+                "text": "Multiple ill-defined T2 lesions in white matter; deep grey matter involvement; ill-defined lesions in pons, middle cerebellar peduncle or medulla; cortical lesion with or without meningeal enhancement"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-mog-clin",
+      "content": [
+        {
+          "text": "MOGAD differs in practice from AQP4 NMOSD. "
+        },
+        {
+          "text": "Both sexes are affected equally, children more often",
+          "bold": true
+        },
+        {
+          "text": " (ADEM is a common first event in children), optic neuritis comes with a swollen disc, and "
+        },
+        {
+          "text": "recovery after an attack is usually better",
+          "bold": true
+        },
+        {
+          "text": ". About half of patients have only one attack. Disability, when it comes, is from optic nerve and sphincter damage after severe or repeated events."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nmo-mog-trap",
+      "title": "Where people go wrong: a low MOG titre in an MS patient",
+      "content": [
+        {
+          "text": "MOG-IgG is a rare finding in typical MS, but when it is tested in everyone with a demyelinating event, "
+        },
+        {
+          "text": "low positive results turn up in people who have MS",
+          "bold": true
+        },
+        {
+          "text": ", and the predictive value falls. Test MOG-IgG when the picture fits (ADEM, bilateral or swollen-disc optic neuritis, LETM or conus myelitis, cortical encephalitis, a child), not as a screen. "
+        },
+        {
+          "text": "A low titre with a typical MS MRI and oligoclonal bands is MS until proved otherwise.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-mog",
+      "questionId": "q-nmo-mog"
+    },
+    {
+      "type": "heading",
+      "id": "h-nmo-attack",
+      "level": 1,
+      "text": "Treating the attack",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-ivmp",
+      "content": [
+        {
+          "text": "Treat an NMOSD attack fast and hard. Give "
+        },
+        {
+          "text": "intravenous methylprednisolone 1 g a day for 5 days",
+          "bold": true
+        },
+        {
+          "text": ". Because attacks leave lasting damage, do not wait for a slow steroid response: "
+        },
+        {
+          "text": "start plasma exchange early",
+          "bold": true
+        },
+        {
+          "text": " (about 5 to 7 exchanges over 10 to 14 days), alongside steroids in a severe attack, or within days if recovery has not begun. Observational data show better recovery the sooner exchange starts. IVIg is a second choice where exchange is not possible. After the pulse, an "
+        },
+        {
+          "text": "oral prednisolone taper",
+          "bold": true
+        },
+        {
+          "text": " covers the months until long-term therapy takes effect."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nmo-plex-pearl",
+      "content": [
+        {
+          "text": "In NMOSD, plasma exchange is a first-line attack treatment, not a rescue.",
+          "bold": true
+        },
+        {
+          "text": " Each attack can leave permanent blindness or paraplegia, and the antibody is the cause."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-mog-attack",
+      "content": [
+        {
+          "text": "An MOGAD attack is treated the same way: IV methylprednisolone, with plasma exchange or IVIg if severe or slow to recover. MOGAD is "
+        },
+        {
+          "text": "steroid-responsive, and relapses often come as the oral taper is stopped",
+          "bold": true
+        },
+        {
+          "text": ", so taper slowly over several weeks to months."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-plex",
+      "questionId": "q-nmo-plex"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-nmo-lesson",
+      "title": "Hiccups, then a weak leg",
+      "minutes": 6,
+      "reason": "NMOSD turns on a short chain of decisions: spotting a brainstem syndrome, ordering the right antibody test, treating the attack hard and early, and choosing prevention that is not an MS drug. Making each call on one patient fixes the order.",
+      "intro": "Take one young woman from vomiting to long-term prevention, deciding each step.",
+      "case": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "29-year-old",
+          "bold": true
+        },
+        {
+          "text": " woman had "
+        },
+        {
+          "text": "12 days of hiccups and vomiting",
+          "bold": true
+        },
+        {
+          "text": " last month; an endoscopy was normal. Now, over 3 days, both legs have become weak and numb from the nipples down and she cannot pass urine."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-nmo-mri",
+          "prompt": "Spinal MRI shows a central cord lesion from T2 to T9. Which test matters most next?",
+          "hint": "Think of the antibody behind a long lesion with an earlier medullary syndrome.",
+          "why": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "long cord lesion after an area postrema syndrome",
+              "bold": true
+            },
+            {
+              "text": " is NMOSD until proved otherwise. "
+            },
+            {
+              "text": "Serum AQP4-IgG by cell-based assay",
+              "bold": true
+            },
+            {
+              "text": " confirms it with just one core syndrome."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-aqp4",
+              "text": "Serum AQP4-IgG by cell-based assay",
+              "right": true
+            },
+            {
+              "id": "op-ocb",
+              "text": "CSF oligoclonal bands",
+              "why": "Bands support MS and are usually absent in NMOSD; they do not confirm the diagnosis here."
+            },
+            {
+              "id": "op-vep",
+              "text": "Visual evoked potentials",
+              "why": "They would show a silent optic nerve lesion but do not name the disease."
+            },
+            {
+              "id": "op-ana",
+              "text": "Antinuclear antibody",
+              "why": "Worth sending, since SLE travels with NMOSD, but it does not explain a long myelitis."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-nmo-acute",
+          "prompt": "She cannot walk. Sort the plan for this attack: do now, or not now?",
+          "hint": "Every day of a severe attack costs function.",
+          "adds": [
+            {
+              "text": "AQP4-IgG is sent; the result will take a few days."
+            }
+          ],
+          "why": [
+            {
+              "text": "Start "
+            },
+            {
+              "text": "IV methylprednisolone and early plasma exchange",
+              "bold": true
+            },
+            {
+              "text": " without waiting for the antibody result; the serum was drawn before treatment. A disease-modifying drug for MS can wait for a diagnosis that may never come."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-now",
+              "label": "Do now"
+            },
+            {
+              "id": "bin-not",
+              "label": "Not now"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-ivmp",
+              "text": "IV methylprednisolone 1 g daily for 5 days",
+              "bin": "bin-now",
+              "why": "Steroids are the first treatment of any attack."
+            },
+            {
+              "id": "it-plex",
+              "text": "Plan plasma exchange early, alongside steroids",
+              "bin": "bin-now",
+              "why": "In a severe NMOSD attack exchange is first-line, and earlier is better."
+            },
+            {
+              "id": "it-cath",
+              "text": "Bladder catheter and thromboprophylaxis",
+              "bin": "bin-now",
+              "why": "Retention and immobility need care from day one."
+            },
+            {
+              "id": "it-ifn",
+              "text": "Start interferon-beta for possible MS",
+              "bin": "bin-not",
+              "why": "Interferon-beta can worsen NMOSD; nothing here says MS."
+            },
+            {
+              "id": "it-wait",
+              "text": "Wait for the antibody result before any treatment",
+              "bin": "bin-not",
+              "why": "Treatment should not wait; draw the serum first and start."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-nmo-long",
+          "prompt": "AQP4-IgG is positive. She recovers to walking with a stick. What next?",
+          "hint": "Most AQP4-positive patients relapse, and each relapse adds damage.",
+          "why": [
+            {
+              "text": "Long-term relapse prevention starts after the first attack",
+              "bold": true
+            },
+            {
+              "text": " in AQP4-positive NMOSD. Rituximab, inebilizumab, satralizumab or a C5 inhibitor are the choices; azathioprine or mycophenolate with steroids where cost decides."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-prev",
+              "text": "Start long-term prevention now, e.g. rituximab or an approved biologic",
+              "right": true
+            },
+            {
+              "id": "op-wait2",
+              "text": "Observe and treat only if she relapses",
+              "why": "Most AQP4-positive patients relapse, and the next attack may blind her."
+            },
+            {
+              "id": "op-fingo",
+              "text": "Fingolimod",
+              "why": "Fingolimod, like natalizumab and interferon-beta, can trigger severe NMOSD relapses."
+            },
+            {
+              "id": "op-pred",
+              "text": "Prednisolone alone, tapered off over 3 months",
+              "why": "A taper bridges to long-term therapy but does not replace it."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-nmo-ecu",
+          "prompt": "She later relapses on rituximab and is started on eculizumab. What must be done first?",
+          "why": [
+            {
+              "text": "Blocking C5 removes the defence against Neisseria."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Meningococcal vaccination",
+              "bold": true
+            },
+            {
+              "text": " (conjugate ACWY and serogroup B), given at least 2 weeks before the first dose, or antibiotic cover if treatment cannot wait; and teach her that fever with a rash is an emergency."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Area postrema syndrome followed by a longitudinally extensive myelitis points to NMOSD: send serum AQP4-IgG by cell-based assay before treatment. Treat a severe attack with IV methylprednisolone 1 g daily for 5 days and start plasma exchange early; do not wait for the antibody result, and do not start an MS drug. With AQP4-IgG positive, begin long-term prevention after the first attack (rituximab, inebilizumab, satralizumab, eculizumab or ravulizumab; azathioprine or mycophenolate where cost decides). Before a C5 inhibitor, vaccinate against meningococcus."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nmo-prevent",
+      "level": 1,
+      "text": "Preventing the next attack",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-prevent-why",
+      "content": [
+        {
+          "text": "Every AQP4-positive patient starts long-term immunotherapy after the first attack.",
+          "bold": true
+        },
+        {
+          "text": " The relapse risk is high and each relapse adds disability that does not recover. Four biologics have positive phase 3 trials in AQP4-positive NMOSD, and rituximab, though used off-label in most of the world, has the longest track record."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nmo-drugs",
+      "caption": "Long-term treatment for AQP4-IgG-positive NMOSD",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Target and route",
+        "Evidence and points"
+      ],
+      "rows": [
+        {
+          "id": "r-d-ecu",
+          "cells": [
+            [
+              {
+                "text": "Eculizumab"
+              }
+            ],
+            [
+              {
+                "text": "C5 complement inhibitor; IV every 2 weeks after loading"
+              }
+            ],
+            [
+              {
+                "text": "PREVENT (2019): relapses cut by over 90% against placebo. "
+              },
+              {
+                "text": "Meningococcal vaccination first",
+                "bold": true
+              },
+              {
+                "text": "; very costly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-rav",
+          "cells": [
+            [
+              {
+                "text": "Ravulizumab"
+              }
+            ],
+            [
+              {
+                "text": "Long-acting C5 inhibitor; IV every 8 weeks"
+              }
+            ],
+            [
+              {
+                "text": "CHAMPION-NMOSD (2023): no adjudicated relapses on treatment against the PREVENT placebo arm. Same meningococcal risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-ine",
+          "cells": [
+            [
+              {
+                "text": "Inebilizumab"
+              }
+            ],
+            [
+              {
+                "text": "Anti-CD19 B-cell depletion; IV on days 1 and 15, then every 6 months"
+              }
+            ],
+            [
+              {
+                "text": "N-MOmentum (2019): fewer attacks than placebo, as monotherapy. CD19 also takes out plasmablasts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-sat",
+          "cells": [
+            [
+              {
+                "text": "Satralizumab"
+              }
+            ],
+            [
+              {
+                "text": "Anti-IL-6 receptor; subcutaneous every 4 weeks after loading"
+              }
+            ],
+            [
+              {
+                "text": "SAkuraSky (with background therapy) and SAkuraStar (alone): fewer relapses, clearest in AQP4-positive patients"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-rtx",
+          "cells": [
+            [
+              {
+                "text": "Rituximab"
+              }
+            ],
+            [
+              {
+                "text": "Anti-CD20; IV, repeated about every 6 months or by CD19 counts"
+              }
+            ],
+            [
+              {
+                "text": "Randomised trial in Japan (RIN-1, 2020) and large series; off-label in most countries but widely used first-line"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d-old",
+          "cells": [
+            [
+              {
+                "text": "Azathioprine, mycophenolate"
+              }
+            ],
+            [
+              {
+                "text": "Oral, with a steroid bridge for months"
+              }
+            ],
+            [
+              {
+                "text": "Cheaper; less effective than rituximab in comparisons; azathioprine needs TPMT or blood count watch"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-choose",
+      "content": [
+        {
+          "text": "How to choose: rituximab, inebilizumab, satralizumab and the C5 inhibitors are all reasonable first choices in AQP4-positive disease, and guidelines such as the German NEMOS group's put them ahead of azathioprine and mycophenolate. Cost, route, pregnancy plans and infection risk decide. "
+        },
+        {
+          "text": "The biologic approvals cover AQP4-positive patients only, mostly adults (satralizumab from 12 years in Europe).",
+          "bold": true
+        },
+        {
+          "text": " AQP4-negative NMOSD is treated off-label, most often with rituximab."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-ecu",
+      "questionId": "q-nmo-ecu"
+    },
+    {
+      "type": "trap",
+      "id": "b-nmo-ms-drug-trap",
+      "title": "Where people go wrong: reaching for an MS drug",
+      "content": [
+        {
+          "text": "An MS drug given for NMOSD can make it worse: "
+        },
+        {
+          "text": "interferon-beta, natalizumab and fingolimod",
+          "bold": true
+        },
+        {
+          "text": " have been followed by severe relapses, and alemtuzumab and dimethyl fumarate are not used either. The trap is taught in the note on MS diagnosis; here the rule is simple: "
+        },
+        {
+          "text": "once AQP4-IgG is positive, no MS disease-modifying drug",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-mog-long",
+      "content": [
+        {
+          "text": "MOGAD prevention is less settled. Because about half of patients never relapse, most experts "
+        },
+        {
+          "text": "start long-term treatment after a relapse rather than after a first attack",
+          "bold": true
+        },
+        {
+          "text": ", unless that attack was severe with poor recovery. Observational data favour "
+        },
+        {
+          "text": "maintenance IVIg",
+          "bold": true
+        },
+        {
+          "text": "; azathioprine, mycophenolate and tocilizumab are used, and "
+        },
+        {
+          "text": "rituximab works less well in MOGAD than in AQP4 NMOSD",
+          "bold": true
+        },
+        {
+          "text": ". No drug is yet approved for MOGAD; satralizumab cut relapses in the phase 3 METEOROID trial (2026) and is under regulatory review."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-drug",
+      "questionId": "q-nmo-drug"
+    },
+    {
+      "type": "text",
+      "id": "b-nmo-preg",
+      "content": [
+        {
+          "text": "Pregnancy needs a plan. "
+        },
+        {
+          "text": "Relapses cluster in the months after delivery",
+          "bold": true
+        },
+        {
+          "text": " in AQP4-positive women, so prevention should be continued or restarted soon after birth. Azathioprine and, with planning, rituximab are the usual choices around pregnancy; mycophenolate is teratogenic and must be stopped well before conception."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-nmo-q-mogrx",
+      "questionId": "q-nmo-mogrx"
+    },
+    {
+      "type": "india",
+      "id": "b-nmo-india",
+      "content": [
+        {
+          "text": "In India, NMOSD and MOGAD make up a larger share of demyelinating disease than in Europe, and cost shapes treatment. "
+        },
+        {
+          "text": "Rituximab biosimilars and azathioprine",
+          "bold": true
+        },
+        {
+          "text": " are what most patients can afford; the complement, CD19 and IL-6 receptor biologics cost lakhs of rupees a year and are reached through clinical trials, insurance or patient-support schemes. "
+        },
+        {
+          "text": "Cell-based AQP4 and MOG assays are now available in large Indian laboratories and teaching hospitals",
+          "bold": true
+        },
+        {
+          "text": "; insist on a cell-based method rather than ELISA. Plasma exchange is widely available in teaching hospitals and is the cheaper acute rescue."
+        }
+      ],
+      "sources": [
+        "Pandit L et al., Demographic and clinical features of neuromyelitis optica: a review, Mult Scler 2015",
+        "National List of Essential Medicines (NLEM) 2022, Ministry of Health and Family Welfare"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-nmo-summary",
+      "points": [
+        {
+          "id": "p-what",
+          "text": [
+            {
+              "text": "NMOSD: AQP4-IgG against astrocyte water channels, complement-mediated; women about 9 to 1; attacks, not progression, cause disability."
+            }
+          ]
+        },
+        {
+          "id": "p-core",
+          "text": [
+            {
+              "text": "Six core syndromes: optic neuritis, LETM myelitis, area postrema syndrome, brainstem, diencephalic, cerebral."
+            }
+          ]
+        },
+        {
+          "id": "p-ipnd",
+          "text": [
+            {
+              "text": "IPND 2015: AQP4 positive needs one core syndrome; negative needs two, with MRI backing and dissemination in space."
+            }
+          ]
+        },
+        {
+          "id": "p-test",
+          "text": [
+            {
+              "text": "Test serum AQP4-IgG by cell-based assay, before plasma exchange where possible."
+            }
+          ]
+        },
+        {
+          "id": "p-mog",
+          "text": [
+            {
+              "text": "MOGAD 2023: core event plus MOG-IgG by cell-based assay; low titres need supporting features and negative AQP4. Better recovery; about half monophasic."
+            }
+          ]
+        },
+        {
+          "id": "p-attack",
+          "text": [
+            {
+              "text": "Attack: IV methylprednisolone 1 g for 5 days and early plasma exchange."
+            }
+          ]
+        },
+        {
+          "id": "p-prev",
+          "text": [
+            {
+              "text": "Prevention after the first AQP4 attack: eculizumab, ravulizumab, inebilizumab, satralizumab, rituximab; azathioprine or mycophenolate where cost decides."
+            }
+          ]
+        },
+        {
+          "id": "p-avoid",
+          "text": [
+            {
+              "text": "No interferon-beta, natalizumab or fingolimod; vaccinate against meningococcus before a C5 inhibitor."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nmo-aps",
+      "stem": "A 32-year-old woman has had persistent hiccups and vomiting for 3 weeks. Endoscopy and abdominal ultrasound are normal. Which test is most likely to give the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum AQP4-IgG by cell-based assay"
+        },
+        {
+          "key": "B",
+          "text": "Serum lipase"
+        },
+        {
+          "key": "C",
+          "text": "Gastric emptying study"
+        },
+        {
+          "key": "D",
+          "text": "Serum MOG-IgG by ELISA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pancreatitis causes vomiting, but not three weeks of hiccups with a normal ultrasound.",
+          "C": "Gastroparesis fits vomiting, but intractable hiccups and a normal scope point to the medulla.",
+          "D": "MOG antibodies are worth testing in some, but area postrema syndrome is the hallmark of AQP4 disease, and ELISA is the wrong method."
+        },
+        "whyRight": "Intractable hiccups or vomiting with a normal gut work-up is area postrema syndrome, a core NMOSD characteristic. Serum AQP4-IgG by cell-based assay, with brainstem MRI, makes the diagnosis.",
+        "memoryCues": [
+          "Hiccups that will not stop: image the medulla.",
+          "Area postrema: the vomiting centre, outside the blood-brain barrier."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Pancreatitis.",
+          "C": "Gastroparesis.",
+          "D": "Wrong antibody and wrong method."
+        },
+        "references": [
+          {
+            "source": "International consensus diagnostic criteria for NMOSD, IPND 2015 (Wingerchuk et al., Neurology 2015)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nmosd",
+        "area-postrema"
+      ],
+      "teaches": [
+        "b-nmo-core"
+      ]
+    },
+    {
+      "id": "q-nmo-ipnd",
+      "stem": "A 40-year-old woman has had a single episode of bilateral optic neuritis. Brain MRI is normal and AQP4-IgG by cell-based assay is positive. Under the IPND 2015 criteria, what is the status?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NMOSD with AQP4-IgG can be diagnosed now"
+        },
+        {
+          "key": "B",
+          "text": "A second core syndrome is needed first"
+        },
+        {
+          "key": "C",
+          "text": "Longitudinally extensive myelitis must be shown"
+        },
+        {
+          "key": "D",
+          "text": "Oligoclonal bands must be absent"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Two core syndromes are needed only when AQP4-IgG is negative or unknown.",
+          "C": "LETM is one core syndrome, not a requirement for all.",
+          "D": "Absent bands are common in NMOSD but are not a criterion."
+        },
+        "whyRight": "With a positive AQP4-IgG, one core clinical characteristic is enough, once alternatives are excluded. Optic neuritis is a core characteristic.",
+        "memoryCues": [
+          "AQP4 positive: one syndrome is enough.",
+          "AQP4 negative: two syndromes, with MRI backing."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Rule for seronegative patients.",
+          "C": "Not required.",
+          "D": "Not a criterion."
+        },
+        "references": [
+          {
+            "source": "International consensus diagnostic criteria for NMOSD, IPND 2015 (Wingerchuk et al., Neurology 2015)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nmosd",
+        "criteria"
+      ],
+      "teaches": [
+        "b-nmo-ipnd"
+      ]
+    },
+    {
+      "id": "q-nmo-mog",
+      "stem": "A 9-year-old boy has fever, drowsiness and multifocal deficits; MRI shows large ill-defined white matter and thalamic lesions. He recovers well with steroids. Serum MOG-IgG by cell-based assay is clearly positive. What is the best diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MOGAD presenting as ADEM"
+        },
+        {
+          "key": "B",
+          "text": "AQP4-IgG NMOSD"
+        },
+        {
+          "key": "C",
+          "text": "Paediatric multiple sclerosis"
+        },
+        {
+          "key": "D",
+          "text": "Viral encephalitis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "NMOSD also affects children, but the antibody here is MOG, and ADEM is the typical first MOGAD event in childhood.",
+          "C": "Ill-defined, large lesions with encephalopathy are not the MS pattern, and a clear MOG titre argues against MS.",
+          "D": "Fever and drowsiness fit, but the MRI pattern and steroid response with MOG-IgG name the disease."
+        },
+        "whyRight": "A core event (ADEM) with a clearly positive MOG-IgG by cell-based assay and no better explanation meets the 2023 MOGAD criteria. ADEM is the most common first MOGAD event in children.",
+        "memoryCues": [
+          "MOGAD: children, ADEM, swollen disc, good recovery."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong antibody.",
+          "C": "Pattern and antibody argue against.",
+          "D": "Antibody and MRI name an immune disease."
+        },
+        "references": [
+          {
+            "source": "International MOGAD Panel proposed diagnostic criteria (Banwell et al., Lancet Neurol 2023)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mogad",
+        "criteria"
+      ],
+      "teaches": [
+        "b-nmo-mogad"
+      ]
+    },
+    {
+      "id": "q-nmo-plex",
+      "stem": "A woman with known AQP4-positive NMOSD has a new myelitis and cannot stand. She is on day 2 of IV methylprednisolone with no change. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start plasma exchange now"
+        },
+        {
+          "key": "B",
+          "text": "Complete 5 days of steroids, then reassess"
+        },
+        {
+          "key": "C",
+          "text": "Add oral cyclophosphamide"
+        },
+        {
+          "key": "D",
+          "text": "Give IV natalizumab"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Waiting is right in MS, but an NMOSD attack causes lasting damage, and earlier exchange gives better recovery.",
+          "C": "Cyclophosphamide is not an attack treatment and works too slowly.",
+          "D": "Natalizumab is an MS drug that can worsen NMOSD."
+        },
+        "whyRight": "In a severe NMOSD attack, plasma exchange is a first-line treatment started early, with steroids or within days of a poor response, not after the steroid course has failed.",
+        "memoryCues": [
+          "NMOSD attack: steroids and early exchange."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too slow.",
+          "C": "Not acute.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "NEMOS (German Neuromyelitis Optica Study Group) recommendations on NMOSD treatment (Kümpfel et al., J Neurol 2024)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nmosd",
+        "acute"
+      ],
+      "teaches": [
+        "b-nmo-ivmp"
+      ]
+    },
+    {
+      "id": "q-nmo-drug",
+      "stem": "A 30-year-old woman recovering from her first AQP4-IgG-positive myelitis is to start long-term treatment. Which drug should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fingolimod"
+        },
+        {
+          "key": "B",
+          "text": "Rituximab"
+        },
+        {
+          "key": "C",
+          "text": "Satralizumab"
+        },
+        {
+          "key": "D",
+          "text": "Inebilizumab"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Rituximab is off-label in many countries, which makes it feel risky, but it is a standard first choice.",
+          "C": "Satralizumab is unusual (IL-6 receptor) but has positive trials in NMOSD.",
+          "D": "Inebilizumab is approved for AQP4-positive NMOSD."
+        },
+        "whyRight": "Fingolimod, like interferon-beta and natalizumab, can provoke severe NMOSD relapses. The other three prevent them.",
+        "memoryCues": [
+          "NMOSD: no MS drugs.",
+          "The NMOSD drugs hit complement, B cells or IL-6."
+        ],
+        "allOptions": {
+          "A": "Correct: avoid.",
+          "B": "Use.",
+          "C": "Use.",
+          "D": "Use."
+        },
+        "references": [
+          {
+            "source": "N-MOmentum trial of inebilizumab (Cree et al., Lancet 2019)"
+          },
+          {
+            "source": "SAkuraSky and SAkuraStar trials of satralizumab (Yamamura, NEJM 2019; Traboulsee, Lancet Neurol 2020)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nmosd",
+        "treatment"
+      ],
+      "teaches": [
+        "b-nmo-drugs",
+        "b-nmo-ms-drug-trap"
+      ]
+    },
+    {
+      "id": "q-nmo-ecu",
+      "stem": "Before starting eculizumab for AQP4-positive NMOSD, which measure is essential?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meningococcal vaccination"
+        },
+        {
+          "key": "B",
+          "text": "Hepatitis B serology only"
+        },
+        {
+          "key": "C",
+          "text": "Interferon-gamma release assay"
+        },
+        {
+          "key": "D",
+          "text": "TPMT activity"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hepatitis B screening matters before B-cell depletion such as rituximab or inebilizumab.",
+          "C": "Latent TB screening is wise before many immunosuppressants, but it is not the specific risk of C5 blockade.",
+          "D": "TPMT is checked before azathioprine."
+        },
+        "whyRight": "Blocking C5 stops the membrane attack complex, the main defence against Neisseria. Meningococcal vaccination (ACWY and B) is given before the first dose, with antibiotic cover if treatment cannot wait.",
+        "memoryCues": [
+          "C5 blocked: Neisseria free."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For B-cell depletion.",
+          "C": "General TB screen.",
+          "D": "For azathioprine."
+        },
+        "references": [
+          {
+            "source": "PREVENT trial of eculizumab in AQP4-IgG-positive NMOSD (Pittock et al., N Engl J Med 2019)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "nmosd",
+        "treatment"
+      ],
+      "teaches": [
+        "b-nmo-drugs"
+      ]
+    },
+    {
+      "id": "q-nmo-mogrx",
+      "stem": "A 26-year-old man had a first episode of MOG-IgG-positive optic neuritis and recovered to 6/6 after steroids. What is the usual plan for long-term treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No maintenance yet; taper steroids slowly and treat if he relapses"
+        },
+        {
+          "key": "B",
+          "text": "Start eculizumab now"
+        },
+        {
+          "key": "C",
+          "text": "Start interferon-beta"
+        },
+        {
+          "key": "D",
+          "text": "Start inebilizumab now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Eculizumab is an AQP4 NMOSD drug; it is not approved for MOGAD and is not used after one mild attack.",
+          "C": "Interferon-beta is an MS drug and has no place in MOGAD.",
+          "D": "Inebilizumab is approved only for AQP4-positive NMOSD."
+        },
+        "whyRight": "About half of MOGAD is monophasic, so after a first attack with good recovery most experts taper steroids slowly and start maintenance (IVIg, azathioprine, mycophenolate) only after a relapse.",
+        "memoryCues": [
+          "MOGAD: half never relapse; treat the relapser."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not for MOGAD.",
+          "C": "MS drug.",
+          "D": "Not for MOGAD."
+        },
+        "references": [
+          {
+            "source": "International MOGAD Panel proposed diagnostic criteria (Banwell et al., Lancet Neurol 2023)"
+          },
+          {
+            "source": "Harrison's Principles of Internal Medicine 21e, chapter 445"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "mogad",
+        "treatment"
+      ],
+      "teaches": [
+        "b-nmo-mog-long"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nmo-target",
+      "front": "What does AQP4-IgG attack?",
+      "back": "The aquaporin-4 water channel on astrocyte foot processes; complement kills astrocytes (an astrocytopathy).",
+      "sourceBlockId": "b-nmo-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-sex",
+      "front": "Sex ratio in AQP4 NMOSD?",
+      "back": "Women far more than men, about 9 to 1; MOGAD affects both sexes equally.",
+      "sourceBlockId": "b-nmo-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-core",
+      "front": "The six core NMOSD syndromes?",
+      "back": "Optic neuritis, acute myelitis, area postrema syndrome, brainstem, diencephalic (narcolepsy), cerebral.",
+      "sourceBlockId": "b-nmo-core",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-aps",
+      "front": "Area postrema syndrome?",
+      "back": "Unexplained hiccups or nausea and vomiting for days to weeks from a dorsal medulla lesion: test AQP4-IgG.",
+      "sourceBlockId": "b-nmo-aps-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-course",
+      "front": "Where does disability in NMOSD come from?",
+      "back": "From attacks; secondary progression is rare. Prevent the next attack.",
+      "sourceBlockId": "b-nmo-course",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-ipnd",
+      "front": "IPND 2015 with AQP4-IgG positive?",
+      "back": "One core clinical characteristic plus exclusion of alternatives.",
+      "sourceBlockId": "b-nmo-ipnd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-ipnd-neg",
+      "front": "IPND 2015 with AQP4-IgG negative?",
+      "back": "Two core syndromes, one being ON, LETM myelitis or area postrema; dissemination in space; MRI backing.",
+      "sourceBlockId": "b-nmo-ipnd-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-assay",
+      "front": "Best AQP4-IgG test?",
+      "back": "Serum cell-based assay, ideally before plasma exchange or immunotherapy.",
+      "sourceBlockId": "b-nmo-test",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-mogcrit",
+      "front": "MOGAD 2023 criteria in one line?",
+      "back": "Core demyelinating event + MOG-IgG by cell-based assay + no better diagnosis; low titres need AQP4 negative and a supporting feature.",
+      "sourceBlockId": "b-nmo-mogad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-mogon",
+      "front": "MOG optic neuritis MRI clue?",
+      "back": "Long optic nerve lesion with perineural sheath enhancement and a swollen disc.",
+      "sourceBlockId": "b-nmo-mog-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-attack",
+      "front": "NMOSD attack treatment?",
+      "back": "IV methylprednisolone 1 g daily for 5 days plus early plasma exchange.",
+      "sourceBlockId": "b-nmo-ivmp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-c5",
+      "front": "C5 inhibitors for NMOSD and their must-do?",
+      "back": "Eculizumab, ravulizumab; meningococcal vaccination first.",
+      "sourceBlockId": "b-nmo-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-cd19",
+      "front": "Inebilizumab target?",
+      "back": "CD19 on B cells and plasmablasts; dosed every 6 months.",
+      "sourceBlockId": "b-nmo-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-avoid",
+      "front": "MS drugs that worsen NMOSD?",
+      "back": "Interferon-beta, natalizumab, fingolimod.",
+      "sourceBlockId": "b-nmo-ms-drug-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-mogrx",
+      "front": "When does MOGAD get maintenance treatment?",
+      "back": "Usually after a relapse; IVIg has the best observational data; rituximab works less well than in NMOSD.",
+      "sourceBlockId": "b-nmo-mog-long",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nmo-preg",
+      "front": "When do NMOSD relapses cluster in pregnancy?",
+      "back": "In the months after delivery; restart prevention soon after birth.",
+      "sourceBlockId": "b-nmo-preg",
+      "kind": "manual"
+    }
+  ]
+}

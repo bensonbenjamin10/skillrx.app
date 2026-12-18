@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hcc-bclc-treatment",
+    "title": "Hepatocellular carcinoma: BCLC staging and treatment",
+    "book": "harrisons-21e",
+    "chapter": 82,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 19
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 12
+      }
+    ],
+    "aliases": [
+      "BCLC staging",
+      "Barcelona Clinic Liver Cancer",
+      "Milan criteria",
+      "TACE",
+      "Atezolizumab-bevacizumab",
+      "HCC treatment",
+      "Radiofrequency ablation liver",
+      "Liver transplant for HCC",
+      "Sorafenib",
+      "Lenvatinib"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 643,
+      "to": 656
+    },
+    "guidelines": [
+      "BCLC staging and treatment strategy, 2022 update (J Hepatol 2022)",
+      "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)",
+      "EASL clinical practice guidelines: hepatocellular carcinoma (2025)",
+      "ASCO guideline: systemic therapy for advanced HCC (2024)",
+      "INASL Puri III recommendations: intermediate and advanced HCC, 2023 update (J Clin Exp Hepatol 2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-15T11:30:00Z"
+  },
+  "warmup": [
+    "q-hccb-stage",
+    "q-hccb-atezo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hccb-bclc",
+      "level": 1,
+      "text": "Staging with BCLC 2022",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hccb-three",
+      "content": [
+        {
+          "text": "HCC is staged differently from most cancers because two diseases share one organ. The tumour may be curable while the cirrhosis kills, or the reverse. The Barcelona Clinic Liver Cancer (BCLC) system, updated in 2022, weighs "
+        },
+        {
+          "text": "three things at once: the tumour burden, the liver function, and the patient's performance status (ECOG)",
+          "bold": true
+        },
+        {
+          "text": ", and links each stage to a treatment and an expected survival. Liver function is judged by Child-Pugh class, bilirubin and portal hypertension, and increasingly by the ALBI score (albumin and bilirubin)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hccb-table",
+      "caption": "BCLC 2022 stages and first-choice treatment (simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Tumour",
+        "Liver and patient",
+        "First-choice treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-0",
+          "cells": [
+            "0, very early",
+            "Single, 2 cm or less",
+            "Preserved liver function, ECOG 0",
+            "Ablation; resection if suitable"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "A, early",
+            "Single of any size, or 2 to 3 nodules each 3 cm or less",
+            "Preserved liver function, ECOG 0",
+            [
+              {
+                "text": "Resection, transplant or ablation",
+                "bold": true
+              },
+              {
+                "text": ", by portal pressure, bilirubin and nodule count"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B, intermediate",
+            "Multinodular, beyond A",
+            "Preserved liver function, ECOG 0",
+            [
+              {
+                "text": "TACE",
+                "bold": true
+              },
+              {
+                "text": " for well-defined nodules; transplant if within extended criteria; systemic therapy if diffuse or infiltrative"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C, advanced",
+            [
+              {
+                "text": "Portal vein invasion or spread outside the liver",
+                "bold": true
+              }
+            ],
+            "Preserved liver function, ECOG 1 to 2",
+            [
+              {
+                "text": "Systemic therapy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D, terminal",
+            "Any",
+            "End-stage liver function not fit for transplant, or ECOG 3 to 4",
+            "Best supportive care"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccb-migration",
+      "content": [
+        {
+          "text": "BCLC 2022 allows "
+        },
+        {
+          "text": "treatment stage migration",
+          "bold": true
+        },
+        {
+          "text": ": if the first-choice treatment is not possible for a patient, the next most effective option, usually from the next stage, is used. And a single symptom matters: ECOG 1 from the cancer itself moves a patient to stage C even if the tumour is small. Decisions are made in a multidisciplinary tumour board."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccb-q-stage",
+      "questionId": "q-hccb-stage"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-hccb-lesson",
+      "title": "Stage it, then treat it",
+      "minutes": 6,
+      "reason": "Scoring the liver, placing the tumour in BCLC and then sorting other patients to their treatment teaches the three-axis logic of BCLC by use, which a table alone does not.",
+      "intro": "Score one patient's liver, stage his tumour, then sort four more patients.",
+      "case": [
+        {
+          "text": "A 59-year-old man with hepatitis B cirrhosis, on tenofovir, has a single 4 cm LR-5 nodule in segment 6 on MRI. No vascular invasion, no spread. He works full time (ECOG 0). Bilirubin 1.0 mg/dL, albumin 3.9 g/dL, INR 1.1, no ascites, no encephalopathy. Platelets 180,000/mm3; endoscopy shows no varices."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "reveal",
+          "id": "st-cp",
+          "prompt": "Score his Child-Pugh class.",
+          "why": "Bilirubin under 2, albumin over 3.5, INR under 1.7, no ascites and no encephalopathy each score 1.",
+          "answer": [
+            {
+              "text": "5 points: Child-Pugh A.",
+              "bold": true
+            },
+            {
+              "text": " Liver function is preserved."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-stage",
+          "prompt": "What is his BCLC stage?",
+          "hint": "A single tumour of any size, ECOG 0, preserved liver.",
+          "why": "BCLC A: a single nodule of any size, or up to 3 of 3 cm or less, with preserved liver function and ECOG 0.",
+          "options": [
+            {
+              "id": "op-a",
+              "text": "BCLC A",
+              "right": true
+            },
+            {
+              "id": "op-0",
+              "text": "BCLC 0",
+              "why": "Stage 0 is a single nodule of 2 cm or less; his is 4 cm."
+            },
+            {
+              "id": "op-b",
+              "text": "BCLC B",
+              "why": "B is multinodular disease beyond A; he has one nodule."
+            },
+            {
+              "id": "op-c",
+              "text": "BCLC C",
+              "why": "C needs vascular invasion, spread outside the liver, or cancer-related ECOG 1 to 2."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-treat",
+          "prompt": "Which treatment comes first for him?",
+          "hint": "Look for signs of portal hypertension.",
+          "why": "A single tumour, normal bilirubin and no clinically significant portal hypertension (platelets normal, no varices) make him a resection candidate, the first choice in BCLC A.",
+          "options": [
+            {
+              "id": "op-resect",
+              "text": "Liver resection",
+              "right": true
+            },
+            {
+              "id": "op-tace",
+              "text": "TACE",
+              "why": "TACE is for intermediate disease; it rarely cures."
+            },
+            {
+              "id": "op-ab",
+              "text": "Atezolizumab with bevacizumab",
+              "why": "Systemic therapy is for stage C or B disease that cannot be treated locally."
+            },
+            {
+              "id": "op-rfa",
+              "text": "Radiofrequency ablation alone",
+              "why": "Ablation works best up to 3 cm; at 4 cm local recurrence is higher than after resection."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-others",
+          "prompt": "Four more patients at the tumour board. Sort each to the first-choice treatment.",
+          "hint": "Ask: how many nodules, any vessel invasion, how good is the liver and the patient?",
+          "why": "Transplant treats both tumour and cirrhosis within Milan; TACE suits multinodular disease in a good liver; vascular invasion means systemic therapy; end-stage liver or poor ECOG means supportive care.",
+          "bins": [
+            {
+              "id": "bn-lt",
+              "label": "Transplant"
+            },
+            {
+              "id": "bn-tace",
+              "label": "TACE"
+            },
+            {
+              "id": "bn-sys",
+              "label": "Systemic therapy"
+            },
+            {
+              "id": "bn-bsc",
+              "label": "Supportive care"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-milan",
+              "text": "Three nodules of 2, 2.5 and 3 cm; Child-Pugh A with varices; age 55",
+              "bin": "bn-lt",
+              "why": "Within Milan, with portal hypertension that makes resection unsafe: transplant."
+            },
+            {
+              "id": "it-multi",
+              "text": "Six well-defined nodules in both lobes; Child-Pugh A; ECOG 0",
+              "bin": "bn-tace",
+              "why": "BCLC B with good liver function and preserved portal flow: TACE."
+            },
+            {
+              "id": "it-pvt",
+              "text": "Tumour thrombus in the right portal vein; Child-Pugh A; ECOG 1",
+              "bin": "bn-sys",
+              "why": "Vascular invasion is BCLC C: systemic therapy."
+            },
+            {
+              "id": "it-end",
+              "text": "Child-Pugh C 12, not a transplant candidate; bed-bound",
+              "bin": "bn-bsc",
+              "why": "BCLC D: no tumour treatment improves survival; palliative care."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Score the liver first: bilirubin 1.0, albumin 3.9, INR 1.1, no ascites and no encephalopathy give 5 points, Child-Pugh A. A single 4 cm nodule with ECOG 0 and preserved liver function is BCLC A. With normal bilirubin, normal platelets and no varices there is no clinically significant portal hypertension, so resection is the first choice; ablation is best kept for tumours up to 3 cm. Other patients: three nodules within Milan in a liver with portal hypertension go to transplant; multinodular disease in a good liver (BCLC B) goes to TACE; portal vein tumour thrombus (BCLC C) means systemic therapy; Child-Pugh C not fit for transplant, or ECOG 3 to 4, means supportive care."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hccb-cure",
+      "level": 1,
+      "text": "Treatments that can cure: resection, transplant, ablation",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hccb-resect",
+      "content": [
+        {
+          "text": "Resection suits a single tumour in a patient with well-preserved liver function. The danger is liver failure after surgery, so it is offered when "
+        },
+        {
+          "text": "bilirubin is normal and there is no clinically significant portal hypertension",
+          "bold": true
+        },
+        {
+          "text": " (hepatic venous pressure gradient under 10 mmHg; in practice normal platelets, no varices, no splenomegaly), and enough healthy liver will remain. Five-year survival is about 60 to 70%, but the cirrhotic liver keeps making new tumours: "
+        },
+        {
+          "text": "recurrence reaches about 70% at 5 years",
+          "bold": true
+        },
+        {
+          "text": ". No adjuvant drug has yet been shown to prolong survival after resection or ablation."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-hccb-milan",
+      "mnemonic": "Up to 5, or 3 by 3 (Milan)",
+      "expansion": [
+        {
+          "text": "A single tumour up to 5 cm, or up to 3 tumours each up to 3 cm",
+          "bold": true
+        },
+        {
+          "text": ", with no macrovascular invasion and no spread outside the liver. Within Milan, transplant gives about 70% 5-year survival with low recurrence. Expanded criteria (such as UCSF) and downstaging with TACE allow some beyond Milan, with careful selection; AFP above about 1,000 ng/mL predicts recurrence."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hccb-transplant",
+      "content": [
+        {
+          "text": "Transplant is the only treatment that removes "
+        },
+        {
+          "text": "both the tumour and the diseased liver that breeds new ones",
+          "bold": true
+        },
+        {
+          "text": ". It is the choice for early HCC when resection is unsafe because of portal hypertension or poor liver function, or when there are 2 or 3 small nodules. Waiting times for a deceased donor are long, so TACE or ablation is used as a bridge to stop the tumour growing out of the criteria. Living donor transplant avoids the wait."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hccb-ablation",
+      "content": [
+        {
+          "text": "Ablation destroys the tumour through a needle, guided by ultrasound or CT: radiofrequency or microwave heat. For tumours "
+        },
+        {
+          "text": "up to 2 cm it rivals resection, and it is used up to 3 cm",
+          "bold": true
+        },
+        {
+          "text": ". Beyond 3 cm, or next to large vessels (heat sink) or the gallbladder, results are poorer. Ethanol injection is an older, cheaper option where heat ablation is not possible."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccb-q-milan",
+      "questionId": "q-hccb-milan"
+    },
+    {
+      "type": "trap",
+      "id": "b-hccb-resect-trap",
+      "title": "Where people go wrong: resecting into liver failure",
+      "content": [
+        {
+          "text": "A Child-Pugh A score does not mean the liver can survive surgery. "
+        },
+        {
+          "text": "Low platelets, varices or a large spleen mark portal hypertension",
+          "bold": true
+        },
+        {
+          "text": ", and resection in such a patient risks ascites and liver failure afterwards. These patients are steered to transplant or ablation instead."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hccb-india-lt",
+      "content": [
+        {
+          "text": "India runs one of the world's largest liver transplant programmes, and "
+        },
+        {
+          "text": "most transplants are from living donors",
+          "bold": true
+        },
+        {
+          "text": ", because deceased donation is still low outside a few states. This removes the waiting list, but every donor takes a real risk, so centres stay strict about tumour criteria. Most Indian patients, though, present at BCLC B or C, beyond curative options; the gap is surveillance, not surgery."
+        }
+      ],
+      "sources": [
+        "INASL Puri III recommendations: intermediate and advanced HCC, 2023 update (J Clin Exp Hepatol 2024)",
+        "National Organ and Tissue Transplant Organisation (NOTTO), MoHFW, annual reports"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccb-q-resect",
+      "questionId": "q-hccb-resect"
+    },
+    {
+      "type": "heading",
+      "id": "h-hccb-loco",
+      "level": 1,
+      "text": "TACE and radiation",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hccb-tace",
+      "content": [
+        {
+          "text": "HCC takes its blood from the hepatic artery, while normal liver relies mostly on the portal vein. "
+        },
+        {
+          "text": "Transarterial chemoembolisation (TACE)",
+          "bold": true
+        },
+        {
+          "text": " exploits this: a catheter in the feeding artery delivers chemotherapy (often doxorubicin, with lipiodol or drug-eluting beads) and then blocks the artery. It is the standard for BCLC B and prolongs survival compared with no treatment. It rarely cures, and is repeated on demand when viable tumour returns. Fever, pain and nausea for a few days afterwards (post-embolisation syndrome) are expected."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hccb-tace-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bccce5a25b671d5fa6ee27d49d6a5d74ee06e3f22e764a36b7feb6ed4945811c",
+        "width": 933,
+        "height": 386
+      },
+      "alt": "Two images of one liver tumour: A, a selective hepatic angiogram with a thin catheter in a segment 5 artery (labelled A5) ending in a dark, cloud-like blush of tumour vessels; B, a non-contrast CT a day later with dense white lipiodol filling the same segment 5 lesion (arrow).",
+      "caption": "TACE in two steps: the catheter finds the artery feeding the tumour, which lights up as a blush (A); after chemoembolisation, lipiodol stays packed in the tumour as a dense white cast on CT (B).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Selective TACE in hepatocellular carcinoma, tumour blush on angiography and lipiodol on CT (Figure 6)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553004/",
+        "licence": "cc-by-4.0",
+        "credit": "Angiogram and CT: Oxf Med Case Reports 2026;2026(9):omag171, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-18"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-hccb-tace-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-decomp",
+          "text": "Decompensated cirrhosis: jaundice, ascites, encephalopathy (Child-Pugh B above about 8 is a caution)."
+        },
+        {
+          "id": "i-pv",
+          "text": "Main portal vein blocked by tumour or clot: cutting the artery too would starve the liver."
+        },
+        {
+          "id": "i-burden",
+          "text": "Very large or diffuse, infiltrative tumour, or spread outside the liver: systemic therapy instead."
+        },
+        {
+          "id": "i-kidney",
+          "text": "Poor kidney function, because of the contrast."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccb-tace-response",
+      "content": [
+        {
+          "text": "After TACE, response is judged on contrast imaging by what still enhances, not by size: dead tumour stops enhancing even if it does not shrink (mRECIST). TACE is repeated when viable tumour returns. "
+        },
+        {
+          "text": "When TACE stops working or liver function starts to fall, switch to systemic therapy",
+          "bold": true
+        },
+        {
+          "text": " rather than repeating it into liver failure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hccb-rad",
+      "content": [
+        {
+          "text": "Radiation now has a place. "
+        },
+        {
+          "text": "Transarterial radioembolisation (TARE)",
+          "bold": true
+        },
+        {
+          "text": " delivers yttrium-90 microspheres into the tumour's artery; it embolises little, so it can be used with segmental portal vein invasion, and helps as a bridge or to downstage. Stereotactic body radiotherapy treats small tumours that cannot be ablated. Neither has replaced TACE as the standard for intermediate disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccb-q-tace",
+      "questionId": "q-hccb-tace"
+    },
+    {
+      "type": "heading",
+      "id": "h-hccb-systemic",
+      "level": 1,
+      "text": "Systemic therapy",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-hccb-firstline",
+      "caption": "First-line systemic therapy for advanced HCC (Child-Pugh A)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "Trial",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-atezo",
+          "cells": [
+            [
+              {
+                "text": "Atezolizumab with bevacizumab",
+                "bold": true
+              }
+            ],
+            "IMbrave150 (2020)",
+            "First regimen to beat sorafenib on survival; median about 19 months. Needs endoscopy and treated varices first."
+          ]
+        },
+        {
+          "id": "r-stride",
+          "cells": [
+            "Durvalumab with a single dose of tremelimumab (STRIDE)",
+            "HIMALAYA (2022)",
+            "No anti-VEGF, so suits patients with bleeding risk"
+          ]
+        },
+        {
+          "id": "r-nivoipi",
+          "cells": [
+            "Nivolumab with ipilimumab",
+            "CheckMate 9DW (2025)",
+            "Better survival than lenvatinib or sorafenib; more immune side effects"
+          ]
+        },
+        {
+          "id": "r-tki",
+          "cells": [
+            "Lenvatinib or sorafenib",
+            "REFLECT (2018), SHARP (2008)",
+            "Oral kinase inhibitors; used when immunotherapy is contraindicated, as after liver transplant or with active autoimmune disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hccb-varices",
+      "content": [
+        {
+          "text": "Bevacizumab raises the risk of bleeding. Before atezolizumab-bevacizumab, "
+        },
+        {
+          "text": "do an upper endoscopy (within 6 months) and treat high-risk varices",
+          "bold": true
+        },
+        {
+          "text": ", as the trial did. If varices cannot be managed, choose a regimen without bevacizumab."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hccb-safety",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hbv",
+          "text": "HBsAg-positive patients take an antiviral (tenofovir or entecavir) through TACE and systemic therapy to prevent reactivation; see the note on hepatitis B treatment and reactivation."
+        },
+        {
+          "id": "i-irae",
+          "text": "Immune side effects: hepatitis, thyroiditis, colitis, adrenal and pituitary failure. Immune hepatitis is hard to tell from tumour or flare; steroids treat it."
+        },
+        {
+          "id": "i-lt",
+          "text": "Checkpoint inhibitors after liver transplant can cause fatal rejection; avoid or use only with transplant team advice."
+        },
+        {
+          "id": "i-cpb",
+          "text": "Evidence is thin in Child-Pugh B; in Child-Pugh C, tumour treatment does not help."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccb-q-atezo",
+      "questionId": "q-hccb-atezo"
+    },
+    {
+      "type": "list",
+      "id": "b-hccb-second",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-rego",
+          "text": "After sorafenib: regorafenib (if sorafenib was tolerated) or cabozantinib."
+        },
+        {
+          "id": "i-ram",
+          "text": "Ramucirumab only if AFP is 400 ng/mL or more."
+        },
+        {
+          "id": "i-after-io",
+          "text": "After immunotherapy: a kinase inhibitor (lenvatinib, sorafenib, cabozantinib); sequencing evidence is limited."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hccb-liver-trap",
+      "title": "Where people go wrong: treating the tumour, forgetting the liver",
+      "content": [
+        {
+          "text": "Most people with advanced HCC die of liver failure as much as of the cancer. A strong regimen given to a patient with Child-Pugh B9 or C, jaundice or refractory ascites does not prolong life and can shorten it. "
+        },
+        {
+          "text": "Check liver function and performance status before every new line",
+          "bold": true
+        },
+        {
+          "text": ", and offer good palliative care when they fail."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hccb-india-cost",
+      "content": [
+        {
+          "text": "In India, cost decides much of HCC treatment. "
+        },
+        {
+          "text": "Generic lenvatinib and sorafenib cost a fraction of immunotherapy",
+          "bold": true
+        },
+        {
+          "text": ", and many patients pay out of pocket; biosimilar bevacizumab and patient-assistance programmes help some to reach atezolizumab-bevacizumab. TACE is widely available in tertiary centres and covered by PM-JAY packages. Treating the hepatitis B through all of this is cheap and essential."
+        }
+      ],
+      "sources": [
+        "INASL Puri III recommendations: intermediate and advanced HCC, 2023 update (J Clin Exp Hepatol 2024)",
+        "Ayushman Bharat PM-JAY health benefit packages, National Health Authority"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-hccb-q-varices",
+      "questionId": "q-hccb-varices"
+    },
+    {
+      "type": "summary",
+      "id": "b-hccb-summary",
+      "points": [
+        {
+          "id": "p-axes",
+          "text": "BCLC weighs tumour burden, liver function and ECOG together."
+        },
+        {
+          "id": "p-0a",
+          "text": "BCLC 0 (single, 2 cm or less) and A (single, or up to 3 of 3 cm or less), ECOG 0: resection, transplant or ablation."
+        },
+        {
+          "id": "p-b",
+          "text": "BCLC B (multinodular, good liver, ECOG 0): TACE; transplant if within extended criteria."
+        },
+        {
+          "id": "p-c",
+          "text": "BCLC C (portal invasion or spread, ECOG 1 to 2): systemic therapy. BCLC D: supportive care."
+        },
+        {
+          "id": "p-resect",
+          "text": "Resection needs normal bilirubin and no portal hypertension; recurrence about 70% at 5 years."
+        },
+        {
+          "id": "p-milan",
+          "text": "Milan: one up to 5 cm or three up to 3 cm, no vascular invasion; transplant gives about 70% at 5 years."
+        },
+        {
+          "id": "p-ablation",
+          "text": "Ablation: best up to 2 cm, used up to 3 cm."
+        },
+        {
+          "id": "p-tace",
+          "text": "TACE needs a patent main portal vein and compensated liver; it rarely cures."
+        },
+        {
+          "id": "p-first",
+          "text": "First line: atezolizumab-bevacizumab, durvalumab-tremelimumab or nivolumab-ipilimumab; lenvatinib or sorafenib if immunotherapy is unsuitable."
+        },
+        {
+          "id": "p-endo",
+          "text": "Endoscopy and treat varices before bevacizumab; antiviral cover for HBsAg-positive patients."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hccb-stage",
+      "stem": "A 66-year-old woman with Child-Pugh A cirrhosis has a 3 cm HCC with tumour thrombus in a right portal vein branch. She is fully active (ECOG 0). What is her BCLC stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BCLC A"
+        },
+        {
+          "key": "B",
+          "text": "BCLC B"
+        },
+        {
+          "key": "C",
+          "text": "BCLC C"
+        },
+        {
+          "key": "D",
+          "text": "BCLC D"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A single 3 cm tumour in a fit patient with a good liver looks early, but vascular invasion overrides size.",
+          "B": "B feels like a middle ground for a tumour that is not tiny, but B is multinodular disease without vascular invasion.",
+          "D": "Tumour in a vein sounds terminal, but D is defined by end-stage liver function or ECOG 3 to 4, not by the tumour."
+        },
+        "whyRight": "Portal vein invasion or spread outside the liver puts HCC in BCLC C, whatever the size, so long as liver function is preserved. Treatment is systemic.",
+        "memoryCues": [
+          "Tumour in the vein or outside the liver: C. Liver or patient failing: D."
+        ],
+        "allOptions": {
+          "A": "No vascular invasion allowed.",
+          "B": "Multinodular, no invasion.",
+          "C": "Correct.",
+          "D": "End-stage liver or ECOG 3 to 4."
+        },
+        "references": [
+          {
+            "source": "BCLC staging and treatment strategy, 2022 update (J Hepatol 2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcc",
+        "bclc",
+        "staging"
+      ],
+      "teaches": [
+        "b-hccb-table"
+      ]
+    },
+    {
+      "id": "q-hccb-milan",
+      "stem": "Which patient with Child-Pugh B cirrhosis is within the Milan criteria for liver transplant?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A single 6 cm tumour"
+        },
+        {
+          "key": "B",
+          "text": "Three tumours of 2, 2.5 and 3 cm"
+        },
+        {
+          "key": "C",
+          "text": "Two tumours of 3 and 4 cm"
+        },
+        {
+          "key": "D",
+          "text": "A single 3 cm tumour with segmental portal vein invasion"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One tumour feels simpler than several, but a single tumour must be 5 cm or less.",
+          "C": "Two tumours are within the count, but with more than one, each must be 3 cm or less.",
+          "D": "The size fits, but any macrovascular invasion excludes transplant."
+        },
+        "whyRight": "Milan: a single tumour up to 5 cm, or up to 3 tumours each up to 3 cm, with no macrovascular invasion or extrahepatic spread. Three tumours of 3 cm or less qualify.",
+        "memoryCues": [
+          "Up to 5, or 3 by 3, and nothing in the veins."
+        ],
+        "allOptions": {
+          "A": "Too large.",
+          "B": "Correct.",
+          "C": "4 cm nodule too large.",
+          "D": "Vascular invasion."
+        },
+        "references": [
+          {
+            "source": "Mazzaferro et al, N Engl J Med 1996 (Milan criteria)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcc",
+        "transplant",
+        "milan"
+      ],
+      "teaches": [
+        "b-hccb-milan"
+      ]
+    },
+    {
+      "id": "q-hccb-resect",
+      "stem": "A 57-year-old man has a single 3.5 cm HCC. Child-Pugh A5, bilirubin 0.9 mg/dL, but platelets 68,000/mm3, a 15 cm spleen and medium oesophageal varices. He is 57 and otherwise well. Which option is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right hepatectomy, as Child-Pugh A"
+        },
+        {
+          "key": "B",
+          "text": "Referral for liver transplant, with ablation or TACE as a bridge"
+        },
+        {
+          "key": "C",
+          "text": "Sorafenib"
+        },
+        {
+          "key": "D",
+          "text": "Best supportive care"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Child-Pugh A and a single tumour feel like a resection case, but his low platelets, big spleen and varices mean clinically significant portal hypertension, and resection risks liver failure.",
+          "C": "He has early disease that can be cured; systemic therapy is for stage C.",
+          "D": "He is fit with early disease; supportive care is for BCLC D."
+        },
+        "whyRight": "A single tumour within Milan in a patient with portal hypertension is best treated by transplant, which also removes the cirrhosis. Ablation or TACE holds the tumour while he waits.",
+        "memoryCues": [
+          "Portal hypertension says no to resection, yes to transplant."
+        ],
+        "allOptions": {
+          "A": "Unsafe with portal hypertension.",
+          "B": "Correct.",
+          "C": "For advanced disease.",
+          "D": "For terminal disease."
+        },
+        "references": [
+          {
+            "source": "BCLC staging and treatment strategy, 2022 update (J Hepatol 2022)"
+          },
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcc",
+        "resection",
+        "portal-hypertension"
+      ],
+      "teaches": [
+        "b-hccb-resect",
+        "b-hccb-resect-trap"
+      ]
+    },
+    {
+      "id": "q-hccb-tace",
+      "stem": "TACE is being considered for a man with multinodular HCC. Which finding is the strongest reason not to perform it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Five nodules spread through both lobes"
+        },
+        {
+          "key": "B",
+          "text": "AFP of 900 ng/mL"
+        },
+        {
+          "key": "C",
+          "text": "Tumour thrombus occluding the main portal vein"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis B on tenofovir"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many nodules sound too much for a local treatment, but multinodular disease in a good liver is exactly what TACE is for.",
+          "B": "A high AFP predicts a worse outcome, but it is not a contraindication.",
+          "D": "Hepatitis B needs antiviral cover during TACE, which he already has; it is not a reason to withhold it."
+        },
+        "whyRight": "With the main portal vein blocked, the liver depends on the hepatic artery; embolising it risks liver infarction and failure. Main portal vein invasion is BCLC C and goes to systemic therapy.",
+        "memoryCues": [
+          "Portal vein shut: do not shut the artery too."
+        ],
+        "allOptions": {
+          "A": "The usual TACE patient.",
+          "B": "Prognostic, not a contraindication.",
+          "C": "Correct.",
+          "D": "Needs antiviral cover only."
+        },
+        "references": [
+          {
+            "source": "BCLC staging and treatment strategy, 2022 update (J Hepatol 2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcc",
+        "tace"
+      ],
+      "teaches": [
+        "b-hccb-tace",
+        "b-hccb-tace-contra"
+      ]
+    },
+    {
+      "id": "q-hccb-atezo",
+      "stem": "A 62-year-old man with Child-Pugh A cirrhosis and HCC invading the left portal vein (ECOG 1) is to start first-line treatment. He has no autoimmune disease and no transplant. Which regimen is preferred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sorafenib"
+        },
+        {
+          "key": "B",
+          "text": "Atezolizumab with bevacizumab, after endoscopy"
+        },
+        {
+          "key": "C",
+          "text": "TACE"
+        },
+        {
+          "key": "D",
+          "text": "Regorafenib"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sorafenib was the standard for a decade and is in older books, but immunotherapy combinations now beat it on survival.",
+          "C": "TACE treats liver tumours, but portal vein invasion makes it unsafe and the disease is beyond local treatment.",
+          "D": "Regorafenib is a second-line drug after sorafenib."
+        },
+        "whyRight": "In IMbrave150, atezolizumab with bevacizumab improved overall survival over sorafenib in advanced HCC with Child-Pugh A. Endoscopy and treatment of varices come first because of the bleeding risk.",
+        "memoryCues": [
+          "Advanced HCC, good liver: atezo-bev, but scope first."
+        ],
+        "allOptions": {
+          "A": "Now for when immunotherapy is unsuitable.",
+          "B": "Correct.",
+          "C": "Not with portal invasion.",
+          "D": "Second line."
+        },
+        "references": [
+          {
+            "source": "IMbrave150, N Engl J Med 2020"
+          },
+          {
+            "source": "BCLC staging and treatment strategy, 2022 update (J Hepatol 2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hcc",
+        "systemic",
+        "immunotherapy"
+      ],
+      "teaches": [
+        "b-hccb-firstline"
+      ]
+    },
+    {
+      "id": "q-hccb-varices",
+      "stem": "A man with advanced HCC is about to start atezolizumab with bevacizumab. Endoscopy shows large oesophageal varices with red wale signs that have never bled. What should be done?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start treatment now; varices only matter if they bleed"
+        },
+        {
+          "key": "B",
+          "text": "Treat the varices (band ligation or beta-blocker) before starting, or choose a regimen without bevacizumab"
+        },
+        {
+          "key": "C",
+          "text": "Give lenvatinib instead because it carries no bleeding risk"
+        },
+        {
+          "key": "D",
+          "text": "Insert a TIPS before starting"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Primary prophylaxis can feel optional, but bevacizumab raises the risk of bleeding, and high-risk varices were treated before entry in IMbrave150.",
+          "C": "Swapping drugs feels safe, but lenvatinib is an anti-VEGF kinase inhibitor and carries its own bleeding risk.",
+          "D": "TIPS is for bleeding that cannot be controlled or refractory ascites, not routine prophylaxis."
+        },
+        "whyRight": "High-risk varices are treated with band ligation or a non-selective beta-blocker before bevacizumab is given. If they cannot be controlled, durvalumab with tremelimumab avoids the anti-VEGF bleeding risk.",
+        "memoryCues": [
+          "Bevacizumab bleeds: band before you begin."
+        ],
+        "allOptions": {
+          "A": "Unsafe.",
+          "B": "Correct.",
+          "C": "Also raises bleeding risk.",
+          "D": "Not indicated."
+        },
+        "references": [
+          {
+            "source": "IMbrave150, N Engl J Med 2020"
+          },
+          {
+            "source": "AASLD practice guidance: prevention, diagnosis and treatment of HCC (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hcc",
+        "bevacizumab",
+        "varices"
+      ],
+      "teaches": [
+        "b-hccb-varices"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hccb-axes",
+      "front": "BCLC weighs which three things?",
+      "back": "Tumour burden, liver function, performance status (ECOG).",
+      "sourceBlockId": "b-hccb-three",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-c",
+      "front": "What makes HCC BCLC C?",
+      "back": "Portal vein invasion or extrahepatic spread (or cancer-related ECOG 1 to 2), with preserved liver function.",
+      "sourceBlockId": "b-hccb-table",
+      "sourcePart": "r-c",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-b",
+      "front": "BCLC B: first-choice treatment?",
+      "back": "TACE for well-defined nodules; transplant if within extended criteria; systemic if diffuse.",
+      "sourceBlockId": "b-hccb-table",
+      "sourcePart": "r-b",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-d",
+      "front": "BCLC D: definition and treatment?",
+      "back": "End-stage liver function not fit for transplant, or ECOG 3 to 4: best supportive care.",
+      "sourceBlockId": "b-hccb-table",
+      "sourcePart": "r-d",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-migration",
+      "front": "What is treatment stage migration (BCLC 2022)?",
+      "back": "When the stage's first choice is not possible, use the next most effective option.",
+      "sourceBlockId": "b-hccb-migration",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-resect",
+      "front": "Who can have resection for HCC?",
+      "back": "Single tumour, normal bilirubin, no clinically significant portal hypertension (HVPG under 10), enough remnant.",
+      "sourceBlockId": "b-hccb-resect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-recur",
+      "front": "Recurrence after HCC resection at 5 years?",
+      "back": "About 70%.",
+      "sourceBlockId": "b-hccb-resect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-milan",
+      "front": "Milan criteria?",
+      "back": "Single up to 5 cm, or up to 3 nodules each up to 3 cm; no macrovascular invasion or extrahepatic spread.",
+      "sourceBlockId": "b-hccb-milan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-ablation",
+      "front": "Size limit for ablation of HCC?",
+      "back": "Best up to 2 cm (rivals resection); used up to 3 cm.",
+      "sourceBlockId": "b-hccb-ablation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-tace",
+      "front": "Why does TACE work in HCC?",
+      "back": "HCC is fed by the hepatic artery; normal liver mainly by the portal vein.",
+      "sourceBlockId": "b-hccb-tace",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-tace-pv",
+      "front": "Main contraindications to TACE?",
+      "back": "Main portal vein occlusion, decompensated cirrhosis, diffuse or extrahepatic tumour, poor kidney function.",
+      "sourceBlockId": "b-hccb-tace-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-tare",
+      "front": "What is TARE, and when does it help?",
+      "back": "Yttrium-90 microspheres into the tumour's artery; usable with segmental portal vein invasion, as a bridge or to downstage.",
+      "sourceBlockId": "b-hccb-rad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-atezo",
+      "front": "First-line systemic therapy for advanced HCC, Child-Pugh A?",
+      "back": "Atezolizumab-bevacizumab (IMbrave150), durvalumab-tremelimumab (HIMALAYA) or nivolumab-ipilimumab.",
+      "sourceBlockId": "b-hccb-firstline",
+      "sourcePart": "r-atezo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-scope",
+      "front": "Before atezolizumab-bevacizumab, what must be done?",
+      "back": "Upper endoscopy within 6 months; treat high-risk varices.",
+      "sourceBlockId": "b-hccb-varices",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-ram",
+      "front": "Ramucirumab in HCC: who?",
+      "back": "Second line, only with AFP 400 ng/mL or more.",
+      "sourceBlockId": "b-hccb-second",
+      "sourcePart": "i-ram",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hccb-lt-io",
+      "front": "Why avoid checkpoint inhibitors after liver transplant?",
+      "back": "They can trigger severe, sometimes fatal, graft rejection.",
+      "sourceBlockId": "b-hccb-safety",
+      "sourcePart": "i-lt",
+      "kind": "manual"
+    }
+  ]
+}

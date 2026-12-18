@@ -1,0 +1,2284 @@
+{
+ "schemaVersion": 2,
+ "topic": {
+  "slug": "dmx-insulin-type1",
+  "title": "Insulin in practice: type 1 diabetes, CGM, hospital and fasting",
+  "book": "harrisons-21e",
+  "chapter": 404,
+  "order": 1,
+  "highYield": true,
+  "segments": [
+   {
+    "segment": "resident",
+    "minutes": 34
+   },
+   {
+    "segment": "pg",
+    "minutes": 27
+   },
+   {
+    "segment": "mbbs",
+    "minutes": 20
+   }
+  ],
+  "aliases": [
+   "Type 1 diabetes treatment",
+   "Basal-bolus insulin",
+   "Insulin types",
+   "Continuous glucose monitoring",
+   "Time in range",
+   "Insulin pump",
+   "Automated insulin delivery",
+   "Perioperative glucose",
+   "Sick day rules in type 1",
+   "Ramadan and diabetes",
+   "Glucagon"
+  ]
+ },
+ "source": {
+  "pages": {
+   "from": 3104,
+   "to": 3119
+  },
+  "guidelines": [
+   "ADA Standards of Care in Diabetes 2026",
+   "Battelino T et al. International consensus on time in range, Diabetes Care 2019",
+   "IDF-DAR Diabetes and Ramadan Practical Guidelines 2021",
+   "ICMR Guidelines for Management of Type 1 Diabetes, 2022"
+  ]
+ },
+ "drafting": {
+  "model": "claude-opus-5-5",
+  "draftedAt": "2026-12-17T10:00:00Z"
+ },
+ "warmup": [
+  "q-dmx-tdd",
+  "q-dmx-tir"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "id": "h-dmx-t1",
+   "level": 1,
+   "text": "Type 1 diabetes and the insulins",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-t1-why",
+   "content": [
+    {
+     "text": "In type 1 diabetes the beta cells are gone, so "
+    },
+    {
+     "text": "insulin is life support, not a choice",
+     "bold": true
+    },
+    {
+     "text": ". Without any insulin, ketoacidosis follows within hours to a day or two. The aim is to copy a normal pancreas: a steady "
+    },
+    {
+     "text": "basal",
+     "bold": true
+    },
+    {
+     "text": " insulin that holds the glucose overnight and between meals, and a "
+    },
+    {
+     "text": "bolus",
+     "bold": true
+    },
+    {
+     "text": " of rapid insulin with each meal and to correct highs. This is done with multiple daily injections (MDI) or a pump. Targets for most adults: "
+    },
+    {
+     "text": "HbA1c below 7%",
+     "bold": true
+    },
+    {
+     "text": ", with as little hypoglycaemia as possible (see dm-type2-treatment for how targets are relaxed in the old and frail)."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-dmx-insulins",
+   "caption": "Insulins and how long they act (subcutaneous, typical adult doses)",
+   "rowHeaders": true,
+   "columns": [
+    "Insulin",
+    "Starts",
+    "Peak",
+    "Lasts"
+   ],
+   "rows": [
+    {
+     "id": "r-rapid",
+     "cells": [
+      [
+       {
+        "text": "Rapid analogues",
+        "bold": true
+       },
+       {
+        "text": " (lispro, aspart, glulisine)"
+       }
+      ],
+      [
+       {
+        "text": "10 to 15 min"
+       }
+      ],
+      [
+       {
+        "text": "1 to 2 h"
+       }
+      ],
+      [
+       {
+        "text": "3 to 5 h"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-regular",
+     "cells": [
+      [
+       {
+        "text": "Regular (soluble) human",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "30 to 60 min"
+       }
+      ],
+      [
+       {
+        "text": "2 to 4 h"
+       }
+      ],
+      [
+       {
+        "text": "5 to 8 h; inject 30 min before the meal"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nph",
+     "cells": [
+      [
+       {
+        "text": "NPH (isophane)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "1 to 2 h"
+       }
+      ],
+      [
+       {
+        "text": "4 to 10 h"
+       }
+      ],
+      [
+       {
+        "text": "10 to 16 h; cloudy, roll before use"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-glar",
+     "cells": [
+      [
+       {
+        "text": "Glargine U-100, detemir",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "1 to 3 h"
+       }
+      ],
+      [
+       {
+        "text": "Flat"
+       }
+      ],
+      [
+       {
+        "text": "Up to 24 h (detemir often twice daily)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-long",
+     "cells": [
+      [
+       {
+        "text": "Degludec, glargine U-300",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "1 to 6 h"
+       }
+      ],
+      [
+       {
+        "text": "Flat"
+       }
+      ],
+      [
+       {
+        "text": "Over 24 h (degludec over 40 h)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-mix",
+     "cells": [
+      [
+       {
+        "text": "Premixed",
+        "bold": true
+       },
+       {
+        "text": " (30/70 human, analogue mixes)"
+       }
+      ],
+      [
+       {
+        "text": "As for its parts"
+       }
+      ],
+      [
+       {
+        "text": "Two peaks"
+       }
+      ],
+      [
+       {
+        "text": "Twice daily with meals; fixed ratio, little room to adjust"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-start",
+   "content": [
+    {
+     "text": "Starting basal-bolus in an adult with type 1 diabetes.",
+     "bold": true
+    },
+    {
+     "text": " A usual total daily dose (TDD) is "
+    },
+    {
+     "text": "about 0.5 units/kg a day",
+     "bold": true
+    },
+    {
+     "text": " (0.4 to 0.6 at diagnosis, lower in the honeymoon phase, higher in puberty, illness and obesity). Give "
+    },
+    {
+     "text": "about half as basal",
+     "bold": true
+    },
+    {
+     "text": " once daily and split the rest across meals. Two numbers then let the patient adjust each bolus: the "
+    },
+    {
+     "text": "insulin-to-carbohydrate ratio",
+     "bold": true
+    },
+    {
+     "text": " (about "
+    },
+    {
+     "text": "500 divided by the TDD",
+     "bold": true
+    },
+    {
+     "text": " = grams of carbohydrate covered by 1 unit) and the "
+    },
+    {
+     "text": "correction factor",
+     "bold": true
+    },
+    {
+     "text": " (about "
+    },
+    {
+     "text": "1800 divided by the TDD",
+     "bold": true
+    },
+    {
+     "text": " = mg/dL fall per unit of rapid analogue). These are starting points, tuned with glucose records."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-dmx-honeymoon",
+   "content": [
+    {
+     "text": "The honeymoon is not a cure.",
+     "bold": true
+    },
+    {
+     "text": " Weeks to months after diagnosis, the surviving beta cells recover and insulin needs can fall below 0.5 units/kg a day. Never stop insulin: the remission ends, and a small basal dose may protect the remaining cells' function."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-tdd",
+   "questionId": "q-dmx-tdd"
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-sites",
+   "content": [
+    {
+     "text": "Injection technique",
+     "bold": true
+    },
+    {
+     "text": " decides how much insulin arrives. Short pen needles (4 mm) reach fat without hitting muscle. Rotate sites across the abdomen, thighs and buttocks. "
+    },
+    {
+     "text": "Lipohypertrophy",
+     "bold": true
+    },
+    {
+     "text": ", rubbery swellings from injecting into the same spot and reusing needles, absorbs insulin erratically: lows and highs with no pattern. Look and feel at every visit; moving injections to healthy skin often needs a "
+    },
+    {
+     "text": "lower dose",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "b-dmx-lipo-image",
+   "kind": "photo",
+   "asset": {
+    "sha256": "5398e8ceb75a86af27060cf8f9aa1f49ac76c131d64ff0c93f8e0f4eeed26730",
+    "width": 776,
+    "height": 418
+   },
+   "alt": "Three panels. A: the lower abdomen around the navel, with a large, raised, dark, rounded swelling to one side of the navel and a smaller swelling on the other side, each marked by an arrow. B: two laboratory HbA1c results, 8.1% and later 7.0%. C: the same abdomen later, with the swelling smaller.",
+   "caption": "Lipohypertrophy from repeated injections around the navel (A, arrows). After injections were moved to healthy skin the swelling shrank (C) and the HbA1c fell from 8.1% to 7.0% (B).",
+   "source": {
+    "origin": "open-licence",
+    "title": "Severe periumbilical insulin lipohypertrophy before and after site rotation (Figure)",
+    "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11447759/",
+    "licence": "cc-by-4.0",
+    "credit": "Photo: AACE Clin Case Rep 2024;10(5):214-215, CC BY 4.0, via PMC",
+    "retrievedAt": "2026-12-17"
+   }
+  },
+  {
+   "type": "trap",
+   "id": "b-dmx-morning-trap",
+   "title": "Where people go wrong: chasing a high morning glucose",
+   "content": [
+    {
+     "text": "A high fasting glucose in type 1 diabetes is not always a reason to raise the evening basal. It may be the "
+    },
+    {
+     "text": "dawn phenomenon",
+     "bold": true
+    },
+    {
+     "text": " (growth hormone and cortisol before waking), a waning basal insulin, a late snack or a missed dose. The old 'Somogyi' idea, that a night-time low causes a rebound high, is rarely shown on CGM. "
+    },
+    {
+     "text": "Check the 3 am glucose or look at CGM",
+     "bold": true
+    },
+    {
+     "text": " before changing the dose: if it is low, the basal must come down, not up."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-new",
+   "content": [
+    {
+     "text": "Two newer options sit beside insulin. "
+    },
+    {
+     "text": "Teplizumab",
+     "bold": true
+    },
+    {
+     "text": ", an anti-CD3 antibody, delays the onset of clinical (stage 3) type 1 diabetes by about two years in people aged 8 and over with stage 2 disease (two or more islet autoantibodies with abnormal glucose). "
+    },
+    {
+     "text": "SGLT2 inhibitors",
+     "bold": true
+    },
+    {
+     "text": " lower glucose in type 1 but raise the risk of "
+    },
+    {
+     "text": "euglycaemic DKA",
+     "bold": true
+    },
+    {
+     "text": ", so they are not routine. Islet and pancreas transplant are for a few with severe, recurrent hypoglycaemia or a kidney transplant."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-morning",
+   "questionId": "q-dmx-morning"
+  },
+  {
+   "type": "heading",
+   "id": "h-dmx-hypo",
+   "level": 1,
+   "text": "Hypoglycaemia in people on insulin",
+   "minutes": 5
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-levels",
+   "content": [
+    {
+     "text": "ADA 2026 grades hypoglycaemia by glucose and by harm. "
+    },
+    {
+     "text": "Level 1",
+     "bold": true
+    },
+    {
+     "text": ": below 70 mg/dL (3.9 mmol/L), an alert to act. "
+    },
+    {
+     "text": "Level 2",
+     "bold": true
+    },
+    {
+     "text": ": below 54 mg/dL (3.0 mmol/L), clinically important, needs immediate treatment. "
+    },
+    {
+     "text": "Level 3",
+     "bold": true
+    },
+    {
+     "text": ": a severe event with altered mental or physical state that "
+    },
+    {
+     "text": "needs another person's help",
+     "bold": true
+    },
+    {
+     "text": ", whatever the number. In type 1 diabetes mild lows happen most weeks; severe ones cause seizures, falls, road accidents and, rarely, death at night. The full approach, causes and sulfonylurea lows are in hypogly-approach."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-glucagon",
+   "content": [
+    {
+     "text": "Treat at once.",
+     "bold": true
+    },
+    {
+     "text": " Alert and able to swallow: 15 to 20 g of fast glucose, recheck after 15 minutes, repeat if still below 70 mg/dL, then eat. Not able to swallow safely: "
+    },
+    {
+     "text": "glucagon",
+     "bold": true
+    },
+    {
+     "text": " by a family member, "
+    },
+    {
+     "text": "1 mg intramuscular or subcutaneous, or 3 mg intranasal",
+     "bold": true
+    },
+    {
+     "text": ", or ready-to-use "
+    },
+    {
+     "text": "dasiglucagon 0.6 mg",
+     "bold": true
+    },
+    {
+     "text": "; in hospital, intravenous dextrose. ADA advises that "
+    },
+    {
+     "text": "glucagon is prescribed for everyone on insulin",
+     "bold": true
+    },
+    {
+     "text": " or at high risk of level 2 or 3 lows, and that family, teachers and co-workers know where it is and how to give it. Turn the person on their side: vomiting after glucagon is common."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-dmx-unaware-trap",
+   "title": "Where people go wrong: hypoglycaemia unawareness",
+   "content": [
+    {
+     "text": "A patient who says 'I never feel my lows' and has many readings below 54 mg/dL is not doing well; they are in danger. Repeated lows blunt the adrenaline response, so the next low comes without warning. "
+    },
+    {
+     "text": "Two to three weeks of scrupulous avoidance of hypoglycaemia restores much of the awareness.",
+     "bold": true
+    },
+    {
+     "text": " Raise the glucose targets for a time, review every dose, use CGM with low alerts, and consider a pump with automated insulin delivery."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-glucagon",
+   "questionId": "q-dmx-glucagon"
+  },
+  {
+   "type": "list",
+   "id": "b-dmx-hypo-causes",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-exercise",
+     "text": [
+      {
+       "text": "Exercise:",
+       "bold": true
+      },
+      {
+       "text": " lowers glucose during and for up to 24 hours after. Cut the pre-exercise bolus (often by a quarter to a half), carry glucose, check before and after."
+      }
+     ]
+    },
+    {
+     "id": "i-alcohol",
+     "text": [
+      {
+       "text": "Alcohol:",
+       "bold": true
+      },
+      {
+       "text": " blocks liver glucose output; lows come late, often overnight. Eat with it, and never skip the evening check."
+      }
+     ]
+    },
+    {
+     "id": "i-kidney",
+     "text": [
+      {
+       "text": "Falling kidney function:",
+       "bold": true
+      },
+      {
+       "text": " insulin is cleared more slowly; doses drift down as eGFR falls."
+      }
+     ]
+    },
+    {
+     "id": "i-driving",
+     "text": [
+      {
+       "text": "Driving:",
+       "bold": true
+      },
+      {
+       "text": " check before setting off and every two hours; do not drive below 90 mg/dL (about 5 mmol/L); after a low, wait until recovered for at least 45 minutes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-unaware",
+   "questionId": "q-dmx-unaware"
+  },
+  {
+   "type": "heading",
+   "id": "h-dmx-tech",
+   "level": 1,
+   "text": "CGM, time in range, pumps and automated delivery",
+   "minutes": 6
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-cgm",
+   "content": [
+    {
+     "text": "Continuous glucose monitoring (CGM)",
+     "bold": true
+    },
+    {
+     "text": " measures interstitial glucose every few minutes. It lags blood glucose by about 5 to 15 minutes, which matters when glucose is moving fast; confirm a symptomatic low with a finger-stick if the reading does not fit. ADA 2026 recommends CGM for people with diabetes on insulin, and offering it from diagnosis in type 1. CGM shows what HbA1c hides: "
+    },
+    {
+     "text": "night-time lows, after-meal peaks and day-to-day swings",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "b-dmx-tir",
+   "caption": "CGM targets for most adults with type 1 or type 2 diabetes (international consensus)",
+   "rowHeaders": true,
+   "columns": [
+    "Measure",
+    "Range",
+    "Target"
+   ],
+   "rows": [
+    {
+     "id": "r-tir",
+     "cells": [
+      [
+       {
+        "text": "Time in range (TIR)",
+        "bold": true
+       }
+      ],
+      [
+       {
+        "text": "70 to 180 mg/dL"
+       }
+      ],
+      [
+       {
+        "text": "More than 70%",
+        "bold": true
+       },
+       {
+        "text": " of readings (about 17 h a day)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tbr1",
+     "cells": [
+      [
+       {
+        "text": "Time below range"
+       }
+      ],
+      [
+       {
+        "text": "Below 70 mg/dL"
+       }
+      ],
+      [
+       {
+        "text": "Less than 4%",
+        "bold": true
+       },
+       {
+        "text": " (under 1 h a day)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tbr2",
+     "cells": [
+      [
+       {
+        "text": "Time very low"
+       }
+      ],
+      [
+       {
+        "text": "Below 54 mg/dL"
+       }
+      ],
+      [
+       {
+        "text": "Less than 1%",
+        "bold": true
+       },
+       {
+        "text": " (under 15 min a day)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tar1",
+     "cells": [
+      [
+       {
+        "text": "Time above range"
+       }
+      ],
+      [
+       {
+        "text": "Above 180 mg/dL"
+       }
+      ],
+      [
+       {
+        "text": "Less than 25%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-tar2",
+     "cells": [
+      [
+       {
+        "text": "Time very high"
+       }
+      ],
+      [
+       {
+        "text": "Above 250 mg/dL"
+       }
+      ],
+      [
+       {
+        "text": "Less than 5%"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-cv",
+     "cells": [
+      [
+       {
+        "text": "Glucose variability (CV)"
+       }
+      ],
+      [
+       {
+        "text": "Coefficient of variation"
+       }
+      ],
+      [
+       {
+        "text": "36% or less"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-old",
+     "cells": [
+      [
+       {
+        "text": "Older or high-risk adults"
+       }
+      ],
+      [
+       {
+        "text": "Adjusted goals"
+       }
+      ],
+      [
+       {
+        "text": "TIR more than 50%, time below 70 under 1%"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-dmx-tbr-pearl",
+   "content": [
+    {
+     "text": "Read a CGM report from the bottom up.",
+     "bold": true
+    },
+    {
+     "text": " First fix time below range, then variability, then time above range. A TIR of 70% means little if 8% of the day is spent below 70 mg/dL. Each 10% rise in TIR is roughly a 0.5 to 0.8% fall in HbA1c. Check that the sensor was worn at least 70% of the time over 14 days before reading anything."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-pump",
+   "content": [
+    {
+     "text": "Insulin pumps",
+     "bold": true
+    },
+    {
+     "text": " (continuous subcutaneous insulin infusion) deliver rapid insulin through a cannula: a programmable basal rate and boluses calculated from carbohydrate and current glucose. "
+    },
+    {
+     "text": "Automated insulin delivery (AID)",
+     "bold": true
+    },
+    {
+     "text": ", the hybrid closed loop, links a pump to a CGM through an algorithm that raises, lowers or suspends insulin every few minutes. AID raises TIR and cuts lows more than any other tool; ADA recommends it for type 1 diabetes and for others on multiple daily injections who can use it safely. Meals still need a bolus in most systems."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-dmx-pump-trap",
+   "title": "Where people go wrong: a high glucose on a pump",
+   "content": [
+    {
+     "text": "A pump holds "
+    },
+    {
+     "text": "no long-acting insulin depot",
+     "bold": true
+    },
+    {
+     "text": ". If the cannula kinks, falls out or the insulin spoils in heat, insulin delivery stops and "
+    },
+    {
+     "text": "ketones rise within a few hours",
+     "bold": true
+    },
+    {
+     "text": ". An unexplained glucose above 250 mg/dL on a pump means: check ketones, "
+    },
+    {
+     "text": "give a correction dose by pen or syringe, not the pump",
+     "bold": true
+    },
+    {
+     "text": ", change the infusion set and site, and recheck in 1 to 2 hours. Every pump user keeps pens and a written basal dose for pump failure."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-gmi",
+   "content": [
+    {
+     "text": "The "
+    },
+    {
+     "text": "glucose management indicator (GMI)",
+     "bold": true
+    },
+    {
+     "text": " turns mean CGM glucose into an estimated HbA1c. When the HbA1c and the GMI disagree by more than about 0.5%, suspect the HbA1c: "
+    },
+    {
+     "text": "iron deficiency",
+     "bold": true
+    },
+    {
+     "text": " raises it; haemolysis, recent transfusion, pregnancy, CKD and some "
+    },
+    {
+     "text": "haemoglobin variants",
+     "bold": true
+    },
+    {
+     "text": " lower or distort it. Both are common in India, so the GMI and the glucose log are worth reading alongside the HbA1c."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-tir",
+   "questionId": "q-dmx-tir"
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-pump",
+   "questionId": "q-dmx-pump"
+  },
+  {
+   "type": "heading",
+   "id": "h-dmx-hosp",
+   "level": 1,
+   "text": "Hospital, surgery and sick days",
+   "minutes": 7
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-inpt",
+   "content": [
+    {
+     "text": "In hospital, "
+    },
+    {
+     "text": "start insulin for glucose persistently at or above 180 mg/dL",
+     "bold": true
+    },
+    {
+     "text": ", and aim for "
+    },
+    {
+     "text": "140 to 180 mg/dL in the ICU and 100 to 180 mg/dL on the ward",
+     "bold": true
+    },
+    {
+     "text": " if it can be done without lows (ADA; 110 to 140 in selected patients, such as after cardiac surgery). Tighter control in the critically ill (80 to 110) raised mortality in NICE-SUGAR. On the ward use "
+    },
+    {
+     "text": "scheduled basal insulin, with prandial and correction doses",
+     "bold": true
+    },
+    {
+     "text": " if the patient eats; a sliding scale of rapid insulin alone, given only after the glucose is high, is discouraged. Base the dose on the home regimen; in the insulin-naive a weight-based start of about 0.3 to 0.5 units/kg a day is common, lower in the old, those with CKD and those eating little. Critically ill patients get an "
+    },
+    {
+     "text": "intravenous insulin infusion",
+     "bold": true
+    },
+    {
+     "text": " by protocol."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-dmx-sliding-trap",
+   "title": "Where people go wrong: sliding scale only",
+   "content": [
+    {
+     "text": "A patient with type 1 diabetes admitted for pneumonia, written up for 'sliding scale' rapid insulin only, has "
+    },
+    {
+     "text": "no basal insulin",
+     "bold": true
+    },
+    {
+     "text": ". Each time the glucose is normal no insulin is given, and DKA can follow even in a monitored ward. "
+    },
+    {
+     "text": "People with type 1 diabetes always need basal insulin",
+     "bold": true
+    },
+    {
+     "text": ", eating or not. When moving off an IV infusion, give subcutaneous basal insulin "
+    },
+    {
+     "text": "2 hours before stopping the drip",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "id": "b-dmx-periop",
+   "style": "bullet",
+   "items": [
+    {
+     "id": "i-target",
+     "text": [
+      {
+       "text": "Target",
+       "bold": true
+      },
+      {
+       "text": " 100 to 180 mg/dL around surgery (ADA 2026), checked within 4 hours before."
+      }
+     ]
+    },
+    {
+     "id": "i-basal",
+     "text": [
+      {
+       "text": "Basal insulin",
+       "bold": true
+      },
+      {
+       "text": " the evening or morning before: give about "
+      },
+      {
+       "text": "75 to 80% of a long-acting analogue",
+       "bold": true
+      },
+      {
+       "text": " (or half the NPH dose); keep a pump running at its basal rate unless the anaesthetist says otherwise."
+      }
+     ]
+    },
+    {
+     "id": "i-sglt2",
+     "text": [
+      {
+       "text": "SGLT2 inhibitors: stop 3 days before",
+       "bold": true
+      },
+      {
+       "text": " surgery (ertugliflozin 4 days), for the risk of euglycaemic DKA; restart once eating and drinking normally."
+      }
+     ]
+    },
+    {
+     "id": "i-oral",
+     "text": [
+      {
+       "text": "Metformin and other oral drugs:",
+       "bold": true
+      },
+      {
+       "text": " hold on the morning of surgery."
+      }
+     ]
+    },
+    {
+     "id": "i-glp1",
+     "text": [
+      {
+       "text": "GLP-1 receptor agonists:",
+       "bold": true
+      },
+      {
+       "text": " most continue; with high risk of a full stomach (nausea, the dose-escalation phase) a 24-hour liquid diet or holding the dose is considered, as agreed with the anaesthetist."
+      }
+     ]
+    },
+    {
+     "id": "i-steroid",
+     "text": [
+      {
+       "text": "Steroids:",
+       "bold": true
+      },
+      {
+       "text": " prednisolone given in the morning raises afternoon and evening glucose; "
+      },
+      {
+       "text": "morning NPH",
+       "bold": true
+      },
+      {
+       "text": " matches it, and the dose comes down as the steroid tapers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-sliding",
+   "questionId": "q-dmx-sliding"
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-sick",
+   "content": [
+    {
+     "text": "Sick-day rules.",
+     "bold": true
+    },
+    {
+     "text": " Illness raises insulin needs even when the patient is not eating. "
+    },
+    {
+     "text": "Never stop basal insulin.",
+     "bold": true
+    },
+    {
+     "text": " Check glucose every 2 to 4 hours and "
+    },
+    {
+     "text": "blood ketones",
+     "bold": true
+    },
+    {
+     "text": " when glucose is above 250 mg/dL or the patient feels unwell. Drink 100 to 200 mL of fluid an hour; take carbohydrate as fluids if not eating. With ketones of 0.6 to 1.5 mmol/L, give an "
+    },
+    {
+     "text": "extra 10% of the total daily dose",
+     "bold": true
+    },
+    {
+     "text": " as rapid insulin; with 1.5 to 3.0, an extra 20%; repeat every 2 to 3 hours. With vomiting, ketones above 3.0 mmol/L, breathlessness or drowsiness, "
+    },
+    {
+     "text": "go to hospital",
+     "bold": true
+    },
+    {
+     "text": ": that is DKA until proved otherwise (see diabetic-ketoacidosis)."
+    }
+   ]
+  },
+  {
+   "type": "pearl",
+   "id": "b-dmx-sadmans",
+   "content": [
+    {
+     "text": "SADMANS: the drugs to pause when dehydrated.",
+     "bold": true
+    },
+    {
+     "text": " "
+    },
+    {
+     "text": "S",
+     "bold": true
+    },
+    {
+     "text": "ulfonylureas, "
+    },
+    {
+     "text": "A",
+     "bold": true
+    },
+    {
+     "text": "CE inhibitors, "
+    },
+    {
+     "text": "D",
+     "bold": true
+    },
+    {
+     "text": "iuretics, "
+    },
+    {
+     "text": "M",
+     "bold": true
+    },
+    {
+     "text": "etformin, "
+    },
+    {
+     "text": "A",
+     "bold": true
+    },
+    {
+     "text": "RBs, "
+    },
+    {
+     "text": "N",
+     "bold": true
+    },
+    {
+     "text": "SAIDs, "
+    },
+    {
+     "text": "S",
+     "bold": true
+    },
+    {
+     "text": "GLT2 inhibitors. Restart them 24 to 48 hours after eating and drinking normally again. Insulin is never on the list."
+    }
+   ]
+  },
+  {
+   "type": "active-lesson",
+   "id": "b-dmx-lesson",
+   "title": "Setting up basal-bolus insulin from scratch",
+   "minutes": 6,
+   "reason": "Basal-bolus dosing is arithmetic a doctor must do at the bedside. Working the numbers for one patient, then adjusting them, teaches more than reading the formulas.",
+   "intro": "Work out a starting regimen for a young adult just diagnosed with type 1 diabetes, then adjust it.",
+   "case": [
+    {
+     "text": "A "
+    },
+    {
+     "text": "22-year-old",
+     "bold": true
+    },
+    {
+     "text": ", "
+    },
+    {
+     "text": "60 kg",
+     "bold": true
+    },
+    {
+     "text": ", presents with thirst and weight loss. Glucose 380 mg/dL, ketones 1.2 mmol/L, no acidosis, GAD antibodies positive. She is eating and wants to go home on injections."
+    }
+   ],
+   "steps": [
+    {
+     "kind": "pick",
+     "id": "st-dmx-tdd",
+     "prompt": "What total daily dose (TDD) of insulin do you start with?",
+     "hint": "About 0.5 units per kg a day.",
+     "why": [
+      {
+       "text": "0.5 units/kg x 60 kg = 30 units a day.",
+       "bold": true
+      },
+      {
+       "text": " Lower in the honeymoon, higher in illness or puberty."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-dmx-30",
+       "text": "About 30 units a day",
+       "right": true
+      },
+      {
+       "id": "op-dmx-10",
+       "text": "About 10 units a day",
+       "why": "About 0.17 units/kg: too little for a new type 1 patient with ketones."
+      },
+      {
+       "id": "op-dmx-60",
+       "text": "About 60 units a day",
+       "why": "1 unit/kg is a dose for insulin resistance or DKA recovery, and risks lows."
+      },
+      {
+       "id": "op-dmx-scale",
+       "text": "No fixed dose; sliding scale until stable",
+       "why": "A type 1 patient needs basal insulin from day one; correction alone invites DKA."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-dmx-split",
+     "prompt": "How do you split the 30 units?",
+     "why": [
+      {
+       "text": "About "
+      },
+      {
+       "text": "half as basal",
+       "bold": true
+      },
+      {
+       "text": " (15 units of glargine once daily) and half as meal boluses (about "
+      },
+      {
+       "text": "5 units with each of three meals",
+       "bold": true
+      },
+      {
+       "text": ")."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-dmx-half",
+       "text": "Glargine 15 units once daily; about 5 units of rapid insulin with each meal",
+       "right": true
+      },
+      {
+       "id": "op-dmx-allbasal",
+       "text": "Glargine 30 units once daily",
+       "why": "All-basal dosing ignores meal peaks and causes lows between meals."
+      },
+      {
+       "id": "op-dmx-premix",
+       "text": "Premixed 30/70, 30 units once daily",
+       "why": "Premix is given twice daily with meals and cannot be adjusted to what she eats."
+      },
+      {
+       "id": "op-dmx-bolus",
+       "text": "Rapid insulin 10 units with each meal, no basal",
+       "why": "Without basal insulin she becomes ketotic overnight."
+      }
+     ]
+    },
+    {
+     "kind": "reveal",
+     "id": "st-dmx-ratios",
+     "prompt": "Work out her insulin-to-carbohydrate ratio and correction factor.",
+     "why": [
+      {
+       "text": "Use the rules of 500 and 1800 with the TDD."
+      }
+     ],
+     "answer": [
+      {
+       "text": "500 / 30 = about 1 unit per 15 to 17 g of carbohydrate.",
+       "bold": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "1800 / 30 = about 1 unit lowers glucose by 60 mg/dL.",
+       "bold": true
+      },
+      {
+       "text": " A 60 g carbohydrate meal needs about 4 units; with a pre-meal glucose of 220 and a target of 100, she adds 2 units."
+      }
+     ]
+    },
+    {
+     "kind": "pick",
+     "id": "st-dmx-adjust",
+     "prompt": "A week later her fasting glucose is 170 to 190 mg/dL every day, with no lows overnight on CGM. What do you change?",
+     "why": [
+      {
+       "text": "A steady high fasting glucose with no night lows means "
+      },
+      {
+       "text": "too little basal",
+       "bold": true
+      },
+      {
+       "text": ". Raise glargine by about 10 to 20% (2 units) every 3 days to a fasting target of 80 to 130 mg/dL."
+      }
+     ],
+     "options": [
+      {
+       "id": "op-dmx-up",
+       "text": "Raise glargine by 2 units every 3 days until fasting is on target",
+       "right": true
+      },
+      {
+       "id": "op-dmx-dinner",
+       "text": "Double the dinner bolus",
+       "why": "The dinner bolus covers dinner; a large dose risks a night low and does not fix basal needs."
+      },
+      {
+       "id": "op-dmx-down",
+       "text": "Lower glargine for a possible Somogyi rebound",
+       "why": "CGM shows no night lows, so there is nothing to rebound from."
+      },
+      {
+       "id": "op-dmx-met",
+       "text": "Add metformin",
+       "why": "Metformin is not the fix for basal insulin deficiency in type 1 diabetes."
+      }
+     ]
+    }
+   ],
+   "fallback": [
+    {
+     "text": "For a 60 kg adult with new type 1 diabetes, start about 0.5 units/kg a day = 30 units. Give half as basal (glargine 15 units once daily) and about 5 units of rapid insulin with each meal. Insulin-to-carbohydrate ratio: 500 / 30, about 1 unit per 15 to 17 g. Correction factor: 1800 / 30, about 60 mg/dL per unit. If fasting glucose stays high without night lows, raise basal by about 10 to 20% every 3 days until fasting is 80 to 130 mg/dL."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-sickday",
+   "questionId": "q-dmx-sickday"
+  },
+  {
+   "type": "heading",
+   "id": "h-dmx-india",
+   "level": 1,
+   "text": "Fasting, access and cost in India",
+   "minutes": 5
+  },
+  {
+   "type": "text",
+   "id": "b-dmx-ramadan",
+   "content": [
+    {
+     "text": "Fasting with insulin.",
+     "bold": true
+    },
+    {
+     "text": " The IDF-DAR guidance grades risk before Ramadan; "
+    },
+    {
+     "text": "type 1 diabetes is high risk",
+     "bold": true
+    },
+    {
+     "text": ", and many are advised not to fast, or to fast only with CGM and close supervision. Those who fast need a plan 6 to 8 weeks ahead: basal insulin is "
+    },
+    {
+     "text": "reduced (often by about 15 to 30%)",
+     "bold": true
+    },
+    {
+     "text": " and moved to iftar, the pre-dawn (suhoor) dose is reduced more than the iftar dose, and glucose is checked several times a day (checking does not break the fast). "
+    },
+    {
+     "text": "Break the fast at once if glucose is below 70 mg/dL or above 300 mg/dL",
+     "bold": true
+    },
+    {
+     "text": ", or with symptoms of a low or of illness. The same logic applies to Navratri, Karva Chauth and other Hindu and Jain fasts."
+    }
+   ]
+  },
+  {
+   "type": "trap",
+   "id": "b-dmx-u40-trap",
+   "title": "Where people go wrong: U-40 and U-100 insulin",
+   "content": [
+    {
+     "text": "India still sells insulin at two strengths: "
+    },
+    {
+     "text": "U-40",
+     "bold": true
+    },
+    {
+     "text": " (40 units per mL) vials and "
+    },
+    {
+     "text": "U-100",
+     "bold": true
+    },
+    {
+     "text": " vials and pens. A U-40 vial must be drawn with a U-40 syringe. Draw U-40 insulin up to '20 units' on a U-100 syringe and the patient gets "
+    },
+    {
+     "text": "only 8 units",
+     "bold": true
+    },
+    {
+     "text": "; draw U-100 insulin with a U-40 syringe and they get "
+    },
+    {
+     "text": "two and a half times the dose",
+     "bold": true
+    },
+    {
+     "text": ". Ask to see the vial and the syringe at every visit, and when a patient changes pharmacy."
+    }
+   ]
+  },
+  {
+   "type": "india",
+   "id": "b-dmx-india",
+   "content": [
+    {
+     "text": "Insulin access in India is a matter of cost and cold.",
+     "bold": true
+    },
+    {
+     "text": " Human insulins (regular, NPH and premixed 30/70) and, since 2022, insulin glargine are on the National List of Essential Medicines, with ceiling prices set by the NPPA, and are sold at Jan Aushadhi Kendras. Analogues cost more, though biosimilar glargine has narrowed the gap. Once-weekly insulin icodec reached India in July 2026; in type 1 diabetes it caused more lows than daily basal insulin in trials, so daily basal remains the usual choice. CGM and pumps are paid for out of pocket by most families. Some states run programmes for children with type 1 diabetes: "
+    },
+    {
+     "text": "Kerala's Mittayi project",
+     "bold": true
+    },
+    {
+     "text": " supplies insulin, meters and education free. The "
+    },
+    {
+     "text": "ICMR guidelines for type 1 diabetes (2022)",
+     "bold": true
+    },
+    {
+     "text": " advise basal-bolus regimens where possible, self-monitoring, and teaching families sick-day rules and hypoglycaemia treatment. In homes without a refrigerator, insulin in use can be kept in a cool place, such as a clay pot with water, for about 4 weeks; unopened stock should be refrigerated, never frozen."
+    }
+   ],
+   "sources": [
+    "ICMR Guidelines for Management of Type 1 Diabetes, 2022",
+    "National List of Essential Medicines 2022 (MoHFW) and NPPA ceiling prices",
+    "Kerala Social Security Mission, Mittayi project",
+    "RSSDI Clinical Practice Recommendations for Type 2 Diabetes 2022"
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-u40",
+   "questionId": "q-dmx-u40"
+  },
+  {
+   "type": "pearl",
+   "id": "b-dmx-storage-pearl",
+   "content": [
+    {
+     "text": "Insulin in use lasts about 4 weeks at room temperature; heat and freezing ruin it.",
+     "bold": true
+    },
+    {
+     "text": " Clear insulin that turns cloudy, or a sudden unexplained rise in glucose after a hot journey, means a new vial or pen. Never leave insulin in a parked car or on a windowsill."
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": "b-q-dmx-ramadan",
+   "questionId": "q-dmx-ramadan"
+  },
+  {
+   "type": "summary",
+   "id": "b-dmx-summary",
+   "points": [
+    {
+     "id": "p-t1",
+     "text": [
+      {
+       "text": "Type 1: insulin is life support. Basal-bolus by MDI or pump; HbA1c below 7% without lows."
+      }
+     ]
+    },
+    {
+     "id": "p-start",
+     "text": [
+      {
+       "text": "Start about 0.5 units/kg a day; half basal. Carb ratio 500/TDD; correction factor 1800/TDD."
+      }
+     ]
+    },
+    {
+     "id": "p-hypo",
+     "text": [
+      {
+       "text": "Level 1 below 70, level 2 below 54, level 3 needs help. Glucagon 1 mg IM/SC or 3 mg nasal for everyone on insulin at risk."
+      }
+     ]
+    },
+    {
+     "id": "p-unaware",
+     "text": [
+      {
+       "text": "Unawareness: 2 to 3 weeks without lows restores much of it."
+      }
+     ]
+    },
+    {
+     "id": "p-tir",
+     "text": [
+      {
+       "text": "CGM: TIR above 70%, below 70 under 4%, below 54 under 1%. Fix lows first."
+      }
+     ]
+    },
+    {
+     "id": "p-pump",
+     "text": [
+      {
+       "text": "Pump high glucose: ketones, pen correction, new set. No depot."
+      }
+     ]
+    },
+    {
+     "id": "p-hosp",
+     "text": [
+      {
+       "text": "Hospital target 100 to 180 on the ward, 140 to 180 in ICU; basal always in type 1; no sliding scale alone; SGLT2i off 3 days before surgery."
+      }
+     ]
+    },
+    {
+     "id": "p-sick",
+     "text": [
+      {
+       "text": "Sick days: never stop basal; ketones; extra 10 to 20% of TDD; SADMANS."
+      }
+     ]
+    },
+    {
+     "id": "p-india",
+     "text": [
+      {
+       "text": "Ramadan: break the fast below 70 or above 300. Match U-40 vials to U-40 syringes."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-dmx-tdd",
+   "stem": "A 70 kg man with newly diagnosed type 1 diabetes is eating normally and starting basal-bolus insulin. Which starting basal dose is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Glargine about 17 units once daily"
+    },
+    {
+     "key": "B",
+     "text": "Glargine about 35 units once daily"
+    },
+    {
+     "key": "C",
+     "text": "Glargine about 5 units once daily"
+    },
+    {
+     "key": "D",
+     "text": "No basal insulin; rapid insulin by sliding scale"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "35 units is the whole estimated daily dose; given all as basal it will cause lows.",
+     "C": "5 units is closer to a type 2 starting dose and leaves him ketotic.",
+     "D": "Correction insulin alone gives nothing when glucose is normal, and type 1 patients slide into DKA."
+    },
+    "whyRight": "A TDD of about 0.5 units/kg is 35 units; about half, 17 to 18 units, is basal and the rest is split between meals.",
+    "memoryCues": [
+     "Half a unit per kg; half of that is basal."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Whole TDD as basal.",
+     "C": "Too little.",
+     "D": "No basal: DKA risk."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     },
+     {
+      "source": "ICMR Guidelines for Management of Type 1 Diabetes, 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "insulin",
+    "type 1"
+   ],
+   "teaches": [
+    "b-dmx-start"
+   ]
+  },
+  {
+   "id": "q-dmx-morning",
+   "stem": "A 30-year-old on glargine and aspart has fasting glucose of 220 mg/dL most mornings. His CGM shows readings of 50 to 60 mg/dL at 3 am. What is the best change?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Reduce the evening basal insulin"
+    },
+    {
+     "key": "B",
+     "text": "Increase the evening basal insulin"
+    },
+    {
+     "key": "C",
+     "text": "Add a bedtime dose of rapid insulin"
+    },
+    {
+     "key": "D",
+     "text": "Stop the dinner bolus"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A high fasting glucose usually means more basal, but here the night lows come first; more basal would deepen them.",
+     "C": "Rapid insulin at bedtime makes the 3 am low worse.",
+     "D": "The dinner bolus covers dinner; stopping it causes evening highs and does not treat the night lows."
+    },
+    "whyRight": "Night lows followed by a high morning glucose: fix the lows first by lowering basal insulin, then reassess the morning value.",
+    "memoryCues": [
+     "Low at 3 am: basal down, never up."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Deepens night lows.",
+     "C": "Worse lows.",
+     "D": "Wrong target."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     },
+     {
+      "source": "Battelino T et al. International consensus on time in range, Diabetes Care 2019"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "insulin",
+    "CGM"
+   ],
+   "teaches": [
+    "b-dmx-morning-trap"
+   ]
+  },
+  {
+   "id": "q-dmx-glucagon",
+   "stem": "A 19-year-old with type 1 diabetes is found by her roommate confused and unable to swallow safely. What should the roommate do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Give glucagon 1 mg intramuscularly or 3 mg intranasally"
+    },
+    {
+     "key": "B",
+     "text": "Put sugar solution in her mouth"
+    },
+    {
+     "key": "C",
+     "text": "Give her usual rapid insulin"
+    },
+    {
+     "key": "D",
+     "text": "Wait 15 minutes and recheck the glucose"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Sugar works for an alert patient, but in someone who cannot swallow it risks choking and aspiration.",
+     "C": "A high glucose is the usual worry in diabetes, but confusion here is most likely a severe low.",
+     "D": "Recheck-after-15-minutes is the rule after treating a mild low, not a reason to delay treatment of a severe one."
+    },
+    "whyRight": "A level 3 low in someone who cannot swallow is treated with glucagon by whoever is there: 1 mg IM or SC, 3 mg nasal or dasiglucagon 0.6 mg.",
+    "memoryCues": [
+     "Cannot swallow: glucagon, not sugar."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Aspiration risk.",
+     "C": "Dangerous.",
+     "D": "Delays treatment."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "hypoglycaemia",
+    "glucagon"
+   ],
+   "teaches": [
+    "b-dmx-glucagon"
+   ]
+  },
+  {
+   "id": "q-dmx-unaware",
+   "stem": "A man with 20 years of type 1 diabetes no longer feels his lows; his CGM shows 9% of time below 70 mg/dL. Besides CGM alerts, what most reliably restores his warning symptoms?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Strict avoidance of hypoglycaemia for 2 to 3 weeks"
+    },
+    {
+     "key": "B",
+     "text": "A beta-blocker to steady the heart rate"
+    },
+    {
+     "key": "C",
+     "text": "Tighter control to an HbA1c below 6.5%"
+    },
+    {
+     "key": "D",
+     "text": "Eating a large snack at bedtime every night"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Beta-blockers blunt the tremor and palpitations of a low, making unawareness worse.",
+     "C": "Tighter control sounds like better care, but it means more lows and deeper unawareness.",
+     "D": "A snack can prevent some night lows, but it does not fix the cause, which is frequent lows across the day."
+    },
+    "whyRight": "Unawareness comes from recurrent lows; a few weeks free of lows brings back much of the adrenaline response.",
+    "memoryCues": [
+     "Lows beget lows; no lows bring back warnings."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Masks symptoms.",
+     "C": "More lows.",
+     "D": "Partial at best."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "hypoglycaemia"
+   ],
+   "teaches": [
+    "b-dmx-unaware-trap"
+   ]
+  },
+  {
+   "id": "q-dmx-tir",
+   "stem": "A CGM report over 14 days (93% wear) shows time in range 72%, time below 70 mg/dL 7%, time below 54 mg/dL 2%, and time above 180 mg/dL 21%. What is the first priority?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Reduce the time below range"
+    },
+    {
+     "key": "B",
+     "text": "Raise time in range above 80%"
+    },
+    {
+     "key": "C",
+     "text": "Lower time above range"
+    },
+    {
+     "key": "D",
+     "text": "Nothing; time in range is on target"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A higher TIR is the headline goal, but pushing it now would mean more insulin and more lows.",
+     "C": "Highs are visible and worrying, but they are within target here.",
+     "D": "TIR of 72% meets the target, but the lows do not: 7% below 70 and 2% below 54 exceed the limits."
+    },
+    "whyRight": "Targets are below 4% under 70 mg/dL and below 1% under 54 mg/dL. Read the report from the bottom up and fix the lows first.",
+    "memoryCues": [
+     "Bottom up: lows first."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Not first.",
+     "C": "On target.",
+     "D": "Lows exceed limits."
+    },
+    "references": [
+     {
+      "source": "Battelino T et al. International consensus on time in range, Diabetes Care 2019"
+     },
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "CGM",
+    "time in range"
+   ],
+   "teaches": [
+    "b-dmx-tir",
+    "b-dmx-tbr-pearl"
+   ]
+  },
+  {
+   "id": "q-dmx-pump",
+   "stem": "A pump user has a glucose of 310 mg/dL that has not fallen 2 hours after a correction bolus through the pump. Blood ketones are 1.8 mmol/L. She feels well. What is the best next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Give a correction dose by pen and change the infusion set"
+    },
+    {
+     "key": "B",
+     "text": "Give a second correction bolus through the pump"
+    },
+    {
+     "key": "C",
+     "text": "Raise the pump basal rate by 50%"
+    },
+    {
+     "key": "D",
+     "text": "Stop insulin and drink water"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "A second bolus through the pump feels like doing more, but if the cannula is blocked it delivers nothing.",
+     "C": "A higher basal rate is also delivered by the failing set.",
+     "D": "Fluids help, but stopping insulin with rising ketones leads to DKA."
+    },
+    "whyRight": "A pump has no depot. When a correction fails and ketones rise, suspect set failure: inject by pen, change the set and site, recheck in 1 to 2 hours.",
+    "memoryCues": [
+     "Pump fails: pen, new set, ketones."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Same blocked line.",
+     "C": "Same blocked line.",
+     "D": "DKA risk."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "pump",
+    "ketones"
+   ],
+   "teaches": [
+    "b-dmx-pump-trap"
+   ]
+  },
+  {
+   "id": "q-dmx-sliding",
+   "stem": "A 45-year-old with type 1 diabetes is admitted with cellulitis and is eating poorly. Which insulin order is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Basal insulin with correction doses, and prandial doses when eating"
+    },
+    {
+     "key": "B",
+     "text": "Sliding-scale rapid insulin only"
+    },
+    {
+     "key": "C",
+     "text": "Stop all insulin until he eats"
+    },
+    {
+     "key": "D",
+     "text": "IV insulin infusion with a target of 80 to 110 mg/dL"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "Sliding scale seems safe when intake is poor, but it gives no basal insulin and risks DKA.",
+     "C": "No food seems to mean no insulin, but type 1 patients need basal insulin always.",
+     "D": "An infusion is for the critically ill, and a target of 80 to 110 raised mortality in NICE-SUGAR."
+    },
+    "whyRight": "In hospital, type 1 patients always get basal insulin; add correction and prandial doses as intake allows. Target 100 to 180 mg/dL on the ward (140 to 180 in the ICU).",
+    "memoryCues": [
+     "Type 1 in hospital: basal always."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "No basal.",
+     "C": "DKA risk.",
+     "D": "Too tight, not needed."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "inpatient"
+   ],
+   "teaches": [
+    "b-dmx-inpt",
+    "b-dmx-sliding-trap"
+   ]
+  },
+  {
+   "id": "q-dmx-sickday",
+   "stem": "A 16-year-old with type 1 diabetes has gastroenteritis and is not eating. Glucose is 260 mg/dL and blood ketones 1.0 mmol/L. He is drinking. What do you advise?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Keep basal insulin, give an extra 10% of the daily dose as rapid insulin, recheck in 2 to 3 hours"
+    },
+    {
+     "key": "B",
+     "text": "Stop insulin until he can eat"
+    },
+    {
+     "key": "C",
+     "text": "Halve the basal insulin dose"
+    },
+    {
+     "key": "D",
+     "text": "Go straight to the emergency department"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "No food seems to mean no insulin, but illness raises insulin needs and stopping it leads to DKA.",
+     "C": "Lowering insulin fits a fall in food, but ketones show he needs more insulin, not less.",
+     "D": "Hospital is for vomiting, ketones above 3.0, breathlessness or drowsiness; he is drinking and ketones are moderate."
+    },
+    "whyRight": "Sick-day rules: never stop basal; ketones 0.6 to 1.5 mmol/L call for an extra 10% of the TDD as rapid insulin, repeated every 2 to 3 hours with fluids.",
+    "memoryCues": [
+     "Sick: insulin up, not off."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "DKA risk.",
+     "C": "Wrong direction.",
+     "D": "Not yet needed."
+    },
+    "references": [
+     {
+      "source": "ADA Standards of Care in Diabetes 2026"
+     },
+     {
+      "source": "ICMR Guidelines for Management of Type 1 Diabetes, 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "sick day"
+   ],
+   "teaches": [
+    "b-dmx-sick"
+   ]
+  },
+  {
+   "id": "q-dmx-u40",
+   "stem": "A patient's U-40 insulin vial is drawn up to the 20-unit mark on a U-100 syringe. How many units does she actually receive?",
+   "options": [
+    {
+     "key": "A",
+     "text": "8 units"
+    },
+    {
+     "key": "B",
+     "text": "20 units"
+    },
+    {
+     "key": "C",
+     "text": "50 units"
+    },
+    {
+     "key": "D",
+     "text": "40 units"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "The mark reads 20, but the syringe is calibrated for a stronger insulin.",
+     "C": "50 units is the error in the other direction: U-100 insulin drawn into a U-40 syringe.",
+     "D": "40 is the strength of the vial, not the dose."
+    },
+    "whyRight": "20 units on a U-100 syringe is 0.2 mL. 0.2 mL of U-40 insulin holds 8 units.",
+    "memoryCues": [
+     "Weak vial in a strong syringe: too little."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Mismatch ignored.",
+     "C": "Reverse error.",
+     "D": "Strength, not dose."
+    },
+    "references": [
+     {
+      "source": "ICMR Guidelines for Management of Type 1 Diabetes, 2022"
+     }
+    ]
+   },
+   "difficulty": "medium",
+   "tags": [
+    "insulin",
+    "India"
+   ],
+   "teaches": [
+    "b-dmx-u40-trap"
+   ]
+  },
+  {
+   "id": "q-dmx-ramadan",
+   "stem": "A man with type 2 diabetes on basal insulin and metformin insists on fasting in Ramadan. At which glucose reading should he break the fast?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Below 70 mg/dL or above 300 mg/dL"
+    },
+    {
+     "key": "B",
+     "text": "Below 54 mg/dL only"
+    },
+    {
+     "key": "C",
+     "text": "Above 200 mg/dL"
+    },
+    {
+     "key": "D",
+     "text": "Only if he feels unwell"
+    }
+   ],
+   "correct": "A",
+   "explanation": {
+    "whyYourPickFeltRight": {
+     "B": "54 mg/dL is the level 2 cut-off, but the fast should end at any low below 70.",
+     "C": "200 mg/dL is high, but the threshold for ending the fast is 300.",
+     "D": "Symptoms are one reason, but lows can come without warning; the numbers decide."
+    },
+    "whyRight": "IDF-DAR: break the fast at once if glucose is below 70 mg/dL or above 300 mg/dL, or with symptoms of a low or illness.",
+    "memoryCues": [
+     "Under 70 or over 300: eat or drink now."
+    ],
+    "allOptions": {
+     "A": "Correct.",
+     "B": "Too low.",
+     "C": "Too strict.",
+     "D": "Unsafe."
+    },
+    "references": [
+     {
+      "source": "IDF-DAR Diabetes and Ramadan Practical Guidelines 2021"
+     }
+    ]
+   },
+   "difficulty": "easy",
+   "tags": [
+    "Ramadan",
+    "fasting"
+   ],
+   "teaches": [
+    "b-dmx-ramadan"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c-dmx-tdd",
+   "front": "Starting TDD in new adult type 1 diabetes?",
+   "back": "About 0.5 units/kg a day; about half as basal.",
+   "sourceBlockId": "b-dmx-start",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-icr",
+   "front": "Insulin-to-carbohydrate ratio rule?",
+   "back": "500 / TDD = grams of carbohydrate per unit.",
+   "sourceBlockId": "b-dmx-start",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-cf",
+   "front": "Correction factor rule (rapid analogue)?",
+   "back": "1800 / TDD = mg/dL fall per unit.",
+   "sourceBlockId": "b-dmx-start",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-nph",
+   "front": "Peak and duration of NPH?",
+   "back": "Peak 4 to 10 h; lasts 10 to 16 h.",
+   "sourceBlockId": "b-dmx-insulins",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-lipo",
+   "front": "Rubbery swelling at injection sites, erratic glucose?",
+   "back": "Lipohypertrophy: rotate sites, new needles, often a lower dose.",
+   "sourceBlockId": "b-dmx-sites",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-levels",
+   "front": "Hypoglycaemia levels (ADA)?",
+   "back": "L1 below 70; L2 below 54 mg/dL; L3 needs another person's help.",
+   "sourceBlockId": "b-dmx-levels",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-glucagon",
+   "front": "Glucagon doses for a severe low?",
+   "back": "1 mg IM or SC; 3 mg intranasal; dasiglucagon 0.6 mg.",
+   "sourceBlockId": "b-dmx-glucagon",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-unaware",
+   "front": "Restoring hypoglycaemia awareness?",
+   "back": "2 to 3 weeks of strict avoidance of lows.",
+   "sourceBlockId": "b-dmx-unaware-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-drive",
+   "front": "Glucose below which not to drive?",
+   "back": "90 mg/dL (about 5 mmol/L).",
+   "sourceBlockId": "b-dmx-hypo-causes",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-tir",
+   "front": "CGM time in range target?",
+   "back": "70 to 180 mg/dL for more than 70% of the time.",
+   "sourceBlockId": "b-dmx-tir",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-tbr",
+   "front": "CGM limits for lows?",
+   "back": "Below 70: under 4%. Below 54: under 1%.",
+   "sourceBlockId": "b-dmx-tir",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-gmi",
+   "front": "HbA1c higher than GMI: suspect?",
+   "back": "Iron deficiency (falsely high HbA1c).",
+   "sourceBlockId": "b-dmx-gmi",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-pump",
+   "front": "Pump user, glucose over 250, no fall after bolus?",
+   "back": "Check ketones, correct by pen, change set and site.",
+   "sourceBlockId": "b-dmx-pump-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-inpt",
+   "front": "Inpatient glucose target, most patients?",
+   "back": "100 to 180 mg/dL on the ward; 140 to 180 mg/dL in the ICU (ADA).",
+   "sourceBlockId": "b-dmx-inpt",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-ivsc",
+   "front": "Stopping an IV insulin infusion?",
+   "back": "Give SC basal 2 hours before stopping the drip.",
+   "sourceBlockId": "b-dmx-sliding-trap",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-sglt2",
+   "front": "SGLT2 inhibitor before surgery?",
+   "back": "Stop 3 days before (ertugliflozin 4).",
+   "sourceBlockId": "b-dmx-periop",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-sadmans",
+   "front": "SADMANS?",
+   "back": "Sulfonylureas, ACEi, diuretics, metformin, ARBs, NSAIDs, SGLT2i: pause when dehydrated.",
+   "sourceBlockId": "b-dmx-sadmans",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-sick",
+   "front": "Sick-day insulin with ketones 1.5 to 3.0?",
+   "back": "Extra 20% of TDD as rapid insulin every 2 to 3 h; basal continues.",
+   "sourceBlockId": "b-dmx-sick",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-ramadan",
+   "front": "Break the fast when?",
+   "back": "Glucose below 70 or above 300 mg/dL, or symptoms.",
+   "sourceBlockId": "b-dmx-ramadan",
+   "kind": "manual"
+  },
+  {
+   "id": "c-dmx-u40",
+   "front": "U-40 vial with U-100 syringe?",
+   "back": "Underdose: 40% of the marked units.",
+   "sourceBlockId": "b-dmx-u40-trap",
+   "kind": "manual"
+  }
+ ]
+}

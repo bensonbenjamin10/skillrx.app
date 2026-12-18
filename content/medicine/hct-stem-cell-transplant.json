@@ -1,0 +1,1339 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "hct-stem-cell-transplant",
+    "title": "Haematopoietic cell transplantation: who needs it, GVHD and access in India",
+    "book": "harrisons-21e",
+    "chapter": 114,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Bone marrow transplant",
+      "Stem cell transplant",
+      "HSCT",
+      "Allogeneic transplant",
+      "Autologous transplant",
+      "Graft-versus-host disease",
+      "GVHD",
+      "Haploidentical transplant",
+      "Sinusoidal obstruction syndrome",
+      "Ruxolitinib for GVHD"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 897,
+      "to": 902
+    },
+    "guidelines": [
+      "EBMT indications for haematopoietic cell transplantation, 2022",
+      "MAGIC criteria for acute GVHD staging and grading (Harris et al.), 2016",
+      "NIH consensus criteria for chronic GVHD, 2014",
+      "ASTCT and CIBMTR guidelines on vaccination and infection prevention after HCT",
+      "Indian Society for Blood and Marrow Transplantation (ISBMT) registry reports"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-17T12:00:00Z"
+  },
+  "warmup": [
+    "q-hct-auto",
+    "q-hct-grade"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hct-who",
+      "level": 1,
+      "text": "Autologous or allogeneic, and who needs which",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hct-types",
+      "content": [
+        {
+          "text": "In a "
+        },
+        {
+          "text": "haematopoietic cell transplant (HCT)",
+          "bold": true
+        },
+        {
+          "text": ", the patient is given chemotherapy, with or without radiotherapy (the "
+        },
+        {
+          "text": "conditioning",
+          "bold": true
+        },
+        {
+          "text": "), and then an infusion of blood stem cells that rebuild the marrow. In an "
+        },
+        {
+          "text": "autologous",
+          "bold": true
+        },
+        {
+          "text": " transplant the cells are the patient's own, collected earlier: it is a way to give "
+        },
+        {
+          "text": "high-dose chemotherapy safely",
+          "bold": true
+        },
+        {
+          "text": ", with no risk of graft-versus-host disease and no immune attack on the cancer. In an "
+        },
+        {
+          "text": "allogeneic",
+          "bold": true
+        },
+        {
+          "text": " transplant the cells come from a donor, and "
+        },
+        {
+          "text": "the donor immune system attacks the cancer (graft-versus-leukaemia)",
+          "bold": true
+        },
+        {
+          "text": ", at the price of graft-versus-host disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hct-indications",
+      "caption": "Common indications",
+      "rowHeaders": true,
+      "columns": [
+        "Transplant",
+        "Diseases"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "Autologous",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Multiple myeloma",
+                "bold": true
+              },
+              {
+                "text": " (the commonest indication), relapsed chemosensitive "
+              },
+              {
+                "text": "DLBCL and Hodgkin lymphoma",
+                "bold": true
+              },
+              {
+                "text": ", some germ cell tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "Allogeneic, malignant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "AML",
+                "bold": true
+              },
+              {
+                "text": " with intermediate or adverse risk in first remission, high-risk or relapsed "
+              },
+              {
+                "text": "ALL",
+                "bold": true
+              },
+              {
+                "text": ", higher-risk "
+              },
+              {
+                "text": "MDS",
+                "bold": true
+              },
+              {
+                "text": ", myelofibrosis, CML failing TKIs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "Allogeneic, non-malignant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Severe aplastic anaemia",
+                "bold": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "thalassaemia major",
+                "bold": true
+              },
+              {
+                "text": ", sickle cell disease, severe combined immunodeficiency, Fanconi anaemia"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hct-donor",
+      "content": [
+        {
+          "text": "Donors and HLA.",
+          "bold": true
+        },
+        {
+          "text": " Matching uses HLA-A, -B, -C and -DRB1 (8 of 8 alleles, or 10 of 10 with DQB1). A "
+        },
+        {
+          "text": "full sibling has a 1 in 4 chance",
+          "bold": true
+        },
+        {
+          "text": " of being a match. Without one, the options are a "
+        },
+        {
+          "text": "matched unrelated donor",
+          "bold": true
+        },
+        {
+          "text": " from a registry, "
+        },
+        {
+          "text": "cord blood",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "haploidentical",
+          "bold": true
+        },
+        {
+          "text": " (half-matched) parent, child or sibling. "
+        },
+        {
+          "text": "Post-transplant cyclophosphamide",
+          "bold": true
+        },
+        {
+          "text": ", given on days 3 and 4 to kill the donor T cells that react to the patient, made haploidentical transplants safe, so almost everyone now has a donor. Most grafts today are "
+        },
+        {
+          "text": "peripheral blood stem cells",
+          "bold": true
+        },
+        {
+          "text": " collected after G-CSF mobilisation, rather than marrow."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hct-auto",
+      "questionId": "q-hct-auto"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hct-gvl-pearl",
+      "content": [
+        {
+          "text": "The allogeneic graft is a drug: graft-versus-leukaemia cures, graft-versus-host harms, and the two travel together.",
+          "bold": true
+        },
+        {
+          "text": " That is why a relapse after an allogeneic transplant can be treated by withdrawing immunosuppression or giving donor lymphocyte infusions."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hct-sib",
+      "questionId": "q-hct-sib"
+    },
+    {
+      "type": "heading",
+      "id": "h-hct-early",
+      "level": 1,
+      "text": "Conditioning and the first 100 days",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hct-conditioning",
+      "content": [
+        {
+          "text": "Myeloablative conditioning",
+          "bold": true
+        },
+        {
+          "text": " (busulfan or total-body irradiation with cyclophosphamide) wipes out the marrow and much of the cancer, but its toxicity limits it to fitter, younger patients. "
+        },
+        {
+          "text": "Reduced-intensity conditioning",
+          "bold": true
+        },
+        {
+          "text": ", usually fludarabine-based, relies more on graft-versus-leukaemia and opens transplant to older patients and those with other illness, scored by the HCT comorbidity index. The cells are infused on "
+        },
+        {
+          "text": "day 0",
+          "bold": true
+        },
+        {
+          "text": "; neutrophils usually "
+        },
+        {
+          "text": "engraft by days 14 to 21",
+          "bold": true
+        },
+        {
+          "text": ", sooner with peripheral blood grafts."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hct-early-probs",
+      "content": [
+        {
+          "text": "The early course is mucositis, "
+        },
+        {
+          "text": "neutropenic fever",
+          "bold": true
+        },
+        {
+          "text": ", bacterial and fungal infection, and later "
+        },
+        {
+          "text": "CMV reactivation",
+          "bold": true
+        },
+        {
+          "text": ", watched with weekly PCR and prevented with letermovir in seropositive recipients. "
+        },
+        {
+          "text": "Sinusoidal obstruction syndrome",
+          "bold": true
+        },
+        {
+          "text": " (veno-occlusive disease) presents in the first 3 weeks with "
+        },
+        {
+          "text": "weight gain, painful hepatomegaly, ascites and a rising bilirubin",
+          "bold": true
+        },
+        {
+          "text": ": the conditioning injures the liver sinusoids. Treat it early with "
+        },
+        {
+          "text": "defibrotide",
+          "bold": true
+        },
+        {
+          "text": ". Infection prevention is covered in \"Infections in cancer: the defect, the line, prophylaxis and vaccines\"."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hct-blood-trap",
+      "title": "Where people go wrong: an ordinary unit of blood",
+      "content": [
+        {
+          "text": "Before and after transplant, every red cell and platelet unit must be "
+        },
+        {
+          "text": "irradiated",
+          "bold": true
+        },
+        {
+          "text": " (and leucodepleted). Unirradiated donor lymphocytes in a transfused unit can engraft in an immunosuppressed patient and cause "
+        },
+        {
+          "text": "transfusion-associated GVHD",
+          "bold": true
+        },
+        {
+          "text": ", which is almost always fatal. Patients on fludarabine or with Hodgkin lymphoma need irradiated products too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hct-sos",
+      "questionId": "q-hct-sos"
+    },
+    {
+      "type": "heading",
+      "id": "h-hct-gvhd",
+      "level": 1,
+      "text": "Graft-versus-host disease: grading and treatment",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hct-agvhd",
+      "content": [
+        {
+          "text": "Acute GVHD",
+          "bold": true
+        },
+        {
+          "text": " is the donor T cells attacking three organs: the "
+        },
+        {
+          "text": "skin",
+          "bold": true
+        },
+        {
+          "text": " (a maculopapular rash that often starts on the palms, soles and ears), the "
+        },
+        {
+          "text": "liver",
+          "bold": true
+        },
+        {
+          "text": " (cholestatic jaundice) and the "
+        },
+        {
+          "text": "gut",
+          "bold": true
+        },
+        {
+          "text": " (watery or bloody diarrhoea, or nausea and anorexia in the upper gut). It usually comes in the first 100 days but is now defined by its features, not its timing. Risk rises with "
+        },
+        {
+          "text": "HLA mismatch, unrelated donors, a female donor for a male patient and peripheral blood grafts",
+          "bold": true
+        },
+        {
+          "text": ". Prophylaxis is a "
+        },
+        {
+          "text": "calcineurin inhibitor with methotrexate",
+          "bold": true
+        },
+        {
+          "text": ", or post-transplant cyclophosphamide, sometimes with antithymocyte globulin."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hct-magic",
+      "caption": "Staging acute GVHD (MAGIC)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Skin: rash, body surface",
+        "Liver: bilirubin (mg/dL)",
+        "Lower gut: stool volume a day"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            [
+              {
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "text": "Under 25%"
+              }
+            ],
+            [
+              {
+                "text": "2 to 3"
+              }
+            ],
+            [
+              {
+                "text": "500 to 999 mL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            [
+              {
+                "text": "2"
+              }
+            ],
+            [
+              {
+                "text": "25 to 50%"
+              }
+            ],
+            [
+              {
+                "text": "3.1 to 6"
+              }
+            ],
+            [
+              {
+                "text": "1,000 to 1,500 mL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            [
+              {
+                "text": "3"
+              }
+            ],
+            [
+              {
+                "text": "Over 50%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "6.1 to 15"
+              }
+            ],
+            [
+              {
+                "text": "Over 1,500 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            [
+              {
+                "text": "4"
+              }
+            ],
+            [
+              {
+                "text": "Blisters and peeling",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Over 15"
+              }
+            ],
+            [
+              {
+                "text": "Severe pain, ileus or frank blood"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hct-grade",
+      "content": [
+        {
+          "text": "Overall grade",
+          "bold": true
+        },
+        {
+          "text": " follows the worst organ. "
+        },
+        {
+          "text": "Grade I",
+          "bold": true
+        },
+        {
+          "text": ": skin stage 1 or 2 only. "
+        },
+        {
+          "text": "Grade II",
+          "bold": true
+        },
+        {
+          "text": ": skin stage 3, or liver or gut stage 1. "
+        },
+        {
+          "text": "Grade III",
+          "bold": true
+        },
+        {
+          "text": ": liver or gut stage 2 or 3. "
+        },
+        {
+          "text": "Grade IV",
+          "bold": true
+        },
+        {
+          "text": ": any organ at stage 4. Grade I is treated with topical steroids. "
+        },
+        {
+          "text": "Grade II to IV gets methylprednisolone 1 to 2 mg/kg a day",
+          "bold": true
+        },
+        {
+          "text": ". If it progresses after 3 days or fails to improve after a week, it is "
+        },
+        {
+          "text": "steroid-refractory",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "ruxolitinib",
+          "bold": true
+        },
+        {
+          "text": ", a JAK1 and JAK2 inhibitor, is the second-line drug (REACH2)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hct-diarrhoea-trap",
+      "title": "Where people go wrong: every post-transplant diarrhoea is GVHD",
+      "content": [
+        {
+          "text": "Diarrhoea after transplant can be "
+        },
+        {
+          "text": "Clostridioides difficile, CMV colitis, norovirus or drug-related",
+          "bold": true
+        },
+        {
+          "text": ", and more steroid will make an infection worse. Send stool tests and a CMV PCR, and get a "
+        },
+        {
+          "text": "colonic biopsy",
+          "bold": true
+        },
+        {
+          "text": " before calling it GVHD and escalating immunosuppression."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hct-grade",
+      "questionId": "q-hct-grade"
+    },
+    {
+      "type": "text",
+      "id": "b-hct-cgvhd",
+      "content": [
+        {
+          "text": "Chronic GVHD",
+          "bold": true
+        },
+        {
+          "text": " looks like an autoimmune disease: "
+        },
+        {
+          "text": "lichen planus-like",
+          "bold": true
+        },
+        {
+          "text": " or sclerotic skin, oral lichenoid change and dry mouth, "
+        },
+        {
+          "text": "dry eyes",
+          "bold": true
+        },
+        {
+          "text": ", fasciitis with joint contractures, oesophageal webs and "
+        },
+        {
+          "text": "bronchiolitis obliterans",
+          "bold": true
+        },
+        {
+          "text": " (falling FEV1 with normal X-ray). The NIH 2014 criteria grade it mild, moderate or severe. Systemic steroids are first line; for steroid-refractory disease, "
+        },
+        {
+          "text": "ruxolitinib (REACH3)",
+          "bold": true
+        },
+        {
+          "text": " is the standard second line; after further lines, "
+        },
+        {
+          "text": "belumosudil",
+          "bold": true
+        },
+        {
+          "text": " (a ROCK2 inhibitor), axatilimab (an anti-CSF1R antibody) or ibrutinib."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hct-rux",
+      "questionId": "q-hct-rux"
+    },
+    {
+      "type": "heading",
+      "id": "h-hct-late",
+      "level": 1,
+      "text": "Late effects, vaccines and access in India",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-hct-late",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Revaccinate everyone",
+              "bold": true
+            },
+            {
+              "text": ": the transplant erases vaccine memory. Inactivated vaccines (pneumococcal conjugate, tetanus-diphtheria, Hib, hepatitis B, inactivated influenza, polio) start "
+            },
+            {
+              "text": "3 to 6 months",
+              "bold": true
+            },
+            {
+              "text": " after transplant."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Live vaccines",
+              "bold": true
+            },
+            {
+              "text": " (MMR, varicella) only "
+            },
+            {
+              "text": "after 2 years",
+              "bold": true
+            },
+            {
+              "text": ", and only if there is no active GVHD and no immunosuppression."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Infections with encapsulated bacteria in chronic GVHD: penicillin prophylaxis."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Second cancers",
+              "bold": true
+            },
+            {
+              "text": " (skin, mouth, thyroid, breast after radiation), so screening for life."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Endocrine and bone: hypothyroidism, infertility, early menopause, osteoporosis, avascular necrosis from steroids; cataracts; heart disease."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hct-india",
+      "content": [
+        {
+          "text": "India now performs several thousand transplants a year at a growing number of centres, tracked by the "
+        },
+        {
+          "text": "Indian Society for Blood and Marrow Transplantation (ISBMT) registry",
+          "bold": true
+        },
+        {
+          "text": ". Two things shape Indian practice. "
+        },
+        {
+          "text": "Thalassaemia major",
+          "bold": true
+        },
+        {
+          "text": " is among the leading allogeneic indications, and a matched sibling transplant in a well-chelated child cures it. Families are smaller and Indian donors are few on unrelated donor registries, so "
+        },
+        {
+          "text": "haploidentical transplants with post-transplant cyclophosphamide",
+          "bold": true
+        },
+        {
+          "text": " are widely used. Cost is the main barrier; the "
+        },
+        {
+          "text": "Thalassemia Bal Sewa Yojana",
+          "bold": true
+        },
+        {
+          "text": ", funded by Coal India, supports matched family donor transplants for children with thalassaemia, sickle cell disease and aplastic anaemia, and Indian donor registries such as DATRI and the Marrow Donor Registry India recruit unrelated donors."
+        }
+      ],
+      "sources": [
+        "Indian Society for Blood and Marrow Transplantation (ISBMT) registry reports",
+        "Thalassemia Bal Sewa Yojana, Coal India Ltd and MoHFW",
+        "DATRI and Marrow Donor Registry India"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hct-vacc",
+      "questionId": "q-hct-vacc"
+    },
+    {
+      "type": "summary",
+      "id": "b-hct-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": [
+            {
+              "text": "Autologous: high-dose chemotherapy rescue, no GVHD, no graft-versus-leukaemia; myeloma and relapsed lymphoma. Allogeneic: graft-versus-leukaemia; AML, ALL, MDS, aplastic anaemia, thalassaemia."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Each sibling has a 1 in 4 chance of a full HLA match; otherwise an unrelated, cord or haploidentical donor with post-transplant cyclophosphamide."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": [
+            {
+              "text": "Myeloablative for the fit, reduced-intensity for the older. Engraftment by days 14 to 21. Irradiated blood products always."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "text": [
+            {
+              "text": "Sinusoidal obstruction syndrome: weight gain, tender liver, jaundice in 3 weeks; defibrotide."
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Acute GVHD: skin, liver, gut; staged by rash area, bilirubin and stool volume; grade II to IV gets methylprednisolone 1 to 2 mg/kg; steroid-refractory gets ruxolitinib."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": [
+            {
+              "text": "Chronic GVHD: lichenoid skin, sicca, sclerosis, bronchiolitis obliterans; steroids, then ruxolitinib or belumosudil."
+            }
+          ]
+        },
+        {
+          "id": "p7",
+          "text": [
+            {
+              "text": "Revaccinate from 3 to 6 months; live vaccines only after 2 years with no GVHD or immunosuppression."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hct-auto",
+      "stem": "A 58-year-old man with newly diagnosed multiple myeloma responds well to induction and proceeds to an autologous transplant. What is the main purpose of the transplant?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To provide a graft-versus-myeloma immune effect"
+        },
+        {
+          "key": "B",
+          "text": "To allow high-dose melphalan by rescuing the marrow with his own stem cells"
+        },
+        {
+          "key": "C",
+          "text": "To replace a marrow that the myeloma has made aplastic"
+        },
+        {
+          "key": "D",
+          "text": "To prevent graft-versus-host disease"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Graft-versus-tumour effects are the reason for allogeneic transplant, which is easy to confuse; his own cells do not attack his myeloma.",
+          "C": "His marrow is not aplastic; the stem cells rescue it after the high-dose chemotherapy.",
+          "D": "An autologous graft cannot cause GVHD, so there is nothing to prevent."
+        },
+        "whyRight": "An **autologous transplant** is a **stem cell rescue**: it lets the patient receive **high-dose melphalan**, which would otherwise destroy the marrow for good. There is no graft-versus-tumour effect and no GVHD.",
+        "memoryCues": [
+          "Auto = rescue after high dose.",
+          "Allo = new immune system."
+        ],
+        "allOptions": {
+          "A": "Allogeneic only.",
+          "B": "Correct.",
+          "C": "Wrong premise.",
+          "D": "No GVHD in autologous."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hematopoietic Cell Transplantation"
+          },
+          {
+            "source": "EBMT indications for haematopoietic cell transplantation, 2022"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "autologous",
+        "myeloma"
+      ],
+      "teaches": [
+        "b-hct-types",
+        "b-hct-indications"
+      ]
+    },
+    {
+      "id": "q-hct-sib",
+      "stem": "A 19-year-old with AML in first remission and adverse-risk genetics needs an allogeneic transplant. He has three full siblings. What is the chance that a given sibling is a full HLA match?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 in 2"
+        },
+        {
+          "key": "B",
+          "text": "1 in 4"
+        },
+        {
+          "key": "C",
+          "text": "1 in 8"
+        },
+        {
+          "key": "D",
+          "text": "Almost certain if parents are related"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Each sibling shares one haplotype from each parent half the time, which makes 1 in 2 feel right; matching both needs both coin tosses.",
+          "C": "1 in 8 is too low: there are only four combinations of parental haplotypes.",
+          "D": "Consanguinity raises the chance a little but never makes a match certain."
+        },
+        "whyRight": "HLA is inherited as two haplotypes, one from each parent. A sibling gets the same pair with a probability of **1/2 × 1/2 = 1 in 4**. With three siblings, the chance that at least one matches is about 58%.",
+        "memoryCues": [
+          "Sibling match: one in four."
+        ],
+        "allOptions": {
+          "A": "Half match chance.",
+          "B": "Correct.",
+          "C": "Too low.",
+          "D": "Overstated."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hematopoietic Cell Transplantation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hla",
+        "donor"
+      ],
+      "teaches": [
+        "b-hct-donor"
+      ]
+    },
+    {
+      "id": "q-hct-sos",
+      "stem": "On day 12 after a busulfan-cyclophosphamide allogeneic transplant, a 24-year-old woman has gained 4 kg, has a tender enlarged liver, new ascites and a bilirubin of 3.4 mg/dL. What is the most likely diagnosis and treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acute liver GVHD; methylprednisolone"
+        },
+        {
+          "key": "B",
+          "text": "Sinusoidal obstruction syndrome; defibrotide"
+        },
+        {
+          "key": "C",
+          "text": "Heart failure; furosemide alone"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis B reactivation; entecavir"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Liver GVHD causes jaundice, which tempts, but it comes with skin or gut GVHD, usually after engraftment, without painful hepatomegaly and fluid gain.",
+          "C": "Fluid gain suggests heart failure, but tender hepatomegaly and jaundice after busulfan point to the liver sinusoids.",
+          "D": "Hepatitis B reactivation causes a hepatitic picture, typically later and without sudden weight gain."
+        },
+        "whyRight": "Weight gain, **painful hepatomegaly**, ascites and rising bilirubin within 3 weeks of myeloablative conditioning is **sinusoidal obstruction syndrome**. Treat with **defibrotide** and careful fluid and salt management.",
+        "memoryCues": [
+          "SOS: heavy, tender, yellow in 3 weeks."
+        ],
+        "allOptions": {
+          "A": "Different timing and picture.",
+          "B": "Correct.",
+          "C": "Mimic.",
+          "D": "Different picture."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hematopoietic Cell Transplantation"
+          },
+          {
+            "source": "EBMT diagnostic criteria for sinusoidal obstruction syndrome in adults, 2016"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sos",
+        "veno-occlusive"
+      ],
+      "teaches": [
+        "b-hct-early-probs"
+      ]
+    },
+    {
+      "id": "q-hct-grade",
+      "stem": "Thirty days after an unrelated donor transplant, a man has a rash over 60% of his body without blisters, bilirubin 2.4 mg/dL, and 1,200 mL of diarrhoea a day; biopsy confirms GVHD and infection tests are negative. What is the overall grade?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade I"
+        },
+        {
+          "key": "B",
+          "text": "Grade II"
+        },
+        {
+          "key": "C",
+          "text": "Grade III"
+        },
+        {
+          "key": "D",
+          "text": "Grade IV"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Grade I is skin alone at stage 1 or 2; this rash is wider and other organs are involved.",
+          "B": "The skin at stage 3 and liver at stage 1 alone would make grade II, which tempts, but the gut sets the grade here.",
+          "D": "Grade IV needs a stage 4 organ: blistering skin, bilirubin over 15 or severe gut disease."
+        },
+        "whyRight": "Skin stage 3 (over 50%), liver stage 1 (bilirubin 2 to 3) and **gut stage 2 (1,000 to 1,500 mL)**. **Gut or liver at stage 2 to 3 makes grade III.** Start methylprednisolone.",
+        "memoryCues": [
+          "The worst organ sets the grade."
+        ],
+        "allOptions": {
+          "A": "Too low.",
+          "B": "Misses the gut.",
+          "C": "Correct.",
+          "D": "No stage 4."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hematopoietic Cell Transplantation"
+          },
+          {
+            "source": "MAGIC criteria for acute GVHD staging and grading (Harris et al.), 2016"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "gvhd",
+        "grading"
+      ],
+      "teaches": [
+        "b-hct-magic",
+        "b-hct-grade"
+      ]
+    },
+    {
+      "id": "q-hct-rux",
+      "stem": "A woman with grade III acute GVHD of the gut has received methylprednisolone 2 mg/kg a day for 7 days with no improvement. Infection has been excluded. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double the steroid dose"
+        },
+        {
+          "key": "B",
+          "text": "Add ruxolitinib"
+        },
+        {
+          "key": "C",
+          "text": "Stop all immunosuppression to let the graft settle"
+        },
+        {
+          "key": "D",
+          "text": "Give donor lymphocyte infusion"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More steroid feels logical, but higher doses add infection without better control.",
+          "C": "Withdrawing immunosuppression is used for relapse, not for GVHD; it would make GVHD worse.",
+          "D": "Donor lymphocytes add more donor T cells and would worsen GVHD."
+        },
+        "whyRight": "No improvement after a week of steroids is **steroid-refractory acute GVHD**. **Ruxolitinib** gave better response than best available therapy in the REACH2 trial and is the standard second line.",
+        "memoryCues": [
+          "Steroids fail: JAK inhibitor."
+        ],
+        "allOptions": {
+          "A": "Not better.",
+          "B": "Correct.",
+          "C": "Wrong situation.",
+          "D": "Harmful."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hematopoietic Cell Transplantation"
+          },
+          {
+            "source": "Zeiser R et al. REACH2, N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gvhd",
+        "ruxolitinib"
+      ],
+      "teaches": [
+        "b-hct-grade"
+      ]
+    },
+    {
+      "id": "q-hct-vacc",
+      "stem": "A 30-year-old woman had an allogeneic transplant 8 months ago. She is off immunosuppression and has no GVHD. Her mother asks about vaccines. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her childhood vaccines still protect her; nothing is needed"
+        },
+        {
+          "key": "B",
+          "text": "Start inactivated vaccines now; give MMR and varicella only after 2 years if still free of GVHD and immunosuppression"
+        },
+        {
+          "key": "C",
+          "text": "Give MMR now because she is off immunosuppression"
+        },
+        {
+          "key": "D",
+          "text": "Vaccines are useless after transplant"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Childhood immunity feels permanent, but the transplant replaces her immune system and memory is lost.",
+          "C": "Being off immunosuppression helps, but live vaccines still wait until 2 years after transplant.",
+          "D": "Responses are good from about 3 to 6 months after transplant."
+        },
+        "whyRight": "Every transplant recipient needs **a full revaccination**. **Inactivated vaccines start from 3 to 6 months**; **live vaccines wait until 2 years**, and only without GVHD or immunosuppression.",
+        "memoryCues": [
+          "Inactivated at 3 to 6 months; live at 2 years."
+        ],
+        "allOptions": {
+          "A": "Wrong.",
+          "B": "Correct.",
+          "C": "Too early.",
+          "D": "Wrong."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Hematopoietic Cell Transplantation"
+          },
+          {
+            "source": "ASTCT and CIBMTR guidelines on vaccination and infection prevention after HCT"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vaccination",
+        "late-effects"
+      ],
+      "teaches": [
+        "b-hct-late"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hct-auto-allo",
+      "front": "Autologous vs allogeneic transplant: key difference?",
+      "back": "Autologous rescues the marrow after high-dose chemotherapy; allogeneic adds graft-versus-leukaemia and risks GVHD.",
+      "sourceBlockId": "b-hct-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-indic",
+      "front": "Commonest indication for autologous transplant? Two non-malignant allogeneic indications?",
+      "back": "Multiple myeloma. Severe aplastic anaemia and thalassaemia major.",
+      "sourceBlockId": "b-hct-indications",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-haplo",
+      "front": "What made haploidentical transplant safe?",
+      "back": "Post-transplant cyclophosphamide on days 3 and 4.",
+      "sourceBlockId": "b-hct-donor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-engraft",
+      "front": "When do neutrophils usually engraft?",
+      "back": "Days 14 to 21 after infusion, sooner with peripheral blood grafts.",
+      "sourceBlockId": "b-hct-conditioning",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-sos",
+      "front": "Sinusoidal obstruction syndrome: features and drug?",
+      "back": "Weight gain, tender hepatomegaly, ascites, jaundice within 3 weeks; defibrotide.",
+      "sourceBlockId": "b-hct-early-probs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-irradiate",
+      "front": "Why irradiate blood for transplant patients?",
+      "back": "To prevent transfusion-associated GVHD from donor lymphocytes, which is almost always fatal.",
+      "sourceBlockId": "b-hct-blood-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-agvhd",
+      "front": "Three organs of acute GVHD?",
+      "back": "Skin (rash on palms, soles, ears), liver (cholestasis), gut (diarrhoea).",
+      "sourceBlockId": "b-hct-agvhd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-grade3",
+      "front": "What makes acute GVHD grade III?",
+      "back": "Liver or gut at stage 2 or 3.",
+      "sourceBlockId": "b-hct-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-rux",
+      "front": "Second-line treatment for steroid-refractory acute or chronic GVHD?",
+      "back": "Ruxolitinib (REACH2, REACH3).",
+      "sourceBlockId": "b-hct-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-cgvhd",
+      "front": "Lung manifestation of chronic GVHD?",
+      "back": "Bronchiolitis obliterans: falling FEV1 with a normal chest X-ray.",
+      "sourceBlockId": "b-hct-cgvhd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-vacc",
+      "front": "When to vaccinate after allogeneic transplant?",
+      "back": "Inactivated from 3 to 6 months; live only after 2 years with no GVHD or immunosuppression.",
+      "sourceBlockId": "b-hct-late",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hct-india",
+      "front": "Why are haploidentical transplants common in India?",
+      "back": "Small families and few Indian donors on unrelated registries; PTCy makes half-matched donors safe.",
+      "sourceBlockId": "b-hct-india",
+      "kind": "manual"
+    }
+  ]
+}
