@@ -1,11 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { NotificationSettings, PauseBody, PutNotificationsBody } from '@skillrx/contracts';
 import { log } from '../../../platform/log';
-import { ReminderSettingsService } from '../../path';
+import { DoctorZoneService, ReminderSettingsService } from '../../path';
+import { pauseEnd } from '../domain/pause';
 import { DEFAULT_NUDGES, NUDGE_SETTINGS, type NudgeSettingsPatch, type NudgeSettingsStore } from '../repository/nudge-settings';
-
-const DAY_MS = 86_400_000;
-const PAUSE_MS = { day: DAY_MS, week: 7 * DAY_MS } as const;
 
 /**
  * Me → Notifications (R1-212): the daily reminder (path keeps its time and channels), comeback and wins, the pause.
@@ -17,6 +15,7 @@ export class NotificationsService {
   constructor(
     @Inject(NUDGE_SETTINGS) private readonly settings: NudgeSettingsStore,
     @Inject(ReminderSettingsService) private readonly reminders: ReminderSettingsService,
+    @Inject(DoctorZoneService) private readonly zones: DoctorZoneService,
   ) {}
 
   async get(doctorId: string, now = new Date()): Promise<NotificationSettings> {
@@ -49,8 +48,11 @@ export class NotificationsService {
   }
 
   async pause(doctorId: string, body: PauseBody, now = new Date()): Promise<NotificationSettings> {
-    await this.settings.save(doctorId, { pausedUntil: new Date(now.getTime() + PAUSE_MS[body.for]) }, now);
-    log.info('NUDGE_PAUSED', 'nudges paused', { doctorId, for: body.for });
+    // Ends at her reminder time, the first one a day (or week) away; with no reminder, on the hour (design pass P1).
+    const reminder = await this.reminders.get(doctorId);
+    const until = pauseEnd(now, body.for, reminder?.timezone ?? (await this.zones.zoneOf(doctorId)), reminder?.time ?? null);
+    await this.settings.save(doctorId, { pausedUntil: until }, now);
+    log.info('NUDGE_PAUSED', 'nudges paused', { doctorId, for: body.for, until: until.toISOString() });
     return this.get(doctorId, now);
   }
 

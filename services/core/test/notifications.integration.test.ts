@@ -129,8 +129,10 @@ describe('Me → Notifications (R1-212)', () => {
     const day = await call('POST', '/v1/engagement/pause', { for: 'day' }, d.access);
     expect(day.status).toBe(200);
     const until = Date.parse(day.json!.pausedUntil as string);
+    // At her reminder time a day or more away, or on the hour with no reminder (domain/pause.test.ts has the cases).
     expect(until - before).toBeGreaterThanOrEqual(24 * 3_600_000 - 5_000);
-    expect(until - before).toBeLessThanOrEqual(24 * 3_600_000 + 5_000);
+    expect(until - before).toBeLessThanOrEqual(48 * 3_600_000 + 5_000);
+    expect(until % 60_000).toBe(0);
     const week = await call('POST', '/v1/engagement/pause', { for: 'week' }, d.access);
     expect(Date.parse(week.json!.pausedUntil as string) - before).toBeGreaterThan(6 * 24 * 3_600_000);
     expect((await call('POST', '/v1/engagement/pause', { for: 'month' }, d.access)).status).toBe(400);

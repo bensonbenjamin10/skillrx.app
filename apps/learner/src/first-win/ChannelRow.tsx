@@ -14,7 +14,9 @@ export function ChannelRow({ label, hint, checked, onToggle, disabled, locked }:
         <Text style={styles.label}>{label}</Text>
         {hint ? <Text style={styles.hint}>{hint}</Text> : null}
       </View>
-      <Switch value={checked} />
+      <View style={locked && styles.lockedSwitch}>
+        <Switch value={checked} />
+      </View>
     </Pressable>
   );
 }
@@ -23,6 +25,8 @@ const styles = StyleSheet.create({
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.md, paddingVertical: space.sm, paddingHorizontal: 14 },
   tall: { minHeight: 60 },
   off: { opacity: 0.55 },
+  /** A locked row keeps its words readable; only its switch is faded, so it does not read as one to tap. */
+  lockedSwitch: { opacity: 0.4 },
   text: { flex: 1 },
   label: { fontFamily: font.ui, fontSize: type.label.size, color: color.ink },
   hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
