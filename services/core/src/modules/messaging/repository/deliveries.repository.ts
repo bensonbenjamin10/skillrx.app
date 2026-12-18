@@ -69,12 +69,12 @@ export class DrizzleDeliveries implements Deliveries {
 
   async unreported(limit: number): Promise<SettledDelivery[]> {
     const rows = await this.handle.db
-      .select({ id: deliveries.id, channel: deliveries.channel, ref: deliveries.ref, outcome: deliveries.status })
+      .select({ id: deliveries.id, channel: deliveries.channel, ref: deliveries.ref, doctorId: deliveries.doctorId, outcome: deliveries.status })
       .from(deliveries)
       .where(and(isNull(deliveries.reportedAt), isNotNull(deliveries.finalAt), isNotNull(deliveries.ref)))
       .orderBy(asc(deliveries.finalAt))
       .limit(limit);
-    return rows.map((r) => ({ id: r.id, channel: r.channel as DeliveryChannel, ref: r.ref!, outcome: r.outcome as ReceiptOutcome }));
+    return rows.map((r) => ({ id: r.id, channel: r.channel as DeliveryChannel, ref: r.ref!, doctorId: r.doctorId, outcome: r.outcome as ReceiptOutcome }));
   }
 
   async markReported(ids: readonly string[], now: Date): Promise<void> {

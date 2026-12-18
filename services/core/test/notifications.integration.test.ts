@@ -1,11 +1,13 @@
+import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { TwilioWhatsAppAdapter, twilioSignature } from '../src/adapters/twilio/twilio-whatsapp.adapter';
+import { RemindersService } from '../src/modules/engagement';
 import { NudgeReportService } from '../src/modules/engagement/service/nudge-report.service';
-import { PUSH, WHATSAPP, type PushPort } from '../src/modules/messaging';
+import { PUSH, WHATSAPP, type PushPort, type WhatsAppPort, type WhatsAppResult } from '../src/modules/messaging';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -22,6 +24,27 @@ const TZ = 'Asia/Kolkata';
 const INBOUND = 'https://core.example.test/v1/messaging/whatsapp/inbound';
 const TWILIO = { accountSid: 'ACtest', authToken: 'tok', from: 'whatsapp:+14155238886', contentSid: 'HX0123456789abcdef0123456789abcdef', inboundUrl: INBOUND };
 const fakePush: PushPort = { send: (ms) => Promise.resolve(ms.map(() => ({ ok: true as const }))), receipts: () => Promise.resolve(new Map()) };
+// Twilio's real signature reading; sending is faked: a number in `optedOutAtTwilio` gets Twilio's 21610.
+const twilio = new TwilioWhatsAppAdapter(TWILIO);
+const whatsapped: string[] = [];
+const optedOutAtTwilio = new Set<string>();
+const whatsappPort: WhatsAppPort = {
+  sendReminder: (to): Promise<WhatsAppResult> => {
+    whatsapped.push(to);
+    return Promise.resolve(optedOutAtTwilio.has(to) ? { ok: false, code: 'WHATSAPP_OPTED_OUT' } : { ok: true, id: `SM${whatsapped.length}` });
+  },
+  readStatus: (p, s) => twilio.readStatus(p, s),
+  readInbound: (p, s) => twilio.readInbound(p, s),
+};
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
+const MIN = 60_000;
+const T0 = new Date(Math.floor(Date.now() / MIN) * MIN);
+const hhmm = (t: Date, tz: string) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t);
+/** A zone where it is mid-day now, so the reminder's window crosses neither midnight nor the 4 am day turn. */
+const calm = ['Asia/Kolkata', 'Europe/London', 'America/Los_Angeles', 'Asia/Tokyo', 'America/Sao_Paulo', 'Australia/Sydney'].find((z) => {
+  const h = Number(hhmm(T0, z).slice(0, 2));
+  return h >= 10 && h <= 19;
+})!;
 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
@@ -57,8 +80,20 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, LEARNER_WEB_URL: 'https://app.example.test' }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: new TwilioWhatsAppAdapter(TWILIO) }]);
-  for (const [n, key] of ['asha', 'binu', 'early'].entries()) await make(key, n + 1);
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [phone(0)], LEARNER_WEB_URL: 'https://app.example.test' }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: whatsappPort }]);
+  for (const [n, key] of ['asha', 'binu', 'early', 'ticked', 'twilio'].entries()) await make(key, n + 1);
+  // A published note in the doctors' book, so Today has something and the tick sends.
+  const admin = await make('admin', 0);
+  const book = `notif-book-${run}`;
+  await call('PUT', `/v1/admin/content/books/${book}`, { title: 'Notif Textbook', edition: '1e', shortLabel: 'NT1', specialtyId: 'obgyn' }, admin.access);
+  await call('PUT', `/v1/admin/content/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } }, admin.access);
+  const d = structuredClone(fixture);
+  d.topic.slug = `notif-a-${run}`;
+  d.topic.book = book;
+  d.topic.order = 1;
+  const imported = await call('POST', '/v1/admin/content/import', d, admin.access);
+  expect(imported.status).toBe(200);
+  expect((await call('POST', `/v1/admin/content/topics/${d.topic.slug}/publish`, { contentHash: imported.json!.draft.contentHash, note: 'Signed off.' }, admin.access)).status).toBe(200);
 });
 afterAll(async () => {
   await app?.close();
@@ -105,18 +140,18 @@ describe('Me → Notifications (R1-212)', () => {
     expect((await call('GET', '/v1/engagement/notifications', undefined, d.access)).json!.pausedUntil).toBeNull();
   });
 
-  it('STOP on WhatsApp turns her WhatsApp reminder off (push stays); START or turning it on here brings it back', async () => {
+  it('STOP on WhatsApp turns her WhatsApp reminder off (push stays); only START brings it back', async () => {
     const d = doctors.binu!;
     const reminder = { time: '20:00', timezone: TZ, push: true, whatsapp: true };
     await call('PUT', '/v1/engagement/notifications', { reminder }, d.access);
     expect(await reply(d.phone, 'Stop')).toBe(204);
     let s = (await call('GET', '/v1/engagement/notifications', undefined, d.access)).json!;
     expect(s).toMatchObject({ reminder: { ...reminder, whatsapp: false }, whatsappStopped: true });
+    // A save that asks for WhatsApp (a screen opened before the STOP) keeps it off: only START brings it back (review M2).
+    s = (await call('PUT', '/v1/engagement/notifications', { reminder }, d.access)).json!;
+    expect(s).toMatchObject({ reminder: { ...reminder, whatsapp: false }, whatsappStopped: true });
     expect(await reply(d.phone, 'START')).toBe(204);
     s = (await call('GET', '/v1/engagement/notifications', undefined, d.access)).json!;
-    expect(s).toMatchObject({ reminder, whatsappStopped: false });
-    await reply(d.phone, 'STOP');
-    s = (await call('PUT', '/v1/engagement/notifications', { reminder }, d.access)).json!;
     expect(s).toMatchObject({ reminder, whatsappStopped: false });
   });
 
@@ -128,11 +163,42 @@ describe('Me → Notifications (R1-212)', () => {
     expect(await reply(d.phone, 'please stop sending')).toBe(204);
     expect(await reply('+919999999999', 'STOP')).toBe(204);
     expect((await call('GET', '/v1/engagement/notifications', undefined, d.access)).json).toMatchObject({ reminder, whatsappStopped: false });
-    // START with no reminder set changes nothing but the STOP mark.
-    expect(await reply(doctors.asha!.phone, 'START')).toBe(204);
-    expect((await call('GET', '/v1/engagement/notifications', undefined, doctors.asha!.access)).json!.reminder).toBeNull();
+    // START with no reminder set sets no reminder; it only clears the STOP mark.
+    const asha = doctors.asha!;
+    expect(await reply(asha.phone, 'STOP')).toBe(204);
+    expect((await call('GET', '/v1/engagement/notifications', undefined, asha.access)).json).toMatchObject({ reminder: null, whatsappStopped: true });
+    expect(await reply(asha.phone, 'START')).toBe(204);
+    expect((await call('GET', '/v1/engagement/notifications', undefined, asha.access)).json).toMatchObject({ reminder: null, whatsappStopped: false });
+    // A signed message from a sender that is not a phone number is answered 204 and ignored.
+    const odd = { AccountSid: TWILIO.accountSid, MessageSid: `SModd${run}`, From: 'whatsapp:12345', To: TWILIO.from, Body: 'STOP' };
+    const res = await inject('POST', '/v1/messaging/whatsapp/inbound', new URLSearchParams(odd).toString(), { 'content-type': 'application/x-www-form-urlencoded', 'x-twilio-signature': twilioSignature(TWILIO.authToken, INBOUND, odd) });
+    expect(res.statusCode).toBe(204);
   });
 
+  it('the tick sends no WhatsApp reminder after STOP, even if the old reminder screen turns WhatsApp back on', async () => {
+    const d = doctors.ticked!;
+    const reminder = { time: hhmm(new Date(T0.getTime() - 5 * MIN), calm), timezone: calm, push: false, whatsapp: true };
+    await call('PUT', '/v1/engagement/notifications', { reminder }, d.access);
+    await sql`update path.profiles set reminder_set_at = now() - interval '2 days' where doctor_id = ${d.id}`;
+    expect(await reply(d.phone, 'STOP')).toBe(204);
+    // The shipped app's Me → Reminder still saves through path's own route, which knows nothing of the STOP.
+    expect((await call('PUT', '/v1/path/reminder', reminder, d.access)).status).toBe(200);
+    await sql`update path.profiles set reminder_set_at = now() - interval '2 days' where doctor_id = ${d.id}`;
+    await app.get(RemindersService).tick(T0);
+    expect(whatsapped).not.toContain(d.phone);
+    expect((await sql`select status, code from engagement.reminders where doctor_id = ${d.id}`)[0]).toMatchObject({ status: 'skipped', code: 'NO_CHANNEL' });
+  });
+
+  it('Twilio refusing a reminder as opted out (21610) marks her STOP and turns WhatsApp off', async () => {
+    const d = doctors.twilio!;
+    const reminder = { time: hhmm(new Date(T0.getTime() - 5 * MIN), calm), timezone: calm, push: true, whatsapp: true };
+    await call('PUT', '/v1/engagement/notifications', { reminder }, d.access);
+    await sql`update path.profiles set reminder_set_at = now() - interval '2 days' where doctor_id = ${d.id}`;
+    optedOutAtTwilio.add(d.phone);
+    await app.get(RemindersService).tick(T0);
+    expect(whatsapped).toContain(d.phone);
+    expect((await call('GET', '/v1/engagement/notifications', undefined, d.access)).json).toMatchObject({ reminder: { ...reminder, whatsapp: false }, whatsappStopped: true });
+  });
   it('the report counts who switched each kind off in the window and is still off, and STOP replies', async () => {
     expect(await reply(doctors.early!.phone, 'STOP')).toBe(204);
     const r = await app.get(NudgeReportService).report(1);

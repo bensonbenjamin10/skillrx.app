@@ -35,8 +35,8 @@ describe('TwilioWhatsAppAdapter', () => {
     const send = (status: number, code?: number) => new TwilioWhatsAppAdapter(cfg, fake(status, code ? { code } : {})).sendReminder('+919812345678', vars);
     expect(await send(400, 21211)).toEqual({ ok: false, code: 'WHATSAPP_INVALID_NUMBER' });
     expect(await send(400, 21610)).toEqual({ ok: false, code: 'WHATSAPP_OPTED_OUT' });
-    expect(await send(400, 63049)).toEqual({ ok: false, code: 'WHATSAPP_OPTED_OUT' });
-    expect(await send(400, 63050)).toEqual({ ok: false, code: 'WHATSAPP_OPTED_OUT' });
+    expect(await send(400, 63049)).toEqual({ ok: false, code: 'WHATSAPP_HELD_BY_META' });
+    expect(await send(400, 63050)).toEqual({ ok: false, code: 'WHATSAPP_HELD_BY_META' });
     expect(await send(400, 63030)).toEqual({ ok: false, code: 'WHATSAPP_REFUSED' });
     expect(await send(429, 20429)).toEqual({ ok: false, code: 'WHATSAPP_RATE_LIMITED' });
     expect(await send(400, 63018)).toEqual({ ok: false, code: 'WHATSAPP_RATE_LIMITED' });
@@ -68,7 +68,8 @@ describe('TwilioWhatsAppAdapter', () => {
     expect(read({ ...base, MessageStatus: 'read' })).toEqual({ id: 'SM1', outcome: 'DELIVERED' });
     expect(read({ ...base, MessageStatus: 'sent' })).toEqual({ id: 'SM1', outcome: null });
     expect(read({ ...base, MessageStatus: 'undelivered', ErrorCode: '63003' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_INVALID_NUMBER' });
-    expect(read({ ...base, MessageStatus: 'failed', ErrorCode: '63049' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_OPTED_OUT' });
+    expect(read({ ...base, MessageStatus: 'failed', ErrorCode: '21610' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_OPTED_OUT' });
+    expect(read({ ...base, MessageStatus: 'failed', ErrorCode: '63049' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_HELD_BY_META' });
     expect(read({ ...base, MessageStatus: 'failed', ErrorCode: '63018' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_RATE_LIMITED' });
     expect(read({ ...base, MessageStatus: 'undelivered', ErrorCode: '30003' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_UNAVAILABLE' });
     expect(read({ ...base, MessageStatus: 'failed', ErrorCode: '63016' })).toEqual({ id: 'SM1', outcome: 'WHATSAPP_REFUSED' });
@@ -95,7 +96,12 @@ describe('TwilioWhatsAppAdapter', () => {
     const other = { ...p, AccountSid: 'AC999' };
     expect(a.readInbound(other, twilioSignature('tok', IN, other))).toBeNull();
     const odd = { ...p, From: 'whatsapp:12345' };
-    expect(a.readInbound(odd, twilioSignature('tok', IN, odd))).toBeNull();
+    expect(a.readInbound(odd, twilioSignature('tok', IN, odd))).toEqual({ from: null, text: 'STOP' });
+    // Twilio's opt-out management names the keyword it matched: it wins over the words she typed.
+    const managed = { ...p, Body: 'Stop sending these please', OptOutType: 'STOP' };
+    expect(a.readInbound(managed, twilioSignature('tok', IN, managed))).toEqual({ from: '+919876543210', text: 'STOP' });
+    const help = { ...p, Body: 'hello', OptOutType: 'HELP' };
+    expect(a.readInbound(help, twilioSignature('tok', IN, help))).toEqual({ from: '+919876543210', text: 'hello' });
     expect(new TwilioWhatsAppAdapter(cfg).readInbound(p, twilioSignature('tok', IN, p))).toBeNull();
   });
 });

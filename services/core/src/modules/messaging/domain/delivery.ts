@@ -13,6 +13,7 @@ export type DeliveryOutcome =
   | 'WHATSAPP_NOT_CONFIGURED'
   | 'WHATSAPP_INVALID_NUMBER'
   | 'WHATSAPP_OPTED_OUT'
+  | 'WHATSAPP_HELD_BY_META'
   | 'WHATSAPP_RATE_LIMITED'
   | 'WHATSAPP_REFUSED'
   | 'WHATSAPP_UNAVAILABLE';
@@ -20,7 +21,7 @@ export type DeliveryOutcome =
 /** A push failure the push port reports per message. */
 export type PushFailure = Extract<DeliveryOutcome, 'DEVICE_NOT_REGISTERED' | 'PUSH_RATE_LIMITED' | 'PUSH_REFUSED' | 'PUSH_UNAVAILABLE'>;
 /** A WhatsApp failure the WhatsApp port reports. */
-export type WhatsAppFailure = Extract<DeliveryOutcome, 'WHATSAPP_INVALID_NUMBER' | 'WHATSAPP_OPTED_OUT' | 'WHATSAPP_RATE_LIMITED' | 'WHATSAPP_REFUSED' | 'WHATSAPP_UNAVAILABLE'>;
+export type WhatsAppFailure = Extract<DeliveryOutcome, 'WHATSAPP_INVALID_NUMBER' | 'WHATSAPP_OPTED_OUT' | 'WHATSAPP_HELD_BY_META' | 'WHATSAPP_RATE_LIMITED' | 'WHATSAPP_REFUSED' | 'WHATSAPP_UNAVAILABLE'>;
 
 /**
  * A doctor's push outcome over their devices: SENT when any device took it; otherwise the first failure, preferring

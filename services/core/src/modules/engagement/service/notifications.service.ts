@@ -9,7 +9,8 @@ const PAUSE_MS = { day: DAY_MS, week: 7 * DAY_MS } as const;
 
 /**
  * Me → Notifications (R1-212): the daily reminder (path keeps its time and channels), comeback and wins, the pause.
- * Saving stamps what she switched off, for the report's "switched off"; switching WhatsApp on here clears a STOP.
+ * Saving stamps what she switched off, for the report's "switched off". After a STOP the WhatsApp channel stays off
+ * here: only her START reply brings it back (Twilio holds the opt-out until then; review M2).
  */
 @Injectable()
 export class NotificationsService {
@@ -29,10 +30,10 @@ export class NotificationsService {
     const patch: NudgeSettingsPatch = {};
     if (body.reminder) {
       const was = await this.reminders.get(doctorId);
-      const next = await this.reminders.set(doctorId, body.reminder, now);
+      const asked = 'off' in body.reminder || !before.whatsappStopped ? body.reminder : { ...body.reminder, whatsapp: false };
+      const next = await this.reminders.set(doctorId, asked, now);
       if (was && !next) patch.reminderOffAt = now;
       if (next) patch.reminderOffAt = null;
-      if (next?.whatsapp) patch.whatsappStoppedAt = null;
     }
     if (body.comeback !== undefined && body.comeback !== before.comeback) {
       patch.comeback = body.comeback;
@@ -55,6 +56,7 @@ export class NotificationsService {
 
   async resume(doctorId: string, now = new Date()): Promise<NotificationSettings> {
     await this.settings.save(doctorId, { pausedUntil: null }, now);
+    log.info('NUDGE_RESUMED', 'nudges resumed', { doctorId });
     return this.get(doctorId, now);
   }
 

@@ -27,6 +27,8 @@ export interface SettledDelivery {
   id: string;
   channel: DeliveryChannel;
   ref: string;
+  /** Null when the message was not a doctor's (none today). */
+  doctorId: string | null;
   outcome: ReceiptOutcome;
 }
 
