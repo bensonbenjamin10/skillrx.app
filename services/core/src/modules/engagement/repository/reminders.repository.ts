@@ -71,16 +71,20 @@ export class DrizzleReminderLog implements ReminderLog {
 
   async markSending(items: ReadonlyArray<{ id: string; kind: NudgeKind }>, claimedAt: Date): Promise<Set<string>> {
     const out = new Set<string>();
-    // One statement per kind (at most three), so a chunk stays a few statements.
-    for (const kind of new Set(items.map((i) => i.kind))) {
-      const ids = items.filter((i) => i.kind === kind).map((i) => i.id);
-      const rows = await this.handle.db
-        .update(reminders)
-        .set({ status: 'sending', kind })
-        .where(and(inArray(reminders.id, ids), eq(reminders.status, 'claimed'), eq(reminders.claimedAt, claimedAt)))
-        .returning({ id: reminders.id });
-      for (const r of rows) out.add(r.id);
-    }
+    if (!items.length) return out;
+    // One statement per kind (at most three), in one transaction: a failure leaves every row `claimed`, for a later
+    // tick to claim again, never some rows `sending` with nothing sent (PR 232 review L1).
+    await this.handle.db.transaction(async (tx) => {
+      for (const kind of new Set(items.map((i) => i.kind))) {
+        const ids = items.filter((i) => i.kind === kind).map((i) => i.id);
+        const rows = await tx
+          .update(reminders)
+          .set({ status: 'sending', kind })
+          .where(and(inArray(reminders.id, ids), eq(reminders.status, 'claimed'), eq(reminders.claimedAt, claimedAt)))
+          .returning({ id: reminders.id });
+        for (const r of rows) out.add(r.id);
+      }
+    });
     return out;
   }
 

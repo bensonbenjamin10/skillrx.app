@@ -56,13 +56,13 @@ export class NudgeGate {
    * opening the app or setting the reminder since, days she set off not counted. Only doctors away 3 days or more are
    * in the map (fewer change nothing). Days off are read only for a doctor last seen that long ago, and learning is
    * asked only about doctors not seen opening the app or setting the reminder in that time, so most doctors cost one
-   * read of engagement's own row.
+   * read of engagement's own row (none when `settings`, read already, is given).
    */
-  async awayDays(items: readonly GateItem[]): Promise<Map<string, number>> {
+  async awayDays(items: readonly GateItem[], settings?: ReadonlyMap<string, NudgeSettings>): Promise<Map<string, number>> {
     const out = new Map<string, number>();
     if (!items.length) return out;
     // Seen recently opening the app or setting the reminder: not away, and learning is not asked about her.
-    const s = await this.settings.of(items.map((i) => i.doctorId));
+    const s = settings ?? (await this.settings.of(items.map((i) => i.doctorId)));
     const unseen = items.filter((i) => {
       const inApp = lastSeen(s.get(i.doctorId)?.lastOpenAt, i.setAt);
       return !inApp || daysSince(inApp, i.timezone, i.readingDay) >= COUNT_FROM;

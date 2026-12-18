@@ -186,16 +186,22 @@ export class RemindersService {
     // Days away (R1-213): more than 7 and the reminder has stopped until she opens the app (R1-211), the day recorded
     // as skipped; day 3 or 7 and the comeback push goes instead. A failure here never stops the tick: nobody is treated
     // as away (a reminder too many beats none at all).
+    // Her comeback and wins switches, and STOP (no WhatsApp reminder until START, R1-212), read once for the chunk. A
+    // failure here fails the tick, as before: a doctor who replied STOP is never sent WhatsApp on a guess.
+    const settings = await this.gate.settingsOf(mine.map((c) => c.sub.doctorId));
     const away = await this.gate
-      .awayDays(mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })))
+      .awayDays(
+        mine.map((c) => ({ doctorId: c.sub.doctorId, timezone: c.sub.timezone, readingDay: c.readingDay, dueAt: c.dueAt, setAt: c.sub.setAt })),
+        settings,
+      )
       .catch((e: unknown) => {
         log.error('NUDGE_AWAY_FAILED', e instanceof Error ? e.message : String(e), { doctors: mine.length });
         return new Map<string, number>();
       });
     const gone = (c: (typeof mine)[number]) => reminderStopped(away.get(c.sub.doctorId) ?? 0);
     const claimed = mine.filter((c) => !gone(c));
-    // Her comeback and wins switches, and STOP: no WhatsApp reminder until START, whatever its channels say (R1-212).
-    const settings = await this.gate.settingsOf(claimed.map((c) => c.sub.doctorId));
+    // Comeback and wins go only to a phone push reaches (review M1); a failure reads as none (the reminder then goes).
+    const reachable = await this.delivery.reachableByPush(claimed.filter((c) => c.sub.push).map((c) => c.sub.doctorId)).catch(() => new Set<string>());
     await mapLimit(mine.filter(gone), PARALLEL, async (c) => {
       await this.store.settle(c.id, AWAY, now);
       settled(AWAY);
@@ -207,7 +213,7 @@ export class RemindersService {
           settled(NOTHING_TO_DO);
           return null;
         };
-        const { today, win } = await this.today.forNudge(c.sub.doctorId, now);
+        const { today, win } = await this.today.forNudge(c.sub.doctorId, c.readingDay, now);
         const work = workOf(today);
         if (!work && !win) return nothing();
         const contact = await this.directory.contactOf(c.sub.doctorId);
@@ -221,6 +227,7 @@ export class RemindersService {
           comeback: s.comeback,
           wins: s.wins,
           push: c.sub.push,
+          reachable: reachable.has(c.sub.doctorId),
           whatsapp: c.sub.whatsapp && !s.whatsappStopped,
           name,
         });

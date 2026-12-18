@@ -1,4 +1,4 @@
-import { readingDate, type BookToc } from '@skillrx/contracts';
+import { readingDate, type BookMap } from '@skillrx/contracts';
 import { weekOf } from './today';
 
 /**
@@ -6,14 +6,14 @@ import { weekOf } from './today';
  * the day after it happened, at her reminder time: one message a day, and a part finished late at night still counts
  * the next day. Pure.
  */
-export type NudgeWin = { kind: 'part'; part: string; notes: number } | { kind: 'streak'; days: number };
+export type NudgeWin = { kind: 'part'; number: number | null; part: string; notes: number } | { kind: 'streak'; days: number };
 
 /** The streaks worth a message, longest first. */
 export const STREAK_WINS: readonly number[] = [30, 7];
 
 export interface WinInput {
-  /** Her book's live topic map (each chapter names its part, or null). Null: nothing published. */
-  map: BookToc | null;
+  /** Her whole book, every chapter with or without a note (content's book map). Null: nothing published. */
+  book: BookMap | null;
   /** Her finished topics, with when she finished each. */
   finished: ReadonlyArray<{ topicSlug: string; completedAt: Date }>;
   tz: string;
@@ -35,30 +35,32 @@ export function winOf(i: WinInput): NudgeWin | null {
 }
 
 /**
- * The part whose every live note she has finished, the last of them on `day`. A chapter with no part is in none; a note
- * published into a part after she finished it opens the part again, and finishing that note is a win again.
+ * The part of the book she has read whole, the last of its notes on `day`. Whole, as the Library counts it: EVERY
+ * chapter of the part has a note, its own or one that covers it (`alsoCovers`), and she has finished all of those
+ * notes. A part with a chapter still on the way is never done; a chapter in no part is in none. A note published into
+ * a part after she finished it opens the part again, and finishing that note is a win again.
  */
-function partFinishedOn({ map, finished, tz, day }: WinInput): NudgeWin | null {
-  if (!map) return null;
-  const when = new Map(finished.map((f) => [f.topicSlug, f.completedAt]));
-  const parts = new Map<string, Set<string>>();
-  for (const c of map.chapters) {
-    if (!c.part || !c.topics.length) continue;
-    const slugs = parts.get(c.part) ?? new Set<string>();
-    for (const t of c.topics) slugs.add(t.slug);
-    parts.set(c.part, slugs);
+function partFinishedOn({ book, finished, tz, day }: WinInput): NudgeWin | null {
+  if (!book) return null;
+  const when = new Map(finished.map((f) => [f.topicSlug, f.completedAt.getTime()]));
+  const cover = new Map<number, string>();
+  for (const c of book.chapters) for (const t of c.topics) for (const n of t.alsoCovers) if (!cover.has(n)) cover.set(n, t.slug);
+  const parts = new Map<string, { number: number | null; notes: Set<string>; whole: boolean }>();
+  for (const c of book.chapters) {
+    if (!c.part) continue;
+    const p = parts.get(c.part) ?? { number: c.partNumber, notes: new Set<string>(), whole: true };
+    parts.set(c.part, p);
+    const own = c.topics.map((t) => t.slug);
+    const by = cover.get(c.number);
+    if (own.length) own.forEach((s) => p.notes.add(s));
+    else if (by) p.notes.add(by);
+    else p.whole = false;
   }
-  for (const [part, slugs] of parts) {
-    let last = 0;
-    for (const s of slugs) {
-      const at = when.get(s)?.getTime();
-      if (at === undefined) {
-        last = -1;
-        break;
-      }
-      last = Math.max(last, at);
-    }
-    if (last > 0 && readingDate(new Date(last), tz) === day) return { kind: 'part', part, notes: slugs.size };
+  for (const [part, p] of parts) {
+    if (!p.whole || !p.notes.size) continue;
+    const at = [...p.notes].map((s) => when.get(s));
+    if (at.some((t) => t === undefined)) continue;
+    if (readingDate(new Date(Math.max(...(at as number[]))), tz) === day) return { kind: 'part', number: book.parts.find((x) => x.title === part)?.number ?? p.number, part, notes: p.notes.size };
   }
   return null;
 }

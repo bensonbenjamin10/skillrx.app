@@ -61,21 +61,27 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    another tick took over is not sent). So a crash leaves either `claimed` (never reached a vendor: a later tick inside
    the late window claims it again once it is 5 minutes stale) or `sending` (a vendor may have it: never retried, a
    missed reminder beats a doubled one).
-3b. **Not after 7 days away** (R1-211, lean plan rule 4; `domain/away.ts`). For the claimed rows, the moment each doctor
-   was last seen is the latest of her last app open (`nudge_settings.last_open_at`), when she set the reminder (path's
-   `reminder_set_at`) and, only for a doctor not seen in the app for 7 days, her last study (learning's
+3b. **Days away; not after 7** (R1-211, lean plan rule 4; R1-213; `domain/away.ts`, `NudgeGate.awayDays`). The chunk's
+   nudge settings are read once (`NudgeGate.settingsOf`; a failure fails the tick, so a STOP is never guessed). For the
+   claimed rows, the moment each doctor was last seen is the latest of her last app open (`nudge_settings.last_open_at`),
+   when she set the reminder (path's `reminder_set_at`) and, only for a doctor not seen in the app for 3 days, her last
+   study (learning's
    `StudyActivityService.lastActive`: a position save, a finish, listening, an active lesson's step, an answer or a
    recall card rated). Her days away are the reading days after that one, today included, not
-   counting days she set off (path's `DaysOffService`, read only when the plain count passes 7). More than 7:
+   counting days she set off (path's `DaysOffService`, read only when the plain count reaches 3); counted only from 3,
+   the first day a rule looks at. Her reading day counts, so "day 3" can come about two days after she was last seen,
+   by her reminder time. More than 7:
    `skipped AWAY`, nothing sent. Opening the app (or studying) ends it: the next reminder goes. Never seen at all is not
    away. A failure in this check is logged (`NUDGE_AWAY_FAILED`) and nobody is treated as away: the tick goes on.
-4. **Something to do?** The doctor's real Today (path's `TodayService.today(doctorId, now)`): its topic when `status`
-   is `ready`, and recall cards still to rate (`recall.cards`). Neither: `skipped NOTHING_TO_DO`, nothing sent.
-   A day the doctor set off (Your weeks, ADR-0018: Today's `day.minutes` is 0) is the same: nothing is asked that
-   day, so nothing is sent, even with cards waiting.
+4. **Something to do, or a win?** The doctor's real Today and the win of the day before her reading day (path's
+   `TodayService.forNudge(doctorId, readingDay, now)`, one plan laid over one read of her whole book): its topic when
+   `status` is `ready`, and recall cards still to rate (`recall.cards`). A day the doctor set off (Your weeks,
+   ADR-0018: Today's `day.minutes` is 0) has nothing asked, even with cards waiting. Then the day's one nudge
+   (`domain/nudge.ts` `nudgeOf`, below): the reminder, the comeback push or a win alone. None: `skipped
+   NOTHING_TO_DO`, nothing sent. The row's `kind` is written as it moves to `sending` (one transaction).
 5. **Send on the chosen channels.** Push only when the doctor chose it (and messaging finds a device); WhatsApp only
-   when chosen (to the doctor's phone from identity's `DirectoryService.contactOf`). Reminder off (path clears the time
-   and channels) means the doctor is never listed.
+   for the daily reminder, when chosen and not stopped (to the doctor's phone from identity's
+   `DirectoryService.contactOf`). Reminder off (path clears the time and channels) means the doctor is never listed.
 6. **Record the outcome** (`domain/outcome.ts`): `sent REMINDER_SENT` when any channel took it; `skipped NO_CHANNEL` when
    no chosen channel could be tried (`NO_DEVICE`, `WHATSAPP_NOT_CONFIGURED`, `NO_PHONE`); else `failed REMINDER_FAILED`;
    each channel's own code beside it. Logged per doctor with that code and the tick's trace id.
@@ -115,21 +121,24 @@ reminder time too (R1-213, below). The pause and the comeback and wins switches 
 (R1-212).
 
 **Comeback and wins (R1-213, D-97 "Comeback replaces, win joins")**, decided per day by `domain/nudge.ts` `nudgeOf`,
-one message a day still:
+one message a day still. Both need a phone that push reaches (messaging's `reachableByPush`, one read per chunk):
+without one the daily reminder goes as usual, on WhatsApp too when she chose it (PR 232 review M1).
 
-- **Comeback**: on her reading day 3 or 7 away (`NudgeGate.awayDays`: days since she was last seen studying, opening
-  the app or setting the reminder, days off not counted), with comeback on and app notifications on, the comeback
-  push goes **instead of** the reminder, never on WhatsApp: "Pick up where you are" / "Your plan now starts from
-  today, so nothing has piled up. One 14-minute note: Diabetic ketoacidosis." (true because the plan is laid from
-  today, D-46). Nothing to do that day: nothing goes. Comeback off or push off: the reminder as usual. Past day 7:
-  `AWAY`, nothing until she opens the app. Row `kind` `comeback`.
-- **Wins**: yesterday's win, read by path (`TodayService.forNudge`, `domain/wins.ts` `winOf`, the same plan Today
-  lays): a part of her book whose every live note she has finished, the last of them yesterday (a chapter in no part
-  is in none), before a 7-day or 30-day streak reached yesterday (Today's streak rule). With wins on and push on, its
-  words lead that day's reminder push ("Infectious diseases done" / "7 days in a row" as the title, the reminder's
-  body unchanged; row `kind` `reminder`); WhatsApp keeps the reminder alone. With nothing to do today, the win goes
-  alone as a push: "Infectious diseases done" / "All 18 notes read. Next: Acute kidney injury." (row `kind` `win`).
-  Said the day after (one message a day, and a part finished after the reminder still counts).
+- **Comeback**: on her reading day 3 or 7 away (step 3b), with comeback on, the comeback push goes **instead of** the
+  reminder, never on WhatsApp: "Pick up where you are" / "One 14-minute note is ready: Diabetic ketoacidosis." (or
+  "…, and 6 cards to recall.", or "6 cards to recall, about 2 min."). It claims nothing about the plan: Today may
+  still say she is behind it (review M2; the plan's mockup said "nothing has piled up"). Nothing to do that day:
+  nothing goes. Comeback off: the reminder as usual. Past day 7: `AWAY`, nothing until she opens the app. Row `kind`
+  `comeback`.
+- **Wins**: the win of the reading day before hers, read by path (`domain/wins.ts` `winOf`): a part of her book read
+  whole, as the Library counts it (every chapter of the part has a note, its own or one covering it, and she finished
+  all of them, the last that day; a part with a chapter still on the way is never done, review H1), before a 7-day or
+  30-day streak reached that day (Today's streak rule). With wins on, it is a line at the head of the reminder push's
+  body: "Part 2 done: Infectious diseases. Dr Asha, today: …" or "A 7-day streak. Dr Asha, today: …" (row `kind`
+  `reminder`, so the report's `win` counts only wins that went alone); WhatsApp keeps the reminder alone. With nothing
+  to do today, the win goes alone as a push: "Part 2 done: Infectious diseases" / "You read all 18 notes in it. Next:
+  Acute kidney injury." (row `kind` `win`). Said the next day at her reminder time (one message a day; a part finished
+  after the reminder still counts). A win on a day nothing could go (paused, away) is not kept for later.
 - Both go only to a doctor with the daily reminder set (its time is when they go); with the reminder off, path keeps
   no time and nothing goes.
 
@@ -162,7 +171,7 @@ the stamping is tried again the next minute, the read of Expo's receipts after 5
 promotions") to the WhatsApp reminder gets no more WhatsApp reminders: messaging's signed inbound webhook calls the
 `WhatsAppReplies` port (`platform/whatsapp-replies.ts`), bound at the composition root to `WhatsAppRepliesService`,
 which stamps `whatsapp_stopped_at` first, then turns path's `reminder_whatsapp` off (`NUDGE_WHATSAPP_STOPPED`). The
-mark is the authority: while it stands the tick sends no WhatsApp reminder (`NudgeGate.whatsappStopped`), whatever
+mark is the authority: while it stands the tick sends no WhatsApp reminder (`NudgeGate.settingsOf`), whatever
 path's channel says (the old `PUT /v1/path/reminder` knows nothing of it), and Me → Notifications keeps WhatsApp off.
 Only START (or UNSTOP) clears it, turning WhatsApp back on if a reminder is set (`NUDGE_WHATSAPP_STARTED`); Twilio
 holds her opt-out until START too. A reminder Twilio refuses as opted out (21610, at send or in its status) is marked

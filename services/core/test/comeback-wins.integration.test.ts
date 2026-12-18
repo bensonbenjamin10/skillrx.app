@@ -17,7 +17,7 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const phone = (n: number) => `+9195${n}${run.slice(1)}`;
+const phone = (n: number) => `+919${50 + n}${run.slice(1)}`; // 950… to 969…: mobile ranges
 const book = `cw-book-${run}`;
 const PART = 'Fixture diseases';
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
@@ -54,19 +54,19 @@ const daysAgo = (n: number) => new Date(T0.getTime() - n * 24 * 60 * MIN);
 const doctors: Record<string, { access: string; id: string }> = {};
 const token = (key: string) => `ExponentPushToken[cw${key}${run}]`;
 /** A doctor with the reminder due five minutes ago, last seen (setting it) `seen` days ago. */
-const make = async (key: string, n: number, seen: number) => {
+const make = async (key: string, n: number, seen: number, phoneForPush = true) => {
   const d = (doctors[key] = await signIn(phone(n)));
   await call('PATCH', '/v1/me', { displayName: `Asha ${key}` }, d.access);
   await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, d.access);
   expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 15, complete: true, timezone: calm }, d.access)).status).toBe(200);
-  expect((await call('POST', '/v1/messaging/devices', { platform: 'android', token: token(key) }, d.access)).status).toBe(200);
+  if (phoneForPush) expect((await call('POST', '/v1/messaging/devices', { platform: 'android', token: token(key) }, d.access)).status).toBe(200);
   expect((await call('PUT', '/v1/path/reminder', { time: hhmm(at(-5), calm), timezone: calm, push: true, whatsapp: false }, d.access)).status).toBe(200);
   await sql`update path.profiles set reminder_set_at = ${daysAgo(seen)} where doctor_id = ${d.id}`;
   return d;
 };
 const finish = (key: string, slug: string, ago: number) =>
   sql`insert into learning.completions (doctor_id, topic_slug, topic_version, reading_seconds, completed_at) values (${doctors[key]!.id}, ${slug}, 1, 600, ${daysAgo(ago)})`;
-const rowOf = async (key: string) => (await sql`select kind, status, code from engagement.reminders where doctor_id = ${doctors[key]!.id}`)[0];
+const rowOf = async (key: string) => (await sql`select kind, status, code, push_outcome from engagement.reminders where doctor_id = ${doctors[key]!.id} order by reading_day`)[0];
 const pushOf = (key: string) => {
   const mine = pushed.filter((m) => m.to === token(key));
   expect(mine.length).toBeLessThanOrEqual(1);
@@ -100,6 +100,7 @@ beforeAll(async () => {
 
   const seen: Array<[string, number]> = [['day3', 3], ['day5', 5], ['day7', 7], ['day8', 8], ['off3', 3], ['partJoin', 2], ['partAlone', 2], ['streak', 2], ['winsOff', 2]];
   for (const [n, [key, days]] of seen.entries()) await make(key, n + 1, days);
+  await make('noPhone', seen.length + 1, 3, false);
   await sql`insert into engagement.nudge_settings (doctor_id, comeback) values (${doctors.off3!.id}, false)`;
   await sql`insert into engagement.nudge_settings (doctor_id, wins) values (${doctors.winsOff!.id}, false)`;
   // Yesterday she finished the last note of the part; B is still to read (partJoin), or read too (partAlone).
@@ -122,7 +123,7 @@ describe('comeback (R1-213, D-97): day 3 and day 7 away, instead of the reminder
   it('day 3 and day 7: "Pick up where you are", naming her next note, recorded as a comeback', async () => {
     for (const key of ['day3', 'day7']) {
       expect(pushOf(key)).toMatchObject({ title: 'Pick up where you are', data: { url: '/today' } });
-      expect(pushOf(key)!.body).toMatch(/^Your plan now starts from today, so nothing has piled up\. One \d+-minute note: /);
+      expect(pushOf(key)!.body).toMatch(/^One \d+-minute note is ready: /);
       expect(await rowOf(key)).toMatchObject({ kind: 'comeback', status: 'sent' });
     }
   });
@@ -134,6 +135,10 @@ describe('comeback (R1-213, D-97): day 3 and day 7 away, instead of the reminder
     expect(await rowOf('day8')).toMatchObject({ status: 'skipped', code: 'AWAY' });
   });
 
+  it('day 3 with no phone for push: the reminder goes as before (on WhatsApp when chosen), not a lost comeback', async () => {
+    expect(await rowOf('noPhone')).toMatchObject({ kind: 'reminder', push_outcome: 'NO_DEVICE' });
+  });
+
   it('with comeback switched off, day 3 is a plain reminder', async () => {
     expect(pushOf('off3')).toMatchObject({ title: 'Your time with Rx' });
     expect(await rowOf('off3')).toMatchObject({ kind: 'reminder' });
@@ -141,24 +146,32 @@ describe('comeback (R1-213, D-97): day 3 and day 7 away, instead of the reminder
 });
 
 describe('wins (R1-213, D-97): a line in the reminder, or alone with nothing to do', () => {
-  it('a part finished yesterday leads the reminder push', async () => {
-    expect(pushOf('partJoin')).toMatchObject({ title: `${PART} done` });
-    expect(pushOf('partJoin')!.body).toMatch(/^Dr Asha, today: /);
+  it('a part finished yesterday is a line at the head of the reminder push', async () => {
+    expect(pushOf('partJoin')).toMatchObject({ title: 'Your time with Rx' });
+    expect(pushOf('partJoin')!.body).toMatch(new RegExp(`^Part done: ${PART}\\. Dr Asha, today: `));
     expect(await rowOf('partJoin')).toMatchObject({ kind: 'reminder', status: 'sent' });
   });
 
   it('with nothing left to do, the win goes alone', async () => {
-    expect(pushOf('partAlone')).toMatchObject({ title: `${PART} done`, body: 'Its one note is read.' });
+    expect(pushOf('partAlone')).toMatchObject({ title: `Part done: ${PART}`, body: 'You read its note.' });
     expect(await rowOf('partAlone')).toMatchObject({ kind: 'win', status: 'sent' });
   });
 
   it('a 7-day streak reached yesterday', async () => {
-    expect(pushOf('streak')).toMatchObject({ title: '7 days in a row' });
+    expect(pushOf('streak')!.body).toMatch(/^A 7-day streak\. Dr Asha, today: /);
     expect(await rowOf('streak')).toMatchObject({ kind: 'reminder' });
   });
 
   it('wins off: nothing to do and no win to tell, so nothing goes', async () => {
     expect(pushOf('winsOff')).toBeUndefined();
     expect(await rowOf('winsOff')).toMatchObject({ status: 'skipped', code: 'NOTHING_TO_DO' });
+  });
+
+  it('the next day the win is not told again', async () => {
+    await app.get(RemindersService).tick(at(24 * 60));
+    const mine = pushed.filter((m) => m.to === token('partJoin'));
+    expect(mine).toHaveLength(2);
+    expect(mine[1]!.body).toMatch(/^Dr Asha, today: /);
+    expect(pushed.filter((m) => m.to === token('partAlone'))).toHaveLength(1);
   });
 });
