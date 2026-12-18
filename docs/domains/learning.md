@@ -73,6 +73,9 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 
 `ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
 and `activeDates(doctorId, tz, from, to)`: the reading days (they turn at 4 am in `tz`) with any answer, position save or finish.
+`StudyActivityService` (exported, R1-211) gives engagement when doctors studied, for its nudges: `lastActive(ids)` (each
+doctor's latest moment of study) and `activeSpans(ids, from, to)` (the 15-minute spans with study in them). Study is a
+position save, a finish, a listen-place save, an answer, or a recall card rated, so a recall-only day is never "away".
 
 `ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in five queries
 (`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version's blocks (null on the

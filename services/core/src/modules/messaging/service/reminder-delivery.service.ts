@@ -4,12 +4,14 @@ import { type DeliveryOutcome, pushOutcomeOf } from '../domain/delivery';
 import { PUSH_DEVICES, type PushDevices } from '../repository/devices';
 import { PUSH, type PushMessage, type PushPort, type PushTicket, WHATSAPP, type WhatsAppPort } from './channels';
 
-/** One doctor's reminder by push: the notification's title and body, and the app route a tap opens. */
+/** One doctor's reminder by push: the notification's title and body, the app route a tap opens, and its message id. */
 export interface PushReminder {
   doctorId: string;
   title: string;
   body: string;
   url: string;
+  /** The message's id (engagement's), carried as `data.m`. */
+  ref?: string;
 }
 
 /**
@@ -35,7 +37,7 @@ export class ReminderDeliveryService {
     const messages: Array<PushMessage & { doctorId: string }> = [];
     for (const item of items)
       for (const t of tokens.filter((x) => x.doctorId === item.doctorId))
-        messages.push({ doctorId: item.doctorId, to: t.token, title: item.title, body: item.body, data: { url: item.url } });
+        messages.push({ doctorId: item.doctorId, to: t.token, title: item.title, body: item.body, data: item.ref ? { url: item.url, m: item.ref } : { url: item.url } });
     const tickets = messages.length ? await this.pushPort.send(messages.map(({ doctorId: _d, ...m }) => m)) : [];
     const isDead = (t: PushTicket | undefined): boolean => !!t && !t.ok && t.code === 'DEVICE_NOT_REGISTERED';
     const dead = messages.filter((_, n) => isDead(tickets[n])).map((m) => m.to);
