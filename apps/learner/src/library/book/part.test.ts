@@ -25,7 +25,7 @@ const note = (slug: string, chapter: number, o: Partial<LibraryNoteRow> = {}): L
   metered: true,
   ...o,
 });
-const chapter = (number: number, section: number | null, notes: LibraryNoteRow[] = []) => ({ number, title: `Chapter ${number}`, pages: { from: number, to: number }, section, notes, nearest: null });
+const chapter = (number: number, section: number | null, notes: LibraryNoteRow[] = [], coveredBy: LibraryPart['chapters'][number]['coveredBy'] = null) => ({ number, title: `Chapter ${number}`, pages: { from: number, to: number }, section, notes, coveredBy, nearest: null });
 
 const part = (chapters: LibraryPart['chapters'], sections: LibraryPart['sections'] = []): LibraryPart =>
   ({ subject: { id: 's', name: 'Medicine', textbook: 'H' }, own: true, book: { slug: 'b', title: 'B', edition: 'e', shortLabel: "Harrison's 21e" }, number: 5, title: 'Infectious Diseases', counts: counts(), today: null, sections, chapters, parts: [] }) as LibraryPart;
@@ -61,6 +61,22 @@ describe('a part as one list (boards LibPart*, LibStates)', () => {
     expect(items.map((i) => i.kind)).toEqual(['section', 'note', 'empty']);
     expect(items[2]).toMatchObject({ text: 'Section 2 · none to read' });
     expect(items[1]).toMatchObject({ place: 'only' });
+  });
+});
+
+describe('a chapter another note covers (topic.alsoCovers)', () => {
+  const by = { slug: 'febrile', title: 'The febrile patient', chapter: 122, part: 5, minutes: 10 };
+  const p = part([chapter(122, null, [note('febrile', 122)]), chapter(123, null, [], by), chapter(124, null), chapter(125, null)]);
+
+  it('is its own row, opening the covering note, and breaks the run of chapters with no note', () => {
+    const items = partItems(p, SHOW_ALL);
+    expect(items.map((i) => i.kind)).toEqual(['note', 'covered', 'run']);
+    expect(items[1]).toMatchObject({ number: 123, title: 'Chapter 123', by, place: 'mid' });
+    expect(items[2]).toMatchObject({ from: 124, to: 125 });
+  });
+
+  it('hides under a filter, as a run does', () => {
+    expect(partItems(p, { pick: 'toRead', hy: false }).map((i) => i.kind)).toEqual(['note']);
   });
 });
 

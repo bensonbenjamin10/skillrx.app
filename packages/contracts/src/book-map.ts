@@ -12,6 +12,8 @@ import type { ChapterPages } from './library-book';
 export type BookMapTopic = BookToc['chapters'][number]['topics'][number] & {
   /** Other names a doctor may type for the note (`topic.aliases` of the live version); empty when it has none. */
   aliases: string[];
+  /** Other chapters of the book the note covers (`topic.alsoCovers` of the live version); empty when it has none. */
+  alsoCovers: number[];
 };
 
 export interface BookMap {
@@ -45,7 +47,7 @@ export function tocOfBook(map: BookMap): BookToc {
         title: c.title,
         part: c.part,
         pages: { from: c.pages.from, ...(c.pages.to !== null ? { to: c.pages.to } : {}) },
-        topics: c.topics.map(({ aliases: _aliases, ...t }) => t),
+        topics: c.topics.map(({ aliases: _aliases, alsoCovers: _alsoCovers, ...t }) => t),
       })),
   };
 }

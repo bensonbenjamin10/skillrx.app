@@ -32,7 +32,7 @@ const after = (f: BookContentsFile): StoredContents => ({
   sections: f.parts.flatMap((p) => (p.sections ?? []).map((s) => ({ part: p.number, number: s.number, title: s.title }))),
   chapters: targetChapters(f),
 });
-const note = (over: Partial<StoredNote>): StoredNote => ({ slug: 'a-note', chapter: 4, kind: 'live', chapterTitle: 'Four', pageFrom: 31, pageTo: 35, ...over });
+const note = (over: Partial<StoredNote>): StoredNote => ({ slug: 'a-note', chapter: 4, kind: 'live', chapterTitle: 'Four', pageFrom: 31, pageTo: 35, alsoCovers: [], ...over });
 
 describe('the import of a book’s contents, decided in one place (R1-94)', () => {
   it('a first import adds every part, section and chapter, each chapter under its printed part name, the last one open-ended', () => {

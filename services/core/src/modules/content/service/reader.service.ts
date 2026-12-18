@@ -63,7 +63,7 @@ export class ReaderService {
           title: c.title,
           part: c.part,
           pages: { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) },
-          topics: c.topics.map(({ aliases: _aliases, ...t }) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
+          topics: c.topics.map(({ aliases: _aliases, alsoCovers: _alsoCovers, ...t }) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
         })),
     };
   }

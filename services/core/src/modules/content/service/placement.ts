@@ -10,7 +10,8 @@ export type Resolved = { ok: true; placement: Placement; draft: DraftWrite } | {
  * Finds where a document goes (its book and chapter must exist: PUT them first) and builds the draft to write, with
  * provenance captured now: the book (title, edition, short label) and chapter title as they are at import, the pages,
  * the drafting model. Two rules only content can check, since it knows the chapter: the pages sit inside the
- * chapter's, and no other name of the note (`topic.aliases`) is the chapter's printed name again.
+ * chapter's, and no other name of the note (`topic.aliases`) is the chapter's printed name again. And for the other
+ * chapters it covers (`topic.alsoCovers`): each is in the book, and no other note's live version or draft covers it.
  */
 export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument): Promise<Resolved> {
   const found = await catalogue.chapter(doc.topic.book, doc.topic.chapter);
@@ -29,6 +30,8 @@ export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument):
   const printed = foldForFind(chapter.title);
   const again = (doc.topic.aliases ?? []).flatMap((alias, n) => (foldForFind(alias) === printed ? [{ path: `topic.aliases.${n}`, message: `"${alias}" is the printed name of chapter ${chapter.number}; Find reads it already, so leave it out` }] : []));
   if (again.length) return { ok: false, issues: again };
+  const covered = await coverIssues(catalogue, doc);
+  if (covered.length) return { ok: false, issues: covered };
   return {
     ok: true,
     placement: { chapterId: chapter.id, sortOrder: doc.topic.order },
@@ -50,4 +53,21 @@ export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument):
       },
     },
   };
+}
+
+/** Each chapter a note also covers is in its book, and no other note covers it already (one chapter, one covering note). */
+async function coverIssues(catalogue: Catalogue, doc: TopicDocument): Promise<Issue[]> {
+  const want = doc.topic.alsoCovers ?? [];
+  if (!want.length) return [];
+  const c = await catalogue.coverage(doc.topic.book);
+  if (!c) return [];
+  const exists = new Set(c.chapters);
+  const by = new Map<number, string>();
+  for (const o of c.covers) if (o.slug !== doc.topic.slug) for (const n of o.alsoCovers) if (!by.has(n)) by.set(n, o.slug);
+  return want.flatMap((n, i): Issue[] => {
+    const path = `topic.alsoCovers.${i}`;
+    if (!exists.has(n)) return [{ path, message: `book "${doc.topic.book}" has no chapter ${n}` }];
+    const other = by.get(n);
+    return other ? [{ path, message: `chapter ${n} is covered by "${other}" already; a chapter is covered by one note` }] : [];
+  });
 }

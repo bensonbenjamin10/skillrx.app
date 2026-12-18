@@ -158,9 +158,24 @@ export class DrizzleCatalogue implements Catalogue {
       const s = summary(r);
       const list = byChapter.get(r.chapterId) ?? [];
       if (!list.length) byChapter.set(r.chapterId, list);
-      list.push({ slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null, aliases: s.meta.aliases ?? [] });
+      list.push({ slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null, aliases: s.meta.aliases ?? [], alsoCovers: s.meta.alsoCovers ?? [] });
     }
     return { book, chapters: chs.map((c) => ({ ...c, topics: byChapter.get(c.id) ?? [] })) };
+  }
+
+  async coverage(bookSlug: string) {
+    const book = await this.book(bookSlug);
+    if (!book) return null;
+    const chs = await this.handle.db.select({ number: chapters.number }).from(chapters).where(eq(chapters.bookId, book.id));
+    // Versions written before the summary columns existed predate `alsoCovers`, so a null `meta` covers nothing.
+    const rows = await this.handle.db
+      .select({ slug: topics.slug, alsoCovers: sql<unknown>`${topicVersions.meta} -> 'alsoCovers'` })
+      .from(topicVersions)
+      .innerJoin(topics, eq(topics.id, topicVersions.topicId))
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .where(and(eq(chapters.bookId, book.id), or(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'draft'))));
+    const covers = rows.flatMap((r) => (Array.isArray(r.alsoCovers) && r.alsoCovers.length ? [{ slug: r.slug, alsoCovers: r.alsoCovers.filter((n): n is number => typeof n === 'number') }] : []));
+    return { chapters: chs.map((c) => c.number), covers };
   }
 
   async parts(bookId: string): Promise<BookParts> {

@@ -100,6 +100,8 @@ export class ContentsImportService {
     const inSection = count(stored.chapters.map((c) => (c.partNumber === null || c.section === null ? null : `${c.partNumber}.${c.section}`)));
     const live = count(notes.map((n) => (n.kind === 'live' ? n.chapter : null)));
     const drafts = count(notes.map((n) => (n.kind === 'draft' ? n.chapter : null)));
+    const covered = new Map<number, Array<{ slug: string; kind: 'live' | 'draft' }>>();
+    for (const n of notes) for (const c of n.alsoCovers) covered.set(c, [...(covered.get(c) ?? []), { slug: n.slug, kind: n.kind }]);
     return {
       book: slug,
       imported: imported ? { hash: imported.hash, at: imported.at.toISOString() } : null,
@@ -109,7 +111,7 @@ export class ContentsImportService {
         chapters: inPart.get(p.number) ?? 0,
         sections: stored.sections.filter((s) => s.part === p.number).map((s) => ({ number: s.number, title: s.title, chapters: inSection.get(`${p.number}.${s.number}`) ?? 0 })),
       })),
-      chapters: stored.chapters.map((c) => ({ ...c, notes: { live: live.get(c.number) ?? 0, drafts: drafts.get(c.number) ?? 0 } })),
+      chapters: stored.chapters.map((c) => ({ ...c, notes: { live: live.get(c.number) ?? 0, drafts: drafts.get(c.number) ?? 0 }, coveredBy: covered.get(c.number) ?? [] })),
     };
   }
 }
