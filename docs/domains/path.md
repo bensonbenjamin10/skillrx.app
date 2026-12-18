@@ -828,7 +828,9 @@ reads learning, which asks billing's meter before it records progress).
 The reminder time is stored here and **sent by engagement** (R1-13, `docs/domains/engagement.md`): its scheduler asks
 `ReminderAudienceService` (exported) for finished doctors with a time and a channel on, by zone and wall-clock time
 (index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
-(exported). The push token is messaging's (`docs/domains/messaging.md`).
+(exported): `forNudge` gives Today with yesterday's win from the same laid plan (R1-213, `domain/wins.ts` `winOf`: a part
+of the book whose every live note she finished, the last of them yesterday, before a 7-day or 30-day streak reached
+yesterday by Today's streak rule; type `NudgeWin`, exported). The push token is messaging's (`docs/domains/messaging.md`).
 `DaysOffService` (exported, R1-211) gives engagement the days a doctor set off (Your weeks, `offDates` of the kept
 settings), past and ahead, so a planned day off never counts as a day away.
 

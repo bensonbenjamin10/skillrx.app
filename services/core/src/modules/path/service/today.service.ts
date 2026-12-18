@@ -6,6 +6,7 @@ import { ListeningTodayService, ProgressService, RecallService } from '../../lea
 import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { todayFrom } from '../domain/today';
+import { type NudgeWin, winOf } from '../domain/wins';
 import type { ReminderSettings } from '../repository/profiles';
 import { firstToday, offDates } from '../domain/weeks';
 import { LaidPlanService, type GoalPreview } from './laid-plan.service';
@@ -36,6 +37,16 @@ export class TodayService {
   }
 
   /**
+   * Today and yesterday's win, for the doctor's nudge at her reminder time (R1-213): one plan laid for both. Null Today
+   * (and no win) as `today`.
+   */
+  async forNudge(doctorId: string, now = new Date()): Promise<{ today: Today | null; win: NudgeWin | null }> {
+    const mine = await this.plans.saved(doctorId, now);
+    if (!mine) return { today: null, win: null };
+    return this.compose(doctorId, mine.goal, mine.when, mine.settings.reminder, now, null, true);
+  }
+
+  /**
    * Today for a goal `s` (as it stands today) planned from `planStartedAt`: a switch the doctor is previewing (R1-10,
    * planned from now, or the saved plan re-laid at a new daily time; `preview` says which, for the doctor's set days
    * and what they asked to read first). Null when the goal is not complete.
@@ -46,6 +57,10 @@ export class TodayService {
   }
 
   private async todayOf(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null = null): Promise<Today> {
+    return (await this.compose(doctorId, goal, when, reminder, now, preview, false)).today;
+  }
+
+  private async compose(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null, withWin: boolean): Promise<{ today: Today; win: NudgeWin | null }> {
     const [laid, active, recall] = await Promise.all([
       this.plans.lay(doctorId, goal, when, goal.specialtyId, preview),
       this.progress.activeDates(doctorId, when.tz, addDays(when.today, -STREAK_DAYS), when.today),
@@ -53,6 +68,7 @@ export class TodayService {
       // Today never opens the day's recall session.
       this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
+    const off = offDates(laid.weeks.kept);
     const today = todayFrom({
       plan: laid.plan,
       tasterSlug: this.taster.slug(),
@@ -64,13 +80,14 @@ export class TodayService {
       reminder,
       firstDay: laid.finished.length === 0,
       recall,
-      offDates: offDates(laid.weeks.kept),
+      offDates: off,
       chosen: firstToday(laid.weeks.kept, laid.weeks.topics, when.today),
     });
     // "Resume listening from <section>" (R1-25 P7, v2 L7): today's topic's place first, so it is asked once the plan
     // has picked the topic. Left out of a goal-switch preview, which does not show it (PR 199 review L2).
     const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
-    return { ...today, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) };
+    const win = withWin ? winOf({ map: laid.map, finished: laid.finished, tz: when.tz, day: addDays(when.today, -1), active: new Set(active), off }) : null;
+    return { today: { ...today, listening: preview ? null : await this.listeningLine(doctorId, offered, now, laid.finished) }, win };
   }
 
   /** The line only offers to resume: any failure in it is null, never a failed Today (PR 199 review M2). */

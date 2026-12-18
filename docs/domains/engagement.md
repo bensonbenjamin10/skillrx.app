@@ -110,8 +110,28 @@ Short, kind, no guilt, only what Today holds:
 **The rules** (lean plan): at most one message a reading day across every kind (the unique row); nothing inside a pause
 (payment and account messages are not nudges and are not paused); the daily reminder stops after 7 days away until
 she opens the app; every message opens one thing in one tap and carries its id; nothing for a closing account. Quiet
-hours (10:30 pm to 7:00 am, her own reminder time exempt) bind only comeback and wins, so they come with R1-213; the
-pause and the comeback and wins switches are set from Me → Notifications (R1-212).
+hours (10:30 pm to 7:00 am, her own reminder time exempt) never hold anything back: comeback and wins go at her own
+reminder time too (R1-213, below). The pause and the comeback and wins switches are set from Me → Notifications
+(R1-212).
+
+**Comeback and wins (R1-213, D-97 "Comeback replaces, win joins")**, decided per day by `domain/nudge.ts` `nudgeOf`,
+one message a day still:
+
+- **Comeback**: on her reading day 3 or 7 away (`NudgeGate.awayDays`: days since she was last seen studying, opening
+  the app or setting the reminder, days off not counted), with comeback on and app notifications on, the comeback
+  push goes **instead of** the reminder, never on WhatsApp: "Pick up where you are" / "Your plan now starts from
+  today, so nothing has piled up. One 14-minute note: Diabetic ketoacidosis." (true because the plan is laid from
+  today, D-46). Nothing to do that day: nothing goes. Comeback off or push off: the reminder as usual. Past day 7:
+  `AWAY`, nothing until she opens the app. Row `kind` `comeback`.
+- **Wins**: yesterday's win, read by path (`TodayService.forNudge`, `domain/wins.ts` `winOf`, the same plan Today
+  lays): a part of her book whose every live note she has finished, the last of them yesterday (a chapter in no part
+  is in none), before a 7-day or 30-day streak reached yesterday (Today's streak rule). With wins on and push on, its
+  words lead that day's reminder push ("Infectious diseases done" / "7 days in a row" as the title, the reminder's
+  body unchanged; row `kind` `reminder`); WhatsApp keeps the reminder alone. With nothing to do today, the win goes
+  alone as a push: "Infectious diseases done" / "All 18 notes read. Next: Acute kidney injury." (row `kind` `win`).
+  Said the day after (one message a day, and a part finished after the reminder still counts).
+- Both go only to a doctor with the daily reminder set (its time is when they go); with the reminder off, path keeps
+  no time and nothing goes.
 
 | Route | Who | Body / query | Answer |
 | --- | --- | --- | --- |
