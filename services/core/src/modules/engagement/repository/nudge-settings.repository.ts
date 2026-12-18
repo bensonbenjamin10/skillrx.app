@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { nudgeSettings } from '@skillrx/db/schema/engagement';
-import { inArray, sql } from 'drizzle-orm';
+import { and, gte, inArray, lt, sql, type AnyColumn, type SQL } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { NudgeSettings, NudgeSettingsStore } from './nudge-settings';
+import type { NudgeSettings, NudgeSettingsPatch, NudgeSettingsStore, SwitchCounts } from './nudge-settings';
 
 /** Doctor ids per query: well under Postgres's bind-parameter limit. */
 const CHUNK = 5000;
@@ -17,7 +17,7 @@ export class DrizzleNudgeSettings implements NudgeSettingsStore {
     const out = new Map<string, NudgeSettings>();
     for (let i = 0; i < ids.length; i += CHUNK) {
       const rows = await this.handle.db.select().from(nudgeSettings).where(inArray(nudgeSettings.doctorId, ids.slice(i, i + CHUNK)));
-      for (const r of rows) out.set(r.doctorId, { pausedUntil: r.pausedUntil, comeback: r.comeback, wins: r.wins, lastOpenAt: r.lastOpenAt });
+      for (const r of rows) out.set(r.doctorId, { pausedUntil: r.pausedUntil, comeback: r.comeback, wins: r.wins, lastOpenAt: r.lastOpenAt, whatsappStopped: r.whatsappStoppedAt !== null });
     }
     return out;
   }
@@ -30,5 +30,25 @@ export class DrizzleNudgeSettings implements NudgeSettingsStore {
         target: nudgeSettings.doctorId,
         set: { lastOpenAt: sql`greatest(${nudgeSettings.lastOpenAt}, excluded.last_open_at)`, updatedAt: sql`excluded.updated_at` },
       });
+  }
+
+  async save(doctorId: string, patch: NudgeSettingsPatch, now: Date): Promise<void> {
+    await this.handle.db
+      .insert(nudgeSettings)
+      .values({ doctorId, ...patch, updatedAt: now })
+      .onConflictDoUpdate({ target: nudgeSettings.doctorId, set: { ...patch, updatedAt: now } });
+  }
+
+  async switchCounts(from: Date, to: Date): Promise<SwitchCounts> {
+    const within = (c: AnyColumn): SQL => sql`count(*) filter (where ${and(gte(c, from), lt(c, to))})`;
+    const [r] = await this.handle.db
+      .select({
+        reminder: within(nudgeSettings.reminderOffAt),
+        comeback: within(nudgeSettings.comebackOffAt),
+        win: within(nudgeSettings.winsOffAt),
+        whatsappStopped: within(nudgeSettings.whatsappStoppedAt),
+      })
+      .from(nudgeSettings);
+    return { reminder: Number(r?.reminder ?? 0), comeback: Number(r?.comeback ?? 0), win: Number(r?.win ?? 0), whatsappStopped: Number(r?.whatsappStopped ?? 0) };
   }
 }

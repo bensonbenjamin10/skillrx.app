@@ -79,7 +79,8 @@ Billing asks `DirectoryService.exists(id)` before it makes an order, captures a 
 id that is no doctor, which is what a deleted account's id is (`billing.md`, "An account that is gone").
 
 Billing's admin plan grants (R1-185) find the account behind a number an admin typed through
-`DirectoryService.findByTypedPhone(typed)`: `{ doctorId, displayName, phoneLast4 }`, VALIDATION_FAILED for a number
+`DirectoryService.idByPhone(e164)` gives the doctor id for an exact E.164 number, or null: engagement uses it for a
+WhatsApp STOP or START reply (R1-212). `DirectoryService.findByTypedPhone(typed)`: `{ doctorId, displayName, phoneLast4 }`, VALIDATION_FAILED for a number
 that is not a mobile one, NOT_FOUND when no account has it (none is created). The typed number is read by
 `typedPhoneToE164` (`service/phone.ts`), the same rule as the admin's account deletion preview.
 

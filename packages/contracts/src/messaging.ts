@@ -31,5 +31,7 @@ export const WhatsAppStatusBody = z.record(z.string(), z.string());
 export const messagingRoutes = {
   // Twilio's callbacks are about 1 KB: 16 KiB is plenty, and keeps an unsigned flood cheap.
   whatsappStatus: route({ method: 'POST', path: '/v1/messaging/whatsapp/status', body: WhatsAppStatusBody, response: z.null(), bodyLimit: 16 * 1024 }),
+  // A WhatsApp message a doctor sent to our sender (Twilio's incoming-message webhook, signed): STOP and START only.
+  whatsappInbound: route({ method: 'POST', path: '/v1/messaging/whatsapp/inbound', body: WhatsAppStatusBody, response: z.null(), bodyLimit: 16 * 1024 }),
   registerPushDevice: route({ method: 'POST', path: '/v1/messaging/devices', body: RegisterPushDeviceBody, response: PushDeviceResponse, auth: true }),
 } as const;

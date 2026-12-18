@@ -77,6 +77,15 @@ export const nudgeSettings = engagement.table('nudge_settings', {
   wins: boolean('wins').notNull().default(true),
   /** The last time the signed-in app said it was opened (`POST /v1/engagement/opens`). */
   lastOpenAt: timestamp('last_open_at', { withTimezone: true }),
+  /**
+   * When she switched each nudge off in Me → Notifications (R1-212), cleared when she switches it on again: the report's
+   * "switched off". `whatsapp_stopped_at`: she replied STOP to the WhatsApp reminder (cleared by START or by switching
+   * WhatsApp on again).
+   */
+  reminderOffAt: timestamp('reminder_off_at', { withTimezone: true }),
+  comebackOffAt: timestamp('comeback_off_at', { withTimezone: true }),
+  winsOffAt: timestamp('wins_off_at', { withTimezone: true }),
+  whatsappStoppedAt: timestamp('whatsapp_stopped_at', { withTimezone: true }),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 

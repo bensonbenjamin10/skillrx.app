@@ -817,6 +817,9 @@ asks first, then saves). The profile's `timezone` is the doctor's device zone: s
 (`Asia/Calcutta` → `Asia/Kolkata`; an unknown zone is `VALIDATION_FAILED`). Today cuts the doctor's days in it (India
 until one is sent). `GET /v1/path/profile` returns it as `timezone`.
 
+Engagement's Me → Notifications (R1-212) reads and sets the reminder through `ReminderSettingsService` (`get`, `set` as
+`PUT /v1/path/reminder`, and `setWhatsapp` for a WhatsApp STOP or START: only when a reminder is set).
+
 `DoctorZoneService.zoneOf(doctorId)` (exported) gives other contexts that zone, India when none was sent: billing's
 meter cuts reading days in it. It and `TasterService` live in `PathCoreModule` (in `path.module.ts`, with the profile
 store), which has no dependency on another context, so billing can import it without importing the planner (which

@@ -2,6 +2,7 @@ import { Body, Controller, Headers, HttpCode, Inject, Post } from '@nestjs/commo
 import { routes } from '@skillrx/contracts';
 import { parseBody } from '../../../platform/contract';
 import { DeliveryReceiptsService } from '../service/receipts.service';
+import { formFields } from './form-fields';
 
 const r = routes.messaging;
 
@@ -15,10 +16,4 @@ export class WhatsAppStatusController {
   async status(@Body() body: unknown, @Headers('x-twilio-signature') signature: string | undefined): Promise<void> {
     await this.receipts.whatsappStatus(parseBody(r.whatsappStatus.body, formFields(body)), signature);
   }
-}
-
-/** Twilio posts `application/x-www-form-urlencoded`; the body arrives parsed, or as its text. */
-function formFields(body: unknown): unknown {
-  if (typeof body === 'string' || Buffer.isBuffer(body)) return Object.fromEntries(new URLSearchParams(body.toString()));
-  return body ?? {};
 }

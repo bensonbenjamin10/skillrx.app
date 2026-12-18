@@ -85,4 +85,17 @@ describe('TwilioWhatsAppAdapter', () => {
     expect(new TwilioWhatsAppAdapter(cfg).readStatus(p, twilioSignature('tok', CB, p))).toBeNull();
     expect(a.readStatus(p, 'not base64 at all')).toBeNull();
   });
+  it('reads a signed incoming message: her number without the whatsapp: prefix, and what she wrote', () => {
+    const IN = 'https://core.example.com/v1/messaging/whatsapp/inbound';
+    const a = new TwilioWhatsAppAdapter({ ...cfg, inboundUrl: IN });
+    const p = { AccountSid: 'AC123', MessageSid: 'SM2', From: 'whatsapp:+919876543210', To: cfg.from, Body: 'STOP' };
+    expect(a.readInbound(p, twilioSignature('tok', IN, p))).toEqual({ from: '+919876543210', text: 'STOP' });
+    expect(a.readInbound(p, undefined)).toBeNull();
+    expect(a.readInbound(p, twilioSignature('tok', CB, p))).toBeNull();
+    const other = { ...p, AccountSid: 'AC999' };
+    expect(a.readInbound(other, twilioSignature('tok', IN, other))).toBeNull();
+    const odd = { ...p, From: 'whatsapp:12345' };
+    expect(a.readInbound(odd, twilioSignature('tok', IN, odd))).toBeNull();
+    expect(new TwilioWhatsAppAdapter(cfg).readInbound(p, twilioSignature('tok', IN, p))).toBeNull();
+  });
 });

@@ -55,6 +55,15 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory, Remind
     return this.onFinished(doctorId, { reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, reminderSetAt: now, updatedAt: now });
   }
 
+  async setReminderWhatsapp(doctorId: string, on: boolean, now: Date): Promise<boolean> {
+    const rows = await this.handle.db
+      .update(profiles)
+      .set({ reminderWhatsapp: on, updatedAt: now })
+      .where(and(eq(profiles.doctorId, doctorId), isNotNull(profiles.reminderTime)))
+      .returning({ doctorId: profiles.doctorId });
+    return rows.length > 0;
+  }
+
   async clearReminder(doctorId: string, now: Date): Promise<boolean> {
     return this.onFinished(doctorId, { reminderTime: null, reminderPush: false, reminderWhatsapp: false, reminderSetAt: null, updatedAt: now });
   }

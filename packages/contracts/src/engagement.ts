@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PutReminderBody, Reminder } from './path';
 import { route } from './route';
 
 /**
@@ -17,6 +18,31 @@ export type NudgeKind = z.infer<typeof NudgeKind>;
  */
 export const OpenedBody = z.object({ message: z.uuid().optional() }).strict();
 export type OpenedBody = z.infer<typeof OpenedBody>;
+
+/**
+ * Me → Notifications (R1-212): the daily reminder (path keeps its time and channels), the comeback and wins switches,
+ * a pause, and whether she stopped the WhatsApp reminder by replying STOP.
+ */
+export const NotificationSettings = z.object({
+  reminder: Reminder.nullable(),
+  comeback: z.boolean(),
+  wins: z.boolean(),
+  /** Nothing is sent before this moment; null when not paused (or the pause is over). */
+  pausedUntil: z.iso.datetime().nullable(),
+  /** She replied STOP to the WhatsApp reminder, so WhatsApp is off until she turns it on here (or replies START). */
+  whatsappStopped: z.boolean(),
+});
+export type NotificationSettings = z.infer<typeof NotificationSettings>;
+
+/** One save of the screen: any of the reminder (set, or `{ off: true }`), comeback and wins. */
+export const PutNotificationsBody = z
+  .object({ reminder: PutReminderBody.optional(), comeback: z.boolean().optional(), wins: z.boolean().optional() })
+  .strict();
+export type PutNotificationsBody = z.infer<typeof PutNotificationsBody>;
+
+/** Pause for a day (24 hours) or a week (7 days), from now. Nothing Rx would send comes until then. */
+export const PauseBody = z.object({ for: z.enum(['day', 'week']) }).strict();
+export type PauseBody = z.infer<typeof PauseBody>;
 
 /** How many days the report covers, counted back from now (1 to 90; 7 when left out). */
 export const NudgeReportQuery = z.object({ days: z.coerce.number().int().min(1).max(90).optional() }).strict();
@@ -47,6 +73,8 @@ export const NudgeKindReport = z.object({
   failed: z.number().int().nonnegative(),
   /** Not sent, by reason (NOTHING_TO_DO, AWAY, NO_CHANNEL, ...). */
   skipped: z.record(z.string(), z.number().int().nonnegative()),
+  /** Doctors who switched this nudge off in Me → Notifications within the report's days, and have not switched it on since. */
+  switchedOff: z.number().int().nonnegative(),
 });
 export type NudgeKindReport = z.infer<typeof NudgeKindReport>;
 
@@ -55,10 +83,16 @@ export const NudgeReport = z.object({
   to: z.iso.datetime(),
   days: z.number().int().positive(),
   kinds: z.array(NudgeKindReport),
+  /** Doctors who replied STOP to the WhatsApp reminder within the report's days, and have not turned it on since. */
+  whatsappStopped: z.number().int().nonnegative(),
 });
 export type NudgeReport = z.infer<typeof NudgeReport>;
 
 export const engagementRoutes = {
   opened: route({ method: 'POST', path: '/v1/engagement/opens', body: OpenedBody, response: z.null(), auth: true }),
+  notifications: route({ method: 'GET', path: '/v1/engagement/notifications', response: NotificationSettings, auth: true }),
+  saveNotifications: route({ method: 'PUT', path: '/v1/engagement/notifications', body: PutNotificationsBody, response: NotificationSettings, auth: true }),
+  pause: route({ method: 'POST', path: '/v1/engagement/pause', body: PauseBody, response: NotificationSettings, auth: true }),
+  resume: route({ method: 'DELETE', path: '/v1/engagement/pause', response: NotificationSettings, auth: true }),
   adminNudgeReport: route({ method: 'GET', path: '/v1/admin/engagement/nudges', query: NudgeReportQuery, response: NudgeReport, admin: true }),
 } as const;

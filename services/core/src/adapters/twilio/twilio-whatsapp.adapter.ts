@@ -39,6 +39,11 @@ export interface TwilioWhatsAppConfig {
   contentSid: string;
   /** The public address Twilio posts each message's status to; without it no status is asked for or believed. */
   statusCallback?: string;
+  /**
+   * The public address set as the sender's incoming-message webhook in Twilio (STOP and START replies, R1-212); without
+   * it no incoming message is believed.
+   */
+  inboundUrl?: string;
 }
 
 export class TwilioWhatsAppAdapter implements WhatsAppPort {
@@ -96,6 +101,15 @@ export class TwilioWhatsAppAdapter implements WhatsAppPort {
     if (RATE_LIMITED.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_RATE_LIMITED' };
     if (UNREACHABLE.has(code)) return { id: params.MessageSid, outcome: 'WHATSAPP_UNAVAILABLE' };
     return { id: params.MessageSid, outcome: 'WHATSAPP_REFUSED' };
+  }
+
+  readInbound(params: Readonly<Record<string, string>>, signature: string | undefined): { from: string; text: string } | null {
+    const url = this.cfg.inboundUrl;
+    if (!url || !signature || !this.signedByTwilio(url, params, signature)) return null;
+    if (params.AccountSid !== this.cfg.accountSid) return null;
+    const from = (params.From ?? '').replace(/^whatsapp:/, '');
+    if (!/^\+[1-9]\d{6,14}$/.test(from)) return null;
+    return { from, text: params.Body ?? '' };
   }
 
   private signedByTwilio(url: string, params: Readonly<Record<string, string>>, signature: string): boolean {

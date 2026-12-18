@@ -18,6 +18,7 @@ later. Spine step 9 (the reminder after the first win). Messaging delivers; it d
 | --- | --- | --- |
 | `POST /v1/messaging/devices` `{platform, token}` | bearer | Registers the device's Expo push token (`ExponentPushToken[…]` or `ExpoPushToken[…]`, letters, digits, `_` and `-` inside; anything else is `VALIDATION_FAILED`) for the signed-in doctor (200, `{ device: { id, platform, registeredAt, lastSeenAt } }`). Logged as `MESSAGING_PUSH_DEVICE_REGISTERED`. |
 | `POST /v1/messaging/whatsapp/status` (form fields) | Twilio's signature | Twilio's delivery status for one WhatsApp message. Believed only when `X-Twilio-Signature` matches the configured callback address (`<PUBLIC_API_URL>/v1/messaging/whatsapp/status`) and the account; otherwise 401 `UNAUTHENTICATED`. Body at most 16 KiB. `delivered`/`read` settle it `DELIVERED`; `failed`/`undelivered` settle a typed failure; `queued`/`sent` change nothing. A final status for a message not recorded yet is kept and joined to it when it is (`MESSAGING_STATUS_EARLY`). 204. |
+| `POST /v1/messaging/whatsapp/inbound` (form fields) | Twilio's signature | A message a doctor sent to our WhatsApp sender (R1-212). Believed only when `X-Twilio-Signature` matches `<PUBLIC_API_URL>/v1/messaging/whatsapp/inbound` and the account, and `From` is an E.164 number; otherwise 401 `UNAUTHENTICATED`. Body at most 16 KiB. One word, any case: STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT stop her WhatsApp reminder; START, UNSTOP bring it back, through the `WhatsAppReplies` port (`platform/whatsapp-replies.ts`, bound at the composition root to engagement), so messaging never imports engagement. Anything else is ignored (`MESSAGING_INBOUND_IGNORED`). 204. |
 | `POST /v1/auth/sign-out` `{…, pushToken?}` | (identity) | Identity's route; with `pushToken` the install's token is deleted if it is registered to the doctor whose refresh token was sent (`MESSAGING_PUSH_DEVICE_SIGNED_OUT`), through the `DeviceSignOut` port (`platform/devices.ts`, bound at the composition root to `PushDevicesService`), so identity never imports messaging. |
 
 ## Invariants
@@ -94,6 +95,9 @@ unreachable). `SENT` means the provider accepted it; what became of it after is 
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | The Twilio account (shared with Verify sign-in). |
 | `TWILIO_WHATSAPP_FROM` | The WhatsApp sender: `whatsapp:+<number>`, `+<number>`, or a Messaging Service SID (`MG…`). |
 | `TWILIO_REMINDER_CONTENT_SID` | The approved template's Content SID (`HX…`). |
+
+The status callback and the inbound address are built from `PUBLIC_API_URL`; set the Twilio sender's incoming-message
+webhook to `<PUBLIC_API_URL>/v1/messaging/whatsapp/inbound` (POST) so STOP and START reach us.
 
 WhatsApp is on only when all four Twilio values are set (placeholders `REPLACE_ME…` count as unset). Otherwise boot
 continues, `WHATSAPP_NOT_CONFIGURED` is logged once at boot (when reminders are on), and each WhatsApp reminder is

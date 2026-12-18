@@ -29,11 +29,14 @@ export function studiedMoment(sentAt: Date, lastActive: Date | undefined): Date 
   return t >= sentAt.getTime() && t < sentAt.getTime() + STUDIED_WITHIN_MS ? lastActive : null;
 }
 
-const empty = (kind: NudgeKind): NudgeKindReport => ({ kind, sent: 0, byPush: 0, byWhatsapp: 0, pushDelivered: 0, whatsappDelivered: 0, opened: 0, studiedWithin6h: 0, recent: 0, failed: 0, skipped: {} });
+const empty = (kind: NudgeKind): NudgeKindReport => ({ kind, sent: 0, byPush: 0, byWhatsapp: 0, pushDelivered: 0, whatsappDelivered: 0, opened: 0, studiedWithin6h: 0, recent: 0, failed: 0, skipped: {}, switchedOff: 0 });
 
-/** The counts per kind, every kind listed in the rule's order, from the log's groups. */
-export function reportOf(groups: readonly CountedGroup[]): NudgeKindReport[] {
-  const out = new Map(KINDS.map((k) => [k, empty(k)] as const));
+/** How many doctors switched each kind off in the window, and are still off (Me → Notifications stamps it). */
+export type SwitchedOff = Readonly<Record<NudgeKind, number>>;
+
+/** The counts per kind, every kind listed in the rule's order, from the log's groups and the switch-offs. */
+export function reportOf(groups: readonly CountedGroup[], switchedOff?: SwitchedOff): NudgeKindReport[] {
+  const out = new Map(KINDS.map((k): [NudgeKind, NudgeKindReport] => [k, { ...empty(k), switchedOff: switchedOff?.[k] ?? 0 }]));
   for (const g of groups) {
     const r = out.get(g.kind as NudgeKind);
     if (!r) continue;

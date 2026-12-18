@@ -51,5 +51,10 @@ export interface WhatsAppPort {
    * the provider for this server's callback address, or when no callback address is configured.
    */
   readStatus(params: Readonly<Record<string, string>>, signature: string | undefined): WhatsAppStatus | null;
+  /**
+   * Reads a message a doctor sent to our sender (form fields and the signature header): her E.164 number and the text.
+   * Null when it is not signed by the provider for this server's inbound address, or none is configured.
+   */
+  readInbound(params: Readonly<Record<string, string>>, signature: string | undefined): { from: string; text: string } | null;
 }
 export const WHATSAPP = Symbol('WHATSAPP');

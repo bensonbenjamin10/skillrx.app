@@ -1,0 +1,147 @@
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { TERMS_VERSION } from '@skillrx/contracts';
+import { runMigrations } from '@skillrx/db';
+import postgres from 'postgres';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { TwilioWhatsAppAdapter, twilioSignature } from '../src/adapters/twilio/twilio-whatsapp.adapter';
+import { NudgeReportService } from '../src/modules/engagement/service/nudge-report.service';
+import { PUSH, WHATSAPP, type PushPort } from '../src/modules/messaging';
+import { buildTestApp } from '../src/test-app';
+
+// Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
+const url = process.env.TEST_DATABASE_URL;
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
+
+type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
+const run = String(Date.now()).slice(-8);
+const phone = (n: number) => `+9197${n}${run.slice(1)}`; // 970… to 975…: mobile ranges
+const TZ = 'Asia/Kolkata';
+const INBOUND = 'https://core.example.test/v1/messaging/whatsapp/inbound';
+const TWILIO = { accountSid: 'ACtest', authToken: 'tok', from: 'whatsapp:+14155238886', contentSid: 'HX0123456789abcdef0123456789abcdef', inboundUrl: INBOUND };
+const fakePush: PushPort = { send: (ms) => Promise.resolve(ms.map(() => ({ ok: true as const }))), receipts: () => Promise.resolve(new Map()) };
+
+let app: NestFastifyApplication;
+let sql: postgres.Sql;
+const doctors: Record<string, { access: string; id: string; phone: string }> = {};
+
+const inject = (method: Method, path: string, payload: unknown, headers: Record<string, string>) =>
+  app.getHttpAdapter().getInstance().inject({ method, url: path, payload: payload as string | object | undefined, headers });
+const call = async (method: Method, path: string, body: unknown, token: string) => {
+  const res = await inject(method, path, body, token ? { authorization: `Bearer ${token}` } : {});
+  return { status: res.statusCode, json: res.body ? (res.json() as Json) : null };
+};
+const make = async (key: string, n: number) => {
+  const p = phone(n);
+  await call('POST', '/v1/auth/start', { phone: p }, '');
+  const s = (await call('POST', '/v1/auth/verify', { phone: p, code: CODE, termsVersion: TERMS_VERSION }, '')).json!;
+  const d = (doctors[key] = { access: s.accessToken as string, id: s.doctor.id as string, phone: p });
+  await call('PATCH', '/v1/me', { displayName: `Notif ${key}` }, d.access);
+  await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, d.access);
+  expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 15, complete: true, timezone: TZ }, d.access)).status).toBe(200);
+  return d;
+};
+/** Twilio's incoming-message webhook, as Twilio sends it: a form, signed for our address. */
+const reply = async (from: string, text: string, sign = true) => {
+  const params = { AccountSid: TWILIO.accountSid, MessageSid: `SM${run}${text}`, From: `whatsapp:${from}`, To: TWILIO.from, Body: text };
+  const headers: Record<string, string> = { 'content-type': 'application/x-www-form-urlencoded' };
+  if (sign) headers['x-twilio-signature'] = twilioSignature(TWILIO.authToken, INBOUND, params);
+  return (await inject('POST', '/v1/messaging/whatsapp/inbound', new URLSearchParams(params).toString(), headers)).statusCode;
+};
+const settingsOf = async (id: string) => (await sql`select * from engagement.nudge_settings where doctor_id = ${id}`)[0];
+
+beforeAll(async () => {
+  await runMigrations(url);
+  sql = postgres(url, { max: 1, onnotice: () => undefined });
+  await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
+  app = await buildTestApp({ DATABASE_URL: url, LEARNER_WEB_URL: 'https://app.example.test' }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: new TwilioWhatsAppAdapter(TWILIO) }]);
+  for (const [n, key] of ['asha', 'binu', 'early'].entries()) await make(key, n + 1);
+});
+afterAll(async () => {
+  await app?.close();
+  await sql?.end();
+});
+
+describe('Me → Notifications (R1-212)', () => {
+  it('a new doctor has no reminder, comeback and wins on, no pause, no STOP', async () => {
+    const r = await call('GET', '/v1/engagement/notifications', undefined, doctors.asha!.access);
+    expect(r).toEqual({ status: 200, json: { reminder: null, comeback: true, wins: true, pausedUntil: null, whatsappStopped: false } });
+    expect((await call('GET', '/v1/engagement/notifications', undefined, '')).status).toBe(401);
+  });
+
+  it('one save sets the reminder and switches; turning things off is stamped for the report', async () => {
+    const d = doctors.asha!;
+    const reminder = { time: '07:30', timezone: TZ, push: true, whatsapp: true };
+    const on = await call('PUT', '/v1/engagement/notifications', { reminder, comeback: false }, d.access);
+    expect(on).toEqual({ status: 200, json: { reminder, comeback: false, wins: true, pausedUntil: null, whatsappStopped: false } });
+    expect((await settingsOf(d.id))!.comeback_off_at).toBeInstanceOf(Date);
+    const off = await call('PUT', '/v1/engagement/notifications', { reminder: { off: true }, comeback: true, wins: false }, d.access);
+    expect(off.json).toMatchObject({ reminder: null, comeback: true, wins: false });
+    const s = await settingsOf(d.id);
+    expect(s).toMatchObject({ comeback_off_at: null });
+    expect(s!.reminder_off_at).toBeInstanceOf(Date);
+    expect(s!.wins_off_at).toBeInstanceOf(Date);
+    expect((await call('PUT', '/v1/engagement/notifications', { wins: 'yes' }, d.access)).status).toBe(400);
+    expect((await call('PUT', '/v1/engagement/notifications', { other: true }, d.access)).status).toBe(400);
+  });
+
+  it('a pause for a day or a week shows its end; resuming clears it', async () => {
+    const d = doctors.binu!;
+    const before = Date.now();
+    const day = await call('POST', '/v1/engagement/pause', { for: 'day' }, d.access);
+    expect(day.status).toBe(200);
+    const until = Date.parse(day.json!.pausedUntil as string);
+    expect(until - before).toBeGreaterThanOrEqual(24 * 3_600_000 - 5_000);
+    expect(until - before).toBeLessThanOrEqual(24 * 3_600_000 + 5_000);
+    const week = await call('POST', '/v1/engagement/pause', { for: 'week' }, d.access);
+    expect(Date.parse(week.json!.pausedUntil as string) - before).toBeGreaterThan(6 * 24 * 3_600_000);
+    expect((await call('POST', '/v1/engagement/pause', { for: 'month' }, d.access)).status).toBe(400);
+    expect((await call('DELETE', '/v1/engagement/pause', undefined, d.access)).json!.pausedUntil).toBeNull();
+    // A pause that has ended reads as no pause.
+    await sql`update engagement.nudge_settings set paused_until = now() - interval '1 minute' where doctor_id = ${d.id}`;
+    expect((await call('GET', '/v1/engagement/notifications', undefined, d.access)).json!.pausedUntil).toBeNull();
+  });
+
+  it('STOP on WhatsApp turns her WhatsApp reminder off (push stays); START or turning it on here brings it back', async () => {
+    const d = doctors.binu!;
+    const reminder = { time: '20:00', timezone: TZ, push: true, whatsapp: true };
+    await call('PUT', '/v1/engagement/notifications', { reminder }, d.access);
+    expect(await reply(d.phone, 'Stop')).toBe(204);
+    let s = (await call('GET', '/v1/engagement/notifications', undefined, d.access)).json!;
+    expect(s).toMatchObject({ reminder: { ...reminder, whatsapp: false }, whatsappStopped: true });
+    expect(await reply(d.phone, 'START')).toBe(204);
+    s = (await call('GET', '/v1/engagement/notifications', undefined, d.access)).json!;
+    expect(s).toMatchObject({ reminder, whatsappStopped: false });
+    await reply(d.phone, 'STOP');
+    s = (await call('PUT', '/v1/engagement/notifications', { reminder }, d.access)).json!;
+    expect(s).toMatchObject({ reminder, whatsappStopped: false });
+  });
+
+  it('believes no unsigned message, and ignores other words and unknown numbers', async () => {
+    const d = doctors.early!;
+    const reminder = { time: '06:00', timezone: TZ, push: false, whatsapp: true };
+    await call('PUT', '/v1/engagement/notifications', { reminder }, d.access);
+    expect(await reply(d.phone, 'STOP', false)).toBe(401);
+    expect(await reply(d.phone, 'please stop sending')).toBe(204);
+    expect(await reply('+919999999999', 'STOP')).toBe(204);
+    expect((await call('GET', '/v1/engagement/notifications', undefined, d.access)).json).toMatchObject({ reminder, whatsappStopped: false });
+    // START with no reminder set changes nothing but the STOP mark.
+    expect(await reply(doctors.asha!.phone, 'START')).toBe(204);
+    expect((await call('GET', '/v1/engagement/notifications', undefined, doctors.asha!.access)).json!.reminder).toBeNull();
+  });
+
+  it('the report counts who switched each kind off in the window and is still off, and STOP replies', async () => {
+    expect(await reply(doctors.early!.phone, 'STOP')).toBe(204);
+    const r = await app.get(NudgeReportService).report(1);
+    const kind = (k: string) => r.kinds.find((x) => x.kind === k)!;
+    // Asha turned her reminder and wins off (other suites may add their own doctors to the same window).
+    expect(kind('reminder').switchedOff).toBeGreaterThanOrEqual(1);
+    expect(kind('win').switchedOff).toBeGreaterThanOrEqual(1);
+    expect(r.whatsappStopped).toBeGreaterThanOrEqual(1);
+    const later = await app.get(NudgeReportService).report(1, new Date(Date.now() + 3 * 24 * 3_600_000));
+    expect(later.kinds.find((x) => x.kind === 'win')!.switchedOff).toBe(0);
+  });
+});

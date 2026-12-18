@@ -9,7 +9,7 @@ to send and **when**; messaging delivers (`docs/domains/messaging.md`). Decision
 | Table | Columns | Notes |
 | --- | --- | --- |
 | `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at`, `kind` (`reminder` · `comeback` · `win`), `opened_at`, `studied_at`, `push_receipt`, `whatsapp_receipt` | One row per doctor and reading day on which a nudge came due; unique `(doctor_id, reading_day)`, which is also the "one message a day" rule across kinds. The row's `id` is the **message id** every link carries; `opened_at` is the first open from it; `studied_at` her first study seen within 6 hours after it (stamped by the tick). `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`; 0061 adds `kind`, `opened_at`, `studied_at` and `reminders_settled_idx` (and learning's `recall_answers_doctor_at_idx` for the last-study lookup); 0062 adds `push_receipt` and `whatsapp_receipt` (with messaging's `deliveries`). |
-| `engagement.nudge_settings` | `doctor_id` (PK), `paused_until`, `comeback`, `wins`, `last_open_at`, `updated_at` | One row per doctor, made on the first write (R1-211, migration 0061). No row: not paused, every nudge on, never seen opening the app. `comeback` and `wins` are read from R1-213; the screen that sets the pause and the switches is R1-212. |
+| `engagement.nudge_settings` | `doctor_id` (PK), `paused_until`, `comeback`, `wins`, `last_open_at`, `reminder_off_at`, `comeback_off_at`, `wins_off_at`, `whatsapp_stopped_at`, `updated_at` | One row per doctor, made on the first write (R1-211, migration 0061; the four `_at` stamps R1-212, migration 0063). No row: not paused, every nudge on, never seen opening the app. `comeback` and `wins` are read from R1-213. An `_off_at` is when she switched that kind off in Me → Notifications, cleared when she turns it back on; `whatsapp_stopped_at` is her STOP reply, cleared by START or by turning WhatsApp on in Me. |
 
 | `engagement.waitlist` | `id`, `phone_key`, `phone_sealed`, `specialty_id`, `consent_version` (date), `created_at`, `notified_at` | The website's "Tell me when it opens" list (ADR-0022). One row per number and specialty; unique `(phone_key, specialty_id)`. Not a doctor's row. Generated migration 0043. |
 | `engagement.waitlist_counts` | `day` (date), `kind` (`address` · `all` · `leave`), `key`, `count` | The list's requests per India day: joins per address (a hash keyed by JWT_SECRET and the day) and in all, leaves per address. Primary key `(day, kind, key)`. Migration 0043. |
@@ -116,7 +116,11 @@ pause and the comeback and wins switches are set from Me → Notifications (R1-2
 | Route | Who | Body / query | Answer |
 | --- | --- | --- | --- |
 | `POST /v1/engagement/opens` | doctor | `{message?: uuid}` | 204. Records `last_open_at` (never moved back), and marks `opened_at` on that message the first time, only when it is hers and is `sending` or `sent` (its link is out from `sending`); any other id changes nothing and answers the same. The app calls it on each signed-in start and return to the foreground (at most every 10 minutes), on a push tap with `data.m`, and on the web with the link's `?m=` (then taken off the address) |
-| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Counted in the database over the whole window, per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `pushDelivered` (Expo passed it to Apple or Google), `whatsappDelivered` (WhatsApp delivered it to her number), `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code (a skipped day is a row too: `NOTHING_TO_DO`, `AWAY`, `NO_CHANNEL`; a paused day leaves no row and is not counted); `from`, `to`. The connector's `nudge_report` |
+| `GET /v1/engagement/notifications` | doctor | | Me → Notifications (R1-212): `{reminder: {time, timezone, push, whatsapp} \| null, comeback, wins, pausedUntil: iso \| null, whatsappStopped}`. The reminder is path's (`ReminderSettingsService`); a pause that has ended reads as null |
+| `PUT /v1/engagement/notifications` | doctor | `{reminder?: Reminder \| {off: true}, comeback?, wins?}` (strict) | One save of the screen; answers as GET. The reminder is set through path (a finished profile only, as `PUT /v1/path/reminder`). Switching a kind off stamps its `_off_at`, on clears it; turning WhatsApp on clears a STOP. Logged `NUDGE_SETTINGS_SAVED` |
+| `POST /v1/engagement/pause` | doctor | `{for: 'day' \| 'week'}` | 200, as GET. `paused_until` = now + 24 hours or 7 days (`NUDGE_PAUSED`) |
+| `DELETE /v1/engagement/pause` | doctor | | 200, as GET. Resume now |
+| `GET /v1/admin/engagement/nudges` | admin | `?days=` 1 to 90 (7) | Counted in the database over the whole window, per kind (`reminder`, `comeback`, `win`): `sent`, `byPush`, `byWhatsapp`, `pushDelivered` (Expo passed it to Apple or Google), `whatsappDelivered` (WhatsApp delivered it to her number), `opened`, `studiedWithin6h`, `recent` (sent under 6 hours ago, still counting), `failed`, `skipped` by code (a skipped day is a row too: `NOTHING_TO_DO`, `AWAY`, `NO_CHANNEL`; a paused day leaves no row and is not counted), `switchedOff` (doctors who switched that kind off in the window and are still off); top-level `whatsappStopped` (STOP replies in the window, not undone); `from`, `to`. The connector's `nudge_report` |
 
 **How we know it works.** "Studied within 6 hours": at the end of every tick, `StudiedStamps.sweep` takes the sent
 messages whose 6 hours are still open and unstamped (oldest first, at most 5,000) and stamps `studied_at` with the
@@ -133,6 +137,14 @@ the stamping is tried again the next minute, the read of Expo's receipts after 5
 `service/receipt-stamps.service.ts`,
 `service/nudge-gate.service.ts`, `service/opens.service.ts`, `service/nudge-report.service.ts`, `service/studied.service.ts`,
 `repository/nudge-settings*.ts`, `repository/message-log*.ts`.
+
+**STOP and START (R1-212).** A doctor who replies STOP (or STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT) to the WhatsApp
+reminder gets no more WhatsApp reminders: messaging's signed inbound webhook calls the `WhatsAppReplies` port
+(`platform/whatsapp-replies.ts`), bound at the composition root to `WhatsAppRepliesService`, which turns path's
+`reminder_whatsapp` off and stamps `whatsapp_stopped_at` (`NUDGE_WHATSAPP_STOPPED`). The push reminder is untouched.
+START (or UNSTOP) turns it back on if a reminder is set (`NUDGE_WHATSAPP_STARTED`). A number with no account is
+ignored (`NUDGE_WHATSAPP_REPLY_UNKNOWN`). Code: `service/notifications.service.ts`, `service/whatsapp-replies.service.ts`,
+`http/notifications.controller.ts`.
 
 ## Invariants
 
