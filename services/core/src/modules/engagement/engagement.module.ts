@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { WebsiteKeyGuard } from '../../platform/website-key.guard';
+import { AiModule } from '../ai';
 import { CurriculumModule } from '../curriculum';
 import { LearningModule } from '../learning';
 import { MessagingModule } from '../messaging';
@@ -22,6 +23,7 @@ import { DrizzleNudgeSettings } from './repository/nudge-settings.repository';
 import { MESSAGE_LOG } from './repository/message-log';
 import { DrizzleMessageLog } from './repository/message-log.repository';
 import { NudgeGate } from './service/nudge-gate.service';
+import { RxLines } from './service/rx-lines.service';
 import { OpensService } from './service/opens.service';
 import { NudgeReportService } from './service/nudge-report.service';
 import { NotificationsService } from './service/notifications.service';
@@ -36,13 +38,14 @@ import { StudiedStamps } from './service/studied.service';
  * Also owns the website's "Tell me when it opens" list (ADR-0022); its PHONE_SEALER comes from the composition root.
  */
 @Module({
-  imports: [PathModule, MessagingModule, CurriculumModule, LearningModule],
+  imports: [PathModule, MessagingModule, CurriculumModule, LearningModule, AiModule],
   controllers: [WaitlistController, OpensController, NudgeReportController, NotificationsController],
   providers: [
     RemindersService,
     ReminderScheduler,
     { provide: REMINDER_LOG, useClass: DrizzleReminderLog },
     NudgeGate,
+    RxLines,
     OpensService,
     NudgeReportService,
     NotificationsService,

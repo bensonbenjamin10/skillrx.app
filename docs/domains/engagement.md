@@ -139,6 +139,15 @@ without one the daily reminder goes as usual, on WhatsApp too when she chose it 
   to do today, the win goes alone as a push: "Part 2 done: Infectious diseases" / "You read all 18 notes in it. Next:
   Acute kidney injury." (row `kind` `win`). Said the next day at her reminder time (one message a day; a part finished
   after the reminder still counts). A win on a day nothing could go (paused, away) is not kept for later.
+- **Rx's line (R1-214, ADR-0030; `domain/line.ts`, `service/rx-lines.service.ts`)**: the reminder's and the
+  comeback's push body is Rx's line when there is one. The model writes a few templates per kind of day (reminder or
+  comeback; name, topic, cards, a streak of 2+ or not) once a reading day per process, never seeing a doctor; the
+  checker keeps only those that use the day's own slots (`{name}` `{topic}` `{time}` `{cards}` `{streak}`, every
+  fact of her day named) in plain, calm words (no digits, "!", "?", guilt, exams, ranks or the plan); the server
+  fills her facts and picks one template per doctor per day. No key, `NUDGE_AI_LINES=false`, a failed or slow ask
+  (8 s, asked again after 10 minutes) or nothing kept: the fixed words above. A win stays in front of the line;
+  a win alone and WhatsApp never carry it. Logged `AI_CALL` (`nudge.line.reminder` / `.comeback`) and
+  `NUDGE_LINES_WRITTEN` (asked, kept).
 - Both go only to a doctor with the daily reminder set (its time is when they go); with the reminder off, path keeps
   no time and nothing goes.
 

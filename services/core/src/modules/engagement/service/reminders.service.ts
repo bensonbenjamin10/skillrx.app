@@ -15,6 +15,7 @@ import { planDue, windowTimes } from '../domain/schedule';
 import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders';
 import { NudgeGate } from './nudge-gate.service';
 import { ReceiptStamps } from './receipt-stamps.service';
+import { RxLines } from './rx-lines.service';
 import { StudiedStamps } from './studied.service';
 import { WhatsAppRepliesService } from './whatsapp-replies.service';
 
@@ -96,6 +97,7 @@ export class RemindersService {
     @Inject(StudiedStamps) private readonly studied: StudiedStamps,
     @Inject(ReceiptStamps) private readonly receipts: ReceiptStamps,
     @Inject(WhatsAppRepliesService) private readonly replies: WhatsAppRepliesService,
+    @Inject(RxLines) private readonly lines: RxLines,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -219,7 +221,7 @@ export class RemindersService {
         const contact = await this.directory.contactOf(c.sub.doctorId);
         const name = salutation(contact?.firstName ?? null);
         const s = settings.get(c.sub.doctorId)!;
-        const nudge = nudgeOf({
+        const input = {
           away: away.get(c.sub.doctorId) ?? 0,
           work,
           win,
@@ -230,8 +232,15 @@ export class RemindersService {
           reachable: reachable.has(c.sub.doctorId),
           whatsapp: c.sub.whatsapp && !s.whatsappStopped,
           name,
-        });
+        };
+        let nudge = nudgeOf(input);
         if (!nudge) return nothing();
+        // Rx's line (R1-214, ADR-0030) for the reminder's or comeback's push; none: the fixed words.
+        if (nudge.push && nudge.kind !== 'win') {
+          const facts = { name, topic: work?.topic ?? null, cards: work?.cards ?? 0, streak: today?.week.streak ?? 0 };
+          const line = await this.lines.lineFor(nudge.kind, facts, c.sub.doctorId, c.readingDay).catch(() => null);
+          if (line) nudge = nudgeOf({ ...input, line }) ?? nudge;
+        }
         return { id: c.id, sub: c.sub, nudge, work, name, phone: contact?.phone ?? null };
       } catch (e) {
         log.error('REMINDER_PREPARE_FAILED', e instanceof Error ? e.message : String(e), { doctorId: c.sub.doctorId });

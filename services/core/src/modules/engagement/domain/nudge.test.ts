@@ -45,6 +45,16 @@ describe('nudgeOf (R1-213, D-97): one nudge a day', () => {
   });
 });
 
+describe("Rx's line (R1-214)", () => {
+  it('replaces the reminder body (after a win) and the comeback body; never a win alone or WhatsApp', () => {
+    const line = 'Dr Asha, Diabetic ketoacidosis is ready, 14 min.';
+    expect(nudgeOf({ ...base, line })).toEqual({ kind: 'reminder', push: { title: 'Your time with Rx', body: line }, whatsapp: true });
+    expect(nudgeOf({ ...base, line, win: part })?.push?.body).toBe(`Part 2 done: Infectious diseases. ${line}`);
+    expect(nudgeOf({ ...base, line, away: 3 })).toEqual({ kind: 'comeback', push: { title: 'Pick up where you are', body: line }, whatsapp: false });
+    expect(nudgeOf({ ...base, line, work: null, win: part })?.push?.body).toBe('You read all 18 notes in it.');
+  });
+});
+
 describe('the words', () => {
   it('wins', () => {
     expect(winTitle({ kind: 'streak', days: 7 })).toBe('A 7-day streak');
