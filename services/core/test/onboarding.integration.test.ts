@@ -53,7 +53,7 @@ describe('a new doctor sets up their path: name, stage, goal, daily time, start'
     const r = await call('GET', '/v1/onboarding/options');
     expect(r.status).toBe(200);
     expect(r.json.segments.map((s: Json) => s.id)).toEqual(['mbbs', 'pg', 'resident', 'practice']);
-    expect(r.json.specialties.map((s: Json) => s.id)).toEqual(['general-medicine', 'general-surgery', 'obgyn']);
+    expect(r.json.specialties.map((s: Json) => s.id)).toEqual(['general-medicine', 'general-surgery', 'obgyn', 'radiation-oncology']);
     expect(r.json.exams.every((e: Json) => e.status === 'usual' && e.announcedDate === null)).toBe(true);
     expect(r.json.exams.find((e: Json) => e.id === 'neet-ss').segments).toEqual(['resident', 'practice']);
     expect(r.json.dailyMinutes).toEqual([15, 30, 45, 60]);
