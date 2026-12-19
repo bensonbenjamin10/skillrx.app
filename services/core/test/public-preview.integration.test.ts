@@ -134,10 +134,11 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
       { id: 'general-medicine', name: 'General Medicine', short: 'Medicine' },
       { id: 'general-surgery', name: 'General Surgery', short: 'Surgery' },
       { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology' },
+      { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology' },
     ]);
     expect(options.exams).toContainEqual({ id: 'neet-pg', name: 'NEET PG' });
     expect(options.dailyMinutes).toEqual([15, 30, 45, 60]);
-    expect(JSON.stringify((await call('GET', OB)).json)).not.toMatch(/textbook|Williams|Harrison|Bailey/);
+    expect(JSON.stringify((await call('GET', OB)).json)).not.toMatch(/textbook|Williams|Harrison|Bailey|Perez/);
   });
 
   it('every exam every stage offers reads as a doctor would say it', async () => {

@@ -48,11 +48,15 @@ export const SEGMENTS: readonly SegmentDef[] = [
   { id: 'practice', title: 'Clinical practice', subtitle: 'Stay current, Step 3, PLAB 2, AMC', hasSpecialty: true, hasResidencyYear: false, examIds: ['usmle-step3', 'plab2', 'amc-clinical', 'neet-ss'] },
 ];
 
-/** The release-1 pilot specialties (ADR-0001 §2). Textbooks are reasonable defaults, set by Rx, until licensing confirms editions. */
+/**
+ * The release-1 pilot specialties (ADR-0001 §2, Radiation Oncology added by ADR-0031). Textbooks are reasonable
+ * defaults, set by Rx, until licensing confirms editions.
+ */
 export const SPECIALTIES: readonly SpecialtyDef[] = [
   { id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison's 21e", plannedPassMinutes: 5100 },
   { id: 'general-surgery', name: 'General Surgery', degree: 'MS', textbook: 'Bailey & Love 28e', plannedPassMinutes: 5100 },
   { id: 'obgyn', name: 'Obstetrics & Gynaecology', degree: 'MS', textbook: 'Williams Obstetrics 26e', plannedPassMinutes: 5100 },
+  { id: 'radiation-oncology', name: 'Radiation Oncology', degree: 'MD', textbook: 'Perez & Brady 8e', plannedPassMinutes: 5100 },
 ];
 
 /** Stages without a specialty learn on the pilot subject: Medicine. */

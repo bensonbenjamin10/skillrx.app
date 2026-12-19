@@ -12,3 +12,14 @@ describe('CatalogueService with an id it does not know', () => {
     expect(c.segment('pg')?.title).toBe('PG aspirant');
   });
 });
+
+describe('CatalogueService for Radiation Oncology (ADR-0031)', () => {
+  const c = new CatalogueService();
+  it('offers it at onboarding with its textbook, and a resident in it learns on it, not on Medicine', () => {
+    expect(c.options().specialties).toContainEqual({ id: 'radiation-oncology', name: 'Radiation Oncology', degree: 'MD', textbook: 'Perez & Brady 8e' });
+    expect(c.textbook('radiation-oncology')).toBe('Perez & Brady 8e');
+    expect(c.learningSpecialtyId('radiation-oncology')).toBe('radiation-oncology');
+    expect(c.subject('radiation-oncology')).toBe('Radiation Oncology');
+    expect(c.plannedPassMinutes('radiation-oncology')).toBe(5100);
+  });
+});
