@@ -1,6 +1,6 @@
 # ADR-0031 — Radiation Oncology joins the pilot specialties
 
-- **Status:** Accepted (Benson, 19 Dec 2026: "lets start the rad onco books")
+- **Status:** Proposed 19 Dec 2026, at Benson's request ("lets start the rad onco books"); recorded for his confirmation
 - **Date:** 2026-12-19
 - **Deciders:** Benson
 
@@ -22,8 +22,8 @@ its notes are published. Its contents are imported, like Harrison's, only from a
 ## Consequences
 
 - Onboarding, the public plan preview and the Library list four specialties; nothing in the clients is keyed to the
-  old three. Until its book and notes exist, a radiation oncologist sees the Library's empty state for their subject
- , as Surgery and OBGYN residents do today.
+  old three. Until its book and notes exist, a radiation oncologist sees the Library's empty state for their subject,
+  with Medicine's notes offered from elsewhere, as Surgery and OBGYN residents see today.
 - Stages without a specialty still learn on Medicine.
 
 ## Alternatives considered
